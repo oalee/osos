@@ -51,3 +51,63 @@ msgstr ""
 #. myst.yml
 msgid "Source code"
 msgstr "کد منبع"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. myst.yml
+msgid "Projects"
+msgstr "پروژه‌ها"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. myst.yml
+msgid "Overview"
+msgstr "نمای کلی"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. myst.yml
+msgid "Explainer"
+msgstr "توضیح ساده"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. myst.yml
+msgid "Paper"
+msgstr "مقاله"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. myst.yml
+msgid "Method"
+msgstr "روش"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. myst.yml
+msgid "Data & code"
+msgstr "داده و کد"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. myst.yml
+msgid "Process log"
+msgstr "گزارش فرایند"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. myst.yml
+msgid "Ideas & decisions"
+msgstr "ایده‌ها و تصمیم‌ها"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. myst.yml
+msgid "About OSOS"
+msgstr "درباره‌ی اوسوس"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. myst.yml
+msgid "Learn"
+msgstr "بیاموزید"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. myst.yml
+msgid "Roadmap"
+msgstr "نقشه‌ی راه"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. myst.yml
+msgid "About"
+msgstr "درباره"

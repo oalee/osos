@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"POT-Creation-Date: 2026-12-09 17:16+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -57,13 +57,11 @@ msgstr ""
 "سطحی را که به کارتان می‌آید انتخاب کنید. هر پنج زبانه همان داستان را تعریف "
 "می‌کنند."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
-msgid "No tech background"
-msgstr "بدون دانش فنی"
+msgid "Easy"
+msgstr "آسان"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -167,13 +165,11 @@ msgstr ""
 "جواب چگونه به دست آمده، چه کسانی آن را بررسی کرده‌اند، و امروز چقدر مطمئن "
 "هستیم."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
-msgid "Age 10"
-msgstr "۱۰ ساله"
+msgid "For children"
+msgstr "برای کودکان"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -274,13 +270,11 @@ msgstr ""
 "می‌کنند و کم‌کم جواب‌های بهتری پیدا می‌کنند. اوسوس به تو اجازه می‌دهد این را"
 " ببینی."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
-msgid "Teenager"
-msgstr "نوجوان"
+msgid "Standard"
+msgstr "استاندارد"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -481,13 +475,11 @@ msgstr ""
 "میزان اطمینان تغییر کرد. اوسوس می‌خواهد چنین تاریخچه‌ای را برای کار خودش "
 "نشان بدهد.\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
-msgid "Adult"
-msgstr "بزرگسال"
+msgid "Informed"
+msgstr "آگاهانه"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -1015,3 +1007,27 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
 "explainer.md) · [AI provenance](provenance.md)*\n"
 msgstr ""
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#, fuzzy
+#~ msgid "No tech background"
+#~ msgstr "بدون دانش فنی"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#, fuzzy
+#~ msgid "Age 10"
+#~ msgstr "۱۰ ساله"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#, fuzzy
+#~ msgid "Teenager"
+#~ msgstr "نوجوان"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#, fuzzy
+#~ msgid "Adult"
+#~ msgstr "بزرگسال"

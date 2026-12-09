@@ -10,27 +10,31 @@ project:
     - references-openscience.bib
   toc:
     - file: index.md
-    - file: vision.md
-    - file: what-is-open-science.md
-    - file: how-it-works.md
-      children:
-        - file: translations.md
-        - file: provenance.md
-    - file: projects.md
+    - title: "Projects"
+      file: projects.md
       children:
         - title: "#0 OSOS, the platform"
-          file: projects/osos/osos-overview.md
           children:
-            - file: projects/osos/osos-explainer.md
-            - file: projects/osos/osos-paper.md
-            - file: projects/osos/osos-method.md
-            - file: projects/osos/osos-data.md
-            - file: projects/osos/osos-process-log.md
+            - title: "Overview"
+              file: projects/osos/osos-overview.md
+            - title: "Explainer"
+              file: projects/osos/osos-explainer.md
+            - title: "Paper"
+              file: projects/osos/osos-paper.md
+            - title: "Method"
+              file: projects/osos/osos-method.md
+            - title: "Data & code"
+              file: projects/osos/osos-data.md
+            - title: "Process log"
+              file: projects/osos/osos-process-log.md
         - title: "#1 Woman Life Freedom propaganda"
-          file: projects/wlf-propaganda/wlf-overview.md
           children:
-            - file: projects/wlf-propaganda/wlf-explainer.md
-            - file: projects/wlf-propaganda/wlf-paper.md
+            - title: "Overview"
+              file: projects/wlf-propaganda/wlf-overview.md
+            - title: "Explainer"
+              file: projects/wlf-propaganda/wlf-explainer.md
+            - title: "Paper"
+              file: projects/wlf-propaganda/wlf-paper.md
               children:
                 - file: projects/wlf-propaganda/wlf-paper-1-introduction.md
                 - file: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
@@ -40,19 +44,41 @@ project:
                 - file: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
                 - file: projects/wlf-propaganda/wlf-paper-7-discussion.md
                 - file: projects/wlf-propaganda/wlf-paper-8-appendices.md
-            - file: projects/wlf-propaganda/wlf-method.md
-            - file: projects/wlf-propaganda/wlf-data.md
-            - file: projects/wlf-propaganda/wlf-process-log.md
-    - file: roadmap.md
-    - file: start-a-project.md
-    - file: contribute.md
-    - file: code-of-conduct.md
-    - file: about.md
+            - title: "Method"
+              file: projects/wlf-propaganda/wlf-method.md
+            - title: "Data & code"
+              file: projects/wlf-propaganda/wlf-data.md
+            - title: "Process log"
+              file: projects/wlf-propaganda/wlf-process-log.md
+    - title: "Ideas & decisions"
+      file: decisions.md
+    - title: "About OSOS"
+      children:
+        - file: vision.md
+        - file: what-is-open-science.md
+        - file: how-it-works.md
+          children:
+            - file: levels.md
+            - file: translations.md
+            - file: provenance.md
+        - file: roadmap.md
+        - file: start-a-project.md
+        - file: contribute.md
+        - file: code-of-conduct.md
+        - file: about.md
 site:
   template: book-theme
   nav:
+    - title: "Projects"
+      url: /projects/
+    - title: "Ideas & decisions"
+      url: /decisions/
+    - title: "Learn"
+      url: https://ososcience.duckdns.org/learn/
+    - title: "Roadmap"
+      url: /roadmap/
+    - title: "About"
+      url: /about/
     - title: "Source code"
       url: https://ososcience.duckdns.org/git/osos/osos
-    - title: "فارسی"
-      url: /fa/
   title: "OSOS"

@@ -158,3 +158,7 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > why is the ode of the platform missing it should be linked to teh git......
 
+**2026-12-09T17:03:14**
+
+> THINK IN TERM OF UX, LIKE IF I WANT TO FIND THE PAPER IT SHOULD BE EASY, IF I WANT TO Find the idea, or discion about things should be easy, navigation should be easy. what was the dashboard ip? I want always a status there what is the plan and whats being done
+

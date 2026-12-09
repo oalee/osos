@@ -20,7 +20,7 @@ Pick the level that suits you. All five tabs tell the same story.
 
 ::::{tab-set}
 
-:::{tab-item} No tech background
+:::{tab-item} Easy
 OSOS is built on four simple ideas about knowledge. It is **transparent**: you can see how it was made. It is **accessible**: free to read, in plain words. It is **shared**: anyone can use it again. And it is **collaborative**: people build it together.
 
 Think of a recipe notebook that the whole family can write in. Anyone can add a note: "less salt," or "bake ten minutes longer." Nothing is rubbed out. You can see who suggested what, and why the recipe changed.
@@ -36,7 +36,7 @@ If something is unclear, you can ask a question. If you think something is wrong
 Why does it matter? Because you should not have to take anyone's word for it. You can see how the answer was reached, who checked it, and how sure people are today.
 :::
 
-:::{tab-item} Age 10
+:::{tab-item} For children
 OSOS is built on four ideas. Transparent: you can see how things were made. Accessible: anyone can read it, for free. Shared: anyone can use it. Collaborative: people make it together.
 
 Imagine a class project. Most science is like a project done behind a closed door. You only see the final poster. You never see the mistakes, or who fixed them.
@@ -54,7 +54,7 @@ If you find a mistake, you can say so. If you ask a good question, it can make t
 Why does this matter? Because science is not magic. It is people checking each other's work and getting better answers over time. OSOS lets you watch that happen.
 :::
 
-:::{tab-item} Teenager
+:::{tab-item} Standard
 OSOS starts from a definition of open science: "transparent and accessible knowledge that is shared and developed through collaborative networks" (Vicente-Saez and Martínez-Fuentes, 2018). That gives four pillars. **Transparent:** not only the results but the whole process is visible. **Accessible:** free to read and easy to understand. **Shared:** knowledge, code and data can be reused. **Collaborative:** knowledge is developed together.
 
 Most research is written behind closed doors. A few experts read a draft, then it is published in a journal, and many journals charge readers to open the paper. Even when you can open it, a paper is hard to read. It uses special words. It rarely shows who found mistakes or how they were fixed. That makes science hard to trust, and hard to learn from.
@@ -78,7 +78,7 @@ A paper is never really finished. If a mistake is found later, the fix becomes a
 **Why showing the process matters.** Science changes. New evidence arrives and old ideas get corrected. If you only see the final paper, you miss that story. Climate change is an example. The IPCC is the United Nations panel that reports on climate science. In its 2013 report (AR5) it said human influence on warming was "extremely likely" the dominant cause, meaning at least a 95% chance. In its 2021 report (AR6) it said human influence was "unequivocal." The evidence piled up, and the certainty changed. OSOS aims to show that kind of history for its own work.
 :::
 
-:::{tab-item} Adult
+:::{tab-item} Informed
 **The pillars.** OSOS is built on an integrated definition of open science: "transparent and accessible knowledge that is shared and developed through collaborative networks" (Vicente-Saez and Martínez-Fuentes, 2018). It gives four pillars. Transparent: the whole process is visible, not only the results. Accessible: free to read and easy to understand. Shared: knowledge, code and data can be reused. Collaborative: knowledge is developed together, and every contribution is credited.
 
 **The problem.** Research is usually written privately, read by a handful of reviewers, and then published in a journal, often behind a paywall. Even an open paper is written for specialists. It seldom records who found which problem, how it was resolved, or why an author rejected a suggestion. Data and code are not always available. The result is that the public cannot easily verify or learn from the science that affects them.

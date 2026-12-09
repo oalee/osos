@@ -46,3 +46,5 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T16:48:55 | follow-up | Add Source code nav link | (same worker) | [20-followup-4.md](prompts/20-followup-4.md) |
 | 2026-12-09T16:50:31 | follow-up | Opus review fixes required before done | (same worker) | [20-followup-5.md](prompts/20-followup-5.md) |
 | 2026-12-09T16:50:43 | follow-up | Opus review: fairer bake-off checklist | (same worker) | [18-followup-1.md](prompts/18-followup-1.md) |
+| 2026-12-09T17:00:15 | task | Opus plan: audience levels, Q/P/I/D, MCP | opus | [24-opus-plan-audience-levels-q-p-i-d-mcp.md](prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md) |
+| 2026-12-09T17:03:22 | follow-up | Author: UX and findability are priority | (same worker) | [24-followup-1.md](prompts/24-followup-1.md) |

@@ -2,7 +2,7 @@
 title: Vision
 options:
   provenance:
-    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5; section \"Bringing the schools of open science together\" written by claude-opus-5-5 from the author's direction of 2026-12-09"
     prompt: provenance/prompts/21-write-the-vision-page.md
     human_reviewed: false
 ---
@@ -12,6 +12,44 @@ options:
 **A world where anyone can see how we know what we know, check it, and help improve it.**
 
 OSOS aims for a public commons for thinking, deciding and acting together, owned by no single company or state. Research is written, reviewed and explained in the open. Anyone can follow how an answer was reached, how sure we are today, and how that has changed. Most of this is direction, not a promise. This page says which parts exist now and which do not.
+
+## Bringing the schools of open science together
+
+People mean different things by "open science". Researchers have grouped them into five schools of thought [@fecher2014open]. Most projects pursue one or two. OSOS aims to bring all five together in one place:
+
+| School | What it asks for | How OSOS answers it | Status |
+|---|---|---|---|
+| **Democratic** | Access to knowledge | Free to read without an account, and explained so that **everyone can understand it**: at several levels, in people's own languages, in text, pictures and video | Exists in early form |
+| **Pragmatic** | Collaborative research | Anyone can review, suggest fixes, or become a co-author, with credit for every contribution | Planned: contribution opens after testing |
+| **Infrastructure** | Open tools | Built from open-source tools; papers stay **updatable** like software, with a **full version history** of every change | Exists in early form |
+| **Public** | Citizens taking part in science | Questions, problems and ideas from anyone; later, deliberation that finds common ground | Questions and decisions exist; participation planned |
+| **Measurement** | New ways to show value | Every idea and proposal has **deliverables** that can be checked, so progress is **measurable** | Direction |
+
+The hardest of these is the democratic one: making sure everyone understands, not just that everyone can open the file. That is why levels of knowledge are chosen with a method ([how we choose levels](levels.md)), and tested with real readers before they count.
+
+(living-knowledge)=
+## The heart of it: the living state of what we know
+
+**The idea:** papers stay alive, and together they show the latest knowledge of humankind, including how it got there and how sure we are.
+
+Today a paper is frozen the day it is published. Criticism, corrections and new evidence live elsewhere, if they are written down at all. A reader cannot easily see whether a finding still holds, who disputes it, or whether the field has moved on. On OSOS, the scientific community works in the open, so all of that becomes visible:
+
+- **Papers live.** A paper is updated like software, with a full version history. You can open any earlier version and see exactly what changed and why.
+- **Claims have a history.** Each main claim shows when it was proposed, when evidence was added, when a **counter-claim** was raised, how it was **argued and addressed**, and when, if ever, it was **accepted**.
+- **Arguments are mapped.** For each claim you see the strongest arguments and counter-arguments side by side, each linked to its evidence. Minority views stay visible.
+- **Consensus is measured, not assumed.** You see how many researchers in the field have assessed a claim, how many accept or reject it, and **their reasons**. Statistics show whether there is a consensus, how strong it is, and how it has changed over time.
+- **Certainty is stated honestly.** Strength of evidence, agreement among experts, and public opinion are shown as three separate things. Popularity never changes a certainty rating. Certainty follows calibrated language, as the IPCC does: "likely" means at least 66%, "extremely likely" at least 95%.
+- **It works for contested topics too.** This matters most where feelings run high and information is fought over, for example the war in Gaza. OSOS would not take a side. It would show transparently what the claims are, what evidence supports or contradicts each one, what the counter-arguments are, how many researchers accept what, and how their positions have changed. Contributors' safety comes first: people can take part under a pseudonym.
+
+Climate change shows what this looks like. The IPCC's statement on human influence on warming grew stronger as evidence accumulated: "extremely likely" the dominant cause in 2013 (AR5), "unequivocal" in 2021 (AR6). A claim page would let you watch that happen, and see that what we know is subject to change.
+
+**Building on what exists, not reinventing it:** living systematic reviews, which are updated as new studies appear; structured research knowledge graphs such as the [Open Research Knowledge Graph](https://orkg.org); machine-readable claims ([nanopublications](https://nanopub.net)); citation analysis that shows whether later papers support or contrast a finding; argument-mapping formats; and established ways of measuring expert agreement, such as structured expert surveys and the Delphi method.
+
+**Status: direction.** Today OSOS already keeps the version history of every page and a public record of questions, ideas and decisions. Claims, counter-claims and consensus measurement are not built yet.
+
+:::{note}
+**Verification is not in place yet.** While we are testing, AI drafts much of the text, and nothing here has been checked by a person unless it says so. Before real use, OSOS needs a verification process: human and expert review of AI-made content, checks against sources, and bug reports. It is tracked as an open question on the [ideas and decisions](decisions.md) page.
+:::
 
 ## The problem
 
@@ -34,25 +72,9 @@ That matters because you are asked to take someone's word for it. Science is pro
 Every project offers levels of knowledge and formats, so you choose how deep to go.
 :::
 
-### A living history of what we know
+### Living knowledge
 
-**The idea:** every claim has a visible history, so you can see how knowledge changes.
-
-**For a reader:** next to a claim you see a timeline: when it was first proposed, when evidence was added, when criticism was raised, and when it was answered or accepted. You also see how certain we are today.
-
-Certainty would follow the IPCC approach: evidence (limited, medium, robust) and agreement (low, medium, high) combine into a confidence level, with calibrated words such as "likely" (at least 66%) or "extremely likely" (at least 95%) where numbers are possible. Every rating shows who assessed it, when and why, and can itself be challenged. Three measures stay separate: how strong the evidence is, how many experts agree, and what the public thinks. Popularity never changes a certainty rating.
-
-Climate change shows what this looks like. The IPCC's statement on human influence on warming grew stronger as evidence accumulated: "extremely likely" the dominant cause in 2013 (AR5), "unequivocal" in 2021 (AR6). A claim page would let you watch that happen, and see that what we know is subject to change.
-
-**Status: direction.**
-
-### Linked knowledge
-
-**The idea:** knowledge as a graph of linked items, not a pile of separate documents.
-
-**For a reader:** a claim links to its evidence, to papers that support or contradict it, and to the problems it addresses. A claim with no evidence is visibly marked as unsupported. When new evidence arrives, things that rely on the claim are flagged for review. "State of knowledge" pages, kept by the community like living reviews, show what is known, what is contested and what is open, and minority views stay visible. Questions and answers sit on every paper.
-
-**Status: direction.**
+The centrepiece of the vision is described above, under [the state of what we know](#living-knowledge). It brings together the living history of claims, linked knowledge and measured consensus.
 
 ### An idea bank and open proposals
 

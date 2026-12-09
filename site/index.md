@@ -13,6 +13,30 @@ options:
 
 The idea is simple: knowledge is more trustworthy when anyone can see how it was made, and more useful when anyone can read it. These are the values OSOS is built on.
 
+::::{grid} 1 1 3 3
+
+:::{card}
+:link: projects.md
+**Read the research**
+
+The papers, methods, data and code of each project.
+:::
+
+:::{card}
+:link: https://ososcience.duckdns.org/learn/
+**Learn simply**
+
+Short explanations in plain words, in your language.
+:::
+
+:::{card}
+:link: decisions.md
+**Ideas & decisions**
+
+The questions, ideas and decisions behind OSOS, in the open.
+:::
+::::
+
 Read [our vision](vision.md) for what we want to make possible.
 
 ## Open science

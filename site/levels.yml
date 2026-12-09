@@ -1,0 +1,38 @@
+# Single source for the audience levels (interim decision D-001; validation not yet done).
+# tools/check-levels.py checks that explainer tab labels and Learn level labels match this file.
+levels:
+  - id: easy
+    label: "Easy"
+    label_fa: "آسان"
+    anchor: level-easy
+    rules: "PIAAC levels 1-2 and ISO 24495-1 plain language: about 15 words per sentence, everyday words, terms shown by example, at most 300 words"
+    aliases: ["No tech background", "simple"]
+    variant:
+      id: children
+      label: "For children"
+      label_fa: "برای کودکان"
+      aliases: ["Age 10", "kids"]
+  - id: standard
+    label: "Standard"
+    label_fa: "استاندارد"
+    anchor: level-standard
+    rules: "PIAAC level 3, newspaper style, terms defined, at most 600 words"
+    aliases: ["Teenager", "teen"]
+  - id: informed
+    label: "Informed"
+    label_fa: "آگاهانه"
+    anchor: level-informed
+    rules: "PIAAC levels 4-5, an educated non-specialist: how it works, limits, numbers with uncertainty"
+    aliases: ["Adult", "adult"]
+  - id: expert
+    label: "Expert"
+    label_fa: "متخصص"
+    anchor: level-expert
+    rules: "Specialist: methods, citations, caveats"
+    aliases: ["Expert", "expert"]
+  - id: research
+    label: "Research"
+    label_fa: "پژوهش"
+    anchor: level-research
+    rules: "Not a text: the paper, the method, the data and the code"
+    aliases: []

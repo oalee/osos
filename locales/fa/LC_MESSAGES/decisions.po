@@ -1,0 +1,942 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 17:16+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: decisions.md
+#, no-wrap
+msgid "Ideas, questions and decisions"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"This is the public record of what OSOS has asked, decided and tried. Each "
+"entry has an ID and one of four kinds:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "**Q** is a question that needs an answer. It can be open or answered."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "**P** is a problem that was found. It can be open or resolved."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "**I** is an idea that has been proposed but not decided."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "**D** is a decision, with the question it answers."
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"Every entry links to its source (the author's instruction or the AI prompt "
+"behind it) and to the commits that implemented it in the public Git record. "
+"IDs never change; a later decision can supersede or revisit an earlier one. "
+"While sign-up is closed, only the author can add entries. Which editor will "
+"be used to keep this record is still open ([Q-002](#q-002)); we are testing,"
+" and this page is written by hand for now."
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"While we are testing, nothing on this site has been verified by a person "
+"unless it says so."
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid "(project-osos)="
+msgstr ""
+
+#. type: Title ##
+#: decisions.md
+#, no-wrap
+msgid "Project #0: OSOS, the platform"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "Q-001 · Question · answered (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Which method defines audience levels?**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Pages affected: [how we choose levels](levels.md), [how it works](how-it-"
+"works.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: "
+"audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-"
+"levels-q-p-i-d-mcp.md) (2026-12-09T17:00:15)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Implemented by: not implemented yet"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: Answered by [D-001](#d-001). Revisits "
+"[D-007](#d-007)."
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "Q-002 · Question · open (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Which writing and review editor?**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Status: open. No editor is final."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"History: Fidus Writer was chosen as the first candidate ([D-010](#d-010)). "
+"The author doubted its feel. Overleaf Community Edition was researched: the "
+"free edition has no comments or track changes. A hands-on comparison of "
+"Fidus Writer, Nextcloud Collectives, Docmost and Overleaf CE is in progress."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Pages affected: [roadmap](roadmap.md), [OSOS process "
+"log](projects/osos/osos-process-log.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T14:34:12 and 14:37:32); [prompt 13-research-overleaf-ce-vs-"
+"fidus-with-git: Research Overleaf CE vs Fidus with "
+"Git](/provenance/prompts/13-research-overleaf-ce-vs-fidus-with-git.md), "
+"[prompt 18-install-editor-bake-off-side-by-side: Install editor bake-off "
+"side by side](/provenance/prompts/18-install-editor-bake-off-side-by-"
+"side.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"Q-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=Q-002)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Supersedes or revisits: reopens [D-010](#d-010)."
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "Q-003 · Question · open (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Citations:** can a reader cite a single section or experiment, not just a "
+"version? Should a substantial review get its own DOI, as open peer review "
+"journals do?\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Pages affected: [OSOS process log](projects/osos/osos-process-log.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [process log](projects/osos/osos-process-log.md) (moved from the "
+"open questions list of the process log)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Implemented by: not applicable, still open"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Supersedes or revisits: none"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "Q-004 · Question · open (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Authorship rule:** what contribution turns a reviewer into a co-author? "
+"Base it on CRediT roles and publish it before inviting anyone.\n"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "Q-005 · Question · open (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Journal policy:** do the target journals accept a public draft (preprint) "
+"and an open review history? Check before the draft goes public; until then, "
+"keep the workspace private and the public site limited to project #0.\n"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "Q-006 · Question · open (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**ORCID login:** does Fidus Writer's login system support it as "
+"configured?\n"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "Q-007 · Question · open (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Identity:** the pseudonym plan in the Openroot roadmap still applies. How "
+"does a pseudonymous author fit with ORCID and journal authorship?\n"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "Q-008 · Question · open (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Hosting:** where does the server run, who pays, and what is the backup "
+"plan?\n"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "Q-009 · Question · open (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Certainty ratings:** who assigns them, how are raters chosen, and how is "
+"the rating protected from gaming and from pressure by any camp?\n"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "Q-010 · Question · open (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Name:** keep OSOS as the working name, or choose a public name now?\n"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "Q-011 · Question · open (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**How is content verified before it counts as reviewed?**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"There is no verification process yet. That is fine for development, but real"
+" use needs one, because of AI errors (\"AI slop\") and bugs. See "
+"[I-005](#i-005)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Pages affected: [AI provenance](provenance.md), "
+"[translating](translations.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Source: author instruction, 2026-12-09"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "D-001 · Decision · accepted (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Interim audience levels**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Question answered: Q-001: Which method defines audience levels?"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Pages affected: [how we choose levels](levels.md), [how it works](how-it-"
+"works.md), [OSOS explainer](projects/osos/osos-explainer.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: "
+"audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-"
+"levels-q-p-i-d-mcp.md); [author's instructions](/provenance/direction.md) "
+"(2026-12-09T17:03:14). Levels are anchored to PIAAC and ISO 24495-1. "
+"Validation not yet done."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"D-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-001)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: Revisits [D-007](#d-007); answers [Q-001](#q-001)."
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "D-002 · Decision · accepted (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Comments live inside the writing editor**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Pages affected: [how it works](how-it-works.md), [contribute](contribute.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T12:35:29: \"the comments should be in the collaborative writing "
+"platform\"); [process log](projects/osos/osos-process-log.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"D-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-002)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "D-003 · Decision · accepted (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**No GitHub account needed to take part (email or ORCID planned)**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Pages affected: [contribute](contribute.md), [how it works](how-it-works.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T12:34:28); [process log](projects/osos/osos-process-log.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"D-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-003)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "D-004 · Decision · accepted (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Platform first; project #0 is OSOS itself**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Pages affected: [projects](projects.md), [OSOS overview](projects/osos/osos-"
+"overview.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T12:30:51 and 12:33:18)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"D-004](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-004)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "D-005 · Decision · accepted (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**MyST for the public site (PubPub ruled out)**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Pages affected: [OSOS method](projects/osos/osos-method.md), [OSOS process "
+"log](projects/osos/osos-process-log.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [process log](projects/osos/osos-process-log.md): tool research; "
+"PubPub was ruled out because its legacy service becomes read-only after 31 "
+"Dec 2026."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"D-005](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-005)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "D-006 · Decision · accepted (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**One public Git repository per project**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Pages affected: [projects](projects.md), [OSOS process "
+"log](projects/osos/osos-process-log.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T13:26:32); [prompt 10-create-project-1-git-repository: Create "
+"project #1 Git repository](/provenance/prompts/10-create-project-1-git-"
+"repository.md); [process log](projects/osos/osos-process-log.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"D-006](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "D-007 · Decision · accepted (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Levels x artifacts grid replaces the six layers**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Pages affected: [how it works](how-it-works.md), [projects](projects.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T13:25:18); [prompt 09-followup-7: Replace six layers with levels"
+" × artifacts model](/provenance/prompts/09-followup-7.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"D-007](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-007)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: Revisited by [Q-001](#q-001) and [D-001](#d-001)."
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "D-008 · Decision · accepted (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Localization with gettext and po4a, served at /en and /fa**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Pages affected: [translations](translations.md), [how it works](how-it-"
+"works.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [prompt 20-proper-i18n-for-site-gettext-po: Proper i18n for site "
+"(gettext/PO)](/provenance/prompts/20-proper-i18n-for-site-gettext-po.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"D-008](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-008)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "D-009 · Decision · accepted (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Public hosting: only the static site and a read-only Git record are "
+"public; editors stay private while testing**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Pages affected: [roadmap](roadmap.md), [how it works](how-it-works.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T16:39:10); [prompt 20-followup-1: Public hosting URLs and learn/"
+" in build](/provenance/prompts/20-followup-1.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"D-009](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-009)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "D-010 · Decision · accepted (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Fidus Writer chosen as first editor candidate**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Pages affected: [OSOS process log](projects/osos/osos-process-log.md), "
+"[roadmap](roadmap.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [process log](projects/osos/osos-process-log.md); [author's "
+"instructions](/provenance/direction.md) (2026-12-09T14:34:12 and 14:37:32); "
+"[prompt 17-followup-1: Include Fidus Writer on equal "
+"terms](/provenance/prompts/17-followup-1.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"D-010](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-010)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Supersedes or revisits: Reopened by [Q-002](#q-002)."
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "P-001 · Problem · resolved (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Language switch crashed**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Pages affected: [translations](translations.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T13:25:18: \"farsi crashes\"); [prompt 09-followup-5: Fix Farsi "
+"crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"P-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-001)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "P-002 · Problem · resolved (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Public pages linked to local addresses**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Pages affected: [contribute](contribute.md), [about](about.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T16:42:34 and 16:45:16); [prompt 20-followup-3: Testing-phase "
+"wording; no local addresses](/provenance/prompts/20-followup-3.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"P-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-002)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "P-003 · Problem · resolved (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Git record failed to load its files under /git/**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Pages affected: [how it works](how-it-works.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T16:44:29)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"P-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-003)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "I-001 · Idea · proposed (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**MCP server so AI assistants can navigate OSOS (read-only)**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Pages affected: [roadmap](roadmap.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: "
+"audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-"
+"levels-q-p-i-d-mcp.md)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "I-002 · Idea · proposed (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Questions, ideas and decisions with version history for everything**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Pages affected: [this page](decisions.md), [roadmap](roadmap.md)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "I-003 · Idea · proposed (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Pol.is-style deliberation**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Pages affected: [vision](vision.md), [roadmap](roadmap.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T12:41:43)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "I-004 · Idea · proposed (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**A history of what we know, with certainty levels**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T12:45:36)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "I-005 · Idea · proposed (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Verification process: human and expert review of AI-made content, factual "
+"checks against sources, and bug reports, before anything is marked "
+"reviewed**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Pages affected: [AI provenance](provenance.md), [roadmap](roadmap.md)"
+msgstr ""
+
+#. type: Title ###
+#: decisions.md
+#, no-wrap
+msgid "I-006 · Idea · proposed (2026-12-09)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Living knowledge: papers stay alive; every claim shows its history, "
+"counter-claims and how they were addressed, how many researchers accept it "
+"and why, and consensus statistics over time, including for contested "
+"topics**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"Pages affected: [vision](vision.md#living-knowledge), [roadmap](roadmap.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "Supersedes or revisits: extends [I-004](#i-004)."
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid "(project-wlf)="
+msgstr ""
+
+#. type: Title ##
+#: decisions.md
+#, no-wrap
+msgid "Project #1: Woman Life Freedom propaganda"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"No entries yet. Questions, decisions and ideas for this project will be "
+"added here."
+msgstr ""

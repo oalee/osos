@@ -6,28 +6,37 @@ d4,0 Design,Keep a local Markdown backup,Done,osos/osos-project-0.md
 e1,1 Editor test,Get the official Fidus Writer Docker setup,Done,"fiduswriter-docker, version 4.1.23"
 e2,1 Editor test,Build and start Fidus Writer locally,Done,Fidus Writer 4.1.23 running at localhost:8000
 e3,1 Editor test,Create admin and reviewer test accounts,Done,author (admin) and reviewer; credentials kept privately
-e4,1 Editor test,Write a paper section with citations and an equation,In progress,Worker testing headlessly
-e5,1 Editor test,Comment and suggest edits from a second account,In progress,Worker testing headlessly
-e6,1 Editor test,Export to LaTeX with a journal template,In progress,Worker testing headlessly
-e7,1 Editor test,Export the document to a Git repository,In progress,Worker testing headlessly
+e4,1 Editor test,Write a paper section with citations and an equation,Paused,Editor choice reopened: hands-on comparison first (see x1)
+e5,1 Editor test,Comment and suggest edits from a second account,Paused,Editor choice reopened: hands-on comparison first (see x1)
+e6,1 Editor test,Export to LaTeX with a journal template,Paused,Editor choice reopened: hands-on comparison first (see x1)
+e7,1 Editor test,Export the document to a Git repository,Paused,Editor choice reopened: hands-on comparison first (see x1)
 e8,1 Editor test,Check whether ORCID login can be enabled,Done,Supported: ORCID login is built in (one config line). Needs a free ORCID API client ID once hosted
-m1,2 MVP,Self-host the editor with email login,To do,Plus ORCID if the test passes
-m2,2 MVP,Add project #0 (OSOS) and project #1 (Woman Life Freedom propaganda paper),In progress,Project #1 has its own repo osos/wlf-propaganda
-m3,2 MVP,"Public repo per project, filled from the editor",To do,
+m1,2 MVP,Self-host the editor with email login,To do,After the editor is chosen
+m2,2 MVP,Add project #0 (OSOS) and project #1 (Woman Life Freedom propaganda paper),Done,Both projects on the site; project #1 has its own repo
+m3,2 MVP,"Public repo per project, filled from the editor",Done,osos/osos and osos/wlf-propaganda; editor link still to do (t4)
 m4,2 MVP,Public education site with MyST or Quarto,Done,MyST site at 127.0.0.1:8091; project #1 pages are placeholders
 m5,2 MVP,Link Zenodo for a DOI per release,To do,
 m6,2 MVP,Write the How to contribute page and authorship rule,In progress,Drafts written and checked; authorship rule needs your decision
 m7,2 MVP,"Invite the supervisor, then 2 or 3 academics",To do,
-c1,2 MVP,"Explainers at four levels (child, teen, adult, expert)",In progress,Project #0 done (5 levels); project #1 explainer has 1 level so far
-c2,2 MVP,Farsi versions of explainers and key pages (right-to-left),In progress,Project #0 Farsi pages written; needs your review of terms
+c1,2 MVP,"Explainers at four levels (child, teen, adult, expert)",Paused,Levels were arbitrary: methodology being planned (x3)
+c2,2 MVP,Farsi versions of explainers and key pages (right-to-left),Done,"Proper localization: gettext PO, /en and /fa; 155 AI-draft sentences, 0 reviewed"
 c3,2 MVP,"Images: diagrams, infographics and share cards (EN and FA)",In progress,Worker on project #0
-c4,2 MVP,"Video: storyboard, script and captioned slideshow",To do,Later: author will improve the video
+c4,2 MVP,"Video: storyboard, script and captioned slideshow",Paused,Author will remake the video later
 u1,2 MVP,"Learn view for the public: phone-first story mode, FA/EN",In progress,Prototype at 127.0.0.1:8092
 u2,2 MVP,Test the Learn view with a non-technical reader (e.g. a grandparent),To do,Watch where they get stuck
 t1,2 MVP,"Public record in Git (Forgejo, read-only, no account to read)",Done,127.0.0.1:3001/osos/osos; edits happen in the editor
 t2,2 MVP,AI provenance: model + verbatim prompt for every AI-made item,Done,Every page links its model and prompt; /provenance/
-t3,2 MVP,"Site: platform-first home, projects list, language as a setting",Done,"Ideals first, open-science literature, levels x artifacts grid, /fa/ site"
-t4,2 MVP,Editor exports into Git automatically (editor → record → site),In progress,"Choosing Overleaf-like editor (Fidus vs Overleaf CE), then Git sync"
+t3,2 MVP,"Site: platform-first home, projects list, language as a setting",Done,"Platform-first, vision page, roadmap graphic, testing-phase notice"
+t4,2 MVP,Editor exports into Git automatically (editor → record → site),Paused,Waits for the editor choice
 g1,Gate,Supervisor completes one review round in the editor,To do,
 g2,Gate,A non-academic reader understands the explainer,To do,
 t5,2 MVP,Provenance: author's instructions verbatim + initial plan,Done,"provenance/direction.md, initial-plan.md"
+h1,3 Public,Site online at https://ososcience.duckdns.org (HTTPS),Done,Read-only Git at /git/; editors and dashboard stay local
+h2,3 Public,Opus review of everything public before each release,In progress,"Review process: Opus plans, Sonnet builds, Opus verifies"
+x1,4 Now,"Editor comparison: Fidus, Nextcloud, Docmost, Overleaf CE",In progress,Local page http://127.0.0.1:8099 when ready; author picks by feel
+x2,4 Now,"Navigation and findability (paper, ideas, decisions in 2 clicks)",In progress,"W1 building: header Projects/Ideas & decisions/Learn, paper and decisions in 2 clicks"
+x3,4 Now,Audience levels from a methodology (not arbitrary personas),In progress,"W1 building: levels.yml + How we choose levels (PIAAC, ISO plain language); interim D-001"
+x4,4 Now,"Questions, problems, ideas, decisions + selectable versions",In progress,"W1: decisions page with IDs; W2 next: versions dropdown, breadcrumbs, fix broken footer links"
+x5,4 Now,MCP server so AI assistants can navigate OSOS (read-only),In progress,W3 after W2: read-only MCP at /mcp + llms.txt (needs your sudo for Caddy)
+x6,4 Now,Roadmap as data-driven tables + graphic,To do,Graphic ready; page merge after the plan above
+x7,4 Now,"Review Farsi translations (72 uncertain, 0 reviewed)",To do,Needs a Farsi reader

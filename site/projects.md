@@ -23,6 +23,8 @@ Status: early MVP; pages are being filled in.
 
 Levels: 5 of 6. Artifacts: explainer text, images, video, paper, method, process log. Missing: code.
 
+[Explainer](projects/osos/osos-explainer.md) · [Paper](projects/osos/osos-paper.md) · [Data & code](projects/osos/osos-data.md) · [Questions & decisions](decisions.md#project-osos) · [History](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)
+
 [Open the project grid](projects/osos/osos-overview.md)
 :::
 
@@ -35,6 +37,8 @@ An analysis of propaganda on Twitter around the Woman Life Freedom movement.
 Status: draft based on a 2023 master's thesis, being revised into a paper in the open.
 
 Levels: 1 of 6 (curious teen). Artifacts: explainer text, images (in the paper), paper, method, process log. Missing: video, code.
+
+[Explainer](projects/wlf-propaganda/wlf-explainer.md) · [Paper](projects/wlf-propaganda/wlf-paper.md) · [Data & code](projects/wlf-propaganda/wlf-data.md) · [Questions & decisions](decisions.md#project-wlf) · [History](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main)
 
 [Open the project grid](projects/wlf-propaganda/wlf-overview.md)
 :::

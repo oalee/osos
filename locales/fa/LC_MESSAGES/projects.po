@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"POT-Creation-Date: 2026-12-09 17:16+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -73,6 +73,15 @@ msgstr ""
 
 #. type: Plain text
 #: projects.md
+msgid ""
+"[Explainer](projects/osos/osos-explainer.md) · [Paper](projects/osos/osos-"
+"paper.md) · [Data & code](projects/osos/osos-data.md) · [Questions & "
+"decisions](decisions.md#project-osos) · "
+"[History](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)"
+msgstr ""
+
+#. type: Plain text
+#: projects.md
 msgid "[Open the project grid](projects/osos/osos-overview.md)"
 msgstr ""
 
@@ -114,6 +123,16 @@ msgid ""
 msgstr ""
 "سطح‌ها: ۱ از ۶ (نوجوان کنجکاو). محصول‌ها: توضیح متنی، تصویر (در مقاله)، "
 "مقاله، روش، گزارش روند کار. ندارد: ویدیو، کد."
+
+#. type: Plain text
+#: projects.md
+msgid ""
+"[Explainer](projects/wlf-propaganda/wlf-explainer.md) · "
+"[Paper](projects/wlf-propaganda/wlf-paper.md) · [Data & code](projects/wlf-"
+"propaganda/wlf-data.md) · [Questions & decisions](decisions.md#project-wlf) "
+"· [History](https://ososcience.duckdns.org/git/osos/wlf-"
+"propaganda/commits/branch/main)"
+msgstr ""
 
 #. type: Plain text
 #: projects.md

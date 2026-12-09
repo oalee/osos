@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"POT-Creation-Date: 2026-12-09 17:16+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -47,6 +47,45 @@ msgstr ""
 "ایده ساده است: دانش وقتی قابل‌اعتمادتر است که هر کس بتواند ببیند چگونه ساخته"
 " شده، و وقتی مفیدتر است که هر کس بتواند آن را بخواند. اوسوس بر این ارزش‌ها "
 "بنا شده است."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Plain text
+#: index.md
+#, no-wrap
+msgid "**Read the research**\n"
+msgstr "**پژوهش را بخوانید**\n"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Plain text
+#: index.md
+msgid "The papers, methods, data and code of each project."
+msgstr "مقاله، روش، داده و کد هر پروژه."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Plain text
+#: index.md
+#, no-wrap
+msgid "**Learn simply**\n"
+msgstr "**ساده یاد بگیرید**\n"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Plain text
+#: index.md
+msgid "Short explanations in plain words, in your language."
+msgstr "توضیح‌های کوتاه با کلمه‌های ساده، به زبان خودتان."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Plain text
+#: index.md
+#, no-wrap
+msgid "**Ideas & decisions**\n"
+msgstr "**ایده‌ها و تصمیم‌ها**\n"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Plain text
+#: index.md
+msgid "The questions, ideas and decisions behind OSOS, in the open."
+msgstr "پرسش‌ها، ایده‌ها و تصمیم‌های پشت اوسوس، در برابر چشم همه."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -262,14 +301,6 @@ msgstr "**یادگیری**\n"
 #, fuzzy
 msgid "How OSOS works, and why it is open."
 msgstr "اوسوس چگونه کار می‌کند و چرا باز است."
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Plain text
-#: index.md
-#, no-wrap
-msgid "**Read the research**\n"
-msgstr "**خواندن پژوهش‌ها**\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)

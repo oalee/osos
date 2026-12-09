@@ -24,6 +24,8 @@ myst() { # work-tree base-url
 # 0. tooling image (cached after the first run)
 sg docker -c "docker build -q -t osos-i18n $ROOT/i18n" >/dev/null
 
+python3 "$ROOT/tools/check-levels.py"   # explainer tabs and Learn labels must match site/levels.yml
+
 # 1. project pages come from each project's own repository; PO files follow the English pages
 rsync -a --delete --exclude _build /home/al/claude/osos-projects/wlf-propaganda/paper/ "$ROOT/site/projects/wlf-propaganda/"
 i18n i18n/i18n.py update            # new/changed English sentences become untranslated/fuzzy in locales/*

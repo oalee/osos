@@ -27,11 +27,11 @@ An idea on OSOS is not a stack of layers. It is a grid with independent axes, an
 
 | Axis | Choices |
 | --- | --- |
-| Level of knowledge (how deep) | No background, child, curious teen, informed adult, expert, researcher (can reproduce) |
+| Level of knowledge (how deep) | Easy (with a variant for children), Standard, Informed, Expert, and Research (the paper, method, data and code) |
 | Artifact (what form) | Summary, explainer text, image or infographic, video, interactive, paper, method, data, code, reviews and discussion |
 | Language | A site setting: Farsi, English, more later |
 
-A short summary exists for each level, rather than as a layer of its own. Each project page shows which cells exist and which are missing. Missing cells are where help is needed.
+The levels come from a method, described on [how we choose levels](levels.md) (interim decision D-001, validation not yet done). A short summary exists for each level, rather than as a layer of its own. Each project page shows which cells exist and which are missing. Missing cells are where help is needed.
 
 Transparency is not an axis. Every artifact in every cell carries its history, which person or AI made it, the prompt, its review status and the version of its source.
 

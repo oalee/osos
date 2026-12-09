@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"POT-Creation-Date: 2026-12-09 17:16+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -230,6 +230,25 @@ msgstr ""
 msgid "Public hosting."
 msgstr "میزبانی عمومی."
 
+#. type: Bullet: '- '
+#: roadmap.md
+msgid "Verification process ([I-005](decisions.md#i-005))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: roadmap.md
+msgid ""
+"[I-001](decisions.md#i-001): a read-only MCP server so AI assistants can "
+"navigate OSOS."
+msgstr ""
+
+#. type: Bullet: '- '
+#: roadmap.md
+msgid ""
+"[I-002](decisions.md#i-002): questions, ideas and decisions with version "
+"history for everything."
+msgstr ""
+
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Title ##
@@ -319,10 +338,14 @@ msgstr "| ایده | به زبان ساده |\n"
 # not yet reviewed by a person)
 #. type: Plain text
 #: roadmap.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| Linked knowledge | Claims, evidence and papers linked together, so you can"
+#| " see what supports what. |\n"
 msgid ""
-"| Linked knowledge | Claims, evidence and papers linked together, so you can"
-" see what supports what. |\n"
+"| Claims, counter-claims and arguments mapped | Claims, evidence and papers "
+"linked together, with the counter-claims and how they were addressed, so you"
+" can see what supports what ([I-006](decisions.md#i-006)). |\n"
 msgstr ""
 "| دانش پیوندخورده | ادعاها، شواهد و مقاله‌ها به هم وصل می‌شوند تا دیده شود "
 "چه چیزی از چه چیزی پشتیبانی می‌کند. |\n"
@@ -331,13 +354,26 @@ msgstr ""
 # not yet reviewed by a person)
 #. type: Plain text
 #: roadmap.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| The history of what we know | Every claim shows how it changed and how "
+#| "certain we are today, with ratings modelled on the IPCC. |\n"
 msgid ""
-"| The history of what we know | Every claim shows how it changed and how "
-"certain we are today, with ratings modelled on the IPCC. |\n"
+"| Living papers with claim history | Papers stay alive. Every claim shows "
+"how it changed and how certain we are today, with ratings modelled on the "
+"IPCC ([I-004](decisions.md#i-004), [I-006](decisions.md#i-006)). |\n"
 msgstr ""
 "| تاریخچه‌ی آنچه می‌دانیم | هر ادعا نشان می‌دهد چگونه تغییر کرده و امروز "
 "چقدر به آن اطمینان داریم، با رتبه‌بندی‌ای به الگوی IPCC. |\n"
+
+#. type: Plain text
+#: roadmap.md
+#, no-wrap
+msgid ""
+"| Measured consensus (how many researchers accept, and why) | Consensus "
+"statistics over time, including for contested topics "
+"([I-006](decisions.md#i-006)). |\n"
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)

@@ -125,7 +125,7 @@ def site_strings(cfg):
                 s.append(it["title"])
             walk(it.get("children", []))
     walk(pr["toc"])
-    s += [n["title"] for n in cfg["site"].get("nav", []) if n["url"].startswith("http")]
+    s += [n["title"] for n in cfg["site"].get("nav", [])]
     return [x for x in dict.fromkeys(s) if x]
 
 
@@ -297,9 +297,17 @@ def write_myst_yml(lang, dest):
     # language switch entry: points at the other language's home; i18n.js makes it same-page
     other = SOURCE_LANG if lang != SOURCE_LANG else LANGS[0]
     forge = os.environ.get("FORGE_BASE", FORGE_DEFAULT)
-    nav = [{"title": T(n["title"]), "url": n["url"].replace(FORGE_DEFAULT, forge)}
-           for n in cfg["site"].get("nav", []) if n["url"].startswith("http")]   # external links (Source code)
-    cfg["site"]["nav"] = nav + [{"title": NAV_NAME[other], "url": "%s/%s/" % (SITE_URL, other)}]
+    # header: internal paths (/projects/) become absolute URLs of this language so the theme opens them as full
+    # page loads; "Source code" stays last, the language switch comes just before it
+    def nav_item(n):
+        u = n["url"].replace(FORGE_DEFAULT, forge)
+        if u.startswith("/"):
+            u = "%s/%s%s" % (SITE_URL, lang, u)
+        return {"title": T(n["title"]), "url": u}
+    items = [nav_item(n) for n in cfg["site"].get("nav", [])]
+    switch = {"title": NAV_NAME[other], "url": "%s/%s/" % (SITE_URL, other)}
+    last = [i for i in items if i["url"].startswith(forge)]
+    cfg["site"]["nav"] = [i for i in items if i not in last] + [switch] + last
     yaml.safe_dump(cfg, open(os.path.join(dest, "myst.yml"), "w", encoding="utf-8"), allow_unicode=True,
                    sort_keys=False, width=1000)
 

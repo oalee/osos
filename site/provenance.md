@@ -54,6 +54,10 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T16:46:41 | task | Design a visual roadmap graphic | sonnet | [22-design-a-visual-roadmap-graphic.md](/provenance/prompts/22-design-a-visual-roadmap-graphic.md) |
 | 2026-12-09T16:47:45 | task | Opus review of running tasks' plans | opus | [23-opus-review-of-running-tasks-plans.md](/provenance/prompts/23-opus-review-of-running-tasks-plans.md) |
 | 2026-12-09T16:48:55 | follow-up | Add Source code nav link | (same worker) | [20-followup-4.md](/provenance/prompts/20-followup-4.md) |
+| 2026-12-09T16:50:31 | follow-up | Opus review fixes required before done | (same worker) | [20-followup-5.md](/provenance/prompts/20-followup-5.md) |
+| 2026-12-09T16:50:43 | follow-up | Opus review: fairer bake-off checklist | (same worker) | [18-followup-1.md](/provenance/prompts/18-followup-1.md) |
+| 2026-12-09T17:00:15 | task | Opus plan: audience levels, Q/P/I/D, MCP | opus | [24-opus-plan-audience-levels-q-p-i-d-mcp.md](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md) |
+| 2026-12-09T17:03:22 | follow-up | Author: UX and findability are priority | (same worker) | [24-followup-1.md](/provenance/prompts/24-followup-1.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 

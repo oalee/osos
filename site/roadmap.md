@@ -49,6 +49,9 @@ OSOS is an early MVP, built in the open. The basics of the public record and thi
 - A DOI for each release, through Zenodo.
 - Invite the supervisor, then two or three academics, as the first outside reviewers.
 - Public hosting.
+- Verification process ([I-005](decisions.md#i-005)).
+- [I-001](decisions.md#i-001): a read-only MCP server so AI assistants can navigate OSOS.
+- [I-002](decisions.md#i-002): questions, ideas and decisions with version history for everything.
 :::
 ::::
 
@@ -68,8 +71,9 @@ These ideas come from the design document. Each would start only after the earli
 
 | Idea | In plain words |
 | --- | --- |
-| Linked knowledge | Claims, evidence and papers linked together, so you can see what supports what. |
-| The history of what we know | Every claim shows how it changed and how certain we are today, with ratings modelled on the IPCC. |
+| Claims, counter-claims and arguments mapped | Claims, evidence and papers linked together, with the counter-claims and how they were addressed, so you can see what supports what ([I-006](decisions.md#i-006)). |
+| Living papers with claim history | Papers stay alive. Every claim shows how it changed and how certain we are today, with ratings modelled on the IPCC ([I-004](decisions.md#i-004), [I-006](decisions.md#i-006)). |
+| Measured consensus (how many researchers accept, and why) | Consensus statistics over time, including for contested topics ([I-006](decisions.md#i-006)). |
 | Deliberative decisions | Short agree/disagree statements, Pol.is-style, to find common ground before deciding. |
 | Transparent funding | People fund proposals in steps, with a public ledger. OSOS itself never holds the money. |
 | More projects and languages | Open to any research idea, and more than English and Farsi. |

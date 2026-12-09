@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"POT-Creation-Date: 2026-12-09 17:16+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -129,10 +129,14 @@ msgstr "| محور | گزینه‌ها |\n"
 # not yet reviewed by a person)
 #. type: Plain text
 #: how-it-works.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| Level of knowledge (how deep) | No background, child, curious teen, "
+#| "informed adult, expert, researcher (can reproduce) |\n"
 msgid ""
-"| Level of knowledge (how deep) | No background, child, curious teen, "
-"informed adult, expert, researcher (can reproduce) |\n"
+"| Level of knowledge (how deep) | Easy (with a variant for children), "
+"Standard, Informed, Expert, and Research (the paper, method, data and code) "
+"|\n"
 msgstr ""
 "| سطح دانش (چقدر عمیق) | بدون دانش فنی، کودک، نوجوان کنجکاو، بزرگسال آگاه، "
 "متخصص، پژوهشگر (می‌تواند بازتولید کند) |\n"
@@ -161,10 +165,17 @@ msgstr "| زبان | یک تنظیم سایت: فارسی، انگلیسی، ب�
 # not yet reviewed by a person)
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "A short summary exists for each level, rather than as a layer of its own. "
+#| "Each project page shows which cells exist and which are missing. Missing "
+#| "cells are where help is needed."
 msgid ""
-"A short summary exists for each level, rather than as a layer of its own. "
-"Each project page shows which cells exist and which are missing. Missing "
-"cells are where help is needed."
+"The levels come from a method, described on [how we choose "
+"levels](levels.md) (interim decision D-001, validation not yet done). A "
+"short summary exists for each level, rather than as a layer of its own. Each"
+" project page shows which cells exist and which are missing. Missing cells "
+"are where help is needed."
 msgstr ""
 "برای هر سطح یک خلاصه‌ی کوتاه هست، نه به‌عنوان یک لایه‌ی جدا. صفحه‌ی هر پروژه"
 " نشان می‌دهد کدام خانه‌ها وجود دارند و کدام ندارند. خانه‌های خالی جاهایی "

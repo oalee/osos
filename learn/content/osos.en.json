@@ -17,11 +17,11 @@
   "more": "Tell me more",
   "home": "Home",
   "levels": {
-   "simple": "Simple version",
-   "kids": "Version for children",
-   "teen": "A little more detail",
-   "adult": "Detailed version",
-   "expert": "Full detail version"
+   "simple": "Easy",
+   "kids": "For children",
+   "teen": "Standard",
+   "adult": "Informed",
+   "expert": "Expert"
   },
   "step": "Page {n} of {m}",
   "end_h": "That is the whole story",

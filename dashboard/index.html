@@ -28,7 +28,7 @@
   .bar { height: 8px; background: var(--bar-bg); border-radius: 4px; overflow: hidden; margin: 10px 0 6px; display: flex; }
   .bar span { display: block; height: 100%; transition: width .4s ease; }
   .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
-  .s-Done { --c: var(--done); } .s-In-progress { --c: var(--doing); } .s-Blocked { --c: var(--blocked); } .s-To-do { --c: var(--todo); }
+  .s-Done { --c: var(--done); } .s-In-progress { --c: var(--doing); } .s-Blocked { --c: var(--blocked); } .s-To-do { --c: var(--todo); } .s-Paused { --c: #9a8f7a; }
   .pill { display: inline-flex; align-items: center; font-size: 12.5px; padding: 2px 9px; border-radius: 999px;
     border: 1px solid var(--c); color: var(--c); white-space: nowrap; }
   .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); margin-right: 6px; }
@@ -79,7 +79,7 @@
   <div class="legend">
     <span class="s-Done"><i></i>Done</span>
     <span class="s-In-progress"><i></i>In progress</span>
-    <span class="s-Blocked"><i></i>Blocked</span>
+    <span class="s-Blocked"><i></i>Blocked</span> <span class="s-Paused"><i></i>Paused</span>
     <span class="s-To-do"><i></i>To do</span>
   </div>
 
@@ -110,7 +110,7 @@ const el = (tag, attrs = {}, ...kids) => {
   for (const k of kids) e.append(k);
   return e;
 };
-const ORDER = ["Done", "In progress", "Blocked", "To do"];
+const ORDER = ["Done", "In progress", "Blocked", "Paused", "To do"];
 
 function render(d) {
   const plan = d.plan;
