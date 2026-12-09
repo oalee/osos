@@ -1,0 +1,225 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Title #
+#: what-is-open-science.md
+#, no-wrap
+msgid "What is open science?"
+msgstr "علم باز چیست؟"
+
+#. type: Plain text
+#: what-is-open-science.md
+msgid ""
+"There is no single agreed definition of open science. This page gives the "
+"definition OSOS leads with, where the idea comes from, the main schools of "
+"thought, and the international recommendation OSOS follows. It also says "
+"where definitions differ."
+msgstr ""
+
+#. type: Title ##
+#: what-is-open-science.md
+#, no-wrap
+msgid "An integrated definition"
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+msgid ""
+"A systematic literature review proposed an integrated definition: open "
+"science is \"transparent and accessible knowledge that is shared and "
+"developed through collaborative networks\" [@vicentesaez2018open]. That "
+"gives four characteristics, which OSOS uses as its four pillars: "
+"transparent, accessible, shared and collaborative. How OSOS puts each into "
+"practice is on the [home page](index.md)."
+msgstr ""
+
+#. type: Title ##
+#: what-is-open-science.md
+#, no-wrap
+msgid "The roots: science was meant to be open"
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+msgid ""
+"In 1942 the sociologist Robert K. Merton described the norms of science "
+"[@merton1942note]. They are known as CUDOS:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: what-is-open-science.md
+msgid "**Communalism:** scientific results belong to the community."
+msgstr ""
+
+#. type: Bullet: '- '
+#: what-is-open-science.md
+msgid ""
+"**Universalism:** claims are judged on their merit, not on who makes them."
+msgstr ""
+
+#. type: Bullet: '- '
+#: what-is-open-science.md
+msgid "**Disinterestedness:** research is not driven by personal gain."
+msgstr ""
+
+#. type: Bullet: '- '
+#: what-is-open-science.md
+msgid ""
+"**Organised scepticism:** claims are scrutinised before they are accepted."
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+msgid ""
+"Open science can be read as an attempt to put these norms into practice."
+msgstr ""
+
+#. type: Title ##
+#: what-is-open-science.md
+#, no-wrap
+msgid "Five schools of thought"
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+msgid ""
+"Fecher and Friesike found that \"open science\" is used for several "
+"different ideas, and grouped them into five schools of thought "
+"[@fecher2014open]. The table shows how OSOS relates to each."
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+#, no-wrap
+msgid "| School | Concern | What OSOS does |\n"
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+#, no-wrap
+msgid ""
+"| Democratic | Access to knowledge | Papers, explainers, code and data are "
+"free to read, with no account needed. |\n"
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+#, no-wrap
+msgid ""
+"| Pragmatic | Collaborative research | Anyone can review, suggest fixes, or "
+"become an author. Every contribution is credited. |\n"
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+#, no-wrap
+msgid ""
+"| Infrastructure | Technical architecture | Built from existing open-source "
+"tools that anyone can self-host. |\n"
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+#, no-wrap
+msgid ""
+"| Public | Accessibility of knowledge creation to citizens | Public learners"
+" can ask questions and flag errors, and the whole process is visible. |\n"
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+#, no-wrap
+msgid ""
+"| Measurement | Alternative impact measurement | The process log records who"
+" contributed what. Platform metrics are published. |\n"
+msgstr ""
+
+#. type: Title ##
+#: what-is-open-science.md
+#, no-wrap
+msgid "The UNESCO Recommendation on Open Science"
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+msgid ""
+"In November 2021 the 41st General Conference of UNESCO adopted the "
+"Recommendation on Open Science [@unesco2021recommendation]. It names four "
+"pillars:"
+msgstr ""
+
+#. type: Bullet: '1. '
+#: what-is-open-science.md
+msgid "Open scientific knowledge."
+msgstr ""
+
+#. type: Bullet: '2. '
+#: what-is-open-science.md
+msgid "Open science infrastructures."
+msgstr ""
+
+#. type: Bullet: '3. '
+#: what-is-open-science.md
+msgid "Science communication and engagement of societal actors."
+msgstr ""
+
+#. type: Bullet: '4. '
+#: what-is-open-science.md
+msgid "Open dialogue with other knowledge systems."
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+msgid ""
+"Among its guiding principles are transparency, scrutiny, critique and "
+"reproducibility, and collaboration, participation and inclusion. Its core "
+"values include quality and integrity, and diversity and inclusiveness. OSOS "
+"puts the recommendation into practice and opens the process as well as the "
+"results."
+msgstr ""
+
+#. type: Title ##
+#: what-is-open-science.md
+#, no-wrap
+msgid "Definitions differ"
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+msgid ""
+"These are not the only definitions, and they do not all agree. Some authors "
+"criticise a definition that covers only knowledge, because open science also"
+" concerns the process, the people and the tools. OSOS takes the integrated "
+"definition as a starting point, and the way it applies it is itself open to "
+"discussion."
+msgstr ""
+
+#. type: Title ##
+#: what-is-open-science.md
+#, no-wrap
+msgid "References"
+msgstr ""
+
+#. type: Plain text
+#: what-is-open-science.md
+#, no-wrap
+msgid ""
+"*Made with AI (model claude-sonnet-5-5) from [prompt 09, follow-up "
+"6](/provenance/prompts/09-followup-6.md) · not yet reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-"
+"is-open-science.md) · [AI provenance](provenance.md)*\n"
+msgstr ""

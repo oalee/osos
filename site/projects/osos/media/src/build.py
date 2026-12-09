@@ -320,6 +320,181 @@ def card_pillars(lang, W, H):
             s.text(x + 30, y + 100, b, 24, 400, MUTED, "start")
     return s.render()
 
+
+# ---------------------------------------------------------------- ROADMAP
+# Content: site/roadmap.md, dashboard/plan.csv (status), site/vision.md. No dates: none exist in the sources.
+# Status: done / half (in progress) / plan (planned) / vision (direction, not a promise).
+RM_LANES = ["platform", "research", "community", "gov"]
+RM_CELLS = {  # (lane, column 0=now 1=next 2=later) -> [(key, status)]
+ ("platform", 0): [("site", "done"), ("langs", "done"), ("git", "done"), ("prov", "done"), ("editor", "half"), ("loc", "half")],
+ ("platform", 1): [("gitlink", "plan"), ("host", "plan"), ("doi", "plan"), ("open", "plan")],
+ ("platform", 2): [("graph", "vision"), ("history", "vision")],
+ ("research", 0): [("p0", "half"), ("p1", "half")],
+ ("research", 1): [("revs", "plan"), ("outside", "plan")],
+ ("research", 2): [("more", "vision")],
+ ("community", 0): [("expl", "half"), ("learn", "half"), ("imgs", "half")],
+ ("community", 1): [("nontech", "plan"), ("transl", "plan")],
+ ("community", 2): [("manylang", "vision")],
+ ("gov", 0): [("coc", "done"), ("contrib", "half")],
+ ("gov", 1): [("author", "plan")],
+ ("gov", 2): [("ideas", "vision"), ("delib", "vision"), ("fund", "vision")],
+}
+RM = {
+ "en": dict(title="OSOS roadmap", sub="Built in the open. The last column is a direction, not a promise.",
+   cols=["NOW: testing, MVP", "NEXT", "LATER: vision"], here="You are here",
+   lanes=dict(platform=["Platform"], research=["Research", "projects"], community=["Community", "and reach"], gov=["Governance", "and funding"]),
+   lanes1=dict(platform="Platform", research="Research projects", community="Community and reach", gov="Governance and funding"),
+   legend=dict(done="Done", half="In progress", plan="Planned", vision="Direction (vision)"),
+   items=dict(site="Public site (live)", langs="Farsi and English", git="Git record per project", prov="AI provenance", editor="Choosing the editor", loc="Proper localization",
+     gitlink="Editor linked to Git", host="Hosted editor", repo="Repo per project", doi="DOI per release", open="Open contribution", pub="Public at ososcience",
+     graph="Linked knowledge", history="History of what we know",
+     p0="Project #0: the platform", p1="Project #1: thesis to paper", revs="Paper revisions in the open", outside="First outside reviewers", more="More projects",
+     expl="Explainers at 5 levels", learn="Phone-first Learn view", imgs="Images and diagrams", nontech="Test with a lay reader", transl="Translators", manylang="Many languages",
+     coc="Code of conduct draft", contrib="How-to-contribute page", author="Authorship rule decided", ideas="Idea bank, open proposals", delib="Deliberation (Pol.is-style)", fund="Transparent funding"),
+   phases=["NOW", "NEXT", "LATER"], psub=["testing, MVP", "first projects in the open", "vision"]),
+ "fa": dict(title="نقشه راه OSOS", sub="در فضایی باز ساخته می‌شود. ستون آخر یک جهت است، نه یک وعده.",
+   cols=["اکنون: آزمون و MVP", "بعد", "بعداً: چشم‌انداز"], here="شما اینجا هستید",
+   lanes=dict(platform=["پلتفرم"], research=["پروژه‌های", "پژوهشی"], community=["جامعه", "و دسترسی"], gov=["حکمرانی", "و تأمین مالی"]),
+   lanes1=dict(platform="پلتفرم", research="پروژه‌های پژوهشی", community="جامعه و دسترسی", gov="حکمرانی و تأمین مالی"),
+   legend=dict(done="انجام‌شده", half="در حال انجام", plan="برنامه‌ریزی‌شده", vision="جهت (چشم‌انداز)"),
+   items=dict(site="سایت عمومی (فعال)", langs="فارسی و انگلیسی", git="سابقه Git هر پروژه", prov="منشأ هوش مصنوعی", editor="انتخاب ویرایشگر", loc="بومی‌سازی درست",
+     gitlink="اتصال ویرایشگر به Git", host="ویرایشگر میزبانی‌شده", repo="مخزن برای هر پروژه", doi="DOI برای هر نسخه", open="مشارکت باز", pub="میزبانی عمومی",
+     graph="دانش پیوندخورده", history="تاریخچه‌ی آنچه می‌دانیم",
+     p0="پروژه ۰ – خود پلتفرم", p1="پروژه ۱ – از پایان‌نامه تا مقاله", revs="بازنگری مقاله در فضای باز", outside="نخستین داوران بیرونی", more="پروژه‌های بیشتر",
+     expl="توضیح‌نامه در ۵ سطح", learn="نمای یادگیری موبایلی", imgs="تصویر و نمودار", nontech="آزمون با خواننده غیرفنی", transl="مترجمان", manylang="زبان‌های بیشتر",
+     coc="پیش‌نویس منشور رفتار", contrib="صفحه‌ی چگونه مشارکت کنیم", author="تصمیم درباره‌ی حق نویسندگی", ideas="بانک ایده و پیشنهادهای باز", delib="گفت‌وگوی سنجیده (Pol.is)", fund="تأمین مالی شفاف"),
+   phases=["اکنون", "بعد", "بعداً"], psub=["آزمون و MVP", "نخستین پروژه‌ها در فضای باز", "چشم‌انداز"]),
+}
+NOWT = "#EAF4F2"
+def marker(s, cx, cy, st, r=9):
+    if st == "done":
+        s.circle(cx, cy, r, ACC)
+        s.path([(cx - 4.5, cy), (cx - 1, cy + 3.5), (cx + 5, cy - 4)], WHITE, 2.2, arrow=False)
+    elif st == "half":
+        s.circle(cx, cy, r, WHITE, ACC, 2.2)
+        x = s.X(cx); sw = 1 if s.fa else 0
+        s.raw(f'<path d="M{x},{cy - r} A{r},{r} 0 0 {sw} {x},{cy + r} Z" fill="{ACC}"/>')
+    elif st == "plan":
+        s.circle(cx, cy, r, WHITE, INK, 2.2)
+    else:
+        s.raw(f'<circle cx="{s.X(cx)}" cy="{cy}" r="{r}" fill="{WHITE}" stroke="{MUTED}" stroke-width="2.2" stroke-dasharray="3.5 3"/>')
+def pill(s, x, y, w, h, label, st, size, ind=None):
+    fill, stroke, dash, tc = {"done": (ACC_T, ACC, None, INK), "half": (WHITE, ACC, None, INK),
+                              "plan": (WHITE, INK, None, INK), "vision": (WHITE, MUTED, "6 4", MUTED)}[st]
+    s.rect(x, y, w, h, fill, stroke, h / 2, 2, dash)
+    ind = ind or h / 2
+    marker(s, x + h / 2 + 2, y + h / 2, st)
+    s.text(x + h / 2 + 2 + 9 + 11, y + h / 2 + size * 0.35, label, size, 600, tc, "start")
+
+def roadmap(lang):
+    T = RM[lang]; fa = lang == "fa"; W, H = 1600, 900; s = Svg(W, H, lang)
+    s.text(40, 56, T["title"], 36, 700, INK, "start")
+    s.rect(40, 70, 70, 5, ACC)
+    s.text(1560, 56, T["sub"], 18, 400, MUTED, "end")
+    LX, LW = 40, 170
+    cw = [520, 440, 380]; cx = [220, 740, 1180]
+    hy, hh = 134, 48
+    # lane geometry
+    ph, ps, pg = 38, 48, 14
+    rows = {"platform": 3, "research": 2, "community": 2, "gov": 3}
+    y = hy + hh + 14; lane_y = {}
+    top = y
+    for ln in RM_LANES:
+        hgt = 2 * pg + (rows[ln] - 1) * ps + ph; lane_y[ln] = (y, hgt); y += hgt + 10
+    bottom = y - 10
+    # now column tint and "you are here"
+    s.rect(cx[0] - 6, hy - 8, cw[0] + 4, bottom - hy + 16, NOWT, ACC, 14, 2, "7 5")
+    # lane backgrounds
+    for ln in RM_LANES:
+        ly, lh = lane_y[ln]
+        s.rect(LX, ly, 1520, lh, "none", LINE, 12, 1.5)
+        s.rect(LX, ly, LW, lh, GRAY, LINE, 12, 1.5)
+        s.text(LX + LW / 2, ly + lh / 2 - (len(T["lanes"][ln]) - 1) * 12 + 7, T["lanes"][ln], 20, 700, INK, lh=25)
+    # column chevrons (time axis)
+    n = 22; fills = [ACC, INK, MUTED]
+    for i in range(3):
+        w = cw[i] + (n - 8 if i < 2 else 0); x = cx[i]
+        pts = [(x, hy), (x + w - n, hy), (x + w, hy + hh / 2), (x + w - n, hy + hh), (x, hy + hh), (x + n, hy + hh / 2)] if i else \
+              [(x, hy), (x + w - n, hy), (x + w, hy + hh / 2), (x + w - n, hy + hh), (x, hy + hh)]
+        s.raw(f'<polygon points="{" ".join(f"{s.X(a)},{b}" for a, b in pts)}" fill="{fills[i]}"/>')
+        s.text(x + (w + (n if i else 0)) / 2 - (n / 2 if i == 0 else 0) + (0 if i else 0), hy + 32, T["cols"][i], 21, 700, WHITE)
+    # you are here pin
+    px = cx[0] + 18; pw = 170
+    s.rect(px, 84, pw, 32, WHITE, ACC, 16, 2.5)
+    s.raw(f'<polygon points="{s.X(px + 28)},{116} {s.X(px + 48)},{116} {s.X(px + 38)},{128}" fill="{ACC}"/>')
+    s.circle(px + 20, 100, 6, ACC)
+    s.text(px + 34, 106, T["here"], 17, 700, ACC, "start")
+    # pills
+    for (ln, c), its in RM_CELLS.items():
+        ly, lh = lane_y[ln]; ncol = 2 if len(its) > 3 or (len(its) > 2 and c < 2 and ln != "gov") else 1
+        if ln == "gov" and c == 2: ncol = 1
+        if c == 2: ncol = 1
+        inner = cw[c] - 26; gap = 10
+        w = (inner - gap * (ncol - 1)) / ncol
+        if ncol == 1 and len(its) <= 2 and c < 2 and ln in ("research",): pass
+        for k, (key, st) in enumerate(its):
+            r, col = (k % 2, k // 2) if False else (k // ncol, k % ncol)
+            # fill column-major for 2-col cells so done items stay on the left, rows read top-down
+            if ncol == 2:
+                per = -(-len(its) // 2); col, r = k // per, k % per
+            px_ = cx[c] + 8 + col * (w + gap) + (4 if c == 0 else 0)
+            pill(s, px_, ly + pg + r * ps, w, ph, T["items"][key], st, 16)
+    # legend
+    ly = bottom + 38
+    s.rect(40, ly - 26, 1520, 52, WHITE, LINE, 12, 1.5)
+    x = 70
+    for st in ("done", "half", "plan", "vision"):
+        marker(s, x + 9, ly, st); s.text(x + 26, ly + 6, T["legend"][st], 17, 600, INK, "start")
+        x += 130 + len(T["legend"][st]) * 8.5 + 40
+    s.text(1530, ly + 6, ("زمان ←" if False else ""), 15, 400, MUTED, "end")
+    return s.render()
+
+def roadmap_mobile(lang):
+    T = RM[lang]; fa = lang == "fa"; W = 900
+    pw, ph, gap = 730, 52, 10; px0 = 130
+    # height computation
+    H = 130
+    for c in range(3):
+        H += 96
+        for ln in RM_LANES:
+            its = RM_CELLS[(ln, c)]
+            if its: H += 46 + len(its) * (ph + gap) + 12
+        H += 24
+    H += 150
+    s = Svg(W, H, lang)
+    s.text(40, 56, T["title"], 40, 700, INK, "start")
+    s.rect(40, 74, 80, 5, ACC)
+    s.text(40, 112, T["sub"], 21, 400, MUTED, "start")
+    y = 150; spine = 70
+    s.raw("")  # placeholder for the spine, inserted first below
+    spine_idx = len(s.o) - 1
+    fills = [ACC, INK, MUTED]
+    for c in range(3):
+        # phase header chevron-down banner
+        s.rect(100, y, 760, 66, fills[c], None, 14)
+        s.circle(spine, y + 33, 20, WHITE, fills[c], 6)
+        s.text(130, y + 43, T["phases"][c], 30, 700, WHITE, "start")
+        s.text(860 - 24, y + 42, T["psub"][c], 22, 400, WHITE, "end") if False else None
+        s.text(130 + (0 if fa else 0) + (len(T["phases"][c]) * (24 if not fa else 20)) + 24, y + 42, "· " + T["psub"][c], 22, 400, "#E6ECEB", "start") if not fa else s.text(130 + len(T["phases"][c]) * 20 + 24, y + 42, "· " + T["psub"][c], 22, 400, "#E6ECEB", "start")
+        y += 96
+        for ln in RM_LANES:
+            its = RM_CELLS[(ln, c)]
+            if not its: continue
+            s.text(px0, y + 20, T["lanes1"][ln], 22, 700, MUTED, "start")
+            y += 46
+            for key, st in its:
+                pill(s, px0, y, pw, ph, T["items"][key], st, 24)
+                y += ph + gap
+            y += 12
+        y += 24
+    s.o[spine_idx] = f'<rect x="{s.X(spine) - 3 if not fa else s.X(spine) - 3}" y="170" width="6" height="{y - 190 - 24}" fill="{LINE}"/>'
+    # legend
+    s.rect(40, y, 820, 112, WHITE, LINE, 12, 1.5)
+    pos = [(70, y + 36), (460, y + 36), (70, y + 84), (460, y + 84)]
+    for (st, (lx, lyy)) in zip(("done", "half", "plan", "vision"), pos):
+        marker(s, lx + 10, lyy, st, 10); s.text(lx + 32, lyy + 7, T["legend"][st], 21, 600, INK, "start")
+    return s.render()
+
 # ---------------------------------------------------------------- VIDEO FRAMES
 SCENES = [  # image, duration (s)
  ("card-what", 10), ("card-open-science", 12), ("card-layers", 8), ("layers", 13),
@@ -368,7 +543,11 @@ if __name__ == "__main__":
             for nm, fn in (("what", card_what), ("layers", card_layers), ("open-science", card_open)):
                 out(f"/m/card-{nm}-{l}.svg", fn(l, 1080, 1080)); out(f"/m/card-{nm}-{l}-wide.svg", fn(l, 1280, 640))
             out(f"/m/grid-{l}.svg", grid(l))
+            out(f"/m/roadmap-{l}.svg", roadmap(l)); out(f"/m/roadmap-mobile-{l}.svg", roadmap_mobile(l))
             out(f"/m/card-pillars-{l}.svg", card_pillars(l, 1080, 1080)); out(f"/m/card-pillars-{l}-wide.svg", card_pillars(l, 1280, 640))
+    elif mode == "roadmap":
+        for l in ("en", "fa"):
+            out(f"/m/roadmap-{l}.svg", roadmap(l)); out(f"/m/roadmap-mobile-{l}.svg", roadmap_mobile(l))
     else:
         os.makedirs("/m/src/frames", exist_ok=True)
         for l in ("en", "fa"):

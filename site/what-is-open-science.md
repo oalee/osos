@@ -62,4 +62,4 @@ These are not the only definitions, and they do not all agree. Some authors crit
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 09, follow-up 6](/provenance/prompts/09-followup-6.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/what-is-open-science.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt 09, follow-up 6](/provenance/prompts/09-followup-6.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-open-science.md) · [AI provenance](provenance.md)*

@@ -1,0 +1,147 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Title #
+#: projects.md
+#, no-wrap
+msgid "Projects"
+msgstr "پروژه‌ها"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Plain text
+#: projects.md
+msgid ""
+"Every project shows a grid of levels of knowledge and artifacts, so you can "
+"pick how deep to go and in what form. Missing cells are where help is "
+"wanted. See [how it works](how-it-works.md)."
+msgstr ""
+"هر پروژه شبکه‌ای از سطح‌های دانش و محصول‌ها را نشان می‌دهد، تا انتخاب کنید "
+"چقدر عمیق بروید و در چه شکلی. خانه‌های خالی جاهایی هستند که کمک لازم است. "
+"[چگونه کار می‌کند](how-it-works.md) را ببینید."
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Plain text
+#: projects.md
+#, fuzzy, no-wrap
+msgid "**OSOS, the platform**\n"
+msgstr "**اوسوس، خود بستر**\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Plain text
+#: projects.md
+msgid ""
+"The platform studies itself. Its design, decisions and code follow the same "
+"open process as any other project."
+msgstr ""
+"بستر خودش را مطالعه می‌کند. طراحی، تصمیم‌ها و کد آن همان روند باز را دنبال "
+"می‌کنند که هر پروژه‌ی دیگر."
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Plain text
+#: projects.md
+msgid "Status: early MVP; pages are being filled in."
+msgstr "وضعیت: محصول حداقلی اولیه؛ صفحه‌ها در حال تکمیل‌اند."
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Plain text
+#: projects.md
+msgid ""
+"Levels: 5 of 6. Artifacts: explainer text, images, video, paper, method, "
+"process log. Missing: code."
+msgstr ""
+"سطح‌ها: ۵ از ۶. محصول‌ها: توضیح متنی، تصویر، ویدیو، مقاله، روش، گزارش روند "
+"کار. ندارد: کد."
+
+#. type: Plain text
+#: projects.md
+msgid "[Open the project grid](projects/osos/osos-overview.md)"
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Plain text
+#: projects.md
+#, no-wrap
+msgid "**Propaganda on Twitter around Woman Life Freedom**\n"
+msgstr "**تبلیغات سیاسی در توییتر پیرامون جنبش زن زندگی آزادی**\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Plain text
+#: projects.md
+#, fuzzy
+msgid ""
+"An analysis of propaganda on Twitter around the Woman Life Freedom movement."
+msgstr "تحلیلی درباره‌ی تبلیغات سیاسی در توییتر پیرامون جنبش زن زندگی آزادی."
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Plain text
+#: projects.md
+msgid ""
+"Status: draft based on a 2023 master's thesis, being revised into a paper in"
+" the open."
+msgstr ""
+"وضعیت: پیش‌نویس بر پایه‌ی یک پایان‌نامه‌ی کارشناسی ارشد در سال ۲۰۲۳، که در "
+"برابر چشم همه به مقاله بازنویسی می‌شود. (صفحه‌ها به انگلیسی)"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Plain text
+#: projects.md
+msgid ""
+"Levels: 1 of 6 (curious teen). Artifacts: explainer text, images (in the "
+"paper), paper, method, process log. Missing: video, code."
+msgstr ""
+"سطح‌ها: ۱ از ۶ (نوجوان کنجکاو). محصول‌ها: توضیح متنی، تصویر (در مقاله)، "
+"مقاله، روش، گزارش روند کار. ندارد: ویدیو، کد."
+
+#. type: Plain text
+#: projects.md
+msgid "[Open the project grid](projects/wlf-propaganda/wlf-overview.md)"
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Plain text
+#: projects.md
+#, no-wrap
+msgid "**Start a project**\n"
+msgstr "**شروع یک پروژه**\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Plain text
+#: projects.md
+msgid "Propose an idea and see what happens next."
+msgstr "یک ایده پیشنهاد دهید و ببینید بعد چه می‌شود."
+
+#. type: Plain text
+#: projects.md
+#, no-wrap
+msgid ""
+"*Made with AI (model claude-sonnet-5-5) from [prompt "
+"09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not "
+"yet reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects.md)"
+" · [AI provenance](provenance.md)*\n"
+msgstr ""

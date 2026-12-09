@@ -2,7 +2,6 @@
 test-accounts.txt
 sources/
 fiduswriter-docker/
-dashboard/
 .env*
 *.pem
 *.key
@@ -24,3 +23,5 @@ site/projects/wlf-propaganda/
 bakeoff/
 # private message drafts
 share/
+.session-env
+.privacy-redactions.tsv

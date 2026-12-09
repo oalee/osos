@@ -62,4 +62,4 @@ See the [full paper](osos-paper.md) for the design, and the [process log](osos-p
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/osos/osos-method.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-method.md) · [AI provenance](provenance.md)*

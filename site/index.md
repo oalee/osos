@@ -13,6 +13,8 @@ options:
 
 The idea is simple: knowledge is more trustworthy when anyone can see how it was made, and more useful when anyone can read it. These are the values OSOS is built on.
 
+Read [our vision](vision.md) for what we want to make possible.
+
 ## Open science
 
 OSOS is built on an integrated definition of open science drawn from the research literature: "transparent and accessible knowledge that is shared and developed through collaborative networks" [@vicentesaez2018open]. It also puts into practice the UNESCO Recommendation on Open Science (2021) [@unesco2021recommendation]. Read more on [what open science is](what-is-open-science.md).
@@ -92,4 +94,4 @@ OSOS is an early MVP. Some pages are placeholders. Where a page says a draft is 
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 09, follow-up 6](/provenance/prompts/09-followup-6.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/index.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt 09, follow-up 6](/provenance/prompts/09-followup-6.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/index.md) · [AI provenance](provenance.md)*

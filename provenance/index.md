@@ -36,3 +36,13 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T14:37:36 | follow-up | Include Fidus Writer on equal terms | (same worker) | [17-followup-1.md](prompts/17-followup-1.md) |
 | 2026-12-09T16:34:14 | task | Install editor bake-off side by side | sonnet | [18-install-editor-bake-off-side-by-side.md](prompts/18-install-editor-bake-off-side-by-side.md) |
 | 2026-12-09T16:34:29 | task | Roadmap page and shareable intro | sonnet | [19-roadmap-page-and-shareable-intro.md](prompts/19-roadmap-page-and-shareable-intro.md) |
+| 2026-12-09T16:37:58 | task | Proper i18n for site (gettext/PO) | sonnet | [20-proper-i18n-for-site-gettext-po.md](prompts/20-proper-i18n-for-site-gettext-po.md) |
+| 2026-12-09T16:40:41 | follow-up | Public hosting URLs and learn/ in build | (same worker) | [20-followup-1.md](prompts/20-followup-1.md) |
+| 2026-12-09T16:41:40 | task | Write the Vision page | sonnet | [21-write-the-vision-page.md](prompts/21-write-the-vision-page.md) |
+| 2026-12-09T16:41:42 | follow-up | Add new vision page to TOC and PO | (same worker) | [20-followup-2.md](prompts/20-followup-2.md) |
+| 2026-12-09T16:42:45 | follow-up | Testing-phase wording; no local addresses | (same worker) | [20-followup-3.md](prompts/20-followup-3.md) |
+| 2026-12-09T16:46:41 | task | Design a visual roadmap graphic | sonnet | [22-design-a-visual-roadmap-graphic.md](prompts/22-design-a-visual-roadmap-graphic.md) |
+| 2026-12-09T16:47:45 | task | Opus review of running tasks' plans | opus | [23-opus-review-of-running-tasks-plans.md](prompts/23-opus-review-of-running-tasks-plans.md) |
+| 2026-12-09T16:48:55 | follow-up | Add Source code nav link | (same worker) | [20-followup-4.md](prompts/20-followup-4.md) |
+| 2026-12-09T16:50:31 | follow-up | Opus review fixes required before done | (same worker) | [20-followup-5.md](prompts/20-followup-5.md) |
+| 2026-12-09T16:50:43 | follow-up | Opus review: fairer bake-off checklist | (same worker) | [18-followup-1.md](prompts/18-followup-1.md) |

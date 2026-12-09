@@ -1,0 +1,356 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid "(chap:digital_dissidence_iran)="
+msgstr ""
+
+#. type: Title #
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+#, no-wrap
+msgid "Chapter 3: Digital Dissidence: The Women Life Freedom Movement in Iran"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"The interplay of technology and activism has never been more poignant than "
+"in Iran’s current political landscape [@kermani2023mahsaamini]. As digital "
+"platforms reshape societal discourses, the country’s activism, particularly "
+"concerning women’s rights, has witnessed a revolutionary "
+"transformation [@kermani2023mahsaamini; @kermani2022hashtag; "
+"@stewart2019producing; @tafakori2021digital]. This chapter delves into the "
+"nexus of grassroots movements, digital activism, and the broader Iranian "
+"historical context to unearth the evolving nature of women’s struggles "
+"against systemic challenges. Through an in-depth exploration, we underscore "
+"how digital spaces, especially Twitter, have become both a bastion for "
+"silenced voices and a battleground for political "
+"ideologies [@khazraee2019mapping; @kelly2008mapping; @azadi2021clash]. "
+"Drawing upon seminal events, movements, and political shifts, the chapter "
+"sheds light on the complexities and potentials of digital dissidence within "
+"the Iranian milieu."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+#, no-wrap
+msgid "Grassroots Movements and Social Media Activism"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"Grassroots social movements are forms of collective action that emerge "
+"organically within communities, driven by shared concerns or common goals. "
+"These movements leverage the power of collective voice to advocate for "
+"change, often operating outside traditional political systems or "
+"institutional frameworks [@diani1992concept]. The advent of social media has"
+" revolutionized the way grassroots movements organize and operate. Through "
+"social media platforms, activists can efficiently communicate, mobilize, and"
+" coordinate efforts on a global scale [@bennett2012logic]. These digital "
+"tools allow movements to transcend geographical boundaries and reach a wider"
+" audience than traditional media channels, providing new opportunities for "
+"engagement and advocacy."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"Social media platforms also provide activists with unique means of "
+"circumventing traditional power structures, particularly in contexts where "
+"freedom of speech is limited or suppressed [@tufekci2017twitter]. In such "
+"scenarios, grassroots movements can use social media to make their voices "
+"heard, challenge dominant narratives, and push for change. The crucial role "
+"of social media in these movements highlights the emergence of a ’networked "
+"public sphere’. Conversations that were once confined to private spaces are "
+"now taking place in public digital arenas, increasing visibility and "
+"attracting international attention [@castells2015networks]. This shift "
+"provides a valuable lens for understanding power dynamics in online "
+"activism, contributing to broader insights into digital resistance "
+"strategies under authoritarian regimes [@tufekci2017twitter]."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+#, no-wrap
+msgid "Iran’s Historical Context"
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+#, no-wrap
+msgid "Pre-1979: The Pahlavi Dynasty’s Governance"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"From the early 20th century until 1979, Iran was governed by the Pahlavi "
+"dynasty. While a constitutional monarchy was formalized in 1906, the "
+"monarch’s authority expanded notably during the tenure of the Pahlavi "
+"family, especially under Mohammad Reza Shah Pahlavi. His regime was "
+"characterized by its push for modernization and Western-inspired reforms. "
+"One significant policy from this era, introduced by Reza Shah Pahlavi, was "
+"the 1930s banning hijab as part of a broader secularization initiative. Reza"
+" Pahlavi is the final crown prince of the Pahlavi dynasty. "
+" [@abrahamian2021iran]"
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+#, no-wrap
+msgid "1979 Islamic Revolution and the Establishment of the Islamic Republic"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"The Islamic Revolution in 1979, driven by broad-based discontent. The "
+"banning of hijab, rapid Westernization, and the Shah’s secularist policies "
+"generated religious and cultural tensions. Politically, repression was "
+"pervasive, highlighted by the SAVAK’s (Iran’s secret police) brutal "
+"operations. Additionally, foreign interventions, exemplified by the 1953 "
+"U.S.-UK orchestrated coup overthrowing the democratic government of Iran, "
+"and persisting economic disparities despite vast oil revenues, fostered "
+"feelings of economic and national disenfranchisement. This societal unrest "
+"culminated in the ouster of Mohammad Reza Shah and the establishment of the "
+"Islamic Republic of Iran. Central to the political philosophy of this new "
+"system is the “Velayat-e Faqih\" (ولایت فقیه) concept, which translates to "
+"“Guardianship of the Islamic Jurist.\" This principle allocates significant "
+"religious and political authority to the Supreme Leader, a position first "
+"held by Ayatollah Ruhollah Khomeini and subsequently by Ayatollah Ali "
+"Khamenei. The foundational ideology of the Islamic Republic is deeply rooted"
+" in Shia fundamentalism, emphasizing the creation of a nation prepared for "
+"the return of the Mahdi, the prophesized Shia saviour. "
+" [@mavani2013religious; @abrahamian2021iran; @dehghan2013cia]"
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+#, no-wrap
+msgid "Mujahedin-e Khalq"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"The Mujahedin-e Khalq (MEK) is an Iranian opposition group with a complex "
+"history of ideological evolution and shifting allegiances. Founded in the "
+"1960s, the MEK initially combined Marxist and Islamist ideologies in its "
+"opposition to the Pahlavi monarchy. The organization played a role in the "
+"1979 Iranian Revolution but quickly fell out of favor with the emerging "
+"Islamic Republic under Ayatollah Khomeini, leading to years of persecution "
+"and exile. The group, led by Massoud and Maryam Rajavi, relocated its "
+"headquarters to France and later to Iraq, where it found support under "
+"Saddam Hussein during the Iran-Iraq War. This alliance notably impacted the "
+"MEK’s reputation inside Iran. In the early 2000s, the group disarmed and "
+"began presenting itself as a democratic alternative to the Islamic Republic."
+" This culminated in a successful lobbying effort to be removed from "
+"terrorist lists in the European Union and the U.S. by 2012. However, the MEK"
+" remains controversial, with critics questioning its cult-like attributes, "
+"human rights records, and genuine commitment to democracy. [@rubin2003cult; "
+"@abrahamian1989iranian]"
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+#, no-wrap
+msgid "Flight PS752 Incident"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"On January 3, 2020, American drones targeted Baghdad International Airport, "
+"leading to the assassination of Qasem Soleimani, an Iranian major general in"
+" the Islamic Revolutionary Guard Corps, and Abu Mahdi al-Muhandis, the "
+"secretary-general of Kata’ib Hezbollah, an Iraqi militia. This significant "
+"event escalated tensions in the region. In retaliation, on January 8th, Iran"
+" initiated a ballistic missile attack named “Martyr Soleimani\" against the "
+"American Ayn Al-Asad Airbase in Erbil, Iraq. The attack, which commenced at "
+"1:34 a.m. local time and concluded by 4:00 a.m., was reportedly communicated"
+" in advance through Iraqi intelligence and other undisclosed channels. "
+"Despite the scale of this operation, there were no casualties reported from "
+"this strike. However, in a tragic misstep in the heightened security "
+"environment, Ukrainian International Airlines Flight PS752, en route from "
+"Tehran to Kiev, was caught in the crossfire. Taking off from Imam Khomeini "
+"International Airport at 06:12 local time on January 8th, the plane was "
+"struck by a Tor M1 surface-to-air missile (SAM) launched by the IRGC. This "
+"devastating incident led to the unfortunate death of all 176 people on "
+"board, comprising 167 passengers and 9 crew members. [@rahmanian2021enemy]"
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+#, no-wrap
+msgid "Women and Feminist Digital Activism in the Iranian Context"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"The condition of women in Iran represents a complex interaction of legal "
+"discrimination, cultural norms, and a persistent spirit of resistance that "
+"transcends what might be observed in Western democracies, where women’s "
+"rights are generally protected by law [@mohammadi2007iranian]. The situation"
+" in Iran is more profound than merely victim-blaming; it involves "
+"fundamental, systemic challenges that intertwine with cultural, ethnic, and "
+"political tensions [@kermani2022hashtag]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"Legal structures in Iran inherently favor men in sectors such as education, "
+"economic participation, and even basic human rights [@mohammadi2007iranian]."
+" This legal bias extends to a failure to support victims of sexual assault, "
+"leading to further shame and lack of legal recourse [@kermani2022hashtag]. "
+"The entrenched political system, coupled with specific policy initiatives "
+"like mandatory hijab enforcement, solidifies and perpetuates sexist "
+"views [@mohammadi2007iranian]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"In 2014, Masih Alinejad, an Iranian-born journalist and activist, started "
+"the \"My Stealthy Freedom\" movement, inviting Iranian women to send "
+"unveiled photographs of themselves to protest the compulsory "
+"hijab [@stewart2019producing]. Building on its success, Alinejad launched "
+"the #WhiteWednesdays movement on Twitter, Facebook, and later Instagram. "
+"This movement brought together women wearing white on Wednesdays, uniting "
+"them in a shared demonstration against compulsory hijab "
+"laws [@tafakori2021digital]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"In 2018, concurrent with the global prominence of the #MeToo movement, which"
+" demanded accountability for instances of sexual harassment and assault, "
+"Iran’s digital feminist activism underwent a notable shift. Kermani and "
+"Hooman [@kermani2022hashtag] analyzed hashtag feminism and the #rape "
+"movement on Persian Twitter, uncovering how it served as a space for Iranian"
+" users to share abusive experiences. The authors found that Iranian Twitter "
+"users not only shared experiences of abuse, aligning with global narratives "
+"but also illuminated the distinct structural barriers they faced. These "
+"included the country’s restrictive political system and prevailing "
+"oppressive discourses, which serve to perpetuate rape culture. Their study "
+"showcased the transformative power of the movement; once-taboo topics of "
+"sexual abuse began to take center stage in digital feminist discourse in "
+"Iran. Moreover, these narratives transcended cisgender women, giving voice "
+"to other marginalized groups, like the LGBTQIA+ community. Yet, this "
+"movement faced multifaceted challenges. State actors, and surprisingly, some"
+" anti-regime entities such as Monarchists and MEK, sought to disrupt its "
+"momentum. The authors underscore the significance of understanding online "
+"feminist activism within restrictive settings and the double-edged role of "
+"social media platforms—both empowering and, at times, oppressive."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"In 2022, The Women Life Freedom or #MahsaAmini movement, sparked by the "
+"tragic death of Mahsa Amini while in the custody of the morality police, "
+"evolved to critique not just gender-based violence, but an entire spectrum "
+"of sociopolitical norms and structures in Iran [@daneshpour2022women; "
+"@kermani2023mahsaamini]. Using social media, especially Twitter, this "
+"movement ignited protests across Iran against mandatory hijab and broader "
+"authoritarian practices [@kermani2023mahsaamini]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"These feminist movements exemplify a convergence of cultural, political, and"
+" technological dynamics [@daneshpour2022women; @kermani2023mahsaamini]. "
+"Moreover, they have energized the scope of digital feminism in Iran, not "
+"only challenging the pervasive anti-women culture but actively seeking to "
+"reshape the national discourse. With the support of diaspora involvement, "
+"political allies, and continuous efforts from women and feminist activists, "
+"social media, particularly Twitter, has emerged as an essential space in "
+"Iran’s political landscape. This transformation has turned Twitter into both"
+" a platform for empowerment and a contested battleground, reflecting the "
+"complexity of Iran’s ongoing sociocultural "
+"transformation [@khazraee2019mapping; @kermani2022hashtag; "
+"@kermani2023mahsaamini]."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+#, no-wrap
+msgid "Political Field on Iranian Twittersphere"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"Twitter’s role in Iran presents a unique platform for political discourse, "
+"distinguishing itself from the political environment of Western democracies."
+" In Iran, where severe constraints are placed on traditional media outlets, "
+"Twitter becomes the main channel for political engagement [@sohrabi2021new; "
+"@kermani2023walking]. Unlike Western societies where social media is a "
+"choice, for Iranians, it is a necessity. The stringency of media censorship "
+"forces political parties and figures to rely on Twitter to express their "
+"ideas, making Iranian Twittersphere a more realistic portrayal of Iran’s "
+"political landscape, with no voices removed. [@kermani2023walking]"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"Iran’s political system, primarily divided between reformist and "
+"conservative parties, saw both sides turn to Twitter, turning the platform "
+"into a political battleground [@khazraee2019mapping; @kelly2008mapping; "
+"@azadi2021clash]. The 2017 election marked a particular moment where "
+"conservative, reformist, and diaspora political figures actively operated "
+"accounts to dominate their ideologies [@azadi2021clash]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"However, recent shifts after the Women.Life.Freedom movement, underscored by"
+" the “Iranians’ Attitudes toward Political Systems\" "
+"survey [@maleki2022iranians] conducted in 2022, have significantly altered "
+"the political field on Twitter in Iran. The discourse has evolved, and the "
+"focus is now on the different potential governing structures - “secular "
+"republic”, “constitutional monarchy”, and “Islamic republic”. This shift "
+"reflects the broader societal aspirations, as 88% of the population "
+"considers having a democratic political system to be positive, and a large "
+"portion of respondents are against a system governed by religious law or "
+"having the army rule."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+msgid ""
+"The Iranian diaspora, secular democrats, reformists, conservatives, and "
+"newly vocal proponents of constitutional monarchy utilize Twitter to "
+"advocate for their preferred regime types, making Persian Twitter an even "
+"more complex and contested space [@azadi2021clash]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
+#, no-wrap
+msgid ""
+"*Human author (2023 thesis), converted to MyST by AI (model claude-"
+"sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-"
+"project-1-pages.md) · not yet reviewed by a person · "
+"[history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/wlf-"
+"propaganda/wlf-paper-3-digital-dissidence.md) · [AI "
+"provenance](provenance.md)*\n"
+msgstr ""

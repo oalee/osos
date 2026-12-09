@@ -1,0 +1,412 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid "(chap:dataset)="
+msgstr ""
+
+#. type: Title #
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "Chapter 4: Dataset: Iranian Twittersphere"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid ""
+"The rapid digitization and growth of social media platforms have facilitated"
+" the emergence of various socio-political movements worldwide "
+"[@castells2015networks]. Among these platforms, Twitter stands out due to "
+"its microblogging nature, enabling users to express opinions, mobilize "
+"support, and document live events [@java2007we]. The Women Life Freedom "
+"movement, which burgeoned in Iran, is one such example of how socio-"
+"political sentiments manifest on digital platforms [@kermani2023mahsaamini]."
+" This chapter delves into the dataset compiled from Twitter, capturing "
+"tweets related to this movement. This chapter presents a comprehensive "
+"understanding of the data collection methodology, the reasoning behind "
+"choosing specific search queries, and an overview of the results that "
+"provide a snapshot of the movement’s digital footprint."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "Data Collection"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid ""
+"This study’s primary data source is Twitter, focusing on Women.Life.Freedom "
+"movement. The data was collected using snscrape[^2], a Python library that "
+"scrapes Twitter data without the need for API access. This approach was "
+"chosen because Twitter recently discontinued its Academic API, which "
+"previously allowed researchers to access historical and real-time Twitter "
+"data."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid ""
+"For data collection, tweets containing specific Persian-language search "
+"queries were scraped to identify a relevant subset of Twitter users engaged "
+"in or affected by the movement. The search queries are “زن زندگی آزادی\" "
+"(translated as “Women Life Freedom”), “ مرد میهن آبادی ” (translated as “Men"
+" Homeland Prosperity”), and “مهسا امینی” (“Mahsa Amini”). These queries were"
+" employed as they are emblematic of the lexicon recurrently used in "
+"discussions and propaganda pertinent to the movement. From March 24, 2023, "
+"to April 1, 2023, these specific search queries were used to scrape tweets. "
+"During this period, any tweets posted after September 2022 that contained "
+"these queries were downloaded. This scraping process resulted in identifying"
+" a pool of 464,712 users. The complete tweets of these users were collected "
+"between the 1st of April to the 17th of April, 2023. Subsequently, the "
+"dataset contains posts from September 25, 2006, to April 17, 2023."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid ""
+"The rationale behind selecting these specific queries for gathering a user "
+"pool is based on the understanding that these terms are integral to the "
+"discourse surrounding the Women.Life.Freedom movement and are employed by a "
+"diverse array of Twitter users. Notably, while activists and supporters of "
+"the movement use these terms, they are also employed by other entities, such"
+" as state-associated propagandists and various political factions. These "
+"groups often use these terms to interact with, influence, or respond to the "
+"movement. By using these terms as queries, the data collection process can "
+"capture a representative pool of Twitter users actively engaging with the "
+"movement or its themes, either in support or otherwise. This enables the "
+"study to include a wide spectrum of perspectives and dynamics that reflect "
+"the complex environment in which the Women.Life.Freedom movement operates."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid ""
+"Unfortunately, the dataset could not be updated beyond April 2023 as "
+"snscrape also ceased functioning. Furthermore, due to the limitations of "
+"snscrape and the unavailability of Twitter’s Academic API, the follower, "
+"retweets, and like data could not be collected. This represents a "
+"significant limitation in the data collection process, affecting the ability"
+" to fully understand the dissemination of information and the structure of "
+"interactions among the Twitter users involved in the movement."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "Data Characteristics"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid ""
+"The dataset for this study includes **464,712** users and **1,006,786,621** "
+"tweets. Several visualizations provide insights into the dataset, such as "
+"user account creation dates, and tweet volumes from users. A pronounced "
+"spike in user account creations in September 2022, as depicted in "
+"[](#fig:user-creation-dates), strongly suggests that the Mahsa Amini "
+"movement catalyzed significant interest and subsequent user registrations."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid ""
+"When analyzing the distributions of user tweet counts from [](#fig:users-"
+"tweet-count-mahsa), a noteworthy observation emerges. Although the "
+"distributions appear similar pre- and post-Mahsa, the median tweet counts "
+"tell a more nuanced story. Users created before the Mahsa Amini movement "
+"have a median tweet count of 539, whereas the users who joined post-movement"
+" have a median of 91 in only seven months. Proportionally, this suggests "
+"that post-Mahsa users are exhibiting higher activity levels on the platform "
+"when compared to the pre-Mahsa period."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid "Yearly User Account Creation Dates Distribution"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid "Monthly User Account Creation Dates Distribution Post 2022"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid "User Account Creation Date Distribution"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid ""
+"Tweets Distribution of Accounts Created Before Mahsa (before September 14, "
+"2022)"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid ""
+"Tweets Distribution of Accounts Created After Mahsa (after September 14, "
+"2022)"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid ""
+"Distribution of Users’ Tweet Counts Before and After Mahsa. Both x and y "
+"axes are set to log scale."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "Top Hashtags "
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid ""
+"[](#fig:top_25_hashtags) provides a graphical representation of the top 25 "
+"most frequently used hashtags in the time span from January 1, 2022, to "
+"April 1, 2023. A more detailed exploration is offered in "
+"[](#table:hashtag_translations_explanations), where the top 25 hashtags from"
+" this period are listed alongside their respective counts and explanations."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| Hashtag | Count | User count | Translation / explanation |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| (Merged) | **91,576,322** | **419,027** | Mahsa Jina Amini, a 22-year-old "
+"Iranian Kurdish woman who died after arrest by Islamic Republic's morality "
+"police. Known as the symbol of Women Life Freedom movement. |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| مهسا_امینی | 73,373,911 | 409,504 |  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| MahsaAmini | 13,588,558 | 261,031 |  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| Mahsa_Amini | 3,750,046 | 170,698 |  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| مهساامینی | 951,482 | 127,641 |  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| mahsaamini | 869,469 | 59,183 |  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| (Merged) | **21,560,913** | **237,002** | Symbol of Anonymous support for "
+"Iran's protests. The second and third hashtags use the letter ‘l’ instead of"
+" ‘I’, a strategic hashtag inserted to dilute the movement's online presence."
+" |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| OpIran | 19,735,970 | 226,159 |  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| oplran | 1,140,939 | 76,767 |  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| Oplran | 681,066 | 74,338 |  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| (Merged) | **15,632,963** | **221,025** | Nationwide Strikes/Protests |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| اعتصابات سراسری | 14,441,752 | 210,923 |  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| اعتراضات سراسری | 1,089,092 | 76,350 |  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| زن زندگی آزادی | 1,579,093 | 158,129 | Women Life Freedom |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| نیکا شاکرمی | 3,278,086 | 147,280 | Nika Shakarami: 16-year-old girl who "
+"disappeared during the 2022 protests after Mahsa Amini's death and was later"
+" found dead. |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| IRGCterrorists | 6,624,805 | 103,668 | IRGC Terrorists, referring to the "
+"Islamic Revolutionary Guard Corps. |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| محسن_شکاری | 668,122 | 83,301 | Mohsen Shekari was executed by the Islamic"
+" Republic after being found guilty of Moharebeh, meaning \"waging in war "
+"against God.\" Shekari's execution holds significance as it's believed to be"
+" the first state-sanctioned execution directly linked to the 2022 Mahsa "
+"Amini demonstrations. |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| حسین رونقی | 830,647 | 72,785 | Hossein Ronaghi: Iranian human rights "
+"activist and blogger. He was imprisoned multiple times for his activities "
+"before and became a prominent face during the Mahsa Amini protests after his"
+" re-arrest in 2022. |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| توماج صالحی | 1,390,678 | 72,414 | Tomaj Salehi: Iranian hip hop artist "
+"known for protest songs. He was sentenced to prison for participating in the"
+" 2022 Iran protests and arrested during Mahsa Amini protests. |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| اشنویه | 1,649,292 | 70,641 | Oshnavieh: City in West Azerbaijan, Iran. "
+"Protesters briefly took over the city during the Mahsa Amini protests, from "
+"24 to 25 September 2022. |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| IranRevolution | 1,779,567 | 64,980 | Iran Revolution |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| کیرم تو بیت رهبری | 813,624 | 49,679 | Insult to Leadership (Khamenei) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid "| Iran | 574,537 | 45,100 | Refers to the country of Iran. |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| من_وکالت_میدهم | 553,858 | 36,508 | Translates to I Give Attorneyship. "
+"Refers to a petition on change.org for declaring Reza Pahlavi as their "
+"representative. |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| StopHazaraGenocide | 1,225,247 | 19,730 | Campaign to draw attention to "
+"the persecution of the Hazara people, an ethnic minority in Afghanistan. |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| لبیک یا خامنه ای | 944,117 | 17,556 | At Your Service, Khamenei, showing "
+"support or allegiance to Khamenei. |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"| جاویدشاه | 874,987 | 15,429 | Everlasting King: Referring to the Pahlavi "
+"dynasty and monarchist sentiments |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+msgid ""
+"Frequency distribution of hashtag total usage count and number of users "
+"using the hashtag for the top 25 most frequently used hashtags from "
+"September 14, 2022, to April 16, 2023. The x-axis is set to log scale."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-4-dataset.md
+#, no-wrap
+msgid ""
+"*Human author (2023 thesis), converted to MyST by AI (model claude-"
+"sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-"
+"project-1-pages.md) · not yet reviewed by a person · "
+"[history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/wlf-"
+"propaganda/wlf-paper-4-dataset.md) · [AI provenance](provenance.md)*\n"
+msgstr ""

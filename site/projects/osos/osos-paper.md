@@ -46,8 +46,8 @@ OSOS has four kinds of user. The public are not an afterthought: the education s
 | Persona | What they want | Where they work | Account needed |
 | --- | --- | --- | --- |
 | **Author** (you, at first) | Write the paper, run experiments, decide on suggestions, publish versions | Workspace editor and experiment pages | Yes |
-| **Co-author / supervisor** | Write and edit alongside the author, guide the method | Workspace editor | Yes: email or ORCID, never GitHub |
-| **Reviewer** (academics in the field) | Comment, report problems, propose fixes, and get credit for them | Workspace editor, comments and suggestions | Yes: email or ORCID |
+| **Co-author / supervisor** | Write and edit alongside the author, guide the method | Workspace editor | Yes (planned): email, never GitHub |
+| **Reviewer** (academics in the field) | Comment, report problems, propose fixes, and get credit for them | Workspace editor, comments and suggestions | Yes (planned): email |
 | **Public learner** (students, journalists, curious readers) | Understand what was found and why it matters, in plain language, then go deeper if they like | Public education site | No: reading is open. Optional account to ask questions or flag errors |
 
 The public use case shapes the design from day one:
@@ -84,13 +84,13 @@ A reviewer never needs to see Git, and a public reader never needs an account. E
 
 ### Co-author / supervisor
 
-1. Opens the invite link and signs in with email or ORCID.
+1. Opens the invite link and signs in with email (planned).
 2. Edits directly, or switches to suggesting mode.
 3. Comments on any passage, and resolves threads together with the author.
 
 ### Reviewer
 
-1. Opens the invite link and signs in with email or ORCID.
+1. Opens the invite link and signs in with email (planned).
 2. Reads the paper, with experiment pages one click away.
 3. Leaves comments, and tags each one as a problem, a question or a suggestion.
 4. Proposes a fix as a suggested edit. A fix is credited above a report.
@@ -114,7 +114,7 @@ The editor is where people work; the Git repository is the public record; everyt
 Architecture: editor, public record (Git), public site, experiment runs and Zenodo.
 :::
 
-- **Accounts** live in the editor (email, ORCID if supported), so nobody needs GitHub. Reading the public site needs no account.
+- **Accounts** live in the editor (planned: email, other options considered), so nobody needs GitHub. Reading the public site needs no account.
 - **A server is needed** for the self-hosted editor. Site builds and experiment runs can use free CI at first.
 - **Backup:** the Git repository, Zenodo, and a local Markdown copy mean no single service holds the only copy.
 
@@ -351,4 +351,4 @@ The same graph can carry almost any shared project:
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/osos/osos-paper.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-paper.md) · [AI provenance](provenance.md)*

@@ -20,7 +20,7 @@ Do NOT change osos-explainer.md, contribute.md, code-of-conduct.md, index.md, ab
 
 BUILD AND CHECK: rebuild with exactly this (Docker must go through sg; it takes ~1 min):
 sg docker -c "docker run --rm --sysctl net.ipv6.conf.all.disable_ipv6=1 --user 1000:1000 -e HOME=/tmp -e npm_config_cache=/tmp/.npm -v <repo>/site:/site -w /site node:22-slim npx -y mystmd build --html"
-Fix every warning or error from your pages. Then run `sg docker -c "docker restart osos-site"` and confirm with curl -sL that http://127.0.0.1:8091/osos-paper/ and /osos-process-log/ return 200 and contain your headings.
+Fix every warning or error from your pages. Then run `sg docker -c "docker restart osos-site"` and confirm with curl -sL that <local service>/osos-paper/ and /osos-process-log/ return 200 and contain your headings.
 
 RULES: faithful to the design doc; no invented facts, numbers, dates, URLs, people or quotes; no personal names or emails; plain English; no emoji.
 

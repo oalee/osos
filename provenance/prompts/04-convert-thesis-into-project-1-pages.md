@@ -31,7 +31,7 @@ PRIVACY — HARD RULES (the author publishes pseudonymously for now):
 
 BUILD AND CHECK:
 sg docker -c "docker run --rm --sysctl net.ipv6.conf.all.disable_ipv6=1 --user 1000:1000 -e HOME=/tmp -e npm_config_cache=/tmp/.npm -v <repo>/site:/site -w /site node:22-slim npx -y mystmd build --html"
-Fix warnings from your pages (unresolved citations, missing figures, broken cross-refs). Then `sg docker -c "docker restart osos-site"` and confirm with curl -sL that http://127.0.0.1:8091/wlf-paper/, /wlf-explainer/ and /wlf-overview/ return 200. Finally grep the whole site (excluding _build) for the author's surname from main.tex and for "Username:" and report the counts (must be 0).
+Fix warnings from your pages (unresolved citations, missing figures, broken cross-refs). Then `sg docker -c "docker restart osos-site"` and confirm with curl -sL that <local service>/wlf-paper/, /wlf-explainer/ and /wlf-overview/ return 200. Finally grep the whole site (excluding _build) for the author's surname from main.tex and for "Username:" and report the counts (must be 0).
 
 Do NOT touch: projects/osos/*, index.md, contribute.md, code-of-conduct.md, about.md, <repo>/dashboard, fiduswriter-docker, osos-project-0.md.
 

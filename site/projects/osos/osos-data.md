@@ -9,8 +9,19 @@ options:
 # Data and code
 
 :::{important}
-Nothing is published yet. The repository link will be added here when it exists.
+**All of the platform's code and content is public:** [ososcience.duckdns.org/git/osos/osos](https://ososcience.duckdns.org/git/osos/osos), with its [full history of changes](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main). Project #1 has its own repository: [osos/wlf-propaganda](https://ososcience.duckdns.org/git/osos/wlf-propaganda). Metrics and Zenodo DOIs are not published yet.
 :::
+
+## What is in the repository now
+
+| Folder or file | What it is |
+|---|---|
+| [`site/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site) | The source of this website (MyST Markdown) |
+| [`learn/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/learn) | The phone-first Learn view (HTML, CSS, JavaScript) |
+| [`provenance/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/provenance) | Every instruction given to AI, verbatim, the author's direction and the initial plan |
+| [`osos-project-0.md`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/osos-project-0.md) | The design document |
+| [`build-sites.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/build-sites.sh), [`publish.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/publish.sh) | How the site is built, privacy-checked and published |
+| [`dashboard/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/dashboard) | The live plan tracker and the script that extracts the AI provenance log |
 
 OSOS follows the open-science rule that data and code are open where possible. This page lists what project #0 will publish and where.
 
@@ -32,4 +43,4 @@ Content is licensed under CC BY 4.0, and data and results follow the FAIR princi
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/osos/osos-data.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-data.md) · [AI provenance](provenance.md)*

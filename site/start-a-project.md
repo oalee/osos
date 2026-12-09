@@ -23,14 +23,14 @@ Where to send a proposal is not yet published. It will be added here.
 
 ## What happens next
 
-Writing, comments, suggestions and review happen in the shared editor (Fidus Writer), not on the public record. You sign in there with email or ORCID, and the result is published to the public record automatically. A local test editor runs at http://127.0.0.1:8000.
+We are currently testing writing and review tools. When contribution opens, you will be able to review, suggest fixes, translate and propose projects without a GitHub account.
 
-A project is written by its authors in the workspace editor. The user flows in the design are:
+A project is planned to be written by its authors in a shared workspace editor, which is not public yet. The planned user flows are:
 
 - **Author.** Writes sections in the editor, links figures to experiment pages, invites co-authors and reviewers by email, accepts or rejects suggestions with a reply to each, and publishes versions. Publishing exports to Git, archives on Zenodo with a DOI, and rebuilds the public site.
-- **Co-author or supervisor.** Signs in with email or ORCID, edits directly or in suggesting mode, and resolves comment threads with the author.
-- **Reviewer.** Signs in with email or ORCID, reads the paper, leaves comments tagged as problem, question or suggestion, and proposes fixes. A fix is credited above a report.
-- **Public learner.** Reads with no sign-in, goes deeper if they like, and can sign in to ask a question or flag an error.
+- **Co-author or supervisor.** Will sign in with email, edits directly or in suggesting mode, and resolves comment threads with the author.
+- **Reviewer.** Will sign in with email, reads the paper, leaves comments tagged as problem, question or suggestion, and proposes fixes. A fix is credited above a report.
+- **Public learner.** Reads with no sign-in, goes deeper if they like, and will be able to ask a question or flag an error.
 
 Each flow ends with something recorded in the public process log. Nobody needs a GitHub account.
 
@@ -53,10 +53,10 @@ Every contribution is credited. Resolving a problem counts for more than finding
 ## Open questions
 
 - Which target journals accept a public draft and an open review history.
-- How a pseudonymous author fits with ORCID and journal authorship.
+- How a pseudonymous author fits with author identifiers and journal authorship.
 - Where the server runs, who pays, and the backup plan.
 
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/start-a-project.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/start-a-project.md) · [AI provenance](provenance.md)*

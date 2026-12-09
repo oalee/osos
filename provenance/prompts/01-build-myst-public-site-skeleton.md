@@ -14,7 +14,7 @@ GOAL: a MyST Markdown (mystmd) website in <repo>/site/ that builds to static HTM
 CONSTRAINTS
 - Node/npm are NOT installed on the host. Run mystmd through Docker using the official node image, e.g. `sg docker -c "docker run --rm -v <repo>/site:/site -w /site node:22-slim npx -y mystmd build --html"`. Docker commands MUST be wrapped in `sg docker -c "..."` (the login session lacks the docker group otherwise). Files created by the container may be root-owned: pass `--user 1000:1000` and `-e HOME=/tmp` (and `-e npm_config_cache=/tmp/.npm`) so files stay owned by the user.
 - Do NOT touch: <repo>/fiduswriter-docker, the `fiduswriter` container, <repo>/dashboard, or osos-project-0.md. Do not stop or remove any existing containers (many unrelated containers run on this machine).
-- Do NOT bind any port other than 127.0.0.1:8091 if you run a preview server. Ports 8000 and 8090 are in use.
+- Do NOT bind any port other than <local service> if you run a preview server. Ports 8000 and 8090 are in use.
 - Another worker is writing these content files IN PARALLEL. Do NOT overwrite them if they exist. If missing at the time you need them, create a one-line stub ("Draft in progress.") under the right H1 so the build passes:
   - site/contribute.md  (How to contribute, authorship and credit rule)
   - site/code-of-conduct.md
@@ -30,7 +30,7 @@ WHAT TO BUILD
    - site/projects/wlf-propaganda/index.md (project #1: "an analysis of propaganda on Twitter around the Woman Life Freedom movement". Content is NOT available yet: give the one-liner and the layer pages as clearly marked placeholders saying the paper is being written in the open and will appear here. Do not invent findings.)
    - placeholder layer pages for project #1: explainer.md, paper.md, method.md, data.md, process-log.md
 4. site/about.md: short page on governance and transparency (summarised from the design doc's "Governance and transparency").
-5. Build with mystmd via Docker as above. Fix any build errors/warnings you can. Then start a preview: either `npx mystmd start` in a detached container mapped to 127.0.0.1:8091 (container name `osos-site`, with `--restart unless-stopped` NOT set), or serve the built _build/html with a static server on 127.0.0.1:8091. Verify with curl that the landing page returns 200 and contains the title.
+5. Build with mystmd via Docker as above. Fix any build errors/warnings you can. Then start a preview: either `npx mystmd start` in a detached container mapped to <local service> (container name `osos-site`, with `--restart unless-stopped` NOT set), or serve the built _build/html with a static server on <local service>. Verify with curl that the landing page returns 200 and contains the title.
 6. Add site/README.md with the exact commands to build and preview.
 
 REPORT BACK (concise): files created, how to build/preview, the preview URL and whether curl confirmed it, any warnings left, and anything you could not do. Do not paste file contents.

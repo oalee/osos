@@ -22,7 +22,7 @@ OSOS is an early MVP, built in the open. The basics of the public record and thi
 
 - Ideas from earlier plans reviewed and reframed as one open-science platform.
 - Tools for the editor and the public site researched; a design document written.
-- A writing editor (Fidus Writer) set up locally with test accounts. ORCID login is supported.
+- Writing and review tools set up for testing, not yet open to the public.
 - This public site, with the ideals first, a projects list, and a Farsi version.
 - A public, read-only record of every change in Git, readable without an account.
 - Every AI-made page shows its model and the exact prompt behind it.
@@ -84,4 +84,4 @@ These ideas come from the design document. Each would start only after the earli
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 19](/provenance/prompts/19-roadmap-page-and-shareable-intro.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/roadmap.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt 19](/provenance/prompts/19-roadmap-page-and-shareable-intro.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/roadmap.md) · [AI provenance](provenance.md)*

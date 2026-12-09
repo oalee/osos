@@ -1,0 +1,2479 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid "(sec:ptc)="
+msgstr ""
+
+#. type: Title #
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Chapter 6: Explaining Persuasion Techniques With LLMs"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Persuasion and propaganda, while distinct in their goals and application "
+"intricacies, share overlapping techniques and detection "
+"mechanisms [@JRC132862]. The words “propaganda\" and “persuasion\" are often"
+" used synonymously in academic writings and daily conversations "
+"[@jowett2012]. While propaganda utilizes persuasive tactics, its objective "
+"sets it apart from mere persuasion. This chapter delves into the background "
+"of Natural Language Processing (NLP) and Large Language Models (LLMs). "
+"Subsequent sections introduce background information in explainable AI, "
+"Explainable AI with natural language, followed by related work in "
+"explainable propaganda detection and automated AI-generated explanations. "
+"Details regarding the dataset and the methodology for generating "
+"explanations using ChatGPT are presented. Results focus on the model’s "
+"accuracy in label prediction while it was trained on generating explanations"
+" as well as labels. Additionally, a methodology for the development and "
+"assessment of PropagandaTeacherGPT is proposed."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Background Information and Related Work"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Building on the foundational concepts of Natural Language Processing (NLP) "
+"and Large Language Models (LLMs), this section delves deeper into the "
+"principles of Explainable AI, especially its integration with natural "
+"language. Further, a review is conducted on related work in the domain of "
+"explainable propaganda and the emerging realm of AI-generated explanations."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Natural Language Processing"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Natural Language Processing (NLP) is a critical component of artificial "
+"intelligence that interacts with computers and human language. It seeks to "
+"allow machines to interpret, generate, and respond to human language in a "
+"manner that is meaningful. [@Jurafsky2020]"
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Historical Development of NLP"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**1950s:** The inception of NLP was marked by foundational experiments like "
+"the Georgetown-IBM project, focused on machine translation. While "
+"revolutionary for its time, this approach produced rudimentary translations "
+"that lacked linguistic nuance. [@hutchins1986machine]"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**1960s-1970s:** The field transitioned to rule-based systems where "
+"linguists set explicit rules for language processing by computers. Although "
+"more structured, these systems struggled with the flexibility and "
+"variability inherent to human language. [@Woods1970]"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Late 20th century:** With advancements in computational power and the "
+"availability of larger datasets, NLP began adopting statistical methods such"
+" as Hidden Markov Models and Bayesian networks. These models operated by "
+"identifying and learning patterns from vast amounts of textual data, "
+"bypassing the need for rigid predefined rules. [@Jurafsky2020]"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid "**21st century:**"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Early 21st century:** This era saw the rise of statistical models and "
+"traditional machine learning models. Support Vector Machines (SVMs) and "
+"Naive Bayes were employed for tasks like text classification, sentiment "
+"analysis, and spam detection. Additionally, word embeddings, namely Word2Vec"
+" and GloVe, revolutionized how semantic relationships between words were "
+"captured."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Recurrent Neural Networks (RNNs) and Long Short-Term Memory (LSTM) "
+"Networks:** With the resurgence of neural networks, RNNs and their advanced "
+"variant, LSTMs, became prominent for sequential tasks. They made significant"
+" strides in applications like machine translation, sentiment analysis, and "
+"text generation due to their ability to remember long-term dependencies."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Transformers and Beyond:** The Transformer architecture, introduced by "
+"Vaswani et al. [@vaswani2017attention], heralded a new era in NLP. Models "
+"built on this architecture, such as BERT [@Devlin2018], GPT [@Radford2018], "
+"and subsequent large language models [@brown2020language], have "
+"revolutionized various NLP tasks. These models are characterized by their "
+"ability to learn from extensive amounts of data, and their proficiency in "
+"grasping linguistic nuances."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Large Language Models"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Large Language Models are AI models trained on extensive text data, enabling"
+" them to generate human-like text based on the inputs they receive. These "
+"models are based on machine learning architecture known as transformer "
+"architecture [@vaswani2017attention], allowing them to consider a given "
+"text’s context when generating new text. [@brown2020language; @Radford2018]"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"One of the key features of LLMs is their ability to perform few-shot "
+"learning. This means they can learn to perform a new task based on only a "
+"few examples, a feature that has been demonstrated in various applications, "
+"such as translation, question answering, and "
+"summarization. [@brown2020language]"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The development of LLMs has been driven by increasing computational power "
+"and the availability of vast amounts of text data. The size of these models "
+"is often measured in parameters, which are the aspects of the model that are"
+" learned from the training data. LLMs can range from hundreds of millions to"
+" hundreds of billions of parameters. [@Radford2018]"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"LLMs, such as GPT-3 [@brown2020language], LLaMa[@touvron2023llama], and "
+"GPT-4 [@openai2023gpt4], have shown impressive performance in various "
+"natural language understanding and generation tasks. However, they also "
+"present challenges, including the risk of generating inappropriate or biased"
+" content, their black-box nature that makes their decision-making process "
+"opaque [@zhang2023ethical], and the large computational resources required "
+"to train and run them."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Despite these challenges, LLMs represent a significant advancement in AI "
+"research and have a broad range of potential applications, from customer "
+"service chatbots to personal assistants, content creation, and "
+"beyond. [@openai2023gpt4]"
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "LLaMA: Open and Efficient Foundation Language Models"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"LLaMA, an acronym for Large Language Models, is an innovative collection of "
+"AI language models developed by Meta AI. The models range from 7 billion "
+"(7B) to 65 billion (65B) parameters, showcasing the current trend towards "
+"larger models in AI research. LLaMA models are trained on trillions of "
+"tokens, demonstrating the feasibility of training state-of-the-art models "
+"using only publicly available datasets, thereby avoiding the need for "
+"proprietary and inaccessible datasets. The research shows that LLaMA-13B "
+"outperforms GPT-3 (175B) on most benchmarks, and LLaMA-65B is competitive "
+"with the best models, Chinchilla-70B and PaLM-540B. Meta AI has released all"
+" these models to the research community, emphasizing their commitment to "
+"open science and collaboration. [@touvron2023llama]"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The scaling of LLaMA models is inspired by the work of Hoffmann et "
+"al [@hoffmann2022training], which indicates that smaller models trained on "
+"more data often perform better than larger models given the same compute "
+"budget. This is particularly important when considering the inference "
+"budget, which becomes crucial when deploying a language model at "
+"scale. [@touvron2023llama]"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The LLaMA series of models are trained to achieve the best possible "
+"performance at various inference budgets, by training on more tokens than "
+"what is typically used. This approach demonstrates the potential for "
+"improving performance and efficiency in large language models. For instance,"
+" LLaMA-13B, despite being significantly smaller, outperforms GPT-3 on most "
+"benchmarks, and can be run on a single GPU, which facilitates access and "
+"study of LLMs. [@touvron2023llama]"
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "LLaMA 2"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Following the introduction of the LLaMA series, Meta AI announced an update "
+"version LLaMA 2. The pretrained models in this version were trained on an "
+"expansive dataset of 2 trillion tokens, marking a significant augmentation "
+"from the previous series. Moreover, the context length for LLaMA 2 models "
+"was doubled, allowing for enhanced comprehension of lengthier language "
+"sequences. [@touvron2023llama2]"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"LLaMA 2 was trained using a diverse mix of publicly accessible data, with "
+"the pretraining corpus witnessing an increase of 40% in size. An innovation "
+"in this iteration was the adoption of grouped-query "
+"attention [@ainslie2023gqa]. Meta AI has released variants of LLaMA 2 with "
+"7B, 13B, and 70B parameters for public usage. Furthermore, LLaMA 2-Chat, a "
+"specialized model variant of LLaMA 2, was introduced to cater to dialogue-"
+"based applications. This model underwent fine-tuning processes over 1 "
+"million human annotations to improve its performance in dialogue scenarios. "
+"The available variants of LLaMA 2-Chat encompass models with 7B, 13B, and "
+"70B parameters. [@touvron2023llama2]"
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Explainable AI"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Explainable AI (XAI) emphasizes understanding the decision-making processes "
+"of AI models [@arrieta2020explainable]. This field aims for transparency and"
+" interpretability of machine learning models, facilitating human "
+"comprehension and trust. Advanced machine learning models, like neural "
+"networks, often operate as \"black boxes\", with inputs processed through "
+"multiple hidden layers to produce an output [@guidotti2018survey]. The "
+"intricate mechanisms within these models pose challenges for human "
+"understanding. XAI’s importance is amplified by real-world implications. In "
+"sectors like healthcare, finance, and autonomous vehicles, comprehending AI "
+"decisions is essential for safety, regulatory compliance, and ethical "
+"considerations [@caruana2015intelligible; @rudin2019stop]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"XAI methodologies fall into two categories: Intrinsic and Post-hoc "
+"interpretability."
+msgstr ""
+
+#. type: Bullet: '1.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Intrinsic Interpretability Intrinsic interpretability involves the use of "
+"models that are inherently interpretable due to their simplicity or "
+"transparency. These models have a clear and understandable decision-making "
+"process, allowing for a straightforward interpretation of the results. "
+"Examples of intrinsically interpretable models include linear regression and"
+" decision trees."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Linear regression:** In a linear regression model, each feature is "
+"assigned a weight or coefficient. The higher the absolute value of the "
+"coefficient, the more important the feature is for the prediction. This "
+"clearly explains how each feature impacts the model’s output."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Decision trees:** Decision trees split the data based on the value of "
+"certain features. The structure of the tree, with its splits and branches, "
+"gives a clear and intuitive understanding of how the model makes its "
+"predictions."
+msgstr ""
+
+#. type: Bullet: '2.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Post-hoc Interpretability Post-hoc interpretability, on the other hand, "
+"involves the application of techniques that explain the decisions of already"
+" trained models. This is particularly useful for complex models such as "
+"neural networks, where the decision-making process is opaque and difficult "
+"to interpret. Some of the popular techniques used for post-hoc "
+"interpretability include:"
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Feature Importance:** This technique assigns an importance score to each "
+"feature based on how much it contributes to the model’s prediction. This can"
+" help to understand which features are most influential in the model’s "
+"decisions. [@ribeiro2016should]"
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Saliency Maps:** These are used primarily for image classification tasks. "
+"A saliency map highlights the areas in the input image that were most "
+"relevant for the model’s prediction, giving a visual representation of what "
+"the model \"sees\". [@simonyan2013deep]"
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Surrogate Models:** These are simpler, interpretable models (such as "
+"linear regression or decision trees) that are trained to mimic the "
+"predictions of the complex model. While they do not provide a perfect "
+"explanation, they offer an approximation of the model’s decision-making "
+"process. [@molnar2020interpretable]"
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Counterfactual Explanations:** This method provides explanations by "
+"showing what changes in the input data would have led to a different "
+"prediction. This helps to understand the boundaries and decision rules of "
+"the model. [@wachter2017counterfactual]"
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**LIME (Local Interpretable Model-Agnostic Explanations):** LIME is a "
+"technique that explains the predictions of any classifier by learning an "
+"interpretable model locally around the prediction. [@ribeiro2016should]"
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**SHAP (SHapley Additive exPlanations):** SHAP is a unified measure of "
+"feature importance that assigns each feature an importance value for a "
+"particular prediction. It is based on game theory and involves calculating "
+"the contribution of each feature to the prediction for a specific "
+"instance. [@lundberg2017unified]"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"**Evaluation of Interpretability:** Evaluation of these explainability "
+"methods is also an important aspect. A common approach is human-grounded "
+"evaluations, where human evaluators judge the usefulness of explanations. "
+"This can be done through user studies or expert reviews. Another approach is"
+" functionally-grounded evaluations, which do not require human judgement. "
+"Here, the quality of an explanation is assessed by its ability to help "
+"achieve some functional requirement, like improving model performance when a"
+" particular feature indicated by the explanation is "
+"altered. [@arrieta2020explainable; @lipton2017mythos]\n"
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Explaining AI in Natural Language"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Explainable AI has seen tremendous growth recently due to the increasing "
+"need for transparency and accountability in AI systems. Although several "
+"methods have been proposed for enhancing the interpretability of machine "
+"learning models, there is an emergent trend towards generating natural "
+"language explanations of model decisions."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"In this vein, Camburu et al. [@camburu2018esnli] have attempted to explain "
+"neural network predictions by providing textual explanations alongside "
+"predictions. This methodology presents an interpretable model that offers "
+"explanations in human-readable text for every prediction it makes. Another "
+"noteworthy contribution is the work by Hendricks et "
+"al. [@hendricks2016generating], where they proposed a model that generates "
+"natural language explanations for its predictions in the context of image "
+"classification."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Lei et al. [@lei2016rationalizing] proposed a method to rationalize model "
+"decisions by selecting portions of input text that are critical to the "
+"prediction, along with a natural language justification. This allows users "
+"to understand how the model is processing the information."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Reiter [@reiter2019nlg] explores the challenges in natural language "
+"generation for Explainable AI. He highlights several complexities, including"
+" ensuring coherence in the logical structure of explanations, achieving "
+"precision without sacrificing conciseness, maintaining awareness of the "
+"user’s background and the explanation’s complexity, verifying that the "
+"explanation accurately reflects the model’s behavior, and carefully "
+"navigating ethical considerations such as biases in the generated "
+"explanations. These challenges underscore the intricacy of developing "
+"Natural Language Generation methods that can truly make AI models "
+"transparent and understandable to end-users. Reiter’s insights guide ongoing"
+" research in this domain and emphasize the need for robust methodologies "
+"that consider both technical and human-centered aspects."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Lastly, the work of Miller et al. [@miller2018explanation] emphasizes the "
+"importance of both automated and human-generated explanations in building "
+"trust in AI systems, providing a framework that may be used in conjunction "
+"with natural language explanations."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"These techniques highlight the potential for using AI models to produce "
+"understandable and intuitive explanations of their predictions. They "
+"represent a step towards making AI models more transparent and accountable, "
+"aligning them with human cognition and ethical considerations."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Related Work in Explainable Propaganda Detection"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Explainable propaganda detection represents an emerging direction in the "
+"field, focusing on identifying the presence of propaganda and elucidating "
+"the underlying techniques and mechanisms. Recent work has started combining "
+"traditional classification models with interpretability methods to reveal "
+"insights into specific propaganda techniques employed within a text."
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Linguistic and Game-Theoretic Approach to Propaganda Detection"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Barfar [@barfar2022linguistic] leveraged SHAP from cooperative game theory "
+"to interpret the decisions made by the LightGBM gradient boosting decision "
+"tree algorithm. The interpretation was framed around the idea of a "
+"cooperative game where each linguistic feature was treated as a player "
+"collaborating in the game. The Shapley value assigned a value to each "
+"feature (or player) based on its contribution to the prediction. "
+"Specifically, it calculated how much a particular feature, when added to "
+"different subsets of features, changes the prediction score. This gave a "
+"quantifiable measure of the importance of each feature in the overall "
+"prediction."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The interpretability arises from the ability to break down the prediction "
+"into the sum of contributions from individual features. By isolating the "
+"impact of each feature, the Shapley value helped elucidate how different "
+"linguistic aspects of an article contribute to its classification as "
+"propaganda. This granular understanding provides insights into what specific"
+" characteristics of the text are most indicative of propaganda, translating "
+"the complex decision-making process of the model into terms that can be "
+"understood and analyzed."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"Interpretable Propaganda Detection Using Semantic and Syntactic Features"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Yu et al. [@yu2021interpretable] proposed a method to detect propaganda "
+"techniques in sentences by leveraging a combination of semantical, "
+"syntactical, and structural features. The method combines:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The relative position of the sentence within an article ($f_{\\text{rp}}$)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Topic similarity and stance with respect to the article’s title "
+"($f_{\\text{sim}}$ and $f_{\\text{stn}}$)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Syntactic structures from parsed sentences and sentiment indicators, as well"
+" as document-level propaganda predictions ($f_{\\text{dp}}$, "
+"$f_{\\text{sent}}$, and $f_{\\text{doc}}$)."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Central to the interpretability of their approach is a covariance matrix "
+"that maps the correlation between these features and 18 recognized "
+"propaganda techniques. This method offers a clear view of the relationships,"
+" allowing a quick determination of features strongly correlated with "
+"specific propaganda techniques. It explains why a particular sentence or "
+"article is flagged as propagandistic. When a sentence displays high values "
+"for features closely associated with a specific propaganda technique, it "
+"gives a reason for its classification. For instance, if the \"Sentiment\" "
+"feature ($f_{\\text{stn}}$) has high covariance with the \"Loaded Language\""
+" technique, it indicates that sentences with strong sentiment are likely to "
+"be using the \"Loaded Language\" technique, and this feature can interpret "
+"the model’s decision of detecting this technique."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Related Work in AI Generated Explanations"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Bertaglia et al. [@bertaglia2023closing] highlights the potential of using "
+"AI-generated explanations, particularly from ChatGPT, to enhance the "
+"annotation process, especially in the context of influencer marketing "
+"regulations. Recognizing the increasing global emphasis on transparency in "
+"influencer marketing, the study leverages AI capabilities to meet the "
+"challenges posed by the vastness of the influencer market."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The primary concern in automating the detection of sponsored content is the "
+"inconsistency in human data annotations. Low inter-annotator agreement can "
+"diminish the reliability of the models trained on this data. Bertaglia et "
+"al. proposed the incorporation of ChatGPT in the annotation process to "
+"furnish annotators with relevant features and concise explanations. This "
+"approach showcased a consistent improvement in inter-annotator agreement and"
+" the accuracy of annotations, as validated by their experiments."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid "From the their findings, two primary observations stands out:"
+msgstr ""
+
+#. type: Bullet: '1.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Annotation Quality Improvement**: The inclusion of explanations led to a "
+"notable increase in inter-annotator agreement metrics with a 17.20% in "
+"absolute agreement and a 3.45% improvement in detecting disclosed sponsored "
+"posts. This suggests that the introduction of AI-backed explanations not "
+"only facilitates more accurate identification of sponsored content but also "
+"stabilizes the annotation process, reducing disagreements between "
+"annotators."
+msgstr ""
+
+#. type: Bullet: '2.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Positive User Experience**: Feedback from annotators reflected a generally"
+" positive experience. Most found the explanations to be both helpful and "
+"accurate, which in turn bolstered their confidence in making decisions. The "
+"consistent and dependable nature of these explanations can be instrumental "
+"in refining the data labelling process and supporting decision-making in "
+"contexts where regulatory compliance is essential."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"However, despite its promising results, the study did acknowledge certain "
+"limitations. A primary concern is the potential for bias introduced by the "
+"explanations. If annotators disproportionately rely on specific cues "
+"presented by ChatGPT, it might inadvertently shape their annotations in a "
+"particular direction. For instance, the group that utilized both the "
+"traditional annotation setting and the ChatGPT-augmented setting displayed a"
+" significant alignment with GPT predictions compared to the proportion of "
+"detected sponsored posts. This could suggest an undue influence of the AI on"
+" human annotators."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Dataset"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The research utilizes the SemEval 2023 Task 3 dataset [@piskorski-"
+"etal-2023-semeval] hereafter called PTD (Persuasion Technique Detection) "
+"dataset. Within this dataset, three distinct subtasks are offered, focusing "
+"on news articles in six languages: English, French, German, Italian, Polish,"
+" and Russian. For this study, the focus is primarily on the third subtask, "
+"Persuasion Techniques Detection."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The Persuasion Techniques Detection subtask involves identifying persuasion "
+"techniques in every paragraph of a news article. It is a multi-label task at"
+" the paragraph level, classifying 23 persuasion techniques. Notably, the "
+"methodology and annotations in the PTD dataset are extensions of a previous "
+"SemEval 2021 contest that concentrated on propaganda detection [@da-san-"
+"martino-etal-2020-semeval]. Propaganda is often marked by its intention to "
+"disseminate biased or skewed information. Persuasion, on the other hand, is "
+"a broader term encompassing all attempts to influence people’s beliefs, "
+"attitudes, intentions, motivations, or behaviors. It’s a neutral term that "
+"doesn’t necessarily imply misinformation or malintent. While all propaganda "
+"can be classified as persuasive, not all persuasion falls under propaganda, "
+"the distinguishing factor frequently resides in the intent and the "
+"technique [@JRC132862]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Below are the categorized persuasion techniques defined by Piskorski et "
+"al. [@piskorski-etal-2023-semeval]:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Attack on Reputation**: The argument targets the participant’s "
+"personality, experience, or deeds to question or undermine credibility. This"
+" can also apply to groups, organizations, objects, or activities."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Name Calling or Labelling*: Using specific labels to characterize an "
+"individual, group, object, or activity, often in a derogatory manner, but "
+"sometimes using terms the audience views positively."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Guilt by Association*: Criticizing someone or something by linking them "
+"with another group, action, or idea that is viewed negatively by the "
+"audience."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Casting Doubt*: Challenging the integrity or characteristics of a person or"
+" entity to cast suspicion on their overall trustworthiness or value."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Appeal to Hypocrisy*: Attacking the subject by highlighting their "
+"inconsistencies or hypocritical behavior."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Questioning the Reputation*: Targeting an entity by making negative "
+"assertions about them, particularly attacking their character and moral "
+"integrity, rather than focusing on the primary topic."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Justification**: Comprises a statement and an explanation or appeal, where"
+" the latter justifies or supports the statement."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Flag Waiving*: Endorsing a concept by emphasizing a group’s pride or the "
+"benefits for that group."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Appeal to Authority*: Lending credence to a statement or idea by "
+"attributing it to a recognized authoritative figure or entity."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Appeal to Popularity*: Supporting an argument by claiming it is the popular"
+" view or that the majority holds this perspective."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Appeal to Values*: Giving importance to an idea by associating it with "
+"values cherished by the audience."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Appeal to Fear, Prejudice*: Advancing or rejecting a notion based on "
+"eliciting fear or prejudice in the audience."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Simplification**: Excessively simplifies a problem, usually regarding the "
+"cause, consequence, or existence of choices."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Causal Oversimplification*: Attributing a situation to a singular cause "
+"when multiple factors may be at play."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*False Dilemma or No Choice*: Presenting only two possible options when more"
+" exist. At its peak, it prescribes a specific course of action, negating all"
+" alternatives."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Consequential Oversimplification*: Describing a chain reaction from an "
+"initial event that leads to increasingly unlikely outcomes, often in a "
+"dramatic manner."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Distraction**: Diverts focus away from the main topic or argument to "
+"distract the reader."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Strawman*: Creating a distorted version of an opponent’s argument to easily"
+" refute it, while avoiding the actual issue."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Red Herring*: Introducing an unrelated or irrelevant topic to divert the "
+"audience’s attention from the main discussion."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Whataboutism*: Challenging an opponent’s stance by pointing out their "
+"perceived hypocrisy, without addressing their original argument."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Call**: Not an argument, but encouragement to act or think in a particular"
+" way."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Slogans*: A memorable phrase, often with emotional resonance, that can "
+"include categorization or generalizations."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Conversation Killer*: Terms that stifle in-depth discussion or critical "
+"analysis on a subject."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Appeal to Time*: An argument built around the notion that the moment is "
+"right for a specific action or change."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Manipulative Wording**: Specific language is used to impact the reader "
+"emotionally, containing non-neutral, confusing, exaggerating, or loaded "
+"words or phrases."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Loaded Language*: Employing words with strong emotional connotations to "
+"sway audience opinion."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Obfuscation, Intentional Vagueness, Confusion*: Using intentionally unclear"
+" or ambiguous language, allowing for varied audience interpretations."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Exaggeration or Minimisation*: Amplifying or downplaying something beyond "
+"its actual scale or significance."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Repetition*: Reiterating a phrase or idea with the intent of instilling it "
+"in the audience’s mind."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid "Original label distribution of PTD dataset."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid "Downsampled PTD label distribution."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid "Original label distributions of the PTD dataset."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid "(methodology)="
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Methodology"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"This section delineates the methodology employed for this section of the "
+"study, encompassing four main facets: first, the process of augmenting the "
+"PTD dataset with explanations with ChatGPT; second, the curation of the "
+"training dataset; third the experimental configurations for model training; "
+"and finally, the method used for evaluation of the accuracy of the label "
+"prediction."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Augmenting PTD with GPT3.5 Explanations"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The main objective of this section is to address the research gap in "
+"propaganda technique classification by developing a method that the general "
+"public can easily understand and is not language dependent. Unlike "
+"traditional approaches that rely on specific linguistic feature engineering,"
+" the goal is to devise a language-agnostic methodology."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The PTD dataset primarily evaluates propaganda on paragraphs from various "
+"articles. Since our initial focus was to fine-tune a model trained on PTD to"
+" analyze propaganda on Persian Twitter, each paragraph was considered as an "
+"independent input, necessitating special handling of specific labels of "
+"“Repetition”. Paragraphs containing the label “Repetition” were included "
+"only if the repetition occurred within the paragraph itself, or if a nearby "
+"paragraph (up to 2 surrounding paragraphs) contained the repetition. In "
+"cases where adjacent paragraphs exhibited repetition, they were concatenated"
+" as a singular paragraph. Otherwise, the paragraph was ignored."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The PTD comes pre-labeled, but to enhance its value for training machine "
+"learning models, GPT3.5 were used to generate explanations for each label. "
+"This approach functions as a method of data augmentation, improving the "
+"representational diversity of the explanations and potentially increasing "
+"the performance of models trained on this data. Additionally, by this type "
+"of data augmentation, the model learns to explain its predictions."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Contextualizing GPT3.5 with Chain of Thought Prompt**: The information is "
+"explained using two distinct prompts, one focusing on objectives and "
+"targets[^10] and the other focusing more on general explanations."
+msgstr ""
+
+#. type: Bullet: '  1.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid "*Explanation-Centric Prompt*:"
+msgstr ""
+
+#. type: Bullet: '  2.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid "*Objective-Centric Explanation Prompt*:"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"      ```\n"
+"      Instructions:\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"      Read the provided JSON example containing the following fields: \"id\", \"text\", and \"labels\".\n"
+"      Check if there are any propaganda labels present in the \"labels\" field.\n"
+"      If there are propaganda labels:\n"
+"      a. Generate an explanation for each propaganda technique present in the text.\n"
+"      b. Formulate a comprehensive explanation or provide exemplification of how each propaganda technique is employed in the text, including the identified targets and objectives of the propaganda.\n"
+"      c. Include the explanation, targets, and objectives for each propaganda label in the output JSON.\n"
+"      If there are no propaganda labels:\n"
+"      a. Analyze the content of the text to explain why no specific propaganda labels were identified.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"      Format the output as a JSON object with the following fields:\n"
+"      a. \"id\": The identifier for the example.\n"
+"      b. \"labels\": A list of identified labels of propaganda, if any.\n"
+"      c. \"explanation\": A single explanation section describing or exemplifying how each propaganda technique is employed in the text, including the identified targets and objectives of the propaganda, and the explanations. If there are no labels, provide an explanation and the rationale for the absence of propaganda techniques.\n"
+"      Return the output JSON object as the result.\n"
+"      Remember to return the output as JSON and provide one single explanation section for all propaganda labels, targets, objectives, and the rationale for the absence of specific propaganda labels as a string.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "      Text: '''{text}'''\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"      Your JSON Reply:\n"
+"      ```\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Multiple Explanations**: To ensure diversity and richness in the generated"
+" explanations, multiple explanations for the same paragraph were obtained "
+"using GPT3.5. Paragraphs from the PTD dataset were randomly selected for "
+"explanation generation."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"By augmenting the PTD, we gain an additional layer of information for each "
+"label, offering further insight into how propaganda techniques manifest "
+"within the text. This data enrichment could also facilitate the development "
+"of explainable classification systems, where models offer rationales for "
+"their labeling decisions."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Curation of Training Data"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"For training, three types of prompts were used to optimize the model. The "
+"prompts are:"
+msgstr ""
+
+#. type: Fenced code block
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"instruction_only_labels = \"\"\"\n"
+"Role: Propaganda Classifier\n"
+"Task:\n"
+"    Analyze text for propaganda techniques.\n"
+"    Return a JSON object with \"labels\".\n"
+"\"\"\"\n"
+msgstr ""
+
+#. type: Fenced code block
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"instruction_explanation = \"\"\"\n"
+"Role: Propaganda Analyzer\n"
+"Task:\n"
+"    Analyze text for propaganda techniques.\n"
+"    If found, create a comprehensive and in-depth explanation of the technique(s).\n"
+"    If not, create a comprehensive and in-depth explanation of why the text is not propaganda.\n"
+"    Return a JSON object with \"labels\" and \"explanation\".\n"
+"\"\"\"\n"
+msgstr ""
+
+#. type: Fenced code block
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"instruction_objective = \"\"\"\n"
+"Role: Propaganda Analysis\n"
+"\n"
+"Task:\n"
+"\n"
+"    Analyze text for propaganda techniques.\n"
+"    If found, create an explanation including objectives and targets.\n"
+"    If not, explain why the text is not propaganda.\n"
+"    Return a JSON object with \"labels\" and \"explanation\".\n"
+"\"\"\"\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"In the JSON structure, the ‘labels’ key had priority, reflecting its primary"
+" role in the classification task."
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Downsampling of Datasets"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Addressing class imbalances in multi-lingual, multi-label datasets is "
+"especially challenging [@he2009learning]. Given these complexities, a "
+"straightforward multi-class random downsampling approach was employed. "
+"Entries from each class were randomly selected to match the count of the "
+"least populous class. While this method brings each class closer to the size"
+" of the smallest one, it does not ensure an absolute balance across all "
+"classes."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Experimental Setting"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The research utilized the chat-optimized variant of LLaMA 2 for fine-tuning."
+" This training took place on an institutional GPU compute cluster, using one"
+" Tesla V100 - 32GB GPU. The context length of 1024 tokens was chosen for "
+"training efficiency as each individual input and output paragraph in the "
+"training set is less than 1024 tokens. The model was trained in batches of "
+"16, with a learning rate of 2e-5."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Evaluation"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The “instruction_only_labels\" prompt is employed for evaluations. A "
+"temperature setting of 0, top probability of 1, and number of beans of 1 is "
+"utilized to sample from the transformer model in a more deterministic "
+"manner. Predictions are submitted to the organizers of SemEval "
+"2023 [@piskorski-etal-2023-semeval] through their submission portal for "
+"evaluation.[^11] The organizers present two surprise languages, Georgian and"
+" Greek, for the test set. In these evaluations, two key metrics are "
+"considered: F1 Micro and F1 Macro. The F1 score measures a test’s accuracy, "
+"considering precision and recall [@sokolova2009systematic]. Specifically, F1"
+" Micro computes the F1 score globally by aggregating true positives, false "
+"negatives, and false positives across multiple classes, providing a view of "
+"the overall performance across all classes. In contrast, F1 Macro calculates"
+" the F1 score individually for each class and then takes their average. "
+"While the model is designed for a dual task of prediction and generating "
+"explanation, it’s important to acknowledge that since these examples are "
+"generated using ChatGPT, they inherit the biases of the underlying model. "
+"Such outputs necessitate human validation to ensure validity and cannot be "
+"trusted standalone."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Results"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"This section is organized into two main parts. The initial segment provides "
+"an overview of the dataset derived from the explanation augmentation "
+"methodology. Subsequently, the outcomes from the LLaMA2 model, fine-tuned on"
+" this dataset, are presented in terms of prediction accuracy."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Explanation Augmented PTD (exAug-PTD) Dataset"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"The explanation augmented label distributions provide a visualization of the"
+" number of instances for each propaganda technique in the augmented PTD "
+"dataset, as depicted in [](#fig:ex_labels)."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid "Explanation augmented label distribution of PTD dataset."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid "Downsampled explanation augmented label distribution."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid "Explanation augmented label distributions of the exAug-PTD dataset."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Below are randomly selected English samples of generated explanations from "
+"the augmented dataset. Each sample’s explanation is sampled twice."
+msgstr ""
+
+#. type: Bullet: '1.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Input:** “Once again the media are blaming the messenger instead of "
+"dealing with Islamic violence.\""
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "    **Labels:** Whataboutism\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    **Generated Explanation 1:** The text exhibits the propaganda technique "
+"of Whataboutism. Whataboutism is employed when the speaker deflects "
+"criticism or blames another party instead of addressing the main issue at "
+"hand. In this case, the author of the text accuses the media of blaming the "
+"messenger instead of addressing Islamic violence. By using Whataboutism, the"
+" author attempts to divert attention away from the topic of Islamic violence"
+" and shift the blame onto the media. This technique aims to manipulate the "
+"audience’s perception and avoid addressing the actual issue.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    **Generated Explanation 2:** The text contains the propaganda technique "
+"of ‘Whataboutism.’ This technique is employed by diverting attention from "
+"the main issue, which is the media’s blame on the messenger, and shifting "
+"the focus to another issue, namely Islamic violence. By doing so, the text "
+"aims to undermine the legitimacy of the media’s criticism and deflect "
+"attention away from the original topic.\n"
+msgstr ""
+
+#. type: Bullet: '2.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Input:** “Share their articles on your own social media accounts. If they "
+"can’t get their work out there, we can help.\""
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "    **Labels:** False Dilemma No Choice\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    **Generated Explanation 1:** The text contains the propaganda technique "
+"of False Dilemma, specifically the subtype of No Choice. The False Dilemma "
+"technique is employed by presenting a limited set of options and falsely "
+"suggesting that these are the only choices available, thereby excluding "
+"other alternatives. In this case, the text urges the reader to share the "
+"articles on their social media accounts as a means of support. By "
+"emphasizing this specific action, it creates the impression that not sharing"
+" the articles is equivalent to not helping. The objective of this propaganda"
+" technique is to manipulate the reader into feeling obligated to share the "
+"articles, without considering alternative ways of supporting the cause or "
+"evaluating the content’s credibility. The target audience is encouraged to "
+"feel a sense of urgency and responsibility, potentially leading to "
+"uncritical sharing without fully assessing the information’s accuracy or "
+"validity.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    **Generated Explanation 2:** The text contains the propaganda technique "
+"known as False Dilemma-No Choice. This technique is employed through the "
+"statement ’Share their articles on your own social media accounts.’ The "
+"technique presents a limited set of options, suggesting that the only "
+"choices available are to either share the articles or not. By framing the "
+"situation as a dichotomy, it manipulates the reader into believing that "
+"there are no alternative courses of action. This technique aims to restrict "
+"critical thinking and coerce individuals into taking a specific action by "
+"eliminating the consideration of other possibilities or choices.\n"
+msgstr ""
+
+#. type: Bullet: '3.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Input:** “Then suddenly, those illegal aliens claimed they were being "
+"denied an opportunity to file for asylum or were not receiving due process. "
+"They filed a case in the Federal courts and were assigned to a Kritarch, "
+"Patti Saris, who apparently thinks she runs immigration policy, even after "
+"aliens have had their day in court. Saris thinks she can usurp the "
+"Constitution of the United States based on her whims regarding immigration "
+"policy.\""
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "    **Labels:** Causal Oversimplification, Repetition\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    **Generated Explanation 1:** The text contains the propaganda techniques"
+" of Causal Oversimplification and Repetition.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    Causal Oversimplification: This propaganda technique is employed when "
+"the text unfairly simplifies a complex issue by attributing the entire "
+"problem to a single cause. In this case, the text implies that the illegal "
+"aliens claimed they were being denied an opportunity to file for asylum or "
+"were not receiving due process, and then jumps to the conclusion that Judge "
+"Patti Saris thinks she runs immigration policy. This oversimplification "
+"ignores the multiple factors and legal complexities involved in immigration "
+"proceedings.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    Repetition: The technique of repetition is used in the text to reinforce"
+" a particular message or idea. The phrase ’illegal aliens’ is repeated "
+"multiple times, creating a negative association and potentially influencing "
+"the reader’s perception. The repetition aims to evoke emotional responses "
+"and shape public opinion by continuously emphasizing the term ’illegal "
+"aliens’ in a derogatory manner.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    **Generated Explanation 2:** The text contains multiple propaganda "
+"techniques.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    1\\. Causal Oversimplification: This technique is employed in the text "
+"through the statement ’who apparently thinks she runs immigration policy.’ "
+"By portraying Judge Patti Saris as an individual who single-handedly "
+"controls immigration policy, the text oversimplifies the complex nature of "
+"the immigration system and attributes all decision-making power to her.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    2\\. Repetition: The propaganda technique of repetition is used in the "
+"text with the repeated use of the phrase ’illegal aliens.’ This repetition "
+"aims to reinforce a negative perception of immigrants by emphasizing their "
+"illegal status and potentially invoking fear or distrust.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    Overall, the text employs these propaganda techniques to distort the "
+"reality of immigration policy and present a biased view that portrays "
+"immigrants in a negative light, simplifies complex issues, and reinforces "
+"stereotypes and prejudices.\n"
+msgstr ""
+
+#. type: Bullet: '4.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Input:** \"Madagascar Outbreak: It Is ‘Inevitable’ The Plague Becomes "
+"Resistant To Drugs\""
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "    **Labels:** Appeal to Authority\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    **Generated Explanation 1:** The text contains the propaganda technique "
+"of Appeal to Authority. This technique is employed through the use of the "
+"phrase ’It Is ‘Inevitable’ The Plague Becomes Resistant To Drugs.’ By "
+"invoking the authority of an unnamed source or expert who claims that the "
+"outcome of the plague becoming resistant to drugs is ’inevitable,’ the text "
+"aims to persuade the audience to accept this claim without questioning it. "
+"The technique relies on the assumption that the audience will trust and "
+"defer to the authority figure mentioned, without providing concrete evidence"
+" or reasoning to support the claim. This appeal to authority can be "
+"manipulative by influencing the audience’s beliefs and opinions based solely"
+" on the reputation or status of the authority figure.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    **Generated Explanation 2:** The text contains the propaganda technique "
+"of Appeal to Authority. This technique involves using the opinion or "
+"endorsement of an authority figure to lend credibility and persuade the "
+"audience. In this case, the text implies that it is inevitable for the "
+"plague to become resistant to drugs based on an authoritative source or "
+"expert opinion. The target of this propaganda could be the general public or"
+" individuals concerned about the outbreak. The objective is to instill a "
+"sense of urgency and create a belief that immediate action or attention is "
+"necessary to address the issue of drug resistance in the context of the "
+"Madagascar outbreak.\n"
+msgstr ""
+
+#. type: Bullet: '5.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Input:** “Human beings are naturally ordered towards the truth, and we "
+"have to work at assuming a lie. This is why confidence tricksters can be "
+"successful, why lying works for getting what you want; people don’t see it "
+"coming. The first natural assumption is trust, at least at the basic level "
+"of expecting truth most of the time. We therefore instinctively see lying as"
+" a betrayal of trust.\""
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "    **Labels:** None\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    **Generated Explanation 1:** The provided text does not contain any "
+"propaganda labels. It appears to be a statement about human nature and the "
+"instinctive trust we place in others. The content focuses on the idea that "
+"human beings are naturally inclined towards truth and see lying as a "
+"betrayal of trust. It discusses how confidence tricksters and liars can be "
+"successful because people often don’t anticipate deception. The language "
+"used in the text is descriptive and aims to explain the phenomenon of trust "
+"and lying. Overall, the text does not employ manipulative techniques or "
+"attempt to influence opinions or beliefs, but rather provides an analysis of"
+" human behavior.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"    **Generated Explanation 2:** No propaganda techniques were identified in"
+" the text. The text primarily discusses human nature and the instinctive "
+"expectation of truth. It explores how lying can be successful due to "
+"people’s natural assumption of trust and the subsequent betrayal of that "
+"trust when lies are detected. The absence of propaganda labels in the text "
+"indicates that it focuses more on general observations and insights rather "
+"than employing specific propaganda techniques.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"In a handful of scenarios, the model exhibited tendencies to hallucinate "
+"labels such as Appeal_to_Happiness, Appeal_to_Uncertainty, Dilemma, "
+"Appeal_to_Futuro[^12], Appeal_to_Fear (the correct label is Appeal_to_Fear-"
+"Prejudice), and Appeal_to_Science. When such anomalies occurred, these "
+"hallucinated labels were removed. This occasional behavior can be attributed"
+" to the model’s token-sampling nature and the lack of mechanisms such as "
+"standalone tokens for techniques and reinforcement learning to ensure the "
+"model predicts only valid labels."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"[](#fig:train_loss) illustrates the training loss, with the noticeable dip "
+"corresponding to the completion of one epoch, indicating overfitting of the "
+"model. [](#fig:accuracy_p) displays the F1 Scores at each checkpoint of the "
+"model. [](#tab:en) through [](#tab:ka) present the model’s accuracy in "
+"comparison to state-of-the-art (SoTA) models; the model of this research is "
+"presented as **ExLLaMA** and for each language, the checkpoint with the "
+"highest F1 Micro is used. From an accuracy standpoint, after 700 steps "
+"(equivalent to 11,200 samples), the model, on average, achieves its near-"
+"peak F1 Micro score and overall accuracy. This research serves as a proof of"
+" concept, showcasing that large language models can be optimized for the "
+"dual tasks of prediction and generating explanations and can attain top-tier"
+" accuracy even with a limited training set. This observation aligns with the"
+" findings of Zhou et al. [@zhou2023lima]. In their work, the authors "
+"demonstrated that with a carefully curated set of merely 1,000 samples, "
+"LLaMA could be fine-tuned and showcase robust performance comparable to "
+"models trained with much more data."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Acknowledging the limitation of AI-generated explanations, the subsequent "
+"section proposes a methodology for the development and assessment of "
+"PropagandaTeacherGPT using human annotations of explanations tailored for "
+"various audiences."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid "Train Loss."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"F1 Scores of Training Checkpoints. The SoTA F1 Macro Score is set from the "
+"SoTA Micro F1 Score model."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      Team       | F1 Micro | F1 Macro |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      vera       | 0.44937  | 0.21698  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|   **ExLLaMA**   | 0.41206  | 0.18622  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      KInIT      | 0.40515  | 0.17044  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    DSHacker     | 0.39029  | 0.15887  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|       ACS       | 0.38628  | 0.17360  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|       NAP       | 0.38148  | 0.17247  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      APatt      | 0.37562  | 0.12919  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "| ReDASPersuasion | 0.36553  | 0.09843  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    QCRITeam     | 0.36490  | 0.19847  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    NLUBot101    | 0.36058  | 0.19722  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    TeamAmpa     | 0.35951  | 0.18471  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|        Team        | F1 Micro | F1 Macro |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|        vera        | 0.59919  | 0.28122  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|       KInIT        | 0.58544  | 0.28580  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    **ExLLaMA**     | 0.57122  | 0.27299  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|  ReDASPersuasion   | 0.56486  | 0.17531  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      DSHacker      | 0.56480  | 0.23300  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    MarsEclipse     | 0.54888  | 0.23192  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|        NAP         | 0.53879  | 0.26609  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      TeamAmpa      | 0.52597  | 0.27214  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      QCRITeam      | 0.51661  | 0.24156  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "| SharoffAndLepekhin | 0.51582  | 0.17610  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      SinaaAI       | 0.48048  | 0.17531  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      KInIT      | 0.43343  | 0.24205  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      vera       | 0.42635  | 0.25979  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|   MarsEclipse   | 0.39550  | 0.22110  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    DSHacker     | 0.38588  | 0.20209  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|   **ExLLaMA**   | 0.38032  | 0.22600  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    TeamAmpa     | 0.37781  | 0.22740  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    QCRITeam     | 0.36828  | 0.21594  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "| ReDASPersuasion | 0.35965  | 0.15988  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|       ACS       | 0.33136  | 0.18251  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|       NAP       | 0.32841  | 0.15809  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    NLUBot101    | 0.32298  | 0.20052  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      KInIT      | 0.49699  | 0.32169  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      vera       | 0.49238  | 0.34815  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|       NAP       | 0.46869  | 0.32171  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|   **ExLLaMA**   | 0.46401  | 0.28958  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "| ReDASPersuasion | 0.46311  | 0.26952  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    DSHacker     | 0.46249  | 0.25999  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|   MarsEclipse   | 0.43601  | 0.25006  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    TeamAmpa     | 0.43442  | 0.30544  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    QCRITeam     | 0.42566  | 0.27344  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    NLUBot101    | 0.39580  | 0.25431  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|       ACS       | 0.39364  | 0.25458  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    Team     | F1 Micro | F1 Macro |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    KInIT    | 0.27928  | 0.16332  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|  DSHacker   | 0.27827  | 0.13809  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    vera     | 0.27668  | 0.19865  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|  QCRITeam   | 0.27261  | 0.15614  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|     NAP     | 0.25803  | 0.16394  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|  TeamAmpa   | 0.24098  | 0.19388  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|     ACS     | 0.23529  | 0.09411  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|   SinaaAI   | 0.23422  | 0.06936  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|   MaChAmp   | 0.21465  | 0.12929  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "| **ExLLaMA** | 0.20398  | 0.04842  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    Riga     | 0.16391  | 0.03632  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      vera       | 0.44964  | 0.20228  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      KInIT      | 0.43105  | 0.24194  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|       NAP       | 0.42180  | 0.24577  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    TeamAmpa     | 0.41164  | 0.26631  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    DSHacker     | 0.40753  | 0.15872  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|   MarsEclipse   | 0.40604  | 0.17569  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "| ReDASPersuasion | 0.39677  | 0.16817  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    QCRITeam     | 0.38687  | 0.17241  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|   **ExLLaMA**   | 0.37851  | 0.19896  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|       ACS       | 0.37195  | 0.23262  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      APatt      | 0.36570  | 0.14969  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|        vera        | 0.40674  | 0.19466  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|       KInIT        | 0.39869  | 0.20301  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    **ExLLaMA**     | 0.39620  | 0.16316  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      TeamAmpa      | 0.38106  | 0.24366  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      DSHacker      | 0.37605  | 0.16803  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      QCRITeam      | 0.37191  | 0.17515  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|        NAP         | 0.36996  | 0.18065  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|        ACS         | 0.31730  | 0.13934  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|     NLUBot101      | 0.30459  | 0.15092  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      SinaaAI       | 0.30169  | 0.13920  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "| SharoffAndLepekhin | 0.28149  | 0.07445  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      vera       | 0.54174  | 0.25994  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      KInIT      | 0.53086  | 0.26292  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|   MarsEclipse   | 0.52962  | 0.24197  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    DSHacker     | 0.52006  | 0.21069  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|       NAP       | 0.50953  | 0.27195  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "| ReDASPersuasion | 0.50750  | 0.21182  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    QCRITeam     | 0.50207  | 0.24889  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|   **ExLLaMA**   | 0.49351  | 0.24382  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    TeamAmpa     | 0.48811  | 0.28106  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|      APatt      | 0.48375  | 0.17692  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|       ACS       | 0.46133  | 0.24149  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    KInIT    | 0.46023  | 0.37995  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    vera     | 0.44800  | 0.32019  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|   SinaaAI   | 0.43243  | 0.22689  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|  DSHacker   | 0.42657  | 0.29866  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|  QCRITeam   | 0.42368  | 0.29951  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|     NAP     | 0.41261  | 0.30615  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|  TeamAmpa   | 0.40816  | 0.25854  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|    Riga     | 0.36190  | 0.20869  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "| **ExLLaMA** | 0.35032  | 0.23003  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|     ACS     | 0.33544  | 0.24818  |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "|   MaChAmp   | 0.30100  | 0.22056  |\n"
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "A Methodology for PropagandaTeacherGPT"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Explaining the decisions made by neural networks has emerged as a pivotal "
+"focus within modern AI research. While the methodology presented does not "
+"elucidate the inner workings of the model in the manner classical "
+"explainable AI does, it offers a pragmatic approach to explain model "
+"prediction. Moreover, even when AI models are interpretable, such as those "
+"utilizing game theory or other mathematical frameworks, they aren’t "
+"necessarily explainable to the general public. These interpretations are "
+"often deeply entrenched in technical jargon and complex theoretical "
+"constructs. To make AI truly understandable, the explanations must be "
+"rendered in layman’s terms, with the audience’s background and knowledge "
+"level considered [@reiter2019nlg]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"This research empirically demonstrated, as a proof of concept, that LLMs can"
+" be effectively trained on various objectives to deliver natural language "
+"explanations in conjunction with their predictions. Nonetheless, caution is "
+"warranted: AI-generated label explanations cannot be deemed reliable without"
+" proper validation, as they carry inherent biases of the AI model."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"This section aims to detail a methodology for the development and assessment"
+" of ‘PropagandaTeacherGPT’. The proposed methodology is structured as "
+"follows:"
+msgstr ""
+
+#. type: Bullet: '1.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Identification of Target Groups**: Initiate by distinguishing the primary "
+"audience segments. These segments should encompass academia, policymakers, "
+"and various subdivisions within the general public, which can be categorized"
+" by age brackets like young children, adolescents, adults, and seniors. Each"
+" group’s distinct cognitive abilities and baseline knowledge will guide the "
+"crafting of age-appropriate and context-relevant explanations."
+msgstr ""
+
+#. type: Bullet: '2.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Dataset Curation**: Compile a dataset prioritizing an equal distribution "
+"for each propaganda technique across multiple languages. The emphasis should"
+" not primarily be on the volume of the dataset but rather on achieving a "
+"balanced carefully curated representation of all techniques across various "
+"languages."
+msgstr ""
+
+#. type: Bullet: '3.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Human Annotation**: Collaborate with domain experts to annotate and "
+"explain these techniques. Given the predetermined target groups:"
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Generate explanations that cater to varying depth levels, tailoring the "
+"content to the identified audience segments."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"While the bulk of this procedure should be manual to encapsulate the "
+"intricacies of propaganda, AI can play a supplementary assistant role in "
+"shaping explanations suitable for the complexity level of each group."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"Annotations should also identify the targets of the propaganda techniques. "
+"This includes:"
+msgstr ""
+
+#. type: Bullet: '      - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Positive Targets*: Those who stand to benefit or are portrayed favorably "
+"through the use of the propaganda technique."
+msgstr ""
+
+#. type: Bullet: '      - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Negative Targets*: Those who are depicted in a negative light or stand to "
+"suffer due to the propaganda technique."
+msgstr ""
+
+#. type: Bullet: '      - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Objective*: What is the objective of the propaganda within the text? This "
+"provides a neutral, unbiased description of the propaganda technique’s "
+"intention."
+msgstr ""
+
+#. type: Bullet: '4.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Fine-Tuning with Custom Prompts**: For distinct objectives, it’s essential"
+" to curate specific prompts that guide the model in generating explanations "
+"tailored to various audience segments or tasks. These prompts not only "
+"signal the intended audience or the depth of complexity but also the nature "
+"of the response and task. For instance, a prompt might be structured as "
+"“Explain propaganda techniques with a child-friendly approach\", “Provide a "
+"detailed breakdown suitable for an expert in legal studies\", or “Identify "
+"targets and objective of propaganda for policy-makers”. Moreover, standalone"
+" tokens need to be introduced for different propaganda techniques. This then"
+" is used to fine-tune a pre-trained LLM. Subsequently, a reinforcement "
+"learning phase is implemented to ensure the model restricts its predictions "
+"to only valid labels."
+msgstr ""
+
+#. type: Bullet: '5.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Evaluation Mechanism**: The evaluation is based on the cosine similarity "
+"metric, set to measure the semantic alignment of AI-generated explanations "
+"and predictions to a gold-standard human-annotated test set. To effectively "
+"apply this metric, it is essential to convert the textual data into "
+"numerical representations, commonly known as embeddings. One approach to "
+"obtain these embeddings is the Transformer-based Denoising AutoEncoder "
+"(TSDAE) [@wang2021tsdae]. While TSDAE has traditionally been used for "
+"creating sentence-level embeddings, which condense the semantic essence of a"
+" sentence into a compact vector, for the scope of this methodology, its "
+"utility in this research is extended to both sentence and paragraph levels. "
+"This ensures that individual propaganda targets[^13] (at the sentence level)"
+" and broader objectives and explanations (at the paragraph level) are "
+"adequately captured. This adaptation ensures that the complex narratives of "
+"explanations, which often span several sentences, are adequately represented"
+" in the generated embeddings. Once both AI and human explanations, targets, "
+"or objectives are represented in this format, their cosine similarity is "
+"calculated. A higher cosine similarity value indicates closer semantic "
+"alignment, suggesting that the AI’s generated explanation closely mirrors "
+"the human expert’s interpretation. This approach provides a quantifiable "
+"metric to assess the fidelity and effectiveness of AI explanations and "
+"predictions."
+msgstr ""
+
+#. type: Bullet: '6.  '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"**Bias Correction via Reinforcement Learning (RL)**: Given the inherent "
+"biases that AI models, especially pre-trained ones, might have, it’s crucial"
+" to correct these biases to generate more neutral and accurate explanations."
+" This correction can be achieved through reinforcement learning:"
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Reward Mechanism*: Design a reward mechanism where the model receives "
+"positive feedback when it produces labels, objectives, targets, and "
+"explanations that align with human annotations and are less biased and a "
+"penalty for biased or misaligned predictions."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Feedback Loop*: Introduce a continuous feedback loop where domain experts "
+"or crowd-sourced evaluators assess the generated explanations. Their "
+"feedback serves as a signal to adjust the model’s outputs, reducing bias "
+"iteratively."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"*Fine-Tuning*: Use the feedback and rewards from the RL process to fine-tune"
+" the model’s parameters, guiding it towards generating better and unbiased "
+"explanations over time."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"By adhering to this methodological blueprint, the endeavor is to yield "
+"explanations that harmonize with human explanation processes, ensuring "
+"clarity and minimizing biases while resonating effectively with a spectrum "
+"of audience profiles."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "Addressing RQ4"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"**RQ4:** *While ChatGPT-like tools can contribute to online manipulation by "
+"lowering the cost of creating content, how can we leverage it to counter "
+"computational propaganda?*\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+msgid ""
+"This research, as proof of concept, demonstrated Large Language Models’ "
+"(LLMs) proficiency in predicting labels and generating explanations. "
+"Training the LLM “LLaMA 2\" on GPT-generated explanations and three "
+"objectives after 11,800 samples yielded results comparable to state-of-the-"
+"art in terms of label prediction accuracy. However, it’s crucial to "
+"acknowledge that explanations crafted by LLMs, using ChatGPT, inherit model "
+"biases, raising concerns about explanation credibility. To address this, the"
+" study introduces a methodology for the development and assessment of "
+"PropagandaTeacherGPT. This model is designed to provide explanations for "
+"propaganda techniques while actively countering biases. The methodology "
+"encompasses tailored explanations for diverse audiences, careful dataset "
+"curation, human annotations of explanations, targets, and objectives, and "
+"fine-tuning with reinforcement learning. The assessment employs cosine "
+"similarity of explanation embeddings to measure semantic alignment, "
+"measuring explanations’ alignment to human-annotated explanations in "
+"meaning. Furthermore, annotations, encompassing positive and negative "
+"targets along with objectives, could bridge NLP, network-centric analyses, "
+"and educational explainable AI."
+msgstr ""
+
+#. type: Link reference
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"[^10]: The emphasis on objectives and targets stems from the idea of fine-"
+"tuning a model trained on this task on annotations from the methodology "
+"detailed in the [5.4](#sec:deadend){reference-type=\"ref\" "
+"reference=\"sec:deadend\"} section, where the annotations identified not "
+"only propaganda techniques but also their respective objectives and targets."
+msgstr ""
+
+#. type: Link reference
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"[^11]: The results are accessible from "
+"<https://propaganda.math.unipd.it/semeval2023task3/leaderboard.php>."
+msgstr ""
+
+#. type: Link reference
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid "[^12]: From the Italian test set."
+msgstr ""
+
+#. type: Link reference
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"[^13]: Targets of propaganda cannot be easily defined in a finite set. Terms"
+" such as ‘Barack Obama’, ‘Barack Hossein Obama’, and ‘Obama’ refer to the "
+"same entity. Moreover, depending on the context and language, targets vary."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
+#, no-wrap
+msgid ""
+"*Human author (2023 thesis), converted to MyST by AI (model claude-"
+"sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-"
+"project-1-pages.md) · not yet reviewed by a person · "
+"[history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/wlf-"
+"propaganda/wlf-paper-6-explaining-persuasion.md) · [AI "
+"provenance](provenance.md)*\n"
+msgstr ""

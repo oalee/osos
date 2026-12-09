@@ -1,0 +1,112 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: projects/wlf-propaganda/wlf-process-log.md
+#, no-wrap
+msgid "Process log"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-process-log.md
+msgid ""
+"Draft based on a 2023 master's thesis. It is being revised into a paper in "
+"the open and will change."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-process-log.md
+#, no-wrap
+msgid "| Date | What happened |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-process-log.md
+#, no-wrap
+msgid ""
+"| 2026-12-09 | Thesis imported as the starting draft of the paper (converted"
+" from LaTeX). |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-process-log.md
+#, no-wrap
+msgid "| 2023-08-25 | Last version of the thesis source. |\n"
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-process-log.md
+#, no-wrap
+msgid "Next steps"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-process-log.md
+msgid "The planned revisions, described in [Method](wlf-method.md):"
+msgstr ""
+
+#. type: Bullet: '1. '
+#: projects/wlf-propaganda/wlf-process-log.md
+msgid ""
+"Neutral event terms for collection or filtering; partisan slogans only for "
+"labelling."
+msgstr ""
+
+#. type: Bullet: '2. '
+#: projects/wlf-propaganda/wlf-process-log.md
+msgid ""
+"Group proportions reported from the neutral subset, with the full data as a "
+"sensitivity check."
+msgstr ""
+
+#. type: Bullet: '3. '
+#: projects/wlf-propaganda/wlf-process-log.md
+msgid "Reconstruct the lost search terms from the data."
+msgstr ""
+
+#. type: Bullet: '4. '
+#: projects/wlf-propaganda/wlf-process-log.md
+msgid "Label users by the share of their tweets with ideological hashtags."
+msgstr ""
+
+#. type: Bullet: '5. '
+#: projects/wlf-propaganda/wlf-process-log.md
+msgid "Score cluster contamination and grid-search the key settings."
+msgstr ""
+
+#. type: Bullet: '6. '
+#: projects/wlf-propaganda/wlf-process-log.md
+msgid "Show that group proportions are robust near the chosen settings."
+msgstr ""
+
+#. type: Bullet: '7. '
+#: projects/wlf-propaganda/wlf-process-log.md
+msgid "Detect bursts with a standard method such as Kleinberg's algorithm."
+msgstr ""
+
+#. type: Bullet: '8. '
+#: projects/wlf-propaganda/wlf-process-log.md
+msgid "Hand-label a few hundred tweets to validate the hashtag labels."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-process-log.md
+#, no-wrap
+msgid ""
+"*Made with AI (model claude-sonnet-5-5) from [prompt "
+"04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet"
+" reviewed by a person · "
+"[history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/wlf-"
+"propaganda/wlf-process-log.md) · [AI provenance](provenance.md)*\n"
+msgstr ""

@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 var LADDER=['simple','teen','adult','expert'];
-var RESEARCH_URL='http://127.0.0.1:8091/osos-overview/';
+function researchUrl(){return '/'+lang+'/osos-overview/'} // same site, current language
 var main=document.getElementById('main'),live=document.getElementById('live'),
     langBtn=document.getElementById('langBtn'),homeBtn=document.getElementById('homeBtn');
 var lang=null,data={},state={view:'home',level:'simple',i:0};
@@ -153,7 +153,7 @@ function end(){
   var bk=$('button','btn',(lang==='fa'?'→ ':'← ')+u.back);bk.addEventListener('click',prev);
   var ag=$('button','btn primary',u.again);ag.addEventListener('click',function(){go('story',{level:'simple',i:0})});
   nav.appendChild(bk);nav.appendChild(ag);w.appendChild(nav);
-  var q=$('p','quietlink');var l=$('a',null,u.research);l.href=RESEARCH_URL;q.appendChild(l);w.appendChild(q);
+  var q=$('p','quietlink');var l=$('a',null,u.research);l.href=researchUrl();q.appendChild(l);w.appendChild(q);
   main.appendChild(w);announce(u.end_h);
 }
 function showVideo(panel){

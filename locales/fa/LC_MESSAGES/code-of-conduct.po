@@ -1,0 +1,267 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Title #
+#: code-of-conduct.md
+#, fuzzy, no-wrap
+msgid "Code of conduct"
+msgstr "آیین‌نامه‌ی رفتاری"
+
+#. type: Plain text
+#: code-of-conduct.md
+#, no-wrap
+msgid ""
+"**Version 0.1.** This is the first version. It is itself a document on OSOS."
+" It can be changed through the same open process as the research: anyone can"
+" suggest an edit, and each decision is recorded.\n"
+msgstr ""
+
+#. type: Plain text
+#: code-of-conduct.md
+msgid "OSOS runs in the open, so its rules and its moderation are public too."
+msgstr ""
+
+#. type: Title ##
+#: code-of-conduct.md
+#, no-wrap
+msgid "Principles"
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid ""
+"**We moderate behaviour, not opinions.** Unpopular positions are welcome if "
+"they are argued with respect. Insults, threats, doxxing and spam are not."
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid ""
+"**Hide, don't delete.** Moderated content is collapsed with a reason. Anyone"
+" can check whether moderation was fair."
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid ""
+"**AI assists, people decide.** AI may flag spam, insults and duplicates. "
+"Every removal or penalty needs a human decision."
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid ""
+"**Moderation is public.** Every action goes in a public moderation log: what"
+" was done, why, and by which role. Personal data is left out."
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid ""
+"**Anyone affected can appeal.** An appeal goes to someone other than the "
+"original moderator. Appeals are logged too."
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid "**No real names are required.** Pseudonyms are fine."
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid ""
+"**Private information is removed.** If someone posts private information by "
+"mistake, it is removed."
+msgstr ""
+
+#. type: Title ##
+#: code-of-conduct.md
+#, no-wrap
+msgid "Protecting people at risk"
+msgstr ""
+
+#. type: Plain text
+#: code-of-conduct.md
+msgid ""
+"Some participants have family in authoritarian countries. Identifying them "
+"can put those families in danger. For this reason:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid "Do not try to find out who a pseudonymous person is."
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid ""
+"Do not share identifying details about anyone, including details about their"
+" family."
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid ""
+"Do not pressure anyone to reveal who they are, where they live or whom they "
+"know."
+msgstr ""
+
+#. type: Plain text
+#: code-of-conduct.md
+msgid "Breaking these rules is treated as doxxing."
+msgstr ""
+
+#. type: Title ##
+#: code-of-conduct.md
+#, no-wrap
+msgid "What is not allowed"
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid "Insults, harassment and personal attacks"
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid "Threats of any kind"
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid "Doxxing: publishing someone's private or identifying information"
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid "Trying to unmask a pseudonymous participant"
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid "Pressuring people to reveal their identity or location"
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid "Spam, advertising and repeated duplicate posts"
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid ""
+"Posting private information about others, even by mistake (it will be "
+"removed)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: code-of-conduct.md
+msgid "Pretending to be another person"
+msgstr ""
+
+#. type: Plain text
+#: code-of-conduct.md
+msgid ""
+"Disagreeing with a paper, an author or a moderator is allowed. Criticise the"
+" argument, not the person."
+msgstr ""
+
+#. type: Title ##
+#: code-of-conduct.md
+#, no-wrap
+msgid "What happens if the rules are broken"
+msgstr ""
+
+#. type: Bullet: '1. '
+#: code-of-conduct.md
+msgid ""
+"**Flag.** Anyone can report a post. AI may also flag it. A flag is not a "
+"decision."
+msgstr ""
+
+#. type: Bullet: '2. '
+#: code-of-conduct.md
+msgid ""
+"**Human review.** A moderator looks at the content and decides. Only a "
+"person can act."
+msgstr ""
+
+#. type: Bullet: '3. '
+#: code-of-conduct.md
+msgid ""
+"**Hide or remove.** The content is collapsed with a reason. Private "
+"information is removed. Content is hidden, not deleted, wherever safe."
+msgstr ""
+
+#. type: Bullet: '4. '
+#: code-of-conduct.md
+msgid ""
+"**Log.** The action is added to the public moderation log, without personal "
+"data."
+msgstr ""
+
+#. type: Bullet: '5. '
+#: code-of-conduct.md
+msgid ""
+"**Further steps.** For repeated or serious breaches, a person may limit or "
+"end an account's access. This is logged too."
+msgstr ""
+
+#. type: Bullet: '6. '
+#: code-of-conduct.md
+msgid ""
+"**Appeal.** The affected person can appeal. Someone other than the original "
+"moderator decides, and the result is logged."
+msgstr ""
+
+#. type: Title ##
+#: code-of-conduct.md
+#, no-wrap
+msgid "Who moderates"
+msgstr ""
+
+#. type: Plain text
+#: code-of-conduct.md
+msgid ""
+"At the start, the founder moderates under this code of conduct. Later, "
+"moderation is meant to move to rotating or elected moderators, with appeals,"
+" and then a random panel."
+msgstr ""
+
+#. type: Title ##
+#: code-of-conduct.md
+#, no-wrap
+msgid "Changing this code"
+msgstr ""
+
+#. type: Plain text
+#: code-of-conduct.md
+msgid ""
+"This is version 0.1. To suggest a change, follow the open process described "
+"on the [contribute page](contribute.md)."
+msgstr ""
+
+#. type: Plain text
+#: code-of-conduct.md
+#, no-wrap
+msgid ""
+"*Made with AI (model claude-sonnet-5-5) from [prompt "
+"02](/provenance/prompts/02-write-contribute-and-explainer-content.md) · not "
+"yet reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/code-"
+"of-conduct.md) · [AI provenance](provenance.md)*\n"
+msgstr ""

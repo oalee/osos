@@ -1,0 +1,37 @@
+/* Direction and font fixes for right-to-left languages that the book theme lacks.
+   Everything is scoped to html[dir="rtl"]; English pages are not affected.
+   The page direction itself comes from <html dir="rtl"> (set in the post-build step). */
+@import url(/assets/vazirmatn.css);
+
+html[dir="rtl"] body {
+  font-family: Vazirmatn, Tahoma, sans-serif;
+  line-height: 1.9;
+}
+
+/* code, math and URLs stay left-to-right */
+html[dir="rtl"] pre,
+html[dir="rtl"] code,
+html[dir="rtl"] .katex {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+/* lists: the theme pads on the left */
+html[dir="rtl"] article ul,
+html[dir="rtl"] article ol {
+  padding-right: 1.5em;
+  padding-left: 0;
+}
+
+html[dir="rtl"] article blockquote {
+  border-right: 4px solid currentColor;
+  border-left: 0;
+  padding-right: 1em;
+  padding-left: 0;
+}
+
+html[dir="rtl"] article th,
+html[dir="rtl"] article td {
+  text-align: right;
+}

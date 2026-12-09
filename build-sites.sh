@@ -1,23 +1,56 @@
 #!/bin/sh
-# Build the English site and the Farsi site, merge them, restart the preview.
-# English: http://127.0.0.1:8091/   Farsi: http://127.0.0.1:8091/fa/
+# Build the multilingual OSOS site: /en/... and /fa/... with identical paths, / chooses a language.
+#
+#   English MyST pages in site/  --(po4a + locales/fa PO files)-->  Farsi MyST project  --> mystmd
+#
+# Steps: 1 refresh generated pages and PO files   2 write English + Farsi work trees
+#        3 mystmd build of each (BASE_URL=/en, /fa)   4 merge + post-build (lang/dir/hreflang, switcher)
+#        5 Learn view, provenance, assets   6 restart the preview.
+# FORGE_BASE: public base of the read-only Git record used in "history" links (default below).
 set -e
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-build() { # dir [extra docker args]
-  d="$1"; shift
-  sg docker -c "docker run --rm --sysctl net.ipv6.conf.all.disable_ipv6=1 --user 1000:1000 -e HOME=/tmp -e npm_config_cache=/tmp/.npm $* -v $d:/site -w /site node:22-slim npx -y mystmd build --html"
+export FORGE_BASE="${FORGE_BASE:-https://ososcience.duckdns.org/git}"
+export SITE_URL="${SITE_URL:-https://ososcience.duckdns.org}"   # public origin (hreflang, sitemaps, cross-language links)
+DIST="$ROOT/site/_build/html"
+WORK="$ROOT/site/_build/work"
+
+i18n() { # run a python script in the translation tooling image (po4a, gettext, polib)
+  sg docker -c "docker run --rm --user 1000:1000 -e HOME=/tmp -e FORGE_BASE=$FORGE_BASE -e SITE_URL=$SITE_URL -v $ROOT:/osos -w /osos osos-i18n python3 $*"
 }
-# 1. translation status and provenance pages
-# Project pages come from each project's own repository (single source of truth).
+myst() { # work-tree base-url
+  sg docker -c "docker run --rm --sysctl net.ipv6.conf.all.disable_ipv6=1 --user 1000:1000 -e HOME=/tmp -e npm_config_cache=/tmp/.npm -e BASE_URL=$2 -v $1:/site -w /site node:22-slim npx -y mystmd build --html"
+}
+
+# 0. tooling image (cached after the first run)
+sg docker -c "docker build -q -t osos-i18n $ROOT/i18n" >/dev/null
+
+# 1. project pages come from each project's own repository; PO files follow the English pages
 rsync -a --delete --exclude _build /home/al/claude/osos-projects/wlf-propaganda/paper/ "$ROOT/site/projects/wlf-propaganda/"
-python3 "$ROOT/check-translations.py"
-# 2. builds
-build "$ROOT/site"
-build "$ROOT/site-fa" "-e BASE_URL=/fa"
-# 3. merge: Farsi under /fa, provenance prompts as static files
-rm -rf "$ROOT/site/_build/html/fa" "$ROOT/site/_build/html/provenance"
-cp -r "$ROOT/site-fa/_build/html" "$ROOT/site/_build/html/fa"
-mkdir -p "$ROOT/site/_build/html/provenance"
-cp -r "$ROOT/provenance/." "$ROOT/site/_build/html/provenance/"
-# 4. restart preview
+i18n i18n/i18n.py update            # new/changed English sentences become untranslated/fuzzy in locales/*
+i18n check-translations.py          # statistics page site/translations.md and site/provenance.md
+i18n i18n/i18n.py lint              # English -> PO -> English must be lossless
+
+# 2. work trees: English as is, Farsi = English + PO (fallback to English where untranslated or fuzzy)
+rm -rf "$WORK"
+i18n i18n/i18n.py build
+
+# 3. builds
+myst "$WORK/en" /en
+myst "$WORK/fa" /fa
+
+# 4. merge under /en and /fa, then fix lang/dir/hreflang and add the language switcher
+rm -rf "$DIST"
+mkdir -p "$DIST"
+cp -r "$WORK/en/_build/html" "$DIST/en"
+cp -r "$WORK/fa/_build/html" "$DIST/fa"
+python3 "$ROOT/postbuild.py" "$DIST"
+
+# 5. shared static files: assets (font, i18n.js/css), AI provenance prompts, Learn view
+# provenance/ is copied verbatim (never rewritten) to /provenance-files/; /provenance/ is only a redirect to the Provenance page
+mkdir -p "$DIST/provenance-files" "$DIST/learn"
+cp -r "$ROOT/assets" "$DIST/assets"
+cp -r "$ROOT/provenance/." "$DIST/provenance-files/"
+cp -r "$ROOT/learn/." "$DIST/learn/"
+
+# 6. restart preview (serves site/_build/html)
 sg docker -c "docker restart osos-site"

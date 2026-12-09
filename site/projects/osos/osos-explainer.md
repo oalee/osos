@@ -91,7 +91,7 @@ When an author publishes, the version is exported to Git, archived with a DOI, a
 
 Transparency is not one cell of the grid. Every artifact carries its history, who or which AI made it, the prompt, and its review status. Most readers will pick a summary or explainer at their level. Researchers go on to the paper, method, data and code, and reviews. Where data is private, outsiders send code that runs on it.
 
-**The public's role.** The public is not an afterthought. The education site is the main way most people will meet the work. Readers can see who reviewed it and which problems were found. They can sign in, optionally and with a pseudonym, to ask a question or flag an error. Authors answer in public, and a good question can become an edit credited to the reader. Contributors can become co-authors, reviewers are acknowledged, and resolving a problem counts for more than finding it.
+**The public's role.** The public is not an afterthought. The education site is the main way most people will meet the work. Readers can see who reviewed it and which problems were found. Planned: they will be able to ask a question or flag an error, optionally with a pseudonym. Authors answer in public, and a good question can become an edit credited to the reader. Contributors can become co-authors, reviewers are acknowledged, and resolving a problem counts for more than finding it.
 
 **Open science.** OSOS puts into practice the UNESCO Recommendation on Open Science (2021). Papers, explainers, code and data are free to read and reuse under open licences. The tools can be self-hosted, so no one owns the platform. Citizens take part. Several languages are supported, Persian first. OSOS also opens the process itself, not only the results.
 
@@ -145,4 +145,4 @@ The MVP gate is one supervisor review round completed in the editor and at least
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt](/provenance/prompts/15-update-explainers-and-learn-to-new-model.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/osos/osos-explainer.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt](/provenance/prompts/15-update-explainers-and-learn-to-new-model.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-explainer.md) · [AI provenance](provenance.md)*

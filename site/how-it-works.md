@@ -37,7 +37,7 @@ Transparency is not an axis. Every artifact in every cell carries its history, w
 
 ## The workflow
 
-Writing, comments, suggestions and review all happen in the shared editor (Fidus Writer). You sign in there with email or ORCID. The result is published to the public record automatically. The public record is read-only: nobody edits it directly. A local test editor runs at http://127.0.0.1:8000.
+We are currently testing writing and review tools. When contribution opens, you will be able to review, suggest fixes, translate and propose projects without a GitHub account. The public record is read-only: nobody edits it directly. What follows is the planned workflow.
 
 The editor is where people work; the Git repository is the public record; everything the public sees is built from that record. The only custom code is the glue: export on publish, the site build, and the experiment runs.
 
@@ -50,13 +50,13 @@ How the pieces fit together.
 2. Co-authors and reviewers are invited by email. They comment, tag each comment as a problem, a question or a suggestion, and propose fixes.
 3. The author accepts or rejects suggestions and replies to each, so the reason is on record.
 4. Publishing a version exports it to Git, archives it on Zenodo with a DOI, and rebuilds the public site and explainer.
-5. Readers arrive with no sign-in, read the one-liner and explainer, and go deeper if they like. They can sign in to ask a question or flag an error. Authors answer in public.
+5. Readers arrive with no sign-in, read the one-liner and explainer, and go deeper if they like. Planned: they can ask a question or flag an error, and authors answer in public.
 
 ## Transparency
 
 OSOS is run in the open from day one. Its decisions, rules, money and moderation are public, just like the research on it.
 
-- [Every page has a public history of changes.](http://127.0.0.1:3001/osos/osos/commits/branch/main)
+- [Every page has a public history of changes.](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)
 - Every suggestion, comment, problem, fix and decision is recorded in the project's process log.
 - The platform's code, design documents and decision log are public. Costs, donations and spending are to appear in a public ledger.
 - AI use is disclosed: every page says in its footer which AI model made it and links to the exact prompt. The full list is on the [AI provenance](provenance.md) page.
@@ -85,4 +85,4 @@ See the [projects](projects.md), or [start a project](start-a-project.md).
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/how-it-works.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-it-works.md) · [AI provenance](provenance.md)*

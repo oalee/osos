@@ -65,4 +65,4 @@ This is version 0.1. To suggest a change, follow the open process described on t
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 02](/provenance/prompts/02-write-contribute-and-explainer-content.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/code-of-conduct.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt 02](/provenance/prompts/02-write-contribute-and-explainer-content.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/code-of-conduct.md) · [AI provenance](provenance.md)*

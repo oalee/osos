@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSOS MVP: plan and progress</title>
+<style>
+  :root {
+    --bg: #faf9f7; --panel: #ffffff; --fg: #1f1e1c; --muted: #6b6862; --line: #e4e1db;
+    --done: #2f8a4c; --doing: #2f6fd6; --blocked: #c0392b; --todo: #a8a49c; --bar-bg: #eeebe5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1b1a19; --panel: #242321; --fg: #ece9e4; --muted: #a29e97; --line: #3a3835;
+      --done: #5cbf7a; --doing: #6ea2ff; --blocked: #ff7a6b; --todo: #77736c; --bar-bg: #34322f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font: 400 30px/1.2 Georgia, "Times New Roman", serif; margin: 0 0 6px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 32px 0 12px; font-weight: 600; }
+  .lead { font-size: 17px; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+  .big { font: 400 28px/1.1 Georgia, serif; font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; background: var(--bar-bg); border-radius: 4px; overflow: hidden; margin: 10px 0 6px; display: flex; }
+  .bar span { display: block; height: 100%; transition: width .4s ease; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .s-Done { --c: var(--done); } .s-In-progress { --c: var(--doing); } .s-Blocked { --c: var(--blocked); } .s-To-do { --c: var(--todo); }
+  .pill { display: inline-flex; align-items: center; font-size: 12.5px; padding: 2px 9px; border-radius: 999px;
+    border: 1px solid var(--c); color: var(--c); white-space: nowrap; }
+  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); margin-right: 6px; }
+  .s-In-progress.pill::before { animation: pulse 1.4s infinite; }
+  @media (prefers-reduced-motion: reduce) { .s-In-progress.pill::before { animation: none; } }
+  @keyframes pulse { 50% { opacity: .25; } }
+  .now { border-left: 3px solid var(--doing); }
+  .now ul { margin: 6px 0 0; padding-left: 18px; }
+  .checks { display: grid; gap: 8px; }
+  .check { display: flex; justify-content: space-between; gap: 12px; }
+  .check b { font-weight: 600; }
+  .ok { color: var(--done); } .bad { color: var(--blocked); } .wait { color: var(--doing); }
+  pre { margin: 10px 0 0; padding: 10px; background: var(--bar-bg); border-radius: 8px; font-size: 12px;
+    line-height: 1.45; overflow-x: auto; white-space: pre; max-height: 220px; overflow-y: auto; }
+  .tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  tr.phase td { background: var(--bar-bg); font-weight: 600; font-size: 13px; }
+  tr:last-child td { border-bottom: 0; }
+  td.note { color: var(--muted); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .legend span { display: inline-flex; align-items: center; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 6px; display: inline-block; }
+</style>
+</head>
+<body>
+<main>
+  <h1>OSOS MVP: plan and progress</h1>
+  <p class="lead" id="lead">Loading…</p>
+  <p class="meta" id="meta"></p>
+
+  <h2>Now</h2>
+  <div class="grid">
+    <div class="card now" id="now"><h3>In progress</h3><ul id="now-list"></ul></div>
+    <div class="card">
+      <h3>Live checks</h3>
+      <div class="checks">
+        <div class="check"><span>Fidus Writer container</span><b id="c-container">…</b></div>
+        <div class="check"><span>Editor at localhost:8000</span><b id="c-web">…</b></div>
+        <div class="check"><span>Build log updated</span><b id="c-build">…</b></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Progress by phase</h2>
+  <div class="grid" id="phases"></div>
+  <div class="legend">
+    <span class="s-Done"><i></i>Done</span>
+    <span class="s-In-progress"><i></i>In progress</span>
+    <span class="s-Blocked"><i></i>Blocked</span>
+    <span class="s-To-do"><i></i>To do</span>
+  </div>
+
+  <h2>Build log (last lines)</h2>
+  <div class="card"><pre id="log">…</pre></div>
+
+  <h2>All steps</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Step</th><th>Status</th><th>Note</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const cls = (s) => "s-" + s.replace(/\s+/g, "-");
+const ago = (iso) => {
+  if (!iso) return "never";
+  const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
+  if (s < 60) return Math.round(s) + " s ago";
+  if (s < 3600) return Math.round(s / 60) + " min ago";
+  return Math.round(s / 3600) + " h ago";
+};
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "class" ? (e.className = v) : e.setAttribute(k, v);
+  for (const k of kids) e.append(k);
+  return e;
+};
+const ORDER = ["Done", "In progress", "Blocked", "To do"];
+
+function render(d) {
+  const plan = d.plan;
+  const done = plan.filter((r) => r.status === "Done").length;
+  const doing = plan.filter((r) => r.status === "In progress");
+  $("lead").textContent = `${done} of ${plan.length} steps done. ` +
+    (doing.length ? `Now: ${doing.map((r) => r.step.toLowerCase()).join("; ")}.` : "Nothing in progress.");
+  $("meta").textContent = `Plan updated ${ago(d.plan_modified)} · page refreshed ${new Date(d.now).toLocaleTimeString()}`;
+
+  $("now-list").replaceChildren(...(doing.length ? doing : [{ step: "Nothing right now", note: "" }])
+    .map((r) => el("li", {}, r.step, r.note ? el("div", { class: "meta" }, r.note) : "")));
+
+  const c = d.container.state;
+  $("c-container").textContent = c;
+  $("c-container").className = c === "running" ? "ok" : c === "not created" ? "wait" : "bad";
+  $("c-web").textContent = d.web.ok ? `up (${d.web.code})` : "not reachable";
+  $("c-web").className = d.web.ok ? "ok" : "wait";
+  $("c-build").textContent = d.build.exists ? ago(d.build.modified) : "no log";
+  $("log").textContent = d.build.lines.join("\n") || "No build log.";
+
+  const phases = [];
+  for (const r of plan) {
+    let p = phases.find((x) => x.name === r.phase);
+    if (!p) phases.push((p = { name: r.phase, rows: [] }));
+    p.rows.push(r);
+  }
+  $("phases").replaceChildren(...phases.map((p) => {
+    const n = p.rows.length, k = p.rows.filter((r) => r.status === "Done").length;
+    const bar = el("div", { class: "bar", role: "img", "aria-label": `${k} of ${n} done` },
+      ...ORDER.map((s) => {
+        const w = (p.rows.filter((r) => r.status === s).length / n) * 100;
+        const span = el("span", { class: cls(s) });
+        span.style.width = w + "%"; span.style.background = "var(--c)";
+        return span;
+      }));
+    return el("div", { class: "card" }, el("h3", {}, p.name.replace(/^\d+\s*/, "")),
+      el("div", { class: "big" }, `${k} / ${n}`), bar, el("div", { class: "meta" }, "steps done"));
+  }));
+
+  const rows = [];
+  for (const p of phases) {
+    rows.push(el("tr", { class: "phase" }, el("td", { colspan: "3" }, p.name)));
+    for (const r of p.rows) rows.push(el("tr", {}, el("td", {}, r.step),
+      el("td", {}, el("span", { class: "pill " + cls(r.status) }, r.status)),
+      el("td", { class: "note" }, r.note || "")));
+  }
+  $("rows").replaceChildren(...rows);
+}
+
+async function tick() {
+  try {
+    const r = await fetch("/api/status", { cache: "no-store" });
+    render(await r.json());
+  } catch (e) {
+    $("meta").textContent = "Dashboard server not reachable. Start it with: python3 server.py";
+  }
+}
+tick();
+setInterval(tick, 3000);
+</script>
+</body>
+</html>

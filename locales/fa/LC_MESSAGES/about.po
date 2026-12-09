@@ -1,0 +1,199 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Title #
+#: about.md
+#, fuzzy, no-wrap
+msgid "About, governance and transparency"
+msgstr "درباره‌ی اوسوس"
+
+#. type: Plain text
+#: about.md
+msgid ""
+"OSOS is run in the open from day one. Its decisions, rules, money and "
+"moderation are public, just like the research on it."
+msgstr ""
+
+#. type: Title ##
+#: about.md
+#, no-wrap
+msgid "Who decides, now"
+msgstr ""
+
+#. type: Plain text
+#: about.md
+#, no-wrap
+msgid "| Question | Now (MVP) |\n"
+msgstr ""
+
+#. type: Plain text
+#: about.md
+#, no-wrap
+msgid ""
+"| Who owns a project? | Its authors. The lead author is the maintainer. |\n"
+msgstr ""
+
+#. type: Plain text
+#: about.md
+#, no-wrap
+msgid ""
+"| Who approves changes to a paper? | Authors accept or reject each "
+"suggestion, and the reason is recorded. |\n"
+msgstr ""
+
+#. type: Plain text
+#: about.md
+#, no-wrap
+msgid ""
+"| Who approves an explainer? | The author plus one human reviewer, before "
+"release. |\n"
+msgstr ""
+
+#. type: Plain text
+#: about.md
+#, no-wrap
+msgid ""
+"| Who runs the platform? | The founder decides, under a published sunset "
+"clause. |\n"
+msgstr ""
+
+#. type: Plain text
+#: about.md
+#, no-wrap
+msgid ""
+"| Who moderates? | The founder, under a public [code of conduct](code-of-"
+"conduct.md). |\n"
+msgstr ""
+
+#. type: Plain text
+#: about.md
+msgid ""
+"The plan is for the community to govern through proposals later, with a "
+"second reviewer signing off new paper versions and moderators who rotate or "
+"are elected, with appeals."
+msgstr ""
+
+#. type: Title ##
+#: about.md
+#, no-wrap
+msgid "Keeping papers up to date"
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid ""
+"Papers are living documents. Each published version is frozen with its own "
+"DOI."
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid ""
+"A correction or new result becomes a new version, with a changelog entry "
+"saying what changed and why."
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid ""
+"Older versions show a notice that a newer one exists, and errata are flagged"
+" in place."
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid ""
+"Rejected fixes stay visible as open objections, and anyone can fork a paper "
+"they disagree with."
+msgstr ""
+
+#. type: Title ##
+#: about.md
+#, no-wrap
+msgid "Moderation"
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid ""
+"Moderate behaviour, not opinions. Insults, threats, doxxing and spam are "
+"removed. Unpopular positions are not."
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid "Hide, don't delete. Moderated content is collapsed with a reason."
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid "AI assists, people decide. Every removal or penalty needs a human."
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid "Every moderation action is logged in public, without personal data."
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid "Anyone affected can appeal."
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid "No real names are required."
+msgstr ""
+
+#. type: Title ##
+#: about.md
+#, no-wrap
+msgid "Transparency of the platform itself"
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid "The platform's code, design documents and decision log are public."
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid ""
+"Costs, donations and spending are meant to appear in a public ledger from "
+"the first euro."
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid "Platform metrics are published."
+msgstr ""
+
+#. type: Bullet: '- '
+#: about.md
+msgid "AI use is disclosed. Every AI-assisted artifact says so."
+msgstr ""
+
+#. type: Plain text
+#: about.md
+#, no-wrap
+msgid ""
+"*Made with AI (model claude-sonnet-5-5) from [prompt "
+"01](/provenance/prompts/01-build-myst-public-site-skeleton.md) · not yet "
+"reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/about.md)"
+" · [AI provenance](provenance.md)*\n"
+msgstr ""

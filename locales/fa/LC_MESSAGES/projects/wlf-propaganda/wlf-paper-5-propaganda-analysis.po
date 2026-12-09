@@ -1,0 +1,2484 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "(sec:snap)="
+msgstr ""
+
+#. type: Title #
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"Chapter 5: Propaganda Analysis: Case Study of Women Life Freedom Movement"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"This chapter delves into an analysis of the Women Life Freedom Movement "
+"within the Iranian Tweetersphere, highlighting the intricate interplay of "
+"propaganda. The chapter begins by exploring the underlying technologies and "
+"a survey of related academic literature. The subsequent sections detail the "
+"research methodology, spotlighting the identification of key actors, the "
+"mapping of propaganda networks, and the techniques employed. The chapter "
+"culminates in evaluating the impact these entities exert on public "
+"discourse, underscoring the significance of digital propaganda in shaping "
+"socio-political narratives."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Background Information and Related Work"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"This section elucidates the core methodologies in topic analysis and social "
+"network analysis (SNA). A primary focus is on topic analysis techniques, "
+"encompassing both statistical modeling and direct thematic identification "
+"from textual datasets. The discussion subsequently shifts to SNA, "
+"emphasizing the application of graph theory to discern patterns in social "
+"structures. Through an examination of key scholarly contributions, practical"
+" applications of these methodologies are highlighted."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Topic Analysis"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Topic analysis encompasses a range of techniques in text mining and natural "
+"language processing (NLP) aimed at uncovering the primary themes or subjects"
+" within a collection of documents. Its overarching goal is to determine "
+"patterns or clusters of words that hint at underlying topics, providing "
+"insight into the contents of the dataset [@manning2008]."
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Statistical Topic Modeling"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"One of the key strategies in topic analysis involves the use of statistical "
+"models. The most notable of these is the Latent Dirichlet Allocation "
+"(LDA) [@blei2003latent]. LDA operates on the premise that each document in a"
+" corpus encompasses a mixture of topics, and each topic is a distribution "
+"over words. Iteratively, LDA fine-tunes word distributions for each topic "
+"and the proportion of topics across documents, thereby illuminating "
+"concealed themes. Moreover, Non-Negative Matrix Factorization (NMF) and "
+"Latent Semantic Analysis (LSA) also form part of the toolkit for topic "
+"extraction [@lee1999learning; @deerwester1990indexing]. While LSA uses "
+"singular value decomposition on term-document matrices, NMF deconstructs "
+"high-dimensional vectors into non-negative data representations, offering "
+"varied angles on the data."
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Direct Topic Identification"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"While statistical models offer a probabilistic approach, direct topic "
+"identification is more concrete. It zeroes in on specific themes by "
+"recognizing discernible patterns such as the frequency of terms or phrases. "
+"This method shifts the focus from the probabilistic distributions of LDA to "
+"clear thematic and statistical indicators [@manning2008]."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "N-Grams"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"N-grams are contiguous sequences of $n$ words or characters from a text. "
+"This ability to encapsulate local context makes N-grams particularly "
+"valuable for topic identification, as the combination of words often "
+"provides more nuanced insights than individual words [@manning2008]. For "
+"instance:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "1-gram (unigram): “apple\""
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "2-gram (bigram): “red apple\""
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "3-gram (trigram): “rotten red apple\""
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Quantitatively counting N-gram occurrences in a corpus aids in discerning "
+"frequently discussed themes. High-frequency N-grams can often highlight main"
+" topics or sub-topics. In relation to interpreting statistical topic "
+"modeling, sentiment, or hate speech analysis, analyzing prevalent N-grams in"
+" clusters can aid in better understanding the core themes of each topic or "
+"label. Furthermore, N-grams have multifarious applications in NLP, including"
+" feature engineering, predictive typing, spell-checking, and plagiarism "
+"detection [@boyd2017applications; @manning2008]."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Term Frequency-Inverse Document Frequency (TF-IDF)"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"TF-IDF calculates the importance of a term within a document relative to a "
+"corpus. It emphasizes terms that are frequent in a document but rare across "
+"the corpus. The TF-IDF score, $\\text{TF-IDF}(t,d,D)$, for a term is:"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "$$\\text{TF-IDF}(t,d,D) = \\text{TF}(t,d) \\times \\text{IDF}(t,D)$$\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Where $\\text{TF}(t,d)$ is the term’s frequency in the document and "
+"$\\text{IDF}(t,D)$ is its inverse document frequency, calculated as:"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "$$\\text{IDF}(t,D) = \\log\\left(\\frac{N}{1+\\text{df}(t,D)}\\right)$$\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Here, $N$ represents the total number of documents, and $\\text{df}(t,D)$ is"
+" the number of documents containing term $t$. This method effectively "
+"filters out common terms that don’t differentiate the "
+"content [@manning2008]."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Lemmatization"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Lemmatization, in NLP, reduces words to their base or dictionary form. "
+"Unlike stemming, it considers word morphology, using a vocabulary and "
+"morphological analysis to achieve this conversion [@manning2008]. For "
+"example, \"running\", \"runs\", and \"ran\" are all lemmatized to \"run\"."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Preprocessing Pipeline for Topic Identification"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"A robust preprocessing pipeline is indispensable for effective topic "
+"identification. Refining the data and ensuring uniformity, it sets the stage"
+" for accurate and meaningful analysis. A typical pipeline for this may "
+"include: [@10.1017/s1351324922000213; @manning2008]:"
+msgstr ""
+
+#. type: Bullet: '1.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Stop Word Removal**: Eliminating common words that usually don’t convey "
+"significant meaning such as “be\", “is\", etc."
+msgstr ""
+
+#. type: Bullet: '2.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "**Lemmatization**: Words are reduced to their base form."
+msgstr ""
+
+#. type: Bullet: '3.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "**N-Gram**: N-grams are generated from lemmatized words."
+msgstr ""
+
+#. type: Bullet: '4.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**TF-IDF Vectorization with N-grams**: Post lemmatization, TF-IDF can be "
+"applied on N-grams to identify the most important n-grams in a document."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Social Network Analysis (SNA)"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Social network analysis is an interdisciplinary analytical approach utilized"
+" for examining social structures via networks and graph "
+"theory. [@wasserman1994social] Social networks consist of nodes (actors or "
+"entities) connected by edges (relationships or interactions). SNA provides "
+"both a visual and mathematical analysis of human relationships and has "
+"become a vital tool in fields such as sociology, economics, psychology, and "
+"computer science. SNA measures and maps the relationships and flows between "
+"entities, positions, and affiliations. It aims to understand networks of "
+"relations as a whole (sociocentric) or around focal entities (egocentric). "
+"Essential metrics in SNA include centrality measures, such as degree "
+"centrality, betweenness centrality, and closeness centrality, which provide "
+"insights into the most influential nodes within a "
+"network. [@wasserman1994social; @fortunato2010community]"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "(community-detection)="
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Community Detection"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"One key aspect of social network analysis is the detection of communities or"
+" clusters within a network. These communities represent groups of nodes that"
+" are more densely connected with each other than with the rest of the "
+"network. Identifying these communities can reveal significant structures and"
+" hidden patterns in social networks, leading to a better understanding of "
+"complex network dynamics. [@newman2004detecting; @fortunato2010community; "
+"@rosvall2008maps]"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The Girvan-Newman method is a hierarchical approach to community detection "
+"developed by Michelle Girvan and Mark Newman [@girvan2002community]. It "
+"identifies communities by progressively removing edges from the network "
+"based on their \"betweenness centrality,\" a measure of their importance in "
+"connecting different parts of the network. Specifically, edges that are "
+"least central (i.e., least frequently part of the shortest paths between "
+"node pairs) and thus most likely to lie between communities, are removed "
+"first. This removal process continues iteratively until the network splits "
+"into distinct communities. A drawback of the Girvan-Newman method is its "
+"computational intensity, especially for large networks. Despite this, it "
+"offers valuable hierarchical insights into community structures, revealing "
+"both larger clusters and more refined sub-communities."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Furthermore, the Louvain method is a popular heuristic for community "
+"detection that relies on the optimization of modularity, a measure "
+"quantifying the density of links inside communities compared to links "
+"between communities. The algorithm works iteratively, first assigning each "
+"node to its community and then moving nodes between communities to optimize "
+"modularity. Despite its efficiency and effectiveness on large networks, the "
+"Louvain method is sensitive to small changes and has a resolution limit, "
+"which can impede the detection of smaller communities [@blondel2008fast]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"In response to some limitations of the Louvain method, the Leiden algorithm "
+"was developed [@traag2019louvain]. It improves upon the Louvain method by "
+"incorporating a refinement phase, which allows for the movement of "
+"individual nodes to enhance the quality of partitions. This inclusion leads "
+"to higher modularity and more stable community detection. Furthermore, the "
+"Leiden algorithm has been shown to be robust against the resolution limit "
+"problem that hampers the Louvain method. These improvements make the Leiden "
+"algorithm an attractive choice for community detection in social network "
+"analysis."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Related Work in SNA"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Gargiulo et al. [@gargiulo2015topology] analyzed Twitter activity related to"
+" “Occupy Wall Street” using a network-centric methodology. They formed a "
+"bipartite graph of Users-#Hashtags and examined its two major projections: "
+"the “semantic network”, with hashtags as nodes, and the “users interest "
+"network”, representing users as nodes. They used the Louvain community "
+"detection algorithm on the “semantic network\" to find semantic communities."
+" Their findings indicate that the discussion topics, represented by semantic"
+" networks (#hashtags), showed notable structural heterogeneity."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Conover et al. [@conover2011political] examined political polarization on "
+"Twitter by analyzing the communities detected between mentions and retweets "
+"networks. Using a combination of network clustering algorithms and manually-"
+"annotated data, their findings revealed a polarization within the retweet "
+"network, whereas the mention network displayed more heterogeneity. This "
+"divergence was partly attributed to using neutral or mixed-valence hashtags,"
+" facilitating interactions across ideological boundaries. However, despite "
+"these cross-ideological engagements, the retweet network reflected "
+"persistent political segregation, indicating limited dissemination of "
+"diverse views within users’ core communities."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Guarino et al. [@guarino2020characterizing] investigated propaganda networks"
+" on Twitter during the 2016 Italian referendum. They curated a dataset "
+"focused on politically relevant hashtags and constructed a hashtag network, "
+"selecting the top 30 by weighted degree based on co-occurrence. After "
+"pruning contextually neutral hashtags, they applied Louvain’s algorithm to "
+"cluster these hashtags based on their mutual co-occurrence patterns, "
+"distinguishing two dominant clusters representing the YES and NO factions. "
+"Using these clusters for labeling, they trained a Gradient Boosting "
+"Classifier on tweets. They further employed modularity-based network "
+"clustering on the retweet network, yielding derived graphs like the complete"
+" retweet and disinformation retweet graph."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Alieva et al. [@alieva2022investigating] conducted a case study to examine a"
+" Russian disinformation campaign centered around the topic of U.S. biolabs "
+"and alleged biological weapon development in Ukraine by investigating "
+"disinformation narrative that was officially propagated by the Russian "
+"government and disseminated through state-funded media. The study employed "
+"various methods, including network, super influencer, spread, coordination, "
+"and qualitative data analysis. They used the Leiden clustering method to "
+"identify communities participating in these conversations. To detect "
+"coordination, the researchers defined a network based on activities that "
+"occurred within a tight five-minute interval, with a focus on actions such "
+"as tweets that shared the same user mentions, hashtags, URLs."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Gu et al. [@gu2017ideology] proposed a method to detect numerical ideology "
+"positions for Twitter users by evaluating their interactions, specifically "
+"follow, mention, and retweet links, with a selected set of politicians."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Schuhbauer et al. [@schuhbauerquantitative] analyzed German MPs’ Twitter "
+"interactions around the 2021 federal election. They utilized cluster "
+"analysis, social network analysis, and sentiment analysis to identify shifts"
+" in political communication. Interactions, including mentions, retweets, and"
+" replies, were examined collectively and separately using the Girvan-Newman "
+"Algorithm to determine clusters."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Luber et al. [@luber2021community] proposed a methodology for community "
+"detection in large networks using hashtag-graphs and semi-supervised Non-"
+"Negative Matrix Factorization (NMF) topic models. The authors construct "
+"hashtag-graphs by considering hashtags as nodes and co-occurrence "
+"relationships between hashtags as edges. They then apply semi-supervised NMF"
+" topic models to extract topics from the hashtag-graphs, incorporating "
+"labeled data to enhance the accuracy of community detection."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Related Work in Iranian Tweetersphere Propaganda Analysis"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Rahmanian [@rahmanian2021enemy] investigated the Iranian state’s narrative "
+"on Twitter post the Flight PS752 incident, shedding light on how "
+"authoritarian regimes exploit social media for manipulating public opinion. "
+"The study employs an integrated approach encompassing thematic analysis and "
+"narrative analysis. The study identifies four key narratives in the Islamic "
+"Republic network: the enemy narrative, intimidation narrative, threat "
+"narrative, and fake news narrative. These narratives are strategically "
+"harnessed to construct a fabricated reality and stifle opposing voices. The "
+"enemy narrative portrays critics as aligned with foreign adversaries, "
+"suppressing opposition. The threat narrative seeks to quash dissent by "
+"projecting strength and promising retaliation. The fake news narrative "
+"entails disseminating misinformation to manipulate perceptions of the "
+"incident. This paper underscores the potency of social media as a tool for "
+"shaping propaganda narratives, controlling discourse, and influencing public"
+" sentiment, even in the context of individual events like the Flight PS752 "
+"incident."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Kermani [@kermani2023mahsaamini] studied computational propaganda around the"
+" #MahsaAmini movement on Twitter. Kermani identified eight specific tactics "
+"utilized by the Islamic Republic’s propaganda network: downgrading anti-"
+"regime discussions to the level of the government, justifying state "
+"policies, creating an illusion that everything is normal, redirecting "
+"debates, spreading fake news, trending misleading hashtags, mocking "
+"dissidents and activists, and encouraging other users who support the "
+"regime’s policies. Kermani identified a noticeable shift in the cyber army’s"
+" tactics as the movement grew in prominence. Though the cyber army had "
+"previously dominated the Iranian Twittersphere, their efforts to manipulate "
+"discussions became ineffective during this particular movement. One "
+"intriguing case was the cyber army’s attempt to create confusion by "
+"replacing the Persian letter ی with its Arabic counterpart ي in hashtags, a "
+"tactic aimed at diluting the movement’s online presence. However, this "
+"manipulation was quickly identified and countered by the movement’s "
+"supporters. Kermani also argues that the #MahsaAmini movement indicates a "
+"transition to a new phase of hybrid movements in Iran, where both online and"
+" street protests can effectively counter online manipulation attempts. He "
+"underlines the continued relevance of social media, especially Twitter, in "
+"fostering democratic movements despite challenges posed by computational "
+"propaganda and suppression."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "(sec:methodology)="
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Methodology"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"In studying the impact of propaganda within the context of the Women Life "
+"Freedom movement on Twitter, this research adopts a methodology tailored for"
+" unlabeled tweets datasets. The proposed methodology confronts prominent "
+"challenges: the dataset’s lack of labels and the absence of a retweet "
+"network. This scenario, further complicated by malicious coordination "
+"intertwined with simultaneous coordinated hashtag activism, requires a "
+"nuanced distinction between genuine activists and deceptive actors. Given "
+"these constraints, the approach combines network-centric and analytical "
+"techniques, focusing on unsupervised clustering, hashtag labeling, "
+"ideological affiliation assignment, and trend analysis."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Research Design"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"This research adopts a mixed-methods approach to rigorously investigate the "
+"influence of propaganda on the Women Life Freedom movement within the "
+"Iranian Twittersphere. Utilizing both quantitative and qualitative "
+"analytical techniques allows for a detailed examination of user "
+"interactions, hashtag dynamics, and ideological affiliations present in the "
+"dataset. The design initiates with data extraction from Twitter to capture "
+"movement-relevant tweets. Following data collection, unsupervised clustering"
+" techniques are applied to segregate users based on hashtag usage. This "
+"clustering is succeeded by a mixed approach of qualitative and quantitative "
+"labeling of these hashtags according to their ideological leanings. Using "
+"these hashtags, affiliations are assigned algorithmically from their hashtag"
+" usage. Post the deterministic assignment of users to specific ideological "
+"affiliations, the focus transitions to trend analysis, allowing for an in-"
+"depth examination of the dominant topics of discourse and its potential "
+"manipulation by propaganda actors."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Unsupervised Clustering"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Here the objective is to cluster community networks to find ideological "
+"hashtag network clusters. This step involves clustering the data and "
+"identifying hashtags from clusters to enable data analysis. The process "
+"involves a cycle of constructing a bipartite graph, applying the Leiden "
+"algorithm, and analyzing the resulting clusters for ideological overlaps. "
+"The graph is created with user and hashtag nodes. A user node is connected "
+"to a hashtag node if the user has used that hashtag during a selected "
+"period, with the edge weight equal to the number of times the user has used "
+"the hashtag. The top $n$ hashtags are included in the analysis, with $n$ "
+"being determined through experimentation to optimize the clarity of "
+"ideological distinctions among clusters."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"This process is conducted over two distinct periods, termed “Before Mahsa\" "
+"(January 2022 to September 14, 2022) and “After Mahsa\" (September 14, 2022 "
+"to April 1, 2023). The period “Before Mahsa\" is designed to identify pre-"
+"existing networks. These results are then evaluated by comparing the "
+"consistency between these two periods."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "*Procedure:*\n"
+msgstr ""
+
+#. type: Bullet: '1.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Choose a study period: “Before Mahsa\" or “After Mahsa\" and select an "
+"initial number of top hashtags ($n$)."
+msgstr ""
+
+#. type: Bullet: '2.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Construct a bipartite graph with users and the top $n$ hashtags as nodes for"
+" the selected period. An edge connects a user node to a hashtag node if that"
+" user has used the corresponding hashtag during the selected period. The "
+"weight of an edge between a user and a hashtag node is set to the number of "
+"times the user has used the hashtag."
+msgstr ""
+
+#. type: Bullet: '3.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Apply the Leiden community detection algorithm to the bipartite graph to "
+"cluster the users and hashtags."
+msgstr ""
+
+#. type: Bullet: '4.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Analyze the top hashtags within each cluster from both periods for "
+"ideological overlaps. If minimal ideological overlap is observed, the "
+"algorithm is done. If not, adjust the number of top hashtags ($n$) and "
+"repeat steps 1-4."
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Rationale for Methodology Selection:"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"In the early stages of this study, various methodologies were explored to "
+"optimize the extraction and analysis of meaningful data from hashtags. One "
+"such approach involved direct hashtag-to-hashtag network mapping and the "
+"subsequent projection of this bipartite user-hashtag graph. However, this "
+"method proved to be computationally much more expensive. Moreover, "
+"preliminary results from the hashtag-to-hashtag networks were found to be "
+"less clear in defining ideological distinctions than the chosen user-hashtag"
+" bipartite graph method."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Hashtag Labeling"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Here, the objective is to label hashtags associated with ideologies in the "
+"dataset for a deterministic clustering of the propaganda networks. The "
+"common approach to assigning ideological affiliation involves labeling data "
+"and training a model on the labeled data. However, when done by a single "
+"individual, this process is methodologically flawed due to potential bias "
+"and a limited perspective. Hashtags, commonly found in digital "
+"communications, particularly on platforms like Twitter, have increasingly "
+"been employed as tools for propaganda; specifically, they can serve as "
+"slogans that capture and convey political tenets, sentiments, or "
+"affiliations [@kreis2017refugeesnotwelcome]. Given these factors, this study"
+" opts for an alternative methodology of labeling a minimal set of hashtags. "
+"A set of a couple of hundred of these hashtags can be labeled and then "
+"verified by other experts in the field. This approach allows for a less "
+"biased and more manageable process while maintaining scientific rigor."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Following the unsupervised clustering process, the cluster’s usage of "
+"hashtags is analyzed in both the Before and After Mahsa periods, with the "
+"most frequently and exclusively used hashtag in each community identified "
+"and those associated with specific ideologies labeled. Notably, this "
+"labeling also includes hashtags that are negatively oriented towards "
+"ideologies but do not belong to specific ideologies. These are categorized "
+"as “negative towards.\""
+msgstr ""
+
+#. type: Bullet: '1.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Find the most frequently and exclusively used hashtags in each community to "
+"identify potential ideological affiliation hashtags."
+msgstr ""
+
+#. type: Bullet: '2.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Apply the hashtag labeling process, starting by identifying any positive "
+"direct ideological affiliations. If no direct positive affiliation can be "
+"identified, a multi-step process is initiated:"
+msgstr ""
+
+#. type: Bullet: '    1.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "Identify which ideologies are targeted negatively by the hashtag."
+msgstr ""
+
+#. type: Bullet: '    2.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "Determine the cluster(s) where the hashtag is most frequently used."
+msgstr ""
+
+#. type: Bullet: '    3.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Identify which clusters also predominantly use other hashtags that "
+"negatively target the same ideologies."
+msgstr ""
+
+#. type: Bullet: '    4.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Assign the hashtag to the dominant ideology of these identified clusters. If"
+" no specific ideology is dominant, label the hashtag as “negative towards\" "
+"the targeted ideologies."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"After the labeling process, the labeled hashtags are analyzed in terms of "
+"their deployment as propaganda techniques. This includes examining "
+"frequency, and context to discern strategies."
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Assigning Ideological Affiliation"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The objective in this phase is to deterministically assign an ideological "
+"affiliation to each user in the dataset, following unsupervised clustering "
+"and hashtag labeling. The methodology employs a filtering algorithm that "
+"considers various factors. These include the frequency of specific hashtag "
+"usage, the exclusivity of certain hashtags to specific affiliations, the "
+"usage of hashtags negatively against certain affiliations, and a predefined "
+"threshold count for considering a user’s affiliation. The procedure for "
+"assigning ideological affiliations is predicated on the assumption that "
+"propagandists use hashtags as a tool for promoting their content and that "
+"frequent usage of these hashtags without concurrent negative references "
+"suggests support for the corresponding ideology. While not all users employ "
+"hashtags to articulate their ideology, this approach helps in potentially "
+"identifying frequent members who propagate specific ideological hashtags, "
+"indicating a higher likelihood of them being affiliated with certain "
+"ideologies or propaganda networks."
+msgstr ""
+
+#. type: Bullet: '1.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Count user’s usage of affiliated hashtags:** For each user, count the "
+"number of times they use affiliated hashtags throughout the dataset. "
+"Affiliated hashtags are ones known to be associated with a particular "
+"ideological group."
+msgstr ""
+
+#. type: Bullet: '2.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Aggregate counts and filter:** Aggregate these counts for each user and "
+"affiliation. If a user has used an affiliated hashtag fewer than a set "
+"threshold $\\beta$, that affiliation is disregarded for the user."
+msgstr ""
+
+#. type: Bullet: '3.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Assign affiliation:** For each user, the algorithm identifies the most "
+"frequently used affiliated ideological group. If a user also uses hashtags "
+"negatively towards this affiliation, the algorithm checks whether the user "
+"employs hashtags from other affiliations. If so, the user is assigned to "
+"that other affiliation. Otherwise, the user is considered to use the hashtag"
+" negatively to mock or criticize the corresponding ideology and is assigned "
+"the ’Unaffiliated People’ affiliation."
+msgstr ""
+
+#. type: Bullet: '4.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Unaffiliated users:** Users who do not use any affiliated hashtags after "
+"applying the threshold are classified as ‘Unaffiliated People’."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"In this framework, ‘Unaffiliated People’ signifies a lack of association "
+"with the specifically labeled ideologies within our dataset. It is essential"
+" to emphasize that this does not necessarily reflect a general absence of "
+"political or ideological leanings on the part of the user."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Following the determination of ideological assignments, the subsequent phase"
+" focused on analyzing the frequency of hashtag usage within the identified "
+"networks. This involved a comparative study of the deployment patterns both "
+"before and after Mahsa. Such an examination offered insights into any shifts"
+" or changes in discourse strategies by the respective propaganda networks in"
+" response to the event."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Within the scope of this study, a threshold for category inclusion was "
+"established based on representation in the dataset. Communities representing"
+" less than 1% of the dataset are deemed too small for substantial impact and"
+" meaningful analysis and were consequently excluded from trend analysis."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Trend Analysis"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The goal of this analysis is to explore the evolution of the topics of "
+"discussion over time and the influence of propaganda networks on redirecting"
+" discussions. The analysis is performed using n-grams of tweets, computed "
+"daily, and then aggregated based on the number of users who used a "
+"particular n-gram on a given day per affiliation group."
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Pipeline Overview"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "The data processing pipeline is as follows:"
+msgstr ""
+
+#. type: Bullet: '1.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Cleaning:** The tweet text is cleaned by removing mentions, the five most "
+"frequently used hashtags (e.g., #MahsaAmini), Persian punctuation, mentions "
+"and URLs."
+msgstr ""
+
+#. type: Bullet: '2.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Normalization and Stop Words Removal:** The tweets are normalized and stop"
+" words, in both Persian and English, are removed using the StopWordsCleaner "
+"from the sparknlp library."
+msgstr ""
+
+#. type: Bullet: '3.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Tokenization and Lemmatization:** The cleaned tweets are tokenized into "
+"individual words (tokens) and these tokens are lemmatized, reducing words to"
+" their base or root form."
+msgstr ""
+
+#. type: Bullet: '4.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**N-Grams Generation:** N-grams, ranging from unigrams (single words) to "
+"4-grams (four-word sequences), are generated from the lemmatized tokens."
+msgstr ""
+
+#. type: Bullet: '5.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**TF-IDF:** A CountVectorizer is used to convert the text documents to "
+"vectors of term frequency, followed by computing IDF (Inverse Document "
+"Frequency) to reflect the importance of a word to a document in the "
+"collection."
+msgstr ""
+
+#. type: Bullet: '6.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Aggregation:** The resulting n-grams are aggregated by the number of users"
+" using a particular n-gram per day and per affiliation group."
+msgstr ""
+
+#. type: Bullet: '7.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Output:** The final result of this pipeline is a dataframe that contains, "
+"for each date, n-gram, and assigned affiliation usage count of that n-gram, "
+"the count of unique users who used that n-gram, and the rank of the n-gram "
+"in terms of user count and n-gram size."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Visualization and Analysis"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"To methodically assess the dominant themes of discourse, this study focuses "
+"on the ten most prevalent n-grams. The n-grams are ranked according to an "
+"aggregate measure based on the number of unique users using an n-gram on a "
+"weekly basis by affiliation. Bi-grams featured in the top 10 list are "
+"accounted for, excluding those already present in tri-grams. The initial "
+"phase of analysis concentrates on the \"After Mahsa\" period, aiming to "
+"delineate and visualize salient shifts in the main discourse topics. "
+"Subsequently, periods characterized by pronounced activity spikes are "
+"examined in more granular temporal brackets. The top discussion topics in "
+"the smaller time frames are visualized using the same ranking methodology. "
+"However, bi-grams are not excluded if they exist in overall top bi-grams "
+"over the extended after Mahsa period. This then facilitates a qualitative "
+"exploration into the potential catalysts and subsequent outcomes associated "
+"with these shifts in discourse."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Choosing N-grams Over Other Topic Modeling"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Although NLP topic modeling methods like BERT topic modeling can provide a "
+"robust approach for topic modeling, their implementation was not feasible "
+"given the large magnitude of the dataset. These methods require the entirety"
+" of the data to be loaded into memory at once, making them computationally "
+"intensive and impractical for this analysis. Moreover, BERT and N-Gram topic"
+" modeling often yield better results when combined with sentiment analysis "
+"or when applied to labeled datasets to interpret or as a feature for Neural "
+"networks or specific categories of text such as hate speech."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Given these challenges and the lack of pre-trained models and labeled "
+"datasets in Persian, an n-gram-based approach was chosen as a more viable "
+"alternative. N-grams, sequences of n-words used together, provide a "
+"practical and efficient way of analyzing large datasets. They can "
+"effectively capture the main topics of text by identifying recurring "
+"sequences of words that carry significant meaning. Moreover, the generation "
+"and use of n-grams are not dependent on the availability of pre-trained "
+"models or labeled datasets, thereby circumventing the limitations faced in "
+"Persian language processing. This makes n-grams a particularly useful tool "
+"for topic modeling and trend analysis in large-scale and resource-limited "
+"settings like this analysis."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Results and Analysis"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"This section presents a comprehensive examination of the study’s findings. "
+"The analysis centers on the utilization of unsupervised clustering "
+"techniques to discern patterns of hashtag usage across two distinct "
+"timeframes: pre and post Mahsa. The subsequent exploration focuses on the "
+"development of ideological groups, their associations, and hashtag "
+"narratives. Moreover, the investigation extensively examines the propaganda "
+"strategies employed by these factions. This includes an inquiry into their "
+"propagated narratives, patterns of hashtag usage, and employed propaganda "
+"techniques. This section provides insights into the complex online discourse"
+" landscape by analyzing trends and linguistic nuances. Additionally, it "
+"illuminates the deliberate employment of specific storylines within various "
+"ideological groups, underscoring the strategic nature of such utilization."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"In this study, two distinct periods were analyzed using unsupervised "
+"clustering, namely “Before Mahsa\" spanning from January 2022 to September "
+"14, 2022 and “After Mahsa\" from September 14, 2022 to April 1, 2023."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"For the “Before Mahsa\" duration, the clustering outcome was optimally "
+"distinct when the top 1200 hashtags were selected. On the other hand, during"
+" the “After Mahsa\" period, there was a trend of overlapping clusters. This "
+"overlapping could be due to the intertwined usage of hashtags during this "
+"latter timeframe. Additionally, incorporating a larger set of top hashtags "
+"led to the emergence of more, smaller communities."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Using the Leiden community detection algorithm, distinct communities were "
+"discerned. These communities were labeled based on the predominant themes "
+"evident in their hashtag usage. The identified communities were: “People\", "
+"“Islamic Republic\", “NFT/Crypto Currency\", “Monarchy\", “K-pop BTS Fans\","
+" “International/English Speaking Activists\", “MEK\", “Arabic Media\", and "
+"“\"K-pop EXO Fans\". Notably, the “Islamic Republic\", “Monarchy\", and "
+"“MEK\" communities emerged as networks with prominent propagandistic "
+"tendencies."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"A visual representation of the primary hashtags employed by these "
+"communities can be found in a series of figures, starting from "
+"[](#fig:wordcloud-community-0) for the “People\" community, moving to "
+"[](#fig:wordcloud-community-8) for the “K-pop EXO Fans\" community. "
+"Specifically, the “Islamic Republic\" community’s hashtag usage is presented"
+" in [](#fig:wordcloud-community-1), the “Monarchy\" community in "
+"[](#fig:wordcloud-community-3), and the “MEK\" community’s propagandistic "
+"tendencies are evident in their respective figure. Lastly, a pie chart, "
+"offering visualization of the community distribution during the “Before "
+"Mahsa\" period with the top 1200 hashtags, is showcased in [](#fig:pie-"
+"before)."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Distribution of the Unsupervised Network Clusters: This pie chart visualizes"
+" the proportion of various networks clustered with the top 1200 hashtags and"
+" 113,087 users before Mahsa (January 2022 to September 14, 2022)."
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Addressing RQ1"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"*Who are the political-ideological groupings active on Twitter in the wake "
+"of the Women Life Freedom movement?*\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Through applying the unsupervised clustering method of Leiden clustering on "
+"user-hashtag graph, three dominant political-ideological clusters were "
+"discerned within the Iranian Twittersphere, namely: Islamic Republic, "
+"Monarchy, and MEK."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The unsupervised clustering identifies three key propaganda networks: "
+"“Islamic Republic\", “MEK\" and “Monarchy\". The associated hashtags, "
+"categorized by direct affiliations or negative orientations towards "
+"alternate ideologies, are presented in [Appendix B](#app:hashtag). The "
+"[](#top10irpropagandahashtags), [](#top10mekpropagandahashtags), and "
+"[](#top10monarchypropagandahashtags) present the top 10 most frequently used"
+" labeled hashtags per affiliation. The following is an analysis of the "
+"labeled hashtags:"
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Islamic Republic’s Hashtag Analysis:"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"For the “Islamic Republic\" network, the prevailing themes in their hashtags"
+" lean towards the Shia ideology with references to the savior figure, the 12"
+" Shia Imam, Mahdi. اللهم عجل لوليك الفرج (‘O Allah, hasten the return of "
+"your relief/Imam Zaman/Mahdi’) and اللهم صل على محمد وآل محمد وعجل فرجهم (‘O"
+" Allah, bless Muhammad and the family of Muhammad and hasten the "
+"reappearance of the saviour’) and ThePromisedSaviour resonate with Shia "
+"eschatological beliefs about Imam Mahdi’s reappearance. Their use of the "
+"term ‘GreatSatan’ for the USA combines both **Loaded Language** and **Name "
+"Calling/Labeling** techniques, casting the USA in a negative light. The "
+"terms ایران قوی (‘Strong Iran’) and پایتخت بصیرت (‘Capital of Insight’) "
+"exemplify the **Flag-waving** technique, portraying an image of national "
+"strength and insight. The term لبیک یا خامنه ای (‘At your service, O "
+"Khamenei’) not only signifies allegiance to Khamenei using the **Appeal to "
+"Authority** technique but also acts as a rallying **Slogan** for followers "
+"of the Islamic Republic."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "MEK’s Hashtag Analysis"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"MEK’s hashtags spotlight their organizational aspirations. Hashtags about "
+"the “National Council of Resistance\" is an organization primarily "
+"associated with the MEK [@abrahamian1989iranian]. By referencing the "
+"“National Council of Resistance\" MEK harnesses the **Flag-waving** "
+"technique, tapping into nationalistic feelings to garner support. The "
+"hashtags “IStandWithMaryamRajavi\" and درود بر رجوی (‘Salute to Rajavi’) "
+"further underscore the **Appeal to Authority** technique, signifying their "
+"allegiance and respect to their leader, Maryam Rajavi."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Monarchy’s Hashtag Analysis:"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The Monarchy’s hashtags tap into strong nationalistic feelings. Utilizing "
+"the **Flag-waving** technique, hashtags such as انقلاب ملی ایران (‘Iranian "
+"National Revolution’) and اتحاد ملی ایران (‘Iran’s National Coalition’) "
+"evoke sentiments of national unity and revolution. The term جاویدشاه "
+"(‘EverlastingKing’) can be considered both a **Slogan** and an instance of "
+"**Flag-waving**, as it emphasizes the idea of a continuous, unbroken "
+"monarchy that embodies the nation’s spirit. The statement پهلویسم تنها راه "
+"نجات (‘PahlavismTheOnlyWayToSalvation’) uses the **Dictatorship** technique,"
+" suggesting that there’s no alternative but to follow the path of Pahlavism."
+" The hashtag مرگ بر سه فاسد ملا چپی مجاهد (‘Death To Three Corrupt Mullah "
+"Leftist Mujahedin/MEK’) employs **Loaded Language**, **Dictatorship**, "
+"**Name Calling/Labeling** and **Reductio ad hitlerum (Guilt By "
+"Association)** techniques, the latter by implying that these three distinct "
+"entities are all equally corrupt. Further, the **Dictatorship** technique is"
+" evident as the hashtag implies a singular solution, the death or demise of "
+"the named entities. Moreover, same techniques are used in the hashtag "
+"مرگ_بر_روح_الله_مصی_اسی_عبدالله (#DeathToRuhollahMesiEsiAbdollah), which "
+"seeks to malign Masih Alinejad, Hamed Esmailion[^3], and Abdullah "
+"Mohtadi[^4] by associating them with Ruhollah Khomeini, the leader of the "
+"Islamic Revolution who is viewed negatively by the followers of the "
+"movement."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| Hashtag and Translation | Propaganda Technique | Count |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| لبیک یا خامنه ای - At your service, O Khamenei | Slogan, Appeal To "
+"Authority | 1025435 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| اللهم عجل لوليك الفرج/اللهم صل على محمد وآل محمد وعجل فرجهم O Allah, "
+"(bless the Prophet Muhammad and his progeny) and hasten the relief of the "
+"savior | Slogan, Loaded language | 135979 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| ThanksIRGC | Slogan | 73622 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| ایران قوی - Strong Iran | Flag Waiving, Slogan | 58464 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| ThePromisedSaviour | Slogan, Loaded Language | 50971 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| GreatSatan (USA) | Name Calling / Labelling, Loaded Language, Slogan | "
+"38715 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| حب الحسین یجمعنا - Love of Hussein brings us together | Flag Waiving, "
+"Slogan, Loaded Language | 34903 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| پایتخت بصیرت - Capital of Insight | Flag Waiving, Slogan | 29204 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| Hashtag and Translation | Propaganda Techniques | Count |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| FreeIranTelethon | Slogan, Virtue | 5288 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| کانون شورشی - Rebellion Center | Slogan, Flag-waving | 2117 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| FreeIran10PointPlan | Slogan | 1952 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| WeSupportMEK | Bandwagon, Slogan | 1740 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| شورای ملی مقاومت (ایران) - National Council of Resistance (of Iran) | "
+"Flag-waving, Appeal to Authority | 1705 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| درود بر رجوی - Salutation to Rajavi | Slogan | 1692 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| IStandWithMaryamRajavi | Bandwagon, Slogan | 1661 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| NCRIAlternative | Slogan, Appeal to Authority | 1181 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| درود بر کانونهای شورشی - Salutations to the Rebellion Centers | Flag-"
+"waving, Slogan | 1098 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| Hashtag | Propaganda Techniques | Count |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| جاویدشاه - EverlastingKing | Flag-waving, Slogan | 1112009 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| مرگ بر سه فاسد ملا چپی مجاهد - Death To Three Corrupt Mullah Leftist "
+"Mujahedin (MEK) | Name Calling/Labeling, Guilt by Association, Slogan | "
+"236759 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| جاویدشاه رمز پیروزی - Everlasting King symbol of victory | Flag-waving, "
+"Slogan | 188185 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| جاوید رضا شاه دوم پهلوی سوم - Everlasting Reza Shah II Pahlavi III | Flag-"
+"waving, Slogan | 103462 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| RezaPahlaviIsMyRepresentative | Appeal to Authority, Slogan | 82851 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| KingdomWithPahlavi | Appeal to Authority, Flag-waving, Slogan | 62580 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| انقلاب ملی ایران - Iranian National Revolution | Flag-waving, Slogan, "
+"Appeal to Time | 34676 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| بازگشت به مشروطه - Return to Constitutionalism | Slogan, Appeal to Time | "
+"31209 |\n"
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Affiliation Assignment"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"[](#fig:user_aff_threshold) depicts the influence of the threshold on the "
+"sizes of the identified ideological groups. Analyzing the consistency of "
+"hashtag usage during both “Before Mahsa\" and “After Mahsa\" periods, a "
+"threshold of 5 hashtags was determined to be a robust minimal value, "
+"ensuring consistency in ideological affiliations. The overall distribution "
+"of affiliations is portrayed in [](#fig:overall-affiliation-distributions). "
+"Of these communities, the \"Islamic Republic\" represented 4.1% of the "
+"dataset, the \"Monarchy\" accounted for 3.5%, and notably, the ’MEK’ "
+"community was significantly smaller, constituting only 0.2% of the entire "
+"dataset. [](#fig:unaffiliated-affiliations), [](#fig:islamic-republic-"
+"affiliations), [](#fig:mek-affiliations), and [](#fig:monarchy-affiliations)"
+" illustrate hashtag usage patterns within ‘Unaffiliated People’, ‘Islamic "
+"Republic’, ‘MEK’ and ‘Monarchy’ groups, respectively, across both periods. "
+"[](#fig:percent-increase) illustrates the distribution shift of affiliations"
+" before and after the Mahsa: Islamic Republic-affiliated accounts were "
+"81.54% before and 18.46% after; MEK-related accounts constituted 98.79% "
+"before and 1.21% after; Monarchy-related accounts were 66.44% before and "
+"33.56% after; and unaffiliated accounts were 65.29% before and 34.71% after."
+" This suggests a significant surge in activity, primarily within the "
+"Unaffiliated, Monarchy, and Islamic Republic groups, while the size of the "
+"MEK group remained relatively unchanged."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"When examining the top 50 hashtags in terms of frequency count before and "
+"after the Mahsa period, distinct patterns emerge for each of the three "
+"groups, as shown in [](#fig:top_50_IR), [](#fig:top_50_MEK), and "
+"[](#fig:top_50_Monarchy) a significant increase in hashtag activity is "
+"observed across all groups post-Mahsa. Post-Mahsa, these three ideological "
+"groups have become notably radicalized. This is evident in their prevalent "
+"use of “death to\" in hashtags, indicating a shift toward extremism, and in "
+"‘Islamic Republic’ group, its endorsement of executions and ‘decisive "
+"response’ to protesters suggests a readiness for punitive or oppressive "
+"actions. Such a slogan, especially in the context of political and social "
+"movements, represents a clear and unequivocal denouncement of the target "
+"entity, be it a person, group, or concept. It also signifies a call to "
+"action beyond mere dissent, pointing to an intention to eliminate or "
+"confront the adversary decisively."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"In the analysis of hashtags after Mahsa, the prominence of the مهسا امینی "
+"(Mahsa Amini) hashtag across ideological groups is evident. It was the top "
+"hashtag for the ‘Monarchy’ group, while it was ranked fifth in both the "
+"‘Islamic Republic’ and ‘MEK’ communities. This use of the hashtag post-"
+"Mahsa, along with the continuation of their previous hashtags and "
+"introduction of other hashtags, can be observed in "
+"[](#fig:co_used_mahsa_IR), [](#fig:co_used_mahsa_MEK), and "
+"[](#fig:co_used_mahsa_Monarchy). This data indicates a strategic approach by"
+" these groups, leveraging the visibility of significant events to enhance "
+"their messaging reach. All these groups leveraged the Mahsa Amini hashtag to"
+" propagate their respective agendas and ideologies. For instance, MEK used "
+"the hashtag in combination with قیام تا سرنگونی (Uprising Until Overthrow), "
+"اعتصابات و اعتراضات سراسری (Nationwide protests and strikes), مرگ بر ستمگر "
+"چه شاه باشه چه رهبر (Death To The Oppressor Whether King Or Leader), مسعود "
+"رجوی (Massoud Rajavi). Monarchy used اعتصابات و اعتراضات سراسری (Nationwide "
+"protests and strikes), جاوید شاه (Everlasting King), من وکالت میدهم (I Give "
+"Attorneyship). The Islamic Republic used hashtags of لبیک یا خامنه ای (At "
+"Your Service, O Khamenei), گشت ارشاد (Morality Police), حجاب (Hijab), "
+"مهسا‌امینی (MahsaAmini, this hashtag used Persian half space instead of "
+"underline), برخورد قاطع (Decisive Response), اغتشاشات (Riots) and in "
+"particular, by using شاه چراغ (Shah Cherag) hashtag, attributed blame to the"
+" Mahsa Amini movement for the terrorist attack on the Shi’ite shrine[^5], "
+"deploying the Reductio ad hitlerum propaganda technique."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Furthermore, an intriguing strategy observed in the Islamic Republic "
+"community and previously reported by Kermani [@kermani2023mahsaamini] "
+"involves the use of similar-looking hashtags that have slightly different "
+"Unicode characters. The top 20 most frequently used hashtags containing مهسا"
+" (Mahsa) from this community are presented in [](#tab:hashtag_variants). "
+"Although they appear the same on the surface, they have different functions:"
+" they capitalize on Twitter’s auto-suggestion feature to dilute the actual "
+"movement’s online presence."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Another notable observation is the use and ranking of the زن زندگی آزادی "
+"(Women Life Freedom) hashtag. The ranking indicates the rank of the hashtag "
+"when combining the top 50 of the most frequent hashtags used before and "
+"after Mahsa. The Monarchy community ranked 12th; it was 56th for the Islamic"
+" Republic and not on the top list for MEK. The distinct application of this "
+"hashtag by different groups can be seen in [](#fig:co_used_WLF_IR), "
+"[](#fig:co_used_WLF_MEK) and [](#fig:co_used_WLF_Monarchy). Both the "
+"’Islamic Republic’ and ’Monarchy’ groups harnessed this hashtag to drive "
+"their specific agendas, with the ’Islamic Republic’ using it in a critical "
+"or denigrating context by using شاه چراغ (Shah Cherag), حجاب (Hijab), زن "
+"زندگی آگاهی (Women Life Awareness), زن عفت افتخار (Women Chaste Honor), زن "
+"زندگی شهادت (Women Life Martyrdom) and برخورد قاطع (Decisive Response). It "
+"is also significant that both groups concurrently utilized the مرد میهن "
+"آبادی (Men Homeland Prosperity) hashtag with the زن زندگی آزادی (Women Life "
+"Freedom) hashtag. This suggests a conscious effort to create narratives that"
+" relate men’s roles with discussions on women’s freedoms."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The three ideological groups, namely the Islamic Republic, MEK, and "
+"Monarchy, demonstrate shared tendencies in their deployment of various "
+"propaganda techniques. Predominantly, these techniques include the Slogan, "
+"augmented by Flag Waving, Appeal To Authority, Loaded Language, Name "
+"Calling/Labeling, Dictatorship, *Reductio ad hitlerum* or Guilt By "
+"Association, Glittering Generalities (Virtue), and the persuasion technique "
+"of Appeal to Time; here, the purpose behind this persuasion technique is "
+"clear: to influence opinion and elicit action."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "For the Islamic Republic group:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"لبیک یا خامنه‌ای (At your service, O Khamenei) encapsulates the techniques "
+"of Slogan, Flag Waving, and Appeal to Authority."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Hashtags like ایران قوی (Strong Iran), ایران ما (Our Iran), حب الحسین یجمعنا"
+" (Love of Hussein brings us together), and پرچم ایران بالاست (Iran’s Flag Is"
+" High) exemplify Flag Waving and Slogan."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"مکتب امید (School of Hope) and \"Hero\" represent Virtue and Slogan "
+"techniques."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"شورش الاغ‌ها (Donkeys’ Rebellion), \"Great Satan\" (referring to the USA), "
+"and سلبریتی‌های دوزاری (Wanky Celebrities) serve as instances of Name "
+"Calling and Loaded Language."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"برخورد قاطع (Decisive Response) and حمایت انقلابی (Revolutionary Support) "
+"signal the Appeal to Time technique, indicating a moment for revolutionary "
+"action and a definitive reaction to protests. Here, the technique extends "
+"beyond mere persuasion."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Finally, قمه کش را اعدام نکنید (Do Not Execute The Machete-wielder) employs "
+"the Dictatorship and Guilt By Association (or Reductio ad Hitlerum) "
+"techniques. Used sarcastically, this slogan calls for the execution of "
+"protesters by associating them with the violent imagery of a machete-wielder"
+" and suggests no other alternative actions. [^6]"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "For the Monarchy group:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"جاویدشاه (EverlastingKing), جاوید شاه رمز پیروزی (Everlasting King, Symbol "
+"of Victory) and جاوید رضاشاه دوم (Everlasting Reza Shah the Second) "
+"encompass techniques such as Slogan, Flag Waving, and Appeal To Authority."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Hashtags like اعتصابات سراسری (Nationwide Strikes), اعتراضات سراسری "
+"(Nationwide Protest), and بازگشت به مشروطه (Return to Constitutionalism) "
+"fall under the Appeal To Time technique, signaling the time has come for "
+"these nationwide protests and strikes, and a return to a constitutional "
+"monarchy."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"مرگ بر سه فاسد ملا چپی مجاهد (Death To Three Corrupt: Mullah, Leftist, "
+"Mujahed) employs several techniques: Loaded Language, Slogan, Name "
+"Calling/Labeling, Dictatorship, and Reductio ad hitlerum or Guilt By "
+"Association. The Dictatorship element emerges from the slogan’s call for a "
+"singular action against these three groups. Meanwhile, the Guilt By "
+"Association technique manifests by grouping the Mullahs, Leftists, and "
+"Mojahed (MEK) together, labeling them as corrupt."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"زن زندگی آزادی (Women Life Freedom) employs the \"Virtue\" or \"Glittering "
+"Generalities\" technique, emphasizing universally accepted positive values"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"پهلویسم تنها راه نجات (Pahlavism, the Only Way to Salvation/Liberty) "
+"reflects the Dictatorship technique by positing a singular solution and "
+"eliminating other alternatives."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "For the MEK group:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"مرگ بر ستمگر چه شاه باشه چه رهبر (Death To The Oppressor Whether King Or "
+"Leader) is characterized by techniques like Slogan, Guilt By Association, "
+"Loaded Language, Dictatorship, and Labeling due to its clear and singular "
+"call for action and its designation of both the King and the Leader as "
+"oppressors. Furthermore, it employs Reductio ad hitlerum by equating the "
+"King (Pahlavi) and the Leader (Khamenei), suggesting they are similarly "
+"oppressive."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"قیام تا سرنگونی (Uprising Until Overthrow), اعتصابات سراسری (Nationwide "
+"Strikes), IranProtests, and آتش جواب آتش (Fire Answers Fire) are indicative "
+"of the Slogan technique and also convey an Appeal To Time due to the "
+"emphasis on urgent action."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"درود بر مجاهد (Greetings to Mujahideen) and WeStand4FreeIran showcase Flag "
+"Waving, celebrating or expressing pride in one’s group, and also the Slogan "
+"technique due to their repetitive and rallying nature."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"مسعود رجوی (Masoud Rajavi) and مریم رجوی (Maryam Rajavi) use the Appeal To "
+"Authority technique, invoking respect and reverence for figures of authority"
+" within the organization."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"آزادی آزادی آزادی (Freedom Freedom Freedom) is characterized by the Virtue "
+"technique, tapping into universally accepted values of freedom and "
+"aspiration for liberty."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Furthermore, the specific names mentioned by both the ‘Monarchy’ and ‘MEK’ "
+"groups function as Loaded Language. These names often refer to individuals "
+"who lost their lives in the aftermath of protests or were detained. By "
+"invoking these names, the groups aim to incite strong emotional reactions in"
+" their audience, stirring feelings of empathy, anger, and sorrow. Such usage"
+" serves to heighten the emotional appeal and galvanize support or action "
+"based on the elicited emotions."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Similarly, the ‘Islamic Republic’ also resorts to this strategy by "
+"emphasizing the victims of the Shah Cheragh terrorist attack. By "
+"highlighting the innocent lives lost in this tragedy, they aim to shift the "
+"narrative and engender sympathy and outrage towards the perpetrators, "
+"indirectly associating the tragedy with the larger protests and the Mahsa "
+"Amini movement. This tactic can be seen as a way to divert attention and "
+"channel the national sentiment of sorrow and anger toward their narrative, "
+"thereby consolidating their position and discrediting opposing voices."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Furthermore, the propaganda technique of Repetition is also prevalent in "
+"this context. Using hashtags multiple times, these groups aim to reinforce "
+"their message and make it more memorable. Repetition is a common strategy in"
+" propaganda because it helps embed the desired narrative in the minds of the"
+" audience, making it more likely for them to accept and internalize the "
+"information being presented."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"| **Hashtag (Translation)** | **Unique User Count** | **Total Usage Count** "
+"|\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهساامینی (Mahsa Amini) | 6038 | 130515 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهساایمنی (Mahsa Imeni) | 2088 | 10138 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهساامینی (MahsaAmini (Half Space)) | 1572 | 5032 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهساامیتی (Mahsa Amiti) | 59 | 3095 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| دروغضربوشتممهسا (Lie: Beating of Mahsa) | 757 | 2553 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهساامینیبهانهاست (Mahsa Amini is an Excuse) | 387 | 2134 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهساامینیرمزفتنه (Mahsa Amini Symbol of Sedition) | 258 | 1828 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهسا (Mahsa) | 460 | 1003 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهساامینی (Mahsa Amini - different Unicode) | 235 | 717 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهساامینی‌ (Mahsa Amini - different Unicode) | 236 | 499 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهسایامینی (Mahsa’s Amini) | 239 | 487 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهسااميني (Mahsa Amini - different Unicode) | 125 | 379 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهساامینی (Mahsa Amini - extra underscore) | 183 | 369 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| دروغمهساامینی (Lie: Mahsa Amini) | 14 | 364 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| فتنهمهسا (Sedition Mahsa) | 15 | 337 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| بهبهانهمهسا (On the Excuse of Mahsa) | 81 | 335 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهساامينی‌ (Mahsa Amini - different Unicode) | 116 | 331 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| فتنهمهساامینی (Sedition Mahsa Amini) | 40 | 301 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| لعنتبهمهساامینی (Curse on Mahsa Amini) | 33 | 258 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "| مهساامینیپیراهنعثمان (Mahsa Amini - Osman’s Shirt) | 89 | 255 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Effect of the minimum hashtag threshold on the sizes of ideological groups."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "Affiliation Distribution"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "User Affiliation Distribution Excluding Unaffiliated People"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Overall Affiliation Distributions of all the users in the dataset with a "
+"threshold of 5 minimum hashtag usage. Unaffiliated people are not affiliated"
+" with the other presented affiliations."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Stacked Percentage Bar Plot Illustrating Affiliation Portions Before and "
+"After Mahsa: Islamic Republic (Before: 81.54%, After: 18.46%), MEK (Before: "
+"98.79%, After: 1.21%), Monarchy (Before: 66.44%, After: 33.56%), "
+"Unaffiliated (Before: 65.29%, After: 34.71%)."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top 50 most frequently used hashtags before and after Mahsa for the Islamic "
+"Republic community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top 50 most frequently used hashtags before and after Mahsa for the MEK "
+"community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top 50 most frequently used hashtags before and after Mahsa for the Monarchy"
+" community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top Co-used hashtags with زن زندگی آزادی (Women Life Freedom) hashtag within"
+" Islamic Republic community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top Co-used hashtags with مهسا امینی (Mahsa Amini) hashtag within Islamic "
+"Republic community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top Co-used hashtags with مهسا امینی (Mahsa Amini) hashtag within MEK "
+"community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top Co-used hashtags with زن زندگی آزادی (Women Life Freedom) hashtag within"
+" MEK community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top Co-used hashtags with زن زندگی آزادی (Women Life Freedom) hashtag within"
+" Monarchy community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top Co-used hashtags with مهسا امینی (Mahsa Amini) hashtag within Monarchy "
+"community."
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Addressing RQ2"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"*How do these ideologically conflicting groupings use hashtags, and how do "
+"they relate to propaganda techniques?*\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The ideologically conflicting groups, namely the \"Islamic Republic\", "
+"\"MEK\", and \"Monarchy\", leverage hashtags on Twitter to propagate their "
+"respective narratives and ideologies, which can often be aligned to "
+"established propaganda techniques."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The Islamic Republic predominantly uses their hashtags to invoke strong "
+"religious sentiments aligned with the Shia ideology, often barbed with "
+"**Loaded Language** and **Labeling** to cast the USA negatively. "
+"Concurrently, they portray an image of national strength and insight to "
+"generate support. Followers display allegiance to Khamenei, the Supreme "
+"Leader."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"MEK’s hashtags mainly highlight their organizational ambitions, such as "
+"referencing the \"National Council of Resistance\" to harness nationalistic "
+"sentiments to generate support for the organization. Moreover, the **Appeal "
+"to Authority** is explicitly visible in their hashtags, indicating "
+"allegiance to their leader, Maryam Rajavi."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The Monarchy’s hashtags heavily rely on nationalistic feelings to evoke "
+"sentiments of national unity and revolution, with a strong emphasis on an "
+"everlasting monarchy as the nation’s spirit. Following the path of Pahlavism"
+" is projected as the singular solution, implying the **Dictatorship** "
+"technique. Moreover, their hashtags effortlessly integrate **Loaded "
+"Language**, **Dictatorship**, **Name-Calling**, **Labeling**, and **Guilt-"
+"by-Association** techniques to denigrate their adversaries, casting them as "
+"corrupt and needing absolute dismissal."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"A noticeable shift to extremism and radicalization is observed across all "
+"groups after the Mahsa period, as indicated by the prolific usage of \"death"
+" to\" in their hashtags. This suggests a call to action that goes beyond "
+"mere dissent, leaning towards a more violent resolution to confront the "
+"adversaries decisively. Significantly, the Islamic Republic shows a "
+"readiness for punitive actions against the protesters by endorsing "
+"executions and decisive response."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The tragic incident involving Mahsa Amini provides an interesting case study"
+" on how these groups strategically leverage hashtags centered around "
+"prominent events to amplify their messages. Each group uses the Mahsa Amini "
+"hashtag in combination with other hashtags that reinforce their agendas, "
+"ideologies, and calls for action. For instance, the Islamic Republic uses "
+"this opportunity to blame the Mahsa Amini movement for a terrorist attack, "
+"deploying the **Guilt-by-Association** technique."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"These groups strategically use various propaganda techniques such as "
+"**Slogans**, **Flag-Waving**, **Appeal to Authority**, **Loaded Language**, "
+"**Labeling/Name-Calling**, **Dictatorship**, **Reductio ad Hitlerum/Guilt by"
+" Association**, and **Glittering Generalities** (virtue) to influence "
+"opinions and elicit action. Using the names of innocent victims lost in "
+"protests or detained after protests as **Loaded Language** is a critical "
+"strategy used by the MEK and Monarchy groups to incite strong emotional "
+"reactions and stir empathy, anger, and sorrow in their audiences. This "
+"tactic is also observed in the Islamic Republic group as they highlight the "
+"victims of the Shah Cheragh terrorist attack. In essence, these strategies "
+"help every group to maximize their influence, secure support, and discredit "
+"opposing voices in line with their respective ideologies and aspirations."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The dominant Bi-grams and Tri-grams of all the groups over the period After "
+"Mahsa are presented in [](#fig:bi_grams_after_mahsa) and [](#fig:tri-"
+"grams_after_mahsa). The ‘MEK’ network, which represented 0.2% of the "
+"dataset, was excluded from the following analysis due to its limited size. "
+"The technique of Repetition is evident in the dominant discourse analysis. "
+"By repeatedly using certain phrases, these groups reinforce their message "
+"and make it more memorable for the audience."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Monarchy"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"As revealed in [](#fig:bi_grams_after_mahsa) and [](#fig:tri-"
+"grams_after_mahsa), the Monarchy group strategically employs several "
+"propaganda techniques. The term تنها راه نجات (The only way to salvation) "
+"encapsulates the **Dictatorship** technique, presenting a binary solution to"
+" a multifaceted issue. Furthermore, تجزیه طلب (Separationist) combines the "
+"**Appeal To Fear** and **Labeling** techniques, creating an undertone of "
+"imminent division or fragmentation and can be used to label opponents as "
+"separationists. The Monarchy’s discourse also champions territorial "
+"integrity with تمامیت ارضی (Territorial Integrity), an intertwining of the "
+"**Appeal To Values** and **Appeal To Fear** techniques. Their narrative "
+"invokes patriotism through the rallying cry, جانم فدای ایران (I would "
+"sacrifice my life for Iran), representing the **Flag Waving**, **Loaded "
+"Language**, and **Slogan** techniques. Moreover, the use of خاندان ایرانساز "
+"پهلوی (Iran Making Pahlavi Dynasty) evokes the **Slogan** and **Causal "
+"Oversimplification** technique, suggesting that the dynasty singularly "
+"“created\" or “crafted\" Iran. Their choice of پرچم شیر و خورشید (The flag "
+"of lion and sun) is a poignant example of **Flag Waving** and historical "
+"symbolism. Lastly, terms like خفه شو (Shut up) succinctly exemplify the "
+"**Thought-terminating cliché** technique, aiming to stifle conversation and "
+"opposition."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Islamic Republic"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Illustrated in [](#fig:bi_grams_after_mahsa) and [](#fig:tri-"
+"grams_after_mahsa), the Islamic Republic’s discourse brandishes its own "
+"array of tactics. The emotive phrase جانم فدای رهبر (I would sacrifice my "
+"life for the leader) serves as a hallmark **Slogan** and **Loaded "
+"Language**, fostering allegiance to the regime’s leadership. The reverential"
+" term مقام معظم رهبری (The supreme leader) harnesses the **Appeal to "
+"Authority** technique, asserting the leadership’s paramountcy. The "
+"Republic’s narrative also employs **Name Calling/Labeling** with disparaging"
+" labels like وطن فروش (Homeland seller). Prominent in their discourse is "
+"consistent Shia ideological appeals, with icons like امام زمان (Imam of "
+"Time/Mahdi) and امام حسین (Imam Hossein), signaling a robust **Appeal to "
+"Values**. The veneration of figures like قاسم سلیمانی, the IRGC commander, "
+"fuses both the **Appeal to Values** and the **Slogan** techniques."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "People"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The ‘Unaffiliated People’ group observed two distinct spikes in conversation"
+" trends, one at the end of September 2022 and another in mid-January 2023. "
+"Specifically, the term “Men Homeland Prosperity\" (M.H.P) experienced a "
+"sharp spike on September 28, while “Women Life Freedom\" showed a more "
+"gradual increase, as illustrated in [](#fig:tri-grams_after_mahsa). In mid-"
+"January, we can observe a Bi-gram “Reza Pahlavi\" spike as shown in "
+"[](#fig:bi_grams_after_mahsa). Smaller timeframes around these peaks were "
+"analyzed to gain a deeper understanding of these trends."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "The Emergence of Men Homeland Prosperity"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"N-gram analyses between September 21 and October 5, 2022, as reflected in "
+"[](#fig:tri-grams_2022) and [](#fig:bi-grams_2022), confirm a peak of M.H.P "
+"on September 28. This peak coincides with the release of the Grammy Award-"
+"winning song برای (“Baraye\" translated to “For\") by Sherwin Hajipour on "
+"the 28th of September. This song, coined as the anthem of the movement[^7], "
+"is crafted from tweets[^8] containing برای and has a verse of برای مرد میهن "
+"آبادی (For Men Homeland Prosperity). By observing the people’s Bi-grams in "
+"[](#fig:bi-grams_2022), a trend of برای (For) is evident in برای مهسا (For "
+"Mahsa), برای ایران (For Iran), and برای روزی (For a day). This originates "
+"from a trend that proliferated during the second week of the movement as "
+"people took to Twitter to voice their reasons for protesting. "
+"[](#fig:baraye) showcases the top 20 n-grams containing برای before Sherwin "
+"Hajipour’s song release. As the song’s lyrics are composed of actual tweets,"
+" the origination of M.H.P can be traced by finding the first tweet "
+"containing M.H.P. The first 20 tweets are presented in [](#tab:mma), "
+"offering a systematic examination of its inception before the song’s "
+"introduction."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"A comprehensive analysis of the first 20 tweets featuring M.H.P reveals that"
+" it originates from members of the monarchy community, as determined by "
+"previous affiliation label assignments. 75% of the first 20 tweets and users"
+" come from members of the monarchy group. [Corrected 2026-12-09 from "
+"\\\"0.75%\\\", a typo: the thesis conclusion states 75%, and 0.75% of 20 "
+"tweets is not possible.]"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The first mention of M.H.P came from an influencer affiliated with Monarchy."
+" This tweet also incorporated the *Mahsa Amini* hashtag and the phrase "
+"**Women.Life.Freedom**. Subsequently, multiple users with minor "
+"modifications spread this tweet in short periods."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"A subsequent tweet deviating from the earlier pattern states: “The only way "
+"to liberty is through a Monarchic Iran”. This claim falls under the "
+"**Dictatorship** propaganda technique, suggesting a singular solution when "
+"others are plausible and eliminating other options. The M.H.P slogan "
+"frequently appeared alongside *Women Life Freedom* in many of these tweets."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"A different tweet from an unaffiliated user was documented, indicating the "
+"dissemination and adoption of the M.H.P slogan among broader audience "
+"segments."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"A subsequent tweet, distinct from the previously observed patterns, was "
+"posted by the initial disseminator of the M.H.P adaptation. The tweet "
+"states: “This slogan belongs to ... communists and feminists. It’s beautiful"
+" but incomplete. The complete one is: Women, life, freedom. Men, homeland, "
+"prosperity.\" This tweet connected “Women Life Freedom\" with communism, "
+"thus employing the **Guilt By Association** propaganda technique. By "
+"suggesting that “Women Life Freedom\" is “incomplete\" without incorporating"
+" a masculine and nationalistic perspective, it introduces its counterpart, "
+"M.H.P."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Another subsequent tweet, following the patterns previously noted, "
+"incorporated the phrase “King Happiness Prosperity” in conjunction with both"
+" “Women Life Freedom” and M.H.P. This specific combination, aiming to "
+"resonate with universal virtues and aspirations, employed the **Glittering "
+"Generalities (Virtue)** propaganda technique."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The tri-gram “Men Homeland Prosperity\" bears a striking resemblance to the "
+"hashtag شاه میهن آبادی which translates to “King Homeland Prosperity.\" This"
+" specific hashtag is labeled in [](#table:hashtagscontinuedMonarchy) under "
+"the Monarchy affiliation."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Moreover, during this week, as depicted in [](#fig:bi-grams_2022), the "
+"Islamic Republic’s Bi-grams feature the term تجزیه طلب (Separationist), "
+"which aligns with the **Appeal To Fear** propaganda technique frequently "
+"used by the Monarchy group."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Peak of the Bi-gram “Reza Pahlavi\" on January 18, 2023"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"[](#fig:bi-grams_2023) and [](#fig:tri-grams_2023) display the dominant "
+"N-grams for all communities between January 15 and January 29, 2023. On "
+"January 18, the Bi-gram “Reza Pahlavi\" surged in the ‘People’ group’s "
+"discussions, maintaining its top position for the subsequent seven weeks as "
+"shown in [](#fig:bi_grams_after_mahsa). The spike in discourse around “Reza "
+"Pahlavi\" correlates to a petition launched on Change.org titled “Prince "
+"Reza Pahlavi is my representative.\"[^9] This link becomes evident with the "
+"prevalent Tri-gram وکالت رضا پهلوی (Attorneyship, Reza Pahlavi) in the "
+"people’s discussions. An in-depth analysis of the N-grams indicates that the"
+" ‘People’ group’s dialogue subsequently reflected themes and propaganda "
+"terms associated with the Monarchy community, notably around terms like "
+"“Separationism\", and “Territorial Integrity\" in the first week after the "
+"start of the petition."
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Addressing RQ3"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"*What are the propaganda strategies and techniques these groupings use "
+"dominantly over time in their discourse, and what strategies have exerted "
+"the most significant influence on public discourse?*\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Based on the dominant trend analysis methodology, several dominant "
+"propaganda strategies and techniques employed by various groups in their "
+"discourse over time can be discerned:"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The Monarchy group predominantly utilized techniques such as "
+"**Dictatorship** through binary solutions, **Appeal To Fear** and "
+"**Labeling** to imply the threat of fragmentation, **Appeal To Values** to "
+"champion territorial integrity, and **Flag Waving**, **Loaded Language**, "
+"and **Slogan** to stir patriotism. This was evident with terms such as تنها "
+"راه نجات, تجزیه طلب, and پرچم شیر و خورشید. The Islamic Republic’s discourse"
+" was characterized by **Slogan** and **Loaded Language** to foster "
+"allegiance, **Appeal to Authority** to emphasize the leadership’s "
+"paramountcy, and **Name Calling/Labeling** with disparaging terms. This "
+"group also made a significant **Appeal to Values** by referencing Shia "
+"icons. Meanwhile, the Unaffiliated People’ group showed spikes in their "
+"discussions around terms like \"Men Homeland Prosperity\" and “Reza "
+"Pahlavi\", particularly influenced by notable events like the release of "
+"Sherwin Hajipour’s song and the launch of a Change.org petition. "
+"Furthermore, their discourse reflected elements from the Monarchy’s "
+"propaganda techniques, especially around terms like “Separationism\" and "
+"“Territorial Integrity\" post the petition launch. Overall, the strategies "
+"that exerted the most significant influence on public discourse, especially "
+"within the Unaffiliated People’ group, seemed to be those employed by the "
+"Monarchy, notably the techniques of **Dictatorship**, **Appeal To Fear**, "
+"**Appeal To Values**, and **Flag Waving**."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top Bi-grams for Unaffiliated People, Monarchy and Islamic Republic after "
+"Mahsa. The Y-axis represents the number of times the Bi-Gram was used within"
+" each community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top 10 Tri-grams for Unaffiliated People, Monarchy and Islamic Republic "
+"after Mahsa. The Y-axis represents the number of times the Tri-Gram was used"
+" within each community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top 10 Bi-Grams from 2022-09-21 to 2022-10-5. The Y-axis represents the "
+"number of times the Bi-Gram was used within each community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top 10 Tri-Grams from 2022-09-21 to 2022-10-05. The Y-axis represents the "
+"number of times the Tri-Gram was used within each community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top 10 Bi-Grams from 2023-01-15 to 2023-01-29. The Y-axis represents the "
+"number of times the Bi-Gram was used within each community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top 10 Tri-Grams for 2023-01-15 to 2023-01-29. The Y-axis represents the "
+"number of times the Bi-Gram was used within each community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"Top 20 most frequently used n-grams containing برای (For) prior to the "
+"release of the Baraye song by the number of unique users using them."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "(sec:deadend)="
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Deadends"
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid "Labeling Twitter Data"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"A novel annotation methodology was pursued to delve deeper into the nuances "
+"of networked and NLP propaganda detection. Unlike traditional labeling "
+"methods which often focus on merely identifying propaganda techniques, this "
+"methodology also aimed to discern the positive targets, negative targets, "
+"and the overarching objectives of the propaganda. A custom web application "
+"was developed for labeling the Twitter dataset, which communicated with "
+"OpenAI’s ChatGPT API for semantic analysis and labeling assistance. The "
+"labeling process utilized the following algorithm:"
+msgstr ""
+
+#. type: Bullet: '1.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Initialization with Chain of Thought Prompt**: The ChatGPT model is "
+"initially provided with a \"Chain of Thought\" prompt. This prompt includes "
+"the context of the study, an explanation of the propaganda labels to be "
+"identified."
+msgstr ""
+
+#. type: Bullet: '2.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Processing and Labeling Tweets**: Each tweet is fed to the ChatGPT model, "
+"which is requested to output a JSON file with the following fields:"
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "`translation`: English translation of the tweet."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"`explanation`: Explanation of any propaganda techniques identified and the "
+"predicted labels."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "`labels`: Propaganda labels, if any."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "`positive_target`: Targets that the tweet supports or promotes."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid "`negative_target`: Targets that the tweet undermines or criticizes."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"`objectives`: The objectives or aims of the propaganda, if identifiable."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"    The ChatGPT API is called repeatedly until a valid JSON is returned. If "
+"the output is not a valid JSON, a prompt informing the model that the output"
+" was not valid and a request for a valid JSON is sent back.\n"
+msgstr ""
+
+#. type: Bullet: '3.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Automatic Re-evaluation by ChatGPT**: Once a valid JSON response is "
+"received, an automatic re-evaluation prompt is sent to ChatGPT. This prompt "
+"asks ChatGPT to self-criticize and revise any potential mistakes in the "
+"response."
+msgstr ""
+
+#. type: Bullet: '4.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Human Validation and Revision**: In the web application, a human labeler "
+"reviews the ChatGPT model’s response, including any revisions made during "
+"the automatic re-evaluation. The labeler has the option to validate the "
+"response as correct, send a prompt to the model to correct any issues, or "
+"manually correct the issues themselves."
+msgstr ""
+
+#. type: Bullet: '5.  '
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"**Storing the Validated Data**: Once the human labeler is satisfied with the"
+" labeling and the ChatGPT model has undergone re-evaluation, the validated "
+"data is stored in JSON format for further analysis."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+msgid ""
+"The outlined methodology was ultimately not pursued further due to a "
+"critical flaw in its design. During a three-week period, more than 350 "
+"tweets were labeled using this approach. However, this process necessitates "
+"a consensus among multiple data labelers. The lack of resources posed "
+"significant challenges, causing the abandonment of this approach."
+msgstr ""
+
+#. type: Link reference
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"[^3]: After the tragic downing of Flight PS752, Hamed Esmailion, having lost"
+" his wife and daughter in the incident, became a vocal advocate for justice "
+"as the president of The Association of Victims’ Families of Flight PS752. He"
+" later resigned on 7 March 2023, after announcing he is planning to focus "
+"more on the Iranian revolution."
+msgstr ""
+
+#. type: Link reference
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"[^4]: Abdullah Mohtadi is the leader and secretary general of the Komala "
+"Party of Iranian Kurdistan."
+msgstr ""
+
+#. type: Link reference
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"[^5]: The killing of Shi’ite pilgrims came on the same day that Iranian "
+"security forces clashed with increasingly strident protesters marking the "
+"40-day anniversary since the death of Mahsa Amini. Interior Minister Ahmad "
+"Vahidi blamed the protests sweeping Iran for paving the ground for the "
+"Shiraz attack. <https://www.reuters.com/world/middle-east/riot-police-"
+"deploy-iranian-cities-people-gather-aminis-memorial-2022-10-26/>"
+msgstr ""
+
+#. type: Link reference
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"[^6]: This hashtag is a response to the hashtag نه به اعدام (No To "
+"Execution) and اعدام نکنید (Do Not Execute) used by hashtag activists."
+msgstr ""
+
+#. type: Link reference
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"[^9]: The petition’s description states: \"Considering the revolution "
+"happening in Iran and given that Prince Reza Pahlavi asked the people of "
+"Iran to give him the power of attorney to lead this movement, this petition "
+"allows the people of Iran to express their opinion.\" "
+"<https://www.change.org/p/prince-reza-pahlavi-is-my-"
+"representative-c0fab7a1-2d92-4e8d-93c2-5f894a6e439b>"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
+#, no-wrap
+msgid ""
+"*Human author (2023 thesis), converted to MyST by AI (model claude-"
+"sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-"
+"project-1-pages.md) · not yet reviewed by a person · "
+"[history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/wlf-"
+"propaganda/wlf-paper-5-propaganda-analysis.md) · [AI "
+"provenance](provenance.md)*\n"
+msgstr ""

@@ -46,10 +46,18 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T14:37:36 | follow-up | Include Fidus Writer on equal terms | (same worker) | [17-followup-1.md](/provenance/prompts/17-followup-1.md) |
 | 2026-12-09T16:34:14 | task | Install editor bake-off side by side | sonnet | [18-install-editor-bake-off-side-by-side.md](/provenance/prompts/18-install-editor-bake-off-side-by-side.md) |
 | 2026-12-09T16:34:29 | task | Roadmap page and shareable intro | sonnet | [19-roadmap-page-and-shareable-intro.md](/provenance/prompts/19-roadmap-page-and-shareable-intro.md) |
+| 2026-12-09T16:37:58 | task | Proper i18n for site (gettext/PO) | sonnet | [20-proper-i18n-for-site-gettext-po.md](/provenance/prompts/20-proper-i18n-for-site-gettext-po.md) |
+| 2026-12-09T16:40:41 | follow-up | Public hosting URLs and learn/ in build | (same worker) | [20-followup-1.md](/provenance/prompts/20-followup-1.md) |
+| 2026-12-09T16:41:40 | task | Write the Vision page | sonnet | [21-write-the-vision-page.md](/provenance/prompts/21-write-the-vision-page.md) |
+| 2026-12-09T16:41:42 | follow-up | Add new vision page to TOC and PO | (same worker) | [20-followup-2.md](/provenance/prompts/20-followup-2.md) |
+| 2026-12-09T16:42:45 | follow-up | Testing-phase wording; no local addresses | (same worker) | [20-followup-3.md](/provenance/prompts/20-followup-3.md) |
+| 2026-12-09T16:46:41 | task | Design a visual roadmap graphic | sonnet | [22-design-a-visual-roadmap-graphic.md](/provenance/prompts/22-design-a-visual-roadmap-graphic.md) |
+| 2026-12-09T16:47:45 | task | Opus review of running tasks' plans | opus | [23-opus-review-of-running-tasks-plans.md](/provenance/prompts/23-opus-review-of-running-tasks-plans.md) |
+| 2026-12-09T16:48:55 | follow-up | Add Source code nav link | (same worker) | [20-followup-4.md](/provenance/prompts/20-followup-4.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) by the script check-translations.py · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/provenance.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) by the script check-translations.py · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/provenance.md) · [AI provenance](provenance.md)*

@@ -10,6 +10,7 @@ project:
     - references-openscience.bib
   toc:
     - file: index.md
+    - file: vision.md
     - file: what-is-open-science.md
     - file: how-it-works.md
       children:
@@ -50,6 +51,8 @@ project:
 site:
   template: book-theme
   nav:
+    - title: "Source code"
+      url: https://ososcience.duckdns.org/git/osos/osos
     - title: "فارسی"
-      url: http://127.0.0.1:8091/fa/
+      url: /fa/
   title: "OSOS"

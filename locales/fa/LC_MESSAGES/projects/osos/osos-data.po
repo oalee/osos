@@ -1,0 +1,187 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: projects/osos/osos-data.md
+#, no-wrap
+msgid "Data and code"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-data.md
+#, no-wrap
+msgid ""
+"**All of the platform's code and content is public:** "
+"[ososcience.duckdns.org/git/osos/osos](https://ososcience.duckdns.org/git/osos/osos),"
+" with its [full history of "
+"changes](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main). "
+"Project #1 has its own repository: [osos/wlf-"
+"propaganda](https://ososcience.duckdns.org/git/osos/wlf-propaganda). Metrics"
+" and Zenodo DOIs are not published yet.\n"
+msgstr ""
+
+#. type: Title ##
+#: projects/osos/osos-data.md
+#, no-wrap
+msgid "What is in the repository now"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-data.md
+#, no-wrap
+msgid "| Folder or file | What it is |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-data.md
+#, no-wrap
+msgid ""
+"| "
+"[`site/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site)"
+" | The source of this website (MyST Markdown) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-data.md
+#, no-wrap
+msgid ""
+"| "
+"[`learn/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/learn)"
+" | The phone-first Learn view (HTML, CSS, JavaScript) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-data.md
+#, no-wrap
+msgid ""
+"| "
+"[`provenance/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/provenance)"
+" | Every instruction given to AI, verbatim, the author's direction and the "
+"initial plan |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-data.md
+#, no-wrap
+msgid ""
+"| [`osos-"
+"project-0.md`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/osos-"
+"project-0.md) | The design document |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-data.md
+#, no-wrap
+msgid ""
+"| [`build-"
+"sites.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/build-"
+"sites.sh), "
+"[`publish.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/publish.sh)"
+" | How the site is built, privacy-checked and published |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-data.md
+#, no-wrap
+msgid ""
+"| "
+"[`dashboard/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/dashboard)"
+" | The live plan tracker and the script that extracts the AI provenance log "
+"|\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-data.md
+msgid ""
+"OSOS follows the open-science rule that data and code are open where "
+"possible. This page lists what project #0 will publish and where."
+msgstr ""
+
+#. type: Title ##
+#: projects/osos/osos-data.md
+#, no-wrap
+msgid "What will be published"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-data.md
+msgid ""
+"**Process log:** every suggestion, comment, problem, fix and decision, with "
+"who made it and when. A public version is on the [process log](osos-process-"
+"log.md) page."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-data.md
+msgid ""
+"**Metrics:** the measures listed under \"What to measure\" in the "
+"[method](osos-method.md) page (review, contribution, quality, "
+"reproducibility, public learning and reviewer experience), published as they"
+" are logged from the first review round. Moderation actions and personal "
+"data are handled as the design document says: actions are logged in public, "
+"personal data is left out."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-data.md
+msgid ""
+"**Platform code:** the glue code (export on publish, the site build and the "
+"experiment runs) and the design documents, including the [full paper](osos-"
+"paper.md)."
+msgstr ""
+
+#. type: Title ##
+#: projects/osos/osos-data.md
+#, no-wrap
+msgid "Where"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-data.md
+msgid ""
+"**Git repository:** the public record. Every version, comment and decision "
+"is kept there. Link to be added."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-data.md
+msgid ""
+"**Zenodo:** each released version gets a DOI. DOIs to be added after the "
+"first release."
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-data.md
+msgid ""
+"Backups follow the same rule: the Git repository, Zenodo and a local "
+"Markdown copy mean no single service holds the only copy."
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-data.md
+msgid ""
+"Content is licensed under CC BY 4.0, and data and results follow the FAIR "
+"principles."
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-data.md
+#, no-wrap
+msgid ""
+"*Made with AI (model claude-sonnet-5-5) from [prompt "
+"03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet "
+"reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
+"data.md) · [AI provenance](provenance.md)*\n"
+msgstr ""

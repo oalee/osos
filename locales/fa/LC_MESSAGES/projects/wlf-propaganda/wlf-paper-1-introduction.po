@@ -1,0 +1,312 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+#, no-wrap
+msgid "Chapter 1: Introduction"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"Social media platforms are key players in global communication, activism, "
+"and information sharing [@castells2015networks]. They have the power to "
+"bring together diverse communities, highlight marginalized voices, and "
+"facilitate large-scale movements for social and political "
+"change [@tufekci2017twitter; @castells2015networks]. However, alongside "
+"these benefits, dissemination of misinformation and propaganda on these "
+"platforms has emerged as a significant challenge, creating a potential for "
+"misrepresentation of facts and influencing public opinion on a broad "
+"scale [@woolley2017computational]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"How does online propaganda manifest, and how can it be detected and "
+"analyzed? To answer this, the exploration is bifurcated into two dimensions."
+" [Chapter 5](#sec:snap) pivots towards a Network Analysis lens, examining "
+"the propagation of propaganda within the Women Life Freedom, also known as "
+"the Mahsa Amini movement. This section adopts a network-centric analytical "
+"methodology to dissect the intricate web of propaganda networks and their "
+"pervasive influence on public discourse within the Iranian Twittersphere. "
+"[Chapter 6](#sec:ptc) embarks on an understanding from the perspective of "
+"Natural Language Processing (NLP) - it delves into the capabilities of Large"
+" Language Models (LLMs) to classify and explain propaganda techniques in "
+"natural language."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"To set the foundation for these explorations, [Chapter "
+"2](#chap:computional_propaganda) lays out the background information on "
+"computational propaganda, its mechanisms, and potential countermeasures. "
+"[Chapter 3](#chap:digital_dissidence_iran) provides context about the social"
+" movement in Iran, specifically focusing on the Women’s movement. [Chapter "
+"4](#chap:dataset) delves into the dataset used in this research, detailing "
+"its collection and structure. Finally, [Chapter 7](#chap:disscussion) "
+"presents a conclusion and directions for future research in this domain."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+#, no-wrap
+msgid "Motivation"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"The diffusion of propaganda on social media platforms, such as Twitter, has "
+"emerged as a significant concern globally, with potential repercussions for "
+"individuals, societies, and governments [@woolley2017computational]. The "
+"capacity of such digital manipulation to shape public opinion and even steer"
+" political trajectories is evidenced by recent significant global "
+"events [@allcott2017social; @shevtsov2021identification]. Despite increasing"
+" consciousness of these issues, propaganda strategies, comprehensive "
+"understanding, and effective mitigation strategies are still "
+"evolving [@wardle2017information]. With the advancement of AI, especially "
+"LLMs, propagandists may gain an additional, cost-effective, powerful tool to"
+" further their causes. There is a pressing need for research and the "
+"development of real-time tools to educate the public and raise awareness "
+"about propaganda techniques within the social media landscape."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"The dichotomy of social media platforms’ role in societal discourse forms "
+"the crux of this study’s motivation. While these platforms can empower "
+"marginalized voices, foster global conversations, and act as catalysts for "
+"social and political changes, they also offer a prolific environment for "
+"propaganda and misinformation spread, potentially undermining the associated"
+" benefits [@castells2015networks]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"The grassroots movement Women Life Freedom—also known as the Mahsa Amini "
+"movement—originating in the context of Iran’s stringent media censorship and"
+" socio-political climate, offers an intriguing case to explore these issues."
+" As a manifestation of digital activism and women’s rights advocacy, the "
+"movement offers unique insights into the interplay between grassroots "
+"activism and computational propaganda [@kermani2023mahsaamini]."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+#, no-wrap
+msgid "Research Questions"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"While social media platforms have emerged as dominant channels for global "
+"communication, their vulnerability to the dissemination of propaganda "
+"remains a pressing concern. The mechanisms and strategies behind this "
+"digital propagation are not fully understood [@martino2020survey], and the "
+"integration of advanced AI tools, such as LLMs, can compound the problem. "
+"The challenge is to discern and decode these evolving propaganda techniques "
+"in real time and within the vast datasets inherent to social media "
+"platforms. This research seeks to bridge this gap by focusing on the "
+"detection and analysis mechanisms of propaganda on social media, "
+"particularly within the Women Life Freedom in the Iranian Twittersphere, and"
+" investigate the use of LLMs to address online propaganda."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid "This research aims to answer the following research questions:"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+#, no-wrap
+msgid ""
+"> **RQ1:** *Who are the political-ideological groupings active on Twitter in the wake of the Women Life Freedom movement?*\n"
+">\n"
+"> **RQ2:** *How do these ideologically conflicting groupings use hashtags, and how do they relate to propaganda techniques?*\n"
+">\n"
+"> **RQ3:** *What are the propaganda strategies and techniques these groupings use dominantly over time in their discourse, and what strategies have exerted the most significant influence on public discourse?*\n"
+">\n"
+"> **RQ4:** *While ChatGPT-like tools can contribute to online manipulation by lowering the cost of creating content, how can we leverage it to counter computational propaganda?*\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid "This thesis makes the following contributions:"
+msgstr ""
+
+#. type: Bullet: '1.  '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid "**Algorithm for Ideological Affiliation Assignment**:"
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"Proposed an algorithm to determine ideological affiliations utilizing "
+"selected Twitter hashtags identified through unsupervised clustering "
+"methodology and subsequent labeling."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"Applied this algorithm to the discourse surrounding the “Women Life Freedom”"
+" movement in the Iranian Twittersphere."
+msgstr ""
+
+#. type: Bullet: '2.  '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"**Analysis of Political Ideological Communities in Iranian Twittersphere**:"
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"Identified three primary political ideological communities within the "
+"dataset."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"Analyzed the usage of specific hashtags by each community, relating several "
+"to established propaganda techniques."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"Observed that different ideological groups utilized identical and different "
+"hashtags for their respective agendas."
+msgstr ""
+
+#. type: Bullet: '      1.  '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"*Mahsa Amini Hashtag Utilization*: All groups prominently used Mahsa Amini "
+"hashtags in conjunction with their respective leaders to promote their "
+"ideologies and agendas."
+msgstr ""
+
+#. type: Bullet: '      2.  '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"*Manipulative Hashtag Variations*: Confirmed "
+"Kermani’s [@kermani2023mahsaamini] observation regarding insertion of "
+"intentional misspellings of the Mahsa Amini hashtag to dilute the movement’s"
+" online presence. A similar approach was identified with the OpIran hashtag,"
+" using ‘l’ instead of ‘I’."
+msgstr ""
+
+#. type: Bullet: '      3.  '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"*Post Mahsa Amini’s Death Hashtag Evolution*: Identified a discernible "
+"increase in activity and shift towards more radical hashtags after Mahsa "
+"Amini’s death."
+msgstr ""
+
+#. type: Bullet: '      4.  '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"*Differential Hashtag Usage of “Women.Life.Freedom”*: This hashtag showed "
+"varying usage levels among the communities. It is used by one group in their"
+" top 10 hashtags, used less by the other group in their top 50—to blame and "
+"denigrate the movement—and is not used by the third group in their top 50."
+msgstr ""
+
+#. type: Bullet: '      5.  '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"*Emotionally Loaded Hashtags*: Some groups utilized hashtags related to "
+"significant events or figures to evoke emotional responses, while others "
+"invoked another specific incident in a similar manner."
+msgstr ""
+
+#. type: Bullet: '      6.  '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"*Common Propaganda Techniques*: Various propaganda techniques were "
+"identified in the hashtag usage of different groups, many of which are "
+"shared among them."
+msgstr ""
+
+#. type: Bullet: '3.  '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid "**N-gram-based Trend Analysis**:"
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"Proposed a methodology for identifying dominant discourse topics and "
+"tracking discourse trends over time using N-gram analysis."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"The application of methodology illustrates that these groups seem to use "
+"similar and favor different propaganda techniques. However, only one group "
+"was identified in successfully shifting the dominant discourse during the "
+"observation period."
+msgstr ""
+
+#. type: Bullet: '4.  '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"**AI Generation of Natural Language Explanations of Their Label "
+"Prediction**:"
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"Proposed a data augmentation methodology using ChatGPT to generate "
+"explanations with varied objectives. This augmented data was then used to "
+"fine-tune LaMMA 2 for three distinct tasks: generating explanations using "
+"two different prompts and objectives, and standalone label prediction. "
+"Empirical findings suggest that not many data annotations with explanations "
+"are required to fine-tune large language models in line with the findings of"
+" Zhou et al. [@zhou2023lima] that fine-tuning LLMs on a carefully curated "
+"limited training set can achieve comparable results with state-of-the-art."
+msgstr ""
+
+#. type: Bullet: '    - '
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+msgid ""
+"Acknowledging the limitations and inherent biases in AI-generated "
+"explanations, a methodology was outlined for the development and assessment "
+"of Propaganda Teacher GPT, an educational AI reinforced with human "
+"explanation annotations tailored for various audiences."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-1-introduction.md
+#, no-wrap
+msgid ""
+"*Human author (2023 thesis), converted to MyST by AI (model claude-"
+"sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-"
+"project-1-pages.md) · not yet reviewed by a person · "
+"[history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/wlf-"
+"propaganda/wlf-paper-1-introduction.md) · [AI provenance](provenance.md)*\n"
+msgstr ""

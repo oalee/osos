@@ -1,0 +1,839 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid "(chap:computional_propaganda)="
+msgstr ""
+
+#. type: Title #
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid ""
+"Chapter 2: Computational Propaganda: Technologies, Challenges, and "
+"Countermeasures"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"In the digital age, computational propaganda has emerged as a sophisticated "
+"tool, harnessing the power of algorithms, AI and automation to influence "
+"public opinion on an unprecedented scale [@woolley2017computational]. This "
+"chapter delves into computational propaganda, which uses algorithms and "
+"automation to manipulate public opinion. It examines historical propaganda "
+"definition, techniques, and the challenges of detecting and countering this "
+"digital manipulation. The text explores two main detection perspectives: "
+"analyzing the content and analyzing network behavior. The future outlook "
+"suggests an integrated approach combining both perspectives, addressing "
+"multimedia propaganda, and fostering public awareness."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid "Propaganda and its Techniques"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Propaganda exhibits various characteristics, prominently its persuasive "
+"function, a vast target audience, representation of a certain group’s "
+"agenda, and the employment of either faulty reasoning or emotional "
+"appeals [@miller1939]. Originating in the 17th century, the term "
+"\"propaganda\" was initially affiliated with promoting the Catholic faith in"
+" the New World [@jowett2012]. However, it soon garnered a negative "
+"connotation, extending its meaning to oppose Protestantism. A definition by "
+"the Institute for Propaganda Analysis [@institute1938detect] defines "
+"propaganda as:"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid ""
+"> Expression of opinion or action by individuals or groups deliberately "
+"designed to influence opinions or actions of other individuals or groups "
+"concerning predetermined ends.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Bolsover and Howard [@bolsover2017computational] dissect this definition, "
+"spotlighting its emphasis on intentional opinion manipulation. While "
+"propaganda is an expansive concept, it primarily influences opinions through"
+" myriad rhetorical and psychological techniques [@da-san-martino-"
+"etal-2020-semeval]. Although the definition of propaganda has a consensus in"
+" literature, the techniques—and their precise definitions—witness variance "
+"across scholars [@torok2015]. For instance, while Miller [@miller1939] "
+"identifies seven techniques, Weston [@weston2018] lists 24. Da San Martino "
+"et al. [@da-san-martino-etal-2020-semeval] compiled a refined list of "
+"techniques; the techniques are as follows:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Loaded language**: Employing words or phrases with strong emotional "
+"implications, either positive or negative, to sway an "
+"audience [@weston2018]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Name calling or labeling**: Designating a target of propaganda with terms "
+"that evoke strong emotions, be they negative (e.g., fear, hatred) or "
+"positive (e.g., love, admiration) [@miller1939]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Repetition**: Continuously echoing the same message so that the audience "
+"will eventually accept it [@torok2015; @miller1939]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Exaggeration or minimization**: This technique can take two forms. "
+"Exaggeration involves excessively portraying something, magnifying its "
+"qualities to make it appear larger, better, or worse than it truly is. "
+"Minimization, on the other hand, involves diminishing something’s importance"
+" or size, making it seem less significant or smaller than its actual "
+"magnitude. [@jowett2012]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Doubt**: A technique where the credibility of a person or a piece of "
+"information is questioned, casting uncertainty and doubt. [@da-san-martino-"
+"etal-2020-semeval]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Appeal to fear/prejudice**: This involves building support for a "
+"particular viewpoint by creating anxiety, fear, or panic in the audience. "
+"The fear invoked may be towards an alternative perspective or idea, possibly"
+" grounded in pre-existing biases or judgments [@da-san-martino-"
+"etal-2020-semeval]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Flag-waving**: A technique that leverages strong sentiments related to "
+"nationalism, race, gender, political preference, or other group affiliations"
+" to endorse or rationalize a specific action or "
+"ideology [@hobbs2014teaching]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Causal oversimplification**: A method that simplistically attributes an "
+"issue to just one cause when, in reality, there are several underlying "
+"reasons [@da-san-martino-etal-2020-semeval]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Slogans**: These are concise and memorable phrases that often encompass "
+"labeling and stereotyping. Slogans tend to serve as emotional "
+"appeals. [@dan2015techniques]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Appeal to authority**: Asserting a claim’s veracity solely based on an "
+"expert’s endorsement, without additional evidence [@goodwin2011accounting]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Black-and-white fallacy**: Presenting a limited set of choices, usually "
+"two extremes [@torok2015]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Dictatorship**: telling the audience specific actions to take, eliminating"
+" alternatives or choices [@torok2015]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Thought-terminating cliché**: Using phrases that deter critical thinking "
+"or discussion [@hunter2015brainwashing]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Whataboutism**: A tactic used to challenge an opponent’s stance by "
+"accusing them of hypocrisy. Instead of directly countering the opponent’s "
+"argument, it redirects attention by pointing to an alleged inconsistency or "
+"failure in the opponent’s position [@richter2017kremlin]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Straw man**: Substituting and refuting an argument similar to, but weaker "
+"than, the opposition’s actual argument [@walton2013methods]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Red herring**: Introducing unrelated content to divert "
+"attention [@weston2018]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Bandwagon**: Persuading the audience to join or follow a cause since "
+"\"everyone else is\" [@hobbs2014teaching]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Reductio ad hitlerum**: Also known as Guilt By Association, a strategy "
+"that seeks to persuade the audience to reject an action or idea by "
+"associating it with groups or concepts that are despised or held in contempt"
+" by the target audience [@teninbaum2009reductio]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Additionally, the technique of **Glittering Generalities (Virtue)** has also"
+" been elucidated in literature [@fleming1995understanding]. This method "
+"leverages words or symbols that are deeply embedded in the value system of "
+"the target audience. By associating these virtue words or symbols—like "
+"peace, hope, happiness, security, wise leadership, freedom, and \"The "
+"Truth\"—with a person or issue, they can generate a positive image."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Moreover, Propaganda techniques often overlap with persuasion techniques. "
+"While there are similarities, it’s essential to note that their main goals "
+"and applications vary [@JRC132862]. One technique illustrating this "
+"intersection is the **Appeal to Time**. This technique, as described by "
+"Piskorski et al. [@JRC132862], argues that the present moment is right for a"
+" specific action or change. Originally identified in the context of "
+"persuasion, it highlights the calling for acting now. However, the "
+"distinction between persuasion and propaganda isn’t straightforward. For "
+"instance, while the “Appeal to Time\" might typically fit a persuasive "
+"context, it has also been found in propaganda settings, as shown in further "
+"analysis. Similarly, the **Appeal to Values** technique seeks to ground "
+"arguments within a group’s recognized values and principles. In persuasion, "
+"it aligns a proposal with societal values, exemplified by promoting a park "
+"due to communal values of health. In propaganda, it can be manipulative, "
+"using values to push a hidden agenda, such as justifying censorship in the "
+"name of societal harmony. The line between genuine persuasion and propaganda"
+" with this technique can be thin, making discernment crucial."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid "Computational Propaganda"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Computational propaganda refers to the use of algorithms, automation, and "
+"human curation to manipulate public opinion, usually through the "
+"distribution of misinformation and propaganda on digital platforms. The term"
+" was coined to encapsulate the increasingly sophisticated use of "
+"technologies for political purposes and the threat it poses to democratic "
+"processes [@woolley2017computational]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"The rise of computational propaganda can be attributed to technological "
+"advances, particularly in social automation, machine learning, and "
+"artificial intelligence. These technologies make it possible to create and "
+"distribute persuasive messages on an unprecedented scale, thereby increasing"
+" the potential for manipulation and disruption in the political arena "
+" [@woolley2017computational]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Social media platforms like Twitter and Facebook are prime environments for "
+"computational propaganda due to their broad reach and algorithmically driven"
+" content distribution. These platforms’ design often leads to echo chambers,"
+" where users are exposed mainly to opinions that align with their own, thus "
+"making them susceptible to misinformation and propaganda "
+" [@woolley2017computational]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Computational propaganda is being used in a variety of contexts around the "
+"world. Examples include its use in influencing elections, manipulating "
+"public opinion during times of crisis, and spreading disinformation. The "
+"methods employed in computational propaganda are diverse and continually "
+"evolving, making it a challenging phenomenon to track and "
+"counteract [@woolley2017computational]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"The study of computational propaganda is crucial for understanding and "
+"mitigating its impact on society. It involves various disciplines, including"
+" social sciences, data science, computational social science, computer "
+"science, and artificial intelligence. Techniques such as network analysis, "
+"machine learning, and natural language processing are often used to detect "
+"and analyze patterns of computational propaganda on social media "
+"platforms [@martino2020survey; @bradshaw2017troops]."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid "Problems of Computational Propaganda"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Computational propaganda introduces several critical problems and concerns:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Influence on Democratic Processes:** Computational propaganda’s potential "
+"to manipulate public opinion and disseminate misinformation may affect the "
+"integrity of political discourse and democratic decision-"
+"making [@tucker2018social]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Integrity of Information:** Automation in disseminating information can "
+"blur the distinction between genuine news and fabricated content, possibly "
+"eroding trust in media sources [@allcott2017social]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Social Polarization:** By reinforcing existing viewpoints and contributing"
+" to the formation of echo chambers, computational propaganda may intensify "
+"social divisions [@sunstein2018republic]."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid "Challenges in Addressing Computational Propaganda"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Tackling the complexities of computational propaganda presents a formidable "
+"array of challenges that demand comprehensive and innovative solutions "
+"capable of keeping pace with the rapid evolution of computational propaganda"
+" techniques. In this section, we delve into the multifaceted nature of these"
+" challenges, ranging from the adaptability of propagandists’ techniques to "
+"the ethical considerations surrounding data privacy and the intricate "
+"balance between freedom of speech and misinformation mitigation."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Multimodal Mode**: Propaganda is not limited to textual information. "
+"Images, videos, and speech often carry more potent messages. The challenge "
+"lies in how to integrate these modalities effectively for analysis. Cross-"
+"modal information understanding has seen some research, but applying this "
+"understanding to detect propaganda remains underexplored. Developing "
+"algorithms that interpret such diverse data sources is a critical and "
+"unresolved challenge [@martino2020survey]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Explainability**: The explainability of a system, especially in "
+"controversial decisions like banning accounts or post removal, is crucial "
+"for its societal acceptance. Many current approaches leverage deep learning,"
+" known for its lack of transparency. Creating models that provide "
+"explainable and justifiable decisions without sacrificing effectiveness is a"
+" pressing need [@martino2020survey]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Automated Propaganda Generation and Neural Language Models**: Modern "
+"language models can manipulate text output and even transfer styles between "
+"domains. These capabilities mean that automatically-generated propaganda, "
+"indistinguishable from human-created content, may soon become prevalent. The"
+" challenge is to develop detection methods that can keep pace with these "
+"evolving synthetic techniques [@martino2020survey]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Deep Fakes and Multimedia Propaganda**: The surge in deep learning has "
+"given rise to \"deep fakes,\" a technique that utilizes neural networks to "
+"create realistic-looking video footage, making it appear that a particular "
+"individual said or did something they did not. Deep fakes present a "
+"monumental challenge in the realm of computational propaganda, as they can "
+"potentially spread misinformation and propaganda with a high degree of "
+"believability [@rana2022deepfake]. The implications of this technology in "
+"the sphere of misinformation and propaganda are profound, requiring not only"
+" technological solutions for detection but also heightened public awareness "
+"and education."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Understanding Strategy and Goals of Propaganda Campaigns**: While there "
+"has been significant progress in detecting and classifying propaganda "
+"campaigns, much less has been done to comprehend the underlying strategies "
+"and goals of propaganda campaigns. Understanding these aspects is not only "
+"essential for a more profound insight into how propaganda functions but also"
+" for developing targeted interventions and countermeasures. Without grasping"
+" the overarching objectives, merely detecting individual instances may fall "
+"short of addressing the problem comprehensively. This challenge calls for a "
+"broader, interdisciplinary approach that synergizes efforts in both "
+"detection and strategic understanding of propaganda. The current research "
+"landscape in this area is fragmented, and cohesive methodologies for "
+"analyzing strategies are largely unsolved [@martino2020survey]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Generalization and Dataset Limitations**: Many detectors are evaluated on "
+"specific datasets, limiting their broader applicability. Future work must "
+"focus on curating large, diverse datasets to test "
+"generalizability [@martino2020survey]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Ethical Considerations in User Data**: Privacy and ethical concerns can "
+"limit data availability, posing challenges in implementing robust privacy-"
+"preserving mechanisms [@martino2020survey]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Labeling and Bias in Annotation**: The hidden nature of sources and "
+"purposes complicates the task of identifying intent in propaganda, demanding"
+" intricate analysis and judgment [@jowett2018propaganda]. Subjectivity in "
+"labeling can introduce biases, and evolving propaganda techniques impede "
+"static definitions and consistent categorization [@martino2020survey]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Adaptation by Propagandists**: The propagandists’ constant tactic "
+"evolution requires continuous research and innovation to maintain detection "
+"effectiveness [@martino2020survey]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"**Platform Regulation**: As of 2023, major platforms such as Twitter have "
+"halted their Academic API, introducing significant barriers to research on "
+"social media. Such changes in data accessibility have implications not only "
+"for computational propaganda research but also for the reproducibility of "
+"past studies, considering these platforms are central to the largely "
+"unregulated spread of propaganda[^1]. On the other hand, the European "
+"Union’s Digital Services Act (DSA) represents a step forward in addressing "
+"platform accountability and transparency. It mandates a more structured and "
+"open approach to content moderation and data sharing."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Navigating the outlined challenges, the research landscape primarily divides"
+" into two core areas: the textual analysis perspective, examining linguistic"
+" intricacies of propaganda, and the network analysis perspective, focusing "
+"on its propagation patterns. In the subsequent sections, we will delve into "
+"these two approaches to understanding and combating computational "
+"propaganda."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid "Textual Analysis Perspective"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Textual analysis provides a critical lens to unravel the intricacies of "
+"digital propaganda. Charting from early computational studies to refined "
+"technique-based research, this perspective offers insights into the evolving"
+" landscape of text-based propaganda detection."
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid "Early Efforts"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Early computational studies, such as Rashkin et al. [@rashkin2017truth], "
+"addressed propaganda detection at the document level. Their approach "
+"classified texts into four categories: trusted, satire, hoax, and propaganda"
+" using distant supervision. Expanding on this, Barrón-Cedeno et "
+"al.[@barron2019proppy] investigated writing styles and readability as "
+"metrics to discern propaganda from non-propaganda. Their results indicated "
+"that enhanced representations combined with distant supervision can "
+"determine the source of an article effectively."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid "Detailed Propaganda Analysis"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Da San Martino et al. [@EMNLP19DaSanMartino] introduced a detailed approach "
+"by developing a dataset annotated with 18 propaganda techniques. Their "
+"methodology divided the tasks into detection and classification of technique"
+" spans, with the application of a multi-granular gated deep neural network. "
+"This dataset facilitated further research, leading to the Prta system’s "
+"release [@da2020prta], methods to address transformer limitations in "
+"propaganda detection [@chernyavskiy2021transformers], and initial "
+"investigations into interpretable propaganda "
+"detection [@yu2021interpretable]."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid "Shared Tasks in Propaganda Detection"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"The EMNLP-IJCNLP 2019 conference organized a shared task on Fine-Grained "
+"Propaganda Detection, emphasizing Sentence Level Classification (SLC) and "
+"Fragment Level Classification (FLC). The adopted methodologies incorporated "
+"ensemble attention neural networks utilizing BERT, tailored BERT models, and"
+" hybrid approaches integrating XGboost, BiLSTM, and BERT [@da-san-martino-"
+"etal-2019-findings]. Subsequent shared tasks, such as SemEval-2020’s Task 11"
+" and SemEval-2021’s Task 6, furthered this research, with the latter "
+"emphasizing both text and image propaganda detection [@da-san-martino-"
+"etal-2020-semeval]. The WANLP’2022 task concentrated on Arabic "
+"tweets [@refaee-etal-2022-arabem]. These tasks showcased advancements in "
+"strategies like the use of pre-trained models, ensemble techniques, transfer"
+" learning, and data augmentation. Notably, SemEval-2023’s Task "
+"3 [@piskorski-etal-2023-semeval] expanded the scope to multilingual "
+"detection across various article genres."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid "Network Analysis Perspective"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Computational propaganda is an evolving field that necessitates a thorough "
+"analysis of both content and network behavior to ensure accurate detection "
+"and mitigation. Aspects such as textual rhetoric play a role, but "
+"understanding the network dynamics—specifically, malicious coordination—is "
+"essential [@martino2020survey]."
+msgstr ""
+
+#. type: Title ####
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid "Early Approaches"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Initially detecting malicious coordination focused on classifying individual"
+" nodes within a network as either malicious or not. Post-classification, "
+"clusters of these flagged nodes were then assessed for potential coordinated"
+" behavior. These methodologies did not inherently incorporate the concept of"
+" coordination within their detection paradigms but rather appended it as an "
+"afterthought. Most techniques during this phase were predominantly grounded "
+"in supervised machine learning. The detection process treated each account "
+"in isolation. The foundational presumption here was that malicious accounts "
+"exhibit discernible features that markedly differentiate them from "
+"legitimate counterparts. Classic machine learning models, encompassing "
+"decision trees, random forests, SVMs, ensemble methods like boosting and "
+"bagging, and with time, deep neural networks were harnessed for this "
+"purpose [@kudugunta2018deep; @martino2020survey]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid ""
+"*Botometer* [@sayyadiharikandeh2020detection] stands as a testament to this "
+"approach. By harnessing over 1,200 features of a social media account, it "
+"evaluates diverse dimensions ranging from profile attributes to temporal "
+"behaviors. However, it’s essential to note that while some systems, such as "
+"Botometer, adopted a holistic approach, others confined their focus to "
+"merely network attributes [@yang2015votetrust], text "
+"content [@rangel2019overview], or user profiles [@lee2014early]. Such mono-"
+"dimensional detectors, despite their simplicity, are more susceptible to "
+"manipulation due to their narrow lens of analysis [@martino2020survey].\n"
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid "Evolving Challenges"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"The preliminary success of these methodologies was soon overshadowed by "
+"intrinsic challenges. Foremost among these was the dependency on accurate "
+"training datasets. More often than not, genuine datasets were unattainable, "
+"leading to an over-reliance on human annotators. This was problematic due to"
+" the absence of a universally accepted definition of \"malicious "
+"accounts\" [@grimme2017social], compounded by the inherent biases and "
+"difficulties human annotators face in identifying sophisticated malicious "
+"entities [@cresci2017paradigm]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"The evolution of *Botometer* is a prime example of the adaptive nature of "
+"computational propaganda detection. Initially released as "
+"BotOrNot[@davis2016botornot], it has undergone several refinements to become"
+" Botometer V4[@sayyadiharikandeh2020detection], its current iteration. This "
+"evolution highlights the dynamic challenges of combating computational "
+"propaganda. Botometer V1 (BotOrNot) relied on limited features and models to"
+" detect a user’s \"bot-like\" behavior. However, as malicious actors became "
+"more sophisticated, Botometer had evolved as well. V2 [@varol2017online] "
+"introduced a more comprehensive feature and training set and leveraged "
+"Random Forest classifiers. The advent of Botometer V3 [@yang2019arming] "
+"incorporated deep learning, significantly boosting its accuracy and "
+"detection capabilities. By the time V4 was launched, it employed an ensemble"
+" of machine learning algorithms and assimilated a vast range of training "
+"sets and engineered features reflecting user content, sentiment, network "
+"patterns, and temporal behaviors [@yang2022botometer]."
+msgstr ""
+
+#. type: Title #####
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid "Modern Approaches"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Acknowledging the shortcomings of early techniques paved the way for "
+"methodologies emphasizing group-centric analysis over individual account "
+"scrutiny. Contemporary detectors internalized the concept of coordination, "
+"recognizing that malicious entities often function in tandem to amplify "
+"their reach and impact, as seen in botnets or troll armies [@zhang2016rise]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"This shift from individual to group-centric analysis also witnessed a "
+"transition from traditional machine learning models to bespoke algorithms, "
+"especially tailored for coordination detection. The emphasis transitioned "
+"from merely engineering features to crafting effective feature "
+"representations and algorithms [@cai2017detecting]. Unsupervised and semi-"
+"supervised approaches gained prominence to counter the limitations posed by "
+"the dearth of exhaustive training datasets [@echeverri2018lobo]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"One popular strand of modern systems harnesses network-based techniques. "
+"Their primary objective is identifying suspicious connectivity patterns "
+"among accounts [@liu2017holoscope; @chetan2019corerank; "
+"@pacheco2020unveiling; @alieva2022investigating]. In this context, "
+"coordinated behaviors manifest as closely interconnected communities in "
+"graphs, dense clusters in adjacency matrices, or distinctive patterns in "
+"spectral subspaces [@jiang2016inferring]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Other advanced techniques adopted unsupervised methodologies to detect "
+"anomalies in account groups’ temporal tweeting and retweeting behaviors. The"
+" foundation of such methods rests on the observation that genuine human-"
+"driven behaviors are inherently more varied than their automated, "
+"inauthentic counterparts [@cresci2020emergent]. Therefore, if there’s a "
+"substantial group of accounts displaying highly similar behavior, it could "
+"raise alarms for coordinated inauthentic actions. To measure the distance "
+"(or similarity) between activity time series of accounts, techniques like "
+"dynamic time warping [@chavoshi2016debot] or the Euclidean distance "
+"calculation between feature vectors outputted by LSTM autoencoders have been"
+" employed [@mazza2019rtbust]."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"One crucial observation from the evolution of detection techniques is the "
+"reactive nature of the development cycle. Often, advancements materialize in"
+" response to identifying new malicious behaviors, offering adversaries a "
+"temporal advantage. Additionally, it’s pertinent to understand that machine "
+"learning algorithms designed for static and neutral environments may falter "
+"when introduced to the dynamic and adversarial landscape of propaganda "
+"detection [@martino2020survey]."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid "Future Outlook"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"The computational landscape of propaganda detection is poised for notable "
+"advancements, shaped by the nuanced techniques of propaganda dissemination "
+"and the technological strides in its detection as computational propaganda "
+"evolves. Drawing from the challenges discussed, several pertinent "
+"trajectories in the realm of propaganda research and counter-strategies can "
+"be discerned."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Da San Martino et al. [@martino2020survey] emphasize an emergent requirement"
+" for an amalgamated approach, one that combines both textual and network "
+"analysis approaches for efficacious propaganda detection. The advent of "
+"refined tools, such as GPT, which can adeptly craft propaganda, underscores "
+"the vulnerability of depending exclusively on linguistic attributes. "
+"Therefore, a more integrative strategy, which delves into the network "
+"dynamics underlying content distribution, is imperative. This strategy would"
+" necessitate a focus on both the content and its dissemination channels, "
+"posing a formidable challenge to covert propagandist activities."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Furthermore, the shift towards computational propaganda is especially "
+"highlighted by Da San Martino et al. [@martino2020survey]. With a growing "
+"inclination among the millennial generation to consume information through "
+"visuals rather than text, propagandists are capitalizing on this trend. This"
+" transition underscores the urgent need for research to pivot from being "
+"primarily text-focused to adopting a multimodal perspective, enabling a "
+"thorough analysis across diverse data modalities. One of the most concerning"
+" developments in computational propaganda is the rise of deep fakes. Using "
+"advanced artificial neural networks, propagandists can now generate hyper-"
+"realistic but entirely fictitious audiovisual content. These deep fakes can "
+"potentially deceive viewers, distort facts, and manipulate public opinion at"
+" an unprecedented scale. Thus, a critical trajectory for future research "
+"would be the development of robust deep fake detection mechanisms with the "
+"aim of detecting computational propaganda."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+msgid ""
+"Another salient trajectory for future endeavors is the confluence of "
+"technology and public education. An informed populace holds intrinsic value "
+"in this battle. Hence, future research could strategically leverage "
+"technology to apprise and educate the general public about computational "
+"propaganda, equipping them with the tools to assess, learn and counter such "
+"content critically."
+msgstr ""
+
+#. type: Link reference
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid ""
+"[^1]: “The changes to the Twitter API are having catastrophic effects on our"
+" research into the spread of disinformation and its harms, the manipulation "
+"of social media, and the vulnerability of people and platforms to online "
+"abuse,” said Filippo Menczer, director of the Observatory on Social Media at"
+" Indiana University.\\"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid ""
+"    \"Twitter is making researchers delete data it gave them unless they pay"
+" \\$42,000\", Independent, May 25, 2023. <https://inews.co.uk/news/twitter-"
+"researchers-delete-data-unless-pay-2364535>\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
+#, no-wrap
+msgid ""
+"*Human author (2023 thesis), converted to MyST by AI (model claude-"
+"sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-"
+"project-1-pages.md) · not yet reviewed by a person · "
+"[history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/wlf-"
+"propaganda/wlf-paper-2-computational-propaganda.md) · [AI "
+"provenance](provenance.md)*\n"
+msgstr ""

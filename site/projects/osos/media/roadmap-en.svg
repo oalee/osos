@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" lang="en"><defs><marker id="a1B1F24" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B1F24"/></marker><marker id="a0F766E" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker><marker id="a5B6470" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6470"/></marker></defs><rect width="1600" height="900" fill="#FAFAF8"/><text x="40" y="56" font-family="Inter" font-size="36" font-weight="700" fill="#1B1F24" text-anchor="start">OSOS roadmap</text>
+<rect x="40" y="70" width="70" height="5" rx="0" fill="#0F766E"/>
+<text x="1560" y="56" font-family="Inter" font-size="18" font-weight="400" fill="#5B6470" text-anchor="end">Built in the open. The last column is a direction, not a promise.</text>
+<rect x="214" y="126" width="524" height="660" rx="14" fill="#EAF4F2" stroke="#0F766E" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="40" y="196" width="1520" height="162" rx="12" fill="none" stroke="#BFC5CE" stroke-width="1.5"/>
+<rect x="40" y="196" width="170" height="162" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="1.5"/>
+<text x="125.0" y="284.0" font-family="Inter" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle">Platform</text>
+<rect x="40" y="368" width="1520" height="114" rx="12" fill="none" stroke="#BFC5CE" stroke-width="1.5"/>
+<rect x="40" y="368" width="170" height="114" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="1.5"/>
+<text x="125.0" y="420.0" font-family="Inter" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle">Research</text>
+<text x="125.0" y="445.0" font-family="Inter" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle">projects</text>
+<rect x="40" y="492" width="1520" height="114" rx="12" fill="none" stroke="#BFC5CE" stroke-width="1.5"/>
+<rect x="40" y="492" width="170" height="114" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="1.5"/>
+<text x="125.0" y="544.0" font-family="Inter" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle">Community</text>
+<text x="125.0" y="569.0" font-family="Inter" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle">and reach</text>
+<rect x="40" y="616" width="1520" height="162" rx="12" fill="none" stroke="#BFC5CE" stroke-width="1.5"/>
+<rect x="40" y="616" width="170" height="162" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="1.5"/>
+<text x="125.0" y="692.0" font-family="Inter" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle">Governance</text>
+<text x="125.0" y="717.0" font-family="Inter" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle">and funding</text>
+<polygon points="220,134 732,134 754,158.0 732,182 220,182" fill="#0F766E"/>
+<text x="476.0" y="166" font-family="Inter" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle">NOW: testing, MVP</text>
+<polygon points="740,134 1172,134 1194,158.0 1172,182 740,182 762,158.0" fill="#1B1F24"/>
+<text x="978.0" y="166" font-family="Inter" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEXT</text>
+<polygon points="1180,134 1538,134 1560,158.0 1538,182 1180,182 1202,158.0" fill="#5B6470"/>
+<text x="1381.0" y="166" font-family="Inter" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle">LATER: vision</text>
+<rect x="238" y="84" width="170" height="32" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"/>
+<polygon points="266,116 286,116 276,128" fill="#0F766E"/>
+<circle cx="258" cy="100" r="6" fill="#0F766E"/>
+<text x="272" y="106" font-family="Inter" font-size="17" font-weight="700" fill="#0F766E" text-anchor="start">You are here</text>
+<rect x="232.0" y="210" width="242.0" height="38" rx="19.0" fill="#E1F0EE" stroke="#0F766E" stroke-width="2"/>
+<circle cx="253.0" cy="229.0" r="9" fill="#0F766E"/>
+<path d="M248.5,229.0 L252.0,232.5 L258.0,225.0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="273.0" y="234.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Public site (live)</text>
+<rect x="232.0" y="258" width="242.0" height="38" rx="19.0" fill="#E1F0EE" stroke="#0F766E" stroke-width="2"/>
+<circle cx="253.0" cy="277.0" r="9" fill="#0F766E"/>
+<path d="M248.5,277.0 L252.0,280.5 L258.0,273.0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="273.0" y="282.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Farsi and English</text>
+<rect x="232.0" y="306" width="242.0" height="38" rx="19.0" fill="#E1F0EE" stroke="#0F766E" stroke-width="2"/>
+<circle cx="253.0" cy="325.0" r="9" fill="#0F766E"/>
+<path d="M248.5,325.0 L252.0,328.5 L258.0,321.0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="273.0" y="330.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Git record per project</text>
+<rect x="484.0" y="210" width="242.0" height="38" rx="19.0" fill="#E1F0EE" stroke="#0F766E" stroke-width="2"/>
+<circle cx="505.0" cy="229.0" r="9" fill="#0F766E"/>
+<path d="M500.5,229.0 L504.0,232.5 L510.0,225.0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="525.0" y="234.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">AI provenance</text>
+<rect x="484.0" y="258" width="242.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="505.0" cy="277.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M505.0,268.0 A9,9 0 0 0 505.0,286.0 Z" fill="#0F766E"/>
+<text x="525.0" y="282.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Choosing the editor</text>
+<rect x="484.0" y="306" width="242.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="505.0" cy="325.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M505.0,316.0 A9,9 0 0 0 505.0,334.0 Z" fill="#0F766E"/>
+<text x="525.0" y="330.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Proper localization</text>
+<rect x="748.0" y="210" width="202.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="769.0" cy="229.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="789.0" y="234.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Editor linked to Git</text>
+<rect x="748.0" y="258" width="202.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="769.0" cy="277.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="789.0" y="282.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Hosted editor</text>
+<rect x="960.0" y="210" width="202.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="981.0" cy="229.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="1001.0" y="234.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">DOI per release</text>
+<rect x="960.0" y="258" width="202.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="981.0" cy="277.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="1001.0" y="282.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Open contribution</text>
+<rect x="1188.0" y="210" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="1209.0" cy="229.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="1229.0" y="234.6" font-family="Inter" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start">Linked knowledge</text>
+<rect x="1188.0" y="258" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="1209.0" cy="277.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="1229.0" y="282.6" font-family="Inter" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start">History of what we know</text>
+<rect x="232.0" y="382" width="494.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="253.0" cy="401.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M253.0,392.0 A9,9 0 0 0 253.0,410.0 Z" fill="#0F766E"/>
+<text x="273.0" y="406.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Project #0: the platform</text>
+<rect x="232.0" y="430" width="494.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="253.0" cy="449.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M253.0,440.0 A9,9 0 0 0 253.0,458.0 Z" fill="#0F766E"/>
+<text x="273.0" y="454.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Project #1: thesis to paper</text>
+<rect x="748.0" y="382" width="414.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="769.0" cy="401.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="789.0" y="406.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Paper revisions in the open</text>
+<rect x="748.0" y="430" width="414.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="769.0" cy="449.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="789.0" y="454.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">First outside reviewers</text>
+<rect x="1188.0" y="382" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="1209.0" cy="401.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="1229.0" y="406.6" font-family="Inter" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start">More projects</text>
+<rect x="232.0" y="506" width="242.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="253.0" cy="525.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M253.0,516.0 A9,9 0 0 0 253.0,534.0 Z" fill="#0F766E"/>
+<text x="273.0" y="530.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Explainers at 5 levels</text>
+<rect x="232.0" y="554" width="242.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="253.0" cy="573.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M253.0,564.0 A9,9 0 0 0 253.0,582.0 Z" fill="#0F766E"/>
+<text x="273.0" y="578.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Phone-first Learn view</text>
+<rect x="484.0" y="506" width="242.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="505.0" cy="525.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M505.0,516.0 A9,9 0 0 0 505.0,534.0 Z" fill="#0F766E"/>
+<text x="525.0" y="530.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Images and diagrams</text>
+<rect x="748.0" y="506" width="414.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="769.0" cy="525.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="789.0" y="530.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Test with a lay reader</text>
+<rect x="748.0" y="554" width="414.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="769.0" cy="573.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="789.0" y="578.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Translators</text>
+<rect x="1188.0" y="506" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="1209.0" cy="525.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="1229.0" y="530.6" font-family="Inter" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start">Many languages</text>
+<rect x="232.0" y="630" width="494.0" height="38" rx="19.0" fill="#E1F0EE" stroke="#0F766E" stroke-width="2"/>
+<circle cx="253.0" cy="649.0" r="9" fill="#0F766E"/>
+<path d="M248.5,649.0 L252.0,652.5 L258.0,645.0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="273.0" y="654.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Code of conduct draft</text>
+<rect x="232.0" y="678" width="494.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="253.0" cy="697.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M253.0,688.0 A9,9 0 0 0 253.0,706.0 Z" fill="#0F766E"/>
+<text x="273.0" y="702.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">How-to-contribute page</text>
+<rect x="748.0" y="630" width="414.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="769.0" cy="649.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="789.0" y="654.6" font-family="Inter" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start">Authorship rule decided</text>
+<rect x="1188.0" y="630" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="1209.0" cy="649.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="1229.0" y="654.6" font-family="Inter" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start">Idea bank, open proposals</text>
+<rect x="1188.0" y="678" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="1209.0" cy="697.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="1229.0" y="702.6" font-family="Inter" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start">Deliberation (Pol.is-style)</text>
+<rect x="1188.0" y="726" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="1209.0" cy="745.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="1229.0" y="750.6" font-family="Inter" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start">Transparent funding</text>
+<rect x="40" y="790" width="1520" height="52" rx="12" fill="#FFFFFF" stroke="#BFC5CE" stroke-width="1.5"/>
+<circle cx="79" cy="816" r="9" fill="#0F766E"/>
+<path d="M74.5,816 L78,819.5 L84,812" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="96" y="822" font-family="Inter" font-size="17" font-weight="600" fill="#1B1F24" text-anchor="start">Done</text>
+<circle cx="283.0" cy="816" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M283.0,807 A9,9 0 0 0 283.0,825 Z" fill="#0F766E"/>
+<text x="300.0" y="822" font-family="Inter" font-size="17" font-weight="600" fill="#1B1F24" text-anchor="start">In progress</text>
+<circle cx="546.5" cy="816" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="563.5" y="822" font-family="Inter" font-size="17" font-weight="600" fill="#1B1F24" text-anchor="start">Planned</text>
+<circle cx="776.0" cy="816" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="793.0" y="822" font-family="Inter" font-size="17" font-weight="600" fill="#1B1F24" text-anchor="start">Direction (vision)</text>
+<text x="1530" y="822" font-family="Inter" font-size="15" font-weight="400" fill="#5B6470" text-anchor="end"></text></svg>

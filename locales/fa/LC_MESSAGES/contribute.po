@@ -1,0 +1,404 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#. type: Title #
+#: contribute.md
+#, no-wrap
+msgid "How to contribute"
+msgstr "چگونه مشارکت کنیم"
+
+#. type: Plain text
+#: contribute.md
+msgid ""
+"You can help OSOS at any size, from asking a question to co-writing a paper."
+" Every contribution is credited. This page explains the ways to help, how "
+"credit works, and when a contributor becomes a co-author."
+msgstr ""
+
+#. type: Title ##
+#: contribute.md
+#, no-wrap
+msgid "Ways to contribute"
+msgstr ""
+
+#. type: Plain text
+#: contribute.md
+msgid ""
+"We are currently testing writing and review tools. When contribution opens, "
+"you will be able to review, suggest fixes, translate and propose projects "
+"without a GitHub account. The ways to help below describe the planned "
+"process; none of them is open yet."
+msgstr ""
+
+#. type: Plain text
+#: contribute.md
+msgid ""
+"These are listed from smallest to largest. Each step is optional. Start "
+"wherever you like."
+msgstr ""
+
+#. type: Bullet: '1. '
+#: contribute.md
+msgid ""
+"**Read and ask a question.** Reading needs no account. Planned: a way to ask"
+" questions on explainers. Good questions show where an explainer is weak. "
+"Authors answer in public."
+msgstr ""
+
+#. type: Bullet: '2. '
+#: contribute.md
+msgid ""
+"**Flag an error.** Tell us about a mistake, a broken link or a claim that "
+"seems wrong. Say what you saw and where."
+msgstr ""
+
+#. type: Bullet: '3. '
+#: contribute.md
+msgid ""
+"**Comment.** Write on any passage of a paper. Tag your comment as a problem,"
+" a question or a suggestion."
+msgstr ""
+
+#. type: Bullet: '4. '
+#: contribute.md
+msgid ""
+"**Suggest an edit or fix.** Propose new wording or a correction as a "
+"suggested edit. A fix is credited more than a report."
+msgstr ""
+
+#. type: Bullet: '5. '
+#: contribute.md
+msgid ""
+"**Review.** Read a paper in your field and report problems. Reviewers are "
+"invited by email."
+msgstr ""
+
+#. type: Bullet: '6. '
+#: contribute.md
+msgid ""
+"**Co-author.** Write and edit alongside the authors. See the authorship rule"
+" below."
+msgstr ""
+
+#. type: Bullet: '7. '
+#: contribute.md
+msgid ""
+"**Run code on data (code-to-data).** Some data is private. You can send code"
+" that runs on it. Only checked, aggregated results come back."
+msgstr ""
+
+#. type: Title ##
+#: contribute.md
+#, no-wrap
+msgid "How credit works"
+msgstr ""
+
+#. type: Plain text
+#: contribute.md
+msgid ""
+"Every contribution is recorded in the public process log. The log shows what"
+" you did, when, and who decided what."
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Finding a problem is credited."
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Resolving a problem is credited more."
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Reviewers are acknowledged by name or pseudonym."
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "A substantial contribution can lead to an authorship conversation."
+msgstr ""
+
+#. type: Title ##
+#: contribute.md
+#, no-wrap
+msgid "Authorship rule (DRAFT, open for discussion)"
+msgstr ""
+
+#. type: Plain text
+#: contribute.md
+#, no-wrap
+msgid ""
+"**This rule is a draft.** The design lists the authorship rule as an open "
+"question. It will be published and settled through the open process before "
+"anyone is invited. Tell us what you think.\n"
+msgstr ""
+
+#. type: Plain text
+#: contribute.md
+msgid ""
+"The rule follows the CRediT taxonomy (Contributor Roles Taxonomy). CRediT "
+"names 14 roles:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Conceptualization"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Data curation"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Formal analysis"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Funding acquisition"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Investigation"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Methodology"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Project administration"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Resources"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Software"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Supervision"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Validation"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Visualization"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Writing – original draft"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Writing – review & editing"
+msgstr ""
+
+#. type: Plain text
+#: contribute.md
+msgid ""
+"It also follows common authorship criteria: a substantial contribution, "
+"approval of the final version, and accountability."
+msgstr ""
+
+#. type: Title ###
+#: contribute.md
+#, no-wrap
+msgid "The proposed rule"
+msgstr ""
+
+#. type: Plain text
+#: contribute.md
+#, no-wrap
+msgid ""
+"> A contributor is offered co-authorship when all three conditions are met:\n"
+">\n"
+"> 1. **Substantial contribution.** The process log shows accepted work in at least one CRediT role that shaped the paper's question, method, data, code, analysis or conclusions. This means either one major piece (a new analysis, dataset, code module or rewritten section) or accepted fixes to at least three separate problems. Comments, typo fixes and wording changes alone do not count.\n"
+"> 2. **Approval.** The contributor has read and approved the final version.\n"
+"> 3. **Accountability.** The contributor agrees to answer questions and corrections about their part, and to help fix errors found later.\n"
+">\n"
+"> Everyone else who contributed is acknowledged, with the same detail from the log.\n"
+msgstr ""
+
+#. type: Title ###
+#: contribute.md
+#, no-wrap
+msgid "How it is checked"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid ""
+"The lead author checks the process log before each published version. Anyone"
+" can see the same log."
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid ""
+"The offer, or the decision not to offer, is made in writing with the reason."
+" The reason goes in the public record."
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid ""
+"A contributor who disagrees can appeal to someone other than the lead "
+"author."
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "Every author's CRediT roles are listed with the paper."
+msgstr ""
+
+#. type: Title ###
+#: contribute.md
+#, no-wrap
+msgid "Open points"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid ""
+"How a pseudonymous contributor fits with journal rules on authorship and "
+"identity is not settled. See the design's open questions."
+msgstr ""
+
+#. type: Title ##
+#: contribute.md
+#, no-wrap
+msgid "Licences"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid ""
+"**Content** (papers, explainers, figures, data we create) is licensed CC BY "
+"4.0. You may share and adapt it with credit."
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid ""
+"**Code** is released under an OSI-approved open-source licence. The licence "
+"is to be chosen."
+msgstr ""
+
+#. type: Title ##
+#: contribute.md
+#, no-wrap
+msgid "Accounts and privacy"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "**Reading needs no account.**"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid ""
+"**Reviewers and co-authors will sign in with email (planned).** Other "
+"options are under consideration."
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "**You never need a GitHub account.** You never need to see Git."
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid "**Pseudonyms are allowed.** You do not need to give your real name."
+msgstr ""
+
+#. type: Title ##
+#: contribute.md
+#, no-wrap
+msgid "How decisions on suggestions are made"
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid ""
+"The authors accept or reject each suggestion. They reply to each one, so the"
+" reason is on record."
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid ""
+"A rejected fix stays visible as an open objection. Readers can see it and "
+"judge for themselves."
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid ""
+"If you disagree with the authors, anyone can fork a paper. A fork is your "
+"own copy, which you can change."
+msgstr ""
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid ""
+"Papers are living documents. Each published version is frozen with its own "
+"DOI. A correction becomes a new version with a changelog entry."
+msgstr ""
+
+#. type: Title ##
+#: contribute.md
+#, no-wrap
+msgid "Before you start"
+msgstr ""
+
+#. type: Plain text
+#: contribute.md
+msgid ""
+"Please read the [code of conduct](code-of-conduct.md). To see how OSOS "
+"explains itself, read [OSOS explained](projects/osos/osos-explainer.md)."
+msgstr ""
+
+#. type: Plain text
+#: contribute.md
+#, no-wrap
+msgid ""
+"*Made with AI (model claude-sonnet-5-5) from [prompt "
+"02](/provenance/prompts/02-write-contribute-and-explainer-content.md) · not "
+"yet reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/contribute.md)"
+" · [AI provenance](provenance.md)*\n"
+msgstr ""

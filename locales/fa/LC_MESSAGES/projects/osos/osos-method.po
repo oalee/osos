@@ -1,0 +1,240 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid "Method and experiments"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+msgid ""
+"OSOS is run as a scientific project. This page states the hypothesis, the "
+"first experiment and what will be measured."
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+msgid ""
+"There are no results yet. The first experiment has not been run. This page "
+"describes the plan."
+msgstr ""
+
+#. type: Title ##
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid "Hypothesis"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+msgid ""
+"Writing, reviewing and recording research in the open improves its quality "
+"and makes it more understandable to the public. The platform's own history "
+"is the evidence, and a methodology paper will report it."
+msgstr ""
+
+#. type: Title ##
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid "The first experiment: the MVP"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+msgid ""
+"The MVP is done when the supervisor has reviewed a draft of the thesis paper"
+" inside the editor, and a public explainer of it is live. Almost everything "
+"is configuration of existing tools; the only custom work is the glue between"
+" them."
+msgstr ""
+
+#. type: Title ###
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid "Step 1: hands-on test of Fidus Writer (local, Docker)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-method.md
+msgid "[ ] Write one section of the paper, with citations and an equation."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-method.md
+msgid ""
+"[ ] A second account comments and suggests edits; the author accepts and "
+"rejects them."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-method.md
+msgid "[ ] Export to LaTeX with a journal template and compile it."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-method.md
+msgid "[ ] Export the document to a Git repository."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-method.md
+msgid "[ ] Check whether ORCID login can be enabled."
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+msgid ""
+"If Fidus Writer fails a test that matters, try Oleafly next, then a custom "
+"editor built on Tiptap and Yjs."
+msgstr ""
+
+#. type: Title ###
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid "Step 2: the MVP"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-method.md
+msgid ""
+"[ ] Self-host the editor with email login, plus ORCID if Step 1 confirms it "
+"works."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-method.md
+msgid ""
+"[ ] Put project #0 (the design) and project #1 (the Woman Life Freedom "
+"propaganda paper) in it."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-method.md
+msgid "[ ] Public repo for each project, filled from the editor's Git export."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-method.md
+msgid ""
+"[ ] Public site built with MyST or Quarto: one-liner, explainer, paper, "
+"experiment pages, process log."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-method.md
+msgid "[ ] Zenodo linked to the repo, so each release gets a DOI."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-method.md
+msgid "[ ] A \"How to contribute\" page with the authorship and credit rule."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/osos/osos-method.md
+msgid "[ ] Invite the supervisor, then two or three academics in the field."
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid ""
+"**Gate:** the supervisor completes one review round in the editor, and at "
+"least one reader outside academia says the explainer makes sense.\n"
+msgstr ""
+
+#. type: Title ##
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid "What to measure"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+msgid ""
+"These metrics test the hypothesis, so they are logged from the first review "
+"round. They become the evidence for the methodology paper."
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid "| Area | Metric |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid ""
+"| Review | Suggestions made, accepted and rejected; time from suggestion to "
+"decision |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid ""
+"| Contribution | Problems reported versus problems resolved, per contributor"
+" |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid "| Quality | Errors found before versus after publication |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid ""
+"| Reproducibility | Share of figures linked to a run that can be repeated "
+"|\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid ""
+"| Public learning | Visitors by layer reached (one-liner to data), questions"
+" asked, questions that led to an edit |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid ""
+"| Reviewer experience | Short survey after each review round: was it easier "
+"or harder than email, Word or Overleaf? |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+msgid ""
+"See the [full paper](osos-paper.md) for the design, and the [process "
+"log](osos-process-log.md) for what has happened so far."
+msgstr ""
+
+#. type: Plain text
+#: projects/osos/osos-method.md
+#, no-wrap
+msgid ""
+"*Made with AI (model claude-sonnet-5-5) from [prompt "
+"03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet "
+"reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
+"method.md) · [AI provenance](provenance.md)*\n"
+msgstr ""

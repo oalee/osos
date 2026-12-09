@@ -48,4 +48,4 @@ The plan is for the community to govern through proposals later, with a second r
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 01](/provenance/prompts/01-build-myst-public-site-skeleton.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/about.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt 01](/provenance/prompts/01-build-myst-public-site-skeleton.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/about.md) · [AI provenance](provenance.md)*

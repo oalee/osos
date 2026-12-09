@@ -373,3 +373,59 @@
   translated_by: "AI draft"
   reviewed_by: ""
   human_reviewed: false
+
+- file: roadmap-en.png
+  kind: diagram
+  language: en
+  source: site/roadmap.md
+  source_hash: fee08cad7308
+  derived_from: "roadmap-en.svg"
+  status: machine-draft
+  how_made: "src/build.py (roadmap), rendered with osos-rsvg; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/PENDING.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: roadmap-mobile-en.png
+  kind: diagram
+  language: en
+  source: site/roadmap.md
+  source_hash: fee08cad7308
+  derived_from: "roadmap-mobile-en.svg"
+  status: machine-draft
+  how_made: "src/build.py (roadmap), rendered with osos-rsvg; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/PENDING.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: roadmap-fa.png
+  kind: diagram
+  language: fa
+  source: site/roadmap.md
+  source_hash: fee08cad7308
+  derived_from: "roadmap-fa.svg"
+  status: machine-draft
+  how_made: "src/build.py (roadmap), rendered with osos-rsvg; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/PENDING.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: roadmap-mobile-fa.png
+  kind: diagram
+  language: fa
+  source: site/roadmap.md
+  source_hash: fee08cad7308
+  derived_from: "roadmap-mobile-fa.svg"
+  status: machine-draft
+  how_made: "src/build.py (roadmap), rendered with osos-rsvg; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/PENDING.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false

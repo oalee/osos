@@ -1,0 +1,264 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid "Method and experiments"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Draft based on a 2023 master's thesis. It is being revised into a paper in "
+"the open and will change."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"This page summarises the methods used in the thesis. The full text is in "
+"[Chapter 5](wlf-paper-5-propaganda-analysis.md) and [Chapter 6](wlf-"
+"paper-6-explaining-persuasion.md) of the draft paper."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid "Methods used in the thesis"
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid "Data collection"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Tweets were scraped with snscrape using three Persian search phrases "
+"(\"Women Life Freedom\", \"Men Homeland Prosperity\" and \"Mahsa Amini\"). "
+"The scrape ran from March 24 to April 1, 2023, and kept tweets posted after "
+"September 2022. It gave 464,712 users. Their full timelines were then "
+"collected in April 2023. There is no retweet network and no follower, "
+"retweet or like data. See [Data and code](wlf-data.md)."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid "Unsupervised clustering"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"The study built a bipartite graph of users and hashtags. A user is linked to"
+" a hashtag if they used it in the period. The edge weight is the number of "
+"times they used it. Only the top n hashtags are included. The Leiden "
+"community detection algorithm clusters the graph. This is done for two "
+"periods, \"Before Mahsa\" (January 2022 to September 14, 2022) and \"After "
+"Mahsa\" (September 14, 2022 to April 1, 2023). The value of n was adjusted "
+"by hand until the ideological clusters looked clearly separate. For the "
+"\"Before Mahsa\" period, 1,200 hashtags were used."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid "Hashtag labelling"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"The author labelled a set of a few hundred hashtags by hand, based on the "
+"clusters. Hashtags either point to an ideology (Islamic Republic, Monarchy, "
+"MEK) or are \"negative towards\" one. Hashtags without a clear direct "
+"affiliation were assigned by a multi-step rule. It looks at which ideologies"
+" the hashtag attacks and which clusters use it most. The thesis proposes "
+"that other experts verify the labels. The hashtags were then analysed for "
+"the propaganda techniques they show."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid "Assigning ideological affiliation"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Each user is assigned a group by counting their use of labelled hashtags. An"
+" affiliation is ignored if the user used its hashtags fewer than a threshold"
+" of 5 times. The user takes the most-used affiliation. Special rules apply "
+"to users who also use hashtags that are negative towards that affiliation. "
+"Users with no affiliation left are \"Unaffiliated People\". Groups under 1% "
+"of the dataset are left out of the trend analysis."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid "Trend analysis with n-grams"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Tweets are cleaned, normalised, tokenised and lemmatised (reduced to base "
+"word forms), with stop words removed. N-grams of one to four words are then "
+"counted. The pipeline uses Spark NLP and runs on the whole dataset. N-grams "
+"are ranked by the number of unique users per day and per group, and the top "
+"10 are plotted. Periods with sharp peaks are then examined in shorter "
+"windows. The thesis chose n-grams because topic models such as BERT-based "
+"ones did not fit in memory at this scale, and because Persian lacks pre-"
+"trained models and labelled data."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid "LLM-based analysis"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"This part is separate from the Twitter data. It uses the SemEval 2023 Task 3"
+" persuasion technique dataset, which has news paragraphs in six languages."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"GPT-3.5 wrote explanations for each labelled paragraph, with two prompts: "
+"one general, and one focused on targets and objectives."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-method.md
+msgid "Classes were balanced by random downsampling."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"LLaMA 2 (chat variant) was fine-tuned on three prompt types: labels only, "
+"explanation, and objective. Training used one V100 GPU, a context length of "
+"1,024 tokens, batch size 16 and a learning rate of 2e-5."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Label predictions were scored with F1 micro and F1 macro by the SemEval "
+"organisers."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"The thesis also outlines a design for \"PropagandaTeacherGPT\", a model "
+"trained on human-written explanations for different audiences. This is a "
+"proposal, not an experiment."
+msgstr ""
+
+#. type: Title ###
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid "An abandoned approach"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"The author also tried labelling tweets with a ChatGPT-assisted web tool, "
+"with human review. About 350 tweets were labelled in three weeks. The "
+"approach was dropped because it needs several labelers to agree, and there "
+"were not enough resources."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid "Planned revisions for the paper"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+msgid "These changes come from the author's own plan."
+msgstr ""
+
+#. type: Bullet: '1. '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Collect or filter with neutral event terms (for example \"Mahsa Amini\" and "
+"the Persian slogan for Woman Life Freedom), and use partisan slogans only "
+"for labelling."
+msgstr ""
+
+#. type: Bullet: '2. '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Report group proportions from the neutral subset, with the full data as a "
+"sensitivity check."
+msgstr ""
+
+#. type: Bullet: '3. '
+#: projects/wlf-propaganda/wlf-method.md
+msgid "Reconstruct the lost search terms from the data."
+msgstr ""
+
+#. type: Bullet: '4. '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Label users by the share of their tweets with ideological hashtags, rather "
+"than a flat count."
+msgstr ""
+
+#. type: Bullet: '5. '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Score cluster contamination, and grid-search the usage threshold, the number"
+" of top hashtags and the clustering resolution."
+msgstr ""
+
+#. type: Bullet: '6. '
+#: projects/wlf-propaganda/wlf-method.md
+msgid "Show the robustness of group proportions near the chosen settings."
+msgstr ""
+
+#. type: Bullet: '7. '
+#: projects/wlf-propaganda/wlf-method.md
+msgid "Detect bursts with a standard method such as Kleinberg's algorithm."
+msgstr ""
+
+#. type: Bullet: '8. '
+#: projects/wlf-propaganda/wlf-method.md
+msgid "Hand-label a few hundred tweets to validate the hashtag labels."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid ""
+"*Made with AI (model claude-sonnet-5-5) from [prompt "
+"04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet"
+" reviewed by a person · "
+"[history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/wlf-"
+"propaganda/wlf-method.md) · [AI provenance](provenance.md)*\n"
+msgstr ""

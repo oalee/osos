@@ -7,11 +7,11 @@ coordinator_model: claude-opus-5-5
 redactions: local paths; personal names and identifying words
 ---
 
-Run hands-on tests of the collaborative editor Fidus Writer 4.1.23 (local, http://127.0.0.1:8000, Docker; compose project <repo>/fiduswriter-docker) by driving a headless browser, and report honestly what works. A previous attempt was interrupted; a test document may already exist — reuse or create a new one named "OSOS editor test 2".
+Run hands-on tests of the collaborative editor Fidus Writer 4.1.23 (local, <local service>, Docker; compose project <repo>/fiduswriter-docker) by driving a headless browser, and report honestly what works. A previous attempt was interrupted; a test document may already exist — reuse or create a new one named "OSOS editor test 2".
 
 Accounts: <repo>/test-accounts.txt (chmod 600) has "author" (superuser) and "reviewer" with passwords (emails author@osos.local, reviewer@osos.local). Read credentials at runtime in the outer shell and pass them as -e env vars; never print them or write them anywhere else.
 
-Browser: `sg docker -c "docker run --rm --network host --user 1000:1000 -e HOME=/tmp -e A_USER=... -e A_PASS=... -v /tmp/claude-1000/s/999184848974/scratchpad/editor:/w -w /tmp mcr.microsoft.com/playwright:v1.49.0-noble sh -c 'npm i -s playwright@1.49.0 >/dev/null 2>&1; cp /w/test.js . && node test.js'"`. ALL docker via `sg docker -c`. Do not stop/remove/recreate any container or change config. You may run read-only `sg docker -c "docker exec <fiduswriter container> ..."` commands to inspect installed apps/plugins (e.g. pip list, settings INSTALLED_APPS) — no writes.
+Browser: `sg docker -c "docker run --rm --network host --user 1000:1000 -e HOME=/tmp -e A_USER=... -e A_PASS=... -v <scratch path> -w /tmp mcr.microsoft.com/playwright:v1.49.0-noble sh -c 'npm i -s playwright@1.49.0 >/dev/null 2>&1; cp /w/test.js . && node test.js'"`. ALL docker via `sg docker -c`. Do not stop/remove/recreate any container or change config. You may run read-only `sg docker -c "docker exec <fiduswriter container> ..."` commands to inspect installed apps/plugins (e.g. pip list, settings INSTALLED_APPS) — no writes.
 
 TESTS (each: steps, pass/fail/manual-needed, screenshot path):
 - e4 Writing: author creates a document, writes a title, a heading, two paragraphs, one equation, and one citation (add a BibTeX entry to the bibliography if possible).

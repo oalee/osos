@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" lang="fa"><defs><marker id="a1B1F24" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B1F24"/></marker><marker id="a0F766E" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker><marker id="a5B6470" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6470"/></marker></defs><rect width="1600" height="900" fill="#FAFAF8"/><text x="1560" y="56" font-family="Vazirmatn" font-size="36" font-weight="700" fill="#1B1F24" text-anchor="start" direction="rtl">نقشه راه OSOS</text>
+<rect x="1490" y="70" width="70" height="5" rx="0" fill="#0F766E"/>
+<text x="40" y="56" font-family="Vazirmatn" font-size="18" font-weight="400" fill="#5B6470" text-anchor="end" direction="rtl">در فضایی باز ساخته می‌شود. ستون آخر یک جهت است، نه یک وعده.</text>
+<rect x="862" y="126" width="524" height="660" rx="14" fill="#EAF4F2" stroke="#0F766E" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="40" y="196" width="1520" height="162" rx="12" fill="none" stroke="#BFC5CE" stroke-width="1.5"/>
+<rect x="1390" y="196" width="170" height="162" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="1.5"/>
+<text x="1475.0" y="284.0" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">پلتفرم</text>
+<rect x="40" y="368" width="1520" height="114" rx="12" fill="none" stroke="#BFC5CE" stroke-width="1.5"/>
+<rect x="1390" y="368" width="170" height="114" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="1.5"/>
+<text x="1475.0" y="420.0" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">پروژه‌های</text>
+<text x="1475.0" y="445.0" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">پژوهشی</text>
+<rect x="40" y="492" width="1520" height="114" rx="12" fill="none" stroke="#BFC5CE" stroke-width="1.5"/>
+<rect x="1390" y="492" width="170" height="114" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="1.5"/>
+<text x="1475.0" y="544.0" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">جامعه</text>
+<text x="1475.0" y="569.0" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">و دسترسی</text>
+<rect x="40" y="616" width="1520" height="162" rx="12" fill="none" stroke="#BFC5CE" stroke-width="1.5"/>
+<rect x="1390" y="616" width="170" height="162" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="1.5"/>
+<text x="1475.0" y="692.0" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">حکمرانی</text>
+<text x="1475.0" y="717.0" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">و تأمین مالی</text>
+<polygon points="1380,134 868,134 846,158.0 868,182 1380,182" fill="#0F766E"/>
+<text x="1124.0" y="166" font-family="Vazirmatn" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">اکنون: آزمون و MVP</text>
+<polygon points="860,134 428,134 406,158.0 428,182 860,182 838,158.0" fill="#1B1F24"/>
+<text x="622.0" y="166" font-family="Vazirmatn" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">بعد</text>
+<polygon points="420,134 62,134 40,158.0 62,182 420,182 398,158.0" fill="#5B6470"/>
+<text x="219.0" y="166" font-family="Vazirmatn" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">بعداً: چشم‌انداز</text>
+<rect x="1192" y="84" width="170" height="32" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"/>
+<polygon points="1334,116 1314,116 1324,128" fill="#0F766E"/>
+<circle cx="1342" cy="100" r="6" fill="#0F766E"/>
+<text x="1328" y="106" font-family="Vazirmatn" font-size="17" font-weight="700" fill="#0F766E" text-anchor="start" direction="rtl">شما اینجا هستید</text>
+<rect x="1126.0" y="210" width="242.0" height="38" rx="19.0" fill="#E1F0EE" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1347.0" cy="229.0" r="9" fill="#0F766E"/>
+<path d="M1351.5,229.0 L1348.0,232.5 L1342.0,225.0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1327.0" y="234.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">سایت عمومی (فعال)</text>
+<rect x="1126.0" y="258" width="242.0" height="38" rx="19.0" fill="#E1F0EE" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1347.0" cy="277.0" r="9" fill="#0F766E"/>
+<path d="M1351.5,277.0 L1348.0,280.5 L1342.0,273.0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1327.0" y="282.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">فارسی و انگلیسی</text>
+<rect x="1126.0" y="306" width="242.0" height="38" rx="19.0" fill="#E1F0EE" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1347.0" cy="325.0" r="9" fill="#0F766E"/>
+<path d="M1351.5,325.0 L1348.0,328.5 L1342.0,321.0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1327.0" y="330.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">سابقه Git هر پروژه</text>
+<rect x="874.0" y="210" width="242.0" height="38" rx="19.0" fill="#E1F0EE" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1095.0" cy="229.0" r="9" fill="#0F766E"/>
+<path d="M1099.5,229.0 L1096.0,232.5 L1090.0,225.0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1075.0" y="234.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">منشأ هوش مصنوعی</text>
+<rect x="874.0" y="258" width="242.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1095.0" cy="277.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M1095.0,268.0 A9,9 0 0 1 1095.0,286.0 Z" fill="#0F766E"/>
+<text x="1075.0" y="282.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">انتخاب ویرایشگر</text>
+<rect x="874.0" y="306" width="242.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1095.0" cy="325.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M1095.0,316.0 A9,9 0 0 1 1095.0,334.0 Z" fill="#0F766E"/>
+<text x="1075.0" y="330.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">بومی‌سازی درست</text>
+<rect x="650.0" y="210" width="202.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="831.0" cy="229.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="811.0" y="234.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">اتصال ویرایشگر به Git</text>
+<rect x="650.0" y="258" width="202.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="831.0" cy="277.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="811.0" y="282.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">ویرایشگر میزبانی‌شده</text>
+<rect x="438.0" y="210" width="202.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="619.0" cy="229.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="599.0" y="234.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">DOI برای هر نسخه</text>
+<rect x="438.0" y="258" width="202.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="619.0" cy="277.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="599.0" y="282.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">مشارکت باز</text>
+<rect x="58.0" y="210" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="391.0" cy="229.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="371.0" y="234.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start" direction="rtl">دانش پیوندخورده</text>
+<rect x="58.0" y="258" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="391.0" cy="277.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="371.0" y="282.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start" direction="rtl">تاریخچه‌ی آنچه می‌دانیم</text>
+<rect x="874.0" y="382" width="494.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1347.0" cy="401.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M1347.0,392.0 A9,9 0 0 1 1347.0,410.0 Z" fill="#0F766E"/>
+<text x="1327.0" y="406.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">پروژه ۰ – خود پلتفرم</text>
+<rect x="874.0" y="430" width="494.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1347.0" cy="449.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M1347.0,440.0 A9,9 0 0 1 1347.0,458.0 Z" fill="#0F766E"/>
+<text x="1327.0" y="454.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">پروژه ۱ – از پایان‌نامه تا مقاله</text>
+<rect x="438.0" y="382" width="414.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="831.0" cy="401.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="811.0" y="406.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">بازنگری مقاله در فضای باز</text>
+<rect x="438.0" y="430" width="414.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="831.0" cy="449.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="811.0" y="454.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">نخستین داوران بیرونی</text>
+<rect x="58.0" y="382" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="391.0" cy="401.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="371.0" y="406.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start" direction="rtl">پروژه‌های بیشتر</text>
+<rect x="1126.0" y="506" width="242.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1347.0" cy="525.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M1347.0,516.0 A9,9 0 0 1 1347.0,534.0 Z" fill="#0F766E"/>
+<text x="1327.0" y="530.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">توضیح‌نامه در ۵ سطح</text>
+<rect x="1126.0" y="554" width="242.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1347.0" cy="573.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M1347.0,564.0 A9,9 0 0 1 1347.0,582.0 Z" fill="#0F766E"/>
+<text x="1327.0" y="578.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">نمای یادگیری موبایلی</text>
+<rect x="874.0" y="506" width="242.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1095.0" cy="525.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M1095.0,516.0 A9,9 0 0 1 1095.0,534.0 Z" fill="#0F766E"/>
+<text x="1075.0" y="530.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">تصویر و نمودار</text>
+<rect x="438.0" y="506" width="414.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="831.0" cy="525.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="811.0" y="530.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">آزمون با خواننده غیرفنی</text>
+<rect x="438.0" y="554" width="414.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="831.0" cy="573.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="811.0" y="578.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">مترجمان</text>
+<rect x="58.0" y="506" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="391.0" cy="525.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="371.0" y="530.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start" direction="rtl">زبان‌های بیشتر</text>
+<rect x="874.0" y="630" width="494.0" height="38" rx="19.0" fill="#E1F0EE" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1347.0" cy="649.0" r="9" fill="#0F766E"/>
+<path d="M1351.5,649.0 L1348.0,652.5 L1342.0,645.0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1327.0" y="654.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">پیش‌نویس منشور رفتار</text>
+<rect x="874.0" y="678" width="494.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1347.0" cy="697.0" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M1347.0,688.0 A9,9 0 0 1 1347.0,706.0 Z" fill="#0F766E"/>
+<text x="1327.0" y="702.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">صفحه‌ی چگونه مشارکت کنیم</text>
+<rect x="438.0" y="630" width="414.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<circle cx="831.0" cy="649.0" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="811.0" y="654.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">تصمیم درباره‌ی حق نویسندگی</text>
+<rect x="58.0" y="630" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="391.0" cy="649.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="371.0" y="654.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start" direction="rtl">بانک ایده و پیشنهادهای باز</text>
+<rect x="58.0" y="678" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="391.0" cy="697.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="371.0" y="702.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start" direction="rtl">گفت‌وگوی سنجیده (Pol.is)</text>
+<rect x="58.0" y="726" width="354.0" height="38" rx="19.0" fill="#FFFFFF" stroke="#5B6470" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="391.0" cy="745.0" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="371.0" y="750.6" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#5B6470" text-anchor="start" direction="rtl">تأمین مالی شفاف</text>
+<rect x="40" y="790" width="1520" height="52" rx="12" fill="#FFFFFF" stroke="#BFC5CE" stroke-width="1.5"/>
+<circle cx="1521" cy="816" r="9" fill="#0F766E"/>
+<path d="M1525.5,816 L1522,819.5 L1516,812" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1504" y="822" font-family="Vazirmatn" font-size="17" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">انجام‌شده</text>
+<circle cx="1274.5" cy="816" r="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M1274.5,807 A9,9 0 0 1 1274.5,825 Z" fill="#0F766E"/>
+<text x="1257.5" y="822" font-family="Vazirmatn" font-size="17" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">در حال انجام</text>
+<circle cx="1002.5" cy="816" r="9" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2.2"/>
+<text x="985.5" y="822" font-family="Vazirmatn" font-size="17" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">برنامه‌ریزی‌شده</text>
+<circle cx="705.0" cy="816" r="9" fill="#FFFFFF" stroke="#5B6470" stroke-width="2.2" stroke-dasharray="3.5 3"/>
+<text x="688.0" y="822" font-family="Vazirmatn" font-size="17" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">جهت (چشم‌انداز)</text>
+<text x="70" y="822" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="end" direction="rtl"></text></svg>

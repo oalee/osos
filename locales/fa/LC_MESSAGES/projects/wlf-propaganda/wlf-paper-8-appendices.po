@@ -1,0 +1,1040 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 16:56+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "Appendices"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Appendices A and C are word clouds of hashtags, aggregated by group. "
+"Appendix D lists the first 20 tweets containing the slogan discussed in "
+"[Chapter 5](#sec:snap), lightly anonymised."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "Appendix A: Unsupervised clustered community word clouds"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 0 (People) Before Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid "Translated Hashtags in English for Community 0 (People) Before Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid "Hashtags in the original language for Community 0 (People) after Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid "Translated Hashtags in English for Community 0 (People) after Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Top Hashtags Used by Community 0 (People) in the Unsupervised Network "
+"Clusters: This word cloud represents the most frequently used hashtags by "
+"Community 0 (People) in periods Before Mahsa (January 2022 to September 14, "
+"2022) and after Mahsa (September 14, 2022 to April 1, 2023). The size of "
+"each word in the word cloud is proportional to its usage frequency in the "
+"respective community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 1 (Islamic Republic) Before "
+"Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Translated Hashtags in English for Community 1 (Islamic Republic) Before "
+"Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 1 (Islamic Republic) after "
+"Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Translated Hashtags in English for Community 1 (Islamic Republic) after "
+"Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Top Hashtags Used by Community 1 (Islamic Republic) in the Unsupervised "
+"Network Clusters: This word cloud represents the most frequently used "
+"hashtags by Community 1 (Islamic Republic) in periods Before Mahsa (January "
+"2022 to September 14, 2022) and after Mahsa (September 14, 2022 to April 1, "
+"2023). The size of each word in the word cloud is proportional to its usage "
+"frequency in the respective community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 2 (NFT/Crypto Currency) "
+"Before Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Translated Hashtags in English for Community 2 (NFT/Crypto Currency) Before "
+"Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 2 (NFT/Crypto Currency) "
+"after Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Translated Hashtags in English for Community 2 (NFT/Crypto Currency) after "
+"Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Top Hashtags Used by Community 2 (NFT/Crypto Currency) in the Unsupervised "
+"Network Clusters: This word cloud represents the most frequently used "
+"hashtags by Community 2 (NFT/Crypto Currency) in periods Before Mahsa "
+"(January 2022 to September 14, 2022) and after Mahsa (September 14, 2022 to "
+"April 1, 2023). The size of each word in the word cloud is proportional to "
+"its usage frequency in the respective community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 3 (Monarchy) Before Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid "Translated Hashtags in English for Community 3 (Monarchy) Before Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 3 (Monarchy) after Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid "Translated Hashtags in English for Community 3 (Monarchy) after Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Top Hashtags Used by Community 3 (Monarchy) in the Unsupervised Network "
+"Clusters: This word cloud represents the most frequently used hashtags by "
+"Community 3 (Monarchy) in periods Before Mahsa (January 2022 to September "
+"14, 2022) and after Mahsa (September 14, 2022 to April 1, 2023). The size of"
+" each word in the word cloud is proportional to its usage frequency in the "
+"respective community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 4 (K-pop BTS Fans) Before "
+"Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Translated Hashtags in English for Community 4 (K-pop BTS Fans) Before Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 4 (K-pop BTS Fans) after "
+"Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Translated Hashtags in English for Community 4 (K-pop BTS Fans) after Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Top Hashtags Used by Community 4 (K-pop BTS Fans) in the Unsupervised "
+"Network Clusters: This word cloud represents the most frequently used "
+"hashtags by Community 4 (K-pop BTS Fans) in periods Before Mahsa (January "
+"2022 to September 14, 2022) and after Mahsa (September 14, 2022 to April 1, "
+"2023). The size of each word in the word cloud is proportional to its usage "
+"frequency in the respective community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 5 (International/English "
+"Speaking Activists) Before Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Translated Hashtags in English for Community 5 (International/English "
+"Speaking Activists) Before Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 5 (International/English "
+"Speaking Activists) after Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Translated Hashtags in English for Community 5 (International/English "
+"Speaking Activists) after Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Top Hashtags Used by Community 5 (International/English Speaking Activists) "
+"in the Unsupervised Network Clusters: This word cloud represents the most "
+"frequently used hashtags by Community 5 (International/English Speaking "
+"Activists) in periods Before Mahsa (January 2022 to September 14, 2022) and "
+"after Mahsa (September 14, 2022 to April 1, 2023). The size of each word in "
+"the word cloud is proportional to its usage frequency in the respective "
+"community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid "Hashtags in the original language for Community 6 (MEK) Before Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid "Translated Hashtags in English for Community 6 (MEK) Before Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid "Hashtags in the original language for Community 6 (MEK) after Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid "Translated Hashtags in English for Community 6 (MEK) after Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Top Hashtags Used by Community 6 (MEK) in the Unsupervised Network Clusters:"
+" This word cloud represents the most frequently used hashtags by Community 6"
+" (MEK) in periods Before Mahsa (January 2022 to September 14, 2022) and "
+"after Mahsa (September 14, 2022 to April 1, 2023). The size of each word in "
+"the word cloud is proportional to its usage frequency in the respective "
+"community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 7 (Arabic Media) Before "
+"Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Translated Hashtags in English for Community 7 (Arabic Media) Before Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 7 (Arabic Media) after Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Translated Hashtags in English for Community 7 (Arabic Media) after Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Top Hashtags Used by Community 7 (Arabic Media) in the Unsupervised Network "
+"Clusters: This word cloud represents the most frequently used hashtags by "
+"Community 7 (Arabic Media) in periods Before Mahsa (January 2022 to "
+"September 14, 2022) and after Mahsa (September 14, 2022 to April 1, 2023). "
+"The size of each word in the word cloud is proportional to its usage "
+"frequency in the respective community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 8 (K-pop EXO Fans) Before "
+"Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Translated Hashtags in English for Community 8 (K-pop EXO Fans) Before Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in the original language for Community 8 (K-pop EXO Fans) after "
+"Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Translated Hashtags in English for Community 8 (K-pop EXO Fans) after Mahsa"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Top Hashtags Used by Community 8 (K-pop EXO Fans) in the Unsupervised "
+"Network Clusters: This word cloud represents the most frequently used "
+"hashtags by Community 8 (K-pop EXO Fans) in periods Before Mahsa (January "
+"2022 to September 14, 2022) and after Mahsa (September 14, 2022 to April 1, "
+"2023). The size of each word in the word cloud is proportional to its usage "
+"frequency in the respective community."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid "(app:hashtag)="
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "Appendix B: Labeled hashtags"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| Hashtag(s) | Translation | Negative towards |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| نه_سلطنت_نه_رهبری_دمکراسی_برابری | No monarchy, no leadership, democracy, "
+"equality | Islamic Republic, Monarchy |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| مرگ_بر_ستمگر_چه_شاه_باشد_چه_رهبر | Death to the oppressor, be it a king or"
+" a leader | Islamic Republic, Monarchy |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| IRGCterrorists, IRGCTerrorists | IRGC (Islamic Republic Revolutionary "
+"Guards) terrorists | Islamic Republic |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| # | Hashtag | Translation |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 1 | WeSupportMEK | WeSupportMEK |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 2 | MEKResistanceUnits | MEKResistanceUnits |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 3 | NCRIAlternative | NCRIAlternative |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 4 | IStandWithMaryamRajavi | I stand with Maryam Rajavi |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 5 | PMOIVictory | PMOIVictory |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 6 | OurChoiceMaryamRajavi | OurChoiceMaryamRajavi |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 7 | درود_بر_مجاهدین | Greetings to the Mujahideen |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 8 | FreeIran10PointPlan | Free Iran 10 Point Plan |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 9 | شورای_ملی_مقاومت | National Council of Resistance |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 10 | شورای_ملی_مقاومت_ایران | National Council of Resistance of Iran |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 11 | درود_بر_رجوی | Salute to Rajavi |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 12 | FreeIranTelethon | Free Iran Telethon |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 13 | درود_بر_مجاهد | Greetings to Mujahideen |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 14 | کانون_شورشی | Rebellion Center |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 15 | کانونهای_شورشی_مسلح | Armed insurrectionist centers |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "| 16 | کانون_های_شورشی | Insurgent centers |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 17 | درود_بر_کانونهای_شورشی | Salutations to the Revolutionary Centers |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 1 | پایتخت_بصیرت, 2. اقتدار_ایران, 3. غیرتلی_سردار, 4. اربعین_شاهچراغ, 5. "
+"GreatSatan, 6. فرمانده_دلها, 7. رائفی_پور_صدای_ماست, 8. حب_حسین_یجمعنا, 9. "
+"QudsDay, 10. FreePalaestine, 11. freepalestine, 12. منم_سرباز_خامنه_ای, 13. "
+"نسل_حسینی, 14. مکتب_حسینی, 15. حسینیه_ایران, 16. فقط_حیدر_امیرالمؤمنین_است, "
+"17. مکتب_سیدالشهدا, 18. لانه_فساد, 19. اللهم‌عجل‌لولیک‌الفرج, 20. امام_امت, "
+"21. جمهوری_اسلامی_حرم_است, 22. الموت_لال_سعود, 23. ThePromisedSaviour, 24. "
+"سرباز_ولایت, 25. يامهدي, 26. لبیک_یا_امام_خامنه_ای, 27. "
+"زنده_باد_جمهوری_اسلامی_ایران, 28. سلام_امام_زمانم, 29. شیطان_بزرگ, 30. "
+"منجی_جهان, 31. ExpelUSA, 32. قدس_شریف, 33. فدائیان_مهدی, 34. "
+"قمه_کش_را_اعدام_نکنید, 35. اللهم_عجل_لوليک_الفرج, 36. لبیک_یا_مهدی, 37. "
+"الهم_عجل_الولیک_الفرج, 38. لبيك_یا_خامنه_ای, 39. اللهم_عجل_لولیک_الفرج, 40. "
+"ThanksIRGC, 41. القدس_عاصمة_المقاومة, 42. برانداز_احمق, 43. داعشی_های_وطنی, "
+"44. مرگ_بر_اسراییل, 45. ThePromisedSavior, 46. دهه_فجر_مبارك, 47. "
+"اللهم_عجل_لوليكَ_الفرج, 48. سلام_يا_مهدی, 49. ما_ملت_امام_حسینیم, 50. "
+"دروغ_ضرب_و_شتم_مهسا, 51. دروغ_ضرب_شتم_مهسا, 52. دروغ_مهسا_امینی, 53. "
+"لبیک_یا_خامنه‌_ای, 54. فتنه_مهسا, 55. القدس_هی_المحور, 56. عشاق_قاسم, 57. "
+"USAHumanRights, 58. ارتش_قوی, 59. امام_دلها, 60. لبیک_یا_خامنه_ای, 61. "
+"امام_انقلابی, 62. پادو_اسراییل, 63. حقوق_بشر_آمریکایی, 64. "
+"حقوق_بشر_آمريكایی, 65. \\texthebrew{מסר_מאיראן} | Capital of Insight, 2. "
+"Iran Power, 3. Gherteli Commander, 4. Arbaeen Shahragh, 5. GreatSatan, 6. "
+"Commander of Hearts, 7. Raefipour is our voice, 8. Love of Hussein gathers "
+"us, 9. QudsDay, 10. FreePalaestine, 11. freepalestine, 12. I am also a "
+"soldier of Khamenei, 13. Husseini Generation, 14. School of Hussein, 15. "
+"House of Hussein Iran, 16. Only Haider is the commander of the faithful, 17."
+" School of Sayyid Al Shahada (Imam Hussein), 18. Den of Corruption, 19. Oh "
+"Allah, hasten the reappearance of your Guardian, 20. Imam of the nation, 21."
+" Islamic Republic is sacred, 22. Death to Al Saud, 23. ThePromisedSaviour, "
+"24. Provincial soldier, 25. Yaaddi, 26. At your service, O Imam Khamenei, "
+"27. Long live the Islamic Republic of Iran, 28. Hi Imam of my time, 29. "
+"Great Satan, 30. Savior of the world, 31. Expel USA, 32. Honorable Quds, 33."
+" Fadaiyan Mehdi, 34. Do Not Execute The Corrupt, 35. O Oh Allah Bless "
+"Muhammad and Accelerate the Relief of Your Representative, 36. AtYourService"
+" O Mahdi, 37. Oh God, hurry the wilderness of the vulva, 38. AtYourService O"
+" Khamenei, 39. Allah hasten your relief to your representative, 40. "
+"ThanksIRGC, 41. Jerusalem is the capital of the resistance, 42. The "
+"subversion of the stupid, 43. Homeland IS, 44. Death to Israel, 45. "
+"ThePromisedSavior, 46. Fajr Mubarak Decade, 47. O Allah, hasten the return "
+"of your representative, 48. Hello or Mehdi, 49. We are the nation of Imam "
+"Hussein, 50. Lie Beating and Insulting Mahsa, 51. Mahsa's beatings lie, 52. "
+"Mahsa Amini lie, 53. At Your Service Khamenei, 54. Mahsa sedition, 55. Al-"
+"Quds is the Axis, 56. Lovers of Qasem, 57. USAHumanRights, 58. Strong Army, "
+"59. Imam of the hearts, 60. At your service, O Khamenei, 61. Revolutionary "
+"Imam, 62. Israeli puppet, 63. American Human Rights, 64. American human "
+"rights, 65. Iran's message |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 66 | LiveLikeAli, 67. رزمایش_اقتدار, 68. ایران_عفیف, 69. حبيبي_حسین, 70. "
+"ارتش_فدای_ملت_ملت_فدای_ارتش, 71. زندگی_سگی_اسرائیلیها, 72. "
+"فقط_حیدر_امیرالمومنین_است, 73. القدس_هي_المحور, 74. حقوق_بشر_آمريكايي, 75. "
+"مردم_کنار_پلیس, 76. ایران_قوی, 77. اللهم_عجل_لوليك_الفرج, 78. "
+"Khomeini_TheGreatLeader, 79. كريم_أهل_البيت, 80. خط_امام, 81. نهضت_حسینی, "
+"82. امیرالمومنین, 83. اليمن_يؤدب_الامارات, 84. حب_الحسین_یجمعنا, 85. "
+"گرین_کارتت_را_زمین_بگذار, 86. امام_خمینی, 87. شهید_حاج_قاسم_سلیمانی, 88. "
+"شهید_قاسم_سلیمانی, 89. شهید_صیاد_خدایی, 90. اوکراین_تجربه_اعتماد_به_آمریکا, "
+"91. اللهم_صل_على_محمد_وآل_محمد_وعجل_فرجهم, 92. امام_زمان, 93. مرگ_بر_منافق, "
+"94. یا_باب_الحوائج, 95. گرین_کارت_را_زمین_بگذار, 96. امام_خامنه_ای, 97. "
+"رهبرم_ممنون, 98. سلام_يا_مهدي, 99. لبیک_یا_خامنه‌ای, 100. سردار_دلها, 101. "
+"رائفی_پور_تنها_نیست, 102. اللهم_صل_على_محمد_وال_محمد_وعجل_فرجهم, 103. "
+"الهم_عجل_لولیک_الفرج, 104. روز_قدس | LiveLikeAli, 67. Authority exercise, "
+"68. Chaste Iran, 69. Habibi Hasen, 70. Army, 71. Israeli dog life, 72. Only "
+"Haidar Amir al -Momenin, 73. Al-Quds is the Axis, 74. American Human Rights,"
+" 75. People next to the police, 76. Strong Iran, 77. O Allah, hasten the "
+"return of your relief (Imam Zaman/Mahdi), 78. Khomeini TheGreatLeader, 79. "
+"Karim Ahl al -Bayt, 80. Imam's line, 81. Hosseini Movement, 82. Imam Ali, "
+"83. Yemen disciplines the Emirates, 84. Love of Hussein brings us together, "
+"85. Put your green card on the ground, 86. Imam Khomeini, 87. Martyr Haj "
+"Qasim Soleimani, 88. Martyr Qasim Suleimani, 89. Martyr Sayyad khodayi, 90. "
+"Ukraine's experience of trusting America, 91. O Allah, bless Muhammad and "
+"the family of Muhammad and hasten the return of your representative, 92. "
+"Imam of the time, 93. Death to the hypocrite, 94. O Bab Al-Hawaj, 95. Put "
+"your green card on the ground, 96. Imam Khamenei, 97. Thank you for my "
+"leader, 98. Hello, O Mahdi, 99. At your service Khamenei, 100. Commander of "
+"Hearts, 101. Raefipour Is Not Alone, 102. Oh Allah Bless Muhammad and "
+"Accelerate the Relief of Your Representative, 103. Oh God Hasten the "
+"Reappearance of your Representative, 104. Qods Day |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 1 | PAHLAVi4iran, 2. جاوید_رضا_شاه_دوم, 3. فرزندان_پرچم, 4. تاابدجاویدشاه,"
+" 5. ایران_سرای_شاهان, 6. Pahlavi4Iran, 7. رفراندوم_با_پهلوی, 8. "
+"kingdomwithpahlavi, 9. جاوید_رضاشاه_دوم, 10. ای_شاه_ایران_برگرد_به_ایران, "
+"11. جاوید_رضا_شاه_دوم_پهلوی_سوم, 12. HRHRezaPahlavi, 13. "
+"مرگ_بر_سه_فاسد_آخوند_چپی_مجاهد, 14. جاويدشاه_رمز_پيروزى, 15. "
+"KingdomWithPahlavi, 16. یک_پرچم_یک_ملت, 17. شاه_میهن_آبادی, 18. "
+"RezaPahlaviIsMyRepresenative, 19. بگو_برگرد_شاه, 20. پاینده_ایران_یکپارچه, "
+"21. JavidShah, 22. ﺟﺎﻭﯾﺪ_ﺷﺎﻩ, 23. RezaPahlavi4Iran, 24. "
+"ایران_که_شاه_نداره_حساب_کتاب_نداره, 25. مرگبر_سه_فاسد_آخوند_چپی_مجاهد, 26. "
+"زنده_باد_پهلوی, 27. وکیل_من_شاهزاده_رضا_پهلوی, 28. "
+"ننگ_بر_سه_فاسد_ملا_چپی_مجاهد, 29. شاهنشاه_رضا_پهلوی, 30. "
+"رهبر_ما_پهلویه_هرکی_نگه_اجنبیه, 31. ننگ_بر_فتنه_٥٧, 32. KingRezaPahlavi, 33."
+" ایران_شده_آماده_فرمان_بده_شاهزاده, 34. ژیان_ژیان_پهلوی, 35. رای_من_پهلوی, "
+"36. رستاخیز_ملی, 37. ما_ملت_کبیریم_ایران_را_پس_میگیریم, 38. "
+"شاهزاده_کجایی_به_داد_ما_بیایی, 39. ازکوروش_تاپهلوی, 40. شاهنشاه_روحت_شاد, "
+"41. رضاشاه_شاهی_رو_پس_میگیریم, 42. ننگ_بر_فتنه_۵٧, 43. منجی_مشروطه, 44. "
+"شاهزاده_رمز_پیروزی, 45. RezaPahlaviIsMyRepresetative, 46. جاوید_ملت_ایران, "
+"47. مرگ_بر_شورش۵۷, 48. javidshah, 49. جاویدشاه_جاویدشاه_جاویدشاه, 50. "
+"IranianLeaderPahlavi, 51. RezaPahlaviIsMyRepresentative, 52. "
+"رضا_شاه_دوم_پهلوی_سوم, 53. مرگ_بر_روح_الله_مصی_اسی_عبدالله, 54. "
+"مرگ_بر_شورش_۵۷, 55. اینترنشنال_ایرانستیز, 56. جاوید_شاه_رمز_پیروزی, 57. "
+"LongLiveTheKing, 58. ننگ_بر_شورش_۵۷, 59. بازگشت_به_مشروطه, 60. "
+"شاه_میهن_ابادی, 61. خاندان_ایرانساز_پهلوی, 62. نه_داس_نه_عمامه_۵۷_تمامه, 63."
+" رضاشاه_بانی_رفاه, 64. پرچم_ملی_شیروخورشید, 65. مشروطه_پادشاهی | "
+"PAHLAVi4iran, 2. Long live Reza Shah II, 3. Children Of Flag, 4. Until "
+"eternity, Long live the King, 5. Iran, the land of Kings, 6. Pahlavi 4 Aran,"
+" 7. Referendum with Pahlavi, 8. Kingdom with Pahlavi, 9. Everlasting Reza "
+"Shah the Second, 10. Oh Shah of Iran, Return to Iran, 11. Everlasting Reza "
+"Shah II Pahlavi III, 12. His Royal Highness Reza Pahlavi, 13. Death to the "
+"three corrupt left-wing mullahs, Mujahideen, 14. Long live the King, the "
+"symbol of victory, 15. KingdomWithPahlavi, 16. One flag, one nation, 17. "
+"King Homeland Freedom, 18. Reza Pahlavi is my representative, 19. Say "
+"return, King, 20. Long Last Unified Iran, 21. Eternal Shah, 22. Now, 23. "
+"Reza Pahlavi for Iran, 24. Iran That Doesn't Have a Shah, Doesn't Have "
+"Accounts, 25. Death to the three corrupt left-wing mullahs, Mujahideen, 26. "
+"Long Live Pahlavi, 27. My lawyer is Prince Reza Pahlavi, 28. Shame on the "
+"three corrupt left-wing mullahs, Mujahideen, 29. Emperor Reza Pahlavi, 30. "
+"Our leader is Pahlavi, whoever denies it is foreign, 31. Shame on the "
+"sedition of 57, 32. KingRezaPahlavi, 33. Iran is ready, give the order, "
+"Prince, 34. Life, life, Pahlavi, 35. My vote is Pahlavi, 36. National "
+"Uprising, 37. We are a great nation, we will take back Iran, 38. Prince, "
+"where are you, come to our help, 39. From Cyrus to Pahlavi, 40. Rest in "
+"Peace, Shah, 41. We will take back Reza Shah's monarchy, 42. Shame on the "
+"sedition of 57, 43. Savior Of Constitution, 44. The prince is the symbol of "
+"victory, 45. Reza Pahlavi is my representative, 46. Eternal nation of Iran, "
+"47. Death to the uprising of 57, 48. Javidshah (long live the / Everlasting "
+"king), 49. Long live the king, long live the king, long live the king, 50. "
+"Iranian leader Pahlavi, 51. RezaPahlaviIsMyRepresentative, 52. Reza Shah II,"
+" Pahlavi III, 53. Death to Ruhollah Mesi (Masih Alinejad) Esi (Hamed "
+"Esmailioun) Abdollah (Mehtadi), 54. Death to the uprising of 57, 55. "
+"International Iranophobe, 56. Everlasting King Symbol of Victory, 57. Long "
+"live the king, 58. Shame on the uprising of 57, 59. Return to "
+"Constitutionalism, 60. King Homeland Prosperty, 61. Pahlavi Iranians, 62. No"
+" Sickle No 1979 Is Finished, 63. RezaShah FounderOfProsperity, 64. National "
+"flag of Lion and Sun, 65. Constitutional kingdom |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 66 | جاويدشاه, 67. شاهنشاه_آریامهر, 68. شاه_رضا_پهلوی, 69. "
+"قانون_اساسی_مشروطه, 70. من_به_شاهزاده_رضاپهلوی_وکالت_میدهم, 71. "
+"خدا_شاه_میهن, 72. PrinceRezaPahlavi, 73. RezaShahTheSecond, 74. "
+"جاویدشاه_رمز_پیروزی, 75. جاویدشاه, 76. من_به_شاهزاده_وکالت_میدهم, 77. "
+"چپ_هرگز_نفهمید, 78. رضا_شاه_روحت_شاه, 79. RezaPahlavilsMyRepresentative, 80."
+" اتحاد_ملی_ایران, 81. رضا_شاه_دوم, 82. من_به_رضا_پهلوی_وکالت_میدهم, 83. "
+"انقلاب_ملی_ایران, 84. زن_زندگی_آزادی_شاه_میهن_آبادی, 85. "
+"انقلاب_ملی_ایرانیان, 86. درود_بر_خاندان_ایرانساز_پهلوی, 87. "
+"رستاخیز_ملی_با_پهلوی, 88. زنده_باد_ساواک, 89. LeaderOnlyPahlavi, 90. "
+"کیان_ملی, 91. فتنه۵۷, 92. پيوند_شاه_و_ملت, 93. اتوبوس_مجانی_انقلاب, 94. "
+"مرگ_بر_سه_فاسد_ملا_چپی_مجاهد, 95. ایرانستیز, 96. پادشاهی_مشروطه, 97. "
+"روحت_شاد_رضا_شاه, 98. رهبر_فقط_پهلوی, 99. آریامهر, 100. "
+"مرگ_بر_سه_فاسد_ملا_چپول_مجاهد, 101. جاوید_رضاشاه_دوم_پهلوی_سوم, 102. "
+"شهبانو_فخر_ایران, 103. pahlavi4iran, 104. پادشاهی_مشروطه_برای_ایران, 105. "
+"ReturnToMonarchy4iran, 106. Pahlavi4iran, 107. Return_2_Pahlavi_4_iran, 108."
+" جاوید_خاندان_ایرانساز_پهلوی, 109. Pahlavi4lran, 110. جاوید_شاه, 111. "
+"ﺟﺎﻭﯾﺪﺷﺎﻩ, 112. ﭘﺎﻳﻨﺪﻩ_ﺍﯾﺮﺍﻥ, 113. ﭘﺎﻳﻨﺪﻩ‌ﺍﯾﺮﺍﻥ, 114. PAHLAVI4iran, 115. "
+"PAHLAVl4iran, 116. برگرد_شاه, 117. پرچم_شیر_و_خورشید, 118. فتنه_۲۲بهمن, 119."
+" رضا‌شاه_بزرگ, 120. ارتجاع_سرخ_و_سیاه, 121. فتنه_۲۲‌بهمن, 122. رضا_شاه_بزرگ,"
+" 123. نوروز۲۵۸۱شاهنشاهی, 124. پادشاهی_پهلوی, 125. پهلویسم_تنها_راه_نجات, "
+"126. یک_ملت_یک_پرچم, 127. مصدق_خائن, 128. رضاشاه_بزرگ, 129. "
+"رضا_شاه_روحت_شاه, 130. قیام_ملی, 131. شاه_رفت_ایران_رفت, 132. "
+"دوران_طلایی_پهلوی, 133. پدر_ایران_نوین, 134. فتنه_۲۲_بهمن, 135. "
+"زنده_باد_خاندان_ایرانساز_پهلوی, 136. انقلاب_شاه_و_مردم, 137. "
+"پهلویسم_تنها_راه_نجات_ایران, 138. جاویدرضاشاه_دوم, 139. رضاشاه_دوم_پهلوی_سوم"
+" | Long live the King, 67. King of Kings Aryamehr, 68. King Reza Pahlavi, "
+"69. Constitutional Constitution, 70. I appoint Prince Reza Pahlavi as my "
+"representative, 71. God, the King of Homeland, 72. Prince Reza Pahlavi, 73. "
+"RezaShahTheSecond, 74. Everlasting King symbol of victory, 75. "
+"EverlastingKing, 76. I appoint the prince as my representative, 77. The Left"
+" Never Understood, 78. Reza Shah, 79. Reza Pahlavi is my representative, 80."
+" National Union of Iran, 81. Reza Shah II, 82. I give Reza Pahlavi a lawyer,"
+" 83. Iranian National Revolution, 84. The woman, 85. The National Revolution"
+" of Iranians, 86. Salute to the nation-building Pahlavi dynasty, 87. "
+"National resurgence with Pahlavi, 88. Long live Savak, 89. "
+"LeaderOnlyPahlavi, 90. National Kian, 91. Sedition57, 92. Nation, 93. "
+"Revolutionary Bus, 94. Death To Three Corrupt Mullah Leftist Mujahed, 95. "
+"Iranstage, 96. Constitutional kingdom, 97. Rest in peace, Reza Shah, 98. "
+"Leader Only Pahlavi, 99. Ariamehr, 100. Death To Three Corrupt Mullah "
+"Leftist Mujahed, 101. Everlasting Reza Shah II, Pahlavi III, 102. Empress, "
+"the pride of Iran, 103. Pahlavi 4 Aran, 104. Constitutional Monarchy for "
+"Iran, 105. ReturnToMonarchy4iran, 106. Pahlavi4iran, 107. Return 2 Pahlavi 4"
+" iran, 108. Long Live the Pahlavi Dynasty, the Maker of Iran, 109. "
+"Pahlavi4lran, 110. Everlasting King, 111. EverlastingKing, 112. Follow -up, "
+"113. Follow -up, 114. PAHLAVI4iran, 115. Pahlavi4Iran, 116. Return O king, "
+"117. Flag of Lion and Sun, 118. Sedation of 22 Bahman, 119. Great Reza Shah,"
+" 120. Red and Black Reaction, 121. Sedation of 22 Bahman, 122. Great Reza "
+"Shah, 123. New Year 2581 Monarchy, 124. Pahlavi Kingdom, 125. Pahlavism, the"
+" Only Way to Salvation, 126. One Nation, One Flag, 127. Mossadeq is a "
+"Traitor, 128. Reza Shah the Great, 129. Reza Shah, 130. National Uprising, "
+"131. The Shah Left, Iran Left, 132. Pahlavi Golden Age, 133. The father of "
+"modern Iran, 134. February 11 Sedition, 135. Long Live the Pahlavi Dynasty, "
+"Creator of Iran, 136. Revolution of Shah and People, 137. Pahlavism is the "
+"only way to save Iran, 138. Javid Reza Shah, 139. Reza Shah II Pahlavi III "
+"|\n"
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "Appendix C: Algorithmically affiliation-assigned community word clouds"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in original language before Mahsa (January 2022 to September 14th, "
+"2022)"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in English before Mahsa (January 2022 to September 14th, 2022)"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in original language after Mahsa (September 14th, 2022 to April "
+"16th, 2023)"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Hashtags in English after Mahsa (September 14th, 2022 to April 16th, 2023)"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Top Hashtags Used by Unaffiliated People Community With Deterministic "
+"Ideological Affiliation Assignment: These word clouds represent the most "
+"frequently used hashtags by the \"Unaffiliated People\" community, before "
+"and after Mahsa. The word size is proportional to number of users using the "
+"hashtag. They provide insight into the key topics and sentiments prevalent "
+"within this group during these time periods. \"I will also light a candle\" "
+"is a hashtag used to show solidarity with the victims of the Ukrainian "
+"flight PS752."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Top Hashtags Used by Monarchy Community With Deterministic Ideological "
+"Affiliation Assignment: These word clouds represent the most frequently used"
+" hashtags by the \"Monarchy\" community, before and after Mahsa. The word "
+"size is proportional to number of users using the hashtag. They provide "
+"insight into the key topics and sentiments prevalent within this group "
+"during these time periods."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Top Hashtags Used by Islamic Republic Community With Deterministic "
+"Ideological Affiliation Assignment: These word clouds represent the most "
+"frequently used hashtags by the \"Islamic Republic\" community, before and "
+"after Mahsa. The word size is proportional to number of users using the "
+"hashtag. They provide insight into the key topics and sentiments prevalent "
+"within this group during these time periods."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Top Hashtags Used by MEK Community With Deterministic Ideological "
+"Affiliation Assignment: These word clouds represent the most frequently used"
+" hashtags by the \"MEK\" community, before and after Mahsa's influence. They"
+" provide insight into the key topics and sentiments prevalent within this "
+"group during these periods."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid "Appendix D: First 20 tweets with the slogan \"Men Homeland Prosperity\""
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+msgid ""
+"Tweets are shown without usernames, times of day, join dates or tweet "
+"counts. The date is the day of posting, and follower counts are given as "
+"ranges. Mentions of other accounts are replaced by `@[user]`. The Persian "
+"text is shown with line breaks marked by `/`, followed by the English "
+"translation given in the thesis. Some tweets contain offensive language."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| # | Date tweeted | Affiliation | Followers | Tweet (Persian) | Translation"
+" |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 1 | 2022-09-25 | Monarchy | 10K–100K | زن، زندگی،آزادی / مرد،میهن،آبادی / "
+"/ #انقلاب_ایران / #مهسا_امینی / #IranRevolution | Women, life, freedom / "
+"Men, homeland, prosperity / #Iran_Revolution #Mahsa_Amini |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 2 | 2022-09-25 | Monarchy | <1K | زن، زندگی،آزادی / مرد،میهن،آبادی | "
+"Women, life, freedom / Men, homeland, prosperity |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 3 | 2022-09-25 | Monarchy | <1K | زن زندگی آزادی / مرد میهن آبادی / "
+"#مهسا_امینی | Women, life, freedom / Men, homeland, prosperity / "
+"#Mahsa_Amini |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 4 | 2022-09-25 | Monarchy | <1K | @[user] چقدر قشنگ:rose::rose::rose: / "
+"تنها راه رهایی، ایران پادشاهی "
+":red_heart::sun::lion::white_heart::green_heart: / زن زندگی آزادی / مرد میهن"
+" آبادی / تنها را رهایی / ایران پادشاهی | @[user] How "
+"beautiful:rose::rose::rose: / The only way to liberty, Monarchic "
+"Iran:red_heart::sun::lion::white_heart::green_heart: / Women, life, freedom "
+"/ Men, homeland, prosperity / The only way to liberty / Monarchic Iran |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 5 | 2022-09-25 | Monarchy | <1K | چقدر قشنگ:rose::rose::rose: / / زن زندگی"
+" آزادی / مرد میهن آبادی / تنها راه رهایی / ایران پادشاهی / "
+":green_heart::white_heart::lion::sun::red_heart: / / #مهسا_امینی / #جاویدشاه"
+" | How beautiful:rose::rose::rose: / Women, life, freedom / Men, homeland, "
+"prosperity / The only way to liberty / Monarchic Iran / "
+":green_heart::white_heart::lion::sun::red_heart: / #Mahsa_Amini / "
+"#EverlastingKing |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 6 | 2022-09-25 | Monarchy | <1K | زن زندگی آزادی / مرد میهن آبادی / تنها "
+"راه رهایی / ایران پادشاهی / #مهسا_امینی / #جاویدشاه | Women, life, freedom /"
+" Men, homeland, prosperity / The only way to liberty / Monarchic Iran / "
+"#Mahsa_Amini / #EverlastingKing |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 7 | 2022-09-25 | Monarchy | <1K | زن زندگی آزادی / مرد میهن آبادی / تنها "
+"راه رهایی / ایران پادشاهی / #مهسا_امینی / #جاوید_شاه / #شاهنشاه_روحت_شاد | "
+"Women, life, freedom / Men, homeland, prosperity / The only way to liberty /"
+" Monarchic Iran / #Mahsa_Amini / #Everlasting_King / "
+"#King_MayYourSoulRestInPeace |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 8 | 2022-09-25 | Monarchy | <1K | زن زندگی آزادی / مرد میهن آبادی / تنها "
+"راه رهایی / ایران پادشاهی / #مهسا_امینی / #جاویدشاه | Women, life, freedom /"
+" Men, homeland, prosperity / The only way to liberty / Monarchic Iran / "
+"#Mahsa_Amini / #EverlastingKing |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 9 | 2022-09-25 | Monarchy | <1K | @[user] @[user] زن زندگی آزادی / مرد "
+"میهن آبادی / تنها راه رهایی / ایران پادشاهی / #مهسا_امینی / #جاویدشاه | "
+"@[user] @[user] Women, life, freedom / Men, homeland, prosperity / The only "
+"way to liberty / Monarchic Iran / #Mahsa_Amini / #EverlastingKing |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 10 | 2022-09-26 | Unaffiliated People | 1K–10K | مرد، میهن، آبادی / زن، "
+"زندگی، آزادی / / #مهسا_امینی / #MahsaAmini / #OpIran | Men, homeland, "
+"prosperity / Women, life, freedom / #Mahsa_Amini / #MahsaAmini / #OpIran |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 11 | 2022-09-26 | Unaffiliated People | <1K | @[user] چه شعار خوبی، مفهموم"
+" تساوی رو در خودش داره :OK_hand: و میشه حتی جابجا هم بشه که هیچ تفاوتی "
+"نداشته باشه و اهمیت عدالت و برابری رو نشون بده / مرد، میهن، آبادی / زن، "
+"زندگی، آزادی / زن، میهن، آبادی / مرد، زندگی، آزادی / / #مهسا_امینی / "
+"#Mahsa_Amini | @[user] What a good slogan, it has the concept of equality in"
+" it :OK_hand: and it can even be swapped without any difference, showing the"
+" importance of justice and equality / Men, homeland, prosperity / Women, "
+"life, freedom / Women, homeland, prosperity / Men, life, freedom / "
+"#Mahsa_Amini / #MahsaAmini |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 12 | 2022-09-26 | Monarchy | <1K | مرد، میهن، آبادی / زن، زندگی، آزادی / /"
+" #مهسا_امینی / #MahsaAmini / #OpIran | Men, homeland, prosperity / Women, "
+"life, freedom / #Mahsa_Amini / #MahsaAmini / #OpIran |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 13 | 2022-09-26 | Monarchy | 10K–100K | @[user] @[user] این شعار مال "
+"عبدالله اوجالان ه.مال کمونیست ها و فمینیست‌هاست. زیباست اما ناقصه.کاملش "
+"اینه: / / زن زندگی آزادی / مرد میهن ابادی | @[user] @[user] This slogan "
+"belongs to Abdullah Öcalan. It's for the communists and feminists. It's "
+"beautiful but incomplete. The complete one is: / Women, life, freedom / Men,"
+" homeland, prosperity |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 14 | 2022-09-26 | Monarchy | 1K–10K | زن زندگی آزادی / شاه شادی آبادی / / "
+"زن زندگی آزادی / مرد میهن آبادی / #مهسا_امینی #MahsaAmini #IranRevolution | "
+"Women, life, freedom / King, happiness, prosperity / Women, life, freedom / "
+"Men, homeland, prosperity / #Mahsa_Amini #MahsaAmini #IranRevolution |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 15 | 2022-09-26 | Monarchy | <1K | @[user] @[user] @[user] @[user] زن "
+"زندگی آزادی / مرد میهن آبادی | @[user] @[user] @[user] @[user] Women, life, "
+"freedom / Men, homeland, prosperity |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 16 | 2022-09-26 | Monarchy | <1K | چه زیبا گفت... / / زن، زندگی، آزادی / "
+"مرد، میهن، آبادی / / عاشق این همبستگی ایرانم. چهل و سه سال جاعش تلاش کرد "
+"تفرقه بندازه و حکومت کنه ولی آخرش مردم متحد تر از قبل تو دهنش زدن. در یک "
+"کلام جانم فدای ایران ما، نه جمهوری اسلامی اونا... / / #خامنه‌ای_جنایتکار / "
+"#مهسا_امینی / #OpIran / #Anonymous | How beautifully said... / Women, life, "
+"freedom / Men, homeland, prosperity / I love this unity of Iran. For forty-"
+"three years, the regime tried to sow division and rule, but in the end, the "
+"united people prevailed. In one word, my life is for our Iran, not their "
+"Islamic Republic... / #Khamenei_Criminal / #Mahsa_Amini / #OpIran / "
+"#Anonymous |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 17 | 2022-09-26 | Monarchy | 1K–10K | زن، زندگی، آزادی / مرد، میهن، آبادی "
+"/ / #OpIran / #مهسا_امینی | Women, life, freedom / Men, homeland, prosperity"
+" / #OpIran / #Mahsa_Amini |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 18 | 2022-09-27 | Unaffiliated People | <1K | زن، زندگی، آزادی / مرد، "
+"میهن، آبادی / کیر تو جمهوری اسلامی / #مهسا_امینی برای #اعتصابات_سراسری | "
+"Women, life, freedom / Men, homeland, prosperity / Down with the Islamic "
+"Republic / #Mahsa_Amini for #NationwideStrike |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 19 | 2022-09-27 | Unaffiliated People | <1K | @[user] زن، زندگی، آزادی / "
+"مرد، میهن، آبادی / کیر تو جمهوری اسلامی / #مهسا_امینی برای #اعتصابات_سراسری "
+"| @[user] Women, life, freedom / Men, homeland, prosperity / F*** the "
+"Islamic Republic / #Mahsa_Amini for #NationwideStrike |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"| 20 | 2022-09-27 | Unaffiliated People | <1K | @[user] @[user] زن، زندگی، "
+"آزادی… / مرد، میهن، آبادی… / کیر تو جمهوری اسلامی / . / #مهسا_امینی برای "
+"#اعتصابات_سراسری | @[user] @[user] Women, life, freedom / Men, homeland, "
+"prosperity / F*** the Islamic Republic / #Mahsa_Amini for #NationwideStrike "
+"|\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-paper-8-appendices.md
+#, no-wrap
+msgid ""
+"*Human author (2023 thesis), converted to MyST by AI (model claude-"
+"sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-"
+"project-1-pages.md) · not yet reviewed by a person · "
+"[history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/wlf-"
+"propaganda/wlf-paper-8-appendices.md) · [AI provenance](provenance.md)*\n"
+msgstr ""

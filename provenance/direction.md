@@ -126,3 +126,35 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > maybe fidus is ok tho idk, be unbiased
 
+**2026-12-09T16:39:10**
+
+> we can also bring the project with duckdns to web with ssl. i have configured subdomain osocience
+
+**2026-12-09T16:41:18**
+
+> where is like the visionn?
+
+**2026-12-09T16:42:34**
+
+> dude ways to contribute with local address? bruh? say we are testing things
+
+**2026-12-09T16:44:29**
+
+> Failed to load asset files from https://ososcience.duckdns.org/assets/js/index.js?v=9.0.3~gitea-1.22.0. Please make sure the asset files can be accessed.
+
+**2026-12-09T16:45:16**
+
+> but like eng to fa goes to localhost dude proper
+
+**2026-12-09T16:46:21**
+
+> the roadmap doesnt looks like the road map.............
+
+**2026-12-09T16:47:17**
+
+> do proper analysis with a proper good model to think and verify the small model decisions before small models do a task
+
+**2026-12-09T16:48:14**
+
+> why is the ode of the platform missing it should be linked to teh git......
+

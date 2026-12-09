@@ -12,11 +12,11 @@ You can help OSOS at any size, from asking a question to co-writing a paper. Eve
 
 ## Ways to contribute
 
-Writing, comments, suggestions and review happen in the shared editor (Fidus Writer). You sign in there with email or ORCID, and the result is published to the public record automatically. A local test editor runs at http://127.0.0.1:8000.
+We are currently testing writing and review tools. When contribution opens, you will be able to review, suggest fixes, translate and propose projects without a GitHub account. The ways to help below describe the planned process; none of them is open yet.
 
 These are listed from smallest to largest. Each step is optional. Start wherever you like.
 
-1. **Read and ask a question.** Reading needs no account. Sign in only if you want to ask. Good questions show where an explainer is weak. Authors answer in public.
+1. **Read and ask a question.** Reading needs no account. Planned: a way to ask questions on explainers. Good questions show where an explainer is weak. Authors answer in public.
 2. **Flag an error.** Tell us about a mistake, a broken link or a claim that seems wrong. Say what you saw and where.
 3. **Comment.** Write on any passage of a paper. Tag your comment as a problem, a question or a suggestion.
 4. **Suggest an edit or fix.** Propose new wording or a correction as a suggested edit. A fix is credited more than a report.
@@ -85,7 +85,7 @@ It also follows common authorship criteria: a substantial contribution, approval
 ## Accounts and privacy
 
 - **Reading needs no account.**
-- **Reviewers and co-authors sign in with email.** ORCID sign-in is planned.
+- **Reviewers and co-authors will sign in with email (planned).** Other options are under consideration.
 - **You never need a GitHub account.** You never need to see Git.
 - **Pseudonyms are allowed.** You do not need to give your real name.
 
@@ -103,4 +103,4 @@ Please read the [code of conduct](code-of-conduct.md). To see how OSOS explains 
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 02](/provenance/prompts/02-write-contribute-and-explainer-content.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/contribute.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt 02](/provenance/prompts/02-write-contribute-and-explainer-content.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/contribute.md) · [AI provenance](provenance.md)*
