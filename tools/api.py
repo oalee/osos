@@ -4,7 +4,10 @@
   api.py [DIST]      write DIST/api/{graph,projects,records,status}.json and DIST/api/versions/  (DIST default: site/_build/html)
   api.py --self-test run the privacy-filter checks
 
-Sources (all in Git, nothing else): site/map/graph.yml, site/decisions.md, project pages, dashboard/plan.csv (read only).
+Sources (all in Git, nothing else): site/map/graph.yml, site/decisions.md, site/explorations.md, project pages,
+dashboard/plan.csv (read only). records.json carries `explorations` (docs/DESIGN.md section 4a): hypothesis, what was
+tried, result, outcome (kept, changed, dropped, in-progress), reason, who decided, dates, commits, and the records it
+tested or led to.
 Every file carries `generated_at` (UTC) and `commit`. Stdlib only.
 
 Versions (osos/I-014): api/versions/index.json lists the latest 50 commits that changed site/map/graph.yml or
@@ -110,6 +113,40 @@ def parse_records(text=None):
     return out
 
 
+EXPL_FIELDS = {"Summary": "summary", "Hypothesis": "hypothesis", "What was tried": "tried", "Result": "result",
+               "Outcome": "outcome_note", "Reason": "reason", "Decided by": "decided_by", "Dates": "dates",
+               "Commits": "commits_text", "Prompts": "prompts_text", "Related": "related_text"}
+
+
+def parse_explorations(text=None):
+    """site/explorations.md -> {full id: {field: plain text}} (see EXPL_FIELDS)."""
+    if text is None:
+        text = open(im.EXPLORATIONS, encoding="utf-8").read() if os.path.exists(im.EXPLORATIONS) else ""
+    out, cur, short = {}, None, None
+    for line in text.splitlines():
+        m = re.match(r"^### (E-\d+) · ", line)
+        if m:
+            short, cur = m.group(1), None
+            continue
+        m = re.match(r"^`([a-z][a-z0-9-]*)/(E-\d+)` · outcome: \*\*[a-z-]+\*\*(?: · (.*))?$", line)
+        if m and m.group(2) == short:
+            cur = out["%s/%s" % (m.group(1), m.group(2))] = {"summary": plain(m.group(3) or "")}
+            continue
+        if line.startswith("## ") or line.startswith("(e-"):
+            cur = None if line.startswith("## ") else cur
+            continue
+        m = re.match(r"^- \*\*([^*]+?):\*\*\s*(.*)$", line)
+        if m and cur is not None and m.group(1) in EXPL_FIELDS:
+            cur[EXPL_FIELDS[m.group(1)]] = plain(m.group(2))
+    return out
+
+
+def commit_url(c):
+    """'abc1234' -> the osos repository; 'wlf-propaganda:abc1234' -> that project's repository."""
+    repo, _, sha = c.rpartition(":")
+    return "%s/osos/%s/commit/%s" % (FORGE_BASE, repo or "osos", sha)
+
+
 def pretty(status):
     return status[:1].upper() + status[1:]
 
@@ -134,7 +171,7 @@ def build(dist):
         print("api/%s" % name)
 
     # ---- graph.json: nodes and typed links
-    gnodes = graph_nodes(nodes, recs)
+    gnodes = graph_nodes(nodes, recs, parse_explorations())
     write("graph.json", {"link_types": list(im.LINK_TYPES), "node_kinds": list(im.NODE_KINDS),
                          "audiences": list(im.AUDIENCES), "nodes": gnodes, "links": links})
 
@@ -152,7 +189,24 @@ def build(dist):
                       "fields": f, "claims": r.get("claims", []), "url": n["url"]})
     by = {x["id"]: x for x in gnodes}
     pick = lambda t: [by[k] for k, n in nodes.items() if n["type"] == t]
-    write("records.json", {"records": rlist, "topics": pick("topic"), "works": pick("work"), "proposals": pick("proposal"),
+    expl = parse_explorations()
+    elist = []
+    for k, n in nodes.items():
+        if n["type"] != "exploration":
+            continue
+        f = expl.get(k, {})
+        elist.append({"id": k, "display_id": k.split("/")[1] if n["scope"] == "osos" else k, "kind": "exploration",
+                      "scope": n["scope"], "audience": n["audience"], "title": n["title"], "outcome": n["outcome"],
+                      "summary": f.get("summary", ""), "hypothesis": f.get("hypothesis"), "tried": f.get("tried"),
+                      "result": f.get("result"), "outcome_note": f.get("outcome_note"), "reason": f.get("reason"),
+                      "decided_by": f.get("decided_by"), "started": n.get("started"), "decided": n.get("decided"),
+                      "commits": [{"sha": c.rpartition(":")[2], "repo": c.rpartition(":")[0] or "osos", "url": commit_url(c)}
+                                  for c in n.get("commits") or []],
+                      "tested": [l["to"] for l in links if l["from"] == k and l["type"] == "tested"],
+                      "led_to": [l["to"] for l in links if l["from"] == k and l["type"] == "led-to"],
+                      "url": im.abs_url(n["url"])})
+    elist.sort(key=lambda e: (e["started"] or "", e["id"]), reverse=True)     # newest first, like the page
+    write("records.json", {"records": rlist, "explorations": elist, "topics": pick("topic"), "works": pick("work"), "proposals": pick("proposal"),
                            "bugs": pick("bug"), "claims": pick("claim"), "case_studies": pick("case-study")})
 
     # ---- projects.json
@@ -196,8 +250,9 @@ def build(dist):
     write_versions(api, st)
 
 
-def graph_nodes(nodes, recs):
+def graph_nodes(nodes, recs, expl=None):
     """Node list for graph.json. Every node: id, type, kind, scope, audience, status, level, title, summary, url."""
+    expl = expl or {}
     out = []
     for k, n in nodes.items():
         item = {"id": k, "type": n["type"], "kind": n["kind"], "scope": n["scope"], "audience": n["audience"],
@@ -220,6 +275,9 @@ def graph_nodes(nodes, recs):
         elif n["type"] in ("bug", "claim", "case-study"):
             item.update(summary=n.get("summary") or "", note=n.get("note"), source_url=n.get("source_url"),
                         sources=n.get("sources") or [])
+        elif n["type"] == "exploration":
+            item.update(display_id=k.split("/")[1] if n["scope"] == "osos" else k, outcome=n.get("outcome"),
+                        summary=expl.get(k, {}).get("summary", ""), started=n.get("started"), decided=n.get("decided"))
         out.append(item)
     return out
 
@@ -237,7 +295,8 @@ def write_versions(api, st):
     if os.path.isdir(vdir):
         shutil.rmtree(vdir)
     os.makedirs(vdir)
-    log = git("log", "--format=%H%x09%h%x09%cI%x09%s", "-n", str(MAX_VERSIONS * 2), "--", "site/map/graph.yml", "site/decisions.md")
+    log = git("log", "--format=%H%x09%h%x09%cI%x09%s", "-n", str(MAX_VERSIONS * 2), "--", "site/map/graph.yml", "site/decisions.md",
+              "site/explorations.md")
     entries = []
     for line in log.splitlines():
         full, short, date, subject = (line.split("\t", 3) + ["", "", "", ""])[:4]
@@ -251,8 +310,9 @@ def write_versions(api, st):
             print("api/versions: skipped %s (%s)" % (short, e))
             continue
         recs = parse_records(git_show(full, "site/decisions.md") or "")
+        expl = parse_explorations(git_show(full, "site/explorations.md") or "")
         entries.append({"sha": short, "commit": full, "date": date, "subject": subject,
-                        "nodes": graph_nodes(nodes, recs), "links": links})
+                        "nodes": graph_nodes(nodes, recs, expl), "links": links})
         if len(entries) >= MAX_VERSIONS:
             break
     index = []

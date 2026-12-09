@@ -4,14 +4,17 @@ The author is asleep. The coordinator (claude-opus-5-5) keeps working, publishes
 
 ## Running
 - MediaWiki trial (local, port 8101) → trial/mediawiki/REPORT.md
-- Custom reader trial (local, port 8102) → trial/reader/REPORT.md
+- Custom reader trial — DONE: Astro static reader at http://127.0.0.1:8102 (local). 240 real pages build in ~1 s; 100k synthetic pages in 63 s (1.6 GB); search index must move to Pagefind at scale. Reading only (no browser editing). Report: trial/reader/REPORT.md
 - Explorations log (records E-…) → site/explorations.md
+
+## Principle
+Reuse first, then fork and extend, then build new (author, 2026-12-09). If there is nothing else to do, translate.
 
 ## Queue (in order)
 1. Integrate and publish the explorations log; record both trials as explorations when their reports arrive.
 2. Opus review of both trial reports against docs/UX.md and docs/platform-options.md → recommendation for the author (no adoption without the author).
 3. UX migration M1 (clean-up from docs/UX.md section 12): remove stale and contradicting content (old project numbering and levels grid on the projects page and project overviews, garbled cost figures, dead links), keep everything in history.
-4. Auto-translation pipeline (DESIGN §11): AI translation of PO catalogues for any language, with provenance (model, prompt), English first. Build and test it on Farsi at the end of the night, after English pages stop changing.
+4. Translations: for wiki topics, first reuse Wikipedia's own language versions (interlanguage links; e.g. Farsi Wikipedia leads, attributed, CC BY-SA). Then the auto-translation pipeline (DESIGN §11): AI translation of PO catalogues for any language, with provenance (model, prompt), English first. Build and test it on Farsi at the end of the night, after English pages stop changing.
 5. Restructure the remaining proposals into overview / explanation / details with claims (plan in the wiki-import report).
 6. Fable check of the night's work against the author's direction before the author wakes; summary at the top of this file.
 

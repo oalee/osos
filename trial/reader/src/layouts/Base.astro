@@ -1,0 +1,129 @@
+---
+import { LIVE_URL, EXPLORE, faUi } from '../lib/data.mjs';
+const { title, lang = 'en', desc = 'OSOS: knowledge that anyone can find, understand, check and add to.' } = Astro.props;
+const rtl = lang === 'fa';
+---
+<!doctype html>
+<html lang={lang} dir={rtl ? 'rtl' : 'ltr'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · OSOS reader trial</title>
+  <meta name="description" content={desc} />
+  <style is:global>
+    :root { --bg:#fbfaf7; --ink:#1d2326; --mute:#5b666b; --line:#dcd8cf; --accent:#0b5c63; --accent-ink:#fff; --soft:#eef3f2; --warn:#8a4b00; --warnbg:#fff3df; --r:10px; }
+    * { box-sizing: border-box; }
+    html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Naskh Arabic", sans-serif; line-height:1.6; }
+    [dir=rtl] body { font-family: "Vazirmatn", "Noto Naskh Arabic", "Noto Sans Arabic", system-ui, sans-serif; line-height:1.9; }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid #e49b00; outline-offset: 2px; }
+    .skip { position:absolute; inset-inline-start:-999px; } .skip:focus { inset-inline-start:8px; top:8px; background:#fff; padding:6px 10px; z-index:9; }
+    header.top { display:flex; align-items:center; gap:.5rem 1.2rem; padding:.6rem 1rem; border-bottom:1px solid var(--line); flex-wrap:wrap; background:#fff; }
+    header.top .brand { font-weight:800; letter-spacing:.04em; color:var(--ink); text-decoration:none; font-size:1.1rem; }
+    header.top nav { display:flex; gap:.2rem 1rem; flex-wrap:wrap; font-size:.9rem; margin-inline-start:auto; }
+    header.top nav a { color:var(--ink); text-decoration:none; padding:.35rem .1rem; }
+    header.top nav a:hover { text-decoration:underline; }
+    header.top nav a.cta { background:var(--accent); color:var(--accent-ink); padding:.35rem .8rem; border-radius:99px; }
+    .hsearch { flex:1 1 12rem; max-width:22rem; position:relative; }
+    main { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+    main.wide { max-width: 68rem; }
+    footer { border-top:1px solid var(--line); padding:1.2rem 1rem 2rem; font-size:.85rem; color:var(--mute); text-align:center; }
+    footer a { color:var(--mute); }
+    .status { display:inline-block; font-size:.82rem; background:var(--warnbg); color:var(--warn); padding:.15rem .6rem; border-radius:99px; }
+    .status.ok { background:#e3f3e6; color:#1d5a2b; }
+    .kind { font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); font-weight:700; }
+    h1 { font-size:1.9rem; line-height:1.2; margin:.2rem 0 .4rem; }
+    h2 { font-size:1.2rem; margin:2rem 0 .5rem; }
+    h4 { margin:1rem 0 .3rem; }
+    /* search */
+    .search-box { position:relative; }
+    .search-box input { width:100%; font:inherit; padding:.7rem 1rem; border:2px solid var(--ink); border-radius:var(--r); background:#fff; }
+    .search-box.big input { font-size:1.25rem; padding:1rem 1.2rem; }
+    .results { position:absolute; inset-inline:0; top:calc(100% + 4px); background:#fff; border:1px solid var(--line); border-radius:var(--r); box-shadow:0 8px 28px rgba(0,0,0,.14); z-index:20; max-height:70vh; overflow:auto; text-align:start; }
+    .results[hidden] { display:none; }
+    .results h3 { font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:0; padding:.5rem .9rem .1rem; }
+    .results .row { padding:.45rem .9rem; border-top:1px solid #f0eee8; }
+    .results .row .t { font-weight:700; color:var(--ink); text-decoration:none; display:block; }
+    .results .row .s { font-size:.82rem; color:var(--mute); display:block; }
+    .results .row .w { font-size:.78rem; }
+    .results .row .w a { margin-inline-end:.7rem; }
+    .results .empty { padding:.8rem 1rem; color:var(--mute); }
+    /* landing */
+    .hero { text-align:center; padding:2.2rem 0 1rem; }
+    .hero h1 { font-size:clamp(1.6rem, 4.5vw, 2.5rem); max-width:36rem; margin:0 auto 1.2rem; }
+    .hero .try { font-size:.9rem; color:var(--mute); margin:.7rem 0 .4rem; }
+    .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem; margin:1.6rem 0; }
+    .tile { display:block; border:1px solid var(--line); background:#fff; border-radius:var(--r); padding:.9rem 1rem; text-decoration:none; color:var(--ink); }
+    .tile:hover { border-color:var(--accent); box-shadow:0 2px 0 var(--accent); }
+    .tile b { display:block; font-size:.78rem; letter-spacing:.1em; color:var(--accent); }
+    .tile span { font-size:.92rem; }
+    .follow { display:grid; grid-template-columns:1.2fr 1fr; gap:1.5rem; align-items:start; background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:1.1rem 1.2rem; }
+    .follow ol { margin:.3rem 0; padding-inline-start:1.3rem; } .follow li { margin:.55rem 0; } .follow li small { display:block; color:var(--mute); }
+    .minimap { width:100%; height:auto; background:var(--soft); border-radius:var(--r); }
+    .minimap text { font-size:11px; fill:var(--ink); paint-order:stroke; stroke:#eef3f2; stroke-width:3px; }
+    .band { margin-top:1.4rem; border:1px solid var(--line); border-radius:var(--r); background:#fff; padding:1rem 1.2rem; }
+    .band h2 { margin:0 0 .4rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--mute); }
+    .bar { display:flex; height:.7rem; border-radius:99px; overflow:hidden; background:#e8e5dc; margin:.5rem 0; }
+    .bar i { display:block; } .legend { font-size:.85rem; color:var(--mute); display:flex; gap:.3rem 1rem; flex-wrap:wrap; }
+    .legend b { color:var(--ink); }
+    /* item page */
+    .crumbs { font-size:.82rem; color:var(--mute); margin-top:.4rem; } .crumbs a { color:var(--mute); }
+    .pagebar { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; margin:.4rem 0 1rem; position:relative; }
+    .btn { font:inherit; font-size:.88rem; border:1px solid var(--ink); background:#fff; color:var(--ink); border-radius:99px; padding:.4rem .9rem; cursor:pointer; min-height:2.2rem; text-decoration:none; display:inline-block; }
+    .btn:hover { background:var(--soft); }
+    .panel { position:absolute; top:100%; inset-inline-start:0; margin-top:6px; background:#fff; border:1px solid var(--ink); border-radius:var(--r); padding:.8rem 1rem; z-index:15; box-shadow:0 8px 24px rgba(0,0,0,.15); min-width:17rem; }
+    .panel[hidden] { display:none; }
+    .panel fieldset { border:0; margin:0 0 .6rem; padding:0; } .panel legend { font-weight:700; font-size:.85rem; }
+    .panel label { display:block; padding:.25rem 0; font-size:.95rem; cursor:pointer; } .panel label small { color:var(--mute); }
+    .panel a.reset { font-size:.85rem; }
+    .notice { font-size:.85rem; background:var(--soft); border-radius:6px; padding:.4rem .7rem; margin:.4rem 0; }
+    .notice[hidden] { display:none; }
+    .lede { font-size:1.15rem; }
+    .ver[hidden] { display:none; }
+    .vcap { font-size:.78rem; color:var(--mute); margin:0 0 .3rem; }
+    article blockquote { margin:.6rem 0; padding:.2rem 1rem; border-inline-start:4px solid var(--line); color:#333; background:#fff; }
+    article ul { padding-inline-start:1.3rem; }
+    dl.fields dt { font-weight:700; margin-top:.7rem; } dl.fields dd { margin:0; }
+    .waysin { display:flex; gap:.3rem; flex-wrap:wrap; margin:1rem 0; padding:.35rem; background:#fff; border:1px solid var(--line); border-radius:99px; width:fit-content; max-width:100%; }
+    .waysin a, .waysin span { font-size:.9rem; padding:.35rem .85rem; border-radius:99px; text-decoration:none; color:var(--ink); white-space:nowrap; }
+    .waysin a:hover { background:var(--soft); } .waysin a.cur { background:var(--accent); color:#fff; }
+    .waysin span.off { color:#8a9296; }
+    .conn h3 { font-size:.82rem; text-transform:uppercase; letter-spacing:.07em; color:var(--mute); margin:1rem 0 .2rem; }
+    .conn ul { list-style:none; padding:0; margin:0; } .conn li { padding:.2rem 0; } .conn .k { font-size:.72rem; color:var(--mute); text-transform:uppercase; margin-inline-start:.4rem; }
+    .more { color:var(--mute); font-size:.85rem; }
+    .tl { list-style:none; padding:0; border-inline-start:2px solid var(--line); margin-inline-start:.4rem; } .tl li { padding:.2rem 0 .2rem .9rem; position:relative; } [dir=rtl] .tl li { padding:.2rem .9rem .2rem 0; }
+    .tl b { font-variant-numeric: tabular-nums; margin-inline-end:.5rem; }
+    .pro, .con { border-inline-start:4px solid; padding:.1rem .8rem; margin:.5rem 0; } .pro { border-color:#2e7d32; } .con { border-color:#b3261e; }
+    .placeholder { color:var(--mute); font-style:italic; }
+    .next { display:block; margin-top:2rem; padding:1rem 1.2rem; background:var(--accent); color:#fff; border-radius:var(--r); text-decoration:none; font-weight:700; }
+    .listgrid { columns:2 16rem; column-gap:2rem; } .listgrid li { break-inside:avoid; padding:.15rem 0; }
+    @media (max-width: 760px) {
+      .tiles { grid-template-columns:1fr 1fr; } .follow { grid-template-columns:1fr; }
+      header.top nav { font-size:.85rem; } h1 { font-size:1.6rem; }
+      .waysin { border-radius:var(--r); }
+    }
+    @media (max-width: 480px) { header.top nav a:not(.cta) { display:none; } header.top nav { margin-inline-start:auto; } .hsearch { order:3; flex-basis:100%; max-width:none; } .tiles { grid-template-columns:1fr; } }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/">OSOS</a>
+    <div class="hsearch"><slot name="search" /></div>
+    <nav aria-label="Main">
+      <a href={LIVE_URL + '/en/what-is-science/'}>Start here</a>
+      <a href={EXPLORE}>Explore</a>
+      <a href={LIVE_URL + '/en/roadmap/'}>Progress</a>
+      <a href={LIVE_URL + '/en/decisions/'}>Records</a>
+      <a class="cta" href={LIVE_URL + '/en/contribute/'}>Take part</a>
+    </nav>
+  </header>
+  <slot />
+  <footer>
+    <p>Reader trial (Astro, static). Data: OSOS JSON API and Git, build <slot name="stamp" />. Not published. · <a href={LIVE_URL + '/en/how-it-works/'}>How AI is used</a> · <a href={LIVE_URL + '/git/osos/osos'}>Source code</a> · <a href={LIVE_URL + '/en/contribute/'}>Report an error</a></p>
+  </footer>
+</body>
+</html>

@@ -50,6 +50,7 @@ The author wants **public editing in the browser** within a year. Per docs/platf
 
 ## 2. Principles
 
+0. **Reuse first, then fork and extend, then build.** Prefer existing open tools and content. If one almost fits, fork it and extend it (contributing back where possible). Build something new only when nothing applies to our goal, and record why in an exploration.
 1. **Everything is in Git.** Every project has its own repository, so every revision of every artifact can be seen, compared and restored. The public site is built from Git, never edited by hand.
 2. **Maximum transparency.** Every AI-made item names the model and links the verbatim prompt. The author's instructions are published verbatim, with visible redactions for privacy only.
 3. **Understandable by everyone.** This is the hardest requirement. Explanations start from the basics and go deeper on request. Narrated video is the target format for explanations.
@@ -211,6 +212,7 @@ All costs are public, per project and in total. The author funds the projects fo
 **All languages are a requirement**, not only English and Farsi. Language is a reader setting.
 
 - **English first.** English is the source; content is written and stabilised in English.
+- **Reuse existing translations first.** For wiki topics, use Wikipedia's own language versions (interlanguage links) with attribution before translating anything with AI.
 - **Then automatic translation** into every supported language by an AI pipeline, from the gettext PO catalogues (and, for a wiki engine, its translation units), marked as AI drafts with model and prompt.
 - **Farsi is the first language after English**; other languages follow by demand. Native speakers review, and reviewed text is marked as reviewed.
 - Right-to-left scripts are supported everywhere. Untranslated text falls back to English with a notice, never silently mixed.

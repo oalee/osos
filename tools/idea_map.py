@@ -22,6 +22,13 @@ claim), contradicts (claim -> claim, idea, bug or topic), case-of (case-study ->
 proposal -> the idea, decision or proposal it implements). `supports` also runs from a claim to what it backs, and
 `addresses` from a solution (idea, decision, project, proposal, topic) to a problem, question, idea or bug.
 
+Explorations (docs/DESIGN.md section 4a) are records of what was tried: id "<scope>/E-<n>" (osos/E-001), listed under
+`explorations:` in graph.yml (id, scope, audience, outcome, title, started, decided, commits, tested, led_to) and written
+out in full in site/explorations.md (hypothesis, what was tried, result, outcome, reason, who decided). The check keeps
+both in step. Outcomes: kept, changed, dropped, in-progress. Link types: tested (exploration -> the record, project or
+proposal it tried out) and led-to (exploration -> the decision it led to). A dropped feature leaves the interface, but
+its exploration stays in the current graph: a failed attempt is knowledge too.
+
 Every node has a `level` for semantic zoom: 1 discipline, 2 field or main topic (projects too), 3 concept, idea,
 record, bug, claim, case study, proposal, 4 works and technical records. Topics set it in graph.yml; other kinds get
 a default by kind (bugs, claims and case studies may override it).
@@ -36,30 +43,36 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 GRAPH = os.path.join(SITE, "map", "graph.yml")
 DECISIONS = os.path.join(SITE, "decisions.md")
+EXPLORATIONS = os.path.join(SITE, "explorations.md")
 OUT = os.path.join(SITE, "idea-map")
 SITE_URL = os.environ.get("SITE_URL", "https://ososcience.duckdns.org").rstrip("/")
 LINK_TYPES = ("depends-on", "supports", "part-of", "addresses", "answers", "supersedes", "relates-to",
-              "broader", "about", "cites", "affects", "contradicts", "case-of", "implements")
+              "broader", "about", "cites", "affects", "contradicts", "case-of", "implements", "tested", "led-to")
 INVERSE = {"depends-on": "needed by", "supports": "supported by", "part-of": "contains", "addresses": "addressed by",
            "answers": "answered by", "supersedes": "superseded by", "relates-to": "related to",
            "broader": "narrower", "about": "topic of", "cites": "cited by", "affects": "affected by",
-           "contradicts": "contradicted by", "case-of": "has case study", "implements": "implemented by"}
+           "contradicts": "contradicted by", "case-of": "has case study", "implements": "implemented by",
+           "tested": "tried out by", "led-to": "came out of"}
 OUTWORD = {"depends-on": "depends on", "supports": "supports", "part-of": "is part of", "addresses": "addresses",
            "answers": "answers", "supersedes": "supersedes", "relates-to": "relates to",
            "broader": "is part of the broader topic", "about": "is about", "cites": "cites", "affects": "affects",
-           "contradicts": "contradicts", "case-of": "is a case of", "implements": "implements"}
+           "contradicts": "contradicts", "case-of": "is a case of", "implements": "implements",
+           "tested": "tried out", "led-to": "led to"}
 KINDS = {"Q": "question", "P": "problem", "I": "idea", "D": "decision"}
 KIND_PLURAL = {"question": "Questions", "problem": "Problems", "idea": "Ideas", "decision": "Decisions",
                "topic": "Topics", "work": "Works", "proposal": "Proposals", "bug": "Bugs", "claim": "Claims",
-               "case-study": "Case studies"}
-NODE_KINDS = ("project", "proposal", "topic", "bug", "claim", "case-study", "work", "question", "problem", "idea", "decision")
+               "case-study": "Case studies", "exploration": "Explorations"}
+NODE_KINDS = ("project", "proposal", "topic", "bug", "claim", "case-study", "work", "question", "problem", "idea", "decision",
+              "exploration")
 AUDIENCES = ("general", "feature", "technical")
 RECORD_STATUS = ("open", "answered", "proposed", "accepted", "planned", "resolved")
 HISTORY_STATUS = ("retired", "superseded")          # records with these statuses are not in the current graph
 PROJECT_STATUS = ("idea", "proposal", "active", "paused", "done")
+OUTCOMES = ("kept", "changed", "dropped", "in-progress")   # exploration outcomes (docs/DESIGN.md section 4a)
+TESTED_KINDS = ("question", "problem", "idea", "decision", "project", "proposal")
 PREFIX = {"topic": "topic/", "work": "work/", "proposal": "proposal/", "bug": "bug/", "claim": "claim/", "case-study": "case/"}
 RESERVED = ("topic", "work", "proposal", "bug", "claim", "case", "api", "explore")   # may not be project slugs
-DEFAULT_LEVEL = {"project": 2, "proposal": 3, "bug": 3, "claim": 3, "case-study": 3, "work": 4}
+DEFAULT_LEVEL = {"project": 2, "proposal": 3, "bug": 3, "claim": 3, "case-study": 3, "work": 4, "exploration": 3}
 SOLUTION_KINDS = ("idea", "decision", "project", "proposal", "topic", "case-study")
 CAP = 30
 # fill colours (dark text on all of them) -- status is ALSO written as text in every node
@@ -159,6 +172,29 @@ def load_decisions(text=None):
         if m and cur is not None and m.group(1) in recs:
             recs[m.group(1)]["audience"] = m.group(2)
     return recs
+
+
+def load_explorations(text=None):
+    """Entries in site/explorations.md: {full id: dict(anchor, title, outcome)}.
+
+    An entry is a heading "### E-<n> · <title>" followed by a line "`<scope>/E-<n>` · outcome: **<outcome>** · ..."."""
+    if text is None:
+        if not os.path.exists(EXPLORATIONS):
+            return {}
+        text = open(EXPLORATIONS, encoding="utf-8").read()
+    out, cur = {}, None
+    for line in text.splitlines():
+        m = re.match(r"^### (E-\d+) · (.+?)\s*$", line)
+        if m:
+            cur = {"short": m.group(1), "title": m.group(2)}
+            continue
+        m = re.match(r"^`([a-z][a-z0-9-]*)/(E-\d+)` · outcome: \*\*([a-z-]+)\*\*", line)
+        if m and cur is not None and m.group(2) == cur["short"]:
+            full = "%s/%s" % (m.group(1), m.group(2))
+            out[full] = {"title": cur["title"], "outcome": m.group(3), "scope": m.group(1),
+                         "anchor": ("" if m.group(1) == "osos" else m.group(1) + "-") + m.group(2).lower()}
+            cur = None
+    return out
 
 
 def node_id(kind, slug):
@@ -336,7 +372,45 @@ def check(g, decs):
             for c in x.get("case_of") or []:
                 if c not in topics:
                     errs.append("case study %s: case_of %r is not a topic" % (s_, c))
-    ids |= tids | wids | pids | set(extra)
+    # ---- explorations (records of what was tried, docs/DESIGN.md section 4a)
+    expl = {}
+    page = load_explorations() if decs is not None else {}
+    for x in g.get("explorations") or []:
+        full = "%s/%s" % (x.get("scope"), x.get("id"))
+        if not re.fullmatch(r"E-\d+", str(x.get("id"))):
+            errs.append("exploration %s: id must be E-<n>" % full)
+        if full in expl or full in recs:
+            errs.append("duplicate exploration %s" % full)
+        expl[full] = x
+        if x.get("scope") not in projects:
+            errs.append("exploration %s: scope %r is not a project" % (full, x.get("scope")))
+        if x.get("audience") not in AUDIENCES:
+            errs.append("exploration %s: bad audience %r" % (full, x.get("audience")))
+        if x.get("outcome") not in OUTCOMES:
+            errs.append("exploration %s: outcome must be one of %s, not %r" % (full, ", ".join(OUTCOMES), x.get("outcome")))
+        if not x.get("title"):
+            errs.append("exploration %s: no title" % full)
+        for f in ("started", "decided"):
+            v = x.get(f)
+            if v is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?", str(v)):
+                errs.append("exploration %s: %s %r is not a date (YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS)" % (full, f, v))
+        if not x.get("started"):
+            errs.append("exploration %s: needs a started date" % full)
+        if x.get("outcome") == "in-progress" and x.get("decided"):
+            errs.append("exploration %s: in progress but has a decided date" % full)
+        for c in x.get("commits") or []:
+            if not re.fullmatch(r"(?:[a-z][a-z0-9-]*:)?[0-9a-f]{7,40}", str(c)):
+                errs.append("exploration %s: commit %r is not a short sha (optionally repo:sha)" % (full, c))
+        p = page.get(full)
+        if decs is not None:
+            if not p:
+                errs.append("graph.yml has exploration %s that is not in site/explorations.md" % full)
+            elif p["outcome"] != x.get("outcome"):
+                errs.append("%s: graph.yml says outcome %s, explorations.md says %s" % (full, x.get("outcome"), p["outcome"]))
+    for full in page:
+        if full not in expl:
+            errs.append("site/explorations.md has %s but graph.yml has no node for it" % full)
+    ids |= tids | wids | pids | set(extra) | set(expl)
     allk = {}
     for x in projects:
         allk[x] = "project"
@@ -344,6 +418,14 @@ def check(g, decs):
         allk[x] = r.get("kind")
     allk.update({x: "topic" for x in tids}); allk.update({x: "work" for x in wids}); allk.update({x: "proposal" for x in pids})
     allk.update({x: v[0] for x, v in extra.items()})
+    allk.update({x: "exploration" for x in expl})
+    for full, x in expl.items():
+        for t in x.get("tested") or []:
+            if allk.get(t) not in TESTED_KINDS:
+                errs.append("exploration %s: tested %r is not a record, project or proposal id" % (full, t))
+        for t in x.get("led_to") or []:
+            if allk.get(t) != "decision":
+                errs.append("exploration %s: led_to %r is not a decision id" % (full, t))
     for k, (kind, x) in extra.items():
         for t in x.get("affects") or []:
             if allk.get(t) not in ("topic", "claim"):
@@ -411,6 +493,10 @@ def check(g, decs):
             if t == "implements" and not ((audience_of.get(a) == "technical" or ka == "proposal")
                                           and kb in ("idea", "decision", "proposal")):
                 errs.append("%s: implements goes from a technical record or a proposal to an idea, decision or proposal (%s -> %s)" % (kind, a, b))
+            if t == "tested" and (ka != "exploration" or kb not in TESTED_KINDS):
+                errs.append("%s: tested goes from an exploration to a record, project or proposal (%s -> %s)" % (kind, a, b))
+            if t == "led-to" and (ka != "exploration" or kb != "decision"):
+                errs.append("%s: led-to goes from an exploration to a decision (%s -> %s)" % (kind, a, b))
             if kind == "project_links" and (a not in projects or b not in projects):
                 errs.append("project_links: %s -> %s must join two projects" % (a, b))
     for p in projects.values():
@@ -475,6 +561,16 @@ def build_model(g):
             links += [{"from": k, "type": "supports", "to": t} for t in x.get("supports") or []]
             links += [{"from": k, "type": "contradicts", "to": t} for t in x.get("contradicts") or []]
             links += [{"from": k, "type": "case-of", "to": node_id("topic", t)} for t in x.get("case_of") or []]
+    for x in g.get("explorations") or []:
+        k = "%s/%s" % (x["scope"], x["id"])
+        nodes[k] = {"id": k, "type": "exploration", "kind": "exploration", "scope": x["scope"],
+                    "audience": x.get("audience", "general"), "status": x.get("outcome"), "outcome": x.get("outcome"),
+                    "title": x.get("title"), "started": x.get("started"), "decided": x.get("decided"),
+                    "commits": list(x.get("commits") or []),
+                    "anchor": ("" if x["scope"] == "osos" else x["scope"] + "-") + x["id"].lower(),
+                    "level": x.get("level") or DEFAULT_LEVEL["exploration"]}
+        links += [{"from": k, "type": "tested", "to": t} for t in x.get("tested") or []]
+        links += [{"from": k, "type": "led-to", "to": t} for t in x.get("led_to") or []]
     tl = {node_id("topic", t["id"]): t.get("level") for t in g.get("topics") or []}
     for k, n in nodes.items():
         if "level" not in n:
@@ -492,6 +588,8 @@ def build_model(g):
 def node_url(n):
     if n["type"] == "record":
         return "/en/decisions/#" + n["anchor"]
+    if n["type"] == "exploration":
+        return "/en/explorations/#" + n["anchor"]
     if n["type"] == "topic":
         return "/explore/#/map?focus=" + n["id"]
     if n["type"] == "work":
@@ -586,6 +684,8 @@ EXPLORE = "https://ososcience.duckdns.org/explore/"
 def md_target(n):
     if n["type"] == "record":
         return "decisions.md#" + n["anchor"]
+    if n["type"] == "exploration":
+        return "explorations.md#" + n["anchor"]
     if n["type"] in ("topic", "bug", "claim", "case-study"):
         return EXPLORE + "#/map?focus=" + n["id"]
     if n["type"] == "work":
@@ -594,7 +694,7 @@ def md_target(n):
 
 
 def md_link(n, label=None):
-    return "[%s](%s)" % (label or (n["id"].split("/")[1] if n["type"] == "record" else n["title"]), md_target(n))
+    return "[%s](%s)" % (label or (n["id"].split("/")[1] if n["type"] in ("record", "exploration") else n["title"]), md_target(n))
 
 
 def relations(nodes, links, k):
@@ -616,7 +716,8 @@ def page_md(nodes, links):
          "Sign-up is closed for now, so you cannot add an idea yourself. Ideas reach the author directly, and the author records them here with credit ([osos/Q-013](decisions.md#q-013)).\n\n",
          "## The items as text\n\n"]
     o.append("Technical records (how the platform is built) are left out of this list; they are on [Ideas & decisions](decisions.md#project-osos-engineering).\n\n")
-    for kind in ("project", "proposal", "bug", "claim", "case-study", "question", "problem", "idea", "decision", "topic", "work"):
+    for kind in ("project", "proposal", "bug", "claim", "case-study", "question", "problem", "idea", "decision", "exploration",
+                 "topic", "work"):
         group = sorted(k for k in keep if nodes[k]["kind"] == kind)
         if not group:
             continue
@@ -658,7 +759,10 @@ def page_md(nodes, links):
                 extra = " Repository: %s." % ("`%s`" % n["repo"] if n.get("repo") else "repository not created yet")
             if n["type"] == "proposal":
                 extra = " Cost: %s." % n.get("cost")
-            o.append("- %s %s (%s).%s%s\n" % (md_link(n), n["title"] if n["type"] == "record" else "", n["status"], extra,
+            if n["type"] == "exploration":
+                extra = " Outcome: %s." % n["outcome"]
+            o.append("- %s %s (%s).%s%s\n" % (md_link(n), n["title"] if n["type"] in ("record", "exploration") else "",
+                                              n["status"] if n["type"] != "exploration" else "exploration", extra,
                                               (" Links: " + rels + ".") if rels else " No links yet."))
         o.append("\n")
     o.append("Next: open [OSOS Explorer](%s#/map), or read the full entries on [Ideas & decisions](decisions.md).\n" % EXPLORE)

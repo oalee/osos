@@ -30,4 +30,9 @@ share/
 .bake-secrets/
 
 explorer/dist/
-/trial/
+/trial/*
+!/trial/reader/
+/trial/reader/node_modules/
+/trial/reader/dist/
+/trial/reader/shots/
+/trial/reader/.astro/

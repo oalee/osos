@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import Search from './Search.astro';
+import { KIND_LABEL, groups, argumentsOf, timelineOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, faOf, faUi, stats, LIVE_URL } from '../lib/data.mjs';
+const { it, lang = 'en' } = Astro.props;
+const fa = lang === 'fa' ? faOf(it.id) : null;
+const T = lang === 'fa' ? faUi : { read:'Read', map:'Map', timeline:'Timeline', arguments:'Arguments', history:'History', discuss:'Discuss', notOpen:'not open yet', connections:'Connections', report:'Report an error or ask a question', reading:'Reading', plain:'Plain', standard:'Standard', expert:'Expert', short:'Short', full:'Full', draft: it.prov.label, switch:'فارسی' };
+const title = fa?.title || it.title;
+let versions = { ...it.versions };
+if (fa) versions = { plain: { short: `<p>${fa.short}</p>`, full: `<p>${fa.plain}</p>` } };
+const DIFFS = ['plain', 'standard', 'expert'].filter((d) => versions[d]);
+const hasShort = DIFFS.some((d) => versions[d].short !== versions[d].full);
+const caps = it.kind === 'topic'
+  ? { plain: 'Plain draft', standard: 'Wikipedia lead', expert: 'Full links' }
+  : it.kind === 'proposal' ? { plain: 'Summary', standard: 'Section 1 of the proposal', expert: 'Full proposal text' }
+  : { plain: 'Summary', standard: 'More detail', expert: 'Sources and detail' };
+const diffHint = it.kind === 'topic' ? { plain: 'AI plain version', standard: 'Wikipedia lead', expert: 'Wikipedia lead and links' } : {};
+const crumbs = breadcrumb(it);
+const gr = groups(it);
+const args = argumentsOf(it);
+const tl = timelineOf(it);
+const nx = nextStep(it);
+const lead = (versions.plain?.short || '').replace(/<[^>]+>/g, '');
+const base = lang === 'fa' ? '/fa/' : '/';
+const otherLang = lang === 'fa' ? '/' + it.path + '/' : (faOf(it.id) ? '/fa/' + it.path + '/' : null);
+const historyHref = historyUrl(it);
+const statusWord = it.status && it.status !== 'None' ? it.status : null;
+---
+<Base title={title} lang={lang} desc={lead.slice(0, 160)}>
+  <Search slot="search" placeholder={lang === 'fa' ? T.search : 'Search everything'} />
+  <span slot="stamp">{stats.commit}</span>
+  <main id="main" data-item={it.id}>
+    <p class="kind">{KIND_LABEL[it.kind]}{statusWord && statusWord.toLowerCase() !== it.kind ? ' · ' + statusWord : ''}</p>
+    {crumbs.length > 0 && <nav class="crumbs" aria-label="Path">{crumbs.map((c, i) => <><a href={hrefOf(c.id)} lang="en" dir="ltr">{c.title}</a>{' › '}</>)}<span lang={lang === 'fa' ? 'fa' : undefined}>{title}</span></nav>}
+    <h1>{title}</h1>
+    <div class="pagebar">
+      <button class="btn" id="reading-btn" aria-expanded="false" aria-controls="reading-panel" data-labels={JSON.stringify({ plain: T.plain, standard: T.standard, expert: T.expert, short: T.short, full: T.full, reading: T.reading })}>{T.reading}: {T.plain} ▾</button>
+      {otherLang && <a class="btn" href={otherLang} hreflang={lang === 'fa' ? 'en' : 'fa'} lang={lang === 'fa' ? 'en' : 'fa'}>{lang === 'fa' ? 'English' : 'فارسی'}</a>}
+      <a class="btn" href={historyHref}>Version ▾</a>
+      <div class="panel" id="reading-panel" hidden role="group" aria-label={T.reading}>
+        {DIFFS.length > 1 && <fieldset><legend>Difficulty</legend>
+          {DIFFS.map((d) => <label><input type="radio" name="diff" value={d} checked={d === 'plain'} /> {T[d]} <small>{diffHint[d] ? '· ' + diffHint[d] : ''}</small></label>)}
+        </fieldset>}
+        {hasShort && <fieldset><legend>Length</legend>
+          <label><input type="radio" name="len" value="short" /> {T.short}</label>
+          <label><input type="radio" name="len" value="full" checked /> {T.full}</label>
+        </fieldset>}
+        {DIFFS.length <= 1 && !hasShort && <p class="more">This item has one version only.</p>}
+        <a class="reset" href="#" id="reading-reset">Reset to plain</a>
+      </div>
+    </div>
+    <div class="notice" id="reading-notice" hidden role="status" aria-live="polite"></div>
+
+    <article id="reading" data-have={DIFFS.join(',')} data-hasshort={hasShort ? '1' : '0'} lang={lang === 'fa' ? 'fa' : undefined}>
+      {DIFFS.map((d) => ['full', 'short'].map((l) => (l === 'short' && versions[d].short === versions[d].full) ? null : (
+        <div class="ver" data-diff={d} data-len={l} hidden={!(d === 'plain' && l === 'full')}>
+          <p class="vcap">{lang === 'fa' ? '' : caps[d]}</p>
+          <div set:html={versions[d][l]} />
+        </div>
+      )))}
+      {DIFFS.length === 0 && <p>{it.summary}</p>}
+    </article>
+    <noscript><style>.ver[hidden]{display:block!important}</style></noscript>
+
+    <p><span class="status" title="Provenance">{it.prov.label}</span>
+      {fa && <span class="status" style="margin-inline-start:.4rem">{T.aiTranslation}</span>}
+      {it.wiki?.made && <span class="more"> · {it.wiki.made}</span>}</p>
+    {it.cost && <p class="more">Estimated cost: {it.cost}</p>}
+
+    <nav class="waysin" aria-label="Ways in">
+      <a class="cur" href="#reading" aria-current="true">{T.read}</a>
+      <a href={mapUrl(it)}>{T.map}</a>
+      {tl.length > 0 ? <a href="#timeline">{T.timeline}</a> : <a href="#timeline">{T.timeline}</a>}
+      {(args.pro.length + args.con.length) > 0 ? <a href="#arguments">{T.arguments} ({args.pro.length + args.con.length})</a> : <span class="off">{T.arguments} (0)</span>}
+      <a href={historyHref}>{T.history}</a>
+      <a href="#discuss">{T.discuss}</a>
+    </nav>
+
+    <section class="conn" id="connections">
+      <h2>{T.connections}</h2>
+      <div lang="en" dir="ltr" style={lang === 'fa' ? 'text-align:left' : ''}>
+      {gr.length === 0 && <p class="placeholder">No connections recorded yet.</p>}
+      {gr.map((g) => <>
+        <h3>{g.label} ({g.total})</h3>
+        <ul>{g.rows.map((r) => <li><a href={hrefOf(r.id)}>{r.title}</a><span class="k">{KIND_LABEL[r.kind]}</span></li>)}</ul>
+        {g.total > g.rows.length && <p class="more">and {g.total - g.rows.length} more. <a href={mapUrl(it)}>See all on the map</a></p>}
+      </>)}
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h2>{T.timeline}</h2>
+      {tl.length ? <ul class="tl" lang="en" dir="ltr">{tl.map((r) => <li><b>{r.when}</b>{r.href ? <a href={r.href}>{r.what}</a> : r.what}{r.by ? <span class="more"> · {r.by}</span> : ''}</li>)}</ul>
+        : <p class="placeholder" lang="en" dir="ltr">No dated events for this item yet. A timeline appears here when works, versions or milestones are linked to it.</p>}
+    </section>
+
+    <section id="arguments">
+      <h2>{T.arguments}</h2>
+      {(args.pro.length + args.con.length) === 0 ? <p class="placeholder" lang="en" dir="ltr">No claims support or contradict this item yet.</p> : <div lang="en" dir="ltr">
+        {args.pro.length > 0 && <><h3 class="kind">Supporting</h3>{args.pro.map((c) => <div class="pro"><a href={hrefOf(c.id)}>{c.title}</a>{c._note ? <span class="more"> ({c._note})</span> : ''}<br /><small class="more">{(c.summary || '').slice(0, 160)}</small></div>)}</>}
+        {args.con.length > 0 && <><h3 class="kind">Contradicting</h3>{args.con.map((c) => <div class="con"><a href={hrefOf(c.id)}>{c.title}</a><br /><small class="more">{(c.summary || '').slice(0, 160)}</small></div>)}</>}
+      </div>}
+    </section>
+
+    <section id="discuss">
+      <h2>{T.discuss}</h2>
+      <p class="placeholder">{lang === 'fa' ? T.notOpen : 'Discussion is not open yet. Until it is, you can report an error or ask a question.'} <a href={LIVE_URL + '/en/contribute/'}>{T.report}</a></p>
+    </section>
+
+    {nx && <a class="next" href={nx.href} lang="en" dir="ltr">{nx.label} ›</a>}
+  </main>
+
+  <script>
+    const btn = document.getElementById('reading-btn') as HTMLButtonElement | null;
+    if (btn) {
+      const panel = document.getElementById('reading-panel')!;
+      const art = document.getElementById('reading')!;
+      const notice = document.getElementById('reading-notice')!;
+      const have = art.dataset.have!.split(',').filter(Boolean);
+      const hasShort = art.dataset.hasshort === '1';
+      const L = JSON.parse(btn.dataset.labels!);
+      const order = ['plain', 'standard', 'expert'];
+      const params = new URLSearchParams(location.search);
+      const stored = () => ({ diff: localStorage.getItem('osos.reading') || 'plain', len: localStorage.getItem('osos.length') || 'full' });
+      let fromLink = false, mine = stored();
+      let cur = { ...mine };
+      if (params.get('reading') || params.get('length')) { cur = { diff: params.get('reading') || mine.diff, len: params.get('length') || mine.len }; fromLink = true; }
+      const sync = (note?: string) => {
+        let d = cur.diff, shown = d;
+        if (!have.includes(d)) { const idx = order.indexOf(d); shown = [...order.slice(0, idx)].reverse().find((x) => have.includes(x)) || have[0]; note = `This item has no ${L[d]} version yet. Showing ${L[shown]}.`; }
+        const l = hasShort ? cur.len : 'full';
+        art.querySelectorAll<HTMLElement>('.ver').forEach((v) => { v.hidden = !(v.dataset.diff === shown && (v.dataset.len === l || (l === 'short' && !art.querySelector(`.ver[data-diff="${shown}"][data-len="short"]`) && v.dataset.len === 'full'))); });
+        btn.textContent = `${L.reading}: ${L[shown]}${l === 'short' && hasShort ? ', ' + L.short : ''} ▾`;
+        panel.querySelectorAll<HTMLInputElement>('input[name=diff]').forEach((r) => r.checked = r.value === cur.diff);
+        panel.querySelectorAll<HTMLInputElement>('input[name=len]').forEach((r) => r.checked = r.value === l);
+        let msg = note || '';
+        if (fromLink && !note) msg = `Shown at ${L[shown]}${l === 'short' ? ', short' : ''} because the link asked for it. `;
+        notice.hidden = !msg && !fromLink; notice.innerHTML = '';
+        if (msg || fromLink) { notice.append(msg); if (fromLink) { const a = document.createElement('a'); a.href = '#'; a.textContent = `use my setting (${L[mine.diff] || mine.diff})`; a.onclick = (e) => { e.preventDefault(); fromLink = false; cur = stored(); history.replaceState(null, '', location.pathname + location.hash); sync(); }; notice.append(a); } }
+      };
+      const set = (k: 'diff' | 'len', v: string) => {
+        if (fromLink) { fromLink = false; }
+        cur[k] = v; mine = { ...cur }; localStorage.setItem('osos.reading', mine.diff); localStorage.setItem('osos.length', mine.len);
+        const u = new URL(location.href); u.searchParams.delete('reading'); u.searchParams.delete('length'); history.replaceState(null, '', u.pathname + u.hash);
+        sync();
+      };
+      const toggle = (open: boolean) => { panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+      btn.addEventListener('click', () => toggle(panel.hidden));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { toggle(false); btn.focus(); } });
+      document.addEventListener('click', (e) => { if (!panel.hidden && !panel.contains(e.target as Node) && e.target !== btn) toggle(false); });
+      panel.querySelectorAll<HTMLInputElement>('input').forEach((r) => r.addEventListener('change', () => set(r.name === 'diff' ? 'diff' : 'len', r.value)));
+      document.getElementById('reading-reset')!.addEventListener('click', (e) => { e.preventDefault(); set('diff', 'plain'); set('len', 'full'); });
+      // share link
+      sync();
+    }
+  </script>
+</Base>

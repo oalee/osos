@@ -1,0 +1,49 @@
+---
+const { big = false, placeholder = 'Search topics, papers, projects, decisions' } = Astro.props;
+---
+<div class={'search-box' + (big ? ' big' : '')} data-search>
+  <label class="skip" for={big ? 'q-big' : 'q-head'}>Search</label>
+  <input id={big ? 'q-big' : 'q-head'} type="search" placeholder={placeholder} autocomplete="off" role="combobox" aria-expanded="false" aria-controls={big ? 'r-big' : 'r-head'} />
+  <div class="results" id={big ? 'r-big' : 'r-head'} hidden></div>
+</div>
+<script>
+  import MiniSearch from 'minisearch';
+  const ORDER = ['topic','bug','claim','case-study','proposal','project','question','problem','idea','decision','work'];
+  const LABEL: Record<string,string> = { topic:'Topics','case-study':'Case studies', bug:'Bugs', claim:'Claims', proposal:'Proposals', project:'Projects', question:'Questions', problem:'Problems', idea:'Ideas', decision:'Decisions', work:'Works' };
+  let ms: MiniSearch | null = null, loading: Promise<void> | null = null;
+  const load = () => loading ??= fetch('/search-index.json').then(r => r.json()).then(docs => {
+    ms = new MiniSearch({ fields: ['title','text'], storeFields: ['title','kind','path','text','status','hist'], searchOptions: { boost: { title: 3 }, prefix: true, fuzzy: 0.15 } });
+    ms.addAll(docs);
+  });
+  const esc = (s: string) => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]!));
+  document.querySelectorAll<HTMLElement>('[data-search]').forEach(box => {
+    const input = box.querySelector('input')!, res = box.querySelector<HTMLElement>('.results')!;
+    const run = async () => {
+      const q = input.value.trim();
+      if (!q) { res.hidden = true; input.setAttribute('aria-expanded','false'); return; }
+      await load();
+      const hits = ms!.search(q).slice(0, 40);
+      const by: Record<string, any[]> = {};
+      for (const h of hits) (by[h.kind] ??= []).push(h);
+      let html = '';
+      for (const k of ORDER) if (by[k]) {
+        html += `<h3>${LABEL[k] || k}</h3>`;
+        for (const h of by[k].slice(0, 4)) {
+          const hist = 'https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/' + h.hist;
+          const map = '/explore/#/map?focus=' + h.id;
+          html += `<div class="row"><a class="t" href="/${h.path}/">${esc(h.title)}</a><span class="s">${esc(String(h.text).slice(0, 110))}${h.status ? ' · ' + esc(h.status) : ''}</span><span class="w"><a href="/${h.path}/">Read</a><a href="${map}">Map</a><a href="${hist}">History</a></span></div>`;
+        }
+      }
+      res.innerHTML = html || `<div class="empty">Nothing found for “${esc(q)}”. Try a shorter word.</div>`;
+      res.hidden = false; input.setAttribute('aria-expanded','true');
+    };
+    input.addEventListener('focus', () => load());
+    input.addEventListener('input', run);
+    input.addEventListener('keydown', e => { if (e.key === 'Escape') { res.hidden = true; } if (e.key === 'Enter') { const a = res.querySelector<HTMLAnchorElement>('.row a.t'); if (a) location.href = a.href; } });
+    document.addEventListener('click', e => { if (!box.contains(e.target as Node)) res.hidden = true; });
+    box.querySelectorAll('.try a, [data-q]').forEach(() => {});
+  });
+  document.querySelectorAll<HTMLElement>('[data-q]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); const i = document.querySelector<HTMLInputElement>('#q-big'); if (i) { i.value = a.dataset.q!; i.dispatchEvent(new Event('input')); i.focus(); }
+  }));
+</script>

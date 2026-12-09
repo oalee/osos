@@ -1,0 +1,8 @@
+---
+import ItemPage from '../components/ItemPage.astro';
+import { items } from '../lib/data.mjs';
+export function getStaticPaths() { return items.map((it) => ({ params: { id: it.path }, props: { id: it.id } })); }
+import { byId } from '../lib/data.mjs';
+const it = byId.get(Astro.props.id);
+---
+<ItemPage it={it} lang="en" />

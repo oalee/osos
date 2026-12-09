@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-09 22:45+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,13 +20,13 @@ msgstr ""
 
 #. type: Title #
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Import scientific knowledge from Wikipedia"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Fill the OSOS wiki and map with Wikipedia's scientific articles, add plain"
 " versions and learning material on top, and know what each size of import "
@@ -35,7 +35,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** queued, not started (a small showcase seed exists) · **ID:** "
 "`proposal/wiki-import` · **Part of:** [OSOS](../../projects/osos/osos-"
@@ -46,7 +46,6 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text
 msgid ""
 "This is an open proposal, drafted by AI from the author's direction of "
 "2026-12-09. No person has reviewed it yet. The proposal text is CC-BY 4.0; "
@@ -58,13 +57,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In short"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text
 msgid ""
 "The author wants one part of OSOS to work like a wiki, filled with "
 "everything scientific from Wikipedia, so that the map has topics to connect "
@@ -80,7 +78,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text
 msgid ""
 "**Read the plain explanation:** [What this proposal is about, for "
 "everyone](wiki-import-explanation.md)"
@@ -88,14 +85,12 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text
 msgid ""
 "**Read the method, budget and risks:** [Details](wiki-import-details.md)"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text
 msgid ""
 "**See the showcase:** the [wiki](../../wiki.md) already has about 100 main "
 "topics, made as a sample of scope A."
@@ -103,13 +98,13 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Three sizes, at a glance"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Scope | What | Articles | AI tokens (low to high) | Hosting per year | "
 "Review hours | Engine |\n"
@@ -117,7 +112,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **A** | Main topics and the disciplines they belong to | about 100 | $2 to"
 " $33 | €0 (current server) | 42 to 83 h | MyST pages, as now |\n"
@@ -125,7 +120,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **B** | A science subset chosen from Wikidata and Wikipedia's vital "
 "articles | about 5,000 (C5, C6) | $32 to $1,010 | €0 to €204 | 210 to 420 h "
@@ -134,7 +129,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **C** | All science and scholarly articles | 1.1 to 1.8 million (C4) | "
 "$5,700 to $334,000 if done for all; far less if made on demand | €204 to "
@@ -144,7 +139,6 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text
 msgid ""
 "Getting the text from Wikipedia is free in every scope, through its public "
 "API or its database dumps (C7, C8). AI prices are Anthropic's list prices "
@@ -156,7 +150,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Recommendation:** finish scope A (done as a seed, waiting for review), "
 "then do scope B only after the verification process "
@@ -167,19 +161,19 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Deliverables"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| ID | Deliverable | Acceptance criterion | Scope | Status |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D1 | Seed of main topics | About 100 topic pages, each with the quoted "
 "Wikipedia summary, exact revision, licence, plain version, connections and "
@@ -189,7 +183,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D2 | Licence and attribution rules | A written rule for CC BY-SA pages "
 "next to CC-BY pages, checked by a person against Wikipedia's licence terms |"
@@ -198,7 +192,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D3 | Review of the seed | Every plain version checked against its source "
 "by a person, with a recorded verdict | A | Not started; needs Q-011 |\n"
@@ -206,7 +200,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D4 | Sync and diff | A script that refetches each page, shows what changed"
 " on Wikipedia since the last import, and commits the change in Git | A, B | "
@@ -215,7 +209,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D5 | Scope B pipeline and engine | 5,000 topic pages generated from data "
 "in under 10 minutes on the current server, with the map neighbourhood of "
@@ -224,7 +218,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D6 | Scope C design | A tested prototype of on-demand pages with caching, "
 "and a measured cost per 1,000 page views | C | Not started |\n"
@@ -232,7 +226,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** [read the plain explanation](wiki-import-explanation.md), or go "
 "straight to the [details](wiki-import-details.md).\n"

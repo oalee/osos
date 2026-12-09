@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import Search from '../components/Search.astro';
+import { byId, hrefOf, out, inn, stats, items, EXPLORE, LIVE_URL, snippet } from '../lib/data.mjs';
+
+const g = (id) => byId.get(id);
+const chain = [
+  { id: 'topic/democracy', label: 'Democracy', lead: 'Rule by the people.' },
+  { id: 'bug/manipulation', label: 'Its bug: people can be manipulated', lead: null },
+  { id: 'topic/digital-democracy', label: 'What addresses it', also: ['topic/civic-education', 'topic/prebunking'], lead: null },
+  { id: 'case/vtaiwan', label: 'A case: Taiwan', lead: null },
+];
+// mini map: chain nodes plus the direct neighbours that connect them, laid out by a small spring simulation (build time)
+const core = new Set(['topic/democracy', 'bug/manipulation', 'topic/digital-democracy', 'topic/civic-education', 'topic/prebunking', 'case/vtaiwan', 'topic/deliberative-democracy', 'claim/computational-propaganda-rising', 'claim/wlf-slogan-spread', 'wlf-propaganda', 'explaining-propaganda']);
+const nodes = [...core].filter((i) => byId.has(i)).map((id, i) => ({ id, x: 160 + 110 * Math.cos(i * 2.4), y: 120 + 80 * Math.sin(i * 2.4), vx: 0, vy: 0 }));
+const idx = new Map(nodes.map((n, i) => [n.id, i]));
+const edges = [];
+for (const [from, ls] of out) for (const l of ls) if (idx.has(l.from) && idx.has(l.to)) edges.push(l);
+for (let s = 0; s < 400; s++) {
+  for (const a of nodes) for (const b of nodes) if (a !== b) { const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy + 1, f = 2600 / d2; a.vx += dx * f / Math.sqrt(d2); a.vy += dy * f / Math.sqrt(d2); }
+  for (const e of edges) { const a = nodes[idx.get(e.from)], b = nodes[idx.get(e.to)]; const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) + 0.1, f = (d - 85) * 0.04; a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f; }
+  for (const n of nodes) { n.vx += (160 - n.x) * 0.005; n.vy += (120 - n.y) * 0.008; n.x += n.vx * 0.5; n.y += n.vy * 0.5; n.vx *= 0.8; n.vy *= 0.8; }
+}
+const KC = { topic: '#0b5c63', bug: '#b3261e', claim: '#8a4b00', 'case-study': '#5b3a99', project: '#1d5a2b', proposal: '#9a5c00' };
+const short = (t) => (t.length > 24 ? t.slice(0, 22) + '…' : t);
+const wlf = g('wlf-propaganda');
+const st = stats.status; const count = (w) => st.filter((i) => i.status === w).length; const total = st.length;
+const seg = [['Done', '#2e7d32'], ['In progress', '#0b5c63'], ['To do', '#b8b09c'], ['Paused', '#c9a227'], ['Blocked', '#b3261e']];
+const kinds = {}; for (const it of items.filter((i) => i.real)) kinds[it.kind] = (kinds[it.kind] || 0) + 1;
+---
+<Base title="Knowledge that anyone can find, understand, check and add to">
+  <span slot="stamp">{stats.commit}</span>
+  <main id="main" class="wide">
+    <section class="hero">
+      <h1>Knowledge that anyone can find, understand, check and add to.</h1>
+      <Search big />
+      <p class="try">Try: <a href="#" data-q="propaganda">propaganda</a> · <a href="#" data-q="democracy">democracy</a> · <a href="#" data-q="woman life freedom">the Woman Life Freedom paper</a></p>
+      <p><span class="status">Testing: written with AI, not yet reviewed by a person unless a page says so</span></p>
+    </section>
+
+    <section class="tiles" aria-label="Enter by need">
+      <a class="tile" href={LIVE_URL + '/en/what-is-science/'}><b>UNDERSTAND</b><span>Start from the basics, 5 minutes</span></a>
+      <a class="tile" href={EXPLORE}><b>EXPLORE</b><span>See how ideas connect</span></a>
+      <a class="tile" href={LIVE_URL + '/en/decisions/'}><b>CHECK</b><span>See how we know and who decided</span></a>
+      <a class="tile" href={LIVE_URL + '/en/contribute/'}><b>TAKE PART</b><span>Ask, propose an idea, review a draft</span></a>
+    </section>
+
+    <section class="follow" aria-labelledby="follow-h">
+      <div>
+        <p class="kind" id="follow-h">Follow one idea · curated by AI, not yet by a person</p>
+        <ol>
+          {chain.map((c) => {
+            const it = g(c.id);
+            const also = (c.also || []).map(g).filter(Boolean);
+            return <li>
+              <b>{c.label}:</b> <a href={hrefOf(c.id)}>{it.title}</a>{also.map((a) => <>{', '}<a href={hrefOf(a.id)}>{a.title}</a></>)}
+              <small>{snippet(it.summary || it.definition || '', 150)}</small>
+            </li>;
+          })}
+        </ol>
+        <a href={hrefOf('topic/democracy')}>Read in order ›</a>
+      </div>
+      <div>
+        <svg class="minimap" viewBox="-40 0 400 240" role="img" aria-label="Small map of the ideas in this path">
+          {edges.map((e) => { const a = nodes[idx.get(e.from)], b = nodes[idx.get(e.to)]; return <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#9aa5a8" stroke-width="1.2" />; })}
+          {nodes.map((n) => { const it = g(n.id); const main = chain.some((c) => c.id === n.id || (c.also || []).includes(n.id)); return <a href={`${EXPLORE}#/map?focus=${n.id}`}><circle cx={n.x} cy={n.y} r={main ? 9 : 6} fill={KC[it.kind] || '#555'} /><text x={n.x} y={n.y - 12} text-anchor="middle">{short(it.title)}</text></a>; })}
+        </svg>
+        <p><a href={EXPLORE}>Open the full map ›</a> <span class="more" style="font-size:.8rem">({stats.nodes} items, {stats.links} links)</span></p>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="ro">
+      <h2 id="ro">Research in the open</h2>
+      <p><b>{wlf.title}</b> (draft). {wlf.goal}</p>
+      <p><a href={hrefOf(wlf.id)}>Read</a> · <a href={`/proposal/wlf-research-methodology/`}>Proposal: research method</a> · <a href={LIVE_URL + '/git/osos/wlf-propaganda'}>History</a> &nbsp; <a href="#" data-q="project">Find more projects ›</a></p>
+    </section>
+
+    <section class="band" aria-labelledby="gp">
+      <h2 id="gp">The goal and where we are</h2>
+      <p>{total} planned steps: <b>{count('Done')} done</b>, {count('In progress')} in progress, {count('To do')} to do, {count('Paused')} paused, {count('Blocked')} blocked.</p>
+      <div class="bar" role="img" aria-label="Progress of planned steps">{seg.map(([w, c]) => <i style={`width:${count(w) / total * 100}%;background:${c}`} title={`${w}: ${count(w)}`}></i>)}</div>
+      <div class="legend">{seg.map(([w, c]) => <span><span style={`display:inline-block;width:.7rem;height:.7rem;background:${c};border-radius:2px;margin-inline-end:.3rem`}></span>{w} <b>{count(w)}</b></span>)}</div>
+      <p style="margin-bottom:0"><span class="more">In the graph: {Object.entries(kinds).map(([k, n]) => `${n} ${k}${n > 1 ? 's' : ''}`).join(' · ')}.</span> <a href={LIVE_URL + '/en/roadmap/'}>Progress ›</a></p>
+    </section>
+  </main>
+</Base>
