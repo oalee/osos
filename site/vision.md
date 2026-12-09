@@ -25,7 +25,7 @@ People mean different things by "open science". Researchers have grouped them in
 | **Public** | Citizens taking part in science | Questions, problems and ideas from anyone; later, deliberation that finds common ground | Questions and decisions exist; participation planned |
 | **Measurement** | New ways to show value | Every idea and proposal has **deliverables** that can be checked, so progress is **measurable** | Direction |
 
-The hardest of these is the democratic one: making sure everyone understands, not just that everyone can open the file. That is why levels of knowledge are chosen with a method ([how we choose levels](levels.md)), and tested with real readers before they count.
+The hardest of these is the democratic one: making sure everyone understands, not just that everyone can open the file. That is why levels of knowledge are chosen with a method ([how audience levels are chosen](decisions.md#d-001)), and tested with real readers before they count.
 
 (living-knowledge)=
 ## The heart of it: the living state of what we know

@@ -12,6 +12,7 @@ project:
     - references-openscience.bib
   toc:
     - file: index.md
+    - file: what-is-open-science.md
     - title: "Projects"
       file: projects.md
       children:
@@ -57,10 +58,8 @@ project:
     - title: "About OSOS"
       children:
         - file: vision.md
-        - file: what-is-open-science.md
         - file: how-it-works.md
           children:
-            - file: levels.md
             - file: translations.md
             - file: provenance.md
         - file: roadmap.md

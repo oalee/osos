@@ -31,7 +31,7 @@ An idea on OSOS is not a stack of layers. It is a grid with independent axes, an
 | Artifact (what form) | Summary, explainer text, image or infographic, video, interactive, paper, method, data, code, reviews and discussion |
 | Language | A site setting: Farsi, English, more later |
 
-The levels come from a method, described on [how we choose levels](levels.md) (interim decision D-001, validation not yet done). A short summary exists for each level, rather than as a layer of its own. Each project page shows which cells exist and which are missing. Missing cells are where help is needed.
+The levels come from a method, described on [how audience levels are chosen](decisions.md#d-001) (interim decision D-001, validation not yet done). A short summary exists for each level, rather than as a layer of its own. Each project page shows which cells exist and which are missing. Missing cells are where help is needed.
 
 Transparency is not an axis. Every artifact in every cell carries its history, which person or AI made it, the prompt, its review status and the version of its source.
 
@@ -80,7 +80,7 @@ More on the [about page](about.md).
 
 ## Connect your AI assistant
 
-OSOS has a read-only [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server, so an AI assistant can search and read OSOS for you and give you links to the sources. It will be available at **https://ososcience.duckdns.org/mcp** once it is switched on. Until then, it does not answer.
+OSOS has a read-only [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server, so an AI assistant can search and read OSOS for you and give you links to the sources. It will be available at `https://ososcience.duckdns.org/mcp` once it is switched on. Until then, it does not answer.
 
 What the assistant can do: search the pages in English or Farsi; read a page, or just one audience level of an explainer; list the projects, the audience levels and the public record of questions, problems, ideas and decisions; and show a page's Git history, AI provenance and place in the site. It cannot change anything, read private data or reach other websites through OSOS. Every answer carries the public URL of its source. Because OSOS is in testing, most content is an AI draft that no person has verified.
 

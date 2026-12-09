@@ -64,7 +64,7 @@ Records are how the platform thinks in public.
   - **Decision:** the claim, in one sentence.
   - **Context:** the problem or question it answers.
   - **Options considered:** each option with its main argument for and against.
-  - **Reasons:** why this option, with evidence and sources.
+  - **Claims:** an answer is made of claims. Each claim is one sentence with its evidence or source, plus any counter-claims raised and how they were addressed. Claims have IDs (`osos/D-001/C1`) so they can be linked, challenged and later carry their own history and consensus (section 1, living knowledge).
   - **How it was decided:** who decided, by what process (for example "author decided after an AI analysis by claude-opus-5-5"), and when.
   - **Consequences:** what changes, what it costs, what it rules out.
   - **Status history:** proposed, accepted, revisited, superseded, with dates.
@@ -90,6 +90,7 @@ The same content has three views, linked from every page:
 
 Visual pages:
 
+- **Landing page:** after the basics, a small clickable graph of how the projects connect, linking to the projects dashboard.
 - **Projects:** a small graph of how projects relate, then one card per project with status, deliverable progress and finance totals.
 - **Status:** "what is the plan and what is being done now", built at every publish from the plan, with notes that fail the privacy filter replaced by "(note withheld)".
 - **Finances:** totals per project, per category and per funder.
@@ -97,8 +98,12 @@ Visual pages:
 ## 7. Navigation
 
 - **Header:** Basics · Projects · Idea map · Status · Decisions · About · Source code. The language button sits next to the page title, as on Wikipedia.
-- **Sidebar:** Home; Basics; Projects (each project by title; children are only its own pages); Idea map; Decisions; About (Vision, How it works, Roadmap, Finances, Start a project, Contribute, Code of conduct).
+- **Prerequisites first.** Order everything the way a newcomer learns: the basics (science, open science, open source) come before the vision, the projects and the method. Nothing assumes what has not been explained yet.
+- **Projects live in a dashboard, not the sidebar.** The Projects page is a dashboard: search and filters (status, topic, related to), one card per project with status, deliverable progress, finance totals and links. It must work with thousands of projects. Inside a project, the page bar shows that project's own pages (proposal, paper, method, data, log); the global sidebar never lists projects.
+- **Sidebar:** Home; Basics; Projects (one link to the dashboard); Idea map; Decisions; About (Vision, Roadmap, Finances, Start a project, Contribute, Code of conduct). Method pages such as "How it works", levels, translations and provenance become question–answer records or are linked inline, not sidebar items.
+- **The sidebar lists places, not explanations.** "How we chose X" or "why we do Y" is not a navigation item. It is a question–answer pair in the records (a question and the decision that answers it), linked inline from the text where it matters, as Wikipedia links articles from the text. Example: the levels method is the pair osos/Q-001 and osos/D-001, not a page in the sidebar.
 - **Page bar on every page:** breadcrumb, project tabs, versions, records about this page.
+- **Always visible:** the sidebar footer on every page links the design document, the records and the source code.
 - **Rule:** at most two clicks from the home page to any paper, the records, the idea map, the status page and every project. Checked automatically by `tools/click-test.py`; zero broken links.
 
 ## 8. Explaining: the learning path

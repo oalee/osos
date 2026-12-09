@@ -9,327 +9,1212 @@ options:
 
 # Ideas, questions and decisions
 
-This is the public record of what OSOS has asked, decided and tried. Each entry has an ID and one of four kinds:
+This page is the public record of what OSOS has asked, decided and tried. A record has a kind: **Q** question, **P** problem, **I** idea, **D** decision. IDs belong to a project, so `osos/D-001` is decision 1 of project `osos`, and they never change. Every decision shows its claim, the options considered, the reasons, how it was decided and by whom, its consequences, its dated status history and its links. Where the record does not say, the entry says "Not recorded". The format is defined in the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 4.
 
-- **Q** is a question that needs an answer. It can be open or answered.
-- **P** is a problem that was found. It can be open or resolved.
-- **I** is an idea that has been proposed but not decided.
-- **D** is a decision, with the question it answers.
-
-Every entry links to its source (the author's instruction or the AI prompt behind it) and to the commits that implemented it in the public Git record. IDs never change; a later decision can supersede or revisit an earlier one. While sign-up is closed, only the author can add entries. Which editor will be used to keep this record is still open ([Q-002](#q-002)); we are testing, and this page is written by hand for now.
+While sign-up is closed, only the author can add entries. Which editor will keep this record is still open ([Q-002](#q-002)). This page is written by hand for now.
 
 While we are testing, nothing on this site has been verified by a person unless it says so.
 
 (project-osos)=
-## Project #0: OSOS, the platform
+## OSOS platform: general
+
+Questions, problems, ideas and decisions about the platform that are not technical. Technical records are in [OSOS engineering](#project-osos-engineering).
 
 (q-001)=
 ### Q-001 · Question · answered (2026-12-09)
 
 **Which method defines audience levels?**
 
-- Pages affected: [how we choose levels](levels.md), [how it works](how-it-works.md)
-- Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md) (2026-12-09T17:00:15)
-- Implemented by: not implemented yet
-- Supersedes or revisits: Answered by [D-001](#d-001). Revisits [D-007](#d-007).
+`osos/Q-001` · audience: general · Answered by [D-001](#d-001) (interim). Validation not yet done.
 
-(q-002)=
-### Q-002 · Question · open (2026-12-09)
-
-**Which writing and review editor?**
-
-- Status: open. No editor is final.
-- History: Fidus Writer was chosen as the first candidate ([D-010](#d-010)). The author doubted its feel. Overleaf Community Edition was researched: the free edition has no comments or track changes. A hands-on comparison of Fidus Writer, Nextcloud Collectives, Docmost and Overleaf CE is in progress.
-- Pages affected: [roadmap](roadmap.md), [OSOS process log](projects/osos/osos-process-log.md)
-- Source: [author's instructions](/provenance/direction.md) (2026-12-09T14:34:12 and 14:37:32); [prompt 13-research-overleaf-ce-vs-fidus-with-git: Research Overleaf CE vs Fidus with Git](/provenance/prompts/13-research-overleaf-ce-vs-fidus-with-git.md), [prompt 18-install-editor-bake-off-side-by-side: Install editor bake-off side by side](/provenance/prompts/18-install-editor-bake-off-side-by-side.md)
-- Implemented by: [commits mentioning Q-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=Q-002)
-- Supersedes or revisits: reopens [D-010](#d-010).
+- **Raised by:** The author, in the request relayed in [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md): "Instead of the categories (child, etc.) — what's the methodology? This was arbitrary. I want to be able to change that." The original message is not in the instructions log.
+- **Why it matters:** The first levels (no tech background, age 10, teenager, adult, expert) were chosen without a method. The author called them arbitrary.
+- **Current answer:** Answered for now by [D-001](#d-001). A research-based scheme is in use; comprehension tests with real readers are still to do.
+- **Status history:**
+  - 2026-12-09T17:00:15 raised in [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)
+  - 2026-12-09 answered by [D-001](#d-001) (interim)
+  - 2026-12-09 [D-011](#d-011) turns levels into writing rules, not tabs
+- **Links:**
+  - Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)
+  - Implemented by: not implemented yet (see [D-001](#d-001))
+  - Pages affected: [how it works](how-it-works.md)
+  - Supersedes or revisits: answered by [D-001](#d-001); revisits [D-007](#d-007)
 
 (q-003)=
 ### Q-003 · Question · open (2026-12-09)
 
-**Citations:** can a reader cite a single section or experiment, not just a version? Should a substantial review get its own DOI, as open peer review journals do?
+**Citations**
 
-- Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
-- Source: [process log](projects/osos/osos-process-log.md) (moved from the open questions list of the process log)
-- Implemented by: not applicable, still open
-- Supersedes or revisits: none
+`osos/Q-003` · audience: general · Can a reader cite a single section or experiment, not just a version?
+
+- **Raised by:** Written as an open question in the [process log](projects/osos/osos-process-log.md) by an AI worker (claude-sonnet-5-5) ([prompt 03-fill-osos-project-0-site-pages: Fill OSOS project 0 site pages](/provenance/prompts/03-fill-osos-project-0-site-pages.md)). The author said earlier: "will need to think about citations later too" ([author's instructions](/provenance/direction.md) (2026-12-09T12:35:09)).
+- **Why it matters:** Papers are meant to stay alive and change. A citation must point to something that stays the same. Not recorded in more detail.
+- **Current answer:** Open. The question also asks whether a substantial review should get its own DOI, as open peer review journals do. The design document adds a "cite this version" action on the paper view (D-015) but does not answer this.
+- **Status history:**
+  - 2026-12-09 recorded as open
+- **Links:**
+  - Source: [process log](projects/osos/osos-process-log.md) (moved from its open questions list)
+  - Implemented by: not applicable, still open
+  - Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
+  - Supersedes or revisits: none
 
 (q-004)=
 ### Q-004 · Question · open (2026-12-09)
 
-**Authorship rule:** what contribution turns a reviewer into a co-author? Base it on CRediT roles and publish it before inviting anyone.
+**Authorship rule**
 
-- Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
-- Source: [process log](projects/osos/osos-process-log.md) (moved from the open questions list of the process log)
-- Implemented by: not applicable, still open
-- Supersedes or revisits: none
+`osos/Q-004` · audience: general · What contribution turns a reviewer into a co-author?
+
+- **Raised by:** Written as an open question in the [process log](projects/osos/osos-process-log.md) by an AI worker (claude-sonnet-5-5). The author's idea behind it: "if they want to contribute they can become author, or even just review would be appreciated acknowledged" ([author's instructions](/provenance/direction.md) (2026-12-09T12:30:51)).
+- **Why it matters:** People need to know before they join how their work will be credited. The question says to publish the rule before inviting anyone.
+- **Current answer:** Open. The suggested basis is the CRediT contributor roles. A draft rule exists on the [contribute page](contribute.md), marked as planned.
+- **Status history:**
+  - 2026-12-09 recorded as open
+- **Links:**
+  - Source: [process log](projects/osos/osos-process-log.md)
+  - Implemented by: not applicable, still open
+  - Pages affected: [contribute](contribute.md), [OSOS process log](projects/osos/osos-process-log.md)
+  - Supersedes or revisits: none
 
 (q-005)=
 ### Q-005 · Question · open (2026-12-09)
 
-**Journal policy:** do the target journals accept a public draft (preprint) and an open review history? Check before the draft goes public; until then, keep the workspace private and the public site limited to project #0.
+**Journal policy**
 
-- Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
-- Source: [process log](projects/osos/osos-process-log.md) (moved from the open questions list of the process log)
-- Implemented by: not applicable, still open
-- Supersedes or revisits: none
+`osos/Q-005` · audience: general · Do the target journals accept a public draft and an open review history?
 
-(q-006)=
-### Q-006 · Question · open (2026-12-09)
-
-**ORCID login:** does Fidus Writer's login system support it as configured?
-
-- Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
-- Source: [process log](projects/osos/osos-process-log.md) (moved from the open questions list of the process log)
-- Implemented by: not applicable, still open
-- Supersedes or revisits: none
+- **Raised by:** Written as an open question in the [process log](projects/osos/osos-process-log.md) by an AI worker (claude-sonnet-5-5).
+- **Why it matters:** A public draft could count as prior publication. The question says to check before the draft goes public; until then the workspace stays private and the public site shows only the platform project.
+- **Current answer:** Open. Which journals are targeted: Not recorded.
+- **Status history:**
+  - 2026-12-09 recorded as open
+- **Links:**
+  - Source: [process log](projects/osos/osos-process-log.md)
+  - Implemented by: not applicable, still open
+  - Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
+  - Supersedes or revisits: none
 
 (q-007)=
 ### Q-007 · Question · open (2026-12-09)
 
-**Identity:** the pseudonym plan in the Openroot roadmap still applies. How does a pseudonymous author fit with ORCID and journal authorship?
+**Identity**
 
-- Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
-- Source: [process log](projects/osos/osos-process-log.md) (moved from the open questions list of the process log)
-- Implemented by: not applicable, still open
-- Supersedes or revisits: none
+`osos/Q-007` · audience: general · How does a pseudonymous author fit with ORCID and journal authorship?
 
-(q-008)=
-### Q-008 · Question · open (2026-12-09)
-
-**Hosting:** where does the server run, who pays, and what is the backup plan?
-
-- Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
-- Source: [process log](projects/osos/osos-process-log.md) (moved from the open questions list of the process log)
-- Implemented by: not applicable, still open
-- Supersedes or revisits: none
+- **Raised by:** Written as an open question in the [process log](projects/osos/osos-process-log.md) by an AI worker (claude-sonnet-5-5). The author said: "author would be a random name until its published" ([author's instructions](/provenance/direction.md) (2026-12-09T13:07:18)).
+- **Why it matters:** The author is pseudonymous. ORCID and journals expect a real, identifiable author. The pseudonym plan from the earlier Openroot roadmap still applies.
+- **Current answer:** Open.
+- **Status history:**
+  - 2026-12-09 recorded as open
+- **Links:**
+  - Source: [process log](projects/osos/osos-process-log.md)
+  - Implemented by: not applicable, still open
+  - Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
+  - Supersedes or revisits: none
 
 (q-009)=
 ### Q-009 · Question · open (2026-12-09)
 
-**Certainty ratings:** who assigns them, how are raters chosen, and how is the rating protected from gaming and from pressure by any camp?
+**Certainty ratings**
 
-- Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
-- Source: [process log](projects/osos/osos-process-log.md) (moved from the open questions list of the process log)
-- Implemented by: not applicable, still open
-- Supersedes or revisits: none
+`osos/Q-009` · audience: general · Who assigns them, how are raters chosen, and how is the rating protected from gaming and from pressure by any camp?
+
+- **Raised by:** Written as an open question in the [process log](projects/osos/osos-process-log.md) by an AI worker (claude-sonnet-5-5). It follows from the author's idea of a certainty metric: "Maybe a metric like how certain we are?" ([author's instructions](/provenance/direction.md) (2026-12-09T12:45:36)).
+- **Why it matters:** Certainty ratings are central to living knowledge ([I-004](#i-004), [I-006](#i-006)). A rating that can be gamed would damage trust in the whole platform.
+- **Current answer:** Open. Nothing is built.
+- **Status history:**
+  - 2026-12-09 recorded as open
+- **Links:**
+  - Source: [process log](projects/osos/osos-process-log.md)
+  - Implemented by: not applicable, still open
+  - Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
+  - Supersedes or revisits: related to [I-004](#i-004), [I-006](#i-006)
 
 (q-010)=
 ### Q-010 · Question · open (2026-12-09)
 
-**Name:** keep OSOS as the working name, or choose a public name now?
+**Name**
 
-- Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
-- Source: [process log](projects/osos/osos-process-log.md) (moved from the open questions list of the process log)
-- Implemented by: not applicable, still open
-- Supersedes or revisits: none
+`osos/Q-010` · audience: general · Keep OSOS as the working name, or choose a public name now?
+
+- **Raised by:** Written as an open question in the [process log](projects/osos/osos-process-log.md) by an AI worker (claude-sonnet-5-5). The name came from the author: "maybe thats a better name" ([author's instructions](/provenance/direction.md) (2026-12-09T12:30:51)).
+- **Why it matters:** Not recorded.
+- **Current answer:** Open. OSOS stays the working name for now.
+- **Status history:**
+  - 2026-12-09 recorded as open
+- **Links:**
+  - Source: [process log](projects/osos/osos-process-log.md)
+  - Implemented by: not applicable, still open
+  - Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
+  - Supersedes or revisits: none
 
 (q-011)=
 ### Q-011 · Question · open (2026-12-09)
 
 **How is content verified before it counts as reviewed?**
 
-There is no verification process yet. That is fine for development, but real use needs one, because of AI errors ("AI slop") and bugs. See [I-005](#i-005).
+`osos/Q-011` · audience: general · There is no verification process yet. [I-005](#i-005) proposes one.
 
-- Pages affected: [AI provenance](provenance.md), [translating](translations.md)
-- Source: author instruction, 2026-12-09
-- Implemented by: not implemented yet
-- Supersedes or revisits: none
+- **Raised by:** The author: "there is not verification process yet, its ok for dev, but for actual yeah it needs, because of AI slop, and well, bugs" ([author's instructions](/provenance/direction.md) (2026-12-09T17:07:10)).
+- **Why it matters:** AI drafts are useful but unreliable. Nothing may be called reviewed until a person has reviewed it. The design document makes this a principle (section 2, number 7).
+- **Current answer:** Open. Until a process exists, every AI-made page says that no person has reviewed it.
+- **Status history:**
+  - 2026-12-09T17:07:10 raised by the author
+  - 2026-12-09 added to this page by an AI worker (claude-sonnet-5-5) ([prompt 25-followup-1: Add verification question/idea entries](/provenance/prompts/25-followup-1.md))
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T17:07:10); [prompt 25-followup-1: Add verification question/idea entries](/provenance/prompts/25-followup-1.md)
+  - Implemented by: not implemented yet
+  - Pages affected: [AI provenance](provenance.md), [translating](translations.md)
+  - Supersedes or revisits: none
 
-(d-001)=
-### D-001 · Decision · accepted (2026-12-09)
+(q-012)=
+### Q-012 · Question · open (2026-12-09)
 
-**Interim audience levels**
+**How is OSOS governed democratically?**
 
-- Question answered: Q-001: Which method defines audience levels?
-- Pages affected: [how we choose levels](levels.md), [how it works](how-it-works.md), [OSOS explainer](projects/osos/osos-explainer.md)
-- Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md); [author's instructions](/provenance/direction.md) (2026-12-09T17:03:14). Levels are anchored to PIAAC and ISO 24495-1. Validation not yet done.
-- Implemented by: [commits mentioning D-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-001)
-- Supersedes or revisits: Revisits [D-007](#d-007); answers [Q-001](#q-001).
+`osos/Q-012` · audience: general · Who decides how the platform is run, once people other than the author take part?
 
-(d-002)=
-### D-002 · Decision · accepted (2026-12-09)
+- **Raised by:** The author, in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
+- **Why it matters:** OSOS wants to implement the Democratic and Public schools of open science. Today the author decides alone ([D-004](#d-004), [D-009](#d-009), [D-021](#d-021)). Beyond that: Not recorded.
+- **Current answer:** Open. No governance exists. [I-007](#i-007) (research) and [I-008](#i-008) (a constitution) explore answers.
+- **Status history:**
+  - 2026-12-09 raised
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening)
+  - Implemented by: not applicable, still open
+  - Pages affected: [vision](vision.md)
+  - Supersedes or revisits: related to [I-003](#i-003), [I-007](#i-007), [I-008](#i-008)
 
-**Comments live inside the writing editor**
+(q-013)=
+### Q-013 · Question · open (2026-12-09)
 
-- Pages affected: [how it works](how-it-works.md), [contribute](contribute.md)
-- Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:35:29: "the comments should be in the collaborative writing platform"); [process log](projects/osos/osos-process-log.md)
-- Implemented by: [commits mentioning D-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-002)
-- Supersedes or revisits: none
+**How can anyone be heard or propose an idea while sign-up is closed?**
 
-(d-003)=
-### D-003 · Decision · accepted (2026-12-09)
+`osos/Q-013` · audience: general · People cannot sign up yet, so there is no public way to take part.
 
-**No GitHub account needed to take part (email or ORCID planned)**
+- **Raised by:** The author, in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). The question is also listed in the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 14.
+- **Why it matters:** The Public school of open science asks for citizens taking part. While sign-up is closed, only the author can add records (see the introduction).
+- **Current answer:** Interim answer: it is not open yet. Ideas reach the author directly, and the author records them here with credit to the person. A real answer needs accounts and a way to take part: Not recorded.
+- **Status history:**
+  - 2026-12-09 raised
+  - 2026-12-09 interim answer: not open yet; ideas go to the author, who records them with credit
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening)
+  - Implemented by: not applicable, still open
+  - Pages affected: [contribute](contribute.md)
+  - Supersedes or revisits: related to [D-003](#d-003)
 
-- Pages affected: [contribute](contribute.md), [how it works](how-it-works.md)
-- Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:34:28); [process log](projects/osos/osos-process-log.md)
-- Implemented by: [commits mentioning D-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-003)
-- Supersedes or revisits: none
+(q-014)=
+### Q-014 · Question · open (2026-12-09)
 
-(d-004)=
-### D-004 · Decision · accepted (2026-12-09)
+**How are outside video pipelines and hand-made videos evaluated and credited?**
 
-**Platform first; project #0 is OSOS itself**
+`osos/Q-014` · audience: general · People may offer a video or a pipeline for making videos. How is it judged and credited?
 
-- Pages affected: [projects](projects.md), [OSOS overview](projects/osos/osos-overview.md)
-- Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:30:51 and 12:33:18)
-- Implemented by: [commits mentioning D-004](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-004)
-- Supersedes or revisits: none
+- **Raised by:** The author, in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). The design is in the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 3.
+- **Why it matters:** Narrated video is the target format for explanations ([P-005](#p-005)). Fair judging and credit decide whether outside people can help.
+- **Current answer:** Proposed answer in the design document: outside pipelines and hand-made videos are judged with the same rubric as the project's own pipelines and are credited. The rubric covers learning effect, accuracy, cost per minute, licences, Farsi quality, accessibility and provenance. It is not yet applied. Open.
+- **Status history:**
+  - 2026-12-09 raised, with a proposed answer in the design document
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 3
+  - Implemented by: not applicable, still open
+  - Pages affected: none yet
+  - Supersedes or revisits: related to [P-005](#p-005)
 
-(d-005)=
-### D-005 · Decision · accepted (2026-12-09)
+(q-015)=
+### Q-015 · Question · open (2026-12-09)
 
-**MyST for the public site (PubPub ruled out)**
+**Is the shared-cost rule fair?**
 
-- Pages affected: [OSOS method](projects/osos/osos-method.md), [OSOS process log](projects/osos/osos-process-log.md)
-- Source: [process log](projects/osos/osos-process-log.md): tool research; PubPub was ruled out because its legacy service becomes read-only after 31 Dec 2026.
-- Implemented by: [commits mentioning D-005](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-005)
-- Supersedes or revisits: none
+`osos/Q-015` · audience: general · Shared costs are split by hours logged per project. Is that fair?
 
-(d-006)=
-### D-006 · Decision · accepted (2026-12-09)
+- **Raised by:** The author, in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). The rule is in [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 10.
+- **Why it matters:** Two or more projects share one AI subscription and one home server. How the cost is split decides what each project appears to cost.
+- **Current answer:** Open. The current rule ([D-018](#d-018)): split each month in proportion to hours logged per project; equally across active projects if no hours were logged. Whether this is fair: Not recorded.
+- **Status history:**
+  - 2026-12-09 raised
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 10
+  - Implemented by: not applicable, still open
+  - Pages affected: none yet
+  - Supersedes or revisits: related to [D-018](#d-018)
 
-**One public Git repository per project**
+(p-004)=
+### P-004 · Problem · open (2026-12-09)
 
-- Pages affected: [projects](projects.md), [OSOS process log](projects/osos/osos-process-log.md)
-- Source: [author's instructions](/provenance/direction.md) (2026-12-09T13:26:32); [prompt 10-create-project-1-git-repository: Create project #1 Git repository](/provenance/prompts/10-create-project-1-git-repository.md); [process log](projects/osos/osos-process-log.md)
-- Implemented by: [commits mentioning D-006](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006)
-- Supersedes or revisits: none
+**Level-tab explainers and the Learn view are bad UX**
 
-(d-007)=
-### D-007 · Decision · accepted (2026-12-09)
+`osos/P-004` · audience: general · Readers must pick a level before reading, and there is a second navigation system. Fix: [D-011](#d-011).
 
-**Levels x artifacts grid replaces the six layers**
+- **What happened:** The explainer pages show the same explanation in tabs for five audience levels, and a separate Learn view exists (built in prompts 07, 11 and 15). The author said the UX is the priority: "THINK IN TERMS OF UX" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)). The specific complaint about the tabs is in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
+- **Impact:** A reader has to choose a level before getting any value. A second app competes with the main site. The design document names both as breaking its UX rules 2 and 6 ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 9).
+- **Fix:** Retire the level tabs and the Learn view: [D-011](#d-011). Not done yet.
+- **Status history:**
+  - 2026-12-09 raised
+  - 2026-12-09 fix accepted for the next build ([D-011](#d-011))
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T17:03:14); the author's instructions of 2026-12-09 (evening)
+  - Implemented by: not implemented yet
+  - Pages affected: [OSOS explainer](projects/osos/osos-explainer.md), Learn view
+  - Supersedes or revisits: addressed by [D-011](#d-011)
 
-- Pages affected: [how it works](how-it-works.md), [projects](projects.md)
-- Source: [author's instructions](/provenance/direction.md) (2026-12-09T13:25:18); [prompt 09-followup-7: Replace six layers with levels × artifacts model](/provenance/prompts/09-followup-7.md)
-- Implemented by: [commits mentioning D-007](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-007)
-- Supersedes or revisits: Revisited by [Q-001](#q-001) and [D-001](#d-001).
+(p-005)=
+### P-005 · Problem · open (2026-12-09)
 
-(d-008)=
-### D-008 · Decision · accepted (2026-12-09)
+**Explanations need narrated video**
 
-**Localization with gettext and po4a, served at /en and /fa**
+`osos/P-005` · audience: general · The explainers are text and diagrams. The target format is narrated video.
 
-- Pages affected: [translations](translations.md), [how it works](how-it-works.md)
-- Source: [prompt 20-proper-i18n-for-site-gettext-po: Proper i18n for site (gettext/PO)](/provenance/prompts/20-proper-i18n-for-site-gettext-po.md)
-- Implemented by: [commits mentioning D-008](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-008)
-- Supersedes or revisits: none
+- **What happened:** The explanations exist as text and images. An early video exists and was marked outdated in commit [3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e). The author wrote earlier: "ALSO VIDEO WILL FIND A WAY LATER TO MAKE IT BETTER" ([author's instructions](/provenance/direction.md) (2026-12-09T14:13:14)). The request for narrated video is in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
+- **Impact:** Understanding by everyone is the platform's hardest requirement (principle 3 in the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 2). Not recorded: any measurement of how well the text explains.
+- **Fix:** A research project, `video-explanations`, compares at least three pipelines on the same 60 to 90 second video ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 3). Not started. See [Q-014](#q-014).
+- **Status history:**
+  - 2026-12-09 raised
+  - 2026-12-09 research project proposed in the design document
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T14:13:14); the author's instructions of 2026-12-09 (evening)
+  - Implemented by: not implemented yet
+  - Pages affected: [OSOS explainer](projects/osos/osos-explainer.md)
+  - Supersedes or revisits: related to [Q-014](#q-014)
 
-(d-009)=
-### D-009 · Decision · accepted (2026-12-09)
+(p-006)=
+### P-006 · Problem · open (2026-12-09)
 
-**Public hosting: only the static site and a read-only Git record are public; editors stay private while testing**
+**The sidebar project list does not make sense**
 
-- Pages affected: [roadmap](roadmap.md), [how it works](how-it-works.md)
-- Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:39:10); [prompt 20-followup-1: Public hosting URLs and learn/ in build](/provenance/prompts/20-followup-1.md)
-- Implemented by: [commits mentioning D-009](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-009)
-- Supersedes or revisits: none
+`osos/P-006` · audience: general · The sidebar does not show projects in a way readers can follow. Fix: [D-014](#d-014) and [D-015](#d-015).
 
-(d-010)=
-### D-010 · Decision · accepted (2026-12-09)
-
-**Fidus Writer chosen as first editor candidate**
-
-- Pages affected: [OSOS process log](projects/osos/osos-process-log.md), [roadmap](roadmap.md)
-- Source: [process log](projects/osos/osos-process-log.md); [author's instructions](/provenance/direction.md) (2026-12-09T14:34:12 and 14:37:32); [prompt 17-followup-1: Include Fidus Writer on equal terms](/provenance/prompts/17-followup-1.md)
-- Implemented by: [commits mentioning D-010](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-010)
-- Supersedes or revisits: Reopened by [Q-002](#q-002).
-
-(p-001)=
-### P-001 · Problem · resolved (2026-12-09)
-
-**Language switch crashed**
-
-- Pages affected: [translations](translations.md)
-- Source: [author's instructions](/provenance/direction.md) (2026-12-09T13:25:18: "farsi crashes"); [prompt 09-followup-5: Fix Farsi crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md)
-- Implemented by: [commits mentioning P-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-001)
-- Supersedes or revisits: none
-
-(p-002)=
-### P-002 · Problem · resolved (2026-12-09)
-
-**Public pages linked to local addresses**
-
-- Pages affected: [contribute](contribute.md), [about](about.md)
-- Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:42:34 and 16:45:16); [prompt 20-followup-3: Testing-phase wording; no local addresses](/provenance/prompts/20-followup-3.md)
-- Implemented by: [commits mentioning P-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-002)
-- Supersedes or revisits: none
-
-(p-003)=
-### P-003 · Problem · resolved (2026-12-09)
-
-**Git record failed to load its files under /git/**
-
-- Pages affected: [how it works](how-it-works.md)
-- Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:44:29)
-- Implemented by: [commits mentioning P-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-003)
-- Supersedes or revisits: none
-
-(i-001)=
-### I-001 · Idea · proposed (2026-12-09)
-
-**MCP server so AI assistants can navigate OSOS (read-only)**
-
-- Pages affected: [roadmap](roadmap.md)
-- Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)
-- Implemented by: not implemented yet
-- Supersedes or revisits: none
+- **What happened:** The author reported it in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). Exactly what was confusing: Not recorded. The sidebar currently mixes numbered project names (project #0, project #1) with page lists.
+- **Impact:** Not recorded. The author's general rule is: "if I want to find the paper it should be easy ... navigation should be easy" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)).
+- **Fix:** List each project by title, with only its own pages beneath it ([D-014](#d-014), [D-015](#d-015)). Not done yet.
+- **Status history:**
+  - 2026-12-09 raised
+  - 2026-12-09 fix accepted for the next build
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening)
+  - Implemented by: not implemented yet
+  - Pages affected: every page (sidebar)
+  - Supersedes or revisits: addressed by [D-014](#d-014), [D-015](#d-015)
 
 (i-002)=
 ### I-002 · Idea · proposed (2026-12-09)
 
 **Questions, ideas and decisions with version history for everything**
 
-- Pages affected: [this page](decisions.md), [roadmap](roadmap.md)
-- Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)
-- Implemented by: not implemented yet
-- Supersedes or revisits: none
+`osos/I-002` · audience: general · Every page and every record has a visible, selectable history.
+
+- **Idea:** Show what changed, how, and let readers pick a version of any page, including the records themselves.
+- **Problem addressed:** The author wanted to be able to view the history of everything: "what changed, how, with selectable versions" (author's request B in [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)).
+- **Depends on:** Git history for every page ([D-006](#d-006)).
+- **Status history:**
+  - 2026-12-09T17:00:15 proposed in [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)
+  - 2026-12-09 partly built: a version list in the page bar ([646b557](https://ososcience.duckdns.org/git/osos/osos/commit/646b557))
+- **Links:**
+  - Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)
+  - Implemented by: partly: [646b557](https://ososcience.duckdns.org/git/osos/osos/commit/646b557)
+  - Pages affected: [this page](decisions.md), [roadmap](roadmap.md)
+  - Supersedes or revisits: related to [D-020](#d-020)
 
 (i-003)=
 ### I-003 · Idea · proposed (2026-12-09)
 
 **Pol.is-style deliberation**
 
-- Pages affected: [vision](vision.md), [roadmap](roadmap.md)
-- Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:41:43)
-- Implemented by: not implemented yet
-- Supersedes or revisits: none
+`osos/I-003` · audience: general · A way for many people to state positions and find agreement, like pol.is.
+
+- **Idea:** Bring deliberative democracy into the vision. The author: "also in vision to include deliberative democracy like pol.is" ([author's instructions](/provenance/direction.md) (2026-12-09T12:41:43)).
+- **Problem addressed:** Public taking part in science and in the platform. The author gave no further reason in the record.
+- **Depends on:** People who can take part (sign-up is closed, [Q-013](#q-013)).
+- **Status history:**
+  - 2026-12-09T12:41:43 proposed by the author
+  - 2026-12-09 extended by [I-007](#i-007)
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:41:43)
+  - Implemented by: not implemented yet
+  - Pages affected: [vision](vision.md), [roadmap](roadmap.md)
+  - Supersedes or revisits: extended by [I-007](#i-007)
 
 (i-004)=
 ### I-004 · Idea · proposed (2026-12-09)
 
 **A history of what we know, with certainty levels**
 
-- Pages affected: [vision](vision.md), [roadmap](roadmap.md)
-- Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:45:36)
-- Implemented by: not implemented yet
-- Supersedes or revisits: none
+`osos/I-004` · audience: general · Show when humanity got new arguments, when they were accepted, and how certain we are.
+
+- **Idea:** The author: "you can see when humanity has new arguments and criticism, and when it was accepted, and like whats the consensus and how many people agree with claims (like for climate change for example)" ([author's instructions](/provenance/direction.md) (2026-12-09T12:45:36)).
+- **Problem addressed:** It shows how humanity knows science changes, and that what we know is subject to change. The author suggested a certainty metric.
+- **Depends on:** A community of researchers who rate claims, and an answer to [Q-009](#q-009).
+- **Status history:**
+  - 2026-12-09T12:45:36 proposed by the author
+  - 2026-12-09 extended by [I-006](#i-006)
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:45:36)
+  - Implemented by: not implemented yet
+  - Pages affected: [vision](vision.md), [roadmap](roadmap.md)
+  - Supersedes or revisits: extended by [I-006](#i-006); see [Q-009](#q-009)
 
 (i-005)=
 ### I-005 · Idea · proposed (2026-12-09)
 
-**Verification process: human and expert review of AI-made content, factual checks against sources, and bug reports, before anything is marked reviewed**
+**Verification process**
 
-- Pages affected: [AI provenance](provenance.md), [roadmap](roadmap.md)
-- Source: author instruction, 2026-12-09
-- Implemented by: not implemented yet
-- Supersedes or revisits: none
+`osos/I-005` · audience: general · Human and expert review of AI-made content, factual checks against sources, and bug reports, before anything is marked reviewed.
+
+- **Idea:** Before OSOS is used for real, a process must exist that decides when something counts as reviewed.
+- **Problem addressed:** The author: "because of AI slop, and well, bugs" ([author's instructions](/provenance/direction.md) (2026-12-09T17:07:10)). See [Q-011](#q-011).
+- **Depends on:** Reviewers (people), and a rule for marking pages as reviewed.
+- **Status history:**
+  - 2026-12-09T17:07:10 proposed from the author's instruction
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T17:07:10); [prompt 25-followup-1: Add verification question/idea entries](/provenance/prompts/25-followup-1.md)
+  - Implemented by: not implemented yet
+  - Pages affected: [AI provenance](provenance.md), [roadmap](roadmap.md)
+  - Supersedes or revisits: answers [Q-011](#q-011) in part
 
 (i-006)=
 ### I-006 · Idea · proposed (2026-12-09)
 
-**Living knowledge: papers stay alive; every claim shows its history, counter-claims and how they were addressed, how many researchers accept it and why, and consensus statistics over time, including for contested topics**
+**Living knowledge**
 
-- Pages affected: [vision](vision.md#living-knowledge), [roadmap](roadmap.md)
-- Source: author instruction, 2026-12-09
-- Implemented by: not implemented yet
-- Supersedes or revisits: extends [I-004](#i-004).
+`osos/I-006` · audience: general · Papers stay alive; every claim shows its history, counter-claims, who accepts it and why.
+
+- **Idea:** Each claim shows its history of evidence, the counter-claims and how they were addressed, how many researchers accept it and why, and consensus statistics over time, including for contested topics.
+- **Problem addressed:** The author: "papers live, and we have the latest knowledge of human kind"; "it just transparently shows ... what are the arguments, counter arguments, how many researchers accepts" ([author's instructions](/provenance/direction.md) (2026-12-09T17:09:09)).
+- **Depends on:** [I-004](#i-004); a community of researchers; an answer to [Q-009](#q-009).
+- **Status history:**
+  - 2026-12-09T17:09:09 proposed by the author
+  - 2026-12-09 made the centre of the [vision](vision.md#living-knowledge) (commit [77ec95b](https://ososcience.duckdns.org/git/osos/osos/commit/77ec95b))
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T17:09:09)
+  - Implemented by: not implemented yet
+  - Pages affected: [vision](vision.md#living-knowledge), [roadmap](roadmap.md)
+  - Supersedes or revisits: extends [I-004](#i-004)
+
+(i-007)=
+### I-007 · Idea · proposed (2026-12-09)
+
+**Deliberative digital democracy: research and development**
+
+`osos/I-007` · audience: general · Research how to run real deliberation online, and build it.
+
+- **Idea:** A research and development effort on deliberative digital democracy. It extends the pol.is idea.
+- **Problem addressed:** How OSOS and the communities around it make decisions democratically ([Q-012](#q-012)). Further reasoning: Not recorded.
+- **Depends on:** [I-003](#i-003); [Q-013](#q-013) (people need a way in).
+- **Status history:**
+  - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)))
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening)
+  - Implemented by: not implemented yet
+  - Pages affected: [vision](vision.md)
+  - Supersedes or revisits: extends [I-003](#i-003)
+
+(i-008)=
+### I-008 · Idea · proposed (2026-12-09)
+
+**A constitution: professional legal text plus a plain version**
+
+`osos/I-008` · audience: general · A governing text in precise legal language, with a plain version everyone understands.
+
+- **Idea:** OSOS gets a constitution in two forms: professional legal text, and a plain-language version that people of any background can understand.
+- **Problem addressed:** Governance ([Q-012](#q-012)) and understanding by everyone. Further reasoning: Not recorded.
+- **Depends on:** [Q-012](#q-012); a legal professional (who: Not recorded.).
+- **Status history:**
+  - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)))
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening)
+  - Implemented by: not implemented yet
+  - Pages affected: none yet
+  - Supersedes or revisits: relates to [Q-012](#q-012)
+
+(i-009)=
+### I-009 · Idea · proposed (2026-12-09)
+
+**Democratic social media, ranked for civic solutions and common ground**
+
+`osos/I-009` · audience: general · A social platform whose ranking rewards solutions and agreement, not attention.
+
+- **Idea:** A democratic social media platform whose ranking is optimised for civic solutions and common ground.
+- **Problem addressed:** Not recorded in the author's words. The design document does not discuss it.
+- **Depends on:** [I-007](#i-007) (deliberation research).
+- **Status history:**
+  - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)))
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening)
+  - Implemented by: not implemented yet
+  - Pages affected: none yet
+  - Supersedes or revisits: relates to [I-007](#i-007)
+
+(i-010)=
+### I-010 · Idea · proposed (2026-12-09)
+
+**Idea map**
+
+`osos/I-010` · audience: general · A map of how ideas, problems, questions, decisions and projects connect.
+
+- **Idea:** A clickable map built from the links between records and projects.
+- **Problem addressed:** Finding things when there are very many ideas: "Design for a million ideas" ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 2, principle 5).
+- **Depends on:** A graph file in Git ([D-013](#d-013)).
+- **Status history:**
+  - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)))
+  - 2026-12-09 design accepted: [D-013](#d-013)
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 5
+  - Implemented by: not implemented yet
+  - Pages affected: none yet
+  - Supersedes or revisits: designed by [D-013](#d-013)
+
+(i-011)=
+### I-011 · Idea · proposed (2026-12-09)
+
+**Funding through an outside fiscal host with a public ledger**
+
+`osos/I-011` · audience: general · Money is held by an outside organisation, and everyone can read the ledger.
+
+- **Idea:** Funding goes through an outside fiscal host (the Open Collective style), with a public ledger.
+- **Problem addressed:** Today the author pays for everything. The design says: "All costs are public ... The author funds the projects for now" ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 10). Why a host: Not recorded.
+- **Depends on:** [D-018](#d-018) (open finances in Git first).
+- **Status history:**
+  - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md))); listed under "Later" in the design document
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 10
+  - Implemented by: not implemented yet
+  - Pages affected: [roadmap](roadmap.md)
+  - Supersedes or revisits: follows [D-018](#d-018)
+
+(d-001)=
+### D-001 · Decision · accepted (2026-12-09)
+
+**Interim audience levels**
+
+`osos/D-001` · audience: general · One difficulty scale anchored to published frameworks; test-reader profiles check it. Interim; not validated. Revised by [D-011](#d-011).
+
+- **Decision:** Audience levels follow one difficulty axis anchored to OECD PIAAC adult literacy levels and ISO 24495-1 plain language. A small set of test-reader profiles is used to check the levels. They are not separate versions.
+- **Context:** The first five levels were arbitrary, and the author asked for a method ([Q-001](#q-001)).
+- **Options considered:**
+  - Keep the five levels (no tech background, age 10, teenager, adult, expert). Against: the author called them arbitrary. For: they already existed.
+  - A simple scale from easy to expert, with a researcher level. Suggested by the author in [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md). For and against: Not recorded.
+  - One axis anchored to PIAAC and ISO 24495-1, validated with test readers (chosen). For: based on population studies and a standard. Against: Iran is not in PIAAC, so Farsi calibration is deferred; readability formulas are weak for Farsi; readers have not yet tested it.
+  - Persona segments from audience research (four science audiences). Used only to validate, not as versions. Why not as versions: Not recorded.
+- **Reasons:**
+  - **D-001/C1** PIAAC describes what adult readers at each proficiency level can do, from an international survey of adult reading skills. Evidence: [PIAAC measures (NCES)](https://nces.ed.gov/surveys/piaac/measure.asp) (not yet verified by a person). Counter-claims: Iran did not take part in PIAAC. Addressed: Farsi calibration is deferred; the Farsi levels follow the English ones for now.
+  - **D-001/C2** Plain language means readers can find what they need, understand it and use it. Evidence: [ISO 24495-1:2023](https://www.iso.org/standard/78907.html) (not yet verified by a person). Counter-claims: none recorded.
+  - **D-001/C3** Readability formulas are only warning signals, and a weak guide for Farsi. Evidence: [arXiv 1810.06639](https://arxiv.org/abs/1810.06639) (Persian readability work; not yet verified by a person). Counter-claims: none recorded.
+  - **D-001/C4** Test-reader profiles should validate the levels, not be separate versions of the text. Evidence: Four audience segments from research on how the public relates to science: [four science audiences, University of Zurich](https://www.ikmz.uzh.ch/en/research/divisions/science-crisis-and-risk-communication/news/new-publication-four-audiences.html) (not yet verified by a person). Counter-claims: none recorded.
+  - **D-001/C5** The first five levels were chosen by feel and were arbitrary. Evidence: The author: "This was arbitrary" ([prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)). Counter-claims: none recorded.
+- **How it was decided:** the AI planner (claude-opus-5-5) proposed it as an interim decision on 2026-12-09T17:00:15 after the author asked for a method. an AI worker (claude-sonnet-5-5) wrote it onto the site (prompt 25). Whether the author approved the scheme: Not recorded. Validation (5 readers per level per language) has not been done.
+- **Consequences:** Pages follow the levels method. Farsi calibration waits. A person must review the AI drafts of each level. [D-011](#d-011) later turns the levels from tabs into writing rules.
+- **The levels:**
+  - Source of truth: `levels.yml` in the site folder. A check script compares it with the explainer tabs and the Learn view on every build.
+  - **Easy:** PIAAC levels 1 to 2 and ISO 24495-1 plain language. About 15 words per sentence, everyday words, terms shown by example, at most 300 words. A children variant (about age 10) follows the same rules with child-friendly examples.
+  - **Standard:** PIAAC level 3. Newspaper style, terms defined, at most 600 words.
+  - **Informed:** PIAAC levels 4 to 5. An educated reader who is not a specialist: how things work, limits, numbers with their uncertainty.
+  - **Expert:** methods, citations and caveats.
+  - **Research:** not a text but the paper, method, data and code, so a reader can check or reproduce the work.
+  - An explainer has at most four text levels (easy, standard, informed, expert), plus the children variant of easy where it helps.
+- **Test readers, not versions:**
+  - P1 older adult with low literacy and low digital skills · P2 child, 10 to 12 · P3 digitally native teenager · P4 passive-supporter adult · P5 critically interested adult · P6 researcher from a neighbouring field · P7 expert.
+  - They validate the levels. They are not separate versions of the text.
+- **Validation plan (not done yet):**
+  - Five readers per level, per language.
+  - Each reader does four find, understand and use tasks: find a fact, say what it means in their own words, use it to answer a question.
+  - A level passes when at least 80% of readers get 3 of 4 tasks right.
+  - Readers give consent first. No personal data is collected. Testing with children is deferred.
+- **Limits:**
+  - Iran did not take part in PIAAC, so there is no local reference for Farsi. Calibration is deferred.
+  - An AI model drafts every level and a person must review it. Most pages still wait for that review ([AI provenance](provenance.md)).
+  - The method is a decision, not a result.
+- **Status history:**
+  - 2026-12-09 accepted as interim
+  - 2026-12-09 revised by [D-011](#d-011) (accepted for the next build)
+- **Links:**
+  - Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md); [author's instructions](/provenance/direction.md) (2026-12-09T17:03:14) (UX priority); [prompt 25-w1-navigation-decisions-levels: W1: navigation, decisions, levels](/provenance/prompts/25-w1-navigation-decisions-levels.md)
+  - Implemented by: [commits mentioning D-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-001); [0654231](https://ososcience.duckdns.org/git/osos/osos/commit/0654231)
+  - Pages affected: [how it works](how-it-works.md), [OSOS explainer](projects/osos/osos-explainer.md)
+  - Supersedes or revisits: answers [Q-001](#q-001); revisits [D-007](#d-007); revised by [D-011](#d-011)
+
+(d-002)=
+### D-002 · Decision · accepted (2026-12-09)
+
+**Comments live inside the writing editor**
+
+`osos/D-002` · audience: general · Reviewers comment where they read the draft, not in a separate tool.
+
+- **Decision:** Comments and suggestions on a paper are made inside the collaborative writing editor.
+- **Context:** The author first wondered whether comments could work like GitHub comments.
+- **Options considered:**
+  - Comments like GitHub comments. The author's first idea: "Comments i feel like can be like github comments? IDK" ([author's instructions](/provenance/direction.md) (2026-12-09T12:33:18)). Against: not recorded beyond the author's later correction.
+  - Comments inside the collaborative writing platform (chosen).
+- **Reasons:**
+  - **D-002/C1** Reviewers should comment where they read and edit the draft. Evidence: The author: "no the comments should be in the collaborative writing platform" ([author's instructions](/provenance/direction.md) (2026-12-09T12:35:29)). Counter-claims: The author's own first idea was GitHub-style comments (12:33:18). Addressed: the author corrected it two minutes later.
+- **How it was decided:** The author decided in conversation on 2026-12-09T12:35:29, correcting an AI answer that is not saved in the record. No process beyond that.
+- **Consequences:** The editor must support comments and suggestions. This is a main test in the editor comparison ([Q-002](#q-002)); Overleaf Community Edition lacks them.
+- **Status history:**
+  - 2026-12-09T12:35:29 decided
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:35:29); [process log](projects/osos/osos-process-log.md)
+  - Implemented by: [commits mentioning D-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-002)
+  - Pages affected: [how it works](how-it-works.md), [contribute](contribute.md)
+  - Supersedes or revisits: none
+
+(d-003)=
+### D-003 · Decision · accepted (2026-12-09)
+
+**No GitHub account needed to take part (email or ORCID planned)**
+
+`osos/D-003` · audience: general · Reviewers sign in with email or ORCID, never GitHub.
+
+- **Decision:** People can review and take part without a GitHub account. Email or ORCID sign-in is planned.
+- **Context:** The platform is public and built on Git. Most Git tools assume a GitHub account.
+- **Options considered:**
+  - Require a GitHub account. Against: the author does not want it: "i dont want others to need github account" ([author's instructions](/provenance/direction.md) (2026-12-09T12:34:28)).
+  - Log in with GitHub. The author was unsure: "or perhaps just logging with github? idk".
+  - Email or ORCID sign-in (chosen, as written in the [process log](projects/osos/osos-process-log.md)). Who proposed it: Not recorded.
+- **Reasons:**
+  - **D-003/C1** Requiring a GitHub account would keep reviewers out. Evidence: The author: "i dont want others to need github account" ([author's instructions](/provenance/direction.md) (2026-12-09T12:34:28)). Counter-claims: Logging in with GitHub was floated ("or perhaps just logging with github? idk"). Addressed: email or ORCID sign-in was planned instead; why is Not recorded.
+- **How it was decided:** The author decided on 2026-12-09T12:34:28. The email and ORCID wording comes from the [process log](projects/osos/osos-process-log.md).
+- **Consequences:** A self-hosted Git forge ([Forgejo](https://forgejo.org), [prompt 08](/provenance/prompts/08-git-repo-and-forgejo-for-transparency.md)) gives sign-in without GitHub. ORCID needs an API client ID once the editor is hosted ([Q-006](#q-006)). Sign-up is closed for now ([Q-013](#q-013)).
+- **Status history:**
+  - 2026-12-09T12:34:28 decided
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:34:28); [process log](projects/osos/osos-process-log.md)
+  - Implemented by: [commits mentioning D-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-003)
+  - Pages affected: [contribute](contribute.md), [how it works](how-it-works.md)
+  - Supersedes or revisits: none
+
+(d-004)=
+### D-004 · Decision · accepted (2026-12-09)
+
+**Platform first; project #0 is OSOS itself**
+
+`osos/D-004` · audience: general · The platform comes before any single research project, and it is a project too. Numbering superseded by [D-014](#d-014).
+
+- **Decision:** OSOS starts as a neutral open source, open science platform built from existing tools. The platform itself is the first project.
+- **Context:** The earlier idea (Openroot) was political. The first research project is a propaganda analysis ([wlf-propaganda](#project-wlf)).
+- **Options considered:**
+  - Start directly with the political project. Against: the author: "instead of directly making it political, we can start with as open source open science platform?" ([author's instructions](/provenance/direction.md) (2026-12-09T12:30:51)).
+  - Platform first (chosen). For: it can be shared with a supervisor and other academics, who can then become authors or reviewers; it reuses current tools ("not reinvent the wheel").
+- **Reasons:**
+  - **D-004/C1** Starting with a political project would narrow the platform. Evidence: The author: "instead of directly making it political, we can start with as open source open science platform?" ([author's instructions](/provenance/direction.md) (2026-12-09T12:30:51)). Counter-claims: none recorded.
+  - **D-004/C2** A neutral platform can be shared early with a supervisor and other academics, who can then author or review. Evidence: The author, same message: "first stage when that is run, i can share with my supervisor, and other academics". Counter-claims: none recorded.
+  - **D-004/C3** Existing tools should be used, not reinvented. Evidence: The author: "basic idea is to use current tools and not reinvent the wheel" (same message). Counter-claims: none recorded.
+- **How it was decided:** The author decided in conversation on 2026-12-09, in three messages (12:30:51, 12:33:18, 12:35:09). No analysis step is recorded.
+- **Consequences:** The home page is the platform, not a project. Project pages hang under it. The numbering "project #0, #1" was later replaced ([D-014](#d-014)).
+- **Status history:**
+  - 2026-12-09 decided
+  - 2026-12-09 numbering superseded by [D-014](#d-014) (accepted for the next build)
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:30:51), [author's instructions](/provenance/direction.md) (2026-12-09T12:33:18)
+  - Implemented by: [commits mentioning D-004](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-004); [3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5)
+  - Pages affected: [projects](projects.md), [OSOS overview](projects/osos/osos-overview.md)
+  - Supersedes or revisits: revisited by [D-014](#d-014)
+
+(d-007)=
+### D-007 · Decision · accepted (2026-12-09)
+
+**Levels × artifacts grid replaces the six layers**
+
+`osos/D-007` · audience: general · An idea is a grid of how deep (level) and what form (artifact). Revisited by [D-001](#d-001), [D-011](#d-011).
+
+- **Decision:** An idea is a grid of independent axes: level of knowledge, artifact (summary, explainer, image, video, paper, method, data, code, reviews), and language as a setting. Transparency is not a layer.
+- **Context:** The first model had six layers that mixed levels of knowledge with artifact types.
+- **Options considered:**
+  - Six layers, starting with a one-liner. Against: the author: "the idea one liner? doesnt makes sense, like different artifacts and LEVELS OF KNOWLEDGE" ([author's instructions](/provenance/direction.md) (2026-12-09T13:28:44)).
+  - Levels × artifacts grid (chosen). For: the two things are independent and a missing cell shows where help is needed ([prompt 09-followup-7: Replace six layers with levels × artifacts model](/provenance/prompts/09-followup-7.md)).
+- **Reasons:**
+  - **D-007/C1** The six layers mixed levels of knowledge with artifact types, so they cannot be one scale. Evidence: [prompt 09-followup-7: Replace six layers with levels × artifacts model](/provenance/prompts/09-followup-7.md). Counter-claims: none recorded.
+  - **D-007/C2** A one-liner is not a level of knowledge. Evidence: The author: "the idea one liner? doesnt makes sense" ([author's instructions](/provenance/direction.md) (2026-12-09T13:28:44)). Counter-claims: none recorded.
+  - **D-007/C3** Readers want both depth and form. Evidence: The author: "different levels of explanations, plus different artifacts (images, videos etc)" ([author's instructions](/provenance/direction.md) (2026-12-09T13:08:21)). Counter-claims: none recorded.
+- **How it was decided:** The author decided in conversation; the prompt calls it "User decision (supersedes the six layers model)" ([prompt 09-followup-7: Replace six layers with levels × artifacts model](/provenance/prompts/09-followup-7.md)). An AI worker (claude-sonnet-5-5) wrote the grid into the site.
+- **Consequences:** Every project page shows a grid of levels and artifacts. The scale of levels was later questioned ([Q-001](#q-001), [D-001](#d-001)) and the tabs are being retired ([D-011](#d-011)).
+- **Status history:**
+  - 2026-12-09T13:25:18 decided (13:29 prompt)
+  - 2026-12-09 revisited by [Q-001](#q-001) and [D-001](#d-001)
+  - 2026-12-09 levels as tabs retired by [D-011](#d-011) (accepted for the next build)
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T13:25:18); [prompt 09-followup-7: Replace six layers with levels × artifacts model](/provenance/prompts/09-followup-7.md)
+  - Implemented by: [commits mentioning D-007](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-007); [3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5)
+  - Pages affected: [how it works](how-it-works.md), [projects](projects.md)
+  - Supersedes or revisits: revisited by [Q-001](#q-001), [D-001](#d-001); see [D-011](#d-011)
+
+(d-011)=
+### D-011 · Decision · accepted for the next build; not yet implemented (2026-12-09)
+
+**Retire the level-tab explainers and the Learn view**
+
+`osos/D-011` · audience: general · No level choice before reading. Levels become writing rules. Revises [D-001](#d-001); fixes [P-004](#p-004).
+
+- **Decision:** The level-tab explainers and the separate Learn view are retired. Each page has one plain version first, with "go deeper" links. Audience levels stay as writing rules, not tabs.
+- **Context:** Readers had to choose a level before reading, and the Learn view was a second app ([P-004](#p-004)).
+- **Options considered:**
+  - Keep the tabs and the Learn view. Against: bad UX ([P-004](#p-004)); two navigation systems.
+  - Retire them; one plain version first, then deeper (chosen). Other options the author or planner weighed: Not recorded.
+- **Reasons:**
+  - **D-011/C1** Choosing a level before reading gives the reader no value yet. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 9, rule 2; [P-004](#p-004). Counter-claims: none recorded.
+  - **D-011/C2** One navigation system is better than a second app. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 9, rule 6. Nielsen's usability heuristics are named there as background (not yet verified). Counter-claims: none recorded.
+  - **D-011/C3** Levels still guide the writing. Evidence: [D-001](#d-001): levels method kept as writing rules. Counter-claims: none recorded.
+- **How it was decided:** The author asked for it in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). the AI planner (claude-opus-5-5) wrote it into the design document (commit [dcdadfc](https://ososcience.duckdns.org/git/osos/osos/commit/dcdadfc); marked as not yet reviewed by a person).
+- **Consequences:** Tab-based explainer pages and the Learn view are removed. Pages are rewritten as one plain version. Existing Farsi translations of the tabs fall out of date (see [D-021](#d-021)).
+- **Status history:**
+  - 2026-12-09 accepted for the next build; not yet implemented
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 8
+  - Implemented by: not implemented yet
+  - Pages affected: [OSOS explainer](projects/osos/osos-explainer.md), [how audience levels are chosen](#d-001), Learn view
+  - Supersedes or revisits: revises [D-001](#d-001); addresses [P-004](#p-004)
+
+(d-012)=
+### D-012 · Decision · accepted for the next build; not yet implemented (2026-12-09)
+
+**Images only when they enhance learning**
+
+`osos/D-012` · audience: general · An image must show a relation, process or data better than text.
+
+- **Decision:** An image is used only if it shows a relation, process or data better than text. Its caption says what it teaches, it does not restate nearby text, and it has alt text.
+- **Context:** The pages carry many generated images, with no rule for when one helps ([prompt 06](/provenance/prompts/06-osos-images-share-cards-video.md)).
+- **Options considered:**
+  - Illustrate pages freely. Against: not recorded in the author's words.
+  - Images only when they teach (chosen). Evidence: Mayer's coherence principle (extra material hurts learning). Named in the design document and not yet verified.
+- **Reasons:**
+  - **D-012/C1** An image helps only if it shows a relation, process or data better than text. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 9, rule 4. Background: Mayer's multimedia principles (not yet verified). Counter-claims: none recorded.
+- **How it was decided:** Written by the AI planner (claude-opus-5-5) in the design document from the author's evening instructions (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md))). The detailed words of the author on images: Not recorded.
+- **Consequences:** Images that only decorate are removed. Every kept image gets a teaching caption and alt text.
+- **Status history:**
+  - 2026-12-09 accepted for the next build; not yet implemented
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 9
+  - Implemented by: not implemented yet
+  - Pages affected: every page with images
+  - Supersedes or revisits: none
+
+(d-013)=
+### D-013 · Decision · accepted for the next build; not yet implemented (2026-12-09)
+
+**Idea map from a graph file in Git**
+
+`osos/D-013` · audience: general · One graph file with typed links, drawn as static SVG.
+
+- **Decision:** The idea map is built from one graph file in Git. Links are typed (`depends-on`, `supports`, `part-of`, `addresses`, `answers`, `supersedes`, `relates-to`). It is drawn as clickable static SVG, validated at build time. A text list carries the same links.
+- **Context:** Records and projects connect, and a flat list does not show how ([I-010](#i-010)).
+- **Options considered:**
+  - A hand-drawn map. Against: it falls out of date.
+  - Records and links in Git, drawn by Graphviz (chosen). For: validated at build; every node is a link; colour plus a text label for status. Other tools: Not recorded.
+- **Reasons:**
+  - **D-013/C1** A graph file validated at build time cannot have dangling or illegal links. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 5. Counter-claims: none recorded.
+  - **D-013/C2** At scale there is no single map; each page shows its neighbourhood. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 5 and principle 5. Counter-claims: none recorded.
+- **How it was decided:** The author asked for an idea map ([I-010](#i-010), the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md))). the AI planner (claude-opus-5-5) designed it.
+- **Consequences:** Every record needs a node. The build fails on dangling links.
+- **Status history:**
+  - 2026-12-09 accepted for the next build; not yet implemented
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 5
+  - Implemented by: not implemented yet
+  - Pages affected: idea map (planned)
+  - Supersedes or revisits: designs [I-010](#i-010)
+
+(d-014)=
+### D-014 · Decision · accepted for the next build; not yet implemented (2026-12-09)
+
+**Projects are peers with typed relations and stable slugs**
+
+`osos/D-014` · audience: general · No numbers, no tree. Works for a million ideas. Supersedes the numbering of [D-004](#d-004).
+
+- **Decision:** Projects are peers linked by typed relations (`depends-on`, `supports`, `part-of`, `relates-to`). They have stable readable slugs and no numbers. A project is nested only when it cannot exist outside its parent.
+- **Context:** Projects were named "project #0" and "project #1", and the sidebar did not make sense ([P-006](#p-006)).
+- **Options considered:**
+  - Numbered projects in a tree (the current "project #0, #1"). Against: no global numbering is possible at scale; a tree hides how projects relate.
+  - Peers with typed relations and slugs (chosen). For: scales; the slug never changes even if the title does.
+- **Reasons:**
+  - **D-014/C1** Global numbering and lists that only work when short do not scale to a million ideas. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 2, principle 5. Counter-claims: none recorded.
+  - **D-014/C2** Most projects are peers, so typed relations describe them better than a tree. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 3. Counter-claims: none recorded.
+- **How it was decided:** The author asked for it in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). the AI planner (claude-opus-5-5) wrote the rule into the design document (commit [dcdadfc](https://ososcience.duckdns.org/git/osos/osos/commit/dcdadfc)). It supersedes the project numbering that [D-004](#d-004) introduced.
+- **Consequences:** Projects have slugs: `osos`, `wlf-propaganda`, `explaining-propaganda`, `collaborative-editor`, `video-explanations`. Record IDs are scoped to a project (`osos/D-014`).
+- **Status history:**
+  - 2026-12-09 accepted for the next build; not yet implemented
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 3
+  - Implemented by: not implemented yet
+  - Pages affected: [projects](projects.md), sidebar
+  - Supersedes or revisits: supersedes the project numbering in [D-004](#d-004); addresses [P-006](#p-006)
+
+(d-015)=
+### D-015 · Decision · accepted for the next build; not yet implemented (2026-12-09)
+
+**Navigation and three views: read, source and history, paper**
+
+`osos/D-015` · audience: general · One navigation system, two clicks to anything important.
+
+- **Decision:** Every page links to three views: read (the wiki-style site), source and history (the Git repository) and paper (citations, PDF, versions, "cite this version"). The header is Basics, Projects, Idea map, Status, Decisions, About, Source code. Any paper, the records, the idea map, the status page and every project is at most two clicks from the home page.
+- **Context:** The author wanted findability: "IF I WANT TO FIND THE PAPER IT SHOULD BE EASY, IF I WANT TO FIND THE IDEA, OR DECISION ABOUT THINGS SHOULD BE EASY, NAVIGATION SHOULD BE EASY" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)). See [P-006](#p-006).
+- **Options considered:**
+  - Keep the current mix of sidebar, tabs and the Learn view. Against: [P-004](#p-004), [P-006](#p-006).
+  - One navigation with three views of the same content (chosen). For: readers, coders and academics each get a route. Other options: Not recorded.
+- **Reasons:**
+  - **D-015/C1** Finding a paper, an idea or a decision must be easy. Evidence: The author: "navigation should be easy" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)). Counter-claims: none recorded.
+  - **D-015/C2** Two clicks to anything important can be tested automatically. Evidence: `tools/click-test.py`, commit [0654231](https://ososcience.duckdns.org/git/osos/osos/commit/0654231). Counter-claims: none recorded.
+- **How it was decided:** The author gave the findability instruction ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)). the AI planner (claude-opus-5-5) proposed the structure in the design document.
+- **Consequences:** Navigation is rebuilt. The click test must stay at zero broken links.
+- **Status history:**
+  - 2026-12-09 accepted for the next build; not yet implemented
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T17:03:14); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 7
+  - Implemented by: not implemented yet
+  - Pages affected: every page
+  - Supersedes or revisits: addresses [P-006](#p-006)
+
+(d-016)=
+### D-016 · Decision · accepted for the next build; not yet implemented (2026-12-09)
+
+**Technical records are scoped to their project**
+
+`osos/D-016` · audience: general · Engineering records appear only in their project's engineering section.
+
+- **Decision:** Each record has an audience, general or technical. Technical records appear only inside their project's engineering section and never site-wide. Record IDs are scoped, such as `osos/D-016`.
+- **Context:** This page mixed general records with technical ones such as editor and localization choices.
+- **Options considered:**
+  - Keep one flat list. Against: general readers meet technical detail first.
+  - Scope records to projects, with an audience label (chosen).
+- **Reasons:**
+  - **D-016/C1** General readers should not meet technical records first. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 4. Further reasons: Not recorded. Counter-claims: none recorded.
+- **How it was decided:** Written by the AI planner (claude-opus-5-5) in the design document. This page applies it.
+- **Consequences:** This page is grouped by project and audience. Existing IDs keep their anchors and are read as `osos/D-001`.
+- **Status history:**
+  - 2026-12-09 accepted for the next build; applied to this page in the same build
+- **Links:**
+  - Source: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 4
+  - Implemented by: this page
+  - Pages affected: [this page](decisions.md)
+  - Supersedes or revisits: none
+
+(d-017)=
+### D-017 · Decision · accepted for the next build; not yet implemented (2026-12-09)
+
+**Every project has its own Git repository, proposal and measurable deliverables**
+
+`osos/D-017` · audience: general · No project exists without a repository, a proposal and deliverables with a measure and a due date.
+
+- **Decision:** Every project has its own Git repository `osos/<slug>`. Its page has Proposal, Deliverables (each with a measure, a due date and a status), Status, Repository, Related projects and Finances.
+- **Context:** Only the platform and the first research project had repositories ([D-006](#d-006)). The author wanted all schools of open science to be actionable and measurable.
+- **Options considered:**
+  - Repositories only for some projects. Against: transparency stops there.
+  - A repository and measurable deliverables for every project (chosen).
+- **Reasons:**
+  - **D-017/C1** Deliverables must be measurable to be actionable. Evidence: The author: "deliverables and actionable, so measurable" ([author's instructions](/provenance/direction.md) (2026-12-09T17:07:10)). Counter-claims: none recorded.
+  - **D-017/C2** Every project needs its own history. Evidence: [D-006](#d-006). Counter-claims: none recorded.
+- **How it was decided:** The author asked for it ([author's instructions](/provenance/direction.md) (2026-12-09T17:07:10) and the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md))). the AI planner (claude-opus-5-5) wrote it into the design document.
+- **Consequences:** Software projects such as the editor also get repositories. New projects need a proposal.
+- **Status history:**
+  - 2026-12-09 accepted for the next build; not yet implemented
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T17:07:10); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 3
+  - Implemented by: not implemented yet
+  - Pages affected: [projects](projects.md), [start a project](start-a-project.md)
+  - Supersedes or revisits: extends [D-006](#d-006)
+
+(d-018)=
+### D-018 · Decision · accepted for the next build; not yet implemented (2026-12-09)
+
+**Open finances per project**
+
+`osos/D-018` · audience: general · Every cost is public per project: a ledger in Git, time at a stated rate, a shared-cost rule, and privacy limits.
+
+- **Decision:** All costs are public, per project and in total. A ledger in Git records date, project, category, description, amount, currency, funder, cash or in-kind, allocation basis and evidence reference. Time is hours times the author's stated rate and is labelled in-kind. Shared costs are split monthly by hours logged. Receipts, addresses, account numbers and other personal data are never published.
+- **Context:** The author funds the projects. The Measurement school of open science asks for new ways to show value. Radical transparency covers "drafts, reviews, decisions, money, AI use" ([prompt 09-followup-5](/provenance/prompts/09-followup-5.md)).
+- **Options considered:**
+  - Keep finances private. Against: transparency.
+  - Publish totals only. Not recorded.
+  - A public ledger in Git (chosen). Later: an outside fiscal host ([I-011](#i-011)).
+- **Reasons:**
+  - **D-018/C1** All costs should be public, per project and in total. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 10 and the transparency principle (principle 2). Counter-claims: none recorded.
+  - **D-018/C2** Shared costs are split by hours logged per project. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 10. Counter-claims: Whether this is fair is open ([Q-015](#q-015)).
+  - **D-018/C3** Receipts, addresses, account numbers and other personal data are never published. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 10. Counter-claims: none recorded.
+- **How it was decided:** The author asked for open finances in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). the AI planner (claude-opus-5-5) wrote the rules into the design document. The privacy gate is extended to block the listed patterns and is never weakened.
+- **Consequences:** A ledger file and a finances page are built. Costs before the ledger starts are not in it.
+- **Status history:**
+  - 2026-12-09 accepted for the next build; not yet implemented
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 10
+  - Implemented by: not implemented yet
+  - Pages affected: [roadmap](roadmap.md), finances page (planned)
+  - Supersedes or revisits: related to [Q-015](#q-015), [I-011](#i-011)
+
+(d-019)=
+### D-019 · Decision · accepted for the next build; not yet implemented (2026-12-09)
+
+**Public visual views built from Git at publish**
+
+`osos/D-019` · audience: general · The idea map, the projects page and the status page are generated at each publish.
+
+- **Decision:** Three visual pages are built from Git at every publish: the idea map, the projects page (a graph plus one card per project) and the status page (the plan and what is being done now). Status notes that fail the privacy filter show as "(note withheld)".
+- **Context:** The author wanted a status always visible: "I want always a status there what is the plan and whats being done" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)). The existing dashboard is local and private.
+- **Options considered:**
+  - Keep the local dashboard only. Against: readers cannot see it.
+  - Public pages built from Git (chosen). For: they stay in step with the record.
+- **Reasons:**
+  - **D-019/C1** The plan and what is being done now should always be visible. Evidence: The author: "I want always a status there what is the plan and whats being done" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)). Counter-claims: none recorded.
+  - **D-019/C2** Pages built from Git stay in step with the record. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 2, principle 1. Counter-claims: none recorded.
+- **How it was decided:** The author asked for the status page ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)). The rest is by the AI planner (claude-opus-5-5) in the design document.
+- **Consequences:** The publish script builds the pages. The privacy filter runs on status notes.
+- **Status history:**
+  - 2026-12-09 accepted for the next build; not yet implemented
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T17:03:14); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 6
+  - Implemented by: not implemented yet
+  - Pages affected: status page, projects page, idea map
+  - Supersedes or revisits: uses [D-013](#d-013)
+
+(d-020)=
+### D-020 · Decision · accepted for the next build; not yet implemented (2026-12-09)
+
+**A living design document in Git**
+
+`osos/D-020` · audience: general · The design is a file in Git. A change to it names the records it implements.
+
+- **Decision:** The platform's design lives in `docs/DESIGN.md` in Git. When the platform and the document disagree, one of them is a bug: fix it or record why. Changes name the records they implement.
+- **Context:** The earlier design document (osos-project-0.md) was a private backup copy that was not versioned with the site.
+- **Options considered:**
+  - A design document outside Git. Against: no history.
+  - A design document in Git (chosen).
+- **Reasons:**
+  - **D-020/C1** Every change to the design needs a commit, a reason and a link to the record that motivated it. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section header. Counter-claims: none recorded.
+- **How it was decided:** Written by the AI planner (claude-opus-5-5) from the author's direction. Status in the file itself: "draft ... not yet reviewed by a person".
+- **Consequences:** Design changes need a commit. The document is updated in the same commit as the change it describes.
+- **Status history:**
+  - 2026-12-09T20:36 first version committed ([dcdadfc](https://ososcience.duckdns.org/git/osos/osos/commit/dcdadfc))
+  - 2026-12-09 accepted as the process for the next build
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening); [dcdadfc](https://ososcience.duckdns.org/git/osos/osos/commit/dcdadfc)
+  - Implemented by: first version: [dcdadfc](https://ososcience.duckdns.org/git/osos/osos/commit/dcdadfc)
+  - Pages affected: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md)
+  - Supersedes or revisits: none
+
+(d-021)=
+### D-021 · Decision · accepted for the next build; not yet implemented (2026-12-09)
+
+**English first, Farsi when the author asks**
+
+`osos/D-021` · audience: general · The English design is finished first. Farsi resumes on request.
+
+- **Decision:** OSOS is written and checked in English first. Farsi follows once the English design is stable and when the author asks. Every AI translation is marked as an AI draft until a native speaker reviews it.
+- **Context:** Localization (gettext PO, [D-008](#d-008)) is built, and the English pages are about to change a lot.
+- **Options considered:**
+  - Keep English and Farsi in step for every change. Against: the design is still moving; Farsi would go stale at once.
+  - English first (chosen).
+- **Reasons:**
+  - **D-021/C1** Farsi follows once the English design is stable. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section header (author's decision, 2026-12-09). Reasons: Not recorded. Counter-claims: none recorded.
+  - **D-021/C2** An AI translation is a draft until a native speaker reviews it. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 11. Counter-claims: none recorded.
+- **How it was decided:** The author decided on 2026-12-09 (the message is not yet in the instructions log).
+- **Consequences:** No Farsi files are touched in the next build. Farsi pages show the English fallback where translations are out of date.
+- **Status history:**
+  - 2026-12-09 decided by the author; applies to the next build
+- **Links:**
+  - Source: the author's decision of 2026-12-09; [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section header and section 11
+  - Implemented by: not applicable
+  - Pages affected: [translations](translations.md)
+  - Supersedes or revisits: limits [D-008](#d-008) for now
+
+(d-022)=
+### D-022 · Decision · accepted for the next build; not yet implemented (2026-12-09)
+
+**Explain from the basics: science, open science, open source, then both**
+
+`osos/D-022` · audience: general · Every reading path starts with what science is.
+
+- **Decision:** The Basics path starts from what science is (claims, evidence, doubt, correction), then open science, then open source, then why both: OSOS. Every project's "Before you read" path starts there.
+- **Context:** The author's hardest requirement is that everyone understands.
+- **Options considered:**
+  - Start with the project or the platform's mechanics. Against: the author: "START WITH OPEN SCIENCE AND OPEN SOURCE, TRANSPARENCY, ACCESSIBILITY THE IDEAAA NOT DETAILS OF IMPL" ([author's instructions](/provenance/direction.md) (2026-12-09T13:25:18)).
+  - Start from the basics of science (chosen). For: nobody is assumed to know anything.
+- **Reasons:**
+  - **D-022/C1** Everyone must be able to understand; that is the hardest requirement. Evidence: The author: "THATS LIKE THE BIG CHALLENGE HERE TO make sure everyone understands" ([author's instructions](/provenance/direction.md) (2026-12-09T17:07:10)). Counter-claims: none recorded.
+  - **D-022/C2** Start with the idea, not the details of implementation. Evidence: The author: "START WITH OPEN SCIENCE AND OPEN SOURCE, TRANSPARENCY, ACCESSIBILITY THE IDEAAA" ([author's instructions](/provenance/direction.md) (2026-12-09T13:25:18)). Counter-claims: none recorded.
+- **How it was decided:** The author asked for it in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). the AI planner (claude-opus-5-5) wrote the path into the design document.
+- **Consequences:** A Basics section is written and linked from the header. Project pages link to it.
+- **Status history:**
+  - 2026-12-09 accepted for the next build; not yet implemented
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T17:07:10); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 8
+  - Implemented by: not implemented yet
+  - Pages affected: Basics (planned), [home](index.md)
+  - Supersedes or revisits: follows [D-011](#d-011)
+
+(project-osos-engineering)=
+## OSOS engineering
+
+Technical records for the OSOS platform: editors, hosting, build tools and fixes. Audience: technical.
+
+
+(q-002)=
+### Q-002 · Question · open (2026-12-09)
+
+**Which writing and review editor?**
+
+`osos/Q-002` · audience: technical · No editor is final. A hands-on comparison is running.
+
+- **Raised by:** The author, twice: "idk i dont like fidus writer it doesnt feels like what i want" ([author's instructions](/provenance/direction.md) (2026-12-09T14:34:12)) and "maybe fidus is ok tho idk, be unbiased" ([author's instructions](/provenance/direction.md) (2026-12-09T14:37:32)).
+- **Why it matters:** The author wants "overleaf like ui so easy to write and collaborate, but under the hood git version controlled" ([author's instructions](/provenance/direction.md) (2026-12-09T14:13:14)). The editor is where papers are written and reviewed ([D-002](#d-002)).
+- **Current answer:** Open. Fidus Writer was the first candidate ([D-010](#d-010)). Overleaf Community Edition was researched: the free edition has no comments or track changes. A hands-on comparison of Fidus Writer, Nextcloud Collectives, Docmost and Overleaf CE is in progress.
+- **Status history:**
+  - 2026-12-09 Fidus Writer chosen as first candidate ([D-010](#d-010))
+  - 2026-12-09T14:34:12 author doubts it; reopened
+  - 2026-12-09T14:37:32 author asks for an unbiased comparison
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T14:34:12) and [author's instructions](/provenance/direction.md) (2026-12-09T14:37:32); [prompt 13-research-overleaf-ce-vs-fidus-with-git: Research Overleaf CE vs Fidus with Git](/provenance/prompts/13-research-overleaf-ce-vs-fidus-with-git.md); [prompt 18-install-editor-bake-off-side-by-side: Install editor bake-off side by side](/provenance/prompts/18-install-editor-bake-off-side-by-side.md)
+  - Implemented by: [commits mentioning Q-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=Q-002)
+  - Pages affected: [roadmap](roadmap.md), [OSOS process log](projects/osos/osos-process-log.md)
+  - Supersedes or revisits: reopens [D-010](#d-010)
+
+(q-006)=
+### Q-006 · Question · open (2026-12-09)
+
+**ORCID login**
+
+`osos/Q-006` · audience: technical · Does Fidus Writer's login system support ORCID as configured?
+
+- **Raised by:** Written as an open question in the [process log](projects/osos/osos-process-log.md) by an AI worker (claude-sonnet-5-5). ORCID sign-in comes from [D-003](#d-003).
+- **Why it matters:** Reviewers should sign in without GitHub. ORCID is one of the planned ways.
+- **Current answer:** Partly answered in the [process log](projects/osos/osos-process-log.md): ORCID login is supported by Fidus Writer's login system, and it needs an ORCID API client ID once the editor is hosted. Open until an editor is chosen ([Q-002](#q-002)).
+- **Status history:**
+  - 2026-12-09 recorded as open
+  - 2026-12-09 support confirmed in the process log
+- **Links:**
+  - Source: [process log](projects/osos/osos-process-log.md)
+  - Implemented by: not applicable, still open
+  - Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
+  - Supersedes or revisits: related to [D-003](#d-003), [Q-002](#q-002)
+
+(q-008)=
+### Q-008 · Question · open (2026-12-09)
+
+**Hosting**
+
+`osos/Q-008` · audience: technical · Where does the server run, who pays, and what is the backup plan?
+
+- **Raised by:** Written as an open question in the [process log](projects/osos/osos-process-log.md) by an AI worker (claude-sonnet-5-5). The author said a server may be needed: "we can also have a server if the design needs it because there need to be transparent" ([author's instructions](/provenance/direction.md) (2026-12-09T12:33:18)).
+- **Why it matters:** The public record depends on the server staying up. Costs are public ([D-018](#d-018)).
+- **Current answer:** Open. For now the static site and the read-only Git record run on the author's own server behind a public address ([D-009](#d-009)). Who pays: the author, per the design document. The backup plan: Not recorded.
+- **Status history:**
+  - 2026-12-09 recorded as open
+  - 2026-12-09T16:39:10 public address set up ([D-009](#d-009))
+- **Links:**
+  - Source: [process log](projects/osos/osos-process-log.md)
+  - Implemented by: not applicable, still open
+  - Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
+  - Supersedes or revisits: related to [D-009](#d-009), [D-018](#d-018)
+
+(p-001)=
+### P-001 · Problem · resolved (2026-12-09)
+
+**Language switch crashed**
+
+`osos/P-001` · audience: technical · Clicking the language link showed an error page.
+
+- **What happened:** The author: "farsi crashes" ([author's instructions](/provenance/direction.md) (2026-12-09T13:25:18)). Clicking the Farsi link showed "Unexpected Error Occurred — No result found for routeId routes/$" and a React hydration error ([prompt 09-followup-5: Fix Farsi crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md)).
+- **Impact:** Readers could not reach the Farsi site by the switch.
+- **Fix:** The English app treated the link as an internal route. The fix: force a full page load with absolute URLs, then check by clicking in a headless browser in both directions. Later replaced by the proper localization of [D-008](#d-008).
+- **Status history:**
+  - 2026-12-09T13:25:18 reported
+  - 2026-12-09T13:25:57 fix prompted
+  - 2026-12-09 resolved
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T13:25:18); [prompt 09-followup-5: Fix Farsi crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md)
+  - Implemented by: [commits mentioning P-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-001)
+  - Pages affected: [translations](translations.md)
+  - Supersedes or revisits: none
+
+(p-002)=
+### P-002 · Problem · resolved (2026-12-09)
+
+**Public pages linked to local addresses**
+
+`osos/P-002` · audience: technical · Contribution pages pointed to addresses that only work on the author's machine.
+
+- **What happened:** The author: "dude ways to contribute with local address? bruh? say we are testing things" ([author's instructions](/provenance/direction.md) (2026-12-09T16:42:34)) and "eng to fa goes to localhost dude proper" ([author's instructions](/provenance/direction.md) (2026-12-09T16:45:16)).
+- **Impact:** Public readers hit dead links to the author's private editor.
+- **Fix:** Every local address was removed from the public pages. A testing-phase notice was added to every page. Checked by grepping the sources and the built HTML for local addresses ([prompt 20-followup-3: Testing-phase wording; no local addresses](/provenance/prompts/20-followup-3.md); [prompt 20-followup-1: Public hosting URLs and learn/ in build](/provenance/prompts/20-followup-1.md)). The count reported by the worker: Not recorded.
+- **Status history:**
+  - 2026-12-09T16:42:34 reported
+  - 2026-12-09 resolved
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:42:34) and [author's instructions](/provenance/direction.md) (2026-12-09T16:45:16); [prompt 20-followup-3: Testing-phase wording; no local addresses](/provenance/prompts/20-followup-3.md)
+  - Implemented by: [commits mentioning P-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-002); [f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd)
+  - Pages affected: [contribute](contribute.md), [about](about.md)
+  - Supersedes or revisits: none
+
+(p-003)=
+### P-003 · Problem · resolved (2026-12-09)
+
+**The Git record failed to load its files under /git/**
+
+`osos/P-003` · audience: technical · The forge pages showed an asset error when served under a path.
+
+- **What happened:** The author pasted the error: "Failed to load asset files ... Please make sure the asset files can be accessed" ([author's instructions](/provenance/direction.md) (2026-12-09T16:44:29)).
+- **Impact:** The public Git record was unusable.
+- **Fix:** Not recorded. No prompt for the fix is saved.
+- **Status history:**
+  - 2026-12-09T16:44:29 reported
+  - 2026-12-09 resolved
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:44:29)
+  - Implemented by: [commits mentioning P-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-003)
+  - Pages affected: [how it works](how-it-works.md)
+  - Supersedes or revisits: none
+
+(i-001)=
+### I-001 · Idea · proposed (2026-12-09)
+
+**MCP server so AI assistants can navigate OSOS (read-only)**
+
+`osos/I-001` · audience: technical · A public, read-only server that AI assistants can connect to.
+
+- **Idea:** A read-only MCP (Model Context Protocol) server with tools to search pages, read a page in a language, list projects and records, and read history and provenance.
+- **Problem addressed:** The author wanted people's AI assistants to help navigate and find related things (request C in [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)).
+- **Depends on:** A public route (the author must add it with a script run with administrator rights); the built site data.
+- **Status history:**
+  - 2026-12-09T17:00:15 proposed
+  - 2026-12-09 first read-only version built ([baf5c6b](https://ososcience.duckdns.org/git/osos/osos/commit/baf5c6b)); not yet publicly routed
+- **Links:**
+  - Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)
+  - Implemented by: first version: [baf5c6b](https://ososcience.duckdns.org/git/osos/osos/commit/baf5c6b)
+  - Pages affected: [roadmap](roadmap.md)
+  - Supersedes or revisits: none
+
+(d-005)=
+### D-005 · Decision · accepted (2026-12-09)
+
+**MyST for the public site (PubPub ruled out)**
+
+`osos/D-005` · audience: technical · The site is built with MyST Markdown.
+
+- **Decision:** The public site is written in MyST Markdown and built to static HTML.
+- **Context:** The platform needed a public site that reads from Git. The author said to use current tools: "basic idea is to use current tools and not reinvent the wheel" ([author's instructions](/provenance/direction.md) (2026-12-09T12:30:51)).
+- **Options considered:**
+  - PubPub. Ruled out: its legacy service becomes read-only after 31 Dec 2026 ([process log](projects/osos/osos-process-log.md)).
+  - Quarto. Named as an option in the initial plan ("MyST or Quarto"). Why not chosen: Not recorded.
+  - MyST (chosen). Why over Quarto: Not recorded.
+- **Reasons:**
+  - **D-005/C1** PubPub cannot be used: its legacy service becomes read-only after 31 Dec 2026. Evidence: The [process log](projects/osos/osos-process-log.md) (tool research). Counter-claims: none recorded.
+  - **D-005/C2** An existing tool that builds a static site from Markdown fits the author's rule to use current tools. Evidence: The author's rule ([author's instructions](/provenance/direction.md) (2026-12-09T12:30:51)). Why MyST rather than Quarto: Not recorded. Counter-claims: Quarto was named as an alternative in the initial plan. Not recorded.
+- **How it was decided:** The AI coordinator researched and chose; the author had asked for research and for existing tools. Whether the author reviewed the choice: Not recorded.
+- **Consequences:** Pages are MyST Markdown. Translation needed a tool that handles MyST ([D-008](#d-008)).
+- **Status history:**
+  - 2026-12-09 accepted
+- **Links:**
+  - Source: [process log](projects/osos/osos-process-log.md); [prompt 01-build-myst-public-site-skeleton: Build MyST public site skeleton](/provenance/prompts/01-build-myst-public-site-skeleton.md)
+  - Implemented by: [commits mentioning D-005](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-005)
+  - Pages affected: [OSOS method](projects/osos/osos-method.md), [OSOS process log](projects/osos/osos-process-log.md)
+  - Supersedes or revisits: none
+
+(d-006)=
+### D-006 · Decision · accepted (2026-12-09)
+
+**One public Git repository per project**
+
+`osos/D-006` · audience: technical · Every project's history is public in its own repository.
+
+- **Decision:** Each project has its own public Git repository, and the site is built from them.
+- **Context:** The author found that revisions on the first site were not transparent.
+- **Options considered:**
+  - No Git, files edited in place. Against: the author: "here revisions are not transparent" ([author's instructions](/provenance/direction.md) (2026-12-09T13:16:24)).
+  - One repository for everything. Not recorded as considered.
+  - One repository per project (chosen).
+- **Reasons:**
+  - **D-006/C1** Revisions on the first site were not transparent without Git. Evidence: The author: "here revisions are not transparent" ([author's instructions](/provenance/direction.md) (2026-12-09T13:16:24)). Counter-claims: none recorded.
+  - **D-006/C2** Each project, including the thesis, needs its own repository. Evidence: The author: "i like the git os os, for the idea, code, all, nice, with logs, for the thesis also needs a repo you know" ([author's instructions](/provenance/direction.md) (2026-12-09T13:26:32)). Counter-claims: none recorded.
+- **How it was decided:** The author decided in conversation. an AI worker (claude-sonnet-5-5) built the repositories ([prompt 08-git-repo-and-forgejo-for-transparency: Git repo and Forgejo for transparency](/provenance/prompts/08-git-repo-and-forgejo-for-transparency.md) and [prompt 10-create-project-1-git-repository: Create project #1 Git repository](/provenance/prompts/10-create-project-1-git-repository.md)).
+- **Consequences:** The first research project's pages come from its own repository at build time. The history of the thesis before 2026-12-09 stays private until the paper is published.
+- **Status history:**
+  - 2026-12-09T13:26:32 decided
+  - 2026-12-09 extended by [D-017](#d-017) (every project)
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T13:26:32); [prompt 10-create-project-1-git-repository: Create project #1 Git repository](/provenance/prompts/10-create-project-1-git-repository.md); [process log](projects/osos/osos-process-log.md)
+  - Implemented by: [commits mentioning D-006](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006); [c5a08ec](https://ososcience.duckdns.org/git/osos/osos/commit/c5a08ec)
+  - Pages affected: [projects](projects.md), [OSOS process log](projects/osos/osos-process-log.md)
+  - Supersedes or revisits: extended by [D-017](#d-017)
+
+(d-008)=
+### D-008 · Decision · accepted (2026-12-09)
+
+**Localization with gettext and po4a, served at /en and /fa**
+
+`osos/D-008` · audience: technical · Translations are PO files; English is the source.
+
+- **Decision:** English MyST pages are the source. Translations are gettext PO files extracted and merged with po4a, served under /en and /fa. Untranslated text falls back to English.
+- **Context:** The first Farsi version was a hand-copied second site. The author called it "badly implemented" and said "eng to fa goes to localhost dude proper" ([author's instructions](/provenance/direction.md) (2026-12-09T16:45:16)).
+- **Options considered:**
+  - The hand-copied Farsi site (replaced). Against: wrong language and direction attributes; the language switch always went to the home page.
+  - mdpo, po4a or translate-toolkit, tested on three hard pages ([prompt 20-proper-i18n-for-site-gettext-po: Proper i18n for site (gettext/PO)](/provenance/prompts/20-proper-i18n-for-site-gettext-po.md)). po4a was chosen. Why po4a won the test: Not recorded.
+  - Sphinx with sphinx-intl for both languages. The fallback if no tool worked. Not used.
+- **Reasons:**
+  - **D-008/C1** The hand-copied Farsi site had the wrong `lang` and direction, no hreflang, and a switch that always went to the home page. Evidence: The current-state check in [prompt 20-proper-i18n-for-site-gettext-po: Proper i18n for site (gettext/PO)](/provenance/prompts/20-proper-i18n-for-site-gettext-po.md). Counter-claims: none recorded.
+  - **D-008/C2** Segment-level gettext PO files in Git are the standard way to translate, with fallback to English. Evidence: Same prompt. The spike report that compared the tools is not saved. Counter-claims: Which tool: mdpo, po4a or translate-toolkit. Addressed: po4a was chosen after a spike; why it won is Not recorded.
+- **How it was decided:** An AI worker ran a spike and chose (the report is not saved). The author asked for it, and whether the author reviewed the choice: Not recorded.
+- **Consequences:** Every page needs a translation upkeep step. Stale translations are marked. Under [D-021](#d-021) Farsi work is paused.
+- **Status history:**
+  - 2026-12-09T16:37:58 task started
+  - 2026-12-09 accepted ([f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd))
+  - 2026-12-09 paused by [D-021](#d-021) (English first)
+- **Links:**
+  - Source: [prompt 20-proper-i18n-for-site-gettext-po: Proper i18n for site (gettext/PO)](/provenance/prompts/20-proper-i18n-for-site-gettext-po.md)
+  - Implemented by: [commits mentioning D-008](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-008); [f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd)
+  - Pages affected: [translations](translations.md), [how it works](how-it-works.md)
+  - Supersedes or revisits: limited by [D-021](#d-021)
+
+(d-009)=
+### D-009 · Decision · accepted (2026-12-09)
+
+**Public hosting: static site and read-only Git record; editors stay private while testing**
+
+`osos/D-009` · audience: technical · Only the finished site and the Git history are public.
+
+- **Decision:** Only the static site and a read-only Git record are public, at the author's own domain. The editors and the dashboard stay private while testing.
+- **Context:** The author had a subdomain ready and asked to put the project on the web.
+- **Options considered:**
+  - Keep everything local. Against: the author wanted it on the web.
+  - Public static site and Git record, editors private (chosen). Why editors stay private: Not recorded.
+- **Reasons:**
+  - **D-009/C1** The project can go on the web at the author's own domain. Evidence: The author: "we can also bring the project with duckdns to web with ssl" ([author's instructions](/provenance/direction.md) (2026-12-09T16:39:10)). Counter-claims: none recorded.
+  - **D-009/C2** Editors and the dashboard stay private while testing. Evidence: Not recorded. Counter-claims: none recorded.
+- **How it was decided:** The author asked for the web address; the AI coordinator set the scope ("Coordinator update" in [prompt 20-followup-1: Public hosting URLs and learn/ in build](/provenance/prompts/20-followup-1.md)).
+- **Consequences:** Public pages must not link to private tools ([P-002](#p-002)). Accounts are closed ([Q-013](#q-013)).
+- **Status history:**
+  - 2026-12-09T16:39:10 asked by the author
+  - 2026-12-09 accepted
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:39:10); [prompt 20-followup-1: Public hosting URLs and learn/ in build](/provenance/prompts/20-followup-1.md)
+  - Implemented by: [commits mentioning D-009](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-009)
+  - Pages affected: [roadmap](roadmap.md), [how it works](how-it-works.md)
+  - Supersedes or revisits: none
+
+(d-010)=
+### D-010 · Decision · accepted (2026-12-09)
+
+**Fidus Writer chosen as first editor candidate**
+
+`osos/D-010` · audience: technical · A first candidate to test, not a final choice. Reopened by [Q-002](#q-002).
+
+- **Decision:** Fidus Writer is the first editor candidate to test.
+- **Context:** The author wanted an Overleaf-like editor with Git underneath, and had asked for research.
+- **Options considered:**
+  - Fidus Writer (chosen as candidate). For: the initial plan says "Fidus Writer leads".
+  - Overleaf Community Edition. Against: the free edition has no comments or track changes.
+  - Nextcloud Collectives and Docmost. Compared later ([Q-002](#q-002)). Reasons: Not recorded.
+- **Reasons:**
+  - **D-010/C1** Fidus Writer leads on the research criteria (real-time editing, comments, citations, export). Evidence: The initial plan ("Fidus Writer leads") and the [process log](projects/osos/osos-process-log.md). Details: Not recorded. Counter-claims: The author did not like it (14:34:12). Addressed: an unbiased comparison was requested ([Q-002](#q-002)).
+- **How it was decided:** The AI coordinator chose it after research. The author then said he did not like it (14:34:12) and asked for an unbiased comparison (14:37:32) ([prompt 17-followup-1: Include Fidus Writer on equal terms](/provenance/prompts/17-followup-1.md)).
+- **Consequences:** A local test install of Fidus Writer 4.1.23 exists. The comparison continues.
+- **Status history:**
+  - 2026-12-09 chosen as candidate
+  - 2026-12-09T14:34:12 doubted by the author
+  - 2026-12-09 reopened by [Q-002](#q-002)
+- **Links:**
+  - Source: [process log](projects/osos/osos-process-log.md); [author's instructions](/provenance/direction.md) (2026-12-09T14:34:12) and [author's instructions](/provenance/direction.md) (2026-12-09T14:37:32); [prompt 17-followup-1: Include Fidus Writer on equal terms](/provenance/prompts/17-followup-1.md)
+  - Implemented by: [commits mentioning D-010](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-010)
+  - Pages affected: [OSOS process log](projects/osos/osos-process-log.md), [roadmap](roadmap.md)
+  - Supersedes or revisits: reopened by [Q-002](#q-002)
 
 (project-wlf)=
-## Project #1: Woman Life Freedom propaganda
+## wlf-propaganda: Woman Life Freedom propaganda
 
 No entries yet. Questions, decisions and ideas for this project will be added here.
 

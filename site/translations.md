@@ -15,11 +15,12 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 1108 sentences translated (1108 of them AI drafts not yet reviewed by a person, 0 reviewed), 1 fuzzy, 911 untranslated.
+Whole language: 1006 sentences translated (1006 of them AI drafts not yet reviewed by a person, 0 reviewed), 148 fuzzy, 1348 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
 | [index.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/index.po) | 36 / 0 / 0 | 36 | 0 |
+| [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-science.po) | 30 / 0 / 0 | 30 | 0 |
 | [projects.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects.po) | 17 / 0 / 0 | 17 | 0 |
 | [projects/osos/osos-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-overview.po) | 15 / 0 / 0 | 15 | 0 |
 | [projects/osos/osos-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-explainer.po) | 74 / 0 / 0 | 74 | 0 |
@@ -35,10 +36,8 @@ Whole language: 1108 sentences translated (1108 of them AI drafts not yet review
 | [projects/wlf-propaganda/wlf-method.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-method.po) | 34 / 0 / 0 | 34 | 0 |
 | [projects/wlf-propaganda/wlf-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-data.po) | 16 / 0 / 0 | 16 | 0 |
 | [projects/wlf-propaganda/wlf-process-log.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-process-log.po) | 16 / 0 / 0 | 16 | 0 |
-| [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 142 / 0 / 0 | 142 | 0 |
-| [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-science.po) | 30 / 0 / 0 | 30 | 0 |
-| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 51 / 1 / 0 | 51 | 0 |
-| [levels.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/levels.po) | 51 / 0 / 0 | 51 | 0 |
+| [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 92 / 146 / 437 | 92 | 0 |
+| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 50 / 2 / 0 | 50 | 0 |
 | [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 50 / 0 / 0 | 50 | 0 |
 | [start-a-project.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/start-a-project.po) | 31 / 0 / 0 | 31 | 0 |
 | [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 61 / 0 / 0 | 61 | 0 |
@@ -99,7 +98,6 @@ Derived from the design document. How they are made: see the media README (`proj
 | [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/decisions.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 25](/provenance/prompts/25-w1-navigation-decisions-levels.md) | no |
 | [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-it-works.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) | no |
 | [index.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/index.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 09](/provenance/prompts/09-followup-6.md) | no |
-| [levels.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/levels.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 25](/provenance/prompts/25-w1-navigation-decisions-levels.md) | no |
 | [projects.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) | no |
 | [projects/osos/osos-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-data.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) | no |
 | [projects/osos/osos-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-explainer.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 15](/provenance/prompts/15-update-explainers-and-learn-to-new-model.md) | no |

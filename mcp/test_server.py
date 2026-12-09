@@ -77,9 +77,13 @@ class T(unittest.TestCase):
         r = self.ok("get_record", {"id": "D-001"})
         self.assertEqual(r["type"], "decision")
         self.assertTrue(r["url"].endswith("/en/decisions/#d-001"))
-        self.assertEqual(self.ok("list_records", {"type": "decision"})["count"], 10)
-        self.assertEqual(self.ok("list_records", {"type": "Q"})["count"], 11)
+        self.assertEqual(self.ok("list_records", {"type": "decision"})["count"], 22)
+        self.assertEqual(self.ok("list_records", {"type": "Q"})["count"], 15)
         self.assertTrue(self.ok("list_records", {"project": "wlf"})["count"] >= 0)
+        d = self.ok("get_record", {"id": "D-014"})
+        for k in ("Decision", "Context", "Options considered", "Reasons", "How it was decided", "Consequences", "Status history", "Links"):
+            self.assertIn(k, d["fields"], k)
+        self.assertIn("Supersedes or revisits", d["fields"])
 
     def test_history_nav_prov_levels_projects(self):
         h = self.ok("get_history", {"slug": "roadmap"})

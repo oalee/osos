@@ -372,6 +372,7 @@ def _parse_records_text(txt):
             continue
         if line.startswith("## "):
             pname = line[3:].strip()
+            cur = None
             continue
         m = re.match(r"^\(([qpid]-\d+)\)=$", line)
         if m:
@@ -388,11 +389,19 @@ def _parse_records_text(txt):
             cur["_lines"].append(line)
     for r in recs:
         lines = r.pop("_lines")
-        fields, body = {}, []
+        fields, body, last = {}, [], None
         for l in lines:
-            fm = re.match(r"^- ([A-Za-z][A-Za-z ]*): (.*)$", l)
+            fm = re.match(r"^- (?:\*\*)?([A-Za-z][A-Za-z ]*?):(?:\*\*)?\s*(.*)$", l)
+            cm = re.match(r"^\s+(?:- )?(.*\S)\s*$", l)
             if fm:
-                fields[fm.group(1).strip()] = _md_links(fm.group(2).strip())
+                last = fm.group(1).strip()
+                fields[last] = _md_links(fm.group(2).strip())
+            elif cm and last:
+                item = cm.group(1)
+                fields[last] = (fields[last] + "\n" + _md_links(item)).strip()
+                sub = re.match(r"^([A-Za-z][A-Za-z ]*): (.*)$", item)
+                if last == "Links" and sub:
+                    fields[sub.group(1)] = _md_links(sub.group(2))
             elif l.strip():
                 body.append(l.strip())
         title, rest = "", body
@@ -654,7 +663,7 @@ def _levels_obj():
             e["variant"] = l["variant"]
         lv.append(e)
     return {"status": "interim (decision D-001); validation not yet done",
-            "decision_url": page_url("decisions", "en", "d-001"), "method_page_url": page_url("levels"),
+            "decision_url": page_url("decisions", "en", "d-001"), "method_page_url": page_url("decisions", "en", "d-001"),
             "example_url": page_url("osos-explainer"), "levels": lv}
 
 

@@ -31,7 +31,6 @@ SECTIONS = [
     ]),
     ("How it works", [
         ("en/how-it-works/", "How OSOS is built and run"),
-        ("en/levels/", "How audience levels are chosen"),
         ("en/provenance/", "AI provenance: which model and prompt made each page"),
         ("en/translations/", "Translation status of every page"),
         ("en/start-a-project/", "How to start a project"),
