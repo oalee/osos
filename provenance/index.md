@@ -87,3 +87,6 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T21:57:51 | follow-up | Graph too detailed: strict semantic zoom | (same worker) | [37-followup-2.md](prompts/37-followup-2.md) |
 | 2026-12-09T22:00:13 | follow-up | Reimagine whole UX, landing, re-evaluate all | (same worker) | [39-followup-3.md](prompts/39-followup-3.md) |
 | 2026-12-09T22:01:48 | follow-up | Evaluate MyST vs wiki engines, unbiased | (same worker) | [39-followup-4.md](prompts/39-followup-4.md) |
+| 2026-12-09T22:43:31 | task | MediaWiki trial for wiki layer | sonnet | [41-mediawiki-trial-for-wiki-layer.md](prompts/41-mediawiki-trial-for-wiki-layer.md) |
+| 2026-12-09T22:44:25 | task | Custom reader trial | sonnet | [42-custom-reader-trial.md](prompts/42-custom-reader-trial.md) |
+| 2026-12-09T22:44:36 | task | Explorations log records | opus | [43-explorations-log-records.md](prompts/43-explorations-log-records.md) |

@@ -122,11 +122,14 @@ def parse_explorations(text=None):
     """site/explorations.md -> {full id: {field: plain text}} (see EXPL_FIELDS)."""
     if text is None:
         text = open(im.EXPLORATIONS, encoding="utf-8").read() if os.path.exists(im.EXPLORATIONS) else ""
-    out, cur, short = {}, None, None
+    out, cur, short, last = {}, None, None, None
     for line in text.splitlines():
         m = re.match(r"^### (E-\d+) · ", line)
         if m:
-            short, cur = m.group(1), None
+            short, cur, last = m.group(1), None, None
+            continue
+        if cur is not None and last and re.match(r"^\s+\S", line):      # indented continuation (a numbered sub-list)
+            cur[last] = (cur[last] + " " + plain(line.strip())).strip()
             continue
         m = re.match(r"^`([a-z][a-z0-9-]*)/(E-\d+)` · outcome: \*\*[a-z-]+\*\*(?: · (.*))?$", line)
         if m and m.group(2) == short:
@@ -137,7 +140,10 @@ def parse_explorations(text=None):
             continue
         m = re.match(r"^- \*\*([^*]+?):\*\*\s*(.*)$", line)
         if m and cur is not None and m.group(1) in EXPL_FIELDS:
-            cur[EXPL_FIELDS[m.group(1)]] = plain(m.group(2))
+            last = EXPL_FIELDS[m.group(1)]
+            cur[last] = plain(m.group(2))
+        elif line.strip() == "" or not line.startswith(" "):
+            last = None
     return out
 
 

@@ -402,3 +402,23 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > like i dont know if MyST is the best soltuon for this thing we want? maybe more wikipedia like? but dont be biased based only on me
 
+**2026-12-09T22:43:04**
+
+> yes i want public edidint in browser
+
+**2026-12-09T22:44:06**
+
+> also yes custom read can be explored, so we explore ideas, and kinda wanna also recrod which ideas was explored, what came, and what was dropped
+
+**2026-12-09T22:45:18**
+
+> i am going to sleep, make sure eeverything is preiodically commited, and u work until tomorrow when i wake up. also its onyl requirmetn farsi eng doesnt makes sense, all langueages, and those are frist 2 (well first eng then we do auto translatie)
+
+**2026-12-09T22:47:31**
+
+> if udont have any things to do, u can translate, but like wiki already has translations kinda
+
+**2026-12-09T22:47:31**
+
+> technically we should optmize to reusing, but if something doesnt do it, we can fork and extend you know, or if nothing applies, create a new platform for our goals
+

@@ -281,6 +281,8 @@ project:
           hidden: true
     - title: "Ideas & decisions"
       file: decisions.md
+    - title: "Explorations"
+      file: explorations.md
     - title: "Explore"
       url: https://ososcience.duckdns.org/explore/
     - file: idea-map.md

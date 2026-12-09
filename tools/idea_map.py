@@ -400,7 +400,7 @@ def check(g, decs):
             errs.append("exploration %s: in progress but has a decided date" % full)
         for c in x.get("commits") or []:
             if not re.fullmatch(r"(?:[a-z][a-z0-9-]*:)?[0-9a-f]{7,40}", str(c)):
-                errs.append("exploration %s: commit %r is not a short sha (optionally repo:sha)" % (full, c))
+                errs.append("exploration %s: commit %r is not a short sha (optionally repo:sha); quote it in graph.yml" % (full, c))
         p = page.get(full)
         if decs is not None:
             if not p:

@@ -15,6 +15,11 @@ While sign-up is closed, only the author can add entries. Which editor will keep
 
 While we are testing, nothing on this site has been verified by a person unless it says so.
 
+(explorations-log)=
+## Explorations: what we tried
+
+Besides questions, problems, ideas and decisions, OSOS records its **explorations**: what was tried, what came of it, and what was dropped. Each has an ID with the letter **E**, such as `osos/E-005`, and an outcome: kept, changed, dropped or in progress. Dropped features leave the site, but the attempt stays on record, because a failed attempt is knowledge too. Examples: the level tabs and the Learn view (dropped), the static idea-map pictures (dropped for OSOS Explorer), the hand-copied Farsi site (dropped for translation files), and trials of MediaWiki and a custom reader for the wiki (in progress). Read them all in [Explorations: what we tried](explorations.md).
+
 (project-osos)=
 ## OSOS platform: general
 
