@@ -1,3 +1,11 @@
+---
+options:
+  provenance:
+    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+    prompt: provenance/prompts/05-osos-explainer-levels-and-farsi.md
+    human_reviewed: false
+---
+
 # OSOS explained
 
 **OSOS is a website where research is written, checked and explained in the open, so anyone can see how it was made and what it found.**
@@ -128,3 +136,8 @@ The MVP gate is one supervisor review round completed in the editor and at least
 
 - Learn how to help in [How to contribute](../../contribute.md).
 - See the project overview on the [project page](osos-overview.md).
+
+<!-- provenance-footer -->
+---
+
+*Made with AI (model claude-sonnet-5-5) from [prompt 05](/provenance/prompts/05-osos-explainer-levels-and-farsi.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/osos/osos-explainer.md) · [AI provenance](provenance.md)*

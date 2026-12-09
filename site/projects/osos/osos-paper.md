@@ -1,3 +1,11 @@
+---
+options:
+  provenance:
+    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+    prompt: provenance/prompts/03-fill-osos-project-0-site-pages.md
+    human_reviewed: false
+---
+
 # Full paper: OSOS design document (project #0)
 
 :::{note}
@@ -50,6 +58,8 @@ The public use case shapes the design from day one:
 - Readers can **ask a question or flag an error** on the explainer. Good questions flow back to the authors as input.
 
 ## The layers of an idea
+
+*Superseded on 2026-12-09 by the levels × artifacts model, see [How it works](../../how-it-works.md).*
 
 Every project on OSOS, including OSOS itself, is published as the same six layers. The public mostly reads layers 1 and 2; researchers work mainly in layers 3 to 6. Each layer links to the next, so anyone can go as deep as they want.
 
@@ -337,3 +347,8 @@ The same graph can carry almost any shared project:
 - [Knowledge Futures June 2025 update](https://www.knowledgefutures.org/updates/2025-06-update/); [PubPub migration FAQ](https://help.knowledgefutures.org/migration-faq)
 - [Oleafly](https://github.com/Oleafly/Oleafly)
 - IPCC: [AR5 guidance note on uncertainties](https://www.ipcc.ch/site/assets/uploads/2017/08/AR5_Uncertainty_Guidance_Note.pdf); [Carbon Brief: AR6 vs AR5](https://www.carbonbrief.org/ipcc-how-the-ar6-wg1-summary-for-policymakers-compares-to-its-predecessor); [Axios: from "probable" to "unequivocal"](https://www.axios.com/2021/08/10/ipcc-climate-report-global-warming-climate-change)
+
+<!-- provenance-footer -->
+---
+
+*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/osos/osos-paper.md) · [AI provenance](provenance.md)*

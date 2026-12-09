@@ -1,3 +1,11 @@
+---
+options:
+  provenance:
+    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+    prompt: provenance/prompts/03-fill-osos-project-0-site-pages.md
+    human_reviewed: false
+---
+
 # Data and code
 
 :::{important}
@@ -20,3 +28,8 @@ OSOS follows the open-science rule that data and code are open where possible. T
 Backups follow the same rule: the Git repository, Zenodo and a local Markdown copy mean no single service holds the only copy.
 
 Content is licensed under CC BY 4.0, and data and results follow the FAIR principles.
+
+<!-- provenance-footer -->
+---
+
+*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/osos/osos-data.md) · [AI provenance](provenance.md)*

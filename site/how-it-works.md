@@ -1,28 +1,43 @@
 ---
 title: How it works
+options:
+  provenance:
+    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+    prompt: provenance/prompts/09-restructure-site-language-as-setting.md
+    human_reviewed: false
 ---
 
 # How it works
 
+## The principles
+
+OSOS is built on open science, open source, radical transparency and accessibility. The [home page](index.md) explains these values. In short:
+
+- **Open science and open source.** Knowledge, code and data are free to read and reuse, and the tools are open and can be self-hosted.
+- **Transparency.** Not only the results but the whole process is public: drafts, reviews, decisions, money and the use of AI.
+- **Accessibility.** Free to read, with no account, in plain language at several levels and in people's own language.
+
+The rest of this page shows how OSOS puts these principles into practice.
+
 OSOS has two faces. The **collaborative workspace** is where researchers write, comment and review. The **public education site** (this site) is where anyone can learn from the same work at the depth they choose. Reviewers never need to see Git, and public readers never need an account.
 
-## The six layers of an idea
+## Levels, artifacts and language
 
-Every project on OSOS, including OSOS itself, is published as the same six layers. The public mostly reads layers 1 and 2; researchers work mainly in layers 3 to 6. Each layer links to the next.
+An idea on OSOS is not a stack of layers. It is a grid with independent axes, and a reader picks a cell.
 
-:::{figure} projects/osos/media/layers-en.png
-:alt: The six layers of an idea, from one-liner to process log.
-The six layers of an idea.
-:::
+| Axis | Choices |
+| --- | --- |
+| Level of knowledge (how deep) | No background, child, curious teen, informed adult, expert, researcher (can reproduce) |
+| Artifact (what form) | Summary, explainer text, image or infographic, video, interactive, paper, method, data, code, reviews and discussion |
+| Language | A site setting: Farsi, English, more later |
 
-1. **One-liner:** the claim in a sentence.
-2. **Explainer:** plain language with visuals, in English and later Farsi and other languages.
-3. **Full paper:** written in the workspace editor and exported to the journal's LaTeX template.
-4. **Method and experiments:** interactive results, parameter choices, sensitivity checks, and reproducible runs.
-5. **Data and code:** open where possible. Where the data is private, outsiders send code that runs on it (code-to-data).
-6. **Process log:** every suggestion, comment, problem, fix and decision, with who made it and when.
+A short summary exists for each level, rather than as a layer of its own. Each project page shows which cells exist and which are missing. Missing cells are where help is needed.
+
+Transparency is not an axis. Every artifact in every cell carries its history, which person or AI made it, the prompt, its review status and the version of its source.
 
 ## The workflow
+
+Writing, comments, suggestions and review all happen in the shared editor (Fidus Writer). You sign in there with email or ORCID. The result is published to the public record automatically. The public record is read-only: nobody edits it directly. A local test editor runs at http://127.0.0.1:8000.
 
 The editor is where people work; the Git repository is the public record; everything the public sees is built from that record. The only custom code is the glue: export on publish, the site build, and the experiment runs.
 
@@ -41,15 +56,15 @@ How the pieces fit together.
 
 OSOS is run in the open from day one. Its decisions, rules, money and moderation are public, just like the research on it.
 
-- Every page has a public history of changes.
+- [Every page has a public history of changes.](http://127.0.0.1:3001/osos/osos/commits/branch/main)
 - Every suggestion, comment, problem, fix and decision is recorded in the project's process log.
 - The platform's code, design documents and decision log are public. Costs, donations and spending are to appear in a public ledger.
-- AI use is disclosed: every AI-assisted artifact says so.
+- AI use is disclosed: every page says in its footer which AI model made it and links to the exact prompt. The full list is on the [AI provenance](provenance.md) page.
 - Moderation follows a public [code of conduct](code-of-conduct.md). Moderated content is hidden with a reason, not deleted, and every moderation action is logged in public.
 
 ### Translations and media
 
-Each translation records which version of its English source it came from, who made it and who reviewed it. When the source changes, the translation is marked outdated. The status of every translation and every diagram, card and video is public on the [translation status](translations.md) page.
+Each translation records which version of its English source it came from, who made it and who reviewed it. When the source changes, the translation is marked outdated. The status of every translation and every diagram, card and video is public on the [translation status](translations.md) page, together with the AI model and prompt that made it.
 
 ## Who decides, now
 
@@ -66,3 +81,8 @@ More on the [about page](about.md).
 ## Next
 
 See the [projects](projects.md), or [start a project](start-a-project.md).
+
+<!-- provenance-footer -->
+---
+
+*Made with AI (model claude-sonnet-5-5) from [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/how-it-works.md) · [AI provenance](provenance.md)*

@@ -1,0 +1,289 @@
+# Derived media for OSOS project #0. Every file is generated from the design document by AI.
+# How: src/build.py (SVG) and src/render.sh (PNG, frames, video); see README.md, section Regenerate.
+# source_hash: first 12 hex chars of sha256 of the source. Checked by check-translations.py.
+
+- file: layers-en.png
+  kind: diagram
+  language: en
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "layers-en.svg"
+  status: outdated
+  outdated_reason: "six-layer model replaced"
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: layers-fa.png
+  kind: diagram
+  language: fa
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "layers-fa.svg"
+  status: outdated
+  outdated_reason: "six-layer model replaced"
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: how-it-works-en.png
+  kind: diagram
+  language: en
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "how-it-works-en.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: how-it-works-fa.png
+  kind: diagram
+  language: fa
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "how-it-works-fa.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: decision-cycle-en.png
+  kind: diagram
+  language: en
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "decision-cycle-en.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: decision-cycle-fa.png
+  kind: diagram
+  language: fa
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "decision-cycle-fa.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-what-en.png
+  kind: share card
+  language: en
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "card-what-en.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-what-en-wide.png
+  kind: share card
+  language: en
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "card-what-en-wide.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-what-fa.png
+  kind: share card
+  language: fa
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "card-what-fa.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-what-fa-wide.png
+  kind: share card
+  language: fa
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "card-what-fa-wide.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-layers-en.png
+  kind: share card
+  language: en
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "card-layers-en.svg"
+  status: outdated
+  outdated_reason: "six-layer model replaced"
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-layers-en-wide.png
+  kind: share card
+  language: en
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "card-layers-en-wide.svg"
+  status: outdated
+  outdated_reason: "six-layer model replaced"
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-layers-fa.png
+  kind: share card
+  language: fa
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "card-layers-fa.svg"
+  status: outdated
+  outdated_reason: "six-layer model replaced"
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-layers-fa-wide.png
+  kind: share card
+  language: fa
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "card-layers-fa-wide.svg"
+  status: outdated
+  outdated_reason: "six-layer model replaced"
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-open-science-en.png
+  kind: share card
+  language: en
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "card-open-science-en.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-open-science-en-wide.png
+  kind: share card
+  language: en
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "card-open-science-en-wide.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-open-science-fa.png
+  kind: share card
+  language: fa
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "card-open-science-fa.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-open-science-fa-wide.png
+  kind: share card
+  language: fa
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "card-open-science-fa-wide.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: osos-intro-en.mp4
+  kind: video
+  language: en
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "video-script-en.md; src/frames/en-01..07.png"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: osos-intro-fa.mp4
+  kind: video
+  language: fa
+  source: osos-project-0.md
+  source_hash: f9b4f65c5b28
+  derived_from: "video-script-fa.md; src/frames/fa-01..07.png"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false

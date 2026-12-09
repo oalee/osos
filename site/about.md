@@ -1,3 +1,11 @@
+---
+options:
+  provenance:
+    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+    prompt: provenance/prompts/01-build-myst-public-site-skeleton.md
+    human_reviewed: false
+---
+
 # About, governance and transparency
 
 OSOS is run in the open from day one. Its decisions, rules, money and moderation are public, just like the research on it.
@@ -36,3 +44,8 @@ The plan is for the community to govern through proposals later, with a second r
 - Costs, donations and spending are meant to appear in a public ledger from the first euro.
 - Platform metrics are published.
 - AI use is disclosed. Every AI-assisted artifact says so.
+
+<!-- provenance-footer -->
+---
+
+*Made with AI (model claude-sonnet-5-5) from [prompt 01](/provenance/prompts/01-build-myst-public-site-skeleton.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/about.md) · [AI provenance](provenance.md)*

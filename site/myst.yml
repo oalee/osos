@@ -7,11 +7,14 @@ project:
     content: CC-BY-4.0
   bibliography:
     - projects/wlf-propaganda/references.bib
+    - references-openscience.bib
   toc:
     - file: index.md
+    - file: what-is-open-science.md
     - file: how-it-works.md
       children:
         - file: translations.md
+        - file: provenance.md
     - file: projects.md
       children:
         - title: "#0 OSOS, the platform"
@@ -47,5 +50,5 @@ site:
   template: book-theme
   nav:
     - title: "فارسی"
-      url: /fa/
+      url: http://127.0.0.1:8091/fa/
   title: "OSOS"

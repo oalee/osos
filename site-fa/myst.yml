@@ -1,0 +1,31 @@
+version: 1
+project:
+  id: osos-site-fa
+  title: "اوسوس: منبع باز، علم باز"
+  description: پژوهشی که در برابر چشم همه نوشته، بازبینی، توضیح داده و بازتولید می‌شود.
+  bibliography:
+    - references-openscience.bib
+  license:
+    content: CC-BY-4.0
+  toc:
+    - file: index.md
+    - file: what-is-open-science.md
+    - file: how-it-works.md
+    - file: projects.md
+      children:
+        - title: "پروژه‌ی ۰: اوسوس، خود بستر"
+          file: osos-overview-fa.md
+          children:
+            - file: osos-explainer-fa.md
+    - file: start-a-project.md
+    - file: contribute.md
+    - file: code-of-conduct.md
+    - file: about.md
+site:
+  template: book-theme
+  options:
+    style: ./rtl.css
+  nav:
+    - title: English
+      url: http://127.0.0.1:8091/
+  title: "اوسوس"

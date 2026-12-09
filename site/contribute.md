@@ -1,8 +1,18 @@
+---
+options:
+  provenance:
+    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+    prompt: provenance/prompts/02-write-contribute-and-explainer-content.md
+    human_reviewed: false
+---
+
 # How to contribute
 
 You can help OSOS at any size, from asking a question to co-writing a paper. Every contribution is credited. This page explains the ways to help, how credit works, and when a contributor becomes a co-author.
 
 ## Ways to contribute
+
+Writing, comments, suggestions and review happen in the shared editor (Fidus Writer). You sign in there with email or ORCID, and the result is published to the public record automatically. A local test editor runs at http://127.0.0.1:8000.
 
 These are listed from smallest to largest. Each step is optional. Start wherever you like.
 
@@ -89,3 +99,8 @@ It also follows common authorship criteria: a substantial contribution, approval
 ## Before you start
 
 Please read the [code of conduct](code-of-conduct.md). To see how OSOS explains itself, read [OSOS explained](projects/osos/osos-explainer.md).
+
+<!-- provenance-footer -->
+---
+
+*Made with AI (model claude-sonnet-5-5) from [prompt 02](/provenance/prompts/02-write-contribute-and-explainer-content.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/contribute.md) · [AI provenance](provenance.md)*

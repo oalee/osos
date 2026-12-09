@@ -1,35 +1,42 @@
 ---
 title: Projects
+options:
+  provenance:
+    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+    prompt: provenance/prompts/09-restructure-site-language-as-setting.md
+    human_reviewed: false
 ---
 
 # Projects
 
-Every project is published as the same six layers: one-liner, explainer, full paper, method and experiments, data and code, process log. Pick a project, then go as deep as you like.
+Every project shows a grid of levels of knowledge and artifacts, so you can pick how deep to go and in what form. Missing cells are where help is wanted. See [how it works](how-it-works.md).
 
 ::::{grid} 1 1 2 2
 
 :::{card}
 :header: Project #0
-:link: projects/osos/osos-overview.md
 **OSOS, the platform**
 
 The platform studies itself. Its design, decisions and code follow the same open process as any other project.
 
 Status: early MVP; pages are being filled in.
 
-[Explainer](projects/osos/osos-explainer.md) · [Paper](projects/osos/osos-paper.md) · [Method](projects/osos/osos-method.md) · [Data](projects/osos/osos-data.md) · [Process log](projects/osos/osos-process-log.md)
+Levels: 5 of 6. Artifacts: explainer text, images, video, paper, method, process log. Missing: code.
+
+[Open the project grid](projects/osos/osos-overview.md)
 :::
 
 :::{card}
 :header: Project #1
-:link: projects/wlf-propaganda/wlf-overview.md
 **Propaganda on Twitter around Woman Life Freedom**
 
 An analysis of propaganda on Twitter around the Woman Life Freedom movement.
 
 Status: draft based on a 2023 master's thesis, being revised into a paper in the open.
 
-[Explainer](projects/wlf-propaganda/wlf-explainer.md) · [Paper](projects/wlf-propaganda/wlf-paper.md) · [Method](projects/wlf-propaganda/wlf-method.md) · [Data](projects/wlf-propaganda/wlf-data.md) · [Process log](projects/wlf-propaganda/wlf-process-log.md)
+Levels: 1 of 6 (curious teen). Artifacts: explainer text, images (in the paper), paper, method, process log. Missing: video, code.
+
+[Open the project grid](projects/wlf-propaganda/wlf-overview.md)
 :::
 
 :::{card}
@@ -40,3 +47,8 @@ Status: draft based on a 2023 master's thesis, being revised into a paper in the
 Propose an idea and see what happens next.
 :::
 ::::
+
+<!-- provenance-footer -->
+---
+
+*Made with AI (model claude-sonnet-5-5) from [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects.md) · [AI provenance](provenance.md)*

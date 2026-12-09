@@ -1,4 +1,23 @@
+---
+options:
+  provenance:
+    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+    prompt: provenance/prompts/05-osos-explainer-levels-and-farsi.md
+    source: site/projects/osos/osos-explainer.md
+    human_reviewed: false
+  translation:
+    source: site/projects/osos/osos-explainer.md
+    source_hash: 51467454fe84
+    status: machine-draft
+    translated_by: "AI draft"
+    reviewed_by: ""
+---
+
 # توضیح اوسوس (OSOS)
+
+:::{note} وضعیت ترجمه
+پیش‌نویس ماشینی، هنوز بازبینی نشده. [متن انگلیسی (منبع)](http://127.0.0.1:8091/osos-explainer/) · [وضعیت همه‌ی ترجمه‌ها](http://127.0.0.1:8091/translations/)
+:::
 
 
 **اوسوس وب‌سایتی است که در آن پژوهش در برابر چشم همه نوشته، بررسی و توضیح داده می‌شود، تا هر کسی ببیند چگونه انجام شده و به چه نتیجه‌ای رسیده است.**
@@ -125,5 +144,10 @@
 
 ## برای آشنایی بیشتر
 
-- بخوانید چگونه می‌توانید کمک کنید: [چگونه مشارکت کنیم](/contribute/) (به انگلیسی).
+- بخوانید چگونه می‌توانید کمک کنید: [چگونه مشارکت کنیم](http://127.0.0.1:8091/contribute/) (به انگلیسی).
 - نمای کلی پروژه را در [صفحه‌ی پروژه](osos-overview-fa.md) ببینید.
+
+<!-- provenance-footer -->
+---
+
+*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۵](http://127.0.0.1:8091/provenance/prompts/05-osos-explainer-levels-and-farsi.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه‌ی تغییرها](http://127.0.0.1:3001/osos/osos/commits/branch/main/site-fa/osos-explainer-fa.md) · [منشأ هوش مصنوعی](http://127.0.0.1:8091/provenance/)*

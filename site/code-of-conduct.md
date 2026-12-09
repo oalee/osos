@@ -1,3 +1,11 @@
+---
+options:
+  provenance:
+    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+    prompt: provenance/prompts/02-write-contribute-and-explainer-content.md
+    human_reviewed: false
+---
+
 # Code of conduct
 
 **Version 0.1.** This is the first version. It is itself a document on OSOS. It can be changed through the same open process as the research: anyone can suggest an edit, and each decision is recorded.
@@ -53,3 +61,8 @@ At the start, the founder moderates under this code of conduct. Later, moderatio
 ## Changing this code
 
 This is version 0.1. To suggest a change, follow the open process described on the [contribute page](contribute.md).
+
+<!-- provenance-footer -->
+---
+
+*Made with AI (model claude-sonnet-5-5) from [prompt 02](/provenance/prompts/02-write-contribute-and-explainer-content.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/code-of-conduct.md) · [AI provenance](provenance.md)*

@@ -1,3 +1,11 @@
+---
+options:
+  provenance:
+    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+    prompt: provenance/prompts/03-fill-osos-project-0-site-pages.md
+    human_reviewed: false
+---
+
 # Method and experiments
 
 OSOS is run as a scientific project. This page states the hypothesis, the first experiment and what will be measured.
@@ -50,3 +58,8 @@ These metrics test the hypothesis, so they are logged from the first review roun
 | Reviewer experience | Short survey after each review round: was it easier or harder than email, Word or Overleaf? |
 
 See the [full paper](osos-paper.md) for the design, and the [process log](osos-process-log.md) for what has happened so far.
+
+<!-- provenance-footer -->
+---
+
+*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/osos/osos-method.md) · [AI provenance](provenance.md)*

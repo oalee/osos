@@ -1,3 +1,11 @@
+---
+options:
+  provenance:
+    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+    prompt: provenance/prompts/03-fill-osos-project-0-site-pages.md
+    human_reviewed: false
+---
+
 # Process log
 
 What has actually happened on project #0, newest first.
@@ -23,3 +31,8 @@ What has actually happened on project #0, newest first.
 - [ ] **Hosting:** where does the server run, who pays, and what is the backup plan?
 - [ ] **Certainty ratings:** who assigns them, how are raters chosen, and how is the rating protected from gaming and from pressure by any camp?
 - [ ] **Name:** keep OSOS as the working name, or choose a public name now?
+
+<!-- provenance-footer -->
+---
+
+*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/osos/osos-process-log.md) · [AI provenance](provenance.md)*
