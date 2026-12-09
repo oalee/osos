@@ -232,12 +232,32 @@ def site_tr(lang):
 
 
 def add_banner(text, lang, tr):
+    """Insert the one-line testing notice AFTER the first plain paragraph below the H1 (not above it)."""
     box = ":::{important} %s\n:class: osos-testing\n%s\n:::\n" % (tr.get(BANNER["title"], BANNER["title"]), tr.get(BANNER["body"], BANNER["body"]))
     fm, rest = split_frontmatter(text)
     m = re.search(r"^# .*$", rest, flags=re.M)
     if not m:
         return fm + box + "\n" + rest
-    return fm + rest[: m.end()] + "\n\n" + box + rest[m.end():]
+    head, tail = rest[: m.end()], rest[m.end():]
+    lines = tail.split("\n")
+    depth, fence, i, end = 0, False, 0, None
+    skip = re.compile(r"^([#(<>|%+*-]|\d+\.\s|:{3,})")
+    while i < len(lines):
+        st = lines[i].strip()
+        if st.startswith("```") or st.startswith("~~~"):
+            fence = not fence
+        elif not fence and re.match(r"^:{3,}", st):
+            depth += -1 if re.match(r"^:{3,}$", st) else 1
+        elif not fence and depth == 0 and st and not skip.match(st) or (st.startswith("**") and not fence and depth == 0):
+            j = i
+            while j < len(lines) and lines[j].strip():
+                j += 1
+            end = j
+            break
+        i += 1
+    if end is None:
+        return fm + head + "\n\n" + box + tail
+    return fm + head + "\n".join(lines[:end]) + "\n\n" + box + "\n".join(lines[end:])
 
 
 def build(lang):

@@ -9,26 +9,38 @@ SITE_URL = os.environ.get("SITE_URL", "https://ososcience.duckdns.org").rstrip("
 SECTIONS = [
     ("Start here", [
         ("en/", "OSOS home: what the platform is and where to begin"),
-        ("en/what-is-science/", "Start here: what science is, in plain language"),
+        ("en/what-is-science/", "What science is, in plain language (the first page to read)"),
         ("en/what-is-open-science/", "Plain-language introduction to open science"),
         ("en/what-is-open-source/", "Plain-language introduction to open source"),
         ("en/open-source-open-science/", "Why both: how OSOS joins open science and open source"),
-        ("en/vision/", "The long-term vision: living knowledge, open review, five schools of open science together"),
-        ("en/roadmap/", "Roadmap with the current phase, what is done and what is next"),
     ]),
-    ("Projects", [
+    ("Explore", [
+        ("explore/", "OSOS Explorer: interactive idea map, projects, status and records (web app)"),
+        ("en/wiki/", "Wiki: main scientific topics, each with Wikipedia's summary, a plain version and links to OSOS items"),
+        ("en/idea-map/", "Idea map as text: how topics, problems and proposals connect"),
+    ]),
+    ("Projects and proposals", [
         ("en/projects/", "All projects"),
-        ("en/osos-overview/", "Project #0, OSOS the platform: overview"),
-        ("en/osos-paper/", "Project #0: paper"),
-        ("en/wlf-overview/", "Project #1, Woman Life Freedom propaganda: overview"),
-        ("en/wlf-explainer/", "Project #1: plain-language explainer"),
-        ("en/wlf-paper/", "Project #1: full paper (draft, revised in the open)"),
-        ("en/wlf-method/", "Project #1: method"),
-        ("en/wlf-data/", "Project #1: data and code"),
-        ("en/wlf-process-log/", "Project #1: process log"),
+        ("en/osos-overview/", "OSOS, the platform: overview"),
+        ("en/osos-paper/", "OSOS: paper"),
+        ("en/wlf-overview/", "Woman Life Freedom propaganda research: overview"),
+        ("en/wlf-explainer/", "Woman Life Freedom propaganda: plain-language explainer"),
+        ("en/wlf-paper/", "Woman Life Freedom propaganda: full paper (draft, revised in the open)"),
+        ("en/wlf-method/", "Woman Life Freedom propaganda: method"),
+        ("en/wlf-data/", "Woman Life Freedom propaganda: data and code"),
+        ("en/wlf-process-log/", "Woman Life Freedom propaganda: process log"),
+        ("en/wlf-research-methodology/", "Proposal: research methodology for the WLF dataset"),
+        ("en/wlf-labelling/", "Proposal: label the WLF tweet dataset"),
+        ("en/digital-democracy-iran/", "Proposal: digital democracy under dictatorship, Iran"),
+        ("en/video-explanations/", "Proposal: video explanations with AI"),
+        ("en/collaborative-editor/", "Proposal: collaborative writing and review editor"),
+        ("en/explaining-propaganda/", "Idea: explaining propaganda"),
     ]),
-    ("Ideas & decisions", [
-        ("en/decisions/", "Public record of questions (Q), problems (P), ideas (I) and decisions (D), each with its sources"),
+    ("Records and progress", [
+        ("en/decisions/", "Public record of questions, problems, ideas and decisions, each with its sources"),
+        ("en/explorations/", "Explorations: what was tried, what came of it, what was dropped"),
+        ("en/roadmap/", "Roadmap: what is done, what is being done, what is next"),
+        ("en/vision/", "The long-term vision"),
         ("git/osos/osos/commits/branch/main", "Read-only Git history of the site (every page version)"),
     ]),
     ("How it works", [
@@ -38,13 +50,18 @@ SECTIONS = [
         ("en/start-a-project/", "How to start a project"),
         ("en/contribute/", "How to contribute"),
         ("en/code-of-conduct/", "Code of conduct"),
-        ("versions.json", "Machine-readable Git version history of every page, with links to each version"),
-        ("nav.json", "Machine-readable page tree, project tabs and related records"),
+        ("en/about/", "About OSOS"),
+    ]),
+    ("Machine-readable data", [
+        ("api/graph.json", "The idea graph: topics, problems, proposals and links (JSON)"),
+        ("api/projects.json", "Projects (JSON)"),
+        ("api/records.json", "Questions, problems, ideas and decisions (JSON)"),
+        ("api/status.json", "Current status of the work (JSON)"),
+        ("versions.json", "Git version history of every page, with links to each version"),
+        ("nav.json", "Page tree, project tabs and related records"),
     ]),
     ("Farsi", [
         ("fa/", "Farsi home (the whole site is mirrored under /fa/, right-to-left)"),
-        ("fa/wlf-explainer/", "Farsi explainer for project #1"),
-        ("fa/roadmap/", "Farsi roadmap"),
         ("fa/translations/", "Farsi translation status (AI drafts are marked until a person reviews them)"),
     ]),
 ]
@@ -68,8 +85,10 @@ def main(dist):
                     title = json.load(open(jp, encoding="utf-8"))["frontmatter"]["title"]
                 except Exception:
                     pass
-            elif path in ("en/", "fa/"):
-                title = {"en/": "OSOS home", "fa/": "OSOS home in Farsi"}[path]
+            elif path in ("en/", "fa/", "explore/"):
+                title = {"en/": "OSOS home", "fa/": "OSOS home in Farsi", "explore/": "OSOS Explorer"}[path]
+            elif "/" not in path.strip("/") or path.startswith(("api/", "git/")) or path.endswith(".json"):
+                title = path.strip("/")
             lines.append("- [%s](%s/%s): %s" % (title, SITE_URL, path, desc))
         lines.append("")
     open(os.path.join(dist, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines))

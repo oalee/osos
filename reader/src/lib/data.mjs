@@ -1,0 +1,198 @@
+// Loads everything the reader needs from the build output of the MyST site (site/_build/html):
+//   {en,fa}/*.json   per-page mdast written by mystmd (content, references, prev/next)
+//   api/*.json       graph, records, projects, status (tools/api.py)
+//   nav.json, versions.json   page tree, records about a page, Git history (tools/nav_json.py, tools/versions.py)
+// Runs once per build. MyST remains the content compiler; this module only reads its output.
+import fs from 'node:fs';
+import path from 'node:path';
+import { flatten, textOf } from './mdast.mjs';
+
+const DIST = process.env.OSOS_DIST || path.resolve(process.cwd(), '../site/_build/html');
+export const SITE = process.env.SITE_URL || 'https://ososcience.duckdns.org';
+const FORGE = (process.env.FORGE_BASE || SITE + '/git') + '/osos/osos/commits/branch/main/';
+export const EXPLORE = '/explore/';
+export const LANGS = ['en', 'fa'];
+
+const readJson = (f, dflt) => { try { return JSON.parse(fs.readFileSync(path.join(DIST, f), 'utf8')); } catch { return dflt; } };
+const graph = readJson('api/graph.json');
+const records = readJson('api/records.json');
+const projects = readJson('api/projects.json');
+const status = readJson('api/status.json');
+export const navJson = readJson('nav.json', {});
+export const versionsJson = readJson('versions.json', {});
+
+export const KIND_LABEL = {
+  topic: 'Topic', bug: 'Bug', claim: 'Claim', 'case-study': 'Case study', proposal: 'Proposal', exploration: 'Exploration',
+  project: 'Project', work: 'Work', question: 'Question', problem: 'Problem', idea: 'Idea', decision: 'Decision',
+};
+export const KIND_ORDER = ['topic', 'bug', 'claim', 'case-study', 'proposal', 'project', 'question', 'problem', 'idea', 'decision', 'exploration', 'work'];
+
+const OUT = {
+  broader: 'Broader topics', about: 'About', cites: 'Cites', addresses: 'Addresses', supports: 'Supports',
+  contradicts: 'Contradicts', 'relates-to': 'Related', 'depends-on': 'Depends on', 'part-of': 'Part of',
+  'case-of': 'Case of', affects: 'Affects', implements: 'Implements', answers: 'Answers', supersedes: 'Supersedes',
+};
+const IN = {
+  broader: 'Narrower topics', about: 'Items about this', cites: 'Cited by', addresses: 'Addressed by',
+  supports: 'Supported by', contradicts: 'Contradicted by', 'relates-to': 'Related', 'depends-on': 'Needed by',
+  'part-of': 'Has parts', 'case-of': 'Case studies', affects: 'Affected by', implements: 'Implemented by',
+  answers: 'Answered by', supersedes: 'Superseded by',
+};
+const GROUP_ORDER = ['Broader topics', 'Narrower topics', 'Addresses', 'Addressed by', 'Supports', 'Supported by', 'Contradicts', 'Contradicted by', 'Case of', 'Case studies', 'About', 'Items about this', 'Part of', 'Has parts', 'Depends on', 'Needed by', 'Affects', 'Affected by', 'Implements', 'Implemented by', 'Answers', 'Answered by', 'Supersedes', 'Superseded by', 'Related', 'Cites', 'Cited by'];
+
+// ---------- content pages (MyST JSON)
+export const pages = { en: new Map(), fa: new Map() };
+for (const lang of LANGS) {
+  const dir = path.join(DIST, lang);
+  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+    if (!f.endsWith('.json') || f.startsWith('myst.')) continue;
+    let d; try { d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { continue; }
+    if (!d.mdast) continue;
+    const slug = f.replace(/\.json$/, '');
+    pages[lang].set(slug, { lang, slug, fm: d.frontmatter || {}, mdast: d.mdast, refs: d.references || {}, footer: d.footer || {}, loc: d.location || '' });
+  }
+}
+export const hasPage = (slug, lang = 'en') => pages[lang].has(slug);
+
+// ---------- nodes, links
+const detail = new Map();
+for (const k of ['topics', 'works', 'proposals', 'bugs', 'claims', 'case_studies', 'records', 'explorations']) for (const r of records[k] || []) detail.set(r.id, r);
+for (const p of projects.projects) detail.set(p.slug, p);
+
+export const items = []; export const byId = new Map();
+export const slugToId = new Map(); // content page slug -> node id (one identity)
+const nodeSlug = (n) => {
+  const m = /\/en\/([a-z0-9-]+)\/?$/.exec(n.url || '');
+  if (m && pages.en.has(m[1])) return m[1];
+  if (n.kind === 'topic' && pages.en.has('wiki-' + n.id.split('/')[1])) return 'wiki-' + n.id.split('/')[1];
+  if (n.kind === 'proposal' && pages.en.has(n.id.split('/')[1])) return n.id.split('/')[1];
+  return null;
+};
+for (const n of graph.nodes) {
+  const it = { ...n, ...(detail.get(n.id) || {}), real: true };
+  it.slug = nodeSlug(n);
+  if (it.slug) slugToId.set(it.slug, it.id);
+  items.push(it); byId.set(it.id, it);
+}
+export const hrefOf = (id, lang = 'en') => { const it = byId.get(id); if (!it) return `/${lang}/`; return it.slug ? `/${lang}/${it.slug}/` : `/${lang}/item/${id}/`; };
+export const itemPages = items.filter((i) => !i.slug);
+
+export const out = new Map(); export const inn = new Map();
+for (const l of graph.links) {
+  if (!byId.has(l.from) || !byId.has(l.to)) continue;
+  (out.get(l.from) || out.set(l.from, []).get(l.from)).push(l);
+  (inn.get(l.to) || inn.set(l.to, []).get(l.to)).push(l);
+}
+
+export const snippet = (t, n = 150) => { t = (t || '').trim(); if (t.length <= n) return t; return t.slice(0, t.lastIndexOf(' ', n)) + '…'; };
+export const firstSentences = (text, n = 2) => (text.match(/[^.!?]+[.!?]+(\s|$)/g) || [text]).slice(0, n).join('').trim();
+const escH = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const text = (h) => ({ short: `<p>${escH(h)}</p>`, full: `<p>${escH(h)}</p>` });
+
+// ---------- versions of items WITHOUT a content page (reader setting); items with a page get theirs from the page (see page.mjs)
+for (const it of items) {
+  it.historyPath = 'site/map/graph.yml';
+  it.versions = {};
+  const V = it.versions;
+  it.prov = { label: 'AI draft, not yet reviewed' };
+  if (it.kind === 'topic') {
+    if (it.definition) { V.plain = text(it.definition); if (it.source_url) V.expert = { short: V.plain.short, full: `<p>${escH(it.definition)}</p><p>Source: <a href="${escH(it.source_url)}" rel="noopener">${escH(it.source_url)}</a></p>` }; }
+  } else if (['question', 'problem', 'idea', 'decision', 'exploration'].includes(it.kind)) {
+    const fields = Object.entries(it.fields || {}).map(([k, v]) => `<dt>${escH(k)}</dt><dd>${escH(v)}</dd>`).join('');
+    const claims = (it.claims || []).map((c) => `<li>${escH(c.text)}</li>`).join('');
+    V.plain = { short: `<p>${escH(it.summary || '')}</p>`, full: `<p>${escH(it.summary || '')}</p>${fields ? `<dl class="fields">${fields}</dl>` : ''}${claims ? `<h4>Claims in this record</h4><ul>${claims}</ul>` : ''}` };
+    it.historyPath = it.kind === 'exploration' ? 'site/explorations.md' : 'site/decisions.md';
+  } else if (['bug', 'claim', 'case-study'].includes(it.kind)) {
+    const srcs = (it.sources || []).map((s) => byId.get(s)).filter(Boolean);
+    V.plain = text(it.summary || '');
+    if (srcs.length) V.expert = { short: V.plain.short, full: `<p>${escH(it.summary)}</p><h4>Sources</h4><ul>${srcs.map((w) => `<li><a href="{L}${w.slug ? '/' + w.slug : '/item/' + w.id}/">${escH(w.title)}</a> (${escH(w.authors || '')}, ${escH(w.year || '')})</li>`).join('')}</ul>` };
+  } else if (it.kind === 'work') {
+    V.plain = text(it.summary || '');
+    if (it.doi) V.expert = { short: V.plain.short, full: `<p>${escH(it.summary)}</p><p>DOI: <a href="https://doi.org/${escH(it.doi)}" rel="noopener">${escH(it.doi)}</a></p>` };
+    it.prov.label = 'Reference (from the bibliography)';
+  }
+}
+
+// ---------- derived per-item helpers
+export function groups(it, cap = 10) {
+  const g = new Map();
+  const put = (label, other) => { (g.get(label) || g.set(label, []).get(label)).push(other); };
+  for (const l of out.get(it.id) || []) put(OUT[l.type] || l.type, byId.get(l.to));
+  for (const l of inn.get(it.id) || []) put(IN[l.type] || l.type, byId.get(l.from));
+  return [...g.entries()].sort((a, b) => (GROUP_ORDER.indexOf(a[0]) + 1 || 99) - (GROUP_ORDER.indexOf(b[0]) + 1 || 99))
+    .map(([label, arr]) => ({ label, total: arr.length, rows: arr.slice(0, cap) }));
+}
+export function argumentsOf(it) {
+  const pro = [], con = [];
+  for (const l of inn.get(it.id) || []) { const o = byId.get(l.from); if (o?.kind === 'claim') (l.type === 'supports' ? pro : l.type === 'contradicts' ? con : []).push(o); }
+  for (const l of out.get(it.id) || []) { const o = byId.get(l.to); if (it.kind === 'claim' && l.type === 'supports') pro.push({ ...o, _note: 'this claim supports' }); if (it.kind === 'claim' && l.type === 'contradicts') con.push({ ...o, _note: 'this claim contradicts' }); }
+  return { pro, con };
+}
+export function timelineOf(it) {
+  const rows = [];
+  if (it.date) rows.push({ when: it.date, what: `${KIND_LABEL[it.kind]} recorded`, status: it.status });
+  const ws = new Set();
+  for (const l of [...(inn.get(it.id) || []), ...(out.get(it.id) || [])]) {
+    const o = byId.get(l.from === it.id ? l.to : l.from);
+    if (o?.kind === 'work' && o.year) ws.add(o);
+  }
+  for (const w of ws) rows.push({ when: String(w.year), what: w.title, id: w.id, by: w.authors });
+  if (it.kind === 'project' && it.updated) rows.push({ when: it.updated.slice(0, 10), what: 'Last change to the project' });
+  return rows.sort((a, b) => a.when.localeCompare(b.when));
+}
+export function breadcrumb(it) {
+  const chain = []; let cur = it; const seen = new Set();
+  while (cur && !seen.has(cur.id)) {
+    seen.add(cur.id);
+    const up = (out.get(cur.id) || []).find((l) => l.type === 'broader' || (it.kind !== 'topic' && l.type === 'part-of'));
+    cur = up ? byId.get(up.to) : null;
+    if (cur && cur.kind !== 'work') chain.unshift(cur);
+  }
+  return chain;
+}
+export function nextStep(it) {
+  const narrower = (inn.get(it.id) || []).find((l) => l.type === 'broader');
+  if (narrower) return { title: byId.get(narrower.from).title, id: narrower.from };
+  const any = [...(out.get(it.id) || []), ...(inn.get(it.id) || [])].find((l) => byId.get(l.to)?.kind !== 'work' && l.to !== it.id);
+  if (any) return { title: byId.get(any.to).title, id: any.to };
+  return null;
+}
+export const mapUrl = (it) => `${EXPLORE}#/map?focus=${it.id}`;
+export const historyUrl = (it) => FORGE + (it.historyPath || 'site/map/graph.yml');
+export const stats = { nodes: graph.nodes.length, links: graph.links.length, status: status.items, commit: graph.commit, generated: graph.generated_at };
+
+// ---------- "five places" (docs/UX.md 5.1, 9.4): every content page belongs to one
+export const PLACES = [
+  { key: 'start', main: 'what-is-science', subs: ['what-is-science', 'what-is-open-science', 'what-is-open-source', 'open-source-open-science', 'vision', 'wiki'] },
+  { key: 'explore', main: null, href: EXPLORE, subs: ['projects', 'idea-map'] },
+  { key: 'progress', main: 'roadmap', subs: ['roadmap'] },
+  { key: 'records', main: 'decisions', subs: ['decisions', 'explorations', 'how-it-works', 'provenance', 'translations'] },
+  { key: 'take', main: 'contribute', subs: ['contribute', 'start-a-project', 'code-of-conduct'] },
+];
+export function placeOf(slug, it) {
+  if (!slug) return it ? 'explore' : null;
+  for (const p of PLACES) if (p.subs.includes(slug)) return p.key;
+  if (slug === 'about') return 'start';
+  if (slug.startsWith('wiki')) return 'start';
+  return 'explore'; // projects, proposals, paper chapters
+}
+export const pageTitle = (slug, lang) => {
+  const p = pages[lang].get(slug) || pages.en.get(slug);
+  return p?.fm?.title || slug;
+};
+
+// the project an item belongs to (part-of / addresses chain, or the project scope of a record id), for the "Project:" line
+export function projectOf(it) {
+  if (it.kind === 'project') return null;
+  const seen = new Set([it.id]); let frontier = [it];
+  for (let d = 0; d < 4; d++) {
+    const next = [];
+    for (const n of frontier) {
+      const sc = n.scope && n.scope !== 'osos' ? byId.get(n.scope) : null;
+      if (sc?.kind === 'project') return sc;
+      for (const l of out.get(n.id) || []) if (['part-of', 'addresses', 'answers', 'implements'].includes(l.type) && !seen.has(l.to)) { seen.add(l.to); const o = byId.get(l.to); if (o.kind === 'project') return o; next.push(o); }
+    }
+    frontier = next;
+  }
+  return null;
+}

@@ -1,0 +1,527 @@
+{
+  "schema": "osos-discussion/1",
+  "engine": "polis",
+  "item": "bug/manipulation",
+  "exported": "2026-12-10",
+  "simulated": true,
+  "conversation": {
+    "id": "9tmfwkvs2p",
+    "topic": "[SIMULATED TEST DATA] People can be manipulated: propaganda works",
+    "url": "http://localhost:8103/9tmfwkvs2p"
+  },
+  "participants": {
+    "voters": 22,
+    "voters_in_groups": 20,
+    "commenters": 4,
+    "statements": 12,
+    "votes": 0
+  },
+  "groups": [
+    {
+      "id": "a",
+      "size": 6
+    },
+    {
+      "id": "b",
+      "size": 8
+    },
+    {
+      "id": "c",
+      "size": 6
+    }
+  ],
+  "thresholds": {
+    "common_ground_min_group_agree": 0.6,
+    "divides_min_spread": 0.5
+  },
+  "common_ground": [
+    0,
+    9,
+    6
+  ],
+  "divides": [
+    2,
+    4,
+    7,
+    10,
+    11,
+    3,
+    1,
+    5,
+    8
+  ],
+  "statements": [
+    {
+      "id": 0,
+      "text": "Organised campaigns use propaganda, bots and coordinated accounts to change what people think and talk about.",
+      "origin": "seed",
+      "graph_ref": "bug/manipulation",
+      "votes": 20,
+      "agree": 19,
+      "disagree": 0,
+      "pass": 1,
+      "agree_share": 0.95,
+      "groups": {
+        "a": {
+          "votes": 6,
+          "agree": 6,
+          "disagree": 0,
+          "pass": 0,
+          "agree_share": 1.0,
+          "disagree_share": 0.0
+        },
+        "b": {
+          "votes": 8,
+          "agree": 7,
+          "disagree": 0,
+          "pass": 1,
+          "agree_share": 0.875,
+          "disagree_share": 0.0
+        },
+        "c": {
+          "votes": 6,
+          "agree": 6,
+          "disagree": 0,
+          "pass": 0,
+          "agree_share": 1.0,
+          "disagree_share": 0.0
+        }
+      },
+      "min_group_agree": 0.875,
+      "spread": 0.125
+    },
+    {
+      "id": 1,
+      "text": "Manipulating opinion with automated accounts and algorithms is increasing worldwide.",
+      "origin": "seed",
+      "graph_ref": "claim/computational-propaganda-rising",
+      "votes": 20,
+      "agree": 14,
+      "disagree": 6,
+      "pass": 0,
+      "agree_share": 0.7,
+      "groups": {
+        "a": {
+          "votes": 6,
+          "agree": 1,
+          "disagree": 5,
+          "pass": 0,
+          "agree_share": 0.167,
+          "disagree_share": 0.833
+        },
+        "b": {
+          "votes": 8,
+          "agree": 7,
+          "disagree": 1,
+          "pass": 0,
+          "agree_share": 0.875,
+          "disagree_share": 0.125
+        },
+        "c": {
+          "votes": 6,
+          "agree": 6,
+          "disagree": 0,
+          "pass": 0,
+          "agree_share": 1.0,
+          "disagree_share": 0.0
+        }
+      },
+      "min_group_agree": 0.167,
+      "spread": 0.833
+    },
+    {
+      "id": 2,
+      "text": "A slogan pushed by one organised network can end up as a chant in real protests.",
+      "origin": "seed",
+      "graph_ref": "claim/wlf-slogan-spread",
+      "votes": 20,
+      "agree": 14,
+      "disagree": 6,
+      "pass": 0,
+      "agree_share": 0.7,
+      "groups": {
+        "a": {
+          "votes": 6,
+          "agree": 0,
+          "disagree": 6,
+          "pass": 0,
+          "agree_share": 0.0,
+          "disagree_share": 1.0
+        },
+        "b": {
+          "votes": 8,
+          "agree": 8,
+          "disagree": 0,
+          "pass": 0,
+          "agree_share": 1.0,
+          "disagree_share": 0.0
+        },
+        "c": {
+          "votes": 6,
+          "agree": 6,
+          "disagree": 0,
+          "pass": 0,
+          "agree_share": 1.0,
+          "disagree_share": 0.0
+        }
+      },
+      "min_group_agree": 0.0,
+      "spread": 1.0
+    },
+    {
+      "id": 3,
+      "text": "When citizens discuss an issue with balanced information, many of them change their minds.",
+      "origin": "seed",
+      "graph_ref": "claim/deliberative-polls-change-views",
+      "votes": 20,
+      "agree": 8,
+      "disagree": 5,
+      "pass": 7,
+      "agree_share": 0.4,
+      "groups": {
+        "a": {
+          "votes": 6,
+          "agree": 1,
+          "disagree": 5,
+          "pass": 0,
+          "agree_share": 0.167,
+          "disagree_share": 0.833
+        },
+        "b": {
+          "votes": 8,
+          "agree": 7,
+          "disagree": 0,
+          "pass": 1,
+          "agree_share": 0.875,
+          "disagree_share": 0.0
+        },
+        "c": {
+          "votes": 6,
+          "agree": 0,
+          "disagree": 0,
+          "pass": 6,
+          "agree_share": 0.0,
+          "disagree_share": 0.0
+        }
+      },
+      "min_group_agree": 0.0,
+      "spread": 0.875
+    },
+    {
+      "id": 4,
+      "text": "Critical thinking can be taught, so schools should teach how to spot manipulation.",
+      "origin": "seed",
+      "graph_ref": "claim/critical-thinking-teachable",
+      "votes": 20,
+      "agree": 8,
+      "disagree": 12,
+      "pass": 0,
+      "agree_share": 0.4,
+      "groups": {
+        "a": {
+          "votes": 6,
+          "agree": 0,
+          "disagree": 6,
+          "pass": 0,
+          "agree_share": 0.0,
+          "disagree_share": 1.0
+        },
+        "b": {
+          "votes": 8,
+          "agree": 8,
+          "disagree": 0,
+          "pass": 0,
+          "agree_share": 1.0,
+          "disagree_share": 0.0
+        },
+        "c": {
+          "votes": 6,
+          "agree": 0,
+          "disagree": 6,
+          "pass": 0,
+          "agree_share": 0.0,
+          "disagree_share": 1.0
+        }
+      },
+      "min_group_agree": 0.0,
+      "spread": 1.0
+    },
+    {
+      "id": 5,
+      "text": "Short videos that explain manipulation tricks help people recognise them later.",
+      "origin": "seed",
+      "graph_ref": "claim/prebunking-works",
+      "votes": 20,
+      "agree": 6,
+      "disagree": 6,
+      "pass": 8,
+      "agree_share": 0.3,
+      "groups": {
+        "a": {
+          "votes": 6,
+          "agree": 0,
+          "disagree": 6,
+          "pass": 0,
+          "agree_share": 0.0,
+          "disagree_share": 1.0
+        },
+        "b": {
+          "votes": 8,
+          "agree": 6,
+          "disagree": 0,
+          "pass": 2,
+          "agree_share": 0.75,
+          "disagree_share": 0.0
+        },
+        "c": {
+          "votes": 6,
+          "agree": 0,
+          "disagree": 0,
+          "pass": 6,
+          "agree_share": 0.0,
+          "disagree_share": 0.0
+        }
+      },
+      "min_group_agree": 0.0,
+      "spread": 0.75
+    },
+    {
+      "id": 6,
+      "text": "Mental shortcuts make everyone, including me, easier to manipulate than we like to think.",
+      "origin": "seed",
+      "graph_ref": "claim/heuristics-cause-biases",
+      "votes": 20,
+      "agree": 15,
+      "disagree": 4,
+      "pass": 1,
+      "agree_share": 0.75,
+      "groups": {
+        "a": {
+          "votes": 6,
+          "agree": 5,
+          "disagree": 1,
+          "pass": 0,
+          "agree_share": 0.833,
+          "disagree_share": 0.167
+        },
+        "b": {
+          "votes": 8,
+          "agree": 5,
+          "disagree": 2,
+          "pass": 1,
+          "agree_share": 0.625,
+          "disagree_share": 0.25
+        },
+        "c": {
+          "votes": 6,
+          "agree": 5,
+          "disagree": 1,
+          "pass": 0,
+          "agree_share": 0.833,
+          "disagree_share": 0.167
+        }
+      },
+      "min_group_agree": 0.625,
+      "spread": 0.208
+    },
+    {
+      "id": 7,
+      "text": "Open online deliberation, as in Taiwan, makes democracy harder to manipulate.",
+      "origin": "seed",
+      "graph_ref": "topic/digital-democracy",
+      "votes": 20,
+      "agree": 9,
+      "disagree": 10,
+      "pass": 1,
+      "agree_share": 0.45,
+      "groups": {
+        "a": {
+          "votes": 6,
+          "agree": 1,
+          "disagree": 4,
+          "pass": 1,
+          "agree_share": 0.167,
+          "disagree_share": 0.667
+        },
+        "b": {
+          "votes": 8,
+          "agree": 8,
+          "disagree": 0,
+          "pass": 0,
+          "agree_share": 1.0,
+          "disagree_share": 0.0
+        },
+        "c": {
+          "votes": 6,
+          "agree": 0,
+          "disagree": 6,
+          "pass": 0,
+          "agree_share": 0.0,
+          "disagree_share": 1.0
+        }
+      },
+      "min_group_agree": 0.0,
+      "spread": 1.0
+    },
+    {
+      "id": 8,
+      "text": "Platforms, not citizens, should be responsible for stopping coordinated manipulation.",
+      "origin": "seed",
+      "graph_ref": "topic/civic-education",
+      "votes": 20,
+      "agree": 4,
+      "disagree": 15,
+      "pass": 1,
+      "agree_share": 0.2,
+      "groups": {
+        "a": {
+          "votes": 6,
+          "agree": 0,
+          "disagree": 6,
+          "pass": 0,
+          "agree_share": 0.0,
+          "disagree_share": 1.0
+        },
+        "b": {
+          "votes": 8,
+          "agree": 0,
+          "disagree": 8,
+          "pass": 0,
+          "agree_share": 0.0,
+          "disagree_share": 1.0
+        },
+        "c": {
+          "votes": 6,
+          "agree": 4,
+          "disagree": 1,
+          "pass": 1,
+          "agree_share": 0.667,
+          "disagree_share": 0.167
+        }
+      },
+      "min_group_agree": 0.0,
+      "spread": 0.667
+    },
+    {
+      "id": 9,
+      "text": "Anonymous participation must stay possible, because speaking out can put people at risk.",
+      "origin": "participant",
+      "graph_ref": null,
+      "votes": 20,
+      "agree": 18,
+      "disagree": 1,
+      "pass": 1,
+      "agree_share": 0.9,
+      "groups": {
+        "a": {
+          "votes": 6,
+          "agree": 6,
+          "disagree": 0,
+          "pass": 0,
+          "agree_share": 1.0,
+          "disagree_share": 0.0
+        },
+        "b": {
+          "votes": 8,
+          "agree": 6,
+          "disagree": 1,
+          "pass": 1,
+          "agree_share": 0.75,
+          "disagree_share": 0.125
+        },
+        "c": {
+          "votes": 6,
+          "agree": 6,
+          "disagree": 0,
+          "pass": 0,
+          "agree_share": 1.0,
+          "disagree_share": 0.0
+        }
+      },
+      "min_group_agree": 0.75,
+      "spread": 0.25
+    },
+    {
+      "id": 10,
+      "text": "Fact-checking run by the state is just another kind of propaganda.",
+      "origin": "participant",
+      "graph_ref": null,
+      "votes": 20,
+      "agree": 10,
+      "disagree": 10,
+      "pass": 0,
+      "agree_share": 0.5,
+      "groups": {
+        "a": {
+          "votes": 6,
+          "agree": 6,
+          "disagree": 0,
+          "pass": 0,
+          "agree_share": 1.0,
+          "disagree_share": 0.0
+        },
+        "b": {
+          "votes": 8,
+          "agree": 0,
+          "disagree": 8,
+          "pass": 0,
+          "agree_share": 0.0,
+          "disagree_share": 1.0
+        },
+        "c": {
+          "votes": 6,
+          "agree": 4,
+          "disagree": 2,
+          "pass": 0,
+          "agree_share": 0.667,
+          "disagree_share": 0.333
+        }
+      },
+      "min_group_agree": 0.0,
+      "spread": 1.0
+    },
+    {
+      "id": 11,
+      "text": "Everyone should learn to check a source before sharing it.",
+      "origin": "participant",
+      "graph_ref": null,
+      "votes": 20,
+      "agree": 14,
+      "disagree": 6,
+      "pass": 0,
+      "agree_share": 0.7,
+      "groups": {
+        "a": {
+          "votes": 6,
+          "agree": 0,
+          "disagree": 6,
+          "pass": 0,
+          "agree_share": 0.0,
+          "disagree_share": 1.0
+        },
+        "b": {
+          "votes": 8,
+          "agree": 8,
+          "disagree": 0,
+          "pass": 0,
+          "agree_share": 1.0,
+          "disagree_share": 0.0
+        },
+        "c": {
+          "votes": 6,
+          "agree": 6,
+          "disagree": 0,
+          "pass": 0,
+          "agree_share": 1.0,
+          "disagree_share": 0.0
+        }
+      },
+      "min_group_agree": 0.0,
+      "spread": 1.0
+    }
+  ],
+  "source": {
+    "export": "polis-export/1",
+    "note": "aggregates only; no per-participant rows stored"
+  }
+}

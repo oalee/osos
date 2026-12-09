@@ -1,0 +1,52 @@
+# OSOS trial override: bind only to 127.0.0.1 on ports 8103-8106, name containers osos-trial-polis-*.
+# 8103 nginx (participation, report, admin, API), 8104 OIDC simulator (dev login), 8106 reserved (https, unused).
+services:
+  nginx-proxy:
+    container_name: osos-trial-polis-nginx
+    ports: !override
+      - "127.0.0.1:8103:80"
+  oidc-simulator:
+    container_name: osos-trial-polis-oidc
+    ports: !override
+      - "127.0.0.1:8104:8104"
+    environment:
+      - AUTH_ISSUER=${AUTH_ISSUER}
+  client-participation-alpha:
+    container_name: osos-trial-polis-participation
+    ports: !reset []
+  server:
+    container_name: osos-trial-polis-server
+    ports: !reset []
+  postgres:
+    container_name: osos-trial-polis-postgres
+    ports: !reset []
+  file-server:
+    container_name: osos-trial-polis-fileserver
+    ports: !reset []
+  ses-local:
+    container_name: osos-trial-polis-ses
+    ports: !reset []
+  dynamodb:
+    container_name: osos-trial-polis-dynamodb
+    ports: !override
+      - "127.0.0.1:8105:8000"
+  dynamodb-admin:
+    profiles: !override [never]
+  minio:
+    ports: !reset []
+  localstack:
+    ports: !reset []
+  math-python:
+    container_name: osos-trial-polis-math
+    image: osos-trial-polis-math-slim:local
+    build: !override
+      context: ./delphi
+      dockerfile: ../../math-slim/Dockerfile
+  delphi:
+    profiles: !override [never]
+  delphi-shadow:
+    profiles: !override [never]
+  ollama:
+    profiles: !override [never]
+  import-worker:
+    profiles: !override [never]

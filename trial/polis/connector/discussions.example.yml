@@ -1,0 +1,20 @@
+# Proposal: mapping OSOS item id <-> Pol.is conversation, kept in Git.
+# Preferred home: a `discussion:` field on the item in site/map/graph.yml (not edited by this trial).
+# Example of the field on the bug entry:
+#
+#   bugs:
+#     - {id: manipulation, title: "...", ..., discussion: {engine: polis, site: polis-osos, conversation: 9tmfwkvs2p, report: r3jvzfw9jkychxzjmmxdf, status: open}}
+#
+# Until graph.yml has the field, this file is the same mapping, one entry per item.
+sites:
+  polis-osos:                       # one self-hosted Pol.is; the base URL is configuration, not part of the item
+    base_url: http://localhost:8103 # trial; production would be https://discuss.<osos domain>
+discussions:
+  - item: bug/manipulation          # OSOS item id (same identity across layers)
+    engine: polis
+    site: polis-osos
+    conversation: 9tmfwkvs2p        # public conversation id (the URL slug)
+    report: r3jvzfw9jkychxzjmmxdf   # report id for exports (acts as a read secret; see REPORT.md)
+    simulated: true                 # trial data only
+    status: open                    # open | closed | outcome-recorded
+    # results are written by export_polis.py to results/<item>/<YYYY-MM-DD>.json and .md

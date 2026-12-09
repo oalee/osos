@@ -61,3 +61,6 @@ Use a custom reader as the read side (item pages, setting, landing, views), beca
 
 ## Run
 `scripts/dk.sh npm install`; `scripts/bench.sh 0` builds (use `SYNTH=N` for fake items); `scripts/serve.sh` serves on 127.0.0.1:8102 (restart after each build, since the build replaces `dist/`); `scripts/shots.mjs` is run in the Playwright image with `--network host`.
+
+## Update 2026-12-10: promoted to the public site
+The author chose this reader over the MyST book theme. The production version lives in `/reader/` (copied from this trial, not moved; this folder stays as the historical trial). It renders the MyST JSON of every page, adds Pagefind search, a mobile menu, light/dark, a language switch beside the title and a Versions menu. See `reader/README` section in `docs` once documented, and `build-sites.sh` step 4d.

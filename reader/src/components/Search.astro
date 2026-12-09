@@ -1,0 +1,55 @@
+---
+// One search field, Pagefind (static chunked index over every built page, scales to very large sites).
+const { big = false, placeholder = 'Search topics, papers, projects, decisions', lang = 'en' } = Astro.props;
+const id = big ? 'q-big' : 'q-head';
+---
+<div class={'search-box' + (big ? ' big' : '')} data-search data-lang={lang}>
+  <label class="sr" for={id}>{lang === 'fa' ? 'جستجو' : 'Search'}</label>
+  <input id={id} type="search" placeholder={placeholder} autocomplete="off" role="combobox" aria-expanded="false" aria-controls={id + '-r'} aria-autocomplete="list" />
+  <div class="results" id={id + '-r'} hidden></div>
+</div>
+<script>
+  const ORDER = ['topic','bug','claim','case-study','proposal','project','question','problem','idea','decision','exploration','work','page'];
+  const LABEL: Record<string,string> = { topic:'Topics','case-study':'Case studies', bug:'Bugs', claim:'Claims', proposal:'Proposals', project:'Projects', question:'Questions', problem:'Problems', idea:'Ideas', decision:'Decisions', exploration:'Explorations', work:'Works', page:'Pages' };
+  let pf: any = null, loading: Promise<void> | null = null;
+  const load = () => loading ??= (async () => {
+    const url = '/pagefind/pagefind.js';
+    pf = await import(/* @vite-ignore */ url);
+    await pf.options({ baseUrl: '/' });
+    await pf.init();
+  })().catch(() => { loading = null; });
+  const esc = (s: string) => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]!));
+  document.querySelectorAll<HTMLElement>('[data-search]').forEach(box => {
+    const input = box.querySelector('input')!, res = box.querySelector<HTMLElement>('.results')!;
+    const lang = box.dataset.lang || 'en';
+    let seq = 0;
+    const run = async () => {
+      const q = input.value.trim(); const my = ++seq;
+      if (!q) { res.hidden = true; input.setAttribute('aria-expanded','false'); return; }
+      await load();
+      if (!pf) { res.innerHTML = '<div class="empty">Search is not available.</div>'; res.hidden = false; return; }
+      const s = await pf.search(q);
+      const hits = await Promise.all(s.results.slice(0, 120).map((r: any) => r.data()));
+      if (my !== seq) return;
+      const by: Record<string, any[]> = {};
+      for (const h of hits) { const k = (h.filters?.kind?.[0]) || 'page'; (by[k] ??= []).push(h); }
+      let html = '';
+      for (const k of ORDER) if (by[k]) {
+        html += `<h3>${LABEL[k] || k}</h3>`;
+        for (const h of by[k].slice(0, 6)) {
+          const id = h.meta?.id; const hist = h.meta?.hist;
+          html += `<div class="row"><a class="t" href="${h.url}">${esc(h.meta?.title || h.url)}</a><span class="s">${h.excerpt}</span><span class="w"><a href="${h.url}">${lang === 'fa' ? 'خواندن' : 'Read'}</a>${id ? `<a href="/explore/#/map?focus=${encodeURIComponent(id).replace(/%2F/g,'/')}">${lang === 'fa' ? 'نقشه' : 'Map'}</a>` : ''}${hist ? `<a href="${hist}">${lang === 'fa' ? 'تاریخچه' : 'History'}</a>` : ''}</span></div>`;
+        }
+      }
+      res.innerHTML = html || `<div class="empty">Nothing found for “${esc(q)}”. Try a shorter word.</div>`;
+      res.hidden = false; input.setAttribute('aria-expanded','true');
+    };
+    input.addEventListener('focus', () => load());
+    input.addEventListener('input', run);
+    input.addEventListener('keydown', e => { if (e.key === 'Escape') { res.hidden = true; input.setAttribute('aria-expanded','false'); } if (e.key === 'Enter') { const a = res.querySelector<HTMLAnchorElement>('.row a.t'); if (a) { e.preventDefault(); location.href = a.href; } } });
+    document.addEventListener('click', e => { if (!box.contains(e.target as Node)) res.hidden = true; });
+  });
+  document.querySelectorAll<HTMLElement>('[data-q]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); const i = document.querySelector<HTMLInputElement>('#q-big'); if (i) { i.value = a.dataset.q!; i.dispatchEvent(new Event('input')); i.focus(); }
+  }));
+</script>

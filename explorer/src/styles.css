@@ -5,8 +5,15 @@
   --header-h: 56px;
   color-scheme: light dark;
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+/* dark: chosen explicitly, or System with a dark OS setting */
+:root[data-theme="dark"] {
+  --bg: #0f1218; --surface: #171b23; --text: #e6e8ec; --muted: #9aa3b2; --border: #272d38; --accent: #5cc8c8; --accent-ink: #06201f;
+  --accent-soft: #14302f; --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35); --focus: #7ab4ff;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0f1218; --surface: #171b23; --text: #e6e8ec; --muted: #9aa3b2; --border: #272d38; --accent: #5cc8c8; --accent-ink: #06201f;
     --accent-soft: #14302f; --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35); --focus: #7ab4ff;
   }
@@ -35,6 +42,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .tabs a:hover { background: var(--accent-soft); color: var(--text); }
 .tabs a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
 .back { white-space: nowrap; font-size: 0.9rem; }
+.theme { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.theme select { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.3rem 0.5rem; min-height: 32px; }
 
 /* inputs */
 input[type="search"], select, button { font: inherit; color: var(--text); }
@@ -70,7 +79,8 @@ progress { width: 6rem; vertical-align: middle; accent-color: var(--accent); }
 
 /* badges: the status is always written as text; colour is extra */
 .badge { --h: 220; display: inline-block; white-space: nowrap; font-size: 0.75rem; font-weight: 650; padding: 0.15rem 0.6rem; border-radius: 999px; background: hsl(var(--h) 60% 92%); color: hsl(var(--h) 60% 26%); }
-@media (prefers-color-scheme: dark) { .badge { background: hsl(var(--h) 30% 22%); color: hsl(var(--h) 70% 82%); } }
+:root[data-theme="dark"] .badge { background: hsl(var(--h) 30% 22%); color: hsl(var(--h) 70% 82%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge { background: hsl(var(--h) 30% 22%); color: hsl(var(--h) 70% 82%); } }
 .s-active, .s-in-progress, .s-accepted, .s-answered, .s-resolved { --h: 150; }
 .s-proposal, .s-planned { --h: 265; }
 .s-idea, .s-proposed, .s-to-do { --h: 215; }
@@ -149,6 +159,7 @@ progress { width: 6rem; vertical-align: middle; accent-color: var(--accent); }
   .top { gap: 0.75rem; padding: 0 0.9rem; flex-wrap: wrap; height: auto; min-height: var(--header-h); row-gap: 0; }
   .brand { order: 1; padding: 0.7rem 0 0.2rem; }
   .back { order: 2; margin-left: auto; padding-top: 0.5rem; }
+  .theme { order: 2; padding-top: 0.4rem; }
   .tabs { order: 3; flex-basis: 100%; padding-bottom: 0.4rem; margin-left: -0.5rem; }
   .map-page { padding: 0.5rem 0.75rem 1rem; }
   .map-main { grid-template-columns: minmax(0, 1fr); }
@@ -186,7 +197,8 @@ progress { width: 6rem; vertical-align: middle; accent-color: var(--accent); }
 .timeline input[type=range] { width: 100%; min-height: 42px; accent-color: var(--accent); }
 .play { min-width: 6.5rem; }
 .delta .plus { color: #0a7a3d; font-weight: 700; } .delta .minus { color: #b3261e; font-weight: 700; }
-@media (prefers-color-scheme: dark) { .delta .plus { color: #5fdc92; } .delta .minus { color: #ff8f86; } }
+:root[data-theme="dark"] .delta .plus { color: #5fdc92; } :root[data-theme="dark"] .delta .minus { color: #ff8f86; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .delta .plus { color: #5fdc92; } :root:not([data-theme="light"]) .delta .minus { color: #ff8f86; } }
 .crumbs { display: flex; flex-wrap: wrap; gap: 0.2rem 0.4rem; align-items: center; font-size: 0.88rem; color: var(--muted); }
 .crumb { background: none; border: 0; padding: 0.2rem 0.3rem; border-radius: 6px; color: var(--accent); text-decoration: underline; }
 .up { min-height: 34px !important; padding: 0.15rem 0.7rem !important; }

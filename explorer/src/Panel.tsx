@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "preact/hooks";
 import { Data, GNode, GLink, KG, KIND_PLURAL, LINK_IN, LINK_OUT, cap, descendants, kindColor, kindLabel, kindRank, shortId } from "./data";
+import { useDark } from "./theme";
 import { href } from "./router";
 
 export function Dot({ kind }: { kind: string }) {
-  return <span class="dot" style={{ background: kindColor(kind, false) }} aria-hidden="true" />;
+  return <span class="dot" style={{ background: kindColor(kind, useDark()) }} aria-hidden="true" />;
 }
 export function Badge({ status }: { status: string }) {
   return <span class={"badge s-" + status.toLowerCase().replace(/\s+/g, "-")}>{cap(status)}</span>;

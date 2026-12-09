@@ -279,7 +279,7 @@ project:
           hidden: true
         - file: wiki/wiki-woman-life-freedom.md
           hidden: true
-    - title: "Ideas & decisions"
+    - title: "Records"
       file: decisions.md
     - title: "Explorations"
       file: explorations.md
@@ -304,18 +304,16 @@ site:
   options:
     logo_text: "OSOS"
   nav:
-    - title: "Basics"
+    - title: "Start here"
       url: /what-is-science/
     - title: "Projects"
       url: /projects/
-    - title: "Ideas & decisions"
-      url: /decisions/
     - title: "Explore"
       url: https://ososcience.duckdns.org/explore/
-    - title: "Roadmap"
+    - title: "Progress"
       url: /roadmap/
-    - title: "About"
-      url: /about/
-    - title: "Source code"
-      url: https://ososcience.duckdns.org/git/osos/osos
+    - title: "Records"
+      url: /decisions/
+    - title: "Take part"
+      url: /contribute/
   title: "OSOS"

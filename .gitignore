@@ -36,3 +36,16 @@ explorer/dist/
 /trial/reader/dist/
 /trial/reader/shots/
 /trial/reader/.astro/
+!/trial/polis/
+/trial/polis/src/
+/trial/polis/certs/
+/trial/polis/shots/*.tmp
+/trial/polis/build.log
+/trial/polis/connector/.cache/
+/trial/polis/pw/node_modules/
+
+# reader (Astro) build output
+/reader/dist/
+/reader/.astro/
+/reader/shots/
+/trial/polis/pw/

@@ -3,7 +3,8 @@
 The author is asleep. The coordinator (claude-opus-5-5) keeps working, publishes verified steps, and records anything that needs the author below. Process: Opus plans and reviews, Sonnet builds, Fable only for the highest-level checks. English first.
 
 ## Running
-- MediaWiki trial (local, port 8101) → trial/mediawiki/REPORT.md
+- MediaWiki trial — DONE: adopt for the wiki layer only, conditionally (docs/trials/mediawiki-report.md)
+- Author chose the new reader as the site (2026-12-10) — replacement running; MediaWiki would sit behind it for editing
 - Custom reader trial — DONE: Astro static reader at http://127.0.0.1:8102 (local). 240 real pages build in ~1 s; 100k synthetic pages in 63 s (1.6 GB); search index must move to Pagefind at scale. Reading only (no browser editing). Report: trial/reader/REPORT.md
 - Explorations log — DONE, live at https://ososcience.duckdns.org/en/explorations/ (17 explorations)
 - M1 clean-up (stale numbering, levels grid, garbled costs) — running
@@ -19,8 +20,18 @@ Reuse first, then fork and extend, then build new (author, 2026-12-09). If there
 5. Restructure the remaining proposals into overview / explanation / details with claims (plan in the wiki-import report).
 6. Fable check of the night's work against the author's direction before the author wakes; summary at the top of this file.
 
+## Added by the author (2026-12-10)
+- Q&A and FAQ design — DONE (docs/QA.md); next: build its first slice (local) after the new site is live. Pol.is trial with an OSOS connector (trial/polis/) — running.
+- Light and dark themes, always both (DESIGN rule 13): audit every surface (wiki, Explorer, reader trial, SVGs) and fix after M1.
+
 ## For the author
+- Q&A open questions (docs/QA.md §10): question numbering scope, who may check AI drafts (osos/Q-011), hosted pol.is vs self-hosted only.
+- MediaWiki for public editing: accept wiki DB as the record for articles (mirrored to Git), open sign-up, who patrols spam.
 - Pick the editor (comparison at http://127.0.0.1:8099) — it unblocks the supervisor review of the WLF paper.
 - Approve the UX direction (docs/UX.md: landing page, one page per item, five places) and the migration order.
 - MCP route: `sudo sh /home/al/claude/osos/deploy/add-mcp-route.sh` when convenient.
 - Hourly rate and currency for the finance ledger (blank until given).
+
+## Proposed (author's idea, 2026-12-10) — awaiting author
+- MyST as the documentation platform (design, technical docs, papers); the reader is the public site.
+- Work tracking ("like Jira"): reuse Forgejo issues + project boards + milestones (already running, Git-linked); ideas stay in the graph, tasks are issues that cite idea/proposal IDs; boards per project. Compare briefly with Taiga, OpenProject, Plane before deciding.

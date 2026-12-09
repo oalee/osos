@@ -4,17 +4,11 @@ import { go, href } from "./router";
 import { GraphCanvas } from "./GraphCanvas";
 import { Dot, Panel } from "./Panel";
 import { Timeline } from "./Timeline";
+import { useDark } from "./theme";
 import { Filters, atFor, computeView, kidsOf, passes } from "./view";
 
 type P = Record<string, string | null | undefined>;
 const STORE = "osos.explorer.map";
-
-function useDark() {
-  const q = window.matchMedia("(prefers-color-scheme: dark)");
-  const [d, setD] = useState(q.matches);
-  useEffect(() => { const f = () => setD(q.matches); q.addEventListener("change", f); return () => q.removeEventListener("change", f); }, []);
-  return d;
-}
 
 export function MapView({ data, params }: { data: Data; params: URLSearchParams }) {
   const dark = useDark();

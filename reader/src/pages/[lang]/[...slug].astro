@@ -1,0 +1,15 @@
+---
+import Article from '../../components/Article.astro';
+import { pages, LANGS } from '../../lib/data.mjs';
+import { buildPage } from '../../lib/page.mjs';
+export function getStaticPaths() {
+  const out = [];
+  for (const lang of LANGS) for (const slug of pages.en.keys()) if (slug !== 'index') out.push({ params: { lang, slug }, props: { lang, slug } });
+  return out;
+}
+const { lang, slug } = Astro.props;
+const p = buildPage(lang, slug);
+import { byId, slugToId } from '../../lib/data.mjs';
+const it = slugToId.has(slug) ? byId.get(slugToId.get(slug)) : null;
+---
+<Article p={p} it={it} lang={lang} slug={slug} path={`/${slug}/`} />

@@ -108,3 +108,7 @@ a.myst-card[href$="/what-is-science"] { border: 2px solid #1d4ed8 !important; ba
 html.dark a.myst-card[href$="/what-is-science"] { border-color: #60a5fa !important; background: rgba(96, 165, 250, .10); }
 a.myst-card[href$="/what-is-science"] .myst-card-body > p:first-child strong { color: #1d4ed8; }
 html.dark a.myst-card[href$="/what-is-science"] .myst-card-body > p:first-child strong { color: #93c5fd; }
+
+/* ---- Dark mode (DESIGN rule 13): figures drawn for a light page sit on a light panel ---- */
+html.dark article figure img, html.dark article .myst-figure img, html.dark article p > img { background: #fff; padding: .5rem; border-radius: .4rem; }
+html.dark .ideamap-frame { border-color: #4b5563; }

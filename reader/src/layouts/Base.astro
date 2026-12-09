@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import 'katex/dist/katex.min.css';
+import Search from '../components/Search.astro';
+import { PLACES, EXPLORE, SITE, stats, pageTitle } from '../lib/data.mjs';
+import { ui, navLabel } from '../lib/ui.mjs';
+const { title, lang = 'en', desc = 'OSOS: knowledge that anyone can find, understand, check and add to.', place = null, slug = null, path = '', landing = false } = Astro.props;
+const T = ui(lang);
+const rtl = lang === 'fa';
+const other = lang === 'fa' ? 'en' : 'fa';
+const placeHref = (p) => (p.href ? p.href : `/${lang}/${p.main}/`);
+const subLabel = (s) => (s === 'wiki' ? (lang === 'fa' ? pageTitle('wiki', 'fa') : 'All topics') : pageTitle(s, lang));
+const subItems = (p) => [...(p.key === 'explore' ? [{ href: EXPLORE, text: lang === 'fa' ? 'Explorer' : 'Explorer: map, projects, status' }] : []), ...p.subs.map((s) => ({ href: `/${lang}/${s}/`, text: subLabel(s), slug: s }))];
+const cur = PLACES.find((p) => p.key === place);
+---
+<!doctype html>
+<html lang={lang} dir={rtl ? 'rtl' : 'ltr'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{landing ? title : `${title} · OSOS`}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={`${SITE}/${lang}${path}`} />
+  <link rel="alternate" hreflang={lang} href={`${SITE}/${lang}${path}`} />
+  <link rel="alternate" hreflang={other} href={`${SITE}/${other}${path}`} />
+  <link rel="alternate" hreflang="x-default" href={`${SITE}/en${path}`} />
+  <meta name="color-scheme" content="light dark" />
+  {rtl && <link rel="stylesheet" href="/assets/vazirmatn.css" />}
+  <script is:inline>
+    (function () { var d = document.documentElement; d.classList.add('js');
+      try { var v = localStorage.getItem('osos.theme'); if (v === 'light' || v === 'dark') d.setAttribute('data-theme', v); } catch (e) {} })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">{T.skip}</a>
+  <header class="top">
+    <a class="brand" href={`/${lang}/`} aria-label={`OSOS, ${T.home}`}>OSOS</a>
+    {!landing && <div class="hsearch"><Search lang={lang} placeholder={T.searchAll} /></div>}
+    <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="sitenav">{T.menu}</button>
+    <nav aria-label="Main" id="sitenav">
+      {PLACES.map((p) => { const l = navLabel(p, lang); return <>
+        <a href={placeHref(p)} class={p.key === 'take' ? 'cta' : undefined} aria-current={place === p.key ? 'true' : undefined} lang={l.lang}>{l.text}</a>
+        {subItems(p).map((s) => <a class="mobsub" href={s.href}>{s.text}</a>)}
+      </>; })}
+      <label class="sr" for="themesel">{T.theme}</label>
+      <select class="themesel" id="themesel" aria-label={T.theme}>
+        <option value="system">{T.theme}: {T.system}</option><option value="light">{T.theme}: {T.light}</option><option value="dark">{T.theme}: {T.dark}</option>
+      </select>
+    </nav>
+  </header>
+  {cur && <nav class="subnav" aria-label={cur.key}>{subItems(cur).map((s) => <a href={s.href} aria-current={s.slug && s.slug === slug ? 'page' : undefined}>{s.text}</a>)}</nav>}
+  <slot />
+  <footer class="site">
+    <p>OSOS is open itself: every page has a public history. Written with AI, not reviewed by a person unless a page says so. ·
+      <a href={`/${lang}/how-it-works/`}>{T.footer.how}</a> · <a href={`/${lang}/provenance/`}>{T.footer.prov}</a> · <a href={`/${lang}/about/`}>{T.footer.about}</a> ·
+      <a href={`${SITE}/git/osos/osos`}>{T.footer.source}</a> · <a href={`${SITE}/git/osos/osos/src/branch/main/docs/DESIGN.md`}>{T.footer.design}</a> · <a href={`/${lang}/contribute/`}>{T.footer.error}</a>
+      <span class="more"> · build {stats.commit}</span></p>
+  </footer>
+  <script>
+    const sel = document.getElementById('themesel') as HTMLSelectElement;
+    const cur = (() => { try { const v = localStorage.getItem('osos.theme'); return v === 'light' || v === 'dark' ? v : 'system'; } catch { return 'system'; } })();
+    sel.value = cur;
+    sel.addEventListener('change', () => {
+      const v = sel.value; const d = document.documentElement;
+      try { if (v === 'system') localStorage.removeItem('osos.theme'); else localStorage.setItem('osos.theme', v); } catch {}
+      if (v === 'system') d.removeAttribute('data-theme'); else d.setAttribute('data-theme', v);
+    });
+    const mb = document.getElementById('menubtn')!, nav = document.getElementById('sitenav')!;
+    mb.addEventListener('click', () => { const o = !nav.classList.contains('open'); nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.focus(); } });
+  </script>
+</body>
+</html>

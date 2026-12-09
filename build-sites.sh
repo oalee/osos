@@ -67,6 +67,17 @@ sg docker -c "docker run --rm --sysctl net.ipv6.conf.all.disable_ipv6=1 --user 1
 rm -rf "$DIST/explore"
 cp -r "$ROOT/explorer/dist" "$DIST/explore"
 
+# 4d. OSOS reader (Astro, reader/): the public UI. Renders the MyST JSON of every page (MyST stays the content compiler)
+#     plus item pages for graph nodes, into the same /en/<slug>/ URLs; Pagefind indexes it. Pages it overwrites keep
+#     their MyST JSON; the MyST HTML theme remains only for pages the reader does not build.
+"$ROOT/reader/build.sh" "$DIST" "$ROOT/site/_build/reader-out"
+cp -r "$ROOT/site/_build/reader-out/en/." "$DIST/en/"
+cp -r "$ROOT/site/_build/reader-out/fa/." "$DIST/fa/"
+rm -rf "$DIST/_reader" "$DIST/pagefind"
+cp -r "$ROOT/site/_build/reader-out/_reader" "$DIST/_reader"
+cp -r "$ROOT/site/_build/reader-out/pagefind" "$DIST/pagefind"
+python3 -c "import sys; sys.path.insert(0,'$ROOT'); import postbuild; postbuild.sitemaps('$DIST')"   # sitemaps now include the item pages
+
 # 5. shared static files: assets (font, i18n.js/css), AI provenance prompts, the /learn/ redirect page
 # provenance/ is copied verbatim (never rewritten) to /provenance-files/; /provenance/ is only a redirect to the Provenance page
 mkdir -p "$DIST/provenance-files" "$DIST/learn"

@@ -1,0 +1,11 @@
+[
+ {"graph": "bug/manipulation", "text": "Organised campaigns use propaganda, bots and coordinated accounts to change what people think and talk about."},
+ {"graph": "claim/computational-propaganda-rising", "text": "Manipulating opinion with automated accounts and algorithms is increasing worldwide."},
+ {"graph": "claim/wlf-slogan-spread", "text": "A slogan pushed by one organised network can end up as a chant in real protests."},
+ {"graph": "claim/deliberative-polls-change-views", "text": "When citizens discuss an issue with balanced information, many of them change their minds."},
+ {"graph": "claim/critical-thinking-teachable", "text": "Critical thinking can be taught, so schools should teach how to spot manipulation."},
+ {"graph": "claim/prebunking-works", "text": "Short videos that explain manipulation tricks help people recognise them later."},
+ {"graph": "claim/heuristics-cause-biases", "text": "Mental shortcuts make everyone, including me, easier to manipulate than we like to think."},
+ {"graph": "topic/digital-democracy", "text": "Open online deliberation, as in Taiwan, makes democracy harder to manipulate."},
+ {"graph": "topic/civic-education", "text": "Platforms, not citizens, should be responsible for stopping coordinated manipulation."}
+]

@@ -46,11 +46,6 @@ msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. myst.yml
-msgid "Source code"
-msgstr "کد منبع"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. myst.yml
 msgid "Projects"
 msgstr "پروژه‌ها"
 
@@ -86,23 +81,8 @@ msgstr "گزارش فرایند"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. myst.yml
-msgid "Ideas & decisions"
-msgstr "ایده‌ها و تصمیم‌ها"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. myst.yml
 msgid "About OSOS"
 msgstr "درباره‌ی اوسوس"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. myst.yml
-msgid "Roadmap"
-msgstr "نقشه‌ی راه"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. myst.yml
-msgid "About"
-msgstr "درباره"
 
 #. myst.yml
 msgid "Basics"
@@ -159,6 +139,38 @@ msgstr ""
 #. myst.yml
 msgid "Woman Life Freedom propaganda"
 msgstr ""
+
+#. myst.yml
+msgid "Start here"
+msgstr ""
+
+#. myst.yml
+msgid "Progress"
+msgstr ""
+
+#. myst.yml
+msgid "Records"
+msgstr ""
+
+#. myst.yml
+msgid "Take part"
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid "Ideas & decisions"
+#~ msgstr "ایده‌ها و تصمیم‌ها"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid "Source code"
+#~ msgstr "کد منبع"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid "Roadmap"
+#~ msgstr "نقشه‌ی راه"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid "About"
+#~ msgstr "درباره"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid "#0 OSOS, the platform"

@@ -195,6 +195,8 @@ The wiki-style site is for reading. Exploring (projects dashboard, idea map, sta
 11. Honest status; no placeholder entries in navigation.
 12. Test before shipping: a 5-second test and a first-click test with people outside the project; until then, a simulated test labelled "not yet tested with people".
 
+13. **Light and dark, always both.** Every surface (wiki, Explorer, reader, proposals, maps, diagrams, generated images) works in a light (white) and a dark (black) theme, follows the system setting by default, has a visible toggle that is remembered, and is checked in both themes before release (contrast WCAG AA in each).
+
 Evidence behind these rules (to be verified before citing on the site): Mayer's principles of multimedia learning (coherence, signalling, redundancy, segmenting, pre-training, modality); Guo, Kim and Rubin 2014 on video length; Nielsen's usability heuristics.
 
 ## 10. Finances
