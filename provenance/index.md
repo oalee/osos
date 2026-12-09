@@ -90,3 +90,10 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T22:43:31 | task | MediaWiki trial for wiki layer | sonnet | [41-mediawiki-trial-for-wiki-layer.md](prompts/41-mediawiki-trial-for-wiki-layer.md) |
 | 2026-12-09T22:44:25 | task | Custom reader trial | sonnet | [42-custom-reader-trial.md](prompts/42-custom-reader-trial.md) |
 | 2026-12-09T22:44:36 | task | Explorations log records | opus | [43-explorations-log-records.md](prompts/43-explorations-log-records.md) |
+| 2026-12-09T22:57:22 | task | M1: clean up stale content | sonnet | [44-m1-clean-up-stale-content.md](prompts/44-m1-clean-up-stale-content.md) |
+| 2026-12-09T23:01:14 | task | Pol.is local trial + connector | sonnet | [45-pol-is-local-trial-connector.md](prompts/45-pol-is-local-trial-connector.md) |
+| 2026-12-09T23:01:25 | task | Opus: Q&A design and prototype plan | opus | [46-opus-q-a-design-and-prototype-plan.md](prompts/46-opus-q-a-design-and-prototype-plan.md) |
+| 2026-12-09T23:01:41 | follow-up | Include FAQ in Q&A design | (same worker) | [46-followup-1.md](prompts/46-followup-1.md) |
+| 2026-12-09T23:02:54 | task | M1 finish + light/dark audit | sonnet | [47-m1-finish-light-dark-audit.md](prompts/47-m1-finish-light-dark-audit.md) |
+| 2026-12-09T23:03:33 | task | Replace site with new reader | sonnet | [48-replace-site-with-new-reader.md](prompts/48-replace-site-with-new-reader.md) |
+| 2026-12-09T23:20:51 | follow-up | Keep credentials out of tracked files | (same worker) | [45-followup-1.md](prompts/45-followup-1.md) |

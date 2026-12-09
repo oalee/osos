@@ -422,3 +422,31 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > technically we should optmize to reusing, but if something doesnt do it, we can fork and extend you know, or if nothing applies, create a new platform for our goals
 
+**2026-12-09T22:59:31**
+
+> when can i see ur plans, like do u plan to make project proposal pages and the user story and flow of that?
+
+**2026-12-09T23:00:55**
+
+> like maybe we can start with QA, and pol.is connector.
+
+**2026-12-09T23:01:26**
+
+> also landing page nad structure of the myst is planned to test wiki?
+
+**2026-12-09T23:01:37**
+
+> questatoins and answers and FAQ
+
+**2026-12-09T23:02:09**
+
+> also have black and white theme always both
+
+**2026-12-09T23:03:02**
+
+> yeah new version much better replace with the old one, resuse anything useful
+
+**2026-12-09T23:09:12**
+
+> maybe it makes sense to have the myst as like the documentation platform? maybe it also needs to get connected (the software dev part and maybe idea dev to soemthing like jira? well for collaborative working something like that is needed no?)
+

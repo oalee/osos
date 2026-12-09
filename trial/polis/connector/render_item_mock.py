@@ -11,7 +11,7 @@ e = html.escape; by = {s["id"]: s for s in d["statements"]}
 pct = lambda x: "-" if x is None else f"{round(x*100)}%"
 def agree_li(s): return f'<li><span class="t">{e(s["text"])}</span><span class="n">{pct(s["agree_share"])} agree overall, lowest group {pct(s["min_group_agree"])}</span></li>'
 def diff_li(s):
-    bars = "".join(f'<span class="g"><b>{e(l.upper())}</b><i style="width:{round((g["agree_share"] or 0)*100)}%"></i><em>{pct(g["agree_share"])}</em></span>' for l, g in s["groups"].items())
+    bars = "".join(f'<span class="g"><b>{e(l.upper())}</b><span class="bar"><i style="width:{round((g["agree_share"] or 0)*100)}%"></i></span><em>{pct(g["agree_share"])}</em></span>' for l, g in s["groups"].items())
     return f'<li><span class="t">{e(s["text"])}</span><span class="bars">{bars}</span></li>'
 ag = "".join(agree_li(by[i]) for i in d["common_ground"][:4]) or "<li>None yet.</li>"
 df = "".join(diff_li(by[i]) for i in d["divides"][:4]) or "<li>None yet.</li>"
@@ -33,7 +33,7 @@ ul{{list-style:none;padding:0;margin:0}}li{{padding:.55rem 0;border-top:1px soli
 .t{{display:block}}.n{{display:block;color:var(--mute);font-size:.85rem}}
 .agree h2{{color:var(--ok)}}.differ h2{{color:var(--dif)}}
 .bars{{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.25rem}}.g{{display:inline-flex;align-items:center;gap:.3rem;font-size:.85rem}}
-.g i{{display:inline-block;height:.6rem;background:var(--dif);border-radius:3px;min-width:2px;max-width:5rem;opacity:.85}}
+.bar{{display:inline-block;width:4.5rem;height:.6rem;background:#e8ebf0;border-radius:3px;overflow:hidden}}.bar i{{display:block;height:100%;background:var(--dif)}}
 .g{{--w:5rem}}.facts{{display:flex;gap:1.2rem;flex-wrap:wrap;color:var(--mute);font-size:.92rem;margin:.4rem 0 .8rem}}
 .facts b{{color:var(--ink)}}a.btn{{display:inline-block;background:var(--acc);color:#fff;padding:.55rem .9rem;border-radius:6px;text-decoration:none;min-height:44px;line-height:1.9}}
 .small{{font-size:.85rem;color:var(--mute)}}button{{font:inherit;padding:.3rem .6rem}}
