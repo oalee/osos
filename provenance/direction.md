@@ -162,3 +162,11 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > THINK IN TERM OF UX, LIKE IF I WANT TO FIND THE PAPER IT SHOULD BE EASY, IF I WANT TO Find the idea, or discion about things should be easy, navigation should be easy. what was the dashboard ip? I want always a status there what is the plan and whats being done
 
+**2026-12-09T17:07:10**
+
+> HMM, also there is not verification process yet, its ok for dev, but for actual yeah it needs, because of AI slop, and well, bugs. ANyway. We walk the to bring all schools of open science together (deliverbales and actionable, so measurable, demcratic, acess to knoweldge in terms everyone understads (THATS LIKE THE BIG CXHALLENGE HERE TO make sure everyone undersands, pragmantic, collaborative research, and the infrastrcture open source (updatable papers, version history)
+
+**2026-12-09T17:09:09**
+
+> i think maybe ur missing things in our vision and roadmaps and things, like in this platform, in the vision, when there is scientific community here, you can see history of papers, when claims changes, when ccounter claimed ar gued and addressed, and when those, well some, got accepted as. SO papers live, and we have the latest knowqlege of human kind, so and it just trnasparnely shows, like how the community does, like even like gaza, it shows wqhat are the arguments, counter argoumetns, howm many reserachers accepts , etc, what are their disccisions, statistics (like is there consensus?)
+

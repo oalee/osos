@@ -3,7 +3,7 @@ title: Roadmap
 options:
   provenance:
     made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
-    prompt: provenance/prompts/PENDING.md
+    prompt: provenance/prompts/25-w1-navigation-decisions-levels.md
     human_reviewed: false
 ---
 

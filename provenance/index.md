@@ -48,3 +48,6 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T16:50:43 | follow-up | Opus review: fairer bake-off checklist | (same worker) | [18-followup-1.md](prompts/18-followup-1.md) |
 | 2026-12-09T17:00:15 | task | Opus plan: audience levels, Q/P/I/D, MCP | opus | [24-opus-plan-audience-levels-q-p-i-d-mcp.md](prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md) |
 | 2026-12-09T17:03:22 | follow-up | Author: UX and findability are priority | (same worker) | [24-followup-1.md](prompts/24-followup-1.md) |
+| 2026-12-09T17:05:43 | task | W1: navigation, decisions, levels | sonnet | [25-w1-navigation-decisions-levels.md](prompts/25-w1-navigation-decisions-levels.md) |
+| 2026-12-09T17:07:18 | follow-up | Add verification question/idea entries | (same worker) | [25-followup-1.md](prompts/25-followup-1.md) |
+| 2026-12-09T17:09:44 | follow-up | Add I-006 living knowledge; roadmap Later | (same worker) | [25-followup-2.md](prompts/25-followup-2.md) |
