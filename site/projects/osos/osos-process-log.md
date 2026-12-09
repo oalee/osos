@@ -12,6 +12,9 @@ What has actually happened on project #0, newest first.
 
 | Date | What happened |
 | --- | --- |
+| 2026-12-09 | Project #1 moved to its own public repository (osos/wlf-propaganda); the site now copies its pages from there at build time. |
+| 2026-12-09 | History of this repository rewritten before any public release, to remove identifying names that had slipped into a copied bibliography and into a script. The privacy check now uses one shared, private word list for all repositories. |
+| 2026-12-09 | Site restructured: platform first, open-science definitions from the literature, levels × artifacts model replaces the six layers, Farsi as a language setting, translation and AI provenance tracking. |
 | 2026-12-09 | Contribute page, draft authorship rule and code of conduct v0.1 drafted. |
 | 2026-12-09 | Public site skeleton built with MyST. |
 | 2026-12-09 | ORCID login confirmed as supported by Fidus Writer's login system. It needs an ORCID API client ID once the editor is hosted. |

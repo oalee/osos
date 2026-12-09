@@ -15,3 +15,8 @@ dashboard/
 .venv/
 __pycache__/
 .claude/
+
+# private word list for the privacy check
+.privacy-words.txt
+# project pages come from their own repositories at build time
+site/projects/wlf-propaganda/

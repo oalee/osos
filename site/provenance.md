@@ -26,6 +26,14 @@ Every instruction given to an AI worker while building OSOS, verbatim except for
 | 2026-12-09T13:19:13 | task | Git repo and Forgejo for transparency | sonnet | [08-git-repo-and-forgejo-for-transparency.md](/provenance/prompts/08-git-repo-and-forgejo-for-transparency.md) |
 | 2026-12-09T13:19:31 | task | Restructure site; language as setting | sonnet | [09-restructure-site-language-as-setting.md](/provenance/prompts/09-restructure-site-language-as-setting.md) |
 | 2026-12-09T13:19:40 | follow-up | Make translations a tracked process | (same worker) | [09-followup-1.md](/provenance/prompts/09-followup-1.md) |
+| 2026-12-09T13:20:27 | follow-up | Add AI model and prompt provenance | (same worker) | [09-followup-2.md](/provenance/prompts/09-followup-2.md) |
+| 2026-12-09T13:20:30 | follow-up | Include provenance folder in repo | (same worker) | [08-followup-1.md](/provenance/prompts/08-followup-1.md) |
+| 2026-12-09T13:21:30 | follow-up | Git forge URL patterns for history links | (same worker) | [09-followup-3.md](/provenance/prompts/09-followup-3.md) |
+| 2026-12-09T13:24:19 | follow-up | No Git edit links; editing is in editor | (same worker) | [09-followup-4.md](/provenance/prompts/09-followup-4.md) |
+| 2026-12-09T13:25:57 | follow-up | Fix Farsi crash; lead with ideals not layers | (same worker) | [09-followup-5.md](/provenance/prompts/09-followup-5.md) |
+| 2026-12-09T13:27:03 | task | Create project #1 Git repository | sonnet | [10-create-project-1-git-repository.md](/provenance/prompts/10-create-project-1-git-repository.md) |
+| 2026-12-09T13:28:24 | follow-up | Ground home page in open-science literature | (same worker) | [09-followup-6.md](/provenance/prompts/09-followup-6.md) |
+| 2026-12-09T13:29:01 | follow-up | Replace six layers with levels × artifacts model | (same worker) | [09-followup-7.md](/provenance/prompts/09-followup-7.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 

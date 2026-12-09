@@ -8,6 +8,8 @@ build() { # dir [extra docker args]
   sg docker -c "docker run --rm --sysctl net.ipv6.conf.all.disable_ipv6=1 --user 1000:1000 -e HOME=/tmp -e npm_config_cache=/tmp/.npm $* -v $d:/site -w /site node:22-slim npx -y mystmd build --html"
 }
 # 1. translation status and provenance pages
+# Project pages come from each project's own repository (single source of truth).
+rsync -a --delete --exclude _build /home/al/claude/osos-projects/wlf-propaganda/paper/ "$ROOT/site/projects/wlf-propaganda/"
 python3 "$ROOT/check-translations.py"
 # 2. builds
 build "$ROOT/site"
