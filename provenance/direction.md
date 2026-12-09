@@ -238,3 +238,27 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > like why i cant click on project proposal? fil em up, avideo explanation ai, deliverable pipelines to create videos using AI, free open source, with tokens (API key) and the deliverable is like to r&d, so test different things, processes, that from the paper, we generate videos. Testint TOKENs requires money, so in the proposal there is cost estimates, and deliverables. this should habe a idea page. ALso a platform is to create ideas/ propasals, even for normal people, so easy ui no experts. So it should have deets like maybe with citatoins, backings, arguments, qustions, a proposal like legit yk like research proposal or ja propsoals, which are open source :D
 
+**2026-12-09T20:53:50**
+
+> When things get delted (like retire) we keep in history, but remove from view (unless selected to view, default best UX but also customizable). Technical descision should be in technical filter auto filter. but like feature should be in view
+
+**2026-12-09T20:54:07**
+
+> the retired dead ones are removed, but in Version selection can show previous
+
+**2026-12-09T20:55:48**
+
+> Make this veresions, as meen like even in map i can change versions :D to see the progress, of ideas is possible (a feature)
+
+**2026-12-09T21:09:45**
+
+> the idea map should by default just show high level. like good visualizaiton (interactive), and then a technical propsoal attach to it. so this map kinda shows all science, so imagine all discplines and topics, like there is social sicences, democracy, digital democarcy, each have different things like delibrative democracy, digital democracy also has different papers like could have case studies, taiwan is great for case study. Ideally we imagine all knoweldegg and sceince is in platfom, but we practically just add main topics, to show case, like in democracy there is Q or raising or finding a bug (bug as in software but bug in the science or the arguemtn, claim, like bug against democracy, well people can be manipulated (propaganda works), a solution would be digital democracy, such that we dissiminate truth (scientific facts), and solutions for this such as teaching critical thinking to people which connects to education and democracy then. deliberative polling as showed people after deliberative process, often change their mind and make informed decisions which were previously infloeunced by uncounsious and ads (propaganda). which relates to psychology and the cogntivie erros and fallacies, relating to critical thinking. the idea digital democracy is that when we do deliberative process, and everything is transparent, we help people undrestand using scientic method, like the 4 taiwan process, people are heard,
+
+**2026-12-09T21:11:32**
+
+> i still dont think project propsoal view is right. or project view in the main sense, imaging 10000 proijects, it wont do.
+
+**2026-12-09T21:14:55**
+
+> but hte platform idea map is not filled, and the wiki still has the projects sidebar...........
+

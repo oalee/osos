@@ -75,6 +75,9 @@ See also: [the initial plan](/provenance/initial-plan.md) and [the author's inst
 | 2026-12-09T19:48:49 | task | W5: basics path, retire tabs/Learn, vision | sonnet | [31-w5-basics-path-retire-tabs-learn-vision.md](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) |
 | 2026-12-09T19:58:09 | task | W6: idea map and project graph | sonnet | [32-w6-idea-map-and-project-graph.md](/provenance/prompts/32-w6-idea-map-and-project-graph.md) |
 | 2026-12-09T20:11:50 | follow-up | Landing must link the idea map too | (same worker) | [32-followup-1.md](/provenance/prompts/32-followup-1.md) |
+| 2026-12-09T20:18:50 | task | W7: Explorer app (dashboard + map) | sonnet | [33-w7-explorer-app-dashboard-map.md](/provenance/prompts/33-w7-explorer-app-dashboard-map.md) |
+| 2026-12-09T20:31:43 | task | W7b: map layout and UX polish | sonnet | [34-w7b-map-layout-and-ux-polish.md](/provenance/prompts/34-w7b-map-layout-and-ux-polish.md) |
+| 2026-12-09T20:42:56 | task | Opus: write real project proposals | opus | [35-opus-write-real-project-proposals.md](/provenance/prompts/35-opus-write-real-project-proposals.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 

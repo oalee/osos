@@ -41,7 +41,7 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
     if (project) for (const n of data.nodes.values()) if (n.scope === project) { inProject.add(n.id); data.adj.get(n.id)?.forEach((x) => inProject.add(x)); }
     const ok = (n: GNode) =>
       n.id === focus ||
-      ((tech || n.audience === "general") && (!kinds.length || kinds.includes(n.kind)) && (!status || n.status === status) && (!project || inProject.has(n.id)));
+      ((tech || n.audience !== "technical") && (!kinds.length || kinds.includes(n.kind)) && (!status || n.status === status) && (!project || inProject.has(n.id)));
     let ids: string[];
     if (focus) {
       const seen = new Map<string, number>([[focus, 0]]);

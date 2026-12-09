@@ -22,6 +22,7 @@ project:
       file: projects.md
       children:
         - title: "#0 OSOS, the platform"
+          hidden: true
           children:
             - title: "Overview"
               file: projects/osos/osos-overview.md
@@ -36,6 +37,7 @@ project:
             - title: "Process log"
               file: projects/osos/osos-process-log.md
         - title: "#1 Woman Life Freedom propaganda"
+          hidden: true
           children:
             - title: "Overview"
               file: projects/wlf-propaganda/wlf-overview.md
@@ -59,11 +61,24 @@ project:
             - title: "Process log"
               file: projects/wlf-propaganda/wlf-process-log.md
         - title: "Video explanations with AI (proposal)"
+          hidden: true
           file: projects/video-explanations/video-explanations.md
         - title: "Collaborative writing and review editor"
+          hidden: true
           file: projects/collaborative-editor/collaborative-editor.md
         - title: "Explaining propaganda (idea)"
+          hidden: true
           file: projects/explaining-propaganda/explaining-propaganda.md
+        - title: "Proposals"
+          hidden: true
+          children:
+            - title: "Research methodology for the WLF dataset"
+              file: proposals/wlf-research-methodology.md
+              children:
+                - title: "Label the WLF tweet dataset"
+                  file: proposals/wlf-labelling.md
+            - title: "Digital democracy under dictatorship: Iran"
+              file: proposals/digital-democracy-iran.md
     - title: "Ideas & decisions"
       file: decisions.md
     - title: "Explore"

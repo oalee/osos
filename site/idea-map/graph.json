@@ -9,7 +9,32 @@
   "addresses",
   "answers",
   "supersedes",
-  "relates-to"
+  "relates-to",
+  "broader",
+  "about",
+  "cites",
+  "affects",
+  "contradicts",
+  "case-of",
+  "implements"
+ ],
+ "node_kinds": [
+  "project",
+  "proposal",
+  "topic",
+  "bug",
+  "claim",
+  "case-study",
+  "work",
+  "question",
+  "problem",
+  "idea",
+  "decision"
+ ],
+ "audiences": [
+  "general",
+  "feature",
+  "technical"
  ],
  "nodes": [
   {
@@ -27,6 +52,7 @@
     "open-science"
    ],
    "page": "projects/osos/osos-overview.md",
+   "level": 2,
    "url": "https://ososcience.duckdns.org/en/osos-overview/"
   },
   {
@@ -44,6 +70,7 @@
     "propaganda"
    ],
    "page": "projects/wlf-propaganda/wlf-overview.md",
+   "level": 2,
    "url": "https://ososcience.duckdns.org/en/wlf-overview/"
   },
   {
@@ -60,8 +87,9 @@
     "explaining",
     "propaganda"
    ],
-   "page": null,
-   "url": "https://ososcience.duckdns.org/en/projects/"
+   "page": "projects/explaining-propaganda/explaining-propaganda.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/explaining-propaganda/"
   },
   {
    "id": "collaborative-editor",
@@ -77,8 +105,9 @@
     "tools",
     "research"
    ],
-   "page": null,
-   "url": "https://ososcience.duckdns.org/en/projects/"
+   "page": "projects/collaborative-editor/collaborative-editor.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/collaborative-editor/"
   },
   {
    "id": "video-explanations",
@@ -94,8 +123,9 @@
     "explaining",
     "video"
    ],
-   "page": null,
-   "url": "https://ososcience.duckdns.org/en/projects/"
+   "page": "projects/video-explanations/video-explanations.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/video-explanations/"
   },
   {
    "id": "osos/Q-001",
@@ -106,6 +136,7 @@
    "status": "answered",
    "title": "Which method defines audience levels?",
    "anchor": "q-001",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-001"
   },
   {
@@ -113,10 +144,11 @@
    "type": "record",
    "kind": "question",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "open",
    "title": "Citations",
    "anchor": "q-003",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-003"
   },
   {
@@ -128,6 +160,7 @@
    "status": "open",
    "title": "Authorship rule",
    "anchor": "q-004",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-004"
   },
   {
@@ -139,6 +172,7 @@
    "status": "open",
    "title": "Journal policy",
    "anchor": "q-005",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-005"
   },
   {
@@ -150,6 +184,7 @@
    "status": "open",
    "title": "Identity",
    "anchor": "q-007",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-007"
   },
   {
@@ -161,6 +196,7 @@
    "status": "open",
    "title": "Certainty ratings",
    "anchor": "q-009",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-009"
   },
   {
@@ -172,6 +208,7 @@
    "status": "open",
    "title": "Name",
    "anchor": "q-010",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-010"
   },
   {
@@ -183,6 +220,7 @@
    "status": "open",
    "title": "How is content verified before it counts as reviewed?",
    "anchor": "q-011",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-011"
   },
   {
@@ -194,6 +232,7 @@
    "status": "open",
    "title": "How is OSOS governed democratically?",
    "anchor": "q-012",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-012"
   },
   {
@@ -205,6 +244,7 @@
    "status": "open",
    "title": "How can anyone be heard or propose an idea while sign-up is closed?",
    "anchor": "q-013",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-013"
   },
   {
@@ -216,6 +256,7 @@
    "status": "open",
    "title": "How are outside video pipelines and hand-made videos evaluated and credited?",
    "anchor": "q-014",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-014"
   },
   {
@@ -227,17 +268,31 @@
    "status": "open",
    "title": "Is the shared-cost rule fair?",
    "anchor": "q-015",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-015"
+  },
+  {
+   "id": "osos/Q-016",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Which text-to-speech gives acceptable Farsi narration?",
+   "anchor": "q-016",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-016"
   },
   {
    "id": "osos/P-004",
    "type": "record",
    "kind": "problem",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "open",
    "title": "Level-tab explainers and the Learn view are bad UX",
    "anchor": "p-004",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#p-004"
   },
   {
@@ -245,10 +300,11 @@
    "type": "record",
    "kind": "problem",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "open",
    "title": "Explanations need narrated video",
    "anchor": "p-005",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#p-005"
   },
   {
@@ -256,10 +312,11 @@
    "type": "record",
    "kind": "problem",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "open",
    "title": "The sidebar project list does not make sense",
    "anchor": "p-006",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#p-006"
   },
   {
@@ -267,10 +324,11 @@
    "type": "record",
    "kind": "problem",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "resolved",
    "title": "Static SVG idea maps are not interactive",
    "anchor": "p-007",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#p-007"
   },
   {
@@ -278,10 +336,11 @@
    "type": "record",
    "kind": "idea",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "proposed",
    "title": "Questions, ideas and decisions with version history for everything",
    "anchor": "i-002",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#i-002"
   },
   {
@@ -289,10 +348,11 @@
    "type": "record",
    "kind": "idea",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "proposed",
    "title": "Pol.is-style deliberation",
    "anchor": "i-003",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#i-003"
   },
   {
@@ -304,6 +364,7 @@
    "status": "proposed",
    "title": "A history of what we know, with certainty levels",
    "anchor": "i-004",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#i-004"
   },
   {
@@ -315,6 +376,7 @@
    "status": "proposed",
    "title": "Verification process",
    "anchor": "i-005",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#i-005"
   },
   {
@@ -326,6 +388,7 @@
    "status": "proposed",
    "title": "Living knowledge",
    "anchor": "i-006",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#i-006"
   },
   {
@@ -337,6 +400,7 @@
    "status": "proposed",
    "title": "Deliberative digital democracy: research and development",
    "anchor": "i-007",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#i-007"
   },
   {
@@ -348,6 +412,7 @@
    "status": "proposed",
    "title": "A constitution: professional legal text plus a plain version",
    "anchor": "i-008",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#i-008"
   },
   {
@@ -359,6 +424,7 @@
    "status": "proposed",
    "title": "Democratic social media, ranked for civic solutions and common ground",
    "anchor": "i-009",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#i-009"
   },
   {
@@ -366,10 +432,11 @@
    "type": "record",
    "kind": "idea",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "proposed",
    "title": "Idea map",
    "anchor": "i-010",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#i-010"
   },
   {
@@ -381,7 +448,32 @@
    "status": "proposed",
    "title": "Funding through an outside fiscal host with a public ledger",
    "anchor": "i-011",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#i-011"
+  },
+  {
+   "id": "osos/I-012",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "proposed",
+   "title": "Pol.is-style discussion attached to each problem, idea or question",
+   "anchor": "i-012",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-012"
+  },
+  {
+   "id": "osos/I-013",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "proposed",
+   "title": "Anyone can write a proposal with an easy guided form (no expertise needed)",
+   "anchor": "i-013",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-013"
   },
   {
    "id": "osos/D-001",
@@ -392,6 +484,7 @@
    "status": "accepted",
    "title": "Interim audience levels",
    "anchor": "d-001",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-001"
   },
   {
@@ -399,10 +492,11 @@
    "type": "record",
    "kind": "decision",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "accepted",
    "title": "Comments live inside the writing editor",
    "anchor": "d-002",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-002"
   },
   {
@@ -410,10 +504,11 @@
    "type": "record",
    "kind": "decision",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "accepted",
    "title": "No GitHub account needed to take part (email or ORCID planned)",
    "anchor": "d-003",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-003"
   },
   {
@@ -425,6 +520,7 @@
    "status": "accepted",
    "title": "Platform first; project #0 is OSOS itself",
    "anchor": "d-004",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-004"
   },
   {
@@ -436,6 +532,7 @@
    "status": "accepted",
    "title": "Levels × artifacts grid replaces the six layers",
    "anchor": "d-007",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-007"
   },
   {
@@ -443,10 +540,11 @@
    "type": "record",
    "kind": "decision",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "planned",
    "title": "Retire the level-tab explainers and the Learn view",
    "anchor": "d-011",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-011"
   },
   {
@@ -458,6 +556,7 @@
    "status": "planned",
    "title": "Images only when they enhance learning",
    "anchor": "d-012",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-012"
   },
   {
@@ -465,10 +564,11 @@
    "type": "record",
    "kind": "decision",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "planned",
    "title": "Idea map from a graph file in Git",
    "anchor": "d-013",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-013"
   },
   {
@@ -480,6 +580,7 @@
    "status": "planned",
    "title": "Projects are peers with typed relations and stable slugs",
    "anchor": "d-014",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-014"
   },
   {
@@ -487,10 +588,11 @@
    "type": "record",
    "kind": "decision",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "planned",
    "title": "Navigation and three views: read, source and history, paper",
    "anchor": "d-015",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-015"
   },
   {
@@ -502,6 +604,7 @@
    "status": "planned",
    "title": "Technical records are scoped to their project",
    "anchor": "d-016",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-016"
   },
   {
@@ -513,6 +616,7 @@
    "status": "planned",
    "title": "Every project has its own Git repository, proposal and measurable deliverables",
    "anchor": "d-017",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-017"
   },
   {
@@ -524,6 +628,7 @@
    "status": "planned",
    "title": "Open finances per project",
    "anchor": "d-018",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-018"
   },
   {
@@ -531,10 +636,11 @@
    "type": "record",
    "kind": "decision",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "planned",
    "title": "Public visual views built from Git at publish",
    "anchor": "d-019",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-019"
   },
   {
@@ -546,6 +652,7 @@
    "status": "planned",
    "title": "A living design document in Git",
    "anchor": "d-020",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-020"
   },
   {
@@ -557,6 +664,7 @@
    "status": "planned",
    "title": "English first, Farsi when the author asks",
    "anchor": "d-021",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-021"
   },
   {
@@ -568,6 +676,7 @@
    "status": "planned",
    "title": "Explain from the basics: science, open science, open source, then both",
    "anchor": "d-022",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-022"
   },
   {
@@ -575,11 +684,60 @@
    "type": "record",
    "kind": "decision",
    "scope": "osos",
-   "audience": "general",
+   "audience": "feature",
    "status": "accepted",
    "title": "Exploring happens in a separate interactive app, OSOS Explorer",
    "anchor": "d-023",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-023"
+  },
+  {
+   "id": "osos/D-024",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "planned",
+   "title": "System architecture as connected layers",
+   "anchor": "d-024",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-024"
+  },
+  {
+   "id": "osos/I-014",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "proposed",
+   "title": "Watch ideas progress: a timeline over versions in the map",
+   "anchor": "i-014",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-014"
+  },
+  {
+   "id": "osos/I-015",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Digital democracy research under dictatorships, with Iran as a case study",
+   "anchor": "i-015",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-015"
+  },
+  {
+   "id": "wlf-propaganda/P-001",
+   "type": "record",
+   "kind": "problem",
+   "scope": "wlf-propaganda",
+   "audience": "general",
+   "status": "open",
+   "title": "The WLF tweet data are not labelled",
+   "anchor": "wlf-propaganda-p-001",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/decisions/#wlf-propaganda-p-001"
   },
   {
    "id": "osos/Q-002",
@@ -590,6 +748,7 @@
    "status": "open",
    "title": "Which writing and review editor?",
    "anchor": "q-002",
+   "level": 4,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-002"
   },
   {
@@ -601,6 +760,7 @@
    "status": "open",
    "title": "ORCID login",
    "anchor": "q-006",
+   "level": 4,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-006"
   },
   {
@@ -612,6 +772,7 @@
    "status": "open",
    "title": "Hosting",
    "anchor": "q-008",
+   "level": 4,
    "url": "https://ososcience.duckdns.org/en/decisions/#q-008"
   },
   {
@@ -619,10 +780,11 @@
    "type": "record",
    "kind": "problem",
    "scope": "osos",
-   "audience": "technical",
+   "audience": "feature",
    "status": "resolved",
    "title": "Language switch crashed",
    "anchor": "p-001",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#p-001"
   },
   {
@@ -634,6 +796,7 @@
    "status": "resolved",
    "title": "Public pages linked to local addresses",
    "anchor": "p-002",
+   "level": 4,
    "url": "https://ososcience.duckdns.org/en/decisions/#p-002"
   },
   {
@@ -645,6 +808,7 @@
    "status": "resolved",
    "title": "The Git record failed to load its files under /git/",
    "anchor": "p-003",
+   "level": 4,
    "url": "https://ososcience.duckdns.org/en/decisions/#p-003"
   },
   {
@@ -652,10 +816,11 @@
    "type": "record",
    "kind": "idea",
    "scope": "osos",
-   "audience": "technical",
+   "audience": "feature",
    "status": "proposed",
    "title": "MCP server so AI assistants can navigate OSOS (read-only)",
    "anchor": "i-001",
+   "level": 3,
    "url": "https://ososcience.duckdns.org/en/decisions/#i-001"
   },
   {
@@ -667,6 +832,7 @@
    "status": "accepted",
    "title": "MyST for the public site (PubPub ruled out)",
    "anchor": "d-005",
+   "level": 4,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-005"
   },
   {
@@ -678,6 +844,7 @@
    "status": "accepted",
    "title": "One public Git repository per project",
    "anchor": "d-006",
+   "level": 4,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-006"
   },
   {
@@ -689,6 +856,7 @@
    "status": "accepted",
    "title": "Localization with gettext and po4a, served at /en and /fa",
    "anchor": "d-008",
+   "level": 4,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-008"
   },
   {
@@ -700,6 +868,7 @@
    "status": "accepted",
    "title": "Public hosting: static site and read-only Git record; editors stay private while testing",
    "anchor": "d-009",
+   "level": 4,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-009"
   },
   {
@@ -711,7 +880,2092 @@
    "status": "accepted",
    "title": "Fidus Writer chosen as first editor candidate",
    "anchor": "d-010",
+   "level": 4,
    "url": "https://ososcience.duckdns.org/en/decisions/#d-010"
+  },
+  {
+   "id": "topic/science",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Science",
+   "definition": "A systematic way of building knowledge about the world through observation, testing and open criticism.",
+   "source_url": "https://plato.stanford.edu/entries/pseudo-science/",
+   "broader": [],
+   "level": 1,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/science"
+  },
+  {
+   "id": "topic/philosophy",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Philosophy",
+   "definition": "The study of basic questions about knowledge, reality, reasoning and how to live.",
+   "source_url": null,
+   "broader": [],
+   "level": 1,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/philosophy"
+  },
+  {
+   "id": "topic/philosophy-of-science",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Philosophy of science",
+   "definition": "The study of what science is, how it works and why its results can be trusted.",
+   "source_url": null,
+   "broader": [
+    "topic/philosophy",
+    "topic/science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/philosophy-of-science"
+  },
+  {
+   "id": "topic/scientific-method",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Scientific method",
+   "definition": "The ways scientists form ideas, test them against evidence and revise them.",
+   "source_url": "https://plato.stanford.edu/entries/scientific-method/",
+   "broader": [
+    "topic/science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/scientific-method"
+  },
+  {
+   "id": "topic/hypothesis",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Hypothesis",
+   "definition": "A proposed explanation or prediction that can be tested.",
+   "source_url": "https://plato.stanford.edu/entries/scientific-method/",
+   "broader": [
+    "topic/scientific-method"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/hypothesis"
+  },
+  {
+   "id": "topic/theory",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Theory",
+   "definition": "A tested, well-supported explanation that connects many observations.",
+   "source_url": "https://plato.stanford.edu/entries/structure-scientific-theories/",
+   "broader": [
+    "topic/scientific-method",
+    "topic/philosophy-of-science"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/theory"
+  },
+  {
+   "id": "topic/evidence",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Evidence",
+   "definition": "Information that makes a claim more or less believable.",
+   "source_url": "https://plato.stanford.edu/entries/evidence/",
+   "broader": [
+    "topic/scientific-method"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/evidence"
+  },
+  {
+   "id": "topic/peer-review",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Peer review",
+   "definition": "Checking of research by other experts before or after it is published.",
+   "source_url": "https://doi.org/10.12688/f1000research.12037.3",
+   "broader": [
+    "topic/scientific-method"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/peer-review"
+  },
+  {
+   "id": "topic/replication",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Replication",
+   "definition": "Doing a study again to see whether its results hold.",
+   "source_url": "https://plato.stanford.edu/entries/scientific-reproducibility/",
+   "broader": [
+    "topic/scientific-method"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/replication"
+  },
+  {
+   "id": "topic/research-methods",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Research methods",
+   "definition": "The concrete techniques used to collect and analyse data, such as surveys, experiments, interviews and text analysis.",
+   "source_url": null,
+   "broader": [
+    "topic/scientific-method"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/research-methods"
+  },
+  {
+   "id": "topic/statistics",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Statistics",
+   "definition": "The science of collecting, summarising and drawing conclusions from data, and of measuring uncertainty.",
+   "source_url": "https://plato.stanford.edu/entries/statistics/",
+   "broader": [
+    "topic/science"
+   ],
+   "level": 1,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/statistics"
+  },
+  {
+   "id": "topic/research-ethics",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Research ethics",
+   "definition": "The rules and values that protect people and honesty in research.",
+   "source_url": null,
+   "broader": [
+    "topic/science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/research-ethics"
+  },
+  {
+   "id": "topic/internet-research-ethics",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Internet research ethics",
+   "definition": "Research ethics for studies that use online data or online participants, such as social media posts.",
+   "source_url": "https://plato.stanford.edu/entries/ethics-internet-research/",
+   "broader": [
+    "topic/research-ethics",
+    "topic/computational-social-science"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/internet-research-ethics"
+  },
+  {
+   "id": "topic/privacy",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Privacy",
+   "definition": "People's control over information about themselves and over who can observe them.",
+   "source_url": "https://plato.stanford.edu/entries/privacy/",
+   "broader": [
+    "topic/research-ethics"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/privacy"
+  },
+  {
+   "id": "topic/open-science",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Open science",
+   "definition": "Doing research so that its knowledge, data, methods and tools are open for everyone to use, check and join.",
+   "source_url": "https://unesdoc.unesco.org/ark:/48223/pf0000379949",
+   "broader": [
+    "topic/science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/open-science"
+  },
+  {
+   "id": "topic/democratic-school",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Democratic school of open science",
+   "definition": "The view that everyone should have free access to knowledge.",
+   "source_url": "https://doi.org/10.1007/978-3-319-00026-8_2",
+   "broader": [
+    "topic/open-science"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/democratic-school"
+  },
+  {
+   "id": "topic/pragmatic-school",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Pragmatic school of open science",
+   "definition": "The view that research gets better when researchers work together openly.",
+   "source_url": "https://doi.org/10.1007/978-3-319-00026-8_2",
+   "broader": [
+    "topic/open-science"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/pragmatic-school"
+  },
+  {
+   "id": "topic/infrastructure-school",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Infrastructure school of open science",
+   "definition": "The view that open science needs open tools, platforms and data infrastructure.",
+   "source_url": "https://doi.org/10.1007/978-3-319-00026-8_2",
+   "broader": [
+    "topic/open-science"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/infrastructure-school"
+  },
+  {
+   "id": "topic/public-school",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Public school of open science",
+   "definition": "The view that citizens should be able to take part in research and understand it.",
+   "source_url": "https://doi.org/10.1007/978-3-319-00026-8_2",
+   "broader": [
+    "topic/open-science"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/public-school"
+  },
+  {
+   "id": "topic/measurement-school",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Measurement school of open science",
+   "definition": "The view that research needs new, fairer ways to measure its impact and value.",
+   "source_url": "https://doi.org/10.1007/978-3-319-00026-8_2",
+   "broader": [
+    "topic/open-science"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/measurement-school"
+  },
+  {
+   "id": "topic/open-access",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Open access",
+   "definition": "Free online access to research publications for anyone.",
+   "source_url": "https://www.budapestopenaccessinitiative.org/",
+   "broader": [
+    "topic/democratic-school"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/open-access"
+  },
+  {
+   "id": "topic/open-data",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Open data",
+   "definition": "Research data that anyone can find, access and reuse.",
+   "source_url": "https://doi.org/10.1038/sdata.2016.18",
+   "broader": [
+    "topic/open-science"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/open-data"
+  },
+  {
+   "id": "topic/citizen-science",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Citizen science",
+   "definition": "Research in which members of the public take part, for example by collecting or analysing data.",
+   "source_url": "https://doi.org/10.1525/bio.2009.59.11.9",
+   "broader": [
+    "topic/public-school"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/citizen-science"
+  },
+  {
+   "id": "topic/consensus-measurement",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Consensus measurement",
+   "definition": "Measuring how many experts or participants accept a claim, and why.",
+   "source_url": "https://doi.org/10.1088/1748-9326/11/4/048002",
+   "broader": [
+    "topic/scientific-method",
+    "topic/deliberative-democracy"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/consensus-measurement"
+  },
+  {
+   "id": "topic/argumentation",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Argumentation",
+   "definition": "The study and practice of giving reasons for and against claims.",
+   "source_url": "https://plato.stanford.edu/entries/argument/",
+   "broader": [
+    "topic/philosophy"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/argumentation"
+  },
+  {
+   "id": "topic/computer-science",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Computer science",
+   "definition": "The study of computation, algorithms, software and information systems.",
+   "source_url": "https://plato.stanford.edu/entries/computer-science/",
+   "broader": [
+    "topic/science"
+   ],
+   "level": 1,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/computer-science"
+  },
+  {
+   "id": "topic/open-source",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Open source",
+   "definition": "Software whose source code anyone may read, use, change and share.",
+   "source_url": "https://opensource.org/osd",
+   "broader": [
+    "topic/computer-science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/open-source"
+  },
+  {
+   "id": "topic/version-control",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Version control",
+   "definition": "Keeping every change to a set of files, so that any earlier version can be seen, compared and restored.",
+   "source_url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+   "broader": [
+    "topic/computer-science"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/version-control"
+  },
+  {
+   "id": "topic/knowledge-graphs",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Knowledge graphs",
+   "definition": "Networks of things and typed links between them, used to store and explore knowledge.",
+   "source_url": "https://doi.org/10.1145/3447772",
+   "broader": [
+    "topic/computer-science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/knowledge-graphs"
+  },
+  {
+   "id": "topic/information-retrieval",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Information retrieval",
+   "definition": "Finding relevant documents or information in large collections, as search engines do.",
+   "source_url": "https://doi.org/10.1017/cbo9780511809071",
+   "broader": [
+    "topic/computer-science"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/information-retrieval"
+  },
+  {
+   "id": "topic/artificial-intelligence",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Artificial intelligence",
+   "definition": "Building computer systems that do tasks that normally need human intelligence.",
+   "source_url": "https://plato.stanford.edu/entries/artificial-intelligence/",
+   "broader": [
+    "topic/computer-science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/artificial-intelligence"
+  },
+  {
+   "id": "topic/machine-learning",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Machine learning",
+   "definition": "Methods that let computers learn patterns from data instead of following hand-written rules.",
+   "source_url": "https://doi.org/10.1126/science.aaa8415",
+   "broader": [
+    "topic/artificial-intelligence"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/machine-learning"
+  },
+  {
+   "id": "topic/natural-language-processing",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Natural language processing",
+   "definition": "Computer methods for analysing and producing human language.",
+   "source_url": "https://web.stanford.edu/~jurafsky/slp3/",
+   "broader": [
+    "topic/artificial-intelligence"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/natural-language-processing"
+  },
+  {
+   "id": "topic/large-language-models",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Large language models",
+   "definition": "Very large machine learning models trained on text that can write and answer in natural language.",
+   "source_url": "https://arxiv.org/abs/2005.14165",
+   "broader": [
+    "topic/natural-language-processing",
+    "topic/machine-learning"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/large-language-models"
+  },
+  {
+   "id": "topic/explainable-ai",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Explainable AI",
+   "definition": "Methods that make the outputs of AI systems understandable to people.",
+   "source_url": "https://doi.org/10.1016/j.inffus.2019.12.012",
+   "broader": [
+    "topic/artificial-intelligence"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/explainable-ai"
+  },
+  {
+   "id": "topic/data-annotation",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Data annotation",
+   "definition": "People adding labels to data, such as marking which technique a text uses, so it can be studied or used to train models.",
+   "source_url": null,
+   "broader": [
+    "topic/research-methods",
+    "topic/machine-learning"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/data-annotation"
+  },
+  {
+   "id": "topic/inter-annotator-agreement",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Inter-annotator agreement",
+   "definition": "How often independent labellers give the same label, beyond what chance would give.",
+   "source_url": "https://doi.org/10.1162/coli.07-034-R2",
+   "broader": [
+    "topic/data-annotation",
+    "topic/statistics"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/inter-annotator-agreement"
+  },
+  {
+   "id": "topic/social-sciences",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Social sciences",
+   "definition": "The sciences that study people, societies and how they interact.",
+   "source_url": null,
+   "broader": [
+    "topic/science"
+   ],
+   "level": 1,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/social-sciences"
+  },
+  {
+   "id": "topic/sociology",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Sociology",
+   "definition": "The study of social life, groups and institutions.",
+   "source_url": null,
+   "broader": [
+    "topic/social-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/sociology"
+  },
+  {
+   "id": "topic/psychology",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Psychology",
+   "definition": "The study of mind and behaviour.",
+   "source_url": null,
+   "broader": [
+    "topic/social-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/psychology"
+  },
+  {
+   "id": "topic/political-science",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Political science",
+   "definition": "The study of power, government, political behaviour and public policy.",
+   "source_url": null,
+   "broader": [
+    "topic/social-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/political-science"
+  },
+  {
+   "id": "topic/communication-studies",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Communication studies",
+   "definition": "The study of how people and media create, send and receive messages.",
+   "source_url": null,
+   "broader": [
+    "topic/social-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/communication-studies"
+  },
+  {
+   "id": "topic/educational-sciences",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Educational sciences",
+   "definition": "The study of teaching and learning and how to improve them.",
+   "source_url": "https://plato.stanford.edu/entries/education-philosophy/",
+   "broader": [
+    "topic/social-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/educational-sciences"
+  },
+  {
+   "id": "topic/computational-social-science",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Computational social science",
+   "definition": "Studying society with large digital data and computational methods.",
+   "source_url": "https://doi.org/10.1126/science.1167742",
+   "broader": [
+    "topic/social-sciences",
+    "topic/computer-science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/computational-social-science"
+  },
+  {
+   "id": "topic/social-network-analysis",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Social network analysis",
+   "definition": "Studying the patterns of ties between people or groups as networks.",
+   "source_url": "https://doi.org/10.1017/CBO9780511815478",
+   "broader": [
+    "topic/computational-social-science",
+    "topic/sociology"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/social-network-analysis"
+  },
+  {
+   "id": "topic/democracy",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Democracy",
+   "definition": "Government in which the people rule, directly or through representatives they choose.",
+   "source_url": "https://plato.stanford.edu/entries/democracy/",
+   "broader": [
+    "topic/political-science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/democracy"
+  },
+  {
+   "id": "topic/deliberative-democracy",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Deliberative democracy",
+   "definition": "Democracy in which decisions come from reasoned discussion among those affected.",
+   "source_url": "https://doi.org/10.1093/oxfordhb/9780198747369.001.0001",
+   "broader": [
+    "topic/democracy"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/deliberative-democracy"
+  },
+  {
+   "id": "topic/digital-democracy",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Digital democracy",
+   "definition": "Using digital tools for citizens to take part in political discussion and decisions.",
+   "source_url": null,
+   "broader": [
+    "topic/deliberative-democracy"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/digital-democracy"
+  },
+  {
+   "id": "topic/civic-tech",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Civic tech",
+   "definition": "Technology built to help citizens take part in public life and work with governments.",
+   "source_url": null,
+   "broader": [
+    "topic/digital-democracy",
+    "topic/computer-science"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/civic-tech"
+  },
+  {
+   "id": "topic/authoritarianism",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Authoritarianism",
+   "definition": "Rule by a leader or small group that is not accountable to the people and limits political freedom.",
+   "source_url": null,
+   "broader": [
+    "topic/political-science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/authoritarianism"
+  },
+  {
+   "id": "topic/digital-authoritarianism",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Digital authoritarianism",
+   "definition": "The use of digital technology by authoritarian governments to watch, censor, manipulate and repress people.",
+   "source_url": "https://doi.org/10.1093/oso/9780190057497.001.0001",
+   "broader": [
+    "topic/authoritarianism"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/digital-authoritarianism"
+  },
+  {
+   "id": "topic/social-movements",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Social movements",
+   "definition": "Networks of people and groups who act together over time to change society.",
+   "source_url": "https://doi.org/10.1111/j.1467-954X.1992.tb02943.x",
+   "broader": [
+    "topic/sociology",
+    "topic/political-science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/social-movements"
+  },
+  {
+   "id": "topic/feminism",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Feminism",
+   "definition": "Movements and ideas that seek equal rights and an end to the oppression of women.",
+   "source_url": "https://plato.stanford.edu/entries/feminism-political/",
+   "broader": [
+    "topic/social-movements"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/feminism"
+  },
+  {
+   "id": "topic/iranian-studies",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Iranian studies",
+   "definition": "Research on Iran's society, politics, history and culture.",
+   "source_url": null,
+   "broader": [
+    "topic/social-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/iranian-studies"
+  },
+  {
+   "id": "topic/woman-life-freedom",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Woman Life Freedom movement",
+   "definition": "The protest movement in Iran that began in September 2022 after the death of Mahsa (Jina) Amini in morality police custody.",
+   "source_url": "https://doi.org/10.1080/14742837.2023.2180354",
+   "broader": [
+    "topic/social-movements",
+    "topic/iranian-studies"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/woman-life-freedom"
+  },
+  {
+   "id": "topic/persuasion",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Persuasion",
+   "definition": "Attempts to change what people believe, feel or do.",
+   "source_url": null,
+   "broader": [
+    "topic/communication-studies",
+    "topic/psychology"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/persuasion"
+  },
+  {
+   "id": "topic/propaganda",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Propaganda",
+   "definition": "Deliberate, systematic attempts to shape what people perceive and think in order to serve the propagandist's aims.",
+   "source_url": null,
+   "broader": [
+    "topic/persuasion",
+    "topic/communication-studies"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/propaganda"
+  },
+  {
+   "id": "topic/computational-propaganda",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Computational propaganda",
+   "definition": "Propaganda that uses algorithms, automation and coordinated accounts on social media.",
+   "source_url": "https://doi.org/10.1093/oso/9780190931407.001.0001",
+   "broader": [
+    "topic/propaganda",
+    "topic/computational-social-science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/computational-propaganda"
+  },
+  {
+   "id": "topic/social-bots",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Social bots",
+   "definition": "Automated social media accounts that act like people.",
+   "source_url": "https://doi.org/10.1145/2818717",
+   "broader": [
+    "topic/computational-propaganda"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/social-bots"
+  },
+  {
+   "id": "topic/disinformation",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Disinformation",
+   "definition": "False information spread on purpose to deceive.",
+   "source_url": "https://rm.coe.int/information-disorder-toward-an-interdisciplinary-framework-for-researc/168076277c",
+   "broader": [
+    "topic/communication-studies"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/disinformation"
+  },
+  {
+   "id": "topic/social-media",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Social media",
+   "definition": "Online platforms where people publish, share and react to content.",
+   "source_url": null,
+   "broader": [
+    "topic/communication-studies"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/social-media"
+  },
+  {
+   "id": "topic/science-communication",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Science communication",
+   "definition": "Explaining science to people outside the field so they can understand and use it.",
+   "source_url": "https://doi.org/10.1177/09636625030122004",
+   "broader": [
+    "topic/communication-studies",
+    "topic/science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/science-communication"
+  },
+  {
+   "id": "topic/plain-language",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Plain language",
+   "definition": "Writing that the intended readers can find, understand and use the first time they read it.",
+   "source_url": "https://www.plainlanguage.gov/",
+   "broader": [
+    "topic/communication-studies"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/plain-language"
+  },
+  {
+   "id": "topic/media-literacy",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Media literacy",
+   "definition": "The ability to understand, question and create media messages.",
+   "source_url": "https://doi.org/10.23860/jmle-6-2-5",
+   "broader": [
+    "topic/educational-sciences",
+    "topic/communication-studies"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/media-literacy"
+  },
+  {
+   "id": "topic/multimedia-learning",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Multimedia learning",
+   "definition": "Learning from words and pictures together, and how to design such material well.",
+   "source_url": "https://doi.org/10.1017/9781316941355",
+   "broader": [
+    "topic/educational-sciences",
+    "topic/psychology"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/multimedia-learning"
+  },
+  {
+   "id": "topic/cognitive-load",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Cognitive load",
+   "definition": "The amount of mental effort that learning or a task demands from working memory.",
+   "source_url": "https://doi.org/10.1207/s15516709cog1202_4",
+   "broader": [
+    "topic/educational-sciences",
+    "topic/psychology"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/cognitive-load"
+  },
+  {
+   "id": "topic/critical-thinking",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Critical thinking",
+   "definition": "Careful, reasoned judgment about what to believe or do, based on evidence and good arguments.",
+   "source_url": "https://plato.stanford.edu/entries/critical-thinking/",
+   "broader": [
+    "topic/argumentation",
+    "topic/educational-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/critical-thinking"
+  },
+  {
+   "id": "topic/cognitive-biases",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Cognitive biases",
+   "definition": "Systematic errors in how people judge and decide, for example trusting what comes to mind most easily.",
+   "source_url": "https://doi.org/10.1126/science.185.4157.1124",
+   "broader": [
+    "topic/psychology",
+    "topic/critical-thinking"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/cognitive-biases"
+  },
+  {
+   "id": "topic/logical-fallacies",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Logical fallacies",
+   "definition": "Common errors in reasoning that make a bad argument look good.",
+   "source_url": "https://plato.stanford.edu/entries/fallacies/",
+   "broader": [
+    "topic/argumentation",
+    "topic/critical-thinking"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/logical-fallacies"
+  },
+  {
+   "id": "topic/civic-education",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Civic education",
+   "definition": "Teaching people the knowledge and skills they need to take part in democracy, including critical thinking.",
+   "source_url": null,
+   "broader": [
+    "topic/educational-sciences",
+    "topic/democracy"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/civic-education"
+  },
+  {
+   "id": "topic/deliberative-polling",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Deliberative polling",
+   "definition": "A method in which a random sample of citizens is polled, discusses an issue with balanced information and experts, and is polled again.",
+   "source_url": "https://deliberation.stanford.edu/what-deliberative-pollingr",
+   "broader": [
+    "topic/deliberative-democracy"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/deliberative-polling"
+  },
+  {
+   "id": "topic/polis",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Pol.is",
+   "definition": "Open-source software in which participants write short statements and vote on each other's, and the votes are mapped into opinion groups and points of agreement.",
+   "source_url": "https://doi.org/10.6035/recerca.5516",
+   "broader": [
+    "topic/deliberative-democracy",
+    "topic/civic-tech"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/polis"
+  },
+  {
+   "id": "topic/prebunking",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Prebunking",
+   "definition": "Warning people in advance about manipulation techniques so that they recognise them later, also called psychological inoculation.",
+   "source_url": "https://doi.org/10.1126/sciadv.abo6254",
+   "broader": [
+    "topic/media-literacy",
+    "topic/psychology"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/prebunking"
+  },
+  {
+   "id": "work/martino2020survey",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "A Survey on Computational Propaganda Detection",
+   "key": "martino2020survey",
+   "authors": "Da San Martino et al.",
+   "year": 2020,
+   "doi": "10.24963/ijcai.2020/672",
+   "source_url": "https://doi.org/10.24963/ijcai.2020/672",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.24963/ijcai.2020/672"
+  },
+  {
+   "id": "work/kermani2023mahsaamini",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "#MahsaAmini: Iranian Twitter Activism in Times of Computational Propaganda",
+   "key": "kermani2023mahsaamini",
+   "authors": "Kermani",
+   "year": 2023,
+   "doi": "10.1080/14742837.2023.2180354",
+   "source_url": "https://doi.org/10.1080/14742837.2023.2180354",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1080/14742837.2023.2180354"
+  },
+  {
+   "id": "work/woolley2017computational",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Computational Propaganda Worldwide: Executive Summary",
+   "key": "woolley2017computational",
+   "authors": "Woolley and Howard",
+   "year": 2017,
+   "doi": null,
+   "source_url": "https://demtech.oii.ox.ac.uk/research/posts/computational-propaganda-worldwide-executive-summary/",
+   "venue": null,
+   "level": 4,
+   "url": "https://demtech.oii.ox.ac.uk/research/posts/computational-propaganda-worldwide-executive-summary/"
+  },
+  {
+   "id": "work/manning2008",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Introduction to Information Retrieval",
+   "key": "manning2008",
+   "authors": "Manning et al.",
+   "year": 2008,
+   "doi": "10.1017/cbo9780511809071",
+   "source_url": "https://doi.org/10.1017/cbo9780511809071",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1017/cbo9780511809071"
+  },
+  {
+   "id": "work/da-san-martino-etal-2020-semeval",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "SemEval-2020 Task 11: Detection of Propaganda Techniques in News Articles",
+   "key": "da-san-martino-etal-2020-semeval",
+   "authors": "Da San Martino et al.",
+   "year": 2020,
+   "doi": "10.18653/v1/2020.semeval-1.186",
+   "source_url": "https://doi.org/10.18653/v1/2020.semeval-1.186",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.18653/v1/2020.semeval-1.186"
+  },
+  {
+   "id": "work/kermani2022hashtag",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Hashtag feminism in a blocked context: the mechanisms of unfolding and disrupting #rape on Persian Twitter",
+   "key": "kermani2022hashtag",
+   "authors": "Kermani and Hooman",
+   "year": 2022,
+   "doi": "10.1177/14614448221128827",
+   "source_url": "https://doi.org/10.1177/14614448221128827",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1177/14614448221128827"
+  },
+  {
+   "id": "work/castells2015networks",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Networks of Outrage and Hope: Social Movements in the Internet Age",
+   "key": "castells2015networks",
+   "authors": "Castells",
+   "year": 2015,
+   "doi": null,
+   "source_url": "https://openlibrary.org/works/OL17576932W",
+   "venue": null,
+   "level": 4,
+   "url": "https://openlibrary.org/works/OL17576932W"
+  },
+  {
+   "id": "work/touvron2023llama",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "LLaMA: Open and Efficient Foundation Language Models",
+   "key": "touvron2023llama",
+   "authors": "Touvron et al.",
+   "year": 2023,
+   "doi": null,
+   "source_url": "https://arxiv.org/abs/2302.13971",
+   "venue": null,
+   "level": 4,
+   "url": "https://arxiv.org/abs/2302.13971"
+  },
+  {
+   "id": "work/piskorski-etal-2023-semeval",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "SemEval-2023 Task 3: Detecting the Category, the Framing, and the Persuasion Techniques in Online News in a Multi-lingual Setup",
+   "key": "piskorski-etal-2023-semeval",
+   "authors": "Piskorski et al.",
+   "year": 2023,
+   "doi": "10.18653/v1/2023.semeval-1.317",
+   "source_url": "https://doi.org/10.18653/v1/2023.semeval-1.317",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.18653/v1/2023.semeval-1.317"
+  },
+  {
+   "id": "work/jrc132862",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "News Categorization, Framing and Persuasion Techniques: Annotation Guidelines",
+   "key": "JRC132862",
+   "authors": "Piskorski et al.",
+   "year": 2023,
+   "doi": null,
+   "source_url": "https://knowledge4policy.ec.europa.eu/text-mining/news-categorization-framing-persuasion-techniques-annotation-guidelines_en",
+   "venue": null,
+   "level": 4,
+   "url": "https://knowledge4policy.ec.europa.eu/text-mining/news-categorization-framing-persuasion-techniques-annotation-guidelines_en"
+  },
+  {
+   "id": "work/brown2020language",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Language Models are Few-Shot Learners",
+   "key": "brown2020language",
+   "authors": "Brown et al.",
+   "year": 2020,
+   "doi": null,
+   "source_url": "https://arxiv.org/abs/2005.14165",
+   "venue": null,
+   "level": 4,
+   "url": "https://arxiv.org/abs/2005.14165"
+  },
+  {
+   "id": "work/tufekci2017twitter",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Twitter and Tear Gas: The Power and Fragility of Networked Protest",
+   "key": "tufekci2017twitter",
+   "authors": "Tufekci",
+   "year": 2017,
+   "doi": "10.12987/9780300228175",
+   "source_url": "https://doi.org/10.12987/9780300228175",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.12987/9780300228175"
+  },
+  {
+   "id": "work/reiter2019nlg",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Natural Language Generation Challenges for Explainable AI",
+   "key": "reiter2019nlg",
+   "authors": "Reiter",
+   "year": 2019,
+   "doi": null,
+   "source_url": "https://arxiv.org/abs/1911.08794",
+   "venue": null,
+   "level": 4,
+   "url": "https://arxiv.org/abs/1911.08794"
+  },
+  {
+   "id": "work/khazraee2019mapping",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Mapping the political landscape of Persian Twitter: The case of 2013 presidential election",
+   "key": "khazraee2019mapping",
+   "authors": "Khazraee",
+   "year": 2019,
+   "doi": "10.1177/2053951719835232",
+   "source_url": "https://doi.org/10.1177/2053951719835232",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1177/2053951719835232"
+  },
+  {
+   "id": "work/allcott2017social",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Social Media and Fake News in the 2016 Election",
+   "key": "allcott2017social",
+   "authors": "Allcott and Gentzkow",
+   "year": 2017,
+   "doi": "10.1257/jep.31.2.211",
+   "source_url": "https://doi.org/10.1257/jep.31.2.211",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1257/jep.31.2.211"
+  },
+  {
+   "id": "work/yang2022botometer",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Botometer 101: social bot practicum for computational social scientists",
+   "key": "yang2022botometer",
+   "authors": "Yang et al.",
+   "year": 2022,
+   "doi": "10.1007/s42001-022-00177-5",
+   "source_url": "https://doi.org/10.1007/s42001-022-00177-5",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1007/s42001-022-00177-5"
+  },
+  {
+   "id": "work/wardle2017information",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Information Disorder: Toward an interdisciplinary framework for research and policymaking",
+   "key": "wardle2017information",
+   "authors": "Wardle and Derakhshan",
+   "year": 2017,
+   "doi": null,
+   "source_url": "https://rm.coe.int/information-disorder-toward-an-interdisciplinary-framework-for-researc/168076277c",
+   "venue": null,
+   "level": 4,
+   "url": "https://rm.coe.int/information-disorder-toward-an-interdisciplinary-framework-for-researc/168076277c"
+  },
+  {
+   "id": "work/bennett2012logic",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "The Logic of Connective Action: Digital media and the personalization of contentious politics",
+   "key": "bennett2012logic",
+   "authors": "Bennett and Segerberg",
+   "year": 2012,
+   "doi": "10.1080/1369118X.2012.670661",
+   "source_url": "https://doi.org/10.1080/1369118X.2012.670661",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1080/1369118X.2012.670661"
+  },
+  {
+   "id": "work/jowett2018propaganda",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Propaganda & Persuasion",
+   "key": "jowett2018propaganda",
+   "authors": "Jowett and O'Donnell",
+   "year": 2018,
+   "doi": null,
+   "source_url": "https://openlibrary.org/works/OL21068850W",
+   "venue": null,
+   "level": 4,
+   "url": "https://openlibrary.org/works/OL21068850W"
+  },
+  {
+   "id": "work/hobbs2014teaching",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Teaching about Propaganda: An Examination of the Historical Roots of Media Literacy",
+   "key": "hobbs2014teaching",
+   "authors": "Hobbs and McGee",
+   "year": 2014,
+   "doi": "10.23860/jmle-6-2-5",
+   "source_url": "https://doi.org/10.23860/jmle-6-2-5",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.23860/jmle-6-2-5"
+  },
+  {
+   "id": "work/fecher2014open",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Open Science: One Term, Five Schools of Thought",
+   "key": "fecher2014open",
+   "authors": "Fecher and Friesike",
+   "year": 2014,
+   "doi": "10.1007/978-3-319-00026-8_2",
+   "source_url": "https://doi.org/10.1007/978-3-319-00026-8_2",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1007/978-3-319-00026-8_2"
+  },
+  {
+   "id": "work/vicentesaez2018open",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Open Science now: A systematic literature review for an integrated definition",
+   "key": "vicentesaez2018open",
+   "authors": "Vicente-Saez and Martinez-Fuentes",
+   "year": 2018,
+   "doi": "10.1016/j.jbusres.2017.12.043",
+   "source_url": "https://doi.org/10.1016/j.jbusres.2017.12.043",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1016/j.jbusres.2017.12.043"
+  },
+  {
+   "id": "work/unesco2021recommendation",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "UNESCO Recommendation on Open Science",
+   "key": "unesco2021recommendation",
+   "authors": "UNESCO",
+   "year": 2021,
+   "doi": null,
+   "source_url": "https://unesdoc.unesco.org/ark:/48223/pf0000379949",
+   "venue": null,
+   "level": 4,
+   "url": "https://unesdoc.unesco.org/ark:/48223/pf0000379949"
+  },
+  {
+   "id": "work/guo2014video",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "How Video Production Affects Student Engagement: An Empirical Study of MOOC Videos",
+   "key": "guo2014video",
+   "authors": "Guo et al.",
+   "year": 2014,
+   "doi": "10.1145/2556325.2566239",
+   "source_url": "https://doi.org/10.1145/2556325.2566239",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1145/2556325.2566239"
+  },
+  {
+   "id": "work/mayer2003nine",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Nine Ways to Reduce Cognitive Load in Multimedia Learning",
+   "key": "mayer2003nine",
+   "authors": "Mayer and Moreno",
+   "year": 2003,
+   "doi": "10.1207/S15326985EP3801_6",
+   "source_url": "https://doi.org/10.1207/S15326985EP3801_6",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1207/S15326985EP3801_6"
+  },
+  {
+   "id": "work/mayer2020multimedia",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Multimedia Learning",
+   "key": "mayer2020multimedia",
+   "authors": "Mayer",
+   "year": 2020,
+   "doi": "10.1017/9781316941355",
+   "source_url": "https://doi.org/10.1017/9781316941355",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1017/9781316941355"
+  },
+  {
+   "id": "work/noetel2021video",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Video Improves Learning in Higher Education: A Systematic Review",
+   "key": "noetel2021video",
+   "authors": "Noetel et al.",
+   "year": 2021,
+   "doi": "10.3102/0034654321990713",
+   "source_url": "https://doi.org/10.3102/0034654321990713",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.3102/0034654321990713"
+  },
+  {
+   "id": "work/zhu2025paper2video",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Paper2Video: Automatic Video Generation from Scientific Papers",
+   "key": "zhu2025paper2video",
+   "authors": "Zhu et al.",
+   "year": 2025,
+   "doi": null,
+   "source_url": "https://arxiv.org/abs/2510.05096",
+   "venue": null,
+   "level": 4,
+   "url": "https://arxiv.org/abs/2510.05096"
+  },
+  {
+   "id": "work/chen2025code2video",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Code2Video: A Code-centric Paradigm for Educational Video Generation",
+   "key": "chen2025code2video",
+   "authors": "Chen et al.",
+   "year": 2025,
+   "doi": null,
+   "source_url": "https://arxiv.org/abs/2510.01174",
+   "venue": null,
+   "level": 4,
+   "url": "https://arxiv.org/abs/2510.01174"
+  },
+  {
+   "id": "work/ku2025theoremexplainagent",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "TheoremExplainAgent: Towards Video-based Multimodal Explanations for LLM Theorem Understanding",
+   "key": "ku2025theoremexplainagent",
+   "authors": "Ku et al.",
+   "year": 2025,
+   "doi": null,
+   "source_url": "https://aclanthology.org/2025.acl-long.332",
+   "venue": null,
+   "level": 4,
+   "url": "https://aclanthology.org/2025.acl-long.332"
+  },
+  {
+   "id": "work/small2021polis",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Polis: Scaling Deliberation by Mapping High Dimensional Opinion Spaces",
+   "key": "small2021polis",
+   "authors": "Small et al.",
+   "year": 2021,
+   "doi": "10.6035/recerca.5516",
+   "source_url": "https://doi.org/10.6035/recerca.5516",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.6035/recerca.5516"
+  },
+  {
+   "id": "work/hsiao2018vtaiwan",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "vTaiwan: An Empirical Study of Open Consultation Process in Taiwan",
+   "key": "hsiao2018vtaiwan",
+   "authors": "Hsiao et al.",
+   "year": 2018,
+   "doi": "10.31235/osf.io/xyhft",
+   "source_url": "https://doi.org/10.31235/osf.io/xyhft",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.31235/osf.io/xyhft"
+  },
+  {
+   "id": "work/feldstein2021rise",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "The Rise of Digital Repression",
+   "key": "feldstein2021rise",
+   "authors": "Feldstein",
+   "year": 2021,
+   "doi": "10.1093/oso/9780190057497.001.0001",
+   "source_url": "https://doi.org/10.1093/oso/9780190057497.001.0001",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1093/oso/9780190057497.001.0001"
+  },
+  {
+   "id": "work/deibert2019road",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "The Road to Digital Unfreedom: Three Painful Truths About Social Media",
+   "key": "deibert2019road",
+   "authors": "Deibert",
+   "year": 2019,
+   "doi": "10.1353/jod.2019.0002",
+   "source_url": "https://doi.org/10.1353/jod.2019.0002",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1353/jod.2019.0002"
+  },
+  {
+   "id": "work/bachtiger2018oxford",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "The Oxford Handbook of Deliberative Democracy",
+   "key": "bachtiger2018oxford",
+   "authors": "Bächtiger et al. (eds.)",
+   "year": 2018,
+   "doi": "10.1093/oxfordhb/9780198747369.001.0001",
+   "source_url": "https://doi.org/10.1093/oxfordhb/9780198747369.001.0001",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1093/oxfordhb/9780198747369.001.0001"
+  },
+  {
+   "id": "work/artstein2008inter",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Inter-Coder Agreement for Computational Linguistics",
+   "key": "artstein2008inter",
+   "authors": "Artstein and Poesio",
+   "year": 2008,
+   "doi": "10.1162/coli.07-034-R2",
+   "source_url": "https://doi.org/10.1162/coli.07-034-R2",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1162/coli.07-034-R2"
+  },
+  {
+   "id": "work/woolley2018computational",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Computational Propaganda: Political Parties, Politicians, and Political Manipulation on Social Media",
+   "key": "woolley2018computational",
+   "authors": "Woolley and Howard (eds.)",
+   "year": 2018,
+   "doi": "10.1093/oso/9780190931407.001.0001",
+   "source_url": "https://doi.org/10.1093/oso/9780190931407.001.0001",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1093/oso/9780190931407.001.0001"
+  },
+  {
+   "id": "work/luskin2002considered",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Considered Opinions: Deliberative Polling in Britain",
+   "key": "luskin2002considered",
+   "authors": "Luskin, Fishkin and Jowell",
+   "year": 2002,
+   "doi": "10.1017/S0007123402000194",
+   "source_url": "https://doi.org/10.1017/S0007123402000194",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1017/S0007123402000194"
+  },
+  {
+   "id": "work/abrami2015strategies",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Strategies for Teaching Students to Think Critically: A Meta-Analysis",
+   "key": "abrami2015strategies",
+   "authors": "Abrami et al.",
+   "year": 2015,
+   "doi": "10.3102/0034654314551063",
+   "source_url": "https://doi.org/10.3102/0034654314551063",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.3102/0034654314551063"
+  },
+  {
+   "id": "work/roozenbeek2022psychological",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Psychological inoculation improves resilience against misinformation on social media",
+   "key": "roozenbeek2022psychological",
+   "authors": "Roozenbeek et al.",
+   "year": 2022,
+   "doi": "10.1126/sciadv.abo6254",
+   "source_url": "https://doi.org/10.1126/sciadv.abo6254",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1126/sciadv.abo6254"
+  },
+  {
+   "id": "work/tversky1974judgment",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Judgment under Uncertainty: Heuristics and Biases",
+   "key": "tversky1974judgment",
+   "authors": "Tversky and Kahneman",
+   "year": 1974,
+   "doi": "10.1126/science.185.4157.1124",
+   "source_url": "https://doi.org/10.1126/science.185.4157.1124",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1126/science.185.4157.1124"
+  },
+  {
+   "id": "proposal/wlf-research-methodology",
+   "type": "proposal",
+   "kind": "proposal",
+   "scope": "wlf-propaganda",
+   "audience": "general",
+   "status": "proposal",
+   "title": "Research methodology for the WLF dataset",
+   "summary": "A revised, checkable method for the WLF tweet dataset: robust groups, human-labelled tweets, and no output that can identify anyone.",
+   "cost": "about €3,600 + $4 to €7,500 + $17 for estimated items; researcher time, compute, ethics and legal review not estimated",
+   "page": "proposals/wlf-research-methodology.md",
+   "part_of": "wlf-propaganda",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/wlf-research-methodology/"
+  },
+  {
+   "id": "proposal/wlf-labelling",
+   "type": "proposal",
+   "kind": "proposal",
+   "scope": "wlf-propaganda",
+   "audience": "general",
+   "status": "proposal",
+   "title": "Label the WLF tweet dataset",
+   "summary": "Trained people label 3,000 Persian tweets three times each for stance and persuasion technique; agreement is measured; AI pre-labelling is tested against them.",
+   "cost": "€3,504 + $4 to €7,287 + $17 (recommended: trained students, expert adjudicator, AI pre-labelling); other options $3,285 to $20,790",
+   "page": "proposals/wlf-labelling.md",
+   "part_of": "proposal/wlf-research-methodology",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/wlf-labelling/"
+  },
+  {
+   "id": "proposal/digital-democracy-iran",
+   "type": "proposal",
+   "kind": "proposal",
+   "scope": null,
+   "audience": "general",
+   "status": "idea",
+   "title": "Digital democracy under dictatorship: Iran as a case study",
+   "summary": "Literature review, threat model and, only if safe, a Pol.is-style deliberation pilot with the Iranian diaspora.",
+   "cost": "€1,270 + $1,200 to €3,464 + $4,400 for estimated items; security review, ethics review and researcher time not estimated",
+   "page": "proposals/digital-democracy-iran.md",
+   "part_of": null,
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/digital-democracy-iran/"
+  },
+  {
+   "id": "bug/manipulation",
+   "type": "bug",
+   "kind": "bug",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "People can be manipulated: propaganda works",
+   "summary": "Democracy assumes that citizens form their own views, but organised campaigns use propaganda, bots and coordinated accounts to manipulate public opinion, and some of them change what people talk about.",
+   "note": null,
+   "source_url": null,
+   "sources": [
+    "work/woolley2018computational",
+    "work/kermani2023mahsaamini"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation"
+  },
+  {
+   "id": "claim/computational-propaganda-rising",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Computational propaganda is on the rise worldwide",
+   "summary": "The use of social media platforms, automated accounts, algorithms and big data to manipulate public opinion is on the rise around the globe.",
+   "note": null,
+   "source_url": null,
+   "sources": [
+    "work/woolley2018computational"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/computational-propaganda-rising"
+  },
+  {
+   "id": "claim/wlf-slogan-spread",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "A partisan slogan spread from one network into the protests",
+   "summary": "In the WLF tweets, the slogan 'Men Homeland Prosperity' was spread mainly by the Monarchy group (75% of the first 20 tweets using it), became the most frequent two-word phrase after 'Mahsa', and later spread to protest chants.",
+   "note": "From the 2023 master's thesis behind the WLF project; not peer reviewed.",
+   "source_url": "https://ososcience.duckdns.org/en/wlf-paper-7-discussion/",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/wlf-slogan-spread"
+  },
+  {
+   "id": "claim/deliberative-polls-change-views",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Deliberation changes considered opinions",
+   "summary": "In Deliberative Polls, random samples of citizens who discuss an issue with balanced information and experts show statistically significant changes in their views.",
+   "note": "Whether the earlier views came from advertising or propaganda was not measured in these sources.",
+   "source_url": "https://deliberation.stanford.edu/what-deliberative-pollingr",
+   "sources": [
+    "work/luskin2002considered"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/deliberative-polls-change-views"
+  },
+  {
+   "id": "claim/critical-thinking-teachable",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Critical thinking can be taught",
+   "summary": "A meta-analysis of 341 effects found that teaching critical thinking works (average effect g = 0.30), with dialogue, authentic problems and mentoring helping most.",
+   "note": null,
+   "source_url": null,
+   "sources": [
+    "work/abrami2015strategies"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/critical-thinking-teachable"
+  },
+  {
+   "id": "claim/prebunking-works",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Short prebunking videos help people spot manipulation",
+   "summary": "Short videos that explain manipulation techniques improved people's recognition of those techniques in six randomised studies and a field study on YouTube.",
+   "note": null,
+   "source_url": null,
+   "sources": [
+    "work/roozenbeek2022psychological"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/prebunking-works"
+  },
+  {
+   "id": "claim/heuristics-cause-biases",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Mental shortcuts cause systematic errors",
+   "summary": "People judging under uncertainty rely on a few mental shortcuts that are often useful but lead to systematic errors.",
+   "note": null,
+   "source_url": null,
+   "sources": [
+    "work/tversky1974judgment"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/heuristics-cause-biases"
+  },
+  {
+   "id": "case/vtaiwan",
+   "type": "case-study",
+   "kind": "case-study",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "vTaiwan (Taiwan)",
+   "summary": "An open consultation process in Taiwan with four stages, proposal, opinion, reflection and legislation; a facilitator leads discussions with the ORID method (objective, reflective, interpretive, decisional), and the opinion stage uses Pol.is to find opinion groups and agreement.",
+   "note": null,
+   "source_url": null,
+   "sources": [
+    "work/hsiao2018vtaiwan",
+    "work/small2021polis"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=case/vtaiwan"
+  },
+  {
+   "id": "case/iran",
+   "type": "case-study",
+   "kind": "case-study",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Iran: digital democracy under dictatorship",
+   "summary": "Iran as a case of online participation under an authoritarian state with organised propaganda, studied in the WLF project and proposed for deliberation research.",
+   "note": null,
+   "source_url": null,
+   "sources": [
+    "work/kermani2023mahsaamini"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=case/iran"
   }
  ],
  "links": [
@@ -964,6 +3218,1666 @@
    "from": "video-explanations",
    "type": "addresses",
    "to": "osos/P-005"
+  },
+  {
+   "from": "osos/I-012",
+   "type": "relates-to",
+   "to": "osos/I-003"
+  },
+  {
+   "from": "osos/I-012",
+   "type": "depends-on",
+   "to": "osos/Q-013"
+  },
+  {
+   "from": "osos/I-012",
+   "type": "depends-on",
+   "to": "osos/D-024"
+  },
+  {
+   "from": "osos/I-013",
+   "type": "addresses",
+   "to": "osos/Q-013"
+  },
+  {
+   "from": "osos/I-013",
+   "type": "relates-to",
+   "to": "osos/D-017"
+  },
+  {
+   "from": "osos/D-024",
+   "type": "relates-to",
+   "to": "osos/D-023"
+  },
+  {
+   "from": "osos/D-024",
+   "type": "relates-to",
+   "to": "osos/D-020"
+  },
+  {
+   "from": "osos/Q-016",
+   "type": "relates-to",
+   "to": "osos/P-005"
+  },
+  {
+   "from": "osos/Q-016",
+   "type": "relates-to",
+   "to": "osos/Q-014"
+  },
+  {
+   "from": "video-explanations",
+   "type": "addresses",
+   "to": "osos/Q-016"
+  },
+  {
+   "from": "osos/I-014",
+   "type": "relates-to",
+   "to": "osos/I-002"
+  },
+  {
+   "from": "osos/I-014",
+   "type": "relates-to",
+   "to": "osos/D-023"
+  },
+  {
+   "from": "osos/I-015",
+   "type": "relates-to",
+   "to": "osos/I-007"
+  },
+  {
+   "from": "osos",
+   "type": "about",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "osos",
+   "type": "about",
+   "to": "topic/open-source"
+  },
+  {
+   "from": "osos",
+   "type": "about",
+   "to": "topic/science-communication"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "about",
+   "to": "topic/computational-propaganda"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "about",
+   "to": "topic/woman-life-freedom"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "about",
+   "to": "topic/social-media"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "about",
+   "to": "topic/natural-language-processing"
+  },
+  {
+   "from": "explaining-propaganda",
+   "type": "about",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "explaining-propaganda",
+   "type": "about",
+   "to": "topic/media-literacy"
+  },
+  {
+   "from": "explaining-propaganda",
+   "type": "about",
+   "to": "topic/science-communication"
+  },
+  {
+   "from": "collaborative-editor",
+   "type": "about",
+   "to": "topic/peer-review"
+  },
+  {
+   "from": "collaborative-editor",
+   "type": "about",
+   "to": "topic/pragmatic-school"
+  },
+  {
+   "from": "video-explanations",
+   "type": "about",
+   "to": "topic/multimedia-learning"
+  },
+  {
+   "from": "video-explanations",
+   "type": "about",
+   "to": "topic/science-communication"
+  },
+  {
+   "from": "osos/Q-001",
+   "type": "about",
+   "to": "topic/plain-language"
+  },
+  {
+   "from": "osos/Q-003",
+   "type": "about",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "osos/Q-005",
+   "type": "about",
+   "to": "topic/peer-review"
+  },
+  {
+   "from": "osos/Q-005",
+   "type": "about",
+   "to": "topic/open-access"
+  },
+  {
+   "from": "osos/Q-009",
+   "type": "about",
+   "to": "topic/consensus-measurement"
+  },
+  {
+   "from": "osos/Q-011",
+   "type": "about",
+   "to": "topic/peer-review"
+  },
+  {
+   "from": "osos/Q-012",
+   "type": "about",
+   "to": "topic/deliberative-democracy"
+  },
+  {
+   "from": "osos/Q-016",
+   "type": "about",
+   "to": "topic/natural-language-processing"
+  },
+  {
+   "from": "osos/P-005",
+   "type": "about",
+   "to": "topic/multimedia-learning"
+  },
+  {
+   "from": "osos/I-002",
+   "type": "about",
+   "to": "topic/version-control"
+  },
+  {
+   "from": "osos/I-003",
+   "type": "about",
+   "to": "topic/deliberative-democracy"
+  },
+  {
+   "from": "osos/I-003",
+   "type": "about",
+   "to": "topic/consensus-measurement"
+  },
+  {
+   "from": "osos/I-004",
+   "type": "about",
+   "to": "topic/consensus-measurement"
+  },
+  {
+   "from": "osos/I-006",
+   "type": "about",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "osos/I-006",
+   "type": "about",
+   "to": "topic/argumentation"
+  },
+  {
+   "from": "osos/I-007",
+   "type": "about",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "osos/I-008",
+   "type": "about",
+   "to": "topic/democracy"
+  },
+  {
+   "from": "osos/I-008",
+   "type": "about",
+   "to": "topic/plain-language"
+  },
+  {
+   "from": "osos/I-009",
+   "type": "about",
+   "to": "topic/social-media"
+  },
+  {
+   "from": "osos/I-009",
+   "type": "about",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "osos/I-010",
+   "type": "about",
+   "to": "topic/knowledge-graphs"
+  },
+  {
+   "from": "osos/I-012",
+   "type": "about",
+   "to": "topic/deliberative-democracy"
+  },
+  {
+   "from": "osos/I-013",
+   "type": "about",
+   "to": "topic/citizen-science"
+  },
+  {
+   "from": "osos/I-014",
+   "type": "about",
+   "to": "topic/version-control"
+  },
+  {
+   "from": "osos/I-015",
+   "type": "about",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "osos/I-015",
+   "type": "about",
+   "to": "topic/authoritarianism"
+  },
+  {
+   "from": "osos/I-015",
+   "type": "about",
+   "to": "topic/iranian-studies"
+  },
+  {
+   "from": "osos/D-001",
+   "type": "about",
+   "to": "topic/plain-language"
+  },
+  {
+   "from": "osos/D-012",
+   "type": "about",
+   "to": "topic/multimedia-learning"
+  },
+  {
+   "from": "osos/D-012",
+   "type": "about",
+   "to": "topic/cognitive-load"
+  },
+  {
+   "from": "osos/D-013",
+   "type": "about",
+   "to": "topic/knowledge-graphs"
+  },
+  {
+   "from": "osos/D-018",
+   "type": "about",
+   "to": "topic/measurement-school"
+  },
+  {
+   "from": "osos/D-022",
+   "type": "about",
+   "to": "topic/science-communication"
+  },
+  {
+   "from": "wlf-propaganda/P-001",
+   "type": "about",
+   "to": "topic/data-annotation"
+  },
+  {
+   "from": "topic/digital-democracy",
+   "type": "addresses",
+   "to": "bug/manipulation"
+  },
+  {
+   "from": "topic/deliberative-polling",
+   "type": "addresses",
+   "to": "bug/manipulation"
+  },
+  {
+   "from": "topic/civic-education",
+   "type": "addresses",
+   "to": "bug/manipulation"
+  },
+  {
+   "from": "topic/prebunking",
+   "type": "addresses",
+   "to": "bug/manipulation"
+  },
+  {
+   "from": "explaining-propaganda",
+   "type": "addresses",
+   "to": "bug/manipulation"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "relates-to",
+   "to": "bug/manipulation"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "relates-to",
+   "to": "case/iran"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "relates-to",
+   "to": "case/iran"
+  },
+  {
+   "from": "osos/D-006",
+   "type": "implements",
+   "to": "osos/D-017"
+  },
+  {
+   "from": "osos/D-005",
+   "type": "implements",
+   "to": "osos/D-024"
+  },
+  {
+   "from": "osos/D-008",
+   "type": "implements",
+   "to": "osos/D-021"
+  },
+  {
+   "from": "osos/Q-006",
+   "type": "implements",
+   "to": "osos/D-003"
+  },
+  {
+   "from": "topic/philosophy-of-science",
+   "type": "broader",
+   "to": "topic/philosophy"
+  },
+  {
+   "from": "topic/philosophy-of-science",
+   "type": "broader",
+   "to": "topic/science"
+  },
+  {
+   "from": "topic/scientific-method",
+   "type": "broader",
+   "to": "topic/science"
+  },
+  {
+   "from": "topic/hypothesis",
+   "type": "broader",
+   "to": "topic/scientific-method"
+  },
+  {
+   "from": "topic/theory",
+   "type": "broader",
+   "to": "topic/scientific-method"
+  },
+  {
+   "from": "topic/theory",
+   "type": "broader",
+   "to": "topic/philosophy-of-science"
+  },
+  {
+   "from": "topic/evidence",
+   "type": "broader",
+   "to": "topic/scientific-method"
+  },
+  {
+   "from": "topic/peer-review",
+   "type": "broader",
+   "to": "topic/scientific-method"
+  },
+  {
+   "from": "topic/replication",
+   "type": "broader",
+   "to": "topic/scientific-method"
+  },
+  {
+   "from": "topic/research-methods",
+   "type": "broader",
+   "to": "topic/scientific-method"
+  },
+  {
+   "from": "topic/statistics",
+   "type": "broader",
+   "to": "topic/science"
+  },
+  {
+   "from": "topic/research-ethics",
+   "type": "broader",
+   "to": "topic/science"
+  },
+  {
+   "from": "topic/internet-research-ethics",
+   "type": "broader",
+   "to": "topic/research-ethics"
+  },
+  {
+   "from": "topic/internet-research-ethics",
+   "type": "broader",
+   "to": "topic/computational-social-science"
+  },
+  {
+   "from": "topic/privacy",
+   "type": "broader",
+   "to": "topic/research-ethics"
+  },
+  {
+   "from": "topic/open-science",
+   "type": "broader",
+   "to": "topic/science"
+  },
+  {
+   "from": "topic/democratic-school",
+   "type": "broader",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "topic/pragmatic-school",
+   "type": "broader",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "topic/infrastructure-school",
+   "type": "broader",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "topic/public-school",
+   "type": "broader",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "topic/measurement-school",
+   "type": "broader",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "topic/open-access",
+   "type": "broader",
+   "to": "topic/democratic-school"
+  },
+  {
+   "from": "topic/open-data",
+   "type": "broader",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "topic/citizen-science",
+   "type": "broader",
+   "to": "topic/public-school"
+  },
+  {
+   "from": "topic/consensus-measurement",
+   "type": "broader",
+   "to": "topic/scientific-method"
+  },
+  {
+   "from": "topic/consensus-measurement",
+   "type": "broader",
+   "to": "topic/deliberative-democracy"
+  },
+  {
+   "from": "topic/argumentation",
+   "type": "broader",
+   "to": "topic/philosophy"
+  },
+  {
+   "from": "topic/computer-science",
+   "type": "broader",
+   "to": "topic/science"
+  },
+  {
+   "from": "topic/open-source",
+   "type": "broader",
+   "to": "topic/computer-science"
+  },
+  {
+   "from": "topic/version-control",
+   "type": "broader",
+   "to": "topic/computer-science"
+  },
+  {
+   "from": "topic/knowledge-graphs",
+   "type": "broader",
+   "to": "topic/computer-science"
+  },
+  {
+   "from": "topic/information-retrieval",
+   "type": "broader",
+   "to": "topic/computer-science"
+  },
+  {
+   "from": "topic/artificial-intelligence",
+   "type": "broader",
+   "to": "topic/computer-science"
+  },
+  {
+   "from": "topic/machine-learning",
+   "type": "broader",
+   "to": "topic/artificial-intelligence"
+  },
+  {
+   "from": "topic/natural-language-processing",
+   "type": "broader",
+   "to": "topic/artificial-intelligence"
+  },
+  {
+   "from": "topic/large-language-models",
+   "type": "broader",
+   "to": "topic/natural-language-processing"
+  },
+  {
+   "from": "topic/large-language-models",
+   "type": "broader",
+   "to": "topic/machine-learning"
+  },
+  {
+   "from": "topic/explainable-ai",
+   "type": "broader",
+   "to": "topic/artificial-intelligence"
+  },
+  {
+   "from": "topic/data-annotation",
+   "type": "broader",
+   "to": "topic/research-methods"
+  },
+  {
+   "from": "topic/data-annotation",
+   "type": "broader",
+   "to": "topic/machine-learning"
+  },
+  {
+   "from": "topic/inter-annotator-agreement",
+   "type": "broader",
+   "to": "topic/data-annotation"
+  },
+  {
+   "from": "topic/inter-annotator-agreement",
+   "type": "broader",
+   "to": "topic/statistics"
+  },
+  {
+   "from": "topic/social-sciences",
+   "type": "broader",
+   "to": "topic/science"
+  },
+  {
+   "from": "topic/sociology",
+   "type": "broader",
+   "to": "topic/social-sciences"
+  },
+  {
+   "from": "topic/psychology",
+   "type": "broader",
+   "to": "topic/social-sciences"
+  },
+  {
+   "from": "topic/political-science",
+   "type": "broader",
+   "to": "topic/social-sciences"
+  },
+  {
+   "from": "topic/communication-studies",
+   "type": "broader",
+   "to": "topic/social-sciences"
+  },
+  {
+   "from": "topic/educational-sciences",
+   "type": "broader",
+   "to": "topic/social-sciences"
+  },
+  {
+   "from": "topic/computational-social-science",
+   "type": "broader",
+   "to": "topic/social-sciences"
+  },
+  {
+   "from": "topic/computational-social-science",
+   "type": "broader",
+   "to": "topic/computer-science"
+  },
+  {
+   "from": "topic/social-network-analysis",
+   "type": "broader",
+   "to": "topic/computational-social-science"
+  },
+  {
+   "from": "topic/social-network-analysis",
+   "type": "broader",
+   "to": "topic/sociology"
+  },
+  {
+   "from": "topic/democracy",
+   "type": "broader",
+   "to": "topic/political-science"
+  },
+  {
+   "from": "topic/deliberative-democracy",
+   "type": "broader",
+   "to": "topic/democracy"
+  },
+  {
+   "from": "topic/digital-democracy",
+   "type": "broader",
+   "to": "topic/deliberative-democracy"
+  },
+  {
+   "from": "topic/civic-tech",
+   "type": "broader",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "topic/civic-tech",
+   "type": "broader",
+   "to": "topic/computer-science"
+  },
+  {
+   "from": "topic/authoritarianism",
+   "type": "broader",
+   "to": "topic/political-science"
+  },
+  {
+   "from": "topic/digital-authoritarianism",
+   "type": "broader",
+   "to": "topic/authoritarianism"
+  },
+  {
+   "from": "topic/social-movements",
+   "type": "broader",
+   "to": "topic/sociology"
+  },
+  {
+   "from": "topic/social-movements",
+   "type": "broader",
+   "to": "topic/political-science"
+  },
+  {
+   "from": "topic/feminism",
+   "type": "broader",
+   "to": "topic/social-movements"
+  },
+  {
+   "from": "topic/iranian-studies",
+   "type": "broader",
+   "to": "topic/social-sciences"
+  },
+  {
+   "from": "topic/woman-life-freedom",
+   "type": "broader",
+   "to": "topic/social-movements"
+  },
+  {
+   "from": "topic/woman-life-freedom",
+   "type": "broader",
+   "to": "topic/iranian-studies"
+  },
+  {
+   "from": "topic/persuasion",
+   "type": "broader",
+   "to": "topic/communication-studies"
+  },
+  {
+   "from": "topic/persuasion",
+   "type": "broader",
+   "to": "topic/psychology"
+  },
+  {
+   "from": "topic/propaganda",
+   "type": "broader",
+   "to": "topic/persuasion"
+  },
+  {
+   "from": "topic/propaganda",
+   "type": "broader",
+   "to": "topic/communication-studies"
+  },
+  {
+   "from": "topic/computational-propaganda",
+   "type": "broader",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "topic/computational-propaganda",
+   "type": "broader",
+   "to": "topic/computational-social-science"
+  },
+  {
+   "from": "topic/social-bots",
+   "type": "broader",
+   "to": "topic/computational-propaganda"
+  },
+  {
+   "from": "topic/disinformation",
+   "type": "broader",
+   "to": "topic/communication-studies"
+  },
+  {
+   "from": "topic/social-media",
+   "type": "broader",
+   "to": "topic/communication-studies"
+  },
+  {
+   "from": "topic/science-communication",
+   "type": "broader",
+   "to": "topic/communication-studies"
+  },
+  {
+   "from": "topic/science-communication",
+   "type": "broader",
+   "to": "topic/science"
+  },
+  {
+   "from": "topic/plain-language",
+   "type": "broader",
+   "to": "topic/communication-studies"
+  },
+  {
+   "from": "topic/media-literacy",
+   "type": "broader",
+   "to": "topic/educational-sciences"
+  },
+  {
+   "from": "topic/media-literacy",
+   "type": "broader",
+   "to": "topic/communication-studies"
+  },
+  {
+   "from": "topic/multimedia-learning",
+   "type": "broader",
+   "to": "topic/educational-sciences"
+  },
+  {
+   "from": "topic/multimedia-learning",
+   "type": "broader",
+   "to": "topic/psychology"
+  },
+  {
+   "from": "topic/cognitive-load",
+   "type": "broader",
+   "to": "topic/educational-sciences"
+  },
+  {
+   "from": "topic/cognitive-load",
+   "type": "broader",
+   "to": "topic/psychology"
+  },
+  {
+   "from": "topic/critical-thinking",
+   "type": "broader",
+   "to": "topic/argumentation"
+  },
+  {
+   "from": "topic/critical-thinking",
+   "type": "broader",
+   "to": "topic/educational-sciences"
+  },
+  {
+   "from": "topic/cognitive-biases",
+   "type": "broader",
+   "to": "topic/psychology"
+  },
+  {
+   "from": "topic/cognitive-biases",
+   "type": "broader",
+   "to": "topic/critical-thinking"
+  },
+  {
+   "from": "topic/logical-fallacies",
+   "type": "broader",
+   "to": "topic/argumentation"
+  },
+  {
+   "from": "topic/logical-fallacies",
+   "type": "broader",
+   "to": "topic/critical-thinking"
+  },
+  {
+   "from": "topic/civic-education",
+   "type": "broader",
+   "to": "topic/educational-sciences"
+  },
+  {
+   "from": "topic/civic-education",
+   "type": "broader",
+   "to": "topic/democracy"
+  },
+  {
+   "from": "topic/deliberative-polling",
+   "type": "broader",
+   "to": "topic/deliberative-democracy"
+  },
+  {
+   "from": "topic/polis",
+   "type": "broader",
+   "to": "topic/deliberative-democracy"
+  },
+  {
+   "from": "topic/polis",
+   "type": "broader",
+   "to": "topic/civic-tech"
+  },
+  {
+   "from": "topic/prebunking",
+   "type": "broader",
+   "to": "topic/media-literacy"
+  },
+  {
+   "from": "topic/prebunking",
+   "type": "broader",
+   "to": "topic/psychology"
+  },
+  {
+   "from": "work/martino2020survey",
+   "type": "about",
+   "to": "topic/computational-propaganda"
+  },
+  {
+   "from": "work/martino2020survey",
+   "type": "about",
+   "to": "topic/natural-language-processing"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/martino2020survey"
+  },
+  {
+   "from": "proposal/wlf-research-methodology",
+   "type": "cites",
+   "to": "work/martino2020survey"
+  },
+  {
+   "from": "work/kermani2023mahsaamini",
+   "type": "about",
+   "to": "topic/woman-life-freedom"
+  },
+  {
+   "from": "work/kermani2023mahsaamini",
+   "type": "about",
+   "to": "topic/computational-propaganda"
+  },
+  {
+   "from": "work/kermani2023mahsaamini",
+   "type": "about",
+   "to": "topic/social-media"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/kermani2023mahsaamini"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "cites",
+   "to": "work/kermani2023mahsaamini"
+  },
+  {
+   "from": "work/woolley2017computational",
+   "type": "about",
+   "to": "topic/computational-propaganda"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/woolley2017computational"
+  },
+  {
+   "from": "proposal/wlf-research-methodology",
+   "type": "cites",
+   "to": "work/woolley2017computational"
+  },
+  {
+   "from": "work/manning2008",
+   "type": "about",
+   "to": "topic/information-retrieval"
+  },
+  {
+   "from": "work/manning2008",
+   "type": "about",
+   "to": "topic/natural-language-processing"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/manning2008"
+  },
+  {
+   "from": "work/da-san-martino-etal-2020-semeval",
+   "type": "about",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "work/da-san-martino-etal-2020-semeval",
+   "type": "about",
+   "to": "topic/natural-language-processing"
+  },
+  {
+   "from": "work/da-san-martino-etal-2020-semeval",
+   "type": "about",
+   "to": "topic/data-annotation"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/da-san-martino-etal-2020-semeval"
+  },
+  {
+   "from": "proposal/wlf-research-methodology",
+   "type": "cites",
+   "to": "work/da-san-martino-etal-2020-semeval"
+  },
+  {
+   "from": "work/kermani2022hashtag",
+   "type": "about",
+   "to": "topic/feminism"
+  },
+  {
+   "from": "work/kermani2022hashtag",
+   "type": "about",
+   "to": "topic/social-media"
+  },
+  {
+   "from": "work/kermani2022hashtag",
+   "type": "about",
+   "to": "topic/iranian-studies"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/kermani2022hashtag"
+  },
+  {
+   "from": "work/castells2015networks",
+   "type": "about",
+   "to": "topic/social-movements"
+  },
+  {
+   "from": "work/castells2015networks",
+   "type": "about",
+   "to": "topic/social-media"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/castells2015networks"
+  },
+  {
+   "from": "work/touvron2023llama",
+   "type": "about",
+   "to": "topic/large-language-models"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/touvron2023llama"
+  },
+  {
+   "from": "work/piskorski-etal-2023-semeval",
+   "type": "about",
+   "to": "topic/persuasion"
+  },
+  {
+   "from": "work/piskorski-etal-2023-semeval",
+   "type": "about",
+   "to": "topic/natural-language-processing"
+  },
+  {
+   "from": "work/piskorski-etal-2023-semeval",
+   "type": "about",
+   "to": "topic/data-annotation"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/piskorski-etal-2023-semeval"
+  },
+  {
+   "from": "proposal/wlf-research-methodology",
+   "type": "cites",
+   "to": "work/piskorski-etal-2023-semeval"
+  },
+  {
+   "from": "proposal/wlf-labelling",
+   "type": "cites",
+   "to": "work/piskorski-etal-2023-semeval"
+  },
+  {
+   "from": "work/jrc132862",
+   "type": "about",
+   "to": "topic/data-annotation"
+  },
+  {
+   "from": "work/jrc132862",
+   "type": "about",
+   "to": "topic/persuasion"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/jrc132862"
+  },
+  {
+   "from": "proposal/wlf-labelling",
+   "type": "cites",
+   "to": "work/jrc132862"
+  },
+  {
+   "from": "work/brown2020language",
+   "type": "about",
+   "to": "topic/large-language-models"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/brown2020language"
+  },
+  {
+   "from": "work/tufekci2017twitter",
+   "type": "about",
+   "to": "topic/social-movements"
+  },
+  {
+   "from": "work/tufekci2017twitter",
+   "type": "about",
+   "to": "topic/social-media"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/tufekci2017twitter"
+  },
+  {
+   "from": "work/reiter2019nlg",
+   "type": "about",
+   "to": "topic/explainable-ai"
+  },
+  {
+   "from": "work/reiter2019nlg",
+   "type": "about",
+   "to": "topic/natural-language-processing"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/reiter2019nlg"
+  },
+  {
+   "from": "work/khazraee2019mapping",
+   "type": "about",
+   "to": "topic/social-network-analysis"
+  },
+  {
+   "from": "work/khazraee2019mapping",
+   "type": "about",
+   "to": "topic/iranian-studies"
+  },
+  {
+   "from": "work/khazraee2019mapping",
+   "type": "about",
+   "to": "topic/social-media"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/khazraee2019mapping"
+  },
+  {
+   "from": "work/allcott2017social",
+   "type": "about",
+   "to": "topic/disinformation"
+  },
+  {
+   "from": "work/allcott2017social",
+   "type": "about",
+   "to": "topic/social-media"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/allcott2017social"
+  },
+  {
+   "from": "work/yang2022botometer",
+   "type": "about",
+   "to": "topic/social-bots"
+  },
+  {
+   "from": "work/yang2022botometer",
+   "type": "about",
+   "to": "topic/computational-social-science"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/yang2022botometer"
+  },
+  {
+   "from": "work/wardle2017information",
+   "type": "about",
+   "to": "topic/disinformation"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/wardle2017information"
+  },
+  {
+   "from": "work/bennett2012logic",
+   "type": "about",
+   "to": "topic/social-movements"
+  },
+  {
+   "from": "work/bennett2012logic",
+   "type": "about",
+   "to": "topic/social-media"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/bennett2012logic"
+  },
+  {
+   "from": "work/jowett2018propaganda",
+   "type": "about",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "work/jowett2018propaganda",
+   "type": "about",
+   "to": "topic/persuasion"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/jowett2018propaganda"
+  },
+  {
+   "from": "explaining-propaganda",
+   "type": "cites",
+   "to": "work/jowett2018propaganda"
+  },
+  {
+   "from": "work/hobbs2014teaching",
+   "type": "about",
+   "to": "topic/media-literacy"
+  },
+  {
+   "from": "work/hobbs2014teaching",
+   "type": "about",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "wlf-propaganda",
+   "type": "cites",
+   "to": "work/hobbs2014teaching"
+  },
+  {
+   "from": "explaining-propaganda",
+   "type": "cites",
+   "to": "work/hobbs2014teaching"
+  },
+  {
+   "from": "work/fecher2014open",
+   "type": "about",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "osos",
+   "type": "cites",
+   "to": "work/fecher2014open"
+  },
+  {
+   "from": "work/vicentesaez2018open",
+   "type": "about",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "osos",
+   "type": "cites",
+   "to": "work/vicentesaez2018open"
+  },
+  {
+   "from": "work/unesco2021recommendation",
+   "type": "about",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "osos",
+   "type": "cites",
+   "to": "work/unesco2021recommendation"
+  },
+  {
+   "from": "work/guo2014video",
+   "type": "about",
+   "to": "topic/multimedia-learning"
+  },
+  {
+   "from": "work/guo2014video",
+   "type": "about",
+   "to": "topic/educational-sciences"
+  },
+  {
+   "from": "video-explanations",
+   "type": "cites",
+   "to": "work/guo2014video"
+  },
+  {
+   "from": "osos",
+   "type": "cites",
+   "to": "work/guo2014video"
+  },
+  {
+   "from": "work/mayer2003nine",
+   "type": "about",
+   "to": "topic/cognitive-load"
+  },
+  {
+   "from": "work/mayer2003nine",
+   "type": "about",
+   "to": "topic/multimedia-learning"
+  },
+  {
+   "from": "video-explanations",
+   "type": "cites",
+   "to": "work/mayer2003nine"
+  },
+  {
+   "from": "work/mayer2020multimedia",
+   "type": "about",
+   "to": "topic/multimedia-learning"
+  },
+  {
+   "from": "video-explanations",
+   "type": "cites",
+   "to": "work/mayer2020multimedia"
+  },
+  {
+   "from": "work/noetel2021video",
+   "type": "about",
+   "to": "topic/multimedia-learning"
+  },
+  {
+   "from": "work/noetel2021video",
+   "type": "about",
+   "to": "topic/educational-sciences"
+  },
+  {
+   "from": "video-explanations",
+   "type": "cites",
+   "to": "work/noetel2021video"
+  },
+  {
+   "from": "work/zhu2025paper2video",
+   "type": "about",
+   "to": "topic/science-communication"
+  },
+  {
+   "from": "work/zhu2025paper2video",
+   "type": "about",
+   "to": "topic/large-language-models"
+  },
+  {
+   "from": "video-explanations",
+   "type": "cites",
+   "to": "work/zhu2025paper2video"
+  },
+  {
+   "from": "work/chen2025code2video",
+   "type": "about",
+   "to": "topic/multimedia-learning"
+  },
+  {
+   "from": "work/chen2025code2video",
+   "type": "about",
+   "to": "topic/large-language-models"
+  },
+  {
+   "from": "video-explanations",
+   "type": "cites",
+   "to": "work/chen2025code2video"
+  },
+  {
+   "from": "work/ku2025theoremexplainagent",
+   "type": "about",
+   "to": "topic/science-communication"
+  },
+  {
+   "from": "work/ku2025theoremexplainagent",
+   "type": "about",
+   "to": "topic/large-language-models"
+  },
+  {
+   "from": "video-explanations",
+   "type": "cites",
+   "to": "work/ku2025theoremexplainagent"
+  },
+  {
+   "from": "work/small2021polis",
+   "type": "about",
+   "to": "topic/deliberative-democracy"
+  },
+  {
+   "from": "work/small2021polis",
+   "type": "about",
+   "to": "topic/consensus-measurement"
+  },
+  {
+   "from": "work/small2021polis",
+   "type": "about",
+   "to": "topic/civic-tech"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "cites",
+   "to": "work/small2021polis"
+  },
+  {
+   "from": "work/hsiao2018vtaiwan",
+   "type": "about",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "work/hsiao2018vtaiwan",
+   "type": "about",
+   "to": "topic/civic-tech"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "cites",
+   "to": "work/hsiao2018vtaiwan"
+  },
+  {
+   "from": "work/feldstein2021rise",
+   "type": "about",
+   "to": "topic/digital-authoritarianism"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "cites",
+   "to": "work/feldstein2021rise"
+  },
+  {
+   "from": "work/deibert2019road",
+   "type": "about",
+   "to": "topic/digital-authoritarianism"
+  },
+  {
+   "from": "work/deibert2019road",
+   "type": "about",
+   "to": "topic/social-media"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "cites",
+   "to": "work/deibert2019road"
+  },
+  {
+   "from": "work/bachtiger2018oxford",
+   "type": "about",
+   "to": "topic/deliberative-democracy"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "cites",
+   "to": "work/bachtiger2018oxford"
+  },
+  {
+   "from": "work/artstein2008inter",
+   "type": "about",
+   "to": "topic/inter-annotator-agreement"
+  },
+  {
+   "from": "work/artstein2008inter",
+   "type": "about",
+   "to": "topic/data-annotation"
+  },
+  {
+   "from": "proposal/wlf-labelling",
+   "type": "cites",
+   "to": "work/artstein2008inter"
+  },
+  {
+   "from": "work/woolley2018computational",
+   "type": "about",
+   "to": "topic/computational-propaganda"
+  },
+  {
+   "from": "work/luskin2002considered",
+   "type": "about",
+   "to": "topic/deliberative-polling"
+  },
+  {
+   "from": "work/abrami2015strategies",
+   "type": "about",
+   "to": "topic/critical-thinking"
+  },
+  {
+   "from": "work/abrami2015strategies",
+   "type": "about",
+   "to": "topic/civic-education"
+  },
+  {
+   "from": "work/roozenbeek2022psychological",
+   "type": "about",
+   "to": "topic/prebunking"
+  },
+  {
+   "from": "work/roozenbeek2022psychological",
+   "type": "about",
+   "to": "topic/disinformation"
+  },
+  {
+   "from": "work/tversky1974judgment",
+   "type": "about",
+   "to": "topic/cognitive-biases"
+  },
+  {
+   "from": "proposal/wlf-research-methodology",
+   "type": "part-of",
+   "to": "wlf-propaganda"
+  },
+  {
+   "from": "proposal/wlf-research-methodology",
+   "type": "addresses",
+   "to": "wlf-propaganda/P-001"
+  },
+  {
+   "from": "proposal/wlf-research-methodology",
+   "type": "about",
+   "to": "topic/computational-propaganda"
+  },
+  {
+   "from": "proposal/wlf-research-methodology",
+   "type": "about",
+   "to": "topic/research-methods"
+  },
+  {
+   "from": "proposal/wlf-research-methodology",
+   "type": "about",
+   "to": "topic/internet-research-ethics"
+  },
+  {
+   "from": "proposal/wlf-research-methodology",
+   "type": "about",
+   "to": "topic/social-network-analysis"
+  },
+  {
+   "from": "proposal/wlf-labelling",
+   "type": "part-of",
+   "to": "proposal/wlf-research-methodology"
+  },
+  {
+   "from": "proposal/wlf-labelling",
+   "type": "addresses",
+   "to": "wlf-propaganda/P-001"
+  },
+  {
+   "from": "proposal/wlf-labelling",
+   "type": "about",
+   "to": "topic/data-annotation"
+  },
+  {
+   "from": "proposal/wlf-labelling",
+   "type": "about",
+   "to": "topic/inter-annotator-agreement"
+  },
+  {
+   "from": "proposal/wlf-labelling",
+   "type": "about",
+   "to": "topic/persuasion"
+  },
+  {
+   "from": "proposal/wlf-labelling",
+   "type": "about",
+   "to": "topic/large-language-models"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "addresses",
+   "to": "osos/I-015"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "about",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "about",
+   "to": "topic/digital-authoritarianism"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "about",
+   "to": "topic/deliberative-democracy"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "about",
+   "to": "topic/iranian-studies"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "about",
+   "to": "topic/privacy"
+  },
+  {
+   "from": "bug/manipulation",
+   "type": "cites",
+   "to": "work/woolley2018computational"
+  },
+  {
+   "from": "bug/manipulation",
+   "type": "cites",
+   "to": "work/kermani2023mahsaamini"
+  },
+  {
+   "from": "bug/manipulation",
+   "type": "affects",
+   "to": "topic/democracy"
+  },
+  {
+   "from": "claim/computational-propaganda-rising",
+   "type": "cites",
+   "to": "work/woolley2018computational"
+  },
+  {
+   "from": "claim/computational-propaganda-rising",
+   "type": "supports",
+   "to": "bug/manipulation"
+  },
+  {
+   "from": "claim/wlf-slogan-spread",
+   "type": "supports",
+   "to": "bug/manipulation"
+  },
+  {
+   "from": "claim/deliberative-polls-change-views",
+   "type": "cites",
+   "to": "work/luskin2002considered"
+  },
+  {
+   "from": "claim/deliberative-polls-change-views",
+   "type": "supports",
+   "to": "topic/deliberative-polling"
+  },
+  {
+   "from": "claim/critical-thinking-teachable",
+   "type": "cites",
+   "to": "work/abrami2015strategies"
+  },
+  {
+   "from": "claim/critical-thinking-teachable",
+   "type": "supports",
+   "to": "topic/critical-thinking"
+  },
+  {
+   "from": "claim/critical-thinking-teachable",
+   "type": "supports",
+   "to": "topic/civic-education"
+  },
+  {
+   "from": "claim/prebunking-works",
+   "type": "cites",
+   "to": "work/roozenbeek2022psychological"
+  },
+  {
+   "from": "claim/prebunking-works",
+   "type": "supports",
+   "to": "topic/prebunking"
+  },
+  {
+   "from": "claim/heuristics-cause-biases",
+   "type": "cites",
+   "to": "work/tversky1974judgment"
+  },
+  {
+   "from": "claim/heuristics-cause-biases",
+   "type": "supports",
+   "to": "topic/cognitive-biases"
+  },
+  {
+   "from": "case/vtaiwan",
+   "type": "cites",
+   "to": "work/hsiao2018vtaiwan"
+  },
+  {
+   "from": "case/vtaiwan",
+   "type": "cites",
+   "to": "work/small2021polis"
+  },
+  {
+   "from": "case/vtaiwan",
+   "type": "case-of",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "case/vtaiwan",
+   "type": "case-of",
+   "to": "topic/deliberative-democracy"
+  },
+  {
+   "from": "case/vtaiwan",
+   "type": "case-of",
+   "to": "topic/civic-tech"
+  },
+  {
+   "from": "case/iran",
+   "type": "cites",
+   "to": "work/kermani2023mahsaamini"
+  },
+  {
+   "from": "case/iran",
+   "type": "case-of",
+   "to": "topic/digital-authoritarianism"
+  },
+  {
+   "from": "case/iran",
+   "type": "case-of",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "case/iran",
+   "type": "case-of",
+   "to": "topic/woman-life-freedom"
   }
  ],
  "views": [
@@ -974,37 +4888,37 @@
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "video-explanations",
-    "osos/D-011",
-    "osos/D-013",
-    "osos/I-007",
-    "osos/Q-012",
-    "osos/D-001",
-    "osos/D-007",
-    "osos/D-018",
-    "osos/D-023",
     "osos/I-003",
-    "osos/P-006",
+    "osos/I-007",
+    "osos/D-013",
+    "osos/D-023",
+    "osos/I-015",
+    "osos/Q-012",
     "osos/Q-013",
-    "osos/D-003",
-    "osos/D-014",
+    "osos/D-001",
+    "osos/D-011",
+    "osos/D-018",
+    "osos/D-024",
     "osos/I-002",
-    "osos/I-004",
     "osos/I-006",
     "osos/I-008",
-    "osos/I-010",
+    "osos/I-012",
     "osos/P-005",
+    "osos/Q-016",
+    "osos/D-003",
+    "osos/D-007",
+    "osos/D-017",
+    "osos/I-004",
+    "osos/I-009",
+    "osos/I-010",
+    "osos/I-013",
+    "osos/I-014",
+    "osos/P-006",
     "osos/Q-001",
     "osos/Q-009",
-    "osos/D-004",
-    "osos/D-015",
-    "osos/D-017",
-    "osos/D-019",
-    "osos/D-020",
-    "osos/D-021",
-    "osos/D-022",
-    "osos/I-005"
+    "wlf-propaganda/P-001"
    ],
-   "total": 45
+   "total": 54
   },
   {
    "key": "questions",
@@ -1014,29 +4928,33 @@
    "nodes": [
     "osos/Q-012",
     "osos/Q-013",
+    "osos/Q-016",
     "osos/Q-001",
     "osos/Q-009",
+    "osos/Q-005",
     "osos/Q-011",
     "osos/Q-014",
-    "osos/Q-015",
     "osos/Q-003",
+    "osos/Q-015",
     "osos/Q-004",
-    "osos/Q-005",
     "osos/Q-007",
     "osos/Q-010",
+    "video-explanations",
+    "osos/I-003",
     "osos/I-007",
     "osos/D-001",
-    "osos/D-007",
     "osos/D-018",
-    "osos/I-003",
-    "osos/D-003",
-    "osos/I-004",
     "osos/I-006",
     "osos/I-008",
+    "osos/I-012",
     "osos/P-005",
+    "osos/D-003",
+    "osos/D-007",
+    "osos/I-004",
+    "osos/I-013",
     "osos/I-005"
    ],
-   "total": 23
+   "total": 27
   },
   {
    "key": "problems",
@@ -1044,18 +4962,23 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
-    "osos/P-006",
     "osos/P-005",
+    "osos/P-006",
+    "wlf-propaganda/P-001",
     "osos/P-004",
     "osos/P-007",
-    "osos/D-011",
+    "osos/P-001",
     "video-explanations",
+    "proposal/wlf-research-methodology",
+    "proposal/wlf-labelling",
     "osos/D-023",
+    "osos/D-011",
+    "osos/Q-016",
     "osos/D-014",
-    "osos/D-015",
-    "osos/Q-014"
+    "osos/Q-014",
+    "osos/D-015"
    ],
-   "total": 10
+   "total": 15
   },
   {
    "key": "ideas",
@@ -1063,25 +4986,34 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
-    "osos/I-007",
     "osos/I-003",
+    "osos/I-007",
+    "osos/I-015",
     "osos/I-002",
-    "osos/I-004",
     "osos/I-006",
     "osos/I-008",
-    "osos/I-010",
-    "osos/I-005",
+    "osos/I-012",
+    "osos/I-004",
     "osos/I-009",
+    "osos/I-010",
+    "osos/I-013",
+    "osos/I-014",
+    "osos/I-005",
     "osos/I-011",
+    "osos/I-001",
+    "proposal/digital-democracy-iran",
     "osos/D-013",
+    "osos/D-023",
     "osos/Q-012",
-    "osos/D-018",
     "osos/Q-013",
+    "osos/D-018",
+    "osos/D-024",
+    "osos/D-017",
     "osos/Q-009",
     "osos/D-020",
     "osos/Q-011"
    ],
-   "total": 17
+   "total": 26
   },
   {
    "key": "decisions",
@@ -1089,35 +5021,38 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
-    "osos/D-011",
     "osos/D-013",
-    "osos/D-001",
-    "osos/D-007",
-    "osos/D-018",
     "osos/D-023",
+    "osos/D-001",
+    "osos/D-011",
+    "osos/D-018",
+    "osos/D-024",
     "osos/D-003",
-    "osos/D-014",
-    "osos/D-004",
-    "osos/D-015",
+    "osos/D-007",
     "osos/D-017",
-    "osos/D-019",
+    "osos/D-012",
+    "osos/D-014",
     "osos/D-020",
     "osos/D-021",
     "osos/D-022",
+    "osos/D-004",
+    "osos/D-015",
+    "osos/D-019",
     "osos/D-002",
-    "osos/D-012",
     "osos/D-016",
-    "osos/P-006",
     "osos/Q-013",
     "osos/I-002",
+    "osos/I-012",
     "osos/I-010",
+    "osos/I-013",
+    "osos/I-014",
+    "osos/P-006",
     "osos/Q-001",
     "osos/I-011",
     "osos/P-004",
-    "osos/P-007",
-    "osos/Q-015"
+    "osos/P-007"
    ],
-   "total": 27
+   "total": 31
   },
   {
    "key": "project-osos",
@@ -1128,35 +5063,35 @@
     "osos",
     "collaborative-editor",
     "video-explanations",
-    "osos/D-011",
-    "osos/D-013",
-    "osos/I-007",
-    "osos/Q-012",
-    "osos/D-001",
-    "osos/D-007",
-    "osos/D-018",
-    "osos/D-023",
     "osos/I-003",
-    "osos/P-006",
-    "osos/Q-002",
+    "osos/I-007",
+    "osos/D-013",
+    "osos/D-023",
+    "osos/I-015",
+    "osos/Q-012",
     "osos/Q-013",
-    "osos/D-003",
-    "osos/D-006",
-    "osos/D-014",
+    "osos/D-001",
+    "osos/D-011",
+    "osos/D-018",
+    "osos/D-024",
     "osos/I-002",
-    "osos/I-004",
     "osos/I-006",
     "osos/I-008",
-    "osos/I-010",
+    "osos/I-012",
     "osos/P-005",
-    "osos/Q-001",
-    "osos/Q-006",
-    "osos/Q-008",
-    "osos/Q-009",
-    "osos/D-004",
-    "osos/D-008"
+    "osos/Q-016",
+    "osos/D-003",
+    "osos/D-006",
+    "osos/D-007",
+    "osos/D-017",
+    "osos/I-004",
+    "osos/I-009",
+    "osos/I-010",
+    "osos/I-013",
+    "osos/I-014",
+    "osos/P-006"
    ],
-   "total": 59
+   "total": 66
   },
   {
    "key": "project-wlf-propaganda",
@@ -1167,9 +5102,12 @@
     "wlf-propaganda",
     "collaborative-editor",
     "explaining-propaganda",
-    "video-explanations"
+    "video-explanations",
+    "wlf-propaganda/P-001",
+    "proposal/wlf-research-methodology",
+    "proposal/wlf-labelling"
    ],
-   "total": 4
+   "total": 7
   },
   {
    "key": "project-explaining-propaganda",
@@ -1205,9 +5143,117 @@
     "explaining-propaganda",
     "osos",
     "wlf-propaganda",
-    "osos/P-005"
+    "osos/P-005",
+    "osos/Q-016"
    ],
-   "total": 5
+   "total": 6
+  },
+  {
+   "key": "topics",
+   "title": "Topics",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "topic/science",
+    "topic/philosophy",
+    "topic/open-science",
+    "topic/deliberative-democracy",
+    "topic/social-media",
+    "topic/digital-democracy",
+    "topic/natural-language-processing",
+    "topic/communication-studies",
+    "topic/computer-science",
+    "topic/educational-sciences",
+    "topic/scientific-method",
+    "topic/social-sciences",
+    "topic/iranian-studies",
+    "topic/psychology",
+    "topic/democracy",
+    "topic/digital-authoritarianism",
+    "topic/argumentation",
+    "topic/artificial-intelligence",
+    "topic/deliberative-polling",
+    "topic/disinformation",
+    "topic/peer-review",
+    "topic/plain-language",
+    "topic/political-science",
+    "topic/authoritarianism",
+    "topic/knowledge-graphs",
+    "topic/machine-learning",
+    "topic/research-ethics",
+    "topic/research-methods",
+    "topic/sociology",
+    "topic/version-control"
+   ],
+   "total": 73
+  },
+  {
+   "key": "proposals",
+   "title": "Proposals",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "proposal/digital-democracy-iran",
+    "proposal/wlf-research-methodology",
+    "proposal/wlf-labelling",
+    "wlf-propaganda",
+    "topic/deliberative-democracy",
+    "topic/digital-democracy",
+    "topic/computational-propaganda",
+    "topic/data-annotation",
+    "topic/large-language-models",
+    "topic/persuasion",
+    "case/iran",
+    "topic/iranian-studies",
+    "osos/I-015",
+    "topic/digital-authoritarianism",
+    "topic/inter-annotator-agreement",
+    "topic/social-network-analysis",
+    "topic/internet-research-ethics",
+    "topic/research-methods",
+    "wlf-propaganda/P-001",
+    "topic/privacy"
+   ],
+   "total": 20
+  },
+  {
+   "key": "works",
+   "title": "Works (citation tree)",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "work/kermani2023mahsaamini",
+    "work/piskorski-etal-2023-semeval",
+    "work/da-san-martino-etal-2020-semeval",
+    "work/small2021polis",
+    "work/guo2014video",
+    "work/hobbs2014teaching",
+    "work/hsiao2018vtaiwan",
+    "work/jowett2018propaganda",
+    "work/jrc132862",
+    "work/kermani2022hashtag",
+    "work/khazraee2019mapping",
+    "work/martino2020survey",
+    "work/abrami2015strategies",
+    "work/allcott2017social",
+    "work/artstein2008inter",
+    "work/bennett2012logic",
+    "work/castells2015networks",
+    "work/chen2025code2video",
+    "work/deibert2019road",
+    "work/ku2025theoremexplainagent",
+    "work/manning2008",
+    "work/mayer2003nine",
+    "work/noetel2021video",
+    "work/reiter2019nlg",
+    "work/roozenbeek2022psychological",
+    "work/tufekci2017twitter",
+    "work/woolley2017computational",
+    "work/woolley2018computational",
+    "work/yang2022botometer",
+    "work/zhu2025paper2video"
+   ],
+   "total": 48
   }
  ]
 }

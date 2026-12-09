@@ -9,6 +9,26 @@
 The interactive map is OSOS Explorer (explorer/, served at /explore/); the static SVG views were retired (osos/P-007).
 Source of truth: site/map/graph.yml (typed links). Stdlib only; PyYAML is used when installed, else a small parser
 for the flow-style subset graph.yml is written in.
+
+The knowledge graph (docs/DESIGN.md section 5a) adds three node kinds next to projects and records:
+  topic     id "topic/<slug>"      a discipline or concept, with a one-line plain definition; `broader` builds the tree
+  work      id "work/<key>"        a cited paper or book (key = BibTeX key, lower-cased in the id); `cites` edges
+  proposal  id "proposal/<slug>"   a research or work proposal; `part-of` a project or proposal, `addresses` records
+  bug       id "bug/<slug>"        a flaw found in a theory, argument, claim or institution; `affects` topics or claims
+  claim     id "claim/<slug>"      a sourced one-sentence statement; `supports` or `contradicts` other nodes
+  case-study id "case/<slug>"      a concrete case (a country, a process); `case-of` topics
+and link types: broader (topic -> broader topic), about (anything -> topic), cites (-> work), affects (bug -> topic or
+claim), contradicts (claim -> claim, idea, bug or topic), case-of (case-study -> topic), implements (technical record or
+proposal -> the idea, decision or proposal it implements). `supports` also runs from a claim to what it backs, and
+`addresses` from a solution (idea, decision, project, proposal, topic) to a problem, question, idea or bug.
+
+Every node has a `level` for semantic zoom: 1 discipline, 2 field or main topic (projects too), 3 concept, idea,
+record, bug, claim, case study, proposal, 4 works and technical records. Topics set it in graph.yml; other kinds get
+a default by kind (bugs, claims and case studies may override it).
+
+Audience is three-way: general (ideas, questions, principles), feature (something a reader sees or does),
+technical (how it is built). Records whose status in decisions.md starts with "retired" or "superseded" are history:
+they stay in decisions.md and Git, and are left out of graph.yml and the current graph (past versions: api.py).
 """
 import glob, json, os, re, sys
 
@@ -18,15 +38,29 @@ GRAPH = os.path.join(SITE, "map", "graph.yml")
 DECISIONS = os.path.join(SITE, "decisions.md")
 OUT = os.path.join(SITE, "idea-map")
 SITE_URL = os.environ.get("SITE_URL", "https://ososcience.duckdns.org").rstrip("/")
-LINK_TYPES = ("depends-on", "supports", "part-of", "addresses", "answers", "supersedes", "relates-to")
+LINK_TYPES = ("depends-on", "supports", "part-of", "addresses", "answers", "supersedes", "relates-to",
+              "broader", "about", "cites", "affects", "contradicts", "case-of", "implements")
 INVERSE = {"depends-on": "needed by", "supports": "supported by", "part-of": "contains", "addresses": "addressed by",
-           "answers": "answered by", "supersedes": "superseded by", "relates-to": "related to"}
+           "answers": "answered by", "supersedes": "superseded by", "relates-to": "related to",
+           "broader": "narrower", "about": "topic of", "cites": "cited by", "affects": "affected by",
+           "contradicts": "contradicted by", "case-of": "has case study", "implements": "implemented by"}
 OUTWORD = {"depends-on": "depends on", "supports": "supports", "part-of": "is part of", "addresses": "addresses",
-           "answers": "answers", "supersedes": "supersedes", "relates-to": "relates to"}
+           "answers": "answers", "supersedes": "supersedes", "relates-to": "relates to",
+           "broader": "is part of the broader topic", "about": "is about", "cites": "cites", "affects": "affects",
+           "contradicts": "contradicts", "case-of": "is a case of", "implements": "implements"}
 KINDS = {"Q": "question", "P": "problem", "I": "idea", "D": "decision"}
-KIND_PLURAL = {"question": "Questions", "problem": "Problems", "idea": "Ideas", "decision": "Decisions"}
+KIND_PLURAL = {"question": "Questions", "problem": "Problems", "idea": "Ideas", "decision": "Decisions",
+               "topic": "Topics", "work": "Works", "proposal": "Proposals", "bug": "Bugs", "claim": "Claims",
+               "case-study": "Case studies"}
+NODE_KINDS = ("project", "proposal", "topic", "bug", "claim", "case-study", "work", "question", "problem", "idea", "decision")
+AUDIENCES = ("general", "feature", "technical")
 RECORD_STATUS = ("open", "answered", "proposed", "accepted", "planned", "resolved")
+HISTORY_STATUS = ("retired", "superseded")          # records with these statuses are not in the current graph
 PROJECT_STATUS = ("idea", "proposal", "active", "paused", "done")
+PREFIX = {"topic": "topic/", "work": "work/", "proposal": "proposal/", "bug": "bug/", "claim": "claim/", "case-study": "case/"}
+RESERVED = ("topic", "work", "proposal", "bug", "claim", "case", "api", "explore")   # may not be project slugs
+DEFAULT_LEVEL = {"project": 2, "proposal": 3, "bug": 3, "claim": 3, "case-study": 3, "work": 4}
+SOLUTION_KINDS = ("idea", "decision", "project", "proposal", "topic", "case-study")
 CAP = 30
 # fill colours (dark text on all of them) -- status is ALSO written as text in every node
 FILL = {"open": "#FFE3B3", "answered": "#CDEBC8", "proposed": "#CFE1F7", "accepted": "#BFE6D3", "planned": "#E3D6F2",
@@ -86,31 +120,49 @@ def flow_map(body, n):
     return out
 
 
-def load_graph():
-    text = open(GRAPH, encoding="utf-8").read()
+def load_graph(text=None):
+    """Parse graph.yml (the working copy, or `text`, for example an old version from Git)."""
+    if text is None:
+        text = open(GRAPH, encoding="utf-8").read()
     try:
         import yaml
-        return yaml.safe_load(text)
+        return yaml.safe_load(text) or {}
     except ImportError:
         return tiny_yaml(text)
 
 
-def load_decisions():
-    """Records in site/decisions.md: {full id: dict(kind, audience, scope, anchor)}."""
-    recs, scope, tech = {}, None, False
-    for line in open(DECISIONS, encoding="utf-8").read().splitlines():
+def load_decisions(text=None):
+    """Records in site/decisions.md: {full id: dict(kind, audience, scope, anchor, status, history)}.
+
+    Audience comes from the record's line "`scope/ID` · audience: X · ..."; when absent, from the section
+    (an "engineering" section means technical). history=True for retired or superseded records."""
+    if text is None:
+        text = open(DECISIONS, encoding="utf-8").read()
+    recs, scope, tech, cur = {}, None, False, None
+    for line in text.splitlines():
         if line.startswith("## "):
             h = line[3:].strip()
             m = re.match(r"([a-z][a-z0-9-]*):", h)
             scope = m.group(1) if m else ("osos" if h.startswith("OSOS") else scope)
             tech = "engineering" in h.lower()
+            cur = None
             continue
-        m = re.match(r"### ([QPID])-(\d+) · ", line)
+        m = re.match(r"### ([QPID])-(\d+) · [^·]*· (.*?)\s*(?:\(\d{4}-\d{2}-\d{2}[^)]*\))?\s*$", line)
         if m:
             rid = "%s/%s-%s" % (scope, m.group(1), m.group(2))
-            recs[rid] = {"kind": KINDS[m.group(1)], "audience": "technical" if tech else "general", "scope": scope,
-                         "anchor": ("" if scope == "osos" else scope + "-") + "%s-%s" % (m.group(1).lower(), m.group(2))}
+            st = m.group(3).strip().lower()
+            cur = recs[rid] = {"kind": KINDS[m.group(1)], "audience": "technical" if tech else "general", "scope": scope,
+                               "anchor": ("" if scope == "osos" else scope + "-") + "%s-%s" % (m.group(1).lower(), m.group(2)),
+                               "status_text": st, "history": st.startswith(HISTORY_STATUS)}
+            continue
+        m = re.match(r"^`([a-z][a-z0-9-]*/[QPID]-\d+)` · audience: (\w+)", line)
+        if m and cur is not None and m.group(1) in recs:
+            recs[m.group(1)]["audience"] = m.group(2)
     return recs
+
+
+def node_id(kind, slug):
+    return PREFIX[kind] + (slug.lower() if kind == "work" else slug)
 
 
 # ---------------------------------------------------------------------------------------------- check
@@ -124,6 +176,8 @@ def check(g, decs):
             errs.append("project %s: bad status %r" % (p["slug"], p.get("status")))
         if not re.fullmatch(r"[a-z][a-z0-9-]*", str(p["slug"])):
             errs.append("project slug %r is not a lowercase slug" % p["slug"])
+        if p["slug"] in RESERVED:
+            errs.append("project slug %r is reserved" % p["slug"])
     recs, ids = {}, set(projects)
     for r in g.get("records") or []:
         full = "%s/%s" % (r.get("scope"), r.get("id"))
@@ -134,7 +188,7 @@ def check(g, decs):
             errs.append("record %s: scope %r is not a project" % (full, r.get("scope")))
         if not re.fullmatch(r"[QPID]-\d+", str(r.get("id"))) or KINDS.get(str(r.get("id"))[:1]) != r.get("kind"):
             errs.append("record %s: id and kind %r disagree" % (full, r.get("kind")))
-        if r.get("audience") not in ("general", "technical"):
+        if r.get("audience") not in AUDIENCES:
             errs.append("record %s: bad audience %r" % (full, r.get("audience")))
         if r.get("status") not in RECORD_STATUS:
             errs.append("record %s: bad status %r" % (full, r.get("status")))
@@ -143,6 +197,10 @@ def check(g, decs):
     ids |= set(recs)
     for full, d in decs.items():
         r = recs.get(full)
+        if d.get("history"):
+            if r:
+                errs.append("%s is %s in decisions.md: remove it from graph.yml (history lives in Git)" % (full, d["status_text"]))
+            continue
         if not r:
             errs.append("decisions.md has %s but graph.yml has no node for it" % full); continue
         if r.get("kind") != d["kind"] or r.get("audience") != d["audience"]:
@@ -151,6 +209,167 @@ def check(g, decs):
     for full in recs:
         if full not in decs:
             errs.append("graph.yml has record %s that is not in decisions.md" % full)
+
+    # ---- topics
+    topics = {}
+    for t in g.get("topics") or []:
+        s = str(t.get("id"))
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", s):
+            errs.append("topic id %r is not a lowercase slug" % s)
+        if s in topics:
+            errs.append("duplicate topic %s" % s)
+        topics[s] = t
+        d = (t.get("definition") or "").strip()
+        if not t.get("title"):
+            errs.append("topic %s: no title" % s)
+        if not d or "\n" in d or len(d) > 260 or not d.endswith("."):
+            errs.append("topic %s: needs a one-line plain definition (one sentence, at most 260 characters, ending with '.')" % s)
+        if t.get("url") and not str(t["url"]).startswith("https://"):
+            errs.append("topic %s: url must be https" % s)
+        if len(t.get("broader") or []) > 2:
+            errs.append("topic %s: at most two broader topics" % s)
+        if t.get("level") not in (1, 2, 3):
+            errs.append("topic %s: level must be 1 (discipline), 2 (field or main topic) or 3 (concept)" % s)
+    for s, t in topics.items():
+        for b in t.get("broader") or []:
+            if b not in topics:
+                errs.append("topic %s: broader %r is not a topic" % (s, b))
+            if b == s:
+                errs.append("topic %s is broader than itself" % s)
+    def cyc(s, seen):
+        if s in seen:
+            return True
+        return any(cyc(b, seen | {s}) for b in (topics.get(s, {}).get("broader") or []) if b in topics)
+    for s in topics:
+        if cyc(s, set()):
+            errs.append("topic %s: the broader chain has a cycle" % s)
+    tids = {node_id("topic", s) for s in topics}
+
+    # ---- works
+    works = {}
+    for w in g.get("works") or []:
+        k = str(w.get("key"))
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_:-]*", k):
+            errs.append("work key %r is not a BibTeX-style key" % k)
+        if k.lower() in works:
+            errs.append("duplicate work %s" % k)
+        works[k.lower()] = w
+        for f in ("title", "authors"):
+            if not w.get(f):
+                errs.append("work %s: no %s" % (k, f))
+        if not isinstance(w.get("year"), int):
+            errs.append("work %s: year must be a number" % k)
+        if not (w.get("doi") or w.get("url")):
+            errs.append("work %s: needs a doi or a url" % k)
+        if w.get("doi") and not re.fullmatch(r"10\.\d{4,9}/\S+", str(w["doi"])):
+            errs.append("work %s: doi %r looks wrong" % (k, w["doi"]))
+        if w.get("url") and not str(w["url"]).startswith("https://"):
+            errs.append("work %s: url must be https" % k)
+        if not w.get("about"):
+            errs.append("work %s: needs at least one `about` topic" % k)
+        for a in w.get("about") or []:
+            if a not in topics:
+                errs.append("work %s: about %r is not a topic" % (k, a))
+    wids = {node_id("work", k) for k in works}
+
+    # ---- proposals
+    props = {}
+    for p in g.get("proposals") or []:
+        s = str(p.get("slug"))
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", s):
+            errs.append("proposal slug %r is not a lowercase slug" % s)
+        if s in props:
+            errs.append("duplicate proposal %s" % s)
+        props[s] = p
+        if not p.get("title"):
+            errs.append("proposal %s: no title" % s)
+        if p.get("status") not in PROJECT_STATUS:
+            errs.append("proposal %s: bad status %r" % (s, p.get("status")))
+        if not (p.get("page") or p.get("summary")):
+            errs.append("proposal %s: needs a page or a summary" % s)
+        if p.get("page") and not os.path.exists(os.path.join(SITE, p["page"])):
+            errs.append("proposal %s: page %s does not exist" % (s, p["page"]))
+        c = str(p.get("cost") or "").strip()
+        if not c:
+            errs.append("proposal %s: needs a cost estimate or \"not estimated\"" % s)
+        for a in p.get("about") or []:
+            if a not in topics:
+                errs.append("proposal %s: about %r is not a topic" % (s, a))
+    pids = {node_id("proposal", s) for s in props}
+    for s, p in props.items():
+        if p.get("part_of") and p["part_of"] not in set(projects) | pids:
+            errs.append("proposal %s: part_of %r is not a project or proposal" % (s, p["part_of"]))
+        if p.get("part_of") == node_id("proposal", s):
+            errs.append("proposal %s is part of itself" % s)
+        for a in p.get("addresses") or []:
+            if a not in recs and a not in pids:
+                errs.append("proposal %s: addresses %r is not a record or proposal" % (s, a))
+    # ---- bugs, claims, case studies
+    extra = {}
+    for sect, kind, need in (("bugs", "bug", "statement"), ("claims", "claim", "statement"), ("case_studies", "case-study", "summary")):
+        for x in g.get(sect) or []:
+            s_ = str(x.get("id"))
+            if not re.fullmatch(r"[a-z][a-z0-9-]*", s_):
+                errs.append("%s id %r is not a lowercase slug" % (kind, s_))
+            k = node_id(kind, s_)
+            if k in extra:
+                errs.append("duplicate %s %s" % (kind, s_))
+            extra[k] = (kind, x)
+            if not x.get("title") or not (x.get(need) or "").strip():
+                errs.append("%s %s: needs a title and a %s" % (kind, s_, need))
+            if x.get("level") is not None and x.get("level") not in (1, 2, 3, 4):
+                errs.append("%s %s: bad level %r" % (kind, s_, x.get("level")))
+            for f in ("evidence", "source", "sources"):
+                for w in x.get(f) or []:
+                    if str(w).lower() not in works:
+                        errs.append("%s %s: %s %r is not a work key" % (kind, s_, f, w))
+            if x.get("source_url") and not str(x["source_url"]).startswith("https://"):
+                errs.append("%s %s: source_url must be https" % (kind, s_))
+            if kind == "claim" and not (x.get("source") or x.get("source_url")):
+                errs.append("claim %s: a claim needs a source (a work key) or a source_url" % s_)
+            if kind == "bug" and not (x.get("evidence") or x.get("source_url")):
+                errs.append("bug %s: a bug needs evidence (work keys) or a source_url" % s_)
+            if kind == "bug" and not x.get("affects"):
+                errs.append("bug %s: say what it affects" % s_)
+            if kind == "case-study" and not x.get("case_of"):
+                errs.append("case study %s: needs case_of topics" % s_)
+            for c in x.get("case_of") or []:
+                if c not in topics:
+                    errs.append("case study %s: case_of %r is not a topic" % (s_, c))
+    ids |= tids | wids | pids | set(extra)
+    allk = {}
+    for x in projects:
+        allk[x] = "project"
+    for x, r in recs.items():
+        allk[x] = r.get("kind")
+    allk.update({x: "topic" for x in tids}); allk.update({x: "work" for x in wids}); allk.update({x: "proposal" for x in pids})
+    allk.update({x: v[0] for x, v in extra.items()})
+    for k, (kind, x) in extra.items():
+        for t in x.get("affects") or []:
+            if allk.get(t) not in ("topic", "claim"):
+                errs.append("%s: affects %r is not a topic or claim id" % (k, t))
+        for f in ("supports", "contradicts"):
+            for t in x.get(f) or []:
+                if t not in ids:
+                    errs.append("%s: %s %r is not a node id" % (k, f, t))
+    for w in works.values():
+        for c in w.get("cited_by") or []:
+            if c not in set(projects) | pids | wids | set(extra):
+                errs.append("work %s: cited_by %r is not a project, proposal, work, bug, claim or case study" % (w["key"], c))
+
+    kind_of = {}
+    for x in projects:
+        kind_of[x] = "project"
+    for x, r in recs.items():
+        kind_of[x] = r.get("kind")
+    for x in tids:
+        kind_of[x] = "topic"
+    for x in wids:
+        kind_of[x] = "work"
+    for x in pids:
+        kind_of[x] = "proposal"
+    kind_of.update(allk)
+    audience_of = {x: r.get("audience") for x, r in recs.items()}
     for kind, links in (("project_links", g.get("project_links") or []), ("links", g.get("links") or [])):
         for l in links:
             a, t, b = l.get("from"), l.get("type"), l.get("to")
@@ -161,10 +380,37 @@ def check(g, decs):
                     errs.append("%s: dangling id %r in %s -%s-> %s" % (kind, x, a, t, b))
             if a == b:
                 errs.append("%s: %s links to itself" % (kind, a))
+            ka, kb = kind_of.get(a), kind_of.get(b)
             if t == "part-of":
-                parent = projects.get(a, {}).get("nested_in") if a in projects else None
-                if parent != b:
-                    errs.append("%s: part-of %s -> %s but %s does not declare nested_in: %s" % (kind, a, b, a, b))
+                if ka == "project":
+                    parent = projects.get(a, {}).get("nested_in")
+                    if parent != b:
+                        errs.append("%s: part-of %s -> %s but %s does not declare nested_in: %s" % (kind, a, b, a, b))
+                elif ka == "proposal":
+                    errs.append("%s: write part-of for proposal %s as its part_of field" % (kind, a))
+                else:
+                    errs.append("%s: part-of is only for projects and proposals (%s)" % (kind, a))
+            if t == "broader":
+                errs.append("%s: write broader for %s as the topic's broader field" % (kind, a))
+            if t == "about" and kb != "topic":
+                errs.append("%s: about must point to a topic (%s -> %s)" % (kind, a, b))
+            if t == "about" and ka == "topic":
+                errs.append("%s: a topic is not about a topic; use broader (%s -> %s)" % (kind, a, b))
+            if t == "cites" and (kb != "work" or ka not in ("project", "proposal", "work", "bug", "claim", "case-study")):
+                errs.append("%s: cites goes from a project, proposal, work, bug, claim or case study to a work (%s -> %s)" % (kind, a, b))
+            if t == "addresses" and (kb not in ("problem", "question", "idea", "bug") or ka in ("work", "claim")):
+                errs.append("%s: addresses goes from a solution to a problem, question, idea or bug (%s -> %s)" % (kind, a, b))
+            if t == "supports" and ka not in ("project", "claim"):
+                errs.append("%s: supports runs between projects, or from a claim (%s -> %s)" % (kind, a, b))
+            if t == "contradicts" and (ka != "claim" or kb not in ("claim", "idea", "bug", "topic")):
+                errs.append("%s: contradicts goes from a claim to a claim, idea, bug or topic (%s -> %s)" % (kind, a, b))
+            if t == "affects" and (ka != "bug" or kb not in ("topic", "claim")):
+                errs.append("%s: affects goes from a bug to a topic or claim (%s -> %s)" % (kind, a, b))
+            if t == "case-of" and (ka != "case-study" or kb != "topic"):
+                errs.append("%s: case-of goes from a case study to a topic (%s -> %s)" % (kind, a, b))
+            if t == "implements" and not ((audience_of.get(a) == "technical" or ka == "proposal")
+                                          and kb in ("idea", "decision", "proposal")):
+                errs.append("%s: implements goes from a technical record or a proposal to an idea, decision or proposal (%s -> %s)" % (kind, a, b))
             if kind == "project_links" and (a not in projects or b not in projects):
                 errs.append("project_links: %s -> %s must join two projects" % (a, b))
     for p in projects.values():
@@ -175,17 +421,69 @@ def check(g, decs):
 
 # ---------------------------------------------------------------------------------------------- model
 def build_model(g):
+    """Nodes and links of the current graph. Tolerant of old graph.yml versions (no topics, works or proposals)."""
     nodes = {}
-    for p in g["projects"]:
+    for p in g.get("projects") or []:
         nodes[p["slug"]] = {"id": p["slug"], "type": "project", "kind": "project", "scope": p["slug"], "audience": "general",
-                            "status": p["status"], "title": p["title"], "repo": p.get("repo"), "goal": p.get("goal"),
+                            "status": p.get("status"), "title": p.get("title"), "repo": p.get("repo"), "goal": p.get("goal"),
                             "topics": p.get("topics") or [], "page": p.get("page")}
-    for r in g["records"]:
+    for r in g.get("records") or []:
         full = "%s/%s" % (r["scope"], r["id"])
         anchor = ("" if r["scope"] == "osos" else r["scope"] + "-") + r["id"].lower()
-        nodes[full] = {"id": full, "type": "record", "kind": r["kind"], "scope": r["scope"], "audience": r["audience"],
-                       "status": r["status"], "title": r["title"], "anchor": anchor}
+        nodes[full] = {"id": full, "type": "record", "kind": r["kind"], "scope": r["scope"], "audience": r.get("audience", "general"),
+                       "status": r.get("status"), "title": r.get("title"), "anchor": anchor}
     links = [dict(l) for l in (g.get("project_links") or []) + (g.get("links") or [])]
+    for t in g.get("topics") or []:
+        k = node_id("topic", t["id"])
+        nodes[k] = {"id": k, "type": "topic", "kind": "topic", "scope": None, "audience": "general", "status": None,
+                    "title": t["title"], "definition": t.get("definition"), "source_url": t.get("url"),
+                    "broader": [node_id("topic", b) for b in t.get("broader") or []]}
+        links += [{"from": k, "type": "broader", "to": node_id("topic", b)} for b in t.get("broader") or []]
+    for w in g.get("works") or []:
+        k = node_id("work", w["key"])
+        nodes[k] = {"id": k, "type": "work", "kind": "work", "scope": None, "audience": "general", "status": None,
+                    "title": w["title"], "key": w["key"], "authors": w.get("authors"), "year": w.get("year"),
+                    "doi": w.get("doi"), "source_url": ("https://doi.org/" + w["doi"]) if w.get("doi") else w.get("url"),
+                    "venue": w.get("venue")}
+        links += [{"from": k, "type": "about", "to": node_id("topic", a)} for a in w.get("about") or []]
+        links += [{"from": c, "type": "cites", "to": k} for c in w.get("cited_by") or []]
+    props = {node_id("proposal", p["slug"]): p for p in g.get("proposals") or []}
+
+    def root_project(pid, depth=0):
+        parent = props[pid].get("part_of")
+        if parent in props and depth < 20:
+            return root_project(parent, depth + 1)
+        return parent
+    for k, p in props.items():
+        nodes[k] = {"id": k, "type": "proposal", "kind": "proposal", "scope": root_project(k), "audience": "general",
+                    "status": p.get("status"), "title": p["title"], "summary": p.get("summary"), "cost": p.get("cost"),
+                    "page": p.get("page"), "part_of": p.get("part_of")}
+        if p.get("part_of"):
+            links.append({"from": k, "type": "part-of", "to": p["part_of"]})
+        links += [{"from": k, "type": "addresses", "to": a} for a in p.get("addresses") or []]
+        links += [{"from": k, "type": "about", "to": node_id("topic", a)} for a in p.get("about") or []]
+    for sect, kind in (("bugs", "bug"), ("claims", "claim"), ("case_studies", "case-study")):
+        for x in g.get(sect) or []:
+            k = node_id(kind, x["id"])
+            srcs = list(x.get("evidence") or []) + list(x.get("source") or []) + list(x.get("sources") or [])
+            nodes[k] = {"id": k, "type": kind, "kind": kind, "scope": None, "audience": "general", "status": x.get("status"),
+                        "title": x["title"], "summary": x.get("statement") or x.get("summary"), "note": x.get("note"),
+                        "source_url": x.get("source_url"), "sources": [node_id("work", w) for w in srcs],
+                        "level": x.get("level") or DEFAULT_LEVEL[kind]}
+            links += [{"from": k, "type": "cites", "to": node_id("work", w)} for w in srcs]
+            links += [{"from": k, "type": "affects", "to": t} for t in x.get("affects") or []]
+            links += [{"from": k, "type": "supports", "to": t} for t in x.get("supports") or []]
+            links += [{"from": k, "type": "contradicts", "to": t} for t in x.get("contradicts") or []]
+            links += [{"from": k, "type": "case-of", "to": node_id("topic", t)} for t in x.get("case_of") or []]
+    tl = {node_id("topic", t["id"]): t.get("level") for t in g.get("topics") or []}
+    for k, n in nodes.items():
+        if "level" not in n:
+            if n["type"] == "topic":
+                n["level"] = tl.get(k) or 2
+            elif n["type"] == "record":
+                n["level"] = 4 if n["audience"] == "technical" else 3
+            else:
+                n["level"] = DEFAULT_LEVEL.get(n["kind"], 3)
     for n in nodes.values():
         n["url"] = node_url(n)
     return nodes, links
@@ -194,8 +492,18 @@ def build_model(g):
 def node_url(n):
     if n["type"] == "record":
         return "/en/decisions/#" + n["anchor"]
+    if n["type"] == "topic":
+        return "/explore/#/map?focus=" + n["id"]
+    if n["type"] == "work":
+        return n.get("source_url") or "/explore/#/map?focus=" + n["id"]
+    if n["type"] in ("bug", "claim", "case-study"):
+        return "/explore/#/map?focus=" + n["id"]
     page = n.get("page")
     return "/en/%s/" % os.path.basename(page)[:-3] if page else "/en/projects/"
+
+
+def abs_url(u):
+    return u if re.match(r"^https?://", u or "") else SITE_URL + (u or "")
 
 
 def degree(nodes, links):
@@ -211,7 +519,8 @@ def views(nodes, links, g):
     adj = {k: set() for k in nodes}
     for l in links:
         adj[l["from"]].add(l["to"]); adj[l["to"]].add(l["from"])
-    general = [k for k, n in nodes.items() if n["type"] == "record" and n["audience"] == "general"]
+    # "general" views show what is visible by default: general and feature records (technical ones are hidden)
+    general = [k for k, n in nodes.items() if n["type"] == "record" and n["audience"] != "technical"]
     out = []
 
     def pick(focus, context_ok):
@@ -222,7 +531,8 @@ def views(nodes, links, g):
         return chosen, total
 
     def ok_general(k):
-        return nodes[k]["type"] == "project" or nodes[k]["audience"] == "general"
+        n = nodes[k]
+        return n["type"] in ("project", "proposal") or (n["type"] == "record" and n["audience"] != "technical")
 
     # all general records: the records themselves, plus only the projects they link to
     projs = sorted({o for f in general for o in adj[f] if nodes[o]["type"] == "project"})
@@ -238,7 +548,7 @@ def views(nodes, links, g):
         slug = p["slug"]
         focus = [k for k, n in nodes.items() if n["type"] == "record" and n["scope"] == slug and
                  (slug == "osos" or n["audience"] == "general")]
-        ctx_ok = (lambda k: True) if slug == "osos" else ok_general
+        ctx_ok = (lambda k: nodes[k]["type"] in ("project", "proposal", "record")) if slug == "osos" else ok_general
         proj_first = [slug] + sorted(o for o in adj[slug] if nodes[o]["type"] == "project")
         rest = sorted([k for k in focus], key=lambda k: (-deg[k], k))
         near = sorted({o for f in rest for o in adj[f] if o not in rest and o not in proj_first and ctx_ok(o)},
@@ -249,6 +559,18 @@ def views(nodes, links, g):
         out.append(dict(key="project-" + slug, title=p["title"], page="idea-map-project-" + slug, chosen=order[:CAP], total=len(order),
                         what="the project %s and its records%s" % (p["title"], " (including technical records)" if slug == "osos" else ""),
                         project=slug))
+    # the knowledge graph: topics (broad ones first), proposals, works
+    tps = sorted((k for k, n in nodes.items() if n["type"] == "topic"), key=lambda k: (len(nodes[k]["broader"]), -deg[k], k))
+    out.append(dict(key="topics", title="Topics", page="idea-map", chosen=tps[:CAP], total=len(tps),
+                    what="disciplines and concepts, broad ones first, joined by broader links"))
+    prs = [k for k, n in nodes.items() if n["type"] == "proposal"]
+    ch, tot = pick(prs, lambda k: nodes[k]["type"] != "work" and nodes[k].get("audience") != "technical")
+    out.append(dict(key="proposals", title="Proposals", page="idea-map", chosen=ch, total=tot,
+                    what="proposals with what they address, what they are part of and their topics"))
+    wks = [k for k, n in nodes.items() if n["type"] == "work"]
+    ch, tot = pick(wks, lambda k: nodes[k]["type"] in ("project", "proposal"))
+    out.append(dict(key="works", title="Works (citation tree)", page="idea-map", chosen=ch, total=tot,
+                    what="cited papers and books with the projects that cite them"))
     return out
 
 
@@ -264,6 +586,10 @@ EXPLORE = "https://ososcience.duckdns.org/explore/"
 def md_target(n):
     if n["type"] == "record":
         return "decisions.md#" + n["anchor"]
+    if n["type"] in ("topic", "bug", "claim", "case-study"):
+        return EXPLORE + "#/map?focus=" + n["id"]
+    if n["type"] == "work":
+        return n.get("source_url") or EXPLORE + "#/map?focus=" + n["id"]
     return n["page"] if n.get("page") else "projects.md"
 
 
@@ -282,24 +608,56 @@ def relations(nodes, links, k):
 
 
 def page_md(nodes, links):
-    keep = [k for k, n in nodes.items() if n["type"] == "project" or n["audience"] == "general"]
+    keep = [k for k, n in nodes.items() if n["audience"] != "technical"]
     o = ["---\ntitle: \"Idea map\"\noptions:\n  provenance:\n    made_by: \"AI: claude-sonnet-5-5, coordinated by claude-opus-5-5\"\n"
          "    prompt: " + PROMPT + "\n    human_reviewed: false\n---\n\n# Idea map\n\n",
-         "**The idea map is interactive now. [Open it in OSOS Explorer](%s#/map): drag, zoom, search, and click any question, problem, idea, decision or project.**\n\n" % EXPLORE,
+         "**The idea map is interactive now. [Open it in OSOS Explorer](%s#/map): drag, zoom, search, and click any question, problem, idea, decision, proposal, project, topic or cited work.**\n\n" % EXPLORE,
          "This page is the plain list of the same items and links. It works without scripts. The static pictures were retired because they were only a screenshot ([osos/P-007](decisions.md#p-007), [osos/D-023](decisions.md#d-023)).\n\n",
          "Sign-up is closed for now, so you cannot add an idea yourself. Ideas reach the author directly, and the author records them here with credit ([osos/Q-013](decisions.md#q-013)).\n\n",
          "## The items as text\n\n"]
-    for kind in ("project", "question", "problem", "idea", "decision"):
+    o.append("Technical records (how the platform is built) are left out of this list; they are on [Ideas & decisions](decisions.md#project-osos-engineering).\n\n")
+    for kind in ("project", "proposal", "bug", "claim", "case-study", "question", "problem", "idea", "decision", "topic", "work"):
         group = sorted(k for k in keep if nodes[k]["kind"] == kind)
         if not group:
             continue
         o.append("### %s\n\n" % ("Projects" if kind == "project" else KIND_PLURAL[kind]))
+        if kind == "topic":
+            o.append("Disciplines and concepts. Each line gives a plain definition and, where there is one, a source.\n\n")
+            for k in group:
+                n = nodes[k]
+                br = ", ".join(md_link(nodes[b]) for b in n["broader"])
+                o.append("- **%s**: %s%s%s\n" % (n["title"], n["definition"],
+                                                 (" Part of: " + br + ".") if br else "",
+                                                 (" [Source](%s)." % n["source_url"]) if n.get("source_url") else ""))
+            o.append("\n"); continue
+        if kind in ("bug", "claim", "case-study"):
+            o.append({"bug": "Flaws found in a theory, argument, claim or institution, like a bug in software.\n\n",
+                      "claim": "Single statements, each with its source.\n\n",
+                      "case-study": "Concrete cases that show a topic in practice.\n\n"}[kind])
+            for k in group:
+                n = nodes[k]
+                rels = "; ".join("%s %s" % (w, md_link(nodes[x])) for w, x in relations(nodes, links, k) if x in keep)
+                src = (" Source: [%s](%s)." % (n["source_url"], n["source_url"])) if n.get("source_url") else ""
+                o.append("- **%s**: %s%s%s%s\n" % (n["title"], n["summary"], (" " + n["note"]) if n.get("note") else "", src,
+                                                   (" Links: " + rels + ".") if rels else ""))
+            o.append("\n"); continue
+        if kind == "work":
+            o.append("Papers and books cited by the projects (the citation tree).\n\n")
+            for k in sorted(group, key=lambda k: (nodes[k]["year"] or 0, k)):
+                n = nodes[k]
+                by = ", ".join(md_link(nodes[l["from"]]) for l in links if l["to"] == k and l["type"] == "cites")
+                ab = ", ".join(md_link(nodes[l["to"]]) for l in links if l["from"] == k and l["type"] == "about")
+                o.append("- %s (%s). [%s](%s). About: %s. Cited by: %s.\n" % (n["authors"], n["year"], n["title"], n["source_url"], ab, by or "none yet"))
+            o.append("\n"); continue
         for k in group:
             n = nodes[k]
-            rels = "; ".join("%s %s" % (w, md_link(nodes[x])) for w, x in relations(nodes, links, k) if x in keep)
+            rels = "; ".join("%s %s" % (w, md_link(nodes[x])) for w, x in relations(nodes, links, k)
+                             if x in keep and w not in ("cites", "cited by"))   # the Works list carries the citations
             extra = ""
             if n["type"] == "project":
                 extra = " Repository: %s." % ("`%s`" % n["repo"] if n.get("repo") else "repository not created yet")
+            if n["type"] == "proposal":
+                extra = " Cost: %s." % n.get("cost")
             o.append("- %s %s (%s).%s%s\n" % (md_link(n), n["title"] if n["type"] == "record" else "", n["status"], extra,
                                               (" Links: " + rels + ".") if rels else " No links yet."))
         o.append("\n")
@@ -319,8 +677,15 @@ def main():
             print("  - " + e, file=sys.stderr)
         sys.exit(1)
     if "--check" in sys.argv:
-        print("idea_map check: OK (%d projects, %d records, %d links)"
-              % (len(g["projects"]), len(g["records"]), len(g.get("links") or []) + len(g.get("project_links") or [])))
+        nodes, links = build_model(g)
+        kinds, types = {}, {}
+        for n in nodes.values():
+            kinds[n["kind"]] = kinds.get(n["kind"], 0) + 1
+        for l in links:
+            types[l["type"]] = types.get(l["type"], 0) + 1
+        print("idea_map check: OK (%d nodes, %d links)" % (len(nodes), len(links)))
+        print("  nodes by kind: " + ", ".join("%s %d" % (k, kinds.get(k, 0)) for k in NODE_KINDS))
+        print("  links by type: " + ", ".join("%s %d" % (t, types.get(t, 0)) for t in LINK_TYPES))
         return
     nodes, links = build_model(g)
     os.makedirs(OUT, exist_ok=True)
@@ -333,8 +698,8 @@ def main():
             sys.exit("view %s contains technical records: %s" % (v["key"], tech))
     open(os.path.join(SITE, "idea-map.md"), "w", encoding="utf-8").write(page_md(nodes, links))
     graph_json = {"version": 1, "site": SITE_URL, "explorer": EXPLORE + "#/map",
-                  "link_types": list(LINK_TYPES),
-                  "nodes": [dict(n, url=SITE_URL + n["url"]) for n in nodes.values()],
+                  "link_types": list(LINK_TYPES), "node_kinds": list(NODE_KINDS), "audiences": list(AUDIENCES),
+                  "nodes": [dict(n, url=abs_url(n["url"])) for n in nodes.values()],
                   "links": links,
                   "views": [{"key": v["key"], "title": v["title"], "page": EXPLORE + "#/map", "svg": EXPLORE + "#/map",
                              "nodes": v["chosen"], "total": v["total"]} for v in vs]}

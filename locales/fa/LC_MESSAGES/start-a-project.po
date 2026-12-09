@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 20:45+0000\n"
+"POT-Creation-Date: 2026-12-09 21:15+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -13,171 +13,211 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
 #. type: Title #
 #: start-a-project.md
 #, no-wrap
-msgid "Start a project"
-msgstr "شروع یک پروژه"
+msgid "Propose an idea or a project"
+msgstr ""
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
 #. type: Plain text
 #: start-a-project.md
+#, no-wrap
 msgid ""
-"OSOS begins as a general open-science platform, and any research idea can "
-"become a project. This page explains how to propose one and what happens "
-"next, as far as the design has been settled. Some parts are still open "
-"questions, and they are marked below."
+"**Anyone can propose an idea for OSOS. You do not need to be a scientist: if"
+" you can answer eight plain questions, you can write a proposal.**\n"
 msgstr ""
-"اوسوس به‌عنوان یک بستر عمومی علم باز شروع می‌شود و هر ایده‌ی پژوهشی می‌تواند"
-" به یک پروژه تبدیل شود. این صفحه توضیح می‌دهد چگونه ایده‌ای را پیشنهاد دهید "
-"و بعد چه می‌شود، تا جایی که طراحی روشن شده است. بخش‌هایی هنوز پرسش باز هستند"
-" و در پایین مشخص شده‌اند."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Plain text
+#: start-a-project.md
+#, no-wrap
+msgid ""
+"**Sending is not open yet.** There are no accounts and no form yet "
+"([Q-013](decisions.md#q-013)). For now, ideas reach the author directly, and"
+" the author records them here with credit to you. An easy guided form is "
+"planned ([I-013](decisions.md#i-013)).\n"
+msgstr ""
+
 #. type: Title ##
 #: start-a-project.md
 #, no-wrap
-msgid "How to propose an idea"
-msgstr "چگونه ایده‌ای را پیشنهاد دهید"
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Plain text
-#: start-a-project.md
-msgid ""
-"OSOS is at an early stage, and the process is run by the founder under a "
-"published sunset clause. The design does not yet describe a formal "
-"submission form. For now:"
+msgid "How it works"
 msgstr ""
-"اوسوس در مرحله‌ی آغازین است و روند کار را بنیان‌گذار تحت یک بند غروب "
-"منتشرشده اداره می‌کند. طراحی هنوز فرم رسمی ارسال ندارد. فعلاً:"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '1. '
 #: start-a-project.md
 msgid ""
-"Read [how it works](how-it-works.md) to see how every project is organised "
-"by level of knowledge and artifact."
+"**You answer the questions below.** Short, honest answers are enough. \"I "
+"don't know\" is a fine answer."
 msgstr ""
-"[چگونه کار می‌کند](how-it-works.md) را بخوانید تا ببینید هر پروژه چگونه بر "
-"پایه‌ی سطح دانش و نوع محصول سازمان‌دهی شده است."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '2. '
 #: start-a-project.md
 msgid ""
-"Read the [code of conduct](code-of-conduct.md) and [how to "
-"contribute](contribute.md)."
+"**It becomes an idea.** Your answers are published as a record on the "
+"[Ideas, questions and decisions](decisions.md) page, with your name or a "
+"pseudonym."
 msgstr ""
-"[آیین‌نامه‌ی رفتاری](code-of-conduct.md) و [چگونه مشارکت "
-"کنیم](contribute.md) را بخوانید."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
 #. type: Bullet: '3. '
 #: start-a-project.md
-msgid "Describe your idea and take part in the open process described below."
-msgstr "ایده‌تان را شرح دهید و در روند بازی که در پایین آمده شرکت کنید."
+msgid ""
+"**People improve it.** Others can add sources, arguments for and against, "
+"and questions. Later, a discussion where people find common ground is "
+"planned for every idea ([I-012](decisions.md#i-012))."
+msgstr ""
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '4. '
+#: start-a-project.md
+msgid ""
+"**It can grow into a proposal, then a project.** A proposal adds measurable "
+"deliverables, a cost estimate and risks. A project gets its own Git "
+"repository and page ([D-017](decisions.md#d-017))."
+msgstr ""
+
+#. type: Bullet: '5. '
+#: start-a-project.md
+msgid ""
+"**It appears on the map.** Every idea, proposal and project is connected to "
+"related problems, questions and projects in the "
+"[map](https://ososcience.duckdns.org/explore/)."
+msgstr ""
+
 #. type: Plain text
 #: start-a-project.md
-msgid "Where to send a proposal is not yet published. It will be added here."
+#, no-wrap
+msgid ""
+"**Open and versioned.** Every proposal is published under CC-BY 4.0: anyone "
+"may read and reuse it with credit. It is kept in Git, so every change is "
+"visible and can be undone. Costs are public ([D-018](decisions.md#d-018)).\n"
 msgstr ""
-"اینکه پیشنهاد را کجا بفرستید هنوز منتشر نشده است و به همین صفحه اضافه خواهد "
-"شد."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: start-a-project.md
 #, no-wrap
-msgid "What happens next"
-msgstr "بعد چه می‌شود"
+msgid "The template"
+msgstr ""
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: start-a-project.md
 msgid ""
-"We are currently testing writing and review tools. When contribution opens, "
-"you will be able to review, suggest fixes, translate and propose projects "
-"without a GitHub account."
+"Copy these questions and answer them in your own words. A Markdown copy is "
+"in the repository: [proposal "
+"template](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/proposal-"
+"template.md)."
 msgstr ""
-"اکنون ابزارهای نوشتن و بازبینی را آزمایش می‌کنیم. وقتی مشارکت باز شود، "
-"می‌توانید بدون حساب گیت‌هاب بازبینی کنید، اصلاح پیشنهاد دهید، ترجمه کنید و "
-"پروژه پیشنهاد دهید."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: start-a-project.md
-msgid ""
-"A project is planned to be written by its authors in a shared workspace "
-"editor, which is not public yet. The planned user flows are:"
-msgstr ""
-"برنامه این است که هر پروژه را نویسندگانش در یک ویرایشگر فضای کار مشترک "
-"بنویسند که هنوز عمومی نیست. روندهای کاربری برنامه‌ریزی‌شده این‌هاست:"
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Bullet: '- '
-#: start-a-project.md
-msgid ""
-"**Author.** Writes sections in the editor, links figures to experiment "
-"pages, invites co-authors and reviewers by email, accepts or rejects "
-"suggestions with a reply to each, and publishes versions. Publishing exports"
-" to Git, archives on Zenodo with a DOI, and rebuilds the public site."
-msgstr ""
-"**نویسنده.** در ویرایشگر بخش می‌نویسد، شکل‌ها را به صفحه‌ی آزمایش پیوند "
-"می‌دهد، هم‌نویسندگان و بازبین‌ها را با ایمیل دعوت می‌کند، پیشنهادها را با "
-"پاسخ به هر کدام می‌پذیرد یا رد می‌کند، و نسخه‌ها را منتشر می‌کند. انتشار به "
-"Git خروجی می‌گیرد، در Zenodo با DOI بایگانی می‌کند و سایت عمومی را دوباره "
-"می‌سازد."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '- '
-#: start-a-project.md
-msgid ""
-"**Co-author or supervisor.** Will sign in with email, edits directly or in "
-"suggesting mode, and resolves comment threads with the author."
-msgstr ""
-"**هم‌نویسنده یا سرپرست.** با ایمیل وارد می‌شود، مستقیم یا در حالت پیشنهاد "
-"ویرایش می‌کند، و رشته‌های نظر را با نویسنده می‌بندد."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '- '
-#: start-a-project.md
-msgid ""
-"**Reviewer.** Will sign in with email, reads the paper, leaves comments "
-"tagged as problem, question or suggestion, and proposes fixes. A fix is "
-"credited above a report."
-msgstr ""
-"**بازبین.** با ایمیل وارد می‌شود، مقاله را می‌خواند، نظرهایی با برچسب مشکل، "
-"پرسش یا پیشنهاد می‌گذارد، و اصلاح پیشنهاد می‌کند. اصلاح بیش از گزارش اعتبار "
-"دارد."
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Bullet: '- '
-#: start-a-project.md
-msgid ""
-"**Public learner.** Reads with no sign-in, goes deeper if they like, and "
-"will be able to ask a question or flag an error."
-msgstr ""
-"**یادگیرنده‌ی عمومی.** بدون ورود می‌خواند، اگر خواست عمیق‌تر می‌رود، و "
-"می‌تواند وارد شود و سؤال بپرسد یا خطایی را گزارش کند."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: start-a-project.md
-msgid ""
-"Each flow ends with something recorded in the public process log. Nobody "
-"needs a GitHub account."
+#, fuzzy, no-wrap
+#| msgid "| Question | Now (MVP) |\n"
+msgid "| Question | Example answer |\n"
+msgstr "| پرسش | اکنون (MVP) |\n"
+
+#. type: Plain text
+#: start-a-project.md
+#, no-wrap
+msgid "| **Title** | Narrated videos that explain science papers |\n"
 msgstr ""
-"هر روند با چیزی ثبت‌شده در گزارش عمومی روند کار تمام می‌شود. هیچ‌کس به حساب "
-"GitHub نیاز ندارد."
+
+#. type: Plain text
+#: start-a-project.md
+#, no-wrap
+msgid ""
+"| **1. What problem do you see?** | Most people never read research papers "
+"because they are too hard to understand. |\n"
+msgstr ""
+
+#. type: Plain text
+#: start-a-project.md
+#, no-wrap
+msgid ""
+"| **2. Why does it matter? Who is affected?** | People make decisions about "
+"health and politics without the evidence. |\n"
+msgstr ""
+
+#. type: Plain text
+#: start-a-project.md
+#, no-wrap
+msgid ""
+"| **3. What do you want to do?** | Test three ways of turning a paper into a"
+" 90-second narrated video with AI. |\n"
+msgstr ""
+
+#. type: Plain text
+#: start-a-project.md
+#, no-wrap
+msgid ""
+"| **4. What would show it worked?** | Viewers answer 4 of 5 questions "
+"correctly after watching, compared with 2 of 5 before. |\n"
+msgstr ""
+
+#. type: Plain text
+#: start-a-project.md
+#, no-wrap
+msgid ""
+"| **5. What will it cost?** | About $300 to $2,000 for AI services, plus my "
+"time. A rough range is fine. |\n"
+msgstr ""
+
+#. type: Plain text
+#: start-a-project.md
+#, no-wrap
+msgid ""
+"| **6. What backs this up? (sources)** | A study of 6.9 million video views "
+"found that short videos keep people watching [@guo2014video]. |\n"
+msgstr ""
+
+#. type: Plain text
+#: start-a-project.md
+#, no-wrap
+msgid ""
+"| **7. What could go wrong?** | The AI may invent facts, so a person checks "
+"every sentence against the paper. |\n"
+msgstr ""
+
+#. type: Plain text
+#: start-a-project.md
+#, no-wrap
+msgid ""
+"| **8. What questions are open?** | Which computer voice sounds natural in "
+"Farsi? |\n"
+msgstr ""
+
+#. type: Plain text
+#: start-a-project.md
+msgid ""
+"You can also say how your idea connects to other ideas or projects, but you "
+"do not have to."
+msgstr ""
+
+#. type: Title ##
+#: start-a-project.md
+#, no-wrap
+msgid "Examples of full proposals"
+msgstr ""
+
+#. type: Bullet: '- '
+#: start-a-project.md
+msgid ""
+"[Video explanations with AI](projects/video-explanations/video-"
+"explanations.md): a full research proposal with costs and deliverables."
+msgstr ""
+
+#. type: Bullet: '- '
+#: start-a-project.md
+msgid ""
+"[Collaborative writing and review editor](projects/collaborative-"
+"editor/collaborative-editor.md): a comparison with findings so far."
+msgstr ""
+
+#. type: Bullet: '- '
+#: start-a-project.md
+msgid ""
+"[Explaining propaganda](projects/explaining-propaganda/explaining-"
+"propaganda.md): an early idea, with open questions."
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -190,8 +230,9 @@ msgstr "چه کسی تصمیم می‌گیرد"
 # not yet reviewed by a person)
 #. type: Plain text
 #: start-a-project.md
-#, no-wrap
-msgid "| Question | Now (MVP) |\n"
+#, fuzzy, no-wrap
+#| msgid "| Question | Now (MVP) |\n"
+msgid "| Question | Now |\n"
 msgstr "| پرسش | اکنون (MVP) |\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
@@ -204,60 +245,27 @@ msgid ""
 msgstr ""
 "| مالک یک پروژه کیست؟ | نویسندگان آن. نویسنده‌ی اصلی نگه‌دارنده است. |\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
 msgid ""
-"| Who approves changes to a paper? | Authors accept or reject each "
-"suggestion, and the reason is recorded. |\n"
+"| Who decides whether an idea becomes a project? | For now the author, in "
+"the open, with the reason recorded. How OSOS will be governed democratically"
+" is open ([Q-012](decisions.md#q-012)). |\n"
 msgstr ""
-"| چه کسی تغییرهای مقاله را تأیید می‌کند؟ | نویسندگان هر پیشنهاد را می‌پذیرند"
-" یا رد می‌کنند و دلیل ثبت می‌شود. |\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: start-a-project.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| Who moderates? | The founder, under a public code of conduct. |\n"
 msgid ""
-"| Who approves an explainer? | The author plus one human reviewer, before "
-"release. |\n"
-msgstr ""
-"| چه کسی توضیح ساده را تأیید می‌کند؟ | نویسنده به‌علاوه‌ی یک بازبین انسانی، "
-"پیش از انتشار. |\n"
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Plain text
-#: start-a-project.md
-#, no-wrap
-msgid ""
-"| Who runs the platform? | The founder decides, under a published sunset "
-"clause. |\n"
-msgstr ""
-"| چه کسی بستر را اداره می‌کند؟ | بنیان‌گذار، تحت یک بند غروب منتشرشده. |\n"
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Plain text
-#: start-a-project.md
-#, no-wrap
-msgid "| Who moderates? | The founder, under a public code of conduct. |\n"
+"| Who moderates? | The author, under the [code of conduct](code-of-"
+"conduct.md). |\n"
 msgstr ""
 "| چه کسی نظارت می‌کند؟ | بنیان‌گذار، تحت یک آیین‌نامه‌ی رفتاری عمومی. |\n"
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Plain text
-#: start-a-project.md
-msgid ""
-"Later, a second reviewer is planned to sign off new paper versions, and the "
-"community is planned to govern through proposals."
-msgstr ""
-"در آینده برنامه این است که بازبین دومی نسخه‌های جدید مقاله را تأیید کند و "
-"جامعه از راه پیشنهادها حکمرانی کند."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -270,58 +278,42 @@ msgstr "اعتبار"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: start-a-project.md
+#, fuzzy
+#| msgid ""
+#| "Every contribution is credited. Resolving a problem counts for more than "
+#| "finding it, and a substantial contribution can lead to co-authorship. The "
+#| "authorship rule is a draft and is open for discussion: see [how to "
+#| "contribute](contribute.md)."
 msgid ""
-"Every contribution is credited. Resolving a problem counts for more than "
-"finding it, and a substantial contribution can lead to co-authorship. The "
-"authorship rule is a draft and is open for discussion: see [how to "
+"Every contribution is credited with the name or pseudonym you choose. "
+"Resolving a problem counts for more than finding it. The authorship rule is "
+"still a draft ([Q-004](decisions.md#q-004)); see [how to "
 "contribute](contribute.md)."
 msgstr ""
 "هر مشارکتی به نام صاحبش ثبت می‌شود. حل یک مشکل بیش از پیدا کردن آن ارزش دارد"
 " و یک مشارکت اساسی می‌تواند به هم‌نویسندگی برسد. قاعده‌ی نویسندگی پیش‌نویس "
 "است و برای بحث باز است: [چگونه مشارکت کنیم](contribute.md) را ببینید."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Title ##
+#. type: Plain text
 #: start-a-project.md
 #, no-wrap
-msgid "Open questions"
-msgstr "پرسش‌های باز"
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Bullet: '- '
-#: start-a-project.md
-msgid ""
-"Which target journals accept a public draft and an open review history."
+msgid "**Next:** [Ideas, questions and decisions](decisions.md)\n"
 msgstr ""
-"کدام مجله‌های هدف پیش‌نویس عمومی و تاریخچه‌ی بازبینی باز را می‌پذیرند."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '- '
-#: start-a-project.md
-msgid ""
-"How a pseudonymous author fits with author identifiers and journal "
-"authorship."
-msgstr ""
-"نویسنده‌ی با نام مستعار چگونه با شناسه‌های نویسنده و نویسندگی در مجله‌ها جور"
-" می‌شود."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '- '
-#: start-a-project.md
-msgid "Where the server runs, who pays, and the backup plan."
-msgstr ""
-"سرور کجا اجرا می‌شود، چه کسی هزینه را می‌دهد، و برنامه‌ی پشتیبان‌گیری چیست."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: start-a-project.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "*Made with AI (model claude-sonnet-5-5) from [prompt "
+#| "09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not "
+#| "yet reviewed by a person · "
+#| "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/start-"
+#| "a-project.md) · [AI provenance](provenance.md)*\n"
 msgid ""
-"*Made with AI (model claude-sonnet-5-5) from [prompt "
-"09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not "
-"yet reviewed by a person · "
+"*Made with AI (model claude-opus-5-5) from from [prompt "
+"35](https://ososcience.duckdns.org/provenance-files/prompts/35-opus-write-"
+"real-project-proposals.md) · not yet reviewed by a person · "
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/start-"
 "a-project.md) · [AI provenance](provenance.md)*\n"
 msgstr ""
@@ -330,3 +322,201 @@ msgstr ""
 "توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/start-"
 "a-project.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#, no-wrap
+#~ msgid "Start a project"
+#~ msgstr "شروع یک پروژه"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#~ msgid ""
+#~ "OSOS begins as a general open-science platform, and any research idea can "
+#~ "become a project. This page explains how to propose one and what happens "
+#~ "next, as far as the design has been settled. Some parts are still open "
+#~ "questions, and they are marked below."
+#~ msgstr ""
+#~ "اوسوس به‌عنوان یک بستر عمومی علم باز شروع می‌شود و هر ایده‌ی پژوهشی می‌تواند"
+#~ " به یک پروژه تبدیل شود. این صفحه توضیح می‌دهد چگونه ایده‌ای را پیشنهاد دهید "
+#~ "و بعد چه می‌شود، تا جایی که طراحی روشن شده است. بخش‌هایی هنوز پرسش باز هستند"
+#~ " و در پایین مشخص شده‌اند."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#, no-wrap
+#~ msgid "How to propose an idea"
+#~ msgstr "چگونه ایده‌ای را پیشنهاد دهید"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#~ msgid ""
+#~ "OSOS is at an early stage, and the process is run by the founder under a "
+#~ "published sunset clause. The design does not yet describe a formal "
+#~ "submission form. For now:"
+#~ msgstr ""
+#~ "اوسوس در مرحله‌ی آغازین است و روند کار را بنیان‌گذار تحت یک بند غروب "
+#~ "منتشرشده اداره می‌کند. طراحی هنوز فرم رسمی ارسال ندارد. فعلاً:"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "Read [how it works](how-it-works.md) to see how every project is organised "
+#~ "by level of knowledge and artifact."
+#~ msgstr ""
+#~ "[چگونه کار می‌کند](how-it-works.md) را بخوانید تا ببینید هر پروژه چگونه بر "
+#~ "پایه‌ی سطح دانش و نوع محصول سازمان‌دهی شده است."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "Read the [code of conduct](code-of-conduct.md) and [how to "
+#~ "contribute](contribute.md)."
+#~ msgstr ""
+#~ "[آیین‌نامه‌ی رفتاری](code-of-conduct.md) و [چگونه مشارکت "
+#~ "کنیم](contribute.md) را بخوانید."
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#~ msgid "Describe your idea and take part in the open process described below."
+#~ msgstr "ایده‌تان را شرح دهید و در روند بازی که در پایین آمده شرکت کنید."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid "Where to send a proposal is not yet published. It will be added here."
+#~ msgstr ""
+#~ "اینکه پیشنهاد را کجا بفرستید هنوز منتشر نشده است و به همین صفحه اضافه خواهد "
+#~ "شد."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#, no-wrap
+#~ msgid "What happens next"
+#~ msgstr "بعد چه می‌شود"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "We are currently testing writing and review tools. When contribution opens, "
+#~ "you will be able to review, suggest fixes, translate and propose projects "
+#~ "without a GitHub account."
+#~ msgstr ""
+#~ "اکنون ابزارهای نوشتن و بازبینی را آزمایش می‌کنیم. وقتی مشارکت باز شود، "
+#~ "می‌توانید بدون حساب گیت‌هاب بازبینی کنید، اصلاح پیشنهاد دهید، ترجمه کنید و "
+#~ "پروژه پیشنهاد دهید."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "A project is planned to be written by its authors in a shared workspace "
+#~ "editor, which is not public yet. The planned user flows are:"
+#~ msgstr ""
+#~ "برنامه این است که هر پروژه را نویسندگانش در یک ویرایشگر فضای کار مشترک "
+#~ "بنویسند که هنوز عمومی نیست. روندهای کاربری برنامه‌ریزی‌شده این‌هاست:"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#~ msgid ""
+#~ "**Author.** Writes sections in the editor, links figures to experiment "
+#~ "pages, invites co-authors and reviewers by email, accepts or rejects "
+#~ "suggestions with a reply to each, and publishes versions. Publishing exports"
+#~ " to Git, archives on Zenodo with a DOI, and rebuilds the public site."
+#~ msgstr ""
+#~ "**نویسنده.** در ویرایشگر بخش می‌نویسد، شکل‌ها را به صفحه‌ی آزمایش پیوند "
+#~ "می‌دهد، هم‌نویسندگان و بازبین‌ها را با ایمیل دعوت می‌کند، پیشنهادها را با "
+#~ "پاسخ به هر کدام می‌پذیرد یا رد می‌کند، و نسخه‌ها را منتشر می‌کند. انتشار به "
+#~ "Git خروجی می‌گیرد، در Zenodo با DOI بایگانی می‌کند و سایت عمومی را دوباره "
+#~ "می‌سازد."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "**Co-author or supervisor.** Will sign in with email, edits directly or in "
+#~ "suggesting mode, and resolves comment threads with the author."
+#~ msgstr ""
+#~ "**هم‌نویسنده یا سرپرست.** با ایمیل وارد می‌شود، مستقیم یا در حالت پیشنهاد "
+#~ "ویرایش می‌کند، و رشته‌های نظر را با نویسنده می‌بندد."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "**Reviewer.** Will sign in with email, reads the paper, leaves comments "
+#~ "tagged as problem, question or suggestion, and proposes fixes. A fix is "
+#~ "credited above a report."
+#~ msgstr ""
+#~ "**بازبین.** با ایمیل وارد می‌شود، مقاله را می‌خواند، نظرهایی با برچسب مشکل، "
+#~ "پرسش یا پیشنهاد می‌گذارد، و اصلاح پیشنهاد می‌کند. اصلاح بیش از گزارش اعتبار "
+#~ "دارد."
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#~ msgid ""
+#~ "**Public learner.** Reads with no sign-in, goes deeper if they like, and "
+#~ "will be able to ask a question or flag an error."
+#~ msgstr ""
+#~ "**یادگیرنده‌ی عمومی.** بدون ورود می‌خواند، اگر خواست عمیق‌تر می‌رود، و "
+#~ "می‌تواند وارد شود و سؤال بپرسد یا خطایی را گزارش کند."
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#~ msgid ""
+#~ "Each flow ends with something recorded in the public process log. Nobody "
+#~ "needs a GitHub account."
+#~ msgstr ""
+#~ "هر روند با چیزی ثبت‌شده در گزارش عمومی روند کار تمام می‌شود. هیچ‌کس به حساب "
+#~ "GitHub نیاز ندارد."
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#, no-wrap
+#~ msgid ""
+#~ "| Who approves changes to a paper? | Authors accept or reject each "
+#~ "suggestion, and the reason is recorded. |\n"
+#~ msgstr ""
+#~ "| چه کسی تغییرهای مقاله را تأیید می‌کند؟ | نویسندگان هر پیشنهاد را می‌پذیرند"
+#~ " یا رد می‌کنند و دلیل ثبت می‌شود. |\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#, no-wrap
+#~ msgid ""
+#~ "| Who approves an explainer? | The author plus one human reviewer, before "
+#~ "release. |\n"
+#~ msgstr ""
+#~ "| چه کسی توضیح ساده را تأیید می‌کند؟ | نویسنده به‌علاوه‌ی یک بازبین انسانی، "
+#~ "پیش از انتشار. |\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#, no-wrap
+#~ msgid ""
+#~ "| Who runs the platform? | The founder decides, under a published sunset "
+#~ "clause. |\n"
+#~ msgstr ""
+#~ "| چه کسی بستر را اداره می‌کند؟ | بنیان‌گذار، تحت یک بند غروب منتشرشده. |\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#~ msgid ""
+#~ "Later, a second reviewer is planned to sign off new paper versions, and the "
+#~ "community is planned to govern through proposals."
+#~ msgstr ""
+#~ "در آینده برنامه این است که بازبین دومی نسخه‌های جدید مقاله را تأیید کند و "
+#~ "جامعه از راه پیشنهادها حکمرانی کند."
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#, no-wrap
+#~ msgid "Open questions"
+#~ msgstr "پرسش‌های باز"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#~ msgid ""
+#~ "Which target journals accept a public draft and an open review history."
+#~ msgstr ""
+#~ "کدام مجله‌های هدف پیش‌نویس عمومی و تاریخچه‌ی بازبینی باز را می‌پذیرند."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "How a pseudonymous author fits with author identifiers and journal "
+#~ "authorship."
+#~ msgstr ""
+#~ "نویسنده‌ی با نام مستعار چگونه با شناسه‌های نویسنده و نویسندگی در مجله‌ها جور"
+#~ " می‌شود."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid "Where the server runs, who pays, and the backup plan."
+#~ msgstr ""
+#~ "سرور کجا اجرا می‌شود، چه کسی هزینه را می‌دهد، و برنامه‌ی پشتیبان‌گیری چیست."

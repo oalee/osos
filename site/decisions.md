@@ -9,7 +9,7 @@ options:
 
 # Ideas, questions and decisions
 
-This page is the public record of what OSOS has asked, decided and tried. A record has a kind: **Q** question, **P** problem, **I** idea, **D** decision. IDs belong to a project, so `osos/D-001` is decision 1 of project `osos`, and they never change. Every decision shows its claim, the options considered, the reasons, how it was decided and by whom, its consequences, its dated status history and its links. Where the record does not say, the entry says "Not recorded". The format is defined in the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 4.
+This page is the public record of what OSOS has asked, decided and tried. A record has a kind: **Q** question, **P** problem, **I** idea, **D** decision. IDs belong to a project, so `osos/D-001` is decision 1 of project `osos`, and they never change. Every record also has an audience: **general** (ideas, questions, principles), **feature** (something a reader sees or does on the platform) or **technical** (how it is built: libraries, hosting, build tools). Technical records are hidden by default on the map. Every decision shows its claim, the options considered, the reasons, how it was decided and by whom, its consequences, its dated status history and its links. Where the record does not say, the entry says "Not recorded". The format is defined in the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 4.
 
 While sign-up is closed, only the author can add entries. Which editor will keep this record is still open ([Q-002](#q-002)). This page is written by hand for now.
 
@@ -45,7 +45,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Citations**
 
-`osos/Q-003` · audience: general · Can a reader cite a single section or experiment, not just a version?
+`osos/Q-003` · audience: feature · Can a reader cite a single section or experiment, not just a version?
 
 - **Raised by:** Written as an open question in the [process log](projects/osos/osos-process-log.md) by an AI worker (claude-sonnet-5-5) ([prompt 03-fill-osos-project-0-site-pages: Fill OSOS project 0 site pages](/provenance/prompts/03-fill-osos-project-0-site-pages.md)). The author said earlier: "will need to think about citations later too" ([author's instructions](/provenance/direction.md) (2026-12-09T12:35:09)).
 - **Why it matters:** Papers are meant to stay alive and change. A citation must point to something that stays the same. Not recorded in more detail.
@@ -263,7 +263,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Level-tab explainers and the Learn view are bad UX**
 
-`osos/P-004` · audience: general · Readers must pick a level before reading, and there is a second navigation system. Fix: [D-011](#d-011).
+`osos/P-004` · audience: feature · Readers must pick a level before reading, and there is a second navigation system. Fix: [D-011](#d-011).
 
 - **What happened:** The explainer pages show the same explanation in tabs for five audience levels, and a separate Learn view exists (built in prompts 07, 11 and 15). The author said the UX is the priority: "THINK IN TERMS OF UX" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)). The specific complaint about the tabs is in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
 - **Impact:** A reader has to choose a level before getting any value. A second app competes with the main site. The design document names both as breaking its UX rules 2 and 6 ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 9).
@@ -282,7 +282,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Explanations need narrated video**
 
-`osos/P-005` · audience: general · The explainers are text and diagrams. The target format is narrated video.
+`osos/P-005` · audience: feature · The explainers are text and diagrams. The target format is narrated video.
 
 - **What happened:** The explanations exist as text and images. An early video exists and was marked outdated in commit [3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e). The author wrote earlier: "ALSO VIDEO WILL FIND A WAY LATER TO MAKE IT BETTER" ([author's instructions](/provenance/direction.md) (2026-12-09T14:13:14)). The request for narrated video is in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
 - **Impact:** Understanding by everyone is the platform's hardest requirement (principle 3 in the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 2). Not recorded: any measurement of how well the text explains.
@@ -301,7 +301,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **The sidebar project list does not make sense**
 
-`osos/P-006` · audience: general · The sidebar does not show projects in a way readers can follow. Fix: [D-014](#d-014) and [D-015](#d-015).
+`osos/P-006` · audience: feature · The sidebar does not show projects in a way readers can follow. Fix: [D-014](#d-014) and [D-015](#d-015).
 
 - **What happened:** The author reported it in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). Exactly what was confusing: Not recorded. The sidebar currently mixes numbered project names (project #0, project #1) with page lists.
 - **Impact:** Not recorded. The author's general rule is: "if I want to find the paper it should be easy ... navigation should be easy" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)).
@@ -320,7 +320,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Static SVG idea maps are not interactive**
 
-`osos/P-007` · audience: general · The idea maps were pictures: no zoom, no search, no way to follow a link without leaving the page. Resolved by [D-023](#d-023).
+`osos/P-007` · audience: feature · The idea maps were pictures: no zoom, no search, no way to follow a link without leaving the page. Resolved by [D-023](#d-023).
 
 - **What happened:** The first idea map ([D-013](#d-013)) was built as static SVG pictures. The author rejected them in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)): "the idea maps need to be interactive, not just a screenshot." The author said at the same time that the project dashboard "doesn't make sense in the UI we have now; it needs another web service."
 - **Impact:** A reader could not search, filter, zoom or explore a neighbourhood. A static page cannot give a usable projects dashboard either. Not recorded in more detail.
@@ -339,7 +339,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Questions, ideas and decisions with version history for everything**
 
-`osos/I-002` · audience: general · Every page and every record has a visible, selectable history.
+`osos/I-002` · audience: feature · Every page and every record has a visible, selectable history.
 
 - **Idea:** Show what changed, how, and let readers pick a version of any page, including the records themselves.
 - **Problem addressed:** The author wanted to be able to view the history of everything: "what changed, how, with selectable versions" (author's request B in [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)).
@@ -358,7 +358,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Pol.is-style deliberation**
 
-`osos/I-003` · audience: general · A way for many people to state positions and find agreement, like pol.is.
+`osos/I-003` · audience: feature · A way for many people to state positions and find agreement, like pol.is.
 
 - **Idea:** Bring deliberative democracy into the vision. The author: "also in vision to include deliberative democracy like pol.is" ([author's instructions](/provenance/direction.md) (2026-12-09T12:41:43)).
 - **Problem addressed:** Public taking part in science and in the platform. The author gave no further reason in the record.
@@ -487,7 +487,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Idea map**
 
-`osos/I-010` · audience: general · A map of how ideas, problems, questions, decisions and projects connect.
+`osos/I-010` · audience: feature · A map of how ideas, problems, questions, decisions and projects connect.
 
 - **Idea:** A clickable map built from the links between records and projects.
 - **Problem addressed:** Finding things when there are very many ideas: "Design for a million ideas" ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 2, principle 5).
@@ -524,7 +524,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Pol.is-style discussion attached to each problem, idea or question**
 
-`osos/I-012` · audience: general · Every problem, idea and question gets its own discussion where people state positions and find common ground.
+`osos/I-012` · audience: feature · Every problem, idea and question gets its own discussion where people state positions and find common ground.
 
 - **Idea:** Attach a Pol.is-style discussion to each problem, idea or question, so that the people affected can state positions, vote on each other's statements and see where they agree. It is the deliberation layer of the system architecture ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 1a). It extends [I-003](#i-003), which put pol.is-style deliberation into the vision without saying where it lives.
 - **Problem addressed:** People affected by a problem or an idea have no place on OSOS to be heard ([Q-013](#q-013)); governance needs a way to find agreement ([Q-012](#q-012)). Further reasoning: Not recorded.
@@ -542,7 +542,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Anyone can write a proposal with an easy guided form (no expertise needed)**
 
-`osos/I-013` · audience: general · A simple form of plain questions turns anyone's idea into a proper, open proposal.
+`osos/I-013` · audience: feature · A simple form of plain questions turns anyone's idea into a proper, open proposal.
 
 - **Idea:** A guided form, in plain language, that walks anyone through writing an idea or a proposal: what problem they see, why it matters, what they want to do, what would show it worked, what it costs, what backs it up, what could go wrong and what is open. The result is an open (CC-BY) proposal, versioned in Git, that becomes a record and connects to the map. The author: "Also a platform is to create ideas/proposals, even for normal people, so easy UI, no experts. So it should have details like citations, backings, arguments, questions, a proposal like legit, like a research proposal or grant proposals, which are open source." (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)))
 - **Problem addressed:** Proposing something today needs knowledge of research proposals and of Git; there is no public way in at all ([Q-013](#q-013)).
@@ -554,6 +554,42 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: template only ([start a project](start-a-project.md), `docs/proposal-template.md`); form not implemented
   - Pages affected: [start a project](start-a-project.md)
   - Supersedes or revisits: relates to [D-017](#d-017)
+
+(i-014)=
+### I-014 · Idea · proposed (2026-12-09)
+
+**Watch ideas progress: a timeline over versions in the map**
+
+`osos/I-014` · audience: feature · Step through earlier versions of the map and see what was added, changed or retired.
+
+- **Idea:** The map shows only what is current. Retired and superseded items leave the current map but stay in the history, and a version selector shows earlier states. The author: "the retired dead ones are removed, but in Version selection can show previous". The author also asked that versions in the map let people watch ideas progress over time, as a feature (the author's instructions of 2026-12-09; the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
+- **Problem addressed:** Not recorded as a separate problem. It brings the version history of [I-002](#i-002) to the map.
+- **Depends on:** The map versions written at each build (`/api/versions/`, one graph per Git commit that changed the map or the records); the version selector in [OSOS Explorer](https://ososcience.duckdns.org/explore/) ([D-023](#d-023)).
+- **Status history:**
+  - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09)
+- **Links:**
+  - Source: the author's instructions of 2026-12-09
+  - Implemented by: versions data in `tools/api.py`; the Explorer view is not built yet
+  - Pages affected: [idea map](idea-map.md), [OSOS Explorer](https://ososcience.duckdns.org/explore/)
+  - Supersedes or revisits: extends [I-002](#i-002); relates to [D-023](#d-023)
+
+(i-015)=
+### I-015 · Idea · proposed (2026-12-09)
+
+**Digital democracy research under dictatorships, with Iran as a case study**
+
+`osos/I-015` · audience: general · Research how digital democracy can work where people live under a dictatorship, starting with Iran.
+
+- **Idea:** The author: "or do digital democracy research in context of dictatorships, case study Iran" (the author's instructions of 2026-12-09; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). A first proposal is written: [Digital democracy under dictatorship: Iran as a case study](proposals/digital-democracy-iran.md).
+- **Problem addressed:** Not recorded. It applies the research of [I-007](#i-007) to a setting where taking part can be dangerous.
+- **Depends on:** Not recorded. The proposal names participant safety as a precondition.
+- **Status history:**
+  - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09)
+- **Links:**
+  - Source: the author's instructions of 2026-12-09
+  - Implemented by: not implemented yet
+  - Pages affected: [Digital democracy under dictatorship](proposals/digital-democracy-iran.md)
+  - Supersedes or revisits: relates to [I-007](#i-007)
 
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)
@@ -611,7 +647,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Comments live inside the writing editor**
 
-`osos/D-002` · audience: general · Reviewers comment where they read the draft, not in a separate tool.
+`osos/D-002` · audience: feature · Reviewers comment where they read the draft, not in a separate tool.
 
 - **Decision:** Comments and suggestions on a paper are made inside the collaborative writing editor.
 - **Context:** The author first wondered whether comments could work like GitHub comments.
@@ -635,7 +671,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **No GitHub account needed to take part (email or ORCID planned)**
 
-`osos/D-003` · audience: general · Reviewers sign in with email or ORCID, never GitHub.
+`osos/D-003` · audience: feature · Reviewers sign in with email or ORCID, never GitHub.
 
 - **Decision:** People can review and take part without a GitHub account. Email or ORCID sign-in is planned.
 - **Context:** The platform is public and built on Git. Most Git tools assume a GitHub account.
@@ -715,7 +751,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Retire the level-tab explainers and the Learn view**
 
-`osos/D-011` · audience: general · No level choice before reading. Levels become writing rules. Revises [D-001](#d-001); fixes [P-004](#p-004).
+`osos/D-011` · audience: feature · No level choice before reading. Levels become writing rules. Revises [D-001](#d-001); fixes [P-004](#p-004).
 
 - **Decision:** The level-tab explainers and the separate Learn view are retired. Each page has one plain version first, with "go deeper" links. Audience levels stay as writing rules, not tabs.
 - **Context:** Readers had to choose a level before reading, and the Learn view was a second app ([P-004](#p-004)).
@@ -765,7 +801,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Idea map from a graph file in Git**
 
-`osos/D-013` · audience: general · One graph file with typed links, drawn as static SVG.
+`osos/D-013` · audience: feature · One graph file with typed links, drawn as static SVG.
 
 - **Decision:** The idea map is built from one graph file in Git. Links are typed (`depends-on`, `supports`, `part-of`, `addresses`, `answers`, `supersedes`, `relates-to`). It is drawn as clickable static SVG, validated at build time. A text list carries the same links.
 - **Context:** Records and projects connect, and a flat list does not show how ([I-010](#i-010)).
@@ -816,7 +852,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Navigation and three views: read, source and history, paper**
 
-`osos/D-015` · audience: general · One navigation system, two clicks to anything important.
+`osos/D-015` · audience: feature · One navigation system, two clicks to anything important.
 
 - **Decision:** Every page links to three views: read (the wiki-style site), source and history (the Git repository) and paper (citations, PDF, versions, "cite this version"). The header is Basics, Projects, Idea map, Status, Decisions, About, Source code. Any paper, the records, the idea map, the status page and every project is at most two clicks from the home page.
 - **Context:** The author wanted findability: "IF I WANT TO FIND THE PAPER IT SHOULD BE EASY, IF I WANT TO FIND THE IDEA, OR DECISION ABOUT THINGS SHOULD BE EASY, NAVIGATION SHOULD BE EASY" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)). See [P-006](#p-006).
@@ -917,7 +953,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Public visual views built from Git at publish**
 
-`osos/D-019` · audience: general · The idea map, the projects page and the status page are generated at each publish.
+`osos/D-019` · audience: feature · The idea map, the projects page and the status page are generated at each publish.
 
 - **Decision:** Three visual pages are built from Git at every publish: the idea map, the projects page (a graph plus one card per project) and the status page (the plan and what is being done now). Status notes that fail the privacy filter show as "(note withheld)".
 - **Context:** The author wanted a status always visible: "I want always a status there what is the plan and whats being done" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)). The existing dashboard is local and private.
@@ -1017,7 +1053,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Exploring happens in a separate interactive app, OSOS Explorer**
 
-`osos/D-023` · audience: general · Projects dashboard, idea map and status live in one app at /explore/, built with Sigma.js and graphology.
+`osos/D-023` · audience: feature · Projects dashboard, idea map and status live in one app at /explore/, built with Sigma.js and graphology.
 
 - **Decision:** Exploring projects, the idea map and the status happens in a separate interactive web app, OSOS Explorer, served at `/explore/`. The wiki stays for reading. The app reads a read-only JSON API generated from Git at every build.
 - **Context:** The static SVG idea maps are not interactive ([P-006](#p-006) shows the wider navigation problem; [P-007](#p-007) is this one), and a projects dashboard does not fit the wiki.
@@ -1068,7 +1104,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 (project-osos-engineering)=
 ## OSOS engineering
 
-Technical records for the OSOS platform: editors, hosting, build tools and fixes. Audience: technical.
+Records about how the OSOS platform is built: editors, hosting, build tools and fixes. Most are technical; a few describe something readers see or use (audience: feature).
 
 
 (q-002)=
@@ -1134,7 +1170,7 @@ Technical records for the OSOS platform: editors, hosting, build tools and fixes
 
 **Language switch crashed**
 
-`osos/P-001` · audience: technical · Clicking the language link showed an error page.
+`osos/P-001` · audience: feature · Clicking the language link showed an error page.
 
 - **What happened:** The author: "farsi crashes" ([author's instructions](/provenance/direction.md) (2026-12-09T13:25:18)). Clicking the Farsi link showed "Unexpected Error Occurred — No result found for routeId routes/$" and a React hydration error ([prompt 09-followup-5: Fix Farsi crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md)).
 - **Impact:** Readers could not reach the Farsi site by the switch.
@@ -1192,7 +1228,7 @@ Technical records for the OSOS platform: editors, hosting, build tools and fixes
 
 **MCP server so AI assistants can navigate OSOS (read-only)**
 
-`osos/I-001` · audience: technical · A public, read-only server that AI assistants can connect to.
+`osos/I-001` · audience: feature · A public, read-only server that AI assistants can connect to.
 
 - **Idea:** A read-only MCP (Model Context Protocol) server with tools to search pages, read a page in a language, list projects and records, and read history and provenance.
 - **Problem addressed:** The author wanted people's AI assistants to help navigate and find related things (request C in [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)).
@@ -1343,6 +1379,24 @@ Technical records for the OSOS platform: editors, hosting, build tools and fixes
 (project-wlf)=
 ## wlf-propaganda: Woman Life Freedom propaganda
 
-No entries yet. Questions, decisions and ideas for this project will be added here.
+Questions, problems, ideas and decisions for the [Woman Life Freedom propaganda](projects/wlf-propaganda/wlf-overview.md) project. IDs belong to this project, for example `wlf-propaganda/P-001`.
+
+(wlf-propaganda-p-001)=
+### P-001 · Problem · open (2026-12-09)
+
+**The WLF tweet data are not labelled**
+
+`wlf-propaganda/P-001` · audience: general · No tweet in the dataset has a human label for propaganda technique or ideology. Only a few hundred hashtags were labelled by hand.
+
+- **What happened:** The thesis method was built for an unlabelled dataset and names "the dataset’s lack of labels" as a main challenge ([Chapter 5](projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md)). The author labelled a few hundred hashtags, not tweets. An attempt to label tweets with a ChatGPT-assisted tool labelled about 350 tweets in three weeks and was dropped, because several labellers must agree and there were not enough resources ([Method](projects/wlf-propaganda/wlf-method.md)). The author, 2026-12-09: "I could then have a proposal to label data, cost x, as part of a methodology proposal to conduct research on dataset" (the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
+- **Impact:** The hashtag labels cannot be checked against tweets, and no model can be trained or tested on labelled Persian tweets. The thesis lists labelling tweets by propaganda technique as future work ([Chapter 7](projects/wlf-propaganda/wlf-paper-7-discussion.md)), and the planned revisions include hand-labelling a few hundred tweets ([Method](projects/wlf-propaganda/wlf-method.md)).
+- **Fix:** Proposed: [Label the WLF tweet dataset](proposals/wlf-labelling.md), part of [Research methodology for the WLF dataset](proposals/wlf-research-methodology.md). Not started.
+- **Status history:**
+  - 2026-12-09 raised from the author's instructions and the thesis
+- **Links:**
+  - Source: the author's instructions of 2026-12-09; [Chapter 5](projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md); [Method](projects/wlf-propaganda/wlf-method.md)
+  - Implemented by: not implemented yet
+  - Pages affected: [Method](projects/wlf-propaganda/wlf-method.md), [Data and code](projects/wlf-propaganda/wlf-data.md)
+  - Supersedes or revisits: none
 
 <!-- provenance-footer -->

@@ -68,3 +68,9 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T20:18:50 | task | W7: Explorer app (dashboard + map) | sonnet | [33-w7-explorer-app-dashboard-map.md](prompts/33-w7-explorer-app-dashboard-map.md) |
 | 2026-12-09T20:31:43 | task | W7b: map layout and UX polish | sonnet | [34-w7b-map-layout-and-ux-polish.md](prompts/34-w7b-map-layout-and-ux-polish.md) |
 | 2026-12-09T20:42:56 | task | Opus: write real project proposals | opus | [35-opus-write-real-project-proposals.md](prompts/35-opus-write-real-project-proposals.md) |
+| 2026-12-09T20:52:47 | task | Opus: knowledge graph content + schema | opus | [36-opus-knowledge-graph-content-schema.md](prompts/36-opus-knowledge-graph-content-schema.md) |
+| 2026-12-09T20:53:58 | follow-up | Retired hidden by default; features visible | (same worker) | [36-followup-1.md](prompts/36-followup-1.md) |
+| 2026-12-09T20:54:14 | follow-up | Retired removed; versions show past graph | (same worker) | [36-followup-2.md](prompts/36-followup-2.md) |
+| 2026-12-09T20:55:55 | follow-up | Add idea record for map timeline | (same worker) | [36-followup-3.md](prompts/36-followup-3.md) |
+| 2026-12-09T21:10:01 | follow-up | Author's argument chain for the graph content | (same worker) | [36-followup-4.md](prompts/36-followup-4.md) |
+| 2026-12-09T21:15:03 | follow-up | Don't edit myst.yml further | (same worker) | [36-followup-5.md](prompts/36-followup-5.md) |

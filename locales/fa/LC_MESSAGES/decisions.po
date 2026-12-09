@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 20:45+0000\n"
+"POT-Creation-Date: 2026-12-09 21:15+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -25,10 +25,14 @@ msgid ""
 "This page is the public record of what OSOS has asked, decided and tried. A "
 "record has a kind: **Q** question, **P** problem, **I** idea, **D** "
 "decision. IDs belong to a project, so `osos/D-001` is decision 1 of project "
-"`osos`, and they never change. Every decision shows its claim, the options "
-"considered, the reasons, how it was decided and by whom, its consequences, "
-"its dated status history and its links. Where the record does not say, the "
-"entry says \"Not recorded\". The format is defined in the [design "
+"`osos`, and they never change. Every record also has an audience: "
+"**general** (ideas, questions, principles), **feature** (something a reader "
+"sees or does on the platform) or **technical** (how it is built: libraries, "
+"hosting, build tools). Technical records are hidden by default on the map. "
+"Every decision shows its claim, the options considered, the reasons, how it "
+"was decided and by whom, its consequences, its dated status history and its "
+"links. Where the record does not say, the entry says \"Not recorded\". The "
+"format is defined in the [design "
 "document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
 " section 4."
 msgstr ""
@@ -224,7 +228,7 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/Q-003` · audience: general · Can a reader cite a single section or "
+"`osos/Q-003` · audience: feature · Can a reader cite a single section or "
 "experiment, not just a version?"
 msgstr ""
 
@@ -954,6 +958,97 @@ msgstr "جایگزین یا بازبینی‌شده: [D-010](#d-010) را دوب
 #. type: Title ###
 #: decisions.md
 #, fuzzy, no-wrap
+#| msgid "Q-010 · Question · open (2026-12-09)"
+msgid "Q-016 · Question · open (2026-12-09)"
+msgstr "Q-010 · پرسش · باز (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Which text-to-speech gives acceptable Farsi narration?**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/Q-016` · audience: general · Videos must be narrated in Farsi as well "
+"as English. Which voice is good enough?"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Raised by:** The AI planner (claude-opus-5-5), in the research proposal of"
+" the [video explanations](projects/video-explanations/video-explanations.md)"
+" project (research question RQ4), written from the author's instructions of "
+"2026-12-09 (evening; the verbatim text is not yet in the [instructions "
+"log](/provenance/direction.md))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Why it matters:** Narrated video is the target format for explanations "
+"([P-005](#p-005)), and OSOS explains in English and Farsi. Most text-to-"
+"speech services publish language counts, not a quality rating for Farsi; the"
+" ElevenLabs price page, for example, lists no individual languages (checked "
+"2026-12-09). Open-weight Farsi voices exist (Piper `fa_IR`, Meta MMS-TTS), "
+"with different licences."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Current answer:** Open. The video project plans ratings of intelligibility"
+" and naturalness by at least three native speakers per voice. No voice has "
+"been tested yet."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "2026-12-09 raised in the video explanations proposal"
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Source: [author's instructions](/provenance/direction.md) "
+#| "(2026-12-09T12:30:51 and 12:33:18)"
+msgid ""
+"Source: [video explanations proposal](projects/video-explanations/video-"
+"explanations.md); the author's instructions of 2026-12-09 (evening)"
+msgstr ""
+"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T12:30:51 و "
+"12:33:18)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Pages affected: [OSOS process log](projects/osos/osos-process-log.md)"
+msgid ""
+"Pages affected: [video explanations](projects/video-explanations/video-"
+"explanations.md)"
+msgstr "صفحه‌های مرتبط: [گزارش روند اوسوس](projects/osos/osos-process-log.md)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: Revisited by [Q-001](#q-001) and [D-001](#d-001)."
+msgid "Supersedes or revisits: related to [P-005](#p-005), [Q-014](#q-014)"
+msgstr ""
+"جایگزین یا بازبینی‌شده: [Q-001](#q-001) و [D-001](#d-001) آن را بازبینی "
+"می‌کنند."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
 #| msgid "P-001 · Problem · resolved (2026-12-09)"
 msgid "P-004 · Problem · open (2026-12-09)"
 msgstr "P-001 · مشکل · حل‌شده (2026-12-09)"
@@ -967,7 +1062,7 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/P-004` · audience: general · Readers must pick a level before reading,"
+"`osos/P-004` · audience: feature · Readers must pick a level before reading,"
 " and there is a second navigation system. Fix: [D-011](#d-011)."
 msgstr ""
 
@@ -1055,7 +1150,7 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/P-005` · audience: general · The explainers are text and diagrams. The"
+"`osos/P-005` · audience: feature · The explainers are text and diagrams. The"
 " target format is narrated video."
 msgstr ""
 
@@ -1143,7 +1238,7 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/P-006` · audience: general · The sidebar does not show projects in a "
+"`osos/P-006` · audience: feature · The sidebar does not show projects in a "
 "way readers can follow. Fix: [D-014](#d-014) and [D-015](#d-015)."
 msgstr ""
 
@@ -1213,7 +1308,7 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/P-007` · audience: general · The idea maps were pictures: no zoom, no "
+"`osos/P-007` · audience: feature · The idea maps were pictures: no zoom, no "
 "search, no way to follow a link without leaving the page. Resolved by "
 "[D-023](#d-023)."
 msgstr ""
@@ -1301,7 +1396,7 @@ msgstr "**پرسش‌ها، ایده‌ها و تصمیم‌ها با تاریخ
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/I-002` · audience: general · Every page and every record has a "
+"`osos/I-002` · audience: feature · Every page and every record has a "
 "visible, selectable history."
 msgstr ""
 
@@ -1405,7 +1500,7 @@ msgstr "**گفت‌وگوی مشورتی به سبک Pol.is**\n"
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/I-003` · audience: general · A way for many people to state positions "
+"`osos/I-003` · audience: feature · A way for many people to state positions "
 "and find agreement, like pol.is."
 msgstr ""
 
@@ -1887,7 +1982,7 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/I-010` · audience: general · A map of how ideas, problems, questions, "
+"`osos/I-010` · audience: feature · A map of how ideas, problems, questions, "
 "decisions and projects connect."
 msgstr ""
 
@@ -1997,6 +2092,330 @@ msgstr "صفحه‌های مرتبط: [نقشه‌ی راه](roadmap.md)"
 #| msgid "Supersedes or revisits: reopens [D-010](#d-010)."
 msgid "Supersedes or revisits: follows [D-018](#d-018)"
 msgstr "جایگزین یا بازبینی‌شده: [D-010](#d-010) را دوباره باز می‌کند."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-002 · Idea · proposed (2026-12-09)"
+msgid "I-012 · Idea · proposed (2026-12-09)"
+msgstr "I-002 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Pol.is-style discussion attached to each problem, idea or question**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-012` · audience: feature · Every problem, idea and question gets its"
+" own discussion where people state positions and find common ground."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** Attach a Pol.is-style discussion to each problem, idea or "
+"question, so that the people affected can state positions, vote on each "
+"other's statements and see where they agree. It is the deliberation layer of"
+" the system architecture ([design "
+"document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
+" section 1a). It extends [I-003](#i-003), which put pol.is-style "
+"deliberation into the vision without saying where it lives."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** People affected by a problem or an idea have no place"
+" on OSOS to be heard ([Q-013](#q-013)); governance needs a way to find "
+"agreement ([Q-012](#q-012)). Further reasoning: Not recorded."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** People who can take part ([Q-013](#q-013)); the records "
+"having one identity across layers ([D-024](#d-024))."
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Source: [author's instructions](/provenance/direction.md) "
+#| "(2026-12-09T12:34:28); [process log](projects/osos/osos-process-log.md)"
+msgid ""
+"2026-12-09 proposed by the author (the author's instructions of 2026-12-09 "
+"(evening; the verbatim text is not yet in the [instructions "
+"log](/provenance/direction.md))); listed as the deliberation layer in the "
+"[design "
+"document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
+" section 1a"
+msgstr ""
+"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T12:34:28)؛ "
+"[گزارش روند](projects/osos/osos-process-log.md)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Source: [author's instructions](/provenance/direction.md) "
+#| "(2026-12-09T12:34:28); [process log](projects/osos/osos-process-log.md)"
+msgid ""
+"Source: the author's instructions of 2026-12-09 (evening); [design "
+"document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
+" section 1a"
+msgstr ""
+"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T12:34:28)؛ "
+"[گزارش روند](projects/osos/osos-process-log.md)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-003 · Idea · proposed (2026-12-09)"
+msgid "I-013 · Idea · proposed (2026-12-09)"
+msgstr "I-003 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Anyone can write a proposal with an easy guided form (no expertise "
+"needed)**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-013` · audience: feature · A simple form of plain questions turns "
+"anyone's idea into a proper, open proposal."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** A guided form, in plain language, that walks anyone through "
+"writing an idea or a proposal: what problem they see, why it matters, what "
+"they want to do, what would show it worked, what it costs, what backs it up,"
+" what could go wrong and what is open. The result is an open (CC-BY) "
+"proposal, versioned in Git, that becomes a record and connects to the map. "
+"The author: \"Also a platform is to create ideas/proposals, even for normal "
+"people, so easy UI, no experts. So it should have details like citations, "
+"backings, arguments, questions, a proposal like legit, like a research "
+"proposal or grant proposals, which are open source.\" (the author's "
+"instructions of 2026-12-09 (evening; the verbatim text is not yet in the "
+"[instructions log](/provenance/direction.md)))"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Proposing something today needs knowledge of research"
+" proposals and of Git; there is no public way in at all ([Q-013](#q-013))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** A way to submit while sign-up is closed ([Q-013](#q-013)). A"
+" first version of the questions exists as a template on [Propose an idea or "
+"a project](start-a-project.md); the form itself is not built."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2026-12-09 proposed by the author (the author's instructions of 2026-12-09 "
+"(evening; the verbatim text is not yet in the [instructions "
+"log](/provenance/direction.md))); template written on [start a "
+"project](start-a-project.md)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: template only ([start a project](start-a-project.md), "
+"`docs/proposal-template.md`); form not implemented"
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Pages affected: [projects](projects.md), [OSOS process "
+#| "log](projects/osos/osos-process-log.md)"
+msgid "Pages affected: [start a project](start-a-project.md)"
+msgstr ""
+"صفحه‌های مرتبط: [پروژه‌ها](projects.md), [گزارش روند "
+"اوسوس](projects/osos/osos-process-log.md)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Supersedes or revisits: reopens [D-010](#d-010)."
+msgid "Supersedes or revisits: relates to [D-017](#d-017)"
+msgstr "جایگزین یا بازبینی‌شده: [D-010](#d-010) را دوباره باز می‌کند."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-004 · Idea · proposed (2026-12-09)"
+msgid "I-014 · Idea · proposed (2026-12-09)"
+msgstr "I-004 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Watch ideas progress: a timeline over versions in the map**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-014` · audience: feature · Step through earlier versions of the map "
+"and see what was added, changed or retired."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The map shows only what is current. Retired and superseded items "
+"leave the current map but stay in the history, and a version selector shows "
+"earlier states. The author: \"the retired dead ones are removed, but in "
+"Version selection can show previous\". The author also asked that versions "
+"in the map let people watch ideas progress over time, as a feature (the "
+"author's instructions of 2026-12-09; the verbatim text is not yet in the "
+"[instructions log](/provenance/direction.md))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Not recorded as a separate problem. It brings the "
+"version history of [I-002](#i-002) to the map."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** The map versions written at each build (`/api/versions/`, "
+"one graph per Git commit that changed the map or the records); the version "
+"selector in [OSOS Explorer](https://ososcience.duckdns.org/explore/) "
+"([D-023](#d-023))."
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Source: author instruction, 2026-12-09"
+msgid ""
+"2026-12-09 proposed by the author (the author's instructions of 2026-12-09)"
+msgstr "منبع: دستور نویسنده، 2026-12-09"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Source: author instruction, 2026-12-09"
+msgid "Source: the author's instructions of 2026-12-09"
+msgstr "منبع: دستور نویسنده، 2026-12-09"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: versions data in `tools/api.py`; the Explorer view is not "
+"built yet"
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Pages affected: [how it works](how-it-works.md), [projects](projects.md)"
+msgid ""
+"Pages affected: [idea map](idea-map.md), [OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/)"
+msgstr ""
+"صفحه‌های مرتبط: [چگونه کار می‌کند](how-it-works.md), [پروژه‌ها](projects.md)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: Answered by [D-001](#d-001). Revisits "
+#| "[D-007](#d-007)."
+msgid ""
+"Supersedes or revisits: extends [I-002](#i-002); relates to [D-023](#d-023)"
+msgstr ""
+"جایگزین یا بازبینی‌شده: [D-001](#d-001) به آن پاسخ داده است. [D-007](#d-007)"
+" را بازبینی می‌کند."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-005 · Idea · proposed (2026-12-09)"
+msgid "I-015 · Idea · proposed (2026-12-09)"
+msgstr "I-005 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Digital democracy research under dictatorships, with Iran as a case "
+"study**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-015` · audience: general · Research how digital democracy can work "
+"where people live under a dictatorship, starting with Iran."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"or do digital democracy research in context of "
+"dictatorships, case study Iran\" (the author's instructions of 2026-12-09; "
+"the verbatim text is not yet in the [instructions "
+"log](/provenance/direction.md)). A first proposal is written: [Digital "
+"democracy under dictatorship: Iran as a case study](proposals/digital-"
+"democracy-iran.md)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Not recorded. It applies the research of "
+"[I-007](#i-007) to a setting where taking part can be dangerous."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** Not recorded. The proposal names participant safety as a "
+"precondition."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Pages affected: [Digital democracy under dictatorship](proposals/digital-"
+"democracy-iran.md)"
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
@@ -2383,7 +2802,7 @@ msgstr "**نظرها داخل ویرایشگر نوشتن هستند**\n"
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/D-002` · audience: general · Reviewers comment where they read the "
+"`osos/D-002` · audience: feature · Reviewers comment where they read the "
 "draft, not in a separate tool."
 msgstr ""
 
@@ -2498,7 +2917,7 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/D-003` · audience: general · Reviewers sign in with email or ORCID, "
+"`osos/D-003` · audience: feature · Reviewers sign in with email or ORCID, "
 "never GitHub."
 msgstr ""
 
@@ -2971,7 +3390,7 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/D-011` · audience: general · No level choice before reading. Levels "
+"`osos/D-011` · audience: feature · No level choice before reading. Levels "
 "become writing rules. Revises [D-001](#d-001); fixes [P-004](#p-004)."
 msgstr ""
 
@@ -3206,7 +3625,7 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/D-013` · audience: general · One graph file with typed links, drawn as"
+"`osos/D-013` · audience: feature · One graph file with typed links, drawn as"
 " static SVG."
 msgstr ""
 
@@ -3452,7 +3871,7 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/D-015` · audience: general · One navigation system, two clicks to "
+"`osos/D-015` · audience: feature · One navigation system, two clicks to "
 "anything important."
 msgstr ""
 
@@ -3936,7 +4355,7 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/D-019` · audience: general · The idea map, the projects page and the "
+"`osos/D-019` · audience: feature · The idea map, the projects page and the "
 "status page are generated at each publish."
 msgstr ""
 
@@ -4409,7 +4828,7 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/D-023` · audience: general · Projects dashboard, idea map and status "
+"`osos/D-023` · audience: feature · Projects dashboard, idea map and status "
 "live in one app at /explore/, built with Sigma.js and graphology."
 msgstr ""
 
@@ -4555,6 +4974,148 @@ msgstr ""
 " را بازبینی می‌کند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "D-004 · Decision · accepted (2026-12-09)"
+msgid ""
+"D-024 · Decision · accepted for the next build; not yet implemented "
+"(2026-12-09)"
+msgstr "D-004 · تصمیم · پذیرفته‌شده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**System architecture as connected layers**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/D-024` · audience: general · One system, different ways in: wiki, Git,"
+" collaborative writing, education, exploration, deliberation and machines, "
+"all linked by one identity per item."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Decision:** OSOS is one system reached through seven connected layers: "
+"wiki, Git, collaborative writing, education, exploration, deliberation and "
+"machines (API and MCP). The landing page is the connector: search everything"
+" and enter any layer. Every item has one identity across layers (for example"
+" `osos/D-014`), and each layer links to the same item in the other layers."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Context:** Different people reach the same knowledge in different ways "
+"(readers, coders, authors, learners, people looking for connections, people "
+"affected, AI assistants). Separate tools without links would split the "
+"knowledge."
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Source: [author's instructions](/provenance/direction.md) "
+#| "(2026-12-09T12:34:28); [process log](projects/osos/osos-process-log.md)"
+msgid ""
+"Separate tools, each with its own navigation. Against: breaks the UX rule "
+"\"one navigation system\" ([design "
+"document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
+" section 9). Further options: Not recorded."
+msgstr ""
+"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T12:34:28)؛ "
+"[گزارش روند](projects/osos/osos-process-log.md)"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "Connected layers with one identity per item (chosen)."
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Implemented by: [commits mentioning "
+#| "D-004](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-004)"
+msgid ""
+"**D-024/C1** The same item must be reachable from every way in. Evidence: "
+"[design "
+"document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
+" section 1a (\"Connection rule\"). Counter-claims: none recorded."
+msgstr ""
+"پیاده‌سازی: [کامیت‌هایی که D-004 را نام "
+"می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-004)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Implemented by: [commits mentioning "
+#| "D-004](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-004)"
+msgid ""
+"**D-024/C2** Each audience needs its own way in (read, history, edit, learn,"
+" explore, discuss). Evidence: [design "
+"document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
+" section 1a, table of layers. Counter-claims: none recorded."
+msgstr ""
+"پیاده‌سازی: [کامیت‌هایی که D-004 را نام "
+"می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-004)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Source: [author's instructions](/provenance/direction.md) "
+#| "(2026-12-09T12:34:28); [process log](projects/osos/osos-process-log.md)"
+msgid ""
+"**How it was decided:** The author's instruction, 2026-12-09 (the author's "
+"instructions of 2026-12-09 (evening; the verbatim text is not yet in the "
+"[instructions log](/provenance/direction.md))). The AI planner (claude-"
+"opus-5-5) wrote it into the [design "
+"document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
+" section 1a."
+msgstr ""
+"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T12:34:28)؛ "
+"[گزارش روند](projects/osos/osos-process-log.md)"
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Consequences:** Every layer must link to the others and use the same "
+"identifiers. The collaborative-writing layer waits for the editor choice "
+"([Q-002](#q-002)); the deliberation layer is an idea ([I-012](#i-012)); "
+"length and difficulty control on wiki articles is not built."
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Pages affected: [roadmap](roadmap.md)"
+msgid "Pages affected: [home](index.md), every layer"
+msgstr "صفحه‌های مرتبط: [نقشه‌ی راه](roadmap.md)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: Revisits [D-007](#d-007); answers [Q-001](#q-001)."
+msgid "Supersedes or revisits: relates to [D-023](#d-023), [D-020](#d-020)"
+msgstr ""
+"جایگزین یا بازبینی‌شده: [D-007](#d-007) را بازبینی می‌کند؛ به "
+"[Q-001](#q-001) پاسخ می‌دهد."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, fuzzy
@@ -4571,8 +5132,9 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"Technical records for the OSOS platform: editors, hosting, build tools and "
-"fixes. Audience: technical."
+"Records about how the OSOS platform is built: editors, hosting, build tools "
+"and fixes. Most are technical; a few describe something readers see or use "
+"(audience: feature)."
 msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
@@ -4861,7 +5423,7 @@ msgstr "**تغییر زبان از کار افتاد**\n"
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/P-001` · audience: technical · Clicking the language link showed an "
+"`osos/P-001` · audience: feature · Clicking the language link showed an "
 "error page."
 msgstr ""
 
@@ -5122,7 +5684,7 @@ msgstr ""
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/I-001` · audience: technical · A public, read-only server that AI "
+"`osos/I-001` · audience: feature · A public, read-only server that AI "
 "assistants can connect to."
 msgstr ""
 
@@ -5936,14 +6498,108 @@ msgstr "(project-wlf)="
 msgid "wlf-propaganda: Woman Life Freedom propaganda"
 msgstr "پروژه‌ی شماره‌ی ۱: پروپاگاندای زن زندگی آزادی"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 msgid ""
-"No entries yet. Questions, decisions and ideas for this project will be "
-"added here."
+"Questions, problems, ideas and decisions for the [Woman Life Freedom "
+"propaganda](projects/wlf-propaganda/wlf-overview.md) project. IDs belong to "
+"this project, for example `wlf-propaganda/P-001`."
 msgstr ""
-"هنوز موردی نیست. پرسش‌ها، تصمیم‌ها و ایده‌های این پروژه اینجا افزوده می‌شود."
+
+#. type: Plain text
+#: decisions.md
+msgid "(wlf-propaganda-p-001)="
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "P-001 · Problem · resolved (2026-12-09)"
+msgid "P-001 · Problem · open (2026-12-09)"
+msgstr "P-001 · مشکل · حل‌شده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**The WLF tweet data are not labelled**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`wlf-propaganda/P-001` · audience: general · No tweet in the dataset has a "
+"human label for propaganda technique or ideology. Only a few hundred "
+"hashtags were labelled by hand."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**What happened:** The thesis method was built for an unlabelled dataset and"
+" names \"the dataset’s lack of labels\" as a main challenge ([Chapter "
+"5](projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md)). The author "
+"labelled a few hundred hashtags, not tweets. An attempt to label tweets with"
+" a ChatGPT-assisted tool labelled about 350 tweets in three weeks and was "
+"dropped, because several labellers must agree and there were not enough "
+"resources ([Method](projects/wlf-propaganda/wlf-method.md)). The author, "
+"2026-12-09: \"I could then have a proposal to label data, cost x, as part of"
+" a methodology proposal to conduct research on dataset\" (the verbatim text "
+"is not yet in the [instructions log](/provenance/direction.md))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Impact:** The hashtag labels cannot be checked against tweets, and no "
+"model can be trained or tested on labelled Persian tweets. The thesis lists "
+"labelling tweets by propaganda technique as future work ([Chapter "
+"7](projects/wlf-propaganda/wlf-paper-7-discussion.md)), and the planned "
+"revisions include hand-labelling a few hundred tweets "
+"([Method](projects/wlf-propaganda/wlf-method.md))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Fix:** Proposed: [Label the WLF tweet dataset](proposals/wlf-"
+"labelling.md), part of [Research methodology for the WLF "
+"dataset](proposals/wlf-research-methodology.md). Not started."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "2026-12-09 raised from the author's instructions and the thesis"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Source: the author's instructions of 2026-12-09; [Chapter 5](projects/wlf-"
+"propaganda/wlf-paper-5-propaganda-analysis.md); [Method](projects/wlf-"
+"propaganda/wlf-method.md)"
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Pages affected: [OSOS method](projects/osos/osos-method.md), [OSOS process "
+#| "log](projects/osos/osos-process-log.md)"
+msgid ""
+"Pages affected: [Method](projects/wlf-propaganda/wlf-method.md), [Data and "
+"code](projects/wlf-propaganda/wlf-data.md)"
+msgstr ""
+"صفحه‌های مرتبط: [روش اوسوس](projects/osos/osos-method.md), [گزارش روند "
+"اوسوس](projects/osos/osos-process-log.md)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "No entries yet. Questions, decisions and ideas for this project will be "
+#~ "added here."
+#~ msgstr ""
+#~ "هنوز موردی نیست. پرسش‌ها، تصمیم‌ها و ایده‌های این پروژه اینجا افزوده می‌شود."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid ""

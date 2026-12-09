@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """OSOS read-only JSON API for OSOS Explorer (docs/DESIGN.md section 6a).
 
-  api.py [DIST]      write DIST/api/{graph,projects,records,status}.json   (DIST default: site/_build/html)
+  api.py [DIST]      write DIST/api/{graph,projects,records,status}.json and DIST/api/versions/  (DIST default: site/_build/html)
   api.py --self-test run the privacy-filter checks
 
 Sources (all in Git, nothing else): site/map/graph.yml, site/decisions.md, project pages, dashboard/plan.csv (read only).
 Every file carries `generated_at` (UTC) and `commit`. Stdlib only.
 
+Versions (osos/I-014): api/versions/index.json lists the latest 50 commits that changed site/map/graph.yml or
+site/decisions.md, newest first, each with counts and the node ids added and removed against the next older listed
+version; api/versions/<short sha>/graph.json is the graph as it was at that commit, built with `git show` through the
+same parser. Commits before graph.yml existed are skipped (the graph cannot be rebuilt from decisions.md alone).
+Retired or superseded items leave the current graph; the versions are how the past is reached.
+
 Privacy filter for status notes: a note is published only if it has no local address, port, file path, e-mail,
 foreign URL or word from the private .privacy-words.txt; otherwise it becomes "(note withheld)". If the *step* (the
 public title of a plan line) would fail the same filter, the build fails: fix the plan, do not publish.
 """
-import csv, datetime, json, os, re, subprocess, sys
+import csv, datetime, json, os, re, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import idea_map as im  # noqa: E402
@@ -24,6 +30,7 @@ SITE_URL = im.SITE_URL
 PUBLIC = "https://ososcience.duckdns.org"
 WITHHELD = "(note withheld)"
 PLAN_STATUS = ("Done", "In progress", "Blocked", "To do", "Paused")
+MAX_VERSIONS = 50
 
 BAD = [re.compile(p, re.I) for p in (
     r"localhost", r"127\.", r"\b10\.\d+\.\d+\.\d+", r"192\.168\.", r"\b172\.(1[6-9]|2\d|3[01])\.", r"\b0\.0\.0\.0\b",
@@ -70,10 +77,10 @@ def plain(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def parse_records():
+def parse_records(text=None):
     """site/decisions.md -> {full id: {summary, fields, claims, date}}."""
     out, scope, tech, cur = {}, None, False, None
-    lines = open(im.DECISIONS, encoding="utf-8").read().splitlines()
+    lines = (open(im.DECISIONS, encoding="utf-8").read() if text is None else text).splitlines()
     for i, line in enumerate(lines):
         if line.startswith("## "):
             h = line[3:].strip()
@@ -127,18 +134,9 @@ def build(dist):
         print("api/%s" % name)
 
     # ---- graph.json: nodes and typed links
-    gnodes = []
-    for k, n in nodes.items():
-        item = {"id": k, "type": n["type"], "kind": n["kind"], "scope": n["scope"], "audience": n["audience"],
-                "status": n["status"], "title": n["title"], "url": n["url"]}
-        if n["type"] == "record":
-            item["display_id"] = n["id"].split("/")[1] if n["scope"] == "osos" else n["id"]
-            item["summary"] = recs.get(k, {}).get("summary", "")
-        else:
-            item["summary"] = n.get("goal") or ""
-            item["topics"] = n.get("topics") or []
-        gnodes.append(item)
-    write("graph.json", {"link_types": list(im.LINK_TYPES), "nodes": gnodes, "links": links})
+    gnodes = graph_nodes(nodes, recs)
+    write("graph.json", {"link_types": list(im.LINK_TYPES), "node_kinds": list(im.NODE_KINDS),
+                         "audiences": list(im.AUDIENCES), "nodes": gnodes, "links": links})
 
     # ---- records.json
     rlist = []
@@ -152,7 +150,10 @@ def build(dist):
                       "summary": r.get("summary", ""), "date": r.get("date"),
                       "decision": f.get("Decision") or f.get("Current answer") or f.get("What happened") or None,
                       "fields": f, "claims": r.get("claims", []), "url": n["url"]})
-    write("records.json", {"records": rlist})
+    by = {x["id"]: x for x in gnodes}
+    pick = lambda t: [by[k] for k, n in nodes.items() if n["type"] == t]
+    write("records.json", {"records": rlist, "topics": pick("topic"), "works": pick("work"), "proposals": pick("proposal"),
+                           "bugs": pick("bug"), "claims": pick("claim"), "case_studies": pick("case-study")})
 
     # ---- projects.json
     updated = git("log", "-1", "--format=%cI", "--", "site/map/graph.yml") or None
@@ -166,13 +167,16 @@ def build(dist):
             elif l["to"] == slug and l["from"] in nodes and nodes[l["from"]]["type"] == "project":
                 rel.append({"type": l["type"], "label": im.INVERSE[l["type"]], "direction": "in", "project": l["from"]})
         n = nodes[slug]
-        nrec = sum(1 for x in nodes.values() if x["type"] == "record" and x["scope"] == slug and x["audience"] == "general")
+        nrec = sum(1 for x in nodes.values() if x["type"] == "record" and x["scope"] == slug and x["audience"] != "technical")
         plist.append({"slug": slug, "title": p["title"], "status": p["status"], "goal": p.get("goal") or "",
                       "topics": p.get("topics") or [], "repo": p.get("repo"),
                       "repo_url": "%s/%s" % (FORGE_BASE, p["repo"]) if p.get("repo") else None,
                       "wiki_url": n["url"] if p.get("page") else None, "related": rel,
                       "deliverables": p.get("deliverables") or [], "finance": None, "records": nrec, "updated": updated})
-    write("projects.json", {"projects": plist})
+    prop = [{"id": k, "title": n["title"], "status": n["status"], "part_of": n.get("part_of"), "scope": n["scope"],
+             "cost": n.get("cost"), "summary": n.get("summary") or "", "url": n["url"]}
+            for k, n in nodes.items() if n["type"] == "proposal"]
+    write("projects.json", {"projects": plist, "proposals": prop})
 
     # ---- status.json from the plan (read-only, privacy filtered)
     items = []
@@ -187,6 +191,96 @@ def build(dist):
             items.append({"id": row["id"], "phase": phase, "step": step, "status": status,
                           "note": (note if is_public(note, pw) else WITHHELD) if note else ""})
     write("status.json", {"items": items})
+
+    # ---- versions: the graph at each commit that changed the map or the records (osos/I-014)
+    write_versions(api, st)
+
+
+def graph_nodes(nodes, recs):
+    """Node list for graph.json. Every node: id, type, kind, scope, audience, status, level, title, summary, url."""
+    out = []
+    for k, n in nodes.items():
+        item = {"id": k, "type": n["type"], "kind": n["kind"], "scope": n["scope"], "audience": n["audience"],
+                "status": n["status"], "level": n.get("level"), "title": n["title"], "url": im.abs_url(n["url"])}
+        if n["type"] == "record":
+            item["display_id"] = n["id"].split("/")[1] if n["scope"] == "osos" else n["id"]
+            item["summary"] = recs.get(k, {}).get("summary", "")
+        elif n["type"] == "project":
+            item["summary"] = n.get("goal") or ""
+            item["topics"] = n.get("topics") or []
+        elif n["type"] == "topic":
+            item.update(summary=n.get("definition") or "", definition=n.get("definition") or "",
+                        source_url=n.get("source_url"), broader=n.get("broader") or [])
+        elif n["type"] == "work":
+            item.update(summary="%s (%s). %s." % (n.get("authors"), n.get("year"), n["title"]), key=n.get("key"),
+                        authors=n.get("authors"), year=n.get("year"), doi=n.get("doi"), source_url=n.get("source_url"))
+        elif n["type"] == "proposal":
+            item.update(summary=n.get("summary") or "", cost=n.get("cost"), part_of=n.get("part_of"),
+                        page_url=im.abs_url(n["url"]))
+        elif n["type"] in ("bug", "claim", "case-study"):
+            item.update(summary=n.get("summary") or "", note=n.get("note"), source_url=n.get("source_url"),
+                        sources=n.get("sources") or [])
+        out.append(item)
+    return out
+
+
+def git_show(sha, path):
+    try:
+        r = subprocess.run(["git", "-C", ROOT, "show", "%s:%s" % (sha, path)], capture_output=True, text=True, timeout=20)
+        return r.stdout if r.returncode == 0 else None
+    except Exception:
+        return None
+
+
+def write_versions(api, st):
+    vdir = os.path.join(api, "versions")
+    if os.path.isdir(vdir):
+        shutil.rmtree(vdir)
+    os.makedirs(vdir)
+    log = git("log", "--format=%H%x09%h%x09%cI%x09%s", "-n", str(MAX_VERSIONS * 2), "--", "site/map/graph.yml", "site/decisions.md")
+    entries = []
+    for line in log.splitlines():
+        full, short, date, subject = (line.split("\t", 3) + ["", "", "", ""])[:4]
+        gtext = git_show(full, "site/map/graph.yml")
+        if not gtext:
+            continue                              # before graph.yml existed: skipped
+        try:
+            g = im.load_graph(gtext)
+            nodes, links = im.build_model(g)
+        except Exception as e:                    # an old file the current parser cannot read: skip, say why
+            print("api/versions: skipped %s (%s)" % (short, e))
+            continue
+        recs = parse_records(git_show(full, "site/decisions.md") or "")
+        entries.append({"sha": short, "commit": full, "date": date, "subject": subject,
+                        "nodes": graph_nodes(nodes, recs), "links": links})
+        if len(entries) >= MAX_VERSIONS:
+            break
+    index = []
+    for i, e in enumerate(entries):
+        older = entries[i + 1] if i + 1 < len(entries) else None
+        ids = {n["id"] for n in e["nodes"]}
+        lk = {(l["from"], l["type"], l["to"]) for l in e["links"]}
+        if older:
+            oids = {n["id"] for n in older["nodes"]}
+            olk = {(l["from"], l["type"], l["to"]) for l in older["links"]}
+            diff = {"added": sorted(ids - oids), "removed": sorted(oids - ids),
+                    "links_added": len(lk - olk), "links_removed": len(olk - lk)}
+        else:
+            diff = {"added": sorted(ids), "removed": [], "links_added": len(lk), "links_removed": 0}
+        index.append(dict({"sha": e["sha"], "date": e["date"], "subject": e["subject"], "nodes": len(ids),
+                           "links": len(lk), "graph": "versions/%s/graph.json" % e["sha"],
+                           "compared_with": older["sha"] if older else None}, **diff))
+        os.makedirs(os.path.join(vdir, e["sha"]))
+        with open(os.path.join(vdir, e["sha"], "graph.json"), "w", encoding="utf-8") as f:
+            json.dump({"sha": e["sha"], "commit": e["commit"], "date": e["date"], "subject": e["subject"],
+                       "link_types": list(im.LINK_TYPES), "nodes": e["nodes"], "links": e["links"]},
+                      f, indent=1, ensure_ascii=False)
+    with open(os.path.join(vdir, "index.json"), "w", encoding="utf-8") as f:
+        json.dump(dict(st, max_versions=MAX_VERSIONS, current="graph.json",
+                       note="Newest first. added/removed are node ids compared with the next older listed version. "
+                            "Commits before site/map/graph.yml existed are not listed.",
+                       versions=index), f, indent=1, ensure_ascii=False)
+    print("api/versions/index.json (%d versions)" % len(index))
 
 
 def self_test():

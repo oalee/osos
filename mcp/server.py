@@ -365,6 +365,7 @@ LETTER = {"q": "question", "p": "problem", "i": "idea", "d": "decision"}
 def _parse_records_text(txt):
     recs, cur = [], None
     project, pname = None, None
+    label, label_scope = None, None
     for line in txt.split("\n"):
         m = re.match(r"^\(project-([a-z0-9]+)\)=$", line)
         if m:
@@ -374,15 +375,19 @@ def _parse_records_text(txt):
             pname = line[3:].strip()
             cur = None
             continue
-        m = re.match(r"^\(([qpid]-\d+)\)=$", line)
+        m = re.match(r"^\((?:([a-z][a-z0-9-]*)-)?([qpid]-\d+)\)=$", line)
         if m:
             cur = None
+            label = m.group(0)[1:-2]          # the MyST anchor, e.g. "q-001" or "wlf-propaganda-p-001"
+            label_scope = m.group(1)          # set for records of projects other than osos
             continue
         m = re.match(r"^### ([QPID]-\d+) · (\w+) · (.+?)(?: \(([^)]*)\))?\s*$", line)
         if m:
-            cur = {"id": m.group(1), "type": KINDS.get(m.group(2).lower(), m.group(2).lower()),
+            scoped = label_scope and label and label.endswith(m.group(1).lower())
+            cur = {"id": ("%s/%s" % (label_scope, m.group(1))) if scoped else m.group(1),
+                   "type": KINDS.get(m.group(2).lower(), m.group(2).lower()),
                    "status": m.group(3).strip(), "date": m.group(4), "project": project, "project_name": pname,
-                   "_lines": []}
+                   "_anchor": label if scoped else None, "_lines": []}
             recs.append(cur)
             continue
         if cur is not None:
@@ -417,7 +422,7 @@ def _parse_records_text(txt):
         r["title"] = _md_links(title)
         r["text"] = _md_links("\n".join(rest))
         r["fields"] = fields
-        r["anchor"] = r["id"].lower()
+        r["anchor"] = r.pop("_anchor", None) or r["id"].lower()
         r["url"] = page_url("decisions", "en", r["anchor"])
     return recs
 
@@ -595,12 +600,15 @@ def list_records(project: str | None = None, type: str | None = None, status: st
 
 @mcp.tool(annotations=RO, title="Get a record")
 def get_record(id: str) -> str:
-    """Return one Q/P/I/D record in full by its ID (for example 'D-001' or 'Q-002'): title, status, date, text,
-    and fields such as pages affected, source, implemented-by commits, and what it supersedes or revisits.
-    Includes the absolute URL of the entry on the decisions page, which you should cite."""
+    """Return one Q/P/I/D record in full by its ID (for example 'D-001' or 'Q-002' for project osos, or
+    'wlf-propaganda/P-001' for another project): title, status, date, text, and fields such as pages affected,
+    source, implemented-by commits, and what it supersedes or revisits. Includes the absolute URL of the entry on
+    the decisions page, which you should cite."""
     key = (id or "").strip().upper()
+    if key.startswith("OSOS/"):
+        key = key[5:]
     for r in parse_records():
-        if r["id"] == key:
+        if r["id"].upper() == key:
             return out(r)
     raise ToolError("No record %r. IDs look like Q-001, P-001, I-001, D-001; use list_records to see them." % id)
 
@@ -707,18 +715,20 @@ def _node_id(raw, g):
 
 
 def _gn(n):
-    return {"id": n["id"], "kind": n["kind"], "status": n["status"], "title": n["title"], "audience": n["audience"],
-            "url": n["url"]}
+    return {"id": n["id"], "kind": n["kind"], "status": n.get("status"), "title": n["title"], "audience": n["audience"],
+            "level": n.get("level"), "url": n["url"]}
 
 
 @mcp.tool(annotations=RO, title="Idea map view")
 def idea_map(view: str = "list") -> str:
-    """Return one view of the OSOS idea map: the graph of questions, problems, ideas, decisions and projects joined
-    by typed links (depends-on, supports, part-of, addresses, answers, supersedes, relates-to). view: 'list' (all
-    views and their URLs), 'projects' (how the five projects connect), 'all' (general records), 'questions',
-    'problems', 'ideas', 'decisions', or 'project-<slug>' (for example 'project-osos'). Each node has its status and
-    a URL to its record; each view has the URL of its map page and of its SVG. Large views show only the most
-    linked items (see shown and total). Not reviewed by a person."""
+    """Return one view of the OSOS idea map, a knowledge graph of projects, proposals, questions, problems, ideas,
+    decisions, topics (disciplines and concepts), cited works, bugs (flaws in an argument or institution), claims
+    and case studies, joined by typed links (depends-on, supports, part-of, addresses, answers, supersedes,
+    relates-to, broader, about, cites, affects, contradicts, case-of, implements). view: 'list' (all views),
+    'projects' (how the projects connect), 'all' (records visible by default), 'questions', 'problems', 'ideas',
+    'decisions', 'topics', 'proposals', 'works', or 'project-<slug>' (for example 'project-osos'). Each node has its
+    kind, status, audience (general, feature or technical), level (1 discipline to 4 works and technical) and a URL.
+    Large views show only the most linked items (see shown and total). Not reviewed by a person."""
     g = graph()
     if not g:
         raise ToolError("The idea map data is not available on this server yet.")
@@ -747,11 +757,12 @@ def idea_map(view: str = "list") -> str:
 
 @mcp.tool(annotations=RO, title="Related items")
 def related(id: str) -> str:
-    """List what is linked to one project or record in the idea map, with the type of each link and a URL. id: a
-    project slug ('wlf-propaganda', 'osos') or a record ID ('osos/D-013', or 'D-013' for a record of project osos).
-    Returns neighbours grouped as outgoing (this item depends-on / supports / addresses / answers / supersedes /
-    relates-to the other) and incoming (the other does that to this item). Use it to find what answers a
-    question, what an idea depends on, or which projects need a project."""
+    """List what is linked to one item of the idea map, with the type of each link and a URL. id: a project slug
+    ('wlf-propaganda'), a record ID ('osos/D-013', or 'D-013' for project osos), or a knowledge-graph id such as
+    'topic/propaganda', 'work/kermani2023mahsaamini', 'proposal/wlf-labelling', 'bug/manipulation',
+    'claim/prebunking-works' or 'case/vtaiwan'. Returns neighbours grouped as outgoing (this item links to the other)
+    and incoming (the other links to this item). Use it to find what answers a question, what a project cites, which
+    topics something is about, or what addresses a bug."""
     g = graph()
     if not g:
         raise ToolError("The idea map data is not available on this server yet.")

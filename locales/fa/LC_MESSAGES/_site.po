@@ -122,6 +122,34 @@ msgstr ""
 msgid "Explore"
 msgstr ""
 
+#. myst.yml
+msgid "Video explanations with AI (proposal)"
+msgstr ""
+
+#. myst.yml
+msgid "Collaborative writing and review editor"
+msgstr ""
+
+#. myst.yml
+msgid "Explaining propaganda (idea)"
+msgstr ""
+
+#. myst.yml
+msgid "Proposals"
+msgstr ""
+
+#. myst.yml
+msgid "Research methodology for the WLF dataset"
+msgstr ""
+
+#. myst.yml
+msgid "Label the WLF tweet dataset"
+msgstr ""
+
+#. myst.yml
+msgid "Digital democracy under dictatorship: Iran"
+msgstr ""
+
 #~ msgid "Idea map"
 #~ msgstr ""
 

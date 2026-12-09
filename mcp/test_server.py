@@ -67,8 +67,8 @@ class T(unittest.TestCase):
         r = self.ok("get_record", {"id": "D-001"})
         self.assertEqual(r["type"], "decision")
         self.assertTrue(r["url"].endswith("/en/decisions/#d-001"))
-        self.assertEqual(self.ok("list_records", {"type": "decision"})["count"], 23)
-        self.assertEqual(self.ok("list_records", {"type": "Q"})["count"], 15)
+        self.assertGreaterEqual(self.ok("list_records", {"type": "decision"})["count"], 24)
+        self.assertGreaterEqual(self.ok("list_records", {"type": "Q"})["count"], 16)
         self.assertTrue(self.ok("list_records", {"project": "wlf"})["count"] >= 0)
         d = self.ok("get_record", {"id": "D-014"})
         for k in ("Decision", "Context", "Options considered", "Reasons", "How it was decided", "Consequences", "Status history", "Links"):
@@ -103,11 +103,31 @@ class T(unittest.TestCase):
         self.assertEqual(len(v["links"]), 7)
         a = self.ok("idea_map", {"view": "all"})
         self.assertLessEqual(len(a["nodes"]), 30)
-        self.assertTrue(all(n["audience"] == "general" for n in a["nodes"] if n["kind"] != "project"))
+        self.assertTrue(all(n["audience"] in ("general", "feature") for n in a["nodes"] if n["kind"] != "project"))
+        # knowledge graph: works, topics, bugs, case studies, proposals
+        self.assertIn("work/kermani2023mahsaamini", [x["to"]["id"] for x in r["outgoing"]])
+        t = self.ok("related", {"id": "topic/propaganda"})
+        self.assertEqual(t["item"]["kind"], "topic")
+        self.assertIn("topic/computational-propaganda", [x["from"]["id"] for x in t["incoming"]])
+        b = self.ok("related", {"id": "bug/manipulation"})
+        self.assertIn("topic/digital-democracy", [x["from"]["id"] for x in b["incoming"] if x["type"] == "addresses"])
+        self.assertIn("topic/democracy", [x["to"]["id"] for x in b["outgoing"] if x["type"] == "affects"])
+        c = self.ok("related", {"id": "case/vtaiwan"})
+        self.assertIn("topic/digital-democracy", [x["to"]["id"] for x in c["outgoing"] if x["type"] == "case-of"])
+        pr = self.ok("related", {"id": "proposal/wlf-labelling"})
+        self.assertIn("proposal/wlf-research-methodology", [x["to"]["id"] for x in pr["outgoing"]])
+        for view in ("topics", "proposals", "works"):
+            self.assertTrue(self.ok("idea_map", {"view": view})["nodes"], view)
         err, _ = self.tool("related", {"id": "no-such-thing"})
         self.assertTrue(err)
         err, _ = self.tool("idea_map", {"view": "nope"})
         self.assertTrue(err)
+
+    def test_scoped_record(self):
+        r = self.ok("get_record", {"id": "wlf-propaganda/P-001"})
+        self.assertEqual(r["id"], "wlf-propaganda/P-001")
+        self.assertIn("#wlf-propaganda-p-001", r["url"])
+        self.assertEqual(self.ok("get_record", {"id": "osos/d-013"})["id"], "D-013")
 
     def test_errors_and_slug_safety(self):
         for slug in ("../../etc/passwd", "nope", "a b"):

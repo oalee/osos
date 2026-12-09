@@ -1,6 +1,6 @@
 // Types and loading for the read-only JSON API (tools/api.py writes /api/*.json at every build).
 export interface GNode {
-  id: string; type: "project" | "record"; kind: string; scope: string; audience: "general" | "technical";
+  id: string; type: "project" | "record"; kind: string; scope: string; audience: "general" | "feature" | "technical";
   status: string; title: string; url: string; summary: string; display_id?: string; topics?: string[];
 }
 export interface GLink { from: string; to: string; type: string }

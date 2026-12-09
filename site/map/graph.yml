@@ -1,9 +1,18 @@
 # OSOS idea map: source of truth for links between projects and records.
 # Validated by tools/idea_map.py --check at every build (docs/DESIGN.md section 5).
 # Node references: a project slug (osos) or a record "<scope>/<id>" (osos/D-001).
-# Link types: depends-on, supports, part-of, addresses, answers, supersedes, relates-to.
+# Node kinds: project, record (question, problem, idea, decision), topic, work, proposal, bug, claim, case-study
+# (docs/DESIGN.md section 5a).
+# Link types: depends-on, supports, part-of, addresses, answers, supersedes, relates-to, broader, about, cites,
+# affects, contradicts, case-of, implements.
+# Ids in links: "topic/<id>", "work/<key lower-cased>", "proposal/<slug>", "bug/<id>", "claim/<id>", "case/<id>".
+# Levels (semantic zoom): 1 discipline, 2 field or main topic and projects, 3 concepts, records, bugs, claims, case
+# studies and proposals, 4 works and technical records. Topics set it here; the rest gets it from tools/idea_map.py.
+# Inside topics/works/proposals: broader and about list topic ids; cited_by and part_of and addresses list node ids.
+# Audience: general (ideas, questions, principles), feature (something a reader sees or does), technical (how it is built).
+# Records that are retired or superseded in decisions.md are not listed here: the past is in Git (api.py writes versions).
 # Record links are copied from the "Links" and "Depends on" lines in site/decisions.md; keep both in step.
-# Project statuses: idea, proposal, active, paused, done. Record statuses: open, answered, proposed, accepted, planned, resolved.
+# Project and proposal statuses: idea, proposal, active, paused, done. Record statuses: open, answered, proposed, accepted, planned, resolved.
 version: 1
 projects:
   - {slug: osos, page: "projects/osos/osos-overview.md", title: "OSOS platform", status: active, repo: osos/osos, goal: "An open platform where research is written, reviewed, explained and reproduced in public.", topics: [platform, open-science]}
@@ -21,7 +30,7 @@ project_links:
   - {from: video-explanations, type: supports, to: explaining-propaganda}
 records:
   - {id: Q-001, scope: osos, kind: question, audience: general, status: answered, title: "Which method defines audience levels?"}
-  - {id: Q-003, scope: osos, kind: question, audience: general, status: open, title: "Citations"}
+  - {id: Q-003, scope: osos, kind: question, audience: feature, status: open, title: "Citations"}
   - {id: Q-004, scope: osos, kind: question, audience: general, status: open, title: "Authorship rule"}
   - {id: Q-005, scope: osos, kind: question, audience: general, status: open, title: "Journal policy"}
   - {id: Q-007, scope: osos, kind: question, audience: general, status: open, title: "Identity"}
@@ -33,48 +42,51 @@ records:
   - {id: Q-014, scope: osos, kind: question, audience: general, status: open, title: "How are outside video pipelines and hand-made videos evaluated and credited?"}
   - {id: Q-015, scope: osos, kind: question, audience: general, status: open, title: "Is the shared-cost rule fair?"}
   - {id: Q-016, scope: osos, kind: question, audience: general, status: open, title: "Which text-to-speech gives acceptable Farsi narration?"}
-  - {id: P-004, scope: osos, kind: problem, audience: general, status: open, title: "Level-tab explainers and the Learn view are bad UX"}
-  - {id: P-005, scope: osos, kind: problem, audience: general, status: open, title: "Explanations need narrated video"}
-  - {id: P-006, scope: osos, kind: problem, audience: general, status: open, title: "The sidebar project list does not make sense"}
-  - {id: P-007, scope: osos, kind: problem, audience: general, status: resolved, title: "Static SVG idea maps are not interactive"}
-  - {id: I-002, scope: osos, kind: idea, audience: general, status: proposed, title: "Questions, ideas and decisions with version history for everything"}
-  - {id: I-003, scope: osos, kind: idea, audience: general, status: proposed, title: "Pol.is-style deliberation"}
+  - {id: P-004, scope: osos, kind: problem, audience: feature, status: open, title: "Level-tab explainers and the Learn view are bad UX"}
+  - {id: P-005, scope: osos, kind: problem, audience: feature, status: open, title: "Explanations need narrated video"}
+  - {id: P-006, scope: osos, kind: problem, audience: feature, status: open, title: "The sidebar project list does not make sense"}
+  - {id: P-007, scope: osos, kind: problem, audience: feature, status: resolved, title: "Static SVG idea maps are not interactive"}
+  - {id: I-002, scope: osos, kind: idea, audience: feature, status: proposed, title: "Questions, ideas and decisions with version history for everything"}
+  - {id: I-003, scope: osos, kind: idea, audience: feature, status: proposed, title: "Pol.is-style deliberation"}
   - {id: I-004, scope: osos, kind: idea, audience: general, status: proposed, title: "A history of what we know, with certainty levels"}
   - {id: I-005, scope: osos, kind: idea, audience: general, status: proposed, title: "Verification process"}
   - {id: I-006, scope: osos, kind: idea, audience: general, status: proposed, title: "Living knowledge"}
   - {id: I-007, scope: osos, kind: idea, audience: general, status: proposed, title: "Deliberative digital democracy: research and development"}
   - {id: I-008, scope: osos, kind: idea, audience: general, status: proposed, title: "A constitution: professional legal text plus a plain version"}
   - {id: I-009, scope: osos, kind: idea, audience: general, status: proposed, title: "Democratic social media, ranked for civic solutions and common ground"}
-  - {id: I-010, scope: osos, kind: idea, audience: general, status: proposed, title: "Idea map"}
+  - {id: I-010, scope: osos, kind: idea, audience: feature, status: proposed, title: "Idea map"}
   - {id: I-011, scope: osos, kind: idea, audience: general, status: proposed, title: "Funding through an outside fiscal host with a public ledger"}
-  - {id: I-012, scope: osos, kind: idea, audience: general, status: proposed, title: "Pol.is-style discussion attached to each problem, idea or question"}
-  - {id: I-013, scope: osos, kind: idea, audience: general, status: proposed, title: "Anyone can write a proposal with an easy guided form (no expertise needed)"}
+  - {id: I-012, scope: osos, kind: idea, audience: feature, status: proposed, title: "Pol.is-style discussion attached to each problem, idea or question"}
+  - {id: I-013, scope: osos, kind: idea, audience: feature, status: proposed, title: "Anyone can write a proposal with an easy guided form (no expertise needed)"}
   - {id: D-001, scope: osos, kind: decision, audience: general, status: accepted, title: "Interim audience levels"}
-  - {id: D-002, scope: osos, kind: decision, audience: general, status: accepted, title: "Comments live inside the writing editor"}
-  - {id: D-003, scope: osos, kind: decision, audience: general, status: accepted, title: "No GitHub account needed to take part (email or ORCID planned)"}
+  - {id: D-002, scope: osos, kind: decision, audience: feature, status: accepted, title: "Comments live inside the writing editor"}
+  - {id: D-003, scope: osos, kind: decision, audience: feature, status: accepted, title: "No GitHub account needed to take part (email or ORCID planned)"}
   - {id: D-004, scope: osos, kind: decision, audience: general, status: accepted, title: "Platform first; project #0 is OSOS itself"}
   - {id: D-007, scope: osos, kind: decision, audience: general, status: accepted, title: "Levels × artifacts grid replaces the six layers"}
-  - {id: D-011, scope: osos, kind: decision, audience: general, status: planned, title: "Retire the level-tab explainers and the Learn view"}
+  - {id: D-011, scope: osos, kind: decision, audience: feature, status: planned, title: "Retire the level-tab explainers and the Learn view"}
   - {id: D-012, scope: osos, kind: decision, audience: general, status: planned, title: "Images only when they enhance learning"}
-  - {id: D-013, scope: osos, kind: decision, audience: general, status: planned, title: "Idea map from a graph file in Git"}
+  - {id: D-013, scope: osos, kind: decision, audience: feature, status: planned, title: "Idea map from a graph file in Git"}
   - {id: D-014, scope: osos, kind: decision, audience: general, status: planned, title: "Projects are peers with typed relations and stable slugs"}
-  - {id: D-015, scope: osos, kind: decision, audience: general, status: planned, title: "Navigation and three views: read, source and history, paper"}
+  - {id: D-015, scope: osos, kind: decision, audience: feature, status: planned, title: "Navigation and three views: read, source and history, paper"}
   - {id: D-016, scope: osos, kind: decision, audience: general, status: planned, title: "Technical records are scoped to their project"}
   - {id: D-017, scope: osos, kind: decision, audience: general, status: planned, title: "Every project has its own Git repository, proposal and measurable deliverables"}
   - {id: D-018, scope: osos, kind: decision, audience: general, status: planned, title: "Open finances per project"}
-  - {id: D-019, scope: osos, kind: decision, audience: general, status: planned, title: "Public visual views built from Git at publish"}
+  - {id: D-019, scope: osos, kind: decision, audience: feature, status: planned, title: "Public visual views built from Git at publish"}
   - {id: D-020, scope: osos, kind: decision, audience: general, status: planned, title: "A living design document in Git"}
   - {id: D-021, scope: osos, kind: decision, audience: general, status: planned, title: "English first, Farsi when the author asks"}
   - {id: D-022, scope: osos, kind: decision, audience: general, status: planned, title: "Explain from the basics: science, open science, open source, then both"}
-  - {id: D-023, scope: osos, kind: decision, audience: general, status: accepted, title: "Exploring happens in a separate interactive app, OSOS Explorer"}
+  - {id: D-023, scope: osos, kind: decision, audience: feature, status: accepted, title: "Exploring happens in a separate interactive app, OSOS Explorer"}
   - {id: D-024, scope: osos, kind: decision, audience: general, status: planned, title: "System architecture as connected layers"}
+  - {id: I-014, scope: osos, kind: idea, audience: feature, status: proposed, title: "Watch ideas progress: a timeline over versions in the map"}
+  - {id: I-015, scope: osos, kind: idea, audience: general, status: proposed, title: "Digital democracy research under dictatorships, with Iran as a case study"}
+  - {id: P-001, scope: wlf-propaganda, kind: problem, audience: general, status: open, title: "The WLF tweet data are not labelled"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
   - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
   - {id: Q-008, scope: osos, kind: question, audience: technical, status: open, title: "Hosting"}
-  - {id: P-001, scope: osos, kind: problem, audience: technical, status: resolved, title: "Language switch crashed"}
+  - {id: P-001, scope: osos, kind: problem, audience: feature, status: resolved, title: "Language switch crashed"}
   - {id: P-002, scope: osos, kind: problem, audience: technical, status: resolved, title: "Public pages linked to local addresses"}
   - {id: P-003, scope: osos, kind: problem, audience: technical, status: resolved, title: "The Git record failed to load its files under /git/"}
-  - {id: I-001, scope: osos, kind: idea, audience: technical, status: proposed, title: "MCP server so AI assistants can navigate OSOS (read-only)"}
+  - {id: I-001, scope: osos, kind: idea, audience: feature, status: proposed, title: "MCP server so AI assistants can navigate OSOS (read-only)"}
   - {id: D-005, scope: osos, kind: decision, audience: technical, status: accepted, title: "MyST for the public site (PubPub ruled out)"}
   - {id: D-006, scope: osos, kind: decision, audience: technical, status: accepted, title: "One public Git repository per project"}
   - {id: D-008, scope: osos, kind: decision, audience: technical, status: accepted, title: "Localization with gettext and po4a, served at /en and /fa"}
@@ -134,3 +146,205 @@ links:
   - {from: osos/Q-016, type: relates-to, to: osos/P-005}
   - {from: osos/Q-016, type: relates-to, to: osos/Q-014}
   - {from: video-explanations, type: addresses, to: osos/Q-016}
+  - {from: osos/I-014, type: relates-to, to: osos/I-002}
+  - {from: osos/I-014, type: relates-to, to: osos/D-023}
+  - {from: osos/I-015, type: relates-to, to: osos/I-007}
+  # about: projects and records -> topics (knowledge graph, docs/DESIGN.md section 5a)
+  - {from: osos, type: about, to: topic/open-science}
+  - {from: osos, type: about, to: topic/open-source}
+  - {from: osos, type: about, to: topic/science-communication}
+  - {from: wlf-propaganda, type: about, to: topic/computational-propaganda}
+  - {from: wlf-propaganda, type: about, to: topic/woman-life-freedom}
+  - {from: wlf-propaganda, type: about, to: topic/social-media}
+  - {from: wlf-propaganda, type: about, to: topic/natural-language-processing}
+  - {from: explaining-propaganda, type: about, to: topic/propaganda}
+  - {from: explaining-propaganda, type: about, to: topic/media-literacy}
+  - {from: explaining-propaganda, type: about, to: topic/science-communication}
+  - {from: collaborative-editor, type: about, to: topic/peer-review}
+  - {from: collaborative-editor, type: about, to: topic/pragmatic-school}
+  - {from: video-explanations, type: about, to: topic/multimedia-learning}
+  - {from: video-explanations, type: about, to: topic/science-communication}
+  - {from: osos/Q-001, type: about, to: topic/plain-language}
+  - {from: osos/Q-003, type: about, to: topic/open-science}
+  - {from: osos/Q-005, type: about, to: topic/peer-review}
+  - {from: osos/Q-005, type: about, to: topic/open-access}
+  - {from: osos/Q-009, type: about, to: topic/consensus-measurement}
+  - {from: osos/Q-011, type: about, to: topic/peer-review}
+  - {from: osos/Q-012, type: about, to: topic/deliberative-democracy}
+  - {from: osos/Q-016, type: about, to: topic/natural-language-processing}
+  - {from: osos/P-005, type: about, to: topic/multimedia-learning}
+  - {from: osos/I-002, type: about, to: topic/version-control}
+  - {from: osos/I-003, type: about, to: topic/deliberative-democracy}
+  - {from: osos/I-003, type: about, to: topic/consensus-measurement}
+  - {from: osos/I-004, type: about, to: topic/consensus-measurement}
+  - {from: osos/I-006, type: about, to: topic/open-science}
+  - {from: osos/I-006, type: about, to: topic/argumentation}
+  - {from: osos/I-007, type: about, to: topic/digital-democracy}
+  - {from: osos/I-008, type: about, to: topic/democracy}
+  - {from: osos/I-008, type: about, to: topic/plain-language}
+  - {from: osos/I-009, type: about, to: topic/social-media}
+  - {from: osos/I-009, type: about, to: topic/digital-democracy}
+  - {from: osos/I-010, type: about, to: topic/knowledge-graphs}
+  - {from: osos/I-012, type: about, to: topic/deliberative-democracy}
+  - {from: osos/I-013, type: about, to: topic/citizen-science}
+  - {from: osos/I-014, type: about, to: topic/version-control}
+  - {from: osos/I-015, type: about, to: topic/digital-democracy}
+  - {from: osos/I-015, type: about, to: topic/authoritarianism}
+  - {from: osos/I-015, type: about, to: topic/iranian-studies}
+  - {from: osos/D-001, type: about, to: topic/plain-language}
+  - {from: osos/D-012, type: about, to: topic/multimedia-learning}
+  - {from: osos/D-012, type: about, to: topic/cognitive-load}
+  - {from: osos/D-013, type: about, to: topic/knowledge-graphs}
+  - {from: osos/D-018, type: about, to: topic/measurement-school}
+  - {from: osos/D-022, type: about, to: topic/science-communication}
+  - {from: wlf-propaganda/P-001, type: about, to: topic/data-annotation}
+  # solutions to bugs, related cases, and technical records attached to what they implement
+  - {from: topic/digital-democracy, type: addresses, to: bug/manipulation}
+  - {from: topic/deliberative-polling, type: addresses, to: bug/manipulation}
+  - {from: topic/civic-education, type: addresses, to: bug/manipulation}
+  - {from: topic/prebunking, type: addresses, to: bug/manipulation}
+  - {from: explaining-propaganda, type: addresses, to: bug/manipulation}
+  - {from: wlf-propaganda, type: relates-to, to: bug/manipulation}
+  - {from: proposal/digital-democracy-iran, type: relates-to, to: case/iran}
+  - {from: wlf-propaganda, type: relates-to, to: case/iran}
+  - {from: osos/D-006, type: implements, to: osos/D-017}
+  - {from: osos/D-005, type: implements, to: osos/D-024}
+  - {from: osos/D-008, type: implements, to: osos/D-021}
+  - {from: osos/Q-006, type: implements, to: osos/D-003}
+# topics: level 1 discipline, 2 field or main topic, 3 concept. broader lists at most two broader topic ids.
+topics:
+  - {id: science, level: 1, title: "Science", definition: "A systematic way of building knowledge about the world through observation, testing and open criticism.", url: "https://plato.stanford.edu/entries/pseudo-science/", broader: []}
+  - {id: philosophy, level: 1, title: "Philosophy", definition: "The study of basic questions about knowledge, reality, reasoning and how to live.", url: null, broader: []}
+  - {id: philosophy-of-science, level: 2, title: "Philosophy of science", definition: "The study of what science is, how it works and why its results can be trusted.", url: null, broader: [philosophy, science]}
+  - {id: scientific-method, level: 2, title: "Scientific method", definition: "The ways scientists form ideas, test them against evidence and revise them.", url: "https://plato.stanford.edu/entries/scientific-method/", broader: [science]}
+  - {id: hypothesis, level: 3, title: "Hypothesis", definition: "A proposed explanation or prediction that can be tested.", url: "https://plato.stanford.edu/entries/scientific-method/", broader: [scientific-method]}
+  - {id: theory, level: 3, title: "Theory", definition: "A tested, well-supported explanation that connects many observations.", url: "https://plato.stanford.edu/entries/structure-scientific-theories/", broader: [scientific-method, philosophy-of-science]}
+  - {id: evidence, level: 3, title: "Evidence", definition: "Information that makes a claim more or less believable.", url: "https://plato.stanford.edu/entries/evidence/", broader: [scientific-method]}
+  - {id: peer-review, level: 3, title: "Peer review", definition: "Checking of research by other experts before or after it is published.", url: "https://doi.org/10.12688/f1000research.12037.3", broader: [scientific-method]}
+  - {id: replication, level: 3, title: "Replication", definition: "Doing a study again to see whether its results hold.", url: "https://plato.stanford.edu/entries/scientific-reproducibility/", broader: [scientific-method]}
+  - {id: research-methods, level: 3, title: "Research methods", definition: "The concrete techniques used to collect and analyse data, such as surveys, experiments, interviews and text analysis.", url: null, broader: [scientific-method]}
+  - {id: statistics, level: 1, title: "Statistics", definition: "The science of collecting, summarising and drawing conclusions from data, and of measuring uncertainty.", url: "https://plato.stanford.edu/entries/statistics/", broader: [science]}
+  - {id: research-ethics, level: 2, title: "Research ethics", definition: "The rules and values that protect people and honesty in research.", url: null, broader: [science]}
+  - {id: internet-research-ethics, level: 3, title: "Internet research ethics", definition: "Research ethics for studies that use online data or online participants, such as social media posts.", url: "https://plato.stanford.edu/entries/ethics-internet-research/", broader: [research-ethics, computational-social-science]}
+  - {id: privacy, level: 3, title: "Privacy", definition: "People's control over information about themselves and over who can observe them.", url: "https://plato.stanford.edu/entries/privacy/", broader: [research-ethics]}
+  - {id: open-science, level: 2, title: "Open science", definition: "Doing research so that its knowledge, data, methods and tools are open for everyone to use, check and join.", url: "https://unesdoc.unesco.org/ark:/48223/pf0000379949", broader: [science]}
+  - {id: democratic-school, level: 3, title: "Democratic school of open science", definition: "The view that everyone should have free access to knowledge.", url: "https://doi.org/10.1007/978-3-319-00026-8_2", broader: [open-science]}
+  - {id: pragmatic-school, level: 3, title: "Pragmatic school of open science", definition: "The view that research gets better when researchers work together openly.", url: "https://doi.org/10.1007/978-3-319-00026-8_2", broader: [open-science]}
+  - {id: infrastructure-school, level: 3, title: "Infrastructure school of open science", definition: "The view that open science needs open tools, platforms and data infrastructure.", url: "https://doi.org/10.1007/978-3-319-00026-8_2", broader: [open-science]}
+  - {id: public-school, level: 3, title: "Public school of open science", definition: "The view that citizens should be able to take part in research and understand it.", url: "https://doi.org/10.1007/978-3-319-00026-8_2", broader: [open-science]}
+  - {id: measurement-school, level: 3, title: "Measurement school of open science", definition: "The view that research needs new, fairer ways to measure its impact and value.", url: "https://doi.org/10.1007/978-3-319-00026-8_2", broader: [open-science]}
+  - {id: open-access, level: 3, title: "Open access", definition: "Free online access to research publications for anyone.", url: "https://www.budapestopenaccessinitiative.org/", broader: [democratic-school]}
+  - {id: open-data, level: 3, title: "Open data", definition: "Research data that anyone can find, access and reuse.", url: "https://doi.org/10.1038/sdata.2016.18", broader: [open-science]}
+  - {id: citizen-science, level: 3, title: "Citizen science", definition: "Research in which members of the public take part, for example by collecting or analysing data.", url: "https://doi.org/10.1525/bio.2009.59.11.9", broader: [public-school]}
+  - {id: consensus-measurement, level: 3, title: "Consensus measurement", definition: "Measuring how many experts or participants accept a claim, and why.", url: "https://doi.org/10.1088/1748-9326/11/4/048002", broader: [scientific-method, deliberative-democracy]}
+  - {id: argumentation, level: 2, title: "Argumentation", definition: "The study and practice of giving reasons for and against claims.", url: "https://plato.stanford.edu/entries/argument/", broader: [philosophy]}
+  - {id: computer-science, level: 1, title: "Computer science", definition: "The study of computation, algorithms, software and information systems.", url: "https://plato.stanford.edu/entries/computer-science/", broader: [science]}
+  - {id: open-source, level: 2, title: "Open source", definition: "Software whose source code anyone may read, use, change and share.", url: "https://opensource.org/osd", broader: [computer-science]}
+  - {id: version-control, level: 3, title: "Version control", definition: "Keeping every change to a set of files, so that any earlier version can be seen, compared and restored.", url: "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control", broader: [computer-science]}
+  - {id: knowledge-graphs, level: 2, title: "Knowledge graphs", definition: "Networks of things and typed links between them, used to store and explore knowledge.", url: "https://doi.org/10.1145/3447772", broader: [computer-science]}
+  - {id: information-retrieval, level: 3, title: "Information retrieval", definition: "Finding relevant documents or information in large collections, as search engines do.", url: "https://doi.org/10.1017/cbo9780511809071", broader: [computer-science]}
+  - {id: artificial-intelligence, level: 2, title: "Artificial intelligence", definition: "Building computer systems that do tasks that normally need human intelligence.", url: "https://plato.stanford.edu/entries/artificial-intelligence/", broader: [computer-science]}
+  - {id: machine-learning, level: 2, title: "Machine learning", definition: "Methods that let computers learn patterns from data instead of following hand-written rules.", url: "https://doi.org/10.1126/science.aaa8415", broader: [artificial-intelligence]}
+  - {id: natural-language-processing, level: 2, title: "Natural language processing", definition: "Computer methods for analysing and producing human language.", url: "https://web.stanford.edu/~jurafsky/slp3/", broader: [artificial-intelligence]}
+  - {id: large-language-models, level: 3, title: "Large language models", definition: "Very large machine learning models trained on text that can write and answer in natural language.", url: "https://arxiv.org/abs/2005.14165", broader: [natural-language-processing, machine-learning]}
+  - {id: explainable-ai, level: 3, title: "Explainable AI", definition: "Methods that make the outputs of AI systems understandable to people.", url: "https://doi.org/10.1016/j.inffus.2019.12.012", broader: [artificial-intelligence]}
+  - {id: data-annotation, level: 3, title: "Data annotation", definition: "People adding labels to data, such as marking which technique a text uses, so it can be studied or used to train models.", url: null, broader: [research-methods, machine-learning]}
+  - {id: inter-annotator-agreement, level: 3, title: "Inter-annotator agreement", definition: "How often independent labellers give the same label, beyond what chance would give.", url: "https://doi.org/10.1162/coli.07-034-R2", broader: [data-annotation, statistics]}
+  - {id: social-sciences, level: 1, title: "Social sciences", definition: "The sciences that study people, societies and how they interact.", url: null, broader: [science]}
+  - {id: sociology, level: 2, title: "Sociology", definition: "The study of social life, groups and institutions.", url: null, broader: [social-sciences]}
+  - {id: psychology, level: 2, title: "Psychology", definition: "The study of mind and behaviour.", url: null, broader: [social-sciences]}
+  - {id: political-science, level: 2, title: "Political science", definition: "The study of power, government, political behaviour and public policy.", url: null, broader: [social-sciences]}
+  - {id: communication-studies, level: 2, title: "Communication studies", definition: "The study of how people and media create, send and receive messages.", url: null, broader: [social-sciences]}
+  - {id: educational-sciences, level: 2, title: "Educational sciences", definition: "The study of teaching and learning and how to improve them.", url: "https://plato.stanford.edu/entries/education-philosophy/", broader: [social-sciences]}
+  - {id: computational-social-science, level: 2, title: "Computational social science", definition: "Studying society with large digital data and computational methods.", url: "https://doi.org/10.1126/science.1167742", broader: [social-sciences, computer-science]}
+  - {id: social-network-analysis, level: 3, title: "Social network analysis", definition: "Studying the patterns of ties between people or groups as networks.", url: "https://doi.org/10.1017/CBO9780511815478", broader: [computational-social-science, sociology]}
+  - {id: democracy, level: 2, title: "Democracy", definition: "Government in which the people rule, directly or through representatives they choose.", url: "https://plato.stanford.edu/entries/democracy/", broader: [political-science]}
+  - {id: deliberative-democracy, level: 2, title: "Deliberative democracy", definition: "Democracy in which decisions come from reasoned discussion among those affected.", url: "https://doi.org/10.1093/oxfordhb/9780198747369.001.0001", broader: [democracy]}
+  - {id: digital-democracy, level: 2, title: "Digital democracy", definition: "Using digital tools for citizens to take part in political discussion and decisions.", url: null, broader: [deliberative-democracy]}
+  - {id: civic-tech, level: 3, title: "Civic tech", definition: "Technology built to help citizens take part in public life and work with governments.", url: null, broader: [digital-democracy, computer-science]}
+  - {id: authoritarianism, level: 2, title: "Authoritarianism", definition: "Rule by a leader or small group that is not accountable to the people and limits political freedom.", url: null, broader: [political-science]}
+  - {id: digital-authoritarianism, level: 2, title: "Digital authoritarianism", definition: "The use of digital technology by authoritarian governments to watch, censor, manipulate and repress people.", url: "https://doi.org/10.1093/oso/9780190057497.001.0001", broader: [authoritarianism]}
+  - {id: social-movements, level: 2, title: "Social movements", definition: "Networks of people and groups who act together over time to change society.", url: "https://doi.org/10.1111/j.1467-954X.1992.tb02943.x", broader: [sociology, political-science]}
+  - {id: feminism, level: 3, title: "Feminism", definition: "Movements and ideas that seek equal rights and an end to the oppression of women.", url: "https://plato.stanford.edu/entries/feminism-political/", broader: [social-movements]}
+  - {id: iranian-studies, level: 2, title: "Iranian studies", definition: "Research on Iran's society, politics, history and culture.", url: null, broader: [social-sciences]}
+  - {id: woman-life-freedom, level: 2, title: "Woman Life Freedom movement", definition: "The protest movement in Iran that began in September 2022 after the death of Mahsa (Jina) Amini in morality police custody.", url: "https://doi.org/10.1080/14742837.2023.2180354", broader: [social-movements, iranian-studies]}
+  - {id: persuasion, level: 2, title: "Persuasion", definition: "Attempts to change what people believe, feel or do.", url: null, broader: [communication-studies, psychology]}
+  - {id: propaganda, level: 2, title: "Propaganda", definition: "Deliberate, systematic attempts to shape what people perceive and think in order to serve the propagandist's aims.", url: null, broader: [persuasion, communication-studies]}
+  - {id: computational-propaganda, level: 2, title: "Computational propaganda", definition: "Propaganda that uses algorithms, automation and coordinated accounts on social media.", url: "https://doi.org/10.1093/oso/9780190931407.001.0001", broader: [propaganda, computational-social-science]}
+  - {id: social-bots, level: 3, title: "Social bots", definition: "Automated social media accounts that act like people.", url: "https://doi.org/10.1145/2818717", broader: [computational-propaganda]}
+  - {id: disinformation, level: 2, title: "Disinformation", definition: "False information spread on purpose to deceive.", url: "https://rm.coe.int/information-disorder-toward-an-interdisciplinary-framework-for-researc/168076277c", broader: [communication-studies]}
+  - {id: social-media, level: 2, title: "Social media", definition: "Online platforms where people publish, share and react to content.", url: null, broader: [communication-studies]}
+  - {id: science-communication, level: 2, title: "Science communication", definition: "Explaining science to people outside the field so they can understand and use it.", url: "https://doi.org/10.1177/09636625030122004", broader: [communication-studies, science]}
+  - {id: plain-language, level: 3, title: "Plain language", definition: "Writing that the intended readers can find, understand and use the first time they read it.", url: "https://www.plainlanguage.gov/", broader: [communication-studies]}
+  - {id: media-literacy, level: 3, title: "Media literacy", definition: "The ability to understand, question and create media messages.", url: "https://doi.org/10.23860/jmle-6-2-5", broader: [educational-sciences, communication-studies]}
+  - {id: multimedia-learning, level: 2, title: "Multimedia learning", definition: "Learning from words and pictures together, and how to design such material well.", url: "https://doi.org/10.1017/9781316941355", broader: [educational-sciences, psychology]}
+  - {id: cognitive-load, level: 3, title: "Cognitive load", definition: "The amount of mental effort that learning or a task demands from working memory.", url: "https://doi.org/10.1207/s15516709cog1202_4", broader: [educational-sciences, psychology]}
+  - {id: critical-thinking, level: 2, title: "Critical thinking", definition: "Careful, reasoned judgment about what to believe or do, based on evidence and good arguments.", url: "https://plato.stanford.edu/entries/critical-thinking/", broader: [argumentation, educational-sciences]}
+  - {id: cognitive-biases, level: 3, title: "Cognitive biases", definition: "Systematic errors in how people judge and decide, for example trusting what comes to mind most easily.", url: "https://doi.org/10.1126/science.185.4157.1124", broader: [psychology, critical-thinking]}
+  - {id: logical-fallacies, level: 3, title: "Logical fallacies", definition: "Common errors in reasoning that make a bad argument look good.", url: "https://plato.stanford.edu/entries/fallacies/", broader: [argumentation, critical-thinking]}
+  - {id: civic-education, level: 2, title: "Civic education", definition: "Teaching people the knowledge and skills they need to take part in democracy, including critical thinking.", url: null, broader: [educational-sciences, democracy]}
+  - {id: deliberative-polling, level: 3, title: "Deliberative polling", definition: "A method in which a random sample of citizens is polled, discusses an issue with balanced information and experts, and is polled again.", url: "https://deliberation.stanford.edu/what-deliberative-pollingr", broader: [deliberative-democracy]}
+  - {id: polis, level: 3, title: "Pol.is", definition: "Open-source software in which participants write short statements and vote on each other's, and the votes are mapped into opinion groups and points of agreement.", url: "https://doi.org/10.6035/recerca.5516", broader: [deliberative-democracy, civic-tech]}
+  - {id: prebunking, level: 3, title: "Prebunking", definition: "Warning people in advance about manipulation techniques so that they recognise them later, also called psychological inoculation.", url: "https://doi.org/10.1126/sciadv.abo6254", broader: [media-literacy, psychology]}
+# works: cited papers and books. cited_by lists the projects, proposals and other nodes that cite them.
+works:
+  - {key: martino2020survey, title: "A Survey on Computational Propaganda Detection", authors: "Da San Martino et al.", year: 2020, doi: "10.24963/ijcai.2020/672", url: null, about: [computational-propaganda, natural-language-processing], cited_by: [wlf-propaganda, proposal/wlf-research-methodology]}
+  - {key: kermani2023mahsaamini, title: "#MahsaAmini: Iranian Twitter Activism in Times of Computational Propaganda", authors: "Kermani", year: 2023, doi: "10.1080/14742837.2023.2180354", url: null, about: [woman-life-freedom, computational-propaganda, social-media], cited_by: [wlf-propaganda, proposal/digital-democracy-iran]}
+  - {key: woolley2017computational, title: "Computational Propaganda Worldwide: Executive Summary", authors: "Woolley and Howard", year: 2017, doi: null, url: "https://demtech.oii.ox.ac.uk/research/posts/computational-propaganda-worldwide-executive-summary/", about: [computational-propaganda], cited_by: [wlf-propaganda, proposal/wlf-research-methodology]}
+  - {key: manning2008, title: "Introduction to Information Retrieval", authors: "Manning et al.", year: 2008, doi: "10.1017/cbo9780511809071", url: null, about: [information-retrieval, natural-language-processing], cited_by: [wlf-propaganda]}
+  - {key: da-san-martino-etal-2020-semeval, title: "SemEval-2020 Task 11: Detection of Propaganda Techniques in News Articles", authors: "Da San Martino et al.", year: 2020, doi: "10.18653/v1/2020.semeval-1.186", url: null, about: [propaganda, natural-language-processing, data-annotation], cited_by: [wlf-propaganda, proposal/wlf-research-methodology]}
+  - {key: kermani2022hashtag, title: "Hashtag feminism in a blocked context: the mechanisms of unfolding and disrupting #rape on Persian Twitter", authors: "Kermani and Hooman", year: 2022, doi: "10.1177/14614448221128827", url: null, about: [feminism, social-media, iranian-studies], cited_by: [wlf-propaganda]}
+  - {key: castells2015networks, title: "Networks of Outrage and Hope: Social Movements in the Internet Age", authors: "Castells", year: 2015, doi: null, url: "https://openlibrary.org/works/OL17576932W", about: [social-movements, social-media], cited_by: [wlf-propaganda]}
+  - {key: touvron2023llama, title: "LLaMA: Open and Efficient Foundation Language Models", authors: "Touvron et al.", year: 2023, doi: null, url: "https://arxiv.org/abs/2302.13971", about: [large-language-models], cited_by: [wlf-propaganda]}
+  - {key: piskorski-etal-2023-semeval, title: "SemEval-2023 Task 3: Detecting the Category, the Framing, and the Persuasion Techniques in Online News in a Multi-lingual Setup", authors: "Piskorski et al.", year: 2023, doi: "10.18653/v1/2023.semeval-1.317", url: null, about: [persuasion, natural-language-processing, data-annotation], cited_by: [wlf-propaganda, proposal/wlf-research-methodology, proposal/wlf-labelling]}
+  - {key: JRC132862, title: "News Categorization, Framing and Persuasion Techniques: Annotation Guidelines", authors: "Piskorski et al.", year: 2023, doi: null, url: "https://knowledge4policy.ec.europa.eu/text-mining/news-categorization-framing-persuasion-techniques-annotation-guidelines_en", about: [data-annotation, persuasion], cited_by: [wlf-propaganda, proposal/wlf-labelling]}
+  - {key: brown2020language, title: "Language Models are Few-Shot Learners", authors: "Brown et al.", year: 2020, doi: null, url: "https://arxiv.org/abs/2005.14165", about: [large-language-models], cited_by: [wlf-propaganda]}
+  - {key: tufekci2017twitter, title: "Twitter and Tear Gas: The Power and Fragility of Networked Protest", authors: "Tufekci", year: 2017, doi: "10.12987/9780300228175", url: null, about: [social-movements, social-media], cited_by: [wlf-propaganda]}
+  - {key: reiter2019nlg, title: "Natural Language Generation Challenges for Explainable AI", authors: "Reiter", year: 2019, doi: null, url: "https://arxiv.org/abs/1911.08794", about: [explainable-ai, natural-language-processing], cited_by: [wlf-propaganda]}
+  - {key: khazraee2019mapping, title: "Mapping the political landscape of Persian Twitter: The case of 2013 presidential election", authors: "Khazraee", year: 2019, doi: "10.1177/2053951719835232", url: null, about: [social-network-analysis, iranian-studies, social-media], cited_by: [wlf-propaganda]}
+  - {key: allcott2017social, title: "Social Media and Fake News in the 2016 Election", authors: "Allcott and Gentzkow", year: 2017, doi: "10.1257/jep.31.2.211", url: null, about: [disinformation, social-media], cited_by: [wlf-propaganda]}
+  - {key: yang2022botometer, title: "Botometer 101: social bot practicum for computational social scientists", authors: "Yang et al.", year: 2022, doi: "10.1007/s42001-022-00177-5", url: null, about: [social-bots, computational-social-science], cited_by: [wlf-propaganda]}
+  - {key: wardle2017information, title: "Information Disorder: Toward an interdisciplinary framework for research and policymaking", authors: "Wardle and Derakhshan", year: 2017, doi: null, url: "https://rm.coe.int/information-disorder-toward-an-interdisciplinary-framework-for-researc/168076277c", about: [disinformation], cited_by: [wlf-propaganda]}
+  - {key: bennett2012logic, title: "The Logic of Connective Action: Digital media and the personalization of contentious politics", authors: "Bennett and Segerberg", year: 2012, doi: "10.1080/1369118X.2012.670661", url: null, about: [social-movements, social-media], cited_by: [wlf-propaganda]}
+  - {key: jowett2018propaganda, title: "Propaganda & Persuasion", authors: "Jowett and O'Donnell", year: 2018, doi: null, url: "https://openlibrary.org/works/OL21068850W", about: [propaganda, persuasion], cited_by: [wlf-propaganda, explaining-propaganda]}
+  - {key: hobbs2014teaching, title: "Teaching about Propaganda: An Examination of the Historical Roots of Media Literacy", authors: "Hobbs and McGee", year: 2014, doi: "10.23860/jmle-6-2-5", url: null, about: [media-literacy, propaganda], cited_by: [wlf-propaganda, explaining-propaganda]}
+  - {key: fecher2014open, title: "Open Science: One Term, Five Schools of Thought", authors: "Fecher and Friesike", year: 2014, doi: "10.1007/978-3-319-00026-8_2", url: null, about: [open-science], cited_by: [osos]}
+  - {key: vicentesaez2018open, title: "Open Science now: A systematic literature review for an integrated definition", authors: "Vicente-Saez and Martinez-Fuentes", year: 2018, doi: "10.1016/j.jbusres.2017.12.043", url: null, about: [open-science], cited_by: [osos]}
+  - {key: unesco2021recommendation, title: "UNESCO Recommendation on Open Science", authors: "UNESCO", year: 2021, doi: null, url: "https://unesdoc.unesco.org/ark:/48223/pf0000379949", about: [open-science], cited_by: [osos]}
+  - {key: guo2014video, title: "How Video Production Affects Student Engagement: An Empirical Study of MOOC Videos", authors: "Guo et al.", year: 2014, doi: "10.1145/2556325.2566239", url: null, about: [multimedia-learning, educational-sciences], cited_by: [video-explanations, osos]}
+  - {key: mayer2003nine, title: "Nine Ways to Reduce Cognitive Load in Multimedia Learning", authors: "Mayer and Moreno", year: 2003, doi: "10.1207/S15326985EP3801_6", url: null, about: [cognitive-load, multimedia-learning], cited_by: [video-explanations]}
+  - {key: mayer2020multimedia, title: "Multimedia Learning", authors: "Mayer", year: 2020, doi: "10.1017/9781316941355", url: null, about: [multimedia-learning], cited_by: [video-explanations]}
+  - {key: noetel2021video, title: "Video Improves Learning in Higher Education: A Systematic Review", authors: "Noetel et al.", year: 2021, doi: "10.3102/0034654321990713", url: null, about: [multimedia-learning, educational-sciences], cited_by: [video-explanations]}
+  - {key: zhu2025paper2video, title: "Paper2Video: Automatic Video Generation from Scientific Papers", authors: "Zhu et al.", year: 2025, doi: null, url: "https://arxiv.org/abs/2510.05096", about: [science-communication, large-language-models], cited_by: [video-explanations]}
+  - {key: chen2025code2video, title: "Code2Video: A Code-centric Paradigm for Educational Video Generation", authors: "Chen et al.", year: 2025, doi: null, url: "https://arxiv.org/abs/2510.01174", about: [multimedia-learning, large-language-models], cited_by: [video-explanations]}
+  - {key: ku2025theoremexplainagent, title: "TheoremExplainAgent: Towards Video-based Multimodal Explanations for LLM Theorem Understanding", authors: "Ku et al.", year: 2025, doi: null, url: "https://aclanthology.org/2025.acl-long.332", about: [science-communication, large-language-models], cited_by: [video-explanations]}
+  - {key: small2021polis, title: "Polis: Scaling Deliberation by Mapping High Dimensional Opinion Spaces", authors: "Small et al.", year: 2021, doi: "10.6035/recerca.5516", url: null, about: [deliberative-democracy, consensus-measurement, civic-tech], cited_by: [proposal/digital-democracy-iran]}
+  - {key: hsiao2018vtaiwan, title: "vTaiwan: An Empirical Study of Open Consultation Process in Taiwan", authors: "Hsiao et al.", year: 2018, doi: "10.31235/osf.io/xyhft", url: null, about: [digital-democracy, civic-tech], cited_by: [proposal/digital-democracy-iran]}
+  - {key: feldstein2021rise, title: "The Rise of Digital Repression", authors: "Feldstein", year: 2021, doi: "10.1093/oso/9780190057497.001.0001", url: null, about: [digital-authoritarianism], cited_by: [proposal/digital-democracy-iran]}
+  - {key: deibert2019road, title: "The Road to Digital Unfreedom: Three Painful Truths About Social Media", authors: "Deibert", year: 2019, doi: "10.1353/jod.2019.0002", url: null, about: [digital-authoritarianism, social-media], cited_by: [proposal/digital-democracy-iran]}
+  - {key: bachtiger2018oxford, title: "The Oxford Handbook of Deliberative Democracy", authors: "Bächtiger et al. (eds.)", year: 2018, doi: "10.1093/oxfordhb/9780198747369.001.0001", url: null, about: [deliberative-democracy], cited_by: [proposal/digital-democracy-iran]}
+  - {key: artstein2008inter, title: "Inter-Coder Agreement for Computational Linguistics", authors: "Artstein and Poesio", year: 2008, doi: "10.1162/coli.07-034-R2", url: null, about: [inter-annotator-agreement, data-annotation], cited_by: [proposal/wlf-labelling]}
+  - {key: woolley2018computational, title: "Computational Propaganda: Political Parties, Politicians, and Political Manipulation on Social Media", authors: "Woolley and Howard (eds.)", year: 2018, doi: "10.1093/oso/9780190931407.001.0001", url: null, about: [computational-propaganda], cited_by: []}
+  - {key: luskin2002considered, title: "Considered Opinions: Deliberative Polling in Britain", authors: "Luskin, Fishkin and Jowell", year: 2002, doi: "10.1017/S0007123402000194", url: null, about: [deliberative-polling], cited_by: []}
+  - {key: abrami2015strategies, title: "Strategies for Teaching Students to Think Critically: A Meta-Analysis", authors: "Abrami et al.", year: 2015, doi: "10.3102/0034654314551063", url: null, about: [critical-thinking, civic-education], cited_by: []}
+  - {key: roozenbeek2022psychological, title: "Psychological inoculation improves resilience against misinformation on social media", authors: "Roozenbeek et al.", year: 2022, doi: "10.1126/sciadv.abo6254", url: null, about: [prebunking, disinformation], cited_by: []}
+  - {key: tversky1974judgment, title: "Judgment under Uncertainty: Heuristics and Biases", authors: "Tversky and Kahneman", year: 1974, doi: "10.1126/science.185.4157.1124", url: null, about: [cognitive-biases], cited_by: []}
+proposals:
+  - {slug: wlf-research-methodology, title: "Research methodology for the WLF dataset", page: "proposals/wlf-research-methodology.md", summary: "A revised, checkable method for the WLF tweet dataset: robust groups, human-labelled tweets, and no output that can identify anyone.", status: proposal, cost: "about €3,600 + $4 to €7,500 + $17 for estimated items; researcher time, compute, ethics and legal review not estimated", part_of: wlf-propaganda, addresses: [wlf-propaganda/P-001], about: [computational-propaganda, research-methods, internet-research-ethics, social-network-analysis]}
+  - {slug: wlf-labelling, title: "Label the WLF tweet dataset", page: "proposals/wlf-labelling.md", summary: "Trained people label 3,000 Persian tweets three times each for stance and persuasion technique; agreement is measured; AI pre-labelling is tested against them.", status: proposal, cost: "€3,504 + $4 to €7,287 + $17 (recommended: trained students, expert adjudicator, AI pre-labelling); other options $3,285 to $20,790", part_of: proposal/wlf-research-methodology, addresses: [wlf-propaganda/P-001], about: [data-annotation, inter-annotator-agreement, persuasion, large-language-models]}
+  - {slug: digital-democracy-iran, title: "Digital democracy under dictatorship: Iran as a case study", page: "proposals/digital-democracy-iran.md", summary: "Literature review, threat model and, only if safe, a Pol.is-style deliberation pilot with the Iranian diaspora.", status: idea, cost: "€1,270 + $1,200 to €3,464 + $4,400 for estimated items; security review, ethics review and researcher time not estimated", part_of: null, addresses: [osos/I-015], about: [digital-democracy, digital-authoritarianism, deliberative-democracy, iranian-studies, privacy]}
+# bugs: flaws found in a theory, argument, claim or institution. evidence lists work keys; affects lists topic or claim ids.
+bugs:
+  - {id: manipulation, title: "People can be manipulated: propaganda works", statement: "Democracy assumes that citizens form their own views, but organised campaigns use propaganda, bots and coordinated accounts to manipulate public opinion, and some of them change what people talk about.", evidence: [woolley2018computational, kermani2023mahsaamini], affects: [topic/democracy]}
+# claims: one sourced statement each. source lists work keys; source_url is used when the source is not a work.
+claims:
+  - {id: computational-propaganda-rising, title: "Computational propaganda is on the rise worldwide", statement: "The use of social media platforms, automated accounts, algorithms and big data to manipulate public opinion is on the rise around the globe.", source: [woolley2018computational], source_url: null, note: null, supports: [bug/manipulation], contradicts: []}
+  - {id: wlf-slogan-spread, title: "A partisan slogan spread from one network into the protests", statement: "In the WLF tweets, the slogan 'Men Homeland Prosperity' was spread mainly by the Monarchy group (75% of the first 20 tweets using it), became the most frequent two-word phrase after 'Mahsa', and later spread to protest chants.", source: [], source_url: "https://ososcience.duckdns.org/en/wlf-paper-7-discussion/", note: "From the 2023 master's thesis behind the WLF project; not peer reviewed.", supports: [bug/manipulation], contradicts: []}
+  - {id: deliberative-polls-change-views, title: "Deliberation changes considered opinions", statement: "In Deliberative Polls, random samples of citizens who discuss an issue with balanced information and experts show statistically significant changes in their views.", source: [luskin2002considered], source_url: "https://deliberation.stanford.edu/what-deliberative-pollingr", note: "Whether the earlier views came from advertising or propaganda was not measured in these sources.", supports: [topic/deliberative-polling], contradicts: []}
+  - {id: critical-thinking-teachable, title: "Critical thinking can be taught", statement: "A meta-analysis of 341 effects found that teaching critical thinking works (average effect g = 0.30), with dialogue, authentic problems and mentoring helping most.", source: [abrami2015strategies], source_url: null, note: null, supports: [topic/critical-thinking, topic/civic-education], contradicts: []}
+  - {id: prebunking-works, title: "Short prebunking videos help people spot manipulation", statement: "Short videos that explain manipulation techniques improved people's recognition of those techniques in six randomised studies and a field study on YouTube.", source: [roozenbeek2022psychological], source_url: null, note: null, supports: [topic/prebunking], contradicts: []}
+  - {id: heuristics-cause-biases, title: "Mental shortcuts cause systematic errors", statement: "People judging under uncertainty rely on a few mental shortcuts that are often useful but lead to systematic errors.", source: [tversky1974judgment], source_url: null, note: null, supports: [topic/cognitive-biases], contradicts: []}
+# case studies: case_of lists topic ids; sources lists work keys.
+case_studies:
+  - {id: vtaiwan, title: "vTaiwan (Taiwan)", summary: "An open consultation process in Taiwan with four stages, proposal, opinion, reflection and legislation; a facilitator leads discussions with the ORID method (objective, reflective, interpretive, decisional), and the opinion stage uses Pol.is to find opinion groups and agreement.", case_of: [digital-democracy, deliberative-democracy, civic-tech], sources: [hsiao2018vtaiwan, small2021polis]}
+  - {id: iran, title: "Iran: digital democracy under dictatorship", summary: "Iran as a case of online participation under an authoritarian state with organised propaganda, studied in the WLF project and proposed for deliberation research.", case_of: [digital-authoritarianism, digital-democracy, woman-life-freedom], sources: [kermani2023mahsaamini]}
