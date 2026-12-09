@@ -37,6 +37,14 @@ The questions, ideas and decisions behind OSOS, in the open.
 :::
 ::::
 
+## How the projects connect
+
+:::{figure} idea-map/projects.svg
+:alt: Graph of five OSOS projects. The propaganda paper depends on explaining propaganda, OSOS depends on the collaborative editor, the editor supports the paper and OSOS, and video explanations support the other three. Each project is a link.
+:align: center
+Which project needs or supports which. An arrow with "depends-on" means the project cannot finish without the other. Open the [Projects](projects.md) page for the details of each.
+:::
+
 Read the [vision](vision.md) for what we want to make possible, or the [roadmap](roadmap.md) for what is done and what comes next.
 
 OSOS is an early draft. Some pages are placeholders, and nothing is reviewed by a person unless it says so.

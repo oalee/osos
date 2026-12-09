@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 19:55+0000\n"
+"POT-Creation-Date: 2026-12-09 20:10+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -98,6 +98,29 @@ msgstr "**ایده‌ها و تصمیم‌ها**\n"
 #: index.md
 msgid "The questions, ideas and decisions behind OSOS, in the open."
 msgstr "پرسش‌ها، ایده‌ها و تصمیم‌های پشت اوسوس، در برابر چشم همه."
+
+#. type: Title ##
+#: index.md
+#, no-wrap
+msgid "How the projects connect"
+msgstr ""
+
+#. type: Plain text
+#: index.md
+msgid ""
+"Graph of five OSOS projects. The propaganda paper depends on explaining "
+"propaganda, OSOS depends on the collaborative editor, the editor supports "
+"the paper and OSOS, and video explanations support the other three. Each "
+"project is a link."
+msgstr ""
+
+#. type: Plain text
+#: index.md
+msgid ""
+"Which project needs or supports which. An arrow with \"depends-on\" means "
+"the project cannot finish without the other. Open the "
+"[Projects](projects.md) page for the details of each."
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text

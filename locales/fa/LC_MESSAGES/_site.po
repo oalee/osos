@@ -118,6 +118,10 @@ msgstr "درباره"
 msgid "Basics"
 msgstr ""
 
+#. myst.yml
+msgid "Idea map"
+msgstr ""
+
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid "Learn"
 #~ msgstr "بیاموزید"

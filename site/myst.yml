@@ -60,6 +60,18 @@ project:
               file: projects/wlf-propaganda/wlf-process-log.md
     - title: "Ideas & decisions"
       file: decisions.md
+    - title: "Idea map"
+      file: idea-map.md
+      children:
+        - {file: idea-map-questions.md, hidden: true}
+        - {file: idea-map-problems.md, hidden: true}
+        - {file: idea-map-ideas.md, hidden: true}
+        - {file: idea-map-decisions.md, hidden: true}
+        - {file: idea-map-project-osos.md, hidden: true}
+        - {file: idea-map-project-wlf-propaganda.md, hidden: true}
+        - {file: idea-map-project-explaining-propaganda.md, hidden: true}
+        - {file: idea-map-project-collaborative-editor.md, hidden: true}
+        - {file: idea-map-project-video-explanations.md, hidden: true}
     - title: "About OSOS"
       children:
         - file: vision.md
@@ -83,6 +95,8 @@ site:
       url: /projects/
     - title: "Ideas & decisions"
       url: /decisions/
+    - title: "Idea map"
+      url: /idea-map/
     - title: "Roadmap"
       url: /roadmap/
     - title: "About"

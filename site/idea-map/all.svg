@@ -1,0 +1,526 @@
+<svg role="img" aria-label="Graph of 30 items and 26 links, view &quot;All general records&quot;." width="1914pt" height="1556pt"
+ viewBox="0.00 0.00 1913.84 1556.13" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 1541.73)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-14.4,14.4 -14.4,-1541.73 1899.44,-1541.73 1899.44,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<title>video&#45;explanations</title>
+<g id="a_node1"><a xlink:href="/en/projects/" xlink:title="video&#45;explanations: Video explanations with AI (proposal); repository not created yet" target="_top">
+<polygon fill="#e3d6f2" stroke="#333333" stroke-width="2" points="208,-61.33 43,-61.33 43,-65.33 31,-65.33 31,-21.33 208,-21.33 208,-61.33"/>
+<polyline fill="none" stroke="#333333" stroke-width="2" points="31,-61.33 43,-61.33 "/>
+<text text-anchor="start" x="65" y="-46.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">project</text>
+<text text-anchor="start" x="110" y="-46.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (proposal)</text>
+<text text-anchor="start" x="41.5" y="-29.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Video explanations with AI</text>
+</a>
+</g>
+</g>
+<g id="node18" class="node">
+<title>osos/P&#45;005</title>
+<g id="a_node18"><a xlink:href="/en/decisions/#p-005" xlink:title="osos/P&#45;005: Explanations need narrated video (open)" target="_top">
+<polygon fill="#ffe3b3" stroke="#333333" points="628.48,-24.28 628.48,-58.38 546.09,-82.49 429.57,-82.49 347.17,-58.38 347.17,-24.28 429.57,-0.17 546.09,-0.17 628.48,-24.28"/>
+<text text-anchor="start" x="447.83" y="-53.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">P&#45;005</text>
+<text text-anchor="start" x="484.83" y="-53.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (open)</text>
+<text text-anchor="start" x="405.83" y="-36.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Explanations need narrated</text>
+<text text-anchor="start" x="471.33" y="-22.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">video</text>
+</a>
+</g>
+</g>
+<g id="edge26" class="edge">
+<title>video&#45;explanations&#45;&gt;osos/P&#45;005</title>
+<path fill="none" stroke="#555555" d="M208.24,-41.33C247.3,-41.33 294.39,-41.33 338.64,-41.33"/>
+<polygon fill="#555555" stroke="#555555" points="338.87,-44.13 346.87,-41.33 338.87,-38.53 338.87,-44.13"/>
+<text text-anchor="middle" x="293" y="-44.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">addresses</text>
+</g>
+<g id="node2" class="node">
+<title>osos/D&#45;011</title>
+<g id="a_node2"><a xlink:href="/en/decisions/#d-011" xlink:title="osos/D&#45;011: Retire the level&#45;tab explainers and the Learn view (planned)" target="_top">
+<polygon fill="#e3d6f2" stroke="#333333" points="933.08,-304.33 765.08,-304.33 765.08,-236.33 933.08,-236.33 933.08,-304.33"/>
+<text text-anchor="start" x="800.08" y="-289.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;011</text>
+<text text-anchor="start" x="837.08" y="-289.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (planned)</text>
+<text text-anchor="start" x="793.58" y="-272.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Retire the level&#45;tab</text>
+<text text-anchor="start" x="775.08" y="-258.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">explainers and the Learn</text>
+<text text-anchor="start" x="835.58" y="-244.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">view</text>
+</a>
+</g>
+</g>
+<g id="node3" class="node">
+<title>osos/I&#45;007</title>
+<g id="a_node3"><a xlink:href="/en/decisions/#i-007" xlink:title="osos/I&#45;007: Deliberative digital democracy: research and development (proposed)" target="_top">
+<path fill="#cfe1f7" stroke="#333333" d="M561.33,-467.33C561.33,-467.33 414.33,-467.33 414.33,-467.33 408.33,-467.33 402.33,-461.33 402.33,-455.33 402.33,-455.33 402.33,-411.33 402.33,-411.33 402.33,-405.33 408.33,-399.33 414.33,-399.33 414.33,-399.33 561.33,-399.33 561.33,-399.33 567.33,-399.33 573.33,-405.33 573.33,-411.33 573.33,-411.33 573.33,-455.33 573.33,-455.33 573.33,-461.33 567.33,-467.33 561.33,-467.33"/>
+<text text-anchor="start" x="437.83" y="-452.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">I&#45;007</text>
+<text text-anchor="start" x="468.83" y="-452.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (proposed)</text>
+<text text-anchor="start" x="433.83" y="-435.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Deliberative digital</text>
+<text text-anchor="start" x="412.83" y="-421.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">democracy: research and</text>
+<text text-anchor="start" x="450.33" y="-407.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">development</text>
+</a>
+</g>
+</g>
+<g id="node4" class="node">
+<title>osos/Q&#45;012</title>
+<g id="a_node4"><a xlink:href="/en/decisions/#q-012" xlink:title="osos/Q&#45;012: How is OSOS governed democratically? (open)" target="_top">
+<ellipse fill="#ffe3b3" stroke="#333333" cx="849.08" cy="-508.33" rx="112.36" ry="38.37"/>
+<text text-anchor="start" x="809.08" y="-520.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">Q&#45;012</text>
+<text text-anchor="start" x="847.08" y="-520.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (open)</text>
+<text text-anchor="start" x="780.08" y="-503.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">How is OSOS governed</text>
+<text text-anchor="start" x="803.58" y="-489.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">democratically?</text>
+</a>
+</g>
+</g>
+<g id="edge17" class="edge">
+<title>osos/I&#45;007&#45;&gt;osos/Q&#45;012</title>
+<path fill="none" stroke="#555555" d="M573.51,-451.01C624.82,-461.72 690.63,-475.46 744.96,-486.8"/>
+<polygon fill="#555555" stroke="#555555" points="744.49,-489.56 752.89,-488.46 745.63,-484.08 744.49,-489.56"/>
+<text text-anchor="middle" x="682.66" y="-483.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">addresses</text>
+</g>
+<g id="node9" class="node">
+<title>osos/I&#45;003</title>
+<g id="a_node9"><a xlink:href="/en/decisions/#i-003" xlink:title="osos/I&#45;003: Pol.is&#45;style deliberation (proposed)" target="_top">
+<path fill="#cfe1f7" stroke="#333333" d="M1214.51,-453.33C1214.51,-453.33 1081.51,-453.33 1081.51,-453.33 1075.51,-453.33 1069.51,-447.33 1069.51,-441.33 1069.51,-441.33 1069.51,-425.33 1069.51,-425.33 1069.51,-419.33 1075.51,-413.33 1081.51,-413.33 1081.51,-413.33 1214.51,-413.33 1214.51,-413.33 1220.51,-413.33 1226.51,-419.33 1226.51,-425.33 1226.51,-425.33 1226.51,-441.33 1226.51,-441.33 1226.51,-447.33 1220.51,-453.33 1214.51,-453.33"/>
+<text text-anchor="start" x="1098.01" y="-438.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">I&#45;003</text>
+<text text-anchor="start" x="1129.01" y="-438.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (proposed)</text>
+<text text-anchor="start" x="1080.01" y="-421.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Pol.is&#45;style deliberation</text>
+</a>
+</g>
+</g>
+<g id="edge18" class="edge">
+<title>osos/I&#45;007&#45;&gt;osos/I&#45;003</title>
+<path fill="none" stroke="#555555" d="M573.53,-433.33C699.4,-433.33 934.55,-433.33 1061.12,-433.33"/>
+<polygon fill="#555555" stroke="#555555" points="1061.29,-436.13 1069.29,-433.33 1061.29,-430.53 1061.29,-436.13"/>
+<text text-anchor="middle" x="849.08" y="-436.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">depends&#45;on</text>
+</g>
+<g id="node10" class="node">
+<title>osos/Q&#45;013</title>
+<g id="a_node10"><a xlink:href="/en/decisions/#q-013" xlink:title="osos/Q&#45;013: How can anyone be heard or propose an idea while sign&#45;up is closed? (open)" target="_top">
+<ellipse fill="#ffe3b3" stroke="#333333" cx="1470.28" cy="-396.33" rx="135.53" ry="48.17"/>
+<text text-anchor="start" x="1429.78" y="-415.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">Q&#45;013</text>
+<text text-anchor="start" x="1467.78" y="-415.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (open)</text>
+<text text-anchor="start" x="1384.28" y="-398.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">How can anyone be heard or</text>
+<text text-anchor="start" x="1404.28" y="-384.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">propose an idea while</text>
+<text text-anchor="start" x="1415.78" y="-370.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">sign&#45;up is closed?</text>
+</a>
+</g>
+</g>
+<g id="edge19" class="edge">
+<title>osos/I&#45;007&#45;&gt;osos/Q&#45;013</title>
+<path fill="none" stroke="#555555" d="M573.41,-427.8C686.42,-420.64 892.94,-408.37 1069.51,-402.33 1154.52,-399.42 1249.74,-397.93 1325.92,-397.15"/>
+<polygon fill="#555555" stroke="#555555" points="1326.2,-399.95 1334.17,-397.07 1326.14,-394.35 1326.2,-399.95"/>
+<text text-anchor="middle" x="1015.51" y="-409.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">depends&#45;on</text>
+</g>
+<g id="edge24" class="edge">
+<title>osos/Q&#45;012&#45;&gt;osos/I&#45;003</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M939.98,-485.62C978.54,-475.88 1023.39,-464.56 1061.46,-454.94"/>
+<polygon fill="#555555" stroke="#555555" points="1062.41,-457.59 1069.48,-452.92 1061.03,-452.16 1062.41,-457.59"/>
+<text text-anchor="middle" x="1015.51" y="-476.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">relates&#45;to</text>
+</g>
+<g id="node5" class="node">
+<title>osos/D&#45;001</title>
+<g id="a_node5"><a xlink:href="/en/decisions/#d-001" xlink:title="osos/D&#45;001: Interim audience levels (accepted)" target="_top">
+<polygon fill="#bfe6d3" stroke="#333333" points="197.5,-207.33 41.5,-207.33 41.5,-167.33 197.5,-167.33 197.5,-207.33"/>
+<text text-anchor="start" x="67" y="-192.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;001</text>
+<text text-anchor="start" x="104" y="-192.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (accepted)</text>
+<text text-anchor="start" x="51.5" y="-175.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Interim audience levels</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>osos/D&#45;001&#45;&gt;osos/D&#45;011</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M145.75,-207.49C185.67,-237.93 267.06,-294.3 347,-315.33 486.95,-352.14 655.64,-322.45 757.25,-296.93"/>
+<polygon fill="#555555" stroke="#555555" points="757.99,-299.63 765.05,-294.94 756.61,-294.2 757.99,-299.63"/>
+<text text-anchor="middle" x="487.83" y="-336.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">relates&#45;to</text>
+</g>
+<g id="node6" class="node">
+<title>osos/D&#45;007</title>
+<g id="a_node6"><a xlink:href="/en/decisions/#d-007" xlink:title="osos/D&#45;007: Levels × artifacts grid replaces the six layers (accepted)" target="_top">
+<polygon fill="#bfe6d3" stroke="#333333" points="564.33,-214.33 411.33,-214.33 411.33,-160.33 564.33,-160.33 564.33,-214.33"/>
+<text text-anchor="start" x="435.83" y="-199.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;007</text>
+<text text-anchor="start" x="472.83" y="-199.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (accepted)</text>
+<text text-anchor="start" x="425.33" y="-182.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Levels × artifacts grid</text>
+<text text-anchor="start" x="421.83" y="-168.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">replaces the six layers</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>osos/D&#45;001&#45;&gt;osos/D&#45;007</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M197.74,-187.33C257.91,-187.33 341.31,-187.33 403.08,-187.33"/>
+<polygon fill="#555555" stroke="#555555" points="403.26,-190.13 411.26,-187.33 403.26,-184.53 403.26,-190.13"/>
+<text text-anchor="middle" x="293" y="-190.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">relates&#45;to</text>
+</g>
+<g id="node20" class="node">
+<title>osos/Q&#45;001</title>
+<g id="a_node20"><a xlink:href="/en/decisions/#q-001" xlink:title="osos/Q&#45;001: Which method defines audience levels? (answered)" target="_top">
+<ellipse fill="#cdebc8" stroke="#333333" cx="849.08" cy="-168.33" rx="107.46" ry="38.37"/>
+<text text-anchor="start" x="794.58" y="-180.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">Q&#45;001</text>
+<text text-anchor="start" x="832.58" y="-180.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (answered)</text>
+<text text-anchor="start" x="783.08" y="-163.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Which method defines</text>
+<text text-anchor="start" x="799.58" y="-149.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">audience levels?</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>osos/D&#45;001&#45;&gt;osos/Q&#45;001</title>
+<path fill="none" stroke="#555555" stroke-width="2" d="M192.26,-167.3C236.48,-156.01 294.56,-143.05 347,-137.33 471.44,-123.76 503.78,-128.55 628.66,-137.33 666.39,-139.98 707.5,-145.17 743.83,-150.55"/>
+<polygon fill="#555555" stroke="#555555" stroke-width="2" points="743.67,-153.36 751.99,-151.78 744.5,-147.82 743.67,-153.36"/>
+<text text-anchor="middle" x="487.83" y="-140.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">answers</text>
+</g>
+<g id="edge4" class="edge">
+<title>osos/D&#45;007&#45;&gt;osos/D&#45;011</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M564.58,-204.83C620.73,-217.8 697.51,-235.54 757.01,-249.29"/>
+<polygon fill="#555555" stroke="#555555" points="756.49,-252.04 764.91,-251.11 757.75,-246.59 756.49,-252.04"/>
+<text text-anchor="middle" x="682.66" y="-242.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">relates&#45;to</text>
+</g>
+<g id="edge5" class="edge">
+<title>osos/D&#45;007&#45;&gt;osos/Q&#45;001</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M564.73,-183.14C592.68,-181.6 624.61,-179.87 653.66,-178.33 679.81,-176.94 707.94,-175.48 734.46,-174.11"/>
+<polygon fill="#555555" stroke="#555555" points="734.79,-176.9 742.63,-173.69 734.5,-171.31 734.79,-176.9"/>
+<text text-anchor="middle" x="682.66" y="-181.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">relates&#45;to</text>
+</g>
+<g id="node7" class="node">
+<title>osos/D&#45;013</title>
+<g id="a_node7"><a xlink:href="/en/decisions/#d-013" xlink:title="osos/D&#45;013: Idea map from a graph file in Git (planned)" target="_top">
+<polygon fill="#e3d6f2" stroke="#333333" points="576.33,-646.33 399.33,-646.33 399.33,-592.33 576.33,-592.33 576.33,-646.33"/>
+<text text-anchor="start" x="439.33" y="-631.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;013</text>
+<text text-anchor="start" x="476.33" y="-631.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (planned)</text>
+<text text-anchor="start" x="409.83" y="-614.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Idea map from a graph file</text>
+<text text-anchor="start" x="472.83" y="-600.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">in Git</text>
+</a>
+</g>
+</g>
+<g id="node17" class="node">
+<title>osos/I&#45;010</title>
+<g id="a_node17"><a xlink:href="/en/decisions/#i-010" xlink:title="osos/I&#45;010: Idea map (proposed)" target="_top">
+<path fill="#cfe1f7" stroke="#333333" d="M897.58,-644.33C897.58,-644.33 800.58,-644.33 800.58,-644.33 794.58,-644.33 788.58,-638.33 788.58,-632.33 788.58,-632.33 788.58,-616.33 788.58,-616.33 788.58,-610.33 794.58,-604.33 800.58,-604.33 800.58,-604.33 897.58,-604.33 897.58,-604.33 903.58,-604.33 909.58,-610.33 909.58,-616.33 909.58,-616.33 909.58,-632.33 909.58,-632.33 909.58,-638.33 903.58,-644.33 897.58,-644.33"/>
+<text text-anchor="start" x="799.08" y="-629.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">I&#45;010</text>
+<text text-anchor="start" x="830.08" y="-629.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (proposed)</text>
+<text text-anchor="start" x="821.58" y="-612.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Idea map</text>
+</a>
+</g>
+</g>
+<g id="edge6" class="edge">
+<title>osos/D&#45;013&#45;&gt;osos/I&#45;010</title>
+<path fill="none" stroke="#555555" stroke-width="2" d="M576.71,-620.55C639.38,-621.43 722.4,-622.58 780.05,-623.38"/>
+<polygon fill="#555555" stroke="#555555" stroke-width="2" points="780.32,-626.19 788.36,-623.5 780.4,-620.59 780.32,-626.19"/>
+<text text-anchor="middle" x="682.66" y="-626.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">answers</text>
+</g>
+<g id="node8" class="node">
+<title>osos/D&#45;018</title>
+<g id="a_node8"><a xlink:href="/en/decisions/#d-018" xlink:title="osos/D&#45;018: Open finances per project (planned)" target="_top">
+<polygon fill="#e3d6f2" stroke="#333333" points="206.5,-708.33 32.5,-708.33 32.5,-668.33 206.5,-668.33 206.5,-708.33"/>
+<text text-anchor="start" x="70.5" y="-693.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;018</text>
+<text text-anchor="start" x="107.5" y="-693.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (planned)</text>
+<text text-anchor="start" x="42.5" y="-676.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Open finances per project</text>
+</a>
+</g>
+</g>
+<g id="edge13" class="edge">
+<title>osos/I&#45;003&#45;&gt;osos/Q&#45;013</title>
+<path fill="none" stroke="#555555" d="M1226.54,-424.37C1258.47,-420.68 1296.43,-416.3 1332.73,-412.11"/>
+<polygon fill="#555555" stroke="#555555" points="1333.31,-414.86 1340.94,-411.16 1332.67,-409.29 1333.31,-414.86"/>
+<text text-anchor="middle" x="1280.51" y="-425.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">depends&#45;on</text>
+</g>
+<g id="node11" class="node">
+<title>osos/D&#45;003</title>
+<g id="a_node11"><a xlink:href="/en/decisions/#d-003" xlink:title="osos/D&#45;003: No GitHub account needed to take part (email or ORCID planned) (accepted)" target="_top">
+<polygon fill="#bfe6d3" stroke="#333333" points="1885.04,-430.33 1702.04,-430.33 1702.04,-362.33 1885.04,-362.33 1885.04,-430.33"/>
+<text text-anchor="start" x="1741.54" y="-415.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;003</text>
+<text text-anchor="start" x="1778.54" y="-415.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (accepted)</text>
+<text text-anchor="start" x="1712.54" y="-398.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">No GitHub account needed</text>
+<text text-anchor="start" x="1732.54" y="-384.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">to take part (email or</text>
+<text text-anchor="start" x="1744.54" y="-370.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">ORCID planned)</text>
+</a>
+</g>
+</g>
+<g id="edge25" class="edge">
+<title>osos/Q&#45;013&#45;&gt;osos/D&#45;003</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M1606.13,-396.33C1635.51,-396.33 1666.07,-396.33 1693.75,-396.33"/>
+<polygon fill="#555555" stroke="#555555" points="1693.85,-399.13 1701.85,-396.33 1693.85,-393.53 1693.85,-399.13"/>
+<text text-anchor="middle" x="1654.04" y="-399.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">relates&#45;to</text>
+</g>
+<g id="node12" class="node">
+<title>osos/D&#45;014</title>
+<g id="a_node12"><a xlink:href="/en/decisions/#d-014" xlink:title="osos/D&#45;014: Projects are peers with typed relations and stable slugs (planned)" target="_top">
+<polygon fill="#e3d6f2" stroke="#333333" points="206.5,-888.33 32.5,-888.33 32.5,-820.33 206.5,-820.33 206.5,-888.33"/>
+<text text-anchor="start" x="70.5" y="-873.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;014</text>
+<text text-anchor="start" x="107.5" y="-873.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (planned)</text>
+<text text-anchor="start" x="50.5" y="-856.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Projects are peers with</text>
+<text text-anchor="start" x="42.5" y="-842.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">typed relations and stable</text>
+<text text-anchor="start" x="103.5" y="-828.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">slugs</text>
+</a>
+</g>
+</g>
+<g id="node19" class="node">
+<title>osos/P&#45;006</title>
+<g id="a_node19"><a xlink:href="/en/decisions/#p-006" xlink:title="osos/P&#45;006: The sidebar project list does not make sense (open)" target="_top">
+<polygon fill="#ffe3b3" stroke="#333333" points="607.12,-747.28 607.12,-781.38 537.24,-805.49 438.41,-805.49 368.53,-781.38 368.53,-747.28 438.41,-723.17 537.24,-723.17 607.12,-747.28"/>
+<text text-anchor="start" x="447.83" y="-776.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">P&#45;006</text>
+<text text-anchor="start" x="484.83" y="-776.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (open)</text>
+<text text-anchor="start" x="419.83" y="-759.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">The sidebar project list</text>
+<text text-anchor="start" x="424.33" y="-745.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">does not make sense</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<title>osos/D&#45;014&#45;&gt;osos/P&#45;006</title>
+<path fill="none" stroke="#555555" d="M206.85,-833.12C258.87,-820.34 325.5,-803.96 380.71,-790.4"/>
+<polygon fill="#555555" stroke="#555555" points="381.67,-793.05 388.77,-788.42 380.34,-787.61 381.67,-793.05"/>
+<text text-anchor="middle" x="293" y="-820.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">addresses</text>
+</g>
+<g id="node22" class="node">
+<title>osos/D&#45;004</title>
+<g id="a_node22"><a xlink:href="/en/decisions/#d-004" xlink:title="osos/D&#45;004: Platform first; project #0 is OSOS itself (accepted)" target="_top">
+<polygon fill="#bfe6d3" stroke="#333333" points="568.33,-881.33 407.33,-881.33 407.33,-827.33 568.33,-827.33 568.33,-881.33"/>
+<text text-anchor="start" x="435.83" y="-866.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;004</text>
+<text text-anchor="start" x="472.83" y="-866.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (accepted)</text>
+<text text-anchor="start" x="417.83" y="-849.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Platform first; project #0</text>
+<text text-anchor="start" x="447.33" y="-835.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">is OSOS itself</text>
+</a>
+</g>
+</g>
+<g id="edge8" class="edge">
+<title>osos/D&#45;014&#45;&gt;osos/D&#45;004</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M206.85,-854.33C264.83,-854.33 340.98,-854.33 399.22,-854.33"/>
+<polygon fill="#555555" stroke="#555555" points="399.31,-857.13 407.31,-854.33 399.31,-851.53 399.31,-857.13"/>
+<text text-anchor="middle" x="293" y="-857.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">supersedes</text>
+</g>
+<g id="node13" class="node">
+<title>osos/I&#45;002</title>
+<g id="a_node13"><a xlink:href="/en/decisions/#i-002" xlink:title="osos/I&#45;002: Questions, ideas and decisions with version history for everything (proposed)" target="_top">
+<path fill="#cfe1f7" stroke="#333333" d="M183,-978.33C183,-978.33 56,-978.33 56,-978.33 50,-978.33 44,-972.33 44,-966.33 44,-966.33 44,-922.33 44,-922.33 44,-916.33 50,-910.33 56,-910.33 56,-910.33 183,-910.33 183,-910.33 189,-910.33 195,-916.33 195,-922.33 195,-922.33 195,-966.33 195,-966.33 195,-972.33 189,-978.33 183,-978.33"/>
+<text text-anchor="start" x="69.5" y="-963.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">I&#45;002</text>
+<text text-anchor="start" x="100.5" y="-963.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (proposed)</text>
+<text text-anchor="start" x="56.5" y="-946.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Questions, ideas and</text>
+<text text-anchor="start" x="54.5" y="-932.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">decisions with version</text>
+<text text-anchor="start" x="58" y="-918.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">history for everything</text>
+</a>
+</g>
+</g>
+<g id="node26" class="node">
+<title>osos/D&#45;020</title>
+<g id="a_node26"><a xlink:href="/en/decisions/#d-020" xlink:title="osos/D&#45;020: A living design document in Git (planned)" target="_top">
+<polygon fill="#e3d6f2" stroke="#333333" points="572.83,-971.33 402.83,-971.33 402.83,-917.33 572.83,-917.33 572.83,-971.33"/>
+<text text-anchor="start" x="438.83" y="-956.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;020</text>
+<text text-anchor="start" x="475.83" y="-956.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (planned)</text>
+<text text-anchor="start" x="412.83" y="-939.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">A living design document</text>
+<text text-anchor="start" x="472.33" y="-925.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">in Git</text>
+</a>
+</g>
+</g>
+<g id="edge12" class="edge">
+<title>osos/I&#45;002&#45;&gt;osos/D&#45;020</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M195.07,-944.33C252.73,-944.33 332.86,-944.33 394.56,-944.33"/>
+<polygon fill="#555555" stroke="#555555" points="394.76,-947.13 402.76,-944.33 394.76,-941.53 394.76,-947.13"/>
+<text text-anchor="middle" x="293" y="-947.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">relates&#45;to</text>
+</g>
+<g id="node14" class="node">
+<title>osos/I&#45;004</title>
+<g id="a_node14"><a xlink:href="/en/decisions/#i-004" xlink:title="osos/I&#45;004: A history of what we know, with certainty levels (proposed)" target="_top">
+<path fill="#cfe1f7" stroke="#333333" d="M564.33,-1103.33C564.33,-1103.33 411.33,-1103.33 411.33,-1103.33 405.33,-1103.33 399.33,-1097.33 399.33,-1091.33 399.33,-1091.33 399.33,-1061.33 399.33,-1061.33 399.33,-1055.33 405.33,-1049.33 411.33,-1049.33 411.33,-1049.33 564.33,-1049.33 564.33,-1049.33 570.33,-1049.33 576.33,-1055.33 576.33,-1061.33 576.33,-1061.33 576.33,-1091.33 576.33,-1091.33 576.33,-1097.33 570.33,-1103.33 564.33,-1103.33"/>
+<text text-anchor="start" x="437.83" y="-1088.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">I&#45;004</text>
+<text text-anchor="start" x="468.83" y="-1088.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (proposed)</text>
+<text text-anchor="start" x="409.83" y="-1071.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">A history of what we know,</text>
+<text text-anchor="start" x="430.33" y="-1057.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">with certainty levels</text>
+</a>
+</g>
+</g>
+<g id="node21" class="node">
+<title>osos/Q&#45;009</title>
+<g id="a_node21"><a xlink:href="/en/decisions/#q-009" xlink:title="osos/Q&#45;009: Certainty ratings (open)" target="_top">
+<ellipse fill="#ffe3b3" stroke="#333333" cx="849.08" cy="-1034.33" rx="82.96" ry="28.07"/>
+<text text-anchor="start" x="809.08" y="-1039.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">Q&#45;009</text>
+<text text-anchor="start" x="847.08" y="-1039.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (open)</text>
+<text text-anchor="start" x="801.08" y="-1022.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Certainty ratings</text>
+</a>
+</g>
+</g>
+<g id="edge14" class="edge">
+<title>osos/I&#45;004&#45;&gt;osos/Q&#45;009</title>
+<path fill="none" stroke="#555555" d="M576.71,-1066.06C633.24,-1059.45 706.33,-1050.9 762.42,-1044.34"/>
+<polygon fill="#555555" stroke="#555555" points="762.95,-1047.1 770.57,-1043.39 762.3,-1041.54 762.95,-1047.1"/>
+<text text-anchor="middle" x="682.66" y="-1059.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">depends&#45;on</text>
+</g>
+<g id="node15" class="node">
+<title>osos/I&#45;006</title>
+<g id="a_node15"><a xlink:href="/en/decisions/#i-006" xlink:title="osos/I&#45;006: Living knowledge (proposed)" target="_top">
+<path fill="#cfe1f7" stroke="#333333" d="M169,-1063.33C169,-1063.33 70,-1063.33 70,-1063.33 64,-1063.33 58,-1057.33 58,-1051.33 58,-1051.33 58,-1035.33 58,-1035.33 58,-1029.33 64,-1023.33 70,-1023.33 70,-1023.33 169,-1023.33 169,-1023.33 175,-1023.33 181,-1029.33 181,-1035.33 181,-1035.33 181,-1051.33 181,-1051.33 181,-1057.33 175,-1063.33 169,-1063.33"/>
+<text text-anchor="start" x="69.5" y="-1048.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">I&#45;006</text>
+<text text-anchor="start" x="100.5" y="-1048.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (proposed)</text>
+<text text-anchor="start" x="68.5" y="-1031.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Living knowledge</text>
+</a>
+</g>
+</g>
+<g id="edge15" class="edge">
+<title>osos/I&#45;006&#45;&gt;osos/I&#45;004</title>
+<path fill="none" stroke="#555555" d="M181.4,-1048.82C238.49,-1053.96 324.74,-1061.73 391.04,-1067.7"/>
+<polygon fill="#555555" stroke="#555555" points="390.8,-1070.49 399.02,-1068.42 391.3,-1064.91 390.8,-1070.49"/>
+<text text-anchor="middle" x="293" y="-1063.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">depends&#45;on</text>
+</g>
+<g id="edge16" class="edge">
+<title>osos/I&#45;006&#45;&gt;osos/Q&#45;009</title>
+<path fill="none" stroke="#555555" d="M181.47,-1037.51C227.03,-1033.46 290.85,-1028.43 347,-1026.33 472.09,-1021.64 503.5,-1024.05 628.66,-1026.33 671.36,-1027.11 718.71,-1028.74 758.46,-1030.32"/>
+<polygon fill="#555555" stroke="#555555" points="758.72,-1033.14 766.82,-1030.66 758.94,-1027.54 758.72,-1033.14"/>
+<text text-anchor="middle" x="487.83" y="-1029.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">depends&#45;on</text>
+</g>
+<g id="node16" class="node">
+<title>osos/I&#45;008</title>
+<g id="a_node16"><a xlink:href="/en/decisions/#i-008" xlink:title="osos/I&#45;008: A constitution: professional legal text plus a plain version (proposed)" target="_top">
+<path fill="#cfe1f7" stroke="#333333" d="M550.83,-570.33C550.83,-570.33 424.83,-570.33 424.83,-570.33 418.83,-570.33 412.83,-564.33 412.83,-558.33 412.83,-558.33 412.83,-514.33 412.83,-514.33 412.83,-508.33 418.83,-502.33 424.83,-502.33 424.83,-502.33 550.83,-502.33 550.83,-502.33 556.83,-502.33 562.83,-508.33 562.83,-514.33 562.83,-514.33 562.83,-558.33 562.83,-558.33 562.83,-564.33 556.83,-570.33 550.83,-570.33"/>
+<text text-anchor="start" x="437.33" y="-555.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">I&#45;008</text>
+<text text-anchor="start" x="468.33" y="-555.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (proposed)</text>
+<text text-anchor="start" x="445.33" y="-538.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">A constitution:</text>
+<text text-anchor="start" x="422.83" y="-524.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">professional legal text</text>
+<text text-anchor="start" x="430.33" y="-510.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">plus a plain version</text>
+</a>
+</g>
+</g>
+<g id="edge20" class="edge">
+<title>osos/I&#45;008&#45;&gt;osos/Q&#45;012</title>
+<path fill="none" stroke="#555555" d="M562.93,-533.51C606.32,-531.56 662.15,-528.56 711.66,-524.33 719.32,-523.67 727.22,-522.93 735.17,-522.13"/>
+<polygon fill="#555555" stroke="#555555" points="735.46,-524.92 743.13,-521.31 734.89,-519.35 735.46,-524.92"/>
+<text text-anchor="middle" x="682.66" y="-532.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">addresses</text>
+</g>
+<g id="edge21" class="edge">
+<title>osos/I&#45;008&#45;&gt;osos/Q&#45;012</title>
+<path fill="none" stroke="#555555" d="M563.19,-521.6C591.4,-516.69 623.89,-511.83 653.66,-509.33 677.86,-507.3 703.82,-506.33 728.64,-505.99"/>
+<polygon fill="#555555" stroke="#555555" points="728.68,-508.79 736.65,-505.9 728.62,-503.19 728.68,-508.79"/>
+<text text-anchor="middle" x="682.66" y="-512.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">depends&#45;on</text>
+</g>
+<g id="edge23" class="edge">
+<title>osos/I&#45;010&#45;&gt;osos/D&#45;013</title>
+<path fill="none" stroke="#555555" d="M788.5,-614.21C764.68,-610.64 736.94,-607.08 711.66,-605.33 670.05,-602.45 624.05,-604.46 584.71,-607.76"/>
+<polygon fill="#555555" stroke="#555555" points="584.14,-605 576.42,-608.49 584.63,-610.58 584.14,-605"/>
+<text text-anchor="middle" x="682.66" y="-608.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">depends&#45;on</text>
+</g>
+<g id="node23" class="node">
+<title>osos/D&#45;015</title>
+<g id="a_node23"><a xlink:href="/en/decisions/#d-015" xlink:title="osos/D&#45;015: Navigation and three views: read, source and history, paper (planned)" target="_top">
+<polygon fill="#e3d6f2" stroke="#333333" points="199.5,-798.33 39.5,-798.33 39.5,-730.33 199.5,-730.33 199.5,-798.33"/>
+<text text-anchor="start" x="70.5" y="-783.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;015</text>
+<text text-anchor="start" x="107.5" y="-783.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (planned)</text>
+<text text-anchor="start" x="58.5" y="-766.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Navigation and three</text>
+<text text-anchor="start" x="49.5" y="-752.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">views: read, source and</text>
+<text text-anchor="start" x="79" y="-738.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">history, paper</text>
+</a>
+</g>
+</g>
+<g id="edge9" class="edge">
+<title>osos/D&#45;015&#45;&gt;osos/P&#45;006</title>
+<path fill="none" stroke="#555555" d="M199.54,-764.33C246.35,-764.33 306.76,-764.33 360.09,-764.33"/>
+<polygon fill="#555555" stroke="#555555" points="360.24,-767.13 368.24,-764.33 360.24,-761.53 360.24,-767.13"/>
+<text text-anchor="middle" x="293" y="-767.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">addresses</text>
+</g>
+<g id="node24" class="node">
+<title>osos/D&#45;017</title>
+<g id="a_node24"><a xlink:href="/en/decisions/#d-017" xlink:title="osos/D&#45;017: Every project has its own Git repository, proposal and measurable deliverables (planned)" target="_top">
+<polygon fill="#e3d6f2" stroke="#333333" points="203.5,-1153.33 35.5,-1153.33 35.5,-1085.33 203.5,-1085.33 203.5,-1153.33"/>
+<text text-anchor="start" x="70.5" y="-1138.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;017</text>
+<text text-anchor="start" x="107.5" y="-1138.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (planned)</text>
+<text text-anchor="start" x="45.5" y="-1121.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Every project has its own</text>
+<text text-anchor="start" x="50.5" y="-1107.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Git repository, proposal</text>
+<text text-anchor="start" x="65" y="-1093.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">and measurable…</text>
+</a>
+</g>
+</g>
+<g id="node25" class="node">
+<title>osos/D&#45;019</title>
+<g id="a_node25"><a xlink:href="/en/decisions/#d-019" xlink:title="osos/D&#45;019: Public visual views built from Git at publish (planned)" target="_top">
+<polygon fill="#e3d6f2" stroke="#333333" points="199.5,-646.33 39.5,-646.33 39.5,-592.33 199.5,-592.33 199.5,-646.33"/>
+<text text-anchor="start" x="70.5" y="-631.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;019</text>
+<text text-anchor="start" x="107.5" y="-631.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (planned)</text>
+<text text-anchor="start" x="49.5" y="-614.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Public visual views built</text>
+<text text-anchor="start" x="65.5" y="-600.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">from Git at publish</text>
+</a>
+</g>
+</g>
+<g id="edge10" class="edge">
+<title>osos/D&#45;019&#45;&gt;osos/D&#45;013</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M199.54,-619.33C255.68,-619.33 331.38,-619.33 390.97,-619.33"/>
+<polygon fill="#555555" stroke="#555555" points="391.27,-622.13 399.27,-619.33 391.27,-616.53 391.27,-622.13"/>
+<text text-anchor="middle" x="293" y="-622.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">relates&#45;to</text>
+</g>
+<g id="node27" class="node">
+<title>osos/D&#45;021</title>
+<g id="a_node27"><a xlink:href="/en/decisions/#d-021" xlink:title="osos/D&#45;021: English first, Farsi when the author asks (planned)" target="_top">
+<polygon fill="#e3d6f2" stroke="#333333" points="201,-1229.33 38,-1229.33 38,-1175.33 201,-1175.33 201,-1229.33"/>
+<text text-anchor="start" x="71" y="-1214.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;021</text>
+<text text-anchor="start" x="108" y="-1214.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (planned)</text>
+<text text-anchor="start" x="48.5" y="-1197.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">English first, Farsi when</text>
+<text text-anchor="start" x="73.5" y="-1183.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">the author asks</text>
+</a>
+</g>
+</g>
+<g id="node28" class="node">
+<title>osos/D&#45;022</title>
+<g id="a_node28"><a xlink:href="/en/decisions/#d-022" xlink:title="osos/D&#45;022: Explain from the basics: science, open science, open source, then both (planned)" target="_top">
+<polygon fill="#e3d6f2" stroke="#333333" points="568.83,-304.33 406.83,-304.33 406.83,-236.33 568.83,-236.33 568.83,-304.33"/>
+<text text-anchor="start" x="438.83" y="-289.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">D&#45;022</text>
+<text text-anchor="start" x="475.83" y="-289.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (planned)</text>
+<text text-anchor="start" x="416.83" y="-272.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Explain from the basics:</text>
+<text text-anchor="start" x="419.83" y="-258.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">science, open science,</text>
+<text text-anchor="start" x="419.33" y="-244.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">open source, then both</text>
+</a>
+</g>
+</g>
+<g id="edge11" class="edge">
+<title>osos/D&#45;022&#45;&gt;osos/D&#45;011</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M569,-270.33C624.7,-270.33 699.03,-270.33 756.97,-270.33"/>
+<polygon fill="#555555" stroke="#555555" points="757.03,-273.13 765.03,-270.33 757.03,-267.53 757.03,-273.13"/>
+<text text-anchor="middle" x="682.66" y="-273.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">relates&#45;to</text>
+</g>
+<g id="node29" class="node">
+<title>osos/I&#45;005</title>
+<g id="a_node29"><a xlink:href="/en/decisions/#i-005" xlink:title="osos/I&#45;005: Verification process (proposed)" target="_top">
+<path fill="#cfe1f7" stroke="#333333" d="M176,-1291.33C176,-1291.33 63,-1291.33 63,-1291.33 57,-1291.33 51,-1285.33 51,-1279.33 51,-1279.33 51,-1263.33 51,-1263.33 51,-1257.33 57,-1251.33 63,-1251.33 63,-1251.33 176,-1251.33 176,-1251.33 182,-1251.33 188,-1257.33 188,-1263.33 188,-1263.33 188,-1279.33 188,-1279.33 188,-1285.33 182,-1291.33 176,-1291.33"/>
+<text text-anchor="start" x="69.5" y="-1276.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">I&#45;005</text>
+<text text-anchor="start" x="100.5" y="-1276.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (proposed)</text>
+<text text-anchor="start" x="61.5" y="-1259.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Verification process</text>
+</a>
+</g>
+</g>
+<g id="node30" class="node">
+<title>osos/I&#45;009</title>
+<g id="a_node30"><a xlink:href="/en/decisions/#i-009" xlink:title="osos/I&#45;009: Democratic social media, ranked for civic solutions and common ground (proposed)" target="_top">
+<path fill="#cfe1f7" stroke="#333333" d="M191.5,-467.33C191.5,-467.33 47.5,-467.33 47.5,-467.33 41.5,-467.33 35.5,-461.33 35.5,-455.33 35.5,-455.33 35.5,-411.33 35.5,-411.33 35.5,-405.33 41.5,-399.33 47.5,-399.33 47.5,-399.33 191.5,-399.33 191.5,-399.33 197.5,-399.33 203.5,-405.33 203.5,-411.33 203.5,-411.33 203.5,-455.33 203.5,-455.33 203.5,-461.33 197.5,-467.33 191.5,-467.33"/>
+<text text-anchor="start" x="69" y="-452.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">I&#45;009</text>
+<text text-anchor="start" x="100" y="-452.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (proposed)</text>
+<text text-anchor="start" x="45.5" y="-435.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Democratic social media,</text>
+<text text-anchor="start" x="45.5" y="-421.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">ranked for civic solutions</text>
+<text text-anchor="start" x="58" y="-407.93" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">and common ground</text>
+</a>
+</g>
+</g>
+<g id="edge22" class="edge">
+<title>osos/I&#45;009&#45;&gt;osos/I&#45;007</title>
+<path fill="none" stroke="#555555" d="M203.63,-433.33C260.28,-433.33 335.35,-433.33 393.97,-433.33"/>
+<polygon fill="#555555" stroke="#555555" points="394.13,-436.13 402.13,-433.33 394.13,-430.53 394.13,-436.13"/>
+<text text-anchor="middle" x="293" y="-436.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">depends&#45;on</text>
+</g>
+<g id="node31" class="node">
+<title>legend</title>
+<text text-anchor="start" x="14.5" y="-1510.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00">Legend</text>
+<text text-anchor="start" x="14.5" y="-1489.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">Shape = kind:</text>
+<text text-anchor="start" x="14.5" y="-1469.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">ellipse = question · octagon = problem</text>
+<text text-anchor="start" x="14.5" y="-1449.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">rounded box = idea · box = decision</text>
+<text text-anchor="start" x="14.5" y="-1429.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">tab = project</text>
+<text text-anchor="start" x="14.5" y="-1409.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">Colour and the word in each node = status:</text>
+<polygon fill="#ffe3b3" stroke="transparent" points="11.5,-1381.33 11.5,-1401.33 89.5,-1401.33 89.5,-1381.33 11.5,-1381.33"/>
+<polygon fill="none" stroke="#333333" points="11.5,-1381.33 11.5,-1401.33 89.5,-1401.33 89.5,-1381.33 11.5,-1381.33"/>
+<text text-anchor="start" x="38" y="-1388.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">open</text>
+<polygon fill="#cdebc8" stroke="transparent" points="91.5,-1381.33 91.5,-1401.33 159.5,-1401.33 159.5,-1381.33 91.5,-1381.33"/>
+<polygon fill="none" stroke="#333333" points="91.5,-1381.33 91.5,-1401.33 159.5,-1401.33 159.5,-1381.33 91.5,-1381.33"/>
+<text text-anchor="start" x="102" y="-1388.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">answered</text>
+<polygon fill="#cfe1f7" stroke="transparent" points="161.5,-1381.33 161.5,-1401.33 228.5,-1401.33 228.5,-1381.33 161.5,-1381.33"/>
+<polygon fill="none" stroke="#333333" points="161.5,-1381.33 161.5,-1401.33 228.5,-1401.33 228.5,-1381.33 161.5,-1381.33"/>
+<text text-anchor="start" x="172" y="-1388.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">proposed</text>
+<polygon fill="#bfe6d3" stroke="transparent" points="11.5,-1359.33 11.5,-1379.33 89.5,-1379.33 89.5,-1359.33 11.5,-1359.33"/>
+<polygon fill="none" stroke="#333333" points="11.5,-1359.33 11.5,-1379.33 89.5,-1379.33 89.5,-1359.33 11.5,-1359.33"/>
+<text text-anchor="start" x="28.5" y="-1366.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">accepted</text>
+<polygon fill="#e3d6f2" stroke="transparent" points="91.5,-1359.33 91.5,-1379.33 159.5,-1379.33 159.5,-1359.33 91.5,-1359.33"/>
+<polygon fill="none" stroke="#333333" points="91.5,-1359.33 91.5,-1379.33 159.5,-1379.33 159.5,-1359.33 91.5,-1359.33"/>
+<text text-anchor="start" x="106" y="-1366.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">planned</text>
+<polygon fill="#cdebc8" stroke="transparent" points="161.5,-1359.33 161.5,-1379.33 228.5,-1379.33 228.5,-1359.33 161.5,-1359.33"/>
+<polygon fill="none" stroke="#333333" points="161.5,-1359.33 161.5,-1379.33 228.5,-1379.33 228.5,-1359.33 161.5,-1359.33"/>
+<text text-anchor="start" x="174.5" y="-1366.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">resolved</text>
+<text text-anchor="start" x="14.5" y="-1345.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">Projects: idea · proposal · active</text>
+<text text-anchor="start" x="14.5" y="-1325.53" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">Arrow label = type of link</text>
+</g>
+</g>
+</svg>

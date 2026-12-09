@@ -26,6 +26,11 @@ sg docker -c "docker build -q -t osos-i18n $ROOT/i18n" >/dev/null
 
 python3 "$ROOT/tools/ux-lint.py"   # UX rules: no tab-sets, figures with alt+caption, Basics pages short and plain
 
+# 0b. idea map: validate site/map/graph.yml against site/decisions.md (exit 1 stops the build), then generate the SVGs,
+#     graph.json and the idea-map pages (dot comes from the host, else from the osos-i18n image)
+python3 "$ROOT/tools/idea_map.py" --check
+python3 "$ROOT/tools/idea_map.py"
+
 # 1. project pages come from each project's own repository; PO files follow the English pages
 rsync -a --delete --exclude _build /home/al/claude/osos-projects/wlf-propaganda/paper/ "$ROOT/site/projects/wlf-propaganda/"
 i18n i18n/i18n.py update            # new/changed English sentences become untranslated/fuzzy in locales/*
@@ -53,7 +58,7 @@ python3 "$ROOT/tools/nav_json.py" "$DIST"
 python3 "$ROOT/tools/llms_txt.py" "$DIST"
 # sources read by the MCP server (the container mounts only the built folder, read-only)
 mkdir -p "$DIST/mcp-src"
-cp "$ROOT/site/decisions.md" "$ROOT/site/levels.yml" "$DIST/mcp-src/"
+cp "$ROOT/site/decisions.md" "$ROOT/site/levels.yml" "$ROOT/site/idea-map/graph.json" "$DIST/mcp-src/"
 
 # 5. shared static files: assets (font, i18n.js/css), AI provenance prompts, the /learn/ redirect page
 # provenance/ is copied verbatim (never rewritten) to /provenance-files/; /provenance/ is only a redirect to the Provenance page
@@ -61,6 +66,9 @@ mkdir -p "$DIST/provenance-files" "$DIST/learn"
 cp -r "$ROOT/assets" "$DIST/assets"
 cp -r "$ROOT/provenance/." "$DIST/provenance-files/"
 cp -r "$ROOT/learn/." "$DIST/learn/"
+# idea map SVGs, standalone (the "View full size" links); the pages inline the same files
+mkdir -p "$DIST/idea-map"
+cp "$ROOT"/site/idea-map/*.svg "$DIST/idea-map/"
 
 # 6. restart preview (serves site/_build/html)
 sg docker -c "docker restart osos-site"

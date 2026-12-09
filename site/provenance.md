@@ -72,6 +72,7 @@ See also: [the initial plan](/provenance/initial-plan.md) and [the author's inst
 | 2026-12-09T19:40:55 | follow-up | Fold levels page into Q-001/D-001 record | (same worker) | [30-followup-1.md](/provenance/prompts/30-followup-1.md) |
 | 2026-12-09T19:41:04 | follow-up | Answers are built from claims | (same worker) | [30-followup-2.md](/provenance/prompts/30-followup-2.md) |
 | 2026-12-09T19:41:21 | follow-up | Reorder TOC: prerequisites before vision | (same worker) | [30-followup-3.md](/provenance/prompts/30-followup-3.md) |
+| 2026-12-09T19:48:49 | task | W5: basics path, retire tabs/Learn, vision | sonnet | [31-w5-basics-path-retire-tabs-learn-vision.md](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 

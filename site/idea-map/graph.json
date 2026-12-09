@@ -1,0 +1,1171 @@
+{
+ "version": 1,
+ "site": "https://ososcience.duckdns.org",
+ "link_types": [
+  "depends-on",
+  "supports",
+  "part-of",
+  "addresses",
+  "answers",
+  "supersedes",
+  "relates-to"
+ ],
+ "nodes": [
+  {
+   "id": "osos",
+   "type": "project",
+   "kind": "project",
+   "scope": "osos",
+   "audience": "general",
+   "status": "active",
+   "title": "OSOS platform",
+   "repo": "osos/osos",
+   "goal": "An open platform where research is written, reviewed, explained and reproduced in public.",
+   "topics": [
+    "platform",
+    "open-science"
+   ],
+   "page": "projects/osos/osos-overview.md",
+   "url": "https://ososcience.duckdns.org/en/osos-overview/"
+  },
+  {
+   "id": "wlf-propaganda",
+   "type": "project",
+   "kind": "project",
+   "scope": "wlf-propaganda",
+   "audience": "general",
+   "status": "active",
+   "title": "Propaganda on Twitter around Woman Life Freedom",
+   "repo": "osos/wlf-propaganda",
+   "goal": "A paper on propaganda on Twitter around the Woman Life Freedom movement, revised in the open.",
+   "topics": [
+    "research",
+    "propaganda"
+   ],
+   "page": "projects/wlf-propaganda/wlf-overview.md",
+   "url": "https://ososcience.duckdns.org/en/wlf-overview/"
+  },
+  {
+   "id": "explaining-propaganda",
+   "type": "project",
+   "kind": "project",
+   "scope": "explaining-propaganda",
+   "audience": "general",
+   "status": "idea",
+   "title": "Explaining propaganda",
+   "repo": null,
+   "goal": "Plain explanations of how propaganda works, for the propaganda paper to build on.",
+   "topics": [
+    "explaining",
+    "propaganda"
+   ],
+   "page": null,
+   "url": "https://ososcience.duckdns.org/en/projects/"
+  },
+  {
+   "id": "collaborative-editor",
+   "type": "project",
+   "kind": "project",
+   "scope": "collaborative-editor",
+   "audience": "general",
+   "status": "active",
+   "title": "Collaborative writing and review editor",
+   "repo": null,
+   "goal": "Research to find an editor where people write, review and comment together.",
+   "topics": [
+    "tools",
+    "research"
+   ],
+   "page": null,
+   "url": "https://ososcience.duckdns.org/en/projects/"
+  },
+  {
+   "id": "video-explanations",
+   "type": "project",
+   "kind": "project",
+   "scope": "video-explanations",
+   "audience": "general",
+   "status": "proposal",
+   "title": "Video explanations with AI",
+   "repo": null,
+   "goal": "Find which pipeline makes narrated explainer videos that people learn from.",
+   "topics": [
+    "explaining",
+    "video"
+   ],
+   "page": null,
+   "url": "https://ososcience.duckdns.org/en/projects/"
+  },
+  {
+   "id": "osos/Q-001",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "answered",
+   "title": "Which method defines audience levels?",
+   "anchor": "q-001",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-001"
+  },
+  {
+   "id": "osos/Q-003",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Citations",
+   "anchor": "q-003",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-003"
+  },
+  {
+   "id": "osos/Q-004",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Authorship rule",
+   "anchor": "q-004",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-004"
+  },
+  {
+   "id": "osos/Q-005",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Journal policy",
+   "anchor": "q-005",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-005"
+  },
+  {
+   "id": "osos/Q-007",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Identity",
+   "anchor": "q-007",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-007"
+  },
+  {
+   "id": "osos/Q-009",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Certainty ratings",
+   "anchor": "q-009",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-009"
+  },
+  {
+   "id": "osos/Q-010",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Name",
+   "anchor": "q-010",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-010"
+  },
+  {
+   "id": "osos/Q-011",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "How is content verified before it counts as reviewed?",
+   "anchor": "q-011",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-011"
+  },
+  {
+   "id": "osos/Q-012",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "How is OSOS governed democratically?",
+   "anchor": "q-012",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-012"
+  },
+  {
+   "id": "osos/Q-013",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "How can anyone be heard or propose an idea while sign-up is closed?",
+   "anchor": "q-013",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-013"
+  },
+  {
+   "id": "osos/Q-014",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "How are outside video pipelines and hand-made videos evaluated and credited?",
+   "anchor": "q-014",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-014"
+  },
+  {
+   "id": "osos/Q-015",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Is the shared-cost rule fair?",
+   "anchor": "q-015",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-015"
+  },
+  {
+   "id": "osos/P-004",
+   "type": "record",
+   "kind": "problem",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Level-tab explainers and the Learn view are bad UX",
+   "anchor": "p-004",
+   "url": "https://ososcience.duckdns.org/en/decisions/#p-004"
+  },
+  {
+   "id": "osos/P-005",
+   "type": "record",
+   "kind": "problem",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Explanations need narrated video",
+   "anchor": "p-005",
+   "url": "https://ososcience.duckdns.org/en/decisions/#p-005"
+  },
+  {
+   "id": "osos/P-006",
+   "type": "record",
+   "kind": "problem",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "The sidebar project list does not make sense",
+   "anchor": "p-006",
+   "url": "https://ososcience.duckdns.org/en/decisions/#p-006"
+  },
+  {
+   "id": "osos/I-002",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Questions, ideas and decisions with version history for everything",
+   "anchor": "i-002",
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-002"
+  },
+  {
+   "id": "osos/I-003",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Pol.is-style deliberation",
+   "anchor": "i-003",
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-003"
+  },
+  {
+   "id": "osos/I-004",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "A history of what we know, with certainty levels",
+   "anchor": "i-004",
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-004"
+  },
+  {
+   "id": "osos/I-005",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Verification process",
+   "anchor": "i-005",
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-005"
+  },
+  {
+   "id": "osos/I-006",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Living knowledge",
+   "anchor": "i-006",
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-006"
+  },
+  {
+   "id": "osos/I-007",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Deliberative digital democracy: research and development",
+   "anchor": "i-007",
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-007"
+  },
+  {
+   "id": "osos/I-008",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "A constitution: professional legal text plus a plain version",
+   "anchor": "i-008",
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-008"
+  },
+  {
+   "id": "osos/I-009",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Democratic social media, ranked for civic solutions and common ground",
+   "anchor": "i-009",
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-009"
+  },
+  {
+   "id": "osos/I-010",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Idea map",
+   "anchor": "i-010",
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-010"
+  },
+  {
+   "id": "osos/I-011",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Funding through an outside fiscal host with a public ledger",
+   "anchor": "i-011",
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-011"
+  },
+  {
+   "id": "osos/D-001",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "accepted",
+   "title": "Interim audience levels",
+   "anchor": "d-001",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-001"
+  },
+  {
+   "id": "osos/D-002",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "accepted",
+   "title": "Comments live inside the writing editor",
+   "anchor": "d-002",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-002"
+  },
+  {
+   "id": "osos/D-003",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "accepted",
+   "title": "No GitHub account needed to take part (email or ORCID planned)",
+   "anchor": "d-003",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-003"
+  },
+  {
+   "id": "osos/D-004",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "accepted",
+   "title": "Platform first; project #0 is OSOS itself",
+   "anchor": "d-004",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-004"
+  },
+  {
+   "id": "osos/D-007",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "accepted",
+   "title": "Levels × artifacts grid replaces the six layers",
+   "anchor": "d-007",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-007"
+  },
+  {
+   "id": "osos/D-011",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "planned",
+   "title": "Retire the level-tab explainers and the Learn view",
+   "anchor": "d-011",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-011"
+  },
+  {
+   "id": "osos/D-012",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "planned",
+   "title": "Images only when they enhance learning",
+   "anchor": "d-012",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-012"
+  },
+  {
+   "id": "osos/D-013",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "planned",
+   "title": "Idea map from a graph file in Git",
+   "anchor": "d-013",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-013"
+  },
+  {
+   "id": "osos/D-014",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "planned",
+   "title": "Projects are peers with typed relations and stable slugs",
+   "anchor": "d-014",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-014"
+  },
+  {
+   "id": "osos/D-015",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "planned",
+   "title": "Navigation and three views: read, source and history, paper",
+   "anchor": "d-015",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-015"
+  },
+  {
+   "id": "osos/D-016",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "planned",
+   "title": "Technical records are scoped to their project",
+   "anchor": "d-016",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-016"
+  },
+  {
+   "id": "osos/D-017",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "planned",
+   "title": "Every project has its own Git repository, proposal and measurable deliverables",
+   "anchor": "d-017",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-017"
+  },
+  {
+   "id": "osos/D-018",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "planned",
+   "title": "Open finances per project",
+   "anchor": "d-018",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-018"
+  },
+  {
+   "id": "osos/D-019",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "planned",
+   "title": "Public visual views built from Git at publish",
+   "anchor": "d-019",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-019"
+  },
+  {
+   "id": "osos/D-020",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "planned",
+   "title": "A living design document in Git",
+   "anchor": "d-020",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-020"
+  },
+  {
+   "id": "osos/D-021",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "planned",
+   "title": "English first, Farsi when the author asks",
+   "anchor": "d-021",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-021"
+  },
+  {
+   "id": "osos/D-022",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "planned",
+   "title": "Explain from the basics: science, open science, open source, then both",
+   "anchor": "d-022",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-022"
+  },
+  {
+   "id": "osos/Q-002",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "open",
+   "title": "Which writing and review editor?",
+   "anchor": "q-002",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-002"
+  },
+  {
+   "id": "osos/Q-006",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "open",
+   "title": "ORCID login",
+   "anchor": "q-006",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-006"
+  },
+  {
+   "id": "osos/Q-008",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "open",
+   "title": "Hosting",
+   "anchor": "q-008",
+   "url": "https://ososcience.duckdns.org/en/decisions/#q-008"
+  },
+  {
+   "id": "osos/P-001",
+   "type": "record",
+   "kind": "problem",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "resolved",
+   "title": "Language switch crashed",
+   "anchor": "p-001",
+   "url": "https://ososcience.duckdns.org/en/decisions/#p-001"
+  },
+  {
+   "id": "osos/P-002",
+   "type": "record",
+   "kind": "problem",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "resolved",
+   "title": "Public pages linked to local addresses",
+   "anchor": "p-002",
+   "url": "https://ososcience.duckdns.org/en/decisions/#p-002"
+  },
+  {
+   "id": "osos/P-003",
+   "type": "record",
+   "kind": "problem",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "resolved",
+   "title": "The Git record failed to load its files under /git/",
+   "anchor": "p-003",
+   "url": "https://ososcience.duckdns.org/en/decisions/#p-003"
+  },
+  {
+   "id": "osos/I-001",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "proposed",
+   "title": "MCP server so AI assistants can navigate OSOS (read-only)",
+   "anchor": "i-001",
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-001"
+  },
+  {
+   "id": "osos/D-005",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "accepted",
+   "title": "MyST for the public site (PubPub ruled out)",
+   "anchor": "d-005",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-005"
+  },
+  {
+   "id": "osos/D-006",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "accepted",
+   "title": "One public Git repository per project",
+   "anchor": "d-006",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-006"
+  },
+  {
+   "id": "osos/D-008",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "accepted",
+   "title": "Localization with gettext and po4a, served at /en and /fa",
+   "anchor": "d-008",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-008"
+  },
+  {
+   "id": "osos/D-009",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "accepted",
+   "title": "Public hosting: static site and read-only Git record; editors stay private while testing",
+   "anchor": "d-009",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-009"
+  },
+  {
+   "id": "osos/D-010",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "accepted",
+   "title": "Fidus Writer chosen as first editor candidate",
+   "anchor": "d-010",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-010"
+  }
+ ],
+ "links": [
+  {
+   "from": "wlf-propaganda",
+   "type": "depends-on",
+   "to": "explaining-propaganda"
+  },
+  {
+   "from": "osos",
+   "type": "depends-on",
+   "to": "collaborative-editor"
+  },
+  {
+   "from": "collaborative-editor",
+   "type": "supports",
+   "to": "wlf-propaganda"
+  },
+  {
+   "from": "collaborative-editor",
+   "type": "supports",
+   "to": "osos"
+  },
+  {
+   "from": "video-explanations",
+   "type": "supports",
+   "to": "osos"
+  },
+  {
+   "from": "video-explanations",
+   "type": "supports",
+   "to": "wlf-propaganda"
+  },
+  {
+   "from": "video-explanations",
+   "type": "supports",
+   "to": "explaining-propaganda"
+  },
+  {
+   "from": "osos/D-001",
+   "type": "answers",
+   "to": "osos/Q-001"
+  },
+  {
+   "from": "osos/D-001",
+   "type": "relates-to",
+   "to": "osos/D-007"
+  },
+  {
+   "from": "osos/D-001",
+   "type": "relates-to",
+   "to": "osos/D-011"
+  },
+  {
+   "from": "osos/D-006",
+   "type": "relates-to",
+   "to": "osos/D-017"
+  },
+  {
+   "from": "osos/D-007",
+   "type": "relates-to",
+   "to": "osos/D-011"
+  },
+  {
+   "from": "osos/D-007",
+   "type": "relates-to",
+   "to": "osos/Q-001"
+  },
+  {
+   "from": "osos/D-008",
+   "type": "relates-to",
+   "to": "osos/D-021"
+  },
+  {
+   "from": "osos/D-010",
+   "type": "relates-to",
+   "to": "osos/Q-002"
+  },
+  {
+   "from": "osos/D-011",
+   "type": "addresses",
+   "to": "osos/P-004"
+  },
+  {
+   "from": "osos/D-013",
+   "type": "answers",
+   "to": "osos/I-010"
+  },
+  {
+   "from": "osos/D-014",
+   "type": "addresses",
+   "to": "osos/P-006"
+  },
+  {
+   "from": "osos/D-014",
+   "type": "supersedes",
+   "to": "osos/D-004"
+  },
+  {
+   "from": "osos/D-015",
+   "type": "addresses",
+   "to": "osos/P-006"
+  },
+  {
+   "from": "osos/D-018",
+   "type": "relates-to",
+   "to": "osos/Q-015"
+  },
+  {
+   "from": "osos/D-019",
+   "type": "relates-to",
+   "to": "osos/D-013"
+  },
+  {
+   "from": "osos/D-022",
+   "type": "relates-to",
+   "to": "osos/D-011"
+  },
+  {
+   "from": "osos/I-002",
+   "type": "depends-on",
+   "to": "osos/D-006"
+  },
+  {
+   "from": "osos/I-002",
+   "type": "relates-to",
+   "to": "osos/D-020"
+  },
+  {
+   "from": "osos/I-003",
+   "type": "depends-on",
+   "to": "osos/Q-013"
+  },
+  {
+   "from": "osos/I-004",
+   "type": "depends-on",
+   "to": "osos/Q-009"
+  },
+  {
+   "from": "osos/I-005",
+   "type": "addresses",
+   "to": "osos/Q-011"
+  },
+  {
+   "from": "osos/I-006",
+   "type": "depends-on",
+   "to": "osos/I-004"
+  },
+  {
+   "from": "osos/I-006",
+   "type": "depends-on",
+   "to": "osos/Q-009"
+  },
+  {
+   "from": "osos/I-007",
+   "type": "addresses",
+   "to": "osos/Q-012"
+  },
+  {
+   "from": "osos/I-007",
+   "type": "depends-on",
+   "to": "osos/I-003"
+  },
+  {
+   "from": "osos/I-007",
+   "type": "depends-on",
+   "to": "osos/Q-013"
+  },
+  {
+   "from": "osos/I-008",
+   "type": "addresses",
+   "to": "osos/Q-012"
+  },
+  {
+   "from": "osos/I-008",
+   "type": "depends-on",
+   "to": "osos/Q-012"
+  },
+  {
+   "from": "osos/I-009",
+   "type": "depends-on",
+   "to": "osos/I-007"
+  },
+  {
+   "from": "osos/I-010",
+   "type": "depends-on",
+   "to": "osos/D-013"
+  },
+  {
+   "from": "osos/I-011",
+   "type": "depends-on",
+   "to": "osos/D-018"
+  },
+  {
+   "from": "osos/P-005",
+   "type": "relates-to",
+   "to": "osos/Q-014"
+  },
+  {
+   "from": "osos/Q-002",
+   "type": "relates-to",
+   "to": "collaborative-editor"
+  },
+  {
+   "from": "osos/Q-006",
+   "type": "relates-to",
+   "to": "osos/D-003"
+  },
+  {
+   "from": "osos/Q-006",
+   "type": "relates-to",
+   "to": "osos/Q-002"
+  },
+  {
+   "from": "osos/Q-008",
+   "type": "relates-to",
+   "to": "osos/D-009"
+  },
+  {
+   "from": "osos/Q-008",
+   "type": "relates-to",
+   "to": "osos/D-018"
+  },
+  {
+   "from": "osos/Q-012",
+   "type": "relates-to",
+   "to": "osos/I-003"
+  },
+  {
+   "from": "osos/Q-013",
+   "type": "relates-to",
+   "to": "osos/D-003"
+  },
+  {
+   "from": "video-explanations",
+   "type": "addresses",
+   "to": "osos/P-005"
+  }
+ ],
+ "views": [
+  {
+   "key": "all",
+   "title": "All general records",
+   "page": "https://ososcience.duckdns.org/en/idea-map/",
+   "svg": "https://ososcience.duckdns.org/idea-map/all.svg",
+   "nodes": [
+    "video-explanations",
+    "osos/D-011",
+    "osos/I-007",
+    "osos/Q-012",
+    "osos/D-001",
+    "osos/D-007",
+    "osos/D-013",
+    "osos/D-018",
+    "osos/I-003",
+    "osos/Q-013",
+    "osos/D-003",
+    "osos/D-014",
+    "osos/I-002",
+    "osos/I-004",
+    "osos/I-006",
+    "osos/I-008",
+    "osos/I-010",
+    "osos/P-005",
+    "osos/P-006",
+    "osos/Q-001",
+    "osos/Q-009",
+    "osos/D-004",
+    "osos/D-015",
+    "osos/D-017",
+    "osos/D-019",
+    "osos/D-020",
+    "osos/D-021",
+    "osos/D-022",
+    "osos/I-005",
+    "osos/I-009"
+   ],
+   "total": 43
+  },
+  {
+   "key": "questions",
+   "title": "Questions",
+   "page": "https://ososcience.duckdns.org/en/idea-map-questions/",
+   "svg": "https://ososcience.duckdns.org/idea-map/questions.svg",
+   "nodes": [
+    "osos/Q-012",
+    "osos/Q-013",
+    "osos/Q-001",
+    "osos/Q-009",
+    "osos/Q-011",
+    "osos/Q-014",
+    "osos/Q-015",
+    "osos/Q-003",
+    "osos/Q-004",
+    "osos/Q-005",
+    "osos/Q-007",
+    "osos/Q-010",
+    "osos/I-007",
+    "osos/D-001",
+    "osos/D-007",
+    "osos/D-018",
+    "osos/I-003",
+    "osos/D-003",
+    "osos/I-004",
+    "osos/I-006",
+    "osos/I-008",
+    "osos/P-005",
+    "osos/I-005"
+   ],
+   "total": 23
+  },
+  {
+   "key": "problems",
+   "title": "Problems",
+   "page": "https://ososcience.duckdns.org/en/idea-map-problems/",
+   "svg": "https://ososcience.duckdns.org/idea-map/problems.svg",
+   "nodes": [
+    "osos/P-005",
+    "osos/P-006",
+    "osos/P-004",
+    "osos/D-011",
+    "video-explanations",
+    "osos/D-014",
+    "osos/D-015",
+    "osos/Q-014"
+   ],
+   "total": 8
+  },
+  {
+   "key": "ideas",
+   "title": "Ideas",
+   "page": "https://ososcience.duckdns.org/en/idea-map-ideas/",
+   "svg": "https://ososcience.duckdns.org/idea-map/ideas.svg",
+   "nodes": [
+    "osos/I-007",
+    "osos/I-003",
+    "osos/I-002",
+    "osos/I-004",
+    "osos/I-006",
+    "osos/I-008",
+    "osos/I-010",
+    "osos/I-005",
+    "osos/I-009",
+    "osos/I-011",
+    "osos/Q-012",
+    "osos/D-013",
+    "osos/D-018",
+    "osos/Q-013",
+    "osos/Q-009",
+    "osos/D-020",
+    "osos/Q-011"
+   ],
+   "total": 17
+  },
+  {
+   "key": "decisions",
+   "title": "Decisions",
+   "page": "https://ososcience.duckdns.org/en/idea-map-decisions/",
+   "svg": "https://ososcience.duckdns.org/idea-map/decisions.svg",
+   "nodes": [
+    "osos/D-011",
+    "osos/D-001",
+    "osos/D-007",
+    "osos/D-013",
+    "osos/D-018",
+    "osos/D-003",
+    "osos/D-014",
+    "osos/D-004",
+    "osos/D-015",
+    "osos/D-017",
+    "osos/D-019",
+    "osos/D-020",
+    "osos/D-021",
+    "osos/D-022",
+    "osos/D-002",
+    "osos/D-012",
+    "osos/D-016",
+    "osos/Q-013",
+    "osos/I-002",
+    "osos/I-010",
+    "osos/P-006",
+    "osos/Q-001",
+    "osos/I-011",
+    "osos/P-004",
+    "osos/Q-015"
+   ],
+   "total": 25
+  },
+  {
+   "key": "project-osos",
+   "title": "OSOS platform",
+   "page": "https://ososcience.duckdns.org/en/idea-map-project-osos/",
+   "svg": "https://ososcience.duckdns.org/idea-map/project-osos.svg",
+   "nodes": [
+    "osos",
+    "collaborative-editor",
+    "video-explanations",
+    "osos/D-011",
+    "osos/I-007",
+    "osos/Q-012",
+    "osos/D-001",
+    "osos/D-007",
+    "osos/D-013",
+    "osos/D-018",
+    "osos/I-003",
+    "osos/Q-002",
+    "osos/Q-013",
+    "osos/D-003",
+    "osos/D-006",
+    "osos/D-014",
+    "osos/I-002",
+    "osos/I-004",
+    "osos/I-006",
+    "osos/I-008",
+    "osos/I-010",
+    "osos/P-005",
+    "osos/P-006",
+    "osos/Q-001",
+    "osos/Q-006",
+    "osos/Q-008",
+    "osos/Q-009",
+    "osos/D-004",
+    "osos/D-008",
+    "osos/D-009"
+   ],
+   "total": 57
+  },
+  {
+   "key": "project-wlf-propaganda",
+   "title": "Propaganda on Twitter around Woman Life Freedom",
+   "page": "https://ososcience.duckdns.org/en/idea-map-project-wlf-propaganda/",
+   "svg": "https://ososcience.duckdns.org/idea-map/project-wlf-propaganda.svg",
+   "nodes": [
+    "wlf-propaganda",
+    "collaborative-editor",
+    "explaining-propaganda",
+    "video-explanations"
+   ],
+   "total": 4
+  },
+  {
+   "key": "project-explaining-propaganda",
+   "title": "Explaining propaganda",
+   "page": "https://ososcience.duckdns.org/en/idea-map-project-explaining-propaganda/",
+   "svg": "https://ososcience.duckdns.org/idea-map/project-explaining-propaganda.svg",
+   "nodes": [
+    "explaining-propaganda",
+    "video-explanations",
+    "wlf-propaganda"
+   ],
+   "total": 3
+  },
+  {
+   "key": "project-collaborative-editor",
+   "title": "Collaborative writing and review editor",
+   "page": "https://ososcience.duckdns.org/en/idea-map-project-collaborative-editor/",
+   "svg": "https://ososcience.duckdns.org/idea-map/project-collaborative-editor.svg",
+   "nodes": [
+    "collaborative-editor",
+    "osos",
+    "wlf-propaganda"
+   ],
+   "total": 3
+  },
+  {
+   "key": "project-video-explanations",
+   "title": "Video explanations with AI",
+   "page": "https://ososcience.duckdns.org/en/idea-map-project-video-explanations/",
+   "svg": "https://ososcience.duckdns.org/idea-map/project-video-explanations.svg",
+   "nodes": [
+    "video-explanations",
+    "explaining-propaganda",
+    "osos",
+    "wlf-propaganda",
+    "osos/P-005"
+   ],
+   "total": 5
+  }
+ ]
+}

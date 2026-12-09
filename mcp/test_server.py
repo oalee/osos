@@ -49,7 +49,7 @@ class T(unittest.TestCase):
 
     def test_tools(self):
         tools = self.rpc("tools/list").json()["result"]["tools"]
-        self.assertEqual(len(tools), 9)
+        self.assertEqual(len(tools), 11)
         for t in tools:
             self.assertTrue(t["annotations"]["readOnlyHint"], t["name"])
             self.assertFalse(t["annotations"]["openWorldHint"], t["name"])
@@ -96,6 +96,28 @@ class T(unittest.TestCase):
         self.assertTrue(p["prompt_url"].startswith("https://"))
         self.assertGreaterEqual(len(self.ok("list_levels", {})["levels"]), 5)
         self.assertGreaterEqual(len(self.ok("list_projects", {})["projects"]), 2)
+
+    def test_idea_map(self):
+        r = self.ok("related", {"id": "wlf-propaganda"})
+        slugs = [x["to"]["id"] for x in r["outgoing"]] + [x["from"]["id"] for x in r["incoming"]]
+        self.assertIn("explaining-propaganda", slugs)
+        self.assertIn("collaborative-editor", slugs)
+        self.assertTrue(all(x["to"]["url"].startswith("https://") for x in r["outgoing"]))
+        d = self.ok("related", {"id": "D-013"})
+        self.assertIn("osos/I-010", [x["to"]["id"] for x in d["outgoing"]])
+        self.assertEqual(d["item"]["id"], "osos/D-013")
+        lst = self.ok("idea_map", {})
+        self.assertGreaterEqual(len(lst["views"]), 10)
+        v = self.ok("idea_map", {"view": "projects"})
+        self.assertEqual(len(v["nodes"]), 5)
+        self.assertEqual(len(v["links"]), 7)
+        a = self.ok("idea_map", {"view": "all"})
+        self.assertLessEqual(len(a["nodes"]), 30)
+        self.assertTrue(all(n["audience"] == "general" for n in a["nodes"] if n["kind"] != "project"))
+        err, _ = self.tool("related", {"id": "no-such-thing"})
+        self.assertTrue(err)
+        err, _ = self.tool("idea_map", {"view": "nope"})
+        self.assertTrue(err)
 
     def test_errors_and_slug_safety(self):
         for slug in ("../../etc/passwd", "nope", "a b"):

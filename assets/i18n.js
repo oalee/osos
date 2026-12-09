@@ -230,3 +230,31 @@
   }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
+
+/* Idea map: the page carries the SVG as an <img> (with alt text and caption) so it works without scripts.
+   Links inside an <img> are not clickable, so here the same SVG is fetched and shown inline next to it (the <img>
+   is hidden, never removed, because the page framework owns it). projects.svg fits the column; the other maps scroll
+   sideways inside their own frame. See tools/idea_map.py. */
+(function () {
+  var timer = null;
+  function inline() {
+    var imgs = document.querySelectorAll('img[data-canonical-url^="idea-map/"]:not([data-inlined])');
+    Array.prototype.forEach.call(imgs, function (img) {
+      var name = img.getAttribute("data-canonical-url").replace(/^idea-map\//, "");
+      if (!/^[\w.-]+\.svg$/.test(name)) return;
+      img.setAttribute("data-inlined", "1");
+      fetch("/idea-map/" + name).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (txt) {
+        var box = document.createElement("div");
+        var fit = name === "projects.svg";
+        box.className = fit ? "ideamap-fit" : "ideamap-frame";
+        if (!fit) { box.setAttribute("tabindex", "0"); box.setAttribute("role", "region"); box.setAttribute("aria-label", "Idea map; scrolls sideways"); }
+        box.innerHTML = txt;
+        img.insertAdjacentElement("afterend", box);
+        img.setAttribute("hidden", "");
+      }).catch(function () { img.removeAttribute("data-inlined"); });
+    });
+  }
+  function schedule() { clearTimeout(timer); timer = setTimeout(inline, 200); }
+  function start() { schedule(); new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();

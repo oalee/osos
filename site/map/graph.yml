@@ -1,0 +1,117 @@
+# OSOS idea map: source of truth for links between projects and records.
+# Validated by tools/idea_map.py --check at every build (docs/DESIGN.md section 5).
+# Node references: a project slug (osos) or a record "<scope>/<id>" (osos/D-001).
+# Link types: depends-on, supports, part-of, addresses, answers, supersedes, relates-to.
+# Record links are copied from the "Links" and "Depends on" lines in site/decisions.md; keep both in step.
+# Project statuses: idea, proposal, active, paused, done. Record statuses: open, answered, proposed, accepted, planned, resolved.
+version: 1
+projects:
+  - {slug: osos, page: "projects/osos/osos-overview.md", title: "OSOS platform", status: active, repo: osos/osos, goal: "An open platform where research is written, reviewed, explained and reproduced in public.", topics: [platform, open-science]}
+  - {slug: wlf-propaganda, page: "projects/wlf-propaganda/wlf-overview.md", title: "Propaganda on Twitter around Woman Life Freedom", status: active, repo: osos/wlf-propaganda, goal: "A paper on propaganda on Twitter around the Woman Life Freedom movement, revised in the open.", topics: [research, propaganda]}
+  - {slug: explaining-propaganda, title: "Explaining propaganda", status: idea, repo: null, goal: "Plain explanations of how propaganda works, for the propaganda paper to build on.", topics: [explaining, propaganda]}
+  - {slug: collaborative-editor, title: "Collaborative writing and review editor", status: active, repo: null, goal: "Research to find an editor where people write, review and comment together.", topics: [tools, research]}
+  - {slug: video-explanations, title: "Video explanations with AI", status: proposal, repo: null, goal: "Find which pipeline makes narrated explainer videos that people learn from.", topics: [explaining, video]}
+project_links:
+  - {from: wlf-propaganda, type: depends-on, to: explaining-propaganda}
+  - {from: osos, type: depends-on, to: collaborative-editor}
+  - {from: collaborative-editor, type: supports, to: wlf-propaganda}
+  - {from: collaborative-editor, type: supports, to: osos}
+  - {from: video-explanations, type: supports, to: osos}
+  - {from: video-explanations, type: supports, to: wlf-propaganda}
+  - {from: video-explanations, type: supports, to: explaining-propaganda}
+records:
+  - {id: Q-001, scope: osos, kind: question, audience: general, status: answered, title: "Which method defines audience levels?"}
+  - {id: Q-003, scope: osos, kind: question, audience: general, status: open, title: "Citations"}
+  - {id: Q-004, scope: osos, kind: question, audience: general, status: open, title: "Authorship rule"}
+  - {id: Q-005, scope: osos, kind: question, audience: general, status: open, title: "Journal policy"}
+  - {id: Q-007, scope: osos, kind: question, audience: general, status: open, title: "Identity"}
+  - {id: Q-009, scope: osos, kind: question, audience: general, status: open, title: "Certainty ratings"}
+  - {id: Q-010, scope: osos, kind: question, audience: general, status: open, title: "Name"}
+  - {id: Q-011, scope: osos, kind: question, audience: general, status: open, title: "How is content verified before it counts as reviewed?"}
+  - {id: Q-012, scope: osos, kind: question, audience: general, status: open, title: "How is OSOS governed democratically?"}
+  - {id: Q-013, scope: osos, kind: question, audience: general, status: open, title: "How can anyone be heard or propose an idea while sign-up is closed?"}
+  - {id: Q-014, scope: osos, kind: question, audience: general, status: open, title: "How are outside video pipelines and hand-made videos evaluated and credited?"}
+  - {id: Q-015, scope: osos, kind: question, audience: general, status: open, title: "Is the shared-cost rule fair?"}
+  - {id: P-004, scope: osos, kind: problem, audience: general, status: open, title: "Level-tab explainers and the Learn view are bad UX"}
+  - {id: P-005, scope: osos, kind: problem, audience: general, status: open, title: "Explanations need narrated video"}
+  - {id: P-006, scope: osos, kind: problem, audience: general, status: open, title: "The sidebar project list does not make sense"}
+  - {id: I-002, scope: osos, kind: idea, audience: general, status: proposed, title: "Questions, ideas and decisions with version history for everything"}
+  - {id: I-003, scope: osos, kind: idea, audience: general, status: proposed, title: "Pol.is-style deliberation"}
+  - {id: I-004, scope: osos, kind: idea, audience: general, status: proposed, title: "A history of what we know, with certainty levels"}
+  - {id: I-005, scope: osos, kind: idea, audience: general, status: proposed, title: "Verification process"}
+  - {id: I-006, scope: osos, kind: idea, audience: general, status: proposed, title: "Living knowledge"}
+  - {id: I-007, scope: osos, kind: idea, audience: general, status: proposed, title: "Deliberative digital democracy: research and development"}
+  - {id: I-008, scope: osos, kind: idea, audience: general, status: proposed, title: "A constitution: professional legal text plus a plain version"}
+  - {id: I-009, scope: osos, kind: idea, audience: general, status: proposed, title: "Democratic social media, ranked for civic solutions and common ground"}
+  - {id: I-010, scope: osos, kind: idea, audience: general, status: proposed, title: "Idea map"}
+  - {id: I-011, scope: osos, kind: idea, audience: general, status: proposed, title: "Funding through an outside fiscal host with a public ledger"}
+  - {id: D-001, scope: osos, kind: decision, audience: general, status: accepted, title: "Interim audience levels"}
+  - {id: D-002, scope: osos, kind: decision, audience: general, status: accepted, title: "Comments live inside the writing editor"}
+  - {id: D-003, scope: osos, kind: decision, audience: general, status: accepted, title: "No GitHub account needed to take part (email or ORCID planned)"}
+  - {id: D-004, scope: osos, kind: decision, audience: general, status: accepted, title: "Platform first; project #0 is OSOS itself"}
+  - {id: D-007, scope: osos, kind: decision, audience: general, status: accepted, title: "Levels × artifacts grid replaces the six layers"}
+  - {id: D-011, scope: osos, kind: decision, audience: general, status: planned, title: "Retire the level-tab explainers and the Learn view"}
+  - {id: D-012, scope: osos, kind: decision, audience: general, status: planned, title: "Images only when they enhance learning"}
+  - {id: D-013, scope: osos, kind: decision, audience: general, status: planned, title: "Idea map from a graph file in Git"}
+  - {id: D-014, scope: osos, kind: decision, audience: general, status: planned, title: "Projects are peers with typed relations and stable slugs"}
+  - {id: D-015, scope: osos, kind: decision, audience: general, status: planned, title: "Navigation and three views: read, source and history, paper"}
+  - {id: D-016, scope: osos, kind: decision, audience: general, status: planned, title: "Technical records are scoped to their project"}
+  - {id: D-017, scope: osos, kind: decision, audience: general, status: planned, title: "Every project has its own Git repository, proposal and measurable deliverables"}
+  - {id: D-018, scope: osos, kind: decision, audience: general, status: planned, title: "Open finances per project"}
+  - {id: D-019, scope: osos, kind: decision, audience: general, status: planned, title: "Public visual views built from Git at publish"}
+  - {id: D-020, scope: osos, kind: decision, audience: general, status: planned, title: "A living design document in Git"}
+  - {id: D-021, scope: osos, kind: decision, audience: general, status: planned, title: "English first, Farsi when the author asks"}
+  - {id: D-022, scope: osos, kind: decision, audience: general, status: planned, title: "Explain from the basics: science, open science, open source, then both"}
+  - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
+  - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
+  - {id: Q-008, scope: osos, kind: question, audience: technical, status: open, title: "Hosting"}
+  - {id: P-001, scope: osos, kind: problem, audience: technical, status: resolved, title: "Language switch crashed"}
+  - {id: P-002, scope: osos, kind: problem, audience: technical, status: resolved, title: "Public pages linked to local addresses"}
+  - {id: P-003, scope: osos, kind: problem, audience: technical, status: resolved, title: "The Git record failed to load its files under /git/"}
+  - {id: I-001, scope: osos, kind: idea, audience: technical, status: proposed, title: "MCP server so AI assistants can navigate OSOS (read-only)"}
+  - {id: D-005, scope: osos, kind: decision, audience: technical, status: accepted, title: "MyST for the public site (PubPub ruled out)"}
+  - {id: D-006, scope: osos, kind: decision, audience: technical, status: accepted, title: "One public Git repository per project"}
+  - {id: D-008, scope: osos, kind: decision, audience: technical, status: accepted, title: "Localization with gettext and po4a, served at /en and /fa"}
+  - {id: D-009, scope: osos, kind: decision, audience: technical, status: accepted, title: "Public hosting: static site and read-only Git record; editors stay private while testing"}
+  - {id: D-010, scope: osos, kind: decision, audience: technical, status: accepted, title: "Fidus Writer chosen as first editor candidate"}
+links:
+  - {from: osos/D-001, type: answers, to: osos/Q-001}
+  - {from: osos/D-001, type: relates-to, to: osos/D-007}
+  - {from: osos/D-001, type: relates-to, to: osos/D-011}
+  - {from: osos/D-006, type: relates-to, to: osos/D-017}
+  - {from: osos/D-007, type: relates-to, to: osos/D-011}
+  - {from: osos/D-007, type: relates-to, to: osos/Q-001}
+  - {from: osos/D-008, type: relates-to, to: osos/D-021}
+  - {from: osos/D-010, type: relates-to, to: osos/Q-002}
+  - {from: osos/D-011, type: addresses, to: osos/P-004}
+  - {from: osos/D-013, type: answers, to: osos/I-010}
+  - {from: osos/D-014, type: addresses, to: osos/P-006}
+  - {from: osos/D-014, type: supersedes, to: osos/D-004}
+  - {from: osos/D-015, type: addresses, to: osos/P-006}
+  - {from: osos/D-018, type: relates-to, to: osos/Q-015}
+  - {from: osos/D-019, type: relates-to, to: osos/D-013}
+  - {from: osos/D-022, type: relates-to, to: osos/D-011}
+  - {from: osos/I-002, type: depends-on, to: osos/D-006}
+  - {from: osos/I-002, type: relates-to, to: osos/D-020}
+  - {from: osos/I-003, type: depends-on, to: osos/Q-013}
+  - {from: osos/I-004, type: depends-on, to: osos/Q-009}
+  - {from: osos/I-005, type: addresses, to: osos/Q-011}
+  - {from: osos/I-006, type: depends-on, to: osos/I-004}
+  - {from: osos/I-006, type: depends-on, to: osos/Q-009}
+  - {from: osos/I-007, type: addresses, to: osos/Q-012}
+  - {from: osos/I-007, type: depends-on, to: osos/I-003}
+  - {from: osos/I-007, type: depends-on, to: osos/Q-013}
+  - {from: osos/I-008, type: addresses, to: osos/Q-012}
+  - {from: osos/I-008, type: depends-on, to: osos/Q-012}
+  - {from: osos/I-009, type: depends-on, to: osos/I-007}
+  - {from: osos/I-010, type: depends-on, to: osos/D-013}
+  - {from: osos/I-011, type: depends-on, to: osos/D-018}
+  - {from: osos/P-005, type: relates-to, to: osos/Q-014}
+  - {from: osos/Q-002, type: relates-to, to: collaborative-editor}
+  - {from: osos/Q-006, type: relates-to, to: osos/D-003}
+  - {from: osos/Q-006, type: relates-to, to: osos/Q-002}
+  - {from: osos/Q-008, type: relates-to, to: osos/D-009}
+  - {from: osos/Q-008, type: relates-to, to: osos/D-018}
+  - {from: osos/Q-012, type: relates-to, to: osos/I-003}
+  - {from: osos/Q-013, type: relates-to, to: osos/D-003}
+  - {from: video-explanations, type: addresses, to: osos/P-005}

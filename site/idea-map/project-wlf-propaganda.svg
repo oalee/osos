@@ -1,0 +1,106 @@
+<svg role="img" aria-label="Graph of 4 items and 4 links, view &quot;Propaganda on Twitter around Woman Life Freedom&quot;." width="819pt" height="382pt"
+ viewBox="0.00 0.00 818.80 381.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 367.4)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-14.4,14.4 -14.4,-367.4 804.4,-367.4 804.4,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<title>wlf&#45;propaganda</title>
+<g id="a_node1"><a xlink:href="/en/wlf-overview/" xlink:title="wlf&#45;propaganda: Propaganda on Twitter around Woman Life Freedom (active)" target="_top">
+<polygon fill="#bfe6d3" stroke="#333333" stroke-width="2" points="524,-54 343,-54 343,-58 331,-58 331,0 524,0 524,-54"/>
+<polyline fill="none" stroke="#333333" stroke-width="2" points="331,-54 343,-54 "/>
+<text text-anchor="start" x="381.5" y="-39.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">project</text>
+<text text-anchor="start" x="426.5" y="-39.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (active)</text>
+<text text-anchor="start" x="360.5" y="-22.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Propaganda on Twitter</text>
+<text text-anchor="start" x="341.5" y="-8.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">around Woman Life Freedom</text>
+</a>
+</g>
+</g>
+<g id="node3" class="node">
+<title>explaining&#45;propaganda</title>
+<g id="a_node3"><a xlink:href="/en/projects/" xlink:title="explaining&#45;propaganda: Explaining propaganda (idea); repository not created yet" target="_top">
+<polygon fill="#cfe1f7" stroke="#333333" stroke-width="2" points="790,-82 644,-82 644,-86 632,-86 632,-42 790,-42 790,-82"/>
+<polyline fill="none" stroke="#333333" stroke-width="2" points="632,-82 644,-82 "/>
+<text text-anchor="start" x="669" y="-67.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">project</text>
+<text text-anchor="start" x="714" y="-67.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (idea)</text>
+<text text-anchor="start" x="642" y="-50.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Explaining propaganda</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>wlf&#45;propaganda&#45;&gt;explaining&#45;propaganda</title>
+<path fill="none" stroke="#555555" d="M524.2,-38.9C556.39,-42.9 592.09,-47.34 623.53,-51.25"/>
+<polygon fill="#555555" stroke="#555555" points="623.56,-54.07 631.85,-52.28 624.25,-48.52 623.56,-54.07"/>
+<text text-anchor="middle" x="578" y="-51.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">depends&#45;on</text>
+</g>
+<g id="node2" class="node">
+<title>collaborative&#45;editor</title>
+<g id="a_node2"><a xlink:href="/en/projects/" xlink:title="collaborative&#45;editor: Collaborative writing and review editor (active); repository not created yet" target="_top">
+<polygon fill="#bfe6d3" stroke="#333333" stroke-width="2" points="202,-54 49,-54 49,-58 37,-58 37,0 202,0 202,-54"/>
+<polyline fill="none" stroke="#333333" stroke-width="2" points="37,-54 49,-54 "/>
+<text text-anchor="start" x="73.5" y="-39.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">project</text>
+<text text-anchor="start" x="118.5" y="-39.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (active)</text>
+<text text-anchor="start" x="47.5" y="-22.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Collaborative writing and</text>
+<text text-anchor="start" x="82" y="-8.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">review editor</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>collaborative&#45;editor&#45;&gt;wlf&#45;propaganda</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M202.1,-27C239.04,-27 283.14,-27 322.43,-27"/>
+<polygon fill="#555555" stroke="#555555" points="322.74,-29.8 330.74,-27 322.74,-24.2 322.74,-29.8"/>
+<text text-anchor="middle" x="285" y="-30.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">supports</text>
+</g>
+<g id="node4" class="node">
+<title>video&#45;explanations</title>
+<g id="a_node4"><a xlink:href="/en/projects/" xlink:title="video&#45;explanations: Video explanations with AI (proposal); repository not created yet" target="_top">
+<polygon fill="#e3d6f2" stroke="#333333" stroke-width="2" points="208,-117 43,-117 43,-121 31,-121 31,-77 208,-77 208,-117"/>
+<polyline fill="none" stroke="#333333" stroke-width="2" points="31,-117 43,-117 "/>
+<text text-anchor="start" x="65" y="-102.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="13.00">project</text>
+<text text-anchor="start" x="110" y="-102.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00"> (proposal)</text>
+<text text-anchor="start" x="41.5" y="-85.6" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="13.00">Video explanations with AI</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>video&#45;explanations&#45;&gt;wlf&#45;propaganda</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M208.19,-76.94C243.97,-68.76 285.61,-59.23 322.88,-50.7"/>
+<polygon fill="#555555" stroke="#555555" points="323.59,-53.41 330.76,-48.9 322.34,-47.96 323.59,-53.41"/>
+<text text-anchor="middle" x="285" y="-67.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">supports</text>
+</g>
+<g id="edge4" class="edge">
+<title>video&#45;explanations&#45;&gt;explaining&#45;propaganda</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M208.12,-91.8C319.98,-85.16 512.33,-73.74 623.6,-67.13"/>
+<polygon fill="#555555" stroke="#555555" points="623.98,-69.91 631.8,-66.64 623.65,-64.32 623.98,-69.91"/>
+<text text-anchor="middle" x="427.5" y="-87.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00" fill="#222222">supports</text>
+</g>
+<g id="node5" class="node">
+<title>legend</title>
+<text text-anchor="start" x="14.5" y="-336.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00">Legend</text>
+<text text-anchor="start" x="14.5" y="-315.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">Shape = kind:</text>
+<text text-anchor="start" x="14.5" y="-295.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">ellipse = question · octagon = problem</text>
+<text text-anchor="start" x="14.5" y="-275.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">rounded box = idea · box = decision</text>
+<text text-anchor="start" x="14.5" y="-255.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">tab = project</text>
+<text text-anchor="start" x="14.5" y="-235.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">Colour and the word in each node = status:</text>
+<polygon fill="#ffe3b3" stroke="transparent" points="11.5,-207 11.5,-227 89.5,-227 89.5,-207 11.5,-207"/>
+<polygon fill="none" stroke="#333333" points="11.5,-207 11.5,-227 89.5,-227 89.5,-207 11.5,-207"/>
+<text text-anchor="start" x="38" y="-214.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">open</text>
+<polygon fill="#cdebc8" stroke="transparent" points="91.5,-207 91.5,-227 159.5,-227 159.5,-207 91.5,-207"/>
+<polygon fill="none" stroke="#333333" points="91.5,-207 91.5,-227 159.5,-227 159.5,-207 91.5,-207"/>
+<text text-anchor="start" x="102" y="-214.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">answered</text>
+<polygon fill="#cfe1f7" stroke="transparent" points="161.5,-207 161.5,-227 228.5,-227 228.5,-207 161.5,-207"/>
+<polygon fill="none" stroke="#333333" points="161.5,-207 161.5,-227 228.5,-227 228.5,-207 161.5,-207"/>
+<text text-anchor="start" x="172" y="-214.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">proposed</text>
+<polygon fill="#bfe6d3" stroke="transparent" points="11.5,-185 11.5,-205 89.5,-205 89.5,-185 11.5,-185"/>
+<polygon fill="none" stroke="#333333" points="11.5,-185 11.5,-205 89.5,-205 89.5,-185 11.5,-185"/>
+<text text-anchor="start" x="28.5" y="-192.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">accepted</text>
+<polygon fill="#e3d6f2" stroke="transparent" points="91.5,-185 91.5,-205 159.5,-205 159.5,-185 91.5,-185"/>
+<polygon fill="none" stroke="#333333" points="91.5,-185 91.5,-205 159.5,-205 159.5,-185 91.5,-185"/>
+<text text-anchor="start" x="106" y="-192.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">planned</text>
+<polygon fill="#cdebc8" stroke="transparent" points="161.5,-185 161.5,-205 228.5,-205 228.5,-185 161.5,-185"/>
+<polygon fill="none" stroke="#333333" points="161.5,-185 161.5,-205 228.5,-205 228.5,-185 161.5,-185"/>
+<text text-anchor="start" x="174.5" y="-192.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">resolved</text>
+<text text-anchor="start" x="14.5" y="-171.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">Projects: idea · proposal · active</text>
+<text text-anchor="start" x="14.5" y="-151.2" font-family="Inter, Vazirmatn, Helvetica, Arial, sans-serif" font-size="11.00">Arrow label = type of link</text>
+</g>
+</g>
+</svg>

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 19:55+0000\n"
+"POT-Creation-Date: 2026-12-09 20:10+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -138,8 +138,11 @@ msgstr ""
 #: what-is-science.md
 msgid ""
 "A real example: for many years doctors thought stomach ulcers were caused by"
-" stress. Then two researchers showed a bacterium was the cause, and the "
-"advice changed."
+" stress. Then two researchers, Barry Marshall and Robin Warren, showed that "
+"a bacterium was the cause. Other doctors doubted them at first, until the "
+"evidence piled up. The advice changed, and in 2005 they received the Nobel "
+"Prize ([source](https://www.nobelprize.org/prizes/medicine/2005/press-"
+"release/))."
 msgstr ""
 
 #. type: Title ##

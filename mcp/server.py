@@ -688,6 +688,87 @@ def get_navigation(slug: str, lang: str = "en") -> str:
                 "project": e.get("project"), "breadcrumb": crumbs, "tabs": tabs, "related_records": recs})
 
 
+def graph():
+    return _json(os.path.join(DATA, "mcp-src", "graph.json")) or {}
+
+
+def _node_id(raw, g):
+    """Accept a project slug ('wlf-propaganda'), 'osos/D-013' or a bare record id ('D-013', read as osos/D-013)."""
+    key = (raw or "").strip().strip("/")
+    ids = {n["id"] for n in g.get("nodes", [])}
+    if key.lower() in ids:
+        return key.lower()
+    if re.fullmatch(r"[A-Za-z]-\d+", key):
+        key = "osos/" + key
+    if "/" in key:
+        scope, rid = key.rsplit("/", 1)
+        key = scope.lower() + "/" + rid.upper()
+    return key if key in ids else None
+
+
+def _gn(n):
+    return {"id": n["id"], "kind": n["kind"], "status": n["status"], "title": n["title"], "audience": n["audience"],
+            "url": n["url"]}
+
+
+@mcp.tool(annotations=RO, title="Idea map view")
+def idea_map(view: str = "list") -> str:
+    """Return one view of the OSOS idea map: the graph of questions, problems, ideas, decisions and projects joined
+    by typed links (depends-on, supports, part-of, addresses, answers, supersedes, relates-to). view: 'list' (all
+    views and their URLs), 'projects' (how the five projects connect), 'all' (general records), 'questions',
+    'problems', 'ideas', 'decisions', or 'project-<slug>' (for example 'project-osos'). Each node has its status and
+    a URL to its record; each view has the URL of its map page and of its SVG. Large views show only the most
+    linked items (see shown and total). Not reviewed by a person."""
+    g = graph()
+    if not g:
+        raise ToolError("The idea map data is not available on this server yet.")
+    nodes = {n["id"]: n for n in g["nodes"]}
+    v = (view or "list").strip().lower()
+    if v == "list":
+        return out({"idea_map_url": page_url("idea-map"), "link_types": g["link_types"],
+                    "views": [{"view": x["key"], "title": x["title"], "page_url": x["page"], "svg_url": x["svg"],
+                               "shown": len(x["nodes"]), "total": x["total"]} for x in g["views"]] +
+                             [{"view": "projects", "title": "How the projects connect",
+                               "page_url": SITE + "/en/", "svg_url": SITE + "/idea-map/projects.svg", "shown": 5, "total": 5}]})
+    if v == "projects":
+        ids = [n["id"] for n in g["nodes"] if n["type"] == "project"]
+        title, page, svg = "How the projects connect", SITE + "/en/", SITE + "/idea-map/projects.svg"
+        total = len(ids)
+    else:
+        x = next((x for x in g["views"] if x["key"] == v), None)
+        if not x:
+            raise ToolError("Unknown view %r. Use one of: projects, %s." % (view, ", ".join(y["key"] for y in g["views"])))
+        ids, title, page, svg, total = x["nodes"], x["title"], x["page"], x["svg"], x["total"]
+    s = set(ids)
+    return out({"view": v, "title": title, "page_url": page, "svg_url": svg, "shown": len(ids), "total": total,
+                "nodes": [_gn(nodes[i]) for i in ids],
+                "links": [dict(l) for l in g["links"] if l["from"] in s and l["to"] in s]})
+
+
+@mcp.tool(annotations=RO, title="Related items")
+def related(id: str) -> str:
+    """List what is linked to one project or record in the idea map, with the type of each link and a URL. id: a
+    project slug ('wlf-propaganda', 'osos') or a record ID ('osos/D-013', or 'D-013' for a record of project osos).
+    Returns neighbours grouped as outgoing (this item depends-on / supports / addresses / answers / supersedes /
+    relates-to the other) and incoming (the other does that to this item). Use it to find what answers a
+    question, what an idea depends on, or which projects need a project."""
+    g = graph()
+    if not g:
+        raise ToolError("The idea map data is not available on this server yet.")
+    nid = _node_id(id, g)
+    nodes = {n["id"]: n for n in g["nodes"]}
+    if not nid:
+        raise ToolError("No project or record %r. Use a project slug such as 'osos' or a record ID such as 'osos/D-013'." % id)
+    outg = [{"type": l["type"], "to": _gn(nodes[l["to"]])} for l in g["links"] if l["from"] == nid]
+    inc = [{"type": l["type"], "from": _gn(nodes[l["from"]])} for l in g["links"] if l["to"] == nid]
+    n = nodes[nid]
+    res = {"item": dict(_gn(n), type=n["type"]), "outgoing": outg, "incoming": inc, "idea_map_url": page_url("idea-map")}
+    if n["type"] == "project":
+        res["item"].update({"repository": n.get("repo") or "repository not created yet", "goal": n.get("goal"),
+                            "records_in_project": sum(1 for m in g["nodes"] if m["type"] == "record" and m["scope"] == nid)})
+    return out(res)
+
+
 # ---- resources
 
 @mcp.resource("osos://levels", name="levels", title="OSOS audience levels", mime_type="application/json",
