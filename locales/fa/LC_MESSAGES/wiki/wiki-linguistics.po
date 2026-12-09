@@ -1,0 +1,125 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-linguistics.md
+#, markdown-text, no-wrap
+msgid "Linguistics"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-linguistics.md
+#, markdown-text, no-wrap
+msgid ""
+"**The scientific study of language: its sounds, words, grammar, meaning and "
+"use.** This page quotes Wikipedia's summary, gives a plain version and shows"
+" where the topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-linguistics.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-linguistics.md
+#, markdown-text, no-wrap
+msgid ""
+"> Linguistics is the scientific study of language. Specific areas of "
+"linguistic description and analysis are syntax, semantics (meaning), "
+"morphology, phonetics, phonology, and pragmatics. Subdisciplines such as "
+"biolinguistics and psycholinguistics bridge many of these divisions.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-linguistics.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Linguistics\", Wikipedia, [revision "
+"1390533368](https://en.wikipedia.org/w/index.php?title=Linguistics&oldid=1390533368)"
+" (2026-12-09) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Linguistics&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-linguistics.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-linguistics.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-linguistics.md
+#, markdown-text
+msgid ""
+"Linguistics is the scientific study of language. It looks at sounds, words, "
+"grammar and meaning, how children learn language, how languages change over "
+"time, and how people use language in daily life."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-linguistics.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-linguistics.md
+#, markdown-text
+msgid ""
+"**Broader topics:** [Humanities](wiki-humanities.md) · [Social "
+"sciences](wiki-social-sciences.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-linguistics.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/linguistics)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-linguistics.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-linguistics.md
+#, markdown-text
+msgid ""
+"[Linguistics on Wikipedia](https://en.wikipedia.org/wiki/Linguistics): the "
+"full article, its sources and its talk page"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-linguistics.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

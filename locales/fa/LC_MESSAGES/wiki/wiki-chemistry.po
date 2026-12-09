@@ -1,0 +1,124 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-chemistry.md
+#, markdown-text, no-wrap
+msgid "Chemistry"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-chemistry.md
+#, markdown-text, no-wrap
+msgid ""
+"**The study of substances, what they are made of, and how they react and "
+"change.** This page quotes Wikipedia's summary, gives a plain version and "
+"shows where the topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-chemistry.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-chemistry.md
+#, markdown-text, no-wrap
+msgid ""
+"> Chemistry is the scientific study of the properties and behavior of "
+"matter. It is a physical science within the natural sciences that studies "
+"matter: composition, structure, properties, behavior and the changes they "
+"undergo during reactions with other substances. Chemistry also addresses the"
+" nature of chemical bonds in chemical compounds.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-chemistry.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Chemistry\", Wikipedia, [revision "
+"1385890035](https://en.wikipedia.org/w/index.php?title=Chemistry&oldid=1385890035)"
+" (2026-11-15) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Chemistry&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-chemistry.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-chemistry.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-chemistry.md
+#, markdown-text
+msgid ""
+"Chemistry studies substances: what they are made of, how their atoms are "
+"arranged, and how they change in reactions. It explains things like cooking,"
+" rusting and how medicines work, and it connects physics with biology."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-chemistry.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-chemistry.md
+#, markdown-text
+msgid "**Broader topics:** [Natural sciences](wiki-natural-sciences.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-chemistry.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/chemistry)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-chemistry.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-chemistry.md
+#, markdown-text
+msgid ""
+"[Chemistry on Wikipedia](https://en.wikipedia.org/wiki/Chemistry): the full "
+"article, its sources and its talk page"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-chemistry.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

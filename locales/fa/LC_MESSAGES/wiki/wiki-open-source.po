@@ -1,0 +1,145 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-open-source.md
+#, markdown-text, no-wrap
+msgid "Open source"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-open-source.md
+#, markdown-text, no-wrap
+msgid ""
+"**Software whose source code anyone may read, use, change and share.** This "
+"page quotes Wikipedia's summary, gives a plain version and shows where the "
+"topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-open-source.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-open-source.md
+#, markdown-text, no-wrap
+msgid ""
+"> Open source is the practice of publishing digital resources publicly "
+"alongside their source code or source files, enabling use, study, "
+"modification, and redistribution. It is historically and commonly associated"
+" with open-source software. The concept has also been applied beyond "
+"software to other digital resources made available alongside their source "
+"files or design documents, such as open-source hardware, open-source "
+"educational resources or open-source fonts. The rights to reuse this type of"
+" digital resources are guaranteed through a specific legal framework, "
+"whether with open licenses or public domain dedication. The development of "
+"open source resources can be based on open collaboration, a decentralized "
+"and peer-to-peer model of production.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-open-source.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Open source\", Wikipedia, [revision "
+"1389292880](https://en.wikipedia.org/w/index.php?title=Open_source&oldid=1389292880)"
+" (2026-12-02) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Open_source&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-open-source.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-open-source.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-open-source.md
+#, markdown-text
+msgid ""
+"Open source software has source code that anyone may read, use, change and "
+"share. People around the world can improve it together. Much of the "
+"internet, and the tools OSOS uses, run on open source software."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-open-source.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-open-source.md
+#, markdown-text
+msgid "**Broader topics:** [Computer science](wiki-computer-science.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-open-source.md
+#, markdown-text
+msgid ""
+"**Projects:** [OSOS "
+"platform](https://ososcience.duckdns.org/explore/#/map?focus=osos)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-open-source.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/open-"
+"source)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-open-source.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-open-source.md
+#, markdown-text
+msgid ""
+"[Open source on Wikipedia](https://en.wikipedia.org/wiki/Open_source): the "
+"full article, its sources and its talk page"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-open-source.md
+#, markdown-text
+msgid "[Source for the OSOS definition](https://opensource.org/osd)"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-open-source.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

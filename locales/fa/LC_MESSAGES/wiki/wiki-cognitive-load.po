@@ -1,0 +1,153 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-cognitive-load.md
+#, markdown-text, no-wrap
+msgid "Cognitive load"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-cognitive-load.md
+#, markdown-text, no-wrap
+msgid ""
+"**The amount of mental effort that learning or a task demands from working "
+"memory.** This page quotes Wikipedia's summary, gives a plain version and "
+"shows where the topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-cognitive-load.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-cognitive-load.md
+#, markdown-text, no-wrap
+msgid ""
+"> In cognitive psychology, cognitive load is the effort being used in the "
+"working memory. According to work conducted in the field of instructional "
+"design and pedagogy, broadly, there are three types of cognitive "
+"load:Intrinsic cognitive load is the effort associated with a specific "
+"topic. Germane cognitive load refers to the work put into creating a "
+"permanent store of knowledge. Extraneous cognitive load refers to the way "
+"information or tasks are presented to a learner.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-cognitive-load.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Cognitive load\", Wikipedia, [revision "
+"1390487780](https://en.wikipedia.org/w/index.php?title=Cognitive_load&oldid=1390487780)"
+" (2026-12-09) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Cognitive_load&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-cognitive-load.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-cognitive-load.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-cognitive-load.md
+#, markdown-text
+msgid ""
+"Cognitive load is the amount of mental effort that learning or a task "
+"demands from working memory, which can hold only a few things at once. Good "
+"teaching material avoids overloading it with unnecessary detail."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-cognitive-load.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-cognitive-load.md
+#, markdown-text
+msgid ""
+"**Broader topics:** [Educational sciences](wiki-educational-sciences.md) · "
+"[Psychology](wiki-psychology.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-cognitive-load.md
+#, markdown-text
+msgid ""
+"**Ideas, questions and decisions:** [osos/D-012 Images only when they "
+"enhance "
+"learning](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-012)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-cognitive-load.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/cognitive-"
+"load)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-cognitive-load.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-cognitive-load.md
+#, markdown-text
+msgid ""
+"[Cognitive load on Wikipedia](https://en.wikipedia.org/wiki/Cognitive_load):"
+" the full article, its sources and its talk page"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-cognitive-load.md
+#, markdown-text
+msgid ""
+"[Source for the OSOS definition](https://doi.org/10.1207/s15516709cog1202_4)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-cognitive-load.md
+#, markdown-text
+msgid ""
+"Mayer and Moreno (2003): [Nine Ways to Reduce Cognitive Load in Multimedia "
+"Learning](https://doi.org/10.1207/S15326985EP3801_6)"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-cognitive-load.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

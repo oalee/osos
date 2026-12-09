@@ -1,0 +1,143 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-version-control.md
+#, markdown-text, no-wrap
+msgid "Version control"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-version-control.md
+#, markdown-text, no-wrap
+msgid ""
+"**Keeping every change to a set of files, so that any earlier version can be"
+" seen, compared and restored.** This page quotes Wikipedia's summary, gives "
+"a plain version and shows where the topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-version-control.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-version-control.md
+#, markdown-text, no-wrap
+msgid ""
+"> Version control is the software engineering practice of controlling, "
+"organizing, and tracking different versions in history of computer files – "
+"primarily source code text files, but generally any type of file.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-version-control.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Version control\", Wikipedia, [revision "
+"1390247309](https://en.wikipedia.org/w/index.php?title=Version_control&oldid=1390247309)"
+" (2026-12-08) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Version_control&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-version-control.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-version-control.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-version-control.md
+#, markdown-text
+msgid ""
+"Version control keeps every change made to a set of files, so you can see "
+"who changed what and when, compare versions, and go back to an earlier one. "
+"Git is the best-known tool. OSOS keeps all its pages this way."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-version-control.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-version-control.md
+#, markdown-text
+msgid "**Broader topics:** [Computer science](wiki-computer-science.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-version-control.md
+#, markdown-text
+msgid ""
+"**Ideas, questions and decisions:** [osos/I-002 Questions, ideas and "
+"decisions with version history for "
+"everything](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-002) ·"
+" [osos/I-014 Watch ideas progress: a timeline over versions in the "
+"map](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-014)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-version-control.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/version-"
+"control)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-version-control.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-version-control.md
+#, markdown-text
+msgid ""
+"[Version control on "
+"Wikipedia](https://en.wikipedia.org/wiki/Version_control): the full article,"
+" its sources and its talk page"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-version-control.md
+#, markdown-text
+msgid ""
+"[Source for the OSOS definition](https://git-scm.com/book/en/v2/Getting-"
+"Started-About-Version-Control)"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-version-control.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

@@ -30,3 +30,4 @@ share/
 .bake-secrets/
 
 explorer/dist/
+/trial/

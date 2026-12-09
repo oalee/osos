@@ -1,0 +1,128 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-genetics.md
+#, markdown-text, no-wrap
+msgid "Genetics"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-genetics.md
+#, markdown-text, no-wrap
+msgid ""
+"**The study of genes, heredity and how traits pass from parents to "
+"offspring.** This page quotes Wikipedia's summary, gives a plain version and"
+" shows where the topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-genetics.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-genetics.md
+#, markdown-text, no-wrap
+msgid ""
+"> Genetics is the study of genes, genetic variation, and heredity in "
+"organisms. It is an important branch in biology because heredity is vital to"
+" organisms' evolution. Gregor Mendel, a Moravian Augustinian friar working "
+"in the 19th century in Brno, was the first to study genetics scientifically."
+" Mendel studied \"trait inheritance\", patterns in the way traits are handed"
+" down from parents to offspring over time. He observed that organisms "
+"inherit traits by way of discrete \"units of inheritance\". This term, still"
+" used today, is a somewhat ambiguous definition of what is referred to as a "
+"gene.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-genetics.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Genetics\", Wikipedia, [revision "
+"1390300414](https://en.wikipedia.org/w/index.php?title=Genetics&oldid=1390300414)"
+" (2026-12-08) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Genetics&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-genetics.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-genetics.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-genetics.md
+#, markdown-text
+msgid ""
+"Genetics studies genes and heredity: how traits pass from parents to "
+"children, how genes are built from DNA, and how changes in genes create "
+"differences between living things."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-genetics.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-genetics.md
+#, markdown-text
+msgid "**Broader topics:** [Biology](wiki-biology.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-genetics.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/genetics)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-genetics.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-genetics.md
+#, markdown-text
+msgid ""
+"[Genetics on Wikipedia](https://en.wikipedia.org/wiki/Genetics): the full "
+"article, its sources and its talk page"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-genetics.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

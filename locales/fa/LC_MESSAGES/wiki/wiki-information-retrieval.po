@@ -1,0 +1,138 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-information-retrieval.md
+#, markdown-text, no-wrap
+msgid "Information retrieval"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-information-retrieval.md
+#, markdown-text, no-wrap
+msgid ""
+"**Finding relevant documents or information in large collections, as search "
+"engines do.** This page quotes Wikipedia's summary, gives a plain version "
+"and shows where the topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-information-retrieval.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-information-retrieval.md
+#, markdown-text, no-wrap
+msgid ""
+"> In computing and information science, information retrieval (IR) is the "
+"task of identifying and retrieving information system resources that are "
+"relevant to an information need. The information need can be specified in "
+"the form of a search query. In the case of document retrieval, queries can "
+"be based on full-text or other content-based indexing. Information retrieval"
+" is the science of searching for information in a document, searching for "
+"documents themselves, and also searching for the metadata that describes "
+"data, and for databases of texts, images, or sounds. Cross-modal retrieval "
+"implies retrieval across modalities.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-information-retrieval.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Information retrieval\", Wikipedia, [revision "
+"1387555692](https://en.wikipedia.org/w/index.php?title=Information_retrieval&oldid=1387555692)"
+" (2026-11-24) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Information_retrieval&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-information-retrieval.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-information-retrieval.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-information-retrieval.md
+#, markdown-text
+msgid ""
+"Information retrieval is about finding the documents or information you need"
+" in a large collection, as search engines do. It studies how to match "
+"questions to documents and rank the most relevant results first."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-information-retrieval.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-information-retrieval.md
+#, markdown-text
+msgid "**Broader topics:** [Computer science](wiki-computer-science.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-information-retrieval.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/information-"
+"retrieval)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-information-retrieval.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-information-retrieval.md
+#, markdown-text
+msgid ""
+"[Information retrieval on "
+"Wikipedia](https://en.wikipedia.org/wiki/Information_retrieval): the full "
+"article, its sources and its talk page"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-information-retrieval.md
+#, markdown-text
+msgid ""
+"Manning et al. (2008): [Introduction to Information "
+"Retrieval](https://doi.org/10.1017/cbo9780511809071)"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-information-retrieval.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

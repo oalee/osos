@@ -1,0 +1,180 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-critical-thinking.md
+#, markdown-text, no-wrap
+msgid "Critical thinking"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-critical-thinking.md
+#, markdown-text, no-wrap
+msgid ""
+"**Careful, reasoned judgment about what to believe or do, based on evidence "
+"and good arguments.** This page quotes Wikipedia's summary, gives a plain "
+"version and shows where the topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-critical-thinking.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-critical-thinking.md
+#, markdown-text, no-wrap
+msgid ""
+"> Critical thinking is the process of analyzing available facts, evidence, "
+"observations, and arguments to reach sound conclusions or informed choices. "
+"It involves recognizing underlying assumptions, providing justifications for"
+" ideas and actions, evaluating these justifications through comparisons with"
+" varying perspectives, and assessing their rationality and potential "
+"consequences. The goal of critical thinking is to form a judgment through "
+"the application of rational, skeptical, and unbiased analyses and "
+"evaluations. The use of the phrase critical thinking can be traced to John "
+"Dewey, who used the phrase reflective thinking, and the excellence of "
+"critical thinking in which a person can engage varies according to the "
+"individual's knowledge base on which both depend. According to philosopher "
+"Richard W. Paul, critical thinking and analysis are competencies that can be"
+" learned or trained. The application of critical thinking includes self-"
+"directed, self-disciplined, self-monitored, and self-corrective habits of "
+"the mind. Critical thinking is not a natural process; it must be induced, "
+"and ownership of the process must be taken for successful questioning and "
+"reasoning. Critical thinking presupposes a rigorous commitment to overcoming"
+" egocentrism and sociocentrism, which leads to a mindful command of "
+"effective communication and problem solving.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-critical-thinking.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Critical thinking\", Wikipedia, [revision "
+"1390340576](https://en.wikipedia.org/w/index.php?title=Critical_thinking&oldid=1390340576)"
+" (2026-12-08) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Critical_thinking&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-critical-thinking.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-critical-thinking.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-critical-thinking.md
+#, markdown-text
+msgid ""
+"Critical thinking means thinking carefully before deciding what to believe "
+"or do. You look at the facts and the evidence, ask what is being assumed, "
+"and check whether the reasons really support the conclusion. You compare "
+"different points of view and think about what would follow if a claim were "
+"true. The goal is a fair judgment, not winning an argument. Critical "
+"thinking is a skill, and research shows it can be taught and practised, for "
+"example through discussion and real problems. It matters for democracy, "
+"because citizens who think critically are harder to manipulate."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-critical-thinking.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-critical-thinking.md
+#, markdown-text
+msgid ""
+"**Broader topics:** [Argumentation](wiki-argumentation.md) · [Educational "
+"sciences](wiki-educational-sciences.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-critical-thinking.md
+#, markdown-text
+msgid ""
+"**Narrower topics:** [Cognitive biases](wiki-cognitive-biases.md) · [Logical"
+" fallacies](wiki-logical-fallacies.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-critical-thinking.md
+#, markdown-text
+msgid ""
+"**Claims:** [Critical thinking can be "
+"taught](https://ososcience.duckdns.org/explore/#/map?focus=claim/critical-"
+"thinking-teachable)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-critical-thinking.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/critical-"
+"thinking)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-critical-thinking.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-critical-thinking.md
+#, markdown-text
+msgid ""
+"[Critical thinking on "
+"Wikipedia](https://en.wikipedia.org/wiki/Critical_thinking): the full "
+"article, its sources and its talk page"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-critical-thinking.md
+#, markdown-text
+msgid ""
+"[Source for the OSOS "
+"definition](https://plato.stanford.edu/entries/critical-thinking/)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-critical-thinking.md
+#, markdown-text
+msgid ""
+"Abrami et al. (2015): [Strategies for Teaching Students to Think Critically:"
+" A Meta-Analysis](https://doi.org/10.3102/0034654314551063)"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-critical-thinking.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

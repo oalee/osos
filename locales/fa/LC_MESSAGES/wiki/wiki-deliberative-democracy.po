@@ -1,0 +1,190 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text, no-wrap
+msgid "Deliberative democracy"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text, no-wrap
+msgid ""
+"**Democracy in which decisions come from reasoned discussion among those "
+"affected.** This page quotes Wikipedia's summary, gives a plain version and "
+"shows where the topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text, no-wrap
+msgid ""
+"> Deliberative democracy or discursive democracy is a form of democracy in "
+"which deliberation is central to decision-making. It often shows "
+"characteristics of both consensus decision-making and majority rule. "
+"Deliberative democracy differs from traditional democratic theory in that "
+"authentic deliberation, not mere voting, is the primary source of legitimacy"
+" for the law that is produced. Deliberative democracy is related to "
+"consultative democracy, in which public consultation with citizens is "
+"central to democratic processes.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Deliberative democracy\", Wikipedia, [revision "
+"1386545228](https://en.wikipedia.org/w/index.php?title=Deliberative_democracy&oldid=1386545228)"
+" (2026-11-19) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Deliberative_democracy&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text
+msgid ""
+"Deliberative democracy is a kind of democracy built on talking things "
+"through. Instead of only counting votes, people affected by a decision "
+"discuss it together: they share reasons, listen to each other, weigh "
+"evidence and try to find common ground. A law gains its legitimacy from this"
+" honest discussion, not just from winning a vote. In practice it mixes "
+"searching for agreement with majority voting when agreement is not reached. "
+"Examples include citizens' assemblies and deliberative polls, where a random"
+" group of citizens learns about an issue, discusses it with experts, and "
+"often changes its mind."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text
+msgid "**Broader topics:** [Democracy](wiki-democracy.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text
+msgid ""
+"**Narrower topics:** [Consensus "
+"measurement](https://ososcience.duckdns.org/explore/#/map?focus=topic/consensus-"
+"measurement) · [Deliberative polling](wiki-deliberative-polling.md) · "
+"[Digital democracy](wiki-digital-democracy.md) · [Pol.is](wiki-polis.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text
+msgid ""
+"**Proposals:** [Digital democracy under dictatorship: Iran as a case "
+"study](https://ososcience.duckdns.org/explore/#/map?focus=proposal/digital-"
+"democracy-iran)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text
+msgid ""
+"**Case studies:** [vTaiwan "
+"(Taiwan)](https://ososcience.duckdns.org/explore/#/map?focus=case/vtaiwan)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text
+msgid ""
+"**Ideas, questions and decisions:** [osos/Q-012 How is OSOS governed "
+"democratically?](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-012)"
+" · [osos/I-003 Pol.is-style "
+"deliberation](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-003)"
+" · [osos/I-012 Pol.is-style discussion attached to each problem, idea or "
+"question](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-012)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/deliberative-"
+"democracy)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text
+msgid ""
+"[Deliberative democracy on "
+"Wikipedia](https://en.wikipedia.org/wiki/Deliberative_democracy): the full "
+"article, its sources and its talk page"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text
+msgid ""
+"Small et al. (2021): [Polis: Scaling Deliberation by Mapping High "
+"Dimensional Opinion Spaces](https://doi.org/10.6035/recerca.5516)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text
+msgid ""
+"Bächtiger et al. (eds.) (2018): [The Oxford Handbook of Deliberative "
+"Democracy](https://doi.org/10.1093/oxfordhb/9780198747369.001.0001)"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-deliberative-democracy.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

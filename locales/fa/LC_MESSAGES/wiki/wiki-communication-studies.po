@@ -1,0 +1,144 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-communication-studies.md
+#, markdown-text, no-wrap
+msgid "Communication studies"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-communication-studies.md
+#, markdown-text, no-wrap
+msgid ""
+"**The study of how people and media create, send and receive messages.** "
+"This page quotes Wikipedia's summary, gives a plain version and shows where "
+"the topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-communication-studies.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-communication-studies.md
+#, markdown-text, no-wrap
+msgid ""
+"> Communication studies is an academic discipline that deals with processes "
+"of human communication and behavior, patterns of communication in "
+"interpersonal relationships, social interactions and communication in "
+"different cultures. Communication is commonly defined as giving, receiving "
+"or exchanging ideas, information, signals or messages through appropriate "
+"media, enabling individuals or groups to persuade, to seek information, to "
+"give information or to express emotions effectively. Communication studies "
+"is a social science that uses various methods of empirical investigation and"
+" critical analysis to develop a body of knowledge that encompasses a range "
+"of topics, from face-to-face conversation at a level of individual agency "
+"and interaction to social and cultural communication systems at a macro "
+"level.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-communication-studies.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Communication studies\", Wikipedia, [revision "
+"1382712391](https://en.wikipedia.org/w/index.php?title=Communication_studies&oldid=1382712391)"
+" (2026-10-29) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Communication_studies&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-communication-studies.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-communication-studies.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-communication-studies.md
+#, markdown-text
+msgid ""
+"Communication studies looks at how people create, share and understand "
+"messages, face to face and through media such as newspapers, television and "
+"social media, and how those messages affect people and society."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-communication-studies.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-communication-studies.md
+#, markdown-text
+msgid "**Broader topics:** [Social sciences](wiki-social-sciences.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-communication-studies.md
+#, markdown-text
+msgid ""
+"**Narrower topics:** [Disinformation](wiki-disinformation.md) · [Media "
+"literacy](wiki-media-literacy.md) · [Persuasion](wiki-persuasion.md) · "
+"[Plain language](wiki-plain-language.md) · [Propaganda](wiki-propaganda.md) "
+"· [Science communication](wiki-science-communication.md) · [Social "
+"media](wiki-social-media.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-communication-studies.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/communication-"
+"studies)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-communication-studies.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-communication-studies.md
+#, markdown-text
+msgid ""
+"[Communication studies on "
+"Wikipedia](https://en.wikipedia.org/wiki/Communication_studies): the full "
+"article, its sources and its talk page"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-communication-studies.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

@@ -1,0 +1,142 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text, no-wrap
+msgid "Philosophy of science"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text, no-wrap
+msgid ""
+"**The study of what science is, how it works and why its results can be "
+"trusted.** This page quotes Wikipedia's summary, gives a plain version and "
+"shows where the topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text, no-wrap
+msgid ""
+"> Philosophy of science is the branch of philosophy concerned with the "
+"foundations, methods, and implications of science. Amongst its central "
+"questions are the difference between science and non-science, the "
+"reliability of scientific theories, and the ultimate purpose and meaning of "
+"science as a human endeavour. Philosophy of science focuses on metaphysical,"
+" epistemic and semantic aspects of scientific practice, and overlaps with "
+"metaphysics, ontology, logic, and epistemology, for example, when it "
+"explores the relationship between science and the concept of truth. "
+"Philosophy of science is both a theoretical and empirical discipline, "
+"relying on philosophical theorising as well as meta-studies of scientific "
+"practice. Ethical issues such as bioethics and scientific misconduct are "
+"often considered ethics or science studies rather than the philosophy of "
+"science.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Philosophy of science\", Wikipedia, [revision "
+"1388808641](https://en.wikipedia.org/w/index.php?title=Philosophy_of_science&oldid=1388808641)"
+" (2026-11-30) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Philosophy_of_science&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text
+msgid ""
+"Philosophy of science asks what science is and why we can trust it. It looks"
+" at how theories are tested, what counts as evidence, how science differs "
+"from non-science, and what scientific explanations really tell us."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text
+msgid ""
+"**Broader topics:** [Philosophy](wiki-philosophy.md) · [Science](wiki-"
+"science.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text
+msgid "**Narrower topics:** [Theory](wiki-theory.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/philosophy-"
+"of-science)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text
+msgid ""
+"[Philosophy of science on "
+"Wikipedia](https://en.wikipedia.org/wiki/Philosophy_of_science): the full "
+"article, its sources and its talk page"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-philosophy-of-science.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

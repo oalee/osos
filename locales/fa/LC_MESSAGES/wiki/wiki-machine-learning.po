@@ -1,0 +1,143 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-machine-learning.md
+#, markdown-text, no-wrap
+msgid "Machine learning"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-machine-learning.md
+#, markdown-text, no-wrap
+msgid ""
+"**Methods that let computers learn patterns from data instead of following "
+"hand-written rules.** This page quotes Wikipedia's summary, gives a plain "
+"version and shows where the topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-machine-learning.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-machine-learning.md
+#, markdown-text, no-wrap
+msgid ""
+"> Machine learning (ML) is a process in the field of artificial intelligence"
+" where a computer system uses statistical algorithms, often neural networks,"
+" to encode underlying patterns from data and becomes able to generalize to "
+"unseen data, thus able to perform tasks without explicit programming or "
+"instructions.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-machine-learning.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Machine learning\", Wikipedia, [revision "
+"1389478872](https://en.wikipedia.org/w/index.php?title=Machine_learning&oldid=1389478872)"
+" (2026-12-03) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Machine_learning&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-machine-learning.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-machine-learning.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-machine-learning.md
+#, markdown-text
+msgid ""
+"Machine learning is a way to build computer programs that learn from "
+"examples instead of following rules written by hand. The program finds "
+"patterns in data and uses them to make predictions about new data."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-machine-learning.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-machine-learning.md
+#, markdown-text
+msgid ""
+"**Broader topics:** [Artificial intelligence](wiki-artificial-"
+"intelligence.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-machine-learning.md
+#, markdown-text
+msgid ""
+"**Narrower topics:** [Data annotation](wiki-data-annotation.md) · [Large "
+"language models](wiki-large-language-models.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-machine-learning.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/machine-"
+"learning)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-machine-learning.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-machine-learning.md
+#, markdown-text
+msgid ""
+"[Machine learning on "
+"Wikipedia](https://en.wikipedia.org/wiki/Machine_learning): the full "
+"article, its sources and its talk page"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-machine-learning.md
+#, markdown-text
+msgid ""
+"[Source for the OSOS definition](https://doi.org/10.1126/science.aaa8415)"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-machine-learning.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

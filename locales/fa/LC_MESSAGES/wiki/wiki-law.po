@@ -1,0 +1,132 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-law.md
+#, markdown-text, no-wrap
+msgid "Law"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-law.md
+#, markdown-text, no-wrap
+msgid ""
+"**The rules a society enforces through its institutions, and the study of "
+"those rules.** This page quotes Wikipedia's summary, gives a plain version "
+"and shows where the topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-law.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-law.md
+#, markdown-text, no-wrap
+msgid ""
+"> Law is a set of rules that are created and enforced by governmental or "
+"societal institutions to regulate behavior, with its precise definition a "
+"matter of longstanding debate. It has been variously described as a science "
+"and as the art of justice. State-enforced laws can be made by a legislature,"
+" resulting in statutes; by the executive through decrees and regulations; or"
+" by judges' decisions, which form precedent in common law jurisdictions. An "
+"autocrat may exercise those functions within their realm. The creation of "
+"laws themselves may be influenced by a constitution, written or tacit, and "
+"the rights encoded therein. The law shapes politics, economics, history, and"
+" society in various ways and also serves as a mediator of relations between "
+"people.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-law.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Law\", Wikipedia, [revision "
+"1389754599](https://en.wikipedia.org/w/index.php?title=Law&oldid=1389754599)"
+" (2026-12-05) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Law&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-law.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-law.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-law.md
+#, markdown-text
+msgid ""
+"Law is the set of rules a society enforces through courts, police and other "
+"institutions. It is also the field that studies those rules: how they are "
+"made, interpreted and applied, and whether they are fair."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-law.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-law.md
+#, markdown-text
+msgid ""
+"**Broader topics:** [Humanities](wiki-humanities.md) · [Social "
+"sciences](wiki-social-sciences.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-law.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/law)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-law.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-law.md
+#, markdown-text
+msgid ""
+"[Law on Wikipedia](https://en.wikipedia.org/wiki/Law): the full article, its"
+" sources and its talk page"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-law.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

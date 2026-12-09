@@ -1,0 +1,135 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Title #
+#: wiki/wiki-applied-sciences.md
+#, markdown-text, no-wrap
+msgid "Applied sciences"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-applied-sciences.md
+#, markdown-text, no-wrap
+msgid ""
+"**Sciences that use scientific knowledge to solve practical problems, as in "
+"engineering and medicine.** This page quotes Wikipedia's summary, gives a "
+"plain version and shows where the topic connects to OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-applied-sciences.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-applied-sciences.md
+#, markdown-text, no-wrap
+msgid ""
+"> Applied science is the application of the scientific method and scientific"
+" knowledge to attain practical goals. It includes a broad range of "
+"disciplines, such as engineering and medicine. Applied science is often "
+"contrasted with basic science, which is focused on advancing scientific "
+"theories and laws that explain and predict natural or other phenomena.\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-applied-sciences.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Applied science\", Wikipedia, [revision "
+"1387088394](https://en.wikipedia.org/w/index.php?title=Applied_science&oldid=1387088394)"
+" (2026-11-22) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Applied_science&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-applied-sciences.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-applied-sciences.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
+" person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-applied-sciences.md
+#, markdown-text
+msgid ""
+"Applied science uses scientific knowledge to solve practical problems, such "
+"as building a bridge or curing a disease. Engineering and medicine are the "
+"best-known examples. It is often contrasted with basic science, which tries "
+"to explain how the world works without a practical goal."
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-applied-sciences.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-applied-sciences.md
+#, markdown-text
+msgid "**Broader topics:** [Science](wiki-science.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-applied-sciences.md
+#, markdown-text
+msgid ""
+"**Narrower topics:** [Engineering](wiki-engineering.md) · [Medicine](wiki-"
+"medicine.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-applied-sciences.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/applied-"
+"sciences)"
+msgstr ""
+
+#. type: Title ##
+#: wiki/wiki-applied-sciences.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: wiki/wiki-applied-sciences.md
+#, markdown-text
+msgid ""
+"[Applied science on "
+"Wikipedia](https://en.wikipedia.org/wiki/Applied_science): the full article,"
+" its sources and its talk page"
+msgstr ""
+
+#. type: Plain text
+#: wiki/wiki-applied-sciences.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""

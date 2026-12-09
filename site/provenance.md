@@ -87,6 +87,16 @@ See also: [the initial plan](/provenance/initial-plan.md) and [the author's inst
 | 2026-12-09T21:18:07 | task | W8: Explorer for knowledge graph | sonnet | [37-w8-explorer-for-knowledge-graph.md](/provenance/prompts/37-w8-explorer-for-knowledge-graph.md) |
 | 2026-12-09T21:43:50 | follow-up | Resume Explorer update after limit | (same worker) | [37-followup-1.md](/provenance/prompts/37-followup-1.md) |
 | 2026-12-09T21:45:14 | task | Fable: analysis of direction vs plans | fable | [38-fable-analysis-of-direction-vs-plans.md](/provenance/prompts/38-fable-analysis-of-direction-vs-plans.md) |
+| 2026-12-09T21:50:57 | task | Fable: UX research, user stories | fable | [39-fable-ux-research-user-stories.md](/provenance/prompts/39-fable-ux-research-user-stories.md) |
+| 2026-12-09T21:52:00 | task | Opus: wiki import proposal + seed | opus | [40-opus-wiki-import-proposal-seed.md](/provenance/prompts/40-opus-wiki-import-proposal-seed.md) |
+| 2026-12-09T21:52:25 | follow-up | Record wiki import as an idea | (same worker) | [40-followup-1.md](/provenance/prompts/40-followup-1.md) |
+| 2026-12-09T21:53:36 | follow-up | Expand seed to top 100; multi-page proposals | (same worker) | [40-followup-2.md](/provenance/prompts/40-followup-2.md) |
+| 2026-12-09T21:53:44 | follow-up | Top 100 topics; multi-page proposals with claims | (same worker) | [40-followup-3.md](/provenance/prompts/40-followup-3.md) |
+| 2026-12-09T21:55:41 | follow-up | Add visualization strategy and goals | (same worker) | [39-followup-1.md](/provenance/prompts/39-followup-1.md) |
+| 2026-12-09T21:57:01 | follow-up | Top goal: accessible knowledge via R&D | (same worker) | [39-followup-2.md](/provenance/prompts/39-followup-2.md) |
+| 2026-12-09T21:57:51 | follow-up | Graph too detailed: strict semantic zoom | (same worker) | [37-followup-2.md](/provenance/prompts/37-followup-2.md) |
+| 2026-12-09T22:00:13 | follow-up | Reimagine whole UX, landing, re-evaluate all | (same worker) | [39-followup-3.md](/provenance/prompts/39-followup-3.md) |
+| 2026-12-09T22:01:48 | follow-up | Evaluate MyST vs wiki engines, unbiased | (same worker) | [39-followup-4.md](/provenance/prompts/39-followup-4.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 

@@ -150,6 +150,14 @@ msgstr ""
 msgid "Digital democracy under dictatorship: Iran"
 msgstr ""
 
+#. myst.yml
+msgid "Import scientific knowledge from Wikipedia"
+msgstr ""
+
+#. myst.yml
+msgid "Wiki"
+msgstr ""
+
 #~ msgid "Idea map"
 #~ msgstr ""
 

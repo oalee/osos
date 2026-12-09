@@ -44,6 +44,10 @@ OSOS is one system. The same knowledge is reached in different ways by different
 
 **Connection rule:** every item has one identity across layers (for example `osos/D-014`), and each layer links to the same item in the other layers.
 
+### Decision pending trial: public browser editing (author, 2026-12-09)
+
+The author wants **public editing in the browser** within a year. Per docs/platform-options.md this moves the wiki layer towards **MediaWiki** (watchlists, talk pages, reverts, anti-vandal tools come with it). If the trial confirms it, principle 1 is amended for the wiki layer: the wiki's own revision history is the record for articles, **mirrored to Git** so the Git record stays complete. Papers stay in MyST and Git; structured data (graph, records, claims) stays in Git with the API.
+
 ## 2. Principles
 
 1. **Everything is in Git.** Every project has its own repository, so every revision of every artifact can be seen, compared and restored. The public site is built from Git, never edited by hand.
@@ -96,6 +100,10 @@ Records are how the platform thinks in public.
   - **Status history:** proposed, accepted, revisited, superseded, with dates.
   - **Links:** source (the author's instruction or the prompt), implementing commits, affected pages, superseded or revisited records.
 - Questions and problems show who raised them, why they matter and what answers them. Ideas show what problem they address and what they depend on.
+
+### 4a. Explorations: what we tried, what came of it, what we dropped (author, 2026-12-09)
+
+OSOS is R&D, so trying things is part of the record. Every exploration is a record of kind `exploration`: the idea or hypothesis, what was tried (with commits and screenshots), the result, and the outcome — **kept**, **changed**, or **dropped** — with the reason and who decided. Dropped features leave the current interface (section 5a), but the exploration that tested them stays visible in the explorations log, because a failed attempt is knowledge too. Examples: level tabs and the Learn view (dropped), static SVG maps (dropped, replaced by the Explorer), a hand-copied Farsi site (dropped for gettext), MediaWiki and a custom reader for the wiki layer (being explored).
 
 ## 5. Idea map
 
@@ -198,9 +206,14 @@ All costs are public, per project and in total. The author funds the projects fo
 - **Never published:** receipts, addresses, account, card, IBAN or tax numbers, invoice numbers, email addresses, other people's data. The privacy gate is extended to block these patterns; it is never weakened.
 - **Later:** an outside fiscal host with a public ledger (Open Collective style).
 
-## 11. Translation
+## 11. Languages
 
-English is the source. Farsi (and later other languages) is a setting, built with gettext PO files; untranslated text falls back to English. Every AI translation is marked as an AI draft until a native speaker reviews it.
+**All languages are a requirement**, not only English and Farsi. Language is a reader setting.
+
+- **English first.** English is the source; content is written and stabilised in English.
+- **Then automatic translation** into every supported language by an AI pipeline, from the gettext PO catalogues (and, for a wiki engine, its translation units), marked as AI drafts with model and prompt.
+- **Farsi is the first language after English**; other languages follow by demand. Native speakers review, and reviewed text is marked as reviewed.
+- Right-to-left scripts are supported everywhere. Untranslated text falls back to English with a notice, never silently mixed.
 
 ## 12. Infrastructure
 
