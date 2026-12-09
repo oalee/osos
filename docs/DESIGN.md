@@ -22,6 +22,24 @@ The platform is open itself. Every page, paper, decision, design choice and cost
 
 The heart of the vision is living knowledge: papers that stay alive, claims with a visible history of evidence, counter-claims and how they were addressed, and measured consensus (how many researchers accept a claim, and why).
 
+## 1a. System architecture: one connected system, different ways in (author, 2026-12-09)
+
+OSOS is one system. The same knowledge is reached in different ways by different people. Every layer links to the others, and everything is versioned.
+
+| Layer | For whom | What it does | Today |
+|---|---|---|---|
+| **Wiki** | Everyone | Read about anything, Wikipedia-style. The reader can choose length and difficulty on the same article (a reader setting, plain by default, never a gate before content). Every article is versioned. | MyST site; length/difficulty control not built |
+| **Git** | Coders, checkers | The record: history, changes, version control for every project | Forgejo, read-only |
+| **Collaborative writing** | Authors, reviewers | Write and review together, "GitHub plus Overleaf"; saves into Git | Editor comparison (osos/Q-002) |
+| **Education** | Learners | Learning paths and narrated videos, from the basics up | Basics path; video project proposed |
+| **Exploration** | Anyone looking for connections | Projects dashboard, interactive map, status | OSOS Explorer |
+| **Deliberation** | Everyone affected | A Pol.is-style discussion attached to a problem, idea or question, finding common ground | Idea (osos/I-003, osos/I-012) |
+| **Machines** | AI assistants, tools | Read-only API and MCP server over the same data | `/api/`, MCP |
+
+**The landing page is the connector.** It is close to the wiki in feel, and from it you can search everything and enter any layer. A search result shows the item and its ways in: read it (wiki), see its history (Git), edit it (writing), learn it (education), see its connections (exploration), discuss it (deliberation).
+
+**Connection rule:** every item has one identity across layers (for example `osos/D-014`), and each layer links to the same item in the other layers.
+
 ## 2. Principles
 
 1. **Everything is in Git.** Every project has its own repository, so every revision of every artifact can be seen, compared and restored. The public site is built from Git, never edited by hand.
@@ -121,7 +139,7 @@ The wiki-style site is for reading. Exploring (projects dashboard, idea map, sta
 ## 8. Explaining: the learning path
 
 - **Start from the basics.** The Basics path: what is science (how we come to know things: claims, evidence, doubt, correction), then what is open science, then what is open source, then why both: OSOS. Every project's "Before you read" path starts there.
-- **One plain version first, then deeper.** No choosing a level before reading. Plain-language rules come from the levels method (osos/D-001: OECD PIAAC and ISO 24495-1); levels guide writing, they are not tabs.
+- **One plain version first, then deeper.** No choosing a level before reading. Length and difficulty can be changed on the same article as a reader setting (section 1a), starting plain. Plain-language rules come from the levels method (osos/D-001: OECD PIAAC and ISO 24495-1); levels guide writing, they are not tabs.
 - **Video with narration** is the target format (project `video-explanations`).
 - **Retired:** the level-tab explainers and the separate Learn view (bad UX; osos/P-004, osos/D-011).
 

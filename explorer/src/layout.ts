@@ -1,10 +1,15 @@
 import Graph from "graphology";
 import forceAtlas2 from "graphology-layout-forceatlas2";
 
-// Layout in pixel-like units: each connected group gets its own force-directed layout, scaled so that no two nodes are
-// closer than MIN, then groups are packed in rows. Items with no visible link go in one tidy grid at the end.
-const MIN = 60, GAP = 80;
+// Hub layout: every project is a large hub; its records sit around it (ForceAtlas2 with the hub pinned, linLog mode, then
+// overlap removal). Hubs are placed apart (largest in the middle, the rest on a ring ordered by how they relate), and
+// typed record-record links are drawn on top by the canvas. Units are graph units; sigma fits the camera to them.
+export interface LNode { id: string; scope: string; project: boolean }
+// pixel size of each hub's label box and the guessed pixels-per-unit of the final camera; together they say how much
+// room the label needs under the hub in graph units
+export interface LabelBox { w: number; h: number }
 type XY = { x: number; y: number };
+const REC_R = 24, HUB_R = 46, GAP = 70;
 
 function hash(s: string) {
   let h = 2166136261;
@@ -12,50 +17,135 @@ function hash(s: string) {
   return (h >>> 0) / 4294967296;
 }
 
-export function layout(ids: string[], edges: [string, string][], aspect = 1.4): Map<string, XY> {
-  const adj = new Map<string, string[]>(ids.map((i) => [i, []]));
-  for (const [a, b] of edges) { adj.get(a)?.push(b); adj.get(b)?.push(a); }
-  const seen = new Set<string>(), comps: string[][] = [], lone: string[] = [];
-  for (const id of ids) {
-    if (seen.has(id)) continue;
-    const c = [id]; seen.add(id);
-    for (let i = 0; i < c.length; i++) for (const o of adj.get(c[i])!) if (!seen.has(o)) { seen.add(o); c.push(o); }
-    if (c.length === 1) lone.push(id); else comps.push(c);
+// push overlapping circles apart (pinned ones never move); a small, dependency-free stand-in for noverlap
+export function separate(pos: Map<string, XY>, radius: (id: string) => number, pinned: (id: string) => boolean, rounds = 120) {
+  const ids = [...pos.keys()];
+  for (let it = 0; it < rounds; it++) {
+    let moved = false;
+    for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+      const a = pos.get(ids[i])!, b = pos.get(ids[j])!;
+      let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      const need = radius(ids[i]) + radius(ids[j]);
+      if (d >= need) continue;
+      if (d < 1e-6) { dx = hash(ids[i]) - 0.5; dy = hash(ids[j]) - 0.5; d = Math.hypot(dx, dy) || 1; }
+      const pa = pinned(ids[i]), pb = pinned(ids[j]);
+      if (pa && pb) continue;
+      const push = (need - d) / d, wa = pa ? 0 : pb ? 1 : 0.5, wb = pb ? 0 : pa ? 1 : 0.5;
+      a.x -= dx * push * wa; a.y -= dy * push * wa; b.x += dx * push * wb; b.y += dy * push * wb;
+      moved = true;
+    }
+    if (!moved) break;
   }
-  const blocks: { pos: Map<string, XY>; w: number; h: number }[] = [];
-  for (const c of comps) {
-    const set = new Set(c), g = new Graph({ type: "undirected", multi: false });
-    const r = Math.sqrt(c.length) * MIN * 0.6;
-    c.forEach((id, i) => { const a = (i / c.length) * 6.2832 + hash(id); g.addNode(id, { x: Math.cos(a) * r * (0.5 + hash(id + "r")), y: Math.sin(a) * r * (0.5 + hash(id + "r")) }); });
-    for (const [a, b] of edges) if (set.has(a) && set.has(b) && !g.hasEdge(a, b)) g.addEdge(a, b);
-    forceAtlas2.assign(g, { iterations: c.length > 400 ? 150 : 500, settings: { gravity: 1, scalingRatio: 6, slowDown: 1.5, barnesHutOptimize: c.length > 300 } });
-    const p = c.map((id) => ({ id, x: g.getNodeAttribute(id, "x") as number, y: g.getNodeAttribute(id, "y") as number }));
-    let k = 3;
-    if (c.length <= 500) {
-      let md = Infinity;
-      for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) md = Math.min(md, Math.hypot(p[i].x - p[j].x, p[i].y - p[j].y));
-      k = Math.min(3, MIN / Math.max(md, 1e-6));
-    } else k = (MIN * Math.sqrt(c.length)) / 120;
-    const xs = p.map((q) => q.x * k), ys = p.map((q) => q.y * k);
-    const x0 = Math.min(...xs), y0 = Math.min(...ys);
-    const pos = new Map<string, XY>(p.map((q, i) => [q.id, { x: xs[i] - x0, y: ys[i] - y0 }]));
-    blocks.push({ pos, w: Math.max(...xs) - x0, h: Math.max(...ys) - y0 });
+}
+
+interface Group { scope: string; hub: string | null; members: string[]; pos: Map<string, XY>; R: number }
+
+function localLayout(gr: Group, edges: [string, string][], lab: LabelBox | undefined, s: number) {
+  const HUB = "\u0000hub";
+  const g = new Graph({ type: "undirected", multi: false });
+  g.addNode(HUB, { x: 0, y: 0, fixed: true, size: 10 });
+  const ms = [...gr.members].sort();
+  ms.forEach((id, i) => {
+    const a = i * 2.39996 + hash(id) * 0.4, r = 110 + 48 * Math.sqrt(i);
+    g.addNode(id, { x: Math.cos(a) * r, y: Math.sin(a) * r, size: 5 });
+    g.addEdge(HUB, id);
+  });
+  const set = new Set(ms);
+  for (const [a, b] of edges) if (set.has(a) && set.has(b) && !g.hasEdge(a, b)) g.addEdge(a, b);
+  if (ms.length > 1) forceAtlas2.assign(g, { iterations: 400, settings: { linLogMode: true, gravity: 0.6, scalingRatio: 14, slowDown: 2, strongGravityMode: false, barnesHutOptimize: ms.length > 300 } });
+  // rescale so the closest pair of records is at least 2*REC_R apart and nothing touches the hub
+  const P = ms.map((id) => ({ id, x: g.getNodeAttribute(id, "x") as number, y: g.getNodeAttribute(id, "y") as number }));
+  let md = Infinity;
+  for (let i = 0; i < P.length; i++) {
+    md = Math.min(md, Math.hypot(P[i].x, P[i].y) / ((HUB_R + REC_R + 26) / (2 * REC_R)));
+    for (let j = i + 1; j < P.length; j++) md = Math.min(md, Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y));
   }
-  blocks.sort((a, b) => b.w * b.h - a.w * a.h);
-  if (lone.length) {
-    const cols = Math.max(1, Math.ceil(Math.sqrt(lone.length * 1.6)));
-    lone.sort();
-    const pos = new Map<string, XY>(lone.map((id, i) => [id, { x: (i % cols) * MIN, y: Math.floor(i / cols) * MIN }]));
-    blocks.push({ pos, w: (Math.min(cols, lone.length) - 1) * MIN, h: (Math.ceil(lone.length / cols) - 1) * MIN });
+  const k = P.length ? Math.min(3, Math.max(0.4, (2 * REC_R + 4) / Math.max(md, 1e-6))) : 1;
+  gr.pos = new Map();
+  if (gr.hub) gr.pos.set(gr.hub, { x: 0, y: 0 });
+  for (const q of P) gr.pos.set(q.id, { x: q.x * k, y: q.y * k });
+  const all = new Map(gr.pos);
+  if (!gr.hub) all.set(HUB, { x: 0, y: 0 });
+  // keep the area under the hub free: the hub's (wrapped) label is drawn there
+  const zone: string[] = [];
+  if (lab) {
+    const half = lab.w / 2 / s, top = HUB_R * 0.0 + 26 / s, bot = (26 + lab.h) / s, step = 16 / s;
+    for (let x = -half; x <= half + 1; x += step) for (let y = top; y <= bot + 1; y += step) {
+      const id = "\u0000z" + zone.length; zone.push(id); all.set(id, { x, y: -y });
+    }
   }
-  const area = blocks.reduce((s, b) => s + (b.w + GAP) * (b.h + GAP), 0);
-  const rowW = Math.max(Math.sqrt(area * aspect), ...blocks.map((b) => b.w + GAP));
+  const zr = 9 / s, fixed = (id: string) => id === HUB || id === gr.hub || id.startsWith("\u0000z");
+  separate(all, (id) => (id === HUB || id === gr.hub ? HUB_R + 22 : id.startsWith("\u0000z") ? zr : REC_R), fixed);
+  zone.forEach((z) => all.delete(z));
+  if (!gr.hub) all.delete(HUB);
+  gr.pos = all;
+  let R = HUB_R + 30;
+  for (const p of all.values()) R = Math.max(R, Math.hypot(p.x, p.y) + REC_R + 8);
+  if (lab) R = Math.max(R, Math.hypot(lab.w / 2 / s, (26 + lab.h) / s) + 10);
+  gr.R = R;
+}
+
+export function layoutMap(nodes: LNode[], edges: [string, string][], aspect: number, labels: Map<string, LabelBox>, viewW: number, viewH: number): Map<string, XY> {
+  let s = 0.25, out = new Map<string, XY>();
+  for (let it = 0; it < 3; it++) {
+    out = layoutOnce(nodes, edges, aspect, labels, s);
+    const xs = [...out.values()].map((p) => p.x), ys = [...out.values()].map((p) => p.y);
+    const ext = Math.max(Math.max(...xs) - Math.min(...xs), 1), eyt = Math.max(Math.max(...ys) - Math.min(...ys), 1);
+    const ns = Math.min((viewW - 90) / ext, (viewH - 110) / eyt);
+    if (Math.abs(ns - s) / s < 0.08) break;
+    s = ns;
+  }
+  return out;
+}
+
+function layoutOnce(nodes: LNode[], edges: [string, string][], aspect: number, labels: Map<string, LabelBox>, s: number): Map<string, XY> {
+  const groups = new Map<string, Group>();
+  for (const n of nodes) {
+    const key = n.scope || "";
+    const gr: Group = groups.get(key) ?? { scope: key, hub: null, members: [], pos: new Map(), R: 0 };
+    if (n.project) gr.hub = n.id; else gr.members.push(n.id);
+    groups.set(key, gr);
+  }
+  // a project node's own scope is its slug; records of projects whose hub is hidden still group by scope
+  const list = [...groups.values()];
+  list.forEach((gr) => localLayout(gr, edges, gr.hub ? labels.get(gr.hub) : undefined, s));
+  list.sort((a, b) => b.R - a.R || a.scope.localeCompare(b.scope));
+  const scopeOf = new Map(nodes.map((n) => [n.id, n.scope || ""]));
+  const cross = new Map<string, number>();
+  for (const [a, b] of edges) {
+    const sa = scopeOf.get(a)!, sb = scopeOf.get(b)!;
+    if (sa === sb) continue;
+    cross.set(sa + "|" + sb, (cross.get(sa + "|" + sb) ?? 0) + 1); cross.set(sb + "|" + sa, (cross.get(sb + "|" + sa) ?? 0) + 1);
+  }
+  const centre = list.length > 1 && list[0].R >= 1.25 * list[1].R ? list[0] : null;
+  const rest = list.filter((g) => g !== centre);
+  // ring order: greedily keep groups that relate to each other next to each other
+  const ring: Group[] = [];
+  const left = [...rest];
+  while (left.length) {
+    const last = ring[ring.length - 1];
+    let best = 0, score = -1;
+    left.forEach((g, i) => { const s = last ? (cross.get(last.scope + "|" + g.scope) ?? 0) : 0; if (s > score) { score = s; best = i; } });
+    ring.push(left.splice(best, 1)[0]);
+  }
   const out = new Map<string, XY>();
-  let x = 0, y = 0, rowH = 0;
-  for (const b of blocks) {
-    if (x > 0 && x + b.w > rowW) { x = 0; y += rowH + GAP; rowH = 0; }
-    for (const [id, q] of b.pos) out.set(id, { x: x + q.x, y: y + q.y });
-    x += b.w + GAP; rowH = Math.max(rowH, b.h);
+  const put = (gr: Group, cx: number, cy: number) => { for (const [id, p] of gr.pos) out.set(id, { x: cx + p.x, y: cy + p.y }); };
+  if (centre) put(centre, 0, 0);
+  if (ring.length === 1 && !centre) put(ring[0], 0, 0);
+  else if (ring.length) {
+    const asp = Math.min(Math.max(aspect, 0.6), 1.8), sx = Math.max(asp, 1), sy = Math.max(1 / asp, 1);
+    const arc = ring.reduce((s, g) => s + 2 * g.R + GAP, 0);
+    const minD = Math.max(arc / (2 * Math.PI), 0);
+    let acc = 0;
+    ring.forEach((g) => {
+      const a = ((acc + g.R + GAP / 2) / arc) * Math.PI * 2 - Math.PI / 2;
+      acc += 2 * g.R + GAP;
+      const d = Math.max(centre ? centre.R + g.R + GAP * 0.6 : 0, minD, 2 * g.R);
+      put(g, Math.cos(a) * d * sx, Math.sin(a) * d * sy);
+    });
   }
+  // keep hubs apart and clear of each other's records
+  const isHub = new Set(nodes.filter((n) => n.project).map((n) => n.id));
+  if (nodes.length <= 800) separate(out, (id) => (isHub.has(id) ? HUB_R + 22 : REC_R), (id) => isHub.has(id), 60);
   return out;
 }

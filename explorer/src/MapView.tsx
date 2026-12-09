@@ -28,10 +28,11 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
   const project = params.get("project") ?? "";
   const status = params.get("status") ?? "";
   const tech = params.get("tech") === "1";
+  const membership = params.get("member") !== "0";
   const [webgl, setWebgl] = useState(true);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  const cur: P = { focus, depth: depth === 2 ? "2" : "", sel, kind: kinds.join(","), project, status, tech: tech ? "1" : "" };
+  const cur: P = { focus, depth: depth === 2 ? "2" : "", sel, kind: kinds.join(","), project, status, tech: tech ? "1" : "", member: membership ? "" : "0" };
   const link = (patch: P) => href("/map", { ...cur, ...patch });
   const set = (patch: P, replace = true) => go("/map", { ...cur, ...patch }, replace);
 
@@ -125,13 +126,16 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
       <div class="map-main">
         <div class="map-col">
           {webgl ? (
-            <GraphCanvas data={data} ids={visible} selected={sel && vset.has(sel) ? sel : null} focus={focus} dark={dark}
+            <GraphCanvas data={data} ids={visible} selected={sel && vset.has(sel) ? sel : null} focus={focus} dark={dark} membership={membership}
               onSelect={select} onFail={() => setWebgl(false)} />
           ) : (
             <p class="notice">The graph needs WebGL, which this browser does not offer. The list of items works the same way.</p>
           )}
+          <label class="check memb"><input type="checkbox" checked={membership} onChange={(e) => set({ member: (e.target as HTMLInputElement).checked ? "" : "0" })} />
+            Show project membership</label>
           <ul class="legend" aria-label="Legend: colour shows the kind">
             {KINDS.map((k) => <li><Dot kind={k} />{KIND_LABEL[k]}</li>)}
+            <li><span class="hubkey" aria-hidden="true" />Large dot = project; thin grey line = belongs to it</li>
             <li class="muted">Arrows point from the item that links to the one it links to. Scroll to zoom, drag to move.</li>
           </ul>
         </div>
@@ -224,9 +228,13 @@ function Panel({ data, node, link, pick, isFocus, onClose }: {
   const main = rec?.decision;
   const mainLabel = node.kind === "decision" ? "Decision" : node.kind === "question" ? "Current answer" : node.kind === "problem" ? "What happened" : "Summary";
   const ref = useRef<HTMLElement>(null);
+  const drag = useRef<number | null>(null);
   useEffect(() => { const p = ref.current?.parentElement; if (p) p.scrollTop = 0; }, [node.id]);
   return (
     <section class="panel" ref={ref} aria-labelledby="panel-h">
+      <button class="handle" aria-label="Close details" onClick={onClose}
+        onPointerDown={(e) => { drag.current = e.clientY; }}
+        onPointerUp={(e) => { if (drag.current !== null && e.clientY - drag.current > 40) onClose(); drag.current = null; }}><span /></button>
       <button class="close" onClick={onClose} aria-label="Close details (Esc)">×</button>
       <p class="kindline"><Dot kind={node.kind} /><strong>{KIND_LABEL[node.kind]}</strong>{node.type === "record" && <span> {node.display_id}</span>}<Badge status={node.status} />
         {node.audience === "technical" && <span class="tag">Technical</span>}</p>
