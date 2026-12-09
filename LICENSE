@@ -1,0 +1,7 @@
+OSOS is dual-licensed by content type.
+
+- Text, figures and other written content (site/, osos-project-0.md, the
+  Learn content JSON): Creative Commons Attribution 4.0 International.
+  See LICENSE-CC-BY-4.0.txt.
+- Code (learn/app.js, learn/style.css, learn/index.html, scripts such as
+  publish.sh): MIT License. See LICENSE-MIT.txt.
