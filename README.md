@@ -7,6 +7,7 @@ OSOS is a platform where research is written, reviewed, explained and reproduced
 - `site/` - the public MyST Markdown site (projects, explainers, about, Persian pages in `site/fa/`)
 - `learn/` - static Learn view (`index.html`, `app.js`, content in `learn/content/*.json`)
 - `osos-project-0.md` - design document for the platform
+- `provenance/` - every AI prompt used to make this project, verbatim
 - `publish.sh` - commit, push and rebuild helper for maintainers
 
 ## Build the site

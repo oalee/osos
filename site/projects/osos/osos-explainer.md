@@ -2,6 +2,12 @@
 
 **OSOS is a website where research is written, checked and explained in the open, so anyone can see how it was made and what it found.**
 
+Watch the short introduction first, or skip to the level that suits you.
+
+:::{figure} media/osos-intro-en.mp4
+A short captioned introduction to OSOS (about 84 seconds, no sound).
+:::
+
 Pick the level that suits you. All five tabs tell the same story.
 
 ::::{tab-set}

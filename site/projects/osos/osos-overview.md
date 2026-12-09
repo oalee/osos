@@ -6,6 +6,11 @@ OSOS is itself a project on OSOS. Its hypothesis is that writing, reviewing and 
 
 ## The six layers
 
+:::{figure} media/layers-en.png
+:alt: The six layers of an idea, from one-liner to process log.
+The six layers of an idea.
+:::
+
 1. **One-liner:** the claim in a sentence, shown above.
 2. [**Explainer**](osos-explainer.md): OSOS in plain language.
 3. [**Full paper**](osos-paper.md): the complete design document.

@@ -9,7 +9,10 @@ project:
     - projects/wlf-propaganda/references.bib
   toc:
     - file: index.md
-    - title: Projects
+    - file: how-it-works.md
+      children:
+        - file: translations.md
+    - file: projects.md
       children:
         - title: "#0 OSOS, the platform"
           file: projects/osos/osos-overview.md
@@ -36,16 +39,13 @@ project:
             - file: projects/wlf-propaganda/wlf-method.md
             - file: projects/wlf-propaganda/wlf-data.md
             - file: projects/wlf-propaganda/wlf-process-log.md
-    - title: "فارسی"
-      file: fa/index-fa.md
-      children:
-        - file: fa/osos-overview-fa.md
-        - file: fa/osos-explainer-fa.md
+    - file: start-a-project.md
     - file: contribute.md
     - file: code-of-conduct.md
     - file: about.md
 site:
   template: book-theme
-  options:
-    style: ./rtl.css
+  nav:
+    - title: "فارسی"
+      url: /fa/
   title: "OSOS"

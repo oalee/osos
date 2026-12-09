@@ -99,15 +99,10 @@ A reviewer never needs to see Git, and a public reader never needs an account. E
 
 The editor is where people work; the Git repository is the public record; everything the public sees is built from that record. The only custom code is the glue: export on publish, the site build, and the experiment runs.
 
-```{mermaid}
-flowchart TD
-    R["Authors, co-authors, reviewers<br/>account needed, never GitHub"] -->|write, comment, suggest| E["Workspace editor (Fidus Writer)<br/>co-writing, comments, suggestions<br/>sign in with email or ORCID"]
-    E -->|export on publish| G["Public record (Git repository)<br/>every version, comment and decision"]
-    X["Experiment runs<br/>notebooks rerun automatically (CI)<br/>code-to-data for private datasets"] -->|results| G
-    G -->|rebuild site| S["Public education site<br/>built with MyST or Quarto<br/>explainer, paper, experiments, log"]
-    G -->|release| Z["Zenodo archive<br/>a DOI for each released version"]
-    S -->|read, ask questions| L["Public learners<br/>no account needed to read"]
-```
+:::{figure} media/how-it-works-en.png
+:alt: Diagram: authors write in the editor, publishing exports to Git, the site is rebuilt from Git, and Zenodo gives each released version a DOI.
+Architecture: editor, public record (Git), public site, experiment runs and Zenodo.
+:::
 
 - **Accounts** live in the editor (email, ORCID if supported), so nobody needs GitHub. Reading the public site needs no account.
 - **A server is needed** for the self-hosted editor. Site builds and experiment runs can use free CI at first.
@@ -263,13 +258,10 @@ Ideas rise by **bridging** (support from people who usually disagree), not by ra
 
 Every decision follows the same cycle, adapted from vTaiwan, and each step leaves a public record.
 
-```{mermaid}
-flowchart LR
-    F["1 Frame problem<br/>neutral wording"] --> M["2 Map opinion<br/>Pol.is, common ground"] --> P["3 Propose<br/>forkable ideas, evidence"] --> D["4 Deliberate<br/>argument maps, bridging"] --> C["5 Decide<br/>adopt what all groups support"]
-    C --> A["6 Act<br/>funded proposal, money by milestone"] --> R["7 Review<br/>publish results, failures included"]
-    C -.->|no broad agreement| P
-    R -->|lessons feed the next round| F
-```
+:::{figure} media/decision-cycle-en.png
+:alt: The seven-step decision cycle: frame problem, map opinion, propose, deliberate, decide, act, review, with a loop back to proposals when there is no broad agreement.
+The decision cycle. Each step leaves a public record.
+:::
 
 Where no solution wins broad agreement across groups, the reasons are published and the problem goes back to proposals.
 

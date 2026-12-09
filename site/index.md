@@ -4,37 +4,38 @@ title: "OSOS: Open Source Open Science"
 
 # OSOS: Open Source Open Science
 
-OSOS is a platform where research is written, reviewed, explained and reproduced in the open. This site is where anyone can learn from that work, at the depth they choose.
+**OSOS is a platform where research is written, reviewed, explained and reproduced in the open, assembled from existing open-source tools rather than built from scratch.**
 
-## What you can do here
+It has two faces: a collaborative workspace for researchers, and a public education site where anyone can learn from the same work at the depth they choose. Reading needs no account.
 
-- **Read at your depth.** Start with a one-line summary, then a plain-language explainer, then the full paper, the method, the data and code, and the process log.
-- **See how the work was made.** Open the process log to see who reviewed the work, which problems were found, and how they were fixed.
-- **Ask questions.** Readers can ask a question or flag an error on an explainer. Authors answer in public. Reading needs no account.
-- **Contribute.** Anyone can contribute, from a comment to co-authorship, and every contribution is credited. See [how to contribute](contribute.md).
+## Every idea, six layers
 
-## Projects
+Every project on OSOS is published as the same six layers. The public mostly reads layers 1 and 2. Researchers work mainly in layers 3 to 6. Each layer links to the next, so anyone can go as deep as they want.
 
-::::{grid} 1 1 2 2
-
-:::{card}
-:header: Project #0
-:link: projects/osos/osos-overview.md
-**OSOS, the platform**
-
-The platform itself. Its design, decisions and code follow the same open process as any other project.
+:::{figure} projects/osos/media/layers-en.png
+:alt: The six layers of an idea, from one-liner to process log.
+The six layers of an idea. The public reads the top; researchers go deeper.
 :::
 
-:::{card}
-:header: Project #1
-:link: projects/wlf-propaganda/wlf-overview.md
-**Propaganda on Twitter around Woman Life Freedom**
+## How it works
 
-An analysis of propaganda on Twitter around the Woman Life Freedom movement. The paper is being written in the open.
+The editor is where people work, the Git repository is the public record, and everything the public sees is built from that record.
+
+:::{figure} projects/osos/media/how-it-works-en.png
+:alt: Diagram: editor, public record in Git, public site, with experiment runs and Zenodo archive.
+Editor, public record, public site. Readers need no account.
 :::
-::::
 
-Every project is published as the same six layers: one-liner, explainer, full paper, method and experiments, data and code, process log. Most readers will want the first two. Each layer links to the next.
+## Where to start
+
+```{button} Learn: how it works <how-it-works.md>
+```
+
+```{button} Read the research: projects <projects.md>
+```
+
+```{button} Take part: start a project <start-a-project.md>
+```
 
 ## Open science
 
