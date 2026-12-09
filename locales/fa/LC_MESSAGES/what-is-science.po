@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 19:51+0000\n"
+"POT-Creation-Date: 2026-12-09 19:52+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -14,13 +14,13 @@ msgstr ""
 
 #. type: Title #
 #: what-is-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What is science?"
 msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**This page shows how we come to know things, and why science can change its"
 " mind.**\n"
@@ -28,13 +28,12 @@ msgstr ""
 
 #. type: Title ##
 #: what-is-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "A claim needs evidence"
 msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "Say your neighbour tells you, \"Basil grows better if you water it in the "
 "morning.\" That is a **claim**: a statement that could be true or false."
@@ -42,7 +41,6 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "Do you believe it? You could ask a question first. What did they see? How "
 "many plants? Did they try the evening too?"
@@ -50,7 +48,6 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "The answer is **evidence**: something you can look at to check the claim. "
 "Here, you could grow six basil plants. Water three in the morning and three "
@@ -59,7 +56,6 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "That is the heart of science. A claim is not true because someone says it. "
 "It is believed to the degree that the evidence supports it."
@@ -67,13 +63,12 @@ msgstr ""
 
 #. type: Title ##
 #: what-is-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Doubt is useful"
 msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "Suppose your three morning plants grew taller. Is the claim proven? Not yet."
 " Maybe those pots got more sun. Maybe you just had good seeds."
@@ -81,7 +76,6 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "Doubt means asking, \"What else could explain this?\" Good scientists doubt "
 "their own results first. They then change the test to rule out the other "
@@ -90,13 +84,12 @@ msgstr ""
 
 #. type: Title ##
 #: what-is-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Others check your work"
 msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "You tell your neighbour what you did. They try it in their own garden. If "
 "they get the same result, your claim becomes stronger. If they do not, you "
@@ -105,7 +98,6 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "Researchers do this at a bigger scale. Before a study is published, other "
 "experts read it and look for weak spots. This is called **peer review**. A "
@@ -115,7 +107,6 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "Peer review is useful, but it is not perfect. Reviewers can miss things. "
 "That is why checking continues after publication."
@@ -123,13 +114,12 @@ msgstr ""
 
 #. type: Title ##
 #: what-is-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Correction is a strength"
 msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "Next year you try again with a new kind of soil. Now the evening plants do "
 "better. So your first claim was too simple. You change it: \"Watering time "
@@ -138,7 +128,6 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "That is not a failure. It is science working. Science does not promise final"
 " truth. It gives the best answer the evidence supports today, and it changes"
@@ -147,7 +136,6 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "A real example: for many years doctors thought stomach ulcers were caused by"
 " stress. Then two researchers showed a bacterium was the cause, and the "
@@ -156,26 +144,23 @@ msgstr ""
 
 #. type: Title ##
 #: what-is-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What this means for you"
 msgstr ""
 
 #. type: Bullet: '- '
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "You do not have to take anyone's word for it. You can ask for the evidence."
 msgstr ""
 
 #. type: Bullet: '- '
 #: what-is-science.md
-#, markdown-text
 msgid "\"We are not sure yet\" is an honest answer, not a weakness."
 msgstr ""
 
 #. type: Bullet: '- '
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "A claim with many independent checks is stronger than one with a single "
 "study."
@@ -183,7 +168,6 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text
 msgid ""
 "But there is a catch. Most of this checking happens out of sight. You see "
 "the finished paper, not the doubts, the errors found or the corrections. The"
@@ -192,13 +176,13 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "**Next:** [What is open science?](what-is-open-science.md)\n"
 msgstr ""
 
 #. type: Plain text
 #: what-is-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-sonnet-5-5), coordinated by claude-opus-5-5 · "
 "prompt record pending · not yet reviewed by a person · "

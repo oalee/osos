@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 19:51+0000\n"
+"POT-Creation-Date: 2026-12-09 19:52+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -14,13 +14,13 @@ msgstr ""
 
 #. type: Title #
 #: what-is-open-source.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What is open source?"
 msgstr ""
 
 #. type: Plain text
 #: what-is-open-source.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**This page explains open source: what it is, what a licence is, and how Git"
 " keeps the history of every change.**\n"
@@ -28,13 +28,12 @@ msgstr ""
 
 #. type: Title ##
 #: what-is-open-source.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Code anyone can read"
 msgstr ""
 
 #. type: Plain text
 #: what-is-open-source.md
-#, markdown-text
 msgid ""
 "Computer programs are written as text, called **source code**. A program is "
 "**open source** when that text is public. Anyone can read it, use it, change"
@@ -43,7 +42,6 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-open-source.md
-#, markdown-text
 msgid ""
 "Think of a recipe. A closed program is a cake in a shop: you can eat it but "
 "you cannot see how it was made. An open-source program is the recipe itself."
@@ -52,19 +50,17 @@ msgstr ""
 
 #. type: Title ##
 #: what-is-open-source.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Why it helps"
 msgstr ""
 
 #. type: Bullet: '- '
 #: what-is-open-source.md
-#, markdown-text
 msgid "**Checking.** Anyone can look for mistakes or hidden behaviour."
 msgstr ""
 
 #. type: Bullet: '- '
 #: what-is-open-source.md
-#, markdown-text
 msgid ""
 "**Trust.** You do not need to take the maker's word for what the program "
 "does."
@@ -72,26 +68,23 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: what-is-open-source.md
-#, markdown-text
 msgid ""
 "**Reuse.** People build on each other's work instead of starting again."
 msgstr ""
 
 #. type: Bullet: '- '
 #: what-is-open-source.md
-#, markdown-text
 msgid "**Independence.** If the maker stops, others can carry on."
 msgstr ""
 
 #. type: Title ##
 #: what-is-open-source.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "A licence says what you may do"
 msgstr ""
 
 #. type: Plain text
 #: what-is-open-source.md
-#, markdown-text
 msgid ""
 "Work is protected by default. A **licence** is a short, public statement "
 "that says what others may do with it. Open-source licences, such as MIT, "
@@ -102,13 +95,12 @@ msgstr ""
 
 #. type: Title ##
 #: what-is-open-source.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Git: the history of every change"
 msgstr ""
 
 #. type: Plain text
 #: what-is-open-source.md
-#, markdown-text
 msgid ""
 "Programmers keep their work in a tool called **Git**. Git saves a snapshot "
 "every time someone makes a change. Each snapshot is called a **commit**, and"
@@ -118,7 +110,6 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-open-source.md
-#, markdown-text
 msgid ""
 "Here is an example. Imagine a text file with a recipe. Someone changes "
 "\"bake 20 minutes\" to \"bake 30 minutes\" and writes, \"The middle was "
@@ -129,7 +120,6 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-open-source.md
-#, markdown-text
 msgid ""
 "A project kept in Git is called a **repository**. Many people can copy a "
 "repository, try their own changes and offer them back. The owners then "
@@ -138,13 +128,12 @@ msgstr ""
 
 #. type: Title ##
 #: what-is-open-source.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Not only for code"
 msgstr ""
 
 #. type: Plain text
 #: what-is-open-source.md
-#, markdown-text
 msgid ""
 "Git works on any text. That means papers, decisions and web pages can have "
 "the same history. You can see who changed a sentence and why. If a mistake "
@@ -153,7 +142,6 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-open-source.md
-#, markdown-text
 msgid ""
 "You do not need to use Git to read OSOS. But every page on this site links "
 "to its history in Git, so you can check it if you want."
@@ -161,7 +149,7 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-open-source.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** [Why both: open science and open source](open-source-open-"
 "science.md)\n"
@@ -169,7 +157,7 @@ msgstr ""
 
 #. type: Plain text
 #: what-is-open-source.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-sonnet-5-5), coordinated by claude-opus-5-5 · "
 "prompt record pending · not yet reviewed by a person · "

@@ -659,7 +659,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - 2026-12-09 accepted for the next build; not yet implemented
 - **Links:**
   - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 8
-  - Implemented by: not implemented yet
+  - Implemented by: partly implemented in commit [b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)
   - Pages affected: [OSOS explainer](projects/osos/osos-explainer.md), [how audience levels are chosen](#d-001), Learn view
   - Supersedes or revisits: revises [D-001](#d-001); addresses [P-004](#p-004)
 
@@ -683,7 +683,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - 2026-12-09 accepted for the next build; not yet implemented
 - **Links:**
   - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 9
-  - Implemented by: not implemented yet
+  - Implemented by: partly implemented in commit [b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)
   - Pages affected: every page with images
   - Supersedes or revisits: none
 
@@ -934,7 +934,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - 2026-12-09 accepted for the next build; not yet implemented
 - **Links:**
   - Source: [author's instructions](/provenance/direction.md) (2026-12-09T17:07:10); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 8
-  - Implemented by: not implemented yet
+  - Implemented by: partly implemented in commit [b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)
   - Pages affected: Basics (planned), [home](index.md)
   - Supersedes or revisits: follows [D-011](#d-011)
 
