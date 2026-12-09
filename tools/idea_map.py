@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""OSOS idea map (docs/DESIGN.md section 5).
+"""OSOS idea map data (docs/DESIGN.md sections 5 and 6a).
 
   idea_map.py --check      validate site/map/graph.yml against site/decisions.md; exit 1 on any error
   idea_map.py              check, then generate:
-                             site/idea-map/*.svg      Graphviz SVGs (projects graph + one per view), every node a link
-                             site/idea-map/graph.json graph for the MCP server and for scripts
-                             site/idea-map.md, site/idea-map-*.md   one page per view, with a text list under the map
+                             site/idea-map/graph.json   graph for the MCP server and scripts
+                             site/idea-map.md           short page pointing to OSOS Explorer + a text list (no-JS fallback)
 
+The interactive map is OSOS Explorer (explorer/, served at /explore/); the static SVG views were retired (osos/P-007).
 Source of truth: site/map/graph.yml (typed links). Stdlib only; PyYAML is used when installed, else a small parser
-for the flow-style subset graph.yml is written in. `dot` comes from the host or, if absent, from the osos-i18n image.
+for the flow-style subset graph.yml is written in.
 """
-import html, json, os, re, shutil, subprocess, sys, textwrap
+import glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -249,93 +249,14 @@ def views(nodes, links, g):
         out.append(dict(key="project-" + slug, title=p["title"], page="idea-map-project-" + slug, chosen=order[:CAP], total=len(order),
                         what="the project %s and its records%s" % (p["title"], " (including technical records)" if slug == "osos" else ""),
                         project=slug))
-    for v in out:
-        v["svg"] = v["page"].replace("idea-map-", "").replace("idea-map", "all") + ".svg"
     return out
 
 
-# ---------------------------------------------------------------------------------------------- dot
-def esc(s):
-    return html.escape(s, quote=False)
-
-
-def wrap(title, width=26, lines=3):
-    parts = textwrap.wrap(title, width=width) or [""]
-    if len(parts) > lines:
-        parts = parts[:lines]; parts[-1] = parts[-1].rstrip(" .,;:") + "…"
-    return parts
-
-
-def dot_node(n, nid):
-    if n["type"] == "record":
-        head = "<B>%s</B> (%s)" % (esc(n["id"].split("/")[1]), esc(n["status"]))
-    else:
-        head = "<B>project</B> (%s)" % esc(n["status"])
-    body = "<BR/>".join(esc(x) for x in wrap(n["title"]))
-    label = '<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD>%s</TD></TR><TR><TD>%s</TD></TR></TABLE>>' % (head, body)
-    tip = "%s: %s (%s)" % (n["id"], n["title"], n["status"])
-    if n["type"] == "project" and not n.get("repo"):
-        tip += "; repository not created yet"
-    peri = "2" if n["type"] == "project" else "1"
-    return ('  "%s" [label=%s, shape=%s, style="%s", fillcolor="%s", URL="%s", tooltip="%s", target="_top", penwidth=%s];\n'
-            % (nid, label, SHAPE[n["kind"]], STYLE[n["kind"]], FILL[n["status"]], n["url"], tip.replace('"', "'"), peri))
-
-
-def legend_node():
-    def row(*cells):
-        return "<TR>%s</TR>" % "".join(cells)
-    sw = lambda st: '<TD BGCOLOR="%s" BORDER="1">%s</TD>' % (FILL[st], st)
-    t = lambda x: '<TD ALIGN="LEFT" COLSPAN="3">%s</TD>' % x
-    rows = [row(t("<B>Legend</B>")), row(t("Shape = kind:")), row(t("ellipse = question · octagon = problem")),
-            row(t("rounded box = idea · box = decision")), row(t("tab = project")),
-            row(t("Colour and the word in each node = status:")),
-            row(sw("open"), sw("answered"), sw("proposed")), row(sw("accepted"), sw("planned"), sw("resolved")),
-            row(t("Projects: idea · proposal · active")), row(t("Arrow label = type of link"))]
-    return ('  legend [shape=plaintext, fontsize=11, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="3">%s</TABLE>>];\n'
-            % "".join(rows))
-
-
-def make_dot(nodes, links, chosen, legend=True, rankdir="LR"):
-    s = set(chosen)
-    d = ['digraph G {\n  graph [rankdir=%s, bgcolor="white", pad=0.2, nodesep=0.3, ranksep=0.7, fontname="%s"];\n' % (rankdir, FONT),
-         '  node [fontname="%s", fontsize=13, margin="0.12,0.06", color="#333333"];\n' % FONT,
-         '  edge [fontname="%s", fontsize=11, color="#555555", fontcolor="#222222", arrowsize=0.8];\n' % FONT]
-    for k in chosen:
-        d.append(dot_node(nodes[k], k))
-    for l in links:
-        if l["from"] in s and l["to"] in s:
-            style = {"depends-on": "solid", "supports": "dashed", "part-of": "bold", "addresses": "solid", "answers": "bold",
-                     "supersedes": "dotted", "relates-to": "dotted"}[l["type"]]
-            d.append('  "%s" -> "%s" [label="%s", style=%s];\n' % (l["from"], l["to"], l["type"], style))
-    if legend:
-        d.append(legend_node())
-    d.append("}\n")
-    return "".join(d)
-
-
-def run_dot(src):
-    if shutil.which("dot"):
-        cmd = ["dot", "-Tsvg"]
-    else:
-        cmd = ["sg", "docker", "-c", "docker run --rm -i osos-i18n dot -Tsvg"]   # graphviz is in the osos-i18n image
-    r = subprocess.run(cmd, input=src, capture_output=True, text=True)
-    if r.returncode:
-        sys.exit("dot failed: " + r.stderr)
-    return r.stdout
-
-
-def finish_svg(svg, alt):
-    svg = re.sub(r"^<\?xml.*?\?>\s*", "", svg, flags=re.S)
-    svg = re.sub(r"<!DOCTYPE.*?>\s*", "", svg, flags=re.S)
-    svg = re.sub(r"<!--.*?-->\s*", "", svg, flags=re.S)
-    svg = re.sub(r"<svg ", '<svg role="img" aria-label="%s" ' % html.escape(alt, quote=True), svg, count=1)
-    return svg
-
-
-# ---------------------------------------------------------------------------------------------- pages
+# ---------------------------------------------------------------------------------------------- page
 FOOT = ("\n<!-- provenance-footer -->\n---\n\n*Made with AI (model claude-sonnet-5-5), coordinated by claude-opus-5-5 · prompt record pending · "
         "not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/%s.md) · "
         "[AI provenance](provenance.md)*\n")
+EXPLORE = "https://ososcience.duckdns.org/explore/"
 
 
 def md_target(n):
@@ -358,56 +279,30 @@ def relations(nodes, links, k):
     return out
 
 
-def page_md(v, nodes, links, vs, g):
-    chosen = v["chosen"]
-    nlinks = sum(1 for l in links if l["from"] in chosen and l["to"] in chosen)
-    title = "Idea map" if v["key"] == "all" else "Idea map: " + v["title"]
-    alt = ("Graph of %d %s and %d links between them, view \"%s\". Every node links to its record. The same items are listed as text below the figure."
-           % (len(chosen), "item" if len(chosen) == 1 else "items", nlinks, v["title"]))
-    capped = v["total"] > CAP
-    o = ["---\ntitle: \"%s\"\noptions:\n  provenance:\n    made_by: \"AI: claude-sonnet-5-5, coordinated by claude-opus-5-5\"\n"
-         "    prompt: provenance/prompts/32-w6-idea-map-and-project-graph.md\n    human_reviewed: false\n---\n\n" % title, "# %s\n\n" % title]
-    signup = ("Sign-up is closed for now, so you cannot add an idea yourself. Ideas reach the author directly, and the author records them here "
-              "with credit ([osos/Q-013](decisions.md#q-013)).\n\n")
-    if v["key"] == "all":
-        o.append("**See how OSOS questions, problems, ideas and decisions connect, and click any one to read it.**\n\n"
-                 "Shape tells the kind of record, colour and the word inside tell its status, and the label on each arrow tells the link, for example "
-                 "a decision *answers* a question. A text list of the same items follows the map.\n\n")
-    else:
-        o.append("**This view shows %s.** Click a node to read the record; the other views are linked below.\n\n" % v["what"])
-    # switcher
-    kinds = [x for x in vs if not x["key"].startswith("project-")]
-    projs = [x for x in vs if x["key"].startswith("project-")]
-    sw = lambda x: "**%s**" % x["title"] if x["key"] == v["key"] else "[%s](%s.md)" % (x["title"], x["page"])
-    o.append("**Views:** " + " · ".join(sw(x) for x in kinds) + "\n\n")
-    o.append("**By project:** " + " · ".join(sw(x) for x in projs) + "\n\n")
-    if capped:
-        o.append("This view has %d items; the map shows the %d most linked, so that it stays readable. The text list below shows the same %d. All records are on [Ideas & decisions](decisions.md).\n\n"
-                 % (v["total"], len(chosen), len(chosen)))
-    cap_txt = ("Records and the links between them: %s. Shape is the kind, colour and the word in the node are the status, the arrow label is the link type."
-               % v["what"])
-    o.append(":::{figure} idea-map/%s\n:alt: %s\n:align: center\n%s\n:::\n\n" % (v["svg"], alt, cap_txt))
-    o.append("[View full size](/idea-map/%s) (opens the SVG on its own page; the map scrolls sideways inside its frame on a narrow screen).\n\n" % v["svg"])
-    if v["key"] == "all":
-        o.append(signup)
-    o.append("## The same items as text\n\n")
+def page_md(nodes, links):
+    keep = [k for k, n in nodes.items() if n["type"] == "project" or n["audience"] == "general"]
+    o = ["---\ntitle: \"Idea map\"\noptions:\n  provenance:\n    made_by: \"AI: claude-sonnet-5-5, coordinated by claude-opus-5-5\"\n"
+         "    prompt: provenance/prompts/32-w6-idea-map-and-project-graph.md\n    human_reviewed: false\n---\n\n# Idea map\n\n",
+         "**The idea map is interactive now. [Open it in OSOS Explorer](%s#/map): drag, zoom, search, and click any question, problem, idea, decision or project.**\n\n" % EXPLORE,
+         "This page is the plain list of the same items and links. It works without scripts. The static pictures were retired because they were only a screenshot ([osos/P-007](decisions.md#p-007), [osos/D-023](decisions.md#d-023)).\n\n",
+         "Sign-up is closed for now, so you cannot add an idea yourself. Ideas reach the author directly, and the author records them here with credit ([osos/Q-013](decisions.md#q-013)).\n\n",
+         "## The items as text\n\n"]
     for kind in ("project", "question", "problem", "idea", "decision"):
-        group = [k for k in chosen if nodes[k]["kind"] == kind]
+        group = sorted(k for k in keep if nodes[k]["kind"] == kind)
         if not group:
             continue
         o.append("### %s\n\n" % ("Projects" if kind == "project" else KIND_PLURAL[kind]))
-        for k in sorted(group):
+        for k in group:
             n = nodes[k]
-            rel = relations(nodes, links, k)
-            rels = "; ".join("%s %s" % (w, md_link(nodes[x], nodes[x]["id"].split("/")[1] if nodes[x]["type"] == "record" else nodes[x]["title"])) for w, x in rel)
-            lab = "%s" % md_link(n)
+            rels = "; ".join("%s %s" % (w, md_link(nodes[x])) for w, x in relations(nodes, links, k) if x in keep)
             extra = ""
             if n["type"] == "project":
                 extra = " Repository: %s." % ("`%s`" % n["repo"] if n.get("repo") else "repository not created yet")
-            o.append("- %s %s (%s).%s%s\n" % (lab, n["title"] if n["type"] == "record" else "", n["status"], extra, (" Links: " + rels + ".") if rels else " No links yet."))
+            o.append("- %s %s (%s).%s%s\n" % (md_link(n), n["title"] if n["type"] == "record" else "", n["status"], extra,
+                                              (" Links: " + rels + ".") if rels else " No links yet."))
         o.append("\n")
-    o.append("Next: read the full entries on [Ideas & decisions](decisions.md), or see how the projects relate on the [Projects](projects.md) page.\n")
-    o.append(FOOT % v["page"])
+    o.append("Next: open [OSOS Explorer](%s#/map), or read the full entries on [Ideas & decisions](decisions.md).\n" % EXPLORE)
+    o.append(FOOT % "idea-map")
     return "".join(o).replace("(  (", "(").replace("  (", " (")
 
 
@@ -427,31 +322,22 @@ def main():
         return
     nodes, links = build_model(g)
     os.makedirs(OUT, exist_ok=True)
-    # projects graph (landing page)
-    pk = [p["slug"] for p in g["projects"]]
-    plinks = [l for l in links if l["from"] in nodes and nodes[l["from"]]["type"] == "project" and nodes[l["to"]]["type"] == "project"]
-    palt = "Graph of the %d OSOS projects and how they depend on and support each other. Each project is a link." % len(pk)
-    open(os.path.join(OUT, "projects.svg"), "w", encoding="utf-8").write(finish_svg(run_dot(make_dot(nodes, plinks, pk, legend=False, rankdir="TB")), palt))
+    for old in glob.glob(os.path.join(OUT, "*.svg")) + glob.glob(os.path.join(SITE, "idea-map-*.md")):
+        os.remove(old)                                # retired static views
     vs = views(nodes, links, g)
     for v in vs:
-        chosen = v["chosen"]
-        tech = [k for k in chosen if nodes[k].get("audience") == "technical"]
+        tech = [k for k in v["chosen"] if nodes[k].get("audience") == "technical"]
         if tech and v.get("project") != "osos":      # technical records live only in the osos project view
             sys.exit("view %s contains technical records: %s" % (v["key"], tech))
-        nlinks = sum(1 for l in links if l["from"] in chosen and l["to"] in chosen)
-        alt = "Graph of %d items and %d links, view \"%s\"." % (len(chosen), nlinks, v["title"])
-        svg = finish_svg(run_dot(make_dot(nodes, links, chosen)), alt)
-        open(os.path.join(OUT, v["svg"]), "w", encoding="utf-8").write(svg)
-        open(os.path.join(SITE, v["page"] + ".md"), "w", encoding="utf-8").write(page_md(v, nodes, links, vs, g))
-        print("%-26s %2d nodes of %2d, %2d links" % (v["svg"], len(chosen), v["total"], nlinks))
-    graph_json = {"version": 1, "site": SITE_URL,
+    open(os.path.join(SITE, "idea-map.md"), "w", encoding="utf-8").write(page_md(nodes, links))
+    graph_json = {"version": 1, "site": SITE_URL, "explorer": EXPLORE + "#/map",
                   "link_types": list(LINK_TYPES),
                   "nodes": [dict(n, url=SITE_URL + n["url"]) for n in nodes.values()],
                   "links": links,
-                  "views": [{"key": v["key"], "title": v["title"], "page": "%s/en/%s/" % (SITE_URL, v["page"]),
-                             "svg": "%s/idea-map/%s" % (SITE_URL, v["svg"]), "nodes": v["chosen"], "total": v["total"]} for v in vs]}
+                  "views": [{"key": v["key"], "title": v["title"], "page": EXPLORE + "#/map", "svg": EXPLORE + "#/map",
+                             "nodes": v["chosen"], "total": v["total"]} for v in vs]}
     json.dump(graph_json, open(os.path.join(OUT, "graph.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    print("projects.svg: %d nodes, %d links" % (len(pk), len(plinks)))
+    print("idea-map.md and graph.json written: %d nodes, %d links" % (len(nodes), len(links)))
 
 
 if __name__ == "__main__":

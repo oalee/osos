@@ -35,6 +35,7 @@ records:
   - {id: P-004, scope: osos, kind: problem, audience: general, status: open, title: "Level-tab explainers and the Learn view are bad UX"}
   - {id: P-005, scope: osos, kind: problem, audience: general, status: open, title: "Explanations need narrated video"}
   - {id: P-006, scope: osos, kind: problem, audience: general, status: open, title: "The sidebar project list does not make sense"}
+  - {id: P-007, scope: osos, kind: problem, audience: general, status: resolved, title: "Static SVG idea maps are not interactive"}
   - {id: I-002, scope: osos, kind: idea, audience: general, status: proposed, title: "Questions, ideas and decisions with version history for everything"}
   - {id: I-003, scope: osos, kind: idea, audience: general, status: proposed, title: "Pol.is-style deliberation"}
   - {id: I-004, scope: osos, kind: idea, audience: general, status: proposed, title: "A history of what we know, with certainty levels"}
@@ -62,6 +63,7 @@ records:
   - {id: D-020, scope: osos, kind: decision, audience: general, status: planned, title: "A living design document in Git"}
   - {id: D-021, scope: osos, kind: decision, audience: general, status: planned, title: "English first, Farsi when the author asks"}
   - {id: D-022, scope: osos, kind: decision, audience: general, status: planned, title: "Explain from the basics: science, open science, open source, then both"}
+  - {id: D-023, scope: osos, kind: decision, audience: general, status: accepted, title: "Exploring happens in a separate interactive app, OSOS Explorer"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
   - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
   - {id: Q-008, scope: osos, kind: question, audience: technical, status: open, title: "Hosting"}
@@ -91,6 +93,9 @@ links:
   - {from: osos/D-018, type: relates-to, to: osos/Q-015}
   - {from: osos/D-019, type: relates-to, to: osos/D-013}
   - {from: osos/D-022, type: relates-to, to: osos/D-011}
+  - {from: osos/D-023, type: addresses, to: osos/P-007}
+  - {from: osos/D-023, type: relates-to, to: osos/D-013}
+  - {from: osos/D-023, type: relates-to, to: osos/P-006}
   - {from: osos/I-002, type: depends-on, to: osos/D-006}
   - {from: osos/I-002, type: relates-to, to: osos/D-020}
   - {from: osos/I-003, type: depends-on, to: osos/Q-013}

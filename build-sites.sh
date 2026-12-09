@@ -26,8 +26,8 @@ sg docker -c "docker build -q -t osos-i18n $ROOT/i18n" >/dev/null
 
 python3 "$ROOT/tools/ux-lint.py"   # UX rules: no tab-sets, figures with alt+caption, Basics pages short and plain
 
-# 0b. idea map: validate site/map/graph.yml against site/decisions.md (exit 1 stops the build), then generate the SVGs,
-#     graph.json and the idea-map pages (dot comes from the host, else from the osos-i18n image)
+# 0b. idea map: validate site/map/graph.yml against site/decisions.md (exit 1 stops the build), then generate
+#     graph.json and the short text page site/idea-map.md (the interactive map is OSOS Explorer, built in step 4c)
 python3 "$ROOT/tools/idea_map.py" --check
 python3 "$ROOT/tools/idea_map.py"
 
@@ -60,15 +60,19 @@ python3 "$ROOT/tools/llms_txt.py" "$DIST"
 mkdir -p "$DIST/mcp-src"
 cp "$ROOT/site/decisions.md" "$ROOT/site/levels.yml" "$ROOT/site/idea-map/graph.json" "$DIST/mcp-src/"
 
+# 4c. OSOS Explorer (docs/DESIGN.md section 6a): read-only JSON API from Git, then the Vite + Preact app at /explore/
+python3 "$ROOT/tools/api.py" "$DIST"          # api/{graph,projects,records,status}.json; stops the build if a plan step fails the privacy filter
+mkdir -p /tmp/osos-npm-cache
+sg docker -c "docker run --rm --sysctl net.ipv6.conf.all.disable_ipv6=1 --user 1000:1000 -e HOME=/tmp -e npm_config_cache=/tmp/.npm -v /tmp/osos-npm-cache:/tmp/.npm -v $ROOT/explorer:/app -w /app node:22-slim sh -c 'npm ci --no-audit --no-fund && npm run build'"
+rm -rf "$DIST/explore"
+cp -r "$ROOT/explorer/dist" "$DIST/explore"
+
 # 5. shared static files: assets (font, i18n.js/css), AI provenance prompts, the /learn/ redirect page
 # provenance/ is copied verbatim (never rewritten) to /provenance-files/; /provenance/ is only a redirect to the Provenance page
 mkdir -p "$DIST/provenance-files" "$DIST/learn"
 cp -r "$ROOT/assets" "$DIST/assets"
 cp -r "$ROOT/provenance/." "$DIST/provenance-files/"
 cp -r "$ROOT/learn/." "$DIST/learn/"
-# idea map SVGs, standalone (the "View full size" links); the pages inline the same files
-mkdir -p "$DIST/idea-map"
-cp "$ROOT"/site/idea-map/*.svg "$DIST/idea-map/"
 
 # 6. restart preview (serves site/_build/html)
 sg docker -c "docker restart osos-site"

@@ -28,3 +28,5 @@ share/
 
 # editor comparison secrets (local only)
 .bake-secrets/
+
+explorer/dist/

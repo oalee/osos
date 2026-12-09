@@ -9,6 +9,8 @@ options:
 
 # Projects
 
+**[Open the projects dashboard](https://ososcience.duckdns.org/explore/)** to search, filter and sort all projects, see how they relate and what is being done.
+
 Every project shows a grid of levels of knowledge and artifacts, so you can pick how deep to go and in what form. Missing cells are where help is wanted. See [how it works](how-it-works.md).
 
 ::::{grid} 1 1 2 2

@@ -297,6 +297,25 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Pages affected: every page (sidebar)
   - Supersedes or revisits: addressed by [D-014](#d-014), [D-015](#d-015)
 
+(p-007)=
+### P-007 · Problem · resolved (2026-12-09)
+
+**Static SVG idea maps are not interactive**
+
+`osos/P-007` · audience: general · The idea maps were pictures: no zoom, no search, no way to follow a link without leaving the page. Resolved by [D-023](#d-023).
+
+- **What happened:** The first idea map ([D-013](#d-013)) was built as static SVG pictures. The author rejected them in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)): "the idea maps need to be interactive, not just a screenshot." The author said at the same time that the project dashboard "doesn't make sense in the UI we have now; it needs another web service."
+- **Impact:** A reader could not search, filter, zoom or explore a neighbourhood. A static page cannot give a usable projects dashboard either. Not recorded in more detail.
+- **Fix:** A separate interactive application, OSOS Explorer ([D-023](#d-023)).
+- **Status history:**
+  - 2026-12-09 raised
+  - 2026-12-09 resolved by [D-023](#d-023)
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening)
+  - Implemented by: [D-023](#d-023)
+  - Pages affected: [idea map](idea-map.md), [projects](projects.md)
+  - Supersedes or revisits: addressed by [D-023](#d-023); revisits [D-013](#d-013)
+
 (i-002)=
 ### I-002 · Idea · proposed (2026-12-09)
 
@@ -938,6 +957,34 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: partly implemented in commit [b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)
   - Pages affected: Basics (planned), [home](index.md)
   - Supersedes or revisits: follows [D-011](#d-011)
+
+(d-023)=
+### D-023 · Decision · accepted (2026-12-09)
+
+**Exploring happens in a separate interactive app, OSOS Explorer**
+
+`osos/D-023` · audience: general · Projects dashboard, idea map and status live in one app at /explore/, built with Sigma.js and graphology.
+
+- **Decision:** Exploring projects, the idea map and the status happens in a separate interactive web app, OSOS Explorer, served at `/explore/`. The wiki stays for reading. The app reads a read-only JSON API generated from Git at every build.
+- **Context:** The static SVG idea maps are not interactive ([P-006](#p-006) shows the wider navigation problem; [P-007](#p-007) is this one), and a projects dashboard does not fit the wiki.
+- **Options considered:**
+  - Static SVG (the previous map). Against: rejected by the author: "just a screenshot".
+  - Cytoscape.js. For: good for small graphs. Against: slower at large scale.
+  - Sigma.js with graphology (chosen). For: WebGL, scales to large graphs.
+  - A server-side app with a database. Against: not needed while there are no accounts.
+- **Reasons:**
+  - **D-023/C1** A static page cannot give search, filters, drag, zoom or click-to-open. Evidence: the author: "the idea maps need to be interactive, not just a screenshot" (the author's instructions of 2026-12-09, evening). Counter-claims: none recorded.
+  - **D-023/C2** The projects dashboard needs its own web service. Evidence: the author: "the project dashboard doesn't make sense in the UI we have now; it needs another web service". Counter-claims: none recorded.
+  - **D-023/C3** The map must keep working with many thousands of nodes. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 6a. Counter-claims: Cytoscape.js is simpler for small graphs.
+- **How it was decided:** The author gave the instruction on 2026-12-09. The AI coordinator (claude-opus-5-5) chose the stack.
+- **Consequences:** A new folder `explorer/` and a build step. A JSON API at `/api/`. The static idea-map pictures and their per-view pages are removed; `idea-map` stays as a short text page for readers without scripts.
+- **Status history:**
+  - 2026-12-09 accepted
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 6a
+  - Implemented by: `explorer/` and `tools/api.py` (commit not yet recorded)
+  - Pages affected: [idea map](idea-map.md), [projects](projects.md), [home](index.md)
+  - Supersedes or revisits: resolves [P-007](#p-007); revisits [D-013](#d-013)
 
 (project-osos-engineering)=
 ## OSOS engineering

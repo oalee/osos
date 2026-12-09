@@ -1,0 +1,24 @@
+{
+  "name": "osos-explorer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OSOS Explorer: projects dashboard, interactive idea map and status (docs/DESIGN.md section 6a)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "graphology": "0.26.0",
+    "graphology-layout-forceatlas2": "0.10.1",
+    "preact": "10.29.8",
+    "sigma": "3.0.3"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "2.10.6",
+    "graphology-types": "0.24.8",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}

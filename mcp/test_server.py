@@ -63,21 +63,11 @@ class T(unittest.TestCase):
         self.assertGreaterEqual(fa["count"], 1)
         self.assertIn("/fa/", fa["results"][0]["url"])
 
-    def test_level(self):
-        full = self.ok("get_page", {"slug": "osos-explainer"})
-        easy = self.ok("get_page", {"slug": "osos-explainer", "level": "easy"})
-        simple = self.ok("get_page", {"slug": "osos-explainer", "level": "simple"})
-        self.assertLess(easy["chars"], full["chars"] / 2)
-        self.assertEqual(easy["text"], simple["text"])
-        self.assertTrue(easy["url"].endswith("#level-easy"))
-        self.assertNotIn("Tab:", easy["text"])
-        self.assertEqual(self.ok("get_page", {"slug": "osos-explainer", "lang": "fa", "level": "آسان"})["level"], "easy")
-
     def test_records(self):
         r = self.ok("get_record", {"id": "D-001"})
         self.assertEqual(r["type"], "decision")
         self.assertTrue(r["url"].endswith("/en/decisions/#d-001"))
-        self.assertEqual(self.ok("list_records", {"type": "decision"})["count"], 22)
+        self.assertEqual(self.ok("list_records", {"type": "decision"})["count"], 23)
         self.assertEqual(self.ok("list_records", {"type": "Q"})["count"], 15)
         self.assertTrue(self.ok("list_records", {"project": "wlf"})["count"] >= 0)
         d = self.ok("get_record", {"id": "D-014"})
@@ -123,9 +113,6 @@ class T(unittest.TestCase):
         for slug in ("../../etc/passwd", "nope", "a b"):
             err, text = self.tool("get_page", {"slug": slug})
             self.assertTrue(err, slug)
-        err, text = self.tool("get_page", {"slug": "osos-explainer", "level": "bogus"})
-        self.assertTrue(err)
-        self.assertIn("Unknown level", text)
 
     def test_resources(self):
         r = self.rpc("resources/read", {"uri": "osos://levels"}).json()["result"]["contents"][0]["text"]

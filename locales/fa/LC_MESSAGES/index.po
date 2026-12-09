@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 20:15+0000\n"
+"POT-Creation-Date: 2026-12-09 20:29+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -99,39 +99,32 @@ msgstr "**ایده‌ها و تصمیم‌ها**\n"
 msgid "The questions, ideas and decisions behind OSOS, in the open."
 msgstr "پرسش‌ها، ایده‌ها و تصمیم‌های پشت اوسوس، در برابر چشم همه."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: index.md
-#, no-wrap
-msgid "**Idea map**\n"
+#, fuzzy, no-wrap
+#| msgid "**Collaborative**\n"
+msgid "**Explore**\n"
+msgstr "**مشارکتی**\n"
+
+#. type: Plain text
+#: index.md
+msgid ""
+"Browse projects, follow how ideas and decisions connect, and see what is "
+"being done now."
 msgstr ""
 
 #. type: Plain text
 #: index.md
-msgid "See how ideas, questions and decisions connect. Click any node."
-msgstr ""
-
-#. type: Title ##
-#: index.md
 #, no-wrap
-msgid "How the projects connect"
+msgid "**Explore how projects and ideas connect**\n"
 msgstr ""
 
 #. type: Plain text
 #: index.md
 msgid ""
-"Graph of five OSOS projects. The propaganda paper depends on explaining "
-"propaganda, OSOS depends on the collaborative editor, the editor supports "
-"the paper and OSOS, and video explanations support the other three. Each "
-"project is a link."
-msgstr ""
-
-#. type: Plain text
-#: index.md
-msgid ""
-"Which project needs or supports which. An arrow with \"depends-on\" means "
-"the project cannot finish without the other. Open the "
-"[Projects](projects.md) page for the details of each. To see how ideas, "
-"questions and decisions connect, explore the [Idea map](idea-map.md)."
+"Open the interactive map: search, zoom and click to see what depends on "
+"what."
 msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
@@ -268,11 +261,6 @@ msgstr ""
 #~ msgstr ""
 #~ "دانش، کد و داده قابل استفاده‌ی دوباره‌اند. در اوسوس یعنی پروانه‌های باز، "
 #~ "داده‌ی باز جایی که امن است، و code-to-data جایی که نیست."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#, no-wrap
-#~ msgid "**Collaborative**\n"
-#~ msgstr "**مشارکتی**\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)

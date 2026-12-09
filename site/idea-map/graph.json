@@ -1,6 +1,7 @@
 {
  "version": 1,
  "site": "https://ososcience.duckdns.org",
+ "explorer": "https://ososcience.duckdns.org/explore/#/map",
  "link_types": [
   "depends-on",
   "supports",
@@ -260,6 +261,17 @@
    "title": "The sidebar project list does not make sense",
    "anchor": "p-006",
    "url": "https://ososcience.duckdns.org/en/decisions/#p-006"
+  },
+  {
+   "id": "osos/P-007",
+   "type": "record",
+   "kind": "problem",
+   "scope": "osos",
+   "audience": "general",
+   "status": "resolved",
+   "title": "Static SVG idea maps are not interactive",
+   "anchor": "p-007",
+   "url": "https://ososcience.duckdns.org/en/decisions/#p-007"
   },
   {
    "id": "osos/I-002",
@@ -559,6 +571,17 @@
    "url": "https://ososcience.duckdns.org/en/decisions/#d-022"
   },
   {
+   "id": "osos/D-023",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "accepted",
+   "title": "Exploring happens in a separate interactive app, OSOS Explorer",
+   "anchor": "d-023",
+   "url": "https://ososcience.duckdns.org/en/decisions/#d-023"
+  },
+  {
    "id": "osos/Q-002",
    "type": "record",
    "kind": "question",
@@ -808,6 +831,21 @@
    "to": "osos/D-011"
   },
   {
+   "from": "osos/D-023",
+   "type": "addresses",
+   "to": "osos/P-007"
+  },
+  {
+   "from": "osos/D-023",
+   "type": "relates-to",
+   "to": "osos/D-013"
+  },
+  {
+   "from": "osos/D-023",
+   "type": "relates-to",
+   "to": "osos/P-006"
+  },
+  {
    "from": "osos/I-002",
    "type": "depends-on",
    "to": "osos/D-006"
@@ -932,18 +970,20 @@
   {
    "key": "all",
    "title": "All general records",
-   "page": "https://ososcience.duckdns.org/en/idea-map/",
-   "svg": "https://ososcience.duckdns.org/idea-map/all.svg",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "video-explanations",
     "osos/D-011",
+    "osos/D-013",
     "osos/I-007",
     "osos/Q-012",
     "osos/D-001",
     "osos/D-007",
-    "osos/D-013",
     "osos/D-018",
+    "osos/D-023",
     "osos/I-003",
+    "osos/P-006",
     "osos/Q-013",
     "osos/D-003",
     "osos/D-014",
@@ -953,7 +993,6 @@
     "osos/I-008",
     "osos/I-010",
     "osos/P-005",
-    "osos/P-006",
     "osos/Q-001",
     "osos/Q-009",
     "osos/D-004",
@@ -963,16 +1002,15 @@
     "osos/D-020",
     "osos/D-021",
     "osos/D-022",
-    "osos/I-005",
-    "osos/I-009"
+    "osos/I-005"
    ],
-   "total": 43
+   "total": 45
   },
   {
    "key": "questions",
    "title": "Questions",
-   "page": "https://ososcience.duckdns.org/en/idea-map-questions/",
-   "svg": "https://ososcience.duckdns.org/idea-map/questions.svg",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "osos/Q-012",
     "osos/Q-013",
@@ -1003,25 +1041,27 @@
   {
    "key": "problems",
    "title": "Problems",
-   "page": "https://ososcience.duckdns.org/en/idea-map-problems/",
-   "svg": "https://ososcience.duckdns.org/idea-map/problems.svg",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
-    "osos/P-005",
     "osos/P-006",
+    "osos/P-005",
     "osos/P-004",
+    "osos/P-007",
     "osos/D-011",
     "video-explanations",
+    "osos/D-023",
     "osos/D-014",
     "osos/D-015",
     "osos/Q-014"
    ],
-   "total": 8
+   "total": 10
   },
   {
    "key": "ideas",
    "title": "Ideas",
-   "page": "https://ososcience.duckdns.org/en/idea-map-ideas/",
-   "svg": "https://ososcience.duckdns.org/idea-map/ideas.svg",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "osos/I-007",
     "osos/I-003",
@@ -1033,8 +1073,8 @@
     "osos/I-005",
     "osos/I-009",
     "osos/I-011",
-    "osos/Q-012",
     "osos/D-013",
+    "osos/Q-012",
     "osos/D-018",
     "osos/Q-013",
     "osos/Q-009",
@@ -1046,14 +1086,15 @@
   {
    "key": "decisions",
    "title": "Decisions",
-   "page": "https://ososcience.duckdns.org/en/idea-map-decisions/",
-   "svg": "https://ososcience.duckdns.org/idea-map/decisions.svg",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "osos/D-011",
+    "osos/D-013",
     "osos/D-001",
     "osos/D-007",
-    "osos/D-013",
     "osos/D-018",
+    "osos/D-023",
     "osos/D-003",
     "osos/D-014",
     "osos/D-004",
@@ -1066,34 +1107,37 @@
     "osos/D-002",
     "osos/D-012",
     "osos/D-016",
+    "osos/P-006",
     "osos/Q-013",
     "osos/I-002",
     "osos/I-010",
-    "osos/P-006",
     "osos/Q-001",
     "osos/I-011",
     "osos/P-004",
+    "osos/P-007",
     "osos/Q-015"
    ],
-   "total": 25
+   "total": 27
   },
   {
    "key": "project-osos",
    "title": "OSOS platform",
-   "page": "https://ososcience.duckdns.org/en/idea-map-project-osos/",
-   "svg": "https://ososcience.duckdns.org/idea-map/project-osos.svg",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "osos",
     "collaborative-editor",
     "video-explanations",
     "osos/D-011",
+    "osos/D-013",
     "osos/I-007",
     "osos/Q-012",
     "osos/D-001",
     "osos/D-007",
-    "osos/D-013",
     "osos/D-018",
+    "osos/D-023",
     "osos/I-003",
+    "osos/P-006",
     "osos/Q-002",
     "osos/Q-013",
     "osos/D-003",
@@ -1105,22 +1149,20 @@
     "osos/I-008",
     "osos/I-010",
     "osos/P-005",
-    "osos/P-006",
     "osos/Q-001",
     "osos/Q-006",
     "osos/Q-008",
     "osos/Q-009",
     "osos/D-004",
-    "osos/D-008",
-    "osos/D-009"
+    "osos/D-008"
    ],
-   "total": 57
+   "total": 59
   },
   {
    "key": "project-wlf-propaganda",
    "title": "Propaganda on Twitter around Woman Life Freedom",
-   "page": "https://ososcience.duckdns.org/en/idea-map-project-wlf-propaganda/",
-   "svg": "https://ososcience.duckdns.org/idea-map/project-wlf-propaganda.svg",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "wlf-propaganda",
     "collaborative-editor",
@@ -1132,8 +1174,8 @@
   {
    "key": "project-explaining-propaganda",
    "title": "Explaining propaganda",
-   "page": "https://ososcience.duckdns.org/en/idea-map-project-explaining-propaganda/",
-   "svg": "https://ososcience.duckdns.org/idea-map/project-explaining-propaganda.svg",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "explaining-propaganda",
     "video-explanations",
@@ -1144,8 +1186,8 @@
   {
    "key": "project-collaborative-editor",
    "title": "Collaborative writing and review editor",
-   "page": "https://ososcience.duckdns.org/en/idea-map-project-collaborative-editor/",
-   "svg": "https://ososcience.duckdns.org/idea-map/project-collaborative-editor.svg",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "collaborative-editor",
     "osos",
@@ -1156,8 +1198,8 @@
   {
    "key": "project-video-explanations",
    "title": "Video explanations with AI",
-   "page": "https://ososcience.duckdns.org/en/idea-map-project-video-explanations/",
-   "svg": "https://ososcience.duckdns.org/idea-map/project-video-explanations.svg",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "video-explanations",
     "explaining-propaganda",

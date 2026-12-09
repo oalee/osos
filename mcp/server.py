@@ -729,10 +729,10 @@ def idea_map(view: str = "list") -> str:
                     "views": [{"view": x["key"], "title": x["title"], "page_url": x["page"], "svg_url": x["svg"],
                                "shown": len(x["nodes"]), "total": x["total"]} for x in g["views"]] +
                              [{"view": "projects", "title": "How the projects connect",
-                               "page_url": SITE + "/en/", "svg_url": SITE + "/idea-map/projects.svg", "shown": 5, "total": 5}]})
+                               "page_url": SITE + "/en/", "svg_url": SITE + "/explore/#/map", "shown": 5, "total": 5}]})
     if v == "projects":
         ids = [n["id"] for n in g["nodes"] if n["type"] == "project"]
-        title, page, svg = "How the projects connect", SITE + "/en/", SITE + "/idea-map/projects.svg"
+        title, page, svg = "How the projects connect", SITE + "/en/", SITE + "/explore/#/map"
         total = len(ids)
     else:
         x = next((x for x in g["views"] if x["key"] == v), None)

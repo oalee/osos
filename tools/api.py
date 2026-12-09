@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""OSOS read-only JSON API for OSOS Explorer (docs/DESIGN.md section 6a).
+
+  api.py [DIST]      write DIST/api/{graph,projects,records,status}.json   (DIST default: site/_build/html)
+  api.py --self-test run the privacy-filter checks
+
+Sources (all in Git, nothing else): site/map/graph.yml, site/decisions.md, project pages, dashboard/plan.csv (read only).
+Every file carries `generated_at` (UTC) and `commit`. Stdlib only.
+
+Privacy filter for status notes: a note is published only if it has no local address, port, file path, e-mail,
+foreign URL or word from the private .privacy-words.txt; otherwise it becomes "(note withheld)". If the *step* (the
+public title of a plan line) would fail the same filter, the build fails: fix the plan, do not publish.
+"""
+import csv, datetime, json, os, re, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import idea_map as im  # noqa: E402
+
+ROOT = im.ROOT
+PLAN = os.path.join(ROOT, "dashboard", "plan.csv")
+WORDS = os.path.join(ROOT, ".privacy-words.txt")
+FORGE_BASE = os.environ.get("FORGE_BASE", "https://ososcience.duckdns.org/git").rstrip("/")
+SITE_URL = im.SITE_URL
+PUBLIC = "https://ososcience.duckdns.org"
+WITHHELD = "(note withheld)"
+PLAN_STATUS = ("Done", "In progress", "Blocked", "To do", "Paused")
+
+BAD = [re.compile(p, re.I) for p in (
+    r"localhost", r"127\.", r"\b10\.\d+\.\d+\.\d+", r"192\.168\.", r"\b172\.(1[6-9]|2\d|3[01])\.", r"\b0\.0\.0\.0\b",
+    r"\b[\w.-]+:\d{2,5}\b",                 # host:port
+    r"file:", r"/home/", r"/Users/", r"@", r"~/",
+)]
+URL = re.compile(r"(?:https?://|www\.)[^\s)\]>\"']*", re.I)
+
+
+def words():
+    if not os.path.exists(WORDS):
+        sys.exit("api.py: %s is missing; cannot apply the privacy filter" % WORDS)
+    return [w.strip().lower() for w in open(WORDS, encoding="utf-8") if w.strip()]
+
+
+def is_public(text, privacy_words):
+    """True when `text` may be published."""
+    if any(b.search(text) for b in BAD):
+        return False
+    for u in URL.findall(text):
+        if not (u == PUBLIC or u.startswith(PUBLIC + "/")):
+            return False
+    low = text.lower()
+    return not any(w in low for w in privacy_words)
+
+
+# ------------------------------------------------------------------------------------------------ helpers
+def git(*args):
+    try:
+        return subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True, text=True, timeout=20).stdout.strip()
+    except Exception:
+        return ""
+
+
+def stamp():
+    return {"generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "commit": git("rev-parse", "--short", "HEAD") or None}
+
+
+def plain(s):
+    s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)
+    s = re.sub(r"`([^`]*)`", r"\1", s)
+    s = s.replace("**", "").replace("\\", "")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def parse_records():
+    """site/decisions.md -> {full id: {summary, fields, claims, date}}."""
+    out, scope, tech, cur = {}, None, False, None
+    lines = open(im.DECISIONS, encoding="utf-8").read().splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("## "):
+            h = line[3:].strip()
+            m = re.match(r"([a-z][a-z0-9-]*):", h)
+            scope = m.group(1) if m else ("osos" if h.startswith("OSOS") else scope)
+            cur = None
+            continue
+        m = re.match(r"### ([QPID])-(\d+) · [^·]*· (.*?) \((\d{4}-\d{2}-\d{2})\)\s*$", line)
+        if m:
+            full = "%s/%s-%s" % (scope, m.group(1), m.group(2))
+            cur = out[full] = {"summary": "", "fields": {}, "claims": [], "date": m.group(4), "status_text": m.group(3)}
+            continue
+        if cur is None:
+            continue
+        m = re.match(r"^`[^`]+` · audience: \w+ · (.*)$", line)
+        if m and not cur["summary"]:
+            cur["summary"] = plain(m.group(1)); continue
+        m = re.match(r"^- \*\*([^*]+?):\*\*\s*(.*)$", line)
+        if m:
+            name = m.group(1)
+            if name not in ("Status history", "Links", "Reasons", "Options considered"):
+                cur["fields"][name] = plain(m.group(2))
+            continue
+        m = re.match(r"^\s+- \*\*([A-Z]-\d+/C\d+)\*\*\s*(.*)$", line)
+        if m:
+            cur["claims"].append({"id": m.group(1), "text": plain(m.group(2))})
+    return out
+
+
+def pretty(status):
+    return status[:1].upper() + status[1:]
+
+
+# ------------------------------------------------------------------------------------------------ build
+def build(dist):
+    g = im.load_graph()
+    errs = im.check(g, im.load_decisions())
+    if errs:
+        sys.exit("api.py: graph.yml check failed:\n  - " + "\n  - ".join(errs))
+    nodes, links = im.build_model(g)
+    recs = parse_records()
+    pw = words()
+    st = stamp()
+    api = os.path.join(dist, "api")
+    os.makedirs(api, exist_ok=True)
+
+    def write(name, obj):
+        obj = dict(st, **obj)
+        with open(os.path.join(api, name), "w", encoding="utf-8") as f:
+            json.dump(obj, f, indent=1, ensure_ascii=False)
+        print("api/%s" % name)
+
+    # ---- graph.json: nodes and typed links
+    gnodes = []
+    for k, n in nodes.items():
+        item = {"id": k, "type": n["type"], "kind": n["kind"], "scope": n["scope"], "audience": n["audience"],
+                "status": n["status"], "title": n["title"], "url": n["url"]}
+        if n["type"] == "record":
+            item["display_id"] = n["id"].split("/")[1] if n["scope"] == "osos" else n["id"]
+            item["summary"] = recs.get(k, {}).get("summary", "")
+        else:
+            item["summary"] = n.get("goal") or ""
+            item["topics"] = n.get("topics") or []
+        gnodes.append(item)
+    write("graph.json", {"link_types": list(im.LINK_TYPES), "nodes": gnodes, "links": links})
+
+    # ---- records.json
+    rlist = []
+    for k, n in nodes.items():
+        if n["type"] != "record":
+            continue
+        r = recs.get(k, {})
+        f = r.get("fields", {})
+        rlist.append({"id": k, "display_id": n["id"].split("/")[1] if n["scope"] == "osos" else n["id"], "kind": n["kind"],
+                      "status": n["status"], "scope": n["scope"], "audience": n["audience"], "title": n["title"],
+                      "summary": r.get("summary", ""), "date": r.get("date"),
+                      "decision": f.get("Decision") or f.get("Current answer") or f.get("What happened") or None,
+                      "fields": f, "claims": r.get("claims", []), "url": n["url"]})
+    write("records.json", {"records": rlist})
+
+    # ---- projects.json
+    updated = git("log", "-1", "--format=%cI", "--", "site/map/graph.yml") or None
+    plist = []
+    for p in g["projects"]:
+        slug = p["slug"]
+        rel = []
+        for l in links:
+            if l["from"] == slug and l["to"] in nodes and nodes[l["to"]]["type"] == "project":
+                rel.append({"type": l["type"], "label": im.OUTWORD[l["type"]], "direction": "out", "project": l["to"]})
+            elif l["to"] == slug and l["from"] in nodes and nodes[l["from"]]["type"] == "project":
+                rel.append({"type": l["type"], "label": im.INVERSE[l["type"]], "direction": "in", "project": l["from"]})
+        n = nodes[slug]
+        nrec = sum(1 for x in nodes.values() if x["type"] == "record" and x["scope"] == slug and x["audience"] == "general")
+        plist.append({"slug": slug, "title": p["title"], "status": p["status"], "goal": p.get("goal") or "",
+                      "topics": p.get("topics") or [], "repo": p.get("repo"),
+                      "repo_url": "%s/%s" % (FORGE_BASE, p["repo"]) if p.get("repo") else None,
+                      "wiki_url": n["url"] if p.get("page") else None, "related": rel,
+                      "deliverables": p.get("deliverables") or [], "finance": None, "records": nrec, "updated": updated})
+    write("projects.json", {"projects": plist})
+
+    # ---- status.json from the plan (read-only, privacy filtered)
+    items = []
+    with open(PLAN, newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            step, phase, status = row["step"].strip(), row["phase"].strip(), row["status"].strip()
+            if not is_public(step, pw) or not is_public(phase, pw):
+                sys.exit("api.py: plan step %s fails the privacy filter; edit dashboard/plan.csv (build stopped)" % row["id"])
+            if status not in PLAN_STATUS:
+                sys.exit("api.py: plan step %s has unknown status %r" % (row["id"], status))
+            note = row["note"].strip()
+            items.append({"id": row["id"], "phase": phase, "step": step, "status": status,
+                          "note": (note if is_public(note, pw) else WITHHELD) if note else ""})
+    write("status.json", {"items": items})
+
+
+def self_test():
+    pw = ["secretword"]
+    ok = ["Fidus Writer leads; PubPub ruled out", "osos/osos-project-0.md", "See https://ososcience.duckdns.org/git/osos/osos", "Drafts written"]
+    bad = ["running at localhost:8000", "MyST site at 127.0.0.1:8091", "at http://192.168.1.2", "see https://example.org/x", "/home/al/x",
+           "mail a@b.org", "uses 10.0.0.5", "file:///x", "has SecretWord in it", "host.local:8099"]
+    for t in ok:
+        assert is_public(t, pw), t
+    for t in bad:
+        assert not is_public(t, pw), t
+    print("api.py self-test OK")
+
+
+if __name__ == "__main__":
+    if "--self-test" in sys.argv:
+        self_test()
+    else:
+        args = [a for a in sys.argv[1:] if not a.startswith("-")]
+        build(args[0] if args else os.path.join(im.SITE, "_build", "html"))

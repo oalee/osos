@@ -95,6 +95,18 @@ Visual pages:
 - **Status:** "what is the plan and what is being done now", built at every publish from the plan, with notes that fail the privacy filter replaced by "(note withheld)".
 - **Finances:** totals per project, per category and per funder.
 
+## 6a. The Explorer app (decided 2026-12-09)
+
+The wiki-style site is for reading. Exploring (projects dashboard, idea map, status) needs a real interactive application, so it is a separate web app: **OSOS Explorer**, served at `/explore/`.
+
+- **Why:** a static page cannot give a usable projects dashboard (search, filters, sorting at scale) or an interactive map (pan, zoom, drag, click to open, expand a neighbourhood). Static SVG maps were rejected by the author as "just a screenshot" (osos/P-007).
+- **Data:** a read-only JSON API generated at every build from Git (`/api/graph.json`, `/api/projects.json`, `/api/records.json`, `/api/status.json`). The same data feeds the MCP server. No database while there are no accounts.
+- **Graph:** Sigma.js with graphology (WebGL; designed for very large graphs, so it scales towards many thousands of nodes). The map loads a neighbourhood around what you are looking at, not everything at once.
+- **Projects dashboard:** search, filters (status, topic, related to), sort, cards with status, deliverable progress and finances, links to the project's wiki page and Git repository.
+- **Deep links:** every view and focus is a URL (`/explore/map?focus=osos/D-014`), so the wiki can link into the app and the app back to the wiki.
+- **Accessibility:** keyboard navigation, a text list beside the graph, and working links without WebGL.
+- **Code:** its own folder now (`explorer/`), its own Git repository when the project repositories are created.
+
 ## 7. Navigation
 
 - **Header:** Basics · Projects · Idea map · Status · Decisions · About · Source code. The language button sits next to the page title, as on Wikipedia.

@@ -37,19 +37,18 @@ The questions, ideas and decisions behind OSOS, in the open.
 :::
 
 :::{card}
-:link: idea-map.md
-**Idea map**
+:link: https://ososcience.duckdns.org/explore/
+**Explore**
 
-See how ideas, questions and decisions connect. Click any node.
+Browse projects, follow how ideas and decisions connect, and see what is being done now.
 :::
 ::::
 
-## How the projects connect
+:::{card}
+:link: https://ososcience.duckdns.org/explore/#/map
+**Explore how projects and ideas connect**
 
-:::{figure} idea-map/projects.svg
-:alt: Graph of five OSOS projects. The propaganda paper depends on explaining propaganda, OSOS depends on the collaborative editor, the editor supports the paper and OSOS, and video explanations support the other three. Each project is a link.
-:align: center
-Which project needs or supports which. An arrow with "depends-on" means the project cannot finish without the other. Open the [Projects](projects.md) page for the details of each. To see how ideas, questions and decisions connect, explore the [Idea map](idea-map.md).
+Open the interactive map: search, zoom and click to see what depends on what.
 :::
 
 Read the [vision](vision.md) for what we want to make possible, or the [roadmap](roadmap.md) for what is done and what comes next.

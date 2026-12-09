@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 20:15+0000\n"
+"POT-Creation-Date: 2026-12-09 20:29+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,6 +20,15 @@ msgstr ""
 #, no-wrap
 msgid "Projects"
 msgstr "پروژه‌ها"
+
+#. type: Plain text
+#: projects.md
+#, no-wrap
+msgid ""
+"**[Open the projects dashboard](https://ososcience.duckdns.org/explore/)** "
+"to search, filter and sort all projects, see how they relate and what is "
+"being done.\n"
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)

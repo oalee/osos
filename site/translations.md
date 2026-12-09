@@ -15,13 +15,13 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 845 sentences translated (845 of them AI drafts not yet reviewed by a person, 0 reviewed), 174 fuzzy, 1457 untranslated.
+Whole language: 845 sentences translated (845 of them AI drafts not yet reviewed by a person, 0 reviewed), 185 fuzzy, 1474 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
-| [index.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/index.po) | 3 / 5 / 9 | 3 | 0 |
+| [index.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/index.po) | 3 / 6 / 7 | 3 | 0 |
 | [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-science.po) | 2 / 6 / 20 | 2 | 0 |
-| [projects.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects.po) | 17 / 0 / 0 | 17 | 0 |
+| [projects.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects.po) | 17 / 0 / 1 | 17 | 0 |
 | [projects/osos/osos-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-overview.po) | 4 / 1 / 8 | 4 | 0 |
 | [projects/osos/osos-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-explainer.po) | 2 / 7 / 12 | 2 | 0 |
 | [projects/osos/osos-paper.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-paper.po) | 233 / 0 / 0 | 233 | 0 |
@@ -36,7 +36,7 @@ Whole language: 845 sentences translated (845 of them AI drafts not yet reviewed
 | [projects/wlf-propaganda/wlf-method.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-method.po) | 34 / 0 / 0 | 34 | 0 |
 | [projects/wlf-propaganda/wlf-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-data.po) | 16 / 0 / 0 | 16 | 0 |
 | [projects/wlf-propaganda/wlf-process-log.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-process-log.po) | 16 / 0 / 0 | 16 | 0 |
-| [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 92 / 149 / 437 | 92 | 0 |
+| [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 92 / 159 / 455 | 92 | 0 |
 | [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 48 / 1 / 1 | 48 | 0 |
 | [start-a-project.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/start-a-project.po) | 31 / 0 / 0 | 31 | 0 |
 | [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 61 / 0 / 0 | 61 | 0 |
@@ -44,7 +44,7 @@ Whole language: 845 sentences translated (845 of them AI drafts not yet reviewed
 | [about.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/about.po) | 28 / 0 / 0 | 28 | 0 |
 | [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 49 / 3 / 0 | 49 | 0 |
 
-Not translated yet (shown in English, with a notice): 22 pages, 956 sentences. Pages: `what-is-science.md`, `what-is-open-source.md`, `open-source-open-science.md`, `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `idea-map.md`, `idea-map-questions.md`, `idea-map-problems.md`, `idea-map-ideas.md`, `idea-map-decisions.md`, `idea-map-project-osos.md`, `idea-map-project-wlf-propaganda.md`, `idea-map-project-explaining-propaganda.md`, `idea-map-project-collaborative-editor.md`, `idea-map-project-video-explanations.md`, `vision.md`, `translations.md`, `provenance.md`.
+Not translated yet (shown in English, with a notice): 13 pages, 956 sentences. Pages: `what-is-science.md`, `what-is-open-source.md`, `open-source-open-science.md`, `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `idea-map.md`, `vision.md`, `translations.md`, `provenance.md`.
 
 
 The interface words of the site theme (search, menu, buttons, table-of-contents labels) are produced by the theme and stay in English on every page; only the page content is translated.
@@ -75,16 +75,7 @@ Derived from the design document. How they are made: see the media README (`proj
 | [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/contribute.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 02](/provenance/prompts/02-write-contribute-and-explainer-content.md) | no |
 | [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/decisions.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 25](/provenance/prompts/25-w1-navigation-decisions-levels.md) | no |
 | [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-it-works.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) | no |
-| [idea-map-decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map-decisions.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | record pending | no |
-| [idea-map-ideas.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map-ideas.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | record pending | no |
-| [idea-map-problems.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map-problems.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | record pending | no |
-| [idea-map-project-collaborative-editor.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map-project-collaborative-editor.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | record pending | no |
-| [idea-map-project-explaining-propaganda.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map-project-explaining-propaganda.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | record pending | no |
-| [idea-map-project-osos.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map-project-osos.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | record pending | no |
-| [idea-map-project-video-explanations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map-project-video-explanations.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | record pending | no |
-| [idea-map-project-wlf-propaganda.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map-project-wlf-propaganda.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | record pending | no |
-| [idea-map-questions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map-questions.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | record pending | no |
-| [idea-map.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | record pending | no |
+| [idea-map.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 32](/provenance/prompts/32-w6-idea-map-and-project-graph.md) | no |
 | [index.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/index.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 31](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) | no |
 | [open-source-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/open-source-open-science.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 31](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) | no |
 | [projects.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) | no |
@@ -95,9 +86,9 @@ Derived from the design document. How they are made: see the media README (`proj
 | [projects/osos/osos-paper.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-paper.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) | no |
 | [projects/osos/osos-process-log.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-process-log.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) | no |
 | [projects/wlf-propaganda/wlf-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/wlf-propaganda/wlf-data.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) | no |
-| [projects/wlf-propaganda/wlf-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/wlf-propaganda/wlf-explainer.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | record pending | no |
+| [projects/wlf-propaganda/wlf-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/wlf-propaganda/wlf-explainer.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 31](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) | no |
 | [projects/wlf-propaganda/wlf-method.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/wlf-propaganda/wlf-method.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) | no |
-| [projects/wlf-propaganda/wlf-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/wlf-propaganda/wlf-overview.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | record pending | no |
+| [projects/wlf-propaganda/wlf-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/wlf-propaganda/wlf-overview.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 31](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) | no |
 | [projects/wlf-propaganda/wlf-paper-1-introduction.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/wlf-propaganda/wlf-paper-1-introduction.md) | human author (2023 thesis), converted to MyST by AI: claude-sonnet-5-5 | [prompt 04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) | no |
 | [projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md) | human author (2023 thesis), converted to MyST by AI: claude-sonnet-5-5 | [prompt 04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) | no |
 | [projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md) | human author (2023 thesis), converted to MyST by AI: claude-sonnet-5-5 | [prompt 04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) | no |
