@@ -1,0 +1,191 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-09 19:51+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Yaml Front Matter Hash Value: title
+#: open-source-open-science.md
+#, no-wrap
+msgid "Why both: OSOS"
+msgstr ""
+
+#. type: Title #
+#: open-source-open-science.md
+#, markdown-text, no-wrap
+msgid "Why both: open science and open source"
+msgstr ""
+
+#. type: Plain text
+#: open-source-open-science.md
+#, markdown-text, no-wrap
+msgid ""
+"**This page explains why OSOS joins open science with open source, and what "
+"that means for you.**\n"
+msgstr ""
+
+#. type: Title ##
+#: open-source-open-science.md
+#, markdown-text, no-wrap
+msgid "The idea in one sentence"
+msgstr ""
+
+#. type: Plain text
+#: open-source-open-science.md
+#, markdown-text
+msgid ""
+"OSOS means Open Source Open Science. It is open science put into practice, "
+"and it is open itself."
+msgstr ""
+
+#. type: Plain text
+#: open-source-open-science.md
+#, markdown-text
+msgid ""
+"Open science asks research to be visible, understandable and shared. Open "
+"source gives the tools to do that: public text, public history and open "
+"licences. Put together, a paper can be treated like a living program. It has"
+" a full history, anyone can see every change, and anyone can suggest a fix."
+msgstr ""
+
+#. type: Title ##
+#: open-source-open-science.md
+#, markdown-text, no-wrap
+msgid "Open itself"
+msgstr ""
+
+#. type: Plain text
+#: open-source-open-science.md
+#, markdown-text
+msgid ""
+"OSOS does not only talk about openness. Every page, paper, decision, design "
+"choice and cost has a public history in Git. Every page made with AI says "
+"which model made it and links the exact instructions it was given."
+msgstr ""
+
+#. type: Plain text
+#: open-source-open-science.md
+#, markdown-text
+msgid ""
+"If you find an error, it can be corrected in the open, and the correction is"
+" recorded. Nobody has to trust OSOS blindly. You can check."
+msgstr ""
+
+#. type: Title ##
+#: open-source-open-science.md
+#, markdown-text, no-wrap
+msgid "The five schools in plain words"
+msgstr ""
+
+#. type: Plain text
+#: open-source-open-science.md
+#, markdown-text
+msgid ""
+"The previous pages named five ideas of open science. OSOS aims to do all "
+"five:"
+msgstr ""
+
+#. type: Bullet: '1. '
+#: open-source-open-science.md
+#, markdown-text
+msgid ""
+"**Democratic.** Everything is free to read, with no account, and written so "
+"that everyone can understand it."
+msgstr ""
+
+#. type: Bullet: '2. '
+#: open-source-open-science.md
+#, markdown-text
+msgid ""
+"**Pragmatic.** Anyone will be able to review, suggest corrections or become "
+"a co-author, with credit."
+msgstr ""
+
+#. type: Bullet: '3. '
+#: open-source-open-science.md
+#, markdown-text
+msgid ""
+"**Infrastructure.** Every project is a Git repository. Papers can be "
+"updated, and every version is kept."
+msgstr ""
+
+#. type: Bullet: '4. '
+#: open-source-open-science.md
+#, markdown-text
+msgid ""
+"**Public.** Anyone can ask a question, report a problem or suggest an idea."
+msgstr ""
+
+#. type: Bullet: '5. '
+#: open-source-open-science.md
+#, markdown-text
+msgid ""
+"**Measurement.** Every project lists goals that can be checked, and the "
+"costs are public."
+msgstr ""
+
+#. type: Title ##
+#: open-source-open-science.md
+#, markdown-text, no-wrap
+msgid "Honest about what exists"
+msgstr ""
+
+#. type: Plain text
+#: open-source-open-science.md
+#, markdown-text
+msgid ""
+"OSOS is an early draft. Some of this exists today, such as the public "
+"history and the record of decisions. Some is a direction, such as measured "
+"agreement among researchers. Each page says which is which. AI wrote much of"
+" the text, and a person has not checked it unless the page says so."
+msgstr ""
+
+#. type: Title ##
+#: open-source-open-science.md
+#, markdown-text, no-wrap
+msgid "Where to go next"
+msgstr ""
+
+#. type: Bullet: '- '
+#: open-source-open-science.md
+#, markdown-text
+msgid "See the work itself on the [Projects](projects.md) page."
+msgstr ""
+
+#. type: Bullet: '- '
+#: open-source-open-science.md
+#, markdown-text
+msgid "Read the [Vision](vision.md) for what we want to make possible."
+msgstr ""
+
+#. type: Bullet: '- '
+#: open-source-open-science.md
+#, markdown-text
+msgid ""
+"Read the [Ideas and decisions](decisions.md) to see why things are done this"
+" way."
+msgstr ""
+
+#. type: Plain text
+#: open-source-open-science.md
+#, markdown-text, no-wrap
+msgid "**Next:** [Projects](projects.md)\n"
+msgstr ""
+
+#. type: Plain text
+#: open-source-open-science.md
+#, markdown-text, no-wrap
+msgid ""
+"*Made with AI (model claude-sonnet-5-5), coordinated by claude-opus-5-5 · "
+"prompt record pending · not yet reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/open-"
+"source-open-science.md) · [AI provenance](provenance.md)*\n"
+msgstr ""

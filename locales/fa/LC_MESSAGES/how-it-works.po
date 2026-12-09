@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 19:46+0000\n"
+"POT-Creation-Date: 2026-12-09 19:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -30,9 +30,14 @@ msgstr "اصول"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "OSOS is built on open science, open source, radical transparency and "
+#| "accessibility. The [home page](index.md) explains these values. In short:"
 msgid ""
 "OSOS is built on open science, open source, radical transparency and "
-"accessibility. The [home page](index.md) explains these values. In short:"
+"accessibility. The [basics](what-is-science.md) explain these values. In "
+"short:"
 msgstr ""
 "اوسوس بر علم باز، منبع باز، شفافیت کامل و دسترس‌پذیری بنا شده است. این "
 "ارزش‌ها در [صفحه‌ی اصلی](index.md) توضیح داده شده‌اند. به‌اختصار:"

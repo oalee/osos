@@ -12,7 +12,12 @@ project:
     - references-openscience.bib
   toc:
     - file: index.md
-    - file: what-is-open-science.md
+    - title: "Basics"
+      children:
+        - file: what-is-science.md
+        - file: what-is-open-science.md
+        - file: what-is-open-source.md
+        - file: open-source-open-science.md
     - title: "Projects"
       file: projects.md
       children:
@@ -58,26 +63,26 @@ project:
     - title: "About OSOS"
       children:
         - file: vision.md
-        - file: how-it-works.md
-          children:
-            - file: translations.md
-            - file: provenance.md
         - file: roadmap.md
         - file: start-a-project.md
         - file: contribute.md
         - file: code-of-conduct.md
         - file: about.md
+        - file: how-it-works.md
+          children:
+            - file: translations.md
+            - file: provenance.md
 site:
   template: book-theme
   options:
     logo_text: "OSOS"
   nav:
+    - title: "Basics"
+      url: /what-is-science/
     - title: "Projects"
       url: /projects/
     - title: "Ideas & decisions"
       url: /decisions/
-    - title: "Learn"
-      url: https://ososcience.duckdns.org/learn/
     - title: "Roadmap"
       url: /roadmap/
     - title: "About"

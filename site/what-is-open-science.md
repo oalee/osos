@@ -1,57 +1,54 @@
 ---
-title: What is open science?
+title: "What is open science?"
 options:
   provenance:
     made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
-    prompt: provenance/prompts/09-followup-6.md
+    prompt: provenance/prompts/PENDING.md
     human_reviewed: false
 ---
 
 # What is open science?
 
-There is no single agreed definition of open science. This page gives the definition OSOS leads with, where the idea comes from, the main schools of thought, and the international recommendation OSOS follows. It also says where definitions differ.
+**This page explains open science in plain words: what it is, where the idea comes from, and what it asks for.**
 
-## An integrated definition
+## The short answer
 
-A systematic literature review proposed an integrated definition: open science is "transparent and accessible knowledge that is shared and developed through collaborative networks" [@vicentesaez2018open]. That gives four characteristics, which OSOS uses as its four pillars: transparent, accessible, shared and collaborative. How OSOS puts each into practice is on the [home page](index.md).
+Open science means doing research in a way that everyone can see, read, use and join in.
 
-## The roots: science was meant to be open
+There is no single official definition. One review of the research literature proposed this one: open science is "transparent and accessible knowledge that is shared and developed through collaborative networks" [@vicentesaez2018open]. OSOS uses it. It has four parts:
 
-In 1942 the sociologist Robert K. Merton described the norms of science [@merton1942note]. They are known as CUDOS:
+- **Transparent.** You can see the whole process, not only the result. Think of a cook who shows the full recipe, including the failed tries.
+- **Accessible.** Anyone can read it, free of charge, and understand it.
+- **Shared.** Others can reuse the data, the code and the text.
+- **Collaborative.** People build knowledge together.
 
-- **Communalism:** scientific results belong to the community.
-- **Universalism:** claims are judged on their merit, not on who makes them.
-- **Disinterestedness:** research is not driven by personal gain.
-- **Organised scepticism:** claims are scrutinised before they are accepted.
+## Why it matters
 
-Open science can be read as an attempt to put these norms into practice.
+The last page said that science works by checking and correcting. That works best when others can actually see what was done. If the data are locked away, nobody can check the claim. If the paper is behind a paywall, most people cannot read it.
 
-## Five schools of thought
+Open science tries to remove those barriers.
 
-Fecher and Friesike found that "open science" is used for several different ideas, and grouped them into five schools of thought [@fecher2014open]. The table shows how OSOS relates to each.
+## The idea is old
 
-| School | Concern | What OSOS does |
-| --- | --- | --- |
-| Democratic | Access to knowledge | Papers, explainers, code and data are free to read, with no account needed. |
-| Pragmatic | Collaborative research | Anyone can review, suggest fixes, or become an author. Every contribution is credited. |
-| Infrastructure | Technical architecture | Built from existing open-source tools that anyone can self-host. |
-| Public | Accessibility of knowledge creation to citizens | Public learners can ask questions and flag errors, and the whole process is visible. |
-| Measurement | Alternative impact measurement | The process log records who contributed what. Platform metrics are published. |
+In 1942 the sociologist Robert K. Merton described how science should work [@merton1942note]. One of his norms was that results belong to the community. Another was that claims are judged by their merit, not by who makes them. A third was organised scepticism: claims are examined before they are accepted. Open science can be read as an attempt to live by these norms.
 
-## The UNESCO Recommendation on Open Science
+## Different people mean different things
 
-In November 2021 the 41st General Conference of UNESCO adopted the Recommendation on Open Science [@unesco2021recommendation]. It names four pillars:
+Fecher and Friesike found that people use "open science" for five different ideas, which they call schools [@fecher2014open]. In plain words:
 
-1. Open scientific knowledge.
-2. Open science infrastructures.
-3. Science communication and engagement of societal actors.
-4. Open dialogue with other knowledge systems.
+1. **Democratic:** everyone should be able to get at knowledge.
+2. **Pragmatic:** research goes better when people work together.
+3. **Infrastructure:** we need open tools to do it.
+4. **Public:** citizens can take part in science.
+5. **Measurement:** we need new ways to show that work is valuable.
 
-Among its guiding principles are transparency, scrutiny, critique and reproducibility, and collaboration, participation and inclusion. Its core values include quality and integrity, and diversity and inclusiveness. OSOS puts the recommendation into practice and opens the process as well as the results.
+Most projects pursue one or two. A later page shows how OSOS aims at all five.
 
-## Definitions differ
+## Go deeper
 
-These are not the only definitions, and they do not all agree. Some authors criticise a definition that covers only knowledge, because open science also concerns the process, the people and the tools. OSOS takes the integrated definition as a starting point, and the way it applies it is itself open to discussion.
+In 2021 the 41st General Conference of UNESCO adopted a Recommendation on Open Science [@unesco2021recommendation]. It names four pillars: open scientific knowledge, open infrastructures, engagement of societal actors, and open dialogue with other knowledge systems. OSOS puts it into practice.
+
+Definitions do not all agree. Some authors say a definition about knowledge alone is too narrow, because open science also concerns the process, the people and the tools. How OSOS applies the definition is open to discussion too.
 
 ## References
 
@@ -59,7 +56,9 @@ These are not the only definitions, and they do not all agree. Some authors crit
 :filter: docname in docnames
 ```
 
+**Next:** [What is open source?](what-is-open-source.md)
+
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 09, follow-up 6](/provenance/prompts/09-followup-6.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-open-science.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5), coordinated by claude-opus-5-5 · prompt record pending · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-open-science.md) · [AI provenance](provenance.md)*

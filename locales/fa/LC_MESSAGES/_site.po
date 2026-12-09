@@ -106,11 +106,6 @@ msgstr "درباره‌ی اوسوس"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. myst.yml
-msgid "Learn"
-msgstr "بیاموزید"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. myst.yml
 msgid "Roadmap"
 msgstr "نقشه‌ی راه"
 
@@ -118,3 +113,11 @@ msgstr "نقشه‌ی راه"
 #. myst.yml
 msgid "About"
 msgstr "درباره"
+
+#. myst.yml
+msgid "Basics"
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid "Learn"
+#~ msgstr "بیاموزید"

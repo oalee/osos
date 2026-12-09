@@ -11,7 +11,7 @@ options:
 
 ## The principles
 
-OSOS is built on open science, open source, radical transparency and accessibility. The [home page](index.md) explains these values. In short:
+OSOS is built on open science, open source, radical transparency and accessibility. The [basics](what-is-science.md) explain these values. In short:
 
 - **Open science and open source.** Knowledge, code and data are free to read and reuse, and the tools are open and can be self-hosted.
 - **Transparency.** Not only the results but the whole process is public: drafts, reviews, decisions, money and the use of AI.

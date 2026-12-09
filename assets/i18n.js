@@ -18,11 +18,11 @@
       links[i].removeAttribute("target");
       links[i].setAttribute("data-lang-switch", "1");
     }
-    // header links to our own pages (/en/, /fa/, /learn/) are absolute URLs: open them in the same tab, full page load
-    var own = document.querySelectorAll('a[target="_blank"][href*="/en/"], a[target="_blank"][href*="/fa/"], a[target="_blank"][href*="/learn/"]');
+    // header links to our own pages (/en/, /fa/) are absolute URLs: open them in the same tab, full page load
+    var own = document.querySelectorAll('a[target="_blank"][href*="/en/"], a[target="_blank"][href*="/fa/"]');
     for (var j = 0; j < own.length; j++) {
       var h = own[j].getAttribute("href") || "";
-      if (h.indexOf(location.origin + "/") === 0 && /^\/(en|fa|learn)\//.test(h.slice(location.origin.length))) {
+      if (h.indexOf(location.origin + "/") === 0 && /^\/(en|fa)\//.test(h.slice(location.origin.length))) {
         own[j].removeAttribute("target");
         own[j].removeAttribute("rel");
       }

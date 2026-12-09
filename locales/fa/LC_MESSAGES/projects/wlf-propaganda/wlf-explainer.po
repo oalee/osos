@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 19:46+0000\n"
+"POT-Creation-Date: 2026-12-09 19:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -29,15 +29,14 @@ msgstr ""
 "پیش‌نویسی بر پایه‌ی یک پایان‌نامه‌ی کارشناسی ارشد در سال ۲۰۲۳. این متن در "
 "برابر چشم همه به یک مقاله بازنگری می‌شود و تغییر خواهد کرد."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-explainer.md
+#, no-wrap
 msgid ""
-"This page explains the study in plain language. It only reports what the "
-"thesis states."
+"**This page explains the study in plain language, so you know what it asked "
+"and what it found.** It only reports what the thesis states. New to the "
+"topic? Start with the [basics](../../what-is-science.md).\n"
 msgstr ""
-"این صفحه پژوهش را به زبان ساده توضیح می‌دهد. فقط آنچه را که پایان‌نامه "
-"می‌گوید گزارش می‌کند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -350,14 +349,47 @@ msgstr ""
 " محدودیت‌ها بازنویسی می‌شود. برای تغییرهای برنامه‌ریزی‌شده [صفحه‌ی روش](wlf-"
 "method.md) را ببینید."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-explainer.md
+#, no-wrap
+msgid "Go deeper"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-explainer.md
+msgid "How the study was done: [method](wlf-method.md)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-explainer.md
+msgid "The full text, with sources: [paper](wlf-paper.md)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-explainer.md
+msgid "The data and code: [data & code](wlf-data.md)."
+msgstr ""
+
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-explainer.md
 #, no-wrap
+msgid "**Next:** [Method](wlf-method.md)\n"
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-explainer.md
+#, fuzzy, no-wrap
+#| msgid ""
+#| "*Made with AI (model claude-sonnet-5-5) from [prompt "
+#| "04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet"
+#| " reviewed by a person · "
+#| "[history](https://ososcience.duckdns.org/git/osos/wlf-"
+#| "propaganda/commits/branch/main/paper/wlf-explainer.md) · [AI "
+#| "provenance](provenance.md)*\n"
 msgid ""
-"*Made with AI (model claude-sonnet-5-5) from [prompt "
-"04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet"
-" reviewed by a person · "
+"*Made with AI (model claude-sonnet-5-5) from [prompt record "
+"pending](/provenance/prompts/PENDING.md) · not yet reviewed by a person · "
 "[history](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-explainer.md) · [AI "
 "provenance](provenance.md)*\n"
@@ -368,3 +400,11 @@ msgstr ""
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-explainer.md) · [منشأ هوش "
 "مصنوعی](provenance.md)*\n"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "This page explains the study in plain language. It only reports what the "
+#~ "thesis states."
+#~ msgstr ""
+#~ "این صفحه پژوهش را به زبان ساده توضیح می‌دهد. فقط آنچه را که پایان‌نامه "
+#~ "می‌گوید گزارش می‌کند."

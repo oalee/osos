@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 19:46+0000\n"
+"POT-Creation-Date: 2026-12-09 19:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -158,12 +158,10 @@ msgstr "توضیح‌های ساده در چند سطح، از کودک تا م�
 msgid "Farsi versions, waiting for review of terms."
 msgstr "نسخه‌های فارسی، در انتظار بازبینی اصطلاح‌ها."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "Images and a phone-first Learn view."
-msgstr "تصویرها و نمای «یادگیری» مناسب گوشی."
+msgid "Plain-language basics pages and one simple explainer per project."
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -290,9 +288,13 @@ msgstr ""
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
+#, fuzzy
+#| msgid ""
+#| "**First real readers.** People try the Learn view and tell us where they get"
+#| " stuck, including a reader with no technical background."
 msgid ""
-"**First real readers.** People try the Learn view and tell us where they get"
-" stuck, including a reader with no technical background."
+"**First real readers.** People try the basics pages and tell us where they "
+"get stuck, including a reader with no technical background."
 msgstr ""
 "**نخستین خوانندگان واقعی.** افراد نمای «یادگیری» را امتحان می‌کنند و "
 "می‌گویند کجا گیر کرده‌اند، از جمله خواننده‌ای بدون پیشینه‌ی فنی."
@@ -486,3 +488,8 @@ msgstr ""
 "انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/roadmap.md)"
 " · [منشأ هوش مصنوعی](provenance.md)*\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#~ msgid "Images and a phone-first Learn view."
+#~ msgstr "تصویرها و نمای «یادگیری» مناسب گوشی."

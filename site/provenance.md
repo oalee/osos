@@ -61,6 +61,17 @@ See also: [the initial plan](/provenance/initial-plan.md) and [the author's inst
 | 2026-12-09T17:05:43 | task | W1: navigation, decisions, levels | sonnet | [25-w1-navigation-decisions-levels.md](/provenance/prompts/25-w1-navigation-decisions-levels.md) |
 | 2026-12-09T17:07:18 | follow-up | Add verification question/idea entries | (same worker) | [25-followup-1.md](/provenance/prompts/25-followup-1.md) |
 | 2026-12-09T17:09:44 | follow-up | Add I-006 living knowledge; roadmap Later | (same worker) | [25-followup-2.md](/provenance/prompts/25-followup-2.md) |
+| 2026-12-09T17:20:39 | task | W2: page bar, versions, links | sonnet | [26-w2-page-bar-versions-links.md](/provenance/prompts/26-w2-page-bar-versions-links.md) |
+| 2026-12-09T17:26:43 | task | W3: read-only MCP server | sonnet | [27-w3-read-only-mcp-server.md](/provenance/prompts/27-w3-read-only-mcp-server.md) |
+| 2026-12-09T18:26:20 | task | Fill all Farsi PO translations | sonnet | [28-fill-all-farsi-po-translations.md](/provenance/prompts/28-fill-all-farsi-po-translations.md) |
+| 2026-12-09T19:22:00 | follow-up | Resume Farsi translation after limit | (same worker) | [28-followup-1.md](/provenance/prompts/28-followup-1.md) |
+| 2026-12-09T19:22:27 | task | Opus plan: idea map, video project | opus | [29-opus-plan-idea-map-video-project.md](/provenance/prompts/29-opus-plan-idea-map-video-project.md) |
+| 2026-12-09T19:25:26 | follow-up | Author: related projects, costs, finance | (same worker) | [29-followup-1.md](/provenance/prompts/29-followup-1.md) |
+| 2026-12-09T19:26:44 | follow-up | Author wants graph, projects page, dashboard | (same worker) | [29-followup-2.md](/provenance/prompts/29-followup-2.md) |
+| 2026-12-09T19:37:15 | task | W4: records with full reasoning | sonnet | [30-w4-records-with-full-reasoning.md](/provenance/prompts/30-w4-records-with-full-reasoning.md) |
+| 2026-12-09T19:40:55 | follow-up | Fold levels page into Q-001/D-001 record | (same worker) | [30-followup-1.md](/provenance/prompts/30-followup-1.md) |
+| 2026-12-09T19:41:04 | follow-up | Answers are built from claims | (same worker) | [30-followup-2.md](/provenance/prompts/30-followup-2.md) |
+| 2026-12-09T19:41:21 | follow-up | Reorder TOC: prerequisites before vision | (same worker) | [30-followup-3.md](/provenance/prompts/30-followup-3.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 

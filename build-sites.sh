@@ -5,7 +5,7 @@
 #
 # Steps: 1 refresh generated pages and PO files   2 write English + Farsi work trees
 #        3 mystmd build of each (BASE_URL=/en, /fa)   4 merge + post-build (lang/dir/hreflang, switcher)
-#        5 Learn view, provenance, assets   6 restart the preview.
+#        5 provenance, assets, /learn/ redirect   6 restart the preview.
 # FORGE_BASE: public base of the read-only Git record used in "history" links (default below).
 set -e
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -24,7 +24,7 @@ myst() { # work-tree base-url
 # 0. tooling image (cached after the first run)
 sg docker -c "docker build -q -t osos-i18n $ROOT/i18n" >/dev/null
 
-python3 "$ROOT/tools/check-levels.py"   # explainer tabs and Learn labels must match site/levels.yml
+python3 "$ROOT/tools/ux-lint.py"   # UX rules: no tab-sets, figures with alt+caption, Basics pages short and plain
 
 # 1. project pages come from each project's own repository; PO files follow the English pages
 rsync -a --delete --exclude _build /home/al/claude/osos-projects/wlf-propaganda/paper/ "$ROOT/site/projects/wlf-propaganda/"
@@ -55,7 +55,7 @@ python3 "$ROOT/tools/llms_txt.py" "$DIST"
 mkdir -p "$DIST/mcp-src"
 cp "$ROOT/site/decisions.md" "$ROOT/site/levels.yml" "$DIST/mcp-src/"
 
-# 5. shared static files: assets (font, i18n.js/css), AI provenance prompts, Learn view
+# 5. shared static files: assets (font, i18n.js/css), AI provenance prompts, the /learn/ redirect page
 # provenance/ is copied verbatim (never rewritten) to /provenance-files/; /provenance/ is only a redirect to the Provenance page
 mkdir -p "$DIST/provenance-files" "$DIST/learn"
 cp -r "$ROOT/assets" "$DIST/assets"

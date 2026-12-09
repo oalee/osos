@@ -36,7 +36,7 @@ OSOS is an early MVP, built in the open. The basics of the public record and thi
 - Adding the first two projects: OSOS itself and the propaganda study.
 - Explainers at several levels, from child to expert.
 - Farsi versions, waiting for review of terms.
-- Images and a phone-first Learn view.
+- Plain-language basics pages and one simple explainer per project.
 - The "How to contribute" page; the authorship rule still needs a decision.
 :::
 
@@ -60,7 +60,7 @@ OSOS is an early MVP, built in the open. The basics of the public record and thi
 **Status: Next**
 
 - **Project #1, revised in the open.** The propaganda study is a 2023 master's thesis being turned into a paper in public. The planned revisions include using neutral event terms to collect data, a more careful way of assigning users to groups, checks that the results hold when settings change, and hand-labelling a few hundred tweets to check the labels. See [the method page](projects/wlf-propaganda/wlf-method.md).
-- **First real readers.** People try the Learn view and tell us where they get stuck, including a reader with no technical background.
+- **First real readers.** People try the basics pages and tell us where they get stuck, including a reader with no technical background.
 - **Two checks before going further.** The supervisor completes one review round in the editor, and a non-academic reader understands the explainer.
 
 ## Later: direction, not promise

@@ -77,3 +77,7 @@ sg docker -c "$D --entrypoint ffprobe jrottenberg/ffmpeg:6.1-ubuntu -v error -sh
 ```
 
 The exact loops (frame names, xfade offsets) are in `src/render.sh`. To change text, edit the dictionaries at the top of each section in `src/build.py`, then re-run `sh src/render.sh`.
+
+## Retired 2026-12-09 (osos/D-012)
+
+The share cards, the layers and grid diagrams and the silent intro videos were decorative or outdated and are no longer used on any page. They are removed from the working tree and stay in Git history. `src/` still holds the generator.

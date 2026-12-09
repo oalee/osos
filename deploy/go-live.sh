@@ -23,7 +23,7 @@ https://$DOMAIN {
 	handle_path /git/* {
 		reverse_proxy localhost:3001
 	}
-	# public site, incl. /en/, /fa/ and /learn/
+	# public site, incl. /en/ and /fa/ (and a /learn/ redirect)
 	handle {
 		reverse_proxy localhost:8091
 	}

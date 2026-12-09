@@ -17,7 +17,6 @@ options:
 | Folder or file | What it is |
 |---|---|
 | [`site/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site) | The source of this website (MyST Markdown) |
-| [`learn/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/learn) | The phone-first Learn view (HTML, CSS, JavaScript) |
 | [`provenance/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/provenance) | Every instruction given to AI, verbatim, the author's direction and the initial plan |
 | [`osos-project-0.md`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/osos-project-0.md) | The design document |
 | [`build-sites.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/build-sites.sh), [`publish.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/publish.sh) | How the site is built, privacy-checked and published |

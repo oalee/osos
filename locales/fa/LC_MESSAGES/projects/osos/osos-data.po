@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 19:46+0000\n"
+"POT-Creation-Date: 2026-12-09 19:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -66,19 +66,6 @@ msgstr ""
 "| "
 "[`site/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site)"
 " | منبع این وب‌سایت (Markdown از نوع MyST) |\n"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: projects/osos/osos-data.md
-#, no-wrap
-msgid ""
-"| "
-"[`learn/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/learn)"
-" | The phone-first Learn view (HTML, CSS, JavaScript) |\n"
-msgstr ""
-"| "
-"[`learn/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/learn)"
-" | نمای یادگیری با اولویت تلفن همراه (HTML، CSS، JavaScript) |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -260,3 +247,14 @@ msgstr ""
 "انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
 "data.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#, no-wrap
+#~ msgid ""
+#~ "| "
+#~ "[`learn/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/learn)"
+#~ " | The phone-first Learn view (HTML, CSS, JavaScript) |\n"
+#~ msgstr ""
+#~ "| "
+#~ "[`learn/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/learn)"
+#~ " | نمای یادگیری با اولویت تلفن همراه (HTML، CSS، JavaScript) |\n"
