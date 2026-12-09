@@ -84,6 +84,8 @@ def manifest(path):
 def prompt_link(prompt):
     if not prompt:
         return ""
+    if not os.path.exists(os.path.join(ROOT, prompt)):
+        return "record pending"
     n = re.match(r"provenance/prompts/(\d+)", prompt)
     return "[prompt %s](/%s)" % (n.group(1) if n else "?", prompt)
 
