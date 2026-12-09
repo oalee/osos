@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:23+0000\n"
+"POT-Creation-Date: 2026-12-09 17:33+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -459,6 +459,61 @@ msgstr ""
 #. type: Plain text
 #: how-it-works.md
 msgid "More on the [about page](about.md)."
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (heading only; not yet reviewed by a person)
+#. type: Title ##
+#: how-it-works.md
+#, no-wrap
+msgid "Connect your AI assistant"
+msgstr "اتصال دستیار هوش مصنوعی شما"
+
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"OSOS has a read-only [Model Context "
+"Protocol](https://modelcontextprotocol.io) (MCP) server, so an AI assistant "
+"can search and read OSOS for you and give you links to the sources. It is "
+"available once switched on at **https://ososcience.duckdns.org/mcp**; until "
+"the address is routed, it does not answer yet."
+msgstr ""
+
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"What the assistant can do: search the pages in English or Farsi; read a "
+"page, or just one audience level of an explainer; list the projects, the "
+"audience levels and the public record of questions, problems, ideas and "
+"decisions; and show a page's Git history, AI provenance and place in the "
+"site. It cannot change anything, read private data or reach other websites "
+"through OSOS. Every answer carries the public URL of its source. Because "
+"OSOS is in testing, most content is an AI draft that no person has verified."
+msgstr ""
+
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"For an assistant that accepts a remote MCP server with Streamable HTTP, add "
+"this to its settings (the exact file and field names depend on the "
+"assistant):"
+msgstr ""
+
+#. type: Fenced code block (json)
+#: how-it-works.md
+#, no-wrap
+msgid ""
+"{\n"
+"  \"mcpServers\": {\n"
+"    \"osos\": { \"type\": \"http\", \"url\": \"https://ososcience.duckdns.org/mcp\" }\n"
+"  }\n"
+"}\n"
+msgstr ""
+
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Assistants that read web pages instead can start from [llms.txt](/llms.txt),"
+" a plain list of the main pages."
 msgstr ""
 
 #. type: Title ##

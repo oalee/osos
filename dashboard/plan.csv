@@ -36,7 +36,7 @@ h2,3 Public,Opus review of everything public before each release,In progress,"Re
 x1,4 Now,"Editor comparison: Fidus, Nextcloud, Docmost, Overleaf CE",In progress,Local page http://127.0.0.1:8099 when ready; author picks by feel
 x2,4 Now,"Navigation and findability (paper, ideas, decisions in 2 clicks)",Done,"Header Projects/Ideas & decisions/Learn; paper 2 clicks, decisions 1, Learn 1 (click test)"
 x3,4 Now,Audience levels from a methodology (not arbitrary personas),Done,"Interim D-001: Easy/Standard/Informed/Expert/Research (PIAAC, ISO plain language); validation with readers to do"
-x4,4 Now,"Questions, problems, ideas, decisions + selectable versions",In progress,"Decisions page live (Q/D/P/I with IDs). W2 building: Versions dropdown, breadcrumbs, 0 broken links"
-x5,4 Now,MCP server so AI assistants can navigate OSOS (read-only),In progress,W3 after W2: read-only MCP at /mcp + llms.txt (needs your sudo for Caddy)
+x4,4 Now,"Questions, problems, ideas, decisions + selectable versions",Done,"Decisions page + every page: breadcrumb, project tabs, Versions dropdown, related decisions; 0 broken links"
+x5,4 Now,MCP server so AI assistants can navigate OSOS (read-only),In progress,W3 building read-only MCP (9 tools) + llms.txt live; /mcp needs your sudo for Caddy
 x6,4 Now,Roadmap as data-driven tables + graphic,To do,Graphic ready; page merge after the plan above
 x7,4 Now,"Review Farsi translations (72 uncertain, 0 reviewed)",To do,Needs a Farsi reader

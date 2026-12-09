@@ -51,6 +51,9 @@ python3 "$ROOT/postbuild.py" "$DIST"
 python3 "$ROOT/tools/versions.py" "$DIST"
 python3 "$ROOT/tools/nav_json.py" "$DIST"
 python3 "$ROOT/tools/llms_txt.py" "$DIST"
+# sources read by the MCP server (the container mounts only the built folder, read-only)
+mkdir -p "$DIST/mcp-src"
+cp "$ROOT/site/decisions.md" "$ROOT/site/levels.yml" "$DIST/mcp-src/"
 
 # 5. shared static files: assets (font, i18n.js/css), AI provenance prompts, Learn view
 # provenance/ is copied verbatim (never rewritten) to /provenance-files/; /provenance/ is only a redirect to the Provenance page
@@ -61,3 +64,4 @@ cp -r "$ROOT/learn/." "$DIST/learn/"
 
 # 6. restart preview (serves site/_build/html)
 sg docker -c "docker restart osos-site"
+sg docker -c "docker restart osos-mcp" >/dev/null 2>&1 || true   # MCP server (deploy/run-mcp.sh); tolerant of absence
