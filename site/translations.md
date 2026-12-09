@@ -15,7 +15,7 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 160 sentences translated (160 of them AI drafts not yet reviewed by a person, 0 reviewed), 72 fuzzy, 1782 untranslated.
+Whole language: 161 sentences translated (161 of them AI drafts not yet reviewed by a person, 0 reviewed), 72 fuzzy, 1787 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Whole language: 160 sentences translated (160 of them AI drafts not yet reviewed
 | [projects/osos/osos-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-overview.po) | 6 / 0 / 9 | 6 | 0 |
 | [projects/osos/osos-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-explainer.po) | 54 / 16 / 4 | 54 | 0 |
 | [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-science.po) | 1 / 0 / 29 | 1 | 0 |
-| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 15 / 21 / 10 | 15 | 0 |
+| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 16 / 21 / 15 | 16 | 0 |
 | [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 33 / 10 / 7 | 33 | 0 |
 | [start-a-project.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/start-a-project.po) | 17 / 10 / 4 | 17 | 0 |
 | [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 1 / 0 / 60 | 1 | 0 |

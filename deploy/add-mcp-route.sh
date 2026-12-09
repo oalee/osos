@@ -1,12 +1,12 @@
 #!/bin/sh
-# Route https://ososcience.duckdns.org/mcp to the osos-mcp container (127.0.0.1:${MCP_PORT:-8092}).
+# Route https://ososcience.duckdns.org/mcp to the osos-mcp container (127.0.0.1:${MCP_PORT:-8093}).
 # Run once with sudo:  sudo sh deploy/add-mcp-route.sh
 # Inserts `handle /mcp* { reverse_proxy 127.0.0.1:PORT }` in the ososcience.duckdns.org block BEFORE the catch-all
 # `handle { ... }`, validates, reloads Caddy. Idempotent. A timestamped backup is restored if validation fails.
-# Env: CADDYFILE (default /etc/caddy/Caddyfile), MCP_PORT (default 8092), DRY_RUN=1 (print the result only).
+# Env: CADDYFILE (default /etc/caddy/Caddyfile), MCP_PORT (default 8093), DRY_RUN=1 (print the result only).
 set -eu
 CADDYFILE="${CADDYFILE:-/etc/caddy/Caddyfile}"
-PORT="${MCP_PORT:-8092}"
+PORT="${MCP_PORT:-8093}"
 SITE_HOST="ososcience.duckdns.org"
 
 [ -f "$CADDYFILE" ] || { echo "no $CADDYFILE" >&2; exit 1; }

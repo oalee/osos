@@ -1,8 +1,8 @@
 #!/bin/sh
-# Build the osos-mcp image and (re)start the read-only MCP container on 127.0.0.1:${MCP_PORT:-8092}.
+# Build the osos-mcp image and (re)start the read-only MCP container on 127.0.0.1:${MCP_PORT:-8093}.
 # An existing container is renamed aside and stopped (no rm), then the new one starts.
 set -e
-PORT="${MCP_PORT:-8092}"
+PORT="${MCP_PORT:-8093}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 D() { sg docker -c "$*"; }
 

@@ -512,8 +512,9 @@ msgstr ""
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"Assistants that read web pages instead can start from [llms.txt](/llms.txt),"
-" a plain list of the main pages."
+"Assistants that read web pages instead can start from "
+"[llms.txt](https://ososcience.duckdns.org/llms.txt), a plain list of the "
+"main pages."
 msgstr ""
 
 #. type: Title ##
