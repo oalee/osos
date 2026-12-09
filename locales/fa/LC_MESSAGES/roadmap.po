@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 18:26+0000\n"
+"POT-Creation-Date: 2026-12-09 19:34+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -24,8 +24,16 @@ msgstr "نقشه‌ی راه"
 # not yet reviewed by a person)
 #. type: Plain text
 #: roadmap.md
-msgid "OSOS is an early MVP, built in the open. The basics of the public record and this site are in place, and the writing editor and the first real readers are the next steps. This page says what is done, what is being worked on, and what comes later. The last phase is a direction, not a promise."
-msgstr "اوسوس یک MVP اولیه است که در برابر چشم همه ساخته می‌شود. پایه‌های سابقه‌ی عمومی و همین سایت آماده است و ویرایشگر نوشتن و نخستین خوانندگان واقعی گام‌های بعدی‌اند. این صفحه می‌گوید چه چیزی انجام شده، روی چه چیزی کار می‌شود و چه چیزی بعدتر می‌آید. بخش آخر یک جهت است، نه یک قول."
+msgid ""
+"OSOS is an early MVP, built in the open. The basics of the public record and"
+" this site are in place, and the writing editor and the first real readers "
+"are the next steps. This page says what is done, what is being worked on, "
+"and what comes later. The last phase is a direction, not a promise."
+msgstr ""
+"اوسوس یک MVP اولیه است که در برابر چشم همه ساخته می‌شود. پایه‌های سابقه‌ی "
+"عمومی و همین سایت آماده است و ویرایشگر نوشتن و نخستین خوانندگان واقعی "
+"گام‌های بعدی‌اند. این صفحه می‌گوید چه چیزی انجام شده، روی چه چیزی کار می‌شود"
+" و چه چیزی بعدتر می‌آید. بخش آخر یک جهت است، نه یک قول."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -54,42 +62,56 @@ msgstr "**انجام‌شده**\n"
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "Ideas from earlier plans reviewed and reframed as one open-science platform."
+msgid ""
+"Ideas from earlier plans reviewed and reframed as one open-science platform."
 msgstr "ایده‌های طرح‌های پیشین بازبینی و در قالب یک بستر علم باز بازتعریف شد."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "Tools for the editor and the public site researched; a design document written."
+msgid ""
+"Tools for the editor and the public site researched; a design document "
+"written."
 msgstr "ابزارهای ویرایشگر و سایت عمومی بررسی و سند طراحی نوشته شد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "Writing and review tools set up for testing, not yet open to the public."
-msgstr "ابزارهای نوشتن و بازبینی برای آزمایش راه‌اندازی شده‌اند و هنوز برای عموم باز نیستند."
+msgid ""
+"Writing and review tools set up for testing, not yet open to the public."
+msgstr ""
+"ابزارهای نوشتن و بازبینی برای آزمایش راه‌اندازی شده‌اند و هنوز برای عموم باز"
+" نیستند."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "This public site, with the ideals first, a projects list, and a Farsi version."
+msgid ""
+"This public site, with the ideals first, a projects list, and a Farsi "
+"version."
 msgstr "همین سایت عمومی، با آرمان‌ها در آغاز، فهرست پروژه‌ها و نسخه‌ی فارسی."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "A public, read-only record of every change in Git, readable without an account."
-msgstr "یک سابقه‌ی عمومی و فقط‌خواندنی از هر تغییر در Git، بدون نیاز به حساب برای خواندن."
+msgid ""
+"A public, read-only record of every change in Git, readable without an "
+"account."
+msgstr ""
+"یک سابقه‌ی عمومی و فقط‌خواندنی از هر تغییر در Git، بدون نیاز به حساب برای "
+"خواندن."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
 msgid "Every AI-made page shows its model and the exact prompt behind it."
-msgstr "هر صفحه‌ای که با هوش مصنوعی ساخته شده، مدل و دستور دقیق پشت آن را نشان می‌دهد."
+msgstr ""
+"هر صفحه‌ای که با هوش مصنوعی ساخته شده، مدل و دستور دقیق پشت آن را نشان "
+"می‌دهد."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -109,8 +131,11 @@ msgstr "انتخاب ویرایشگر نوشتن از راه یک مقایسه�
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "Testing the editor: writing with citations and an equation, comments and suggested edits, export to LaTeX."
-msgstr "آزمایش ویرایشگر: نوشتن با ارجاع و فرمول، نظر و پیشنهاد ویرایش، خروجی LaTeX."
+msgid ""
+"Testing the editor: writing with citations and an equation, comments and "
+"suggested edits, export to LaTeX."
+msgstr ""
+"آزمایش ویرایشگر: نوشتن با ارجاع و فرمول، نظر و پیشنهاد ویرایش، خروجی LaTeX."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -144,7 +169,8 @@ msgstr "تصویرها و نمای «یادگیری» مناسب گوشی."
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "The \"How to contribute\" page; the authorship rule still needs a decision."
+msgid ""
+"The \"How to contribute\" page; the authorship rule still needs a decision."
 msgstr "صفحه‌ی «چگونه مشارکت کنیم»؛ قاعده‌ی نویسندگی هنوز به تصمیم نیاز دارد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
@@ -158,7 +184,8 @@ msgstr "**گام بعد**\n"
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "Link the editor to Git, so edits flow into the public record and the site."
+msgid ""
+"Link the editor to Git, so edits flow into the public record and the site."
 msgstr "اتصال ویرایشگر به Git تا ویرایش‌ها به سابقه‌ی عمومی و سایت برسد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
@@ -185,8 +212,12 @@ msgstr "یک DOI برای هر انتشار، از راه Zenodo."
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "Invite the supervisor, then two or three academics, as the first outside reviewers."
-msgstr "دعوت از استاد راهنما و سپس دو یا سه دانشگاهی، به‌عنوان نخستین بازبین‌های بیرونی."
+msgid ""
+"Invite the supervisor, then two or three academics, as the first outside "
+"reviewers."
+msgstr ""
+"دعوت از استاد راهنما و سپس دو یا سه دانشگاهی، به‌عنوان نخستین بازبین‌های "
+"بیرونی."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -204,14 +235,22 @@ msgstr "فرایند راستی‌آزمایی ([I-005](decisions.md#i-005))."
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "[I-001](decisions.md#i-001): a read-only MCP server so AI assistants can navigate OSOS."
-msgstr "[I-001](decisions.md#i-001): یک سرور MCP فقط‌خواندنی تا دستیارهای هوش مصنوعی بتوانند در اوسوس راه خود را پیدا کنند."
+msgid ""
+"[I-001](decisions.md#i-001): a read-only MCP server so AI assistants can "
+"navigate OSOS."
+msgstr ""
+"[I-001](decisions.md#i-001): یک سرور MCP فقط‌خواندنی تا دستیارهای هوش مصنوعی"
+" بتوانند در اوسوس راه خود را پیدا کنند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "[I-002](decisions.md#i-002): questions, ideas and decisions with version history for everything."
-msgstr "[I-002](decisions.md#i-002): پرسش‌ها، ایده‌ها و تصمیم‌ها، با تاریخچه‌ی نسخه برای همه‌چیز."
+msgid ""
+"[I-002](decisions.md#i-002): questions, ideas and decisions with version "
+"history for everything."
+msgstr ""
+"[I-002](decisions.md#i-002): پرسش‌ها، ایده‌ها و تصمیم‌ها، با تاریخچه‌ی نسخه "
+"برای همه‌چیز."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -231,22 +270,43 @@ msgstr "**وضعیت: گام بعد**\n"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "**Project #1, revised in the open.** The propaganda study is a 2023 master's thesis being turned into a paper in public. The planned revisions include using neutral event terms to collect data, a more careful way of assigning users to groups, checks that the results hold when settings change, and hand-labelling a few hundred tweets to check the labels. See [the method page](projects/wlf-propaganda/wlf-method.md)."
-msgstr "**پروژه‌ی شماره‌ی ۱، با بازنگری در برابر چشم همه.** پژوهش درباره‌ی پروپاگاندا پایان‌نامه‌ی کارشناسی ارشدی در سال ۲۰۲۳ است که به‌صورت عمومی به یک مقاله تبدیل می‌شود. بازنگری‌های برنامه‌ریزی‌شده شامل استفاده از واژه‌های خنثی برای رویدادها در گردآوری داده، روشی دقیق‌تر برای اختصاص کاربران به گروه‌ها، بررسی پایداری نتایج با تغییر تنظیم‌ها، و برچسب‌گذاری دستی چند صد توییت برای وارسی برچسب‌هاست. [صفحه‌ی روش](projects/wlf-propaganda/wlf-method.md) را ببینید."
+msgid ""
+"**Project #1, revised in the open.** The propaganda study is a 2023 master's"
+" thesis being turned into a paper in public. The planned revisions include "
+"using neutral event terms to collect data, a more careful way of assigning "
+"users to groups, checks that the results hold when settings change, and "
+"hand-labelling a few hundred tweets to check the labels. See [the method "
+"page](projects/wlf-propaganda/wlf-method.md)."
+msgstr ""
+"**پروژه‌ی شماره‌ی ۱، با بازنگری در برابر چشم همه.** پژوهش درباره‌ی "
+"پروپاگاندا پایان‌نامه‌ی کارشناسی ارشدی در سال ۲۰۲۳ است که به‌صورت عمومی به "
+"یک مقاله تبدیل می‌شود. بازنگری‌های برنامه‌ریزی‌شده شامل استفاده از واژه‌های "
+"خنثی برای رویدادها در گردآوری داده، روشی دقیق‌تر برای اختصاص کاربران به "
+"گروه‌ها، بررسی پایداری نتایج با تغییر تنظیم‌ها، و برچسب‌گذاری دستی چند صد "
+"توییت برای وارسی برچسب‌هاست. [صفحه‌ی روش](projects/wlf-propaganda/wlf-"
+"method.md) را ببینید."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "**First real readers.** People try the Learn view and tell us where they get stuck, including a reader with no technical background."
-msgstr "**نخستین خوانندگان واقعی.** افراد نمای «یادگیری» را امتحان می‌کنند و می‌گویند کجا گیر کرده‌اند، از جمله خواننده‌ای بدون پیشینه‌ی فنی."
+msgid ""
+"**First real readers.** People try the Learn view and tell us where they get"
+" stuck, including a reader with no technical background."
+msgstr ""
+"**نخستین خوانندگان واقعی.** افراد نمای «یادگیری» را امتحان می‌کنند و "
+"می‌گویند کجا گیر کرده‌اند، از جمله خواننده‌ای بدون پیشینه‌ی فنی."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "**Two checks before going further.** The supervisor completes one review round in the editor, and a non-academic reader understands the explainer."
-msgstr "**دو بررسی پیش از ادامه.** استاد راهنما یک دور بازبینی را در ویرایشگر کامل می‌کند، و یک خواننده‌ی غیردانشگاهی توضیح ساده را می‌فهمد."
+msgid ""
+"**Two checks before going further.** The supervisor completes one review "
+"round in the editor, and a non-academic reader understands the explainer."
+msgstr ""
+"**دو بررسی پیش از ادامه.** استاد راهنما یک دور بازبینی را در ویرایشگر کامل "
+"می‌کند، و یک خواننده‌ی غیردانشگاهی توضیح ساده را می‌فهمد."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -268,8 +328,13 @@ msgstr "**وضعیت: بعدتر**\n"
 # not yet reviewed by a person)
 #. type: Plain text
 #: roadmap.md
-msgid "These ideas come from the design document. Each would start only after the earlier checks are met and a cheap test shows people need it."
-msgstr "این ایده‌ها از سند طراحی آمده‌اند. هر کدام فقط پس از برآورده شدن بررسی‌های پیشین و پس از آنکه یک آزمون ارزان نشان داد مردم به آن نیاز دارند آغاز می‌شود."
+msgid ""
+"These ideas come from the design document. Each would start only after the "
+"earlier checks are met and a cheap test shows people need it."
+msgstr ""
+"این ایده‌ها از سند طراحی آمده‌اند. هر کدام فقط پس از برآورده شدن بررسی‌های "
+"پیشین و پس از آنکه یک آزمون ارزان نشان داد مردم به آن نیاز دارند آغاز "
+"می‌شود."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -283,45 +348,76 @@ msgstr "| ایده | به زبان ساده |\n"
 #. type: Plain text
 #: roadmap.md
 #, no-wrap
-msgid "| Claims, counter-claims and arguments mapped | Claims, evidence and papers linked together, with the counter-claims and how they were addressed, so you can see what supports what ([I-006](decisions.md#i-006)). |\n"
-msgstr "| ادعاها، ادعاهای مقابل و استدلال‌ها نقشه‌برداری شده‌اند | ادعاها، شواهد و مقاله‌ها به هم وصل می‌شوند، همراه با ادعاهای مقابل و پاسخ‌ها به آن‌ها، تا دیده شود چه چیزی از چه چیزی پشتیبانی می‌کند ([I-006](decisions.md#i-006)). |\n"
+msgid ""
+"| Claims, counter-claims and arguments mapped | Claims, evidence and papers "
+"linked together, with the counter-claims and how they were addressed, so you"
+" can see what supports what ([I-006](decisions.md#i-006)). |\n"
+msgstr ""
+"| ادعاها، ادعاهای مقابل و استدلال‌ها نقشه‌برداری شده‌اند | ادعاها، شواهد و "
+"مقاله‌ها به هم وصل می‌شوند، همراه با ادعاهای مقابل و پاسخ‌ها به آن‌ها، تا "
+"دیده شود چه چیزی از چه چیزی پشتیبانی می‌کند ([I-006](decisions.md#i-006)). "
+"|\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: roadmap.md
 #, no-wrap
-msgid "| Living papers with claim history | Papers stay alive. Every claim shows how it changed and how certain we are today, with ratings modelled on the IPCC ([I-004](decisions.md#i-004), [I-006](decisions.md#i-006)). |\n"
-msgstr "| مقاله‌های زنده با تاریخچه‌ی ادعاها | مقاله‌ها زنده می‌مانند. هر ادعا نشان می‌دهد چگونه تغییر کرده و امروز چقدر به آن اطمینان داریم، با رتبه‌بندی‌ای به الگوی IPCC ([I-004](decisions.md#i-004)، [I-006](decisions.md#i-006)). |\n"
+msgid ""
+"| Living papers with claim history | Papers stay alive. Every claim shows "
+"how it changed and how certain we are today, with ratings modelled on the "
+"IPCC ([I-004](decisions.md#i-004), [I-006](decisions.md#i-006)). |\n"
+msgstr ""
+"| مقاله‌های زنده با تاریخچه‌ی ادعاها | مقاله‌ها زنده می‌مانند. هر ادعا نشان "
+"می‌دهد چگونه تغییر کرده و امروز چقدر به آن اطمینان داریم، با رتبه‌بندی‌ای به"
+" الگوی IPCC ([I-004](decisions.md#i-004)، [I-006](decisions.md#i-006)). |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: roadmap.md
 #, no-wrap
-msgid "| Measured consensus (how many researchers accept, and why) | Consensus statistics over time, including for contested topics ([I-006](decisions.md#i-006)). |\n"
-msgstr "| اجماع اندازه‌گیری‌شده (چند پژوهشگر می‌پذیرند و چرا) | آمار اجماع در طول زمان، از جمله برای موضوع‌های مناقشه‌برانگیز ([I-006](decisions.md#i-006)). |\n"
+msgid ""
+"| Measured consensus (how many researchers accept, and why) | Consensus "
+"statistics over time, including for contested topics "
+"([I-006](decisions.md#i-006)). |\n"
+msgstr ""
+"| اجماع اندازه‌گیری‌شده (چند پژوهشگر می‌پذیرند و چرا) | آمار اجماع در طول "
+"زمان، از جمله برای موضوع‌های مناقشه‌برانگیز ([I-006](decisions.md#i-006)). "
+"|\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: roadmap.md
 #, no-wrap
-msgid "| Deliberative decisions | Short agree/disagree statements, Pol.is-style, to find common ground before deciding. |\n"
-msgstr "| تصمیم‌گیری مشورتی | گزاره‌های کوتاه موافق/مخالف به سبک Pol.is برای یافتن زمینه‌ی مشترک پیش از تصمیم. |\n"
+msgid ""
+"| Deliberative decisions | Short agree/disagree statements, Pol.is-style, to"
+" find common ground before deciding. |\n"
+msgstr ""
+"| تصمیم‌گیری مشورتی | گزاره‌های کوتاه موافق/مخالف به سبک Pol.is برای یافتن "
+"زمینه‌ی مشترک پیش از تصمیم. |\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: roadmap.md
 #, no-wrap
-msgid "| Transparent funding | People fund proposals in steps, with a public ledger. OSOS itself never holds the money. |\n"
-msgstr "| تأمین مالی شفاف | مردم از پیشنهادها مرحله‌به‌مرحله حمایت مالی می‌کنند، با دفتر حساب عمومی. خود اوسوس هرگز پول را نگه نمی‌دارد. |\n"
+msgid ""
+"| Transparent funding | People fund proposals in steps, with a public "
+"ledger. OSOS itself never holds the money. |\n"
+msgstr ""
+"| تأمین مالی شفاف | مردم از پیشنهادها مرحله‌به‌مرحله حمایت مالی می‌کنند، با "
+"دفتر حساب عمومی. خود اوسوس هرگز پول را نگه نمی‌دارد. |\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: roadmap.md
 #, no-wrap
-msgid "| More projects and languages | Open to any research idea, and more than English and Farsi. |\n"
-msgstr "| پروژه‌ها و زبان‌های بیشتر | باز برای هر ایده‌ی پژوهشی، و بیش از انگلیسی و فارسی. |\n"
+msgid ""
+"| More projects and languages | Open to any research idea, and more than "
+"English and Farsi. |\n"
+msgstr ""
+"| پروژه‌ها و زبان‌های بیشتر | باز برای هر ایده‌ی پژوهشی، و بیش از انگلیسی و "
+"فارسی. |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -334,33 +430,59 @@ msgstr "اکنون چگونه کمک کنیم"
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "**Review** a page or a section and tell us what is wrong or unclear. See [how to contribute](contribute.md)."
-msgstr "**بازبینی کنید.** یک صفحه یا بخش را بخوانید و بگویید چه چیزی غلط یا نامفهوم است. [چگونه مشارکت کنیم](contribute.md) را ببینید."
+msgid ""
+"**Review** a page or a section and tell us what is wrong or unclear. See "
+"[how to contribute](contribute.md)."
+msgstr ""
+"**بازبینی کنید.** یک صفحه یا بخش را بخوانید و بگویید چه چیزی غلط یا نامفهوم "
+"است. [چگونه مشارکت کنیم](contribute.md) را ببینید."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "**Translate or check a translation**, especially the Farsi pages marked as machine drafts."
-msgstr "**ترجمه کنید یا ترجمه را بررسی کنید**، به‌ویژه صفحه‌های فارسی که پیش‌نویس ماشینی‌اند."
+msgid ""
+"**Translate or check a translation**, especially the Farsi pages marked as "
+"machine drafts."
+msgstr ""
+"**ترجمه کنید یا ترجمه را بررسی کنید**، به‌ویژه صفحه‌های فارسی که پیش‌نویس "
+"ماشینی‌اند."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "**Test with a non-technical reader.** Ask someone to read an explainer and tell you where they got stuck."
-msgstr "**با یک خواننده‌ی غیرفنی امتحان کنید.** از کسی بخواهید یک توضیح ساده را بخواند و بگوید کجا گیر کرده است."
+msgid ""
+"**Test with a non-technical reader.** Ask someone to read an explainer and "
+"tell you where they got stuck."
+msgstr ""
+"**با یک خواننده‌ی غیرفنی امتحان کنید.** از کسی بخواهید یک توضیح ساده را "
+"بخواند و بگوید کجا گیر کرده است."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "**Propose a project.** Any research idea can become one: see [start a project](start-a-project.md)."
-msgstr "**یک پروژه پیشنهاد دهید.** هر ایده‌ی پژوهشی می‌تواند پروژه شود: [شروع یک پروژه](start-a-project.md) را ببینید."
+msgid ""
+"**Propose a project.** Any research idea can become one: see [start a "
+"project](start-a-project.md)."
+msgstr ""
+"**یک پروژه پیشنهاد دهید.** هر ایده‌ی پژوهشی می‌تواند پروژه شود: [شروع یک "
+"پروژه](start-a-project.md) را ببینید."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: roadmap.md
 #, no-wrap
-msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 19](/provenance/prompts/19-roadmap-page-and-shareable-intro.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/roadmap.md) · [AI provenance](provenance.md)*\n"
-msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۱۹](/provenance/prompts/19-roadmap-page-and-shareable-intro.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/roadmap.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
+msgid ""
+"*Made with AI (model claude-sonnet-5-5) from [prompt "
+"19](/provenance/prompts/19-roadmap-page-and-shareable-intro.md) · not yet "
+"reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/roadmap.md)"
+" · [AI provenance](provenance.md)*\n"
+msgstr ""
+"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور "
+"۱۹](/provenance/prompts/19-roadmap-page-and-shareable-intro.md) · هنوز توسط "
+"انسان بازبینی نشده · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/roadmap.md)"
+" · [منشأ هوش مصنوعی](provenance.md)*\n"

@@ -15,23 +15,37 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 161 sentences translated (161 of them AI drafts not yet reviewed by a person, 0 reviewed), 72 fuzzy, 1787 untranslated.
+Whole language: 1108 sentences translated (1108 of them AI drafts not yet reviewed by a person, 0 reviewed), 1 fuzzy, 911 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
-| [index.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/index.po) | 23 / 11 / 2 | 23 | 0 |
-| [projects.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects.po) | 10 / 2 / 5 | 10 | 0 |
-| [projects/osos/osos-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-overview.po) | 6 / 0 / 9 | 6 | 0 |
-| [projects/osos/osos-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-explainer.po) | 54 / 16 / 4 | 54 | 0 |
-| [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-science.po) | 1 / 0 / 29 | 1 | 0 |
-| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 16 / 21 / 15 | 16 | 0 |
-| [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 33 / 10 / 7 | 33 | 0 |
-| [start-a-project.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/start-a-project.po) | 17 / 10 / 4 | 17 | 0 |
-| [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 1 / 0 / 60 | 1 | 0 |
-| [code-of-conduct.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/code-of-conduct.po) | 0 / 1 / 38 | 0 | 0 |
-| [about.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/about.po) | 0 / 1 / 27 | 0 | 0 |
+| [index.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/index.po) | 36 / 0 / 0 | 36 | 0 |
+| [projects.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects.po) | 17 / 0 / 0 | 17 | 0 |
+| [projects/osos/osos-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-overview.po) | 15 / 0 / 0 | 15 | 0 |
+| [projects/osos/osos-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-explainer.po) | 74 / 0 / 0 | 74 | 0 |
+| [projects/osos/osos-paper.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-paper.po) | 233 / 0 / 0 | 233 | 0 |
+| [projects/osos/osos-method.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-method.po) | 34 / 0 / 0 | 34 | 0 |
+| [projects/osos/osos-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-data.po) | 21 / 0 / 0 | 21 | 0 |
+| [projects/osos/osos-process-log.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-process-log.po) | 17 / 0 / 0 | 17 | 0 |
+| [projects/wlf-propaganda/wlf-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-overview.po) | 15 / 0 / 0 | 15 | 0 |
+| [projects/wlf-propaganda/wlf-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-explainer.po) | 31 / 0 / 0 | 31 | 0 |
+| [projects/wlf-propaganda/wlf-paper.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-paper.po) | 18 / 0 / 0 | 18 | 0 |
+| [projects/wlf-propaganda/wlf-paper-1-introduction.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-paper-1-introduction.po) | 33 / 0 / 0 | 33 | 0 |
+| [projects/wlf-propaganda/wlf-paper-7-discussion.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-paper-7-discussion.po) | 15 / 0 / 0 | 15 | 0 |
+| [projects/wlf-propaganda/wlf-method.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-method.po) | 34 / 0 / 0 | 34 | 0 |
+| [projects/wlf-propaganda/wlf-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-data.po) | 16 / 0 / 0 | 16 | 0 |
+| [projects/wlf-propaganda/wlf-process-log.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-process-log.po) | 16 / 0 / 0 | 16 | 0 |
+| [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 142 / 0 / 0 | 142 | 0 |
+| [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-science.po) | 30 / 0 / 0 | 30 | 0 |
+| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 51 / 1 / 0 | 51 | 0 |
+| [levels.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/levels.po) | 51 / 0 / 0 | 51 | 0 |
+| [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 50 / 0 / 0 | 50 | 0 |
+| [start-a-project.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/start-a-project.po) | 31 / 0 / 0 | 31 | 0 |
+| [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 61 / 0 / 0 | 61 | 0 |
+| [code-of-conduct.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/code-of-conduct.po) | 39 / 0 / 0 | 39 | 0 |
+| [about.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/about.po) | 28 / 0 / 0 | 28 | 0 |
 
-Not translated yet (shown in English, with a notice): 23 pages, 1587 sentences. Pages: `projects/osos/osos-paper.md`, `projects/osos/osos-method.md`, `projects/osos/osos-data.md`, `projects/osos/osos-process-log.md`, `projects/wlf-propaganda/wlf-overview.md`, `projects/wlf-propaganda/wlf-explainer.md`, `projects/wlf-propaganda/wlf-paper.md`, `projects/wlf-propaganda/wlf-paper-1-introduction.md`, `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-7-discussion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `projects/wlf-propaganda/wlf-method.md`, `projects/wlf-propaganda/wlf-data.md`, `projects/wlf-propaganda/wlf-process-log.md`, `decisions.md`, `vision.md`, `levels.md`, `translations.md`, `provenance.md`.
+Not translated yet (shown in English, with a notice): 9 pages, 911 sentences. Pages: `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `vision.md`, `translations.md`, `provenance.md`.
 
 
 The interface words of the site theme (search, menu, buttons, table-of-contents labels) are produced by the theme and stay in English on every page; only the page content is translated.
@@ -78,6 +92,7 @@ Derived from the design document. How they are made: see the media README (`proj
 
 | Page | Made by | Prompt | Reviewed by a person |
 | --- | --- | --- | --- |
+| [_parts/sidebar-footer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/_parts/sidebar-footer.md) | (not recorded) |  | no |
 | [about.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/about.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 01](/provenance/prompts/01-build-myst-public-site-skeleton.md) | no |
 | [code-of-conduct.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/code-of-conduct.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 02](/provenance/prompts/02-write-contribute-and-explainer-content.md) | no |
 | [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/contribute.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 02](/provenance/prompts/02-write-contribute-and-explainer-content.md) | no |

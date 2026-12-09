@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 18:26+0000\n"
+"POT-Creation-Date: 2026-12-09 19:34+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -25,8 +25,14 @@ msgstr "پروژه‌ها"
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects.md
-msgid "Every project shows a grid of levels of knowledge and artifacts, so you can pick how deep to go and in what form. Missing cells are where help is wanted. See [how it works](how-it-works.md)."
-msgstr "هر پروژه شبکه‌ای از سطح‌های دانش و محصول‌ها را نشان می‌دهد، تا انتخاب کنید چقدر عمیق بروید و در چه شکلی. خانه‌های خالی جاهایی هستند که کمک لازم است. [چگونه کار می‌کند](how-it-works.md) را ببینید."
+msgid ""
+"Every project shows a grid of levels of knowledge and artifacts, so you can "
+"pick how deep to go and in what form. Missing cells are where help is "
+"wanted. See [how it works](how-it-works.md)."
+msgstr ""
+"هر پروژه شبکه‌ای از سطح‌های دانش و محصول‌ها را نشان می‌دهد، تا انتخاب کنید "
+"چقدر عمیق بروید و در چه شکلی. خانه‌های خالی جاهایی هستند که کمک لازم است. "
+"[چگونه کار می‌کند](how-it-works.md) را ببینید."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -39,8 +45,12 @@ msgstr "**اوسوس، خود بستر**\n"
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects.md
-msgid "The platform studies itself. Its design, decisions and code follow the same open process as any other project."
-msgstr "بستر خودش را مطالعه می‌کند. طراحی، تصمیم‌ها و کد آن همان روند باز را دنبال می‌کنند که هر پروژه‌ی دیگر."
+msgid ""
+"The platform studies itself. Its design, decisions and code follow the same "
+"open process as any other project."
+msgstr ""
+"بستر خودش را مطالعه می‌کند. طراحی، تصمیم‌ها و کد آن همان روند باز را دنبال "
+"می‌کنند که هر پروژه‌ی دیگر."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -53,14 +63,26 @@ msgstr "وضعیت: محصول حداقلی اولیه؛ صفحه‌ها در ح
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects.md
-msgid "Levels: 5 of 6. Artifacts: explainer text, images, video, paper, method, process log. Missing: code."
-msgstr "سطح‌ها: ۵ از ۶. محصول‌ها: توضیح متنی، تصویر، ویدیو، مقاله، روش، گزارش روند کار. ندارد: کد."
+msgid ""
+"Levels: 5 of 6. Artifacts: explainer text, images, video, paper, method, "
+"process log. Missing: code."
+msgstr ""
+"سطح‌ها: ۵ از ۶. محصول‌ها: توضیح متنی، تصویر، ویدیو، مقاله، روش، گزارش روند "
+"کار. ندارد: کد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects.md
-msgid "[Explainer](projects/osos/osos-explainer.md) · [Paper](projects/osos/osos-paper.md) · [Data & code](projects/osos/osos-data.md) · [Questions & decisions](decisions.md#project-osos) · [History](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)"
-msgstr "[توضیح ساده](projects/osos/osos-explainer.md) · [مقاله](projects/osos/osos-paper.md) · [داده و کد](projects/osos/osos-data.md) · [پرسش‌ها و تصمیم‌ها](decisions.md#project-osos) · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)"
+msgid ""
+"[Explainer](projects/osos/osos-explainer.md) · [Paper](projects/osos/osos-"
+"paper.md) · [Data & code](projects/osos/osos-data.md) · [Questions & "
+"decisions](decisions.md#project-osos) · "
+"[History](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)"
+msgstr ""
+"[توضیح ساده](projects/osos/osos-explainer.md) · [مقاله](projects/osos/osos-"
+"paper.md) · [داده و کد](projects/osos/osos-data.md) · [پرسش‌ها و "
+"تصمیم‌ها](decisions.md#project-osos) · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -79,28 +101,47 @@ msgstr "**تبلیغات سیاسی در توییتر پیرامون جنبش ز
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects.md
-msgid "An analysis of propaganda on Twitter around the Woman Life Freedom movement."
+msgid ""
+"An analysis of propaganda on Twitter around the Woman Life Freedom movement."
 msgstr "تحلیلی درباره‌ی تبلیغات سیاسی در توییتر پیرامون جنبش زن زندگی آزادی."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects.md
-msgid "Status: draft based on a 2023 master's thesis, being revised into a paper in the open."
-msgstr "وضعیت: پیش‌نویس بر پایه‌ی یک پایان‌نامه‌ی کارشناسی ارشد در سال ۲۰۲۳، که در برابر چشم همه به مقاله بازنویسی می‌شود. (صفحه‌ها به انگلیسی)"
+msgid ""
+"Status: draft based on a 2023 master's thesis, being revised into a paper in"
+" the open."
+msgstr ""
+"وضعیت: پیش‌نویس بر پایه‌ی یک پایان‌نامه‌ی کارشناسی ارشد در سال ۲۰۲۳، که در "
+"برابر چشم همه به مقاله بازنویسی می‌شود. (صفحه‌ها به انگلیسی)"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects.md
-msgid "Levels: 1 of 6 (curious teen). Artifacts: explainer text, images (in the paper), paper, method, process log. Missing: video, code."
-msgstr "سطح‌ها: ۱ از ۶ (نوجوان کنجکاو). محصول‌ها: توضیح متنی، تصویر (در مقاله)، مقاله، روش، گزارش روند کار. ندارد: ویدیو، کد."
+msgid ""
+"Levels: 1 of 6 (curious teen). Artifacts: explainer text, images (in the "
+"paper), paper, method, process log. Missing: video, code."
+msgstr ""
+"سطح‌ها: ۱ از ۶ (نوجوان کنجکاو). محصول‌ها: توضیح متنی، تصویر (در مقاله)، "
+"مقاله، روش، گزارش روند کار. ندارد: ویدیو، کد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects.md
-msgid "[Explainer](projects/wlf-propaganda/wlf-explainer.md) · [Paper](projects/wlf-propaganda/wlf-paper.md) · [Data & code](projects/wlf-propaganda/wlf-data.md) · [Questions & decisions](decisions.md#project-wlf) · [History](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main)"
-msgstr "[توضیح ساده](projects/wlf-propaganda/wlf-explainer.md) · [مقاله](projects/wlf-propaganda/wlf-paper.md) · [داده و کد](projects/wlf-propaganda/wlf-data.md) · [پرسش‌ها و تصمیم‌ها](decisions.md#project-wlf) · [تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main)"
+msgid ""
+"[Explainer](projects/wlf-propaganda/wlf-explainer.md) · "
+"[Paper](projects/wlf-propaganda/wlf-paper.md) · [Data & code](projects/wlf-"
+"propaganda/wlf-data.md) · [Questions & decisions](decisions.md#project-wlf) "
+"· [History](https://ososcience.duckdns.org/git/osos/wlf-"
+"propaganda/commits/branch/main)"
+msgstr ""
+"[توضیح ساده](projects/wlf-propaganda/wlf-explainer.md) · "
+"[مقاله](projects/wlf-propaganda/wlf-paper.md) · [داده و کد](projects/wlf-"
+"propaganda/wlf-data.md) · [پرسش‌ها و تصمیم‌ها](decisions.md#project-wlf) · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-"
+"propaganda/commits/branch/main)"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -127,5 +168,15 @@ msgstr "یک ایده پیشنهاد دهید و ببینید بعد چه می�
 #. type: Plain text
 #: projects.md
 #, no-wrap
-msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects.md) · [AI provenance](provenance.md)*\n"
-msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۹](/provenance/prompts/09-restructure-site-language-as-setting.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
+msgid ""
+"*Made with AI (model claude-sonnet-5-5) from [prompt "
+"09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not "
+"yet reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects.md)"
+" · [AI provenance](provenance.md)*\n"
+msgstr ""
+"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور "
+"۰۹](/provenance/prompts/09-restructure-site-language-as-setting.md) · هنوز "
+"توسط انسان بازبینی نشده · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects.md)"
+" · [منشأ هوش مصنوعی](provenance.md)*\n"

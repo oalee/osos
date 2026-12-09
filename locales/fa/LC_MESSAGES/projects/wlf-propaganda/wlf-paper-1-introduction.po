@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 18:26+0000\n"
+"POT-Creation-Date: 2026-12-09 19:34+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -22,20 +22,71 @@ msgstr "فصل ۱: مقدمه"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "Social media platforms are key players in global communication, activism, and information sharing [@castells2015networks]. They have the power to bring together diverse communities, highlight marginalized voices, and facilitate large-scale movements for social and political change [@tufekci2017twitter; @castells2015networks]. However, alongside these benefits, dissemination of misinformation and propaganda on these platforms has emerged as a significant challenge, creating a potential for misrepresentation of facts and influencing public opinion on a broad scale [@woolley2017computational]."
-msgstr "بسترهای رسانه‌ی اجتماعی بازیگران اصلی ارتباطات جهانی، کنشگری و تبادل اطلاعات‌اند [@castells2015networks]. توانایی دارند جامعه‌های گوناگون را گرد هم بیاورند، صداهای به‌حاشیه‌رانده‌شده را برجسته کنند و جنبش‌های گسترده را برای تغییر اجتماعی و سیاسی تسهیل کنند [@tufekci2017twitter; @castells2015networks]. اما در کنار این فایده‌ها، انتشار اطلاعات نادرست و پروپاگاندا در این بسترها به چالشی جدی بدل شده و می‌تواند به تحریف واقعیت‌ها و اثرگذاری بر افکار عمومی در مقیاسی گسترده بینجامد [@woolley2017computational]."
+msgid ""
+"Social media platforms are key players in global communication, activism, "
+"and information sharing [@castells2015networks]. They have the power to "
+"bring together diverse communities, highlight marginalized voices, and "
+"facilitate large-scale movements for social and political "
+"change [@tufekci2017twitter; @castells2015networks]. However, alongside "
+"these benefits, dissemination of misinformation and propaganda on these "
+"platforms has emerged as a significant challenge, creating a potential for "
+"misrepresentation of facts and influencing public opinion on a broad "
+"scale [@woolley2017computational]."
+msgstr ""
+"بسترهای رسانه‌ی اجتماعی بازیگران اصلی ارتباطات جهانی، کنشگری و تبادل "
+"اطلاعات‌اند [@castells2015networks]. توانایی دارند جامعه‌های گوناگون را گرد "
+"هم بیاورند، صداهای به‌حاشیه‌رانده‌شده را برجسته کنند و جنبش‌های گسترده را "
+"برای تغییر اجتماعی و سیاسی تسهیل کنند [@tufekci2017twitter; "
+"@castells2015networks]. اما در کنار این فایده‌ها، انتشار اطلاعات نادرست و "
+"پروپاگاندا در این بسترها به چالشی جدی بدل شده و می‌تواند به تحریف واقعیت‌ها "
+"و اثرگذاری بر افکار عمومی در مقیاسی گسترده بینجامد "
+"[@woolley2017computational]."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "How does online propaganda manifest, and how can it be detected and analyzed? To answer this, the exploration is bifurcated into two dimensions. [Chapter 5](#sec:snap) pivots towards a Network Analysis lens, examining the propagation of propaganda within the Women Life Freedom, also known as the Mahsa Amini movement. This section adopts a network-centric analytical methodology to dissect the intricate web of propaganda networks and their pervasive influence on public discourse within the Iranian Twittersphere. [Chapter 6](#sec:ptc) embarks on an understanding from the perspective of Natural Language Processing (NLP) - it delves into the capabilities of Large Language Models (LLMs) to classify and explain propaganda techniques in natural language."
-msgstr "پروپاگاندای آنلاین چگونه خود را نشان می‌دهد و چگونه می‌توان آن را شناسایی و تحلیل کرد؟ برای پاسخ، کاوش در دو بُعد پیش می‌رود. [فصل ۵](#sec:snap) با عدسی تحلیل شبکه به انتشار پروپاگاندا در جنبش زن زندگی آزادی، که جنبش مهسا امینی هم نامیده می‌شود، می‌پردازد. این بخش روشی تحلیلی و شبکه‌محور را برمی‌گیرد تا شبکه‌ی پیچیده‌ی پروپاگاندا و نفوذ فراگیر آن را بر گفتمان عمومی در توییتر ایران بکاود. [فصل ۶](#sec:ptc) از دیدگاه پردازش زبان طبیعی (NLP) پیش می‌رود و توانایی مدل‌های زبانی بزرگ (LLM) را در دسته‌بندی و توضیح شگردهای پروپاگاندا به زبان طبیعی بررسی می‌کند."
+msgid ""
+"How does online propaganda manifest, and how can it be detected and "
+"analyzed? To answer this, the exploration is bifurcated into two dimensions."
+" [Chapter 5](#sec:snap) pivots towards a Network Analysis lens, examining "
+"the propagation of propaganda within the Women Life Freedom, also known as "
+"the Mahsa Amini movement. This section adopts a network-centric analytical "
+"methodology to dissect the intricate web of propaganda networks and their "
+"pervasive influence on public discourse within the Iranian Twittersphere. "
+"[Chapter 6](#sec:ptc) embarks on an understanding from the perspective of "
+"Natural Language Processing (NLP) - it delves into the capabilities of Large"
+" Language Models (LLMs) to classify and explain propaganda techniques in "
+"natural language."
+msgstr ""
+"پروپاگاندای آنلاین چگونه خود را نشان می‌دهد و چگونه می‌توان آن را شناسایی و "
+"تحلیل کرد؟ برای پاسخ، کاوش در دو بُعد پیش می‌رود. [فصل ۵](#sec:snap) با عدسی"
+" تحلیل شبکه به انتشار پروپاگاندا در جنبش زن زندگی آزادی، که جنبش مهسا امینی "
+"هم نامیده می‌شود، می‌پردازد. این بخش روشی تحلیلی و شبکه‌محور را برمی‌گیرد تا"
+" شبکه‌ی پیچیده‌ی پروپاگاندا و نفوذ فراگیر آن را بر گفتمان عمومی در توییتر "
+"ایران بکاود. [فصل ۶](#sec:ptc) از دیدگاه پردازش زبان طبیعی (NLP) پیش می‌رود "
+"و توانایی مدل‌های زبانی بزرگ (LLM) را در دسته‌بندی و توضیح شگردهای "
+"پروپاگاندا به زبان طبیعی بررسی می‌کند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "To set the foundation for these explorations, [Chapter 2](#chap:computional_propaganda) lays out the background information on computational propaganda, its mechanisms, and potential countermeasures. [Chapter 3](#chap:digital_dissidence_iran) provides context about the social movement in Iran, specifically focusing on the Women’s movement. [Chapter 4](#chap:dataset) delves into the dataset used in this research, detailing its collection and structure. Finally, [Chapter 7](#chap:disscussion) presents a conclusion and directions for future research in this domain."
-msgstr "برای پایه‌گذاری این کاوش‌ها، [فصل ۲](#chap:computional_propaganda) پیشینه‌ی پروپاگاندای محاسباتی، سازوکارها و راه‌های ممکن مقابله با آن را می‌آورد. [فصل ۳](#chap:digital_dissidence_iran) زمینه‌ی جنبش اجتماعی در ایران، به‌ویژه جنبش زنان، را فراهم می‌کند. [فصل ۴](#chap:dataset) به مجموعه‌داده‌ی این پژوهش، شیوه‌ی گردآوری و ساختار آن می‌پردازد. سرانجام [فصل ۷](#chap:disscussion) نتیجه‌گیری و مسیرهای پژوهش آینده در این حوزه را ارائه می‌کند."
+msgid ""
+"To set the foundation for these explorations, [Chapter "
+"2](#chap:computional_propaganda) lays out the background information on "
+"computational propaganda, its mechanisms, and potential countermeasures. "
+"[Chapter 3](#chap:digital_dissidence_iran) provides context about the social"
+" movement in Iran, specifically focusing on the Women’s movement. [Chapter "
+"4](#chap:dataset) delves into the dataset used in this research, detailing "
+"its collection and structure. Finally, [Chapter 7](#chap:disscussion) "
+"presents a conclusion and directions for future research in this domain."
+msgstr ""
+"برای پایه‌گذاری این کاوش‌ها، [فصل ۲](#chap:computional_propaganda) پیشینه‌ی "
+"پروپاگاندای محاسباتی، سازوکارها و راه‌های ممکن مقابله با آن را می‌آورد. [فصل"
+" ۳](#chap:digital_dissidence_iran) زمینه‌ی جنبش اجتماعی در ایران، به‌ویژه "
+"جنبش زنان، را فراهم می‌کند. [فصل ۴](#chap:dataset) به مجموعه‌داده‌ی این "
+"پژوهش، شیوه‌ی گردآوری و ساختار آن می‌پردازد. سرانجام [فصل "
+"۷](#chap:disscussion) نتیجه‌گیری و مسیرهای پژوهش آینده در این حوزه را ارائه "
+"می‌کند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -47,20 +98,66 @@ msgstr "انگیزه"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "The diffusion of propaganda on social media platforms, such as Twitter, has emerged as a significant concern globally, with potential repercussions for individuals, societies, and governments [@woolley2017computational]. The capacity of such digital manipulation to shape public opinion and even steer political trajectories is evidenced by recent significant global events [@allcott2017social; @shevtsov2021identification]. Despite increasing consciousness of these issues, propaganda strategies, comprehensive understanding, and effective mitigation strategies are still evolving [@wardle2017information]. With the advancement of AI, especially LLMs, propagandists may gain an additional, cost-effective, powerful tool to further their causes. There is a pressing need for research and the development of real-time tools to educate the public and raise awareness about propaganda techniques within the social media landscape."
-msgstr "انتشار پروپاگاندا در بسترهای رسانه‌ی اجتماعی مثل توییتر به نگرانی مهمی در سراسر جهان بدل شده، با پیامدهای ممکن برای افراد، جامعه‌ها و دولت‌ها [@woolley2017computational]. توان این دستکاری دیجیتال در شکل دادن به افکار عمومی و حتی جهت دادن به مسیرهای سیاسی را رویدادهای مهم اخیر جهان نشان داده‌اند [@allcott2017social; @shevtsov2021identification]. با وجود آگاهی فزاینده از این مسائل، راهبردهای پروپاگاندا، درک جامع آن‌ها و راهبردهای مؤثر کاهش آسیب هنوز در حال تحول‌اند [@wardle2017information]. با پیشرفت هوش مصنوعی، به‌ویژه LLMها، پروپاگانداگران ممکن است ابزاری کم‌هزینه و نیرومند دیگر برای پیشبرد هدف‌هایشان به دست آورند. نیاز مبرمی به پژوهش و توسعه‌ی ابزارهای بی‌درنگ برای آموزش عموم و بالا بردن آگاهی درباره‌ی شگردهای پروپاگاندا در چشم‌انداز رسانه‌ی اجتماعی هست."
+msgid ""
+"The diffusion of propaganda on social media platforms, such as Twitter, has "
+"emerged as a significant concern globally, with potential repercussions for "
+"individuals, societies, and governments [@woolley2017computational]. The "
+"capacity of such digital manipulation to shape public opinion and even steer"
+" political trajectories is evidenced by recent significant global "
+"events [@allcott2017social; @shevtsov2021identification]. Despite increasing"
+" consciousness of these issues, propaganda strategies, comprehensive "
+"understanding, and effective mitigation strategies are still "
+"evolving [@wardle2017information]. With the advancement of AI, especially "
+"LLMs, propagandists may gain an additional, cost-effective, powerful tool to"
+" further their causes. There is a pressing need for research and the "
+"development of real-time tools to educate the public and raise awareness "
+"about propaganda techniques within the social media landscape."
+msgstr ""
+"انتشار پروپاگاندا در بسترهای رسانه‌ی اجتماعی مثل توییتر به نگرانی مهمی در "
+"سراسر جهان بدل شده، با پیامدهای ممکن برای افراد، جامعه‌ها و دولت‌ها "
+"[@woolley2017computational]. توان این دستکاری دیجیتال در شکل دادن به افکار "
+"عمومی و حتی جهت دادن به مسیرهای سیاسی را رویدادهای مهم اخیر جهان نشان "
+"داده‌اند [@allcott2017social; @shevtsov2021identification]. با وجود آگاهی "
+"فزاینده از این مسائل، راهبردهای پروپاگاندا، درک جامع آن‌ها و راهبردهای مؤثر "
+"کاهش آسیب هنوز در حال تحول‌اند [@wardle2017information]. با پیشرفت هوش "
+"مصنوعی، به‌ویژه LLMها، پروپاگانداگران ممکن است ابزاری کم‌هزینه و نیرومند "
+"دیگر برای پیشبرد هدف‌هایشان به دست آورند. نیاز مبرمی به پژوهش و توسعه‌ی "
+"ابزارهای بی‌درنگ برای آموزش عموم و بالا بردن آگاهی درباره‌ی شگردهای "
+"پروپاگاندا در چشم‌انداز رسانه‌ی اجتماعی هست."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "The dichotomy of social media platforms’ role in societal discourse forms the crux of this study’s motivation. While these platforms can empower marginalized voices, foster global conversations, and act as catalysts for social and political changes, they also offer a prolific environment for propaganda and misinformation spread, potentially undermining the associated benefits [@castells2015networks]."
-msgstr "دوگانگی نقش بسترهای رسانه‌ی اجتماعی در گفتمان اجتماعی هسته‌ی انگیزه‌ی این پژوهش است. این بسترها می‌توانند صداهای به‌حاشیه‌رانده‌شده را توانمند کنند، گفت‌وگوهای جهانی را پرورش دهند و کاتالیزور تغییر اجتماعی و سیاسی باشند، اما محیطی بارور هم برای گسترش پروپاگاندا و اطلاعات نادرست فراهم می‌کنند که می‌تواند فایده‌های یادشده را تضعیف کند [@castells2015networks]."
+msgid ""
+"The dichotomy of social media platforms’ role in societal discourse forms "
+"the crux of this study’s motivation. While these platforms can empower "
+"marginalized voices, foster global conversations, and act as catalysts for "
+"social and political changes, they also offer a prolific environment for "
+"propaganda and misinformation spread, potentially undermining the associated"
+" benefits [@castells2015networks]."
+msgstr ""
+"دوگانگی نقش بسترهای رسانه‌ی اجتماعی در گفتمان اجتماعی هسته‌ی انگیزه‌ی این "
+"پژوهش است. این بسترها می‌توانند صداهای به‌حاشیه‌رانده‌شده را توانمند کنند، "
+"گفت‌وگوهای جهانی را پرورش دهند و کاتالیزور تغییر اجتماعی و سیاسی باشند، اما "
+"محیطی بارور هم برای گسترش پروپاگاندا و اطلاعات نادرست فراهم می‌کنند که "
+"می‌تواند فایده‌های یادشده را تضعیف کند [@castells2015networks]."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "The grassroots movement Women Life Freedom—also known as the Mahsa Amini movement—originating in the context of Iran’s stringent media censorship and socio-political climate, offers an intriguing case to explore these issues. As a manifestation of digital activism and women’s rights advocacy, the movement offers unique insights into the interplay between grassroots activism and computational propaganda [@kermani2023mahsaamini]."
-msgstr "جنبش مردمی زن زندگی آزادی، که جنبش مهسا امینی هم نامیده می‌شود، در بستر سانسور شدید رسانه‌ای و فضای اجتماعی‌سیاسی ایران پدید آمد و موردی جذاب برای کاوش در این مسائل است. این جنبش، به‌عنوان جلوه‌ای از کنشگری دیجیتال و دفاع از حقوق زنان، بینش‌های ویژه‌ای درباره‌ی کنش متقابل کنشگری مردمی و پروپاگاندای محاسباتی عرضه می‌کند [@kermani2023mahsaamini]."
+msgid ""
+"The grassroots movement Women Life Freedom—also known as the Mahsa Amini "
+"movement—originating in the context of Iran’s stringent media censorship and"
+" socio-political climate, offers an intriguing case to explore these issues."
+" As a manifestation of digital activism and women’s rights advocacy, the "
+"movement offers unique insights into the interplay between grassroots "
+"activism and computational propaganda [@kermani2023mahsaamini]."
+msgstr ""
+"جنبش مردمی زن زندگی آزادی، که جنبش مهسا امینی هم نامیده می‌شود، در بستر "
+"سانسور شدید رسانه‌ای و فضای اجتماعی‌سیاسی ایران پدید آمد و موردی جذاب برای "
+"کاوش در این مسائل است. این جنبش، به‌عنوان جلوه‌ای از کنشگری دیجیتال و دفاع "
+"از حقوق زنان، بینش‌های ویژه‌ای درباره‌ی کنش متقابل کنشگری مردمی و "
+"پروپاگاندای محاسباتی عرضه می‌کند [@kermani2023mahsaamini]."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -72,8 +169,29 @@ msgstr "پرسش‌های پژوهش"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "While social media platforms have emerged as dominant channels for global communication, their vulnerability to the dissemination of propaganda remains a pressing concern. The mechanisms and strategies behind this digital propagation are not fully understood [@martino2020survey], and the integration of advanced AI tools, such as LLMs, can compound the problem. The challenge is to discern and decode these evolving propaganda techniques in real time and within the vast datasets inherent to social media platforms. This research seeks to bridge this gap by focusing on the detection and analysis mechanisms of propaganda on social media, particularly within the Women Life Freedom in the Iranian Twittersphere, and investigate the use of LLMs to address online propaganda."
-msgstr "با اینکه بسترهای رسانه‌ی اجتماعی به مجراهای غالب ارتباط جهانی بدل شده‌اند، آسیب‌پذیری‌شان در برابر انتشار پروپاگاندا نگرانی مبرمی است. سازوکارها و راهبردهای پشت این انتشار دیجیتال به‌طور کامل فهمیده نشده‌اند [@martino2020survey]، و ادغام ابزارهای پیشرفته‌ی هوش مصنوعی مثل LLMها می‌تواند مسئله را پیچیده‌تر کند. چالش این است که این شگردهای در حال تحول پروپاگاندا را در زمان واقعی و در مجموعه‌داده‌های عظیمِ ذاتیِ بسترهای رسانه‌ی اجتماعی تشخیص داد و رمزگشایی کرد. این پژوهش می‌کوشد این شکاف را با تمرکز بر سازوکارهای تشخیص و تحلیل پروپاگاندا در رسانه‌ی اجتماعی، به‌ویژه درباره‌ی زن زندگی آزادی در توییتر ایران، پر کند و کاربرد LLMها را برای مقابله با پروپاگاندای آنلاین بررسی کند."
+msgid ""
+"While social media platforms have emerged as dominant channels for global "
+"communication, their vulnerability to the dissemination of propaganda "
+"remains a pressing concern. The mechanisms and strategies behind this "
+"digital propagation are not fully understood [@martino2020survey], and the "
+"integration of advanced AI tools, such as LLMs, can compound the problem. "
+"The challenge is to discern and decode these evolving propaganda techniques "
+"in real time and within the vast datasets inherent to social media "
+"platforms. This research seeks to bridge this gap by focusing on the "
+"detection and analysis mechanisms of propaganda on social media, "
+"particularly within the Women Life Freedom in the Iranian Twittersphere, and"
+" investigate the use of LLMs to address online propaganda."
+msgstr ""
+"با اینکه بسترهای رسانه‌ی اجتماعی به مجراهای غالب ارتباط جهانی بدل شده‌اند، "
+"آسیب‌پذیری‌شان در برابر انتشار پروپاگاندا نگرانی مبرمی است. سازوکارها و "
+"راهبردهای پشت این انتشار دیجیتال به‌طور کامل فهمیده نشده‌اند "
+"[@martino2020survey]، و ادغام ابزارهای پیشرفته‌ی هوش مصنوعی مثل LLMها "
+"می‌تواند مسئله را پیچیده‌تر کند. چالش این است که این شگردهای در حال تحول "
+"پروپاگاندا را در زمان واقعی و در مجموعه‌داده‌های عظیمِ ذاتیِ بسترهای رسانه‌ی"
+" اجتماعی تشخیص داد و رمزگشایی کرد. این پژوهش می‌کوشد این شکاف را با تمرکز بر"
+" سازوکارهای تشخیص و تحلیل پروپاگاندا در رسانه‌ی اجتماعی، به‌ویژه درباره‌ی زن"
+" زندگی آزادی در توییتر ایران، پر کند و کاربرد LLMها را برای مقابله با "
+"پروپاگاندای آنلاین بررسی کند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -117,74 +235,133 @@ msgstr "**الگوریتمی برای تخصیص وابستگی ایدئولوژ
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '    - '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "Proposed an algorithm to determine ideological affiliations utilizing selected Twitter hashtags identified through unsupervised clustering methodology and subsequent labeling."
-msgstr "الگوریتمی پیشنهاد شد که وابستگی‌های ایدئولوژیک را با استفاده از هشتگ‌های برگزیده‌ی توییتر تعیین می‌کند؛ هشتگ‌هایی که با روش خوشه‌بندی بدون نظارت شناسایی و سپس برچسب‌گذاری شده‌اند."
+msgid ""
+"Proposed an algorithm to determine ideological affiliations utilizing "
+"selected Twitter hashtags identified through unsupervised clustering "
+"methodology and subsequent labeling."
+msgstr ""
+"الگوریتمی پیشنهاد شد که وابستگی‌های ایدئولوژیک را با استفاده از هشتگ‌های "
+"برگزیده‌ی توییتر تعیین می‌کند؛ هشتگ‌هایی که با روش خوشه‌بندی بدون نظارت "
+"شناسایی و سپس برچسب‌گذاری شده‌اند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '    - '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "Applied this algorithm to the discourse surrounding the “Women Life Freedom” movement in the Iranian Twittersphere."
-msgstr "این الگوریتم بر گفتمان پیرامون جنبش «زن زندگی آزادی» در توییتر ایران به کار رفت."
+msgid ""
+"Applied this algorithm to the discourse surrounding the “Women Life Freedom”"
+" movement in the Iranian Twittersphere."
+msgstr ""
+"این الگوریتم بر گفتمان پیرامون جنبش «زن زندگی آزادی» در توییتر ایران به کار "
+"رفت."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '2.  '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "**Analysis of Political Ideological Communities in Iranian Twittersphere**:"
+msgid ""
+"**Analysis of Political Ideological Communities in Iranian Twittersphere**:"
 msgstr "**تحلیل جامعه‌های سیاسی‌ایدئولوژیک در توییتر ایران**:"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '    - '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "Identified three primary political ideological communities within the dataset."
+msgid ""
+"Identified three primary political ideological communities within the "
+"dataset."
 msgstr "سه جامعه‌ی اصلی سیاسی‌ایدئولوژیک در مجموعه‌داده شناسایی شد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '    - '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "Analyzed the usage of specific hashtags by each community, relating several to established propaganda techniques."
-msgstr "کاربرد هشتگ‌های مشخص در هر جامعه تحلیل شد و چند مورد به شگردهای شناخته‌شده‌ی پروپاگاندا مرتبط شد."
+msgid ""
+"Analyzed the usage of specific hashtags by each community, relating several "
+"to established propaganda techniques."
+msgstr ""
+"کاربرد هشتگ‌های مشخص در هر جامعه تحلیل شد و چند مورد به شگردهای شناخته‌شده‌ی"
+" پروپاگاندا مرتبط شد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '    - '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "Observed that different ideological groups utilized identical and different hashtags for their respective agendas."
-msgstr "مشاهده شد که گروه‌های ایدئولوژیک گوناگون هم از هشتگ‌های یکسان و هم از هشتگ‌های متفاوت برای برنامه‌های خود استفاده کردند."
+msgid ""
+"Observed that different ideological groups utilized identical and different "
+"hashtags for their respective agendas."
+msgstr ""
+"مشاهده شد که گروه‌های ایدئولوژیک گوناگون هم از هشتگ‌های یکسان و هم از "
+"هشتگ‌های متفاوت برای برنامه‌های خود استفاده کردند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '      1.  '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "*Mahsa Amini Hashtag Utilization*: All groups prominently used Mahsa Amini hashtags in conjunction with their respective leaders to promote their ideologies and agendas."
-msgstr "*کاربرد هشتگ مهسا امینی*: همه‌ی گروه‌ها هشتگ‌های مهسا امینی را به‌طور برجسته همراه با رهبرانشان به کار بردند تا ایدئولوژی و برنامه‌شان را ترویج کنند."
+msgid ""
+"*Mahsa Amini Hashtag Utilization*: All groups prominently used Mahsa Amini "
+"hashtags in conjunction with their respective leaders to promote their "
+"ideologies and agendas."
+msgstr ""
+"*کاربرد هشتگ مهسا امینی*: همه‌ی گروه‌ها هشتگ‌های مهسا امینی را به‌طور برجسته"
+" همراه با رهبرانشان به کار بردند تا ایدئولوژی و برنامه‌شان را ترویج کنند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '      2.  '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "*Manipulative Hashtag Variations*: Confirmed Kermani’s [@kermani2023mahsaamini] observation regarding insertion of intentional misspellings of the Mahsa Amini hashtag to dilute the movement’s online presence. A similar approach was identified with the OpIran hashtag, using ‘l’ instead of ‘I’."
-msgstr "*گونه‌های دستکاری‌گرانه‌ی هشتگ*: مشاهده‌ی کرمانی [@kermani2023mahsaamini] تأیید شد، یعنی درج غلط‌های املایی عمدی در هشتگ مهسا امینی برای رقیق کردن حضور آنلاین جنبش. رویکرد مشابهی با هشتگ OpIran شناسایی شد، با استفاده از «l» به‌جای «I»."
+msgid ""
+"*Manipulative Hashtag Variations*: Confirmed "
+"Kermani’s [@kermani2023mahsaamini] observation regarding insertion of "
+"intentional misspellings of the Mahsa Amini hashtag to dilute the movement’s"
+" online presence. A similar approach was identified with the OpIran hashtag,"
+" using ‘l’ instead of ‘I’."
+msgstr ""
+"*گونه‌های دستکاری‌گرانه‌ی هشتگ*: مشاهده‌ی کرمانی [@kermani2023mahsaamini] "
+"تأیید شد، یعنی درج غلط‌های املایی عمدی در هشتگ مهسا امینی برای رقیق کردن "
+"حضور آنلاین جنبش. رویکرد مشابهی با هشتگ OpIran شناسایی شد، با استفاده از «l»"
+" به‌جای «I»."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '      3.  '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "*Post Mahsa Amini’s Death Hashtag Evolution*: Identified a discernible increase in activity and shift towards more radical hashtags after Mahsa Amini’s death."
-msgstr "*تحول هشتگ‌ها پس از مرگ مهسا امینی*: افزایش محسوس فعالیت و گرایش به هشتگ‌های رادیکال‌تر پس از مرگ مهسا امینی شناسایی شد."
+msgid ""
+"*Post Mahsa Amini’s Death Hashtag Evolution*: Identified a discernible "
+"increase in activity and shift towards more radical hashtags after Mahsa "
+"Amini’s death."
+msgstr ""
+"*تحول هشتگ‌ها پس از مرگ مهسا امینی*: افزایش محسوس فعالیت و گرایش به هشتگ‌های"
+" رادیکال‌تر پس از مرگ مهسا امینی شناسایی شد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '      4.  '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "*Differential Hashtag Usage of “Women.Life.Freedom”*: This hashtag showed varying usage levels among the communities. It is used by one group in their top 10 hashtags, used less by the other group in their top 50—to blame and denigrate the movement—and is not used by the third group in their top 50."
-msgstr "*کاربرد متفاوت «زن.زندگی.آزادی»*: این هشتگ در جامعه‌ها سطح‌های کاربرد متفاوتی داشت. یک گروه آن را در ۱۰ هشتگ برتر خود به کار برد، گروه دیگر کمتر و در ۵۰ هشتگ برتر خود، برای سرزنش و تحقیر جنبش، و گروه سوم آن را در ۵۰ هشتگ برتر خود به کار نبرد."
+msgid ""
+"*Differential Hashtag Usage of “Women.Life.Freedom”*: This hashtag showed "
+"varying usage levels among the communities. It is used by one group in their"
+" top 10 hashtags, used less by the other group in their top 50—to blame and "
+"denigrate the movement—and is not used by the third group in their top 50."
+msgstr ""
+"*کاربرد متفاوت «زن.زندگی.آزادی»*: این هشتگ در جامعه‌ها سطح‌های کاربرد "
+"متفاوتی داشت. یک گروه آن را در ۱۰ هشتگ برتر خود به کار برد، گروه دیگر کمتر و"
+" در ۵۰ هشتگ برتر خود، برای سرزنش و تحقیر جنبش، و گروه سوم آن را در ۵۰ هشتگ "
+"برتر خود به کار نبرد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '      5.  '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "*Emotionally Loaded Hashtags*: Some groups utilized hashtags related to significant events or figures to evoke emotional responses, while others invoked another specific incident in a similar manner."
-msgstr "*هشتگ‌های احساسی*: بعضی گروه‌ها از هشتگ‌های مربوط به رویدادها یا چهره‌های مهم برای برانگیختن واکنش‌های عاطفی استفاده کردند، و بعضی دیگر حادثه‌ای دیگر را به شیوه‌ای مشابه به یاد آوردند."
+msgid ""
+"*Emotionally Loaded Hashtags*: Some groups utilized hashtags related to "
+"significant events or figures to evoke emotional responses, while others "
+"invoked another specific incident in a similar manner."
+msgstr ""
+"*هشتگ‌های احساسی*: بعضی گروه‌ها از هشتگ‌های مربوط به رویدادها یا چهره‌های "
+"مهم برای برانگیختن واکنش‌های عاطفی استفاده کردند، و بعضی دیگر حادثه‌ای دیگر "
+"را به شیوه‌ای مشابه به یاد آوردند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '      6.  '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "*Common Propaganda Techniques*: Various propaganda techniques were identified in the hashtag usage of different groups, many of which are shared among them."
-msgstr "*شگردهای رایج پروپاگاندا*: شگردهای گوناگون پروپاگاندا در کاربرد هشتگ‌های گروه‌های مختلف شناسایی شد که بسیاری‌شان میان آن‌ها مشترک است."
+msgid ""
+"*Common Propaganda Techniques*: Various propaganda techniques were "
+"identified in the hashtag usage of different groups, many of which are "
+"shared among them."
+msgstr ""
+"*شگردهای رایج پروپاگاندا*: شگردهای گوناگون پروپاگاندا در کاربرد هشتگ‌های "
+"گروه‌های مختلف شناسایی شد که بسیاری‌شان میان آن‌ها مشترک است."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '3.  '
@@ -195,36 +372,84 @@ msgstr "**تحلیل روند مبتنی بر ان‌گرام**:"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '    - '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "Proposed a methodology for identifying dominant discourse topics and tracking discourse trends over time using N-gram analysis."
-msgstr "روشی برای شناسایی موضوع‌های غالب گفتمان و دنبال کردن روندهای گفتمان در طول زمان با تحلیل ان‌گرام پیشنهاد شد."
+msgid ""
+"Proposed a methodology for identifying dominant discourse topics and "
+"tracking discourse trends over time using N-gram analysis."
+msgstr ""
+"روشی برای شناسایی موضوع‌های غالب گفتمان و دنبال کردن روندهای گفتمان در طول "
+"زمان با تحلیل ان‌گرام پیشنهاد شد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '    - '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "The application of methodology illustrates that these groups seem to use similar and favor different propaganda techniques. However, only one group was identified in successfully shifting the dominant discourse during the observation period."
-msgstr "کاربرد این روش نشان می‌دهد این گروه‌ها ظاهراً از شگردهای پروپاگاندای مشابهی استفاده می‌کنند و شگردهای متفاوتی را ترجیح می‌دهند. با این حال تنها یک گروه شناسایی شد که در دوره‌ی مشاهده توانست گفتمان غالب را جابه‌جا کند."
+msgid ""
+"The application of methodology illustrates that these groups seem to use "
+"similar and favor different propaganda techniques. However, only one group "
+"was identified in successfully shifting the dominant discourse during the "
+"observation period."
+msgstr ""
+"کاربرد این روش نشان می‌دهد این گروه‌ها ظاهراً از شگردهای پروپاگاندای مشابهی "
+"استفاده می‌کنند و شگردهای متفاوتی را ترجیح می‌دهند. با این حال تنها یک گروه "
+"شناسایی شد که در دوره‌ی مشاهده توانست گفتمان غالب را جابه‌جا کند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '4.  '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "**AI Generation of Natural Language Explanations of Their Label Prediction**:"
-msgstr "**تولید هوش مصنوعی توضیح‌های زبان طبیعی برای برچسب‌های پیش‌بینی‌شده**:"
+msgid ""
+"**AI Generation of Natural Language Explanations of Their Label "
+"Prediction**:"
+msgstr ""
+"**تولید هوش مصنوعی توضیح‌های زبان طبیعی برای برچسب‌های پیش‌بینی‌شده**:"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '    - '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "Proposed a data augmentation methodology using ChatGPT to generate explanations with varied objectives. This augmented data was then used to fine-tune LaMMA 2 for three distinct tasks: generating explanations using two different prompts and objectives, and standalone label prediction. Empirical findings suggest that not many data annotations with explanations are required to fine-tune large language models in line with the findings of Zhou et al. [@zhou2023lima] that fine-tuning LLMs on a carefully curated limited training set can achieve comparable results with state-of-the-art."
-msgstr "روشی برای افزایش داده با ChatGPT پیشنهاد شد که توضیح‌هایی با هدف‌های گوناگون تولید می‌کند. این داده‌ی افزوده سپس برای تنظیم دقیق LLaMA 2 در سه کار متمایز به کار رفت: تولید توضیح با دو دستور و هدف مختلف، و پیش‌بینی مستقل برچسب. یافته‌های تجربی نشان می‌دهد برای تنظیم دقیق مدل‌های زبانی بزرگ به حاشیه‌نویسی‌های زیاد همراه با توضیح نیاز نیست، که با یافته‌های ژو و همکاران [@zhou2023lima] همسوست که تنظیم دقیق LLMها روی یک مجموعه‌ی آموزشی محدود و با دقت گزینش‌شده می‌تواند به نتیجه‌هایی در حد بهترین‌های موجود برسد."
+msgid ""
+"Proposed a data augmentation methodology using ChatGPT to generate "
+"explanations with varied objectives. This augmented data was then used to "
+"fine-tune LaMMA 2 for three distinct tasks: generating explanations using "
+"two different prompts and objectives, and standalone label prediction. "
+"Empirical findings suggest that not many data annotations with explanations "
+"are required to fine-tune large language models in line with the findings of"
+" Zhou et al. [@zhou2023lima] that fine-tuning LLMs on a carefully curated "
+"limited training set can achieve comparable results with state-of-the-art."
+msgstr ""
+"روشی برای افزایش داده با ChatGPT پیشنهاد شد که توضیح‌هایی با هدف‌های گوناگون"
+" تولید می‌کند. این داده‌ی افزوده سپس برای تنظیم دقیق LLaMA 2 در سه کار "
+"متمایز به کار رفت: تولید توضیح با دو دستور و هدف مختلف، و پیش‌بینی مستقل "
+"برچسب. یافته‌های تجربی نشان می‌دهد برای تنظیم دقیق مدل‌های زبانی بزرگ به "
+"حاشیه‌نویسی‌های زیاد همراه با توضیح نیاز نیست، که با یافته‌های ژو و همکاران "
+"[@zhou2023lima] همسوست که تنظیم دقیق LLMها روی یک مجموعه‌ی آموزشی محدود و با"
+" دقت گزینش‌شده می‌تواند به نتیجه‌هایی در حد بهترین‌های موجود برسد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '    - '
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "Acknowledging the limitations and inherent biases in AI-generated explanations, a methodology was outlined for the development and assessment of Propaganda Teacher GPT, an educational AI reinforced with human explanation annotations tailored for various audiences."
-msgstr "با پذیرش محدودیت‌ها و سوگیری‌های ذاتی توضیح‌های تولیدشده با هوش مصنوعی، روشی برای توسعه و ارزیابی Propaganda Teacher GPT ترسیم شد، یک هوش مصنوعی آموزشی که با حاشیه‌نویسی‌های توضیحی انسانی برای مخاطب‌های گوناگون تقویت شده است."
+msgid ""
+"Acknowledging the limitations and inherent biases in AI-generated "
+"explanations, a methodology was outlined for the development and assessment "
+"of Propaganda Teacher GPT, an educational AI reinforced with human "
+"explanation annotations tailored for various audiences."
+msgstr ""
+"با پذیرش محدودیت‌ها و سوگیری‌های ذاتی توضیح‌های تولیدشده با هوش مصنوعی، روشی"
+" برای توسعه و ارزیابی Propaganda Teacher GPT ترسیم شد، یک هوش مصنوعی آموزشی "
+"که با حاشیه‌نویسی‌های توضیحی انسانی برای مخاطب‌های گوناگون تقویت شده است."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
 #, no-wrap
-msgid "*Human author (2023 thesis), converted to MyST by AI (model claude-sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main/paper/wlf-paper-1-introduction.md) · [AI provenance](provenance.md)*\n"
-msgstr "*نویسنده‌ی انسانی (پایان‌نامه‌ی ۲۰۲۳)، تبدیل‌شده به MyST با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۴](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main/paper/wlf-paper-1-introduction.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
+msgid ""
+"*Human author (2023 thesis), converted to MyST by AI (model claude-"
+"sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-"
+"project-1-pages.md) · not yet reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/wlf-"
+"propaganda/commits/branch/main/paper/wlf-paper-1-introduction.md) · [AI "
+"provenance](provenance.md)*\n"
+msgstr ""
+"*نویسنده‌ی انسانی (پایان‌نامه‌ی ۲۰۲۳)، تبدیل‌شده به MyST با هوش مصنوعی (مدل "
+"claude-sonnet-5-5) از [دستور ۰۴](/provenance/prompts/04-convert-thesis-into-"
+"project-1-pages.md) · هنوز توسط انسان بازبینی نشده · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-"
+"propaganda/commits/branch/main/paper/wlf-paper-1-introduction.md) · [منشأ "
+"هوش مصنوعی](provenance.md)*\n"

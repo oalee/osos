@@ -1,5 +1,7 @@
 version: 1
 project:
+  parts:
+    primary_sidebar_footer: _parts/sidebar-footer.md
   id: osos-site
   title: "OSOS: Open Source Open Science"
   description: Research written, reviewed, explained and reproduced in the open. Learn from the work at the depth you choose.
@@ -68,8 +70,8 @@ project:
         - file: about.md
 site:
   template: book-theme
-  parts:
-    primary_sidebar_footer: _parts/sidebar-footer.md
+  options:
+    logo_text: "OSOS"
   nav:
     - title: "Projects"
       url: /projects/

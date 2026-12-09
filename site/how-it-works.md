@@ -80,7 +80,7 @@ More on the [about page](about.md).
 
 ## Connect your AI assistant
 
-OSOS has a read-only [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server, so an AI assistant can search and read OSOS for you and give you links to the sources. It is available once switched on at **https://ososcience.duckdns.org/mcp**; until the address is routed, it does not answer yet.
+OSOS has a read-only [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server, so an AI assistant can search and read OSOS for you and give you links to the sources. It will be available at **https://ososcience.duckdns.org/mcp** once it is switched on. Until then, it does not answer.
 
 What the assistant can do: search the pages in English or Farsi; read a page, or just one audience level of an explainer; list the projects, the audience levels and the public record of questions, problems, ideas and decisions; and show a page's Git history, AI provenance and place in the site. It cannot change anything, read private data or reach other websites through OSOS. Every answer carries the public URL of its source. Because OSOS is in testing, most content is an AI draft that no person has verified.
 

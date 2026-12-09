@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 18:26+0000\n"
+"POT-Creation-Date: 2026-12-09 19:34+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -36,29 +36,53 @@ msgstr "| تاریخ | چه رخ داد |\n"
 #. type: Plain text
 #: projects/osos/osos-process-log.md
 #, no-wrap
-msgid "| 2026-12-09 | Project #1 moved to its own public repository (osos/wlf-propaganda); the site now copies its pages from there at build time. (D-006) |\n"
-msgstr "| 2026-12-09 | پروژه‌ی شماره‌ی ۱ به مخزن عمومی خودش (osos/wlf-propaganda) منتقل شد؛ سایت اکنون صفحه‌هایش را هنگام ساخت از آنجا کپی می‌کند. (D-006) |\n"
+msgid ""
+"| 2026-12-09 | Project #1 moved to its own public repository (osos/wlf-"
+"propaganda); the site now copies its pages from there at build time. (D-006)"
+" |\n"
+msgstr ""
+"| 2026-12-09 | پروژه‌ی شماره‌ی ۱ به مخزن عمومی خودش (osos/wlf-propaganda) "
+"منتقل شد؛ سایت اکنون صفحه‌هایش را هنگام ساخت از آنجا کپی می‌کند. (D-006) |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-process-log.md
 #, no-wrap
-msgid "| 2026-12-09 | History of this repository rewritten before any public release, to remove identifying names that had slipped into a copied bibliography and into a script. The privacy check now uses one shared, private word list for all repositories. |\n"
-msgstr "| 2026-12-09 | تاریخچه‌ی این مخزن پیش از هر انتشار عمومی بازنویسی شد تا نام‌های شناسایی‌کننده‌ای که به یک کتاب‌نامه‌ی کپی‌شده و یک اسکریپت راه یافته بودند حذف شوند. بررسی حریم خصوصی اکنون از یک فهرست واژه‌ی مشترک و خصوصی برای همه‌ی مخزن‌ها استفاده می‌کند. |\n"
+msgid ""
+"| 2026-12-09 | History of this repository rewritten before any public "
+"release, to remove identifying names that had slipped into a copied "
+"bibliography and into a script. The privacy check now uses one shared, "
+"private word list for all repositories. |\n"
+msgstr ""
+"| 2026-12-09 | تاریخچه‌ی این مخزن پیش از هر انتشار عمومی بازنویسی شد تا "
+"نام‌های شناسایی‌کننده‌ای که به یک کتاب‌نامه‌ی کپی‌شده و یک اسکریپت راه یافته"
+" بودند حذف شوند. بررسی حریم خصوصی اکنون از یک فهرست واژه‌ی مشترک و خصوصی "
+"برای همه‌ی مخزن‌ها استفاده می‌کند. |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-process-log.md
 #, no-wrap
-msgid "| 2026-12-09 | Site restructured: platform first, open-science definitions from the literature, levels × artifacts model replaces the six layers, Farsi as a language setting, translation and AI provenance tracking. (D-004, D-007) |\n"
-msgstr "| 2026-12-09 | سایت بازساختار شد: اول بستر، تعریف‌های علم باز از ادبیات پژوهشی، مدل سطح‌ها × محصول‌ها جای شش لایه، فارسی به‌عنوان تنظیم زبان، و ردیابی ترجمه و منشأ هوش مصنوعی. (D-004، D-007) |\n"
+msgid ""
+"| 2026-12-09 | Site restructured: platform first, open-science definitions "
+"from the literature, levels × artifacts model replaces the six layers, Farsi"
+" as a language setting, translation and AI provenance tracking. (D-004, "
+"D-007) |\n"
+msgstr ""
+"| 2026-12-09 | سایت بازساختار شد: اول بستر، تعریف‌های علم باز از ادبیات "
+"پژوهشی، مدل سطح‌ها × محصول‌ها جای شش لایه، فارسی به‌عنوان تنظیم زبان، و "
+"ردیابی ترجمه و منشأ هوش مصنوعی. (D-004، D-007) |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-process-log.md
 #, no-wrap
-msgid "| 2026-12-09 | Contribute page, draft authorship rule and code of conduct v0.1 drafted. |\n"
-msgstr "| 2026-12-09 | صفحه‌ی مشارکت، پیش‌نویس قاعده‌ی نویسندگی و آیین‌نامه‌ی رفتاری نسخه‌ی ۰٫۱ نوشته شد. |\n"
+msgid ""
+"| 2026-12-09 | Contribute page, draft authorship rule and code of conduct "
+"v0.1 drafted. |\n"
+msgstr ""
+"| 2026-12-09 | صفحه‌ی مشارکت، پیش‌نویس قاعده‌ی نویسندگی و آیین‌نامه‌ی رفتاری"
+" نسخه‌ی ۰٫۱ نوشته شد. |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -71,8 +95,14 @@ msgstr "| 2026-12-09 | اسکلت سایت عمومی با MyST ساخته شد.
 #. type: Plain text
 #: projects/osos/osos-process-log.md
 #, no-wrap
-msgid "| 2026-12-09 | ORCID login confirmed as supported by Fidus Writer's login system. It needs an ORCID API client ID once the editor is hosted. (Q-006) |\n"
-msgstr "| 2026-12-09 | تأیید شد که سامانه‌ی ورود فیدوس رایتر از ORCID پشتیبانی می‌کند. پس از میزبانی ویرایشگر به یک شناسه‌ی کلاینت API در ORCID نیاز دارد. (Q-006) |\n"
+msgid ""
+"| 2026-12-09 | ORCID login confirmed as supported by Fidus Writer's login "
+"system. It needs an ORCID API client ID once the editor is hosted. (Q-006) "
+"|\n"
+msgstr ""
+"| 2026-12-09 | تأیید شد که سامانه‌ی ورود فیدوس رایتر از ORCID پشتیبانی "
+"می‌کند. پس از میزبانی ویرایشگر به یک شناسه‌ی کلاینت API در ORCID نیاز دارد. "
+"(Q-006) |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -85,22 +115,36 @@ msgstr "| 2026-12-09 | فیدوس رایتر 4.1.23 برای آزمایش به�
 #. type: Plain text
 #: projects/osos/osos-process-log.md
 #, no-wrap
-msgid "| 2026-12-09 | Decision: comments and suggestions live inside the editor. (D-002) |\n"
-msgstr "| 2026-12-09 | تصمیم: نظرها و پیشنهادها داخل ویرایشگر هستند. (D-002) |\n"
+msgid ""
+"| 2026-12-09 | Decision: comments and suggestions live inside the editor. "
+"(D-002) |\n"
+msgstr ""
+"| 2026-12-09 | تصمیم: نظرها و پیشنهادها داخل ویرایشگر هستند. (D-002) |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-process-log.md
 #, no-wrap
-msgid "| 2026-12-09 | Decision: reviewers sign in with email or ORCID and never need GitHub. (D-003) |\n"
-msgstr "| 2026-12-09 | تصمیم: بازبین‌ها با ایمیل یا ORCID وارد می‌شوند و هرگز به GitHub نیاز ندارند. (D-003) |\n"
+msgid ""
+"| 2026-12-09 | Decision: reviewers sign in with email or ORCID and never "
+"need GitHub. (D-003) |\n"
+msgstr ""
+"| 2026-12-09 | تصمیم: بازبین‌ها با ایمیل یا ORCID وارد می‌شوند و هرگز به "
+"GitHub نیاز ندارند. (D-003) |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-process-log.md
 #, no-wrap
-msgid "| 2026-12-09 | Tool research done. Fidus Writer chosen as the editor candidate. PubPub ruled out because its legacy service becomes read-only after 31 Dec 2026. MyST chosen for the public site. (D-010, D-005) |\n"
-msgstr "| 2026-12-09 | پژوهش درباره‌ی ابزارها انجام شد. فیدوس رایتر به‌عنوان نامزد ویرایشگر برگزیده شد. PubPub کنار گذاشته شد چون سرویس قدیمی‌اش پس از 31 دسامبر 2026 فقط‌خواندنی می‌شود. MyST برای سایت عمومی برگزیده شد. (D-010، D-005) |\n"
+msgid ""
+"| 2026-12-09 | Tool research done. Fidus Writer chosen as the editor "
+"candidate. PubPub ruled out because its legacy service becomes read-only "
+"after 31 Dec 2026. MyST chosen for the public site. (D-010, D-005) |\n"
+msgstr ""
+"| 2026-12-09 | پژوهش درباره‌ی ابزارها انجام شد. فیدوس رایتر به‌عنوان نامزد "
+"ویرایشگر برگزیده شد. PubPub کنار گذاشته شد چون سرویس قدیمی‌اش پس از 31 "
+"دسامبر 2026 فقط‌خواندنی می‌شود. MyST برای سایت عمومی برگزیده شد. (D-010، "
+"D-005) |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -119,12 +163,26 @@ msgstr "پرسش‌های باز"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-process-log.md
-msgid "The open questions moved to the [decisions record](../../decisions.md#project-osos) as Q-003 to Q-010."
-msgstr "پرسش‌های باز به [سابقه‌ی تصمیم‌ها](../../decisions.md#project-osos) به‌عنوان Q-003 تا Q-010 منتقل شدند."
+msgid ""
+"The open questions moved to the [decisions "
+"record](../../decisions.md#project-osos) as Q-003 to Q-010."
+msgstr ""
+"پرسش‌های باز به [سابقه‌ی تصمیم‌ها](../../decisions.md#project-osos) به‌عنوان"
+" Q-003 تا Q-010 منتقل شدند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-process-log.md
 #, no-wrap
-msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-process-log.md) · [AI provenance](provenance.md)*\n"
-msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۳](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-process-log.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
+msgid ""
+"*Made with AI (model claude-sonnet-5-5) from [prompt "
+"03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet "
+"reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
+"process-log.md) · [AI provenance](provenance.md)*\n"
+msgstr ""
+"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور "
+"۰۳](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · هنوز توسط "
+"انسان بازبینی نشده · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
+"process-log.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

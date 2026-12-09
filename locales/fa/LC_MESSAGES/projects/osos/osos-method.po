@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 18:26+0000\n"
+"POT-Creation-Date: 2026-12-09 19:34+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -22,14 +22,22 @@ msgstr "روش و آزمایش‌ها"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-method.md
-msgid "OSOS is run as a scientific project. This page states the hypothesis, the first experiment and what will be measured."
-msgstr "اوسوس مثل یک پروژه‌ی علمی اداره می‌شود. این صفحه فرضیه، نخستین آزمایش و آنچه سنجیده خواهد شد را می‌گوید."
+msgid ""
+"OSOS is run as a scientific project. This page states the hypothesis, the "
+"first experiment and what will be measured."
+msgstr ""
+"اوسوس مثل یک پروژه‌ی علمی اداره می‌شود. این صفحه فرضیه، نخستین آزمایش و آنچه"
+" سنجیده خواهد شد را می‌گوید."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-method.md
-msgid "There are no results yet. The first experiment has not been run. This page describes the plan."
-msgstr "هنوز نتیجه‌ای نداریم. نخستین آزمایش اجرا نشده است. این صفحه طرح را شرح می‌دهد."
+msgid ""
+"There are no results yet. The first experiment has not been run. This page "
+"describes the plan."
+msgstr ""
+"هنوز نتیجه‌ای نداریم. نخستین آزمایش اجرا نشده است. این صفحه طرح را شرح "
+"می‌دهد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -41,8 +49,14 @@ msgstr "فرضیه"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-method.md
-msgid "Writing, reviewing and recording research in the open improves its quality and makes it more understandable to the public. The platform's own history is the evidence, and a methodology paper will report it."
-msgstr "نوشتن، بازبینی و ثبت پژوهش در برابر چشم همه کیفیت آن را بهتر می‌کند و آن را برای عموم قابل‌فهم‌تر می‌کند. تاریخچه‌ی خود بستر شاهد است و یک مقاله‌ی روش‌شناسی آن را گزارش خواهد کرد."
+msgid ""
+"Writing, reviewing and recording research in the open improves its quality "
+"and makes it more understandable to the public. The platform's own history "
+"is the evidence, and a methodology paper will report it."
+msgstr ""
+"نوشتن، بازبینی و ثبت پژوهش در برابر چشم همه کیفیت آن را بهتر می‌کند و آن را "
+"برای عموم قابل‌فهم‌تر می‌کند. تاریخچه‌ی خود بستر شاهد است و یک مقاله‌ی "
+"روش‌شناسی آن را گزارش خواهد کرد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -54,8 +68,15 @@ msgstr "نخستین آزمایش: MVP"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-method.md
-msgid "The MVP is done when the supervisor has reviewed a draft of the thesis paper inside the editor, and a public explainer of it is live. Almost everything is configuration of existing tools; the only custom work is the glue between them."
-msgstr "MVP وقتی تمام است که سرپرست پیش‌نویس مقاله‌ی پایان‌نامه را داخل ویرایشگر بازبینی کرده باشد و یک توضیح ساده‌ی عمومی از آن زنده باشد. تقریباً همه‌چیز پیکربندی ابزارهای موجود است؛ تنها کار سفارشی چسب میان آن‌هاست."
+msgid ""
+"The MVP is done when the supervisor has reviewed a draft of the thesis paper"
+" inside the editor, and a public explainer of it is live. Almost everything "
+"is configuration of existing tools; the only custom work is the glue between"
+" them."
+msgstr ""
+"MVP وقتی تمام است که سرپرست پیش‌نویس مقاله‌ی پایان‌نامه را داخل ویرایشگر "
+"بازبینی کرده باشد و یک توضیح ساده‌ی عمومی از آن زنده باشد. تقریباً همه‌چیز "
+"پیکربندی ابزارهای موجود است؛ تنها کار سفارشی چسب میان آن‌هاست."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
@@ -73,8 +94,12 @@ msgstr "[ ] یک بخش از مقاله را با ارجاع و یک فرمول 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-method.md
-msgid "[ ] A second account comments and suggests edits; the author accepts and rejects them."
-msgstr "[ ] حساب دوم نظر و ویرایش پیشنهاد می‌کند؛ نویسنده آن‌ها را می‌پذیرد و رد می‌کند."
+msgid ""
+"[ ] A second account comments and suggests edits; the author accepts and "
+"rejects them."
+msgstr ""
+"[ ] حساب دوم نظر و ویرایش پیشنهاد می‌کند؛ نویسنده آن‌ها را می‌پذیرد و رد "
+"می‌کند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
@@ -97,8 +122,12 @@ msgstr "[ ] بررسی کنید ورود با ORCID را می‌شود فعال 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-method.md
-msgid "If Fidus Writer fails a test that matters, try Oleafly next, then a custom editor built on Tiptap and Yjs."
-msgstr "اگر فیدوس رایتر در آزمونی که اهمیت دارد رد شود، بعد Oleafly را امتحان می‌کنیم، سپس یک ویرایشگر سفارشی بر پایه‌ی Tiptap و Yjs."
+msgid ""
+"If Fidus Writer fails a test that matters, try Oleafly next, then a custom "
+"editor built on Tiptap and Yjs."
+msgstr ""
+"اگر فیدوس رایتر در آزمونی که اهمیت دارد رد شود، بعد Oleafly را امتحان "
+"می‌کنیم، سپس یک ویرایشگر سفارشی بر پایه‌ی Tiptap و Yjs."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
@@ -110,14 +139,22 @@ msgstr "گام ۲: MVP"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-method.md
-msgid "[ ] Self-host the editor with email login, plus ORCID if Step 1 confirms it works."
-msgstr "[ ] ویرایشگر را با ورود ایمیلی میزبانی کنید، و ORCID را هم اگر گام ۱ تأیید کند کار می‌کند."
+msgid ""
+"[ ] Self-host the editor with email login, plus ORCID if Step 1 confirms it "
+"works."
+msgstr ""
+"[ ] ویرایشگر را با ورود ایمیلی میزبانی کنید، و ORCID را هم اگر گام ۱ تأیید "
+"کند کار می‌کند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-method.md
-msgid "[ ] Put project #0 (the design) and project #1 (the Woman Life Freedom propaganda paper) in it."
-msgstr "[ ] پروژه‌ی شماره‌ی ۰ (طراحی) و پروژه‌ی شماره‌ی ۱ (مقاله‌ی پروپاگاندای زن زندگی آزادی) را در آن بگذارید."
+msgid ""
+"[ ] Put project #0 (the design) and project #1 (the Woman Life Freedom "
+"propaganda paper) in it."
+msgstr ""
+"[ ] پروژه‌ی شماره‌ی ۰ (طراحی) و پروژه‌ی شماره‌ی ۱ (مقاله‌ی پروپاگاندای زن "
+"زندگی آزادی) را در آن بگذارید."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
@@ -128,8 +165,12 @@ msgstr "[ ] برای هر پروژه یک مخزن عمومی، پرشده از 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-method.md
-msgid "[ ] Public site built with MyST or Quarto: one-liner, explainer, paper, experiment pages, process log."
-msgstr "[ ] سایت عمومی با MyST یا Quarto ساخته شود: خلاصه‌ی یک‌خطی، توضیح ساده، مقاله، صفحه‌های آزمایش، گزارش روند."
+msgid ""
+"[ ] Public site built with MyST or Quarto: one-liner, explainer, paper, "
+"experiment pages, process log."
+msgstr ""
+"[ ] سایت عمومی با MyST یا Quarto ساخته شود: خلاصه‌ی یک‌خطی، توضیح ساده، "
+"مقاله، صفحه‌های آزمایش، گزارش روند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
@@ -153,8 +194,12 @@ msgstr "[ ] سرپرست را دعوت کنید، سپس دو یا سه دانش
 #. type: Plain text
 #: projects/osos/osos-method.md
 #, no-wrap
-msgid "**Gate:** the supervisor completes one review round in the editor, and at least one reader outside academia says the explainer makes sense.\n"
-msgstr "**دروازه:** سرپرست یک دور بازبینی را در ویرایشگر کامل کند، و دست‌کم یک خواننده‌ی بیرون از دانشگاه بگوید توضیح ساده معنا دارد.\n"
+msgid ""
+"**Gate:** the supervisor completes one review round in the editor, and at "
+"least one reader outside academia says the explainer makes sense.\n"
+msgstr ""
+"**دروازه:** سرپرست یک دور بازبینی را در ویرایشگر کامل کند، و دست‌کم یک "
+"خواننده‌ی بیرون از دانشگاه بگوید توضیح ساده معنا دارد.\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -166,8 +211,12 @@ msgstr "چه چیزی را بسنجیم"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-method.md
-msgid "These metrics test the hypothesis, so they are logged from the first review round. They become the evidence for the methodology paper."
-msgstr "این معیارها فرضیه را می‌آزمایند، پس از نخستین دور بازبینی ثبت می‌شوند. آن‌ها شواهد مقاله‌ی روش‌شناسی خواهند بود."
+msgid ""
+"These metrics test the hypothesis, so they are logged from the first review "
+"round. They become the evidence for the methodology paper."
+msgstr ""
+"این معیارها فرضیه را می‌آزمایند، پس از نخستین دور بازبینی ثبت می‌شوند. آن‌ها"
+" شواهد مقاله‌ی روش‌شناسی خواهند بود."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -180,15 +229,23 @@ msgstr "| حوزه | معیار |\n"
 #. type: Plain text
 #: projects/osos/osos-method.md
 #, no-wrap
-msgid "| Review | Suggestions made, accepted and rejected; time from suggestion to decision |\n"
-msgstr "| بازبینی | پیشنهادهای داده‌شده، پذیرفته‌شده و ردشده؛ زمان از پیشنهاد تا تصمیم |\n"
+msgid ""
+"| Review | Suggestions made, accepted and rejected; time from suggestion to "
+"decision |\n"
+msgstr ""
+"| بازبینی | پیشنهادهای داده‌شده، پذیرفته‌شده و ردشده؛ زمان از پیشنهاد تا "
+"تصمیم |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-method.md
 #, no-wrap
-msgid "| Contribution | Problems reported versus problems resolved, per contributor |\n"
-msgstr "| مشارکت | مشکل‌های گزارش‌شده در برابر مشکل‌های حل‌شده، به تفکیک مشارکت‌کننده |\n"
+msgid ""
+"| Contribution | Problems reported versus problems resolved, per contributor"
+" |\n"
+msgstr ""
+"| مشارکت | مشکل‌های گزارش‌شده در برابر مشکل‌های حل‌شده، به تفکیک "
+"مشارکت‌کننده |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -201,32 +258,56 @@ msgstr "| کیفیت | خطاهای یافت‌شده پیش از انتشار �
 #. type: Plain text
 #: projects/osos/osos-method.md
 #, no-wrap
-msgid "| Reproducibility | Share of figures linked to a run that can be repeated |\n"
+msgid ""
+"| Reproducibility | Share of figures linked to a run that can be repeated "
+"|\n"
 msgstr "| بازتولیدپذیری | سهم شکل‌هایی که به اجرایی قابل‌تکرار وصل‌اند |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-method.md
 #, no-wrap
-msgid "| Public learning | Visitors by layer reached (one-liner to data), questions asked, questions that led to an edit |\n"
-msgstr "| یادگیری عمومی | بازدیدکنندگان به تفکیک لایه‌ی رسیده‌شده (از خلاصه‌ی یک‌خطی تا داده)، پرسش‌های پرسیده‌شده، پرسش‌هایی که به ویرایش انجامید |\n"
+msgid ""
+"| Public learning | Visitors by layer reached (one-liner to data), questions"
+" asked, questions that led to an edit |\n"
+msgstr ""
+"| یادگیری عمومی | بازدیدکنندگان به تفکیک لایه‌ی رسیده‌شده (از خلاصه‌ی یک‌خطی"
+" تا داده)، پرسش‌های پرسیده‌شده، پرسش‌هایی که به ویرایش انجامید |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-method.md
 #, no-wrap
-msgid "| Reviewer experience | Short survey after each review round: was it easier or harder than email, Word or Overleaf? |\n"
-msgstr "| تجربه‌ی بازبین | نظرسنجی کوتاه پس از هر دور بازبینی: آیا از ایمیل، Word یا Overleaf آسان‌تر بود یا سخت‌تر؟ |\n"
+msgid ""
+"| Reviewer experience | Short survey after each review round: was it easier "
+"or harder than email, Word or Overleaf? |\n"
+msgstr ""
+"| تجربه‌ی بازبین | نظرسنجی کوتاه پس از هر دور بازبینی: آیا از ایمیل، Word یا"
+" Overleaf آسان‌تر بود یا سخت‌تر؟ |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-method.md
-msgid "See the [full paper](osos-paper.md) for the design, and the [process log](osos-process-log.md) for what has happened so far."
-msgstr "برای طراحی [مقاله‌ی کامل](osos-paper.md) و برای آنچه تاکنون رخ داده [گزارش روند](osos-process-log.md) را ببینید."
+msgid ""
+"See the [full paper](osos-paper.md) for the design, and the [process "
+"log](osos-process-log.md) for what has happened so far."
+msgstr ""
+"برای طراحی [مقاله‌ی کامل](osos-paper.md) و برای آنچه تاکنون رخ داده [گزارش "
+"روند](osos-process-log.md) را ببینید."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-method.md
 #, no-wrap
-msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-method.md) · [AI provenance](provenance.md)*\n"
-msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۳](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-method.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
+msgid ""
+"*Made with AI (model claude-sonnet-5-5) from [prompt "
+"03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet "
+"reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
+"method.md) · [AI provenance](provenance.md)*\n"
+msgstr ""
+"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور "
+"۰۳](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · هنوز توسط "
+"انسان بازبینی نشده · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
+"method.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

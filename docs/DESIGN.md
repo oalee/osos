@@ -1,0 +1,159 @@
+# OSOS design document
+
+This is the living design of the OSOS platform. It is versioned in Git like everything else: every change to the design has a commit, a reason and a link to the record that motivated it. When the platform and this document disagree, one of them is a bug: fix it or record why.
+
+- **Status:** draft for the next build cycle, 2026-12-09. Written by AI (claude-opus-5-5) from the author's direction; not yet reviewed by a person.
+- **Change process:** edit this file in a commit that names the records it implements (for example `Refs osos/D-011`). Larger changes start as a question or idea in the [records](../site/decisions.md).
+- **Language:** English first. Farsi follows once the English design is stable (author's decision, 2026-12-09).
+
+## 1. What OSOS is
+
+OSOS is open science put into practice. The platform implements all five schools of open science (Fecher and Friesike 2014):
+
+| School | What it asks for | How the platform implements it |
+|---|---|---|
+| Democratic | Access to knowledge | Free to read without an account, and explained so that everyone can understand it, whatever their background |
+| Pragmatic | Collaborative research | Anyone can review, suggest corrections or co-author, with credit |
+| Infrastructure | Open tools | Every project is a Git repository; papers are updatable and every revision is kept |
+| Public | Citizens taking part | Questions, problems and ideas from anyone; deliberation later |
+| Measurement | New ways to show value | Every project has measurable deliverables and open finances |
+
+The platform is open itself. Every page, paper, decision, design choice and cost has a public history. If someone finds an error, it can be corrected in the open, and the correction is recorded.
+
+The heart of the vision is living knowledge: papers that stay alive, claims with a visible history of evidence, counter-claims and how they were addressed, and measured consensus (how many researchers accept a claim, and why).
+
+## 2. Principles
+
+1. **Everything is in Git.** Every project has its own repository, so every revision of every artifact can be seen, compared and restored. The public site is built from Git, never edited by hand.
+2. **Maximum transparency.** Every AI-made item names the model and links the verbatim prompt. The author's instructions are published verbatim, with visible redactions for privacy only.
+3. **Understandable by everyone.** This is the hardest requirement. Explanations start from the basics and go deeper on request. Narrated video is the target format for explanations.
+4. **Honest status.** Unfinished, untested and unverified things say so. Nothing is "reviewed" until a person has reviewed it.
+5. **Scale.** Design for a million ideas: no global numbering, no lists that only work when short. Things are found by search, topics and the graph around what you are looking at.
+6. **Privacy and safety first.** Contributors can use a pseudonym. A privacy gate blocks every publish that contains identifying data.
+7. **Verification before real use.** AI drafts are useful but unreliable. Before OSOS is used for real, a verification process must exist (open question: osos/Q-011).
+
+## 3. Projects
+
+A project is a unit of work with its own Git repository. Projects are **peers linked by typed relations**, not a tree. A project is nested (`part-of`) only when it truly cannot exist outside its parent.
+
+- **Identifier:** a stable, readable slug (`osos`, `wlf-propaganda`). No numbers. A slug never changes; a renamed project keeps its slug and gets a new title.
+- **Repository:** `osos/<slug>` on the public Git record. Every project has one, including software projects and research projects.
+- **Required sections on every project page:** Proposal, Deliverables (measurable, each with a measure, a due date and a status), Status (idea, proposal, active, paused, done), Repository, Related projects, Finances.
+- **Relation types:** `depends-on` (cannot finish without the other), `supports` (produces something the other uses), `part-of` (true nesting only), `relates-to` (weak, rare).
+
+Current projects:
+
+| Slug | Title | Status | Relations |
+|---|---|---|---|
+| `osos` | OSOS platform | active | depends-on `collaborative-editor` |
+| `wlf-propaganda` | Propaganda on Twitter around Woman Life Freedom | active | depends-on `explaining-propaganda` |
+| `explaining-propaganda` | Explaining propaganda | idea | supports `wlf-propaganda` |
+| `collaborative-editor` | Collaborative writing and review editor | active research (editor comparison, osos/Q-002) | supports `wlf-propaganda`, `osos` |
+| `video-explanations` | Video explanations with AI | proposal | supports `osos`, `wlf-propaganda`, `explaining-propaganda` |
+
+**Video explanations** is a research project, not a tool choice. Research question: which pipeline produces narrated explainer videos (English and Farsi) that people actually learn from, at what cost and with what openness? It compares at least three pipelines (script generation, images or code-drawn diagrams, text-to-speech, direct video generation versus composition with ffmpeg) on the same 60–90 second video, measured on learning effect, accuracy, cost per minute, licences, Farsi quality, accessibility and provenance. Outside pipelines and hand-made videos can be submitted and are judged with the same rubric and credited.
+
+## 4. Records: questions, problems, ideas, decisions
+
+Records are how the platform thinks in public.
+
+- **Kinds:** question, problem, idea, decision.
+- **Identifier:** scoped to a project: `<project-slug>/<kind letter>-<n>`, for example `osos/D-012`. Numbers are sequential only within one project and kind, and never reused. Existing IDs (D-001 …) are read as `osos/D-001`.
+- **Audience:** `general` or `technical`. Technical records appear only inside their project's engineering section, never site-wide.
+- **Every decision must show how it was made**, not only that it was accepted:
+  - **Decision:** the claim, in one sentence.
+  - **Context:** the problem or question it answers.
+  - **Options considered:** each option with its main argument for and against.
+  - **Reasons:** why this option, with evidence and sources.
+  - **How it was decided:** who decided, by what process (for example "author decided after an AI analysis by claude-opus-5-5"), and when.
+  - **Consequences:** what changes, what it costs, what it rules out.
+  - **Status history:** proposed, accepted, revisited, superseded, with dates.
+  - **Links:** source (the author's instruction or the prompt), implementing commits, affected pages, superseded or revisited records.
+- Questions and problems show who raised them, why they matter and what answers them. Ideas show what problem they address and what they depend on.
+
+## 5. Idea map
+
+Records and projects form a graph.
+
+- **Source of truth:** one graph file in Git, validated at build time (every record has a node, every link is a legal type, no dangling links).
+- **Link types:** `depends-on`, `supports`, `part-of`, `addresses` (an idea, project or decision addresses a problem or question), `answers` (a decision answers a question), `supersedes`, `relates-to`.
+- **Visualization:** static clickable SVG (Graphviz), every node a link, colour for status plus a text label, shape for kind. Filtered views per kind and per project, each small enough to read on a phone. A text list carries the same links, so the map is never the only route.
+- **At scale:** no single map of everything. Each page shows its neighbourhood (what it depends on, what addresses it, what is related); search and topics find the rest.
+
+## 6. Views
+
+The same content has three views, linked from every page:
+
+- **Read:** the wiki-style site, the default for everyone.
+- **Source and history:** the Git repository, for coders and for anyone checking revisions.
+- **Paper:** for academic pages, the paper with citations, a PDF, versions and "cite this version".
+
+Visual pages:
+
+- **Projects:** a small graph of how projects relate, then one card per project with status, deliverable progress and finance totals.
+- **Status:** "what is the plan and what is being done now", built at every publish from the plan, with notes that fail the privacy filter replaced by "(note withheld)".
+- **Finances:** totals per project, per category and per funder.
+
+## 7. Navigation
+
+- **Header:** Basics · Projects · Idea map · Status · Decisions · About · Source code. The language button sits next to the page title, as on Wikipedia.
+- **Sidebar:** Home; Basics; Projects (each project by title; children are only its own pages); Idea map; Decisions; About (Vision, How it works, Roadmap, Finances, Start a project, Contribute, Code of conduct).
+- **Page bar on every page:** breadcrumb, project tabs, versions, records about this page.
+- **Rule:** at most two clicks from the home page to any paper, the records, the idea map, the status page and every project. Checked automatically by `tools/click-test.py`; zero broken links.
+
+## 8. Explaining: the learning path
+
+- **Start from the basics.** The Basics path: what is science (how we come to know things: claims, evidence, doubt, correction), then what is open science, then what is open source, then why both: OSOS. Every project's "Before you read" path starts there.
+- **One plain version first, then deeper.** No choosing a level before reading. Plain-language rules come from the levels method (osos/D-001: OECD PIAAC and ISO 24495-1); levels guide writing, they are not tabs.
+- **Video with narration** is the target format (project `video-explanations`).
+- **Retired:** the level-tab explainers and the separate Learn view (bad UX; osos/P-004, osos/D-011).
+
+## 9. UX rules
+
+1. One page, one purpose; the first sentence says what the reader gets.
+2. No level choice before value; plain version first, "go deeper" links after.
+3. Prerequisites at the top as a short optional path.
+4. An image only if it shows a relation, process or data better than text, its caption says what it teaches, it does not restate nearby text, and it has alt text.
+5. Video only with narration, captions and a transcript; at most about six minutes, with chapters.
+6. One navigation system; no separate apps.
+7. Two clicks to anything important.
+8. Link labels say where they go; every page ends with a next step.
+9. Mobile first: no horizontal scrolling at 375 px.
+10. Every change is checked in both languages (once Farsi resumes).
+11. Honest status; no placeholder entries in navigation.
+12. Test before shipping: a 5-second test and a first-click test with people outside the project; until then, a simulated test labelled "not yet tested with people".
+
+Evidence behind these rules (to be verified before citing on the site): Mayer's principles of multimedia learning (coherence, signalling, redundancy, segmenting, pre-training, modality); Guo, Kim and Rubin 2014 on video length; Nielsen's usability heuristics.
+
+## 10. Finances
+
+All costs are public, per project and in total. The author funds the projects for now.
+
+- **Ledger in Git:** date, project, category (subscription, server, hardware, software, time, other), description, amount, currency, funder, cash or in-kind, allocation basis, evidence reference.
+- **Time:** hours × the author's stated hourly rate, shown openly and labelled in-kind (not paid).
+- **Shared costs** (AI subscription, home server): split each month in proportion to hours logged per project; equally across active projects if no hours were logged.
+- **Never published:** receipts, addresses, account, card, IBAN or tax numbers, invoice numbers, email addresses, other people's data. The privacy gate is extended to block these patterns; it is never weakened.
+- **Later:** an outside fiscal host with a public ledger (Open Collective style).
+
+## 11. Translation
+
+English is the source. Farsi (and later other languages) is a setting, built with gettext PO files; untranslated text falls back to English. Every AI translation is marked as an AI draft until a native speaker reviews it.
+
+## 12. Infrastructure
+
+- Public: the static site, the read-only Git record, `llms.txt`, and a read-only MCP server for AI assistants (`/mcp`, once routed).
+- Private while testing: the editors, the local dashboard, accounts.
+- Build: `build-sites.sh`; publish only through `publish.sh` with the privacy gate.
+
+## 13. Process
+
+- An AI planner (claude-opus-5-5) designs and reviews; AI workers (claude-sonnet-5-5) build; the planner verifies against the public site before the next step.
+- Each step's brief is saved verbatim in the provenance record before it runs.
+- The design document is updated in the same commit as the change it describes.
+
+## 14. Open questions
+
+- osos/Q-002 Which collaborative editor? (comparison running)
+- osos/Q-011 How is content verified before it counts as reviewed?
+- How can people be heard and propose ideas while sign-up is closed?
+- Author's hourly rate, currency and start date for cost tracking.

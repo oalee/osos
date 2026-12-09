@@ -291,7 +291,7 @@ def write_myst_yml(lang, dest):
     if pr.get("description"):
         pr["description"] = T(pr["description"])
     cfg["site"]["title"] = T(cfg["site"]["title"])
-    cfg["site"].pop("options", None)
+    cfg["site"].setdefault("options", {})["logo_text"] = "OSOS"
 
     def walk(items):
         for it in items:
