@@ -170,3 +170,59 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > i think maybe ur missing things in our vision and roadmaps and things, like in this platform, in the vision, when there is scientific community here, you can see history of papers, when claims changes, when ccounter claimed ar gued and addressed, and when those, well some, got accepted as. SO papers live, and we have the latest knowqlege of human kind, so and it just trnasparnely shows, like how the community does, like even like gaza, it shows wqhat are the arguments, counter argoumetns, howm many reserachers accepts , etc, what are their disccisions, statistics (like is there consensus?)
 
+**2026-12-09T18:25:52**
+
+> well why is localizatoi like mixed? it wanst mixed before! dont waste tokens! the platform itself is the implementatoin of the open sicence the five schools of thoughts, the idea is to impl,ement that, it does addess all, it implements that. Instead of starting that its a platfomr that uses open souce whatever (thats a technical note bruh), its a platform, that is open itself in the platform, and if erros are found, people can update it, yk
+
+**2026-12-09T18:37:46**
+
+> so for next cycle, i dont think creating those list of simple explainiantion with just a click is good, its boring, bad UX. we need videos with sounds, thats a project of itself (open source project yay). Project 0.1 or another number is project video explanation generation with AI (which should explore methods), can be a git repo, the proposal, deliverable, so trying different pipelines, images geenration, text geneeration, video generation directly or with ffmpg (probably ffmpg) audio models, well i can be biased, so, we need to research a way to do that.
+
+**2026-12-09T19:11:14**
+
+> I think there should be idea maps, like ideas connects, if u want to explain propaganda in twitter around wlf, you need to well explain propaganda well so that becomes ap roject too, and the projects in sidelist dont make sense, this myst looks like wikiperdia which is good, this is the ui wikipedia style for the platform, there is ui git style for coders, ui for like academics. like when to explain the project, start with basic and epxlain open science first, then we can explain open source then both right. some problems get connected too, like we need videos, to resolve the requirement of the educational videos (best format) and audios, imagse of grid doont make sense, image only should say something when enhances learning not just a grid in the like an idea is a grid image. In vision u dont need that image just that the vision is that we can provide for everyone no matter their background (educational, so no matter who u are u can learn from it read about the papers and decisions. The vision is also that, it can become democratic by integrating digital democracy (delebirative) processes, R&D for it, that maybe, we could have a constituion in the platform (so the legalese writing profesinal is there transparent everythin) but no regular parson can read it, so we make it first what they understand, and also a way to be heard. to be democratic, everyone need to be heard, deliberative democracy style kinda, a democratic way to have it (MAYBE A SOCIAL MEDIA THAT IS DEMOCRATIC TOO? algo optimised for civic solution this is an idea, that need to eb connected to the idea map, like others can see ideas and cotnribute or make a new idea etc)
+
+**2026-12-09T19:13:36**
+
+> also in ideas, doesnt makes sense technical to be in the whole site, those are in liek technical ideas for a atechnical problem? ah, about projects, like this video educational pipele (software) is a project, subproject of the open science platform, so maybe we need to consider: well other people making better open source pipelines, or some people manualy making a video, and submiting. like if u make better well we can include yk
+
+**2026-12-09T19:14:50**
+
+> BTW the learn module is terrible, come with a better way! and lean from this mistakes, dont do terrible UX!!!!!!!!
+
+**2026-12-09T19:25:19**
+
+> the collaborative writing platform is a project too! instead of subproject, this are related projects? like each project can have a proposal, and deliberable, and costs (all transparent) so i wanna also transparently record all the cost of this project too (my claude usbscription, and later serer, my hourly rate and time). so i financild for now the projects. Big project, also side projects, all financially transparent.
+
+**2026-12-09T19:25:51**
+
+> also change the MAde With MyST! doesnt makes sense. also farsi is not in a good place it should be like close to wiki ui this page
+
+**2026-12-09T19:28:26**
+
+> i dont think numbering projects its a good idea, a better way, imagine when there is a milion idea lol, it needs scale in that sense. open science connets to science, when we explen open science, we can first explain science, yk.
+
+**2026-12-09T19:30:10**
+
+> first impl eng, then i will ask farsi. fo0r hte coorent ui like it doesnt makes sense in idea & decisions we just say it s accepted, but no claim given and reason and how the deicciosn was taken
+
+**2026-12-09T19:40:46**
+
+> the current ui doesnt make ssanes. like how it works, how we chose levels shouldnt be item in the list, tthis is like wiki pedia, that would be link tome RQ and Answer pair
+
+**2026-12-09T19:41:16**
+
+> also doesnt makes sense to stat with vision then open science lol! first prequesitives
+
+**2026-12-09T19:43:02**
+
+> so projects needs to be in a dashboard of somekind, not sidebar lol
+
+**2026-12-09T19:43:27**
+
+> where can i open them? also should be ueasy to find these yk
+
+**2026-12-09T19:43:43**
+
+> how this works? under the hood these 5 projects connect like in the landing page
+
