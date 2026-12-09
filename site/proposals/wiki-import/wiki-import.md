@@ -27,9 +27,9 @@ The author wants one part of OSOS to work like a wiki, filled with everything sc
 
 | Scope | What | Articles | AI tokens (low to high) | Hosting per year | Review hours | Engine |
 |---|---|---|---|---|---|---|
-| **A** | Main topics and the disciplines they belong to | about 100 | $2 to $33 | €0 (current server) | 42 to 83 h | MyST pages, as now |
-| **B** | A science subset chosen from Wikidata and Wikipedia's vital articles | about 5,000 (C5, C6) | $32 to $1,010 | €0 to €204 | 210 to 420 h (10 % sample) | Pages generated from data, not MyST |
-| **C** | All science and scholarly articles | 1.1 to 1.8 million (C4) | $5,700 to $334,000 if done for all; far less if made on demand | €204 to €1,026 | 190 to 5,900 h (0.1 to 1 % sample) | On-demand rendering or a wiki engine |
+| **A** | Main topics and the disciplines they belong to | about 100 | \$2 to \$33 | €0 (current server) | 42 to 83 h | MyST pages, as now |
+| **B** | A science subset chosen from Wikidata and Wikipedia's vital articles | about 5,000 (C5, C6) | \$32 to \$1,010 | €0 to €204 | 210 to 420 h (10 % sample) | Pages generated from data, not MyST |
+| **C** | All science and scholarly articles | 1.1 to 1.8 million (C4) | \$5,700 to \$334,000 if done for all; far less if made on demand | €204 to €1,026 | 190 to 5,900 h (0.1 to 1 % sample) | On-demand rendering or a wiki engine |
 
 Getting the text from Wikipedia is free in every scope, through its public API or its database dumps (C7, C8). AI prices are Anthropic's list prices checked on 2026-12-09 (C9); hosting prices are Hetzner's (C12). Review hours are times; the hourly rate is **not yet set**. All figures are estimates, not quotes. How they were worked out is in the [details](wiki-import-details.md#budget).
 

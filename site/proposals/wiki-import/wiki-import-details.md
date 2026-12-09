@@ -51,25 +51,25 @@ The counts for C overlap with biographies and include many short articles, for e
 
 **What AI writes per article:** a plain version, a shorter and a deeper version for the length and difficulty setting, and suggested map links. **Per main topic (A, and the top 500 of B):** a short lesson with a five-question quiz.
 
-**Unit prices (C9)**, US dollars per million tokens, input / output: Claude Sonnet 5.5 $2 / $10, batch $1 / $5; Claude Opus 5.5 $4 / $20, batch $2 / $10; Claude Haiku 5.5 $0.10 / $0.50 for prompts up to 100,000 tokens.
+**Unit prices (C9)**, US dollars per million tokens, input / output: Claude Sonnet 5.5 \$2 / \$10, batch \$1 / \$5; Claude Opus 5.5 \$4 / \$20, batch \$2 / \$10; Claude Haiku 5.5 \$0.10 / \$0.50 for prompts up to 100,000 tokens.
 
 **Tokens per article (assumptions, not measured):**
 
 | Case | Model and mode | Input | Output | Cost per article |
 |---|---|---|---|---|
-| Low | Sonnet 5.5, batch: lead only, one pass | 2,000 | 600 | $0.005 |
-| High | Opus 5.5, standard: full article, three versions, then an AI self-check against the source | 27,000 | 4,000 | $0.188 |
-| Lesson, low | Sonnet 5.5, batch | 6,000 | 1,500 | $0.0135 |
-| Lesson, high | Opus 5.5, standard | 15,000 | 4,000 | $0.14 |
+| Low | Sonnet 5.5, batch: lead only, one pass | 2,000 | 600 | \$0.005 |
+| High | Opus 5.5, standard: full article, three versions, then an AI self-check against the source | 27,000 | 4,000 | \$0.188 |
+| Lesson, low | Sonnet 5.5, batch | 6,000 | 1,500 | \$0.0135 |
+| Lesson, high | Opus 5.5, standard | 15,000 | 4,000 | \$0.14 |
 
 **Cost table per scope**
 
 | Item | A (about 100) | B (about 5,000) | C (1.14 to 1.78 million) |
 |---|---|---|---|
 | Wikipedia API or dumps | free | free | free (dumps) |
-| AI, articles | $0.50 to $19 | $25 to $940 | $5,686 to $334,276 if done for every article |
-| AI, lessons | $1.35 to $14 (100 lessons) | $6.75 to $70 (500 lessons) | none planned; on demand |
-| **AI total** | **$2 to $33** | **$32 to $1,010** | **$5,686 to $334,276**, or on demand: about $57 to $3,343 if 1 % of articles are ever opened |
+| AI, articles | \$0.50 to \$19 | \$25 to \$940 | \$5,686 to \$334,276 if done for every article |
+| AI, lessons | \$1.35 to \$14 (100 lessons) | \$6.75 to \$70 (500 lessons) | none planned; on demand |
+| **AI total** | **\$2 to \$33** | **\$32 to \$1,010** | **\$5,686 to \$334,276**, or on demand: about \$57 to \$3,343 if 1 % of articles are ever opened |
 | Storage | under 1 MB | about 35 MB | 26 GB compressed dump (C8) plus a database several times larger (not measured) |
 | Engine | MyST static pages, as now | Pages generated from data by a small script or rendered by the Explorer from `/api/` JSON | On-demand rendering from the API or dump with a cache, or a MediaWiki import of the dump |
 | Hosting per year | €0 extra (current server) | €0 to €204 (current server, or a 2 vCPU, 4 GB server at €16.99 a month, C12) | €204 to €1,026 (4 GB to 24 GB servers at €16.99 to €85.49 a month, C12) |
@@ -78,7 +78,7 @@ The counts for C overlap with biographies and include many short articles, for e
 
 **Why not MyST for B and C.** MyST builds every page on every build. The current site has a few dozen pages; how build time grows to 5,000 or a million pages has not been measured (assumption, to be tested in D5). A wiki engine such as MediaWiki is built for millions of pages, and an on-demand renderer only stores what is read.
 
-**What the seed actually used (2026-12-09).** About 140 requests to Wikipedia and Wikidata (96 summaries plus title, count and licence checks), at no cost. The plain versions (about 6,000 words) were written by claude-opus-5-5 inside a Claude Code session; the session's token use was not metered by the script and is not recorded here. At list price the drafting alone (about 10,000 output tokens) would be about $0.20 on Opus 5.5; the whole session, with research and code, cost more.
+**What the seed actually used (2026-12-09).** About 140 requests to Wikipedia and Wikidata (96 summaries plus title, count and licence checks), at no cost. The plain versions (about 6,000 words) were written by claude-opus-5-5 inside a Claude Code session; the session's token use was not metered by the script and is not recorded here. At list price the drafting alone (about 10,000 output tokens) would be about \$0.20 on Opus 5.5; the whole session, with research and code, cost more.
 
 ## 7. Verification
 
@@ -116,7 +116,7 @@ Each claim is a node on the map that supports this proposal. Counter-claims and 
 | C6 | Wikidata has 4,639 items that are an instance of "academic discipline" (Q11862829); 2,028 have an English Wikipedia article. | [Wikidata Query Service](https://query.wikidata.org/) (query `WIKIDATA_DISCIPLINES_QUERY` in `tools/wiki_seed.py`; run 2026-12-09) | Direct instances only; subclasses not counted. | [claim/wikidata-academic-disciplines](https://ososcience.duckdns.org/explore/#/map?focus=claim/wikidata-academic-disciplines) |
 | C7 | API clients should send an informative User-Agent with contact information (an email, a website or a wiki user), make requests in series, and use `maxlag` for non-interactive tasks; bulk data has faster routes than the API. | [API:Etiquette](https://www.mediawiki.org/wiki/API:Etiquette); [User-Agent policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy) | The REST API's own rate limits were not found on the pages checked. | [claim/wikimedia-api-etiquette](https://ososcience.duckdns.org/explore/#/map?focus=claim/wikimedia-api-etiquette) |
 | C8 | The English Wikipedia article dump of 3 December 2026 is 26,008,885,529 bytes (about 26 GB) compressed. | [dumps.wikimedia.org/enwiki/latest](https://dumps.wikimedia.org/enwiki/latest/) | Uncompressed size and database size not measured. | [claim/enwiki-dump-size](https://ososcience.duckdns.org/explore/#/map?focus=claim/enwiki-dump-size) |
-| C9 | Claude Sonnet 5.5 costs $2 / $10 per million input / output tokens, Opus 5.5 $4 / $20, Haiku 5.5 $0.10 / $0.50 (prompts up to 100,000 tokens); the Batch API halves these. | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) | Prices change; newer models use a tokenizer with about 30 % more tokens for the same text. | [claim/claude-prices-2026-12](https://ososcience.duckdns.org/explore/#/map?focus=claim/claude-prices-2026-12) |
+| C9 | Claude Sonnet 5.5 costs \$2 / \$10 per million input / output tokens, Opus 5.5 \$4 / \$20, Haiku 5.5 \$0.10 / \$0.50 (prompts up to 100,000 tokens); the Batch API halves these. | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) | Prices change; newer models use a tokenizer with about 30 % more tokens for the same text. | [claim/claude-prices-2026-12](https://ososcience.duckdns.org/explore/#/map?focus=claim/claude-prices-2026-12) |
 | C10 | Language models can produce fluent text that is not faithful to its source ("hallucination"). | Ji et al. 2023, [Survey of Hallucination in Natural Language Generation](https://doi.org/10.1145/3571730) | Rates differ by model and task; newer models may err less; not measured for OSOS's task. | [claim/llm-hallucination](https://ososcience.duckdns.org/explore/#/map?focus=claim/llm-hallucination) |
 | C11 | In a 2005 comparison of 42 science articles, experts found Wikipedia about as accurate as Encyclopaedia Britannica, with more errors per article (about four against three). | Giles 2005, [Internet encyclopaedias go head to head](https://doi.org/10.1038/438900a) | Britannica disputed the method in 2006; the study is old and covered science only. Paper metadata checked on Crossref; the error counts were not re-read on 2026-12-09 because the paper is paywalled. | [claim/wikipedia-science-accuracy](https://ososcience.duckdns.org/explore/#/map?focus=claim/wikipedia-science-accuracy) |
 | C12 | Hetzner cloud servers in Helsinki cost €16.99 (2 vCPU, 4 GB, 80 GB), €30.49 (4 vCPU, 8 GB, 160 GB), €59.49 (8 vCPU, 16 GB, 320 GB) and €85.49 (12 vCPU, 24 GB, 480 GB) a month, excluding VAT. | [Hetzner Cloud, regular performance](https://www.hetzner.com/cloud/regular-performance/) | Other locations cost more; the current OSOS host may differ ([osos/Q-008](../../decisions.md#q-008)). | [claim/hetzner-prices-2026-12](https://ososcience.duckdns.org/explore/#/map?focus=claim/hetzner-prices-2026-12) |

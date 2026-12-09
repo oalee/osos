@@ -9,50 +9,26 @@ options:
 
 # Projects
 
-**[Open the projects dashboard](https://ososcience.duckdns.org/explore/)** to search, filter and sort all projects, see how they relate and what is being done.
+A project is a piece of research done in the open: its question, method, data, code, paper and plain-language explanation are all public, and each page shows who or what made it and whether a person has reviewed it.
 
-Every project shows a grid of levels of knowledge and artifacts, so you can pick how deep to go and in what form. Missing cells are where help is wanted. See [how it works](how-it-works.md).
+**[Find projects in Explore](https://ososcience.duckdns.org/explore/#/projects)** to search, filter and sort them, and to see how they connect to ideas and decisions.
 
-::::{grid} 1 1 2 2
+## Current projects
 
-:::{card}
-:header: Project #0
-**OSOS, the platform**
+- [OSOS, the platform](projects/osos/osos-overview.md): the platform studies itself. Its design, decisions and code follow the same open process as any other project.
+- [Propaganda on Twitter around Woman Life Freedom](projects/wlf-propaganda/wlf-overview.md): an analysis of propaganda on Persian Twitter, being revised from a 2023 master's thesis into a paper in the open.
 
-The platform studies itself. Its design, decisions and code follow the same open process as any other project.
+## Proposals and ideas
 
-Status: early MVP; pages are being filled in.
+- [Video explanations with AI](projects/video-explanations/video-explanations.md)
+- [Collaborative writing and review editor](projects/collaborative-editor/collaborative-editor.md)
+- [Explaining propaganda](projects/explaining-propaganda/explaining-propaganda.md)
+- [Research methodology for the WLF dataset](proposals/wlf-research-methodology.md)
+- [Label the WLF tweet dataset](proposals/wlf-labelling.md)
+- [Import scientific knowledge from Wikipedia](proposals/wiki-import/wiki-import.md)
+- [Digital democracy under dictatorship: Iran](proposals/digital-democracy-iran.md)
 
-Levels: 5 of 6. Artifacts: explainer text, images, video, paper, method, process log. Missing: code.
-
-[Explainer](projects/osos/osos-explainer.md) · [Paper](projects/osos/osos-paper.md) · [Data & code](projects/osos/osos-data.md) · [Questions & decisions](decisions.md#project-osos) · [History](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)
-
-[Open the project grid](projects/osos/osos-overview.md)
-:::
-
-:::{card}
-:header: Project #1
-**Propaganda on Twitter around Woman Life Freedom**
-
-An analysis of propaganda on Twitter around the Woman Life Freedom movement.
-
-Status: draft based on a 2023 master's thesis, being revised into a paper in the open.
-
-Levels: 1 of 6 (curious teen). Artifacts: explainer text, images (in the paper), paper, method, process log. Missing: video, code.
-
-[Explainer](projects/wlf-propaganda/wlf-explainer.md) · [Paper](projects/wlf-propaganda/wlf-paper.md) · [Data & code](projects/wlf-propaganda/wlf-data.md) · [Questions & decisions](decisions.md#project-wlf) · [History](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main)
-
-[Open the project grid](projects/wlf-propaganda/wlf-overview.md)
-:::
-
-:::{card}
-:header: Your idea
-:link: start-a-project.md
-**Start a project**
-
-Propose an idea and see what happens next.
-:::
-::::
+Have an idea? [Start a project](start-a-project.md).
 
 <!-- provenance-footer -->
 ---

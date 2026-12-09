@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:45+0000\n"
+"POT-Creation-Date: 2026-12-09 22:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -249,8 +249,9 @@ msgstr ""
 #, no-wrap
 msgid ""
 "**Unit prices (C9)**, US dollars per million tokens, input / output: Claude "
-"Sonnet 5.5 $2 / $10, batch $1 / $5; Claude Opus 5.5 $4 / $20, batch $2 / "
-"$10; Claude Haiku 5.5 $0.10 / $0.50 for prompts up to 100,000 tokens.\n"
+"Sonnet 5.5 \\$2 / \\$10, batch \\$1 / \\$5; Claude Opus 5.5 \\$4 / \\$20, "
+"batch \\$2 / \\$10; Claude Haiku 5.5 \\$0.10 / \\$0.50 for prompts up to "
+"100,000 tokens.\n"
 msgstr ""
 
 #. type: Plain text
@@ -269,7 +270,7 @@ msgstr ""
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid ""
-"| Low | Sonnet 5.5, batch: lead only, one pass | 2,000 | 600 | $0.005 |\n"
+"| Low | Sonnet 5.5, batch: lead only, one pass | 2,000 | 600 | \\$0.005 |\n"
 msgstr ""
 
 #. type: Plain text
@@ -277,19 +278,19 @@ msgstr ""
 #, no-wrap
 msgid ""
 "| High | Opus 5.5, standard: full article, three versions, then an AI self-"
-"check against the source | 27,000 | 4,000 | $0.188 |\n"
+"check against the source | 27,000 | 4,000 | \\$0.188 |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
-msgid "| Lesson, low | Sonnet 5.5, batch | 6,000 | 1,500 | $0.0135 |\n"
+msgid "| Lesson, low | Sonnet 5.5, batch | 6,000 | 1,500 | \\$0.0135 |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
-msgid "| Lesson, high | Opus 5.5, standard | 15,000 | 4,000 | $0.14 |\n"
+msgid "| Lesson, high | Opus 5.5, standard | 15,000 | 4,000 | \\$0.14 |\n"
 msgstr ""
 
 #. type: Plain text
@@ -314,24 +315,25 @@ msgstr ""
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid ""
-"| AI, articles | $0.50 to $19 | $25 to $940 | $5,686 to $334,276 if done for"
-" every article |\n"
+"| AI, articles | \\$0.50 to \\$19 | \\$25 to \\$940 | \\$5,686 to \\$334,276"
+" if done for every article |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid ""
-"| AI, lessons | $1.35 to $14 (100 lessons) | $6.75 to $70 (500 lessons) | "
-"none planned; on demand |\n"
+"| AI, lessons | \\$1.35 to \\$14 (100 lessons) | \\$6.75 to \\$70 (500 "
+"lessons) | none planned; on demand |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid ""
-"| **AI total** | **$2 to $33** | **$32 to $1,010** | **$5,686 to $334,276**,"
-" or on demand: about $57 to $3,343 if 1 % of articles are ever opened |\n"
+"| **AI total** | **\\$2 to \\$33** | **\\$32 to \\$1,010** | **\\$5,686 to "
+"\\$334,276**, or on demand: about \\$57 to \\$3,343 if 1 % of articles are "
+"ever opened |\n"
 msgstr ""
 
 #. type: Plain text
@@ -397,7 +399,7 @@ msgid ""
 "at no cost. The plain versions (about 6,000 words) were written by claude-"
 "opus-5-5 inside a Claude Code session; the session's token use was not "
 "metered by the script and is not recorded here. At list price the drafting "
-"alone (about 10,000 output tokens) would be about $0.20 on Opus 5.5; the "
+"alone (about 10,000 output tokens) would be about \\$0.20 on Opus 5.5; the "
 "whole session, with research and code, cost more.\n"
 msgstr ""
 
@@ -653,9 +655,9 @@ msgstr ""
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid ""
-"| C9 | Claude Sonnet 5.5 costs $2 / $10 per million input / output tokens, "
-"Opus 5.5 $4 / $20, Haiku 5.5 $0.10 / $0.50 (prompts up to 100,000 tokens); "
-"the Batch API halves these. | [Anthropic "
+"| C9 | Claude Sonnet 5.5 costs \\$2 / \\$10 per million input / output "
+"tokens, Opus 5.5 \\$4 / \\$20, Haiku 5.5 \\$0.10 / \\$0.50 (prompts up to "
+"100,000 tokens); the Batch API halves these. | [Anthropic "
 "pricing](https://platform.claude.com/docs/en/about-claude/pricing) | Prices "
 "change; newer models use a tokenizer with about 30 % more tokens for the "
 "same text. | [claim/claude-"

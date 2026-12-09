@@ -9,7 +9,7 @@ options:
 # Data and code
 
 :::{important}
-**All of the platform's code and content is public:** [ososcience.duckdns.org/git/osos/osos](https://ososcience.duckdns.org/git/osos/osos), with its [full history of changes](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main). Project #1 has its own repository: [osos/wlf-propaganda](https://ososcience.duckdns.org/git/osos/wlf-propaganda). Metrics and Zenodo DOIs are not published yet.
+**All of the platform's code and content is public:** [ososcience.duckdns.org/git/osos/osos](https://ososcience.duckdns.org/git/osos/osos), with its [full history of changes](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main). The propaganda study has its own repository: [osos/wlf-propaganda](https://ososcience.duckdns.org/git/osos/wlf-propaganda). Metrics and Zenodo DOIs are not published yet.
 :::
 
 ## What is in the repository now
@@ -22,7 +22,7 @@ options:
 | [`build-sites.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/build-sites.sh), [`publish.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/publish.sh) | How the site is built, privacy-checked and published |
 | [`dashboard/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/dashboard) | The live plan tracker and the script that extracts the AI provenance log |
 
-OSOS follows the open-science rule that data and code are open where possible. This page lists what project #0 will publish and where.
+OSOS follows the open-science rule that data and code are open where possible. This page lists what the platform project will publish and where.
 
 ## What will be published
 

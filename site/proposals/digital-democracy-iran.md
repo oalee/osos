@@ -77,12 +77,12 @@ No data are collected until this section is done, reviewed by people with securi
 |---|---|---|---|
 | Literature review: 80 h at €15.20 / 160 h at €21.03 (research assistant) | €1,216 | €3,365 | German states' guideline for student and graduate assistant pay (TdL, 30 March 2026; [PDF, University of Siegen](https://www.uni-siegen.de/files/default/media/documents/2026-04/2026-04-01__rl__tdl_arbeitsbedingungen_whk_shk_april_2026.pdf)), checked 2026-12-09 |
 | Self-hosted Pol.is server, 6 months (CX33 €8.99 / CX43 €16.49 per month, excluding VAT) | €54 | €99 | [Hetzner cloud price list](https://www.hetzner.com/cloud/cost-optimized), checked 2026-12-09; the page showed these plans as "currently unavailable" |
-| Persian moderation and translation, 40 to 80 h at $15 to $25 | $600 | $2,000 | Indicative only: web search of Upwork rates for Persian work on 2026-12-09; the pages refused automated access, so **not verified** |
-| Participant compensation, 100 to 300 people × 30 minutes at $12 per hour, recruited directly / through Prolific (+33.3% fee) | $600 | $2,400 | [Prolific pricing help article](https://researcher-help.prolific.com/en/articles/445239-what-is-your-pricing) (recommended at least $12 per hour; 33.3% academic platform fee), checked 2026-12-09; whether Prolific reaches the Iranian diaspora was **not checked** |
+| Persian moderation and translation, 40 to 80 h at \$15 to \$25 | \$600 | \$2,000 | Indicative only: web search of Upwork rates for Persian work on 2026-12-09; the pages refused automated access, so **not verified** |
+| Participant compensation, 100 to 300 people × 30 minutes at \$12 per hour, recruited directly / through Prolific (+33.3% fee) | \$600 | \$2,400 | [Prolific pricing help article](https://researcher-help.prolific.com/en/articles/445239-what-is-your-pricing) (recommended at least \$12 per hour; 33.3% academic platform fee), checked 2026-12-09; whether Prolific reaches the Iranian diaspora was **not checked** |
 | Security review | not estimated | not estimated | |
 | Ethics review | not estimated | not estimated | Depends on the institution |
 | Researcher time | not estimated | not estimated | |
-| **Total of estimated items** | **€1,270 + $1,200** | **€3,464 + $4,400** | Excludes all "not estimated" items |
+| **Total of estimated items** | **€1,270 + \$1,200** | **€3,464 + \$4,400** | Excludes all "not estimated" items |
 
 ## 8. Open questions
 

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:45+0000\n"
+"POT-Creation-Date: 2026-12-09 22:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -440,8 +440,8 @@ msgstr ""
 #: proposals/wlf-research-methodology.md
 #, no-wrap
 msgid ""
-"| LLM pre-labelling of the 3,000-tweet sample (optional) | $4 | $17 | Claude"
-" API price list, checked 2026-12-09 (see the labelling proposal) |\n"
+"| LLM pre-labelling of the 3,000-tweet sample (optional) | \\$4 | \\$17 | "
+"Claude API price list, checked 2026-12-09 (see the labelling proposal) |\n"
 msgstr ""
 
 #. type: Plain text
@@ -483,8 +483,8 @@ msgstr ""
 #: proposals/wlf-research-methodology.md
 #, no-wrap
 msgid ""
-"| **Total of estimated items** | **about €3,600 + $4** | **about €7,500 + "
-"$17** | Excludes all \"not estimated\" items and employer costs |\n"
+"| **Total of estimated items** | **about €3,600 + \\$4** | **about €7,500 + "
+"\\$17** | Excludes all \"not estimated\" items and employer costs |\n"
 msgstr ""
 
 #. type: Title ##

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:45+0000\n"
+"POT-Creation-Date: 2026-12-09 22:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -149,9 +149,13 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-method.md
+#, fuzzy
+#| msgid ""
+#| "[ ] Put project #0 (the design) and project #1 (the Woman Life Freedom "
+#| "propaganda paper) in it."
 msgid ""
-"[ ] Put project #0 (the design) and project #1 (the Woman Life Freedom "
-"propaganda paper) in it."
+"[ ] Put the platform project (the design) and the propaganda study (the "
+"Woman Life Freedom paper) in it."
 msgstr ""
 "[ ] پروژه‌ی شماره‌ی ۰ (طراحی) و پروژه‌ی شماره‌ی ۱ (مقاله‌ی پروپاگاندای زن "
 "زندگی آزادی) را در آن بگذارید."

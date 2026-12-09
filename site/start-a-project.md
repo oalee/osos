@@ -36,7 +36,7 @@ Copy these questions and answer them in your own words. A Markdown copy is in th
 | **2. Why does it matter? Who is affected?** | People make decisions about health and politics without the evidence. |
 | **3. What do you want to do?** | Test three ways of turning a paper into a 90-second narrated video with AI. |
 | **4. What would show it worked?** | Viewers answer 4 of 5 questions correctly after watching, compared with 2 of 5 before. |
-| **5. What will it cost?** | About $300 to $2,000 for AI services, plus my time. A rough range is fine. |
+| **5. What will it cost?** | About \$300 to \$2,000 for AI services, plus my time. A rough range is fine. |
 | **6. What backs this up? (sources)** | A study of 6.9 million video views found that short videos keep people watching [@guo2014video]. |
 | **7. What could go wrong?** | The AI may invent facts, so a person checks every sentence against the paper. |
 | **8. What questions are open?** | Which computer voice sounds natural in Farsi? |

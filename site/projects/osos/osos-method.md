@@ -35,7 +35,7 @@ If Fidus Writer fails a test that matters, try Oleafly next, then a custom edito
 ### Step 2: the MVP
 
 - [ ] Self-host the editor with email login, plus ORCID if Step 1 confirms it works.
-- [ ] Put project #0 (the design) and project #1 (the Woman Life Freedom propaganda paper) in it.
+- [ ] Put the platform project (the design) and the propaganda study (the Woman Life Freedom paper) in it.
 - [ ] Public repo for each project, filled from the editor's Git export.
 - [ ] Public site built with MyST or Quarto: one-liner, explainer, paper, experiment pages, process log.
 - [ ] Zenodo linked to the repo, so each release gets a DOI.

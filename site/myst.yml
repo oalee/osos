@@ -21,7 +21,7 @@ project:
     - title: "Projects"
       file: projects.md
       children:
-        - title: "#0 OSOS, the platform"
+        - title: "OSOS, the platform"
           hidden: true
           children:
             - title: "Overview"
@@ -36,7 +36,7 @@ project:
               file: projects/osos/osos-data.md
             - title: "Process log"
               file: projects/osos/osos-process-log.md
-        - title: "#1 Woman Life Freedom propaganda"
+        - title: "Woman Life Freedom propaganda"
           hidden: true
           children:
             - title: "Overview"

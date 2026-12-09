@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:46+0000\n"
+"POT-Creation-Date: 2026-12-09 22:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -54,6 +54,32 @@ msgid ""
 msgstr ""
 "تا وقتی در حال آزمایش هستیم، هیچ چیز در این سایت را انسانی تأیید نکرده، مگر "
 "اینکه خودش بگوید."
+
+#. type: Plain text
+#: decisions.md
+msgid "(explorations-log)="
+msgstr ""
+
+#. type: Title ##
+#: decisions.md
+#, no-wrap
+msgid "Explorations: what we tried"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"Besides questions, problems, ideas and decisions, OSOS records its "
+"**explorations**: what was tried, what came of it, and what was dropped. "
+"Each has an ID with the letter **E**, such as `osos/E-005`, and an outcome: "
+"kept, changed, dropped or in progress. Dropped features leave the site, but "
+"the attempt stays on record, because a failed attempt is knowledge too. "
+"Examples: the level tabs and the Learn view (dropped), the static idea-map "
+"pictures (dropped for OSOS Explorer), the hand-copied Farsi site (dropped "
+"for translation files), and trials of MediaWiki and a custom reader for the "
+"wiki (in progress). Read them all in [Explorations: what we "
+"tried](explorations.md)."
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text

@@ -6,7 +6,7 @@ options:
     human_reviewed: false
 ---
 
-# Full paper: OSOS design document (project #0)
+# Full paper: OSOS design document (the platform project)
 
 :::{note}
 Version 0.1, 2026-12-09. Licensed CC BY 4.0. This document changes through the open process: each change is a new version, recorded in the [process log](osos-process-log.md).
@@ -18,7 +18,7 @@ Version 0.1, 2026-12-09. Licensed CC BY 4.0. This document changes through the o
 OSOS is a platform where research is written, reviewed, explained and reproduced in the open, assembled from existing open-source tools rather than built from scratch. It has two faces: a **collaborative workspace** for researchers, and a **public education site** where anyone can learn from the same work at the depth they choose.
 
 - **Neutral start.** OSOS begins as a general open-science platform. Civic and democracy work (Openroot) can come later, built on top of it.
-- **Project #0 is the platform itself.** Its design, decisions and code live on OSOS and follow the same open process. Project #1 is the thesis paper: an analysis of propaganda on Twitter around the Woman Life Freedom movement.
+- **The platform project is OSOS itself.** Its design, decisions and code live on OSOS and follow the same open process. The propaganda study is the thesis paper: an analysis of propaganda on Twitter around the Woman Life Freedom movement.
 - **It is treated as science.** Hypothesis: writing, reviewing and recording research in the open improves its quality and makes it more understandable to the public. The platform's own history is the evidence, and a methodology paper reports it.
 - **Credit is explicit.** Contributors can become co-authors. Reviewers are acknowledged, and resolving a problem counts for more than finding it.
 
@@ -59,7 +59,7 @@ The public use case shapes the design from day one:
 
 ## The layers of an idea
 
-*Superseded on 2026-12-09 by the levels × artifacts model, see [How it works](../../how-it-works.md).*
+*Superseded on 2026-12-09, see [How it works](../../how-it-works.md).*
 
 Every project on OSOS, including OSOS itself, is published as the same six layers. The public mostly reads layers 1 and 2; researchers work mainly in layers 3 to 6. Each layer links to the next, so anyone can go as deep as they want.
 
@@ -151,7 +151,7 @@ OSOS is run in the open from day one. Its decisions, rules, money and moderation
 
 ### Transparency of the platform itself
 
-- The platform's code, design documents (this one is project #0) and decision log are public. Each decision links back to where it was made.
+- The platform's code, design documents (this one is the platform project) and decision log are public. Each decision links back to where it was made.
 - Costs, donations and spending appear in a public ledger from the first euro.
 - Platform metrics, including the ones in this document, are published.
 - AI use is disclosed: every AI-assisted artifact says so, and the AI conversations that shaped a design are part of the record, after a privacy pass. Transparency covers the ideas, not the person.
@@ -187,7 +187,7 @@ If Fidus Writer fails a test that matters, try Oleafly next, then a custom edito
 ### Step 2: the MVP
 
 - [ ] Self-host the editor with email login, plus ORCID if Step 1 confirms it works.
-- [ ] Put project #0 (this design) and project #1 (the Woman Life Freedom propaganda paper) in it.
+- [ ] Put the platform project (this design) and the propaganda study (the Woman Life Freedom paper) in it.
 - [ ] Public repo for each project, filled from the editor's Git export.
 - [ ] Public site built with MyST or Quarto: one-liner, explainer, paper, experiment pages, process log.
 - [ ] Zenodo linked to the repo, so each release gets a DOI.
@@ -198,7 +198,7 @@ If Fidus Writer fails a test that matters, try Oleafly next, then a custom edito
 
 ## What to measure
 
-These metrics test project #0's hypothesis, so they are logged from the first review round. They become the evidence for the methodology paper.
+These metrics test the platform project's hypothesis, so they are logged from the first review round. They become the evidence for the methodology paper.
 
 | Area | Metric |
 | --- | --- |
@@ -306,7 +306,7 @@ Democracy here means taking responsibility: people with skills volunteer to carr
 
 - Explainers in several levels (child, teenager, adult, expert), formats (text, audio, video) and languages (Persian, English and Dutch first).
 - Mobile first: read without an account, language follows the device, light pages that load over VPNs, and share cards for Telegram and Instagram.
-- The site explains itself: the first thing a visitor meets is project #0, the platform's own design, through the same explainers.
+- The site explains itself: the first thing a visitor meets is the platform project, the platform's own design, through the same explainers.
 
 ### Where it could go
 
@@ -330,7 +330,7 @@ The same graph can carry almost any shared project:
 
 - [ ] **Citations:** can a reader cite a single section or experiment, not just a version? Should a substantial review get its own DOI, as open peer review journals do?
 - [ ] **Authorship rule:** what contribution turns a reviewer into a co-author? Base it on CRediT roles and publish it before inviting anyone.
-- [ ] **Journal policy:** do the target journals accept a public draft (preprint) and an open review history? Check before the draft goes public; until then, keep the workspace private and the public site limited to project #0.
+- [ ] **Journal policy:** do the target journals accept a public draft (preprint) and an open review history? Check before the draft goes public; until then, keep the workspace private and the public site limited to the platform project.
 - [ ] **ORCID login:** does Fidus Writer's login system support it as configured?
 - [ ] **Identity:** the pseudonym plan in the Openroot roadmap still applies. How does a pseudonymous author fit with ORCID and journal authorship?
 - [ ] **Hosting:** where does the server run, who pays, and what is the backup plan?

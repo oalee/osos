@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:45+0000\n"
+"POT-Creation-Date: 2026-12-09 22:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -382,20 +382,20 @@ msgstr ""
 #: proposals/digital-democracy-iran.md
 #, no-wrap
 msgid ""
-"| Persian moderation and translation, 40 to 80 h at $15 to $25 | $600 | "
-"$2,000 | Indicative only: web search of Upwork rates for Persian work on "
-"2026-12-09; the pages refused automated access, so **not verified** |\n"
+"| Persian moderation and translation, 40 to 80 h at \\$15 to \\$25 | \\$600 "
+"| \\$2,000 | Indicative only: web search of Upwork rates for Persian work on"
+" 2026-12-09; the pages refused automated access, so **not verified** |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran.md
 #, no-wrap
 msgid ""
-"| Participant compensation, 100 to 300 people × 30 minutes at $12 per hour, "
-"recruited directly / through Prolific (+33.3% fee) | $600 | $2,400 | "
-"[Prolific pricing help article](https://researcher-"
+"| Participant compensation, 100 to 300 people × 30 minutes at \\$12 per "
+"hour, recruited directly / through Prolific (+33.3% fee) | \\$600 | \\$2,400"
+" | [Prolific pricing help article](https://researcher-"
 "help.prolific.com/en/articles/445239-what-is-your-pricing) (recommended at "
-"least $12 per hour; 33.3% academic platform fee), checked 2026-12-09; "
+"least \\$12 per hour; 33.3% academic platform fee), checked 2026-12-09; "
 "whether Prolific reaches the Iranian diaspora was **not checked** |\n"
 msgstr ""
 
@@ -423,8 +423,8 @@ msgstr ""
 #: proposals/digital-democracy-iran.md
 #, no-wrap
 msgid ""
-"| **Total of estimated items** | **€1,270 + $1,200** | **€3,464 + $4,400** |"
-" Excludes all \"not estimated\" items |\n"
+"| **Total of estimated items** | **€1,270 + \\$1,200** | **€3,464 + "
+"\\$4,400** | Excludes all \"not estimated\" items |\n"
 msgstr ""
 
 #. type: Title ##

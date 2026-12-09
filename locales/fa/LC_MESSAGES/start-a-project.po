@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:46+0000\n"
+"POT-Creation-Date: 2026-12-09 22:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -157,8 +157,8 @@ msgstr ""
 #: start-a-project.md
 #, no-wrap
 msgid ""
-"| **5. What will it cost?** | About $300 to $2,000 for AI services, plus my "
-"time. A rough range is fine. |\n"
+"| **5. What will it cost?** | About \\$300 to \\$2,000 for AI services, plus"
+" my time. A rough range is fine. |\n"
 msgstr ""
 
 #. type: Plain text

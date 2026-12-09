@@ -97,6 +97,9 @@ See also: [the initial plan](/provenance/initial-plan.md) and [the author's inst
 | 2026-12-09T21:57:51 | follow-up | Graph too detailed: strict semantic zoom | (same worker) | [37-followup-2.md](/provenance/prompts/37-followup-2.md) |
 | 2026-12-09T22:00:13 | follow-up | Reimagine whole UX, landing, re-evaluate all | (same worker) | [39-followup-3.md](/provenance/prompts/39-followup-3.md) |
 | 2026-12-09T22:01:48 | follow-up | Evaluate MyST vs wiki engines, unbiased | (same worker) | [39-followup-4.md](/provenance/prompts/39-followup-4.md) |
+| 2026-12-09T22:43:31 | task | MediaWiki trial for wiki layer | sonnet | [41-mediawiki-trial-for-wiki-layer.md](/provenance/prompts/41-mediawiki-trial-for-wiki-layer.md) |
+| 2026-12-09T22:44:25 | task | Custom reader trial | sonnet | [42-custom-reader-trial.md](/provenance/prompts/42-custom-reader-trial.md) |
+| 2026-12-09T22:44:36 | task | Explorations log records | opus | [43-explorations-log-records.md](/provenance/prompts/43-explorations-log-records.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 

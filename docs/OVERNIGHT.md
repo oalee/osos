@@ -5,7 +5,8 @@ The author is asleep. The coordinator (claude-opus-5-5) keeps working, publishes
 ## Running
 - MediaWiki trial (local, port 8101) → trial/mediawiki/REPORT.md
 - Custom reader trial — DONE: Astro static reader at http://127.0.0.1:8102 (local). 240 real pages build in ~1 s; 100k synthetic pages in 63 s (1.6 GB); search index must move to Pagefind at scale. Reading only (no browser editing). Report: trial/reader/REPORT.md
-- Explorations log (records E-…) → site/explorations.md
+- Explorations log — DONE, live at https://ososcience.duckdns.org/en/explorations/ (17 explorations)
+- M1 clean-up (stale numbering, levels grid, garbled costs) — running
 
 ## Principle
 Reuse first, then fork and extend, then build new (author, 2026-12-09). If there is nothing else to do, translate.

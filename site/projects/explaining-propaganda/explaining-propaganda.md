@@ -45,7 +45,7 @@ These are candidates; each needs a measure and a due date once the project becom
 
 ## 4. Cost
 
-Not estimated yet. Writing the explainer is mainly the author's time (in-kind). A video would use the costs measured by the video project, which estimates between about $0.21 and $21 per finished minute depending on the pipeline.
+Not estimated yet. Writing the explainer is mainly the author's time (in-kind). A video would use the costs measured by the video project, which estimates between about \$0.21 and \$21 per finished minute depending on the pipeline.
 
 ## 5. Risks
 

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:45+0000\n"
+"POT-Creation-Date: 2026-12-09 22:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -15,8 +15,9 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: projects/osos/osos-paper.md
-#, no-wrap
-msgid "Full paper: OSOS design document (project #0)"
+#, fuzzy, no-wrap
+#| msgid "Full paper: OSOS design document (project #0)"
+msgid "Full paper: OSOS design document (the platform project)"
 msgstr "مقاله‌ی کامل: سند طراحی اوسوس (پروژه‌ی شماره‌ی ۰)"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
@@ -67,10 +68,16 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "**Project #0 is the platform itself.** Its design, decisions and code live "
+#| "on OSOS and follow the same open process. Project #1 is the thesis paper: an"
+#| " analysis of propaganda on Twitter around the Woman Life Freedom movement."
 msgid ""
-"**Project #0 is the platform itself.** Its design, decisions and code live "
-"on OSOS and follow the same open process. Project #1 is the thesis paper: an"
-" analysis of propaganda on Twitter around the Woman Life Freedom movement."
+"**The platform project is OSOS itself.** Its design, decisions and code live"
+" on OSOS and follow the same open process. The propaganda study is the "
+"thesis paper: an analysis of propaganda on Twitter around the Woman Life "
+"Freedom movement."
 msgstr ""
 "**پروژه‌ی شماره‌ی ۰ خود بستر است.** طراحی، تصمیم‌ها و کد آن در اوسوس هستند و"
 " از همان روند باز پیروی می‌کنند. پروژه‌ی شماره‌ی ۱ مقاله‌ی پایان‌نامه است: "
@@ -369,10 +376,11 @@ msgstr "لایه‌های یک ایده"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-#, no-wrap
-msgid ""
-"*Superseded on 2026-12-09 by the levels × artifacts model, see [How it "
-"works](../../how-it-works.md).*\n"
+#, fuzzy, no-wrap
+#| msgid ""
+#| "*Superseded on 2026-12-09 by the levels × artifacts model, see [How it "
+#| "works](../../how-it-works.md).*\n"
+msgid "*Superseded on 2026-12-09, see [How it works](../../how-it-works.md).*\n"
 msgstr ""
 "*در 2026-12-09 با مدل سطح‌ها × محصول‌ها جایگزین شد، [چگونه کار "
 "می‌کند](../../how-it-works.md) را ببینید.*\n"
@@ -934,9 +942,13 @@ msgstr "شفافیت خود بستر"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "The platform's code, design documents (this one is project #0) and decision "
+#| "log are public. Each decision links back to where it was made."
 msgid ""
-"The platform's code, design documents (this one is project #0) and decision "
-"log are public. Each decision links back to where it was made."
+"The platform's code, design documents (this one is the platform project) and"
+" decision log are public. Each decision links back to where it was made."
 msgstr ""
 "کد بستر، سندهای طراحی (همین یکی پروژه‌ی شماره‌ی ۰ است) و گزارش تصمیم‌ها "
 "عمومی‌اند. هر تصمیم به جایی که در آن گرفته شده پیوند دارد."
@@ -1193,9 +1205,13 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "[ ] Put project #0 (this design) and project #1 (the Woman Life Freedom "
+#| "propaganda paper) in it."
 msgid ""
-"[ ] Put project #0 (this design) and project #1 (the Woman Life Freedom "
-"propaganda paper) in it."
+"[ ] Put the platform project (this design) and the propaganda study (the "
+"Woman Life Freedom paper) in it."
 msgstr ""
 "[ ] پروژه‌ی شماره‌ی ۰ (همین طراحی) و پروژه‌ی شماره‌ی ۱ (مقاله‌ی پروپاگاندای "
 "زن زندگی آزادی) را در آن بگذارید."
@@ -1255,9 +1271,14 @@ msgstr "چه چیزی را بسنجیم"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "These metrics test project #0's hypothesis, so they are logged from the "
+#| "first review round. They become the evidence for the methodology paper."
 msgid ""
-"These metrics test project #0's hypothesis, so they are logged from the "
-"first review round. They become the evidence for the methodology paper."
+"These metrics test the platform project's hypothesis, so they are logged "
+"from the first review round. They become the evidence for the methodology "
+"paper."
 msgstr ""
 "این معیارها فرضیه‌ی پروژه‌ی شماره‌ی ۰ را می‌آزمایند، پس از نخستین دور "
 "بازبینی ثبت می‌شوند. آن‌ها شواهد مقاله‌ی روش‌شناسی خواهند بود."
@@ -1981,9 +2002,13 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "The site explains itself: the first thing a visitor meets is project #0, the"
+#| " platform's own design, through the same explainers."
 msgid ""
-"The site explains itself: the first thing a visitor meets is project #0, the"
-" platform's own design, through the same explainers."
+"The site explains itself: the first thing a visitor meets is the platform "
+"project, the platform's own design, through the same explainers."
 msgstr ""
 "سایت خودش را توضیح می‌دهد: نخستین چیزی که بازدیدکننده می‌بیند پروژه‌ی "
 "شماره‌ی ۰ است، یعنی طراحی خود بستر، از راه همان توضیح‌های ساده."
@@ -2117,11 +2142,17 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "[ ] **Journal policy:** do the target journals accept a public draft "
+#| "(preprint) and an open review history? Check before the draft goes public; "
+#| "until then, keep the workspace private and the public site limited to "
+#| "project #0."
 msgid ""
 "[ ] **Journal policy:** do the target journals accept a public draft "
 "(preprint) and an open review history? Check before the draft goes public; "
-"until then, keep the workspace private and the public site limited to "
-"project #0."
+"until then, keep the workspace private and the public site limited to the "
+"platform project."
 msgstr ""
 "[ ] **سیاست مجله‌ها:** آیا مجله‌های هدف پیش‌نویس عمومی (پیش‌چاپ) و تاریخچه‌ی"
 " بازبینی باز را می‌پذیرند؟ پیش از عمومی شدن پیش‌نویس بررسی کنید؛ تا آن زمان "

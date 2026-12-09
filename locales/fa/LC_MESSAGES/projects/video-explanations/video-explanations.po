@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:45+0000\n"
+"POT-Creation-Date: 2026-12-09 22:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -588,7 +588,7 @@ msgstr ""
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| LLM, Claude Sonnet 5.5 | $2 input / $10 output per million tokens | "
+"| LLM, Claude Sonnet 5.5 | \\$2 input / \\$10 output per million tokens | "
 "[Anthropic pricing](https://platform.claude.com/docs/en/about-"
 "claude/pricing) |\n"
 msgstr ""
@@ -597,22 +597,23 @@ msgstr ""
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| LLM, Claude Opus 5.5 | $4 input / $20 output per million tokens | same |\n"
+"| LLM, Claude Opus 5.5 | \\$4 input / \\$20 output per million tokens | same"
+" |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| TTS, OpenAI tts-1 / tts-1-hd | $15 / $30 per million characters | [OpenAI "
-"pricing](https://developers.openai.com/api/docs/pricing) |\n"
+"| TTS, OpenAI tts-1 / tts-1-hd | \\$15 / \\$30 per million characters | "
+"[OpenAI pricing](https://developers.openai.com/api/docs/pricing) |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| TTS, Gemini 3.8 Flash TTS | $9 per million audio tokens (25 tokens per "
+"| TTS, Gemini 3.8 Flash TTS | \\$9 per million audio tokens (25 tokens per "
 "second); doubles on 2027-01-01 | [Gemini API "
 "pricing](https://aistudio.google.com/docs/pricing) |\n"
 msgstr ""
@@ -621,8 +622,8 @@ msgstr ""
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| TTS, ElevenLabs | $0.08 per 1,000 characters (v4, v3, Multilingual v2); "
-"$0.04 (Flash/Turbo) | [ElevenLabs API "
+"| TTS, ElevenLabs | \\$0.08 per 1,000 characters (v4, v3, Multilingual v2); "
+"\\$0.04 (Flash/Turbo) | [ElevenLabs API "
 "pricing](https://elevenlabs.io/pricing/api) |\n"
 msgstr ""
 
@@ -630,23 +631,24 @@ msgstr ""
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| Image, Gemini image models | $0.0336 to $0.134 per 1K image | [Gemini API "
-"pricing](https://aistudio.google.com/docs/pricing) |\n"
+"| Image, Gemini image models | \\$0.0336 to \\$0.134 per 1K image | [Gemini "
+"API pricing](https://aistudio.google.com/docs/pricing) |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| Video, Gemini Omni 1.2 Flash | about $0.07 per second at 720p, $0.104 at "
-"1080p | [Gemini API pricing](https://aistudio.google.com/docs/pricing) |\n"
+"| Video, Gemini Omni 1.2 Flash | about \\$0.07 per second at 720p, \\$0.104 "
+"at 1080p | [Gemini API pricing](https://aistudio.google.com/docs/pricing) "
+"|\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| GPU rental, RTX 4090 | $0.34 to $0.89 per hour | [RunPod "
+"| GPU rental, RTX 4090 | \\$0.34 to \\$0.89 per hour | [RunPod "
 "pricing](https://www.runpod.io/pricing) |\n"
 msgstr ""
 
@@ -664,8 +666,8 @@ msgstr ""
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| Study participants (if paid) | Prolific minimum $8 per hour, recommended "
-"$12 per hour | [Prolific researcher help](https://researcher-"
+"| Study participants (if paid) | Prolific minimum \\$8 per hour, recommended"
+" \\$12 per hour | [Prolific researcher help](https://researcher-"
 "help.prolific.com/en/article/2273bd) |\n"
 msgstr ""
 
@@ -687,42 +689,43 @@ msgstr ""
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| A. Diagrams and slides | $0.20 to $2.40 (50k in / 10k out on Sonnet; 300k "
-"in / 60k out on Opus) | $0.01 to $0.07 | $0 to $0.27 (0 to 2 images) | none "
-"| **$0.21 to $2.74** |\n"
+"| A. Diagrams and slides | \\$0.20 to \\$2.40 (50k in / 10k out on Sonnet; "
+"300k in / 60k out on Opus) | \\$0.01 to \\$0.07 | \\$0 to \\$0.27 (0 to 2 "
+"images) | none | **\\$0.21 to \\$2.74** |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| B. Code-drawn animation | $0.50 to $5.00 (more code iterations) | $0.01 to"
-" $0.07 | none | none | **$0.51 to $5.07** |\n"
+"| B. Code-drawn animation | \\$0.50 to \\$5.00 (more code iterations) | "
+"\\$0.01 to \\$0.07 | none | none | **\\$0.51 to \\$5.07** |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| C. Generated stills | $0.20 to $2.40 | $0.01 to $0.07 | $0.20 to $1.61 (6 "
-"to 12 images) | none | **$0.42 to $4.08** |\n"
+"| C. Generated stills | \\$0.20 to \\$2.40 | \\$0.01 to \\$0.07 | \\$0.20 to"
+" \\$1.61 (6 to 12 images) | none | **\\$0.42 to \\$4.08** |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| D. Direct video generation | $0.20 to $2.40 | $0.01 to $0.07 | none | "
-"$6.30 to $18.72 (60 s × 1.5 to 3 takes) | **$6.51 to $21.19** |\n"
+"| D. Direct video generation | \\$0.20 to \\$2.40 | \\$0.01 to \\$0.07 | "
+"none | \\$6.30 to \\$18.72 (60 s × 1.5 to 3 takes) | **\\$6.51 to \\$21.19**"
+" |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| E. Fully local | $0 (open weights) | $0 | $0 | optional, local | **€0.03 "
-"to €0.67 electricity** (0.5 to 3.8 GPU hours at an assumed 0.45 kW), or "
-"$0.17 to $3.38 rented GPU time |\n"
+"| E. Fully local | \\$0 (open weights) | \\$0 | \\$0 | optional, local | "
+"**€0.03 to €0.67 electricity** (0.5 to 3.8 GPU hours at an assumed 0.45 kW),"
+" or \\$0.17 to \\$3.38 rented GPU time |\n"
 msgstr ""
 
 #. type: Plain text
@@ -742,25 +745,25 @@ msgstr ""
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
-msgid "| Pipeline A (36 min) | $8 | $99 |\n"
+msgid "| Pipeline A (36 min) | \\$8 | \\$99 |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
-msgid "| Pipeline B (36 min) | $18 | $183 |\n"
+msgid "| Pipeline B (36 min) | \\$18 | \\$183 |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
-msgid "| Pipeline C (36 min) | $15 | $147 |\n"
+msgid "| Pipeline C (36 min) | \\$15 | \\$147 |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
-msgid "| Pipeline D (36 min) | $234 | $763 |\n"
+msgid "| Pipeline D (36 min) | \\$234 | \\$763 |\n"
 msgstr ""
 
 #. type: Plain text
@@ -768,27 +771,27 @@ msgstr ""
 #, no-wrap
 msgid ""
 "| Pipeline E (36 min): electricity, or GPU rental if no local GPU | €1 | "
-"$122 |\n"
+"\\$122 |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
 msgid ""
-"| Learning pilot: volunteers (low) or 60 paid participants × 20 min at $12 "
-"per hour plus platform fee (high; fee not verified) | $0 | $350 |\n"
+"| Learning pilot: volunteers (low) or 60 paid participants × 20 min at \\$12"
+" per hour plus platform fee (high; fee not verified) | \\$0 | \\$350 |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
-msgid "| Contingency, 20 % of the high cash total | $0 | $333 |\n"
+msgid "| Contingency, 20 % of the high cash total | \\$0 | \\$333 |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
 #, no-wrap
-msgid "| **Cash total (estimate)** | **about $280** | **about $2,000** |\n"
+msgid "| **Cash total (estimate)** | **about \\$280** | **about \\$2,000** |\n"
 msgstr ""
 
 #. type: Plain text
@@ -803,7 +806,7 @@ msgstr ""
 #: projects/video-explanations/video-explanations.md
 msgid ""
 "Pipeline D dominates the cost. If the money is short, D is tested on one "
-"source only, which lowers the high total to about $1,400."
+"source only, which lowers the high total to about \\$1,400."
 msgstr ""
 
 #. type: Title ##

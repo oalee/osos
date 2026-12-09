@@ -87,9 +87,9 @@ A large language model gets the guideline and a tweet and proposes labels with a
 
 | Item | Low | High | Price source |
 |---|---|---|---|
-| Annotators, 189 h at $15 / 271.5 h at $60 | $2,835 | $16,290 | Indicative only. Web search on 2026-12-09: Upwork job posts for Persian work listed $12 to $26 per hour, and translators' own ProZ.com profiles listed $10 to $60 per hour for English–Persian. The Upwork pages refused automated access, so these figures are **not verified** |
-| Adjudication, 30 h at $15 / 75 h at $60 | $450 | $4,500 | same |
-| **Total B** | **$3,285** | **$20,790** | Platform fees not included |
+| Annotators, 189 h at \$15 / 271.5 h at \$60 | \$2,835 | \$16,290 | Indicative only. Web search on 2026-12-09: Upwork job posts for Persian work listed \$12 to \$26 per hour, and translators' own ProZ.com profiles listed \$10 to \$60 per hour for English–Persian. The Upwork pages refused automated access, so these figures are **not verified** |
+| Adjudication, 30 h at \$15 / 75 h at \$60 | \$450 | \$4,500 | same |
+| **Total B** | **\$3,285** | **\$20,790** | Platform fees not included |
 
 ### Option C: crowd platform (Prolific)
 
@@ -97,9 +97,9 @@ Five workers per tweet instead of three, because training is short; 2 hours of p
 
 | Item | Low | High | Price source |
 |---|---|---|---|
-| Workers, 315 h at $8 / 452.5 h at $12, plus 33.3% platform fee | $3,360 | $7,240 | Prolific: minimum pay $8 per hour, recommended at least $12 per hour; platform fee 33.3% for academic and non-profit researchers ([Prolific pricing help article](https://researcher-help.prolific.com/en/articles/445239-what-is-your-pricing), dated 9 October 2026, checked 2026-12-09) |
+| Workers, 315 h at \$8 / 452.5 h at \$12, plus 33.3% platform fee | \$3,360 | \$7,240 | Prolific: minimum pay \$8 per hour, recommended at least \$12 per hour; platform fee 33.3% for academic and non-profit researchers ([Prolific pricing help article](https://researcher-help.prolific.com/en/articles/445239-what-is-your-pricing), dated 9 October 2026, checked 2026-12-09) |
 | Expert adjudicator (as in A) | €631 | €1,577 | as in A |
-| **Total C** | **$3,360 + €631** | **$7,240 + €1,577** | Whether Prolific has enough Persian speakers was **not checked** |
+| **Total C** | **\$3,360 + €631** | **\$7,240 + €1,577** | Whether Prolific has enough Persian speakers was **not checked** |
 
 ### Option D: AI pre-labelling (in addition to A, B or C)
 
@@ -107,10 +107,10 @@ Assumptions: per tweet 250 input tokens (tweet and instructions) and 200 output 
 
 | Model and mode | 3,000 tweets | 100,000 tweets | Price source |
 |---|---|---|---|
-| Claude Opus 5.5, standard | $17 | $580 | $4 input, $20 output, $0.20 cache read per million tokens ([Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing), checked 2026-12-09) |
-| Claude Opus 5.5, Batch API (50% off) | $9 | $290 | same page |
-| Claude Sonnet 5.5, standard | $9 | $290 | $2 input, $10 output, $0.10 cache read per million tokens, same page |
-| Claude Sonnet 5.5, Batch API | $4 | $145 | same page |
+| Claude Opus 5.5, standard | \$17 | \$580 | \$4 input, \$20 output, \$0.20 cache read per million tokens ([Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing), checked 2026-12-09) |
+| Claude Opus 5.5, Batch API (50% off) | \$9 | \$290 | same page |
+| Claude Sonnet 5.5, standard | \$9 | \$290 | \$2 input, \$10 output, \$0.10 cache read per million tokens, same page |
+| Claude Sonnet 5.5, Batch API | \$4 | \$145 | same page |
 | Open-weight model run locally | not estimated | not estimated | GPU time |
 
 AI labels do not replace the human gold standard. They are only used for a larger set if they pass the validation in section 7.
@@ -119,10 +119,10 @@ AI labels do not replace the human gold standard. They are only used for a large
 
 | Plan | Low | High |
 |---|---|---|
-| **Recommended: A + D (Sonnet, batch)** | **€3,504 + $4** | **€7,287 + $17** |
+| **Recommended: A + D (Sonnet, batch)** | **€3,504 + \$4** | **€7,287 + \$17** |
 | A only | €3,504 | €7,287 |
-| B only | $3,285 | $20,790 |
-| C + adjudicator | $3,360 + €631 | $7,240 + €1,577 |
+| B only | \$3,285 | \$20,790 |
+| C + adjudicator | \$3,360 + €631 | \$7,240 + €1,577 |
 
 Not included in any option: the author's time to write the guideline and run the project, ethics review, legal check, and employer costs.
 

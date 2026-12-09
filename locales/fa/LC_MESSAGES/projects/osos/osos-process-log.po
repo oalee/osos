@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:45+0000\n"
+"POT-Creation-Date: 2026-12-09 22:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -22,7 +22,9 @@ msgstr "گزارش روند"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-process-log.md
-msgid "What has actually happened on project #0, newest first."
+#, fuzzy
+#| msgid "What has actually happened on project #0, newest first."
+msgid "What has actually happened on the platform project, newest first."
 msgstr "آنچه واقعاً در پروژه‌ی شماره‌ی ۰ رخ داده، تازه‌ترین در بالا."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
@@ -35,11 +37,15 @@ msgstr "| تاریخ | چه رخ داد |\n"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-process-log.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| 2026-12-09 | Project #1 moved to its own public repository (osos/wlf-"
+#| "propaganda); the site now copies its pages from there at build time. (D-006)"
+#| " |\n"
 msgid ""
-"| 2026-12-09 | Project #1 moved to its own public repository (osos/wlf-"
-"propaganda); the site now copies its pages from there at build time. (D-006)"
-" |\n"
+"| 2026-12-09 | The propaganda study moved to its own public repository "
+"(osos/wlf-propaganda); the site now copies its pages from there at build "
+"time. (D-006) |\n"
 msgstr ""
 "| 2026-12-09 | پروژه‌ی شماره‌ی ۱ به مخزن عمومی خودش (osos/wlf-propaganda) "
 "منتقل شد؛ سایت اکنون صفحه‌هایش را هنگام ساخت از آنجا کپی می‌کند. (D-006) |\n"
@@ -62,12 +68,17 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-process-log.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| 2026-12-09 | Site restructured: platform first, open-science definitions "
+#| "from the literature, levels × artifacts model replaces the six layers, Farsi"
+#| " as a language setting, translation and AI provenance tracking. (D-004, "
+#| "D-007) |\n"
 msgid ""
 "| 2026-12-09 | Site restructured: platform first, open-science definitions "
-"from the literature, levels × artifacts model replaces the six layers, Farsi"
-" as a language setting, translation and AI provenance tracking. (D-004, "
-"D-007) |\n"
+"from the literature, the six layers were replaced by a different model "
+"(later retired too), Farsi as a language setting, translation and AI "
+"provenance tracking. (D-004, D-007) |\n"
 msgstr ""
 "| 2026-12-09 | سایت بازساختار شد: اول بستر، تعریف‌های علم باز از ادبیات "
 "پژوهشی، مدل سطح‌ها × محصول‌ها جای شش لایه، فارسی به‌عنوان تنظیم زبان، و "
@@ -149,8 +160,9 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-process-log.md
-#, no-wrap
-msgid "| 2026-12-09 | Design document for project #0 written. |\n"
+#, fuzzy, no-wrap
+#| msgid "| 2026-12-09 | Design document for project #0 written. |\n"
+msgid "| 2026-12-09 | Design document for the platform project written. |\n"
 msgstr "| 2026-12-09 | سند طراحی پروژه‌ی شماره‌ی ۰ نوشته شد. |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)

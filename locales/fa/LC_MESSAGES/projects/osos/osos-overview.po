@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:45+0000\n"
+"POT-Creation-Date: 2026-12-09 22:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -17,8 +17,9 @@ msgstr ""
 # not yet reviewed by a person)
 #. type: Title #
 #: projects/osos/osos-overview.md
-#, no-wrap
-msgid "Project #0: OSOS, the platform"
+#, fuzzy, no-wrap
+#| msgid "Project #0: OSOS, the platform"
+msgid "OSOS, the platform"
 msgstr "پروژه‌ی شماره‌ی ۰: اوسوس، خود بستر"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
@@ -38,11 +39,15 @@ msgstr ""
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
-#, no-wrap
+#, fuzzy
+#| msgid ""
+#| "**One-liner.** OSOS is a platform where research is written, reviewed, "
+#| "explained and reproduced in the open, assembled from existing open-source "
+#| "tools rather than built from scratch.\n"
 msgid ""
-"**One-liner.** OSOS is a platform where research is written, reviewed, "
-"explained and reproduced in the open, assembled from existing open-source "
-"tools rather than built from scratch.\n"
+"OSOS is a platform where research is written, reviewed, explained and "
+"reproduced in the open, assembled from existing open-source tools rather "
+"than built from scratch."
 msgstr ""
 "**خلاصه‌ی یک‌خطی.** اوسوس (OSOS) بستری است که در آن پژوهش در برابر چشم همه "
 "نوشته، بازبینی، توضیح داده و بازتولید می‌شود، و از ابزارهای متن‌باز (open-"

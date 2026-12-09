@@ -16,7 +16,9 @@
   "affects",
   "contradicts",
   "case-of",
-  "implements"
+  "implements",
+  "tested",
+  "led-to"
  ],
  "node_kinds": [
   "project",
@@ -29,7 +31,8 @@
   "question",
   "problem",
   "idea",
-  "decision"
+  "decision",
+  "exploration"
  ],
  "audiences": [
   "general",
@@ -3660,6 +3663,340 @@
    ],
    "level": 3,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=case/iran"
+  },
+  {
+   "id": "osos/E-001",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "changed",
+   "outcome": "changed",
+   "title": "Fidus Writer as the writing and review editor",
+   "started": "2026-12-09T12:49:59",
+   "decided": "2026-12-09T14:37:32",
+   "commits": [
+    "f5329fd"
+   ],
+   "anchor": "e-001",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-001"
+  },
+  {
+   "id": "osos/E-002",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "general",
+   "status": "dropped",
+   "outcome": "dropped",
+   "title": "Six layers of an idea, then a levels × artifacts grid",
+   "started": "2026-12-09T12:49:59",
+   "decided": "2026-12-09",
+   "commits": [
+    "0ef4bcf",
+    "3cb9fc5",
+    "3ac331e",
+    "b4cac88",
+    "wlf-propaganda:4a4f0ac"
+   ],
+   "anchor": "e-002",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-002"
+  },
+  {
+   "id": "osos/E-003",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "general",
+   "status": "dropped",
+   "outcome": "dropped",
+   "title": "Numbered projects (project #0, project #1)",
+   "started": "2026-12-09T12:49:59",
+   "decided": "2026-12-09T19:28:26",
+   "commits": [
+    "0ef4bcf",
+    "3cb9fc5",
+    "dcdadfc",
+    "73dcb6a"
+   ],
+   "anchor": "e-003",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-003"
+  },
+  {
+   "id": "osos/E-004",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "dropped",
+   "outcome": "dropped",
+   "title": "Explainers with one tab per audience level",
+   "started": "2026-12-09T13:09:07",
+   "decided": "2026-12-09T18:37:46",
+   "commits": [
+    "0ef4bcf",
+    "3ac331e",
+    "b4cac88",
+    "wlf-propaganda:4a4f0ac"
+   ],
+   "anchor": "e-004",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-004"
+  },
+  {
+   "id": "osos/E-005",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "dropped",
+   "outcome": "dropped",
+   "title": "A hand-copied Farsi site",
+   "started": "2026-12-09T13:09:07",
+   "decided": "2026-12-09T16:37:07",
+   "commits": [
+    "0ef4bcf",
+    "3cb9fc5",
+    "f566bcd"
+   ],
+   "anchor": "e-005",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-005"
+  },
+  {
+   "id": "osos/E-006",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "general",
+   "status": "dropped",
+   "outcome": "dropped",
+   "title": "Decorative images, share cards and a silent slideshow video",
+   "started": "2026-12-09T13:09:20",
+   "decided": "2026-12-09T19:11:14",
+   "commits": [
+    "0ef4bcf",
+    "3ac331e",
+    "b4cac88"
+   ],
+   "anchor": "e-006",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-006"
+  },
+  {
+   "id": "osos/E-007",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "dropped",
+   "outcome": "dropped",
+   "title": "A separate Learn view for non-technical readers",
+   "started": "2026-12-09T13:13:29",
+   "decided": "2026-12-09T19:14:50",
+   "commits": [
+    "0ef4bcf",
+    "3ac331e",
+    "b4cac88"
+   ],
+   "anchor": "e-007",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-007"
+  },
+  {
+   "id": "osos/E-008",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "dropped",
+   "outcome": "dropped",
+   "title": "Project cards in a grid",
+   "started": "2026-12-09T13:19:31",
+   "decided": "2026-12-09T21:11:32",
+   "commits": [
+    "3cb9fc5",
+    "0347ea8",
+    "8159130"
+   ],
+   "anchor": "e-008",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-008"
+  },
+  {
+   "id": "osos/E-009",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "dropped",
+   "outcome": "dropped",
+   "title": "Projects listed in the wiki sidebar",
+   "started": "2026-12-09T13:19:31",
+   "decided": "2026-12-09T19:43:02",
+   "commits": [
+    "3cb9fc5",
+    "546ca02"
+   ],
+   "anchor": "e-009",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-009"
+  },
+  {
+   "id": "osos/E-010",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "in-progress",
+   "outcome": "in-progress",
+   "title": "Overleaf Community Edition as the editor",
+   "started": "2026-12-09T14:22:18",
+   "decided": null,
+   "commits": [
+    "f5329fd"
+   ],
+   "anchor": "e-010",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-010"
+  },
+  {
+   "id": "osos/E-011",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "general",
+   "status": "kept",
+   "outcome": "kept",
+   "title": "Audience levels from a method (PIAAC and plain language)",
+   "started": "2026-12-09T17:00:15",
+   "decided": "2026-12-09",
+   "commits": [
+    "0654231",
+    "b4cac88"
+   ],
+   "anchor": "e-011",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-011"
+  },
+  {
+   "id": "osos/E-012",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "kept",
+   "outcome": "kept",
+   "title": "A read-only MCP server for AI assistants",
+   "started": "2026-12-09T17:00:15",
+   "decided": null,
+   "commits": [
+    "baf5c6b",
+    "5282c17",
+    "73dcb6a"
+   ],
+   "anchor": "e-012",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-012"
+  },
+  {
+   "id": "osos/E-013",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "dropped",
+   "outcome": "dropped",
+   "title": "Static idea maps drawn with Graphviz",
+   "started": "2026-12-09T19:58:09",
+   "decided": "2026-12-09T20:18:05",
+   "commits": [
+    "73dcb6a",
+    "8565f1a",
+    "0347ea8"
+   ],
+   "anchor": "e-013",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-013"
+  },
+  {
+   "id": "osos/E-014",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "changed",
+   "outcome": "changed",
+   "title": "Explorer map layout: force layout, then project hubs, then semantic zoom",
+   "started": "2026-12-09T20:18:50",
+   "decided": "2026-12-09T21:57:46",
+   "commits": [
+    "0347ea8",
+    "cc8ebfb",
+    "8159130"
+   ],
+   "anchor": "e-014",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-014"
+  },
+  {
+   "id": "osos/E-015",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "general",
+   "status": "kept",
+   "outcome": "kept",
+   "title": "A wiki seed of main scientific topics from Wikipedia",
+   "started": "2026-12-09T21:52:00",
+   "decided": "2026-12-09",
+   "commits": [
+    "e8b1c9e"
+   ],
+   "anchor": "e-015",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-015"
+  },
+  {
+   "id": "osos/E-016",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "in-progress",
+   "outcome": "in-progress",
+   "title": "MediaWiki for the wiki layer (trial)",
+   "started": "2026-12-09T22:01:48",
+   "decided": null,
+   "commits": [
+    "e8b1c9e",
+    "0d65442"
+   ],
+   "anchor": "e-016",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-016"
+  },
+  {
+   "id": "osos/E-017",
+   "type": "exploration",
+   "kind": "exploration",
+   "scope": "osos",
+   "audience": "technical",
+   "status": "in-progress",
+   "outcome": "in-progress",
+   "title": "A custom reader for the wiki layer (trial)",
+   "started": "2026-12-09T22:01:48",
+   "decided": null,
+   "commits": [
+    "e8b1c9e",
+    "866b193"
+   ],
+   "anchor": "e-017",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/explorations/#e-017"
   }
  ],
  "links": [
@@ -3817,6 +4154,46 @@
    "from": "osos/I-005",
    "type": "addresses",
    "to": "osos/Q-011"
+  },
+  {
+   "from": "osos/E-004",
+   "type": "relates-to",
+   "to": "osos/P-004"
+  },
+  {
+   "from": "osos/E-005",
+   "type": "relates-to",
+   "to": "osos/P-001"
+  },
+  {
+   "from": "osos/E-006",
+   "type": "relates-to",
+   "to": "osos/P-005"
+  },
+  {
+   "from": "osos/E-006",
+   "type": "relates-to",
+   "to": "video-explanations"
+  },
+  {
+   "from": "osos/E-007",
+   "type": "relates-to",
+   "to": "osos/P-004"
+  },
+  {
+   "from": "osos/E-009",
+   "type": "relates-to",
+   "to": "osos/P-006"
+  },
+  {
+   "from": "osos/E-013",
+   "type": "relates-to",
+   "to": "osos/P-007"
+  },
+  {
+   "from": "osos/E-016",
+   "type": "relates-to",
+   "to": "osos/E-017"
   },
   {
    "from": "osos/I-006",
@@ -5887,6 +6264,176 @@
    "from": "case/iran",
    "type": "case-of",
    "to": "topic/woman-life-freedom"
+  },
+  {
+   "from": "osos/E-001",
+   "type": "tested",
+   "to": "osos/D-010"
+  },
+  {
+   "from": "osos/E-001",
+   "type": "tested",
+   "to": "osos/Q-002"
+  },
+  {
+   "from": "osos/E-001",
+   "type": "tested",
+   "to": "collaborative-editor"
+  },
+  {
+   "from": "osos/E-002",
+   "type": "tested",
+   "to": "osos/D-007"
+  },
+  {
+   "from": "osos/E-002",
+   "type": "led-to",
+   "to": "osos/D-007"
+  },
+  {
+   "from": "osos/E-002",
+   "type": "led-to",
+   "to": "osos/D-011"
+  },
+  {
+   "from": "osos/E-003",
+   "type": "tested",
+   "to": "osos/D-004"
+  },
+  {
+   "from": "osos/E-003",
+   "type": "led-to",
+   "to": "osos/D-014"
+  },
+  {
+   "from": "osos/E-004",
+   "type": "tested",
+   "to": "osos/D-007"
+  },
+  {
+   "from": "osos/E-004",
+   "type": "tested",
+   "to": "osos/D-001"
+  },
+  {
+   "from": "osos/E-004",
+   "type": "led-to",
+   "to": "osos/D-011"
+  },
+  {
+   "from": "osos/E-005",
+   "type": "led-to",
+   "to": "osos/D-008"
+  },
+  {
+   "from": "osos/E-006",
+   "type": "led-to",
+   "to": "osos/D-012"
+  },
+  {
+   "from": "osos/E-007",
+   "type": "led-to",
+   "to": "osos/D-011"
+  },
+  {
+   "from": "osos/E-008",
+   "type": "tested",
+   "to": "osos/D-023"
+  },
+  {
+   "from": "osos/E-009",
+   "type": "led-to",
+   "to": "osos/D-014"
+  },
+  {
+   "from": "osos/E-009",
+   "type": "led-to",
+   "to": "osos/D-015"
+  },
+  {
+   "from": "osos/E-010",
+   "type": "tested",
+   "to": "osos/Q-002"
+  },
+  {
+   "from": "osos/E-010",
+   "type": "tested",
+   "to": "collaborative-editor"
+  },
+  {
+   "from": "osos/E-011",
+   "type": "tested",
+   "to": "osos/Q-001"
+  },
+  {
+   "from": "osos/E-011",
+   "type": "led-to",
+   "to": "osos/D-001"
+  },
+  {
+   "from": "osos/E-011",
+   "type": "led-to",
+   "to": "osos/D-011"
+  },
+  {
+   "from": "osos/E-012",
+   "type": "tested",
+   "to": "osos/I-001"
+  },
+  {
+   "from": "osos/E-013",
+   "type": "tested",
+   "to": "osos/D-013"
+  },
+  {
+   "from": "osos/E-013",
+   "type": "tested",
+   "to": "osos/I-010"
+  },
+  {
+   "from": "osos/E-013",
+   "type": "led-to",
+   "to": "osos/D-023"
+  },
+  {
+   "from": "osos/E-014",
+   "type": "tested",
+   "to": "osos/D-023"
+  },
+  {
+   "from": "osos/E-014",
+   "type": "tested",
+   "to": "osos/I-010"
+  },
+  {
+   "from": "osos/E-015",
+   "type": "tested",
+   "to": "osos/I-016"
+  },
+  {
+   "from": "osos/E-015",
+   "type": "tested",
+   "to": "proposal/wiki-import"
+  },
+  {
+   "from": "osos/E-016",
+   "type": "tested",
+   "to": "osos/D-005"
+  },
+  {
+   "from": "osos/E-016",
+   "type": "tested",
+   "to": "osos/D-024"
+  },
+  {
+   "from": "osos/E-017",
+   "type": "tested",
+   "to": "osos/D-005"
+  },
+  {
+   "from": "osos/E-017",
+   "type": "tested",
+   "to": "osos/D-024"
   }
  ],
  "views": [
@@ -5897,35 +6444,35 @@
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "video-explanations",
+    "osos/D-011",
+    "osos/D-023",
     "osos/I-016",
+    "osos/D-024",
+    "osos/D-001",
+    "osos/D-007",
+    "osos/D-013",
     "osos/I-003",
     "osos/I-007",
-    "osos/D-013",
-    "osos/D-023",
-    "osos/D-024",
     "osos/I-006",
+    "osos/I-010",
     "osos/I-015",
+    "osos/P-005",
     "osos/Q-012",
     "osos/Q-013",
-    "osos/D-001",
-    "osos/D-011",
+    "osos/D-014",
     "osos/D-018",
     "osos/I-002",
     "osos/I-008",
     "osos/I-012",
-    "osos/P-005",
+    "osos/P-006",
+    "osos/Q-001",
     "osos/Q-011",
     "osos/Q-016",
     "osos/D-003",
-    "osos/D-007",
+    "osos/D-012",
     "osos/D-017",
     "osos/I-004",
-    "osos/I-009",
-    "osos/I-010",
-    "osos/I-013",
-    "osos/I-014",
-    "osos/P-006",
-    "osos/Q-001"
+    "osos/I-009"
    ],
    "total": 55
   },
@@ -5937,9 +6484,9 @@
    "nodes": [
     "osos/Q-012",
     "osos/Q-013",
+    "osos/Q-001",
     "osos/Q-011",
     "osos/Q-016",
-    "osos/Q-001",
     "osos/Q-009",
     "osos/Q-005",
     "osos/Q-014",
@@ -5950,16 +6497,16 @@
     "osos/Q-010",
     "video-explanations",
     "osos/I-016",
+    "osos/D-001",
+    "osos/D-007",
     "osos/I-003",
     "osos/I-007",
     "osos/I-006",
-    "osos/D-001",
+    "osos/P-005",
     "osos/D-018",
     "osos/I-008",
     "osos/I-012",
-    "osos/P-005",
     "osos/D-003",
-    "osos/D-007",
     "osos/I-004",
     "osos/I-013",
     "osos/I-005"
@@ -5974,19 +6521,19 @@
    "nodes": [
     "osos/P-005",
     "osos/P-006",
-    "wlf-propaganda/P-001",
     "osos/P-004",
+    "wlf-propaganda/P-001",
     "osos/P-007",
     "osos/P-001",
     "video-explanations",
     "proposal/wlf-research-methodology",
     "proposal/wlf-labelling",
-    "osos/D-023",
     "osos/D-011",
-    "osos/Q-016",
+    "osos/D-023",
     "osos/D-014",
-    "osos/Q-014",
-    "osos/D-015"
+    "osos/Q-016",
+    "osos/D-015",
+    "osos/Q-014"
    ],
    "total": 15
   },
@@ -6000,23 +6547,23 @@
     "osos/I-003",
     "osos/I-007",
     "osos/I-006",
+    "osos/I-010",
     "osos/I-015",
     "osos/I-002",
     "osos/I-008",
     "osos/I-012",
     "osos/I-004",
     "osos/I-009",
-    "osos/I-010",
     "osos/I-013",
     "osos/I-014",
+    "osos/I-001",
     "osos/I-005",
     "osos/I-011",
-    "osos/I-001",
     "proposal/wiki-import",
     "proposal/digital-democracy-iran",
-    "osos/D-013",
     "osos/D-023",
     "osos/D-024",
+    "osos/D-013",
     "osos/Q-012",
     "osos/Q-013",
     "osos/D-018",
@@ -6033,36 +6580,36 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
-    "osos/D-013",
+    "osos/D-011",
     "osos/D-023",
     "osos/D-024",
     "osos/D-001",
-    "osos/D-011",
+    "osos/D-007",
+    "osos/D-013",
+    "osos/D-014",
     "osos/D-018",
     "osos/D-003",
-    "osos/D-007",
-    "osos/D-017",
     "osos/D-012",
-    "osos/D-014",
+    "osos/D-017",
+    "osos/D-004",
+    "osos/D-015",
     "osos/D-020",
     "osos/D-021",
     "osos/D-022",
-    "osos/D-004",
-    "osos/D-015",
     "osos/D-019",
     "osos/D-002",
     "osos/D-016",
     "osos/I-016",
+    "osos/I-010",
     "osos/Q-013",
     "osos/I-002",
     "osos/I-012",
-    "osos/I-010",
-    "osos/I-013",
-    "osos/I-014",
     "osos/P-006",
     "osos/Q-001",
-    "osos/I-011",
-    "osos/P-004"
+    "osos/I-013",
+    "osos/I-014",
+    "osos/P-004",
+    "osos/P-007"
    ],
    "total": 32
   },
@@ -6075,33 +6622,33 @@
     "osos",
     "collaborative-editor",
     "video-explanations",
+    "osos/D-011",
+    "osos/D-023",
     "osos/I-016",
+    "osos/D-024",
+    "osos/D-001",
+    "osos/D-007",
+    "osos/D-013",
     "osos/I-003",
     "osos/I-007",
-    "osos/D-013",
-    "osos/D-023",
-    "osos/D-024",
     "osos/I-006",
+    "osos/I-010",
     "osos/I-015",
+    "osos/P-005",
+    "osos/Q-002",
     "osos/Q-012",
     "osos/Q-013",
-    "osos/D-001",
-    "osos/D-011",
+    "osos/D-014",
     "osos/D-018",
     "osos/I-002",
     "osos/I-008",
     "osos/I-012",
-    "osos/P-005",
+    "osos/P-006",
+    "osos/Q-001",
     "osos/Q-011",
     "osos/Q-016",
     "osos/D-003",
-    "osos/D-006",
-    "osos/D-007",
-    "osos/D-017",
-    "osos/I-004",
-    "osos/I-009",
-    "osos/I-010",
-    "osos/I-013"
+    "osos/D-005"
    ],
    "total": 68
   },
@@ -6217,8 +6764,8 @@
     "topic/science-communication",
     "topic/computational-propaganda",
     "topic/data-annotation",
-    "topic/large-language-models",
     "osos/I-016",
+    "topic/large-language-models",
     "topic/persuasion",
     "case/iran",
     "topic/iranian-studies",
@@ -6232,11 +6779,11 @@
     "topic/research-methods",
     "wlf-propaganda/P-001",
     "claim/llm-hallucination",
+    "osos/E-015",
     "topic/privacy",
-    "claim/claude-prices-2026-12",
-    "claim/enwiki-dump-size"
+    "claim/claude-prices-2026-12"
    ],
-   "total": 39
+   "total": 40
   },
   {
    "key": "works",

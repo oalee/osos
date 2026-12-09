@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:45+0000\n"
+"POT-Creation-Date: 2026-12-09 22:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -114,8 +114,8 @@ msgstr ""
 #: proposals/wiki-import/wiki-import.md
 #, no-wrap
 msgid ""
-"| **A** | Main topics and the disciplines they belong to | about 100 | $2 to"
-" $33 | €0 (current server) | 42 to 83 h | MyST pages, as now |\n"
+"| **A** | Main topics and the disciplines they belong to | about 100 | \\$2 "
+"to \\$33 | €0 (current server) | 42 to 83 h | MyST pages, as now |\n"
 msgstr ""
 
 #. type: Plain text
@@ -123,8 +123,8 @@ msgstr ""
 #, no-wrap
 msgid ""
 "| **B** | A science subset chosen from Wikidata and Wikipedia's vital "
-"articles | about 5,000 (C5, C6) | $32 to $1,010 | €0 to €204 | 210 to 420 h "
-"(10 % sample) | Pages generated from data, not MyST |\n"
+"articles | about 5,000 (C5, C6) | \\$32 to \\$1,010 | €0 to €204 | 210 to "
+"420 h (10 % sample) | Pages generated from data, not MyST |\n"
 msgstr ""
 
 #. type: Plain text
@@ -132,9 +132,9 @@ msgstr ""
 #, no-wrap
 msgid ""
 "| **C** | All science and scholarly articles | 1.1 to 1.8 million (C4) | "
-"$5,700 to $334,000 if done for all; far less if made on demand | €204 to "
-"€1,026 | 190 to 5,900 h (0.1 to 1 % sample) | On-demand rendering or a wiki "
-"engine |\n"
+"\\$5,700 to \\$334,000 if done for all; far less if made on demand | €204 to"
+" €1,026 | 190 to 5,900 h (0.1 to 1 % sample) | On-demand rendering or a wiki"
+" engine |\n"
 msgstr ""
 
 #. type: Plain text

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:45+0000\n"
+"POT-Creation-Date: 2026-12-09 22:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -15,8 +15,9 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: projects/wlf-propaganda/wlf-overview.md
-#, no-wrap
-msgid "Project #1: Propaganda on Twitter around Woman Life Freedom"
+#, fuzzy, no-wrap
+#| msgid "Project #1: Propaganda on Twitter around Woman Life Freedom"
+msgid "Propaganda on Twitter around Woman Life Freedom"
 msgstr "پروژه‌ی شماره‌ی ۱: پروپاگاندا در توییتر پیرامون زن زندگی آزادی"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
@@ -36,12 +37,16 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-overview.md
-#, no-wrap
+#, fuzzy
+#| msgid ""
+#| "**One-liner.** This study uses hashtags and word patterns to find the "
+#| "political groups active on Persian Twitter around the Woman Life Freedom "
+#| "movement, and to see how they used propaganda techniques and shaped the "
+#| "conversation over time.\n"
 msgid ""
-"**One-liner.** This study uses hashtags and word patterns to find the "
-"political groups active on Persian Twitter around the Woman Life Freedom "
-"movement, and to see how they used propaganda techniques and shaped the "
-"conversation over time.\n"
+"This study uses hashtags and word patterns to find the political groups "
+"active on Persian Twitter around the Woman Life Freedom movement, and to see"
+" how they used propaganda techniques and shaped the conversation over time."
 msgstr ""
 "**خلاصه‌ی یک‌خطی.** این پژوهش با هشتگ‌ها و الگوهای واژگانی گروه‌های سیاسی "
 "فعال در توییتر فارسی پیرامون جنبش زن زندگی آزادی را پیدا می‌کند و می‌بیند "
@@ -68,7 +73,7 @@ msgstr ""
 #: projects/wlf-propaganda/wlf-overview.md
 msgid ""
 "[Explainer](wlf-explainer.md): the plain-language version. Start here. It is"
-" written for a curious 15-year-old."
+" written in plain language for readers new to the topic."
 msgstr ""
 
 #. type: Bullet: '- '
