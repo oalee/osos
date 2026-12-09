@@ -232,7 +232,7 @@ def site_tr(lang):
 
 
 def add_banner(text, lang, tr):
-    box = ":::{important} %s\n%s\n:::\n" % (tr.get(BANNER["title"], BANNER["title"]), tr.get(BANNER["body"], BANNER["body"]))
+    box = ":::{important} %s\n:class: osos-testing\n%s\n:::\n" % (tr.get(BANNER["title"], BANNER["title"]), tr.get(BANNER["body"], BANNER["body"]))
     fm, rest = split_frontmatter(text)
     m = re.search(r"^# .*$", rest, flags=re.M)
     if not m:

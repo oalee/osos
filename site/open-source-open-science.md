@@ -43,7 +43,6 @@ OSOS is an early draft. Some of this exists today, such as the public history an
 - Read the [Vision](vision.md) for what we want to make possible.
 - Read the [Ideas and decisions](decisions.md) to see why things are done this way.
 
-**Next:** [Projects](projects.md)
 
 <!-- provenance-footer -->
 ---

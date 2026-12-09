@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 20:30+0000\n"
+"POT-Creation-Date: 2026-12-09 20:44+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -158,12 +158,6 @@ msgstr ""
 msgid ""
 "Read the [Ideas and decisions](decisions.md) to see why things are done this"
 " way."
-msgstr ""
-
-#. type: Plain text
-#: open-source-open-science.md
-#, no-wrap
-msgid "**Next:** [Projects](projects.md)\n"
 msgstr ""
 
 #. type: Plain text

@@ -59,6 +59,8 @@ A project is a unit of work with its own Git repository. Projects are **peers li
 - **Required sections on every project page:** Proposal, Deliverables (measurable, each with a measure, a due date and a status), Status (idea, proposal, active, paused, done), Repository, Related projects, Finances.
 - **Relation types:** `depends-on` (cannot finish without the other), `supports` (produces something the other uses), `part-of` (true nesting only), `relates-to` (weak, rare).
 
+**Proposals are for everyone.** Anyone, not only experts, can propose an idea or a project through an easy guided form with plain questions: what problem, why it matters, what to do, what would show it worked, what it costs, what backs it up (sources), what could go wrong, what is still open. A proposal is a legitimate research or grant proposal in structure (citations, backing, arguments, counter-arguments, questions, measurable deliverables, cost estimate), open (CC-BY) and versioned in Git. It moves idea → proposal → project and connects to the map and, later, to a deliberation (section 1a).
+
 Current projects:
 
 | Slug | Title | Status | Relations |

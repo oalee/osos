@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 20:30+0000\n"
+"POT-Creation-Date: 2026-12-09 20:44+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -231,12 +231,6 @@ msgstr ""
 #, no-wrap
 msgid "References"
 msgstr "منبع‌ها"
-
-#. type: Plain text
-#: what-is-open-science.md
-#, no-wrap
-msgid "**Next:** [What is open source?](what-is-open-source.md)\n"
-msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text

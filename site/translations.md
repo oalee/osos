@@ -15,12 +15,12 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 845 sentences translated (845 of them AI drafts not yet reviewed by a person, 0 reviewed), 185 fuzzy, 1474 untranslated.
+Whole language: 845 sentences translated (845 of them AI drafts not yet reviewed by a person, 0 reviewed), 185 fuzzy, 1470 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
 | [index.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/index.po) | 3 / 6 / 7 | 3 | 0 |
-| [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-science.po) | 2 / 6 / 20 | 2 | 0 |
+| [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-science.po) | 2 / 6 / 19 | 2 | 0 |
 | [projects.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects.po) | 17 / 0 / 1 | 17 | 0 |
 | [projects/osos/osos-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-overview.po) | 4 / 1 / 8 | 4 | 0 |
 | [projects/osos/osos-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-explainer.po) | 2 / 7 / 12 | 2 | 0 |
@@ -44,7 +44,7 @@ Whole language: 845 sentences translated (845 of them AI drafts not yet reviewed
 | [about.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/about.po) | 28 / 0 / 0 | 28 | 0 |
 | [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 49 / 3 / 0 | 49 | 0 |
 
-Not translated yet (shown in English, with a notice): 13 pages, 956 sentences. Pages: `what-is-science.md`, `what-is-open-source.md`, `open-source-open-science.md`, `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `idea-map.md`, `vision.md`, `translations.md`, `provenance.md`.
+Not translated yet (shown in English, with a notice): 13 pages, 953 sentences. Pages: `what-is-science.md`, `what-is-open-source.md`, `open-source-open-science.md`, `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `idea-map.md`, `vision.md`, `translations.md`, `provenance.md`.
 
 
 The interface words of the site theme (search, menu, buttons, table-of-contents labels) are produced by the theme and stay in English on every page; only the page content is translated.

@@ -86,4 +86,4 @@ Next: open [OSOS Explorer](https://ososcience.duckdns.org/explore/#/map), or rea
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5), coordinated by claude-opus-5-5 · prompt record pending · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5), coordinated by claude-opus-5-5, from [prompt 32](/provenance/prompts/32-w6-idea-map-and-project-graph.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map.md) · [AI provenance](provenance.md)*

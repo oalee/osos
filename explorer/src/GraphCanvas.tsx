@@ -66,13 +66,13 @@ export function GraphCanvas({ data, ids, selected, focus, dark, membership, onSe
       labels.set(id, { w: Math.max(...ls.map((t) => mc.measureText(t).width)) + 6, h: ls.length * ((narrow ? 12 : 14) + 2) + 6 });
     }
     const pos = layoutMap(ids.map((id) => { const n = data.nodes.get(id)!; return { id, scope: n.scope, project: n.type === "project" }; }), edges,
-      Math.min(1.8, Math.max(0.5, box.current.clientWidth / Math.max(box.current.clientHeight, 1))), labels, box.current.clientWidth, box.current.clientHeight);
+      Math.min(1.8, Math.max(0.5, box.current.clientWidth / Math.max(box.current.clientHeight, 1))), labels, narrow, box.current.clientWidth, box.current.clientHeight);
     ids.forEach((id) => {
       const n = data.nodes.get(id)!;
       const deg = [...(data.adj.get(id) ?? [])].filter((x) => idset.has(x)).length;
       g.addNode(id, {
         x: pos.get(id)!.x, y: -pos.get(id)!.y,
-        label: nodeLabel(n), size: n.type === "project" ? (narrow ? 14 : 18) : 6 + Math.min(Math.sqrt(deg) * 1.6, 5), hub: n.type === "project",
+        label: nodeLabel(n), size: n.type === "project" ? (narrow ? 13 : 17) : 6 + Math.min(Math.sqrt(deg) * 1.6, 5), hub: n.type === "project",
         color: KIND_COLOR[n.kind][dark ? 1 : 0], forceLabel: n.type === "project" || id === focus, zIndex: n.type === "project" ? 2 : 1,
       });
     });
@@ -90,7 +90,7 @@ export function GraphCanvas({ data, ids, selected, focus, dark, membership, onSe
       sigma = new Sigma(g, box.current, {
         renderEdgeLabels: false, defaultEdgeType: "arrow", edgeProgramClasses: { arrow: EdgeArrowProgram, line: EdgeLineProgram },
         labelFont: FONT, labelSize: 12, labelWeight: "500", labelColor: { color: dark ? "#e6e8ec" : "#1c2230" },
-        labelDensity: 1, labelGridCellSize: 90, labelRenderedSizeThreshold: 14, stagePadding: narrow ? 40 : 84,
+        labelDensity: 1, labelGridCellSize: 90, labelRenderedSizeThreshold: 14, stagePadding: narrow ? 52 : 84,
         defaultDrawNodeLabel: (ctx, d, st) => {
           if (!(d as { hub?: boolean }).hub) return drawDiscNodeLabel(ctx, d, st);
           const size = narrow ? 12 : 14;

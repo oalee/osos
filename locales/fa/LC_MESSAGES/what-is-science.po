@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 20:30+0000\n"
+"POT-Creation-Date: 2026-12-09 20:44+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -175,12 +175,6 @@ msgid ""
 "But there is a catch. Most of this checking happens out of sight. You see "
 "the finished paper, not the doubts, the errors found or the corrections. The"
 " next page shows how open science tries to fix that."
-msgstr ""
-
-#. type: Plain text
-#: what-is-science.md
-#, no-wrap
-msgid "**Next:** [What is open science?](what-is-open-science.md)\n"
 msgstr ""
 
 #. type: Plain text

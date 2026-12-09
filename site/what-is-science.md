@@ -51,7 +51,6 @@ A real example: for many years doctors thought stomach ulcers were caused by str
 
 But there is a catch. Most of this checking happens out of sight. You see the finished paper, not the doubts, the errors found or the corrections. The next page shows how open science tries to fix that.
 
-**Next:** [What is open science?](what-is-open-science.md)
 
 <!-- provenance-footer -->
 ---

@@ -42,7 +42,6 @@ Git works on any text. That means papers, decisions and web pages can have the s
 
 You do not need to use Git to read OSOS. But every page on this site links to its history in Git, so you can check it if you want.
 
-**Next:** [Why both: open science and open source](open-source-open-science.md)
 
 <!-- provenance-footer -->
 ---

@@ -253,7 +253,9 @@ def views(nodes, links, g):
 
 
 # ---------------------------------------------------------------------------------------------- page
-FOOT = ("\n<!-- provenance-footer -->\n---\n\n*Made with AI (model claude-sonnet-5-5), coordinated by claude-opus-5-5 · prompt record pending · "
+PROMPT = "provenance/prompts/32-w6-idea-map-and-project-graph.md"   # the prompt that made this page; the footer links it
+assert os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), PROMPT)), "idea-map prompt file missing: " + PROMPT
+FOOT = ("\n<!-- provenance-footer -->\n---\n\n*Made with AI (model claude-sonnet-5-5), coordinated by claude-opus-5-5, from [prompt 32](/" + PROMPT + ") · "
         "not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/%s.md) · "
         "[AI provenance](provenance.md)*\n")
 EXPLORE = "https://ososcience.duckdns.org/explore/"
@@ -282,7 +284,7 @@ def relations(nodes, links, k):
 def page_md(nodes, links):
     keep = [k for k, n in nodes.items() if n["type"] == "project" or n["audience"] == "general"]
     o = ["---\ntitle: \"Idea map\"\noptions:\n  provenance:\n    made_by: \"AI: claude-sonnet-5-5, coordinated by claude-opus-5-5\"\n"
-         "    prompt: provenance/prompts/32-w6-idea-map-and-project-graph.md\n    human_reviewed: false\n---\n\n# Idea map\n\n",
+         "    prompt: " + PROMPT + "\n    human_reviewed: false\n---\n\n# Idea map\n\n",
          "**The idea map is interactive now. [Open it in OSOS Explorer](%s#/map): drag, zoom, search, and click any question, problem, idea, decision or project.**\n\n" % EXPLORE,
          "This page is the plain list of the same items and links. It works without scripts. The static pictures were retired because they were only a screenshot ([osos/P-007](decisions.md#p-007), [osos/D-023](decisions.md#d-023)).\n\n",
          "Sign-up is closed for now, so you cannot add an idea yourself. Ideas reach the author directly, and the author records them here with credit ([osos/Q-013](decisions.md#q-013)).\n\n",

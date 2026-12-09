@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 20:30+0000\n"
+"POT-Creation-Date: 2026-12-09 20:44+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -145,14 +145,6 @@ msgstr ""
 msgid ""
 "You do not need to use Git to read OSOS. But every page on this site links "
 "to its history in Git, so you can check it if you want."
-msgstr ""
-
-#. type: Plain text
-#: what-is-open-source.md
-#, no-wrap
-msgid ""
-"**Next:** [Why both: open science and open source](open-source-open-"
-"science.md)\n"
 msgstr ""
 
 #. type: Plain text

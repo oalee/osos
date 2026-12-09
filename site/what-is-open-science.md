@@ -56,7 +56,6 @@ Definitions do not all agree. Some authors say a definition about knowledge alon
 :filter: docname in docnames
 ```
 
-**Next:** [What is open source?](what-is-open-source.md)
 
 <!-- provenance-footer -->
 ---

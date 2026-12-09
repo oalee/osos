@@ -9,7 +9,9 @@ export interface LNode { id: string; scope: string; project: boolean }
 // room the label needs under the hub in graph units
 export interface LabelBox { w: number; h: number }
 type XY = { x: number; y: number };
-const REC_R = 24, HUB_R = 46, GAP = 70;
+
+
+let REC_R = 13, HUB_R = 28, GAP = 36; // pixel-like units: the layout is built at screen size, the camera then fits it
 
 function hash(s: string) {
   let h = 2166136261;
@@ -46,7 +48,7 @@ function localLayout(gr: Group, edges: [string, string][], lab: LabelBox | undef
   g.addNode(HUB, { x: 0, y: 0, fixed: true, size: 10 });
   const ms = [...gr.members].sort();
   ms.forEach((id, i) => {
-    const a = i * 2.39996 + hash(id) * 0.4, r = 110 + 48 * Math.sqrt(i);
+    const a = i * 2.39996 + hash(id) * 0.4, r = HUB_R * 2.5 + REC_R * 2 * Math.sqrt(i);
     g.addNode(id, { x: Math.cos(a) * r, y: Math.sin(a) * r, size: 5 });
     g.addEdge(HUB, id);
   });
@@ -60,7 +62,7 @@ function localLayout(gr: Group, edges: [string, string][], lab: LabelBox | undef
     md = Math.min(md, Math.hypot(P[i].x, P[i].y) / ((HUB_R + REC_R + 26) / (2 * REC_R)));
     for (let j = i + 1; j < P.length; j++) md = Math.min(md, Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y));
   }
-  const k = P.length ? Math.min(3, Math.max(0.4, (2 * REC_R + 4) / Math.max(md, 1e-6))) : 1;
+  const k = P.length ? Math.min(20, Math.max(0.2, (2 * REC_R + 3) / Math.max(md, 1e-6))) : 1;
   gr.pos = new Map();
   if (gr.hub) gr.pos.set(gr.hub, { x: 0, y: 0 });
   for (const q of P) gr.pos.set(q.id, { x: q.x * k, y: q.y * k });
@@ -69,30 +71,31 @@ function localLayout(gr: Group, edges: [string, string][], lab: LabelBox | undef
   // keep the area under the hub free: the hub's (wrapped) label is drawn there
   const zone: string[] = [];
   if (lab) {
-    const half = lab.w / 2 / s, top = HUB_R * 0.0 + 26 / s, bot = (26 + lab.h) / s, step = 16 / s;
+    const half = lab.w / 2 / s, top = HUB_R * 0.6 / s, bot = (HUB_R * 0.6 + lab.h) / s, step = REC_R * 0.9 / s;
     for (let x = -half; x <= half + 1; x += step) for (let y = top; y <= bot + 1; y += step) {
       const id = "\u0000z" + zone.length; zone.push(id); all.set(id, { x, y: -y });
     }
   }
-  const zr = 9 / s, fixed = (id: string) => id === HUB || id === gr.hub || id.startsWith("\u0000z");
-  separate(all, (id) => (id === HUB || id === gr.hub ? HUB_R + 22 : id.startsWith("\u0000z") ? zr : REC_R), fixed);
+  const zr = REC_R * 0.6 / s, fixed = (id: string) => id === HUB || id === gr.hub || id.startsWith("\u0000z");
+  separate(all, (id) => (id === HUB || id === gr.hub ? HUB_R + 8 : id.startsWith("\u0000z") ? zr : REC_R), fixed);
   zone.forEach((z) => all.delete(z));
   if (!gr.hub) all.delete(HUB);
   gr.pos = all;
   let R = HUB_R + 30;
   for (const p of all.values()) R = Math.max(R, Math.hypot(p.x, p.y) + REC_R + 8);
-  if (lab) R = Math.max(R, Math.hypot(lab.w / 2 / s, (26 + lab.h) / s) + 10);
+  if (lab) R = Math.max(R, Math.hypot(lab.w / 2 / s, (HUB_R * 0.6 + lab.h) / s) + 10);
   gr.R = R;
 }
 
-export function layoutMap(nodes: LNode[], edges: [string, string][], aspect: number, labels: Map<string, LabelBox>, viewW: number, viewH: number): Map<string, XY> {
-  let s = 0.25, out = new Map<string, XY>();
-  for (let it = 0; it < 3; it++) {
+export function layoutMap(nodes: LNode[], edges: [string, string][], aspect: number, labels: Map<string, LabelBox>, narrow: boolean, viewW: number, viewH: number): Map<string, XY> {
+  REC_R = narrow ? 9 : 13; HUB_R = narrow ? 20 : 28; GAP = narrow ? 26 : 36;
+  let s = 1, out = new Map<string, XY>();
+  for (let it = 0; it < 4; it++) {
     out = layoutOnce(nodes, edges, aspect, labels, s);
     const xs = [...out.values()].map((p) => p.x), ys = [...out.values()].map((p) => p.y);
-    const ext = Math.max(Math.max(...xs) - Math.min(...xs), 1), eyt = Math.max(Math.max(...ys) - Math.min(...ys), 1);
-    const ns = Math.min((viewW - 90) / ext, (viewH - 110) / eyt);
-    if (Math.abs(ns - s) / s < 0.08) break;
+    // the camera shrinks the layout to fit; labels do not shrink, so the room they need grows by 1/s
+    const ns = Math.max(0.45, Math.min(1, (viewW - 130) / Math.max(Math.max(...xs) - Math.min(...xs), 1), (viewH - 110) / Math.max(Math.max(...ys) - Math.min(...ys), 1)));
+    if (Math.abs(ns - s) < 0.04) break;
     s = ns;
   }
   return out;
@@ -141,11 +144,12 @@ function layoutOnce(nodes: LNode[], edges: [string, string][], aspect: number, l
       const a = ((acc + g.R + GAP / 2) / arc) * Math.PI * 2 - Math.PI / 2;
       acc += 2 * g.R + GAP;
       const d = Math.max(centre ? centre.R + g.R + GAP * 0.6 : 0, minD, 2 * g.R);
-      put(g, Math.cos(a) * d * sx, Math.sin(a) * d * sy);
+      const dx = Math.cos(a) * sx, dy = Math.sin(a) * sy, t = d / Math.hypot(dx, dy);
+      put(g, dx * t, dy * t);
     });
   }
   // keep hubs apart and clear of each other's records
   const isHub = new Set(nodes.filter((n) => n.project).map((n) => n.id));
-  if (nodes.length <= 800) separate(out, (id) => (isHub.has(id) ? HUB_R + 22 : REC_R), (id) => isHub.has(id), 60);
+  if (nodes.length <= 800) separate(out, (id) => (isHub.has(id) ? HUB_R + 8 : REC_R), (id) => isHub.has(id), 60);
   return out;
 }
