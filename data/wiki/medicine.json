@@ -1,0 +1,55 @@
+{
+ "requested_title": "Medicine",
+ "fetched": "2026-12-09T21:57:29Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Medicine",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Medicine",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Medicine</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q11190",
+  "titles": {
+   "canonical": "Medicine",
+   "normalized": "Medicine",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Medicine</span></span>"
+  },
+  "pageid": 18957,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/The_Doctor_Luke_Fildes_crop.jpg/330px-The_Doctor_Luke_Fildes_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 226
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/84/The_Doctor_Luke_Fildes_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 1536,
+   "height": 1053
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1383979992",
+  "tid": "b288ba75-d972-11f1-8d95-0ee019746580",
+  "timestamp": "2026-11-05T23:43:27Z",
+  "description": "Diagnosis, treatment, and prevention of illness",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Medicine",
+    "revisions": "https://en.wikipedia.org/wiki/Medicine?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Medicine?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Medicine"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Medicine",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Medicine",
+    "edit": "https://en.wikipedia.org/wiki/Medicine?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Medicine"
+   }
+  },
+  "extract": "Medicine is the science and practice of caring for patients, managing the diagnosis, prognosis, prevention, treatment and palliation of their injury or disease, while promoting their health. Medicine encompasses a variety of health care practices which evolved to maintain and restore health through the prevention and treatment of illness and infection. Contemporary medicine applies biomedical sciences, biomedical research, genetics, and medical technology to diagnose, treat, and prevent injury and disease, typically through various pharmaceuticals or surgery, but also through therapies such as psychotherapy, external splints and traction, medical devices, biologics, and ionizing radiation, amongst others.",
+  "extract_html": "<p><b>Medicine</b> is the science and practice of caring for patients, managing the diagnosis, prognosis, prevention, treatment and palliation of their injury or disease, while promoting their health. Medicine encompasses a variety of health care practices which evolved to maintain and restore health through the prevention and treatment of illness and infection. Contemporary medicine applies biomedical sciences, biomedical research, genetics, and medical technology to diagnose, treat, and prevent injury and disease, typically through various pharmaceuticals or surgery, but also through therapies such as psychotherapy, external splints and traction, medical devices, biologics, and ionizing radiation, amongst others.</p>"
+ }
+}

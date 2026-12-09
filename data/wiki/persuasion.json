@@ -1,0 +1,55 @@
+{
+ "requested_title": "Persuasion",
+ "fetched": "2026-12-09T21:58:35Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Persuasion",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Persuasion",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Persuasion</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1231428",
+  "titles": {
+   "canonical": "Persuasion",
+   "normalized": "Persuasion",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Persuasion</span></span>"
+  },
+  "pageid": 24897,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Gnome-network-wireless.svg/330px-Gnome-network-wireless.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 330
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Gnome-network-wireless.svg/60px-Gnome-network-wireless.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 48,
+   "height": 48
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390024734",
+  "tid": "2410914d-f1e7-11f1-bd5b-0e9a1250360a",
+  "timestamp": "2026-12-07T02:37:27Z",
+  "description": "Umbrella term of influence and mode of communication",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Persuasion",
+    "revisions": "https://en.wikipedia.org/wiki/Persuasion?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Persuasion?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Persuasion"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Persuasion",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Persuasion",
+    "edit": "https://en.wikipedia.org/wiki/Persuasion?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Persuasion"
+   }
+  },
+  "extract": "Persuasion is the act of influencing a person's beliefs, attitudes, intentions, motivations, or behavior. Research on persuasion and its affects is of interest to many fields, and is a frequent topic in the specialty of social psychology. Persuasion usually affects the decision making of an individual, and it is aimed at a variety of groups, including consumers, voters, and others.",
+  "extract_html": "<p><b>Persuasion</b> is the act of influencing a person's beliefs, attitudes, intentions, motivations, or behavior. Research on persuasion and its affects is of interest to many fields, and is a frequent topic in the specialty of social psychology. Persuasion usually affects the decision making of an individual, and it is aimed at a variety of groups, including consumers, voters, and others.</p>"
+ }
+}

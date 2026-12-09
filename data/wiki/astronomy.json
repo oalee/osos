@@ -1,0 +1,55 @@
+{
+ "requested_title": "Astronomy",
+ "fetched": "2026-12-09T21:57:27Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Astronomy",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Astronomy",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Astronomy</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q333",
+  "titles": {
+   "canonical": "Astronomy",
+   "normalized": "Astronomy",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Astronomy</span></span>"
+  },
+  "pageid": 50650,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Titan_in_front_of_the_ring_and_Saturn.jpg/330px-Titan_in_front_of_the_ring_and_Saturn.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 309
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/06/Titan_in_front_of_the_ring_and_Saturn.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 1417,
+   "height": 1326
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389340176",
+  "tid": "c969efb6-eecf-11f1-b321-54ac25b43958",
+  "timestamp": "2026-12-03T04:12:43Z",
+  "description": "Scientific study of celestial objects",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Astronomy",
+    "revisions": "https://en.wikipedia.org/wiki/Astronomy?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Astronomy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Astronomy"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Astronomy",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Astronomy",
+    "edit": "https://en.wikipedia.org/wiki/Astronomy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Astronomy"
+   }
+  },
+  "extract": "Astronomy is a natural science that studies celestial objects and the phenomena that occur in the cosmos. It uses mathematics, physics, and chemistry to explain their origin and their overall evolution. Objects of interest include planets, moons, stars, nebulae, galaxies, meteoroids, asteroids, and comets. Relevant phenomena include supernova explosions, gamma ray bursts, quasars, blazars, pulsars, and cosmic microwave background radiation. More generally, astronomy studies everything that originates beyond Earth's atmosphere. Cosmology is the branch of astronomy that studies the universe as a whole.",
+  "extract_html": "<p><b>Astronomy</b> is a natural science that studies celestial objects and the phenomena that occur in the cosmos. It uses mathematics, physics, and chemistry to explain their origin and their overall evolution. Objects of interest include planets, moons, stars, nebulae, galaxies, meteoroids, asteroids, and comets. Relevant phenomena include supernova explosions, gamma ray bursts, quasars, blazars, pulsars, and cosmic microwave background radiation. More generally, astronomy studies everything that originates beyond Earth's atmosphere. Cosmology is the branch of astronomy that studies the universe as a whole.</p>"
+ }
+}

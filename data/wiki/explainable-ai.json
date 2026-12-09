@@ -1,0 +1,45 @@
+{
+ "requested_title": "Explainable_artificial_intelligence",
+ "fetched": "2026-12-09T21:58:19Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Explainable_artificial_intelligence",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Explainable artificial intelligence",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Explainable artificial intelligence</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q40890078",
+  "titles": {
+   "canonical": "Explainable_artificial_intelligence",
+   "normalized": "Explainable artificial intelligence",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Explainable artificial intelligence</span></span>"
+  },
+  "pageid": 54575571,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390342032",
+  "tid": "32ce82e1-f360-11f1-9da7-cf9261f1860c",
+  "timestamp": "2026-12-08T23:36:32Z",
+  "description": "AI whose outputs can be understood by humans",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Explainable_artificial_intelligence",
+    "revisions": "https://en.wikipedia.org/wiki/Explainable_artificial_intelligence?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Explainable_artificial_intelligence?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Explainable_artificial_intelligence"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Explainable_artificial_intelligence",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Explainable_artificial_intelligence",
+    "edit": "https://en.wikipedia.org/wiki/Explainable_artificial_intelligence?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Explainable_artificial_intelligence"
+   }
+  },
+  "extract": "Within artificial intelligence (AI), explainable AI (XAI), generally overlapping with interpretable AI, interpretable machine learning and explainable machine learning (XML), is a field of research that explores methods that provide humans with the ability to exercise intellectual oversight over AI algorithms. The main focus is on the reasoning behind the decisions or predictions made by the AI algorithms, to make them more understandable and transparent. This addresses the need for users to know the safety of the algorithms and scrutinize the automated decision-making in applications. XAI counters the \"black box\" tendency of machine learning, where even the AI's designers cannot explain why it arrived at a specific decision.",
+  "extract_html": "<p>Within artificial intelligence (AI), <b>explainable AI</b> (<b>XAI</b>), generally overlapping with <b>interpretable AI</b>, <b>interpretable machine learning</b> and <b>explainable machine learning</b> (<b>XML</b>), is a field of research that explores methods that provide humans with the ability to exercise intellectual oversight over AI algorithms. The main focus is on the reasoning behind the decisions or predictions made by the AI algorithms, to make them more understandable and transparent. This addresses the need for users to know the safety of the algorithms and scrutinize the automated decision-making in applications. XAI counters the \"black box\" tendency of machine learning, where even the AI's designers cannot explain why it arrived at a specific decision.</p>"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "requested_title": "Ecology",
+ "fetched": "2026-12-09T21:57:42Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Ecology",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Ecology",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Ecology</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q7150",
+  "titles": {
+   "canonical": "Ecology",
+   "normalized": "Ecology",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Ecology</span></span>"
+  },
+  "pageid": 9630,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Bufo_boreas.jpg/330px-Bufo_boreas.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 248
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/7/70/Bufo_boreas.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 604,
+   "height": 453
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390435302",
+  "tid": "e875ef21-f3b1-11f1-8db2-96abfb3bb750",
+  "timestamp": "2026-12-09T09:21:26Z",
+  "description": "Study of organisms and their environment",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Ecology",
+    "revisions": "https://en.wikipedia.org/wiki/Ecology?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Ecology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Ecology"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Ecology",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Ecology",
+    "edit": "https://en.wikipedia.org/wiki/Ecology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Ecology"
+   }
+  },
+  "extract": "Ecology is the natural science which studies the interactions between organisms and their environments. Ecology considers organisms at the community, ecosystem, and biosphere levels. Ecology overlaps with the sciences of biogeography, evolutionary biology, genetics, and ethology.",
+  "extract_html": "<p><b>Ecology</b> is the natural science which studies the interactions between organisms and their environments. Ecology considers organisms at the community, ecosystem, and biosphere levels. Ecology overlaps with the sciences of biogeography, evolutionary biology, genetics, and ethology.</p>"
+ }
+}

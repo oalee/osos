@@ -1,0 +1,55 @@
+{
+ "requested_title": "Open_access",
+ "fetched": "2026-12-09T21:58:05Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Open_access",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Open access",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Open access</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q232932",
+  "titles": {
+   "canonical": "Open_access",
+   "normalized": "Open access",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Open access</span></span>"
+  },
+  "pageid": 381219,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Open_Access_logo_PLoS_transparent.svg/330px-Open_Access_logo_PLoS_transparent.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 516
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Open_Access_logo_PLoS_transparent.svg/960px-Open_Access_logo_PLoS_transparent.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 640,
+   "height": 1000
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390441040",
+  "tid": "650bcc50-f3b8-11f1-b9d1-a177cf9914cd",
+  "timestamp": "2026-12-09T10:07:52Z",
+  "description": "Unrestricted availability of scholarly publications",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Open_access",
+    "revisions": "https://en.wikipedia.org/wiki/Open_access?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Open_access?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Open_access"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Open_access",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Open_access",
+    "edit": "https://en.wikipedia.org/wiki/Open_access?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Open_access"
+   }
+  },
+  "extract": "Open access (OA) is a set of principles and a range of practices through which nominally copyrightable publications are delivered to readers free of access charges or other barriers. With open access strictly defined, or libre open access, barriers to copying or reuse are also reduced or removed by applying an open license for copyright, which regulates post-publication uses of the work.",
+  "extract_html": "<p><b>Open access</b> (<b>OA</b>) is a set of principles and a range of practices through which nominally copyrightable publications are delivered to readers free of access charges or other barriers. With open access strictly defined, or libre open access, barriers to copying or reuse are also reduced or removed by applying an open license for copyright, which regulates post-publication uses of the work.</p>"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "requested_title": "Anthropology",
+ "fetched": "2026-12-09T21:57:32Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Anthropology",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Anthropology",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Anthropology</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q23404",
+  "titles": {
+   "canonical": "Anthropology",
+   "normalized": "Anthropology",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Anthropology</span></span>"
+  },
+  "pageid": 569,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388284935",
+  "tid": "c64badee-ea5a-11f1-9740-feeafb7f9693",
+  "timestamp": "2026-11-27T12:05:02Z",
+  "description": "Scientific study of humans, human behavior, and societies",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Anthropology",
+    "revisions": "https://en.wikipedia.org/wiki/Anthropology?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Anthropology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Anthropology"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Anthropology",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Anthropology",
+    "edit": "https://en.wikipedia.org/wiki/Anthropology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Anthropology"
+   }
+  },
+  "extract": "Anthropology is the scientific study of humanity that crosses biology and sociology, concerned with human behavior, human biology, cultures, societies, and linguistics, in both the present and past, including archaic humans. Social anthropology studies patterns of behavior, while cultural anthropology studies cultural meaning, including norms and values. The term sociocultural anthropology is commonly used today. Linguistic anthropology studies how language influences social life. Biological anthropology studies the biology and evolution of humans and their close primate relatives.",
+  "extract_html": "<p><b>Anthropology</b> is the scientific study of humanity that crosses biology and sociology, concerned with human behavior, human biology, cultures, societies, and linguistics, in both the present and past, including archaic humans. Social anthropology studies patterns of behavior, while cultural anthropology studies cultural meaning, including norms and values. The term sociocultural anthropology is commonly used today. Linguistic anthropology studies how language influences social life. Biological anthropology studies the biology and evolution of humans and their close primate relatives.</p>"
+ }
+}

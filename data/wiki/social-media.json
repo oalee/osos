@@ -1,0 +1,55 @@
+{
+ "requested_title": "Social_media",
+ "fetched": "2026-12-09T21:58:41Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Social_media",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Social media",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Social media</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q202833",
+  "titles": {
+   "canonical": "Social_media",
+   "normalized": "Social media",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Social media</span></span>"
+  },
+  "pageid": 5897742,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Social_media_platter.svg/330px-Social_media_platter.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 203
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Social_media_platter.svg/1920px-Social_media_platter.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 1670,
+   "height": 1026
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389983073",
+  "tid": "93bd545c-f1bc-11f1-9e3c-f5370dd40c48",
+  "timestamp": "2026-12-06T21:32:46Z",
+  "description": "Virtual online communities",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Social_media",
+    "revisions": "https://en.wikipedia.org/wiki/Social_media?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Social_media?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Social_media"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Social_media",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Social_media",
+    "edit": "https://en.wikipedia.org/wiki/Social_media?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Social_media"
+   }
+  },
+  "extract": "Social media are new media technologies that facilitate the creation and sharing of content for virtual communities. They also provide the infrastructure including networks and news aggregators. Common features include:Online platforms enable users to create and share content and participate in social networking.\nUser-generated content such as text posts or comments, digital photos or videos, and data generated through online interactions.\nService specific profiles that are designed and maintained by the social media organization.\nSocial media helps the development of online social networks by connecting a user's profile with those of other individuals or groups.",
+  "extract_html": "<p><b>Social media</b> are new media technologies that facilitate the creation and sharing of content for virtual communities. They also provide the infrastructure including networks and news aggregators. Common features include:</p><ul><li>Online platforms enable users to create and share content and participate in social networking.</li>\n<li>User-generated content such as text posts or comments, digital photos or videos, and data generated through online interactions.</li>\n<li>Service specific profiles that are designed and maintained by the social media organization.</li>\n<li>Social media helps the development of online social networks by connecting a user's profile with those of other individuals or groups.</li></ul>"
+ }
+}

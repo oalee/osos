@@ -1,0 +1,55 @@
+{
+ "requested_title": "Chemistry",
+ "fetched": "2026-12-09T21:57:24Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Chemistry",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Chemistry",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Chemistry</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q2329",
+  "titles": {
+   "canonical": "Chemistry",
+   "normalized": "Chemistry",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Chemistry</span></span>"
+  },
+  "pageid": 5180,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Reaction_Coordinate_Diagram.svg/330px-Reaction_Coordinate_Diagram.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 345
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Reaction_Coordinate_Diagram.svg/250px-Reaction_Coordinate_Diagram.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 200,
+   "height": 209
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1385890035",
+  "tid": "43ab1fbe-e135-11f1-8ab6-fdd13414fef3",
+  "timestamp": "2026-11-15T20:43:51Z",
+  "description": "Scientific study of matter's behavior and properties",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Chemistry",
+    "revisions": "https://en.wikipedia.org/wiki/Chemistry?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Chemistry?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Chemistry"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Chemistry",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Chemistry",
+    "edit": "https://en.wikipedia.org/wiki/Chemistry?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Chemistry"
+   }
+  },
+  "extract": "Chemistry is the scientific study of the properties and behavior of matter. It is a physical science within the natural sciences that studies matter: composition, structure, properties, behavior and the changes they undergo during reactions with other substances. Chemistry also addresses the nature of chemical bonds in chemical compounds.",
+  "extract_html": "<p><b>Chemistry</b> is the scientific study of the properties and behavior of matter. It is a physical science within the natural sciences that studies matter: composition, structure, properties, behavior and the changes they undergo during reactions with other substances. Chemistry also addresses the nature of chemical bonds in chemical compounds.</p>"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "requested_title": "Education",
+ "fetched": "2026-12-09T21:57:18Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Education",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Education",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Education</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q8434",
+  "titles": {
+   "canonical": "Education",
+   "normalized": "Education",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Education</span></span>"
+  },
+  "pageid": 9252,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Schoolgirls_in_Bamozai.JPG/330px-Schoolgirls_in_Bamozai.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 219
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/99/Schoolgirls_in_Bamozai.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 3008,
+   "height": 2000
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388007360",
+  "tid": "fec48c9b-e973-11f1-8101-026041df4367",
+  "timestamp": "2026-11-26T08:33:03Z",
+  "description": "Transmission of knowledge and skills",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Education",
+    "revisions": "https://en.wikipedia.org/wiki/Education?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Education?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Education"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Education",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Education",
+    "edit": "https://en.wikipedia.org/wiki/Education?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Education"
+   }
+  },
+  "extract": "Education is the transmission of knowledge and skills and the development of character traits. Formal education happens in a complex institutional framework, like public schools. Non-formal education is also structured but occurs outside the formal schooling system, while informal education is unstructured learning through daily experiences. Formal and non-formal education are divided into levels that include early childhood education, primary education, secondary education, and tertiary education. Other classifications focus on the teaching method, like teacher-centered and student-centered education, and on the subject, like science education, language education, and physical education. The term \"education\" can also refer to the mental states and qualities of educated people and the academic field studying educational phenomena.",
+  "extract_html": "<p><b>Education</b> is the transmission of knowledge and skills and the development of character traits. Formal education happens in a complex institutional framework, like public schools. Non-formal education is also structured but occurs outside the formal schooling system, while informal education is unstructured learning through daily experiences. Formal and non-formal education are divided into levels that include early childhood education, primary education, secondary education, and tertiary education. Other classifications focus on the teaching method, like teacher-centered and student-centered education, and on the subject, like science education, language education, and physical education. The term \"education\" can also refer to the mental states and qualities of educated people and the academic field studying educational phenomena.</p>"
+ }
+}

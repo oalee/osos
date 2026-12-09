@@ -1,0 +1,45 @@
+{
+ "requested_title": "Research_ethics",
+ "fetched": "2026-12-09T21:58:01Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Research_ethics",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Research ethics",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Research ethics</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1132684",
+  "titles": {
+   "canonical": "Research_ethics",
+   "normalized": "Research ethics",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Research ethics</span></span>"
+  },
+  "pageid": 3609425,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1387409860",
+  "tid": "408cdef2-e780-11f1-91f8-ec2d70e99a79",
+  "timestamp": "2026-11-23T20:55:45Z",
+  "description": "Ethical practice in scientific research",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Research_ethics",
+    "revisions": "https://en.wikipedia.org/wiki/Research_ethics?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Research_ethics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Research_ethics"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Research_ethics",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Research_ethics",
+    "edit": "https://en.wikipedia.org/wiki/Research_ethics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Research_ethics"
+   }
+  },
+  "extract": "Research ethics is a discipline within the study of applied ethics. Its scope ranges from general scientific integrity and misconduct to the treatment of human and animal subjects. The social responsibilities of scientists and researchers are not traditionally included and are less well defined.",
+  "extract_html": "<p><b>Research ethics</b> is a discipline within the study of applied ethics. Its scope ranges from general scientific integrity and misconduct to the treatment of human and animal subjects. The social responsibilities of scientists and researchers are not traditionally included and are less well defined.</p>"
+ }
+}

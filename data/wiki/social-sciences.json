@@ -1,0 +1,45 @@
+{
+ "requested_title": "Social_science",
+ "fetched": "2026-12-09T21:57:14Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Social_science",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Social science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Social science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q34749",
+  "titles": {
+   "canonical": "Social_science",
+   "normalized": "Social science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Social science</span></span>"
+  },
+  "pageid": 26781,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390244306",
+  "tid": "0e32c42a-f2e0-11f1-917f-d5c1cb6ea402",
+  "timestamp": "2026-12-08T08:19:15Z",
+  "description": "Branch of science that studies society and its relationships",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Social_science",
+    "revisions": "https://en.wikipedia.org/wiki/Social_science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Social_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Social_science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Social_science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Social_science",
+    "edit": "https://en.wikipedia.org/wiki/Social_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Social_science"
+   }
+  },
+  "extract": "Social science is one of the branches of science, devoted to the study of societies and the relationships among members within those societies. The term was formerly used to refer to the field of sociology, the original \"science of society\", established in the 19th century. It now encompasses a wide array of additional academic disciplines, including anthropology, archaeology, economics, geography, history, linguistics, management, communication studies, psychology, sociology, culturology and political science.",
+  "extract_html": "<p><b>Social science</b> is one of the branches of science, devoted to the study of societies and the relationships among members within those societies. The term was formerly used to refer to the field of sociology, the original \"science of society\", established in the 19th century. It now encompasses a wide array of additional academic disciplines, including anthropology, archaeology, economics, geography, history, linguistics, management, communication studies, psychology, sociology, culturology and political science.</p>"
+ }
+}

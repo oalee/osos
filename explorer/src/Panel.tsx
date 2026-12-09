@@ -158,7 +158,7 @@ export function Panel({ data, g, node, link, isOpen, canOpen, onToggle, onClose 
       {body}
       {leftover()}
       <p class="actions">
-        {canOpen && <button class="btn ghost" onClick={onToggle}>{isOpen ? "Close what is inside" : "Open what is inside"}</button>}
+        {canOpen && <button class="btn ghost" onClick={onToggle}>Go inside</button>}
         {open && <a class="btn" href={open}>{node.kind === "work" ? "Open the work" : node.type === "record" ? "Open full record" : "Open page"}</a>}
         {proj && <a class="btn ghost" href={href("/projects", { q: proj.title })}>Find in Projects</a>}
       </p>

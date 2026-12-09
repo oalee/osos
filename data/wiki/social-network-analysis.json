@@ -1,0 +1,55 @@
+{
+ "requested_title": "Social_network_analysis",
+ "fetched": "2026-12-09T21:58:23Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Social_network_analysis",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Social network analysis",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Social network analysis</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q7551269",
+  "titles": {
+   "canonical": "Social_network_analysis",
+   "normalized": "Social network analysis",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Social network analysis</span></span>"
+  },
+  "pageid": 325726,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Internet_map_1024.jpg/330px-Internet_map_1024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 330
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Internet_map_1024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 1280,
+   "height": 1280
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390526187",
+  "tid": "ad51dd03-f406-11f1-9133-afefba268044",
+  "timestamp": "2026-12-09T19:28:14Z",
+  "description": "Analysis of social structures using network and graph theory",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Social_network_analysis",
+    "revisions": "https://en.wikipedia.org/wiki/Social_network_analysis?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Social_network_analysis?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Social_network_analysis"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Social_network_analysis",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Social_network_analysis",
+    "edit": "https://en.wikipedia.org/wiki/Social_network_analysis?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Social_network_analysis"
+   }
+  },
+  "extract": "Social network analysis (SNA) is the process of investigating social structures through the use of networks and graph theory. It characterizes networked structures in terms of nodes and the ties, edges, or links that connect them. Examples of social structures commonly visualized through social network analysis include social media networks, meme proliferation, information circulation, friendship and acquaintance networks, business networks, knowledge networks, difficult working relationships, collaboration graphs, kinship, disease transmission, and sexual relationships. These networks are often visualized through sociograms in which nodes are represented as points and ties are represented as lines. These visualizations provide a means of qualitatively assessing networks by varying the visual representation of their nodes and edges to reflect attributes of interest.",
+  "extract_html": "<p><b>Social network analysis</b> (<b>SNA</b>) is the process of investigating social structures through the use of networks and graph theory. It characterizes networked structures in terms of <i>nodes</i> and the <i>ties</i>, <i>edges</i>, or <i>links</i> that connect them. Examples of social structures commonly visualized through social network analysis include social media networks, meme proliferation, information circulation, friendship and acquaintance networks, business networks, knowledge networks, difficult working relationships, collaboration graphs, kinship, disease transmission, and sexual relationships. These networks are often visualized through <i>sociograms</i> in which nodes are represented as points and ties are represented as lines. These visualizations provide a means of qualitatively assessing networks by varying the visual representation of their nodes and edges to reflect attributes of interest.</p>"
+ }
+}

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 21:16+0000\n"
+"POT-Creation-Date: 2026-12-09 22:07+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -2416,6 +2416,103 @@ msgid ""
 "Pages affected: [Digital democracy under dictatorship](proposals/digital-"
 "democracy-iran.md)"
 msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-006 · Idea · proposed (2026-12-09)"
+msgid "I-016 · Idea · proposed; queued with a cost analysis (2026-12-09)"
+msgstr "I-006 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Fill the wiki with scientific knowledge from Wikipedia, so the map and "
+"education are populated**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-016` · audience: general · Import Wikipedia's scientific articles "
+"into the OSOS wiki and map, with plain versions and learning material added "
+"on top."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"i want in the platform to be like one part ish wiki,"
+" and fill everything scientific from wiki there so map would be populated "
+"and also ideas/educations (but like queue those with cost analysis, just do "
+"a few main subjects like we talked before)\" (the author's instructions of "
+"2026-12-09; the verbatim text is not yet in the [instructions "
+"log](/provenance/direction.md)). The full import is queued, not started: the"
+" proposal [Import scientific knowledge from Wikipedia](proposals/wiki-"
+"import/wiki-import.md) compares three scopes with their costs. A small seed "
+"of main subjects is already on the [wiki](wiki.md) as a showcase of what a "
+"page looks like; it is not the import itself."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** The wiki layer of OSOS (design document, section 1a) "
+"is nearly empty, so the map has few topics to connect ideas to, and learners"
+" have little to read."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** A verification process for AI-written plain versions "
+"([Q-011](#q-011)); a decision on how CC BY-SA pages from Wikipedia sit next "
+"to CC-BY content from OSOS."
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Source: author instruction, 2026-12-09"
+msgid ""
+"2026-12-09 proposed by the author; queued with a cost analysis; showcase "
+"seed written (the author's instructions of 2026-12-09)"
+msgstr "منبع: دستور نویسنده، 2026-12-09"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: [proposal/wiki-import](proposals/wiki-import/wiki-import.md)"
+" (queued); showcase seed by `tools/wiki_seed.py`"
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Pages affected: [how it works](how-it-works.md), [projects](projects.md)"
+msgid ""
+"Pages affected: [Wiki](wiki.md), the [map in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-016)"
+msgstr ""
+"صفحه‌های مرتبط: [چگونه کار می‌کند](how-it-works.md), [پروژه‌ها](projects.md)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: Revisits [D-007](#d-007); answers [Q-001](#q-001)."
+msgid ""
+"Supersedes or revisits: relates to [I-006](#i-006) living knowledge and "
+"[D-024](#d-024) connected layers"
+msgstr ""
+"جایگزین یا بازبینی‌شده: [D-007](#d-007) را بازبینی می‌کند؛ به "
+"[Q-001](#q-001) پاسخ می‌دهد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###

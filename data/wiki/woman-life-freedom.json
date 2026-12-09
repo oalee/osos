@@ -1,0 +1,55 @@
+{
+ "requested_title": "Mahsa_Amini_protests",
+ "fetched": "2026-12-09T21:58:34Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Mahsa_Amini_protests",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Mahsa Amini protests",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Mahsa Amini protests</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q114065797",
+  "titles": {
+   "canonical": "Mahsa_Amini_protests",
+   "normalized": "Mahsa Amini protests",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Mahsa Amini protests</span></span>"
+  },
+  "pageid": 71807340,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Amir_Kabir_University_uprising_September_2022_%283%29.jpg/330px-Amir_Kabir_University_uprising_September_2022_%283%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 248
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Amir_Kabir_University_uprising_September_2022_%283%29.jpg/3840px-Amir_Kabir_University_uprising_September_2022_%283%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 4032,
+   "height": 3024
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1387323048",
+  "tid": "bd92675a-e734-11f1-89a0-27ae053f8741",
+  "timestamp": "2026-11-23T11:55:13Z",
+  "description": "2022–2023 civil unrest in Iran",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Mahsa_Amini_protests",
+    "revisions": "https://en.wikipedia.org/wiki/Mahsa_Amini_protests?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Mahsa_Amini_protests?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Mahsa_Amini_protests"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Mahsa_Amini_protests",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Mahsa_Amini_protests",
+    "edit": "https://en.wikipedia.org/wiki/Mahsa_Amini_protests?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Mahsa_Amini_protests"
+   }
+  },
+  "extract": "Civil unrest and protests against the government of the Islamic Republic of Iran associated with the death in police custody of Mahsa Amini began on 16 September 2022 and carried on into 2023, but by spring 2023, the protests had largely subsided, ultimately leaving the political leadership unchanged and firmly entrenched in power. The protests were described as \"unlike any the country had seen before\", the \"biggest challenge\" to the government, and \"most widespread revolt\" since the Islamic Revolution in 1979.",
+  "extract_html": "<p>Civil unrest and protests against the government of the Islamic Republic of Iran associated with the death in police custody of Mahsa Amini began on 16 September 2022 and carried on into 2023, but by spring 2023, the protests had largely subsided, ultimately leaving the political leadership unchanged and firmly entrenched in power. The protests were described as \"unlike any the country had seen before\", the \"biggest challenge\" to the government, and \"most widespread revolt\" since the Islamic Revolution in 1979.</p>"
+ }
+}

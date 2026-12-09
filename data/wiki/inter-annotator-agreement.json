@@ -1,0 +1,45 @@
+{
+ "requested_title": "Inter-rater_reliability",
+ "fetched": "2026-12-09T21:58:21Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Inter-rater_reliability",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Inter-rater reliability",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Inter-rater reliability</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q470749",
+  "titles": {
+   "canonical": "Inter-rater_reliability",
+   "normalized": "Inter-rater reliability",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Inter-rater reliability</span></span>"
+  },
+  "pageid": 7837393,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390318076",
+  "tid": "16bbe682-f342-11f1-98ad-e021cf81b21b",
+  "timestamp": "2026-12-08T20:01:00Z",
+  "description": "Measure of consensus in ratings given by multiple observers",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Inter-rater_reliability",
+    "revisions": "https://en.wikipedia.org/wiki/Inter-rater_reliability?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Inter-rater_reliability?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Inter-rater_reliability"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Inter-rater_reliability",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Inter-rater_reliability",
+    "edit": "https://en.wikipedia.org/wiki/Inter-rater_reliability?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Inter-rater_reliability"
+   }
+  },
+  "extract": "In statistics, inter-rater reliability is the degree of agreement among independent observers who rate, code, or assess the same phenomenon.",
+  "extract_html": "<p>In statistics, <b>inter-rater reliability</b> is the degree of agreement among independent observers who rate, code, or assess the same phenomenon.</p>"
+ }
+}

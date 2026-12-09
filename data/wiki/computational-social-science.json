@@ -1,0 +1,45 @@
+{
+ "requested_title": "Computational_social_science",
+ "fetched": "2026-12-09T21:58:22Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Computational_social_science",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Computational social science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Computational social science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q16909867",
+  "titles": {
+   "canonical": "Computational_social_science",
+   "normalized": "Computational social science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Computational social science</span></span>"
+  },
+  "pageid": 40077102,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1385851826",
+  "tid": "a04513b3-e10a-11f1-ba89-ddb8a05a4ffb",
+  "timestamp": "2026-11-15T15:38:38Z",
+  "description": "Academic sub-disciplines",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Computational_social_science",
+    "revisions": "https://en.wikipedia.org/wiki/Computational_social_science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Computational_social_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Computational_social_science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Computational_social_science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Computational_social_science",
+    "edit": "https://en.wikipedia.org/wiki/Computational_social_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Computational_social_science"
+   }
+  },
+  "extract": "Computational social science is an interdisciplinary academic sub-field concerned with computational approaches to the social sciences.\nThis means that computers are used to model, simulate, and analyze social phenomena. \nIt has been applied in areas such as computational economics, computational sociology, computational media analysis, cliodynamics, culturomics, nonprofit studies.\nIt focuses on investigating social and behavioral relationships and interactions using data science approaches, network analysis, social simulation and studies using interactive systems.",
+  "extract_html": "<p><b>Computational social science</b> is an interdisciplinary academic sub-field concerned with computational approaches to the social sciences.\nThis means that computers are used to model, simulate, and analyze social phenomena. \nIt has been applied in areas such as computational economics, computational sociology, computational media analysis, cliodynamics, culturomics, nonprofit studies.\nIt focuses on investigating social and behavioral relationships and interactions using data science approaches, network analysis, social simulation and studies using interactive systems.</p>"
+ }
+}

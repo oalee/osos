@@ -1,0 +1,55 @@
+{
+ "requested_title": "Sociology",
+ "fetched": "2026-12-09T21:57:48Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Sociology",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Sociology",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Sociology</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q21201",
+  "titles": {
+   "canonical": "Sociology",
+   "normalized": "Sociology",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Sociology</span></span>"
+  },
+  "pageid": 18717981,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Social_Network_Diagram_%28segment%29.svg/330px-Social_Network_Diagram_%28segment%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 128
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Social_Network_Diagram_%28segment%29.svg/960px-Social_Network_Diagram_%28segment%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 670,
+   "height": 260
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389239905",
+  "tid": "15804b57-ee66-11f1-a1d5-32538b91dd8f",
+  "timestamp": "2026-12-02T15:36:04Z",
+  "description": "Scientific study of human society and relationships",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Sociology",
+    "revisions": "https://en.wikipedia.org/wiki/Sociology?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Sociology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Sociology"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Sociology",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Sociology",
+    "edit": "https://en.wikipedia.org/wiki/Sociology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Sociology"
+   }
+  },
+  "extract": "Sociology is the scientific study of human society that focuses on human social behaviour, patterns of social relationships, social interaction, and aspects of culture associated with everyday life. The term sociology was coined in the late 18th century to describe the scientific study of society. As a social science, sociology uses various methods of empirical investigation and critical analysis to develop a body of knowledge about social order and social change. Sociological subject matter ranges from micro-level analyses of individual interaction and agency to macro-level analyses of social systems and social structure. Applied sociological research may be directed toward social policy and welfare, whereas theoretical approaches may focus on understanding social processes and the phenomenological method.",
+  "extract_html": "<p><b>Sociology</b> is the scientific study of human society that focuses on human social behaviour, patterns of social relationships, social interaction, and aspects of culture associated with everyday life. The term sociology was coined in the late 18th century to describe the scientific study of society. As a social science, sociology uses various methods of empirical investigation and critical analysis to develop a body of knowledge about social order and social change. Sociological subject matter ranges from micro-level analyses of individual interaction and agency to macro-level analyses of social systems and social structure. Applied sociological research may be directed toward social policy and welfare, whereas theoretical approaches may focus on understanding social processes and the phenomenological method.</p>"
+ }
+}

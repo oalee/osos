@@ -1,0 +1,55 @@
+{
+ "requested_title": "Quantum_mechanics",
+ "fetched": "2026-12-09T21:57:47Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Quantum_mechanics",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Quantum mechanics",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Quantum mechanics</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q944",
+  "titles": {
+   "canonical": "Quantum_mechanics",
+   "normalized": "Quantum mechanics",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Quantum mechanics</span></span>"
+  },
+  "pageid": 25202,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Hydrogen_Density_Plots.png/330px-Hydrogen_Density_Plots.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 300
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Hydrogen_Density_Plots.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 2200,
+   "height": 2000
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390502194",
+  "tid": "d453e221-f3f5-11f1-b3c4-dc11457b9534",
+  "timestamp": "2026-12-09T17:27:38Z",
+  "description": "Description of physical properties at the atomic and subatomic scale",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Quantum_mechanics",
+    "revisions": "https://en.wikipedia.org/wiki/Quantum_mechanics?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Quantum_mechanics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Quantum_mechanics"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Quantum_mechanics",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Quantum_mechanics",
+    "edit": "https://en.wikipedia.org/wiki/Quantum_mechanics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Quantum_mechanics"
+   }
+  },
+  "extract": "Quantum mechanics, also known as quantum physics, is the fundamental physical theory that describes the behavior of matter and of light; the behaviors it models typically occur at and below the scale of atoms, and have often been described as counterintuitive. Its concepts and methods have been applied across many disciplines, including quantum chemistry, quantum biology, quantum field theory, quantum technology, and quantum information science.",
+  "extract_html": "<p><b>Quantum mechanics</b>, also known as <b>quantum physics</b>, is the fundamental physical theory that describes the behavior of matter and of light; the behaviors it models typically occur at and below the scale of atoms, and have often been described as counterintuitive. Its concepts and methods have been applied across many disciplines, including quantum chemistry, quantum biology, quantum field theory, quantum technology, and quantum information science.</p>"
+ }
+}

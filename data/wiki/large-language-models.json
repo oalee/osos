@@ -1,0 +1,45 @@
+{
+ "requested_title": "Large_language_model",
+ "fetched": "2026-12-09T21:58:17Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Large_language_model",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Large language model",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Large language model</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q115305900",
+  "titles": {
+   "canonical": "Large_language_model",
+   "normalized": "Large language model",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Large language model</span></span>"
+  },
+  "pageid": 73248112,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390322868",
+  "tid": "475251bd-f347-11f1-91e3-d060a96d2b74",
+  "timestamp": "2026-12-08T20:38:09Z",
+  "description": "Type of machine learning model",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Large_language_model",
+    "revisions": "https://en.wikipedia.org/wiki/Large_language_model?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Large_language_model?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Large_language_model"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Large_language_model",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Large_language_model",
+    "edit": "https://en.wikipedia.org/wiki/Large_language_model?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Large_language_model"
+   }
+  },
+  "extract": "A large language model (LLM) is a machine learning model trained on a vast amount of text for natural language processing tasks, especially language generation. LLMs can typically generate, summarize, translate, and analyze text in many contexts. They are the basis for many modern chatbots. Some, including ChatGPT, Claude, Gemini, and Grok are built on closed, corporate models that are generally available only through hosted APIs. Others draw on open-weight models which are publicly released weights that can be downloaded, inspected, audited, configured, and run locally. Some open-weight models include Qwen, DeepSeek, Muse, Vibe, Llama, and Amazon Ergo.",
+  "extract_html": "<p>A <b>large language model</b> (<b>LLM</b>) is a machine learning model trained on a vast amount of text for natural language processing tasks, especially language generation. LLMs can typically generate, summarize, translate, and analyze text in many contexts. They are the basis for many modern chatbots. Some, including ChatGPT, Claude, Gemini, and Grok are built on closed, corporate models that are generally available only through hosted APIs. Others draw on open-weight models which are publicly released weights that can be downloaded, inspected, audited, configured, and run locally. Some open-weight models include Qwen, DeepSeek, Muse, Vibe, Llama, and Amazon Ergo.</p>"
+ }
+}

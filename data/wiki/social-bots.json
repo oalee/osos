@@ -1,0 +1,45 @@
+{
+ "requested_title": "Social_bot",
+ "fetched": "2026-12-09T21:58:39Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Social_bot",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Social bot",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Social bot</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q28136656",
+  "titles": {
+   "canonical": "Social_bot",
+   "normalized": "Social bot",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Social bot</span></span>"
+  },
+  "pageid": 52601346,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389862480",
+  "tid": "ad14c47d-f128-11f1-aec5-b0a699b276a9",
+  "timestamp": "2026-12-06T03:54:03Z",
+  "description": "Software agent that communicates on social media",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Social_bot",
+    "revisions": "https://en.wikipedia.org/wiki/Social_bot?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Social_bot?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Social_bot"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Social_bot",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Social_bot",
+    "edit": "https://en.wikipedia.org/wiki/Social_bot?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Social_bot"
+   }
+  },
+  "extract": "A social bot, refers to fully or partially automated social media accounts designed to perform most regular users’ actions, such as liking, posting content, and chatting with other users.",
+  "extract_html": "<p>A <b>social bot</b>, refers to fully or partially automated social media accounts designed to perform most regular users’ actions, such as liking, posting content, and chatting with other users.</p>"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "requested_title": "Deliberative_opinion_poll",
+ "fetched": "2026-12-09T21:58:53Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Deliberative_opinion_poll",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Deliberative opinion poll",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Deliberative opinion poll</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1184210",
+  "titles": {
+   "canonical": "Deliberative_opinion_poll",
+   "normalized": "Deliberative opinion poll",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Deliberative opinion poll</span></span>"
+  },
+  "pageid": 1992785,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1360647147",
+  "tid": "6bd971f8-6e70-11f1-90da-27f3a2cf28c8",
+  "timestamp": "2026-06-22T19:27:35Z",
+  "description": "Gauges opinion before and after significant deliberation",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Deliberative_opinion_poll",
+    "revisions": "https://en.wikipedia.org/wiki/Deliberative_opinion_poll?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Deliberative_opinion_poll?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Deliberative_opinion_poll"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Deliberative_opinion_poll",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Deliberative_opinion_poll",
+    "edit": "https://en.wikipedia.org/wiki/Deliberative_opinion_poll?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Deliberative_opinion_poll"
+   }
+  },
+  "extract": "A deliberative opinion poll, sometimes called a deliberative poll, is a form of opinion poll taken before and after significant deliberation. Political scientist James S. Fishkin of Stanford University first described the concept in 1988. The typical deliberative opinion poll takes a random, representative sample of citizens and engages them in deliberation on current issues or proposed policy changes through small-group discussions and conversations with competing experts to create more informed and reflective public opinion. Deliberative polls have been run around the world, including recent experiments to conduct discussions virtually in the United States, Hong Kong, Chile, Canada and Japan.",
+  "extract_html": "<p>A <b>deliberative opinion poll</b>, sometimes called a <b>deliberative poll</b>, is a form of opinion poll taken before and after significant deliberation. Political scientist James S. Fishkin of Stanford University first described the concept in 1988. The typical deliberative opinion poll takes a random, representative sample of citizens and engages them in deliberation on current issues or proposed policy changes through small-group discussions and conversations with competing experts to create more informed and reflective public opinion. Deliberative polls have been run around the world, including recent experiments to conduct discussions virtually in the United States, Hong Kong, Chile, Canada and Japan.</p>"
+ }
+}

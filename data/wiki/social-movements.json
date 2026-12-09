@@ -1,0 +1,55 @@
+{
+ "requested_title": "Social_movement",
+ "fetched": "2026-12-09T21:58:31Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Social_movement",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Social movement",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Social movement</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q49773",
+  "titles": {
+   "canonical": "Social_movement",
+   "normalized": "Social movement",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Social movement</span></span>"
+  },
+  "pageid": 234984,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Social_Network_Diagram_%28segment%29.svg/330px-Social_Network_Diagram_%28segment%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 128
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Social_Network_Diagram_%28segment%29.svg/960px-Social_Network_Diagram_%28segment%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 670,
+   "height": 260
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389935474",
+  "tid": "e54feb1b-f190-11f1-a1f0-61775fa5be56",
+  "timestamp": "2026-12-06T16:20:05Z",
+  "description": "Group sharing social or political objectives",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Social_movement",
+    "revisions": "https://en.wikipedia.org/wiki/Social_movement?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Social_movement?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Social_movement"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Social_movement",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Social_movement",
+    "edit": "https://en.wikipedia.org/wiki/Social_movement?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Social_movement"
+   }
+  },
+  "extract": "A social movement or popular movement is a loosely organized effort by a large number of people to achieve a particular goal, typically a social or political one. This may be to carry out a social change, or to resist or undo one. It is a type of group action and may involve individuals, organisations, or both. Social movements have been described as \"organizational structures and strategies that may empower oppressed populations to mount effective challenges and resist the more powerful and advantaged elites\". They represent a method of social change from the bottom within nations. On the other hand, some social movements do not aim to make society more egalitarian, but to maintain or amplify existing power relationships. For example, scholars have described fascism as a social movement.",
+  "extract_html": "<p>A <b>social movement</b> or <b>popular movement</b> is a loosely organized effort by a large number of people to achieve a particular goal, typically a social or political one. This may be to carry out a social change, or to resist or undo one. It is a type of group action and may involve individuals, organisations, or both. Social movements have been described as \"organizational structures and strategies that may empower oppressed populations to mount effective challenges and resist the more powerful and advantaged elites\". They represent a method of social change from the bottom within nations. On the other hand, some social movements do not aim to make society more egalitarian, but to maintain or amplify existing power relationships. For example, scholars have described fascism as a social movement.</p>"
+ }
+}

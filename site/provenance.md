@@ -84,6 +84,9 @@ See also: [the initial plan](/provenance/initial-plan.md) and [the author's inst
 | 2026-12-09T20:55:55 | follow-up | Add idea record for map timeline | (same worker) | [36-followup-3.md](/provenance/prompts/36-followup-3.md) |
 | 2026-12-09T21:10:01 | follow-up | Author's argument chain for the graph content | (same worker) | [36-followup-4.md](/provenance/prompts/36-followup-4.md) |
 | 2026-12-09T21:15:03 | follow-up | Don't edit myst.yml further | (same worker) | [36-followup-5.md](/provenance/prompts/36-followup-5.md) |
+| 2026-12-09T21:18:07 | task | W8: Explorer for knowledge graph | sonnet | [37-w8-explorer-for-knowledge-graph.md](/provenance/prompts/37-w8-explorer-for-knowledge-graph.md) |
+| 2026-12-09T21:43:50 | follow-up | Resume Explorer update after limit | (same worker) | [37-followup-1.md](/provenance/prompts/37-followup-1.md) |
+| 2026-12-09T21:45:14 | task | Fable: analysis of direction vs plans | fable | [38-fable-analysis-of-direction-vs-plans.md](/provenance/prompts/38-fable-analysis-of-direction-vs-plans.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 

@@ -1,0 +1,45 @@
+{
+ "requested_title": "Authoritarianism",
+ "fetched": "2026-12-09T21:58:29Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Authoritarianism",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Authoritarianism",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Authoritarianism</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q6229",
+  "titles": {
+   "canonical": "Authoritarianism",
+   "normalized": "Authoritarianism",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Authoritarianism</span></span>"
+  },
+  "pageid": 21347657,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390063678",
+  "tid": "7c0ebc09-f20e-11f1-84fd-11f0cffc8c81",
+  "timestamp": "2026-12-07T07:19:05Z",
+  "description": "Political system",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Authoritarianism",
+    "revisions": "https://en.wikipedia.org/wiki/Authoritarianism?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Authoritarianism?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Authoritarianism"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Authoritarianism",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Authoritarianism",
+    "edit": "https://en.wikipedia.org/wiki/Authoritarianism?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Authoritarianism"
+   }
+  },
+  "extract": "Authoritarianism is a political system characterized by the rejection of political plurality, the use of strong central power to preserve the political status quo, and reductions in democracy, separation of powers, civil liberties, and the rule of law. Authoritarian regimes may be either autocratic or oligarchic and may be based upon the rule of a party, the military, or the concentration of power in a single person. States that have a blurred boundary between democracy and authoritarianism have sometimes been characterized as \"hybrid democracies\", \"hybrid regimes\" or \"competitive authoritarian\" states.",
+  "extract_html": "<p><b>Authoritarianism</b> is a political system characterized by the rejection of political plurality, the use of strong central power to preserve the political <i>status quo</i>, and reductions in democracy, separation of powers, civil liberties, and the rule of law. Authoritarian regimes may be either autocratic or oligarchic and may be based upon the rule of a party, the military, or the concentration of power in a single person. States that have a blurred boundary between democracy and authoritarianism have sometimes been characterized as \"hybrid democracies\", \"hybrid regimes\" or \"competitive authoritarian\" states.</p>"
+ }
+}

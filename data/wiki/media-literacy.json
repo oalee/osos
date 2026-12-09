@@ -1,0 +1,55 @@
+{
+ "requested_title": "Media_literacy",
+ "fetched": "2026-12-09T21:58:45Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Media_literacy",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Media literacy",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Media literacy</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1507246",
+  "titles": {
+   "canonical": "Media_literacy",
+   "normalized": "Media literacy",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Media literacy</span></span>"
+  },
+  "pageid": 240072,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/School_children_making_broadcast.jpg/330px-School_children_making_broadcast.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 248
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/1/1d/School_children_making_broadcast.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 1024,
+   "height": 768
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389885847",
+  "tid": "04c3235e-f149-11f1-9ceb-17e6e675f532",
+  "timestamp": "2026-12-06T07:45:34Z",
+  "description": "Ability to navigate media",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Media_literacy",
+    "revisions": "https://en.wikipedia.org/wiki/Media_literacy?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Media_literacy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Media_literacy"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Media_literacy",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Media_literacy",
+    "edit": "https://en.wikipedia.org/wiki/Media_literacy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Media_literacy"
+   }
+  },
+  "extract": "Media Literacy is a broadened understanding of literacy that encompasses the ability to access, analyze, evaluate, and create media in various forms. It also includes the capacity to reflect critically and act ethically, leveraging the power of information and communication to engage with the world and contribute to positive change. Media literacy applies to different types of media, and is seen as an important skill for various contexts, including work, life, and citizenship.",
+  "extract_html": "<p><b>Media Literacy</b> is a broadened understanding of literacy that encompasses the ability to access, analyze, evaluate, and create media in various forms. It also includes the capacity to reflect critically and act ethically, leveraging the power of information and communication to engage with the world and contribute to positive change. Media literacy applies to different types of media, and is seen as an important skill for various contexts, including work, life, and citizenship.</p>"
+ }
+}

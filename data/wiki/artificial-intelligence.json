@@ -1,0 +1,45 @@
+{
+ "requested_title": "Artificial_intelligence",
+ "fetched": "2026-12-09T21:58:14Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Artificial_intelligence",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Artificial intelligence",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Artificial intelligence</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q11660",
+  "titles": {
+   "canonical": "Artificial_intelligence",
+   "normalized": "Artificial intelligence",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Artificial intelligence</span></span>"
+  },
+  "pageid": 1164,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390429593",
+  "tid": "536ff7ca-f3ab-11f1-a166-98e4f49c34a4",
+  "timestamp": "2026-12-09T08:34:19Z",
+  "description": "Intelligence in machines",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Artificial_intelligence",
+    "revisions": "https://en.wikipedia.org/wiki/Artificial_intelligence?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Artificial_intelligence?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Artificial_intelligence"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Artificial_intelligence",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Artificial_intelligence",
+    "edit": "https://en.wikipedia.org/wiki/Artificial_intelligence?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Artificial_intelligence"
+   }
+  },
+  "extract": "Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making. It is also a field of research spanning computer science, engineering, and mathematics that develops and studies methods and software enabling machines to perceive their environment and use learning and intelligence to take actions that maximize their chances of achieving defined goals.",
+  "extract_html": "<p><b>Artificial intelligence</b> (<b>AI</b>) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making. It is also a field of research spanning computer science, engineering, and mathematics that develops and studies methods and software enabling machines to perceive their environment and use learning and intelligence to take actions that maximize their chances of achieving defined goals.</p>"
+ }
+}

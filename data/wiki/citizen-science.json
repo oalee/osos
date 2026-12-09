@@ -1,0 +1,55 @@
+{
+ "requested_title": "Citizen_science",
+ "fetched": "2026-12-09T21:58:07Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Citizen_science",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Citizen science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Citizen science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1093434",
+  "titles": {
+   "canonical": "Citizen_science",
+   "normalized": "Citizen science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Citizen science</span></span>"
+  },
+  "pageid": 2155752,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/InSitu_exSitu.png/330px-InSitu_exSitu.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 330
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/InSitu_exSitu.png/3840px-InSitu_exSitu.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 7500,
+   "height": 7500
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390388423",
+  "tid": "860bf726-f38f-11f1-8486-8904093c0073",
+  "timestamp": "2026-12-09T05:15:18Z",
+  "description": "Amateur scientific research",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Citizen_science",
+    "revisions": "https://en.wikipedia.org/wiki/Citizen_science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Citizen_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Citizen_science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Citizen_science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Citizen_science",
+    "edit": "https://en.wikipedia.org/wiki/Citizen_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Citizen_science"
+   }
+  },
+  "extract": "Citizen science is research conducted with the participation of the general public, amateur or nonprofessional researchers, or participants from the fields of science, social science, and many other disciplines. The exact definition of \"citizen science\" varies, with different individuals and organizations having their own specific interpretations of its scope. Citizen science is employed in a wide range of areas of study, including ecology, biology, conservation, health and medical research, astronomy, media and communications, and information science.",
+  "extract_html": "<p><b>Citizen science</b> is research conducted with the participation of the general public, amateur or nonprofessional researchers, or participants from the fields of science, social science, and many other disciplines. The exact definition of \"citizen science\" varies, with different individuals and organizations having their own specific interpretations of its scope. Citizen science is employed in a wide range of areas of study, including ecology, biology, conservation, health and medical research, astronomy, media and communications, and information science.</p>"
+ }
+}

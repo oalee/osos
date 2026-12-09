@@ -1,0 +1,45 @@
+{
+ "requested_title": "Science",
+ "fetched": "2026-12-09T21:57:11Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Science",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q336",
+  "titles": {
+   "canonical": "Science",
+   "normalized": "Science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Science</span></span>"
+  },
+  "pageid": 26700,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390066958",
+  "tid": "3accda41-f213-11f1-b765-8f34e9f1de2d",
+  "timestamp": "2026-12-07T07:53:03Z",
+  "description": "Systematic endeavour to gain knowledge",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Science",
+    "revisions": "https://en.wikipedia.org/wiki/Science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Science",
+    "edit": "https://en.wikipedia.org/wiki/Science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Science"
+   }
+  },
+  "extract": "\nScience is the systematic discipline that builds and organises knowledge in the form of testable explanations about nature and society. It is driven by the scientific method: an empirical cycle that typically involves making observations, producing hypotheses, testing them with evidence, and drawing conclusions. Science encompasses this process and the body of knowledge it produces, which the scientific community continuously challenges, validates, and organises.",
+  "extract_html": "<p>\n<b>Science</b> is the systematic discipline that builds and organises knowledge in the form of testable explanations about nature and society. It is driven by the scientific method: an empirical cycle that typically involves making observations, producing hypotheses, testing them with evidence, and drawing conclusions. Science encompasses this process and the body of knowledge it produces, which the scientific community continuously challenges, validates, and organises.</p>"
+ }
+}

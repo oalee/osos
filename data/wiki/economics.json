@@ -1,0 +1,45 @@
+{
+ "requested_title": "Economics",
+ "fetched": "2026-12-09T21:57:31Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Economics",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Economics",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Economics</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q8134",
+  "titles": {
+   "canonical": "Economics",
+   "normalized": "Economics",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Economics</span></span>"
+  },
+  "pageid": 9223,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1385538437",
+  "tid": "01060d83-dfa4-11f1-b436-75ff4c19a504",
+  "timestamp": "2026-11-13T20:51:31Z",
+  "description": "Social science studying goods and services",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Economics",
+    "revisions": "https://en.wikipedia.org/wiki/Economics?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Economics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Economics"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Economics",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Economics",
+    "edit": "https://en.wikipedia.org/wiki/Economics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Economics"
+   }
+  },
+  "extract": "Economics is a social science that studies the production, distribution, and consumption of goods and services.",
+  "extract_html": "<p><b>Economics</b> is a social science that studies the production, distribution, and consumption of goods and services.</p>"
+ }
+}

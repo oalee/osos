@@ -1,0 +1,55 @@
+{
+ "requested_title": "Open_science",
+ "fetched": "2026-12-09T21:58:04Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Open_science",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Open science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Open science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q309823",
+  "titles": {
+   "canonical": "Open_science",
+   "normalized": "Open science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Open science</span></span>"
+  },
+  "pageid": 6277878,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/UNESCO-Open_science-pillars-en.png/330px-UNESCO-Open_science-pillars-en.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 389
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/d/d8/UNESCO-Open_science-pillars-en.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 674,
+   "height": 794
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388543279",
+  "tid": "136178de-eb58-11f1-a14c-388c990d5324",
+  "timestamp": "2026-11-28T18:18:14Z",
+  "description": "Open scientific research",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Open_science",
+    "revisions": "https://en.wikipedia.org/wiki/Open_science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Open_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Open_science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Open_science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Open_science",
+    "edit": "https://en.wikipedia.org/wiki/Open_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Open_science"
+   }
+  },
+  "extract": "Open science is the movement to make scientific research, including publications, data, physical samples, software, and models, transparent and accessible to all levels of society through collaborative networks. This encompasses practices such as publishing open research, campaigning for open access, encouraging scientists to practice open-notebook science, broader dissemination and public engagement in science, and generally making it easier to publish, access, and communicate scientific knowledge.",
+  "extract_html": "<p><b>Open science</b> is the movement to make scientific research, including publications, data, physical samples, software, and models, transparent and accessible to all levels of society through collaborative networks. This encompasses practices such as publishing open research, campaigning for open access, encouraging scientists to practice open-notebook science, broader dissemination and public engagement in science, and generally making it easier to publish, access, and communicate scientific knowledge.</p>"
+ }
+}

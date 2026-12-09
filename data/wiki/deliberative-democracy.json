@@ -1,0 +1,45 @@
+{
+ "requested_title": "Deliberative_democracy",
+ "fetched": "2026-12-09T21:58:25Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Deliberative_democracy",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Deliberative democracy",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Deliberative democracy</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q284289",
+  "titles": {
+   "canonical": "Deliberative_democracy",
+   "normalized": "Deliberative democracy",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Deliberative democracy</span></span>"
+  },
+  "pageid": 168919,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1386545228",
+  "tid": "fba22bc9-e3c4-11f1-beec-8c7f447f7d96",
+  "timestamp": "2026-11-19T02:57:40Z",
+  "description": "Form of democracy focusing on deliberation and informed decision-making",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Deliberative_democracy",
+    "revisions": "https://en.wikipedia.org/wiki/Deliberative_democracy?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Deliberative_democracy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Deliberative_democracy"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Deliberative_democracy",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Deliberative_democracy",
+    "edit": "https://en.wikipedia.org/wiki/Deliberative_democracy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Deliberative_democracy"
+   }
+  },
+  "extract": "Deliberative democracy or discursive democracy is a form of democracy in which deliberation is central to decision-making. It often shows characteristics of both consensus decision-making and majority rule. Deliberative democracy differs from traditional democratic theory in that authentic deliberation, not mere voting, is the primary source of legitimacy for the law that is produced. Deliberative democracy is related to consultative democracy, in which public consultation with citizens is central to democratic processes.",
+  "extract_html": "<p><b>Deliberative democracy</b> or <b>discursive democracy</b> is a form of democracy in which deliberation is central to decision-making. It often shows characteristics of both consensus decision-making and majority rule. Deliberative democracy differs from traditional democratic theory in that authentic deliberation, not mere voting, is the primary source of legitimacy for the law that is produced. Deliberative democracy is related to consultative democracy, in which public consultation with citizens is central to democratic processes.</p>"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "requested_title": "Humanities",
+ "fetched": "2026-12-09T21:57:16Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Humanities",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Humanities",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Humanities</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q80083",
+  "titles": {
+   "canonical": "Humanities",
+   "normalized": "Humanities",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Humanities</span></span>"
+  },
+  "pageid": 53132,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1385403767",
+  "tid": "39f79fa8-df16-11f1-a04f-79de799f2fc2",
+  "timestamp": "2026-11-13T03:56:38Z",
+  "description": "Academic disciplines that study society and culture",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Humanities",
+    "revisions": "https://en.wikipedia.org/wiki/Humanities?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Humanities?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Humanities"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Humanities",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Humanities",
+    "edit": "https://en.wikipedia.org/wiki/Humanities?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Humanities"
+   }
+  },
+  "extract": "Humanities are academic disciplines that study aspects of human society and culture, including certain fundamental questions asked by humans. During the Renaissance, the term \"humanities\" referred to the study of classical literature and language, as opposed to the study of religion or the concept of \"divinity\". The study of the humanities was a key part of the secular curriculum in universities at the time. Today, the humanities are more frequently defined as any fields of study outside of natural sciences, social sciences, formal sciences, and applied sciences. They use methods that are primarily critical, speculative, or interpretative and have a significant historical element—as distinguished from the mainly empirical approaches of science.",
+  "extract_html": "<p><b>Humanities</b> are academic disciplines that study aspects of human society and culture, including certain fundamental questions asked by humans. During the Renaissance, the term \"humanities\" referred to the study of classical literature and language, as opposed to the study of religion or the concept of \"divinity\". The study of the humanities was a key part of the secular curriculum in universities at the time. Today, the humanities are more frequently defined as any fields of study outside of natural sciences, social sciences, formal sciences, and applied sciences. They use methods that are primarily critical, speculative, or interpretative and have a significant historical element—as distinguished from the mainly empirical approaches of science.</p>"
+ }
+}

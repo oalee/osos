@@ -1,0 +1,55 @@
+{
+ "requested_title": "Logic",
+ "fetched": "2026-12-09T21:57:20Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Logic",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Logic",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Logic</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q8078",
+  "titles": {
+   "canonical": "Logic",
+   "normalized": "Logic",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Logic</span></span>"
+  },
+  "pageid": 46426065,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Modus_ponendo_ponens.png/330px-Modus_ponendo_ponens.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 272
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/d/df/Modus_ponendo_ponens.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 682,
+   "height": 562
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390312111",
+  "tid": "83cc7f1e-f33c-11f1-9a95-35047bdc4389",
+  "timestamp": "2026-12-08T19:21:06Z",
+  "description": "Study of correct reasoning",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Logic",
+    "revisions": "https://en.wikipedia.org/wiki/Logic?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Logic?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Logic"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Logic",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Logic",
+    "edit": "https://en.wikipedia.org/wiki/Logic?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Logic"
+   }
+  },
+  "extract": "Logic is the study of correct reasoning. It includes both formal and informal logic. Formal logic is the study of deductively valid inferences or logical truths. It examines how conclusions follow from premises based on the structure of arguments alone, independent of their topic and content. Informal logic is associated with informal fallacies, critical thinking, and argumentation theory. Informal logic examines arguments expressed in natural language whereas formal logic uses formal language. When used as a countable noun, the term \"a logic\" refers to a specific logical formal system that articulates a proof system. Logic plays a central role in many fields, such as philosophy, mathematics, computer science, and linguistics.",
+  "extract_html": "<p><b>Logic</b> is the study of correct reasoning. It includes both <span class=\"mw-selflink-fragment\">formal</span> and <span class=\"mw-selflink-fragment\">informal logic</span>. Formal logic is the study of deductively valid inferences or logical truths. It examines how conclusions follow from premises based on the structure of arguments alone, independent of their topic and content. Informal logic is associated with informal fallacies, critical thinking, and argumentation theory. Informal logic examines arguments expressed in natural language whereas formal logic uses formal language. When used as a countable noun, the term \"a logic\" refers to a specific logical formal system that articulates a proof system. Logic plays a central role in many fields, such as philosophy, mathematics, computer science, and linguistics.</p>"
+ }
+}

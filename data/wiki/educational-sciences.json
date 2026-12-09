@@ -1,0 +1,45 @@
+{
+ "requested_title": "Education_sciences",
+ "fetched": "2026-12-09T21:57:52Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Education_sciences",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Education sciences",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Education sciences</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q861641",
+  "titles": {
+   "canonical": "Education_sciences",
+   "normalized": "Education sciences",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Education sciences</span></span>"
+  },
+  "pageid": 11719855,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389948067",
+  "tid": "72983cb8-f19b-11f1-89f0-3a68a83867c9",
+  "timestamp": "2026-12-06T17:35:37Z",
+  "description": "Study of education policy and practice",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Education_sciences",
+    "revisions": "https://en.wikipedia.org/wiki/Education_sciences?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Education_sciences?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Education_sciences"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Education_sciences",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Education_sciences",
+    "edit": "https://en.wikipedia.org/wiki/Education_sciences?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Education_sciences"
+   }
+  },
+  "extract": "Education sciences, also known as education studies or education theory, and traditionally called pedagogy, seek to describe, understand, and prescribe education including education policy. Subfields include comparative education, educational research, instructional theory, curriculum theory and psychology, philosophy, sociology, economics, and history of education. Related are learning theory or cognitive science.",
+  "extract_html": "<p><b>Education sciences</b>, also known as <b>education studies</b> or <b>education theory</b>, and traditionally called <i>pedagogy</i>, seek to describe, understand, and prescribe education including education policy. Subfields include comparative education, educational research, instructional theory, curriculum theory and psychology, philosophy, sociology, economics, and history of education. Related are learning theory or cognitive science.</p>"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "requested_title": "Ethics",
+ "fetched": "2026-12-09T21:57:38Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Ethics",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Ethics",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Ethics</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q9465",
+  "titles": {
+   "canonical": "Ethics",
+   "normalized": "Ethics",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Ethics</span></span>"
+  },
+  "pageid": 9258,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390255126",
+  "tid": "632d05c2-f2f5-11f1-ab62-db2e5f58b162",
+  "timestamp": "2026-12-08T10:51:57Z",
+  "description": "Philosophical study of morality",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Ethics",
+    "revisions": "https://en.wikipedia.org/wiki/Ethics?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Ethics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Ethics"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Ethics",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Ethics",
+    "edit": "https://en.wikipedia.org/wiki/Ethics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Ethics"
+   }
+  },
+  "extract": "Ethics is the philosophical study of moral phenomena. Also called moral philosophy, it investigates normative questions about what people ought to do or which behavior is morally right. Its main branches include normative ethics, applied ethics, and metaethics.",
+  "extract_html": "<p><b>Ethics</b> is the philosophical study of moral phenomena. Also called <b>moral philosophy</b>, it investigates normative questions about what people ought to do or which behavior is morally right. Its main branches include normative ethics, applied ethics, and metaethics.</p>"
+ }
+}

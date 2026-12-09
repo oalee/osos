@@ -1,0 +1,45 @@
+{
+ "requested_title": "Disinformation",
+ "fetched": "2026-12-09T21:58:40Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Disinformation",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Disinformation",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Disinformation</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q189656",
+  "titles": {
+   "canonical": "Disinformation",
+   "normalized": "Disinformation",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Disinformation</span></span>"
+  },
+  "pageid": 142690,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390080700",
+  "tid": "fa78581d-f228-11f1-9520-47f3c8b38d09",
+  "timestamp": "2026-12-07T10:28:44Z",
+  "description": "Deliberately misleading information",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Disinformation",
+    "revisions": "https://en.wikipedia.org/wiki/Disinformation?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Disinformation?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Disinformation"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Disinformation",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Disinformation",
+    "edit": "https://en.wikipedia.org/wiki/Disinformation?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Disinformation"
+   }
+  },
+  "extract": "Disinformation is false or misleading information deliberately spread to deceive people, or to secure economic or political gain and which may cause public harm. Disinformation is an orchestrated adversarial activity in which actors employ strategic deceptions and media manipulation tactics to advance political, military, or commercial goals. Disinformation is implemented through coordinated campaigns that \"weaponize multiple rhetorical strategies and forms of knowing—including not only falsehoods but also truths, half-truths, and value judgements—to exploit and amplify culture wars and other identity-driven controversies.\"",
+  "extract_html": "<p><b>Disinformation</b> is false or misleading information deliberately spread to deceive people, or to secure economic or political gain and which may cause public harm. Disinformation is an orchestrated adversarial activity in which actors employ strategic deceptions and media manipulation tactics to advance political, military, or commercial goals. Disinformation is implemented through coordinated campaigns that \"weaponize multiple rhetorical strategies and forms of knowing—including not only falsehoods but also truths, half-truths, and value judgements—to exploit and amplify culture wars and other identity-driven controversies.\"</p>"
+ }
+}

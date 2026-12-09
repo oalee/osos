@@ -1,0 +1,55 @@
+{
+ "requested_title": "Law",
+ "fetched": "2026-12-09T21:57:36Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Law",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Law",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Law</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q7748",
+  "titles": {
+   "canonical": "Law",
+   "normalized": "Law",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Law</span></span>"
+  },
+  "pageid": 18949668,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Justice_scale_silhouette%2C_medium.svg/330px-Justice_scale_silhouette%2C_medium.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 336
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Justice_scale_silhouette%2C_medium.svg/960px-Justice_scale_silhouette%2C_medium.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 850,
+   "height": 865
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389754599",
+  "tid": "5e751113-f0ab-11f1-bae6-7b010a950089",
+  "timestamp": "2026-12-05T12:57:04Z",
+  "description": "System of enforceable rules",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Law",
+    "revisions": "https://en.wikipedia.org/wiki/Law?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Law?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Law"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Law",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Law",
+    "edit": "https://en.wikipedia.org/wiki/Law?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Law"
+   }
+  },
+  "extract": "Law is a set of rules that are created and enforced by governmental or societal institutions to regulate behavior, with its precise definition a matter of longstanding debate. It has been variously described as a science and as the art of justice. State-enforced laws can be made by a legislature, resulting in statutes; by the executive through decrees and regulations; or by judges' decisions, which form precedent in common law jurisdictions. An autocrat may exercise those functions within their realm. The creation of laws themselves may be influenced by a constitution, written or tacit, and the rights encoded therein. The law shapes politics, economics, history, and society in various ways and also serves as a mediator of relations between people.",
+  "extract_html": "<p><b>Law</b> is a set of rules that are created and enforced by governmental or societal institutions to regulate behavior, with its precise definition a matter of longstanding debate. It has been variously described as a science and as the art of justice. State-enforced laws can be made by a legislature, resulting in statutes; by the executive through decrees and regulations; or by judges' decisions, which form precedent in common law jurisdictions. An autocrat may exercise those functions within their realm. The creation of laws themselves may be influenced by a constitution, written or tacit, and the rights encoded therein. The law shapes politics, economics, history, and society in various ways and also serves as a mediator of relations between people.</p>"
+ }
+}

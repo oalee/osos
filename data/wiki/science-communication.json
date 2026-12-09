@@ -1,0 +1,55 @@
+{
+ "requested_title": "Science_communication",
+ "fetched": "2026-12-09T21:58:42Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Science_communication",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Science communication",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Science communication</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q472328",
+  "titles": {
+   "canonical": "Science_communication",
+   "normalized": "Science communication",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Science communication</span></span>"
+  },
+  "pageid": 13432082,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Science-Comunication-Overview-FabioCrameri.png/330px-Science-Comunication-Overview-FabioCrameri.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 334
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Science-Comunication-Overview-FabioCrameri.png/3840px-Science-Comunication-Overview-FabioCrameri.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 4400,
+   "height": 4456
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388631013",
+  "tid": "20f0203f-eba3-11f1-8c36-7b9673c50a4b",
+  "timestamp": "2026-11-29T03:15:29Z",
+  "description": "Public communication of science-related topics to non-experts",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Science_communication",
+    "revisions": "https://en.wikipedia.org/wiki/Science_communication?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Science_communication?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Science_communication"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Science_communication",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Science_communication",
+    "edit": "https://en.wikipedia.org/wiki/Science_communication?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Science_communication"
+   }
+  },
+  "extract": "Science communication encompasses a wide range of activities that connect science and society. Common goals of science communication include informing non-experts about scientific findings, raising the public awareness of and interest in science, influencing people's attitudes and behaviors, informing public policy, and engaging with diverse communities to address societal problems. The term \"science communication\" generally refers to settings in which audiences are not experts on the scientific topic being discussed (outreach), though some authors categorize expert-to-expert communication as a type of science communication. Examples of outreach include science journalism and health communication. Since science has political, moral, and legal implications, science communication can help bridge gaps between different stakeholders in public policy, industry, and civil society with trust-building playing a central role in this process.",
+  "extract_html": "<p><b>Science communication</b> encompasses a wide range of activities that connect science and society. Common goals of science communication include informing non-experts about scientific findings, raising the public awareness of and interest in science, influencing people's attitudes and behaviors, informing public policy, and engaging with diverse communities to address societal problems. The term \"science communication\" generally refers to settings in which audiences are not experts on the scientific topic being discussed (outreach), though some authors categorize expert-to-expert communication as a type of science communication. Examples of outreach include science journalism and health communication. Since science has political, moral, and legal implications, science communication can help bridge gaps between different stakeholders in public policy, industry, and civil society with trust-building playing a central role in this process.</p>"
+ }
+}

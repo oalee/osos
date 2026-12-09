@@ -1,0 +1,55 @@
+{
+ "requested_title": "Feminism",
+ "fetched": "2026-12-09T21:58:32Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Feminism",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Feminism",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Feminism</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q7252",
+  "titles": {
+   "canonical": "Feminism",
+   "normalized": "Feminism",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Feminism</span></span>"
+  },
+  "pageid": 11185,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Feminism_symbol.svg/330px-Feminism_symbol.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 330
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Feminism_symbol.svg/20px-Feminism_symbol.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 16,
+   "height": 16
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1386098753",
+  "tid": "ce604bc4-e20f-11f1-82f2-ac93d93a4855",
+  "timestamp": "2026-11-16T22:48:14Z",
+  "description": "Range of socio-political movements and ideologies",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Feminism",
+    "revisions": "https://en.wikipedia.org/wiki/Feminism?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Feminism?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Feminism"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Feminism",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Feminism",
+    "edit": "https://en.wikipedia.org/wiki/Feminism?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Feminism"
+   }
+  },
+  "extract": "Feminism is a range of socio-political movements and ideologies that aim to define and establish the political, economic, personal, and social equality of the sexes. Feminism holds the position that modern societies are patriarchal—they prioritize the male point of view—and that women are treated unjustly in these societies. Efforts to change this include fighting against gender stereotypes, breaking down traditional gender roles, and improving educational, professional, and interpersonal opportunities and outcomes for women. A person who advocates for feminism is known as a feminist.",
+  "extract_html": "<p><b>Feminism</b> is a range of socio-political movements and ideologies that aim to define and establish the political, economic, personal, and social equality of the sexes. Feminism holds the position that modern societies are patriarchal—they prioritize the male point of view—and that women are treated unjustly in these societies. Efforts to change this include fighting against gender stereotypes, breaking down traditional gender roles, and improving educational, professional, and interpersonal opportunities and outcomes for women. A person who advocates for feminism is known as a <b>feminist</b>.</p>"
+ }
+}

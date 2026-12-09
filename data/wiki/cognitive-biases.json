@@ -1,0 +1,55 @@
+{
+ "requested_title": "Cognitive_bias",
+ "fetched": "2026-12-09T21:58:49Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Cognitive_bias",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Cognitive bias",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Cognitive bias</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1127759",
+  "titles": {
+   "canonical": "Cognitive_bias",
+   "normalized": "Cognitive bias",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Cognitive bias</span></span>"
+  },
+  "pageid": 47278,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Greek_uc_psi_icon.svg/330px-Greek_uc_psi_icon.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 310
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Greek_uc_psi_icon.svg/120px-Greek_uc_psi_icon.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 100,
+   "height": 94
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389435802",
+  "tid": "aaf30e1c-ef46-11f1-b692-a40320cbef50",
+  "timestamp": "2026-12-03T18:23:42Z",
+  "description": "Systematic patterns of deviation from normal or rational judgment",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Cognitive_bias",
+    "revisions": "https://en.wikipedia.org/wiki/Cognitive_bias?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Cognitive_bias?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Cognitive_bias"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Cognitive_bias",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Cognitive_bias",
+    "edit": "https://en.wikipedia.org/wiki/Cognitive_bias?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Cognitive_bias"
+   }
+  },
+  "extract": "A cognitive bias is a systematic pattern of deviation from the norm or rationality in judgment. Individuals create their own \"subjective reality\" from their perception of the input. An individual's construction of reality, not the objective input, may dictate their behavior in the world. Thus, cognitive biases may sometimes lead to perceptual distortion, inaccurate judgment, illogical interpretation, and irrationality.",
+  "extract_html": "<p>A <b>cognitive bias</b> is a systematic pattern of deviation from the norm or rationality in judgment. Individuals create their own \"subjective reality\" from their perception of the input. An individual's construction of reality, not the objective input, may dictate their behavior in the world. Thus, cognitive biases may sometimes lead to perceptual distortion, inaccurate judgment, illogical interpretation, and irrationality.</p>"
+ }
+}

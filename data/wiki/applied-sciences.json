@@ -1,0 +1,45 @@
+{
+ "requested_title": "Applied_science",
+ "fetched": "2026-12-09T21:57:15Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Applied_science",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Applied science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Applied science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q28797",
+  "titles": {
+   "canonical": "Applied_science",
+   "normalized": "Applied science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Applied science</span></span>"
+  },
+  "pageid": 419386,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1387088394",
+  "tid": "2c59bc74-e670-11f1-a38b-1286fca862bb",
+  "timestamp": "2026-11-22T12:28:08Z",
+  "description": "Practical application of scientific knowledge",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Applied_science",
+    "revisions": "https://en.wikipedia.org/wiki/Applied_science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Applied_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Applied_science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Applied_science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Applied_science",
+    "edit": "https://en.wikipedia.org/wiki/Applied_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Applied_science"
+   }
+  },
+  "extract": "Applied science is the application of the scientific method and scientific knowledge to attain practical goals. It includes a broad range of disciplines, such as engineering and medicine. Applied science is often contrasted with basic science, which is focused on advancing scientific theories and laws that explain and predict natural or other phenomena.",
+  "extract_html": "<p><b>Applied science</b> is the application of the scientific method and scientific knowledge to attain practical goals. It includes a broad range of disciplines, such as engineering and medicine. Applied science is often contrasted with basic science, which is focused on advancing scientific theories and laws that explain and predict natural or other phenomena.</p>"
+ }
+}

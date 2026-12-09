@@ -1,0 +1,55 @@
+{
+ "requested_title": "History",
+ "fetched": "2026-12-09T21:57:34Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/History",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "History",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">History</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q309",
+  "titles": {
+   "canonical": "History",
+   "normalized": "History",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">History</span></span>"
+  },
+  "pageid": 10772350,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Carstian_Luyckx_-_Still_life_with_a_globe%2C_books%2C_shells_and_corals_resting_on_a_stone_ledge.jpg/330px-Carstian_Luyckx_-_Still_life_with_a_globe%2C_books%2C_shells_and_corals_resting_on_a_stone_ledge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 423
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Carstian_Luyckx_-_Still_life_with_a_globe%2C_books%2C_shells_and_corals_resting_on_a_stone_ledge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 856,
+   "height": 1097
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388858722",
+  "tid": "e387b34e-eccc-11f1-8cea-8b688e0b4df8",
+  "timestamp": "2026-11-30T14:46:56Z",
+  "description": "Study of the past",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/History",
+    "revisions": "https://en.wikipedia.org/wiki/History?action=history",
+    "edit": "https://en.wikipedia.org/wiki/History?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:History"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/History",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/History",
+    "edit": "https://en.wikipedia.org/wiki/History?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:History"
+   }
+  },
+  "extract": "History is the systematic study of the past, focusing primarily on the human past. As an academic discipline, it analyses and interprets evidence to construct narratives about what happened and explain why it happened. Some theorists categorize history as a social science, while others see it as part of the humanities or consider it a hybrid discipline. Similar debates surround the purpose of history—for example, whether its main aim is theoretical, to uncover the truth, or practical, to learn lessons from the past. In a more general sense, the term history refers not to an academic field but to the past itself, times in the past, or to individual texts about the past.",
+  "extract_html": "<p><b>History</b> is the systematic study of the past, focusing primarily on the human past. As an academic discipline, it analyses and interprets evidence to construct narratives about what happened and explain why it happened. Some theorists categorize history as a social science, while others see it as part of the humanities or consider it a hybrid discipline. Similar debates surround the purpose of history—for example, whether its main aim is theoretical, to uncover the truth, or practical, to learn lessons from the past. In a more general sense, the term <i>history</i> refers not to an academic field but to the past itself, times in the past, or to individual texts about the past.</p>"
+ }
+}

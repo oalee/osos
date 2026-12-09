@@ -728,6 +728,18 @@
    "url": "https://ososcience.duckdns.org/en/decisions/#i-015"
   },
   {
+   "id": "osos/I-016",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Fill the wiki with scientific knowledge from Wikipedia, so the map and education are populated",
+   "anchor": "i-016",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/decisions/#i-016"
+  },
+  {
    "id": "wlf-propaganda/P-001",
    "type": "record",
    "kind": "problem",
@@ -907,7 +919,9 @@
    "title": "Philosophy",
    "definition": "The study of basic questions about knowledge, reality, reasoning and how to live.",
    "source_url": null,
-   "broader": [],
+   "broader": [
+    "topic/humanities"
+   ],
    "level": 1,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/philosophy"
   },
@@ -1052,9 +1066,10 @@
    "definition": "The science of collecting, summarising and drawing conclusions from data, and of measuring uncertainty.",
    "source_url": "https://plato.stanford.edu/entries/statistics/",
    "broader": [
-    "topic/science"
+    "topic/formal-sciences",
+    "topic/mathematics"
    ],
-   "level": 1,
+   "level": 2,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/statistics"
   },
   {
@@ -1294,9 +1309,9 @@
    "definition": "The study of computation, algorithms, software and information systems.",
    "source_url": "https://plato.stanford.edu/entries/computer-science/",
    "broader": [
-    "topic/science"
+    "topic/formal-sciences"
    ],
-   "level": 1,
+   "level": 2,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/computer-science"
   },
   {
@@ -1569,7 +1584,8 @@
    "definition": "The study of teaching and learning and how to improve them.",
    "source_url": "https://plato.stanford.edu/entries/education-philosophy/",
    "broader": [
-    "topic/social-sciences"
+    "topic/social-sciences",
+    "topic/education"
    ],
    "level": 2,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/educational-sciences"
@@ -2071,6 +2087,489 @@
    ],
    "level": 3,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/prebunking"
+  },
+  {
+   "id": "topic/formal-sciences",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Formal sciences",
+   "definition": "Sciences that study abstract structures and formal systems, such as mathematics, logic and statistics, rather than the physical world.",
+   "source_url": "https://en.wikipedia.org/wiki/Formal_science",
+   "broader": [
+    "topic/science"
+   ],
+   "level": 1,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/formal-sciences"
+  },
+  {
+   "id": "topic/natural-sciences",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Natural sciences",
+   "definition": "Sciences that describe and explain the physical world through observation and experiment, such as physics, chemistry, biology and earth science.",
+   "source_url": "https://en.wikipedia.org/wiki/Natural_science",
+   "broader": [
+    "topic/science"
+   ],
+   "level": 1,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/natural-sciences"
+  },
+  {
+   "id": "topic/applied-sciences",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Applied sciences",
+   "definition": "Sciences that use scientific knowledge to solve practical problems, as in engineering and medicine.",
+   "source_url": "https://en.wikipedia.org/wiki/Applied_science",
+   "broader": [
+    "topic/science"
+   ],
+   "level": 1,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/applied-sciences"
+  },
+  {
+   "id": "topic/humanities",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Humanities",
+   "definition": "The study of human culture, such as history, languages, philosophy and the arts, mostly by interpretation and critical analysis.",
+   "source_url": "https://en.wikipedia.org/wiki/Humanities",
+   "broader": [],
+   "level": 1,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/humanities"
+  },
+  {
+   "id": "topic/education",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Education",
+   "definition": "Teaching and learning of knowledge, skills and values, in schools and throughout life.",
+   "source_url": "https://en.wikipedia.org/wiki/Education",
+   "broader": [],
+   "level": 1,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/education"
+  },
+  {
+   "id": "topic/mathematics",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Mathematics",
+   "definition": "The study of numbers, quantities, shapes and patterns, and of what can be proved about them.",
+   "source_url": "https://en.wikipedia.org/wiki/Mathematics",
+   "broader": [
+    "topic/formal-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/mathematics"
+  },
+  {
+   "id": "topic/logic",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Logic",
+   "definition": "The study of correct reasoning: which conclusions follow from which premises.",
+   "source_url": "https://en.wikipedia.org/wiki/Logic",
+   "broader": [
+    "topic/formal-sciences",
+    "topic/philosophy"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/logic"
+  },
+  {
+   "id": "topic/physics",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Physics",
+   "definition": "The study of matter, energy, motion and forces, from the smallest particles to the whole universe.",
+   "source_url": "https://en.wikipedia.org/wiki/Physics",
+   "broader": [
+    "topic/natural-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/physics"
+  },
+  {
+   "id": "topic/chemistry",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Chemistry",
+   "definition": "The study of substances, what they are made of, and how they react and change.",
+   "source_url": "https://en.wikipedia.org/wiki/Chemistry",
+   "broader": [
+    "topic/natural-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/chemistry"
+  },
+  {
+   "id": "topic/biology",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Biology",
+   "definition": "The study of living things: their structure, function, growth, origin and evolution.",
+   "source_url": "https://en.wikipedia.org/wiki/Biology",
+   "broader": [
+    "topic/natural-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/biology"
+  },
+  {
+   "id": "topic/earth-sciences",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Earth sciences",
+   "definition": "The study of the Earth: its rocks, oceans and atmosphere and the processes that shape them.",
+   "source_url": "https://en.wikipedia.org/wiki/Earth_science",
+   "broader": [
+    "topic/natural-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/earth-sciences"
+  },
+  {
+   "id": "topic/astronomy",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Astronomy",
+   "definition": "The study of stars, planets, galaxies and everything else beyond the Earth's atmosphere.",
+   "source_url": "https://en.wikipedia.org/wiki/Astronomy",
+   "broader": [
+    "topic/natural-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/astronomy"
+  },
+  {
+   "id": "topic/medicine",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Medicine",
+   "definition": "The science and practice of preventing, diagnosing and treating disease.",
+   "source_url": "https://en.wikipedia.org/wiki/Medicine",
+   "broader": [
+    "topic/applied-sciences",
+    "topic/biology"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/medicine"
+  },
+  {
+   "id": "topic/engineering",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Engineering",
+   "definition": "Using science and mathematics to design and build machines, structures and systems.",
+   "source_url": "https://en.wikipedia.org/wiki/Engineering",
+   "broader": [
+    "topic/applied-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/engineering"
+  },
+  {
+   "id": "topic/economics",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Economics",
+   "definition": "The study of how people and societies produce, share and use scarce resources.",
+   "source_url": "https://en.wikipedia.org/wiki/Economics",
+   "broader": [
+    "topic/social-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/economics"
+  },
+  {
+   "id": "topic/anthropology",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Anthropology",
+   "definition": "The study of humans, their cultures and their societies, past and present.",
+   "source_url": "https://en.wikipedia.org/wiki/Anthropology",
+   "broader": [
+    "topic/social-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/anthropology"
+  },
+  {
+   "id": "topic/linguistics",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Linguistics",
+   "definition": "The scientific study of language: its sounds, words, grammar, meaning and use.",
+   "source_url": "https://en.wikipedia.org/wiki/Linguistics",
+   "broader": [
+    "topic/social-sciences",
+    "topic/humanities"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/linguistics"
+  },
+  {
+   "id": "topic/history",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "History",
+   "definition": "The study of the human past, based on written records and other evidence.",
+   "source_url": "https://en.wikipedia.org/wiki/History",
+   "broader": [
+    "topic/humanities"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/history"
+  },
+  {
+   "id": "topic/geography",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Geography",
+   "definition": "The study of places, of the Earth's surface, and of how people and their environments affect each other.",
+   "source_url": "https://en.wikipedia.org/wiki/Geography",
+   "broader": [
+    "topic/social-sciences",
+    "topic/earth-sciences"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/geography"
+  },
+  {
+   "id": "topic/law",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Law",
+   "definition": "The rules a society enforces through its institutions, and the study of those rules.",
+   "source_url": "https://en.wikipedia.org/wiki/Law",
+   "broader": [
+    "topic/social-sciences",
+    "topic/humanities"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/law"
+  },
+  {
+   "id": "topic/epistemology",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Epistemology",
+   "definition": "The part of philosophy that studies knowledge: what it is and how a belief can be justified.",
+   "source_url": "https://en.wikipedia.org/wiki/Epistemology",
+   "broader": [
+    "topic/philosophy"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/epistemology"
+  },
+  {
+   "id": "topic/ethics",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Ethics",
+   "definition": "The part of philosophy that studies right and wrong and how people ought to act.",
+   "source_url": "https://en.wikipedia.org/wiki/Ethics",
+   "broader": [
+    "topic/philosophy"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/ethics"
+  },
+  {
+   "id": "topic/neuroscience",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Neuroscience",
+   "definition": "The study of the nervous system, including the brain, and of how it produces behaviour and thought.",
+   "source_url": "https://en.wikipedia.org/wiki/Neuroscience",
+   "broader": [
+    "topic/biology",
+    "topic/psychology"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/neuroscience"
+  },
+  {
+   "id": "topic/cognitive-science",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Cognitive science",
+   "definition": "The study of the mind and thinking, combining psychology, neuroscience, linguistics, philosophy and computer science.",
+   "source_url": "https://en.wikipedia.org/wiki/Cognitive_science",
+   "broader": [
+    "topic/psychology",
+    "topic/computer-science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/cognitive-science"
+  },
+  {
+   "id": "topic/public-health",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Public health",
+   "definition": "The science and practice of protecting and improving the health of whole populations.",
+   "source_url": "https://en.wikipedia.org/wiki/Public_health",
+   "broader": [
+    "topic/medicine"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/public-health"
+  },
+  {
+   "id": "topic/ecology",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Ecology",
+   "definition": "The study of how living things interact with each other and with their environment.",
+   "source_url": "https://en.wikipedia.org/wiki/Ecology",
+   "broader": [
+    "topic/biology"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/ecology"
+  },
+  {
+   "id": "topic/genetics",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Genetics",
+   "definition": "The study of genes, heredity and how traits pass from parents to offspring.",
+   "source_url": "https://en.wikipedia.org/wiki/Genetics",
+   "broader": [
+    "topic/biology"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/genetics"
+  },
+  {
+   "id": "topic/evolution",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Evolution",
+   "definition": "Change in the inherited traits of populations of living things over generations.",
+   "source_url": "https://en.wikipedia.org/wiki/Evolution",
+   "broader": [
+    "topic/biology"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/evolution"
+  },
+  {
+   "id": "topic/climatology",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Climatology",
+   "definition": "The study of climate, the long-term patterns of weather, and of how and why it changes.",
+   "source_url": "https://en.wikipedia.org/wiki/Climatology",
+   "broader": [
+    "topic/earth-sciences"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/climatology"
+  },
+  {
+   "id": "topic/quantum-mechanics",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Quantum mechanics",
+   "definition": "The physical theory that describes nature at the scale of atoms and smaller particles.",
+   "source_url": "https://en.wikipedia.org/wiki/Quantum_mechanics",
+   "broader": [
+    "topic/physics"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/quantum-mechanics"
   },
   {
    "id": "work/martino2020survey",
@@ -2815,6 +3314,21 @@
    "url": "https://ososcience.duckdns.org/en/digital-democracy-iran/"
   },
   {
+   "id": "proposal/wiki-import",
+   "type": "proposal",
+   "kind": "proposal",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposal",
+   "title": "Import scientific knowledge from Wikipedia",
+   "summary": "Queued, not started: bring Wikipedia's scientific articles into the OSOS wiki and map (CC BY-SA, attributed per revision), add plain versions, lessons and connections; three scopes from about 100 to 1.8 million articles, compared by cost.",
+   "cost": "AI tokens: A $2 to $33, B $32 to $1,010, C $5,686 to $334,276 (or on demand); hosting €0 to €1,026 a year; review 42 h (A) to 5,927 h (C) at a rate not yet set",
+   "page": "proposals/wiki-import/wiki-import.md",
+   "part_of": "osos",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/wiki-import/"
+  },
+  {
    "id": "bug/manipulation",
    "type": "bug",
    "kind": "bug",
@@ -2931,6 +3445,186 @@
    ],
    "level": 3,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/heuristics-cause-biases"
+  },
+  {
+   "id": "claim/wikipedia-cc-by-sa",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Wikipedia text is CC BY-SA 4.0",
+   "summary": "Wikipedia text is licensed CC BY-SA 4.0 (most also GFDL); reusers must credit the authors, indicate changes, include a licence notice and share changes under CC BY-SA 4.0 or later.",
+   "note": "Some text is CC BY-SA only; non-free images and quotations are excluded.",
+   "source_url": "https://en.wikipedia.org/wiki/Wikipedia:Copyrights",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/wikipedia-cc-by-sa"
+  },
+  {
+   "id": "claim/wikipedia-link-attribution",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "A link to the article counts as credit",
+   "summary": "A link back to the article is generally thought to satisfy Wikipedia's attribution requirement.",
+   "note": "Generally thought, not guaranteed; OSOS also links the page history.",
+   "source_url": "https://en.wikipedia.org/wiki/Wikipedia:Copyrights",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/wikipedia-link-attribution"
+  },
+  {
+   "id": "claim/enwiki-size",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "English Wikipedia has about 7.3 million articles",
+   "summary": "English Wikipedia had 7,275,588 content pages on 2026-12-09.",
+   "note": "A snapshot.",
+   "source_url": "https://en.wikipedia.org/wiki/Special:Statistics",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/enwiki-size"
+  },
+  {
+   "id": "claim/enwiki-science-articles",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "1.1 to 1.8 million English Wikipedia articles are about science and society",
+   "summary": "Wikipedia's topic model labels 1,137,127 English articles STEM, and 1,778,063 STEM, society, education, philosophy and religion, or politics and government (2026-12-09).",
+   "note": "Machine labels, overlapping, including biographies and stubs.",
+   "source_url": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=articletopic:stem&srinfo=totalhits&srlimit=1&format=json",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/enwiki-science-articles"
+  },
+  {
+   "id": "claim/vital-articles-science",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "About 5,000 vital articles are about science",
+   "summary": "Wikipedia's Vital articles level 4 has 10,011 articles, of which 5,022 are in science-related sections (table updated 2026-11-30).",
+   "note": "An editors' selection; the sections include religion.",
+   "source_url": "https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level/4",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/vital-articles-science"
+  },
+  {
+   "id": "claim/wikidata-academic-disciplines",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Wikidata lists 4,639 academic disciplines",
+   "summary": "Wikidata has 4,639 items that are an instance of academic discipline (Q11862829), of which 2,028 have an English Wikipedia article (2026-12-09).",
+   "note": "Direct instances only; query in tools/wiki_seed.py.",
+   "source_url": "https://query.wikidata.org/",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/wikidata-academic-disciplines"
+  },
+  {
+   "id": "claim/wikimedia-api-etiquette",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Wikimedia asks API clients to identify themselves and go slowly",
+   "summary": "API clients should send an informative User-Agent with contact information, make requests in series rather than in parallel, and use maxlag for non-interactive tasks.",
+   "note": "Contact can be an email, a website or a wiki user (Wikimedia User-Agent policy).",
+   "source_url": "https://www.mediawiki.org/wiki/API:Etiquette",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/wikimedia-api-etiquette"
+  },
+  {
+   "id": "claim/enwiki-dump-size",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "The English Wikipedia text dump is about 26 GB",
+   "summary": "The English Wikipedia article dump of 3 December 2026 is 26,008,885,529 bytes compressed.",
+   "note": "Uncompressed and database sizes not measured.",
+   "source_url": "https://dumps.wikimedia.org/enwiki/latest/",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/enwiki-dump-size"
+  },
+  {
+   "id": "claim/claude-prices-2026-12",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Claude API prices, December 2026",
+   "summary": "Claude Sonnet 5.5 costs $2 / $10 per million input / output tokens, Opus 5.5 $4 / $20, Haiku 5.5 $0.10 / $0.50 for prompts up to 100,000 tokens, and the Batch API halves these.",
+   "note": "Prices change.",
+   "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/claude-prices-2026-12"
+  },
+  {
+   "id": "claim/llm-hallucination",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Language models can be unfaithful to their source",
+   "summary": "Language models can produce fluent text that is nonsensical or unfaithful to the source content, called hallucination.",
+   "note": "Ji et al. 2023, ACM Computing Surveys; rates differ by model and task.",
+   "source_url": "https://doi.org/10.1145/3571730",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/llm-hallucination"
+  },
+  {
+   "id": "claim/wikipedia-science-accuracy",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Wikipedia's science articles were nearly as accurate as Britannica's",
+   "summary": "In a 2005 comparison of 42 science articles, experts found Wikipedia about as accurate as Encyclopaedia Britannica, with somewhat more errors per article.",
+   "note": "Giles 2005, Nature. Britannica disputed the method; old and science-only; error counts not re-read (paywalled).",
+   "source_url": "https://doi.org/10.1038/438900a",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/wikipedia-science-accuracy"
+  },
+  {
+   "id": "claim/hetzner-prices-2026-12",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Cloud server prices, December 2026",
+   "summary": "Hetzner cloud servers in Helsinki cost EUR 16.99 (2 vCPU, 4 GB), 30.49 (4 vCPU, 8 GB), 59.49 (8 vCPU, 16 GB) and 85.49 (12 vCPU, 24 GB) a month, excluding VAT.",
+   "note": "Other locations cost more.",
+   "source_url": "https://www.hetzner.com/cloud/regular-performance/",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/hetzner-prices-2026-12"
   },
   {
    "id": "case/vtaiwan",
@@ -3490,6 +4184,36 @@
    "to": "topic/iranian-studies"
   },
   {
+   "from": "osos/I-016",
+   "type": "about",
+   "to": "topic/science"
+  },
+  {
+   "from": "osos/I-016",
+   "type": "about",
+   "to": "topic/knowledge-graphs"
+  },
+  {
+   "from": "osos/I-016",
+   "type": "about",
+   "to": "topic/science-communication"
+  },
+  {
+   "from": "osos/I-016",
+   "type": "relates-to",
+   "to": "osos/I-006"
+  },
+  {
+   "from": "osos/I-016",
+   "type": "relates-to",
+   "to": "osos/D-024"
+  },
+  {
+   "from": "osos/I-016",
+   "type": "depends-on",
+   "to": "osos/Q-011"
+  },
+  {
    "from": "osos/D-001",
    "type": "about",
    "to": "topic/plain-language"
@@ -3585,6 +4309,11 @@
    "to": "osos/D-003"
   },
   {
+   "from": "topic/philosophy",
+   "type": "broader",
+   "to": "topic/humanities"
+  },
+  {
    "from": "topic/philosophy-of-science",
    "type": "broader",
    "to": "topic/philosophy"
@@ -3637,7 +4366,12 @@
   {
    "from": "topic/statistics",
    "type": "broader",
-   "to": "topic/science"
+   "to": "topic/formal-sciences"
+  },
+  {
+   "from": "topic/statistics",
+   "type": "broader",
+   "to": "topic/mathematics"
   },
   {
    "from": "topic/research-ethics",
@@ -3722,7 +4456,7 @@
   {
    "from": "topic/computer-science",
    "type": "broader",
-   "to": "topic/science"
+   "to": "topic/formal-sciences"
   },
   {
    "from": "topic/open-source",
@@ -3823,6 +4557,11 @@
    "from": "topic/educational-sciences",
    "type": "broader",
    "to": "topic/social-sciences"
+  },
+  {
+   "from": "topic/educational-sciences",
+   "type": "broader",
+   "to": "topic/education"
   },
   {
    "from": "topic/computational-social-science",
@@ -4063,6 +4802,181 @@
    "from": "topic/prebunking",
    "type": "broader",
    "to": "topic/psychology"
+  },
+  {
+   "from": "topic/formal-sciences",
+   "type": "broader",
+   "to": "topic/science"
+  },
+  {
+   "from": "topic/natural-sciences",
+   "type": "broader",
+   "to": "topic/science"
+  },
+  {
+   "from": "topic/applied-sciences",
+   "type": "broader",
+   "to": "topic/science"
+  },
+  {
+   "from": "topic/mathematics",
+   "type": "broader",
+   "to": "topic/formal-sciences"
+  },
+  {
+   "from": "topic/logic",
+   "type": "broader",
+   "to": "topic/formal-sciences"
+  },
+  {
+   "from": "topic/logic",
+   "type": "broader",
+   "to": "topic/philosophy"
+  },
+  {
+   "from": "topic/physics",
+   "type": "broader",
+   "to": "topic/natural-sciences"
+  },
+  {
+   "from": "topic/chemistry",
+   "type": "broader",
+   "to": "topic/natural-sciences"
+  },
+  {
+   "from": "topic/biology",
+   "type": "broader",
+   "to": "topic/natural-sciences"
+  },
+  {
+   "from": "topic/earth-sciences",
+   "type": "broader",
+   "to": "topic/natural-sciences"
+  },
+  {
+   "from": "topic/astronomy",
+   "type": "broader",
+   "to": "topic/natural-sciences"
+  },
+  {
+   "from": "topic/medicine",
+   "type": "broader",
+   "to": "topic/applied-sciences"
+  },
+  {
+   "from": "topic/medicine",
+   "type": "broader",
+   "to": "topic/biology"
+  },
+  {
+   "from": "topic/engineering",
+   "type": "broader",
+   "to": "topic/applied-sciences"
+  },
+  {
+   "from": "topic/economics",
+   "type": "broader",
+   "to": "topic/social-sciences"
+  },
+  {
+   "from": "topic/anthropology",
+   "type": "broader",
+   "to": "topic/social-sciences"
+  },
+  {
+   "from": "topic/linguistics",
+   "type": "broader",
+   "to": "topic/social-sciences"
+  },
+  {
+   "from": "topic/linguistics",
+   "type": "broader",
+   "to": "topic/humanities"
+  },
+  {
+   "from": "topic/history",
+   "type": "broader",
+   "to": "topic/humanities"
+  },
+  {
+   "from": "topic/geography",
+   "type": "broader",
+   "to": "topic/social-sciences"
+  },
+  {
+   "from": "topic/geography",
+   "type": "broader",
+   "to": "topic/earth-sciences"
+  },
+  {
+   "from": "topic/law",
+   "type": "broader",
+   "to": "topic/social-sciences"
+  },
+  {
+   "from": "topic/law",
+   "type": "broader",
+   "to": "topic/humanities"
+  },
+  {
+   "from": "topic/epistemology",
+   "type": "broader",
+   "to": "topic/philosophy"
+  },
+  {
+   "from": "topic/ethics",
+   "type": "broader",
+   "to": "topic/philosophy"
+  },
+  {
+   "from": "topic/neuroscience",
+   "type": "broader",
+   "to": "topic/biology"
+  },
+  {
+   "from": "topic/neuroscience",
+   "type": "broader",
+   "to": "topic/psychology"
+  },
+  {
+   "from": "topic/cognitive-science",
+   "type": "broader",
+   "to": "topic/psychology"
+  },
+  {
+   "from": "topic/cognitive-science",
+   "type": "broader",
+   "to": "topic/computer-science"
+  },
+  {
+   "from": "topic/public-health",
+   "type": "broader",
+   "to": "topic/medicine"
+  },
+  {
+   "from": "topic/ecology",
+   "type": "broader",
+   "to": "topic/biology"
+  },
+  {
+   "from": "topic/genetics",
+   "type": "broader",
+   "to": "topic/biology"
+  },
+  {
+   "from": "topic/evolution",
+   "type": "broader",
+   "to": "topic/biology"
+  },
+  {
+   "from": "topic/climatology",
+   "type": "broader",
+   "to": "topic/earth-sciences"
+  },
+  {
+   "from": "topic/quantum-mechanics",
+   "type": "broader",
+   "to": "topic/physics"
   },
   {
    "from": "work/martino2020survey",
@@ -4760,6 +5674,36 @@
    "to": "topic/privacy"
   },
   {
+   "from": "proposal/wiki-import",
+   "type": "part-of",
+   "to": "osos"
+  },
+  {
+   "from": "proposal/wiki-import",
+   "type": "addresses",
+   "to": "osos/I-016"
+  },
+  {
+   "from": "proposal/wiki-import",
+   "type": "about",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "proposal/wiki-import",
+   "type": "about",
+   "to": "topic/knowledge-graphs"
+  },
+  {
+   "from": "proposal/wiki-import",
+   "type": "about",
+   "to": "topic/science-communication"
+  },
+  {
+   "from": "proposal/wiki-import",
+   "type": "about",
+   "to": "topic/plain-language"
+  },
+  {
    "from": "bug/manipulation",
    "type": "cites",
    "to": "work/woolley2018computational"
@@ -4835,6 +5779,71 @@
    "to": "topic/cognitive-biases"
   },
   {
+   "from": "claim/wikipedia-cc-by-sa",
+   "type": "supports",
+   "to": "proposal/wiki-import"
+  },
+  {
+   "from": "claim/wikipedia-link-attribution",
+   "type": "supports",
+   "to": "proposal/wiki-import"
+  },
+  {
+   "from": "claim/enwiki-size",
+   "type": "supports",
+   "to": "proposal/wiki-import"
+  },
+  {
+   "from": "claim/enwiki-science-articles",
+   "type": "supports",
+   "to": "proposal/wiki-import"
+  },
+  {
+   "from": "claim/vital-articles-science",
+   "type": "supports",
+   "to": "proposal/wiki-import"
+  },
+  {
+   "from": "claim/wikidata-academic-disciplines",
+   "type": "supports",
+   "to": "proposal/wiki-import"
+  },
+  {
+   "from": "claim/wikimedia-api-etiquette",
+   "type": "supports",
+   "to": "proposal/wiki-import"
+  },
+  {
+   "from": "claim/enwiki-dump-size",
+   "type": "supports",
+   "to": "proposal/wiki-import"
+  },
+  {
+   "from": "claim/claude-prices-2026-12",
+   "type": "supports",
+   "to": "proposal/wiki-import"
+  },
+  {
+   "from": "claim/llm-hallucination",
+   "type": "supports",
+   "to": "proposal/wiki-import"
+  },
+  {
+   "from": "claim/llm-hallucination",
+   "type": "supports",
+   "to": "osos/Q-011"
+  },
+  {
+   "from": "claim/wikipedia-science-accuracy",
+   "type": "supports",
+   "to": "proposal/wiki-import"
+  },
+  {
+   "from": "claim/hetzner-prices-2026-12",
+   "type": "supports",
+   "to": "proposal/wiki-import"
+  },
+  {
    "from": "case/vtaiwan",
    "type": "cites",
    "to": "work/hsiao2018vtaiwan"
@@ -4888,22 +5897,24 @@
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "video-explanations",
+    "osos/I-016",
     "osos/I-003",
     "osos/I-007",
     "osos/D-013",
     "osos/D-023",
+    "osos/D-024",
+    "osos/I-006",
     "osos/I-015",
     "osos/Q-012",
     "osos/Q-013",
     "osos/D-001",
     "osos/D-011",
     "osos/D-018",
-    "osos/D-024",
     "osos/I-002",
-    "osos/I-006",
     "osos/I-008",
     "osos/I-012",
     "osos/P-005",
+    "osos/Q-011",
     "osos/Q-016",
     "osos/D-003",
     "osos/D-007",
@@ -4914,11 +5925,9 @@
     "osos/I-013",
     "osos/I-014",
     "osos/P-006",
-    "osos/Q-001",
-    "osos/Q-009",
-    "wlf-propaganda/P-001"
+    "osos/Q-001"
    ],
-   "total": 54
+   "total": 55
   },
   {
    "key": "questions",
@@ -4928,11 +5937,11 @@
    "nodes": [
     "osos/Q-012",
     "osos/Q-013",
+    "osos/Q-011",
     "osos/Q-016",
     "osos/Q-001",
     "osos/Q-009",
     "osos/Q-005",
-    "osos/Q-011",
     "osos/Q-014",
     "osos/Q-003",
     "osos/Q-015",
@@ -4940,11 +5949,12 @@
     "osos/Q-007",
     "osos/Q-010",
     "video-explanations",
+    "osos/I-016",
     "osos/I-003",
     "osos/I-007",
+    "osos/I-006",
     "osos/D-001",
     "osos/D-018",
-    "osos/I-006",
     "osos/I-008",
     "osos/I-012",
     "osos/P-005",
@@ -4954,7 +5964,7 @@
     "osos/I-013",
     "osos/I-005"
    ],
-   "total": 27
+   "total": 28
   },
   {
    "key": "problems",
@@ -4986,11 +5996,12 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
+    "osos/I-016",
     "osos/I-003",
     "osos/I-007",
+    "osos/I-006",
     "osos/I-015",
     "osos/I-002",
-    "osos/I-006",
     "osos/I-008",
     "osos/I-012",
     "osos/I-004",
@@ -5001,19 +6012,20 @@
     "osos/I-005",
     "osos/I-011",
     "osos/I-001",
+    "proposal/wiki-import",
     "proposal/digital-democracy-iran",
     "osos/D-013",
     "osos/D-023",
+    "osos/D-024",
     "osos/Q-012",
     "osos/Q-013",
     "osos/D-018",
-    "osos/D-024",
+    "osos/Q-011",
     "osos/D-017",
     "osos/Q-009",
-    "osos/D-020",
-    "osos/Q-011"
+    "osos/D-020"
    ],
-   "total": 26
+   "total": 28
   },
   {
    "key": "decisions",
@@ -5023,10 +6035,10 @@
    "nodes": [
     "osos/D-013",
     "osos/D-023",
+    "osos/D-024",
     "osos/D-001",
     "osos/D-011",
     "osos/D-018",
-    "osos/D-024",
     "osos/D-003",
     "osos/D-007",
     "osos/D-017",
@@ -5040,6 +6052,7 @@
     "osos/D-019",
     "osos/D-002",
     "osos/D-016",
+    "osos/I-016",
     "osos/Q-013",
     "osos/I-002",
     "osos/I-012",
@@ -5049,10 +6062,9 @@
     "osos/P-006",
     "osos/Q-001",
     "osos/I-011",
-    "osos/P-004",
-    "osos/P-007"
+    "osos/P-004"
    ],
-   "total": 31
+   "total": 32
   },
   {
    "key": "project-osos",
@@ -5063,22 +6075,24 @@
     "osos",
     "collaborative-editor",
     "video-explanations",
+    "osos/I-016",
     "osos/I-003",
     "osos/I-007",
     "osos/D-013",
     "osos/D-023",
+    "osos/D-024",
+    "osos/I-006",
     "osos/I-015",
     "osos/Q-012",
     "osos/Q-013",
     "osos/D-001",
     "osos/D-011",
     "osos/D-018",
-    "osos/D-024",
     "osos/I-002",
-    "osos/I-006",
     "osos/I-008",
     "osos/I-012",
     "osos/P-005",
+    "osos/Q-011",
     "osos/Q-016",
     "osos/D-003",
     "osos/D-006",
@@ -5087,11 +6101,9 @@
     "osos/I-004",
     "osos/I-009",
     "osos/I-010",
-    "osos/I-013",
-    "osos/I-014",
-    "osos/P-006"
+    "osos/I-013"
    ],
-   "total": 66
+   "total": 68
   },
   {
    "key": "project-wlf-propaganda",
@@ -5155,37 +6167,37 @@
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "topic/science",
-    "topic/philosophy",
+    "topic/humanities",
+    "topic/education",
     "topic/open-science",
+    "topic/social-sciences",
     "topic/deliberative-democracy",
     "topic/social-media",
     "topic/digital-democracy",
+    "topic/computer-science",
     "topic/natural-language-processing",
     "topic/communication-studies",
-    "topic/computer-science",
-    "topic/educational-sciences",
-    "topic/scientific-method",
-    "topic/social-sciences",
-    "topic/iranian-studies",
     "topic/psychology",
+    "topic/scientific-method",
+    "topic/biology",
+    "topic/iranian-studies",
+    "topic/natural-sciences",
+    "topic/philosophy",
     "topic/democracy",
     "topic/digital-authoritarianism",
+    "topic/formal-sciences",
+    "topic/knowledge-graphs",
+    "topic/plain-language",
     "topic/argumentation",
     "topic/artificial-intelligence",
     "topic/deliberative-polling",
     "topic/disinformation",
     "topic/peer-review",
-    "topic/plain-language",
     "topic/political-science",
-    "topic/authoritarianism",
-    "topic/knowledge-graphs",
-    "topic/machine-learning",
-    "topic/research-ethics",
-    "topic/research-methods",
-    "topic/sociology",
-    "topic/version-control"
+    "topic/applied-sciences",
+    "topic/authoritarianism"
    ],
-   "total": 73
+   "total": 103
   },
   {
    "key": "proposals",
@@ -5193,28 +6205,38 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
+    "proposal/wiki-import",
     "proposal/digital-democracy-iran",
     "proposal/wlf-research-methodology",
     "proposal/wlf-labelling",
     "wlf-propaganda",
+    "topic/open-science",
     "topic/deliberative-democracy",
+    "osos",
     "topic/digital-democracy",
+    "topic/science-communication",
     "topic/computational-propaganda",
     "topic/data-annotation",
     "topic/large-language-models",
+    "osos/I-016",
     "topic/persuasion",
     "case/iran",
     "topic/iranian-studies",
     "osos/I-015",
     "topic/digital-authoritarianism",
+    "topic/knowledge-graphs",
+    "topic/plain-language",
     "topic/inter-annotator-agreement",
     "topic/social-network-analysis",
     "topic/internet-research-ethics",
     "topic/research-methods",
     "wlf-propaganda/P-001",
-    "topic/privacy"
+    "claim/llm-hallucination",
+    "topic/privacy",
+    "claim/claude-prices-2026-12",
+    "claim/enwiki-dump-size"
    ],
-   "total": 20
+   "total": 39
   },
   {
    "key": "works",

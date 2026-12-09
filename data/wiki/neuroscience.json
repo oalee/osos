@@ -1,0 +1,55 @@
+{
+ "requested_title": "Neuroscience",
+ "fetched": "2026-12-09T21:57:39Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Neuroscience",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Neuroscience",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Neuroscience</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q207011",
+  "titles": {
+   "canonical": "Neuroscience",
+   "normalized": "Neuroscience",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Neuroscience</span></span>"
+  },
+  "pageid": 21245,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/PurkinjeCell.jpg/330px-PurkinjeCell.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 386
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/1/15/PurkinjeCell.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 611,
+   "height": 715
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390422939",
+  "tid": "aa72cf7a-f3a5-11f1-a9e3-7031edc91e9c",
+  "timestamp": "2026-12-09T07:53:48Z",
+  "description": "Scientific study of the nervous system",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Neuroscience",
+    "revisions": "https://en.wikipedia.org/wiki/Neuroscience?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Neuroscience?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Neuroscience"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Neuroscience",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Neuroscience",
+    "edit": "https://en.wikipedia.org/wiki/Neuroscience?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Neuroscience"
+   }
+  },
+  "extract": "Neuroscience is the scientific study of the nervous system, its functions, and its disorders. It is a multidisciplinary science that combines physiology, anatomy, molecular biology, developmental biology, cytology, psychology, physics, computer science, chemistry, medicine, statistics, and mathematical modeling to understand the fundamental and emergent properties of neurons, glia, and neural circuits. The understanding of the biological basis of learning, memory, behavior, perception, and consciousness has been described by Eric Kandel as the \"epic challenge\" of the biological sciences.",
+  "extract_html": "<p><b>Neuroscience</b> is the scientific study of the nervous system, its functions, and its disorders. It is a multidisciplinary science that combines physiology, anatomy, molecular biology, developmental biology, cytology, psychology, physics, computer science, chemistry, medicine, statistics, and mathematical modeling to understand the fundamental and emergent properties of neurons, glia, and neural circuits. The understanding of the biological basis of learning, memory, behavior, perception, and consciousness has been described by Eric Kandel as the \"epic challenge\" of the biological sciences.</p>"
+ }
+}

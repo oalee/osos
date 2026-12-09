@@ -1,0 +1,55 @@
+{
+ "requested_title": "E-democracy",
+ "fetched": "2026-12-09T21:58:26Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/E-democracy",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "E-democracy",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">E-democracy</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q855175",
+  "titles": {
+   "canonical": "E-democracy",
+   "normalized": "E-democracy",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">E-democracy</span></span>"
+  },
+  "pageid": 594501,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Internet_map_1024_-_transparent%2C_inverted.png/330px-Internet_map_1024_-_transparent%2C_inverted.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 330
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Internet_map_1024_-_transparent%2C_inverted.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 1280,
+   "height": 1280
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388595290",
+  "tid": "12930ef7-eb85-11f1-8d22-b58b4c1e1092",
+  "timestamp": "2026-11-28T23:40:20Z",
+  "description": "Use of information and communication technology in political and governance processes",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/E-democracy",
+    "revisions": "https://en.wikipedia.org/wiki/E-democracy?action=history",
+    "edit": "https://en.wikipedia.org/wiki/E-democracy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:E-democracy"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/E-democracy",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/E-democracy",
+    "edit": "https://en.wikipedia.org/wiki/E-democracy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:E-democracy"
+   }
+  },
+  "extract": "E-democracy, also known as digital democracy or Internet democracy, uses information and communication technology (ICT) in political and governance processes. While associated with e-voting, e-democracy also expands to other levels of political discussion which include engagement between public organizations and people, offering information online to a wider audience and also facilitating political agendas online. The term is commonly attributed to digital activist Steven Clift. E-democracy closely follows e-government and applies ICT to help enhance the quality of voting services, public opinion polling and provide access to the broader populace.",
+  "extract_html": "<p><b>E-democracy</b>, also known as <b>digital democracy</b> or <b>Internet democracy</b>, uses information and communication technology (ICT) in political and governance processes. While associated with e-voting, e-democracy also expands to other levels of political discussion which include engagement between public organizations and people, offering information online to a wider audience and also facilitating political agendas online. The term is commonly attributed to digital activist Steven Clift. E-democracy closely follows e-government and applies ICT to help enhance the quality of voting services, public opinion polling and provide access to the broader populace.</p>"
+ }
+}

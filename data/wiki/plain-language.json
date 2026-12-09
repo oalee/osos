@@ -1,0 +1,45 @@
+{
+ "requested_title": "Plain_language",
+ "fetched": "2026-12-09T21:58:44Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Plain_language",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Plain language",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Plain language</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1814648",
+  "titles": {
+   "canonical": "Plain_language",
+   "normalized": "Plain language",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Plain language</span></span>"
+  },
+  "pageid": 167941,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389626242",
+  "tid": "f3322d54-f01f-11f1-9e4b-ff8b056aead0",
+  "timestamp": "2026-12-04T20:19:04Z",
+  "description": "Clear, concise, comprehensible writing",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Plain_language",
+    "revisions": "https://en.wikipedia.org/wiki/Plain_language?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Plain_language?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Plain_language"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Plain_language",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Plain_language",
+    "edit": "https://en.wikipedia.org/wiki/Plain_language?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Plain_language"
+   }
+  },
+  "extract": "Plain language is writing designed to ensure the reader understands as quickly, easily, and completely as possible. Plain language strives to be easy to read, understand, and use. It avoids verbose, convoluted language and jargon. In many countries, laws mandate that public agencies use plain language to increase access to programs and services. The United Nations Convention on the Rights of Persons with Disabilities includes plain language in its definition of communication.",
+  "extract_html": "<p><b>Plain language</b> is writing designed to ensure the reader understands as quickly, easily, and completely as possible. Plain language strives to be easy to read, understand, and use. It avoids verbose, convoluted language and jargon. In many countries, laws mandate that public agencies use plain language to increase access to programs and services. The United Nations Convention on the Rights of Persons with Disabilities includes plain language in its definition of <i>communication</i>.</p>"
+ }
+}

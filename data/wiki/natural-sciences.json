@@ -1,0 +1,55 @@
+{
+ "requested_title": "Natural_science",
+ "fetched": "2026-12-09T21:57:13Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Natural_science",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Natural science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Natural science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q7991",
+  "titles": {
+   "canonical": "Natural_science",
+   "normalized": "Natural science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Natural science</span></span>"
+  },
+  "pageid": 38890,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Carina_Nebula.jpg/330px-Carina_Nebula.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 225
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Carina_Nebula.jpg/3840px-Carina_Nebula.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 13092,
+   "height": 8926
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388338787",
+  "tid": "417b84a2-ea90-11f1-a28f-95c30eaf1b75",
+  "timestamp": "2026-11-27T18:27:52Z",
+  "description": "Branch of science about the natural world and its life forms",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Natural_science",
+    "revisions": "https://en.wikipedia.org/wiki/Natural_science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Natural_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Natural_science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Natural_science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Natural_science",
+    "edit": "https://en.wikipedia.org/wiki/Natural_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Natural_science"
+   }
+  },
+  "extract": "Natural science or empirical science is a branch of science concerned with the description, understanding, and prediction of natural phenomena, based on empirical evidence from observation and experimentation. Mechanisms such as peer review and reproducibility of findings are used to try to ensure the validity of scientific advances.",
+  "extract_html": "<p><b>Natural science</b> or <b>empirical science</b> is a branch of science concerned with the description, understanding, and prediction of natural phenomena, based on empirical evidence from observation and experimentation. Mechanisms such as peer review and reproducibility of findings are used to try to ensure the validity of scientific advances.</p>"
+ }
+}

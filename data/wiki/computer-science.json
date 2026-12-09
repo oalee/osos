@@ -1,0 +1,55 @@
+{
+ "requested_title": "Computer_science",
+ "fetched": "2026-12-09T21:57:22Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Computer_science",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Computer science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Computer science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q21198",
+  "titles": {
+   "canonical": "Computer_science",
+   "normalized": "Computer science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Computer science</span></span>"
+  },
+  "pageid": 5323,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Half_Adder.svg/330px-Half_Adder.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 183
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Half_Adder.svg/250px-Half_Adder.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 180,
+   "height": 100
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388332971",
+  "tid": "4d177ca4-ea89-11f1-8c9c-d06ed09654cc",
+  "timestamp": "2026-11-27T17:38:05Z",
+  "description": "Study of computation",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Computer_science",
+    "revisions": "https://en.wikipedia.org/wiki/Computer_science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Computer_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Computer_science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Computer_science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Computer_science",
+    "edit": "https://en.wikipedia.org/wiki/Computer_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Computer_science"
+   }
+  },
+  "extract": "Computer science is the study of computation, information, and automation, together with their associated phenomena. Included broadly in the sciences, computer science spans theoretical disciplines to applied disciplines. An expert in the field is known as a computer scientist.",
+  "extract_html": "<p><b>Computer science</b> is the study of computation, information, and automation, together with their associated phenomena. Included broadly in the sciences, computer science spans theoretical disciplines to applied disciplines. An expert in the field is known as a computer scientist.</p>"
+ }
+}

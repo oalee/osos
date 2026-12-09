@@ -1,0 +1,55 @@
+{
+ "requested_title": "Privacy",
+ "fetched": "2026-12-09T21:58:03Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Privacy",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Privacy",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Privacy</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q188728",
+  "titles": {
+   "canonical": "Privacy",
+   "normalized": "Privacy",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Privacy</span></span>"
+  },
+  "pageid": 25009,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Bansky_one_nation_under_cctv.jpg/330px-Bansky_one_nation_under_cctv.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 221
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Bansky_one_nation_under_cctv.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 800,
+   "height": 535
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389100151",
+  "tid": "cd125134-edc7-11f1-97b4-9675e848c3e9",
+  "timestamp": "2026-12-01T20:43:02Z",
+  "description": "Seclusion from unwanted attention or disclosure",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Privacy",
+    "revisions": "https://en.wikipedia.org/wiki/Privacy?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Privacy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Privacy"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Privacy",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Privacy",
+    "edit": "https://en.wikipedia.org/wiki/Privacy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Privacy"
+   }
+  },
+  "extract": "Privacy is generally regarded as the condition or claim of an individual or group to be free from unwanted access, observation or disclosure, and to determine for themselves how far they, and information about them, are exposed to others. Yet, the concept has no single accepted definition. Lawyers, philosophers and social scientists have variously understood it as a right to be let alone, as limited access to the self, as secrecy, as control over personal information, as a precondition of personhood and intimate relationships, and as the appropriate flow of information within social contexts. Some philosophers doubt that it is a distinct value at all, and feminist and communitarian critics have questioned the weight it is given.",
+  "extract_html": "<p><b>Privacy</b> is generally regarded as the condition or claim of an individual or group to be free from unwanted access, observation or disclosure, and to determine for themselves how far they, and information about them, are exposed to others. Yet, the concept has no single accepted definition. Lawyers, philosophers and social scientists have variously understood it as a right to be let alone, as limited access to the self, as secrecy, as control over personal information, as a precondition of personhood and intimate relationships, and as the appropriate flow of information within social contexts. Some philosophers doubt that it is a distinct value at all, and feminist and communitarian critics have questioned the weight it is given.</p>"
+ }
+}

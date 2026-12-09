@@ -591,6 +591,24 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Pages affected: [Digital democracy under dictatorship](proposals/digital-democracy-iran.md)
   - Supersedes or revisits: relates to [I-007](#i-007)
 
+(i-016)=
+### I-016 · Idea · proposed; queued with a cost analysis (2026-12-09)
+
+**Fill the wiki with scientific knowledge from Wikipedia, so the map and education are populated**
+
+`osos/I-016` · audience: general · Import Wikipedia's scientific articles into the OSOS wiki and map, with plain versions and learning material added on top.
+
+- **Idea:** The author: "i want in the platform to be like one part ish wiki, and fill everything scientific from wiki there so map would be populated and also ideas/educations (but like queue those with cost analysis, just do a few main subjects like we talked before)" (the author's instructions of 2026-12-09; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). The full import is queued, not started: the proposal [Import scientific knowledge from Wikipedia](proposals/wiki-import/wiki-import.md) compares three scopes with their costs. A small seed of main subjects is already on the [wiki](wiki.md) as a showcase of what a page looks like; it is not the import itself.
+- **Problem addressed:** The wiki layer of OSOS (design document, section 1a) is nearly empty, so the map has few topics to connect ideas to, and learners have little to read.
+- **Depends on:** A verification process for AI-written plain versions ([Q-011](#q-011)); a decision on how CC BY-SA pages from Wikipedia sit next to CC-BY content from OSOS.
+- **Status history:**
+  - 2026-12-09 proposed by the author; queued with a cost analysis; showcase seed written (the author's instructions of 2026-12-09)
+- **Links:**
+  - Source: the author's instructions of 2026-12-09
+  - Implemented by: [proposal/wiki-import](proposals/wiki-import/wiki-import.md) (queued); showcase seed by `tools/wiki_seed.py`
+  - Pages affected: [Wiki](wiki.md), the [map in OSOS Explorer](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-016)
+  - Supersedes or revisits: relates to [I-006](#i-006) living knowledge and [D-024](#d-024) connected layers
+
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)
 

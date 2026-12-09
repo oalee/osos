@@ -1,0 +1,55 @@
+{
+ "requested_title": "Fallacy",
+ "fetched": "2026-12-09T21:58:50Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Fallacy",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Fallacy",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Fallacy</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q186150",
+  "titles": {
+   "canonical": "Fallacy",
+   "normalized": "Fallacy",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Fallacy</span></span>"
+  },
+  "pageid": 53986,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Cicero_Denounces_Catiline_in_the_Roman_Senate_by_Cesare_Maccari.png/330px-Cicero_Denounces_Catiline_in_the_Roman_Senate_by_Cesare_Maccari.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 215
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/5/55/Cicero_Denounces_Catiline_in_the_Roman_Senate_by_Cesare_Maccari.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 2072,
+   "height": 1349
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1386301164",
+  "tid": "ada6fcdf-e2c6-11f1-a17f-f44316ac7690",
+  "timestamp": "2026-11-17T20:37:17Z",
+  "description": "Argument that uses faulty reasoning",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Fallacy",
+    "revisions": "https://en.wikipedia.org/wiki/Fallacy?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Fallacy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Fallacy"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Fallacy",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Fallacy",
+    "edit": "https://en.wikipedia.org/wiki/Fallacy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Fallacy"
+   }
+  },
+  "extract": "A fallacy is the use of invalid or otherwise faulty reasoning in the construction of an argument that may appear to be well-reasoned if unnoticed. The term was introduced in the Western intellectual tradition by the Aristotelian De Sophisticis Elenchis.",
+  "extract_html": "<p>A <b>fallacy</b> is the use of invalid or otherwise faulty reasoning in the construction of an argument that may appear to be well-reasoned if unnoticed. The term was introduced in the Western intellectual tradition by the Aristotelian <i>De Sophisticis Elenchis</i>.</p>"
+ }
+}

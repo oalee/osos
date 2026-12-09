@@ -1,0 +1,45 @@
+{
+ "requested_title": "Civic_technology",
+ "fetched": "2026-12-09T21:58:27Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Civic_technology",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Civic technology",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Civic technology</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q17386807",
+  "titles": {
+   "canonical": "Civic_technology",
+   "normalized": "Civic technology",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Civic technology</span></span>"
+  },
+  "pageid": 43349181,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390297646",
+  "tid": "1e25c432-f32f-11f1-ac70-94ea2798096e",
+  "timestamp": "2026-12-08T17:45:12Z",
+  "description": "Technology for citizen–government relationship",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Civic_technology",
+    "revisions": "https://en.wikipedia.org/wiki/Civic_technology?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Civic_technology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Civic_technology"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Civic_technology",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Civic_technology",
+    "edit": "https://en.wikipedia.org/wiki/Civic_technology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Civic_technology"
+   }
+  },
+  "extract": "\nCivic technology, or civic tech, is the idea of using technology to enhance the relationship between people and government through software for communication, decision-making, service delivery, and political processes. It includes information and communications technology supporting government with software built by community-led teams of volunteers, nonprofits, consultants, and private companies as well as embedded tech teams working within government.",
+  "extract_html": "<p>\n<b>Civic technology</b>, or <b>civic tech</b>, is the idea of using technology to enhance the relationship between people and government through software for communication, decision-making, service delivery, and political processes. It includes information and communications technology supporting government with software built by community-led teams of volunteers, nonprofits, consultants, and private companies as well as embedded tech teams working within government.</p>"
+ }
+}

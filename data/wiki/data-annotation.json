@@ -1,0 +1,45 @@
+{
+ "requested_title": "Data_annotation",
+ "fetched": "2026-12-09T21:58:20Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Data_annotation",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Data annotation",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Data annotation</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q109719325",
+  "titles": {
+   "canonical": "Data_annotation",
+   "normalized": "Data annotation",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Data annotation</span></span>"
+  },
+  "pageid": 79433639,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389244513",
+  "tid": "00a6b84b-ee6c-11f1-9da9-9211b909f1af",
+  "timestamp": "2026-12-02T16:18:26Z",
+  "description": "Process supporting machine learning",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Data_annotation",
+    "revisions": "https://en.wikipedia.org/wiki/Data_annotation?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Data_annotation?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Data_annotation"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Data_annotation",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Data_annotation",
+    "edit": "https://en.wikipedia.org/wiki/Data_annotation?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Data_annotation"
+   }
+  },
+  "extract": "\nData annotation is the process within a dataset of adding relevant metadata labels or tags to enable machines to interpret the data in line with its intended use. Data is a fundamental component in the development of artificial intelligence (AI). Data annotation allows AI models to interpret data. For example, it may inform the model that a particular set of pixels is a picture of a bicycle, or that a particular structure of sentence should be interpreted as a mathematical formula. Training AI models, particularly in computer vision and natural language processing, requires large volumes of annotated data. Annotation choices determine how machine learning algorithms recognize patterns and also drive the predictions they make.",
+  "extract_html": "<p>\n<b>Data annotation</b> is the process within a dataset of adding relevant metadata labels or tags to enable machines to interpret the data in line with its intended use. Data is a fundamental component in the development of artificial intelligence (AI). Data annotation allows AI models to interpret data. For example, it may inform the model that a particular set of pixels is a picture of a bicycle, or that a particular structure of sentence should be interpreted as a mathematical formula. Training AI models, particularly in computer vision and natural language processing, requires large volumes of annotated data. Annotation choices determine how machine learning algorithms recognize patterns and also drive the predictions they make.</p>"
+ }
+}

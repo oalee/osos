@@ -1,0 +1,55 @@
+{
+ "requested_title": "Geography",
+ "fetched": "2026-12-09T21:57:35Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Geography",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Geography",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Geography</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1071",
+  "titles": {
+   "canonical": "Geography",
+   "normalized": "Geography",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Geography</span></span>"
+  },
+  "pageid": 18963910,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Equal-Earth-Map-0-EN_B.jpg/330px-Equal-Earth-Map-0-EN_B.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 163
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Equal-Earth-Map-0-EN_B.jpg/3840px-Equal-Earth-Map-0-EN_B.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 18352,
+   "height": 9052
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390054605",
+  "tid": "9c3a7c92-f206-11f1-aeb8-f975e4198d11",
+  "timestamp": "2026-12-07T06:22:43Z",
+  "description": "Study of Earth's spatial information",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Geography",
+    "revisions": "https://en.wikipedia.org/wiki/Geography?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Geography?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Geography"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Geography",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Geography",
+    "edit": "https://en.wikipedia.org/wiki/Geography?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Geography"
+   }
+  },
+  "extract": "Geography is the study of the lands, features, inhabitants, and phenomena of planet Earth. Geography is an all-encompassing discipline that seeks an understanding of Earth and its human and natural complexities—not merely where objects are, but also how they have changed and come to be. While geography is specific to Earth, many concepts can be applied more broadly to other celestial bodies in the field of planetary science. Geography has been called \"a bridge between natural science and social science disciplines.\"",
+  "extract_html": "<p><b>Geography</b> is the study of the lands, features, inhabitants, and phenomena of planet Earth. Geography is an all-encompassing discipline that seeks an understanding of Earth and its human and natural complexities—not merely where objects are, but also how they have changed and come to be. While geography is specific to Earth, many concepts can be applied more broadly to other celestial bodies in the field of planetary science. Geography has been called \"a bridge between natural science and social science disciplines.\"</p>"
+ }
+}

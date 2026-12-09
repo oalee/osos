@@ -1,0 +1,55 @@
+{
+ "requested_title": "Mathematics",
+ "fetched": "2026-12-09T21:57:19Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Mathematics",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Mathematics",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Mathematics</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q395",
+  "titles": {
+   "canonical": "Mathematics",
+   "normalized": "Mathematics",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Mathematics</span></span>"
+  },
+  "pageid": 18831,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Woman_teaching_geometry.jpg/330px-Woman_teaching_geometry.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 365
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Woman_teaching_geometry.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 1039,
+   "height": 1148
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389728617",
+  "tid": "04615684-f085-11f1-a65a-f03a638b9e2f",
+  "timestamp": "2026-12-05T08:22:32Z",
+  "description": "Field of knowledge",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Mathematics",
+    "revisions": "https://en.wikipedia.org/wiki/Mathematics?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Mathematics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Mathematics"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Mathematics",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Mathematics",
+    "edit": "https://en.wikipedia.org/wiki/Mathematics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Mathematics"
+   }
+  },
+  "extract": "Mathematics is a field of knowledge concerned with abstract concepts such as numbers, geometric shapes, sets, functions, and probabilities. It uses logical reasoning and proof to study and establish their properties, often expressed as theorems, formulas, and equations. Mathematics is widely used to model and solve problems in science, engineering, technology, economics, and everyday life.",
+  "extract_html": "<p><b>Mathematics</b> is a field of knowledge concerned with abstract concepts such as numbers, geometric shapes, sets, functions, and probabilities. It uses logical reasoning and proof to study and establish their properties, often expressed as theorems, formulas, and equations. Mathematics is widely used to model and solve problems in science, engineering, technology, economics, and everyday life.</p>"
+ }
+}

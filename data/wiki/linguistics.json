@@ -1,0 +1,45 @@
+{
+ "requested_title": "Linguistics",
+ "fetched": "2026-12-09T21:57:33Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Linguistics",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Linguistics",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Linguistics</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q8162",
+  "titles": {
+   "canonical": "Linguistics",
+   "normalized": "Linguistics",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Linguistics</span></span>"
+  },
+  "pageid": 22760983,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390533368",
+  "tid": "f3aa3b80-f40c-11f1-be8e-931893e6101e",
+  "timestamp": "2026-12-09T20:13:09Z",
+  "description": "Scientific study of language",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Linguistics",
+    "revisions": "https://en.wikipedia.org/wiki/Linguistics?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Linguistics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Linguistics"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Linguistics",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Linguistics",
+    "edit": "https://en.wikipedia.org/wiki/Linguistics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Linguistics"
+   }
+  },
+  "extract": "Linguistics is the scientific study of language. Specific areas of linguistic description and analysis are syntax, semantics (meaning), morphology, phonetics, phonology, and pragmatics. Subdisciplines such as biolinguistics and psycholinguistics bridge many of these divisions.",
+  "extract_html": "<p><b>Linguistics</b> is the scientific study of language. Specific areas of linguistic description and analysis are syntax, semantics (meaning), morphology, phonetics, phonology, and pragmatics. Subdisciplines such as biolinguistics and psycholinguistics bridge many of these divisions.</p>"
+ }
+}

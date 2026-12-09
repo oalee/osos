@@ -1,0 +1,45 @@
+{
+ "requested_title": "Democracy",
+ "fetched": "2026-12-09T21:58:24Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Democracy",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Democracy",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Democracy</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q7174",
+  "titles": {
+   "canonical": "Democracy",
+   "normalized": "Democracy",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Democracy</span></span>"
+  },
+  "pageid": 7959,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390071068",
+  "tid": "ca7489d4-f217-11f1-b583-090193060eb0",
+  "timestamp": "2026-12-07T08:25:42Z",
+  "description": "Government system where political power lies with the people",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Democracy",
+    "revisions": "https://en.wikipedia.org/wiki/Democracy?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Democracy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Democracy"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Democracy",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Democracy",
+    "edit": "https://en.wikipedia.org/wiki/Democracy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Democracy"
+   }
+  },
+  "extract": "Democracy is a form of government in which political power is vested in the people of a certain state. Under a narrow definition of democracy, rulers are elected through competitive elections, while broader definitions also link democracy to guarantees of civil liberties and human rights.",
+  "extract_html": "<p><b>Democracy</b> is a form of government in which political power is vested in the people of a certain state. Under a narrow definition of democracy, rulers are elected through competitive elections, while broader definitions also link democracy to guarantees of civil liberties and human rights.</p>"
+ }
+}

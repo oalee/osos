@@ -1,0 +1,55 @@
+{
+ "requested_title": "Public_health",
+ "fetched": "2026-12-09T21:57:41Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Public_health",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Public health",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Public health</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q189603",
+  "titles": {
+   "canonical": "Public_health",
+   "normalized": "Public health",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Public health</span></span>"
+  },
+  "pageid": 463734,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Community_Health_Worker_treats_child_%2819165929668%29.jpg/330px-Community_Health_Worker_treats_child_%2819165929668%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 227
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Community_Health_Worker_treats_child_%2819165929668%29.jpg/3840px-Community_Health_Worker_treats_child_%2819165929668%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 4148,
+   "height": 2848
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390338786",
+  "tid": "5f33d0fe-f35b-11f1-8b12-c51a5b887a17",
+  "timestamp": "2026-12-08T23:01:59Z",
+  "description": "Promoting health through informed choices",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Public_health",
+    "revisions": "https://en.wikipedia.org/wiki/Public_health?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Public_health?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Public_health"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Public_health",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Public_health",
+    "edit": "https://en.wikipedia.org/wiki/Public_health?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Public_health"
+   }
+  },
+  "extract": "Public health is \"the science of preventing disease, prolonging life and promoting health through the organized efforts and informed choices of society, organizations, public and private, communities and individuals\". Analyzing the determinants of health of a population and the threats it faces is the basis for public health. The public can be as small as a handful of people or as large as a village or an entire city; in the case of a pandemic it may encompass several continents. The concept of health takes into account physical, psychological, and social well-being, among other factors.",
+  "extract_html": "<p><b>Public health</b> is \"the science of preventing disease, prolonging life and promoting health through the organized efforts and informed choices of society, organizations, public and private, communities and individuals\". Analyzing the determinants of health of a population and the threats it faces is the basis for public health. The <i>public</i> can be as small as a handful of people or as large as a village or an entire city; in the case of a pandemic it may encompass several continents. The concept of <i>health</i> takes into account physical, psychological, and social well-being, among other factors.</p>"
+ }
+}

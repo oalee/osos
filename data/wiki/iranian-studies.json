@@ -1,0 +1,55 @@
+{
+ "requested_title": "Iranian_studies",
+ "fetched": "2026-12-09T21:58:33Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Iranian_studies",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Iranian studies",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Iranian studies</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1367176",
+  "titles": {
+   "canonical": "Iranian_studies",
+   "normalized": "Iranian studies",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Iranian studies</span></span>"
+  },
+  "pageid": 4434164,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Shahnameh3-1.jpg/330px-Shahnameh3-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 456
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Shahnameh3-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 635,
+   "height": 877
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389412120",
+  "tid": "3959939b-ef2b-11f1-9770-709d3d951fbe",
+  "timestamp": "2026-12-03T15:07:15Z",
+  "description": "Interdisciplinary field",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Iranian_studies",
+    "revisions": "https://en.wikipedia.org/wiki/Iranian_studies?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Iranian_studies?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Iranian_studies"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Iranian_studies",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Iranian_studies",
+    "edit": "https://en.wikipedia.org/wiki/Iranian_studies?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Iranian_studies"
+   }
+  },
+  "extract": "Iranian studies, also referred to as Iranology and Iranistics, is an interdisciplinary field dealing with the research and study of the civilization, history, literature, language, art and culture of Iranian peoples. It is a part of the wider field of Oriental studies.",
+  "extract_html": "<p><b>Iranian studies</b>, also referred to as <b>Iranology</b> and <b>Iranistics</b>, is an interdisciplinary field dealing with the research and study of the civilization, history, literature, language, art and culture of Iranian peoples. It is a part of the wider field of Oriental studies.</p>"
+ }
+}

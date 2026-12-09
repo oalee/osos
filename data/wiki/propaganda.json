@@ -1,0 +1,55 @@
+{
+ "requested_title": "Propaganda",
+ "fetched": "2026-12-09T21:58:37Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Propaganda",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Propaganda",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Propaganda</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q7281",
+  "titles": {
+   "canonical": "Propaganda",
+   "normalized": "Propaganda",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Propaganda</span></span>"
+  },
+  "pageid": 23203,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/30a_Sammlung_Eybl_Gro%C3%9Fbritannien._Alfred_Leete_%281882%E2%80%931933%29_Britons_%28Kitchener%29_wants_you_%28Briten_Kitchener_braucht_Euch%29._1914_%28Nachdruck%29%2C_74_x_50_cm._%28Slg.Nr._552%29.jpg/330px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 493
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/30a_Sammlung_Eybl_Gro%C3%9Fbritannien._Alfred_Leete_%281882%E2%80%931933%29_Britons_%28Kitchener%29_wants_you_%28Briten_Kitchener_braucht_Euch%29._1914_%28Nachdruck%29%2C_74_x_50_cm._%28Slg.Nr._552%29.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 5981,
+   "height": 8934
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389742928",
+  "tid": "2b2986e2-f099-11f1-a2b4-75820195c360",
+  "timestamp": "2026-12-05T10:46:47Z",
+  "description": "Communication used to influence opinion",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Propaganda",
+    "revisions": "https://en.wikipedia.org/wiki/Propaganda?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Propaganda?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Propaganda"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Propaganda",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Propaganda",
+    "edit": "https://en.wikipedia.org/wiki/Propaganda?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Propaganda"
+   }
+  },
+  "extract": "Propaganda is a form of mass communication that is primarily used to influence an audience and persuade them to further an agenda. Propaganda may not be objective and often selectively presents facts to encourage a particular perception, or uses loaded language to produce an emotional rather than a rational response to the information presented. Propaganda can be found in a wide variety of different contexts.",
+  "extract_html": "<p><b>Propaganda</b> is a form of mass communication that is primarily used to influence an audience and persuade them to further an agenda. Propaganda may not be objective and often selectively presents facts to encourage a particular perception, or uses loaded language to produce an emotional rather than a rational response to the information presented. Propaganda can be found in a wide variety of different contexts.</p>"
+ }
+}

@@ -20,6 +20,11 @@ function buildItems(data: Data): Item[] {
     while (q.length) for (const p of g.parents.get(q.pop()!) ?? []) if (!seen.has(p) && g.nodes.get(p)?.kind === "topic") { seen.add(p); q.push(p); }
     return [...seen].map((x) => g.nodes.get(x)!.title).join(" ");
   };
+  // context: the project a proposal belongs to (and what it is part of) lend their title and topics, at low weight
+  const ctx = (n: GNode) => {
+    const ps = [n.scope, ...(g.out.get(n.id) ?? []).filter((l) => l.type === "part-of").map((l) => l.to)].filter((x): x is string => !!x && x !== n.id);
+    return ps.map((p) => (g.nodes.get(p)?.title ?? "") + " " + topicsOf(p).map((t) => g.nodes.get(t)?.title ?? "").join(" ")).join(" ");
+  };
   for (const n of g.nodes.values()) {
     if (n.kind !== "project" && n.kind !== "proposal") continue;
     const pr = data.projects.find((p) => p.slug === n.id);
@@ -28,7 +33,7 @@ function buildItems(data: Data): Item[] {
     const summary = pr?.goal || n.summary;
     items.push({
       id: n.id, kind: n.kind, title: n.title, status: n.status ?? "idea", summary, topics: ts, chips: tn.length ? tn : free.map(cap),
-      text: { title: n.title.toLowerCase(), slug: n.id.toLowerCase(), topics: (tn.join(" ") + " " + free.join(" ")).toLowerCase(), body: (summary + " " + (n.cost ?? "")).toLowerCase(), anc: anc(ts).toLowerCase() },
+      text: { title: n.title.toLowerCase(), slug: n.id.toLowerCase(), topics: (tn.join(" ") + " " + free.join(" ")).toLowerCase(), body: (summary + " " + (n.cost ?? "")).toLowerCase(), anc: (anc(ts) + " " + ctx(n)).toLowerCase() },
       page: pr?.wiki_url ?? n.page_url ?? null, repo: pr?.repo_url ?? null, cost: n.cost ?? null,
       help: !!(pr && (pr.needs_help || pr.funding)),
     });

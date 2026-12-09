@@ -1,0 +1,45 @@
+{
+ "requested_title": "Civics",
+ "fetched": "2026-12-09T21:58:52Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Civics",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Civics",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Civics</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q837313",
+  "titles": {
+   "canonical": "Civics",
+   "normalized": "Civics",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Civics</span></span>"
+  },
+  "pageid": 178647,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390217184",
+  "tid": "93a07f16-f2b4-11f1-82c8-89e6baf0780b",
+  "timestamp": "2026-12-08T03:08:01Z",
+  "description": "Study of the rights and obligations of citizenry and government",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Civics",
+    "revisions": "https://en.wikipedia.org/wiki/Civics?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Civics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Civics"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Civics",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Civics",
+    "edit": "https://en.wikipedia.org/wiki/Civics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Civics"
+   }
+  },
+  "extract": "In the field of political science, civics is the study of the civil and political rights and obligations of citizens in a society. The term civics derives from the Latin word civicus, meaning \"relating to a citizen\". In U.S. politics, in the context of urban planning, the term civics comprehends the city politics that affect the political decisions of the citizenry of a city.",
+  "extract_html": "<p>In the field of political science, <b>civics</b> is the study of the civil and political rights and obligations of citizens in a society. The term <i>civics</i> derives from the Latin word <span><i lang=\"la\"><span class=\"extiw\">civicus</span></i></span>, meaning \"relating to a citizen\". In U.S. politics, in the context of urban planning, the term <i>civics</i> comprehends the city politics that affect the political decisions of the citizenry of a city.</p>"
+ }
+}

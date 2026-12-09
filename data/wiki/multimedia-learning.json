@@ -1,0 +1,45 @@
+{
+ "requested_title": "E-learning_(theory)",
+ "fetched": "2026-12-09T21:58:46Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/E-learning_%28theory%29",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "E-learning (theory)",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">E-learning (theory)</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q5819925",
+  "titles": {
+   "canonical": "E-learning_(theory)",
+   "normalized": "E-learning (theory)",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">E-learning (theory)</span></span>"
+  },
+  "pageid": 14234296,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1374793894",
+  "tid": "1b93290d-afeb-11f1-9516-d28474318bf3",
+  "timestamp": "2026-09-14T03:19:34Z",
+  "description": "Cognitive science principles of effective multimedia learning",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/E-learning_(theory)",
+    "revisions": "https://en.wikipedia.org/wiki/E-learning_(theory)?action=history",
+    "edit": "https://en.wikipedia.org/wiki/E-learning_(theory)?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:E-learning_(theory)"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/E-learning_(theory)",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/E-learning_(theory)",
+    "edit": "https://en.wikipedia.org/wiki/E-learning_(theory)?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:E-learning_(theory)"
+   }
+  },
+  "extract": "E-learning theory describes the cognitive science principles of effective multimedia learning using electronic educational technology.",
+  "extract_html": "<p><b>E-learning theory</b> describes the cognitive science principles of effective multimedia learning using electronic educational technology.</p>"
+ }
+}

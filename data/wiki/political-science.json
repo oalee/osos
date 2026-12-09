@@ -1,0 +1,45 @@
+{
+ "requested_title": "Political_science",
+ "fetched": "2026-12-09T21:57:50Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Political_science",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Political science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Political science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q36442",
+  "titles": {
+   "canonical": "Political_science",
+   "normalized": "Political science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Political science</span></span>"
+  },
+  "pageid": 24388,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390250467",
+  "tid": "79829457-f2ec-11f1-b7ec-132488256b50",
+  "timestamp": "2026-12-08T09:48:09Z",
+  "description": "Scientific study of politics and social science",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Political_science",
+    "revisions": "https://en.wikipedia.org/wiki/Political_science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Political_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Political_science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Political_science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Political_science",
+    "edit": "https://en.wikipedia.org/wiki/Political_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Political_science"
+   }
+  },
+  "extract": "Political science is a field which aims to study the scientific aspect of politics. It deals with systems of governance and power, and the analysis of political activities, political thought, political behavior, and associated constitutions and laws. Specialists in the field are political scientists. Unlike political philosophy, which is primarily normative and evaluates politics through value judgments, political science emphasizes descriptive and explanatory means of articulating what is and favors empirical evidence over ethical judgements.\nPolitical science emerged as a distinct academic discipline in the late 19th century, influenced by the rise of empiricism and positivism. It emerged from history, philosophy, and law amid university professionalization and the founding of bodies such as the American Political Science Association in 1903. The behavioral revolution of the 1950s played a significant role in shifting emphasis to scientifically explaining human behavior from an unbiased and neutral point of view using quantitative research methods such as surveys, historical analysis, and empirical testing.",
+  "extract_html": "<p><b>Political science</b> is a field which aims to study the scientific aspect of politics. It deals with systems of governance and power, and the analysis of political activities, political thought, political behavior, and associated constitutions and laws. Specialists in the field are <b>political scientists</b>. Unlike political philosophy, which is primarily normative and evaluates politics through value judgments, political science emphasizes descriptive and explanatory means of articulating <i>what is</i> and favors empirical evidence over ethical judgements.\nPolitical science emerged as a distinct academic discipline in the late 19th century, influenced by the rise of empiricism and positivism. It emerged from history, philosophy, and law amid university professionalization and the founding of bodies such as the American Political Science Association in 1903. The behavioral revolution of the 1950s played a significant role in shifting emphasis to scientifically explaining human behavior from an unbiased and neutral point of view using quantitative research methods such as surveys, historical analysis, and empirical testing.</p>"
+ }
+}

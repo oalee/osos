@@ -1,0 +1,45 @@
+{
+ "requested_title": "Philosophy_of_science",
+ "fetched": "2026-12-09T21:57:53Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Philosophy_of_science",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Philosophy of science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Philosophy of science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q59115",
+  "titles": {
+   "canonical": "Philosophy_of_science",
+   "normalized": "Philosophy of science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Philosophy of science</span></span>"
+  },
+  "pageid": 37010,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388808641",
+  "tid": "abf21885-ec7e-11f1-bb5e-8db4585d7fd8",
+  "timestamp": "2026-11-30T05:27:02Z",
+  "description": "Branch of philosophy",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Philosophy_of_science",
+    "revisions": "https://en.wikipedia.org/wiki/Philosophy_of_science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Philosophy_of_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Philosophy_of_science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Philosophy_of_science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Philosophy_of_science",
+    "edit": "https://en.wikipedia.org/wiki/Philosophy_of_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Philosophy_of_science"
+   }
+  },
+  "extract": "\nPhilosophy of science is the branch of philosophy concerned with the foundations, methods, and implications of science. Amongst its central questions are the difference between science and non-science, the reliability of scientific theories, and the ultimate purpose and meaning of science as a human endeavour. Philosophy of science focuses on metaphysical, epistemic and semantic aspects of scientific practice, and overlaps with metaphysics, ontology, logic, and epistemology, for example, when it explores the relationship between science and the concept of truth. Philosophy of science is both a theoretical and empirical discipline, relying on philosophical theorising as well as meta-studies of scientific practice. Ethical issues such as bioethics and scientific misconduct are often considered ethics or science studies rather than the philosophy of science.",
+  "extract_html": "<p>\n<b>Philosophy of science</b> is the branch of philosophy concerned with the foundations, methods, and implications of science. Amongst its central questions are the difference between science and non-science, the reliability of scientific theories, and the ultimate purpose and meaning of science as a human endeavour. Philosophy of science focuses on metaphysical, epistemic and semantic aspects of scientific practice, and overlaps with metaphysics, ontology, logic, and epistemology, for example, when it explores the relationship between science and the concept of truth. Philosophy of science is both a theoretical and empirical discipline, relying on philosophical theorising as well as meta-studies of scientific practice. Ethical issues such as bioethics and scientific misconduct are often considered ethics or science studies rather than the philosophy of science.</p>"
+ }
+}

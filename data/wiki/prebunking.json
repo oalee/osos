@@ -1,0 +1,45 @@
+{
+ "requested_title": "Inoculation_theory",
+ "fetched": "2026-12-09T21:58:55Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Inoculation_theory",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Inoculation theory",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Inoculation theory</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1664297",
+  "titles": {
+   "canonical": "Inoculation_theory",
+   "normalized": "Inoculation theory",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Inoculation theory</span></span>"
+  },
+  "pageid": 18546373,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1386467661",
+  "tid": "c0304162-e37d-11f1-b802-e46b82f2978d",
+  "timestamp": "2026-11-18T18:27:46Z",
+  "description": "How people's attitudes can resist change through weak counterargument exposures",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Inoculation_theory",
+    "revisions": "https://en.wikipedia.org/wiki/Inoculation_theory?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Inoculation_theory?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Inoculation_theory"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Inoculation_theory",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Inoculation_theory",
+    "edit": "https://en.wikipedia.org/wiki/Inoculation_theory?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Inoculation_theory"
+   }
+  },
+  "extract": "Inoculation theory is a social psychological/communication theory that explains how an attitude or belief can be made resistant to persuasion or influence, in analogy to how a body gains resistance to disease. The theory uses medical inoculation as its explanatory analogy but instead of applying it to disease, it is used to discuss attitudes and other positions, like opinions, values, and beliefs. It has applicability to public campaigns targeting misinformation and fake news, but it is not limited to misinformation and fake news.",
+  "extract_html": "<p><b>Inoculation theory</b> is a social psychological/communication theory that explains how an attitude or belief can be made resistant to persuasion or influence, in analogy to how a body gains resistance to disease. The theory uses medical inoculation as its explanatory analogy but instead of applying it to disease, it is used to discuss attitudes and other positions, like opinions, values, and beliefs. It has applicability to public campaigns targeting misinformation and fake news, but it is not limited to misinformation and fake news.</p>"
+ }
+}

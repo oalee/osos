@@ -1,0 +1,45 @@
+{
+ "requested_title": "Digital_authoritarianism",
+ "fetched": "2026-12-09T21:58:30Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Digital_authoritarianism",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Digital authoritarianism",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Digital authoritarianism</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q137596033",
+  "titles": {
+   "canonical": "Digital_authoritarianism",
+   "normalized": "Digital authoritarianism",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Digital authoritarianism</span></span>"
+  },
+  "pageid": 62618426,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1382698921",
+  "tid": "27418027-d3de-11f1-bd82-cf30d852ea5f",
+  "timestamp": "2026-10-29T21:17:32Z",
+  "description": "Method of authoritarianism",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Digital_authoritarianism",
+    "revisions": "https://en.wikipedia.org/wiki/Digital_authoritarianism?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Digital_authoritarianism?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Digital_authoritarianism"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Digital_authoritarianism",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Digital_authoritarianism",
+    "edit": "https://en.wikipedia.org/wiki/Digital_authoritarianism?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Digital_authoritarianism"
+   }
+  },
+  "extract": "Digital authoritarianism, also known as digital dictatorship, is the use of digital technologies by authoritarian regimes to monitor, control, and suppress political opposition and social dissent in both foreign and domestic populations to maintain political power and limit civil liberties. The tactics employed in the context of digital authoritarianism may include mass surveillance, including through biometric identification such as facial recognition, the implementation of internet firewalls and censorship, internet blackouts, the dissemination of disinformation campaigns, and the establishment of digital social credit systems. Although some institutions assert that this term should only be used to refer to authoritarian governments, others argue that the tools of digital authoritarianism are being adopted and implemented by governments with \"authoritarian tendencies\", including democracies.",
+  "extract_html": "<p><b>Digital authoritarianism</b>, also known as <b>digital dictatorship</b>, is the use of digital technologies by authoritarian regimes to monitor, control, and suppress political opposition and social dissent in both foreign and domestic populations to maintain political power and limit civil liberties. The tactics employed in the context of digital authoritarianism may include mass surveillance, including through biometric identification such as facial recognition, the implementation of internet firewalls and censorship, internet blackouts, the dissemination of disinformation campaigns, and the establishment of digital social credit systems. Although some institutions assert that this term should only be used to refer to authoritarian governments, others argue that the tools of digital authoritarianism are being adopted and implemented by governments with \"authoritarian tendencies\", including democracies.</p>"
+ }
+}

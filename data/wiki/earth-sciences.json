@@ -1,0 +1,55 @@
+{
+ "requested_title": "Earth_science",
+ "fetched": "2026-12-09T21:57:26Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Earth_science",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Earth science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Earth science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q8008",
+  "titles": {
+   "canonical": "Earth_science",
+   "normalized": "Earth science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Earth science</span></span>"
+  },
+  "pageid": 20653168,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/DirkvdM_rocks.jpg/330px-DirkvdM_rocks.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 248
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/7/72/DirkvdM_rocks.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 1136,
+   "height": 852
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390413672",
+  "tid": "384abb91-f39e-11f1-8f55-7565abe4d4a0",
+  "timestamp": "2026-12-09T07:00:30Z",
+  "description": "Fields of natural science related to Earth",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Earth_science",
+    "revisions": "https://en.wikipedia.org/wiki/Earth_science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Earth_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Earth_science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Earth_science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Earth_science",
+    "edit": "https://en.wikipedia.org/wiki/Earth_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Earth_science"
+   }
+  },
+  "extract": "Earth science or geoscience includes all fields of natural science related to planet Earth. This is a branch of science dealing with the physical, chemical, and biological complex constitutions and synergistic linkages of Earth's four spheres: the biosphere, hydrosphere/cryosphere, atmosphere, and geosphere. Earth science can be generalized into planetary science, a more recent branch of science.",
+  "extract_html": "<p><b>Earth science</b> or <b>geoscience</b> includes all fields of natural science related to planet Earth. This is a branch of science dealing with the physical, chemical, and biological complex constitutions and synergistic linkages of Earth's four spheres: the biosphere, hydrosphere/cryosphere, atmosphere, and geosphere. Earth science can be generalized into <i>planetary science</i>, a more recent branch of science.</p>"
+ }
+}

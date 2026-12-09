@@ -1,0 +1,45 @@
+{
+ "requested_title": "Scientific_method",
+ "fetched": "2026-12-09T21:57:54Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Scientific_method",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Scientific method",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Scientific method</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q46857",
+  "titles": {
+   "canonical": "Scientific_method",
+   "normalized": "Scientific method",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Scientific method</span></span>"
+  },
+  "pageid": 26833,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389369760",
+  "tid": "96d0f0a8-eef1-11f1-9ed5-5dbf138c5bc9",
+  "timestamp": "2026-12-03T08:14:41Z",
+  "description": "Interplay between observation, experiment, and theory in science",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Scientific_method",
+    "revisions": "https://en.wikipedia.org/wiki/Scientific_method?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Scientific_method?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Scientific_method"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Scientific_method",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Scientific_method",
+    "edit": "https://en.wikipedia.org/wiki/Scientific_method?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Scientific_method"
+   }
+  },
+  "extract": "\nThe scientific method is an empirical method for acquiring knowledge through careful observation, rigorous skepticism, hypothesis testing, and experimental validation. Developed from ancient and medieval practices, it acknowledges that cognitive assumptions can distort the interpretation of the observation. The scientific method has characterized science since at least the 17th century. Scientific inquiry includes creating a testable hypothesis through inductive reasoning, testing it through experiments and statistical analysis, and adjusting or discarding the hypothesis based on the results.",
+  "extract_html": "<p>\nThe <b>scientific method</b> is an empirical method for acquiring knowledge through careful observation, rigorous skepticism, hypothesis testing, and experimental validation. Developed from ancient and medieval practices, it acknowledges that cognitive assumptions can distort the interpretation of the observation. The scientific method has characterized science since at least the 17th century. Scientific inquiry includes creating a testable hypothesis through inductive reasoning, testing it through experiments and statistical analysis, and adjusting or discarding the hypothesis based on the results.</p>"
+ }
+}

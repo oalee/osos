@@ -1,0 +1,55 @@
+{
+ "requested_title": "Statistics",
+ "fetched": "2026-12-09T21:57:21Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Statistics",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Statistics",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Statistics</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q12483",
+  "titles": {
+   "canonical": "Statistics",
+   "normalized": "Statistics",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Statistics</span></span>"
+  },
+  "pageid": 26685,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Standard_Normal_Distribution-en.svg/330px-Standard_Normal_Distribution-en.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 221
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Standard_Normal_Distribution-en.svg/3840px-Standard_Normal_Distribution-en.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 7378,
+   "height": 4936
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1387485424",
+  "tid": "b95d5c0c-e7bb-11f1-98e3-b9cc13b9b4a3",
+  "timestamp": "2026-11-24T04:01:28Z",
+  "description": "Study of collection and analysis of data",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Statistics",
+    "revisions": "https://en.wikipedia.org/wiki/Statistics?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Statistics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Statistics"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Statistics",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Statistics",
+    "edit": "https://en.wikipedia.org/wiki/Statistics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Statistics"
+   }
+  },
+  "extract": "Statistics is the discipline that concerns the collection, organization, analysis, interpretation, and presentation of data. In applying statistics to a scientific, industrial, or social problem, it is conventional to begin with a statistical population or a statistical model to be studied. Populations can be diverse groups of people or objects such as \"all people living in a country\" or \"every atom composing a crystal\". Statistics deals with every aspect of data, including the planning of data collection in terms of the design of surveys and experiments. Statistics is deeply related to subjects like physics, chemistry, geography, geopolitics, and especially mathematics.",
+  "extract_html": "<p><b>Statistics</b> is the discipline that concerns the collection, organization, analysis, interpretation, and presentation of data. In applying statistics to a scientific, industrial, or social problem, it is conventional to begin with a statistical population or a statistical model to be studied. Populations can be diverse groups of people or objects such as \"all people living in a country\" or \"every atom composing a crystal\". Statistics deals with every aspect of data, including the planning of data collection in terms of the design of surveys and experiments. Statistics is deeply related to subjects like physics, chemistry, geography, geopolitics, and especially mathematics.</p>"
+ }
+}

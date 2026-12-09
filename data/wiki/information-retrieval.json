@@ -1,0 +1,45 @@
+{
+ "requested_title": "Information_retrieval",
+ "fetched": "2026-12-09T21:58:13Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Information_retrieval",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Information retrieval",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Information retrieval</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q816826",
+  "titles": {
+   "canonical": "Information_retrieval",
+   "normalized": "Information retrieval",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Information retrieval</span></span>"
+  },
+  "pageid": 15271,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1387555692",
+  "tid": "e852ed64-e812-11f1-962f-cff0598a2a3a",
+  "timestamp": "2026-11-24T14:25:33Z",
+  "description": "Finding information for an information need",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Information_retrieval",
+    "revisions": "https://en.wikipedia.org/wiki/Information_retrieval?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Information_retrieval?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Information_retrieval"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Information_retrieval",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Information_retrieval",
+    "edit": "https://en.wikipedia.org/wiki/Information_retrieval?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Information_retrieval"
+   }
+  },
+  "extract": "In computing and information science, information retrieval (IR) is the task of identifying and retrieving information system resources that are relevant to an information need. The information need can be specified in the form of a search query. In the case of document retrieval, queries can be based on full-text or other content-based indexing. Information retrieval is the science of searching for information in a document, searching for documents themselves, and also searching for the metadata that describes data, and for databases of texts, images, or sounds. Cross-modal retrieval implies retrieval across modalities.",
+  "extract_html": "<p>In computing and information science, <b>information retrieval</b> (<b>IR</b>) is the task of identifying and retrieving information system resources that are relevant to an information need. The information need can be specified in the form of a search query. In the case of document retrieval, queries can be based on full-text or other content-based indexing. Information retrieval is the science of searching for information in a document, searching for documents themselves, and also searching for the metadata that describes data, and for databases of texts, images, or sounds. Cross-modal retrieval implies retrieval across modalities.</p>"
+ }
+}

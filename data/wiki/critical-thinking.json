@@ -1,0 +1,45 @@
+{
+ "requested_title": "Critical_thinking",
+ "fetched": "2026-12-09T21:58:48Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Critical_thinking",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Critical thinking",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Critical thinking</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q843894",
+  "titles": {
+   "canonical": "Critical_thinking",
+   "normalized": "Critical thinking",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Critical thinking</span></span>"
+  },
+  "pageid": 276872,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390340576",
+  "tid": "2ea164b6-f35e-11f1-a4de-f97efd7c89c3",
+  "timestamp": "2026-12-08T23:22:06Z",
+  "description": "Analysis of facts to form a judgment",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Critical_thinking",
+    "revisions": "https://en.wikipedia.org/wiki/Critical_thinking?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Critical_thinking?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Critical_thinking"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Critical_thinking",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Critical_thinking",
+    "edit": "https://en.wikipedia.org/wiki/Critical_thinking?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Critical_thinking"
+   }
+  },
+  "extract": "\nCritical thinking is the process of analyzing available facts, evidence, observations, and arguments to reach sound conclusions or informed choices. It involves recognizing underlying assumptions, providing justifications for ideas and actions, evaluating these justifications through comparisons with varying perspectives, and assessing their rationality and potential consequences. The goal of critical thinking is to form a judgment through the application of rational, skeptical, and unbiased analyses and evaluations. The use of the phrase critical thinking can be traced to John Dewey, who used the phrase reflective thinking, and the excellence of critical thinking in which a person can engage varies according to the individual's knowledge base on which both depend. According to philosopher Richard W. Paul, critical thinking and analysis are competencies that can be learned or trained. The application of critical thinking includes self-directed, self-disciplined, self-monitored, and self-corrective habits of the mind. Critical thinking is not a natural process; it must be induced, and ownership of the process must be taken for successful questioning and reasoning. Critical thinking presupposes a rigorous commitment to overcoming egocentrism and sociocentrism, which leads to a mindful command of effective communication and problem solving.",
+  "extract_html": "<p>\n<b>Critical thinking</b> is the process of analyzing available facts, evidence, observations, and arguments to reach sound conclusions or informed choices. It involves recognizing underlying assumptions, providing justifications for ideas and actions, evaluating these justifications through comparisons with varying perspectives, and assessing their rationality and potential consequences. The goal of critical thinking is to form a judgment through the application of rational, skeptical, and unbiased analyses and evaluations. The use of the phrase <i>critical thinking</i> can be traced to John Dewey, who used the phrase <i>reflective thinking,</i> and the excellence of critical thinking in which a person can engage varies according to the individual's knowledge base on which both depend. According to philosopher Richard W. Paul, critical thinking and analysis are competencies that can be learned or trained. The application of critical thinking includes self-directed, self-disciplined, self-monitored, and self-corrective habits of the mind. Critical thinking is not a natural process; it must be induced, and ownership of the process must be taken for successful questioning and reasoning. Critical thinking presupposes a rigorous commitment to overcoming egocentrism and sociocentrism, which leads to a mindful command of effective communication and problem solving.</p>"
+ }
+}

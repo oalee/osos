@@ -45,7 +45,7 @@ export function GlobalSearch({ data }: { data: Data }) {
   }, []);
   const choose = (n: GNode) => {
     const h = location.hash.split("?")[1] ?? "", p = new URLSearchParams(location.hash.startsWith("#/map") ? h : "");
-    go("/map", { open: p.get("open"), tech: p.get("tech"), works: p.get("works"), focus: n.id });
+    go("/map", { tech: p.get("tech"), works: p.get("works"), focus: n.id });
     setQ(""); setOpen(false); ref.current?.blur();
   };
   let idx = -1;

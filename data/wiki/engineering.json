@@ -1,0 +1,55 @@
+{
+ "requested_title": "Engineering",
+ "fetched": "2026-12-09T21:57:30Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Engineering",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Engineering",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Engineering</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q11023",
+  "titles": {
+   "canonical": "Engineering",
+   "normalized": "Engineering",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Engineering</span></span>"
+  },
+  "pageid": 9251,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Maquina_vapor_Watt_ETSIIM.jpg/330px-Maquina_vapor_Watt_ETSIIM.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 245
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Maquina_vapor_Watt_ETSIIM.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 1024,
+   "height": 760
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390053550",
+  "tid": "d2c3c755-f205-11f1-803d-410ca12220f2",
+  "timestamp": "2026-12-07T06:17:05Z",
+  "description": "Applied science and research",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Engineering",
+    "revisions": "https://en.wikipedia.org/wiki/Engineering?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Engineering?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Engineering"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Engineering",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Engineering",
+    "edit": "https://en.wikipedia.org/wiki/Engineering?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Engineering"
+   }
+  },
+  "extract": "Engineering is the practice of systematically applying natural science and mathematics to design and improve systems, devices, or processes that solve problems under constraints. It is typically motivated by satisfying human needs, resulting in creations such as bridges, engines, smartphones, pacemakers, the internet, spacecraft, and washing machines. Engineering involves balancing competing demands such as safety, performance, aesthetics, cost, and time, while operating within fundamental limits such as the laws of physics.",
+  "extract_html": "<p><b>Engineering</b> is the practice of systematically applying natural science and mathematics to design and improve systems, devices, or processes that solve problems under constraints. It is typically motivated by satisfying human needs, resulting in creations such as bridges, engines, smartphones, pacemakers, the internet, spacecraft, and washing machines. Engineering involves balancing competing demands such as safety, performance, aesthetics, cost, and time, while operating within fundamental limits such as the laws of physics.</p>"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "requested_title": "Epistemology",
+ "fetched": "2026-12-09T21:57:37Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Epistemology",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Epistemology",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Epistemology</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q9471",
+  "titles": {
+   "canonical": "Epistemology",
+   "normalized": "Epistemology",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Epistemology</span></span>"
+  },
+  "pageid": 9247,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1386559227",
+  "tid": "0662bc52-e3d1-11f1-9b6c-43fffb51bfc9",
+  "timestamp": "2026-11-19T04:23:52Z",
+  "description": "Philosophical study of knowledge",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Epistemology",
+    "revisions": "https://en.wikipedia.org/wiki/Epistemology?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Epistemology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Epistemology"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Epistemology",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Epistemology",
+    "edit": "https://en.wikipedia.org/wiki/Epistemology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Epistemology"
+   }
+  },
+  "extract": "\n\nEpistemology is the branch of philosophy that examines the nature, origin, and limits of knowledge. Also called the theory of knowledge, it explores different types of knowledge, such as propositional knowledge about facts, practical knowledge in the form of skills, and knowledge by acquaintance as a familiarity through experience. Epistemologists study the concepts of belief, truth, and justification to understand the nature of knowledge. To discover how knowledge arises, they investigate sources of justification, such as perception, introspection, memory, reason, and testimony.",
+  "extract_html": "<p>\n\n<b>Epistemology</b> is the branch of philosophy that examines the nature, origin, and limits of knowledge. Also called the <b>theory of knowledge</b>, it explores different types of knowledge, such as propositional knowledge about facts, practical knowledge in the form of skills, and knowledge by acquaintance as a familiarity through experience. Epistemologists study the concepts of belief, truth, and justification to understand the nature of knowledge. To discover how knowledge arises, they investigate sources of justification, such as perception, introspection, memory, reason, and testimony.</p>"
+ }
+}

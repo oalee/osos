@@ -1,0 +1,55 @@
+{
+ "requested_title": "Cognitive_science",
+ "fetched": "2026-12-09T21:57:40Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Cognitive_science",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Cognitive science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Cognitive science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q147638",
+  "titles": {
+   "canonical": "Cognitive_science",
+   "normalized": "Cognitive science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Cognitive science</span></span>"
+  },
+  "pageid": 5626,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Cognitive_Science_Hexagon.svg/330px-Cognitive_Science_Hexagon.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 330
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Cognitive_Science_Hexagon.svg/3840px-Cognitive_Science_Hexagon.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 2903,
+   "height": 2903
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389253187",
+  "tid": "351f6fe6-ee76-11f1-9597-8f4979408f2f",
+  "timestamp": "2026-12-02T17:31:29Z",
+  "description": "Interdisciplinary scientific study of cognitive processes",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Cognitive_science",
+    "revisions": "https://en.wikipedia.org/wiki/Cognitive_science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Cognitive_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Cognitive_science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Cognitive_science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Cognitive_science",
+    "edit": "https://en.wikipedia.org/wiki/Cognitive_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Cognitive_science"
+   }
+  },
+  "extract": "\nCognitive science is the interdisciplinary, scientific study of the mind and its processes. It examines the nature, the tasks, and the functions of cognition. Mental faculties of concern to cognitive scientists include perception, memory, attention, reasoning, language, and emotion. To understand these faculties, cognitive scientists borrow from fields such as psychology, philosophy, artificial intelligence, neuroscience, linguistics, and anthropology. The typical analysis of cognitive science spans many levels of organization, from learning and decision-making to logic and planning; from neural circuitry to modular brain organization. One of the fundamental concepts of cognitive science is that \"thinking can best be understood in terms of representational structures in the mind and computational procedures that operate on those structures.\"",
+  "extract_html": "<p>\n<b>Cognitive science</b> is the interdisciplinary, scientific study of the mind and its processes. It examines the nature, the tasks, and the functions of cognition. Mental faculties of concern to cognitive scientists include perception, memory, attention, reasoning, language, and emotion. To understand these faculties, cognitive scientists borrow from fields such as psychology, philosophy, artificial intelligence, neuroscience, linguistics, and anthropology. The typical analysis of cognitive science spans many levels of organization, from learning and decision-making to logic and planning; from neural circuitry to modular brain organization. One of the fundamental concepts of cognitive science is that \"thinking can best be understood in terms of representational structures in the mind and computational procedures that operate on those structures.\"</p>"
+ }
+}

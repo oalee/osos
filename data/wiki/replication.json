@@ -1,0 +1,45 @@
+{
+ "requested_title": "Reproducibility",
+ "fetched": "2026-12-09T21:58:00Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Reproducibility",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Reproducibility",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Reproducibility</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1425625",
+  "titles": {
+   "canonical": "Reproducibility",
+   "normalized": "Reproducibility",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Reproducibility</span></span>"
+  },
+  "pageid": 47651,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1386495062",
+  "tid": "c253c74d-e398-11f1-90cb-5d52548297f6",
+  "timestamp": "2026-11-18T21:41:06Z",
+  "description": "Aspect of scientific research",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Reproducibility",
+    "revisions": "https://en.wikipedia.org/wiki/Reproducibility?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Reproducibility?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Reproducibility"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Reproducibility",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Reproducibility",
+    "edit": "https://en.wikipedia.org/wiki/Reproducibility?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Reproducibility"
+   }
+  },
+  "extract": "Reproducibility, closely related to replicability and repeatability, is a major principle underpinning the scientific method. For the findings of a study to be reproducible means that results obtained by an experiment or an observational study or in a statistical analysis of a data set should be achieved again with a high degree of reliability when the study is replicated. There are different kinds of replication but atypically replication studies involve different researchers using the same methodology. Only after one or several such successful replications should a result be recognized as scientific knowledge.",
+  "extract_html": "<p><b>Reproducibility</b>, closely related to <b>replicability</b> and <b>repeatability</b>, is a major principle underpinning the scientific method. For the findings of a study to be reproducible means that results obtained by an experiment or an observational study or in a statistical analysis of a data set should be achieved again with a high degree of reliability when the study is replicated. There are different kinds of replication but atypically replication studies involve different researchers using the same methodology. Only after one or several such successful replications should a result be recognized as scientific knowledge.</p>"
+ }
+}

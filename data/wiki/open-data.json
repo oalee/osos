@@ -1,0 +1,55 @@
+{
+ "requested_title": "Open_data",
+ "fetched": "2026-12-09T21:58:06Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Open_data",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Open data",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Open data</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q309901",
+  "titles": {
+   "canonical": "Open_data",
+   "normalized": "Open data",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Open data</span></span>"
+  },
+  "pageid": 7697770,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Lod.png/330px-Lod.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 205
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/39/Lod.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 1144,
+   "height": 709
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388623599",
+  "tid": "93a9cde5-eb9c-11f1-8854-4ecf80b36323",
+  "timestamp": "2026-11-29T02:28:35Z",
+  "description": "Openly accessible data",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Open_data",
+    "revisions": "https://en.wikipedia.org/wiki/Open_data?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Open_data?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Open_data"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Open_data",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Open_data",
+    "edit": "https://en.wikipedia.org/wiki/Open_data?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Open_data"
+   }
+  },
+  "extract": "Open data are data that are openly accessible, exploitable, editable and shareable by anyone for any purpose. Open data are generally licensed under an open license.",
+  "extract_html": "<p><b>Open data</b> are data that are openly accessible, exploitable, editable and shareable by anyone for any purpose. Open data are generally licensed under an open license.</p>"
+ }
+}

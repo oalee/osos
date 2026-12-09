@@ -1,0 +1,55 @@
+{
+ "requested_title": "Biology",
+ "fetched": "2026-12-09T21:57:25Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Biology",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Biology",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Biology</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q420",
+  "titles": {
+   "canonical": "Biology",
+   "normalized": "Biology",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Biology</span></span>"
+  },
+  "pageid": 9127632,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/DNA_simple_horizontal.svg/330px-DNA_simple_horizontal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 125
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/DNA_simple_horizontal.svg/250px-DNA_simple_horizontal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 248,
+   "height": 94
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390137466",
+  "tid": "ec4e2970-f270-11f1-986a-a9cba8268692",
+  "timestamp": "2026-12-07T19:03:44Z",
+  "description": "Scientific study of life",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Biology",
+    "revisions": "https://en.wikipedia.org/wiki/Biology?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Biology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Biology"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Biology",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Biology",
+    "edit": "https://en.wikipedia.org/wiki/Biology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Biology"
+   }
+  },
+  "extract": "Biology is the scientific study of life and living organisms. It is a broad natural science that encompasses a wide range of fields and unifying principles that explain the structure, function, growth, origin, evolution, and distribution of life. Central to biology are five fundamental themes: the cell as the basic unit of life, genes and heredity as the basis of inheritance, evolution as the driver of biological diversity, energy transformation for sustaining life processes, and homeostasis, the maintenance of internal stability.",
+  "extract_html": "<p><b>Biology</b> is the scientific study of life and living organisms. It is a broad natural science that encompasses a wide range of fields and unifying principles that explain the structure, function, growth, origin, evolution, and distribution of life. Central to biology are five fundamental themes: the cell as the basic unit of life, genes and heredity as the basis of inheritance, evolution as the driver of biological diversity, energy transformation for sustaining life processes, and homeostasis, the maintenance of internal stability.</p>"
+ }
+}

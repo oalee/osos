@@ -1,0 +1,45 @@
+{
+ "requested_title": "Physics",
+ "fetched": "2026-12-09T21:57:23Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Physics",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Physics",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Physics</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q413",
+  "titles": {
+   "canonical": "Physics",
+   "normalized": "Physics",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Physics</span></span>"
+  },
+  "pageid": 22939,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388661090",
+  "tid": "c669bdc0-ebc8-11f1-a334-6913489c9126",
+  "timestamp": "2026-11-29T07:44:58Z",
+  "description": "Scientific field of study",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Physics",
+    "revisions": "https://en.wikipedia.org/wiki/Physics?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Physics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Physics"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Physics",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Physics",
+    "edit": "https://en.wikipedia.org/wiki/Physics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Physics"
+   }
+  },
+  "extract": "Physics is the scientific study of matter, its fundamental constituents, its motion and behavior through space and time, and the related entities of energy and force. It is one of the most fundamental scientific disciplines.",
+  "extract_html": "<p><b>Physics</b> is the scientific study of matter, its fundamental constituents, its motion and behavior through space and time, and the related entities of energy and force. It is one of the most fundamental scientific disciplines.</p>"
+ }
+}

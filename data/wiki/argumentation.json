@@ -1,0 +1,55 @@
+{
+ "requested_title": "Argumentation_theory",
+ "fetched": "2026-12-09T21:58:08Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Argumentation_theory",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Argumentation theory",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Argumentation theory</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q270105",
+  "titles": {
+   "canonical": "Argumentation_theory",
+   "normalized": "Argumentation theory",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Argumentation theory</span></span>"
+  },
+  "pageid": 1317383,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Whatley.png/330px-Whatley.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 232
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/99/Whatley.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 900,
+   "height": 634
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1377241507",
+  "tid": "4fb830e9-bb3f-11f1-ab19-8bc6485950e9",
+  "timestamp": "2026-09-28T13:20:02Z",
+  "description": "Academic field of logic and rhetoric",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Argumentation_theory",
+    "revisions": "https://en.wikipedia.org/wiki/Argumentation_theory?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Argumentation_theory?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Argumentation_theory"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Argumentation_theory",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Argumentation_theory",
+    "edit": "https://en.wikipedia.org/wiki/Argumentation_theory?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Argumentation_theory"
+   }
+  },
+  "extract": "Argumentation theory is the interdisciplinary study of how conclusions can be supported or undermined by premises through logical reasoning. With historical origins in logic, dialectic and rhetoric, argumentation theory includes the arts and sciences of civil debate, dialogue, conversation and persuasion. It studies rules of inference, logic and procedural rules in both Artificial intelligence and real-world settings.",
+  "extract_html": "<p><b>Argumentation theory</b> is the interdisciplinary study of how conclusions can be supported or undermined by premises through logical reasoning. With historical origins in logic, dialectic and rhetoric, argumentation theory includes the arts and sciences of civil debate, dialogue, conversation and persuasion. It studies rules of inference, logic and procedural rules in both Artificial intelligence and real-world settings.</p>"
+ }
+}

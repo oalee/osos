@@ -1,0 +1,45 @@
+{
+ "requested_title": "Open_source",
+ "fetched": "2026-12-09T21:58:09Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Open_source",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Open source",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Open source</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q39162",
+  "titles": {
+   "canonical": "Open_source",
+   "normalized": "Open source",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Open source</span></span>"
+  },
+  "pageid": 59126142,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389292880",
+  "tid": "a4f62189-ee9f-11f1-94b0-9c00a1cd009e",
+  "timestamp": "2026-12-02T22:28:06Z",
+  "description": "Publishing digital resources with their source files",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Open_source",
+    "revisions": "https://en.wikipedia.org/wiki/Open_source?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Open_source?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Open_source"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Open_source",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Open_source",
+    "edit": "https://en.wikipedia.org/wiki/Open_source?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Open_source"
+   }
+  },
+  "extract": "Open source is the practice of publishing digital resources publicly alongside their source code or source files, enabling use, study, modification, and redistribution. It is historically and commonly associated with open-source software. The concept has also been applied beyond software to other digital resources made available alongside their source files or design documents, such as open-source hardware, open-source educational resources or open-source fonts. The rights to reuse this type of digital resources are guaranteed through a specific legal framework, whether with open licenses or public domain dedication. The development of open source resources can be based on open collaboration, a decentralized and peer-to-peer model of production.",
+  "extract_html": "<p><b>Open source</b> is the practice of publishing digital resources publicly alongside their source code or source files, enabling use, study, modification, and redistribution. It is historically and commonly associated with open-source software. The concept has also been applied beyond software to other digital resources made available alongside their source files or design documents, such as open-source hardware, <span class=\"mw-selflink-fragment\">open-source educational resources</span> or <span class=\"mw-selflink-fragment\">open-source fonts</span>. The rights to reuse this type of digital resources are guaranteed through a specific legal framework, whether with open licenses or public domain dedication. The development of open source resources can be based on open collaboration, a decentralized and peer-to-peer model of production.</p>"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "requested_title": "Machine_learning",
+ "fetched": "2026-12-09T21:58:15Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Machine_learning",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Machine learning",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Machine learning</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q2539",
+  "titles": {
+   "canonical": "Machine_learning",
+   "normalized": "Machine learning",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Machine learning</span></span>"
+  },
+  "pageid": 233488,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389478872",
+  "tid": "7f384c54-ef6f-11f1-9f44-07712c7906c1",
+  "timestamp": "2026-12-03T23:15:58Z",
+  "description": "Subset of artificial intelligence",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Machine_learning",
+    "revisions": "https://en.wikipedia.org/wiki/Machine_learning?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Machine_learning?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Machine_learning"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Machine_learning",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Machine_learning",
+    "edit": "https://en.wikipedia.org/wiki/Machine_learning?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Machine_learning"
+   }
+  },
+  "extract": "Machine learning (ML) is a process in the field of artificial intelligence where a computer system uses statistical algorithms, often neural networks, to encode underlying patterns from data and becomes able to generalize to unseen data, thus able to perform tasks without explicit programming or instructions.",
+  "extract_html": "<p><b>Machine learning</b> (<b>ML</b>) is a process in the field of artificial intelligence where a computer system uses statistical algorithms, often neural networks, to encode underlying patterns from data and becomes able to generalize to unseen data, thus able to perform tasks without explicit programming or instructions.</p>"
+ }
+}

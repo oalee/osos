@@ -1,0 +1,45 @@
+{
+ "requested_title": "Formal_science",
+ "fetched": "2026-12-09T21:57:12Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Formal_science",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Formal science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Formal science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q816264",
+  "titles": {
+   "canonical": "Formal_science",
+   "normalized": "Formal science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Formal science</span></span>"
+  },
+  "pageid": 3694774,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1383414777",
+  "tid": "391f6be9-d6d3-11f1-be8f-46750f675d2e",
+  "timestamp": "2026-11-02T15:36:51Z",
+  "description": "Study of abstract structures described by formal systems",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Formal_science",
+    "revisions": "https://en.wikipedia.org/wiki/Formal_science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Formal_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Formal_science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Formal_science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Formal_science",
+    "edit": "https://en.wikipedia.org/wiki/Formal_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Formal_science"
+   }
+  },
+  "extract": "Formal science is a branch of science studying disciplines concerned with abstract structures described by formal systems.",
+  "extract_html": "<p><b>Formal science</b> is a branch of science studying disciplines concerned with abstract structures described by formal systems.</p>"
+ }
+}

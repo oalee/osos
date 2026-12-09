@@ -1,0 +1,45 @@
+{
+ "requested_title": "Scientific_theory",
+ "fetched": "2026-12-09T21:57:56Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Scientific_theory",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Scientific theory",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Scientific theory</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q3239681",
+  "titles": {
+   "canonical": "Scientific_theory",
+   "normalized": "Scientific theory",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Scientific theory</span></span>"
+  },
+  "pageid": 198507,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1370788980",
+  "tid": "7d091f8f-9e9d-11f1-a976-f6d6dbe3048e",
+  "timestamp": "2026-08-23T02:51:07Z",
+  "description": "Falsifiable explanation of natural phenomena",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Scientific_theory",
+    "revisions": "https://en.wikipedia.org/wiki/Scientific_theory?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Scientific_theory?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Scientific_theory"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Scientific_theory",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Scientific_theory",
+    "edit": "https://en.wikipedia.org/wiki/Scientific_theory?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Scientific_theory"
+   }
+  },
+  "extract": "A scientific theory is an explanation of an aspect of the natural world that can be or that has been repeatedly tested and has corroborating evidence in accordance with the scientific method, using accepted protocols of observation, measurement, and evaluation of results. Where possible, theories are tested under controlled conditions in an experiment. In circumstances not amenable to experimental testing, theories are evaluated through principles of abductive reasoning. Established scientific theories have withstood rigorous scrutiny and embody scientific knowledge.",
+  "extract_html": "<p>A <b>scientific theory</b> is an explanation of an aspect of the natural world that can be or that has been repeatedly tested and has corroborating evidence in accordance with the scientific method, using accepted protocols of observation, measurement, and evaluation of results. Where possible, theories are tested under controlled conditions in an experiment. In circumstances not amenable to experimental testing, theories are evaluated through principles of abductive reasoning. Established scientific theories have withstood rigorous scrutiny and embody scientific knowledge.</p>"
+ }
+}

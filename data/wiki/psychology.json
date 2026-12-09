@@ -1,0 +1,55 @@
+{
+ "requested_title": "Psychology",
+ "fetched": "2026-12-09T21:57:49Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Psychology",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Psychology",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Psychology</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q9418",
+  "titles": {
+   "canonical": "Psychology",
+   "normalized": "Psychology",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Psychology</span></span>"
+  },
+  "pageid": 22921,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Greek_uc_psi_icon.svg/330px-Greek_uc_psi_icon.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 310
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Greek_uc_psi_icon.svg/120px-Greek_uc_psi_icon.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 100,
+   "height": 94
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390070707",
+  "tid": "46ba9a84-f217-11f1-b143-4b20c8d9a592",
+  "timestamp": "2026-12-07T08:22:01Z",
+  "description": "Study of mental functions and behaviors",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Psychology",
+    "revisions": "https://en.wikipedia.org/wiki/Psychology?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Psychology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Psychology"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Psychology",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Psychology",
+    "edit": "https://en.wikipedia.org/wiki/Psychology?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Psychology"
+   }
+  },
+  "extract": "Psychology is the scientific study of the mind and behavior. Its subject matter includes the behavior of humans and nonhumans, both conscious and unconscious phenomena, and mental processes such as thoughts, feelings, and motives. Psychology is an academic discipline of broad scope, crossing the boundaries between the natural and social sciences.",
+  "extract_html": "<p><b>Psychology</b> is the scientific study of the mind and behavior. Its subject matter includes the behavior of humans and nonhumans, both conscious and unconscious phenomena, and mental processes such as thoughts, feelings, and motives. Psychology is an academic discipline of broad scope, crossing the boundaries between the natural and social sciences.</p>"
+ }
+}

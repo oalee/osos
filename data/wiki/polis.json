@@ -1,0 +1,45 @@
+{
+ "requested_title": "Pol.is",
+ "fetched": "2026-12-09T21:58:54Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Pol.is",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Pol.is",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Pol.is</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q125803048",
+  "titles": {
+   "canonical": "Pol.is",
+   "normalized": "Pol.is",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Pol.is</span></span>"
+  },
+  "pageid": 70699900,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388596658",
+  "tid": "36a31d06-eb86-11f1-9beb-13ab3b0bce38",
+  "timestamp": "2026-11-28T23:48:30Z",
+  "description": "Open-source software",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Pol.is",
+    "revisions": "https://en.wikipedia.org/wiki/Pol.is?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Pol.is?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Pol.is"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Pol.is",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Pol.is",
+    "edit": "https://en.wikipedia.org/wiki/Pol.is?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Pol.is"
+   }
+  },
+  "extract": "Polis is wiki survey software designed for large group collaborations. As a civic technology, Polis allows people to share their opinions and ideas, and its algorithm is intended to elevate ideas that can facilitate better decision-making, especially when there are lots of participants.",
+  "extract_html": "<p><b>Polis</b> is wiki survey software designed for large group collaborations. As a civic technology, Polis allows people to share their opinions and ideas, and its algorithm is intended to elevate ideas that can facilitate better decision-making, especially when there are lots of participants.</p>"
+ }
+}

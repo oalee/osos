@@ -1,0 +1,55 @@
+{
+ "requested_title": "Communication_studies",
+ "fetched": "2026-12-09T21:57:51Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Communication_studies",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Communication studies",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Communication studies</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q11680831",
+  "titles": {
+   "canonical": "Communication_studies",
+   "normalized": "Communication studies",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Communication studies</span></span>"
+  },
+  "pageid": 489145,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Gnome-network-wireless.svg/330px-Gnome-network-wireless.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 330
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Gnome-network-wireless.svg/60px-Gnome-network-wireless.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 48,
+   "height": 48
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1382712391",
+  "tid": "a8057b8a-d3e8-11f1-a536-2603aceb81c0",
+  "timestamp": "2026-10-29T22:32:43Z",
+  "description": "Academic discipline",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Communication_studies",
+    "revisions": "https://en.wikipedia.org/wiki/Communication_studies?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Communication_studies?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Communication_studies"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Communication_studies",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Communication_studies",
+    "edit": "https://en.wikipedia.org/wiki/Communication_studies?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Communication_studies"
+   }
+  },
+  "extract": "Communication studies is an academic discipline that deals with processes of human communication and behavior, patterns of communication in interpersonal relationships, social interactions and communication in different cultures. Communication is commonly defined as giving, receiving or exchanging ideas, information, signals or messages through appropriate media, enabling individuals or groups to persuade, to seek information, to give information or to express emotions effectively. Communication studies is a social science that uses various methods of empirical investigation and critical analysis to develop a body of knowledge that encompasses a range of topics, from face-to-face conversation at a level of individual agency and interaction to social and cultural communication systems at a macro level.",
+  "extract_html": "<p><b>Communication studies</b> is an academic discipline that deals with processes of human communication and behavior, patterns of communication in interpersonal relationships, social interactions and communication in different cultures. Communication is commonly defined as giving, receiving or exchanging ideas, information, signals or messages through appropriate media, enabling individuals or groups to persuade, to seek information, to give information or to express emotions effectively. Communication studies is a social science that uses various methods of empirical investigation and critical analysis to develop a body of knowledge that encompasses a range of topics, from face-to-face conversation at a level of individual agency and interaction to social and cultural communication systems at a macro level.</p>"
+ }
+}

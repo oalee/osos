@@ -1,0 +1,55 @@
+{
+ "requested_title": "Hypothesis",
+ "fetched": "2026-12-09T21:57:55Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Hypothesis",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Hypothesis",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Hypothesis</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q41719",
+  "titles": {
+   "canonical": "Hypothesis",
+   "normalized": "Hypothesis",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Hypothesis</span></span>"
+  },
+  "pageid": 21073209,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Cellarius_Harmonia_Macrocosmica_-_Hypothesis_Ptolemaica.jpg/330px-Cellarius_Harmonia_Macrocosmica_-_Hypothesis_Ptolemaica.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 283
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Cellarius_Harmonia_Macrocosmica_-_Hypothesis_Ptolemaica.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 2894,
+   "height": 2478
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388785832",
+  "tid": "88bb6d9f-ec66-11f1-b143-8fd3f3d6e548",
+  "timestamp": "2026-11-30T02:34:15Z",
+  "description": "Proposed explanation for an observation, phenomenon, or scientific problem",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Hypothesis",
+    "revisions": "https://en.wikipedia.org/wiki/Hypothesis?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Hypothesis?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Hypothesis"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Hypothesis",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Hypothesis",
+    "edit": "https://en.wikipedia.org/wiki/Hypothesis?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Hypothesis"
+   }
+  },
+  "extract": "A hypothesis is a proposed explanation for a phenomenon. A scientific hypothesis must be based on observations and make a testable and reproducible prediction about reality, in a process beginning with an educated guess. \nIf a hypothesis is repeatedly independently demonstrated by experiment to be true, it becomes a scientific theory. In colloquial usage, the words hypothesis and theory are often used interchangeably, but this is incorrect in the context of science.",
+  "extract_html": "<p>A <b>hypothesis</b> is a proposed explanation for a phenomenon. A scientific hypothesis must be based on observations and make a testable and reproducible prediction about reality, in a process beginning with an educated guess. \nIf a hypothesis is repeatedly independently demonstrated by experiment to be true, it becomes a scientific theory. In colloquial usage, the words <i>hypothesis</i> and <i>theory</i> are often used interchangeably, but this is incorrect in the context of science.</p>"
+ }
+}

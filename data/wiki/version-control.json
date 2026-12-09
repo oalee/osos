@@ -1,0 +1,45 @@
+{
+ "requested_title": "Version_control",
+ "fetched": "2026-12-09T21:58:11Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Version_control",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Version control",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Version control</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q189439",
+  "titles": {
+   "canonical": "Version_control",
+   "normalized": "Version control",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Version control</span></span>"
+  },
+  "pageid": 55955,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390247309",
+  "tid": "1db50b46-f2e6-11f1-af92-a993f3c5f80c",
+  "timestamp": "2026-12-08T09:02:38Z",
+  "description": "Managing versions of source code or data",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Version_control",
+    "revisions": "https://en.wikipedia.org/wiki/Version_control?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Version_control?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Version_control"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Version_control",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Version_control",
+    "edit": "https://en.wikipedia.org/wiki/Version_control?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Version_control"
+   }
+  },
+  "extract": "Version control is the software engineering practice of controlling, organizing, and tracking different versions in history of computer files – primarily source code text files, but generally any type of file.",
+  "extract_html": "<p><b>Version control</b> is the software engineering practice of controlling, organizing, and tracking different versions in history of computer files – primarily source code text files, but generally any type of file.</p>"
+ }
+}

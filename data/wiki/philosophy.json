@@ -1,0 +1,55 @@
+{
+ "requested_title": "Philosophy",
+ "fetched": "2026-12-09T21:57:17Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Philosophy",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Philosophy",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Philosophy</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q5891",
+  "titles": {
+   "canonical": "Philosophy",
+   "normalized": "Philosophy",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Philosophy</span></span>"
+  },
+  "pageid": 13692155,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Le_Penseur_by_Rodin_%28Kunsthalle_Bielefeld%29_2014-04-10.JPG/330px-Le_Penseur_by_Rodin_%28Kunsthalle_Bielefeld%29_2014-04-10.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 440
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Le_Penseur_by_Rodin_%28Kunsthalle_Bielefeld%29_2014-04-10.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 3000,
+   "height": 4000
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1388555949",
+  "tid": "9b994989-eb63-11f1-bbca-3a9a8d3d53ec",
+  "timestamp": "2026-11-28T19:40:47Z",
+  "description": "Study of general and fundamental questions",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Philosophy",
+    "revisions": "https://en.wikipedia.org/wiki/Philosophy?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Philosophy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Philosophy"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Philosophy",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Philosophy",
+    "edit": "https://en.wikipedia.org/wiki/Philosophy?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Philosophy"
+   }
+  },
+  "extract": "Philosophy is a systematic study of general and fundamental questions concerning topics like existence, knowledge, mind, reason, language, and value. It is a rational and critical inquiry that reflects on its methods and assumptions.",
+  "extract_html": "<p><b>Philosophy</b> is a systematic study of general and fundamental questions concerning topics like existence, knowledge, mind, reason, language, and value. It is a rational and critical inquiry that reflects on its methods and assumptions.</p>"
+ }
+}

@@ -48,12 +48,12 @@ export function Timeline({ version, onPick, busy, onEntries }: Props) {
       <label class="tl-slide"><span class="lab">Oldest to newest ({idx + 1} of {list.length})</span>
         <input type="range" min={0} max={list.length - 1} step={1} value={idx} aria-label="Version"
           onInput={(e) => { stop(); const i = +(e.target as HTMLInputElement).value; onPick(list[i].sha); }} /></label>
-      <p class="caption" role="status" aria-live="polite">
+      <p class={"caption" + (cur ? "" : " empty")} role="status" aria-live="polite">
         {cur ? <>
           <strong>{cur.date.slice(0, 16).replace("T", " ")}</strong> · {cur.subject.length > 140 ? cur.subject.slice(0, 140) + "…" : cur.subject}
           {" "}<span class="delta"><span class="plus">+{cur.added.length}</span> / <span class="minus">−{cur.removed.length}</span></span>
           {" "}<a href={COMMIT_BASE + cur.sha}>commit {cur.sha}</a>{busy && " (loading…)"}
-        </> : <>Showing the current graph. Pick a version, or press play to watch it grow.</>}
+        </> : <span class="muted">Showing the current graph. Press play to watch it grow, version by version.</span>}
       </p>
     </div>
   );

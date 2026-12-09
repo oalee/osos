@@ -1,0 +1,45 @@
+{
+ "requested_title": "Evidence",
+ "fetched": "2026-12-09T21:57:57Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Evidence",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Evidence",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Evidence</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1347572",
+  "titles": {
+   "canonical": "Evidence",
+   "normalized": "Evidence",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Evidence</span></span>"
+  },
+  "pageid": 20550772,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1386588677",
+  "tid": "29a1622d-e3f9-11f1-a5f0-90bc19b2a0ff",
+  "timestamp": "2026-11-19T09:11:11Z",
+  "description": "Material supporting an assertion",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Evidence",
+    "revisions": "https://en.wikipedia.org/wiki/Evidence?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Evidence?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Evidence"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Evidence",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Evidence",
+    "edit": "https://en.wikipedia.org/wiki/Evidence?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Evidence"
+   }
+  },
+  "extract": "Evidence for a proposition is what supports the proposition. It is usually understood as an indication that the proposition is true. The exact definition and role of evidence vary across different fields.",
+  "extract_html": "<p><b>Evidence</b> for a proposition is what supports the proposition. It is usually understood as an indication that the proposition is true. The exact definition and role of evidence vary across different fields.</p>"
+ }
+}

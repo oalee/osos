@@ -1,0 +1,43 @@
+{
+ "requested_title": "Internet_research_ethics",
+ "fetched": "2026-12-09T21:58:02Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Internet_research_ethics",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Internet research ethics",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Internet research ethics</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q6056034",
+  "titles": {
+   "canonical": "Internet_research_ethics",
+   "normalized": "Internet research ethics",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Internet research ethics</span></span>"
+  },
+  "pageid": 3623539,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1269962758",
+  "tid": "d500c8a5-d4a7-11ef-a620-b1e124a9bb2d",
+  "timestamp": "2025-01-17T07:51:17Z",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Internet_research_ethics",
+    "revisions": "https://en.wikipedia.org/wiki/Internet_research_ethics?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Internet_research_ethics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Internet_research_ethics"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Internet_research_ethics",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Internet_research_ethics",
+    "edit": "https://en.wikipedia.org/wiki/Internet_research_ethics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Internet_research_ethics"
+   }
+  },
+  "extract": "Internet research ethics involves the research ethics of social science, humanities, and scientific research carried out via the Internet.",
+  "extract_html": "<p><b>Internet research ethics</b> involves the research ethics of social science, humanities, and scientific research carried out via the Internet.</p>"
+ }
+}

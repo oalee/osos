@@ -1,0 +1,45 @@
+{
+ "requested_title": "Natural_language_processing",
+ "fetched": "2026-12-09T21:58:16Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Natural_language_processing",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Natural language processing",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Natural language processing</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q30642",
+  "titles": {
+   "canonical": "Natural_language_processing",
+   "normalized": "Natural language processing",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Natural language processing</span></span>"
+  },
+  "pageid": 21652,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389021188",
+  "tid": "d15e501a-ed6e-11f1-b9aa-9920eaa26375",
+  "timestamp": "2026-12-01T10:06:04Z",
+  "description": "Processing of natural language by a computer",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Natural_language_processing",
+    "revisions": "https://en.wikipedia.org/wiki/Natural_language_processing?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Natural_language_processing?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Natural_language_processing"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Natural_language_processing",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Natural_language_processing",
+    "edit": "https://en.wikipedia.org/wiki/Natural_language_processing?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Natural_language_processing"
+   }
+  },
+  "extract": "Natural language processing (NLP) is the processing of natural language information by a computer. NLP is an intersectional subfield of computational linguistics and computer science, and is closely associated with artificial intelligence. NLP is also related to information retrieval, knowledge representation, and linguistics more broadly.",
+  "extract_html": "<p><b>Natural language processing</b> (<b>NLP</b>) is the processing of natural language information by a computer. NLP is an intersectional subfield of computational linguistics and computer science, and is closely associated with artificial intelligence. NLP is also related to information retrieval, knowledge representation, and linguistics more broadly.</p>"
+ }
+}

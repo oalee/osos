@@ -1,0 +1,55 @@
+{
+ "requested_title": "Climatology",
+ "fetched": "2026-12-09T21:57:46Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Climatology",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Climate science",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Climate science</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q52139",
+  "titles": {
+   "canonical": "Climate_science",
+   "normalized": "Climate science",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Climate science</span></span>"
+  },
+  "pageid": 142440,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/K%C3%B6ppen-Geiger_climate_classification_%281980-2016%29.png/330px-K%C3%B6ppen-Geiger_climate_classification_%281980-2016%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 200
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/K%C3%B6ppen-Geiger_climate_classification_%281980-2016%29.png/3840px-K%C3%B6ppen-Geiger_climate_classification_%281980-2016%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 16486,
+   "height": 10000
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390119076",
+  "tid": "442f6489-f25e-11f1-96b0-d8fa3b33600a",
+  "timestamp": "2026-12-07T16:50:11Z",
+  "description": "Scientific study of climate",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Climate_science",
+    "revisions": "https://en.wikipedia.org/wiki/Climate_science?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Climate_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Climate_science"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Climate_science",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Climate_science",
+    "edit": "https://en.wikipedia.org/wiki/Climate_science?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Climate_science"
+   }
+  },
+  "extract": "Climate science is the scientific study of Earth's climate, the long-term probability distribution for weather outcomes. Often this is evaluated over a period of at least 30 years. The main topics of research are the study of climate variability, mechanisms of climate changes and modern climate change. It studies the whole climate system: the atmosphere, the oceans and hydrosphere, snow and ice (cryosphere), the land surface and living things (biosphere), and the interactions between them.",
+  "extract_html": "<p><b>Climate science</b> is the scientific study of Earth's climate, the long-term probability distribution for weather outcomes. Often this is evaluated over a period of at least 30 years. The main topics of research are the study of climate variability, mechanisms of climate changes and modern climate change. It studies the whole climate system: the atmosphere, the oceans and hydrosphere, snow and ice (cryosphere), the land surface and living things (biosphere), and the interactions between them.</p>"
+ }
+}

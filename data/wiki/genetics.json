@@ -1,0 +1,55 @@
+{
+ "requested_title": "Genetics",
+ "fetched": "2026-12-09T21:57:43Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Genetics",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Genetics",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Genetics</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q7162",
+  "titles": {
+   "canonical": "Genetics",
+   "normalized": "Genetics",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Genetics</span></span>"
+  },
+  "pageid": 12266,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Hybridogenesis_in_water_frogs_gametes.svg/330px-Hybridogenesis_in_water_frogs_gametes.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 163
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Hybridogenesis_in_water_frogs_gametes.svg/250px-Hybridogenesis_in_water_frogs_gametes.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 225,
+   "height": 111
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390300414",
+  "tid": "53331c80-f331-11f1-b32c-e16ccba97185",
+  "timestamp": "2026-12-08T18:01:00Z",
+  "description": "Science of genes, heredity and variation",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Genetics",
+    "revisions": "https://en.wikipedia.org/wiki/Genetics?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Genetics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Genetics"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Genetics",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Genetics",
+    "edit": "https://en.wikipedia.org/wiki/Genetics?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Genetics"
+   }
+  },
+  "extract": "Genetics is the study of genes, genetic variation, and heredity in organisms. It is an important branch in biology because heredity is vital to organisms' evolution. Gregor Mendel, a Moravian Augustinian friar working in the 19th century in Brno, was the first to study genetics scientifically. Mendel studied \"trait inheritance\", patterns in the way traits are handed down from parents to offspring over time. He observed that organisms inherit traits by way of discrete \"units of inheritance\". This term, still used today, is a somewhat ambiguous definition of what is referred to as a gene.",
+  "extract_html": "<p><b>Genetics</b> is the study of genes, genetic variation, and heredity in organisms. It is an important branch in biology because heredity is vital to organisms' evolution. Gregor Mendel, a Moravian Augustinian friar working in the 19th century in Brno, was the first to study genetics scientifically. Mendel studied \"trait inheritance\", patterns in the way traits are handed down from parents to offspring over time. He observed that organisms inherit traits by way of discrete \"units of inheritance\". This term, still used today, is a somewhat ambiguous definition of what is referred to as a gene.</p>"
+ }
+}

@@ -6,6 +6,10 @@ This is the living design of the OSOS platform. It is versioned in Git like ever
 - **Change process:** edit this file in a commit that names the records it implements (for example `Refs osos/D-011`). Larger changes start as a question or idea in the [records](../site/decisions.md).
 - **Language:** English first. Farsi follows once the English design is stable (author's decision, 2026-12-09).
 
+## 0. The goal
+
+**Accessible knowledge.** Everything in OSOS serves one goal: knowledge that anyone can reach, understand, check and improve. OSOS does research and development on how to get there: it tries different ways (a plain wiki with a reader setting, narrated video, learning paths, maps and timelines, argument views, deliberation, translations, AI assistants), each judged by whether real people actually access and understand knowledge, with great UX. Each way is an experiment with a hypothesis, user stories and a measure (docs/UX.md).
+
 ## 1. What OSOS is
 
 OSOS is open science put into practice. The platform implements all five schools of open science (Fecher and Friesike 2014):
@@ -61,6 +65,8 @@ A project is a unit of work with its own Git repository. Projects are **peers li
 
 **Proposals are for everyone.** Anyone, not only experts, can propose an idea or a project through an easy guided form with plain questions: what problem, why it matters, what to do, what would show it worked, what it costs, what backs it up (sources), what could go wrong, what is still open. A proposal is a legitimate research or grant proposal in structure (citations, backing, arguments, counter-arguments, questions, measurable deliverables, cost estimate), open (CC-BY) and versioned in Git. It moves idea → proposal → project and connects to the map and, later, to a deliberation (section 1a).
 
+**A proposal is a small set of pages, supported by claims.** Overview (plain summary, status, cost, deliverables at a glance) → Explanation (the problem and idea in plain language, for non-experts) → Details (method, evaluation, budget, risks, open questions) → History and records. Every key statement is a numbered claim with its source and any counter-claims; claims are nodes on the map that support (or contradict) the proposal. Project pages follow the same structure.
+
 Current projects:
 
 | Slug | Title | Status | Relations |
@@ -113,6 +119,12 @@ The map is not only OSOS's own records. It connects everything into one knowledg
 - **High level first, then zoom in.** The map opens on disciplines and main topics only (level 1–2). Clicking or zooming opens what is inside: concepts, ideas, bugs, claims, case studies, proposals, then works and technical items (levels 3–4). Technical proposals hang under the idea they implement.
 - **Bugs in science and society.** A `bug` is a flaw found in a theory, argument, claim or institution, like a software bug. Example chain (showcase): democracy has a bug, "people can be manipulated: propaganda works"; it is addressed by digital democracy (transparent deliberation using scientific evidence; case study: Taiwan), by critical-thinking education (education ↔ democracy), with evidence from deliberative polling (people often change their minds after deliberation) and links to psychology (cognitive biases, fallacies). Ideally all knowledge fits; practically we showcase main topics.
 - **Default view: ideas, not implementation.** The map opens on topics, ideas, problems, questions, proposals and projects. Technical records (libraries, tools, hosting) are hidden by default and shown with one switch.
+
+### 5b. Goals and the right view for each need (author, 2026-12-09)
+
+- **Goals.** A `goal` is something we want (for example "everyone can understand research on propaganda"). Goals are reached through ways (strategies), proposals and deliverables; the goal view shows that chain and its progress, like a theory of change.
+- **More than one visualization.** The network map is for exploring connections. Other needs get other views: **linear** (reading and learning paths, the proposal overview → explanation → details), **goal trees**, **argument trees** (claim ↔ counter-claim), **comparison tables**, and an **idea-progression timeline per topic**: how scientific ideas on a topic developed over time (when a theory or claim appeared, was challenged, revised, superseded or accepted, and how consensus changed). The map's version player shows OSOS's own history; it is not this timeline.
+- Every item can be opened in each view that fits it, and the views link to each other. Details: docs/UX.md.
 
 ## 6. Views
 
