@@ -31,3 +31,8 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T14:22:18 | task | Research Overleaf CE vs Fidus with Git | sonnet | [13-research-overleaf-ce-vs-fidus-with-git.md](prompts/13-research-overleaf-ce-vs-fidus-with-git.md) |
 | 2026-12-09T14:22:28 | task | Run Fidus editor tests headlessly | sonnet | [14-run-fidus-editor-tests-headlessly.md](prompts/14-run-fidus-editor-tests-headlessly.md) |
 | 2026-12-09T14:22:39 | task | Update explainers and Learn to new model | sonnet | [15-update-explainers-and-learn-to-new-model.md](prompts/15-update-explainers-and-learn-to-new-model.md) |
+| 2026-12-09T14:34:37 | task | Set up Overleaf-like editor with Git sync | sonnet | [16-set-up-overleaf-like-editor-with-git-sync.md](prompts/16-set-up-overleaf-like-editor-with-git-sync.md) |
+| 2026-12-09T14:36:27 | task | Research visual editors over Git/Markdown | sonnet | [17-research-visual-editors-over-git-markdown.md](prompts/17-research-visual-editors-over-git-markdown.md) |
+| 2026-12-09T14:37:36 | follow-up | Include Fidus Writer on equal terms | (same worker) | [17-followup-1.md](prompts/17-followup-1.md) |
+| 2026-12-09T16:34:14 | task | Install editor bake-off side by side | sonnet | [18-install-editor-bake-off-side-by-side.md](prompts/18-install-editor-bake-off-side-by-side.md) |
+| 2026-12-09T16:34:29 | task | Roadmap page and shareable intro | sonnet | [19-roadmap-page-and-shareable-intro.md](prompts/19-roadmap-page-and-shareable-intro.md) |

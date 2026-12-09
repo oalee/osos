@@ -308,7 +308,7 @@
   kind: share card
   language: en
   source: site/index.md
-  source_hash: 2a447a2f9ed1
+  source_hash: 1c580e321166
   derived_from: "card-pillars-en.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -322,7 +322,7 @@
   kind: share card
   language: en
   source: site/index.md
-  source_hash: 2a447a2f9ed1
+  source_hash: 1c580e321166
   derived_from: "card-pillars-en-wide.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -350,7 +350,7 @@
   kind: share card
   language: fa
   source: site/index.md
-  source_hash: 2a447a2f9ed1
+  source_hash: 1c580e321166
   derived_from: "card-pillars-fa.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -364,7 +364,7 @@
   kind: share card
   language: fa
   source: site/index.md
-  source_hash: 2a447a2f9ed1
+  source_hash: 1c580e321166
   derived_from: "card-pillars-fa-wide.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"

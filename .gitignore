@@ -20,3 +20,7 @@ __pycache__/
 .privacy-words.txt
 # project pages come from their own repositories at build time
 site/projects/wlf-propaganda/
+# local editor comparison (contains service credentials)
+bakeoff/
+# private message drafts
+share/

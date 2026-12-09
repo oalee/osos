@@ -17,6 +17,7 @@ project:
           file: osos-overview-fa.md
           children:
             - file: osos-explainer-fa.md
+    - file: roadmap.md
     - file: start-a-project.md
     - file: contribute.md
     - file: code-of-conduct.md

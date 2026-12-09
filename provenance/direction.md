@@ -118,3 +118,11 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > also in the proveneant and promts and etc include the first initial plan yk
 
+**2026-12-09T14:34:12**
+
+> idk i dont like fidus writer it doesnt feels like what i want
+
+**2026-12-09T14:37:32**
+
+> maybe fidus is ok tho idk, be unbiased
+

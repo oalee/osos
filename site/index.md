@@ -87,7 +87,7 @@ Propose an idea and see what happens next.
 
 ## Status
 
-OSOS is an early MVP. Some pages are placeholders. Where a page says a draft is in progress, it will be filled in as the work is done, in the open.
+OSOS is an early MVP. Some pages are placeholders. Where a page says a draft is in progress, it will be filled in as the work is done, in the open. See the [roadmap](roadmap.md) for what is done, what is next, and where this is heading.
 
 <!-- provenance-footer -->
 ---

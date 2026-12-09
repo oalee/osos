@@ -42,6 +42,7 @@ project:
             - file: projects/wlf-propaganda/wlf-method.md
             - file: projects/wlf-propaganda/wlf-data.md
             - file: projects/wlf-propaganda/wlf-process-log.md
+    - file: roadmap.md
     - file: start-a-project.md
     - file: contribute.md
     - file: code-of-conduct.md
