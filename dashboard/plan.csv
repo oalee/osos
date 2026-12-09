@@ -40,10 +40,11 @@ x4,4 Now,"Questions, problems, ideas, decisions + selectable versions",Done,"Dec
 x5,4 Now,MCP server so AI assistants can navigate OSOS (read-only),Blocked,MCP server built and tested locally (9 read-only tools). Waiting: author runs sudo sh deploy/add-mcp-route.sh
 x6,4 Now,Roadmap as data-driven tables + graphic,To do,Graphic ready; page merge after the plan above
 x7,4 Now,"Review Farsi translations (72 uncertain, 0 reviewed)",In progress,Worker translating every missing Farsi sentence (Farsi pages were mixed)
-y1,5 Next cycle,"Idea map: ideas, problems, projects linked (prerequisites, addresses, subproject)",In progress,Opus planning
-y2,5 Next cycle,"Related project: AI video explanations with audio (proposal, compare pipelines, accept outside videos)",In progress,Opus planning; own repo
-y3,5 Next cycle,Replace level tabs and Learn view with better UX; images only when they help learning,In progress,Opus planning
-y4,5 Next cycle,Vision rewrite: everyone can learn; deliberative democracy R&D; plain-language constitution; democratic social media idea,In progress,Opus planning
-y5,5 Next cycle,"Three views of the same content: wiki (public), git (coders), academic (papers)",In progress,Opus planning
-y6,5 Next cycle,"Projects as related peers: platform, collaborative editor, video, explaining propaganda, WLF paper",In progress,"Each with proposal, deliverables, status, repo"
-y7,5 Next cycle,"Financial transparency: public cost ledger per project (subscription, server, hours × rate), author as funder",In progress,Opus designing; needs your hourly rate and currency
+y1,5 Next cycle,"Idea map: ideas, problems, projects linked (prerequisites, addresses, subproject)",Done,"Knowledge graph live in data: 194 items (topics, bugs, claims, case studies, works, proposals)"
+y2,5 Next cycle,"Related project: AI video explanations with audio (proposal, compare pipelines, accept outside videos)",Done,Full research proposal with costs and sources
+y3,5 Next cycle,Replace level tabs and Learn view with better UX; images only when they help learning,Done,Level tabs and Learn view retired; basics path science → open science → open source → why both
+y4,5 Next cycle,Vision rewrite: everyone can learn; deliberative democracy R&D; plain-language constitution; democratic social media idea,Done,"Vision rewritten, no images"
+y5,5 Next cycle,"Three views of the same content: wiki (public), git (coders), academic (papers)",In progress,"Wiki (read), Git (source), Explorer app (explore)"
+y6,5 Next cycle,"Projects as related peers: platform, collaborative editor, video, explaining propaganda, WLF paper",In progress,"Projects found via topics and search, not listed (Explorer update building)"
+y7,5 Next cycle,"Financial transparency: public cost ledger per project (subscription, server, hours × rate), author as funder",To do,Finance ledger: needs your hourly rate and currency
+y8,5 Next cycle,"Explorer: high-level map with click-to-expand, version timeline with play, find projects by topic and search",In progress,Fixing a crash caused by the new data first

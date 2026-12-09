@@ -149,4 +149,4 @@ The labels are published only as aggregates and as code. The labelled tweets the
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-opus-5-5) from [the pending prompt record](https://ososcience.duckdns.org/provenance-files/prompts/PENDING.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/proposals/wlf-labelling.md) · [AI provenance](../provenance.md)*
+*Made with AI (model claude-opus-5-5) from [prompt 36](https://ososcience.duckdns.org/provenance-files/prompts/36-opus-knowledge-graph-content-schema.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/proposals/wlf-labelling.md) · [AI provenance](../provenance.md)*

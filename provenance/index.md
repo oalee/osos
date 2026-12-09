@@ -74,3 +74,6 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T20:55:55 | follow-up | Add idea record for map timeline | (same worker) | [36-followup-3.md](prompts/36-followup-3.md) |
 | 2026-12-09T21:10:01 | follow-up | Author's argument chain for the graph content | (same worker) | [36-followup-4.md](prompts/36-followup-4.md) |
 | 2026-12-09T21:15:03 | follow-up | Don't edit myst.yml further | (same worker) | [36-followup-5.md](prompts/36-followup-5.md) |
+| 2026-12-09T21:18:07 | task | W8: Explorer for knowledge graph | sonnet | [37-w8-explorer-for-knowledge-graph.md](prompts/37-w8-explorer-for-knowledge-graph.md) |
+| 2026-12-09T21:43:50 | follow-up | Resume Explorer update after limit | (same worker) | [37-followup-1.md](prompts/37-followup-1.md) |
+| 2026-12-09T21:45:14 | task | Fable: analysis of direction vs plans | fable | [38-fable-analysis-of-direction-vs-plans.md](prompts/38-fable-analysis-of-direction-vs-plans.md) |

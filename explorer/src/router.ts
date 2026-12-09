@@ -3,10 +3,10 @@ import { useEffect, useState } from "preact/hooks";
 export interface Route { path: string; params: URLSearchParams }
 
 function parse(): Route {
-  const h = location.hash.replace(/^#/, "") || "/projects";
+  const h = location.hash.replace(/^#/, "") || "/map";
   const i = h.indexOf("?");
   const path = i < 0 ? h : h.slice(0, i);
-  return { path: path || "/projects", params: new URLSearchParams(i < 0 ? "" : h.slice(i + 1)) };
+  return { path: path || "/map", params: new URLSearchParams(i < 0 ? "" : h.slice(i + 1)) };
 }
 
 export function href(path: string, params: Record<string, string | null | undefined> = {}): string {

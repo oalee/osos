@@ -62,6 +62,8 @@ pat=re.compile(r'The user sent a new message while you were working:\s*\n(.*?)\n
 for line in open(src):
     try: e=json.loads(line)
     except Exception: continue
+    if e.get('type')=='queue-operation' and e.get('reason')=='absorbed_mid_turn' and isinstance(e.get('content'),str) and not e['content'].lstrip().startswith(('<','[')) and 'Another Claude session' not in e['content'] and 'agent-message' not in e['content']:
+        msgs.append(((e.get('timestamp') or '')[:19],e['content'].strip())); continue   # typed while the assistant was working
     m=e.get('message') or {}; ts=(e.get('timestamp') or '')[:19]
     c=m.get('content')
     if m.get('role')=='user' and e.get('type')=='user' and not e.get('isMeta') and not e.get('isCompactSummary'):
@@ -82,7 +84,7 @@ for line in open(src):
             if x.get('type')=='tool_use' and 'plan.csv' in json.dumps(x.get('input')) and '("d1"' in x['input'].get('command',''):
                 plan=(ts,x['input']['command'])
 seenm=set();out=[]
-for ts,t in msgs:
+for ts,t in sorted(msgs,key=lambda x:x[0]):
     if t in seenm: continue
     seenm.add(t)
     for a,b in red: t=re.sub(a,b,t,flags=re.I)

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 21:15+0000\n"
+"POT-Creation-Date: 2026-12-09 21:16+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,13 +20,13 @@ msgstr ""
 
 #. type: Title #
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Label the WLF tweet dataset"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Have trained people label a sample of Persian tweets for ideology and "
 "persuasion technique, measure how well they agree, and test whether AI pre-"
@@ -35,7 +35,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** proposal (not started) · **ID:** `proposal/wlf-labelling` · "
 "**Part of:** [Research methodology for the WLF dataset](wlf-research-"
@@ -47,7 +47,6 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "This is an open proposal (CC-BY 4.0), drafted by AI from the author's "
 "direction and the 2023 thesis. No person has reviewed it yet. All prices "
@@ -56,13 +55,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "1. Summary"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "No tweet in the Woman Life Freedom dataset has a human label ([wlf-"
 "propaganda/P-001](../decisions.md#wlf-propaganda-p-001)). The author wrote: "
@@ -74,13 +72,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "2. Why labels are needed"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "To check the thesis's hashtag-based group labels against the tweets "
 "themselves (research question M2 of the [methodology](wlf-research-"
@@ -89,13 +86,11 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid "To measure persuasion techniques in tweets, not only in hashtags (M3)."
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "To test models on real Persian tweets (M5). The thesis tested models only on"
 " news paragraphs in six European languages ([Method](../projects/wlf-"
@@ -104,7 +99,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "An earlier attempt labelled about 350 tweets in three weeks with a ChatGPT-"
 "assisted tool and was dropped, because several labellers must agree and "
@@ -114,13 +108,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "3. Annotation scheme"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "Each tweet gets three layers. Layer 2 uses the taxonomy the thesis already "
 "uses, so results can be compared with its Chapter 6."
@@ -128,7 +121,6 @@ msgstr ""
 
 #. type: Bullet: '1. '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "**Stance and group.** Which group the tweet supports, if any: Islamic "
 "Republic, Monarchy, MEK, other, none, or unclear. These are the groups found"
@@ -138,7 +130,6 @@ msgstr ""
 
 #. type: Bullet: '2. '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "**Persuasion techniques.** Any of the 23 techniques of SemEval-2023 Task 3, "
 "in six groups: attack on reputation, justification, simplification, "
@@ -150,7 +141,6 @@ msgstr ""
 
 #. type: Bullet: '3. '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "**Targets (optional).** Who is shown positively, who negatively, and the aim"
 " of the message, as in the thesis's proposed annotation for explanations "
@@ -160,7 +150,6 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "A short guideline in Persian and English, with examples, is written in the "
 "pilot and versioned in Git."
@@ -168,20 +157,18 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "4. Sample"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "**Pilot:** 300 tweets, to test the guideline and measure the time per tweet."
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "**Main set:** 3,000 tweets, stratified by group (from the thesis's "
 "assignment, plus unaffiliated users) and by period (before and after 14 "
@@ -192,19 +179,17 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid "**Three annotators per tweet.** Disagreements go to an adjudicator."
 msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "5. Who labels: options"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "Annotators must read Persian fluently, including slang, sarcasm and "
 "political references. The thesis notes, for example, a sarcastic slogan that"
@@ -214,13 +199,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Option | Strengths | Risks |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **A. Trained students** (Persian native speakers, social science or "
 "linguistics), paid as university student assistants, with an expert "
@@ -230,7 +215,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **B. Freelance experts** (translators or Iran specialists) | Strong "
 "language and context knowledge | Hard to verify skills; rates vary widely; "
@@ -239,7 +224,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **C. Crowd platform** (Prolific; Amazon Mechanical Turk closed on 30 "
 "September 2026 according to its own [pricing "
@@ -250,7 +235,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **D. AI pre-labelling** with human review | Cheap per tweet; consistent | "
 "Errors in Persian; may anchor annotators to its answer; sends data to a "
@@ -259,7 +244,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Safety for annotators.** Annotators work under pseudonyms and see "
 "pseudonymised tweets. Nobody inside Iran is recruited for this work, because"
@@ -270,7 +255,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Recommendation:** A for the gold-standard labels, with D tested against "
 "them. C only for a non-sensitive pilot of the guideline, if at all.\n"
@@ -278,13 +263,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "6. Agreement"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "Krippendorff's alpha per layer and per technique, with each technique "
 "treated as a yes/no decision. A review of agreement measures in "
@@ -294,7 +278,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "Planned thresholds, to be fixed in the pre-registration: alpha of at least "
 "0.8 counts as reliable; 0.67 to 0.8 is reported as tentative; below 0.67 the"
@@ -303,7 +286,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "After the pilot, the guideline is revised once and the pilot tweets are re-"
 "labelled."
@@ -311,13 +293,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "7. AI pre-labelling (option D)"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "A large language model gets the guideline and a tweet and proposes labels "
 "with a one-line reason. Annotators then see either the proposal or nothing."
@@ -325,7 +306,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "**Validation:** 1,000 of the 3,000 tweets are labelled without the AI "
 "proposal (blind). The AI's labels are compared with these human labels (F1 "
@@ -334,7 +314,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "**Anchoring check:** compare agreement with the AI on blind and AI-assisted "
 "tweets. If annotators agree with the AI much more when they see its "
@@ -345,7 +324,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "**Data protection:** a commercial API is used only after the ethics and "
 "legal checks in the [methodology](wlf-research-methodology.md). The "
@@ -355,13 +333,13 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "8. Cost estimate"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Assumptions** (to be replaced by the pilot's measurements): 1.0 to 1.5 "
 "minutes per tweet per annotator; 8 hours of training per annotator for "
@@ -372,19 +350,19 @@ msgstr ""
 
 #. type: Title ###
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Option A: trained students plus expert adjudicator (recommended)"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Item | Low | High | Price source |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Annotators, 189 h at €15.20 (student) / 271.5 h at €21.03 (graduate) | "
 "€2,873 | €5,710 | Maximum hourly rates from summer semester 2026 in the "
@@ -397,13 +375,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Adjudicator, 30 to 75 h at €21.03 | €631 | €1,577 | same |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Total A** | **€3,504** | **€7,287** | Employer social contributions not "
 "included |\n"
@@ -411,13 +389,13 @@ msgstr ""
 
 #. type: Title ###
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Option B: freelance experts"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Annotators, 189 h at $15 / 271.5 h at $60 | $2,835 | $16,290 | Indicative "
 "only. Web search on 2026-12-09: Upwork job posts for Persian work listed $12"
@@ -428,26 +406,25 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Adjudication, 30 h at $15 / 75 h at $60 | $450 | $4,500 | same |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Total B** | **$3,285** | **$20,790** | Platform fees not included |\n"
 msgstr ""
 
 #. type: Title ###
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Option C: crowd platform (Prolific)"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "Five workers per tweet instead of three, because training is short; 2 hours "
 "of paid qualification for each of 20 workers."
@@ -455,7 +432,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Workers, 315 h at $8 / 452.5 h at $12, plus 33.3% platform fee | $3,360 | "
 "$7,240 | Prolific: minimum pay $8 per hour, recommended at least $12 per "
@@ -467,13 +444,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Expert adjudicator (as in A) | €631 | €1,577 | as in A |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Total C** | **$3,360 + €631** | **$7,240 + €1,577** | Whether Prolific "
 "has enough Persian speakers was **not checked** |\n"
@@ -481,13 +458,12 @@ msgstr ""
 
 #. type: Title ###
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Option D: AI pre-labelling (in addition to A, B or C)"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "Assumptions: per tweet 250 input tokens (tweet and instructions) and 200 "
 "output tokens; a 4,000-token guideline sent once and then read from the "
@@ -496,13 +472,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Model and mode | 3,000 tweets | 100,000 tweets | Price source |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Claude Opus 5.5, standard | $17 | $580 | $4 input, $20 output, $0.20 cache"
 " read per million tokens ([Claude API "
@@ -512,13 +488,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Claude Opus 5.5, Batch API (50% off) | $9 | $290 | same page |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Claude Sonnet 5.5, standard | $9 | $290 | $2 input, $10 output, $0.10 "
 "cache read per million tokens, same page |\n"
@@ -526,13 +502,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Claude Sonnet 5.5, Batch API | $4 | $145 | same page |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Open-weight model run locally | not estimated | not estimated | GPU time "
 "|\n"
@@ -540,7 +516,6 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "AI labels do not replace the human gold standard. They are only used for a "
 "larger set if they pass the validation in section 7."
@@ -548,19 +523,19 @@ msgstr ""
 
 #. type: Title ###
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Summary"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Plan | Low | High |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Recommended: A + D (Sonnet, batch)** | **€3,504 + $4** | **€7,287 + "
 "$17** |\n"
@@ -568,25 +543,24 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| A only | €3,504 | €7,287 |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| B only | $3,285 | $20,790 |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| C + adjudicator | $3,360 + €631 | $7,240 + €1,577 |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "Not included in any option: the author's time to write the guideline and run"
 " the project, ethics review, legal check, and employer costs."
@@ -594,19 +568,19 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "9. Deliverables"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| # | Deliverable | Measure | Due | Status |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 1 | Guideline v1 (Persian and English) | in Git, with 20 worked examples |"
 " month 1 | not started |\n"
@@ -614,7 +588,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 2 | Pilot report | 300 tweets; time per tweet; alpha per layer | month 2 |"
 " not started |\n"
@@ -622,7 +596,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 3 | Labelled main set | 3,000 tweets × 3 labels, adjudicated | month 4 | "
 "not started |\n"
@@ -630,7 +604,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 4 | Agreement report | alpha per layer and per technique | month 4 | not "
 "started |\n"
@@ -638,7 +612,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 5 | AI pre-labelling evaluation | F1 per technique on 1,000 blind tweets; "
 "anchoring check | month 5 | not started |\n"
@@ -646,7 +620,6 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "The labels are published only as aggregates and as code. The labelled tweets"
 " themselves stay private, under the project's [release "
@@ -655,13 +628,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "10. Open questions"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "Is three annotators per tweet enough for the rare techniques, or should the "
 "budget go to fewer tweets with five annotators?"
@@ -669,7 +641,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid ""
 "Should layer 3 (targets and aims) wait until layers 1 and 2 reach good "
 "agreement?"
@@ -677,13 +648,12 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
-#, markdown-text
 msgid "Which university or organisation employs the annotators?"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Related:** part of [Research methodology for the WLF dataset](wlf-"
 "research-methodology.md) · addresses [wlf-"
@@ -693,7 +663,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-opus-5-5) from [the pending prompt "
 "record](https://ososcience.duckdns.org/provenance-files/prompts/PENDING.md) "

@@ -96,4 +96,4 @@ No data are collected until this section is done, reviewed by people with securi
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-opus-5-5) from [the pending prompt record](https://ososcience.duckdns.org/provenance-files/prompts/PENDING.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/proposals/digital-democracy-iran.md) · [AI provenance](../provenance.md)*
+*Made with AI (model claude-opus-5-5) from [prompt 36](https://ososcience.duckdns.org/provenance-files/prompts/36-opus-knowledge-graph-content-schema.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/proposals/digital-democracy-iran.md) · [AI provenance](../provenance.md)*

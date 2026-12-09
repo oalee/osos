@@ -4,8 +4,9 @@ import { href, useRoute } from "./router";
 import { Projects } from "./Projects";
 import { MapView } from "./MapView";
 import { Status } from "./Status";
+import { GlobalSearch } from "./Search";
 
-const TABS: [string, string][] = [["/projects", "Projects"], ["/map", "Map"], ["/status", "Status"]];
+const TABS: [string, string][] = [["/map", "Map"], ["/projects", "Find projects"], ["/status", "Status"]];
 
 export function App() {
   const route = useRoute();
@@ -13,29 +14,20 @@ export function App() {
   const [err, setErr] = useState<string | null>(null);
   const load = () => { setErr(null); loadData().then(setData, (e) => setErr(String(e.message || e))); };
   useEffect(load, []);
-  const path = TABS.some((t) => t[0] === route.path) ? route.path : "/projects";
-  useEffect(() => {
-    document.title = (TABS.find((t) => t[0] === path)?.[1] ?? "Projects") + " · OSOS Explorer";
-  }, [path]);
-
+  const path = TABS.some((t) => t[0] === route.path) ? route.path : "/map";
+  useEffect(() => { document.title = (TABS.find((t) => t[0] === path)?.[1] ?? "Map") + " · OSOS Explorer"; }, [path]);
   return (
     <div class={"shell " + (path === "/map" ? "shell-map" : "")}>
       <header class="top">
-        <a class="brand" href={href("/projects")}>OSOS Explorer</a>
+        <a class="brand" href={href("/map")}>OSOS Explorer</a>
         <nav class="tabs" aria-label="Explorer">
-          {TABS.map(([p, label]) => (
-            <a href={href(p)} aria-current={path === p ? "page" : undefined}>{label}</a>
-          ))}
+          {TABS.map(([p, label]) => <a href={href(p)} aria-current={path === p ? "page" : undefined}>{label}</a>)}
         </nav>
+        {data && <GlobalSearch data={data} />}
         <a class="back" href="/en/">Back to OSOS</a>
       </header>
       <main id="main">
-        {err && (
-          <div class="notice" role="alert">
-            <p><strong>The data could not be loaded.</strong> {err}</p>
-            <button onClick={load}>Try again</button>
-          </div>
-        )}
+        {err && <div class="notice" role="alert"><p><strong>The data could not be loaded.</strong> {err}</p><button onClick={load}>Try again</button></div>}
         {!data && !err && <p class="muted pad" role="status">Loading…</p>}
         {data && path === "/projects" && <Projects data={data} params={route.params} />}
         {data && path === "/map" && <MapView data={data} params={route.params} />}

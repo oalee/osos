@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { Data, GNode, KINDS, KIND_COLOR, KIND_LABEL, KIND_PLURAL, cap, resolveId, shortId } from "./data";
+import { Data, KG, KIND_HINT, KIND_ORDER, KIND_PLURAL, VersionEntry, cap, descendants, kindColor, kindLabel, kindRank, loadVersionGraph, resolveId } from "./data";
 import { go, href } from "./router";
-import { GraphCanvas } from "./GraphCanvas";
-import { Badge } from "./Projects";
+import { GraphCanvas, Pivot } from "./GraphCanvas";
+import { Dot, Panel } from "./Panel";
+import { Timeline } from "./Timeline";
+import { Filters, computeView, passes, revealPath } from "./view";
 
 type P = Record<string, string | null | undefined>;
-const LINK_OUT: Record<string, string> = { "depends-on": "Depends on", supports: "Supports", "part-of": "Is part of", addresses: "Addresses", answers: "Answers", supersedes: "Supersedes", "relates-to": "Relates to" };
-const LINK_IN: Record<string, string> = { "depends-on": "Needed by", supports: "Supported by", "part-of": "Contains", addresses: "Addressed by", answers: "Answered by", supersedes: "Superseded by", "relates-to": "Related to" };
+const STORE = "osos.explorer.map";
 
 function useDark() {
   const q = window.matchMedia("(prefers-color-scheme: dark)");
@@ -14,250 +15,164 @@ function useDark() {
   useEffect(() => { const f = () => setD(q.matches); q.addEventListener("change", f); return () => q.removeEventListener("change", f); }, []);
   return d;
 }
-
-function Dot({ kind }: { kind: string }) {
-  return <span class="dot" style={{ background: KIND_COLOR[kind][0] }} aria-hidden="true" />;
-}
+const csv = (s: string | null) => (s ?? "").split(",").filter(Boolean);
 
 export function MapView({ data, params }: { data: Data; params: URLSearchParams }) {
   const dark = useDark();
-  const focus = resolveId(data, params.get("focus"));
-  const depth = params.get("depth") === "2" ? 2 : 1;
-  const sel = resolveId(data, params.get("sel"));
-  const kinds = (params.get("kind") ?? "").split(",").filter(Boolean);
-  const project = params.get("project") ?? "";
-  const status = params.get("status") ?? "";
-  const tech = params.get("tech") === "1";
-  const membership = params.get("member") !== "0";
   const [webgl, setWebgl] = useState(true);
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [verG, setVerG] = useState<{ sha: string; g: KG } | null>(null);
+  const [entries, setEntries] = useState<VersionEntry[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [stats, setStats] = useState<Record<string, unknown>>({});
+  const [diff, setDiff] = useState<{ added: string[]; removed: string[]; key: number }>({ added: [], removed: [], key: 0 });
+  const pivot = useRef<Pivot | null>(null);
+  const prevG = useRef<KG>(data.g);
 
-  const cur: P = { focus, depth: depth === 2 ? "2" : "", sel, kind: kinds.join(","), project, status, tech: tech ? "1" : "", member: membership ? "" : "0" };
-  const link = (patch: P) => href("/map", { ...cur, ...patch });
+  const sha = params.get("v") ?? "";
+  const tech = params.get("tech") === "1", works = params.get("works") !== "0";
+  const open = useMemo(() => new Set(csv(params.get("open"))), [params.get("open")]);
+  const g = sha && verG && verG.sha === sha ? verG.g : data.g;
+  const f: Filters = { tech, works, all: !!sha };
+  const sel = resolveId(g, params.get("sel"));
+  const cur: P = { open: [...open].join(","), sel, tech: tech ? "1" : "", works: works ? "" : "0", v: sha };
   const set = (patch: P, replace = true) => go("/map", { ...cur, ...patch }, replace);
+  const link = (id: string) => href("/map", { ...cur, focus: id, sel: null });
 
-  const visible = useMemo(() => {
-    const inProject = new Set<string>();
-    if (project) for (const n of data.nodes.values()) if (n.scope === project) { inProject.add(n.id); data.adj.get(n.id)?.forEach((x) => inProject.add(x)); }
-    const ok = (n: GNode) =>
-      n.id === focus ||
-      ((tech || n.audience !== "technical") && (!kinds.length || kinds.includes(n.kind)) && (!status || n.status === status) && (!project || inProject.has(n.id)));
-    let ids: string[];
-    if (focus) {
-      const seen = new Map<string, number>([[focus, 0]]);
-      let frontier = [focus];
-      for (let d = 1; d <= depth; d++) {
-        const next: string[] = [];
-        for (const id of frontier) for (const o of data.adj.get(id) ?? []) {
-          if (!seen.has(o) && ok(data.nodes.get(o)!)) { seen.set(o, d); next.push(o); }
-        }
-        frontier = next;
-      }
-      ids = [...seen.keys()];
-    } else ids = [...data.nodes.values()].filter(ok).map((n) => n.id);
-    return ids.sort();
-  }, [data, focus, depth, kinds.join(","), project, status, tech]);
-  const vset = useMemo(() => new Set(visible), [visible]);
-
-  // choosing a node that the filters hide shows its neighbourhood instead of nothing
-  const pick = (id: string) => (vset.has(id) ? { sel: id } : { sel: id, focus: id });
-  const select = (id: string | null) => set(id ? pick(id) : { sel: null });
-
-  // keyboard: "/" focuses search, Esc closes the panel
-  const searchRef = useRef<HTMLInputElement>(null);
+  // remember the user's settings (and restore them when the page is opened without any)
   useEffect(() => {
-    const f = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT");
-      if (e.key === "/" && !typing) { e.preventDefault(); searchRef.current?.focus(); searchRef.current?.select(); }
-      else if (e.key === "Escape" && !typing && sel) set({ sel: null });
+    if (!["open", "tech", "works", "v", "sel", "focus"].some((k) => params.has(k))) {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE) || "{}");
+        if (s.open || s.tech || s.works) go("/map", { open: s.open, tech: s.tech, works: s.works }, true);
+      } catch { /* ignore */ }
+    }
+  }, []);
+  useEffect(() => { try { localStorage.setItem(STORE, JSON.stringify({ open: cur.open, tech: cur.tech, works: cur.works })); } catch { /* ignore */ } }, [cur.open, cur.tech, cur.works]);
+
+  // load a version's graph
+  useEffect(() => {
+    if (!sha) { setLoading(false); return; }
+    if (verG?.sha === sha) return;
+    const e = entries.find((x) => x.sha === sha);
+    if (!e) return;
+    setLoading(true);
+    loadVersionGraph(e).then((vg) => { setVerG({ sha, g: vg }); setLoading(false); }, () => setLoading(false));
+  }, [sha, entries.length]);
+  // highlight what changed between the graph shown before and now
+  useEffect(() => {
+    const was = prevG.current;
+    if (was === g) return;
+    const added = [...g.nodes.keys()].filter((i) => !was.nodes.has(i));
+    const removed = [...was.nodes.keys()].filter((i) => !g.nodes.has(i));
+    prevG.current = g;
+    setDiff((d) => ({ added: sha || was !== data.g ? added : [], removed: sha || was !== data.g ? removed : [], key: d.key + 1 }));
+  }, [g]);
+
+  // "focus" = open the way to a node, select it and open it
+  const focusId = resolveId(g, params.get("focus"));
+  useEffect(() => {
+    if (!params.has("focus")) return;
+    if (!focusId) { set({ focus: null }); return; }
+    const n = g.nodes.get(focusId)!;
+    const path = revealPath(g, focusId, { ...f, tech: true });
+    const o = new Set(open); path.forEach((x) => o.add(x));
+    if ((g.children.get(focusId) ?? []).length) o.add(focusId);
+    pivot.current = { id: focusId, n: (pivot.current?.n ?? 0) + 1 };
+    go("/map", { ...cur, open: [...o].join(","), sel: focusId, tech: tech || n.audience === "technical" ? "1" : "", focus: null }, true);
+  }, [params.get("focus"), g]);
+
+  const view = useMemo(() => computeView(g, open, f), [g, open, tech, works, !!sha]);
+  const vset = useMemo(() => new Set(view.ids), [view]);
+  const hasKids = (id: string) => (g.children.get(id) ?? []).some((c) => passes(g.nodes.get(c)!, f));
+  const toggle = (id: string) => {
+    const o = new Set(open);
+    if (o.has(id)) { o.delete(id); descendants(g, id).forEach((d) => o.delete(d)); } else o.add(id);
+    pivot.current = { id, n: (pivot.current?.n ?? 0) + 1 };
+    set({ open: [...o].join(","), sel: id }, true);
+  };
+  const click = (id: string | null) => {
+    if (!id) return set({ sel: null });
+    if (sel === id && !hasKids(id)) return set({ sel: null });
+    if (hasKids(id)) toggle(id); else { pivot.current = { id, n: (pivot.current?.n ?? 0) + 1 }; set({ sel: id }); }
+  };
+  const collapseAll = () => { pivot.current = null; set({ open: "", sel: null }); };
+
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement, typing = t && ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName);
+      if (e.key === "Escape" && !typing && sel) set({ sel: null });
     };
-    window.addEventListener("keydown", f);
-    return () => window.removeEventListener("keydown", f);
+    window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   });
 
-  const nActive = kinds.length + (project ? 1 : 0) + (status ? 1 : 0) + (tech ? 1 : 0);
-  const statuses = [...new Set([...data.nodes.values()].map((n) => n.status))].sort();
-  const toggleKind = (k: string) => set({ kind: (kinds.includes(k) ? kinds.filter((x) => x !== k) : [...kinds, k]).join(",") });
-  const node = sel ? data.nodes.get(sel)! : null;
-  const grouped = KINDS.map((k) => [k, visible.map((i) => data.nodes.get(i)!).filter((n) => n.kind === k)] as const).filter(([, l]) => l.length);
+  // diagnostics for automated checks
+  useEffect(() => {
+    (window as unknown as { __osos: () => unknown }).__osos = () => ({
+      ...stats, total: g.nodes.size, available: [...g.nodes.values()].filter((n) => passes(n, f)).length, links: g.links.length, version: sha || "current", shown: view.ids.length, open: [...open], selected: sel,
+      ids: view.ids, tech, works, loading,
+    });
+  });
+
+  const available = [...g.nodes.values()].filter((n) => passes(n, f)).length;
+  const node = sel ? g.nodes.get(sel) ?? null : null;
+  const crumbs = useMemo(() => {
+    if (!sel) return [];
+    const path: string[] = [sel]; let c: string | null = sel;
+    for (let i = 0; i < 12 && c; i++) {
+      const p: string | undefined = (g.parents.get(c) ?? []).find((x) => vset.has(x) && x !== c && !path.includes(x));
+      if (!p) break; path.unshift(p); c = p;
+    }
+    return path;
+  }, [sel, g, vset]);
+  const crumb = (id: string) => {
+    const o = new Set(open); descendants(g, id).forEach((d) => o.delete(d)); o.add(id);
+    pivot.current = { id, n: (pivot.current?.n ?? 0) + 1 };
+    set({ open: [...o].join(","), sel: id });
+  };
+  const grouped = KIND_ORDER.map((k) => [k, view.ids.map((i) => g.nodes.get(i)!).filter((n) => n.kind === k)] as const).filter(([, l]) => l.length);
+  const kindsPresent = [...new Set([...g.nodes.values()].map((n) => n.kind))].sort((a, b) => kindRank(a) - kindRank(b));
 
   return (
     <div class="map-page">
       <div class="map-bar">
-        <SearchBox data={data} inputRef={searchRef} onPick={(id) => set(pick(id), false)} />
-        <button class="ghost" aria-expanded={filtersOpen} aria-controls="filters" onClick={() => setFiltersOpen(!filtersOpen)}>
-          Filters{nActive ? " (" + nActive + ")" : ""}
-        </button>
-        <span class="count" role="status" aria-live="polite">{visible.length} of {data.nodes.size} items</span>
+        <label class="check"><input type="checkbox" checked={tech} onChange={(e) => set({ tech: (e.target as HTMLInputElement).checked ? "1" : "" })} />Show technical</label>
+        <label class="check"><input type="checkbox" checked={works} onChange={(e) => set({ works: (e.target as HTMLInputElement).checked ? "" : "0" })} />Show works</label>
+        <button class="ghost" onClick={collapseAll} disabled={!open.size}>Collapse all</button>
+        <span class="count" role="status" aria-live="polite">{view.ids.length} shown of {available} available{sha ? "" : ". Click a node to open what is inside."}</span>
       </div>
-      {filtersOpen && (
-        <div class="filters" id="filters">
-          <div class="chips" role="group" aria-label="Kind">
-            {KINDS.map((k) => (
-              <button class="chip" aria-pressed={kinds.includes(k)} onClick={() => toggleKind(k)}><Dot kind={k} />{KIND_PLURAL[k]}</button>
-            ))}
-          </div>
-          <label><span class="lab">Project</span>
-            <select value={project} onChange={(e) => set({ project: (e.target as HTMLSelectElement).value })}>
-              <option value="">All projects</option>
-              {data.projects.map((p) => <option value={p.slug}>{p.title}</option>)}
-            </select></label>
-          <label><span class="lab">Status</span>
-            <select value={status} onChange={(e) => set({ status: (e.target as HTMLSelectElement).value })}>
-              <option value="">All statuses</option>
-              {statuses.map((s) => <option value={s}>{cap(s)}</option>)}
-            </select></label>
-          <label class="check"><input type="checkbox" checked={tech} onChange={(e) => set({ tech: (e.target as HTMLInputElement).checked ? "1" : "" })} />
-            Include technical records</label>
-          {nActive > 0 && <a class="small" href={link({ kind: "", project: "", status: "", tech: "" })}>Clear filters</a>}
-        </div>
-      )}
-      {focus && (
-        <div class="focusbar" role="status">
-          <span>Showing what is linked to <strong>{data.nodes.get(focus)!.title}</strong>, up to</span>
-          <span class="seg" role="group" aria-label="Distance">
-            <a href={link({ depth: "" })} aria-current={depth === 1 ? "true" : undefined}>1 step</a>
-            <a href={link({ depth: "2" })} aria-current={depth === 2 ? "true" : undefined}>2 steps</a>
-          </span>
-          <a href={link({ focus: "", depth: "", sel: sel })}>Show everything</a>
-        </div>
+      <Timeline version={sha} busy={loading} onEntries={setEntries} onPick={(s) => set({ v: s || null, sel: null })} />
+      {crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Where you are">
+          {crumbs.map((id, i) => <>{i > 0 && <span aria-hidden="true">›</span>}
+            <button class="crumb" onClick={() => crumb(id)} aria-current={id === sel ? "true" : undefined}>{g.nodes.get(id)!.title}</button></>)}
+        </nav>
       )}
       <div class="map-main">
         <div class="map-col">
           {webgl ? (
-            <GraphCanvas data={data} ids={visible} selected={sel && vset.has(sel) ? sel : null} focus={focus} dark={dark} membership={membership}
-              onSelect={select} onFail={() => setWebgl(false)} />
-          ) : (
-            <p class="notice">The graph needs WebGL, which this browser does not offer. The list of items works the same way.</p>
-          )}
-          <label class="check memb"><input type="checkbox" checked={membership} onChange={(e) => set({ member: (e.target as HTMLInputElement).checked ? "" : "0" })} />
-            Show project membership</label>
-          <ul class="legend" aria-label="Legend: colour shows the kind">
-            {KINDS.map((k) => <li><Dot kind={k} />{KIND_LABEL[k]}</li>)}
-            <li><span class="hubkey" aria-hidden="true" />Large dot = project; thin grey line = belongs to it</li>
-            <li class="muted">Arrows point from the item that links to the one it links to. Scroll to zoom, drag to move.</li>
+            <GraphCanvas g={g} view={view} dark={dark} selected={sel && vset.has(sel) ? sel : null} pivot={pivot.current} added={diff.added} removed={diff.removed}
+              pulseKey={diff.key} resetKey={(sha ? "v" : "c") + tech + works + (sha || "")} onClick={click} onFail={() => setWebgl(false)} onStats={(s) => setStats(s as Record<string, unknown>)} />
+          ) : <p class="notice">The map needs WebGL, which this browser does not offer. The list of items below works the same way.</p>}
+          <ul class="legend" aria-label="Legend: colour shows the kind of item">
+            {kindsPresent.map((k) => <li title={KIND_HINT[k]}><Dot kind={k} />{kindLabel(k)}</li>)}
+            <li class="muted">Big = broad, small = detail. Grey lines: inside. Coloured arrows: addresses (green), supports (blue), contradicts (red). Hover a line for its type. Zoom in for more labels.</li>
           </ul>
         </div>
         <aside class="side" aria-label="Details and list">
-          {node && <Panel data={data} node={node} link={link} pick={pick} isFocus={focus === node.id} onClose={() => set({ sel: null })} />}
-          <section class="list" aria-labelledby="list-h">
-            <h2 id="list-h">All {visible.length} items as text</h2>
-            {grouped.length === 0 && <p class="muted">Nothing matches these filters.</p>}
+          {node && <Panel data={data} g={g} node={node} link={link} isOpen={open.has(node.id)} canOpen={hasKids(node.id)} onToggle={() => toggle(node.id)} onClose={() => set({ sel: null })} />}
+          <details class="list"><summary><h2>All {view.ids.length} shown items as text</h2></summary>
             {grouped.map(([k, items]) => (
               <>
-                <h3>{KIND_PLURAL[k]}</h3>
-                <ul class="items">
-                  {items.map((n) => (
-                    <li>
-                      <a href={link({ sel: n.id })} aria-current={n.id === sel ? "true" : undefined}>
-                        <Dot kind={n.kind} />{n.type === "record" && <span class="id">{shortId(n)}</span>}{n.title}
-                        <span class="st">{cap(n.status)}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <h3>{KIND_PLURAL[k] ?? cap(k)}</h3>
+                <ul class="items">{items.map((n) => (
+                  <li><a href={link(n.id)} aria-current={n.id === sel ? "true" : undefined}><Dot kind={n.kind} />{n.title}<span class="st">{n.status ? cap(n.status) : ""}</span></a></li>
+                ))}</ul>
               </>
             ))}
-          </section>
+          </details>
         </aside>
       </div>
     </div>
   );
 }
-
-function SearchBox({ data, inputRef, onPick }: { data: Data; inputRef: { current: HTMLInputElement | null }; onPick: (id: string) => void }) {
-  const [q, setQ] = useState("");
-  const [open, setOpen] = useState(false);
-  const [act, setAct] = useState(0);
-  const results = useMemo(() => {
-    const t = q.trim().toLowerCase();
-    if (!t) return [];
-    const score = (n: GNode) => {
-      const id = (n.display_id ?? n.id).toLowerCase(), full = n.id.toLowerCase(), title = n.title.toLowerCase();
-      if (id === t || full === t) return 0;
-      if (id.startsWith(t) || full.startsWith(t)) return 1;
-      if (title.startsWith(t)) return 2;
-      if (id.includes(t) || title.includes(t)) return 3;
-      return t.split(/\s+/).every((w) => title.includes(w) || id.includes(w)) ? 4 : 9;
-    };
-    return [...data.nodes.values()].map((n) => [score(n), n] as const).filter(([s]) => s < 9)
-      .sort((a, b) => a[0] - b[0] || a[1].title.localeCompare(b[1].title)).slice(0, 8).map(([, n]) => n);
-  }, [q, data]);
-  const choose = (n: GNode) => { onPick(n.id); setQ(""); setOpen(false); (document.activeElement as HTMLElement)?.blur(); };
-  return (
-    <div class="search">
-      <label class="lab" for="map-search">Search the map</label>
-      <input id="map-search" ref={inputRef} type="search" role="combobox" autocomplete="off" placeholder='Search items (press "/")'
-        aria-expanded={open && results.length > 0} aria-controls="search-list" aria-autocomplete="list"
-        aria-activedescendant={open && results.length ? "sr-" + act : undefined} value={q}
-        onInput={(e) => { setQ((e.target as HTMLInputElement).value); setOpen(true); setAct(0); }}
-        onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowDown") { e.preventDefault(); setAct((act + 1) % Math.max(results.length, 1)); }
-          else if (e.key === "ArrowUp") { e.preventDefault(); setAct((act - 1 + results.length) % Math.max(results.length, 1)); }
-          else if (e.key === "Enter" && results[act]) { e.preventDefault(); choose(results[act]); }
-          else if (e.key === "Escape") { setOpen(false); setQ(""); }
-        }} />
-      {open && results.length > 0 && (
-        <ul class="suggest" id="search-list" role="listbox">
-          {results.map((n, i) => (
-            <li id={"sr-" + i} role="option" aria-selected={i === act} class={i === act ? "on" : ""}
-              onMouseDown={(e) => { e.preventDefault(); choose(n); }}>
-              <Dot kind={n.kind} /><span class="id">{n.type === "record" ? shortId(n) : KIND_LABEL.project}</span>{n.title}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
-function Panel({ data, node, link, pick, isFocus, onClose }: {
-  data: Data; node: GNode; link: (p: P) => string; pick: (id: string) => P; isFocus: boolean; onClose: () => void;
-}) {
-  const rec = data.records.get(node.id);
-  const proj = data.projects.find((p) => p.slug === node.id);
-  const groups = new Map<string, string[]>();
-  for (const l of data.links) {
-    const out = l.from === node.id, inn = l.to === node.id;
-    if (!out && !inn) continue;
-    const label = (out ? LINK_OUT : LINK_IN)[l.type];
-    groups.set(label, [...(groups.get(label) ?? []), out ? l.to : l.from]);
-  }
-  const main = rec?.decision;
-  const mainLabel = node.kind === "decision" ? "Decision" : node.kind === "question" ? "Current answer" : node.kind === "problem" ? "What happened" : "Summary";
-  const ref = useRef<HTMLElement>(null);
-  const drag = useRef<number | null>(null);
-  useEffect(() => { const p = ref.current?.parentElement; if (p) p.scrollTop = 0; }, [node.id]);
-  return (
-    <section class="panel" ref={ref} aria-labelledby="panel-h">
-      <button class="handle" aria-label="Close details" onClick={onClose}
-        onPointerDown={(e) => { drag.current = e.clientY; }}
-        onPointerUp={(e) => { if (drag.current !== null && e.clientY - drag.current > 40) onClose(); drag.current = null; }}><span /></button>
-      <button class="close" onClick={onClose} aria-label="Close details (Esc)">×</button>
-      <p class="kindline"><Dot kind={node.kind} /><strong>{KIND_LABEL[node.kind]}</strong>{node.type === "record" && <span> {node.display_id}</span>}<Badge status={node.status} />
-        {node.audience === "technical" && <span class="tag">Technical</span>}</p>
-      <h2 id="panel-h">{node.title}</h2>
-      {node.summary && <p>{node.summary}</p>}
-      {main && main !== node.summary && <><h3>{mainLabel}</h3><p>{main}</p></>}
-      {rec && rec.claims.length > 0 && (
-        <><h3>Claims</h3><ul class="claims">{rec.claims.map((c) => <li><strong>{c.id.split("/")[1]}</strong> {c.text}</li>)}</ul></>
-      )}
-      {proj && (
-        <p class="muted small">{proj.repo_url ? <a href={proj.repo_url}>Git repository</a> : "Repository not created yet"}
-          {" · "}<a href={href("/projects", { q: proj.title })}>Open in Projects</a></p>
-      )}
-      {groups.size > 0 ? [...groups].map(([label, ids]) => (
-        <><h3>{label}</h3>
-          <ul class="rel">{ids.map((id) => { const n = data.nodes.get(id)!; return (
-            <li><a href={link({ ...pick(id) })}><Dot kind={n.kind} />{n.type === "record" && <span class="id">{shortId(n)}</span>}{n.title}<span class="st">{cap(n.status)}</span></a></li>
-          ); })}</ul></>
-      )) : <p class="muted">No links to other items yet.</p>}
-      <p class="actions">
-        <a class="btn" href={node.url}>{node.type === "record" ? "Open full record" : proj?.wiki_url ? "Open project page" : "Open the Projects page"}</a>
-        {!isFocus && <a class="btn ghost" href={link({ focus: node.id, sel: node.id })}>Show only what is linked to it</a>}
-      </p>
-    </section>
-  );
-}
+export { kindColor };

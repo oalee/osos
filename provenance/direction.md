@@ -34,9 +34,25 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > ok lets write it. one part is for public, dont forget that use case
 
+**2026-12-09T12:38:37**
+
+> u can also save md locally
+
+**2026-12-09T12:38:37**
+
+> as a backup ig?
+
+**2026-12-09T12:40:06**
+
+> like the structure of community moderation and keeping papers updated, who owns it, who approves it, the financial desing part in proposal ideas transparent deliverabales, everything maybe this is part of vision and extensions, current platform also should be fully transparent
+
 **2026-12-09T12:41:43**
 
 > also in vision to include deliberative democracy like pol.is, so read vision from our previous docs to see if something its missed
+
+**2026-12-09T12:44:17**
+
+> yes and this is open science, look it up, so this platform provides collaborative framework, open, accessible (results available for ideally everyone etc)
 
 **2026-12-09T12:45:36**
 
@@ -53,6 +69,10 @@ Every instruction the project author gave to the AI coordinator while building O
 **2026-12-09T12:49:20**
 
 > so whats stage are u? maybe make a small dashboard of the plan, process, where are we
+
+**2026-12-09T12:49:59**
+
+> live dashboard, local
 
 **2026-12-09T12:52:34**
 
@@ -78,6 +98,14 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > its good, but we want: Faris and English, also the different levels of explaiantions, plus different artifacts (images, videso etc)
 
+**2026-12-09T13:08:45**
+
+> tweets just a bit annonymize it
+
+**2026-12-09T13:09:20**
+
+> even for like a grandma (low tech knowledge)
+
 **2026-12-09T13:12:52**
 
 > this also feels like software doc (which at one level is good) but for just the non technical, we need differnet UX (VERY COMPLEX UX PROBLEM FOR EVREYONE YK)
@@ -85,6 +113,18 @@ Every instruction the project author gave to the AI coordinator while building O
 **2026-12-09T13:16:24**
 
 > why are u not showing the image sinside the papers in their locations? also the platform opens direclt the projects? think about it, platform itself shows the platform, and maybe a section that can let u see all projects and then add etc, this project u are creating with myst should come from git or something, so everything is transparent, here recivisons are not transparent
+
+**2026-12-09T13:18:44**
+
+> bro farsi is not a sobject but a setting
+
+**2026-12-09T13:19:31**
+
+> but like translations eand everything should be processcified, you know
+
+**2026-12-09T13:19:40**
+
+> like everything connected too, this version is translated, with  this AI model, or this is generated with this AI model with this prompt. MAXIMUM TRANSPARENCY
 
 **2026-12-09T13:23:57**
 
@@ -126,6 +166,14 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > maybe fidus is ok tho idk, be unbiased
 
+**2026-12-09T16:36:52**
+
+> someone thati have connected over digital democracy, so the idea of open source open sicence, and the roadmap (doing my thesis in this way with videos etc and idea bank and proposals more rearesrch etc like could be a proposal to research digital democracy in dictatorship context r&d case study iran
+
+**2026-12-09T16:37:07**
+
+> the localization looks badly implemented, use proper localizatoin methods
+
 **2026-12-09T16:39:10**
 
 > we can also bring the project with duckdns to web with ssl. i have configured subdomain osocience
@@ -157,6 +205,14 @@ Every instruction the project author gave to the AI coordinator while building O
 **2026-12-09T16:48:14**
 
 > why is the ode of the platform missing it should be linked to teh git......
+
+**2026-12-09T16:58:50**
+
+> like i think instead of having the category intended artifacts for (child, etc) whats the methodoloy? this was arbitrary created. Now I want to, be able to change that, we need to first with a methodlogy find our target groups, by sampling the population, but how? well there are already studies probably doing that, something like Gen Z, and a grandma (low tech), child (brought up with tech), middle age-old low tech, but at some point how many can u create? or shoudlnt it be a simple easy , mid, -?, expert, researcher in the field. ideal we want i think all, but practically, it is limited (Tokens, if those are good enough, or human made). Like Mayne this platform should allow for questions too, and problems, and ideas, so i want this to be included when u want to see the history of this (also be able to view history of everything yk, this was changed how, selectable versions). We can have this as questions, decision for now? limited for practicality ). this ideas need to be in the idea pages
+
+**2026-12-09T16:59:17**
+
+> Also I think makes sense for the platform to have a MCP (so people\s ai can connect to it and help navigate and found things related theyre looking for)
 
 **2026-12-09T17:03:14**
 
@@ -198,6 +254,10 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > also change the MAde With MyST! doesnt makes sense. also farsi is not in a good place it should be like close to wiki ui this page
 
+**2026-12-09T19:26:36**
+
+> yeah i think we need another ui vislauzations, like there should be graph too for ideas and etc. also projects page and dashboard
+
 **2026-12-09T19:28:26**
 
 > i dont think numbering projects its a good idea, a better way, imagine when there is a milion idea lol, it needs scale in that sense. open science connets to science, when we explen open science, we can first explain science, yk.
@@ -206,9 +266,25 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > first impl eng, then i will ask farsi. fo0r hte coorent ui like it doesnt makes sense in idea & decisions we just say it s accepted, but no claim given and reason and how the deicciosn was taken
 
+**2026-12-09T19:32:43**
+
+> this like has a design document no? the desing doc can be updated, there needs to be a design doc!
+
+**2026-12-09T19:33:12**
+
+> like in git of the platforms
+
+**2026-12-09T19:33:41**
+
+> all would have git projects yk, to have the revisions
+
 **2026-12-09T19:40:46**
 
 > the current ui doesnt make ssanes. like how it works, how we chose levels shouldnt be item in the list, tthis is like wiki pedia, that would be link tome RQ and Answer pair
+
+**2026-12-09T19:41:00**
+
+> and answer has liuke claims
 
 **2026-12-09T19:41:16**
 
@@ -230,6 +306,10 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > but idea map is not connected in landing page...
 
+**2026-12-09T20:18:05**
+
+> i dont think the project dashboard make sense in the ui we have now. it needs anotherwebservice, also the idea maps need to be interactive not just screnshot wtf thats just stupid.
+
 **2026-12-09T20:38:34**
 
 > so i think we need ot think the system as one connected with different means for different people. One is wikipedia like (with selectable lenght/difficulty) which is versioned, so like viki thera are lots of things there. Ther is the git layer (recording history, changes, version control), there is the collaborative writing platform layer, there is the educational layer. The landing page is kinda close to wiki, connector of this, were we can search too like. this is the design of the system. we can also think of having a layer of a pol.is discussion attached to problems/ideas/discussions.
@@ -237,6 +317,10 @@ Every instruction the project author gave to the AI coordinator while building O
 **2026-12-09T20:42:27**
 
 > like why i cant click on project proposal? fil em up, avideo explanation ai, deliverable pipelines to create videos using AI, free open source, with tokens (API key) and the deliverable is like to r&d, so test different things, processes, that from the paper, we generate videos. Testint TOKENs requires money, so in the proposal there is cost estimates, and deliverables. this should habe a idea page. ALso a platform is to create ideas/ propasals, even for normal people, so easy ui no experts. So it should have deets like maybe with citatoins, backings, arguments, qustions, a proposal like legit yk like research proposal or ja propsoals, which are open source :D
+
+**2026-12-09T20:50:30**
+
+> so in ideas fill more, ltos more, liek science, scientific methods, theory, educational sciences, kinda bringing all thje discriplions in the graph. also for the graph map, have like auto no technical Qs, technical Qs are also visible if want, like with library used this technical not here, here only idea. propsals can be connected here, to an idea/problem. the WLF is in like computional scicial sciences, comptionatal propaganda (which connects to propaganda). So the citatoin tree kinda what gets connected. I could then have apropsoal to label data, cost x, as part of a methodolgy propsoal to conduct research on dataset, or do digital democracy reasearch in context of dictatorships, case study Iran
 
 **2026-12-09T20:53:50**
 
@@ -261,4 +345,16 @@ Every instruction the project author gave to the AI coordinator while building O
 **2026-12-09T21:14:55**
 
 > but hte platform idea map is not filled, and the wiki still has the projects sidebar...........
+
+**2026-12-09T21:43:45**
+
+> updated to claude max now we get the best model too. but only use that for highest level work
+
+**2026-12-09T21:45:02**
+
+> do an anslysis of what i have said, and current plans, with fable
+
+**2026-12-09T21:48:02**
+
+> its fine its only shared iwth a few known indviduals, dont worry for now
 

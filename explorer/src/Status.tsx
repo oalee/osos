@@ -1,5 +1,5 @@
 import { Data, PlanItem } from "./data";
-import { Badge } from "./Projects";
+import { Badge } from "./Panel";
 
 function Group({ title, hint, items, open }: { title: string; hint: string; items: PlanItem[]; open?: boolean }) {
   const body = (

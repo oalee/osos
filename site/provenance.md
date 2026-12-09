@@ -78,6 +78,12 @@ See also: [the initial plan](/provenance/initial-plan.md) and [the author's inst
 | 2026-12-09T20:18:50 | task | W7: Explorer app (dashboard + map) | sonnet | [33-w7-explorer-app-dashboard-map.md](/provenance/prompts/33-w7-explorer-app-dashboard-map.md) |
 | 2026-12-09T20:31:43 | task | W7b: map layout and UX polish | sonnet | [34-w7b-map-layout-and-ux-polish.md](/provenance/prompts/34-w7b-map-layout-and-ux-polish.md) |
 | 2026-12-09T20:42:56 | task | Opus: write real project proposals | opus | [35-opus-write-real-project-proposals.md](/provenance/prompts/35-opus-write-real-project-proposals.md) |
+| 2026-12-09T20:52:47 | task | Opus: knowledge graph content + schema | opus | [36-opus-knowledge-graph-content-schema.md](/provenance/prompts/36-opus-knowledge-graph-content-schema.md) |
+| 2026-12-09T20:53:58 | follow-up | Retired hidden by default; features visible | (same worker) | [36-followup-1.md](/provenance/prompts/36-followup-1.md) |
+| 2026-12-09T20:54:14 | follow-up | Retired removed; versions show past graph | (same worker) | [36-followup-2.md](/provenance/prompts/36-followup-2.md) |
+| 2026-12-09T20:55:55 | follow-up | Add idea record for map timeline | (same worker) | [36-followup-3.md](/provenance/prompts/36-followup-3.md) |
+| 2026-12-09T21:10:01 | follow-up | Author's argument chain for the graph content | (same worker) | [36-followup-4.md](/provenance/prompts/36-followup-4.md) |
+| 2026-12-09T21:15:03 | follow-up | Don't edit myst.yml further | (same worker) | [36-followup-5.md](/provenance/prompts/36-followup-5.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 
