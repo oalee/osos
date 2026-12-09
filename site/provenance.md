@@ -12,7 +12,7 @@ options:
 
 Every instruction given to an AI worker while building OSOS, verbatim except for redactions (local paths, personal names). Coordinator model: claude-opus-5-5. Worker model `sonnet` = claude-sonnet-5-5. Human direction came from the project author in conversation; the coordinator turned it into these prompts.
 
-See also: [the initial plan](initial-plan.md) and [the author's instructions, verbatim](direction.md).
+See also: [the initial plan](/provenance/initial-plan.md) and [the author's instructions, verbatim](/provenance/direction.md).
 
 | Time (UTC) | Kind | Task | Worker model | Prompt |
 |---|---|---|---|---|
@@ -58,6 +58,9 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T16:50:43 | follow-up | Opus review: fairer bake-off checklist | (same worker) | [18-followup-1.md](/provenance/prompts/18-followup-1.md) |
 | 2026-12-09T17:00:15 | task | Opus plan: audience levels, Q/P/I/D, MCP | opus | [24-opus-plan-audience-levels-q-p-i-d-mcp.md](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md) |
 | 2026-12-09T17:03:22 | follow-up | Author: UX and findability are priority | (same worker) | [24-followup-1.md](/provenance/prompts/24-followup-1.md) |
+| 2026-12-09T17:05:43 | task | W1: navigation, decisions, levels | sonnet | [25-w1-navigation-decisions-levels.md](/provenance/prompts/25-w1-navigation-decisions-levels.md) |
+| 2026-12-09T17:07:18 | follow-up | Add verification question/idea entries | (same worker) | [25-followup-1.md](/provenance/prompts/25-followup-1.md) |
+| 2026-12-09T17:09:44 | follow-up | Add I-006 living knowledge; roadmap Later | (same worker) | [25-followup-2.md](/provenance/prompts/25-followup-2.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 

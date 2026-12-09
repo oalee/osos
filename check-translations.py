@@ -170,6 +170,7 @@ def main():
     idx = open(os.path.join(ROOT, "provenance/index.md"), encoding="utf-8").read()
     idx = re.sub(r"\]\(prompts/", "](/provenance/prompts/", idx)
     idx = idx.replace("# AI provenance log", "# AI provenance", 1)
+    idx = idx.replace("](initial-plan.md)", "](/provenance/initial-plan.md)").replace("](direction.md)", "](/provenance/direction.md)")
     pv = fmt % "AI provenance" + idx.rstrip("\n") + "\n\nEach prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.\n"
     open(os.path.join(ROOT, "site/provenance.md"), "w", encoding="utf-8").write(pv + (foot % (MODEL, PROMPT09, HIST + "site/provenance.md")))
 

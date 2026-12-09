@@ -35,3 +35,37 @@ html[dir="rtl"] article th,
 html[dir="rtl"] article td {
   text-align: right;
 }
+
+/* ---- Page bar (assets/i18n.js): breadcrumb, project tabs, versions, records. Direction follows <html dir>. ---- */
+.osos-pagebar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem;
+  margin: .5rem 0 1.2rem; padding: .4rem .7rem; font-size: .85rem; line-height: 1.5;
+  border: 1px solid rgba(128,128,128,.35); border-radius: .4rem; background: rgba(128,128,128,.07);
+}
+.osos-pagebar a { text-decoration: none; }
+.osos-pagebar a:hover { text-decoration: underline; }
+.osos-crumbs { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; flex: 1 1 100%; }
+.osos-crumbs li { margin: 0; padding: 0; }
+.osos-crumbs li + li::before { content: "\203A"; margin-inline: .45em; opacity: .6; }
+html[dir="rtl"] .osos-crumbs li + li::before { content: "\2039"; }
+.osos-crumbs li[aria-current] { font-weight: 600; }
+.osos-tabs { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; margin: 0; padding: 0; flex: 1 1 100%; }
+.osos-tabs li { margin: 0; padding: 0; }
+.osos-tabs a { display: block; padding: .1rem .6rem; border: 1px solid rgba(128,128,128,.4); border-radius: 1rem; }
+.osos-tabs a.osos-tab-current { background: #1d4ed8; border-color: #1d4ed8; color: #fff; font-weight: 600; }
+html.dark .osos-tabs a.osos-tab-current { background: #60a5fa; border-color: #60a5fa; color: #0b1220; }
+.osos-menu { position: relative; }
+.osos-menu summary { cursor: pointer; list-style: none; padding: .1rem .5rem; border-radius: .3rem; border: 1px solid rgba(128,128,128,.4); }
+.osos-menu summary::-webkit-details-marker { display: none; }
+.osos-menu > ul {
+  position: absolute; z-index: 50; inset-inline-start: 0; top: calc(100% + .25rem); min-width: 18rem; max-width: min(34rem, 88vw);
+  max-height: 22rem; overflow: auto; list-style: none; margin: 0; padding: .3rem 0;
+  background: #fff; color: #111; border: 1px solid rgba(128,128,128,.5); border-radius: .4rem; box-shadow: 0 6px 20px rgba(0,0,0,.2);
+}
+html.dark .osos-menu > ul { background: #1b1f27; color: #e5e7eb; }
+.osos-menu li { margin: 0; padding: 0; }
+.osos-menu li a, .osos-menu li.osos-empty { display: block; padding: .3rem .8rem; color: inherit; }
+.osos-menu li a:hover { background: rgba(128,128,128,.18); text-decoration: none; }
+.osos-menu li.osos-compare { border-top: 1px solid rgba(128,128,128,.35); margin-top: .2rem; }
+.osos-menu time { opacity: .7; font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
+@media print { .osos-pagebar { display: none; } }

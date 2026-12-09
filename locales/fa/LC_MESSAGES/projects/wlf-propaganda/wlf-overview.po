@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:18+0000\n"
+"POT-Creation-Date: 2026-12-09 17:23+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,6 +16,15 @@ msgstr ""
 #: projects/wlf-propaganda/wlf-overview.md
 #, no-wrap
 msgid "Project #1: Propaganda on Twitter around Woman Life Freedom"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-overview.md
+msgid ""
+"[Explainer](wlf-explainer.md) · [Paper](wlf-paper.md) · [Data & code](wlf-"
+"data.md) · [Questions & decisions](../../decisions.md#project-wlf) · "
+"[History](https://ososcience.duckdns.org/git/osos/wlf-"
+"propaganda/commits/branch/main)"
 msgstr ""
 
 #. type: Plain text
@@ -123,6 +132,7 @@ msgid ""
 "*Made with AI (model claude-sonnet-5-5) from [prompt "
 "04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet"
 " reviewed by a person · "
-"[history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/wlf-"
-"propaganda/wlf-overview.md) · [AI provenance](provenance.md)*\n"
+"[history](https://ososcience.duckdns.org/git/osos/wlf-"
+"propaganda/commits/branch/main/paper/wlf-overview.md) · [AI "
+"provenance](provenance.md)*\n"
 msgstr ""

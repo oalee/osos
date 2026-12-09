@@ -76,3 +76,10 @@ branch for translators), add the "Component discovery" add-on with file mask
 import `glossary.csv` as the project glossary, enable the review workflow, and let it push to a branch that is
 merged after `i18n.py update` has run. Weblate edits the same files, so the pipeline needs no change.
 This has not been tried yet.
+
+## Page bar strings
+
+The bar under every page title (breadcrumb, project tabs, "Versions", "Questions & decisions about this page") is
+drawn by `assets/i18n.js`. Its English and Farsi labels are a small dictionary (`UI`) at the top of that block.
+The Farsi labels are an AI draft and have not been reviewed by a person; edit them in place. Page titles in the
+bar come from the translated table of contents; record titles from `decisions.md`.

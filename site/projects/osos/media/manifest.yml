@@ -383,7 +383,7 @@
   status: machine-draft
   how_made: "src/build.py (roadmap), rendered with osos-rsvg; see README.md, section Regenerate"
   made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
-  prompt: provenance/prompts/PENDING.md
+  prompt: provenance/prompts/22-design-a-visual-roadmap-graphic.md
   translated_by: ""
   reviewed_by: ""
   human_reviewed: false
@@ -397,7 +397,7 @@
   status: machine-draft
   how_made: "src/build.py (roadmap), rendered with osos-rsvg; see README.md, section Regenerate"
   made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
-  prompt: provenance/prompts/PENDING.md
+  prompt: provenance/prompts/22-design-a-visual-roadmap-graphic.md
   translated_by: ""
   reviewed_by: ""
   human_reviewed: false
@@ -411,7 +411,7 @@
   status: machine-draft
   how_made: "src/build.py (roadmap), rendered with osos-rsvg; see README.md, section Regenerate"
   made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
-  prompt: provenance/prompts/PENDING.md
+  prompt: provenance/prompts/22-design-a-visual-roadmap-graphic.md
   translated_by: "AI draft"
   reviewed_by: ""
   human_reviewed: false
@@ -425,7 +425,7 @@
   status: machine-draft
   how_made: "src/build.py (roadmap), rendered with osos-rsvg; see README.md, section Regenerate"
   made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
-  prompt: provenance/prompts/PENDING.md
+  prompt: provenance/prompts/22-design-a-visual-roadmap-graphic.md
   translated_by: "AI draft"
   reviewed_by: ""
   human_reviewed: false

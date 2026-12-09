@@ -267,6 +267,8 @@ def build(lang):
         text = add_banner(text, lang, tr)
         text = text.replace(FORGE_DEFAULT, forge).replace("http://127.0.0.1:3001", forge)
         text = re.sub(r"\]\(/provenance/", "](%s/provenance-files/" % SITE_URL, text)   # verbatim AI-prompt files
+        text = re.sub(r"\]\((?:\.\./)*provenance\.md\)", "](%s/%s/provenance/)" % (SITE_URL, lang), text)   # footer link, valid from any nesting depth
+        text = re.sub(r"\]\((?:initial-plan|direction)\.md\)", lambda m: "](%s/provenance-files/%s)" % (SITE_URL, m.group(0)[2:-1]), text)
         open(os.path.join(dest, p), "w", encoding="utf-8").write(text)
     write_myst_yml(lang, dest)
     shutil.rmtree(tmp)

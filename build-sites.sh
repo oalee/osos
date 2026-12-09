@@ -47,6 +47,11 @@ cp -r "$WORK/en/_build/html" "$DIST/en"
 cp -r "$WORK/fa/_build/html" "$DIST/fa"
 python3 "$ROOT/postbuild.py" "$DIST"
 
+# 4b. machine-readable page data: Git versions of every page, page tree/tabs/records for the page bar, llms.txt
+python3 "$ROOT/tools/versions.py" "$DIST"
+python3 "$ROOT/tools/nav_json.py" "$DIST"
+python3 "$ROOT/tools/llms_txt.py" "$DIST"
+
 # 5. shared static files: assets (font, i18n.js/css), AI provenance prompts, Learn view
 # provenance/ is copied verbatim (never rewritten) to /provenance-files/; /provenance/ is only a redirect to the Provenance page
 mkdir -p "$DIST/provenance-files" "$DIST/learn"
