@@ -13,7 +13,7 @@ options:
 
 Knowledge is more trustworthy when anyone can see how it was made, and more useful when anyone can understand it.
 
-::::{grid} 1 1 3 3
+::::{grid} 1 1 2 4
 
 :::{card}
 :link: what-is-science.md
@@ -35,6 +35,13 @@ The research itself: papers, methods, data and code.
 
 The questions, ideas and decisions behind OSOS, in the open.
 :::
+
+:::{card}
+:link: idea-map.md
+**Idea map**
+
+See how ideas, questions and decisions connect. Click any node.
+:::
 ::::
 
 ## How the projects connect
@@ -42,7 +49,7 @@ The questions, ideas and decisions behind OSOS, in the open.
 :::{figure} idea-map/projects.svg
 :alt: Graph of five OSOS projects. The propaganda paper depends on explaining propaganda, OSOS depends on the collaborative editor, the editor supports the paper and OSOS, and video explanations support the other three. Each project is a link.
 :align: center
-Which project needs or supports which. An arrow with "depends-on" means the project cannot finish without the other. Open the [Projects](projects.md) page for the details of each.
+Which project needs or supports which. An arrow with "depends-on" means the project cannot finish without the other. Open the [Projects](projects.md) page for the details of each. To see how ideas, questions and decisions connect, explore the [Idea map](idea-map.md).
 :::
 
 Read the [vision](vision.md) for what we want to make possible, or the [roadmap](roadmap.md) for what is done and what comes next.

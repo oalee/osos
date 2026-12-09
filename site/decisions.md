@@ -706,9 +706,10 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Consequences:** Every record needs a node. The build fails on dangling links.
 - **Status history:**
   - 2026-12-09 accepted for the next build; not yet implemented
+  - 2026-12-09 partly implemented (idea map built from `site/map/graph.yml`; commit [73dcb6a](https://ososcience.duckdns.org/git/osos/osos/commit/73dcb6a))
 - **Links:**
   - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 5
-  - Implemented by: not implemented yet
+  - Implemented by: partly: the idea map (graph file, validation, SVG views, landing graph, MCP tools) in commit [73dcb6a](https://ososcience.duckdns.org/git/osos/osos/commit/73dcb6a); per-page neighbourhoods are not done yet
   - Pages affected: idea map (planned)
   - Supersedes or revisits: designs [I-010](#i-010)
 
