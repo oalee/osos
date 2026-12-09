@@ -230,3 +230,11 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > but idea map is not connected in landing page...
 
+**2026-12-09T20:38:34**
+
+> so i think we need ot think the system as one connected with different means for different people. One is wikipedia like (with selectable lenght/difficulty) which is versioned, so like viki thera are lots of things there. Ther is the git layer (recording history, changes, version control), there is the collaborative writing platform layer, there is the educational layer. The landing page is kinda close to wiki, connector of this, were we can search too like. this is the design of the system. we can also think of having a layer of a pol.is discussion attached to problems/ideas/discussions.
+
+**2026-12-09T20:42:27**
+
+> like why i cant click on project proposal? fil em up, avideo explanation ai, deliverable pipelines to create videos using AI, free open source, with tokens (API key) and the deliverable is like to r&d, so test different things, processes, that from the paper, we generate videos. Testint TOKENs requires money, so in the proposal there is cost estimates, and deliverables. this should habe a idea page. ALso a platform is to create ideas/ propasals, even for normal people, so easy ui no experts. So it should have deets like maybe with citatoins, backings, arguments, qustions, a proposal like legit yk like research proposal or ja propsoals, which are open source :D
+

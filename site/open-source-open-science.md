@@ -47,4 +47,4 @@ OSOS is an early draft. Some of this exists today, such as the public history an
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5), coordinated by claude-opus-5-5 · prompt record pending · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/open-source-open-science.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5), coordinated by claude-opus-5-5 · from [prompt 31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/open-source-open-science.md) · [AI provenance](provenance.md)*

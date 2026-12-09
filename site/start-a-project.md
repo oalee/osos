@@ -1,62 +1,69 @@
 ---
-title: Start a project
+title: Propose an idea or a project
 options:
   provenance:
-    made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
-    prompt: provenance/prompts/09-restructure-site-language-as-setting.md
+    made_by: "AI: claude-opus-5-5"
+    prompt: provenance/prompts/35-opus-write-real-project-proposals.md
     human_reviewed: false
 ---
 
-# Start a project
+# Propose an idea or a project
 
-OSOS begins as a general open-science platform, and any research idea can become a project. This page explains how to propose one and what happens next, as far as the design has been settled. Some parts are still open questions, and they are marked below.
+**Anyone can propose an idea for OSOS. You do not need to be a scientist: if you can answer eight plain questions, you can write a proposal.**
 
-## How to propose an idea
+:::{note}
+**Sending is not open yet.** There are no accounts and no form yet ([Q-013](decisions.md#q-013)). For now, ideas reach the author directly, and the author records them here with credit to you. An easy guided form is planned ([I-013](decisions.md#i-013)).
+:::
 
-OSOS is at an early stage, and the process is run by the founder under a published sunset clause. The design does not yet describe a formal submission form. For now:
+## How it works
 
-1. Read [how it works](how-it-works.md) to see how every project is organised by level of knowledge and artifact.
-2. Read the [code of conduct](code-of-conduct.md) and [how to contribute](contribute.md).
-3. Describe your idea and take part in the open process described below.
+1. **You answer the questions below.** Short, honest answers are enough. "I don't know" is a fine answer.
+2. **It becomes an idea.** Your answers are published as a record on the [Ideas, questions and decisions](decisions.md) page, with your name or a pseudonym.
+3. **People improve it.** Others can add sources, arguments for and against, and questions. Later, a discussion where people find common ground is planned for every idea ([I-012](decisions.md#i-012)).
+4. **It can grow into a proposal, then a project.** A proposal adds measurable deliverables, a cost estimate and risks. A project gets its own Git repository and page ([D-017](decisions.md#d-017)).
+5. **It appears on the map.** Every idea, proposal and project is connected to related problems, questions and projects in the [map](https://ososcience.duckdns.org/explore/).
 
-Where to send a proposal is not yet published. It will be added here.
+**Open and versioned.** Every proposal is published under CC-BY 4.0: anyone may read and reuse it with credit. It is kept in Git, so every change is visible and can be undone. Costs are public ([D-018](decisions.md#d-018)).
 
-## What happens next
+## The template
 
-We are currently testing writing and review tools. When contribution opens, you will be able to review, suggest fixes, translate and propose projects without a GitHub account.
+Copy these questions and answer them in your own words. A Markdown copy is in the repository: [proposal template](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/proposal-template.md).
 
-A project is planned to be written by its authors in a shared workspace editor, which is not public yet. The planned user flows are:
+| Question | Example answer |
+|---|---|
+| **Title** | Narrated videos that explain science papers |
+| **1. What problem do you see?** | Most people never read research papers because they are too hard to understand. |
+| **2. Why does it matter? Who is affected?** | People make decisions about health and politics without the evidence. |
+| **3. What do you want to do?** | Test three ways of turning a paper into a 90-second narrated video with AI. |
+| **4. What would show it worked?** | Viewers answer 4 of 5 questions correctly after watching, compared with 2 of 5 before. |
+| **5. What will it cost?** | About $300 to $2,000 for AI services, plus my time. A rough range is fine. |
+| **6. What backs this up? (sources)** | A study of 6.9 million video views found that short videos keep people watching [@guo2014video]. |
+| **7. What could go wrong?** | The AI may invent facts, so a person checks every sentence against the paper. |
+| **8. What questions are open?** | Which computer voice sounds natural in Farsi? |
 
-- **Author.** Writes sections in the editor, links figures to experiment pages, invites co-authors and reviewers by email, accepts or rejects suggestions with a reply to each, and publishes versions. Publishing exports to Git, archives on Zenodo with a DOI, and rebuilds the public site.
-- **Co-author or supervisor.** Will sign in with email, edits directly or in suggesting mode, and resolves comment threads with the author.
-- **Reviewer.** Will sign in with email, reads the paper, leaves comments tagged as problem, question or suggestion, and proposes fixes. A fix is credited above a report.
-- **Public learner.** Reads with no sign-in, goes deeper if they like, and will be able to ask a question or flag an error.
+You can also say how your idea connects to other ideas or projects, but you do not have to.
 
-Each flow ends with something recorded in the public process log. Nobody needs a GitHub account.
+## Examples of full proposals
+
+- [Video explanations with AI](projects/video-explanations/video-explanations.md): a full research proposal with costs and deliverables.
+- [Collaborative writing and review editor](projects/collaborative-editor/collaborative-editor.md): a comparison with findings so far.
+- [Explaining propaganda](projects/explaining-propaganda/explaining-propaganda.md): an early idea, with open questions.
 
 ## Who decides
 
-| Question | Now (MVP) |
+| Question | Now |
 | --- | --- |
 | Who owns a project? | Its authors. The lead author is the maintainer. |
-| Who approves changes to a paper? | Authors accept or reject each suggestion, and the reason is recorded. |
-| Who approves an explainer? | The author plus one human reviewer, before release. |
-| Who runs the platform? | The founder decides, under a published sunset clause. |
-| Who moderates? | The founder, under a public code of conduct. |
-
-Later, a second reviewer is planned to sign off new paper versions, and the community is planned to govern through proposals.
+| Who decides whether an idea becomes a project? | For now the author, in the open, with the reason recorded. How OSOS will be governed democratically is open ([Q-012](decisions.md#q-012)). |
+| Who moderates? | The author, under the [code of conduct](code-of-conduct.md). |
 
 ## Credit
 
-Every contribution is credited. Resolving a problem counts for more than finding it, and a substantial contribution can lead to co-authorship. The authorship rule is a draft and is open for discussion: see [how to contribute](contribute.md).
+Every contribution is credited with the name or pseudonym you choose. Resolving a problem counts for more than finding it. The authorship rule is still a draft ([Q-004](decisions.md#q-004)); see [how to contribute](contribute.md).
 
-## Open questions
-
-- Which target journals accept a public draft and an open review history.
-- How a pseudonymous author fits with author identifiers and journal authorship.
-- Where the server runs, who pays, and the backup plan.
+**Next:** [Ideas, questions and decisions](decisions.md)
 
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/start-a-project.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-opus-5-5) from from [prompt 35](https://ososcience.duckdns.org/provenance-files/prompts/35-opus-write-real-project-proposals.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/start-a-project.md) · [AI provenance](provenance.md)*

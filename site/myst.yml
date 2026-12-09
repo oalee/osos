@@ -58,6 +58,12 @@ project:
               file: projects/wlf-propaganda/wlf-data.md
             - title: "Process log"
               file: projects/wlf-propaganda/wlf-process-log.md
+        - title: "Video explanations with AI (proposal)"
+          file: projects/video-explanations/video-explanations.md
+        - title: "Collaborative writing and review editor"
+          file: projects/collaborative-editor/collaborative-editor.md
+        - title: "Explaining propaganda (idea)"
+          file: projects/explaining-propaganda/explaining-propaganda.md
     - title: "Ideas & decisions"
       file: decisions.md
     - title: "Explore"

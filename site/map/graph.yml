@@ -8,9 +8,9 @@ version: 1
 projects:
   - {slug: osos, page: "projects/osos/osos-overview.md", title: "OSOS platform", status: active, repo: osos/osos, goal: "An open platform where research is written, reviewed, explained and reproduced in public.", topics: [platform, open-science]}
   - {slug: wlf-propaganda, page: "projects/wlf-propaganda/wlf-overview.md", title: "Propaganda on Twitter around Woman Life Freedom", status: active, repo: osos/wlf-propaganda, goal: "A paper on propaganda on Twitter around the Woman Life Freedom movement, revised in the open.", topics: [research, propaganda]}
-  - {slug: explaining-propaganda, title: "Explaining propaganda", status: idea, repo: null, goal: "Plain explanations of how propaganda works, for the propaganda paper to build on.", topics: [explaining, propaganda]}
-  - {slug: collaborative-editor, title: "Collaborative writing and review editor", status: active, repo: null, goal: "Research to find an editor where people write, review and comment together.", topics: [tools, research]}
-  - {slug: video-explanations, title: "Video explanations with AI", status: proposal, repo: null, goal: "Find which pipeline makes narrated explainer videos that people learn from.", topics: [explaining, video]}
+  - {slug: explaining-propaganda, page: "projects/explaining-propaganda/explaining-propaganda.md", title: "Explaining propaganda", status: idea, repo: null, goal: "Plain explanations of how propaganda works, for the propaganda paper to build on.", topics: [explaining, propaganda]}
+  - {slug: collaborative-editor, page: "projects/collaborative-editor/collaborative-editor.md", title: "Collaborative writing and review editor", status: active, repo: null, goal: "Research to find an editor where people write, review and comment together.", topics: [tools, research]}
+  - {slug: video-explanations, page: "projects/video-explanations/video-explanations.md", title: "Video explanations with AI", status: proposal, repo: null, goal: "Find which pipeline makes narrated explainer videos that people learn from.", topics: [explaining, video]}
 project_links:
   - {from: wlf-propaganda, type: depends-on, to: explaining-propaganda}
   - {from: osos, type: depends-on, to: collaborative-editor}
@@ -32,6 +32,7 @@ records:
   - {id: Q-013, scope: osos, kind: question, audience: general, status: open, title: "How can anyone be heard or propose an idea while sign-up is closed?"}
   - {id: Q-014, scope: osos, kind: question, audience: general, status: open, title: "How are outside video pipelines and hand-made videos evaluated and credited?"}
   - {id: Q-015, scope: osos, kind: question, audience: general, status: open, title: "Is the shared-cost rule fair?"}
+  - {id: Q-016, scope: osos, kind: question, audience: general, status: open, title: "Which text-to-speech gives acceptable Farsi narration?"}
   - {id: P-004, scope: osos, kind: problem, audience: general, status: open, title: "Level-tab explainers and the Learn view are bad UX"}
   - {id: P-005, scope: osos, kind: problem, audience: general, status: open, title: "Explanations need narrated video"}
   - {id: P-006, scope: osos, kind: problem, audience: general, status: open, title: "The sidebar project list does not make sense"}
@@ -46,6 +47,8 @@ records:
   - {id: I-009, scope: osos, kind: idea, audience: general, status: proposed, title: "Democratic social media, ranked for civic solutions and common ground"}
   - {id: I-010, scope: osos, kind: idea, audience: general, status: proposed, title: "Idea map"}
   - {id: I-011, scope: osos, kind: idea, audience: general, status: proposed, title: "Funding through an outside fiscal host with a public ledger"}
+  - {id: I-012, scope: osos, kind: idea, audience: general, status: proposed, title: "Pol.is-style discussion attached to each problem, idea or question"}
+  - {id: I-013, scope: osos, kind: idea, audience: general, status: proposed, title: "Anyone can write a proposal with an easy guided form (no expertise needed)"}
   - {id: D-001, scope: osos, kind: decision, audience: general, status: accepted, title: "Interim audience levels"}
   - {id: D-002, scope: osos, kind: decision, audience: general, status: accepted, title: "Comments live inside the writing editor"}
   - {id: D-003, scope: osos, kind: decision, audience: general, status: accepted, title: "No GitHub account needed to take part (email or ORCID planned)"}
@@ -64,6 +67,7 @@ records:
   - {id: D-021, scope: osos, kind: decision, audience: general, status: planned, title: "English first, Farsi when the author asks"}
   - {id: D-022, scope: osos, kind: decision, audience: general, status: planned, title: "Explain from the basics: science, open science, open source, then both"}
   - {id: D-023, scope: osos, kind: decision, audience: general, status: accepted, title: "Exploring happens in a separate interactive app, OSOS Explorer"}
+  - {id: D-024, scope: osos, kind: decision, audience: general, status: planned, title: "System architecture as connected layers"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
   - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
   - {id: Q-008, scope: osos, kind: question, audience: technical, status: open, title: "Hosting"}
@@ -120,3 +124,13 @@ links:
   - {from: osos/Q-012, type: relates-to, to: osos/I-003}
   - {from: osos/Q-013, type: relates-to, to: osos/D-003}
   - {from: video-explanations, type: addresses, to: osos/P-005}
+  - {from: osos/I-012, type: relates-to, to: osos/I-003}
+  - {from: osos/I-012, type: depends-on, to: osos/Q-013}
+  - {from: osos/I-012, type: depends-on, to: osos/D-024}
+  - {from: osos/I-013, type: addresses, to: osos/Q-013}
+  - {from: osos/I-013, type: relates-to, to: osos/D-017}
+  - {from: osos/D-024, type: relates-to, to: osos/D-023}
+  - {from: osos/D-024, type: relates-to, to: osos/D-020}
+  - {from: osos/Q-016, type: relates-to, to: osos/P-005}
+  - {from: osos/Q-016, type: relates-to, to: osos/Q-014}
+  - {from: video-explanations, type: addresses, to: osos/Q-016}

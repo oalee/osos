@@ -30,4 +30,4 @@ Every page carries its own history, which AI or person made it, the prompt and i
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from prompt record pending · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-overview.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from from [prompt 31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-overview.md) · [AI provenance](provenance.md)*

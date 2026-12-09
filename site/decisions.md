@@ -240,6 +240,24 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Pages affected: none yet
   - Supersedes or revisits: related to [D-018](#d-018)
 
+(q-016)=
+### Q-016 · Question · open (2026-12-09)
+
+**Which text-to-speech gives acceptable Farsi narration?**
+
+`osos/Q-016` · audience: general · Videos must be narrated in Farsi as well as English. Which voice is good enough?
+
+- **Raised by:** The AI planner (claude-opus-5-5), in the research proposal of the [video explanations](projects/video-explanations/video-explanations.md) project (research question RQ4), written from the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
+- **Why it matters:** Narrated video is the target format for explanations ([P-005](#p-005)), and OSOS explains in English and Farsi. Most text-to-speech services publish language counts, not a quality rating for Farsi; the ElevenLabs price page, for example, lists no individual languages (checked 2026-12-09). Open-weight Farsi voices exist (Piper `fa_IR`, Meta MMS-TTS), with different licences.
+- **Current answer:** Open. The video project plans ratings of intelligibility and naturalness by at least three native speakers per voice. No voice has been tested yet.
+- **Status history:**
+  - 2026-12-09 raised in the video explanations proposal
+- **Links:**
+  - Source: [video explanations proposal](projects/video-explanations/video-explanations.md); the author's instructions of 2026-12-09 (evening)
+  - Implemented by: not applicable, still open
+  - Pages affected: [video explanations](projects/video-explanations/video-explanations.md)
+  - Supersedes or revisits: related to [P-005](#p-005), [Q-014](#q-014)
+
 (p-004)=
 ### P-004 · Problem · open (2026-12-09)
 
@@ -500,6 +518,42 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: not implemented yet
   - Pages affected: [roadmap](roadmap.md)
   - Supersedes or revisits: follows [D-018](#d-018)
+
+(i-012)=
+### I-012 · Idea · proposed (2026-12-09)
+
+**Pol.is-style discussion attached to each problem, idea or question**
+
+`osos/I-012` · audience: general · Every problem, idea and question gets its own discussion where people state positions and find common ground.
+
+- **Idea:** Attach a Pol.is-style discussion to each problem, idea or question, so that the people affected can state positions, vote on each other's statements and see where they agree. It is the deliberation layer of the system architecture ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 1a). It extends [I-003](#i-003), which put pol.is-style deliberation into the vision without saying where it lives.
+- **Problem addressed:** People affected by a problem or an idea have no place on OSOS to be heard ([Q-013](#q-013)); governance needs a way to find agreement ([Q-012](#q-012)). Further reasoning: Not recorded.
+- **Depends on:** People who can take part ([Q-013](#q-013)); the records having one identity across layers ([D-024](#d-024)).
+- **Status history:**
+  - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md))); listed as the deliberation layer in the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 1a
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 1a
+  - Implemented by: not implemented yet
+  - Pages affected: none yet
+  - Supersedes or revisits: extends [I-003](#i-003)
+
+(i-013)=
+### I-013 · Idea · proposed (2026-12-09)
+
+**Anyone can write a proposal with an easy guided form (no expertise needed)**
+
+`osos/I-013` · audience: general · A simple form of plain questions turns anyone's idea into a proper, open proposal.
+
+- **Idea:** A guided form, in plain language, that walks anyone through writing an idea or a proposal: what problem they see, why it matters, what they want to do, what would show it worked, what it costs, what backs it up, what could go wrong and what is open. The result is an open (CC-BY) proposal, versioned in Git, that becomes a record and connects to the map. The author: "Also a platform is to create ideas/proposals, even for normal people, so easy UI, no experts. So it should have details like citations, backings, arguments, questions, a proposal like legit, like a research proposal or grant proposals, which are open source." (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)))
+- **Problem addressed:** Proposing something today needs knowledge of research proposals and of Git; there is no public way in at all ([Q-013](#q-013)).
+- **Depends on:** A way to submit while sign-up is closed ([Q-013](#q-013)). A first version of the questions exists as a template on [Propose an idea or a project](start-a-project.md); the form itself is not built.
+- **Status history:**
+  - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md))); template written on [start a project](start-a-project.md)
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening)
+  - Implemented by: template only ([start a project](start-a-project.md), `docs/proposal-template.md`); form not implemented
+  - Pages affected: [start a project](start-a-project.md)
+  - Supersedes or revisits: relates to [D-017](#d-017)
 
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)
@@ -985,6 +1039,31 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: `explorer/` and `tools/api.py` (commit not yet recorded)
   - Pages affected: [idea map](idea-map.md), [projects](projects.md), [home](index.md)
   - Supersedes or revisits: resolves [P-007](#p-007); revisits [D-013](#d-013)
+
+(d-024)=
+### D-024 · Decision · accepted for the next build; not yet implemented (2026-12-09)
+
+**System architecture as connected layers**
+
+`osos/D-024` · audience: general · One system, different ways in: wiki, Git, collaborative writing, education, exploration, deliberation and machines, all linked by one identity per item.
+
+- **Decision:** OSOS is one system reached through seven connected layers: wiki, Git, collaborative writing, education, exploration, deliberation and machines (API and MCP). The landing page is the connector: search everything and enter any layer. Every item has one identity across layers (for example `osos/D-014`), and each layer links to the same item in the other layers.
+- **Context:** Different people reach the same knowledge in different ways (readers, coders, authors, learners, people looking for connections, people affected, AI assistants). Separate tools without links would split the knowledge.
+- **Options considered:**
+  - Separate tools, each with its own navigation. Against: breaks the UX rule "one navigation system" ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 9). Further options: Not recorded.
+  - Connected layers with one identity per item (chosen).
+- **Reasons:**
+  - **D-024/C1** The same item must be reachable from every way in. Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 1a ("Connection rule"). Counter-claims: none recorded.
+  - **D-024/C2** Each audience needs its own way in (read, history, edit, learn, explore, discuss). Evidence: [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 1a, table of layers. Counter-claims: none recorded.
+- **How it was decided:** The author's instruction, 2026-12-09 (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md))). The AI planner (claude-opus-5-5) wrote it into the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 1a.
+- **Consequences:** Every layer must link to the others and use the same identifiers. The collaborative-writing layer waits for the editor choice ([Q-002](#q-002)); the deliberation layer is an idea ([I-012](#i-012)); length and difficulty control on wiki articles is not built.
+- **Status history:**
+  - 2026-12-09 accepted for the next build; not yet implemented
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 1a
+  - Implemented by: not implemented yet
+  - Pages affected: [home](index.md), every layer
+  - Supersedes or revisits: relates to [D-023](#d-023), [D-020](#d-020)
 
 (project-osos-engineering)=
 ## OSOS engineering

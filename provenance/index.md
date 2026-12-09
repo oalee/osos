@@ -65,3 +65,6 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T19:48:49 | task | W5: basics path, retire tabs/Learn, vision | sonnet | [31-w5-basics-path-retire-tabs-learn-vision.md](prompts/31-w5-basics-path-retire-tabs-learn-vision.md) |
 | 2026-12-09T19:58:09 | task | W6: idea map and project graph | sonnet | [32-w6-idea-map-and-project-graph.md](prompts/32-w6-idea-map-and-project-graph.md) |
 | 2026-12-09T20:11:50 | follow-up | Landing must link the idea map too | (same worker) | [32-followup-1.md](prompts/32-followup-1.md) |
+| 2026-12-09T20:18:50 | task | W7: Explorer app (dashboard + map) | sonnet | [33-w7-explorer-app-dashboard-map.md](prompts/33-w7-explorer-app-dashboard-map.md) |
+| 2026-12-09T20:31:43 | task | W7b: map layout and UX polish | sonnet | [34-w7b-map-layout-and-ux-polish.md](prompts/34-w7b-map-layout-and-ux-polish.md) |
+| 2026-12-09T20:42:56 | task | Opus: write real project proposals | opus | [35-opus-write-real-project-proposals.md](prompts/35-opus-write-real-project-proposals.md) |
