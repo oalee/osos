@@ -8,7 +8,7 @@ options:
     human_reviewed: false
   translation:
     source: site/about.md
-    source_hash: 4d94d7264379
+    source_hash: b3070ea77844
     status: pending
     translated_by: "AI draft"
     reviewed_by: ""

@@ -8,7 +8,7 @@ options:
     human_reviewed: false
   translation:
     source: site/what-is-open-science.md
-    source_hash: 49d408dd74da
+    source_hash: b4ced87df17c
     status: pending
     translated_by: "AI draft"
     reviewed_by: ""

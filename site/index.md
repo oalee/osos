@@ -92,4 +92,4 @@ OSOS is an early MVP. Some pages are placeholders. Where a page says a draft is 
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/index.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt 09, follow-up 6](/provenance/prompts/09-followup-6.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/index.md) · [AI provenance](provenance.md)*

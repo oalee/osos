@@ -12,6 +12,8 @@ options:
 
 Every instruction given to an AI worker while building OSOS, verbatim except for redactions (local paths, personal names). Coordinator model: claude-opus-5-5. Worker model `sonnet` = claude-sonnet-5-5. Human direction came from the project author in conversation; the coordinator turned it into these prompts.
 
+See also: [the initial plan](initial-plan.md) and [the author's instructions, verbatim](direction.md).
+
 | Time (UTC) | Kind | Task | Worker model | Prompt |
 |---|---|---|---|---|
 | 2026-12-09T13:00:26 | task | Build MyST public site skeleton | sonnet | [01-build-myst-public-site-skeleton.md](/provenance/prompts/01-build-myst-public-site-skeleton.md) |
@@ -34,6 +36,11 @@ Every instruction given to an AI worker while building OSOS, verbatim except for
 | 2026-12-09T13:27:03 | task | Create project #1 Git repository | sonnet | [10-create-project-1-git-repository.md](/provenance/prompts/10-create-project-1-git-repository.md) |
 | 2026-12-09T13:28:24 | follow-up | Ground home page in open-science literature | (same worker) | [09-followup-6.md](/provenance/prompts/09-followup-6.md) |
 | 2026-12-09T13:29:01 | follow-up | Replace six layers with levels × artifacts model | (same worker) | [09-followup-7.md](/provenance/prompts/09-followup-7.md) |
+| 2026-12-09T13:46:46 | task | Update explainers, Learn, video to new model | sonnet | [11-update-explainers-learn-video-to-new-model.md](/provenance/prompts/11-update-explainers-learn-video-to-new-model.md) |
+| 2026-12-09T13:46:58 | task | Run editor tests e4–e7 headlessly | sonnet | [12-run-editor-tests-e4-e7-headlessly.md](/provenance/prompts/12-run-editor-tests-e4-e7-headlessly.md) |
+| 2026-12-09T14:22:18 | task | Research Overleaf CE vs Fidus with Git | sonnet | [13-research-overleaf-ce-vs-fidus-with-git.md](/provenance/prompts/13-research-overleaf-ce-vs-fidus-with-git.md) |
+| 2026-12-09T14:22:28 | task | Run Fidus editor tests headlessly | sonnet | [14-run-fidus-editor-tests-headlessly.md](/provenance/prompts/14-run-fidus-editor-tests-headlessly.md) |
+| 2026-12-09T14:22:39 | task | Update explainers and Learn to new model | sonnet | [15-update-explainers-and-learn-to-new-model.md](/provenance/prompts/15-update-explainers-and-learn-to-new-model.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 

@@ -2,7 +2,7 @@
 options:
   provenance:
     made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
-    prompt: provenance/prompts/05-osos-explainer-levels-and-farsi.md
+    prompt: provenance/prompts/15-update-explainers-and-learn-to-new-model.md
     human_reviewed: false
 ---
 
@@ -21,13 +21,15 @@ Pick the level that suits you. All five tabs tell the same story.
 ::::{tab-set}
 
 :::{tab-item} No tech background
+OSOS is built on four simple ideas about knowledge. It is **transparent**: you can see how it was made. It is **accessible**: free to read, in plain words. It is **shared**: anyone can use it again. And it is **collaborative**: people build it together.
+
 Think of a recipe notebook that the whole family can write in. Anyone can add a note: "less salt," or "bake ten minutes longer." Nothing is rubbed out. You can see who suggested what, and why the recipe changed.
 
 OSOS works in a similar way, but for research. Researchers are people who study a question carefully, such as why prices rise or how the climate is changing. Normally they work in private and show only the final result. Most of us never see the doubts, the mistakes or the corrections along the way.
 
 OSOS puts all of that on a public noticeboard. Researchers write together. Other experts read their work and point out problems. The writers answer and fix things, and every step is written down for anyone to see.
 
-For you, there is a website. Each piece of research starts with one short sentence saying what was found. Underneath is a simple explanation in everyday words. If you want more, tap to read further. You can go as far as the full report, or stop wherever you like. It costs nothing, and you do not need to sign up to read.
+For you, there is a website. You choose how deep to go and in what form: a short sentence, a simple explanation, a picture, a video, or the full report. Every piece shows how it was made. You can stop wherever you like. It costs nothing, and you do not need to sign up to read.
 
 If something is unclear, you can ask a question. If you think something is wrong, you can say so. The researchers answer where everyone can see, like a family conversation where every voice is heard. A good question can even change the work, and your name can be thanked for it.
 
@@ -35,6 +37,8 @@ Why does it matter? Because you should not have to take anyone's word for it. Yo
 :::
 
 :::{tab-item} Age 10
+OSOS is built on four ideas. Transparent: you can see how things were made. Accessible: anyone can read it, for free. Shared: anyone can use it. Collaborative: people make it together.
+
 Imagine a class project. Most science is like a project done behind a closed door. You only see the final poster. You never see the mistakes, or who fixed them.
 
 OSOS opens the door.
@@ -43,7 +47,7 @@ On OSOS, scientists write their work together, like a shared notebook. Other exp
 
 All of this is saved. You can look at it. You can see who helped, what went wrong and how it was fixed.
 
-OSOS also has a website for everyone. Every project has a short, simple explanation, like this one. You can read it for free. You do not need an account. If you want to know more, you can keep going. You can read the full story, see the tests, and even look at the raw numbers.
+OSOS also has a website for everyone. Every project has a short, simple explanation, like this one. You can read it for free. You do not need an account. You choose how deep to go and in what form: a summary, a picture, a video, the full story, the tests, or even the raw numbers. Every piece shows how it was made.
 
 If you find a mistake, you can say so. If you ask a good question, it can make the work better. Then you get thanks for it.
 
@@ -51,6 +55,8 @@ Why does this matter? Because science is not magic. It is people checking each o
 :::
 
 :::{tab-item} Teenager
+OSOS starts from a definition of open science: "transparent and accessible knowledge that is shared and developed through collaborative networks" (Vicente-Saez and Martínez-Fuentes, 2018). That gives four pillars. **Transparent:** not only the results but the whole process is visible. **Accessible:** free to read and easy to understand. **Shared:** knowledge, code and data can be reused. **Collaborative:** knowledge is developed together.
+
 Most research is written behind closed doors. A few experts read a draft, then it is published in a journal, and many journals charge readers to open the paper. Even when you can open it, a paper is hard to read. It uses special words. It rarely shows who found mistakes or how they were fixed. That makes science hard to trust, and hard to learn from.
 
 **What OSOS does.** OSOS stands for Open Source Open Science. It does two things. First, it gives researchers a shared workspace, where they write papers together, comment on each other's work and suggest fixes. Second, it gives everyone a public website, where anyone can read the same work at the depth they choose. No payment and no account is needed to read. OSOS is built from existing open tools, and its own design is its first project. It follows the same open process as any paper.
@@ -65,7 +71,7 @@ Most research is written behind closed doors. A few experts read a draft, then i
 
 A paper is never really finished. If a mistake is found later, the fix becomes a new version, and the older version shows a notice that a newer one exists.
 
-**Go as deep as you like.** Each project has six layers, and you can stop at any of them: a one-line summary, a plain-language explainer, the full paper, the method and experiments, the data and code, and the process log, which records every comment, problem, fix and decision, with who and when.
+**Go as deep as you like.** An idea on OSOS is a grid, not a ladder. You choose your level of knowledge, from no background to researcher, and the form you want: summary, explainer, image, video, interactive, paper, method, data, code or reviews. Language is a setting. Every piece shows how it was made: its history, who or which AI made it, the prompt, and whether a person has reviewed it.
 
 **What you can do as a reader.** Read for free. Open the experiments. Check the process log. Sign in to ask a question or flag an error, and authors answer in public. A useful question can become a change, and you get the credit. You can share or cite an exact version using its DOI. You can use a pseudonym, because your real name is not required.
 
@@ -73,22 +79,17 @@ A paper is never really finished. If a mistake is found later, the fix becomes a
 :::
 
 :::{tab-item} Adult
+**The pillars.** OSOS is built on an integrated definition of open science: "transparent and accessible knowledge that is shared and developed through collaborative networks" (Vicente-Saez and Martínez-Fuentes, 2018). It gives four pillars. Transparent: the whole process is visible, not only the results. Accessible: free to read and easy to understand. Shared: knowledge, code and data can be reused. Collaborative: knowledge is developed together, and every contribution is credited.
+
 **The problem.** Research is usually written privately, read by a handful of reviewers, and then published in a journal, often behind a paywall. Even an open paper is written for specialists. It seldom records who found which problem, how it was resolved, or why an author rejected a suggestion. Data and code are not always available. The result is that the public cannot easily verify or learn from the science that affects them.
 
 **How OSOS works.** OSOS (Open Source Open Science) has two faces. The first is a collaborative workspace where authors, co-authors and reviewers write together. They comment on passages, tag each comment as a problem, a question or a suggestion, and propose fixes as suggested edits. The second is a public education site, built from the same work, where anyone can read at the depth they choose. Reading needs no account and no payment. OSOS is assembled from existing open-source tools rather than built from scratch. The editor is where people work, the Git repository is the public record, and everything the public sees is built from that record.
 
 When an author publishes, the version is exported to Git, archived with a DOI, and the site and explainer are rebuilt. Authors accept or reject each suggestion and record the reason. Papers are living documents: a correction becomes a new version with a changelog, and older versions carry a notice that a newer one exists.
 
-**The six layers.** Every project, including OSOS itself, is published as the same six layers.
+**Levels, artifacts and language.** An idea on OSOS is a grid, and a reader picks a cell. One axis is the level of knowledge: no background, child, curious teen, informed adult, expert, and researcher. Another is the artifact, the form it takes: summary, explainer, image, video, interactive, paper, method, data, code, and reviews. The third, language, is a setting. Each project page shows which cells exist and which are missing, and missing cells are where help is needed.
 
-1. A one-line summary of the claim.
-2. A plain-language explainer, reviewed by a human before release.
-3. The full paper.
-4. The method and experiments, including reproducible runs.
-5. The data and code, open where possible. Where data is private, outsiders send code that runs on it.
-6. The process log: every suggestion, comment, problem, fix and decision, with who made it and when.
-
-Most readers will use layers 1 and 2. Researchers work mainly in layers 3 to 6. Each layer links to the next.
+Transparency is not one cell of the grid. Every artifact carries its history, who or which AI made it, the prompt, and its review status. Most readers will pick a summary or explainer at their level. Researchers go on to the paper, method, data and code, and reviews. Where data is private, outsiders send code that runs on it.
 
 **The public's role.** The public is not an afterthought. The education site is the main way most people will meet the work. Readers can see who reviewed it and which problems were found. They can sign in, optionally and with a pseudonym, to ask a question or flag an error. Authors answer in public, and a good question can become an edit credited to the reader. Contributors can become co-authors, reviewers are acknowledged, and resolving a problem counts for more than finding it.
 
@@ -100,7 +101,11 @@ Most readers will use layers 1 and 2. Researchers work mainly in layers 3 to 6. 
 :::
 
 :::{tab-item} Expert
-**Positioning.** OSOS operationalises the UNESCO Recommendation on Open Science (2021) across its four pillars. Open scientific knowledge: papers, explainers, code and data under open licences (such as CC BY), each version with a DOI. Open infrastructures: open-source components that anyone can self-host, archived on Zenodo, with no single owner. Open engagement of societal actors: public learners can ask questions and flag errors, with a ladder of participation planned. Open dialogue with other knowledge systems: several languages, Persian first, pseudonymous participation, and safe routes for contributors inside Iran. It also opens the process, in line with the Recommendation's values of transparency, scrutiny, critique and reproducibility, through open review, a public process log and re-runnable experiments. Outputs follow FAIR: findable (DOIs, rich metadata), accessible, interoperable (JATS, LaTeX, notebooks) and reusable (clear licences, provenance). Private data stays private, but its metadata and code-to-data access are open.
+**Definition.** OSOS adopts an integrated definition from a systematic literature review: open science is "transparent and accessible knowledge that is shared and developed through collaborative networks" (Vicente-Saez and Martínez-Fuentes, 2018). Its four characteristics, transparent, accessible, shared and collaborative, are the platform's four pillars.
+
+**Grid.** An idea is a grid of level of knowledge (no background to researcher), artifact (summary, explainer, image, video, interactive, paper, method, data, code, reviews) and language (a setting). Transparency is not an axis: every artifact carries its history, its maker (person or AI), the prompt and its review status.
+
+**Positioning.** OSOS also operationalises the UNESCO Recommendation on Open Science (2021) across the Recommendation's four pillars. Open scientific knowledge: papers, explainers, code and data under open licences (such as CC BY), each version with a DOI. Open infrastructures: open-source components that anyone can self-host, archived on Zenodo, with no single owner. Open engagement of societal actors: public learners can ask questions and flag errors, with a ladder of participation planned. Open dialogue with other knowledge systems: several languages, Persian first, pseudonymous participation, and safe routes for contributors inside Iran. It also opens the process, in line with the Recommendation's values of transparency, scrutiny, critique and reproducibility, through open review, a public process log and re-runnable experiments. Outputs follow FAIR: findable (DOIs, rich metadata), accessible, interoperable (JATS, LaTeX, notebooks) and reusable (clear licences, provenance). Private data stays private, but its metadata and code-to-data access are open.
 
 **Architecture.** The editor is the workspace, the Git repository is the public record, and the public site is built from that record. The lead candidate for the editor is Fidus Writer (real-time co-writing, threaded comments, suggested edits, Zotero/BibTeX, LaTeX and JATS export, Git export). Accounts live in the editor, with email or ORCID, so reviewers never need GitHub. On publish, the document is exported to Git, notebooks rerun in CI, the site is rebuilt with MyST or Quarto, and Zenodo issues a DOI per release. The only custom code is the glue: export on publish, the site build and the experiment runs. Backup is spread across Git, Zenodo and a local Markdown copy. Both the editor and the site builder are still to be tested hands-on.
 
@@ -112,7 +117,7 @@ Most readers will use layers 1 and 2. Researchers work mainly in layers 3 to 6. 
 - Contribution: problems reported versus resolved, per contributor.
 - Quality: errors found before versus after publication.
 - Reproducibility: share of figures linked to a repeatable run.
-- Public learning: visitors by layer reached, questions asked, questions that led to an edit.
+- Public learning: visitors by level and artifact reached, questions asked, questions that led to an edit.
 - Reviewer experience: a short survey after each round, comparing it with email, Word or Overleaf.
 
 The MVP gate is one supervisor review round completed in the editor and at least one reader outside academia saying the explainer makes sense.
@@ -140,4 +145,4 @@ The MVP gate is one supervisor review round completed in the editor and at least
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt 05](/provenance/prompts/05-osos-explainer-levels-and-farsi.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/osos/osos-explainer.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from [prompt](/provenance/prompts/15-update-explainers-and-learn-to-new-model.md) · not yet reviewed by a person · [history](http://127.0.0.1:3001/osos/osos/commits/branch/main/site/projects/osos/osos-explainer.md) · [AI provenance](provenance.md)*

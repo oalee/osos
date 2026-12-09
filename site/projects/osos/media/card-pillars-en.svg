@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1080" viewBox="0 0 1080 1080" lang="en"><defs><marker id="a1B1F24" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B1F24"/></marker><marker id="a0F766E" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker><marker id="a5B6470" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6470"/></marker></defs><rect width="1080" height="1080" fill="#FAFAF8"/><rect x="92" y="96" width="110" height="10" rx="0" fill="#0F766E"/>
+<text x="92" y="180" font-family="Inter" font-size="32" font-weight="600" fill="#5B6470" text-anchor="start">OSOS is built on open science</text>
+<text x="92" y="300" font-family="Inter" font-size="80" font-weight="700" fill="#1B1F24" text-anchor="start">Four pillars</text>
+<rect x="92" y="390" width="10" height="100" rx="0" fill="#0F766E"/>
+<text x="132" y="438" font-family="Inter" font-size="52" font-weight="700" fill="#1B1F24" text-anchor="start">Transparent</text>
+<text x="132" y="480" font-family="Inter" font-size="28" font-weight="400" fill="#5B6470" text-anchor="start">The whole process is visible</text>
+<rect x="92" y="525" width="10" height="100" rx="0" fill="#0F766E"/>
+<text x="132" y="573" font-family="Inter" font-size="52" font-weight="700" fill="#1B1F24" text-anchor="start">Accessible</text>
+<text x="132" y="615" font-family="Inter" font-size="28" font-weight="400" fill="#5B6470" text-anchor="start">Free to read, easy to understand</text>
+<rect x="92" y="660" width="10" height="100" rx="0" fill="#0F766E"/>
+<text x="132" y="708" font-family="Inter" font-size="52" font-weight="700" fill="#1B1F24" text-anchor="start">Shared</text>
+<text x="132" y="750" font-family="Inter" font-size="28" font-weight="400" fill="#5B6470" text-anchor="start">Knowledge, code and data can be reused</text>
+<rect x="92" y="795" width="10" height="100" rx="0" fill="#0F766E"/>
+<text x="132" y="843" font-family="Inter" font-size="52" font-weight="700" fill="#1B1F24" text-anchor="start">Collaborative</text>
+<text x="132" y="885" font-family="Inter" font-size="28" font-weight="400" fill="#5B6470" text-anchor="start">Developed together</text></svg>

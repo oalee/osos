@@ -58,6 +58,19 @@
   "simple": [
    {
     "h": null,
+    "t": "OSOS is built on four simple ideas about knowledge.",
+    "img": "door"
+   },
+   {
+    "h": null,
+    "t": "It is transparent: you can see how it was made. It is accessible: free to read, in plain words."
+   },
+   {
+    "h": null,
+    "t": "It is shared: anyone can use it again. And it is collaborative: people build it together."
+   },
+   {
+    "h": null,
     "t": "Think of a recipe notebook that the whole family can write in. Anyone can add a note: “less salt,” or “bake ten minutes longer.”"
    },
    {
@@ -82,11 +95,11 @@
    },
    {
     "h": null,
-    "t": "For you, there is a website. Each piece of research starts with one short sentence saying what was found. Underneath is a simple explanation in everyday words."
+    "t": "For you, there is a website. You choose how deep to go and in what form: a short sentence, a simple explanation, a picture, a video, or the full report."
    },
    {
     "h": null,
-    "t": "If you want more, tap to read further. You can go as far as the full report, or stop wherever you like. It costs nothing, and you do not need to sign up to read."
+    "t": "Every piece shows how it was made. You can stop wherever you like. It costs nothing, and you do not need to sign up to read."
    },
    {
     "h": null,
@@ -104,8 +117,16 @@
   "kids": [
    {
     "h": null,
-    "t": "Imagine a class project. Most science is like a project done behind a closed door. You only see the final poster. You never see the mistakes, or who fixed them.",
+    "t": "OSOS is built on four ideas. Transparent: you can see how things were made. Accessible: anyone can read it, for free.",
     "img": "door"
+   },
+   {
+    "h": null,
+    "t": "Shared: anyone can use it. Collaborative: people make it together."
+   },
+   {
+    "h": null,
+    "t": "Imagine a class project. Most science is like a project done behind a closed door. You only see the final poster. You never see the mistakes, or who fixed them."
    },
    {
     "h": null,
@@ -129,7 +150,7 @@
    },
    {
     "h": null,
-    "t": "If you want to know more, you can keep going. You can read the full story, see the tests, and even look at the raw numbers."
+    "t": "You choose how deep to go and in what form: a summary, a picture, a video, the full story, the tests, or even the raw numbers. Every piece shows how it was made."
    },
    {
     "h": null,
@@ -141,6 +162,19 @@
    }
   ],
   "teen": [
+   {
+    "h": "The four pillars",
+    "t": "OSOS starts from a definition of open science: “transparent and accessible knowledge that is shared and developed through collaborative networks” (Vicente-Saez and Martínez-Fuentes, 2018).",
+    "img": "door"
+   },
+   {
+    "h": null,
+    "t": "That gives four pillars. Transparent: not only the results but the whole process is visible. Accessible: free to read and easy to understand."
+   },
+   {
+    "h": null,
+    "t": "Shared: knowledge, code and data can be reused. Collaborative: knowledge is developed together."
+   },
    {
     "h": "The problem",
     "t": "Most research is written behind closed doors. A few experts read a draft, then it is published in a journal, and many journals charge readers to open the paper."
@@ -188,8 +222,11 @@
    },
    {
     "h": "Go as deep as you like",
-    "t": "Each project has six layers, and you can stop at any of them: a one-line summary, a plain-language explainer, the full paper, the method and experiments, the data and code, and the process log, which records every comment, problem, fix and decision, with who and when.",
-    "img": "layers"
+    "t": "An idea on OSOS is a grid, not a ladder. You choose your level of knowledge, from no background to researcher, and the form you want: summary, explainer, image, video, interactive, paper, method, data, code or reviews."
+   },
+   {
+    "h": null,
+    "t": "Language is a setting. Every piece shows how it was made: its history, who or which AI made it, the prompt, and whether a person has reviewed it."
    },
    {
     "h": "What you can do as a reader",
@@ -213,6 +250,19 @@
    }
   ],
   "adult": [
+   {
+    "h": "The pillars",
+    "t": "OSOS is built on an integrated definition of open science: “transparent and accessible knowledge that is shared and developed through collaborative networks” (Vicente-Saez and Martínez-Fuentes, 2018).",
+    "img": "door"
+   },
+   {
+    "h": null,
+    "t": "It gives four pillars. Transparent: the whole process is visible, not only the results. Accessible: free to read and easy to understand."
+   },
+   {
+    "h": null,
+    "t": "Shared: knowledge, code and data can be reused. Collaborative: knowledge is developed together, and every contribution is credited."
+   },
    {
     "h": "The problem",
     "t": "Research is usually written privately, read by a handful of reviewers, and then published in a journal, often behind a paywall."
@@ -250,17 +300,20 @@
     "t": "Papers are living documents: a correction becomes a new version with a changelog, and older versions carry a notice that a newer one exists."
    },
    {
-    "h": "The six layers",
-    "t": "Every project, including OSOS itself, is published as the same six layers. 1. A one-line summary of the claim. 2. A plain-language explainer, reviewed by a human before release. 3. The full paper.",
-    "img": "layers"
+    "h": "Levels, artifacts and language",
+    "t": "An idea on OSOS is a grid, and a reader picks a cell. One axis is the level of knowledge: no background, child, curious teen, informed adult, expert, and researcher."
    },
    {
     "h": null,
-    "t": "4. The method and experiments, including reproducible runs. 5. The data and code, open where possible. Where data is private, outsiders send code that runs on it. 6. The process log: every suggestion, comment, problem, fix and decision, with who made it and when."
+    "t": "Another is the artifact, the form it takes: summary, explainer, image, video, interactive, paper, method, data, code, and reviews. The third, language, is a setting."
    },
    {
     "h": null,
-    "t": "Most readers will use layers 1 and 2. Researchers work mainly in layers 3 to 6. Each layer links to the next."
+    "t": "Each project page shows which cells exist and which are missing, and missing cells are where help is needed. Where data is private, outsiders send code that runs on it."
+   },
+   {
+    "h": null,
+    "t": "Transparency is not one cell of the grid. Every artifact carries its history, who or which AI made it, the prompt, and its review status. Most readers pick a summary or explainer at their level; researchers go on to the paper, method, data, code and reviews."
    },
    {
     "h": "The public's role",
@@ -301,8 +354,25 @@
   ],
   "expert": [
    {
+    "h": "Definition",
+    "t": "OSOS adopts an integrated definition from a systematic literature review: open science is “transparent and accessible knowledge that is shared and developed through collaborative networks” (Vicente-Saez and Martínez-Fuentes, 2018).",
+    "img": "door"
+   },
+   {
+    "h": null,
+    "t": "Its four characteristics, transparent, accessible, shared and collaborative, are the platform’s four pillars."
+   },
+   {
+    "h": "Grid",
+    "t": "An idea is a grid of level of knowledge (no background to researcher), artifact (summary, explainer, image, video, interactive, paper, method, data, code, reviews) and language (a setting)."
+   },
+   {
+    "h": null,
+    "t": "Transparency is not an axis: every artifact carries its history, its maker (person or AI), the prompt and its review status."
+   },
+   {
     "h": "Positioning",
-    "t": "OSOS operationalises the UNESCO Recommendation on Open Science (2021) across its four pillars."
+    "t": "OSOS also operationalises the UNESCO Recommendation on Open Science (2021) across the Recommendation’s four pillars."
    },
    {
     "h": null,
@@ -346,7 +416,7 @@
    },
    {
     "h": null,
-    "t": "Reproducibility: share of figures linked to a repeatable run.\nPublic learning: visitors by layer reached, questions asked, questions that led to an edit.\nReviewer experience: a short survey after each round, comparing it with email, Word or Overleaf."
+    "t": "Reproducibility: share of figures linked to a repeatable run.\nPublic learning: visitors by level and artifact reached, questions asked, questions that led to an edit.\nReviewer experience: a short survey after each round, comparing it with email, Word or Overleaf."
    },
    {
     "h": null,

@@ -8,7 +8,7 @@ options:
     human_reviewed: false
   translation:
     source: site/code-of-conduct.md
-    source_hash: 4eda2573294b
+    source_hash: 923b663f5003
     status: pending
     translated_by: "AI draft"
     reviewed_by: ""

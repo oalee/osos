@@ -28,3 +28,6 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T13:29:01 | follow-up | Replace six layers with levels × artifacts model | (same worker) | [09-followup-7.md](prompts/09-followup-7.md) |
 | 2026-12-09T13:46:46 | task | Update explainers, Learn, video to new model | sonnet | [11-update-explainers-learn-video-to-new-model.md](prompts/11-update-explainers-learn-video-to-new-model.md) |
 | 2026-12-09T13:46:58 | task | Run editor tests e4–e7 headlessly | sonnet | [12-run-editor-tests-e4-e7-headlessly.md](prompts/12-run-editor-tests-e4-e7-headlessly.md) |
+| 2026-12-09T14:22:18 | task | Research Overleaf CE vs Fidus with Git | sonnet | [13-research-overleaf-ce-vs-fidus-with-git.md](prompts/13-research-overleaf-ce-vs-fidus-with-git.md) |
+| 2026-12-09T14:22:28 | task | Run Fidus editor tests headlessly | sonnet | [14-run-fidus-editor-tests-headlessly.md](prompts/14-run-fidus-editor-tests-headlessly.md) |
+| 2026-12-09T14:22:39 | task | Update explainers and Learn to new model | sonnet | [15-update-explainers-and-learn-to-new-model.md](prompts/15-update-explainers-and-learn-to-new-model.md) |

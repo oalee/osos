@@ -8,7 +8,7 @@ options:
     human_reviewed: false
   translation:
     source: site/projects.md
-    source_hash: 58b38dee8a1a
+    source_hash: 6cdc6200dafd
     status: machine-draft
     translated_by: "AI draft"
     reviewed_by: ""

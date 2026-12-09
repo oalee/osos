@@ -10,11 +10,14 @@ Diagrams, share cards and an intro video for OSOS (project #0). All content come
 - `how-it-works-en.svg` / `.png`, `how-it-works-fa.svg` / `.png`: editor, public record (Git), public site; experiment runs and Zenodo (DOIs) feed from the record; readers need no account.
 - `decision-cycle-en.svg` / `.png`, `decision-cycle-fa.svg` / `.png`: the seven-step decision cycle with the "no broad agreement" loop back to proposals and "lessons feed the next round".
 
+- `grid-{en,fa}.svg` / `.png`: an idea as a grid of level of knowledge by artifact, with language as a setting and transparency on every artifact (the current model; replaces the layers diagram).
+
 ### Share cards (square 1080x1080 for Instagram; `-wide` 1280x640 for Telegram and link previews)
 
 - `card-what-{en,fa}.png`, `card-what-{en,fa}-wide.png`: the one-liner of OSOS.
 - `card-layers-{en,fa}.png`, `card-layers-{en,fa}-wide.png`: the six layers, compact.
 - `card-open-science-{en,fa}.png`, `card-open-science-{en,fa}-wide.png`: free to read, see how it was made, anyone can contribute.
+- `card-pillars-{en,fa}.png`, `card-pillars-{en,fa}-wide.png`: the four pillars (transparent, accessible, shared, collaborative).
 - Matching `.svg` sources sit next to each PNG.
 
 ### Video (1280x720, H.264, 25 fps, about 84 s, no audio track)

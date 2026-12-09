@@ -6,7 +6,7 @@
   kind: diagram
   language: en
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "layers-en.svg"
   status: outdated
   outdated_reason: "six-layer model replaced"
@@ -21,7 +21,7 @@
   kind: diagram
   language: fa
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "layers-fa.svg"
   status: outdated
   outdated_reason: "six-layer model replaced"
@@ -36,7 +36,7 @@
   kind: diagram
   language: en
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "how-it-works-en.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -50,7 +50,7 @@
   kind: diagram
   language: fa
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "how-it-works-fa.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -64,7 +64,7 @@
   kind: diagram
   language: en
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "decision-cycle-en.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -78,7 +78,7 @@
   kind: diagram
   language: fa
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "decision-cycle-fa.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -92,7 +92,7 @@
   kind: share card
   language: en
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "card-what-en.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -106,7 +106,7 @@
   kind: share card
   language: en
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "card-what-en-wide.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -120,7 +120,7 @@
   kind: share card
   language: fa
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "card-what-fa.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -134,7 +134,7 @@
   kind: share card
   language: fa
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "card-what-fa-wide.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -148,7 +148,7 @@
   kind: share card
   language: en
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "card-layers-en.svg"
   status: outdated
   outdated_reason: "six-layer model replaced"
@@ -163,7 +163,7 @@
   kind: share card
   language: en
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "card-layers-en-wide.svg"
   status: outdated
   outdated_reason: "six-layer model replaced"
@@ -178,7 +178,7 @@
   kind: share card
   language: fa
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "card-layers-fa.svg"
   status: outdated
   outdated_reason: "six-layer model replaced"
@@ -193,7 +193,7 @@
   kind: share card
   language: fa
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "card-layers-fa-wide.svg"
   status: outdated
   outdated_reason: "six-layer model replaced"
@@ -208,7 +208,7 @@
   kind: share card
   language: en
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "card-open-science-en.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -222,7 +222,7 @@
   kind: share card
   language: en
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "card-open-science-en-wide.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -236,7 +236,7 @@
   kind: share card
   language: fa
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "card-open-science-fa.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -250,7 +250,7 @@
   kind: share card
   language: fa
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "card-open-science-fa-wide.svg"
   status: machine-draft
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
@@ -264,26 +264,112 @@
   kind: video
   language: en
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "video-script-en.md; src/frames/en-01..07.png"
-  status: machine-draft
+  status: outdated
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
   made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
   prompt: provenance/prompts/06-osos-images-share-cards-video.md
   translated_by: ""
   reviewed_by: ""
   human_reviewed: false
+  outdated_reason: "shows the replaced six-layer model; to be remade by the author"
 
 - file: osos-intro-fa.mp4
   kind: video
   language: fa
   source: osos-project-0.md
-  source_hash: f9b4f65c5b28
+  source_hash: 017ae172327a
   derived_from: "video-script-fa.md; src/frames/fa-01..07.png"
-  status: machine-draft
+  status: outdated
   how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
   made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
   prompt: provenance/prompts/06-osos-images-share-cards-video.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false
+  outdated_reason: "shows the replaced six-layer model; to be remade by the author"
+
+- file: grid-en.png
+  kind: diagram
+  language: en
+  source: site/how-it-works.md
+  source_hash: 9323dc1cfa1b
+  derived_from: "grid-en.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/15-update-explainers-and-learn-to-new-model.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-pillars-en.png
+  kind: share card
+  language: en
+  source: site/index.md
+  source_hash: 2a447a2f9ed1
+  derived_from: "card-pillars-en.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/15-update-explainers-and-learn-to-new-model.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-pillars-en-wide.png
+  kind: share card
+  language: en
+  source: site/index.md
+  source_hash: 2a447a2f9ed1
+  derived_from: "card-pillars-en-wide.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/15-update-explainers-and-learn-to-new-model.md
+  translated_by: ""
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: grid-fa.png
+  kind: diagram
+  language: fa
+  source: site/how-it-works.md
+  source_hash: 9323dc1cfa1b
+  derived_from: "grid-fa.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/15-update-explainers-and-learn-to-new-model.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-pillars-fa.png
+  kind: share card
+  language: fa
+  source: site/index.md
+  source_hash: 2a447a2f9ed1
+  derived_from: "card-pillars-fa.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/15-update-explainers-and-learn-to-new-model.md
+  translated_by: "AI draft"
+  reviewed_by: ""
+  human_reviewed: false
+
+- file: card-pillars-fa-wide.png
+  kind: share card
+  language: fa
+  source: site/index.md
+  source_hash: 2a447a2f9ed1
+  derived_from: "card-pillars-fa-wide.svg"
+  status: machine-draft
+  how_made: "src/build.py and src/render.sh; see README.md, section Regenerate"
+  made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
+  prompt: provenance/prompts/15-update-explainers-and-learn-to-new-model.md
   translated_by: "AI draft"
   reviewed_by: ""
   human_reviewed: false

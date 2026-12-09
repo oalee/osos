@@ -254,6 +254,72 @@ def card_open(lang, W, H):
             s.text(m + 32, y + 82, b, 27, 400, MUTED, "start", lh=34)
     return s.render()
 
+
+# ---------------------------------------------------------------- GRID (levels x artifacts) AND PILLARS CARD
+# Content: site/how-it-works.md (grid) and site/index.md (four pillars).
+GRID = {"en": dict(title="An idea is a grid", sub="Pick how deep (level of knowledge) and in what form (artifact).",
+          levels=[["No", "background"], ["Child"], ["Curious", "teen"], ["Informed", "adult"], ["Expert"], ["Researcher"]],
+          arts=["Summary", "Explainer", "Image", "Video", "Interactive", "Paper", "Method", "Data", "Code", "Reviews"],
+          lv="Level of knowledge", ar="Artifact",
+          lang="Language is a setting: Farsi, English, more later.",
+          tr="Transparency is on every artifact: its history, who or which AI made it, the prompt and its review status."),
+        "fa": dict(title="یک ایده یک جدول است", sub="انتخاب کنید تا چه عمقی (سطح دانش) و به چه شکلی (مصنوع).",
+          levels=[["بدون", "پیش‌زمینه"], ["کودک"], ["نوجوان", "کنجکاو"], ["بزرگسال", "مطلع"], ["متخصص"], ["پژوهشگر"]],
+          arts=["خلاصه", "توضیح", "تصویر", "ویدیو", "تعاملی", "مقاله", "روش", "داده", "کد", "بازبینی‌ها"],
+          lv="سطح دانش", ar="مصنوع",
+          lang="زبان یک تنظیم است: فارسی، انگلیسی، و بعداً بیشتر.",
+          tr="شفافیت روی هر مصنوع است: تاریخچه، سازنده (آدم یا هوش مصنوعی)، دستور و وضعیت بازبینی.")}
+def grid(lang):
+    T = GRID[lang]; s = Svg(1200, 820, lang)
+    head(s, T["title"], T["sub"])
+    x0, cw, y0, rh = 250, 150, 190, 44
+    s.text(x0 + 3 * cw, 160, T["lv"], 17, 700, ACC)
+    for j, lv in enumerate(T["levels"]):
+        cx = x0 + j * cw + cw / 2
+        s.text(cx, y0 + (14 if len(lv) == 2 else 26) - 0, lv, 17, 700, INK, lh=20)
+    s.text(40, y0 + 22 + 0, T["ar"], 17, 700, ACC, "start")
+    ytop = y0 + 50
+    for i, a in enumerate(T["arts"]):
+        y = ytop + i * rh
+        s.rect(40, y, 1160 - 40 - 0, rh - 6, GRAY if i % 2 == 0 else WHITE, None, 6)
+        s.text(60, y + 27, a, 19, 600, INK, "start")
+        for j in range(6):
+            s.circle(x0 + j * cw + cw / 2, y + (rh - 6) / 2, 6, WHITE, ACC, 2)
+    yb = ytop + 10 * rh + 8
+    s.rect(40, yb, 1120, 44, ACC_T, ACC, 8, 2); s.text(600, yb + 28, T["lang"], 18, 600, INK)
+    s.rect(40, yb + 54, 1120, 44, WHITE, LINE, 8, 2); s.text(600, yb + 82, T["tr"], 16, 400, MUTED)
+    return s.render()
+
+PIL = {"en": dict(kicker="OSOS is built on open science", title="Four pillars",
+         items=[("Transparent", ["The whole process is visible"]), ("Accessible", ["Free to read, easy to understand"]),
+                ("Shared", ["Knowledge, code and data can be reused"]), ("Collaborative", ["Developed together"])],
+         foot="Transparent and accessible knowledge that is shared and developed through collaborative networks."),
+       "fa": dict(kicker="اوسوس بر پایه‌ی علم باز ساخته شده است", title="چهار رکن",
+         items=[("شفاف", ["کل روند دیده می‌شود"]), ("در دسترس", ["رایگان و آسان برای فهمیدن"]),
+                ("اشتراکی", ["دانش، کد و داده قابل استفاده‌ی دوباره"]), ("همکارانه", ["دانش با هم ساخته می‌شود"])],
+         foot="دانشی شفاف و در دسترس که از راه شبکه‌های همکاری به اشتراک گذاشته و پرورانده می‌شود.")}
+def card_pillars(lang, W, H):
+    T = PIL[lang]; s = Svg(W, H, lang); sq = W == H; m = 92 if sq else 100
+    if sq:
+        accent_bar(s, m, 96); s.text(m, 180, T["kicker"], 32, 600, MUTED, "start")
+        s.text(m, 300, T["title"], 80, 700, INK, "start")
+        for i, (hd, b) in enumerate(T["items"]):
+            y = 390 + i * 135
+            s.rect(m, y, 10, 100, ACC)
+            s.text(m + 40, y + 48, hd, 52, 700, INK, "start")
+            s.text(m + 40, y + 90, b, 28, 400, MUTED, "start")
+        s.text(m, 990, T["foot"], 22, 400, MUTED, "start") if False else None
+    else:
+        accent_bar(s, m, 40, 90); s.text(m, 105, T["kicker"], 26, 600, MUTED, "start")
+        s.text(m, 180, T["title"], 54, 700, INK, "start")
+        for i, (hd, b) in enumerate(T["items"]):
+            col, row = i % 2, i // 2
+            x = m + col * 560; y = 250 + row * 170
+            s.rect(x, y, 8, 130, ACC)
+            s.text(x + 30, y + 52, hd, 42, 700, INK, "start")
+            s.text(x + 30, y + 100, b, 24, 400, MUTED, "start")
+    return s.render()
+
 # ---------------------------------------------------------------- VIDEO FRAMES
 SCENES = [  # image, duration (s)
  ("card-what", 10), ("card-open-science", 12), ("card-layers", 8), ("layers", 13),
@@ -301,6 +367,8 @@ if __name__ == "__main__":
             out(f"/m/layers-{l}.svg", layers(l)); out(f"/m/how-it-works-{l}.svg", how(l)); out(f"/m/decision-cycle-{l}.svg", decision(l))
             for nm, fn in (("what", card_what), ("layers", card_layers), ("open-science", card_open)):
                 out(f"/m/card-{nm}-{l}.svg", fn(l, 1080, 1080)); out(f"/m/card-{nm}-{l}-wide.svg", fn(l, 1280, 640))
+            out(f"/m/grid-{l}.svg", grid(l))
+            out(f"/m/card-pillars-{l}.svg", card_pillars(l, 1080, 1080)); out(f"/m/card-pillars-{l}-wide.svg", card_pillars(l, 1280, 640))
     else:
         os.makedirs("/m/src/frames", exist_ok=True)
         for l in ("en", "fa"):

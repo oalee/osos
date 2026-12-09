@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1080" viewBox="0 0 1080 1080" lang="fa"><defs><marker id="a1B1F24" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B1F24"/></marker><marker id="a0F766E" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker><marker id="a5B6470" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6470"/></marker></defs><rect width="1080" height="1080" fill="#FAFAF8"/><rect x="878" y="96" width="110" height="10" rx="0" fill="#0F766E"/>
+<text x="988" y="180" font-family="Vazirmatn" font-size="32" font-weight="600" fill="#5B6470" text-anchor="start" direction="rtl">اوسوس بر پایه‌ی علم باز ساخته شده است</text>
+<text x="988" y="300" font-family="Vazirmatn" font-size="80" font-weight="700" fill="#1B1F24" text-anchor="start" direction="rtl">چهار رکن</text>
+<rect x="978" y="390" width="10" height="100" rx="0" fill="#0F766E"/>
+<text x="948" y="438" font-family="Vazirmatn" font-size="52" font-weight="700" fill="#1B1F24" text-anchor="start" direction="rtl">شفاف</text>
+<text x="948" y="480" font-family="Vazirmatn" font-size="28" font-weight="400" fill="#5B6470" text-anchor="start" direction="rtl">کل روند دیده می‌شود</text>
+<rect x="978" y="525" width="10" height="100" rx="0" fill="#0F766E"/>
+<text x="948" y="573" font-family="Vazirmatn" font-size="52" font-weight="700" fill="#1B1F24" text-anchor="start" direction="rtl">در دسترس</text>
+<text x="948" y="615" font-family="Vazirmatn" font-size="28" font-weight="400" fill="#5B6470" text-anchor="start" direction="rtl">رایگان و آسان برای فهمیدن</text>
+<rect x="978" y="660" width="10" height="100" rx="0" fill="#0F766E"/>
+<text x="948" y="708" font-family="Vazirmatn" font-size="52" font-weight="700" fill="#1B1F24" text-anchor="start" direction="rtl">اشتراکی</text>
+<text x="948" y="750" font-family="Vazirmatn" font-size="28" font-weight="400" fill="#5B6470" text-anchor="start" direction="rtl">دانش، کد و داده قابل استفاده‌ی دوباره</text>
+<rect x="978" y="795" width="10" height="100" rx="0" fill="#0F766E"/>
+<text x="948" y="843" font-family="Vazirmatn" font-size="52" font-weight="700" fill="#1B1F24" text-anchor="start" direction="rtl">همکارانه</text>
+<text x="948" y="885" font-family="Vazirmatn" font-size="28" font-weight="400" fill="#5B6470" text-anchor="start" direction="rtl">دانش با هم ساخته می‌شود</text></svg>

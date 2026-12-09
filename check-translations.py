@@ -18,8 +18,14 @@ PROMPT09 = "provenance/prompts/09-restructure-site-language-as-setting.md"
 
 
 def h(path):
-    with open(os.path.join(ROOT, path), "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()[:12]
+    """Hash of the source CONTENT only: frontmatter and the provenance footer line
+    are excluded, so metadata edits do not mark translations outdated."""
+    with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+        s = f.read()
+    if path.endswith(".md"):
+        s = re.sub(r"\A---\n.*?\n---\n", "", s, flags=re.S)
+        s = "\n".join(l for l in s.splitlines() if not l.startswith("*Made with AI"))
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()[:12]
 
 
 def unq(v):

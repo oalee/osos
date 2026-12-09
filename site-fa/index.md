@@ -8,7 +8,7 @@ options:
     human_reviewed: false
   translation:
     source: site/index.md
-    source_hash: 76f0fc6886b5
+    source_hash: 2a447a2f9ed1
     status: machine-draft
     translated_by: "AI draft"
     reviewed_by: ""

@@ -8,7 +8,7 @@ options:
     human_reviewed: false
   translation:
     source: site/contribute.md
-    source_hash: bbe9dab18e1c
+    source_hash: 82ee71f59ef0
     status: pending
     translated_by: "AI draft"
     reviewed_by: ""

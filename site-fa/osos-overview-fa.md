@@ -7,7 +7,7 @@ options:
     human_reviewed: false
   translation:
     source: site/projects/osos/osos-overview.md
-    source_hash: 0caa479b6846
+    source_hash: e0a75e46939e
     status: machine-draft
     translated_by: "AI draft"
     reviewed_by: ""

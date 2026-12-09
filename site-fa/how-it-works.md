@@ -8,7 +8,7 @@ options:
     human_reviewed: false
   translation:
     source: site/how-it-works.md
-    source_hash: c8f3722adad5
+    source_hash: 9323dc1cfa1b
     status: machine-draft
     translated_by: "AI draft"
     reviewed_by: ""
