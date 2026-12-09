@@ -366,7 +366,7 @@ def page_md(v, nodes, links, vs, g):
            % (len(chosen), "item" if len(chosen) == 1 else "items", nlinks, v["title"]))
     capped = v["total"] > CAP
     o = ["---\ntitle: \"%s\"\noptions:\n  provenance:\n    made_by: \"AI: claude-sonnet-5-5, coordinated by claude-opus-5-5\"\n"
-         "    prompt: provenance/prompts/PENDING.md\n    human_reviewed: false\n---\n\n" % title, "# %s\n\n" % title]
+         "    prompt: provenance/prompts/32-w6-idea-map-and-project-graph.md\n    human_reviewed: false\n---\n\n" % title, "# %s\n\n" % title]
     signup = ("Sign-up is closed for now, so you cannot add an idea yourself. Ideas reach the author directly, and the author records them here "
               "with credit ([osos/Q-013](decisions.md#q-013)).\n\n")
     if v["key"] == "all":

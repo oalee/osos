@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 20:11+0000\n"
+"POT-Creation-Date: 2026-12-09 20:15+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -3184,6 +3184,37 @@ msgid ""
 "**Consequences:** Every record needs a node. The build fails on dangling "
 "links."
 msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Implemented by: [commits mentioning "
+#| "D-006](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006)"
+msgid ""
+"2026-12-09 partly implemented (idea map built from `site/map/graph.yml`; "
+"commit "
+"[73dcb6a](https://ososcience.duckdns.org/git/osos/osos/commit/73dcb6a))"
+msgstr ""
+"پیاده‌سازی: [کامیت‌هایی که D-006 را نام "
+"می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Implemented by: [commits mentioning "
+#| "D-006](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006)"
+msgid ""
+"Implemented by: partly: the idea map (graph file, validation, SVG views, "
+"landing graph, MCP tools) in commit "
+"[73dcb6a](https://ososcience.duckdns.org/git/osos/osos/commit/73dcb6a); per-"
+"page neighbourhoods are not done yet"
+msgstr ""
+"پیاده‌سازی: [کامیت‌هایی که D-006 را نام "
+"می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006)"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '  - '

@@ -226,3 +226,7 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > how this works? under the hood these 5 projects connect like in the landing page
 
+**2026-12-09T20:11:47**
+
+> but idea map is not connected in landing page...
+
