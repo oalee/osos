@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -21,224 +21,228 @@ msgstr ""
 msgid "How to contribute"
 msgstr "چگونه مشارکت کنیم"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: contribute.md
-msgid ""
-"You can help OSOS at any size, from asking a question to co-writing a paper."
-" Every contribution is credited. This page explains the ways to help, how "
-"credit works, and when a contributor becomes a co-author."
-msgstr ""
+msgid "You can help OSOS at any size, from asking a question to co-writing a paper. Every contribution is credited. This page explains the ways to help, how credit works, and when a contributor becomes a co-author."
+msgstr "می‌توانید در هر اندازه‌ای به اوسوس کمک کنید، از پرسیدن یک سؤال تا هم‌نویسندگی یک مقاله. هر مشارکتی به نام صاحبش ثبت می‌شود. این صفحه راه‌های کمک، شیوه‌ی اعتباردهی و زمانی را که مشارکت‌کننده هم‌نویسنده می‌شود توضیح می‌دهد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: contribute.md
 #, no-wrap
 msgid "Ways to contribute"
-msgstr ""
+msgstr "راه‌های مشارکت"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: contribute.md
-msgid ""
-"We are currently testing writing and review tools. When contribution opens, "
-"you will be able to review, suggest fixes, translate and propose projects "
-"without a GitHub account. The ways to help below describe the planned "
-"process; none of them is open yet."
-msgstr ""
+msgid "We are currently testing writing and review tools. When contribution opens, you will be able to review, suggest fixes, translate and propose projects without a GitHub account. The ways to help below describe the planned process; none of them is open yet."
+msgstr "اکنون ابزارهای نوشتن و بازبینی را آزمایش می‌کنیم. وقتی مشارکت باز شود، می‌توانید بدون حساب گیت‌هاب بازبینی کنید، اصلاح پیشنهاد دهید، ترجمه کنید و پروژه پیشنهاد دهید. راه‌های کمک زیر روند برنامه‌ریزی‌شده را شرح می‌دهند؛ هیچ‌کدام هنوز باز نیست."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: contribute.md
-msgid ""
-"These are listed from smallest to largest. Each step is optional. Start "
-"wherever you like."
-msgstr ""
+msgid "These are listed from smallest to largest. Each step is optional. Start wherever you like."
+msgstr "این‌ها از کوچک‌ترین تا بزرگ‌ترین فهرست شده‌اند. هر گام اختیاری است. از هر جا که دوست دارید شروع کنید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '1. '
 #: contribute.md
-msgid ""
-"**Read and ask a question.** Reading needs no account. Planned: a way to ask"
-" questions on explainers. Good questions show where an explainer is weak. "
-"Authors answer in public."
-msgstr ""
+msgid "**Read and ask a question.** Reading needs no account. Planned: a way to ask questions on explainers. Good questions show where an explainer is weak. Authors answer in public."
+msgstr "**بخوانید و سؤال بپرسید.** خواندن حساب کاربری نمی‌خواهد. برنامه این است که راهی برای پرسیدن سؤال درباره‌ی توضیح‌های ساده باشد. سؤال‌های خوب نشان می‌دهند توضیح کجا ضعیف است. نویسندگان علنی پاسخ می‌دهند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '2. '
 #: contribute.md
-msgid ""
-"**Flag an error.** Tell us about a mistake, a broken link or a claim that "
-"seems wrong. Say what you saw and where."
-msgstr ""
+msgid "**Flag an error.** Tell us about a mistake, a broken link or a claim that seems wrong. Say what you saw and where."
+msgstr "**خطایی را گزارش کنید.** اشتباه، پیوند خراب یا ادعایی را که نادرست به نظر می‌رسد به ما بگویید. بنویسید چه دیدید و کجا."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '3. '
 #: contribute.md
-msgid ""
-"**Comment.** Write on any passage of a paper. Tag your comment as a problem,"
-" a question or a suggestion."
-msgstr ""
+msgid "**Comment.** Write on any passage of a paper. Tag your comment as a problem, a question or a suggestion."
+msgstr "**نظر بنویسید.** روی هر بخش از یک مقاله بنویسید. نظرتان را به‌عنوان مشکل، پرسش یا پیشنهاد برچسب بزنید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '4. '
 #: contribute.md
-msgid ""
-"**Suggest an edit or fix.** Propose new wording or a correction as a "
-"suggested edit. A fix is credited more than a report."
-msgstr ""
+msgid "**Suggest an edit or fix.** Propose new wording or a correction as a suggested edit. A fix is credited more than a report."
+msgstr "**ویرایش یا اصلاح پیشنهاد کنید.** عبارت تازه یا اصلاحی را به‌صورت ویرایش پیشنهادی بدهید. اعتبار اصلاح بیش از گزارش است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '5. '
 #: contribute.md
-msgid ""
-"**Review.** Read a paper in your field and report problems. Reviewers are "
-"invited by email."
-msgstr ""
+msgid "**Review.** Read a paper in your field and report problems. Reviewers are invited by email."
+msgstr "**بازبینی کنید.** مقاله‌ای را در رشته‌ی خودتان بخوانید و مشکل‌ها را گزارش کنید. بازبین‌ها با ایمیل دعوت می‌شوند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '6. '
 #: contribute.md
-msgid ""
-"**Co-author.** Write and edit alongside the authors. See the authorship rule"
-" below."
-msgstr ""
+msgid "**Co-author.** Write and edit alongside the authors. See the authorship rule below."
+msgstr "**هم‌نویسنده شوید.** کنار نویسندگان بنویسید و ویرایش کنید. قاعده‌ی نویسندگی را در زیر ببینید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '7. '
 #: contribute.md
-msgid ""
-"**Run code on data (code-to-data).** Some data is private. You can send code"
-" that runs on it. Only checked, aggregated results come back."
-msgstr ""
+msgid "**Run code on data (code-to-data).** Some data is private. You can send code that runs on it. Only checked, aggregated results come back."
+msgstr "**کد را روی داده اجرا کنید (code-to-data).** بعضی داده‌ها خصوصی‌اند. می‌توانید کدی بفرستید که روی آن‌ها اجرا شود. فقط نتیجه‌های بررسی‌شده و تجمیع‌شده برمی‌گردند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: contribute.md
 #, no-wrap
 msgid "How credit works"
-msgstr ""
+msgstr "اعتباردهی چگونه کار می‌کند"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: contribute.md
-msgid ""
-"Every contribution is recorded in the public process log. The log shows what"
-" you did, when, and who decided what."
-msgstr ""
+msgid "Every contribution is recorded in the public process log. The log shows what you did, when, and who decided what."
+msgstr "هر مشارکت در گزارش روند عمومی ثبت می‌شود. گزارش نشان می‌دهد شما چه کردید، کی، و چه کسی چه تصمیمی گرفت."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Finding a problem is credited."
-msgstr ""
+msgstr "پیدا کردن یک مشکل اعتبار دارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Resolving a problem is credited more."
-msgstr ""
+msgstr "حل یک مشکل اعتبار بیشتری دارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Reviewers are acknowledged by name or pseudonym."
-msgstr ""
+msgstr "بازبین‌ها با نام یا نام مستعارشان قدردانی می‌شوند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "A substantial contribution can lead to an authorship conversation."
-msgstr ""
+msgstr "یک مشارکت اساسی می‌تواند به گفت‌وگو درباره‌ی نویسندگی برسد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: contribute.md
 #, no-wrap
 msgid "Authorship rule (DRAFT, open for discussion)"
-msgstr ""
+msgstr "قاعده‌ی نویسندگی (پیش‌نویس، باز برای بحث)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: contribute.md
 #, no-wrap
-msgid ""
-"**This rule is a draft.** The design lists the authorship rule as an open "
-"question. It will be published and settled through the open process before "
-"anyone is invited. Tell us what you think.\n"
-msgstr ""
+msgid "**This rule is a draft.** The design lists the authorship rule as an open question. It will be published and settled through the open process before anyone is invited. Tell us what you think.\n"
+msgstr "**این قاعده پیش‌نویس است.** در طراحی، قاعده‌ی نویسندگی یک پرسش باز شمرده شده است. پیش از دعوت از هر کسی، از راه روند باز منتشر و نهایی خواهد شد. نظرتان را به ما بگویید.\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: contribute.md
-msgid ""
-"The rule follows the CRediT taxonomy (Contributor Roles Taxonomy). CRediT "
-"names 14 roles:"
-msgstr ""
+msgid "The rule follows the CRediT taxonomy (Contributor Roles Taxonomy). CRediT names 14 roles:"
+msgstr "این قاعده از طبقه‌بندی CRediT (طبقه‌بندی نقش‌های مشارکت‌کننده) پیروی می‌کند. CRediT چهارده نقش را نام می‌برد:"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Conceptualization"
-msgstr ""
+msgstr "مفهوم‌سازی (Conceptualization)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Data curation"
-msgstr ""
+msgstr "مدیریت داده (Data curation)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Formal analysis"
-msgstr ""
+msgstr "تحلیل رسمی (Formal analysis)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Funding acquisition"
-msgstr ""
+msgstr "تأمین مالی (Funding acquisition)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Investigation"
-msgstr ""
+msgstr "پژوهش و بررسی (Investigation)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Methodology"
-msgstr ""
+msgstr "روش‌شناسی (Methodology)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Project administration"
-msgstr ""
+msgstr "مدیریت پروژه (Project administration)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Resources"
-msgstr ""
+msgstr "منابع (Resources)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Software"
-msgstr ""
+msgstr "نرم‌افزار (Software)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Supervision"
-msgstr ""
+msgstr "سرپرستی (Supervision)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Validation"
-msgstr ""
+msgstr "اعتبارسنجی (Validation)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Visualization"
-msgstr ""
+msgstr "بصری‌سازی (Visualization)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Writing – original draft"
-msgstr ""
+msgstr "نوشتن، پیش‌نویس اولیه (Writing – original draft)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Writing – review & editing"
-msgstr ""
+msgstr "نوشتن، بازبینی و ویرایش (Writing – review & editing)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: contribute.md
-msgid ""
-"It also follows common authorship criteria: a substantial contribution, "
-"approval of the final version, and accountability."
-msgstr ""
+msgid "It also follows common authorship criteria: a substantial contribution, approval of the final version, and accountability."
+msgstr "همچنین از معیارهای رایج نویسندگی پیروی می‌کند: مشارکت اساسی، تأیید نسخه‌ی نهایی، و پاسخ‌گویی."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: contribute.md
 #, no-wrap
 msgid "The proposed rule"
-msgstr ""
+msgstr "قاعده‌ی پیشنهادی"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: contribute.md
 #, no-wrap
@@ -251,154 +255,155 @@ msgid ""
 ">\n"
 "> Everyone else who contributed is acknowledged, with the same detail from the log.\n"
 msgstr ""
+"> وقتی هر سه شرط برقرار باشد، به مشارکت‌کننده هم‌نویسندگی پیشنهاد می‌شود:\n"
+">\n"
+"> 1. **مشارکت اساسی.** گزارش روند نشان می‌دهد کاری پذیرفته‌شده در دست‌کم یکی از نقش‌های CRediT انجام شده که پرسش، روش، داده، کد، تحلیل یا نتیجه‌های مقاله را شکل داده است. یعنی یا یک کار بزرگ (تحلیل تازه، مجموعه‌داده، ماژول کد یا بخش بازنویسی‌شده) یا اصلاح‌های پذیرفته‌شده برای دست‌کم سه مشکل جداگانه. نظرها، اصلاح غلط‌های تایپی و تغییر عبارت‌ها به‌تنهایی به حساب نمی‌آیند.\n"
+"> 2. **تأیید.** مشارکت‌کننده نسخه‌ی نهایی را خوانده و تأیید کرده است.\n"
+"> 3. **پاسخ‌گویی.** مشارکت‌کننده می‌پذیرد درباره‌ی بخش خودش به پرسش‌ها و اصلاح‌ها پاسخ دهد و به رفع خطاهایی که بعدها پیدا می‌شوند کمک کند.\n"
+">\n"
+"> از هر کس دیگری که مشارکت کرده، با همان جزئیاتِ گزارش، قدردانی می‌شود.\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: contribute.md
 #, no-wrap
 msgid "How it is checked"
-msgstr ""
+msgstr "چگونه بررسی می‌شود"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
-msgid ""
-"The lead author checks the process log before each published version. Anyone"
-" can see the same log."
-msgstr ""
+msgid "The lead author checks the process log before each published version. Anyone can see the same log."
+msgstr "نویسنده‌ی اصلی پیش از هر نسخه‌ی منتشرشده گزارش روند را بررسی می‌کند. هر کس همان گزارش را می‌بیند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
-msgid ""
-"The offer, or the decision not to offer, is made in writing with the reason."
-" The reason goes in the public record."
-msgstr ""
+msgid "The offer, or the decision not to offer, is made in writing with the reason. The reason goes in the public record."
+msgstr "پیشنهاد، یا تصمیم به پیشنهاد ندادن، مکتوب و با ذکر دلیل گرفته می‌شود. دلیل در سابقه‌ی عمومی می‌آید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
-msgid ""
-"A contributor who disagrees can appeal to someone other than the lead "
-"author."
-msgstr ""
+msgid "A contributor who disagrees can appeal to someone other than the lead author."
+msgstr "مشارکت‌کننده‌ای که مخالف است می‌تواند نزد کسی جز نویسنده‌ی اصلی اعتراض کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "Every author's CRediT roles are listed with the paper."
-msgstr ""
+msgstr "نقش‌های CRediT هر نویسنده همراه مقاله فهرست می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: contribute.md
 #, no-wrap
 msgid "Open points"
-msgstr ""
+msgstr "نکته‌های باز"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
-msgid ""
-"How a pseudonymous contributor fits with journal rules on authorship and "
-"identity is not settled. See the design's open questions."
-msgstr ""
+msgid "How a pseudonymous contributor fits with journal rules on authorship and identity is not settled. See the design's open questions."
+msgstr "اینکه مشارکت‌کننده‌ی با نام مستعار چگونه با قواعد مجله‌ها درباره‌ی نویسندگی و هویت جور می‌شود هنوز روشن نشده است. پرسش‌های باز طراحی را ببینید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: contribute.md
 #, no-wrap
 msgid "Licences"
-msgstr ""
+msgstr "پروانه‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
-msgid ""
-"**Content** (papers, explainers, figures, data we create) is licensed CC BY "
-"4.0. You may share and adapt it with credit."
-msgstr ""
+msgid "**Content** (papers, explainers, figures, data we create) is licensed CC BY 4.0. You may share and adapt it with credit."
+msgstr "**محتوا** (مقاله‌ها، توضیح‌های ساده، شکل‌ها و داده‌هایی که می‌سازیم) با پروانه‌ی CC BY 4.0 منتشر می‌شود. می‌توانید با ذکر منبع آن را به اشتراک بگذارید و تغییر دهید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
-msgid ""
-"**Code** is released under an OSI-approved open-source licence. The licence "
-"is to be chosen."
-msgstr ""
+msgid "**Code** is released under an OSI-approved open-source licence. The licence is to be chosen."
+msgstr "**کد** با پروانه‌ی متن‌بازِ تأییدشده‌ی OSI منتشر می‌شود. پروانه هنوز انتخاب نشده است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: contribute.md
 #, no-wrap
 msgid "Accounts and privacy"
-msgstr ""
+msgstr "حساب‌ها و حریم خصوصی"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "**Reading needs no account.**"
-msgstr ""
+msgstr "**خواندن حساب کاربری نمی‌خواهد.**"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
-msgid ""
-"**Reviewers and co-authors will sign in with email (planned).** Other "
-"options are under consideration."
-msgstr ""
+msgid "**Reviewers and co-authors will sign in with email (planned).** Other options are under consideration."
+msgstr "**بازبین‌ها و هم‌نویسندگان با ایمیل وارد خواهند شد (برنامه‌ریزی‌شده).** گزینه‌های دیگر در دست بررسی است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "**You never need a GitHub account.** You never need to see Git."
-msgstr ""
+msgstr "**هرگز به حساب گیت‌هاب نیاز ندارید.** هرگز لازم نیست Git ببینید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid "**Pseudonyms are allowed.** You do not need to give your real name."
-msgstr ""
+msgstr "**نام مستعار مجاز است.** لازم نیست نام واقعی‌تان را بدهید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: contribute.md
 #, no-wrap
 msgid "How decisions on suggestions are made"
-msgstr ""
+msgstr "تصمیم درباره‌ی پیشنهادها چگونه گرفته می‌شود"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
-msgid ""
-"The authors accept or reject each suggestion. They reply to each one, so the"
-" reason is on record."
-msgstr ""
+msgid "The authors accept or reject each suggestion. They reply to each one, so the reason is on record."
+msgstr "نویسندگان هر پیشنهاد را می‌پذیرند یا رد می‌کنند. به هر کدام پاسخ می‌دهند، پس دلیل ثبت می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
-msgid ""
-"A rejected fix stays visible as an open objection. Readers can see it and "
-"judge for themselves."
-msgstr ""
+msgid "A rejected fix stays visible as an open objection. Readers can see it and judge for themselves."
+msgstr "اصلاح ردشده به‌صورت اعتراض باز دیده می‌شود. خوانندگان می‌توانند آن را ببینند و خودشان قضاوت کنند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
-msgid ""
-"If you disagree with the authors, anyone can fork a paper. A fork is your "
-"own copy, which you can change."
-msgstr ""
+msgid "If you disagree with the authors, anyone can fork a paper. A fork is your own copy, which you can change."
+msgstr "اگر با نویسندگان مخالفید، هر کس می‌تواند مقاله‌ای را شاخه (fork) کند. شاخه نسخه‌ی خودتان است که می‌توانید تغییرش دهید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
-msgid ""
-"Papers are living documents. Each published version is frozen with its own "
-"DOI. A correction becomes a new version with a changelog entry."
-msgstr ""
+msgid "Papers are living documents. Each published version is frozen with its own DOI. A correction becomes a new version with a changelog entry."
+msgstr "مقاله‌ها اسنادی زنده‌اند. هر نسخه‌ی منتشرشده با DOI مخصوص خودش ثابت می‌شود. هر اصلاح یک نسخه‌ی تازه با یادداشت تغییرات می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: contribute.md
 #, no-wrap
 msgid "Before you start"
-msgstr ""
+msgstr "پیش از شروع"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: contribute.md
-msgid ""
-"Please read the [code of conduct](code-of-conduct.md). To see how OSOS "
-"explains itself, read [OSOS explained](projects/osos/osos-explainer.md)."
-msgstr ""
+msgid "Please read the [code of conduct](code-of-conduct.md). To see how OSOS explains itself, read [OSOS explained](projects/osos/osos-explainer.md)."
+msgstr "لطفاً [آیین‌نامه‌ی رفتاری](code-of-conduct.md) را بخوانید. برای دیدن اینکه اوسوس چگونه خودش را توضیح می‌دهد، [توضیح اوسوس](projects/osos/osos-explainer.md) را بخوانید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: contribute.md
 #, no-wrap
-msgid ""
-"*Made with AI (model claude-sonnet-5-5) from [prompt "
-"02](/provenance/prompts/02-write-contribute-and-explainer-content.md) · not "
-"yet reviewed by a person · "
-"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/contribute.md)"
-" · [AI provenance](provenance.md)*\n"
-msgstr ""
+msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 02](/provenance/prompts/02-write-contribute-and-explainer-content.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/contribute.md) · [AI provenance](provenance.md)*\n"
+msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۲](/provenance/prompts/02-write-contribute-and-explainer-content.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/contribute.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

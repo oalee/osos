@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,1099 +12,981 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Full paper: OSOS design document (project #0)"
-msgstr ""
+msgstr "مقاله‌ی کامل: سند طراحی اوسوس (پروژه‌ی شماره‌ی ۰)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"Version 0.1, 2026-12-09. Licensed CC BY 4.0. This document changes through "
-"the open process: each change is a new version, recorded in the [process "
-"log](osos-process-log.md)."
-msgstr ""
+msgid "Version 0.1, 2026-12-09. Licensed CC BY 4.0. This document changes through the open process: each change is a new version, recorded in the [process log](osos-process-log.md)."
+msgstr "نسخه‌ی ۰٫۱، 2026-12-09. با پروانه‌ی CC BY 4.0. این سند از راه روند باز تغییر می‌کند: هر تغییر یک نسخه‌ی تازه است و در [گزارش روند](osos-process-log.md) ثبت می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Summary"
-msgstr ""
+msgstr "خلاصه"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"OSOS is a platform where research is written, reviewed, explained and "
-"reproduced in the open, assembled from existing open-source tools rather "
-"than built from scratch. It has two faces: a **collaborative workspace** for"
-" researchers, and a **public education site** where anyone can learn from "
-"the same work at the depth they choose."
-msgstr ""
+msgid "OSOS is a platform where research is written, reviewed, explained and reproduced in the open, assembled from existing open-source tools rather than built from scratch. It has two faces: a **collaborative workspace** for researchers, and a **public education site** where anyone can learn from the same work at the depth they choose."
+msgstr "اوسوس بستری است که در آن پژوهش در برابر چشم همه نوشته، بازبینی، توضیح داده و بازتولید می‌شود، و از ابزارهای متن‌باز موجود سر هم شده است، نه اینکه از صفر ساخته شود. دو چهره دارد: یک **فضای کار مشترک** برای پژوهشگران، و یک **سایت آموزشی عمومی** که هر کس می‌تواند در آن همان کار را در عمقی که خودش انتخاب می‌کند بیاموزد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Neutral start.** OSOS begins as a general open-science platform. Civic and"
-" democracy work (Openroot) can come later, built on top of it."
-msgstr ""
+msgid "**Neutral start.** OSOS begins as a general open-science platform. Civic and democracy work (Openroot) can come later, built on top of it."
+msgstr "**شروع بی‌طرف.** اوسوس به‌عنوان یک بستر عمومی علم باز آغاز می‌شود. کار مدنی و دموکراسی (اپن‌روت) می‌تواند بعداً روی آن ساخته شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Project #0 is the platform itself.** Its design, decisions and code live "
-"on OSOS and follow the same open process. Project #1 is the thesis paper: an"
-" analysis of propaganda on Twitter around the Woman Life Freedom movement."
-msgstr ""
+msgid "**Project #0 is the platform itself.** Its design, decisions and code live on OSOS and follow the same open process. Project #1 is the thesis paper: an analysis of propaganda on Twitter around the Woman Life Freedom movement."
+msgstr "**پروژه‌ی شماره‌ی ۰ خود بستر است.** طراحی، تصمیم‌ها و کد آن در اوسوس هستند و از همان روند باز پیروی می‌کنند. پروژه‌ی شماره‌ی ۱ مقاله‌ی پایان‌نامه است: تحلیلی درباره‌ی تبلیغات سیاسی در توییتر پیرامون جنبش زن زندگی آزادی."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**It is treated as science.** Hypothesis: writing, reviewing and recording "
-"research in the open improves its quality and makes it more understandable "
-"to the public. The platform's own history is the evidence, and a methodology"
-" paper reports it."
-msgstr ""
+msgid "**It is treated as science.** Hypothesis: writing, reviewing and recording research in the open improves its quality and makes it more understandable to the public. The platform's own history is the evidence, and a methodology paper reports it."
+msgstr "**با آن مثل علم رفتار می‌شود.** فرضیه: نوشتن، بازبینی و ثبت پژوهش در برابر چشم همه کیفیت آن را بهتر می‌کند و آن را برای عموم قابل‌فهم‌تر می‌کند. تاریخچه‌ی خود بستر شاهد است و یک مقاله‌ی روش‌شناسی آن را گزارش می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Credit is explicit.** Contributors can become co-authors. Reviewers are "
-"acknowledged, and resolving a problem counts for more than finding it."
-msgstr ""
+msgid "**Credit is explicit.** Contributors can become co-authors. Reviewers are acknowledged, and resolving a problem counts for more than finding it."
+msgstr "**اعتبار صریح است.** مشارکت‌کنندگان می‌توانند هم‌نویسنده شوند. بازبین‌ها قدردانی می‌شوند و حل یک مشکل بیش از پیدا کردن آن ارزش دارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "OSOS as open science"
-msgstr ""
+msgstr "اوسوس به‌عنوان علم باز"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"OSOS puts into practice the [UNESCO Recommendation on Open "
-"Science](https://aalto.fi/en/open-science-and-research/unesco-"
-"recommendation-on-open-science) (2021), the first internationally agreed "
-"definition of open science. It treats open science as making scientific "
-"knowledge openly available, accessible and reusable for everyone, and "
-"opening the process itself to society."
-msgstr ""
+msgid "OSOS puts into practice the [UNESCO Recommendation on Open Science](https://aalto.fi/en/open-science-and-research/unesco-recommendation-on-open-science) (2021), the first internationally agreed definition of open science. It treats open science as making scientific knowledge openly available, accessible and reusable for everyone, and opening the process itself to society."
+msgstr "اوسوس [توصیه‌نامه‌ی یونسکو درباره‌ی علم باز](https://aalto.fi/en/open-science-and-research/unesco-recommendation-on-open-science) (۲۰۲۱) را به عمل درمی‌آورد، که نخستین تعریف علم باز با توافق بین‌المللی است. علم باز را در دسترس و قابل استفاده‌ی مجدد کردن دانش علمی برای همه، و گشودن خود فرایند به روی جامعه می‌داند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "| UNESCO pillar | What it means | How OSOS does it |\n"
-msgstr ""
+msgstr "| رکن یونسکو | یعنی چه | اوسوس چگونه انجام می‌دهد |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Open scientific knowledge | Open-access publications, open data, open-"
-"source code, open educational resources | Papers, explainers, code and data "
-"are free to read and reuse under open licences (such as CC BY), each version"
-" with a DOI |\n"
-msgstr ""
+msgid "| Open scientific knowledge | Open-access publications, open data, open-source code, open educational resources | Papers, explainers, code and data are free to read and reuse under open licences (such as CC BY), each version with a DOI |\n"
+msgstr "| دانش علمی باز | نشریه‌های دسترسی آزاد، داده‌ی باز، کد متن‌باز، منابع آموزشی باز | مقاله‌ها، توضیح‌های ساده، کد و داده با پروانه‌های باز (مثل CC BY) رایگان قابل خواندن و استفاده‌ی مجدد هستند، هر نسخه با یک DOI |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Open science infrastructures | Shared infrastructure, ideally not-for-"
-"profit, with permanent and unrestricted access | Built from open-source "
-"tools that anyone can self-host; archived on Zenodo; no single owner |\n"
-msgstr ""
+msgid "| Open science infrastructures | Shared infrastructure, ideally not-for-profit, with permanent and unrestricted access | Built from open-source tools that anyone can self-host; archived on Zenodo; no single owner |\n"
+msgstr "| زیرساخت‌های علم باز | زیرساخت مشترک، ترجیحاً غیرانتفاعی، با دسترسی دائمی و بی‌محدودیت | از ابزارهای متن‌باز ساخته شده که هر کس می‌تواند خودش میزبانی کند؛ در Zenodo بایگانی می‌شود؛ مالک واحدی ندارد |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Open engagement of societal actors | Citizens, practitioners and "
-"policymakers take part: citizen science, crowdsourcing, crowdfunding | "
-"Public learners ask questions and flag errors; the ladder of participation; "
-"crowdfunded proposals; deliberation |\n"
-msgstr ""
+msgid "| Open engagement of societal actors | Citizens, practitioners and policymakers take part: citizen science, crowdsourcing, crowdfunding | Public learners ask questions and flag errors; the ladder of participation; crowdfunded proposals; deliberation |\n"
+msgstr "| مشارکت باز کنشگران اجتماعی | شهروندان، فعالان حرفه‌ای و سیاست‌گذاران شرکت می‌کنند: علم شهروندی، جمع‌سپاری، تأمین مالی جمعی | یادگیرندگان عمومی سؤال می‌پرسند و خطا گزارش می‌کنند؛ نردبان مشارکت؛ پیشنهادهای با تأمین مالی جمعی؛ گفت‌وگوی مشورتی |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Open dialogue with other knowledge systems | Including marginalised "
-"scholars, local communities and Indigenous knowledge, with fair sharing of "
-"benefits | Several languages, Persian first; pseudonymous participation; "
-"safe ways for people inside Iran to contribute |\n"
-msgstr ""
+msgid "| Open dialogue with other knowledge systems | Including marginalised scholars, local communities and Indigenous knowledge, with fair sharing of benefits | Several languages, Persian first; pseudonymous participation; safe ways for people inside Iran to contribute |\n"
+msgstr "| گفت‌وگوی باز با دیگر نظام‌های دانش | از جمله پژوهشگران به‌حاشیه‌رانده‌شده، جامعه‌های محلی و دانش بومی، با تقسیم منصفانه‌ی منفعت‌ها | چند زبان، با اولویت فارسی؛ مشارکت با نام مستعار؛ راه‌های امن برای مشارکت افراد داخل ایران | \n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"OSOS also opens the **process**, not only the results. UNESCO lists "
-"transparency, scrutiny, critique and reproducibility among open science "
-"values. On OSOS that means open review, a public process log, and "
-"experiments anyone can rerun."
-msgstr ""
+msgid "OSOS also opens the **process**, not only the results. UNESCO lists transparency, scrutiny, critique and reproducibility among open science values. On OSOS that means open review, a public process log, and experiments anyone can rerun."
+msgstr "اوسوس **فرایند** را هم باز می‌کند، نه فقط نتیجه‌ها را. یونسکو شفافیت، موشکافی، نقد و بازتولیدپذیری را از ارزش‌های علم باز می‌شمارد. در اوسوس این یعنی بازبینی باز، گزارش روند عمومی، و آزمایش‌هایی که هر کس می‌تواند دوباره اجرا کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**FAIR outputs.** Data and results follow the [FAIR "
-"principles](https://www.go-fair.org/fair-principles/): findable (DOIs and "
-"rich metadata), accessible, interoperable (standard formats such as JATS, "
-"LaTeX and notebooks) and reusable (clear licences and provenance). Private "
-"data stays private, but its metadata and code-to-data access are open."
-msgstr ""
+msgid "**FAIR outputs.** Data and results follow the [FAIR principles](https://www.go-fair.org/fair-principles/): findable (DOIs and rich metadata), accessible, interoperable (standard formats such as JATS, LaTeX and notebooks) and reusable (clear licences and provenance). Private data stays private, but its metadata and code-to-data access are open."
+msgstr "**خروجی‌های FAIR.** داده و نتیجه‌ها از [اصول FAIR](https://www.go-fair.org/fair-principles/) پیروی می‌کنند: یافتنی (DOI و فراداده‌ی غنی)، در دسترس، سازگار (قالب‌های استاندارد مثل JATS، LaTeX و نوت‌بوک) و قابل استفاده‌ی مجدد (پروانه‌ها و منشأ روشن). داده‌ی خصوصی خصوصی می‌ماند، اما فراداده و دسترسی code-to-data آن باز است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Accessible to everyone.** No paywall, plain-language explainers at several"
-" levels and in several languages, and pages that work on phones and slow "
-"connections."
-msgstr ""
+msgid "**Accessible to everyone.** No paywall, plain-language explainers at several levels and in several languages, and pages that work on phones and slow connections."
+msgstr "**در دسترس همه.** بدون دیوار پرداخت، توضیح‌های ساده در چند سطح و چند زبان، و صفحه‌هایی که روی تلفن همراه و اتصال کند کار می‌کنند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Collaborative by design.** Anyone can contribute, from a comment to co-"
-"authorship, and every contribution is credited."
-msgstr ""
+msgid "**Collaborative by design.** Anyone can contribute, from a comment to co-authorship, and every contribution is credited."
+msgstr "**مشارکتی از بنیان.** هر کس می‌تواند مشارکت کند، از یک نظر تا هم‌نویسندگی، و هر مشارکتی به نام صاحبش ثبت می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Who it is for"
-msgstr ""
+msgstr "برای چه کسانی"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"OSOS has four kinds of user. The public are not an afterthought: the "
-"education site is the main way most people will meet the work."
-msgstr ""
+msgid "OSOS has four kinds of user. The public are not an afterthought: the education site is the main way most people will meet the work."
+msgstr "اوسوس چهار نوع کاربر دارد. عموم فکر دومی نیستند: سایت آموزشی راه اصلی آشنایی بیشتر مردم با کار است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "| Persona | What they want | Where they work | Account needed |\n"
-msgstr ""
+msgstr "| نقش | چه می‌خواهد | کجا کار می‌کند | حساب لازم است؟ |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| **Author** (you, at first) | Write the paper, run experiments, decide on "
-"suggestions, publish versions | Workspace editor and experiment pages | Yes "
-"|\n"
-msgstr ""
+msgid "| **Author** (you, at first) | Write the paper, run experiments, decide on suggestions, publish versions | Workspace editor and experiment pages | Yes |\n"
+msgstr "| **نویسنده** (در آغاز شما) | نوشتن مقاله، اجرای آزمایش‌ها، تصمیم درباره‌ی پیشنهادها، انتشار نسخه‌ها | ویرایشگر فضای کار و صفحه‌های آزمایش | بله |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| **Co-author / supervisor** | Write and edit alongside the author, guide "
-"the method | Workspace editor | Yes (planned): email, never GitHub |\n"
-msgstr ""
+msgid "| **Co-author / supervisor** | Write and edit alongside the author, guide the method | Workspace editor | Yes (planned): email, never GitHub |\n"
+msgstr "| **هم‌نویسنده / سرپرست** | کنار نویسنده نوشتن و ویرایش کردن، راهنمایی روش | ویرایشگر فضای کار | بله (برنامه‌ریزی‌شده): ایمیل، هرگز گیت‌هاب |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| **Reviewer** (academics in the field) | Comment, report problems, propose "
-"fixes, and get credit for them | Workspace editor, comments and suggestions "
-"| Yes (planned): email |\n"
-msgstr ""
+msgid "| **Reviewer** (academics in the field) | Comment, report problems, propose fixes, and get credit for them | Workspace editor, comments and suggestions | Yes (planned): email |\n"
+msgstr "| **بازبین** (دانشگاهیان این حوزه) | نظر دادن، گزارش مشکل، پیشنهاد اصلاح، و گرفتن اعتبار برای آن‌ها | ویرایشگر فضای کار، نظرها و پیشنهادها | بله (برنامه‌ریزی‌شده): ایمیل |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| **Public learner** (students, journalists, curious readers) | Understand "
-"what was found and why it matters, in plain language, then go deeper if they"
-" like | Public education site | No: reading is open. Optional account to ask"
-" questions or flag errors |\n"
-msgstr ""
+msgid "| **Public learner** (students, journalists, curious readers) | Understand what was found and why it matters, in plain language, then go deeper if they like | Public education site | No: reading is open. Optional account to ask questions or flag errors |\n"
+msgstr "| **یادگیرنده‌ی عمومی** (دانشجویان، روزنامه‌نگاران، خوانندگان کنجکاو) | فهمیدن اینکه چه یافته شده و چرا مهم است، به زبان ساده، و اگر خواستند رفتن به عمق بیشتر | سایت آموزشی عمومی | خیر: خواندن باز است. حساب اختیاری برای پرسیدن سؤال یا گزارش خطا |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 msgid "The public use case shapes the design from day one:"
-msgstr ""
+msgstr "مورد استفاده‌ی عمومی از همان روز اول طراحی را شکل می‌دهد:"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Every project publishes a **plain-language explainer**, reviewed by a human "
-"before release."
-msgstr ""
+msgid "Every project publishes a **plain-language explainer**, reviewed by a human before release."
+msgstr "هر پروژه یک **توضیح ساده** منتشر می‌کند که پیش از انتشار یک انسان بازبینی‌اش کرده است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Readers choose their depth, from a one-line summary to the raw data and "
-"process log."
-msgstr ""
+msgid "Readers choose their depth, from a one-line summary to the raw data and process log."
+msgstr "خوانندگان عمق خود را انتخاب می‌کنند، از یک خلاصه‌ی یک‌خطی تا داده‌ی خام و گزارش روند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Readers can see how the work was made: who reviewed it, which problems were "
-"found, and how they were fixed."
-msgstr ""
+msgid "Readers can see how the work was made: who reviewed it, which problems were found, and how they were fixed."
+msgstr "خوانندگان می‌توانند ببینند کار چگونه ساخته شده: چه کسی بازبینی کرده، چه مشکل‌هایی پیدا شده و چگونه رفع شده‌اند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Readers can **ask a question or flag an error** on the explainer. Good "
-"questions flow back to the authors as input."
-msgstr ""
+msgid "Readers can **ask a question or flag an error** on the explainer. Good questions flow back to the authors as input."
+msgstr "خوانندگان می‌توانند روی توضیح ساده **سؤال بپرسند یا خطایی را گزارش کنند**. سؤال‌های خوب به‌عنوان ورودی به نویسندگان برمی‌گردند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "The layers of an idea"
-msgstr ""
+msgstr "لایه‌های یک ایده"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"*Superseded on 2026-12-09 by the levels × artifacts model, see [How it "
-"works](../../how-it-works.md).*\n"
-msgstr ""
+msgid "*Superseded on 2026-12-09 by the levels × artifacts model, see [How it works](../../how-it-works.md).*\n"
+msgstr "*در 2026-12-09 با مدل سطح‌ها × محصول‌ها جایگزین شد، [چگونه کار می‌کند](../../how-it-works.md) را ببینید.*\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"Every project on OSOS, including OSOS itself, is published as the same six "
-"layers. The public mostly reads layers 1 and 2; researchers work mainly in "
-"layers 3 to 6. Each layer links to the next, so anyone can go as deep as "
-"they want."
-msgstr ""
+msgid "Every project on OSOS, including OSOS itself, is published as the same six layers. The public mostly reads layers 1 and 2; researchers work mainly in layers 3 to 6. Each layer links to the next, so anyone can go as deep as they want."
+msgstr "هر پروژه در اوسوس، از جمله خود اوسوس، در همان شش لایه منتشر می‌شود. عموم بیشتر لایه‌های ۱ و ۲ را می‌خوانند؛ پژوهشگران بیشتر در لایه‌های ۳ تا ۶ کار می‌کنند. هر لایه به لایه‌ی بعد پیوند دارد، پس هر کس می‌تواند تا هر عمقی که می‌خواهد پیش برود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '1. '
 #: projects/osos/osos-paper.md
 msgid "**One-liner:** the claim in a sentence."
-msgstr ""
+msgstr "**خلاصه‌ی یک‌خطی:** ادعا در یک جمله."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '2. '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Explainer:** plain language with visuals, in English and later Farsi and "
-"other languages. This is the education site."
-msgstr ""
+msgid "**Explainer:** plain language with visuals, in English and later Farsi and other languages. This is the education site."
+msgstr "**توضیح ساده:** زبان ساده با تصویر، به انگلیسی و بعداً فارسی و زبان‌های دیگر. این همان سایت آموزشی است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '3. '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Full paper:** written in the workspace editor and exported to the "
-"journal's LaTeX template."
-msgstr ""
+msgid "**Full paper:** written in the workspace editor and exported to the journal's LaTeX template."
+msgstr "**مقاله‌ی کامل:** در ویرایشگر فضای کار نوشته می‌شود و به قالب LaTeX مجله صادر می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '4. '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Method and experiments:** interactive results, parameter choices, "
-"sensitivity checks, and reproducible runs."
-msgstr ""
+msgid "**Method and experiments:** interactive results, parameter choices, sensitivity checks, and reproducible runs."
+msgstr "**روش و آزمایش‌ها:** نتیجه‌های تعاملی، انتخاب پارامترها، بررسی حساسیت، و اجراهای قابل‌بازتولید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '5. '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Data and code:** open where possible. Where the data is private, outsiders"
-" send code that runs on it (code-to-data)."
-msgstr ""
+msgid "**Data and code:** open where possible. Where the data is private, outsiders send code that runs on it (code-to-data)."
+msgstr "**داده و کد:** هر جا ممکن است باز. اگر داده خصوصی باشد، افراد بیرونی کدی می‌فرستند که روی آن اجرا می‌شود (code-to-data)."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '6. '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Process log:** every suggestion, comment, problem, fix and decision, with "
-"who made it and when."
-msgstr ""
+msgid "**Process log:** every suggestion, comment, problem, fix and decision, with who made it and when."
+msgstr "**گزارش روند:** هر پیشنهاد، نظر، مشکل، اصلاح و تصمیم، با اینکه چه کسی و کی آن را انجام داده."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "User flows"
-msgstr ""
+msgstr "روندهای کاربری"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"A reviewer never needs to see Git, and a public reader never needs an "
-"account. Each flow ends with something recorded in the public log."
-msgstr ""
+msgid "A reviewer never needs to see Git, and a public reader never needs an account. Each flow ends with something recorded in the public log."
+msgstr "بازبین هرگز لازم نیست Git ببیند و خواننده‌ی عمومی هرگز به حساب نیاز ندارد. هر روند با چیزی ثبت‌شده در گزارش عمومی پایان می‌یابد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Author"
-msgstr ""
+msgstr "نویسنده"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '1. '
 #: projects/osos/osos-paper.md
 msgid "Writes a section in the editor, with citations from Zotero."
-msgstr ""
+msgstr "یک بخش را در ویرایشگر می‌نویسد، با ارجاع‌هایی از Zotero."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '2. '
 #: projects/osos/osos-paper.md
-msgid ""
-"Links a figure to its experiment page, so readers can open the run behind "
-"it."
-msgstr ""
+msgid "Links a figure to its experiment page, so readers can open the run behind it."
+msgstr "یک شکل را به صفحه‌ی آزمایشش پیوند می‌دهد تا خوانندگان بتوانند اجرای پشت آن را باز کنند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '3. '
 #: projects/osos/osos-paper.md
 msgid "Invites a co-author or reviewers by email."
-msgstr ""
+msgstr "هم‌نویسنده یا بازبین‌ها را با ایمیل دعوت می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '4. '
 #: projects/osos/osos-paper.md
-msgid ""
-"Accepts or rejects suggestions, replying to each so the reason is on record."
-msgstr ""
+msgid "Accepts or rejects suggestions, replying to each so the reason is on record."
+msgstr "پیشنهادها را می‌پذیرد یا رد می‌کند و به هر کدام پاسخ می‌دهد تا دلیل ثبت شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '5. '
 #: projects/osos/osos-paper.md
-msgid ""
-"Publishes a version. It is exported to Git, archived on Zenodo with a DOI, "
-"and the public site and explainer are rebuilt."
-msgstr ""
+msgid "Publishes a version. It is exported to Git, archived on Zenodo with a DOI, and the public site and explainer are rebuilt."
+msgstr "یک نسخه منتشر می‌کند. آن نسخه به Git صادر می‌شود، با DOI در Zenodo بایگانی می‌شود، و سایت عمومی و توضیح ساده دوباره ساخته می‌شوند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Co-author / supervisor"
-msgstr ""
+msgstr "هم‌نویسنده / سرپرست"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '1. '
 #: projects/osos/osos-paper.md
 msgid "Opens the invite link and signs in with email (planned)."
-msgstr ""
+msgstr "پیوند دعوت را باز می‌کند و با ایمیل وارد می‌شود (برنامه‌ریزی‌شده)."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '2. '
 #: projects/osos/osos-paper.md
 msgid "Edits directly, or switches to suggesting mode."
-msgstr ""
+msgstr "مستقیم ویرایش می‌کند، یا به حالت پیشنهاد ویرایش می‌رود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '3. '
 #: projects/osos/osos-paper.md
-msgid ""
-"Comments on any passage, and resolves threads together with the author."
-msgstr ""
+msgid "Comments on any passage, and resolves threads together with the author."
+msgstr "روی هر بخش نظر می‌دهد و رشته‌های نظر را با نویسنده می‌بندد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Reviewer"
-msgstr ""
+msgstr "بازبین"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '2. '
 #: projects/osos/osos-paper.md
 msgid "Reads the paper, with experiment pages one click away."
-msgstr ""
+msgstr "مقاله را می‌خواند، در حالی که صفحه‌های آزمایش یک کلیک دورتر هستند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '3. '
 #: projects/osos/osos-paper.md
-msgid ""
-"Leaves comments, and tags each one as a problem, a question or a suggestion."
-msgstr ""
+msgid "Leaves comments, and tags each one as a problem, a question or a suggestion."
+msgstr "نظر می‌گذارد و هر کدام را به‌عنوان مشکل، پرسش یا پیشنهاد برچسب می‌زند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '4. '
 #: projects/osos/osos-paper.md
 msgid "Proposes a fix as a suggested edit. A fix is credited above a report."
-msgstr ""
+msgstr "اصلاحی را به‌صورت ویرایش پیشنهادی ارائه می‌کند. اعتبار اصلاح بیش از گزارش است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '5. '
 #: projects/osos/osos-paper.md
-msgid ""
-"Sees their contribution listed in the process log and acknowledgements. A "
-"substantial contribution leads to an authorship conversation under the "
-"authorship rule."
-msgstr ""
+msgid "Sees their contribution listed in the process log and acknowledgements. A substantial contribution leads to an authorship conversation under the authorship rule."
+msgstr "مشارکتش را در گزارش روند و قدردانی‌ها فهرست‌شده می‌بیند. یک مشارکت اساسی بر پایه‌ی قاعده‌ی نویسندگی به گفت‌وگو درباره‌ی نویسندگی می‌انجامد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Public learner"
-msgstr ""
+msgstr "یادگیرنده‌ی عمومی"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '1. '
 #: projects/osos/osos-paper.md
-msgid ""
-"Arrives from a share link, search, or a course reading list, with no sign-"
-"in."
-msgstr ""
+msgid "Arrives from a share link, search, or a course reading list, with no sign-in."
+msgstr "از یک پیوند اشتراک، جست‌وجو یا فهرست مطالعه‌ی یک درس می‌رسد، بدون ورود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '2. '
 #: projects/osos/osos-paper.md
 msgid "Reads the one-liner and explainer, with visuals and examples."
-msgstr ""
+msgstr "خلاصه‌ی یک‌خطی و توضیح ساده را، با تصویر و مثال، می‌خواند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '3. '
 #: projects/osos/osos-paper.md
-msgid ""
-"Chooses to go deeper: full paper, interactive experiments, data and code."
-msgstr ""
+msgid "Chooses to go deeper: full paper, interactive experiments, data and code."
+msgstr "تصمیم می‌گیرد عمیق‌تر برود: مقاله‌ی کامل، آزمایش‌های تعاملی، داده و کد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '4. '
 #: projects/osos/osos-paper.md
 msgid "Opens the process log to see how the work was reviewed and corrected."
-msgstr ""
+msgstr "گزارش روند را باز می‌کند تا ببیند کار چگونه بازبینی و اصلاح شده است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '5. '
 #: projects/osos/osos-paper.md
-msgid ""
-"Optionally signs in to ask a question or flag an error on the explainer. "
-"Authors answer in public, and a useful question can become an edit, credited"
-" to the reader."
-msgstr ""
+msgid "Optionally signs in to ask a question or flag an error on the explainer. Authors answer in public, and a useful question can become an edit, credited to the reader."
+msgstr "اگر بخواهد وارد می‌شود تا روی توضیح ساده سؤال بپرسد یا خطایی را گزارش کند. نویسندگان علنی پاسخ می‌دهند و یک سؤال مفید می‌تواند به ویرایشی تبدیل شود که به نام خواننده ثبت می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '6. '
 #: projects/osos/osos-paper.md
 msgid "Cites or shares a specific version using its DOI."
-msgstr ""
+msgstr "با DOI یک نسخه‌ی مشخص را ارجاع می‌دهد یا به اشتراک می‌گذارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Architecture"
-msgstr ""
+msgstr "معماری"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"The editor is where people work; the Git repository is the public record; "
-"everything the public sees is built from that record. The only custom code "
-"is the glue: export on publish, the site build, and the experiment runs."
-msgstr ""
+msgid "The editor is where people work; the Git repository is the public record; everything the public sees is built from that record. The only custom code is the glue: export on publish, the site build, and the experiment runs."
+msgstr "ویرایشگر جایی است که مردم کار می‌کنند؛ مخزن Git سابقه‌ی عمومی است؛ و هر چه عموم می‌بینند از همان سابقه ساخته می‌شود. تنها کدی که خودمان می‌نویسیم همین چسب میان اجزاست: خروجی گرفتن هنگام انتشار، ساخت سایت و اجرای آزمایش‌ها."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"Diagram: authors write in the editor, publishing exports to Git, the site is"
-" rebuilt from Git, and Zenodo gives each released version a DOI."
-msgstr ""
+msgid "Diagram: authors write in the editor, publishing exports to Git, the site is rebuilt from Git, and Zenodo gives each released version a DOI."
+msgstr "نمودار: نویسندگان در ویرایشگر می‌نویسند، انتشار به Git خروجی می‌گیرد، سایت از Git دوباره ساخته می‌شود، و Zenodo به هر نسخه‌ی منتشرشده یک DOI می‌دهد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"Architecture: editor, public record (Git), public site, experiment runs and "
-"Zenodo."
-msgstr ""
+msgid "Architecture: editor, public record (Git), public site, experiment runs and Zenodo."
+msgstr "معماری: ویرایشگر، سابقه‌ی عمومی (Git)، سایت عمومی، اجرای آزمایش‌ها و Zenodo."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Accounts** live in the editor (planned: email, other options considered), "
-"so nobody needs GitHub. Reading the public site needs no account."
-msgstr ""
+msgid "**Accounts** live in the editor (planned: email, other options considered), so nobody needs GitHub. Reading the public site needs no account."
+msgstr "**حساب‌ها** در ویرایشگرند (برنامه‌ریزی‌شده: ایمیل، گزینه‌های دیگر در دست بررسی)، پس هیچ‌کس به گیت‌هاب نیاز ندارد. خواندن سایت عمومی حساب نمی‌خواهد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**A server is needed** for the self-hosted editor. Site builds and "
-"experiment runs can use free CI at first."
-msgstr ""
+msgid "**A server is needed** for the self-hosted editor. Site builds and experiment runs can use free CI at first."
+msgstr "**یک سرور لازم است** برای ویرایشگری که خودمان میزبانی می‌کنیم. ساخت سایت و اجرای آزمایش‌ها در آغاز می‌توانند از CI رایگان استفاده کنند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Backup:** the Git repository, Zenodo, and a local Markdown copy mean no "
-"single service holds the only copy."
-msgstr ""
+msgid "**Backup:** the Git repository, Zenodo, and a local Markdown copy mean no single service holds the only copy."
+msgstr "**پشتیبان‌گیری:** مخزن Git، Zenodo و یک نسخه‌ی Markdown محلی یعنی هیچ سرویسی تنها نسخه را ندارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Governance and transparency"
-msgstr ""
+msgstr "اداره و شفافیت"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"OSOS is run in the open from day one. Its decisions, rules, money and "
-"moderation are public, just like the research on it."
-msgstr ""
+msgid "OSOS is run in the open from day one. Its decisions, rules, money and moderation are public, just like the research on it."
+msgstr "اوسوس از همان روز اول در برابر چشم همه اداره می‌شود. تصمیم‌ها، قواعد، پول و نظارت آن عمومی است، درست مثل پژوهش‌هایی که روی آن انجام می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "| Question | Now (MVP) | Later |\n"
-msgstr ""
+msgstr "| پرسش | اکنون (MVP) | بعدها |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Who owns a project? | Its authors; the lead author is the maintainer | The"
-" same; a project can be handed over or forked |\n"
-msgstr ""
+msgid "| Who owns a project? | Its authors; the lead author is the maintainer | The same; a project can be handed over or forked |\n"
+msgstr "| مالک یک پروژه کیست؟ | نویسندگان آن؛ نویسنده‌ی اصلی نگه‌دارنده است | همین؛ پروژه را می‌شود واگذار یا شاخه (fork) کرد |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Who approves changes to a paper? | Authors accept or reject each "
-"suggestion, and the reason is recorded | A second reviewer signs off before "
-"a new version is published |\n"
-msgstr ""
+msgid "| Who approves changes to a paper? | Authors accept or reject each suggestion, and the reason is recorded | A second reviewer signs off before a new version is published |\n"
+msgstr "| چه کسی تغییرهای مقاله را تأیید می‌کند؟ | نویسندگان هر پیشنهاد را می‌پذیرند یا رد می‌کنند و دلیل ثبت می‌شود | پیش از انتشار نسخه‌ی تازه، بازبین دومی آن را تأیید می‌کند |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Who approves an explainer? | The author plus one human reviewer, before "
-"release | A pool of subject reviewers |\n"
-msgstr ""
+msgid "| Who approves an explainer? | The author plus one human reviewer, before release | A pool of subject reviewers |\n"
+msgstr "| چه کسی توضیح ساده را تأیید می‌کند؟ | نویسنده به‌علاوه‌ی یک بازبین انسانی، پیش از انتشار | گروهی از بازبین‌های متخصص در هر موضوع |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Who runs the platform? | The founder decides, under a published sunset "
-"clause | The community governs through proposals |\n"
-msgstr ""
+msgid "| Who runs the platform? | The founder decides, under a published sunset clause | The community governs through proposals |\n"
+msgstr "| چه کسی بستر را اداره می‌کند؟ | بنیان‌گذار، تحت یک بند غروب منتشرشده | جامعه از راه پیشنهادها آن را اداره می‌کند |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Who moderates? | The founder, under a public code of conduct | Rotating or"
-" elected moderators, with appeals |\n"
-msgstr ""
+msgid "| Who moderates? | The founder, under a public code of conduct | Rotating or elected moderators, with appeals |\n"
+msgstr "| چه کسی نظارت می‌کند؟ | بنیان‌گذار، تحت یک آیین‌نامه‌ی رفتاری عمومی | ناظران چرخشی یا منتخب، همراه با امکان اعتراض |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Keeping papers up to date"
-msgstr ""
+msgstr "به‌روز نگه داشتن مقاله‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Papers are living documents. Each published version is frozen with its own "
-"DOI."
-msgstr ""
+msgid "Papers are living documents. Each published version is frozen with its own DOI."
+msgstr "مقاله‌ها اسنادی زنده‌اند. هر نسخه‌ی منتشرشده با DOI مخصوص خودش ثابت می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"A correction or new result becomes a new version, with a changelog entry "
-"saying what changed and why."
-msgstr ""
+msgid "A correction or new result becomes a new version, with a changelog entry saying what changed and why."
+msgstr "یک اصلاح یا نتیجه‌ی تازه یک نسخه‌ی تازه می‌شود، با یادداشتی در تاریخچه‌ی تغییرها که می‌گوید چه تغییر کرده و چرا."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Older versions show a notice that a newer one exists, and errata are flagged"
-" in place."
-msgstr ""
+msgid "Older versions show a notice that a newer one exists, and errata are flagged in place."
+msgstr "نسخه‌های قدیمی اعلانی نشان می‌دهند که نسخه‌ی جدیدتری هست، و اصلاحیه‌ها همان‌جا علامت می‌خورند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"The journal version is linked as a fixed point, and the living version can "
-"keep improving after it."
-msgstr ""
+msgid "The journal version is linked as a fixed point, and the living version can keep improving after it."
+msgstr "نسخه‌ی مجله به‌عنوان یک نقطه‌ی ثابت پیوند داده می‌شود و نسخه‌ی زنده می‌تواند پس از آن بهتر شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Rejected fixes stay visible as open objections, and anyone can fork a paper "
-"they disagree with."
-msgstr ""
+msgid "Rejected fixes stay visible as open objections, and anyone can fork a paper they disagree with."
+msgstr "اصلاح‌های ردشده به‌صورت اعتراض‌های باز دیده می‌شوند، و هر کس می‌تواند مقاله‌ای را که با آن مخالف است شاخه (fork) کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Authors name successors. A paper whose authors go inactive passes to a "
-"stewardship group in its field."
-msgstr ""
+msgid "Authors name successors. A paper whose authors go inactive passes to a stewardship group in its field."
+msgstr "نویسندگان جانشین تعیین می‌کنند. مقاله‌ای که نویسندگانش غیرفعال شوند به گروهی سرپرست در آن حوزه می‌رسد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Moderation"
-msgstr ""
+msgstr "نظارت"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"A public code of conduct covers what is allowed and what happens if it is "
-"broken. The rules are themselves a document on the platform, changed through"
-" the same open process."
-msgstr ""
+msgid "A public code of conduct covers what is allowed and what happens if it is broken. The rules are themselves a document on the platform, changed through the same open process."
+msgstr "یک آیین‌نامه‌ی رفتاری عمومی می‌گوید چه چیزی مجاز است و اگر نقض شود چه می‌شود. خود قواعد سندی در بستر هستند و با همان روند باز تغییر می‌کنند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Moderate behaviour, not opinions: insults, threats, doxxing and spam are "
-"removed; unpopular positions are not."
-msgstr ""
+msgid "Moderate behaviour, not opinions: insults, threats, doxxing and spam are removed; unpopular positions are not."
+msgstr "رفتار را نظارت می‌کنیم، نه عقیده را: توهین، تهدید، افشای هویت و هرزنامه حذف می‌شود؛ موضع‌های نامحبوب نه."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Hide, don't delete: moderated content is collapsed with a reason, so anyone "
-"can check whether moderation was fair."
-msgstr ""
+msgid "Hide, don't delete: moderated content is collapsed with a reason, so anyone can check whether moderation was fair."
+msgstr "پنهان کنید، حذف نکنید: محتوای نظارت‌شده با ذکر دلیل جمع می‌شود تا هر کس بتواند بررسی کند نظارت منصفانه بوده یا نه."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"AI assists, people decide: AI can flag spam, insults and duplicates, but "
-"every removal or penalty needs a human."
-msgstr ""
+msgid "AI assists, people decide: AI can flag spam, insults and duplicates, but every removal or penalty needs a human."
+msgstr "هوش مصنوعی کمک می‌کند، آدم‌ها تصمیم می‌گیرند: هوش مصنوعی می‌تواند هرزنامه، توهین و موارد تکراری را علامت بزند، اما هر حذف یا جریمه به یک انسان نیاز دارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Every moderation action is logged in public: what was done, why, and by "
-"which role. Personal data is left out."
-msgstr ""
+msgid "Every moderation action is logged in public: what was done, why, and by which role. Personal data is left out."
+msgstr "هر اقدام نظارتی به‌صورت عمومی ثبت می‌شود: چه کاری شد، چرا، و به دست کدام نقش. داده‌ی شخصی در آن نمی‌آید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Anyone affected can appeal. Appeals go to someone other than the original "
-"moderator, later a random panel, and are logged too."
-msgstr ""
+msgid "Anyone affected can appeal. Appeals go to someone other than the original moderator, later a random panel, and are logged too."
+msgstr "هر کس تحت تأثیر قرار گرفته می‌تواند اعتراض کند. اعتراض‌ها نزد کسی جز ناظر اول می‌روند، بعدها نزد یک هیئت تصادفی، و آن‌ها هم ثبت می‌شوند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"No real names are required, and private information posted by mistake is "
-"removed."
-msgstr ""
+msgid "No real names are required, and private information posted by mistake is removed."
+msgstr "نام واقعی لازم نیست، و اطلاعات خصوصی که به اشتباه منتشر شود حذف می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Transparency of the platform itself"
-msgstr ""
+msgstr "شفافیت خود بستر"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"The platform's code, design documents (this one is project #0) and decision "
-"log are public. Each decision links back to where it was made."
-msgstr ""
+msgid "The platform's code, design documents (this one is project #0) and decision log are public. Each decision links back to where it was made."
+msgstr "کد بستر، سندهای طراحی (همین یکی پروژه‌ی شماره‌ی ۰ است) و گزارش تصمیم‌ها عمومی‌اند. هر تصمیم به جایی که در آن گرفته شده پیوند دارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Costs, donations and spending appear in a public ledger from the first euro."
-msgstr ""
+msgid "Costs, donations and spending appear in a public ledger from the first euro."
+msgstr "هزینه‌ها، کمک‌های مالی و مخارج از همان یورو اول در یک دفتر عمومی می‌آیند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "Platform metrics, including the ones in this document, are published."
-msgstr ""
+msgstr "معیارهای بستر، از جمله معیارهای همین سند، منتشر می‌شوند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"AI use is disclosed: every AI-assisted artifact says so, and the AI "
-"conversations that shaped a design are part of the record, after a privacy "
-"pass. Transparency covers the ideas, not the person."
-msgstr ""
+msgid "AI use is disclosed: every AI-assisted artifact says so, and the AI conversations that shaped a design are part of the record, after a privacy pass. Transparency covers the ideas, not the person."
+msgstr "استفاده از هوش مصنوعی اعلام می‌شود: هر محصول ساخته‌شده با کمک هوش مصنوعی این را می‌گوید، و گفت‌وگوهای هوش مصنوعی که طراحی را شکل داده‌اند، پس از بررسی حریم خصوصی، بخشی از سابقه‌اند. شفافیت ایده‌ها را در بر می‌گیرد، نه شخص را."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Tool choices"
-msgstr ""
+msgstr "انتخاب ابزارها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"Fidus Writer is the leading candidate for the editor, and MyST or Quarto for"
-" the public site; both are still to be tested hands-on. The findings below "
-"come from desk research in December 2026."
-msgstr ""
+msgid "Fidus Writer is the leading candidate for the editor, and MyST or Quarto for the public site; both are still to be tested hands-on. The findings below come from desk research in December 2026."
+msgstr "فیدوس رایتر نامزد اصلی ویرایشگر است، و MyST یا Quarto برای سایت عمومی؛ هر دو هنوز باید عملاً آزموده شوند. یافته‌های زیر از پژوهش میزی در دسامبر ۲۰۲۶ می‌آیند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "| Tool | Role | What fits | Concerns | Verdict |\n"
-msgstr ""
+msgstr "| ابزار | نقش | چه چیزی می‌خواند | نگرانی‌ها | داوری |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| [Fidus Writer](https://www.fiduswriter.org/) | Workspace editor | Open "
-"source and self-hosted. Real-time co-writing, threaded comments, suggested "
-"edits, Zotero/BibTeX citations. Exports LaTeX, JATS, PDF, DOCX. [Version "
-"4.1](https://www.fiduswriter.org/2026/06/11/fidus-writer-4-1-everything-"
-"that-was-still-missing/) (June 2026) pushes documents to [GitHub, GitLab, "
-"Forgejo or Gitea](https://www.fiduswriter.org/2026/06/16/from-books-to-any-"
-"document-git-repository-export-in-fidus-writer-4-1/) | LaTeX export quality "
-"untested. ORCID login unconfirmed. Self-hosting needs maintenance | Lead "
-"candidate |\n"
-msgstr ""
+msgid "| [Fidus Writer](https://www.fiduswriter.org/) | Workspace editor | Open source and self-hosted. Real-time co-writing, threaded comments, suggested edits, Zotero/BibTeX citations. Exports LaTeX, JATS, PDF, DOCX. [Version 4.1](https://www.fiduswriter.org/2026/06/11/fidus-writer-4-1-everything-that-was-still-missing/) (June 2026) pushes documents to [GitHub, GitLab, Forgejo or Gitea](https://www.fiduswriter.org/2026/06/16/from-books-to-any-document-git-repository-export-in-fidus-writer-4-1/) | LaTeX export quality untested. ORCID login unconfirmed. Self-hosting needs maintenance | Lead candidate |\n"
+msgstr "| [Fidus Writer](https://www.fiduswriter.org/) | ویرایشگر فضای کار | متن‌باز و خودمیزبان. نوشتن هم‌زمان، نظرهای رشته‌ای، ویرایش پیشنهادی، ارجاع Zotero/BibTeX. خروجی LaTeX، JATS، PDF، DOCX. [نسخه‌ی 4.1](https://www.fiduswriter.org/2026/06/11/fidus-writer-4-1-everything-that-was-still-missing/) (ژوئن ۲۰۲۶) سندها را به [GitHub، GitLab، Forgejo یا Gitea](https://www.fiduswriter.org/2026/06/16/from-books-to-any-document-git-repository-export-in-fidus-writer-4-1/) می‌فرستد | کیفیت خروجی LaTeX آزموده نشده. ورود با ORCID تأیید نشده. خودمیزبانی نگه‌داری می‌خواهد | نامزد اصلی |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| [MyST (mystmd)](https://mystmd.org/guide) | Public site, experiment pages "
-"| Backed by Project Jupyter. Turns Markdown and notebooks into websites, "
-"LaTeX and PDF, with [templates for over 400 "
-"journals](https://pypi.org/project/mystmd/) | No collaborative editor | "
-"Candidate for the public face |\n"
-msgstr ""
+msgid "| [MyST (mystmd)](https://mystmd.org/guide) | Public site, experiment pages | Backed by Project Jupyter. Turns Markdown and notebooks into websites, LaTeX and PDF, with [templates for over 400 journals](https://pypi.org/project/mystmd/) | No collaborative editor | Candidate for the public face |\n"
+msgstr "| [MyST (mystmd)](https://mystmd.org/guide) | سایت عمومی، صفحه‌های آزمایش | پشتیبانی پروژه‌ی Jupyter. Markdown و نوت‌بوک را به وب‌سایت، LaTeX و PDF تبدیل می‌کند، با [قالب برای بیش از ۴۰۰ مجله](https://pypi.org/project/mystmd/) | ویرایشگر مشترک ندارد | نامزد چهره‌ی عمومی |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Quarto | Public site, experiment pages | Mature, widely used; interactive "
-"figures and journal formats | Overlaps with MyST; pick one | Alternative to "
-"MyST |\n"
-msgstr ""
+msgid "| Quarto | Public site, experiment pages | Mature, widely used; interactive figures and journal formats | Overlaps with MyST; pick one | Alternative to MyST |\n"
+msgstr "| Quarto | سایت عمومی، صفحه‌های آزمایش | پخته و پرکاربرد؛ شکل‌های تعاملی و قالب‌های مجله | با MyST هم‌پوشانی دارد؛ یکی را برگزینید | جایگزین MyST |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| [Overleaf](https://docs.overleaf.com/getting-started/free-and-premium-"
-"plans/premium-features) | LaTeX-only co-authors | Familiar to academics | "
-"Track changes is paid on overleaf.com; the self-hosted Community Edition "
-"appears to lack comments | Optional, not the core |\n"
-msgstr ""
+msgid "| [Overleaf](https://docs.overleaf.com/getting-started/free-and-premium-plans/premium-features) | LaTeX-only co-authors | Familiar to academics | Track changes is paid on overleaf.com; the self-hosted Community Edition appears to lack comments | Optional, not the core |\n"
+msgstr "| [Overleaf](https://docs.overleaf.com/getting-started/free-and-premium-plans/premium-features) | هم‌نویسندگان فقط‌LaTeX | برای دانشگاهیان آشناست | پیگیری تغییرها در overleaf.com پولی است؛ نسخه‌ی خودمیزبان Community Edition ظاهراً نظر ندارد | اختیاری، نه هسته |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| [PubPub](https://www.knowledgefutures.org/updates/2025-06-update/) | Was a"
-" whole-platform option | Built for open science communities | Legacy becomes"
-" read-only after 31 Dec 2026; hosted Platform paused "
-"([FAQ](https://help.knowledgefutures.org/migration-faq)) | Ruled out |\n"
-msgstr ""
+msgid "| [PubPub](https://www.knowledgefutures.org/updates/2025-06-update/) | Was a whole-platform option | Built for open science communities | Legacy becomes read-only after 31 Dec 2026; hosted Platform paused ([FAQ](https://help.knowledgefutures.org/migration-faq)) | Ruled out |\n"
+msgstr "| [PubPub](https://www.knowledgefutures.org/updates/2025-06-update/) | زمانی گزینه‌ی یک بستر کامل بود | برای جامعه‌های علم باز ساخته شده | نسخه‌ی قدیمی پس از 31 دسامبر 2026 فقط‌خواندنی می‌شود؛ بستر میزبانی‌شده متوقف شده ([پرسش‌های متداول](https://help.knowledgefutures.org/migration-faq)) | کنار گذاشته شد |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| [Oleafly](https://github.com/Oleafly/Oleafly) | Editor alternative | Open "
-"source, live collaboration and comments, LaTeX, Quarto, Markdown | New; "
-"maturity unknown | Watch |\n"
-msgstr ""
+msgid "| [Oleafly](https://github.com/Oleafly/Oleafly) | Editor alternative | Open source, live collaboration and comments, LaTeX, Quarto, Markdown | New; maturity unknown | Watch |\n"
+msgstr "| [Oleafly](https://github.com/Oleafly/Oleafly) | جایگزین ویرایشگر | متن‌باز، همکاری زنده و نظر، LaTeX، Quarto، Markdown | تازه؛ بلوغ نامعلوم | زیر نظر |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Zenodo | Archive | Free DOIs for each version, linked to Git releases | "
-"None significant | Adopt |\n"
-msgstr ""
+msgid "| Zenodo | Archive | Free DOIs for each version, linked to Git releases | None significant | Adopt |\n"
+msgstr "| Zenodo | بایگانی | DOI رایگان برای هر نسخه، وصل به انتشارهای Git | چیز مهمی نیست | به‌کار گرفته شود |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "MVP and test plan"
-msgstr ""
+msgstr "MVP و طرح آزمون"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"The MVP is done when the supervisor has reviewed a draft of the thesis paper"
-" inside the editor, and a public explainer of it is live. Almost everything "
-"is configuration of existing tools; the only custom work is the glue between"
-" them."
-msgstr ""
+msgid "The MVP is done when the supervisor has reviewed a draft of the thesis paper inside the editor, and a public explainer of it is live. Almost everything is configuration of existing tools; the only custom work is the glue between them."
+msgstr "MVP وقتی تمام است که سرپرست پیش‌نویس مقاله‌ی پایان‌نامه را داخل ویرایشگر بازبینی کرده باشد و یک توضیح ساده‌ی عمومی از آن زنده باشد. تقریباً همه‌چیز پیکربندی ابزارهای موجود است؛ تنها کار سفارشی چسب میان آن‌هاست."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Step 1: hands-on test of Fidus Writer (local, Docker)"
-msgstr ""
+msgstr "گام ۱: آزمون عملی فیدوس رایتر (محلی، Docker)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "[ ] Write one section of the paper, with citations and an equation."
-msgstr ""
+msgstr "[ ] یک بخش از مقاله را با ارجاع و یک فرمول بنویسید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[ ] A second account comments and suggests edits; the author accepts and "
-"rejects them."
-msgstr ""
+msgid "[ ] A second account comments and suggests edits; the author accepts and rejects them."
+msgstr "[ ] حساب دوم نظر و ویرایش پیشنهاد می‌کند؛ نویسنده آن‌ها را می‌پذیرد و رد می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "[ ] Export to LaTeX with a journal template and compile it."
-msgstr ""
+msgstr "[ ] خروجی LaTeX با یک قالب مجله بگیرید و آن را کامپایل کنید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "[ ] Export the document to a Git repository."
-msgstr ""
+msgstr "[ ] سند را به یک مخزن Git صادر کنید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "[ ] Check whether ORCID login can be enabled."
-msgstr ""
+msgstr "[ ] بررسی کنید ورود با ORCID را می‌شود فعال کرد یا نه."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"If Fidus Writer fails a test that matters, try Oleafly next, then a custom "
-"editor built on Tiptap and Yjs."
-msgstr ""
+msgid "If Fidus Writer fails a test that matters, try Oleafly next, then a custom editor built on Tiptap and Yjs."
+msgstr "اگر فیدوس رایتر در آزمونی که اهمیت دارد رد شود، بعد Oleafly را امتحان می‌کنیم، سپس یک ویرایشگر سفارشی بر پایه‌ی Tiptap و Yjs."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Step 2: the MVP"
-msgstr ""
+msgstr "گام ۲: MVP"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[ ] Self-host the editor with email login, plus ORCID if Step 1 confirms it "
-"works."
-msgstr ""
+msgid "[ ] Self-host the editor with email login, plus ORCID if Step 1 confirms it works."
+msgstr "[ ] ویرایشگر را با ورود ایمیلی میزبانی کنید، و ORCID را هم اگر گام ۱ تأیید کند کار می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[ ] Put project #0 (this design) and project #1 (the Woman Life Freedom "
-"propaganda paper) in it."
-msgstr ""
+msgid "[ ] Put project #0 (this design) and project #1 (the Woman Life Freedom propaganda paper) in it."
+msgstr "[ ] پروژه‌ی شماره‌ی ۰ (همین طراحی) و پروژه‌ی شماره‌ی ۱ (مقاله‌ی پروپاگاندای زن زندگی آزادی) را در آن بگذارید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "[ ] Public repo for each project, filled from the editor's Git export."
-msgstr ""
+msgstr "[ ] برای هر پروژه یک مخزن عمومی، پرشده از خروجی Git ویرایشگر."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[ ] Public site built with MyST or Quarto: one-liner, explainer, paper, "
-"experiment pages, process log."
-msgstr ""
+msgid "[ ] Public site built with MyST or Quarto: one-liner, explainer, paper, experiment pages, process log."
+msgstr "[ ] سایت عمومی با MyST یا Quarto ساخته شود: خلاصه‌ی یک‌خطی، توضیح ساده، مقاله، صفحه‌های آزمایش، گزارش روند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "[ ] Zenodo linked to the repo, so each release gets a DOI."
-msgstr ""
+msgstr "[ ] Zenodo به مخزن وصل شود تا هر انتشار یک DOI بگیرد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "[ ] A \"How to contribute\" page with the authorship and credit rule."
-msgstr ""
+msgstr "[ ] صفحه‌ی «چگونه مشارکت کنیم» با قاعده‌ی نویسندگی و اعتباردهی."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "[ ] Invite the supervisor, then two or three academics in the field."
-msgstr ""
+msgstr "[ ] سرپرست را دعوت کنید، سپس دو یا سه دانشگاهی در این حوزه را."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"**Gate:** the supervisor completes one review round in the editor, and at "
-"least one reader outside academia says the explainer makes sense.\n"
-msgstr ""
+msgid "**Gate:** the supervisor completes one review round in the editor, and at least one reader outside academia says the explainer makes sense.\n"
+msgstr "**دروازه:** سرپرست یک دور بازبینی را در ویرایشگر کامل کند، و دست‌کم یک خواننده‌ی بیرون از دانشگاه بگوید توضیح ساده معنا دارد.\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "What to measure"
-msgstr ""
+msgstr "چه چیزی را بسنجیم"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"These metrics test project #0's hypothesis, so they are logged from the "
-"first review round. They become the evidence for the methodology paper."
-msgstr ""
+msgid "These metrics test project #0's hypothesis, so they are logged from the first review round. They become the evidence for the methodology paper."
+msgstr "این معیارها فرضیه‌ی پروژه‌ی شماره‌ی ۰ را می‌آزمایند، پس از نخستین دور بازبینی ثبت می‌شوند. آن‌ها شواهد مقاله‌ی روش‌شناسی خواهند بود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "| Area | Metric |\n"
-msgstr ""
+msgstr "| حوزه | معیار |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Review | Suggestions made, accepted and rejected; time from suggestion to "
-"decision |\n"
-msgstr ""
+msgid "| Review | Suggestions made, accepted and rejected; time from suggestion to decision |\n"
+msgstr "| بازبینی | پیشنهادهای داده‌شده، پذیرفته‌شده و ردشده؛ زمان از پیشنهاد تا تصمیم |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Contribution | Problems reported versus problems resolved, per contributor"
-" |\n"
-msgstr ""
+msgid "| Contribution | Problems reported versus problems resolved, per contributor |\n"
+msgstr "| مشارکت | مشکل‌های گزارش‌شده در برابر مشکل‌های حل‌شده، به تفکیک مشارکت‌کننده |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "| Quality | Errors found before versus after publication |\n"
-msgstr ""
+msgstr "| کیفیت | خطاهای یافت‌شده پیش از انتشار در برابر پس از آن |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Reproducibility | Share of figures linked to a run that can be repeated "
-"|\n"
-msgstr ""
+msgid "| Reproducibility | Share of figures linked to a run that can be repeated |\n"
+msgstr "| بازتولیدپذیری | سهم شکل‌هایی که به اجرایی قابل‌تکرار وصل‌اند |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Public learning | Visitors by layer reached (one-liner to data), questions"
-" asked, questions that led to an edit |\n"
-msgstr ""
+msgid "| Public learning | Visitors by layer reached (one-liner to data), questions asked, questions that led to an edit |\n"
+msgstr "| یادگیری عمومی | بازدیدکنندگان به تفکیک لایه‌ی رسیده‌شده (از خلاصه‌ی یک‌خطی تا داده)، پرسش‌های پرسیده‌شده، پرسش‌هایی که به ویرایش انجامید |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Reviewer experience | Short survey after each review round: was it easier "
-"or harder than email, Word or Overleaf? |\n"
-msgstr ""
+msgid "| Reviewer experience | Short survey after each review round: was it easier or harder than email, Word or Overleaf? |\n"
+msgstr "| تجربه‌ی بازبین | نظرسنجی کوتاه پس از هر دور بازبینی: آیا از ایمیل، Word یا Overleaf آسان‌تر بود یا سخت‌تر؟ |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Vision and extensions"
-msgstr ""
+msgstr "چشم‌انداز و گسترش‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"In the long run, OSOS becomes a public commons for thinking, deciding and "
-"acting together, owned by no single company or state. Everything below is "
-"direction, not an MVP promise. Each extension starts only after the previous"
-" gate is met and a cheap test shows people need it."
-msgstr ""
+msgid "In the long run, OSOS becomes a public commons for thinking, deciding and acting together, owned by no single company or state. Everything below is direction, not an MVP promise. Each extension starts only after the previous gate is met and a cheap test shows people need it."
+msgstr "در درازمدت اوسوس به یک دارایی عمومی مشترک برای با هم اندیشیدن، تصمیم گرفتن و عمل کردن تبدیل می‌شود، که مالک آن هیچ شرکت یا دولتی نیست. هر چه در ادامه می‌آید جهت است، نه وعده‌ی MVP. هر گسترش فقط پس از رسیدن به دروازه‌ی پیشین و نشان دادن یک آزمون ارزان از نیاز مردم آغاز می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Linked knowledge"
-msgstr ""
+msgstr "دانش پیوندخورده"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**A graph, not a library.** Items have types: problem, idea, claim, "
-"evidence, paper, plan, action. Links have types: *addresses*, *supports*, "
-"*contradicts*, *relies on*, *forks from*, *implements*. Items are linked "
-"rather than forced into one pipeline: an idea can stand alone and later be "
-"tagged as addressing a problem."
-msgstr ""
+msgid "**A graph, not a library.** Items have types: problem, idea, claim, evidence, paper, plan, action. Links have types: *addresses*, *supports*, *contradicts*, *relies on*, *forks from*, *implements*. Items are linked rather than forced into one pipeline: an idea can stand alone and later be tagged as addressing a problem."
+msgstr "**یک گراف، نه یک کتابخانه.** موارد نوع دارند: مشکل، ایده، ادعا، شاهد، مقاله، طرح، اقدام. پیوندها هم نوع دارند: *می‌پردازد به*، *پشتیبانی می‌کند از*، *نقض می‌کند*، *متکی است به*، *شاخه شده از*، *پیاده می‌کند*. موارد به هم پیوند می‌خورند و در یک خط لوله‌ی واحد مجبور نمی‌شوند: یک ایده می‌تواند تنها باشد و بعداً برچسب «پرداختن به یک مشکل» بخورد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Evidence bank.** Every claim shows how strong its support is now, rated "
-"with an existing standard such as GRADE. A claim with no evidence is visibly"
-" marked as unsupported. When new evidence arrives, everything that relies on"
-" that claim is flagged for review."
-msgstr ""
+msgid "**Evidence bank.** Every claim shows how strong its support is now, rated with an existing standard such as GRADE. A claim with no evidence is visibly marked as unsupported. When new evidence arrives, everything that relies on that claim is flagged for review."
+msgstr "**بانک شواهد.** هر ادعا نشان می‌دهد پشتیبانی از آن اکنون چقدر قوی است، با استانداردی موجود مثل GRADE رتبه‌بندی‌شده. ادعای بدون شاهد آشکارا «بدون پشتوانه» علامت می‌خورد. وقتی شاهد تازه برسد، هر چه به آن ادعا متکی است برای بازبینی علامت می‌خورد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Living consensus pages.** Community-kept \"state of knowledge\" pages, "
-"modelled on Cochrane living reviews, that cite original papers and change as"
-" evidence changes. Minority views stay visible."
-msgstr ""
+msgid "**Living consensus pages.** Community-kept \"state of knowledge\" pages, modelled on Cochrane living reviews, that cite original papers and change as evidence changes. Minority views stay visible."
+msgstr "**صفحه‌های اجماع زنده.** صفحه‌های «وضعیت دانش» که جامعه نگه می‌دارد، به الگوی بازبینی‌های زنده‌ی Cochrane، که به مقاله‌های اصلی ارجاع می‌دهند و با تغییر شواهد تغییر می‌کنند. دیدگاه‌های اقلیت دیده می‌شوند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Facts and values stay apart.** Evidence can say what a policy will likely "
-"cause; it cannot say what people should want. Value questions go to "
-"deliberation."
-msgstr ""
+msgid "**Facts and values stay apart.** Evidence can say what a policy will likely cause; it cannot say what people should want. Value questions go to deliberation."
+msgstr "**واقعیت‌ها و ارزش‌ها جدا می‌مانند.** شاهد می‌تواند بگوید یک سیاست احتمالاً چه پیامدی دارد؛ نمی‌تواند بگوید مردم باید چه بخواهند. پرسش‌های ارزشی به گفت‌وگوی مشورتی می‌روند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Public Q&A** on every paper and project. Repeated questions show where an "
-"explainer is weak, and a strong unanswered question can become a new "
-"problem."
-msgstr ""
+msgid "**Public Q&A** on every paper and project. Repeated questions show where an explainer is weak, and a strong unanswered question can become a new problem."
+msgstr "**پرسش و پاسخ عمومی** روی هر مقاله و پروژه. پرسش‌های تکراری نشان می‌دهند توضیح ساده کجا ضعیف است، و یک پرسش قوی بی‌پاسخ می‌تواند به مشکلی تازه تبدیل شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "The history of what we know"
-msgstr ""
+msgstr "تاریخچه‌ی آنچه می‌دانیم"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"OSOS shows science as it really works: provisional and self-correcting. "
-"Every claim has a visible history, so anyone can see when a new argument or "
-"criticism appeared, when it was answered or accepted, and how certain we are"
-" today."
-msgstr ""
+msgid "OSOS shows science as it really works: provisional and self-correcting. Every claim has a visible history, so anyone can see when a new argument or criticism appeared, when it was answered or accepted, and how certain we are today."
+msgstr "اوسوس علم را همان‌طور که واقعاً کار می‌کند نشان می‌دهد: موقتی و خوداصلاح‌گر. هر ادعا تاریخچه‌ای دیدنی دارد، پس هر کس می‌تواند ببیند چه زمانی استدلال یا نقد تازه‌ای آمد، چه زمانی پاسخ داده یا پذیرفته شد، و امروز چقدر مطمئن هستیم."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Claim timeline.** Each claim lists its events in order: first proposed, "
-"evidence added, criticism raised, criticism answered or accepted, certainty "
-"changed. Each event links to its source and to the people who made it."
-msgstr ""
+msgid "**Claim timeline.** Each claim lists its events in order: first proposed, evidence added, criticism raised, criticism answered or accepted, certainty changed. Each event links to its source and to the people who made it."
+msgstr "**خط زمان ادعا.** هر ادعا رویدادهایش را به ترتیب فهرست می‌کند: نخستین پیشنهاد، افزوده شدن شاهد، مطرح شدن نقد، پاسخ یا پذیرش نقد، تغییر اطمینان. هر رویداد به منبعش و به افرادی که آن را ساخته‌اند پیوند دارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**A certainty rating, modelled on the IPCC.** The IPCC rates findings on two"
-" separate scales, [evidence and "
-"agreement](https://www.ipcc.ch/site/assets/uploads/2017/08/AR5_Uncertainty_Guidance_Note.pdf)."
-" Evidence is limited, medium or robust; agreement is low, medium or high. "
-"Together they give a confidence level from very low to very high. Where the "
-"evidence allows numbers, a likelihood is added: *likely* means at least 66%,"
-" *very likely* at least 90%, *extremely likely* at least 95%, *virtually "
-"certain* at least 99%."
-msgstr ""
+msgid "**A certainty rating, modelled on the IPCC.** The IPCC rates findings on two separate scales, [evidence and agreement](https://www.ipcc.ch/site/assets/uploads/2017/08/AR5_Uncertainty_Guidance_Note.pdf). Evidence is limited, medium or robust; agreement is low, medium or high. Together they give a confidence level from very low to very high. Where the evidence allows numbers, a likelihood is added: *likely* means at least 66%, *very likely* at least 90%, *extremely likely* at least 95%, *virtually certain* at least 99%."
+msgstr "**رتبه‌ی اطمینان، به الگوی IPCC.** IPCC یافته‌ها را روی دو مقیاس جدا رتبه می‌دهد، [شاهد و توافق](https://www.ipcc.ch/site/assets/uploads/2017/08/AR5_Uncertainty_Guidance_Note.pdf). شاهد محدود، متوسط یا استوار است؛ توافق کم، متوسط یا زیاد است. با هم سطح اطمینانی از بسیار کم تا بسیار زیاد می‌دهند. هر جا شاهد اجازه‌ی عدد بدهد، یک احتمال هم افزوده می‌شود: *محتمل* یعنی دست‌کم ۶۶٪، *بسیار محتمل* دست‌کم ۹۰٪، *به‌شدت محتمل* دست‌کم ۹۵٪، *تقریباً قطعی* دست‌کم ۹۹٪."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Every rating is traceable.** It shows who assessed it, when, and why: the "
-"IPCC calls this a traceable account. A rating can be challenged like any "
-"other claim."
-msgstr ""
+msgid "**Every rating is traceable.** It shows who assessed it, when, and why: the IPCC calls this a traceable account. A rating can be challenged like any other claim."
+msgstr "**هر رتبه قابل‌ردیابی است.** نشان می‌دهد چه کسی، کی و چرا آن را سنجیده: IPCC این را گزارش قابل‌ردیابی می‌نامد. یک رتبه را مثل هر ادعای دیگری می‌شود به چالش کشید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "**Three measures, never mixed.**"
-msgstr ""
+msgstr "**سه سنجه که هرگز با هم قاطی نمی‌شوند.**"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '    - '
 #: projects/osos/osos-paper.md
 msgid "*Certainty:* how strong the evidence is, assessed by reviewers."
-msgstr ""
+msgstr "*اطمینان:* شاهد چقدر قوی است، که بازبین‌ها می‌سنجند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '    - '
 #: projects/osos/osos-paper.md
-msgid ""
-"*Expert agreement:* how many researchers in the field agree, from surveys or"
-" signed positions."
-msgstr ""
+msgid "*Expert agreement:* how many researchers in the field agree, from surveys or signed positions."
+msgstr "*توافق متخصصان:* چند پژوهشگر در این حوزه موافق‌اند، از پیمایش‌ها یا موضع‌های امضاشده."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '    - '
 #: projects/osos/osos-paper.md
 msgid "*Public opinion:* how many people agree, from Pol.is rounds."
-msgstr ""
+msgstr "*نظر عمومی:* چند نفر موافق‌اند، از دورهای Pol.is."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
@@ -1113,551 +995,498 @@ msgid ""
 "- **Open questions stay open.** Contested claims show both sides and what evidence would settle them.\n"
 "- **A view per field:** what is known, what is contested and what is still open, and how that has changed over time.\n"
 msgstr ""
+"    محبوبیت هرگز رتبه‌ی اطمینان را تغییر نمی‌دهد. فاصله میان متخصصان و عموم خودش مفید است: نشان می‌دهد کجا به توضیح ساده نیاز هست.\n"
+"- **پرسش‌های باز باز می‌مانند.** ادعاهای مناقشه‌برانگیز هر دو طرف را نشان می‌دهند، و اینکه چه شاهدی آن‌ها را فیصله می‌دهد.\n"
+"- **یک نما برای هر حوزه:** چه چیزی دانسته شده، چه چیزی مورد مناقشه است و چه چیزی هنوز باز است، و این در طول زمان چگونه تغییر کرده است.\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"Climate change shows what such a timeline looks like. The IPCC's statement "
-"on human-caused warming grew stronger as evidence accumulated ([Carbon "
-"Brief](https://www.carbonbrief.org/ipcc-how-the-ar6-wg1-summary-for-"
-"policymakers-compares-to-its-predecessor), "
-"[Axios](https://www.axios.com/2021/08/10/ipcc-climate-report-global-warming-"
-"climate-change)):"
-msgstr ""
+msgid "Climate change shows what such a timeline looks like. The IPCC's statement on human-caused warming grew stronger as evidence accumulated ([Carbon Brief](https://www.carbonbrief.org/ipcc-how-the-ar6-wg1-summary-for-policymakers-compares-to-its-predecessor), [Axios](https://www.axios.com/2021/08/10/ipcc-climate-report-global-warming-climate-change)):"
+msgstr "تغییر اقلیم نشان می‌دهد چنین خط زمانی چه شکلی است. گزارش‌های IPCC درباره‌ی نقش انسان در گرمایش با انباشته‌شدن شواهد قوی‌تر شد ([Carbon Brief](https://www.carbonbrief.org/ipcc-how-the-ar6-wg1-summary-for-policymakers-compares-to-its-predecessor)، [Axios](https://www.axios.com/2021/08/10/ipcc-climate-report-global-warming-climate-change)):"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "| Year | IPCC report | Human influence on warming |\n"
-msgstr ""
+msgstr "| سال | گزارش IPCC | تأثیر انسان بر گرمایش |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "| 2021 | AR6 | \"Unequivocal\" |\n"
-msgstr ""
+msgstr "| ۲۰۲۱ | AR6 | «بی‌تردید» |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "| 2013 | AR5 | Extremely likely the dominant cause (at least 95%) |\n"
-msgstr ""
+msgstr "| ۲۰۱۳ | AR5 | به‌شدت محتمل علت غالب (دست‌کم ۹۵٪) |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "| 2007 | AR4 | Very likely the main cause (at least 90%) |\n"
-msgstr ""
+msgstr "| ۲۰۰۷ | AR4 | بسیار محتمل علت اصلی (دست‌کم ۹۰٪) |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Deliberative democracy"
-msgstr ""
+msgstr "دموکراسی مشورتی"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"The aim is deliberation, not debate: working out the best answer together "
-"rather than winning. People climb a **ladder of participation**, and the "
-"interface shows more only as they climb:"
-msgstr ""
+msgid "The aim is deliberation, not debate: working out the best answer together rather than winning. People climb a **ladder of participation**, and the interface shows more only as they climb:"
+msgstr "هدف گفت‌وگوی مشورتی است، نه مناظره: با هم به بهترین پاسخ رسیدن، نه برنده شدن. مردم از **نردبان مشارکت** بالا می‌روند و رابط کاربری تنها با بالا رفتن آن‌ها چیزهای بیشتری نشان می‌دهد:"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '1. '
 #: projects/osos/osos-paper.md
 msgid "**Learn:** read, listen to or watch an explainer at your level."
-msgstr ""
+msgstr "**یادگیری:** توضیح ساده را در سطح خودتان بخوانید، بشنوید یا ببینید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '2. '
 #: projects/osos/osos-paper.md
-msgid ""
-"**React:** agree, disagree or pass on short statements, Pol.is-style. One "
-"tap each."
-msgstr ""
+msgid "**React:** agree, disagree or pass on short statements, Pol.is-style. One tap each."
+msgstr "**واکنش:** با گزاره‌های کوتاه، به سبک Pol.is، موافقت کنید، مخالفت کنید یا رد شوید. هر کدام یک ضربه."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '3. '
 #: projects/osos/osos-paper.md
 msgid "**Comment:** write your own statement, question or objection."
-msgstr ""
+msgstr "**نظر:** گزاره، پرسش یا اعتراض خودتان را بنویسید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '4. '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Deliberate:** join live discussions, in text or small video groups, linked"
-" to the item being discussed."
-msgstr ""
+msgid "**Deliberate:** join live discussions, in text or small video groups, linked to the item being discussed."
+msgstr "**گفت‌وگوی مشورتی:** به گفت‌وگوهای زنده بپیوندید، به‌صورت متن یا گروه‌های کوچک ویدیویی، که به موضوع مورد بحث پیوند دارند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '5. '
 #: projects/osos/osos-paper.md
 msgid "**Co-author:** suggest edits, fork an idea, review others' changes."
-msgstr ""
+msgstr "**هم‌نویسندگی:** ویرایش پیشنهاد کنید، ایده‌ای را شاخه کنید، تغییرهای دیگران را بازبینی کنید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '6. '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Act:** take on a task in a plan, or fund it, and report the outcome back."
-msgstr ""
+msgid "**Act:** take on a task in a plan, or fund it, and report the outcome back."
+msgstr "**عمل:** وظیفه‌ای را در یک طرح بر عهده بگیرید، یا آن را تأمین مالی کنید، و نتیجه را گزارش دهید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 msgid "Three tools each do a different job:"
-msgstr ""
+msgstr "سه ابزار هر کدام کاری متفاوت می‌کنند:"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "| Tool | Job | How it works |\n"
-msgstr ""
+msgstr "| ابزار | کار | چگونه کار می‌کند |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Inline comments and suggested edits | Improve the wording | Comments on a "
-"passage; edits reviewed by authors |\n"
-msgstr ""
+msgid "| Inline comments and suggested edits | Improve the wording | Comments on a passage; edits reviewed by authors |\n"
+msgstr "| نظرهای درون‌متنی و ویرایش‌های پیشنهادی | بهتر کردن عبارت‌ها | نظر روی یک بخش؛ ویرایش‌ها را نویسندگان بازبینی می‌کنند |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Pol.is opinion mapping | Show who agrees | Short statements, agree, "
-"disagree or pass, no replies. Voters are clustered into opinion groups. A "
-"statement counts as common ground only when **every** group broadly agrees, "
-"so no camp can outvote the others and a brigade cannot fake consensus |\n"
-msgstr ""
+msgid "| Pol.is opinion mapping | Show who agrees | Short statements, agree, disagree or pass, no replies. Voters are clustered into opinion groups. A statement counts as common ground only when **every** group broadly agrees, so no camp can outvote the others and a brigade cannot fake consensus |\n"
+msgstr "| نقشه‌ی افکار Pol.is | نشان دادن اینکه چه کسی موافق است | گزاره‌های کوتاه، موافق، مخالف یا رد، بدون پاسخ‌دادن. رأی‌دهندگان در گروه‌های هم‌نظر خوشه‌بندی می‌شوند. گزاره‌ای فقط وقتی زمینه‌ی مشترک شمرده می‌شود که **هر** گروه به‌طور کلی با آن موافق باشد، پس هیچ جبهه‌ای نمی‌تواند دیگران را مغلوب کند و یک حمله‌ی سازمان‌یافته نمی‌تواند اجماع جعل کند |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"| Argument maps | Show why | Each point attaches as a reason for or against "
-"a specific claim, as on Kialo. People write freely and AI suggests where the"
-" point fits; the writer confirms or moves it |\n"
-msgstr ""
+msgid "| Argument maps | Show why | Each point attaches as a reason for or against a specific claim, as on Kialo. People write freely and AI suggests where the point fits; the writer confirms or moves it |\n"
+msgstr "| نقشه‌های استدلال | نشان دادن چرایی | هر نکته به‌عنوان دلیلی له یا علیه یک ادعای مشخص وصل می‌شود، مثل Kialo. مردم آزادانه می‌نویسند و هوش مصنوعی پیشنهاد می‌کند نکته کجا جا می‌گیرد؛ نویسنده آن را تأیید یا جابه‌جا می‌کند |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"Ideas rise by **bridging** (support from people who usually disagree), not "
-"by raw likes."
-msgstr ""
+msgid "Ideas rise by **bridging** (support from people who usually disagree), not by raw likes."
+msgstr "ایده‌ها با **پل‌زنی** بالا می‌آیند (حمایت از سوی کسانی که معمولاً مخالف‌اند)، نه با لایک خام."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"Every decision follows the same cycle, adapted from vTaiwan, and each step "
-"leaves a public record."
-msgstr ""
+msgid "Every decision follows the same cycle, adapted from vTaiwan, and each step leaves a public record."
+msgstr "هر تصمیم از همان چرخه پیروی می‌کند، که از vTaiwan اقتباس شده، و هر گام سابقه‌ای عمومی بر جا می‌گذارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"The seven-step decision cycle: frame problem, map opinion, propose, "
-"deliberate, decide, act, review, with a loop back to proposals when there is"
-" no broad agreement."
-msgstr ""
+msgid "The seven-step decision cycle: frame problem, map opinion, propose, deliberate, decide, act, review, with a loop back to proposals when there is no broad agreement."
+msgstr "چرخه‌ی هفت‌گامی تصمیم: چارچوب‌بندی مشکل، نقشه‌برداری افکار، پیشنهاد، گفت‌وگوی مشورتی، تصمیم، عمل، بازبینی، با بازگشت به پیشنهادها اگر توافق گسترده‌ای نباشد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 msgid "The decision cycle. Each step leaves a public record."
-msgstr ""
+msgstr "چرخه‌ی تصمیم. هر گام سابقه‌ای عمومی بر جا می‌گذارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"Where no solution wins broad agreement across groups, the reasons are "
-"published and the problem goes back to proposals."
-msgstr ""
+msgid "Where no solution wins broad agreement across groups, the reasons are published and the problem goes back to proposals."
+msgstr "اگر هیچ راه‌حلی میان گروه‌ها توافق گسترده نگیرد، دلیل‌ها منتشر می‌شوند و مشکل به پیشنهادها برمی‌گردد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Funding and delivering ideas"
-msgstr ""
+msgstr "تأمین مالی و اجرای ایده‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
-msgid ""
-"Democracy here means taking responsibility: people with skills volunteer to "
-"carry out a solution, and people without the time or skills fund it."
-msgstr ""
+msgid "Democracy here means taking responsibility: people with skills volunteer to carry out a solution, and people without the time or skills fund it."
+msgstr "دموکراسی در اینجا یعنی مسئولیت پذیرفتن: کسانی که مهارت دارند داوطلب اجرای راه‌حل می‌شوند، و کسانی که وقت یا مهارت ندارند آن را تأمین مالی می‌کنند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Proposals** link to an idea and state the goal, team, budget lines, dated "
-"deliverables and measurable KPIs."
-msgstr ""
+msgid "**Proposals** link to an idea and state the goal, team, budget lines, dated deliverables and measurable KPIs."
+msgstr "**پیشنهادها** به یک ایده پیوند دارند و هدف، تیم، سرفصل‌های بودجه، خروجی‌های تاریخ‌دار و شاخص‌های عملکرد قابل‌اندازه‌گیری را بیان می‌کنند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Judge the plan, not the result.** Following the registered-report "
-"approach, reviewers approve the plan before money moves. A deliverable is "
-"\"carried out the agreed plan and published everything\", null results "
-"included. This makes uncertain R&D verifiable."
-msgstr ""
+msgid "**Judge the plan, not the result.** Following the registered-report approach, reviewers approve the plan before money moves. A deliverable is \"carried out the agreed plan and published everything\", null results included. This makes uncertain R&D verifiable."
+msgstr "**طرح را داوری کنید، نه نتیجه را.** به شیوه‌ی گزارش‌های ثبت‌شده، بازبین‌ها طرح را پیش از جابه‌جا شدن پول تأیید می‌کنند. خروجی یعنی «طرح توافق‌شده اجرا و همه‌چیز منتشر شد»، از جمله نتیجه‌های تهی. این کار پژوهش و توسعه‌ی نامطمئن را راستی‌آزمایی‌پذیر می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Money in tranches.** Funds are released milestone by milestone. Funders "
-"vote on whether visible deliverables showed up. Two or three paid, randomly "
-"drawn reviewers, who declare conflicts of interest, check the method. Each "
-"signed review gets a DOI."
-msgstr ""
+msgid "**Money in tranches.** Funds are released milestone by milestone. Funders vote on whether visible deliverables showed up. Two or three paid, randomly drawn reviewers, who declare conflicts of interest, check the method. Each signed review gets a DOI."
+msgstr "**پول در چند قسط.** وجه‌ها گام‌به‌گام، با هر نقطه‌ی عطف، آزاد می‌شوند. تأمین‌کنندگان رأی می‌دهند که خروجی‌های دیدنی ظاهر شده‌اند یا نه. دو یا سه بازبین حقوق‌بگیر و تصادفی، که تعارض منافع را اعلام می‌کنند، روش را بررسی می‌کنند. هر بازبینی امضاشده یک DOI می‌گیرد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**OSOS never holds money.** A fiscal host such as Open Collective Europe "
-"holds funds and keeps the public ledger; OSOS's milestone check is what "
-"approves each payout. This avoids becoming a regulated payment service."
-msgstr ""
+msgid "**OSOS never holds money.** A fiscal host such as Open Collective Europe holds funds and keeps the public ledger; OSOS's milestone check is what approves each payout. This avoids becoming a regulated payment service."
+msgstr "**اوسوس هرگز پول نگه نمی‌دارد.** یک میزبان مالی مانند Open Collective Europe وجه‌ها را نگه می‌دارد و دفتر عمومی را می‌نویسد؛ وارسی نقطه‌ی عطف اوسوس هر پرداخت را تأیید می‌کند. این از تبدیل شدن به یک سرویس پرداخت تحت مقررات جلوگیری می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Quadratic funding**, so how many people back a project counts more than "
-"how much each gives. It needs proof that each backer is a unique person."
-msgstr ""
+msgid "**Quadratic funding**, so how many people back a project counts more than how much each gives. It needs proof that each backer is a unique person."
+msgstr "**تأمین مالی درجه‌دوم**، تا اینکه چند نفر از پروژه حمایت می‌کنند بیش از اینکه هر کس چقدر می‌دهد اهمیت داشته باشد. به اثبات نیاز دارد که هر حامی یک فرد یگانه است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Code-to-data runs** as small proposals: anyone can fund a script run on a "
-"private dataset, and only checked, aggregated results come back."
-msgstr ""
+msgid "**Code-to-data runs** as small proposals: anyone can fund a script run on a private dataset, and only checked, aggregated results come back."
+msgstr "**اجرای code-to-data** به‌صورت پیشنهادهای کوچک: هر کس می‌تواند اجرای یک اسکریپت روی یک مجموعه‌داده‌ی خصوصی را تأمین مالی کند، و فقط نتیجه‌های بررسی‌شده و تجمیع‌شده برمی‌گردند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Organisation profiles**, so verified labs and NGOs can run transparent "
-"projects."
-msgstr ""
+msgid "**Organisation profiles**, so verified labs and NGOs can run transparent projects."
+msgstr "**نمایه‌ی سازمان‌ها**، تا آزمایشگاه‌ها و سازمان‌های مردم‌نهاد تأییدشده بتوانند پروژه‌های شفاف اجرا کنند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Trust and safety at scale"
-msgstr ""
+msgstr "اعتماد و ایمنی در مقیاس بزرگ"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**One person, one voice, without revealing who.** Vouching by trusted "
-"members or zero-knowledge credentials. Stronger proof for higher-stakes "
-"actions such as funding and final votes."
-msgstr ""
+msgid "**One person, one voice, without revealing who.** Vouching by trusted members or zero-knowledge credentials. Stronger proof for higher-stakes actions such as funding and final votes."
+msgstr "**یک نفر، یک صدا، بدون فاش کردن اینکه کیست.** تضمین توسط اعضای مورد اعتماد یا گواهی‌های دانش‌صفر. اثبات قوی‌تر برای اقدام‌های پرمخاطره مثل تأمین مالی و رأی‌های نهایی."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Random panels** (sortition) of trusted members handle appeals, audits and "
-"conflicts, so no faction can capture oversight."
-msgstr ""
+msgid "**Random panels** (sortition) of trusted members handle appeals, audits and conflicts, so no faction can capture oversight."
+msgstr "**هیئت‌های تصادفی** (قرعه‌کشی) از اعضای مورد اعتماد اعتراض‌ها، ممیزی‌ها و تعارض‌ها را رسیدگی می‌کنند، تا هیچ دسته‌ای نتواند نظارت را تصاحب کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "**Reputation** comes from long-term constructive contribution."
-msgstr ""
+msgstr "**اعتبار** از مشارکت سازنده‌ی بلندمدت می‌آید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**Security:** encrypted data hosted in the EU, minimal data kept, regular "
-"independent audits, open-source code."
-msgstr ""
+msgid "**Security:** encrypted data hosted in the EU, minimal data kept, regular independent audits, open-source code."
+msgstr "**امنیت:** داده‌ی رمزگذاری‌شده در اتحادیه‌ی اروپا میزبانی می‌شود، کمترین داده نگه داشته می‌شود، ممیزی مستقل منظم و کد متن‌باز."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Civic tech: Openroot (Hamrisheh)"
-msgstr ""
+msgstr "فناوری مدنی: اپن‌روت (هم‌ریشه)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"The platform stays neutral infrastructure that every camp can use. A "
-"separate **transparent organisation** is one actor on it, openly working for"
-" democracy in Iran."
-msgstr ""
+msgid "The platform stays neutral infrastructure that every camp can use. A separate **transparent organisation** is one actor on it, openly working for democracy in Iran."
+msgstr "بستر زیرساختی بی‌طرف می‌ماند که هر جبهه‌ای می‌تواند از آن استفاده کند. یک **سازمان شفاف** جداگانه یکی از کنشگران آن است که آشکارا برای دموکراسی در ایران کار می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"That organisation is open about what it does and how, and private about who "
-"does it. Records too dangerous to publish now are sealed. The key is split "
-"among trustees in different countries, and the release condition is agreed "
-"in advance (delayed transparency)."
-msgstr ""
+msgid "That organisation is open about what it does and how, and private about who does it. Records too dangerous to publish now are sealed. The key is split among trustees in different countries, and the release condition is agreed in advance (delayed transparency)."
+msgstr "آن سازمان درباره‌ی اینکه چه می‌کند و چگونه، آشکار است، و درباره‌ی اینکه چه کسی آن را انجام می‌دهد، خصوصی. سندهایی که اکنون انتشارشان خطرناک است مهروموم می‌شوند. کلید میان امینانی در کشورهای مختلف تقسیم می‌شود، و شرط آزاد شدن از پیش توافق می‌شود (شفافیت تأخیری)."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Roles, not rulers: clear roles with term limits and rotation, and no single "
-"leader."
-msgstr ""
+msgid "Roles, not rulers: clear roles with term limits and rotation, and no single leader."
+msgstr "نقش، نه فرمانروا: نقش‌های روشن با دوره‌ی محدود و چرخش، و بدون رهبر واحد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"**First pilot:** Iranians in the EU run the decision cycle on one concrete, "
-"less divisive question, to reduce polarisation by building on shared ground."
-" Outputs are proposals, never decisions for Iranians inside Iran."
-msgstr ""
+msgid "**First pilot:** Iranians in the EU run the decision cycle on one concrete, less divisive question, to reduce polarisation by building on shared ground. Outputs are proposals, never decisions for Iranians inside Iran."
+msgstr "**نخستین آزمایش:** ایرانیان مقیم اتحادیه‌ی اروپا چرخه‌ی تصمیم را روی یک پرسش مشخص و کم‌تفرقه‌افکن اجرا می‌کنند، تا با تکیه بر زمینه‌ی مشترک قطبی‌شدن را کم کنند. خروجی‌ها پیشنهاد است، هرگز تصمیم برای ایرانیان داخل ایران."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "Legal review for sanctions comes before any project touches Iran."
-msgstr ""
+msgstr "بازبینی حقوقی تحریم‌ها پیش از آنکه هر پروژه‌ای به ایران برسد انجام می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Reach"
-msgstr ""
+msgstr "دسترس‌پذیری"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Explainers in several levels (child, teenager, adult, expert), formats "
-"(text, audio, video) and languages (Persian, English and Dutch first)."
-msgstr ""
+msgid "Explainers in several levels (child, teenager, adult, expert), formats (text, audio, video) and languages (Persian, English and Dutch first)."
+msgstr "توضیح‌های ساده در سطح‌های مختلف (کودک، نوجوان، بزرگسال، متخصص)، قالب‌ها (متن، صوت، ویدیو) و زبان‌ها (ابتدا فارسی، انگلیسی و هلندی)."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Mobile first: read without an account, language follows the device, light "
-"pages that load over VPNs, and share cards for Telegram and Instagram."
-msgstr ""
+msgid "Mobile first: read without an account, language follows the device, light pages that load over VPNs, and share cards for Telegram and Instagram."
+msgstr "اول موبایل: خواندن بدون حساب، زبان از روی دستگاه، صفحه‌های سبک که با VPN هم باز می‌شوند، و کارت‌های اشتراک برای تلگرام و اینستاگرام."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"The site explains itself: the first thing a visitor meets is project #0, the"
-" platform's own design, through the same explainers."
-msgstr ""
+msgid "The site explains itself: the first thing a visitor meets is project #0, the platform's own design, through the same explainers."
+msgstr "سایت خودش را توضیح می‌دهد: نخستین چیزی که بازدیدکننده می‌بیند پروژه‌ی شماره‌ی ۰ است، یعنی طراحی خود بستر، از راه همان توضیح‌های ساده."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Where it could go"
-msgstr ""
+msgstr "به کجا می‌تواند برسد"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 msgid "The same graph can carry almost any shared project:"
-msgstr ""
+msgstr "همین گراف می‌تواند تقریباً هر پروژه‌ی مشترکی را حمل کند:"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "writing a constitution in the open, one article at a time"
-msgstr ""
+msgstr "نوشتن یک قانون اساسی در برابر چشم همه، یک اصل در هر بار"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "government planning, such as Dutch housing"
-msgstr ""
+msgstr "برنامه‌ریزی دولتی، مثل مسکن در هلند"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "living maps of what each scientific field knows and disputes"
-msgstr ""
+msgstr "نقشه‌های زنده‌ی آنچه هر حوزه‌ی علمی می‌داند و درباره‌اش بحث دارد"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "bold hypotheses with a home, open to experts and amateurs"
-msgstr ""
+msgstr "فرضیه‌های جسورانه که خانه‌ای دارند، باز برای متخصصان و آماتورها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"education, with explainers at every level and curricula that teachers fork"
-msgstr ""
+msgid "education, with explainers at every level and curricula that teachers fork"
+msgstr "آموزش، با توضیح‌های ساده در هر سطح و برنامه‌های درسی که معلمان شاخه می‌کنند"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "cities, cooperatives and unions deciding together"
-msgstr ""
+msgstr "شهرها، تعاونی‌ها و اتحادیه‌ها که با هم تصمیم می‌گیرند"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "global problems such as climate, pandemics and migration"
-msgstr ""
+msgstr "مشکل‌های جهانی مانند اقلیم، همه‌گیری و مهاجرت"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Sustainability"
-msgstr ""
+msgstr "پایداری"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Grants first: NLnet now. Later, SIDN fonds, EU CERV, and Horizon Europe with"
-" a university consortium."
-msgstr ""
+msgid "Grants first: NLnet now. Later, SIDN fonds, EU CERV, and Horizon Europe with a university consortium."
+msgstr "اول کمک‌هزینه‌ها: اکنون NLnet. بعدها SIDN fonds، EU CERV و Horizon Europe با یک کنسرسیوم دانشگاهی."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Later revenue: a small fee on funded projects, paid private workspaces for "
-"universities and NGOs, and AI explainers at cost."
-msgstr ""
+msgid "Later revenue: a small fee on funded projects, paid private workspaces for universities and NGOs, and AI explainers at cost."
+msgstr "درآمد بعدی: کارمزد اندک بر پروژه‌های تأمین‌مالی‌شده، فضای کار خصوصی پولی برای دانشگاه‌ها و سازمان‌های مردم‌نهاد، و توضیح‌های ساده‌ی هوش مصنوعی به قیمت تمام‌شده."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"Legal form is decided as an open proposal on the platform: a Dutch "
-"stichting, vereniging or coöperatie. In the long term, federation, so no "
-"single owner controls it."
-msgstr ""
+msgid "Legal form is decided as an open proposal on the platform: a Dutch stichting, vereniging or coöperatie. In the long term, federation, so no single owner controls it."
+msgstr "قالب حقوقی به‌صورت یک پیشنهاد باز روی بستر تصمیم‌گیری می‌شود: stichting، vereniging یا coöperatie در هلند. در بلندمدت، فدراسیون، تا هیچ مالک واحدی آن را کنترل نکند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Open questions"
-msgstr ""
+msgstr "پرسش‌های باز"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[ ] **Citations:** can a reader cite a single section or experiment, not "
-"just a version? Should a substantial review get its own DOI, as open peer "
-"review journals do?"
-msgstr ""
+msgid "[ ] **Citations:** can a reader cite a single section or experiment, not just a version? Should a substantial review get its own DOI, as open peer review journals do?"
+msgstr "[ ] **ارجاع‌ها:** آیا خواننده می‌تواند به یک بخش یا آزمایش ارجاع بدهد، نه فقط به یک نسخه؟ آیا یک بازبینی اساسی باید DOI خودش را بگیرد، آن‌گونه که مجله‌های داوری باز انجام می‌دهند؟"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[ ] **Authorship rule:** what contribution turns a reviewer into a co-"
-"author? Base it on CRediT roles and publish it before inviting anyone."
-msgstr ""
+msgid "[ ] **Authorship rule:** what contribution turns a reviewer into a co-author? Base it on CRediT roles and publish it before inviting anyone."
+msgstr "[ ] **قاعده‌ی نویسندگی:** چه مشارکتی یک بازبین را هم‌نویسنده می‌کند؟ آن را بر نقش‌های CRediT بنا کنید و پیش از دعوت از هر کسی منتشر کنید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[ ] **Journal policy:** do the target journals accept a public draft "
-"(preprint) and an open review history? Check before the draft goes public; "
-"until then, keep the workspace private and the public site limited to "
-"project #0."
-msgstr ""
+msgid "[ ] **Journal policy:** do the target journals accept a public draft (preprint) and an open review history? Check before the draft goes public; until then, keep the workspace private and the public site limited to project #0."
+msgstr "[ ] **سیاست مجله‌ها:** آیا مجله‌های هدف پیش‌نویس عمومی (پیش‌چاپ) و تاریخچه‌ی بازبینی باز را می‌پذیرند؟ پیش از عمومی شدن پیش‌نویس بررسی کنید؛ تا آن زمان فضای کار را خصوصی و سایت عمومی را به پروژه‌ی شماره‌ی ۰ محدود نگه دارید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[ ] **ORCID login:** does Fidus Writer's login system support it as "
-"configured?"
-msgstr ""
+msgid "[ ] **ORCID login:** does Fidus Writer's login system support it as configured?"
+msgstr "[ ] **ورود با ORCID:** آیا سامانه‌ی ورود فیدوس رایتر با پیکربندی فعلی از آن پشتیبانی می‌کند؟"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[ ] **Identity:** the pseudonym plan in the Openroot roadmap still applies. "
-"How does a pseudonymous author fit with ORCID and journal authorship?"
-msgstr ""
+msgid "[ ] **Identity:** the pseudonym plan in the Openroot roadmap still applies. How does a pseudonymous author fit with ORCID and journal authorship?"
+msgstr "[ ] **هویت:** طرح نام مستعار در نقشه‌ی راه اپن‌روت همچنان برقرار است. نویسنده‌ی با نام مستعار چگونه با ORCID و نویسندگی در مجله‌ها جور می‌شود؟"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[ ] **Hosting:** where does the server run, who pays, and what is the backup"
-" plan?"
-msgstr ""
+msgid "[ ] **Hosting:** where does the server run, who pays, and what is the backup plan?"
+msgstr "[ ] **میزبانی:** سرور کجا اجرا می‌شود، چه کسی هزینه را می‌دهد، و برنامه‌ی پشتیبان‌گیری چیست؟"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[ ] **Certainty ratings:** who assigns them, how are raters chosen, and how "
-"is the rating protected from gaming and from pressure by any camp?"
-msgstr ""
+msgid "[ ] **Certainty ratings:** who assigns them, how are raters chosen, and how is the rating protected from gaming and from pressure by any camp?"
+msgstr "[ ] **رتبه‌های اطمینان:** چه کسی آن‌ها را تعیین می‌کند، رتبه‌دهنده‌ها چگونه انتخاب می‌شوند، و رتبه‌بندی چگونه از دستکاری و فشار هر گروهی محافظت می‌شود؟"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[ ] **Name:** keep OSOS as the working name, or choose a public name now?"
-msgstr ""
+msgid "[ ] **Name:** keep OSOS as the working name, or choose a public name now?"
+msgstr "[ ] **نام:** اوسوس را به‌عنوان نام کاری نگه داریم یا همین حالا یک نام عمومی برگزینیم؟"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
 msgid "Sources"
-msgstr ""
+msgstr "منبع‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"UNESCO Recommendation on Open Science (2021): [Aalto University "
-"summary](https://aalto.fi/en/open-science-and-research/unesco-"
-"recommendation-on-open-science); [ITC open science "
-"page](https://itc.nl/research/way-of-working/open-science/open-science); "
-"[UNESCO page](https://en.unesco.org/science-sustainable-future/open-"
-"science/recommendation)"
-msgstr ""
+msgid "UNESCO Recommendation on Open Science (2021): [Aalto University summary](https://aalto.fi/en/open-science-and-research/unesco-recommendation-on-open-science); [ITC open science page](https://itc.nl/research/way-of-working/open-science/open-science); [UNESCO page](https://en.unesco.org/science-sustainable-future/open-science/recommendation)"
+msgstr "توصیه‌نامه‌ی یونسکو درباره‌ی علم باز (۲۰۲۱): [خلاصه‌ی دانشگاه آلتو](https://aalto.fi/en/open-science-and-research/unesco-recommendation-on-open-science)؛ [صفحه‌ی علم باز ITC](https://itc.nl/research/way-of-working/open-science/open-science)؛ [صفحه‌ی یونسکو](https://en.unesco.org/science-sustainable-future/open-science/recommendation)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[FAIR principles (GO FAIR)](https://www.go-fair.org/fair-principles/); [FAIR"
-" data (Wikipedia)](https://en.wikipedia.org/wiki/FAIR_data)"
-msgstr ""
+msgid "[FAIR principles (GO FAIR)](https://www.go-fair.org/fair-principles/); [FAIR data (Wikipedia)](https://en.wikipedia.org/wiki/FAIR_data)"
+msgstr "[اصول FAIR (GO FAIR)](https://www.go-fair.org/fair-principles/)؛ [داده‌ی FAIR (ویکی‌پدیا)](https://en.wikipedia.org/wiki/FAIR_data)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[Fidus Writer](https://www.fiduswriter.org/); [4.1 release "
-"notes](https://www.fiduswriter.org/2026/06/11/fidus-writer-4-1-everything-"
-"that-was-still-missing/); [Git repository "
-"export](https://www.fiduswriter.org/2026/06/16/from-books-to-any-document-"
-"git-repository-export-in-fidus-writer-4-1/)"
-msgstr ""
+msgid "[Fidus Writer](https://www.fiduswriter.org/); [4.1 release notes](https://www.fiduswriter.org/2026/06/11/fidus-writer-4-1-everything-that-was-still-missing/); [Git repository export](https://www.fiduswriter.org/2026/06/16/from-books-to-any-document-git-repository-export-in-fidus-writer-4-1/)"
+msgstr "[Fidus Writer](https://www.fiduswriter.org/)؛ [یادداشت‌های انتشار 4.1](https://www.fiduswriter.org/2026/06/11/fidus-writer-4-1-everything-that-was-still-missing/)؛ [خروجی مخزن Git](https://www.fiduswriter.org/2026/06/16/from-books-to-any-document-git-repository-export-in-fidus-writer-4-1/)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[MyST guide](https://mystmd.org/guide); [mystmd on "
-"PyPI](https://pypi.org/project/mystmd/)"
-msgstr ""
+msgid "[MyST guide](https://mystmd.org/guide); [mystmd on PyPI](https://pypi.org/project/mystmd/)"
+msgstr "[راهنمای MyST](https://mystmd.org/guide)؛ [mystmd در PyPI](https://pypi.org/project/mystmd/)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[Overleaf premium features](https://docs.overleaf.com/getting-started/free-"
-"and-premium-plans/premium-features)"
-msgstr ""
+msgid "[Overleaf premium features](https://docs.overleaf.com/getting-started/free-and-premium-plans/premium-features)"
+msgstr "[ویژگی‌های پولی Overleaf](https://docs.overleaf.com/getting-started/free-and-premium-plans/premium-features)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"[Knowledge Futures June 2025 "
-"update](https://www.knowledgefutures.org/updates/2025-06-update/); [PubPub "
-"migration FAQ](https://help.knowledgefutures.org/migration-faq)"
-msgstr ""
+msgid "[Knowledge Futures June 2025 update](https://www.knowledgefutures.org/updates/2025-06-update/); [PubPub migration FAQ](https://help.knowledgefutures.org/migration-faq)"
+msgstr "[به‌روزرسانی ژوئن ۲۰۲۵ Knowledge Futures](https://www.knowledgefutures.org/updates/2025-06-update/)؛ [پرسش‌های متداول مهاجرت PubPub](https://help.knowledgefutures.org/migration-faq)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid "[Oleafly](https://github.com/Oleafly/Oleafly)"
-msgstr ""
+msgstr "[Oleafly](https://github.com/Oleafly/Oleafly)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
-msgid ""
-"IPCC: [AR5 guidance note on "
-"uncertainties](https://www.ipcc.ch/site/assets/uploads/2017/08/AR5_Uncertainty_Guidance_Note.pdf);"
-" [Carbon Brief: AR6 vs AR5](https://www.carbonbrief.org/ipcc-how-the-"
-"ar6-wg1-summary-for-policymakers-compares-to-its-predecessor); [Axios: from "
-"\"probable\" to \"unequivocal\"](https://www.axios.com/2021/08/10/ipcc-"
-"climate-report-global-warming-climate-change)"
-msgstr ""
+msgid "IPCC: [AR5 guidance note on uncertainties](https://www.ipcc.ch/site/assets/uploads/2017/08/AR5_Uncertainty_Guidance_Note.pdf); [Carbon Brief: AR6 vs AR5](https://www.carbonbrief.org/ipcc-how-the-ar6-wg1-summary-for-policymakers-compares-to-its-predecessor); [Axios: from \"probable\" to \"unequivocal\"](https://www.axios.com/2021/08/10/ipcc-climate-report-global-warming-climate-change)"
+msgstr "IPCC: [راهنمای AR5 درباره‌ی عدم قطعیت‌ها](https://www.ipcc.ch/site/assets/uploads/2017/08/AR5_Uncertainty_Guidance_Note.pdf)؛ [Carbon Brief: AR6 در برابر AR5](https://www.carbonbrief.org/ipcc-how-the-ar6-wg1-summary-for-policymakers-compares-to-its-predecessor)؛ [Axios: از «محتمل» تا «بی‌تردید»](https://www.axios.com/2021/08/10/ipcc-climate-report-global-warming-climate-change)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid ""
-"*Made with AI (model claude-sonnet-5-5) from [prompt "
-"03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet "
-"reviewed by a person · "
-"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
-"paper.md) · [AI provenance](provenance.md)*\n"
-msgstr ""
+msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-paper.md) · [AI provenance](provenance.md)*\n"
+msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۳](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-paper.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

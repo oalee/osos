@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,134 +12,114 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: projects/wlf-propaganda/wlf-paper.md
 #, no-wrap
 msgid "Full paper (draft)"
-msgstr ""
+msgstr "مقاله‌ی کامل (پیش‌نویس)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper.md
-msgid ""
-"Draft based on a 2023 master's thesis. It is being revised into a paper in "
-"the open and will change."
-msgstr ""
+msgid "Draft based on a 2023 master's thesis. It is being revised into a paper in the open and will change."
+msgstr "پیش‌نویسی بر پایه‌ی یک پایان‌نامه‌ی کارشناسی ارشد در سال ۲۰۲۳. این متن در برابر چشم همه به یک مقاله بازنگری می‌شود و تغییر خواهد کرد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper.md
-msgid ""
-"This is the text of the thesis, converted to a web draft chapter by chapter."
-" It keeps the thesis's wording, tables, figures and citations. Names of the "
-"author, supervisors and institution have been removed while the author "
-"publishes pseudonymously. Tweet tables are lightly anonymised (see [Appendix"
-" D](wlf-paper-8-appendices.md))."
-msgstr ""
+msgid "This is the text of the thesis, converted to a web draft chapter by chapter. It keeps the thesis's wording, tables, figures and citations. Names of the author, supervisors and institution have been removed while the author publishes pseudonymously. Tweet tables are lightly anonymised (see [Appendix D](wlf-paper-8-appendices.md))."
+msgstr "این متن پایان‌نامه است که فصل‌به‌فصل به یک پیش‌نویس وب تبدیل شده. عبارت‌ها، جدول‌ها، شکل‌ها و ارجاع‌های پایان‌نامه را نگه می‌دارد. نام نویسنده، استادان راهنما و دانشگاه حذف شده، چون نویسنده با نام مستعار منتشر می‌کند. جدول‌های توییت اندکی ناشناس شده‌اند (به [پیوست د](wlf-paper-8-appendices.md) نگاه کنید)."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper.md
-msgid ""
-"The thesis is titled \"Decoding Computational Propaganda: A Network-Centric "
-"and LLM Exploration for Identifying and Explaining Propaganda\"."
-msgstr ""
+msgid "The thesis is titled \"Decoding Computational Propaganda: A Network-Centric and LLM Exploration for Identifying and Explaining Propaganda\"."
+msgstr "عنوان پایان‌نامه «رمزگشایی پروپاگاندای محاسباتی: کاوشی شبکه‌محور و مبتنی بر مدل‌های زبانی بزرگ برای شناسایی و توضیح پروپاگاندا» است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/wlf-propaganda/wlf-paper.md
 #, no-wrap
 msgid "Chapters"
-msgstr ""
+msgstr "فصل‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '1. '
 #: projects/wlf-propaganda/wlf-paper.md
-msgid ""
-"[Introduction](wlf-paper-1-introduction.md): motivation, the four research "
-"questions and the contributions."
-msgstr ""
+msgid "[Introduction](wlf-paper-1-introduction.md): motivation, the four research questions and the contributions."
+msgstr "[مقدمه](wlf-paper-1-introduction.md): انگیزه، چهار پرسش پژوهش و دستاوردها."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '2. '
 #: projects/wlf-propaganda/wlf-paper.md
-msgid ""
-"[Computational propaganda: technologies, challenges and "
-"countermeasures](wlf-paper-2-computational-propaganda.md): background on "
-"propaganda techniques and how to detect them."
-msgstr ""
+msgid "[Computational propaganda: technologies, challenges and countermeasures](wlf-paper-2-computational-propaganda.md): background on propaganda techniques and how to detect them."
+msgstr "[پروپاگاندای محاسباتی: فناوری‌ها، چالش‌ها و راه‌های مقابله](wlf-paper-2-computational-propaganda.md): پیشینه‌ی شگردهای پروپاگاندا و راه‌های تشخیص آن‌ها."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '3. '
 #: projects/wlf-propaganda/wlf-paper.md
-msgid ""
-"[Digital dissidence: the Woman Life Freedom movement in Iran](wlf-"
-"paper-3-digital-dissidence.md): historical and political context."
-msgstr ""
+msgid "[Digital dissidence: the Woman Life Freedom movement in Iran](wlf-paper-3-digital-dissidence.md): historical and political context."
+msgstr "[مخالفت دیجیتال: جنبش زن زندگی آزادی در ایران](wlf-paper-3-digital-dissidence.md): زمینه‌ی تاریخی و سیاسی."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '4. '
 #: projects/wlf-propaganda/wlf-paper.md
-msgid ""
-"[Dataset: Iranian Twittersphere](wlf-paper-4-dataset.md): how the tweets "
-"were collected and what they contain."
-msgstr ""
+msgid "[Dataset: Iranian Twittersphere](wlf-paper-4-dataset.md): how the tweets were collected and what they contain."
+msgstr "[مجموعه‌داده: توییتر ایران](wlf-paper-4-dataset.md): توییت‌ها چگونه گردآوری شدند و چه دارند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '5. '
 #: projects/wlf-propaganda/wlf-paper.md
-msgid ""
-"[Propaganda analysis: case study of the Woman Life Freedom movement](wlf-"
-"paper-5-propaganda-analysis.md): clustering, hashtag labelling, affiliation "
-"assignment and trend analysis."
-msgstr ""
+msgid "[Propaganda analysis: case study of the Woman Life Freedom movement](wlf-paper-5-propaganda-analysis.md): clustering, hashtag labelling, affiliation assignment and trend analysis."
+msgstr "[تحلیل پروپاگاندا: مطالعه‌ی موردی جنبش زن زندگی آزادی](wlf-paper-5-propaganda-analysis.md): خوشه‌بندی، برچسب‌گذاری هشتگ‌ها، تخصیص وابستگی و تحلیل روند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '6. '
 #: projects/wlf-propaganda/wlf-paper.md
-msgid ""
-"[Explaining persuasion techniques with LLMs](wlf-paper-6-explaining-"
-"persuasion.md): fine-tuning an LLM to label and explain propaganda "
-"techniques."
-msgstr ""
+msgid "[Explaining persuasion techniques with LLMs](wlf-paper-6-explaining-persuasion.md): fine-tuning an LLM to label and explain propaganda techniques."
+msgstr "[توضیح شگردهای اقناع با مدل‌های زبانی بزرگ](wlf-paper-6-explaining-persuasion.md): تنظیم دقیق یک مدل زبانی برای برچسب‌گذاری و توضیح شگردهای پروپاگاندا."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '7. '
 #: projects/wlf-propaganda/wlf-paper.md
 msgid "[Discussion, conclusion and future work](wlf-paper-7-discussion.md)"
-msgstr ""
+msgstr "[بحث، نتیجه‌گیری و کارهای آینده](wlf-paper-7-discussion.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '8. '
 #: projects/wlf-propaganda/wlf-paper.md
-msgid ""
-"[Appendices](wlf-paper-8-appendices.md): word clouds, labelled hashtags and "
-"the first tweets with one slogan."
-msgstr ""
+msgid "[Appendices](wlf-paper-8-appendices.md): word clouds, labelled hashtags and the first tweets with one slogan."
+msgstr "[پیوست‌ها](wlf-paper-8-appendices.md): ابر واژه‌ها، هشتگ‌های برچسب‌خورده و نخستین توییت‌های دارای یک شعار."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/wlf-propaganda/wlf-paper.md
 #, no-wrap
 msgid "Conversion notes"
-msgstr ""
+msgstr "یادداشت‌های تبدیل"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-paper.md
-msgid ""
-"The thesis front matter (title page, dedication, acknowledgements) is not "
-"reproduced."
-msgstr ""
+msgid "The thesis front matter (title page, dedication, acknowledgements) is not reproduced."
+msgstr "بخش‌های آغازین پایان‌نامه (صفحه‌ی عنوان، تقدیم‌نامه، سپاسگزاری) بازتولید نشده است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-paper.md
-msgid ""
-"Chapter 5 includes the \"Deadends\" section, which describes an abandoned "
-"approach to labelling tweets with ChatGPT."
-msgstr ""
+msgid "Chapter 5 includes the \"Deadends\" section, which describes an abandoned approach to labelling tweets with ChatGPT."
+msgstr "فصل ۵ بخش «بن‌بست‌ها» را دارد که رویکردی رهاشده برای برچسب‌گذاری توییت‌ها با ChatGPT را شرح می‌دهد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-paper.md
-msgid ""
-"References are in [references.bib](references.bib). Figure and table numbers"
-" restart on each page."
-msgstr ""
+msgid "References are in [references.bib](references.bib). Figure and table numbers restart on each page."
+msgstr "منبع‌ها در [references.bib](references.bib) هستند. شماره‌ی شکل‌ها و جدول‌ها در هر صفحه از نو شروع می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper.md
 #, no-wrap
-msgid ""
-"*Made with AI (model claude-sonnet-5-5) from [prompt "
-"04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet"
-" reviewed by a person · "
-"[history](https://ososcience.duckdns.org/git/osos/wlf-"
-"propaganda/commits/branch/main/paper/wlf-paper.md) · [AI "
-"provenance](provenance.md)*\n"
-msgstr ""
+msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main/paper/wlf-paper.md) · [AI provenance](provenance.md)*\n"
+msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۴](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main/paper/wlf-paper.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

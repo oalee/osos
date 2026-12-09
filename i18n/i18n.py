@@ -244,6 +244,9 @@ def build(lang):
     if os.path.exists(dest):
         shutil.rmtree(dest)
     shutil.copytree(SITE, dest, ignore=shutil.ignore_patterns("_build", "README.md"))
+    part = os.path.join(os.path.dirname(os.path.abspath(__file__)), "parts", "sidebar-footer.%s.md" % lang)
+    if lang != SOURCE_LANG and os.path.exists(part):   # translated sidebar footer (a theme part, not a page)
+        shutil.copy(part, os.path.join(dest, "_parts", "sidebar-footer.md"))
     tr = site_tr(lang)
     tmp = tempfile.mkdtemp()
     forge = os.environ.get("FORGE_BASE", FORGE_DEFAULT)

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,131 +12,103 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: projects/wlf-propaganda/wlf-data.md
 #, no-wrap
 msgid "Data and code"
-msgstr ""
+msgstr "داده و کد"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-data.md
-msgid ""
-"Draft based on a 2023 master's thesis. It is being revised into a paper in "
-"the open and will change."
-msgstr ""
+msgid "Draft based on a 2023 master's thesis. It is being revised into a paper in the open and will change."
+msgstr "پیش‌نویسی بر پایه‌ی یک پایان‌نامه‌ی کارشناسی ارشد در سال ۲۰۲۳. این متن در برابر چشم همه به یک مقاله بازنگری می‌شود و تغییر خواهد کرد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-data.md
 #, no-wrap
-msgid ""
-"**This project's repository is public:** [osos/wlf-"
-"propaganda](https://ososcience.duckdns.org/git/osos/wlf-propaganda), with "
-"its [full history](https://ososcience.duckdns.org/git/osos/wlf-"
-"propaganda/commits/branch/main). It holds the paper source (`paper/`), an "
-"anonymised LaTeX version for journals (`latex/`), the data policy (`data/`),"
-" the process log (`LOG.md`) and AI provenance (`PROVENANCE.md`). The "
-"analysis code is not published yet: `code/` is a placeholder until it is "
-"added and checked for privacy.\n"
-msgstr ""
+msgid "**This project's repository is public:** [osos/wlf-propaganda](https://ososcience.duckdns.org/git/osos/wlf-propaganda), with its [full history](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main). It holds the paper source (`paper/`), an anonymised LaTeX version for journals (`latex/`), the data policy (`data/`), the process log (`LOG.md`) and AI provenance (`PROVENANCE.md`). The analysis code is not published yet: `code/` is a placeholder until it is added and checked for privacy.\n"
+msgstr "**مخزن این پروژه عمومی است:** [osos/wlf-propaganda](https://ososcience.duckdns.org/git/osos/wlf-propaganda)، با [تاریخچه‌ی کامل](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main). شامل منبع مقاله (`paper/`)، یک نسخه‌ی LaTeX ناشناس‌شده برای مجله‌ها (`latex/`)، سیاست داده (`data/`)، گزارش روند (`LOG.md`) و منشأ هوش مصنوعی (`PROVENANCE.md`) است. کد تحلیل هنوز منتشر نشده: `code/` جای‌نگه‌دار است تا زمانی که افزوده و از نظر حریم خصوصی بررسی شود.\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/wlf-propaganda/wlf-data.md
 #, no-wrap
 msgid "The dataset"
-msgstr ""
+msgstr "مجموعه‌داده"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-data.md
-msgid ""
-"The study uses a collection of tweets about the Woman Life Freedom movement,"
-" called the Iranian Twittersphere dataset in the thesis."
-msgstr ""
+msgid "The study uses a collection of tweets about the Woman Life Freedom movement, called the Iranian Twittersphere dataset in the thesis."
+msgstr "این پژوهش از مجموعه‌ای از توییت‌ها درباره‌ی جنبش زن زندگی آزادی استفاده می‌کند که در پایان‌نامه «مجموعه‌داده‌ی توییتر ایران» نامیده شده است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
-msgid ""
-"**How it was built.** Tweets were scraped with the Python library snscrape, "
-"without Twitter API access. Tweets posted after September 2022 that "
-"contained any of three Persian phrases were downloaded between March 24 and "
-"April 1, 2023. The phrases mean \"Women Life Freedom\", \"Men Homeland "
-"Prosperity\" and \"Mahsa Amini\"."
-msgstr ""
+msgid "**How it was built.** Tweets were scraped with the Python library snscrape, without Twitter API access. Tweets posted after September 2022 that contained any of three Persian phrases were downloaded between March 24 and April 1, 2023. The phrases mean \"Women Life Freedom\", \"Men Homeland Prosperity\" and \"Mahsa Amini\"."
+msgstr "**چگونه ساخته شد.** توییت‌ها با کتابخانه‌ی پایتون snscrape و بدون دسترسی به API توییتر گردآوری شدند. توییت‌هایی که پس از سپتامبر ۲۰۲۲ منتشر شده بودند و دست‌کم یکی از سه عبارت فارسی را داشتند، بین ۲۴ مارس و ۱ آوریل ۲۰۲۳ دانلود شدند. این عبارت‌ها یعنی «زن زندگی آزادی»، «مرد میهن آبادی» و «مهسا امینی»."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
-msgid ""
-"**Users and tweets.** This gave a pool of 464,712 users. Their complete "
-"tweets were then collected between April 1 and April 17, 2023. The dataset "
-"holds 1,006,786,621 tweets, dated from September 25, 2006 to April 17, 2023."
-msgstr ""
+msgid "**Users and tweets.** This gave a pool of 464,712 users. Their complete tweets were then collected between April 1 and April 17, 2023. The dataset holds 1,006,786,621 tweets, dated from September 25, 2006 to April 17, 2023."
+msgstr "**کاربران و توییت‌ها.** این کار مجموعه‌ای از ۴۶۴٬۷۱۲ کاربر داد. سپس همه‌ی توییت‌های آن‌ها بین ۱ آوریل و ۱۷ آوریل ۲۰۲۳ گردآوری شد. مجموعه‌داده ۱٬۰۰۶٬۷۸۶٬۶۲۱ توییت دارد، با تاریخ از ۲۵ سپتامبر ۲۰۰۶ تا ۱۷ آوریل ۲۰۲۳."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
-msgid ""
-"**What is missing.** Follower counts, retweets and likes could not be "
-"collected. The dataset could not be updated after April 2023, because the "
-"scraper stopped working."
-msgstr ""
+msgid "**What is missing.** Follower counts, retweets and likes could not be collected. The dataset could not be updated after April 2023, because the scraper stopped working."
+msgstr "**چه چیزی نیست.** تعداد دنبال‌کنندگان، بازتوییت‌ها و لایک‌ها را نشد گردآوری کرد. مجموعه‌داده پس از آوریل ۲۰۲۳ به‌روز نشد، چون ابزار گردآوری از کار افتاد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
-msgid ""
-"**What it shows.** Many accounts were created in September 2022, the month "
-"of the movement's start. The median tweet count was 539 for accounts created"
-" before the movement and 91 for accounts created after it, in about seven "
-"months."
-msgstr ""
+msgid "**What it shows.** Many accounts were created in September 2022, the month of the movement's start. The median tweet count was 539 for accounts created before the movement and 91 for accounts created after it, in about seven months."
+msgstr "**چه چیزی نشان می‌دهد.** بسیاری از حساب‌ها در سپتامبر ۲۰۲۲، ماه آغاز جنبش، ساخته شده‌اند. میانه‌ی تعداد توییت‌ها برای حساب‌های ساخته‌شده پیش از جنبش ۵۳۹ و برای حساب‌های ساخته‌شده پس از آن، در حدود هفت ماه، ۹۱ بود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-data.md
-msgid ""
-"Chapter 4 of the [full paper](wlf-paper-4-dataset.md) describes the dataset "
-"in detail."
-msgstr ""
+msgid "Chapter 4 of the [full paper](wlf-paper-4-dataset.md) describes the dataset in detail."
+msgstr "فصل ۴ [مقاله‌ی کامل](wlf-paper-4-dataset.md) مجموعه‌داده را با جزئیات توصیف می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/wlf-propaganda/wlf-data.md
 #, no-wrap
 msgid "Release policy"
-msgstr ""
+msgstr "سیاست انتشار"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
-msgid ""
-"**Raw tweets and usernames are not published.** Platform terms do not allow "
-"it, and publishing them could put activists at risk."
-msgstr ""
+msgid "**Raw tweets and usernames are not published.** Platform terms do not allow it, and publishing them could put activists at risk."
+msgstr "**توییت‌های خام و نام‌های کاربری منتشر نمی‌شوند.** شرایط پلتفرم اجازه نمی‌دهد، و انتشارشان می‌تواند فعالان را در معرض خطر بگذارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
-msgid ""
-"**What will be published:** code, and aggregated outputs at group level, "
-"such as counts per group and hashtag statistics."
-msgstr ""
+msgid "**What will be published:** code, and aggregated outputs at group level, such as counts per group and hashtag statistics."
+msgstr "**آنچه منتشر خواهد شد:** کد، و خروجی‌های تجمیع‌شده در سطح گروه، مثل شمار هر گروه و آمار هشتگ‌ها."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
-msgid ""
-"**Small groups are suppressed.** Clusters below a minimum size will not be "
-"reported."
-msgstr ""
+msgid "**Small groups are suppressed.** Clusters below a minimum size will not be reported."
+msgstr "**گروه‌های کوچک حذف می‌شوند.** خوشه‌های کوچک‌تر از یک حداقل اندازه گزارش نخواهند شد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
-msgid ""
-"**Code-to-data.** Outsiders will later be able to submit code to run on the "
-"private data. They get the aggregated results back, but they do not get the "
-"data."
-msgstr ""
+msgid "**Code-to-data.** Outsiders will later be able to submit code to run on the private data. They get the aggregated results back, but they do not get the data."
+msgstr "**Code-to-data.** افراد بیرونی بعدها می‌توانند کدی بفرستند که روی داده‌ی خصوصی اجرا شود. نتیجه‌های تجمیع‌شده را پس می‌گیرند، اما به خود داده دسترسی ندارند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-data.md
 #, no-wrap
-msgid ""
-"*Made with AI (model claude-sonnet-5-5) from [prompt "
-"04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet"
-" reviewed by a person · "
-"[history](https://ososcience.duckdns.org/git/osos/wlf-"
-"propaganda/commits/branch/main/paper/wlf-data.md) · [AI "
-"provenance](provenance.md)*\n"
-msgstr ""
+msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main/paper/wlf-data.md) · [AI provenance](provenance.md)*\n"
+msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۴](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main/paper/wlf-data.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

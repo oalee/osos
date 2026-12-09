@@ -25,3 +25,6 @@ bakeoff/
 share/
 .session-env
 .privacy-redactions.tsv
+
+# editor comparison secrets (local only)
+.bake-secrets/

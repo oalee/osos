@@ -15,7 +15,7 @@ OSOS aims for a public commons for thinking, deciding and acting together, owned
 
 ## Bringing the schools of open science together
 
-People mean different things by "open science". Researchers have grouped them into five schools of thought [@fecher2014open]. Most projects pursue one or two. OSOS aims to bring all five together in one place:
+People mean different things by "open science". Researchers have grouped them into five schools of thought [@fecher2014open]. Most projects pursue one or two. **OSOS is built to implement all five.** The platform is not a tool that happens to be open; it is open science in practice, and it is open itself. Anyone can see how every part was made, and when someone finds an error, it can be corrected in the open:
 
 | School | What it asks for | How OSOS answers it | Status |
 |---|---|---|---|

@@ -9,9 +9,9 @@ options:
 
 # OSOS: Open Source Open Science
 
-**OSOS is a platform where research is written, reviewed, explained and reproduced in the open, assembled from existing open-source tools rather than built from scratch.**
+**OSOS is open science, put into practice. The platform implements all five schools of open science: knowledge everyone can access and understand, research done together, open infrastructure, citizens taking part, and progress that can be measured.**
 
-The idea is simple: knowledge is more trustworthy when anyone can see how it was made, and more useful when anyone can read it. These are the values OSOS is built on.
+The platform is open itself. Every page, paper, decision and line of code has a public history. If you find an error, it can be corrected, and the correction is recorded for everyone to see. Knowledge is more trustworthy when anyone can see how it was made, and more useful when anyone can understand it.
 
 ::::{grid} 1 1 3 3
 

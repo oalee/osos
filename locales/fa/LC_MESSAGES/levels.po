@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,333 +12,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: levels.md
 #, no-wrap
 msgid "How we choose levels"
-msgstr ""
+msgstr "چگونه سطح‌ها را برمی‌گزینیم"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
-msgid ""
-"Interim decision [D-001](decisions.md#d-001); validation not yet done. We "
-"are testing this method. It can change after real readers try it."
-msgstr ""
+msgid "Interim decision [D-001](decisions.md#d-001); validation not yet done. We are testing this method. It can change after real readers try it."
+msgstr "تصمیم موقت [D-001](decisions.md#d-001)؛ اعتبارسنجی هنوز انجام نشده است. این روش را در حال آزمودن هستیم و پس از امتحان شدن با خوانندگان واقعی ممکن است تغییر کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: levels.md
 #, no-wrap
 msgid "Why we need a method"
-msgstr ""
+msgstr "چرا به یک روش نیاز داریم"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
-msgid ""
-"OSOS explains each project at several depths so that more people can read "
-"it. Until now the levels were chosen by feel: \"no background\", \"child\", "
-"\"teenager\", \"adult\", \"expert\". Honestly, that was arbitrary. Nobody "
-"had checked what a \"teenager\" level means, or whether a reader can really "
-"use it. This page replaces that guess with a method, and says what is still "
-"unproven."
-msgstr ""
+msgid "OSOS explains each project at several depths so that more people can read it. Until now the levels were chosen by feel: \"no background\", \"child\", \"teenager\", \"adult\", \"expert\". Honestly, that was arbitrary. Nobody had checked what a \"teenager\" level means, or whether a reader can really use it. This page replaces that guess with a method, and says what is still unproven."
+msgstr "اوسوس هر پروژه را در چند عمق توضیح می‌دهد تا افراد بیشتری بتوانند آن را بخوانند. تا امروز سطح‌ها از روی حس انتخاب می‌شدند: «بدون دانش فنی»، «کودک»، «نوجوان»، «بزرگسال»، «متخصص». راستش این انتخاب دلبخواهی بود. هیچ‌کس بررسی نکرده بود سطح «نوجوان» یعنی چه، یا خواننده واقعاً می‌تواند از آن استفاده کند یا نه. این صفحه آن حدس را با یک روش جایگزین می‌کند و می‌گوید چه چیزی هنوز ثابت نشده است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: levels.md
 #, no-wrap
 msgid "The method: one difficulty axis"
-msgstr ""
+msgstr "روش: یک محور دشواری"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
-msgid ""
-"We use one axis of difficulty, from easiest to hardest to read. We anchor it"
-" to two outside standards."
-msgstr ""
+msgid "We use one axis of difficulty, from easiest to hardest to read. We anchor it to two outside standards."
+msgstr "ما یک محور دشواری داریم، از آسان‌ترین تا سخت‌ترین متن برای خواندن، و آن را به دو معیار بیرونی لنگر می‌اندازیم."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: levels.md
-msgid ""
-"**OECD PIAAC adult literacy levels.** PIAAC is an international survey of "
-"adult reading skills. It describes what readers at each proficiency level "
-"can do with a text ([PIAAC "
-"measures](https://nces.ed.gov/surveys/piaac/measure.asp))."
-msgstr ""
+msgid "**OECD PIAAC adult literacy levels.** PIAAC is an international survey of adult reading skills. It describes what readers at each proficiency level can do with a text ([PIAAC measures](https://nces.ed.gov/surveys/piaac/measure.asp))."
+msgstr "**سطح‌های سواد بزرگسالان در PIAAC سازمان همکاری و توسعه‌ی اقتصادی (OECD).** PIAAC پیمایشی بین‌المللی از مهارت خواندن بزرگسالان است. توضیح می‌دهد خوانندگان در هر سطح توانایی چه کاری با یک متن را دارند ([معیارهای PIAAC](https://nces.ed.gov/surveys/piaac/measure.asp))."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: levels.md
-msgid ""
-"**ISO 24495-1:2023 plain language.** This standard says a plain-language "
-"text lets readers find what they need, understand it, and use it ([ISO "
-"24495-1](https://www.iso.org/standard/78907.html))."
-msgstr ""
+msgid "**ISO 24495-1:2023 plain language.** This standard says a plain-language text lets readers find what they need, understand it, and use it ([ISO 24495-1](https://www.iso.org/standard/78907.html))."
+msgstr "**زبان ساده در استاندارد ISO 24495-1:2023.** این استاندارد می‌گوید متن به زبان ساده به خوانندگان اجازه می‌دهد آنچه را می‌خواهند پیدا کنند، بفهمند و به کار ببرند ([ISO 24495-1](https://www.iso.org/standard/78907.html))."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
-msgid ""
-"Readability formulas (counting syllables or sentence length) are only "
-"warning signals. They are a weak guide for Farsi, as work on Persian "
-"readability shows ([arXiv 1810.06639](https://arxiv.org/abs/1810.06639)). "
-"The real test is a person doing a task with the text."
-msgstr ""
+msgid "Readability formulas (counting syllables or sentence length) are only warning signals. They are a weak guide for Farsi, as work on Persian readability shows ([arXiv 1810.06639](https://arxiv.org/abs/1810.06639)). The real test is a person doing a task with the text."
+msgstr "فرمول‌های خوانایی (شمردن هجاها یا طول جمله) فقط علامت هشدارند. همان‌طور که پژوهش‌ها درباره‌ی خوانایی فارسی نشان می‌دهند، راهنمای ضعیفی برای فارسی هستند ([arXiv 1810.06639](https://arxiv.org/abs/1810.06639)). آزمون واقعی این است که شخصی با آن متن کاری انجام دهد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: levels.md
 #, no-wrap
 msgid "The levels"
-msgstr ""
+msgstr "سطح‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
-msgid ""
-"The single source of the levels is the file `levels.yml` in the site folder."
-" A check script compares it with the explainer tabs and the Learn view on "
-"every build."
-msgstr ""
+msgid "The single source of the levels is the file `levels.yml` in the site folder. A check script compares it with the explainer tabs and the Learn view on every build."
+msgstr "تنها منبع سطح‌ها پرونده‌ی `levels.yml` در پوشه‌ی سایت است. یک اسکریپت بررسی در هر ساخت آن را با زبانه‌های توضیح ساده و نمای یادگیری مقایسه می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 msgid "(level-easy)="
-msgstr ""
+msgstr "(level-easy)="
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: levels.md
 #, no-wrap
 msgid "Easy"
-msgstr ""
+msgstr "آسان"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
-msgid ""
-"Anchored to PIAAC levels 1 to 2 and ISO 24495-1 plain language. About 15 "
-"words per sentence, everyday words, terms shown by example, at most 300 "
-"words. A variant for children (about age 10) follows the same rules with "
-"child-friendly examples."
-msgstr ""
+msgid "Anchored to PIAAC levels 1 to 2 and ISO 24495-1 plain language. About 15 words per sentence, everyday words, terms shown by example, at most 300 words. A variant for children (about age 10) follows the same rules with child-friendly examples."
+msgstr "لنگر آن سطح‌های ۱ تا ۲ در PIAAC و زبان ساده‌ی ISO 24495-1 است. حدود ۱۵ واژه در هر جمله، واژه‌های روزمره، اصطلاح‌ها با مثال، و حداکثر ۳۰۰ واژه. نسخه‌ای برای کودکان (حدود ۱۰ سال) همین قواعد را با مثال‌های کودکانه دنبال می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 msgid "(level-standard)="
-msgstr ""
+msgstr "(level-standard)="
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: levels.md
 #, no-wrap
 msgid "Standard"
-msgstr ""
+msgstr "استاندارد"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
-msgid ""
-"Anchored to PIAAC level 3. Newspaper style, terms defined, at most 600 "
-"words."
-msgstr ""
+msgid "Anchored to PIAAC level 3. Newspaper style, terms defined, at most 600 words."
+msgstr "لنگر آن سطح ۳ در PIAAC است. سبک روزنامه، اصطلاح‌ها تعریف‌شده، و حداکثر ۶۰۰ واژه."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 msgid "(level-informed)="
-msgstr ""
+msgstr "(level-informed)="
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: levels.md
 #, no-wrap
 msgid "Informed"
-msgstr ""
+msgstr "آگاه"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
-msgid ""
-"Anchored to PIAAC levels 4 to 5: an educated reader who is not a specialist."
-" It explains how things work, what the limits are, and gives numbers with "
-"their uncertainty."
-msgstr ""
+msgid "Anchored to PIAAC levels 4 to 5: an educated reader who is not a specialist. It explains how things work, what the limits are, and gives numbers with their uncertainty."
+msgstr "لنگر آن سطح‌های ۴ تا ۵ در PIAAC است: خواننده‌ای تحصیل‌کرده که متخصص نیست. توضیح می‌دهد چیزها چگونه کار می‌کنند، حدودشان کجاست، و عددها را با عدم قطعیتشان می‌دهد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 msgid "(level-expert)="
-msgstr ""
+msgstr "(level-expert)="
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: levels.md
 #, no-wrap
 msgid "Expert"
-msgstr ""
+msgstr "متخصص"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 msgid "For specialists: methods, citations and caveats."
-msgstr ""
+msgstr "برای متخصصان: روش‌ها، ارجاع‌ها و هشدارها."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 msgid "(level-research)="
-msgstr ""
+msgstr "(level-research)="
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: levels.md
 #, no-wrap
 msgid "Research"
-msgstr ""
+msgstr "پژوهشی"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
-msgid ""
-"This is not a text. It is the paper, the method, the data and the code, so "
-"that a reader can check or reproduce the work."
-msgstr ""
+msgid "This is not a text. It is the paper, the method, the data and the code, so that a reader can check or reproduce the work."
+msgstr "این یک متن نیست. مقاله، روش، داده و کد است، تا خواننده بتواند کار را وارسی یا بازتولید کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
-msgid ""
-"An explainer has at most four text levels (easy, standard, informed, "
-"expert), plus the children variant of easy where it helps."
-msgstr ""
+msgid "An explainer has at most four text levels (easy, standard, informed, expert), plus the children variant of easy where it helps."
+msgstr "یک توضیح ساده حداکثر چهار سطح متنی دارد (آسان، استاندارد، آگاه، متخصص)، به‌علاوه‌ی نسخه‌ی کودکانه‌ی سطح آسان هر جا مفید باشد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: levels.md
 #, no-wrap
 msgid "Test readers, not versions"
-msgstr ""
+msgstr "خوانندگان آزمون، نه نسخه‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
-msgid ""
-"We describe seven test-reader profiles. They are used to **validate** the "
-"levels. They are not separate versions of the text."
-msgstr ""
+msgid "We describe seven test-reader profiles. They are used to **validate** the levels. They are not separate versions of the text."
+msgstr "هفت نمایه‌ی خواننده‌ی آزمون را شرح می‌دهیم. از آن‌ها برای **اعتبارسنجی** سطح‌ها استفاده می‌شود. نسخه‌های جداگانه‌ی متن نیستند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 #, no-wrap
 msgid "| Profile | Reader |\n"
-msgstr ""
+msgstr "| نمایه | خواننده |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 #, no-wrap
 msgid "| P1 | Older adult with low literacy and low digital skills |\n"
-msgstr ""
+msgstr "| P1 | بزرگسال مسن با سواد کم و مهارت دیجیتال کم |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 #, no-wrap
 msgid "| P2 | Child, 10 to 12 years old |\n"
-msgstr ""
+msgstr "| P2 | کودک ۱۰ تا ۱۲ ساله |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 #, no-wrap
 msgid "| P3 | Digitally native teenager |\n"
-msgstr ""
+msgstr "| P3 | نوجوان بومی دیجیتال |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 #, no-wrap
 msgid "| P4 | Passive-supporter adult |\n"
-msgstr ""
+msgstr "| P4 | بزرگسال حامی منفعل |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 #, no-wrap
 msgid "| P5 | Critically interested adult |\n"
-msgstr ""
+msgstr "| P5 | بزرگسال علاقه‌مند و نقاد |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 #, no-wrap
 msgid "| P6 | Researcher from a neighbouring field |\n"
-msgstr ""
+msgstr "| P6 | پژوهشگر از یک رشته‌ی همسایه |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 #, no-wrap
 msgid "| P7 | Expert |\n"
-msgstr ""
+msgstr "| P7 | متخصص |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
-msgid ""
-"The profiles follow the four audience segments found in research on how the "
-"public relates to science ([four science audiences, University of "
-"Zurich](https://www.ikmz.uzh.ch/en/research/divisions/science-crisis-and-"
-"risk-communication/news/new-publication-four-audiences.html))."
-msgstr ""
+msgid "The profiles follow the four audience segments found in research on how the public relates to science ([four science audiences, University of Zurich](https://www.ikmz.uzh.ch/en/research/divisions/science-crisis-and-risk-communication/news/new-publication-four-audiences.html))."
+msgstr "نمایه‌ها از چهار گروه مخاطب پیروی می‌کنند که در پژوهش درباره‌ی نسبت مردم با علم یافت شده‌اند ([چهار مخاطب علم، دانشگاه زوریخ](https://www.ikmz.uzh.ch/en/research/divisions/science-crisis-and-risk-communication/news/new-publication-four-audiences.html))."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: levels.md
 #, no-wrap
 msgid "Validation plan"
-msgstr ""
+msgstr "طرح اعتبارسنجی"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
 msgid "This has not been done yet."
-msgstr ""
+msgstr "این کار هنوز انجام نشده است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: levels.md
 msgid "Five readers per level, per language."
-msgstr ""
+msgstr "پنج خواننده برای هر سطح، در هر زبان."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: levels.md
-msgid ""
-"Each reader does find, understand and use tasks: find a fact, say what it "
-"means in their own words, use it to answer a question. Each reader gets four"
-" tasks."
-msgstr ""
+msgid "Each reader does find, understand and use tasks: find a fact, say what it means in their own words, use it to answer a question. Each reader gets four tasks."
+msgstr "هر خواننده کارهای پیدا کردن، فهمیدن و به کار بردن را انجام می‌دهد: یافتن یک واقعیت، گفتن معنایش با کلمه‌های خودش، و استفاده از آن برای پاسخ به یک پرسش. به هر خواننده چهار کار داده می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: levels.md
 msgid "A level passes when at least 80% of readers get 3 of 4 tasks right."
-msgstr ""
+msgstr "یک سطح وقتی قبول می‌شود که دست‌کم ۸۰٪ خوانندگان ۳ کار از ۴ کار را درست انجام دهند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: levels.md
 msgid "Readers give consent first. We collect no personal data."
-msgstr ""
+msgstr "خوانندگان اول رضایت می‌دهند. هیچ داده‌ی شخصی گردآوری نمی‌کنیم."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: levels.md
 msgid "Testing with children is deferred."
-msgstr ""
+msgstr "آزمون با کودکان به بعد موکول شده است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: levels.md
 #, no-wrap
 msgid "Limits"
-msgstr ""
+msgstr "محدودیت‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: levels.md
-msgid ""
-"Iran did not take part in PIAAC, so we have no local reference for Farsi. "
-"Calibration for Farsi is deferred; for now the Farsi levels follow the "
-"English ones."
-msgstr ""
+msgid "Iran did not take part in PIAAC, so we have no local reference for Farsi. Calibration for Farsi is deferred; for now the Farsi levels follow the English ones."
+msgstr "ایران در PIAAC شرکت نکرده است، پس مرجع محلی برای فارسی نداریم. کالیبراسیون برای فارسی به بعد موکول شده است؛ فعلاً سطح‌های فارسی از سطح‌های انگلیسی پیروی می‌کنند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: levels.md
-msgid ""
-"An AI model drafts every level, and a person reviews it. Most pages are "
-"still waiting for that review. See [AI provenance](provenance.md)."
-msgstr ""
+msgid "An AI model drafts every level, and a person reviews it. Most pages are still waiting for that review. See [AI provenance](provenance.md)."
+msgstr "یک مدل هوش مصنوعی هر سطح را پیش‌نویس می‌کند و یک انسان آن را بازبینی می‌کند. بیشتر صفحه‌ها هنوز منتظر این بازبینی‌اند. [منشأ هوش مصنوعی](provenance.md) را ببینید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: levels.md
-msgid ""
-"The method is a decision, not a result. See [D-001](decisions.md#d-001) and "
-"[Q-001](decisions.md#q-001)."
-msgstr ""
+msgid "The method is a decision, not a result. See [D-001](decisions.md#d-001) and [Q-001](decisions.md#q-001)."
+msgstr "این روش یک تصمیم است، نه یک نتیجه. [D-001](decisions.md#d-001) و [Q-001](decisions.md#q-001) را ببینید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: levels.md
 #, no-wrap
 msgid "Next"
-msgstr ""
+msgstr "گام بعد"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: levels.md
-msgid ""
-"Back to [how it works](how-it-works.md), or read the [decisions "
-"record](decisions.md)."
-msgstr ""
+msgid "Back to [how it works](how-it-works.md), or read the [decisions record](decisions.md)."
+msgstr "به [چگونه کار می‌کند](how-it-works.md) برگردید، یا [سابقه‌ی تصمیم‌ها](decisions.md) را بخوانید."

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -13,255 +13,245 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: code-of-conduct.md
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Code of conduct"
 msgstr "آیین‌نامه‌ی رفتاری"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: code-of-conduct.md
 #, no-wrap
-msgid ""
-"**Version 0.1.** This is the first version. It is itself a document on OSOS."
-" It can be changed through the same open process as the research: anyone can"
-" suggest an edit, and each decision is recorded.\n"
-msgstr ""
+msgid "**Version 0.1.** This is the first version. It is itself a document on OSOS. It can be changed through the same open process as the research: anyone can suggest an edit, and each decision is recorded.\n"
+msgstr "**نسخه‌ی ۰٫۱.** این نخستین نسخه است. خودش هم سندی در اوسوس است و با همان روند بازِ پژوهش می‌شود آن را تغییر داد: هر کس می‌تواند ویرایشی پیشنهاد کند و هر تصمیم ثبت می‌شود.\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: code-of-conduct.md
 msgid "OSOS runs in the open, so its rules and its moderation are public too."
-msgstr ""
+msgstr "اوسوس در برابر چشم همه اداره می‌شود، پس قواعد و نظارتش هم عمومی است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: code-of-conduct.md
 #, no-wrap
 msgid "Principles"
-msgstr ""
+msgstr "اصول"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
-msgid ""
-"**We moderate behaviour, not opinions.** Unpopular positions are welcome if "
-"they are argued with respect. Insults, threats, doxxing and spam are not."
-msgstr ""
+msgid "**We moderate behaviour, not opinions.** Unpopular positions are welcome if they are argued with respect. Insults, threats, doxxing and spam are not."
+msgstr "**رفتار را نظارت می‌کنیم، نه عقیده را.** موضع‌های نامحبوب اگر با احترام بیان شوند خوش‌آمدند. توهین، تهدید، افشای هویت و هرزنامه نه."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
-msgid ""
-"**Hide, don't delete.** Moderated content is collapsed with a reason. Anyone"
-" can check whether moderation was fair."
-msgstr ""
+msgid "**Hide, don't delete.** Moderated content is collapsed with a reason. Anyone can check whether moderation was fair."
+msgstr "**پنهان کنید، حذف نکنید.** محتوای نظارت‌شده با ذکر دلیل جمع می‌شود. هر کس می‌تواند بررسی کند که نظارت منصفانه بوده یا نه."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
-msgid ""
-"**AI assists, people decide.** AI may flag spam, insults and duplicates. "
-"Every removal or penalty needs a human decision."
-msgstr ""
+msgid "**AI assists, people decide.** AI may flag spam, insults and duplicates. Every removal or penalty needs a human decision."
+msgstr "**هوش مصنوعی کمک می‌کند، آدم‌ها تصمیم می‌گیرند.** هوش مصنوعی می‌تواند هرزنامه، توهین و موارد تکراری را علامت بزند. هر حذف یا جریمه به تصمیم یک انسان نیاز دارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
-msgid ""
-"**Moderation is public.** Every action goes in a public moderation log: what"
-" was done, why, and by which role. Personal data is left out."
-msgstr ""
+msgid "**Moderation is public.** Every action goes in a public moderation log: what was done, why, and by which role. Personal data is left out."
+msgstr "**نظارت عمومی است.** هر اقدام در یک گزارش عمومی نظارت ثبت می‌شود: چه کاری شد، چرا، و به دست کدام نقش. داده‌ی شخصی در آن نمی‌آید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
-msgid ""
-"**Anyone affected can appeal.** An appeal goes to someone other than the "
-"original moderator. Appeals are logged too."
-msgstr ""
+msgid "**Anyone affected can appeal.** An appeal goes to someone other than the original moderator. Appeals are logged too."
+msgstr "**هر کس تحت تأثیر قرار گرفته می‌تواند اعتراض کند.** اعتراض نزد کسی جز ناظر اول می‌رود. اعتراض‌ها هم ثبت می‌شوند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
 msgid "**No real names are required.** Pseudonyms are fine."
-msgstr ""
+msgstr "**نام واقعی لازم نیست.** نام مستعار مشکلی ندارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
-msgid ""
-"**Private information is removed.** If someone posts private information by "
-"mistake, it is removed."
-msgstr ""
+msgid "**Private information is removed.** If someone posts private information by mistake, it is removed."
+msgstr "**اطلاعات خصوصی حذف می‌شود.** اگر کسی به اشتباه اطلاعات خصوصی منتشر کند، حذف می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: code-of-conduct.md
 #, no-wrap
 msgid "Protecting people at risk"
-msgstr ""
+msgstr "حفاظت از افراد در معرض خطر"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: code-of-conduct.md
-msgid ""
-"Some participants have family in authoritarian countries. Identifying them "
-"can put those families in danger. For this reason:"
-msgstr ""
+msgid "Some participants have family in authoritarian countries. Identifying them can put those families in danger. For this reason:"
+msgstr "بعضی شرکت‌کنندگان خانواده‌ای در کشورهای اقتدارگرا دارند. شناسایی آن‌ها می‌تواند آن خانواده‌ها را به خطر بیندازد. به همین دلیل:"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
 msgid "Do not try to find out who a pseudonymous person is."
-msgstr ""
+msgstr "نکوشید بفهمید یک فرد با نام مستعار چه کسی است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
-msgid ""
-"Do not share identifying details about anyone, including details about their"
-" family."
-msgstr ""
+msgid "Do not share identifying details about anyone, including details about their family."
+msgstr "جزئیات شناسایی‌کننده درباره‌ی هیچ‌کس، از جمله جزئیات خانواده‌اش، را منتشر نکنید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
-msgid ""
-"Do not pressure anyone to reveal who they are, where they live or whom they "
-"know."
-msgstr ""
+msgid "Do not pressure anyone to reveal who they are, where they live or whom they know."
+msgstr "کسی را برای فاش کردن اینکه کیست، کجا زندگی می‌کند یا چه کسانی را می‌شناسد تحت فشار نگذارید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: code-of-conduct.md
 msgid "Breaking these rules is treated as doxxing."
-msgstr ""
+msgstr "نقض این قواعد افشای هویت به حساب می‌آید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: code-of-conduct.md
 #, no-wrap
 msgid "What is not allowed"
-msgstr ""
+msgstr "چه چیزی مجاز نیست"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
 msgid "Insults, harassment and personal attacks"
-msgstr ""
+msgstr "توهین، آزار و حمله‌ی شخصی"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
 msgid "Threats of any kind"
-msgstr ""
+msgstr "تهدید از هر نوع"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
 msgid "Doxxing: publishing someone's private or identifying information"
-msgstr ""
+msgstr "افشای هویت: انتشار اطلاعات خصوصی یا شناسایی‌کننده‌ی کسی"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
 msgid "Trying to unmask a pseudonymous participant"
-msgstr ""
+msgstr "تلاش برای برملا کردن هویت یک شرکت‌کننده‌ی دارای نام مستعار"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
 msgid "Pressuring people to reveal their identity or location"
-msgstr ""
+msgstr "تحت فشار گذاشتن مردم برای فاش کردن هویت یا مکانشان"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
 msgid "Spam, advertising and repeated duplicate posts"
-msgstr ""
+msgstr "هرزنامه، تبلیغ و ارسال‌های تکراری"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
-msgid ""
-"Posting private information about others, even by mistake (it will be "
-"removed)"
-msgstr ""
+msgid "Posting private information about others, even by mistake (it will be removed)"
+msgstr "انتشار اطلاعات خصوصی دیگران، حتی به اشتباه (حذف خواهد شد)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: code-of-conduct.md
 msgid "Pretending to be another person"
-msgstr ""
+msgstr "جا زدن خود به‌جای شخصی دیگر"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: code-of-conduct.md
-msgid ""
-"Disagreeing with a paper, an author or a moderator is allowed. Criticise the"
-" argument, not the person."
-msgstr ""
+msgid "Disagreeing with a paper, an author or a moderator is allowed. Criticise the argument, not the person."
+msgstr "مخالفت با یک مقاله، نویسنده یا ناظر مجاز است. از استدلال انتقاد کنید، نه از شخص."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: code-of-conduct.md
 #, no-wrap
 msgid "What happens if the rules are broken"
-msgstr ""
+msgstr "اگر قواعد نقض شود چه می‌شود"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '1. '
 #: code-of-conduct.md
-msgid ""
-"**Flag.** Anyone can report a post. AI may also flag it. A flag is not a "
-"decision."
-msgstr ""
+msgid "**Flag.** Anyone can report a post. AI may also flag it. A flag is not a decision."
+msgstr "**علامت‌گذاری.** هر کس می‌تواند یک نوشته را گزارش کند. هوش مصنوعی هم می‌تواند آن را علامت بزند. علامت‌گذاری تصمیم نیست."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '2. '
 #: code-of-conduct.md
-msgid ""
-"**Human review.** A moderator looks at the content and decides. Only a "
-"person can act."
-msgstr ""
+msgid "**Human review.** A moderator looks at the content and decides. Only a person can act."
+msgstr "**بازبینی انسانی.** یک ناظر محتوا را می‌بیند و تصمیم می‌گیرد. فقط انسان می‌تواند اقدام کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '3. '
 #: code-of-conduct.md
-msgid ""
-"**Hide or remove.** The content is collapsed with a reason. Private "
-"information is removed. Content is hidden, not deleted, wherever safe."
-msgstr ""
+msgid "**Hide or remove.** The content is collapsed with a reason. Private information is removed. Content is hidden, not deleted, wherever safe."
+msgstr "**پنهان یا حذف کردن.** محتوا با ذکر دلیل جمع می‌شود. اطلاعات خصوصی حذف می‌شود. هر جا امن باشد، محتوا پنهان می‌شود، نه حذف."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '4. '
 #: code-of-conduct.md
-msgid ""
-"**Log.** The action is added to the public moderation log, without personal "
-"data."
-msgstr ""
+msgid "**Log.** The action is added to the public moderation log, without personal data."
+msgstr "**ثبت.** اقدام بدون داده‌ی شخصی به گزارش عمومی نظارت افزوده می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '5. '
 #: code-of-conduct.md
-msgid ""
-"**Further steps.** For repeated or serious breaches, a person may limit or "
-"end an account's access. This is logged too."
-msgstr ""
+msgid "**Further steps.** For repeated or serious breaches, a person may limit or end an account's access. This is logged too."
+msgstr "**گام‌های بعدی.** برای تخلف‌های تکراری یا جدی، یک انسان می‌تواند دسترسی یک حساب را محدود یا قطع کند. این هم ثبت می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '6. '
 #: code-of-conduct.md
-msgid ""
-"**Appeal.** The affected person can appeal. Someone other than the original "
-"moderator decides, and the result is logged."
-msgstr ""
+msgid "**Appeal.** The affected person can appeal. Someone other than the original moderator decides, and the result is logged."
+msgstr "**اعتراض.** فرد تحت تأثیر می‌تواند اعتراض کند. کسی جز ناظر اول تصمیم می‌گیرد و نتیجه ثبت می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: code-of-conduct.md
 #, no-wrap
 msgid "Who moderates"
-msgstr ""
+msgstr "چه کسی نظارت می‌کند"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: code-of-conduct.md
-msgid ""
-"At the start, the founder moderates under this code of conduct. Later, "
-"moderation is meant to move to rotating or elected moderators, with appeals,"
-" and then a random panel."
-msgstr ""
+msgid "At the start, the founder moderates under this code of conduct. Later, moderation is meant to move to rotating or elected moderators, with appeals, and then a random panel."
+msgstr "در آغاز بنیان‌گذار تحت این آیین‌نامه نظارت می‌کند. بعدها قرار است نظارت به ناظران چرخشی یا منتخب، همراه با امکان اعتراض، و سپس یک هیئت تصادفی منتقل شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: code-of-conduct.md
 #, no-wrap
 msgid "Changing this code"
-msgstr ""
+msgstr "تغییر این آیین‌نامه"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: code-of-conduct.md
-msgid ""
-"This is version 0.1. To suggest a change, follow the open process described "
-"on the [contribute page](contribute.md)."
-msgstr ""
+msgid "This is version 0.1. To suggest a change, follow the open process described on the [contribute page](contribute.md)."
+msgstr "این نسخه‌ی ۰٫۱ است. برای پیشنهاد تغییر، روند باز را که در [صفحه‌ی مشارکت](contribute.md) آمده دنبال کنید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: code-of-conduct.md
 #, no-wrap
-msgid ""
-"*Made with AI (model claude-sonnet-5-5) from [prompt "
-"02](/provenance/prompts/02-write-contribute-and-explainer-content.md) · not "
-"yet reviewed by a person · "
-"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/code-"
-"of-conduct.md) · [AI provenance](provenance.md)*\n"
-msgstr ""
+msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 02](/provenance/prompts/02-write-contribute-and-explainer-content.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/code-of-conduct.md) · [AI provenance](provenance.md)*\n"
+msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۲](/provenance/prompts/02-write-contribute-and-explainer-content.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/code-of-conduct.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

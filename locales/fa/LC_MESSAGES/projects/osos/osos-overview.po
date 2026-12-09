@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -21,41 +21,26 @@ msgstr ""
 msgid "Project #0: OSOS, the platform"
 msgstr "پروژه‌ی شماره‌ی ۰: اوسوس، خود بستر"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
-msgid ""
-"[Explainer](osos-explainer.md) · [Paper](osos-paper.md) · [Data & "
-"code](osos-data.md) · [Questions & decisions](../../decisions.md#project-"
-"osos) · "
-"[History](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)"
-msgstr ""
+msgid "[Explainer](osos-explainer.md) · [Paper](osos-paper.md) · [Data & code](osos-data.md) · [Questions & decisions](../../decisions.md#project-osos) · [History](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)"
+msgstr "[توضیح ساده](osos-explainer.md) · [مقاله](osos-paper.md) · [داده و کد](osos-data.md) · [پرسش‌ها و تصمیم‌ها](../../decisions.md#project-osos) · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
 #, no-wrap
-msgid ""
-"**One-liner.** OSOS is a platform where research is written, reviewed, "
-"explained and reproduced in the open, assembled from existing open-source "
-"tools rather than built from scratch.\n"
-msgstr ""
-"**خلاصه‌ی یک‌خطی.** اوسوس (OSOS) بستری است که در آن پژوهش در برابر چشم همه "
-"نوشته، بازبینی، توضیح داده و بازتولید می‌شود، و از ابزارهای متن‌باز (open-"
-"source) موجود سر هم شده است، نه اینکه از صفر ساخته شود.\n"
+msgid "**One-liner.** OSOS is a platform where research is written, reviewed, explained and reproduced in the open, assembled from existing open-source tools rather than built from scratch.\n"
+msgstr "**خلاصه‌ی یک‌خطی.** اوسوس (OSOS) بستری است که در آن پژوهش در برابر چشم همه نوشته، بازبینی، توضیح داده و بازتولید می‌شود، و از ابزارهای متن‌باز (open-source) موجود سر هم شده است، نه اینکه از صفر ساخته شود.\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
-msgid ""
-"OSOS is itself a project on OSOS. Its hypothesis is that writing, reviewing "
-"and recording research in the open improves its quality and makes it more "
-"understandable to the public."
-msgstr ""
-"اوسوس خودش هم یک پروژه روی اوسوس است. فرضیه‌ی آن این است که نوشتن، بازبینی و"
-" ثبت پژوهش به‌صورت باز، کیفیت آن را بهتر می‌کند و آن را برای مردم "
-"قابل‌فهم‌تر می‌سازد."
+msgid "OSOS is itself a project on OSOS. Its hypothesis is that writing, reviewing and recording research in the open improves its quality and makes it more understandable to the public."
+msgstr "اوسوس خودش هم یک پروژه روی اوسوس است. فرضیه‌ی آن این است که نوشتن، بازبینی و ثبت پژوهش به‌صورت باز، کیفیت آن را بهتر می‌کند و آن را برای مردم قابل‌فهم‌تر می‌سازد."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -65,97 +50,72 @@ msgstr ""
 msgid "Levels and artifacts"
 msgstr "سطح‌ها و محصول‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
-msgid ""
-"Readers pick how deep they want to go (level of knowledge) and in what form "
-"(artifact). The table shows which combinations exist for this project. See "
-"[how it works](../../how-it-works.md)."
-msgstr ""
+msgid "Readers pick how deep they want to go (level of knowledge) and in what form (artifact). The table shows which combinations exist for this project. See [how it works](../../how-it-works.md)."
+msgstr "خوانندگان انتخاب می‌کنند تا چه عمقی (سطح دانش) و در چه شکلی (نوع محصول) بخوانند. جدول نشان می‌دهد کدام ترکیب‌ها برای این پروژه هست. [چگونه کار می‌کند](../../how-it-works.md) را ببینید."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
 #, no-wrap
-msgid ""
-"| Level | Explainer text | Visuals | Video | Paper | Method | Data | Code | "
-"Reviews and log |\n"
-msgstr ""
-"| سطح | توضیح (متن) | تصویر | ویدیو | مقاله | روش | داده‌ها | کد | بازبینی و"
-" گزارش |\n"
+msgid "| Level | Explainer text | Visuals | Video | Paper | Method | Data | Code | Reviews and log |\n"
+msgstr "| سطح | توضیح (متن) | تصویر | ویدیو | مقاله | روش | داده‌ها | کد | بازبینی و گزارش |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
 #, no-wrap
-msgid ""
-"| No background | [text](osos-explainer.md) | [share cards](media/card-what-"
-"en.png) | [video](osos-explainer.md) | missing | missing | missing | missing"
-" | missing |\n"
-msgstr ""
+msgid "| No background | [text](osos-explainer.md) | [share cards](media/card-what-en.png) | [video](osos-explainer.md) | missing | missing | missing | missing | missing |\n"
+msgstr "| بدون دانش فنی | [متن](osos-explainer.md) | [کارت‌های اشتراک](media/card-what-en.png) | [ویدیو](osos-explainer.md) | ندارد | ندارد | ندارد | ندارد | ندارد |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
 #, no-wrap
-msgid ""
-"| Child | [text](osos-explainer.md) | missing | missing | missing | missing "
-"| missing | missing | missing |\n"
-msgstr ""
+msgid "| Child | [text](osos-explainer.md) | missing | missing | missing | missing | missing | missing | missing |\n"
+msgstr "| کودک | [متن](osos-explainer.md) | ندارد | ندارد | ندارد | ندارد | ندارد | ندارد | ندارد |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
 #, no-wrap
-msgid ""
-"| Curious teen | [text](osos-explainer.md) | missing | missing | missing | "
-"missing | missing | missing | missing |\n"
-msgstr ""
+msgid "| Curious teen | [text](osos-explainer.md) | missing | missing | missing | missing | missing | missing | missing |\n"
+msgstr "| نوجوان کنجکاو | [متن](osos-explainer.md) | ندارد | ندارد | ندارد | ندارد | ندارد | ندارد | ندارد |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
 #, no-wrap
-msgid ""
-"| Informed adult | [text](osos-explainer.md) | missing | missing | missing |"
-" missing | missing | missing | missing |\n"
-msgstr ""
+msgid "| Informed adult | [text](osos-explainer.md) | missing | missing | missing | missing | missing | missing | missing |\n"
+msgstr "| بزرگسال آگاه | [متن](osos-explainer.md) | ندارد | ندارد | ندارد | ندارد | ندارد | ندارد | ندارد |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
 #, no-wrap
-msgid ""
-"| Expert | [text](osos-explainer.md) | missing | missing | missing | missing"
-" | missing | missing | missing |\n"
-msgstr ""
+msgid "| Expert | [text](osos-explainer.md) | missing | missing | missing | missing | missing | missing | missing |\n"
+msgstr "| متخصص | [متن](osos-explainer.md) | ندارد | ندارد | ندارد | ندارد | ندارد | ندارد | ندارد |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
 #, no-wrap
-msgid ""
-"| Researcher | missing | [diagrams](osos-paper.md) | missing | [paper](osos-"
-"paper.md) | [method](osos-method.md) | [page](osos-data.md) (nothing "
-"published yet) | missing | [process log](osos-process-log.md) |\n"
-msgstr ""
+msgid "| Researcher | missing | [diagrams](osos-paper.md) | missing | [paper](osos-paper.md) | [method](osos-method.md) | [page](osos-data.md) (nothing published yet) | missing | [process log](osos-process-log.md) |\n"
+msgstr "| پژوهشگر | ندارد | [نمودارها](osos-paper.md) | ندارد | [مقاله](osos-paper.md) | [روش](osos-method.md) | [صفحه](osos-data.md) (هنوز چیزی منتشر نشده) | ندارد | [گزارش روند](osos-process-log.md) |\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
-msgid ""
-"\"Missing\" means the artifact does not exist yet and help is wanted. Every "
-"artifact in every cell carries its own history, which AI or person made it, "
-"the prompt, review status and source version."
-msgstr ""
-"«ندارد» یعنی این محصول هنوز وجود ندارد و کمک لازم است. هر محصول در هر خانه "
-"تاریخچه‌ی خودش، اینکه چه کسی یا کدام هوش مصنوعی آن را ساخته، دستور، وضعیت "
-"بازبینی و نسخه‌ی منبع را همراه دارد. (جدول به فارسی ساده شده؛ نام صفحه‌ها "
-"انگلیسی است.)"
+msgid "\"Missing\" means the artifact does not exist yet and help is wanted. Every artifact in every cell carries its own history, which AI or person made it, the prompt, review status and source version."
+msgstr "«ندارد» یعنی این محصول هنوز وجود ندارد و کمک لازم است. هر محصول در هر خانه تاریخچه‌ی خودش، اینکه چه کسی یا کدام هوش مصنوعی آن را ساخته، دستور، وضعیت بازبینی و نسخه‌ی منبع را همراه دارد. (جدول به فارسی ساده شده؛ نام صفحه‌ها انگلیسی است.)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
 #, no-wrap
-msgid ""
-"*Made with AI (model claude-sonnet-5-5) from [prompt "
-"03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet "
-"reviewed by a person · "
-"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
-"overview.md) · [AI provenance](provenance.md)*\n"
-msgstr ""
+msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-overview.md) · [AI provenance](provenance.md)*\n"
+msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۳](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-overview.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

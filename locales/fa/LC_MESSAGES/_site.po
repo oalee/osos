@@ -11,27 +11,30 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. myst.yml
 msgid "OSOS: Open Source Open Science"
-msgstr ""
+msgstr "اوسوس: منبع باز، علم باز"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. myst.yml
-msgid ""
-"Research written, reviewed, explained and reproduced in the open. Learn from"
-" the work at the depth you choose."
-msgstr ""
+msgid "Research written, reviewed, explained and reproduced in the open. Learn from the work at the depth you choose."
+msgstr "پژوهشی که در برابر چشم همه نوشته، بازبینی، توضیح داده و بازتولید می‌شود. از کار پژوهشی در عمقی که خودتان برمی‌گزینید بیاموزید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. myst.yml
 msgid "OSOS"
-msgstr ""
+msgstr "اوسوس"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. myst.yml
 msgid "#0 OSOS, the platform"
-msgstr ""
+msgstr "#۰ اوسوس، بستر"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. myst.yml
 msgid "#1 Woman Life Freedom propaganda"
-msgstr ""
+msgstr "#۱ پروپاگاندای زن زندگی آزادی"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. myst.yml
@@ -40,12 +43,8 @@ msgstr "مرحله‌ی آزمایشی"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. myst.yml
-msgid ""
-"OSOS is in its testing phase. We are trying out tools and building in the "
-"open; ways to contribute will open soon."
-msgstr ""
-"اوسوس در مرحله‌ی آزمایشی است. ما ابزارها را می‌آزماییم و در برابر چشم همه "
-"می‌سازیم؛ راه‌های مشارکت به‌زودی باز می‌شود."
+msgid "OSOS is in its testing phase. We are trying out tools and building in the open; ways to contribute will open soon."
+msgstr "اوسوس در مرحله‌ی آزمایشی است. ما ابزارها را می‌آزماییم و در برابر چشم همه می‌سازیم؛ راه‌های مشارکت به‌زودی باز می‌شود."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. myst.yml

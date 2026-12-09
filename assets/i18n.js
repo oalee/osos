@@ -196,6 +196,16 @@
       if (!h) return;
       var a = h.closest(".myst-fm-block") || h;
       var bar = build(c2);
+      if (bar) {   // Wikipedia-style language button at the end of the page bar, next to the title
+        var lb = el("a", "osos-lang");
+        lb.setAttribute("data-lang-switch", "1");
+        lb.setAttribute("href", "/" + (c2.lang === "en" ? "fa" : "en") + location.pathname.slice(3) + location.search + location.hash);
+        lb.setAttribute("hreflang", c2.lang === "en" ? "fa" : "en");
+        lb.textContent = c2.lang === "en" ? "\u6587A  فارسی" : "\u6587A  English";
+        bar.appendChild(lb);
+        var hs = document.querySelectorAll("a[data-lang-switch]");   // the header copy stays only as the no-JS fallback
+        for (var k = 0; k < hs.length; k++) if (!bar.contains(hs[k])) hs[k].style.display = "none";
+      }
       if (bar && a.parentNode) a.parentNode.insertBefore(bar, a.nextSibling);
     });
   }

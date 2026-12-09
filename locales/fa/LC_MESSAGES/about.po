@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -13,187 +13,182 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: about.md
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "About, governance and transparency"
-msgstr "درباره‌ی اوسوس"
+msgstr "درباره‌ی اوسوس: اداره و شفافیت"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: about.md
-msgid ""
-"OSOS is run in the open from day one. Its decisions, rules, money and "
-"moderation are public, just like the research on it."
-msgstr ""
+msgid "OSOS is run in the open from day one. Its decisions, rules, money and moderation are public, just like the research on it."
+msgstr "اوسوس از همان روز اول در برابر چشم همه اداره می‌شود. تصمیم‌ها، قواعد، پول و نظارت آن عمومی است، درست مثل پژوهش‌هایی که روی آن انجام می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: about.md
 #, no-wrap
 msgid "Who decides, now"
-msgstr ""
+msgstr "چه کسی اکنون تصمیم می‌گیرد"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: about.md
 #, no-wrap
 msgid "| Question | Now (MVP) |\n"
-msgstr ""
+msgstr "| پرسش | اکنون (MVP) |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: about.md
 #, no-wrap
-msgid ""
-"| Who owns a project? | Its authors. The lead author is the maintainer. |\n"
-msgstr ""
+msgid "| Who owns a project? | Its authors. The lead author is the maintainer. |\n"
+msgstr "| مالک یک پروژه کیست؟ | نویسندگان آن. نویسنده‌ی اصلی نگه‌دارنده است. |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: about.md
 #, no-wrap
-msgid ""
-"| Who approves changes to a paper? | Authors accept or reject each "
-"suggestion, and the reason is recorded. |\n"
-msgstr ""
+msgid "| Who approves changes to a paper? | Authors accept or reject each suggestion, and the reason is recorded. |\n"
+msgstr "| چه کسی تغییرهای مقاله را تأیید می‌کند؟ | نویسندگان هر پیشنهاد را می‌پذیرند یا رد می‌کنند و دلیل ثبت می‌شود. |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: about.md
 #, no-wrap
-msgid ""
-"| Who approves an explainer? | The author plus one human reviewer, before "
-"release. |\n"
-msgstr ""
+msgid "| Who approves an explainer? | The author plus one human reviewer, before release. |\n"
+msgstr "| چه کسی توضیح ساده را تأیید می‌کند؟ | نویسنده به‌علاوه‌ی یک بازبین انسانی، پیش از انتشار. |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: about.md
 #, no-wrap
-msgid ""
-"| Who runs the platform? | The founder decides, under a published sunset "
-"clause. |\n"
-msgstr ""
+msgid "| Who runs the platform? | The founder decides, under a published sunset clause. |\n"
+msgstr "| چه کسی بستر را اداره می‌کند؟ | بنیان‌گذار، تحت یک بند غروب منتشرشده. |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: about.md
 #, no-wrap
-msgid ""
-"| Who moderates? | The founder, under a public [code of conduct](code-of-"
-"conduct.md). |\n"
-msgstr ""
+msgid "| Who moderates? | The founder, under a public [code of conduct](code-of-conduct.md). |\n"
+msgstr "| چه کسی نظارت می‌کند؟ | بنیان‌گذار، تحت یک [آیین‌نامه‌ی رفتاری](code-of-conduct.md) عمومی. |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: about.md
-msgid ""
-"The plan is for the community to govern through proposals later, with a "
-"second reviewer signing off new paper versions and moderators who rotate or "
-"are elected, with appeals."
-msgstr ""
+msgid "The plan is for the community to govern through proposals later, with a second reviewer signing off new paper versions and moderators who rotate or are elected, with appeals."
+msgstr "برنامه این است که بعدها جامعه از راه پیشنهادها آن را اداره کند، بازبین دومی نسخه‌های تازه‌ی مقاله را تأیید کند، و ناظران چرخشی یا منتخب، همراه با امکان اعتراض، نظارت کنند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: about.md
 #, no-wrap
 msgid "Keeping papers up to date"
-msgstr ""
+msgstr "به‌روز نگه داشتن مقاله‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
-msgid ""
-"Papers are living documents. Each published version is frozen with its own "
-"DOI."
-msgstr ""
+msgid "Papers are living documents. Each published version is frozen with its own DOI."
+msgstr "مقاله‌ها اسنادی زنده‌اند. هر نسخه‌ی منتشرشده با DOI مخصوص خودش ثابت می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
-msgid ""
-"A correction or new result becomes a new version, with a changelog entry "
-"saying what changed and why."
-msgstr ""
+msgid "A correction or new result becomes a new version, with a changelog entry saying what changed and why."
+msgstr "یک اصلاح یا نتیجه‌ی تازه یک نسخه‌ی تازه می‌شود، با یادداشتی در تاریخچه‌ی تغییرها که می‌گوید چه تغییر کرده و چرا."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
-msgid ""
-"Older versions show a notice that a newer one exists, and errata are flagged"
-" in place."
-msgstr ""
+msgid "Older versions show a notice that a newer one exists, and errata are flagged in place."
+msgstr "نسخه‌های قدیمی اعلانی نشان می‌دهند که نسخه‌ی جدیدتری هست، و اصلاحیه‌ها همان‌جا علامت می‌خورند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
-msgid ""
-"Rejected fixes stay visible as open objections, and anyone can fork a paper "
-"they disagree with."
-msgstr ""
+msgid "Rejected fixes stay visible as open objections, and anyone can fork a paper they disagree with."
+msgstr "اصلاح‌های ردشده به‌صورت اعتراض‌های باز دیده می‌شوند، و هر کس می‌تواند مقاله‌ای را که با آن مخالف است شاخه (fork) کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: about.md
 #, no-wrap
 msgid "Moderation"
-msgstr ""
+msgstr "نظارت"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
-msgid ""
-"Moderate behaviour, not opinions. Insults, threats, doxxing and spam are "
-"removed. Unpopular positions are not."
-msgstr ""
+msgid "Moderate behaviour, not opinions. Insults, threats, doxxing and spam are removed. Unpopular positions are not."
+msgstr "رفتار را نظارت می‌کنیم، نه عقیده را. توهین، تهدید، افشای هویت و هرزنامه حذف می‌شود. موضع‌های نامحبوب حذف نمی‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
 msgid "Hide, don't delete. Moderated content is collapsed with a reason."
-msgstr ""
+msgstr "پنهان کنید، حذف نکنید. محتوای نظارت‌شده با ذکر دلیل جمع می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
 msgid "AI assists, people decide. Every removal or penalty needs a human."
-msgstr ""
+msgstr "هوش مصنوعی کمک می‌کند، آدم‌ها تصمیم می‌گیرند. هر حذف یا جریمه به یک انسان نیاز دارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
 msgid "Every moderation action is logged in public, without personal data."
-msgstr ""
+msgstr "هر اقدام نظارتی بدون داده‌ی شخصی به‌صورت عمومی ثبت می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
 msgid "Anyone affected can appeal."
-msgstr ""
+msgstr "هر کس تحت تأثیر قرار گرفته می‌تواند اعتراض کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
 msgid "No real names are required."
-msgstr ""
+msgstr "نام واقعی لازم نیست."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: about.md
 #, no-wrap
 msgid "Transparency of the platform itself"
-msgstr ""
+msgstr "شفافیت خود بستر"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
 msgid "The platform's code, design documents and decision log are public."
-msgstr ""
+msgstr "کد بستر، سندهای طراحی و گزارش تصمیم‌ها عمومی‌اند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
-msgid ""
-"Costs, donations and spending are meant to appear in a public ledger from "
-"the first euro."
-msgstr ""
+msgid "Costs, donations and spending are meant to appear in a public ledger from the first euro."
+msgstr "قرار است هزینه‌ها، کمک‌های مالی و مخارج از همان یورو اول در یک دفتر عمومی بیایند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
 msgid "Platform metrics are published."
-msgstr ""
+msgstr "معیارهای بستر منتشر می‌شوند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: about.md
 msgid "AI use is disclosed. Every AI-assisted artifact says so."
-msgstr ""
+msgstr "استفاده از هوش مصنوعی اعلام می‌شود. هر محصولی که با کمک هوش مصنوعی ساخته شده این را می‌گوید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: about.md
 #, no-wrap
-msgid ""
-"*Made with AI (model claude-sonnet-5-5) from [prompt "
-"01](/provenance/prompts/01-build-myst-public-site-skeleton.md) · not yet "
-"reviewed by a person · "
-"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/about.md)"
-" · [AI provenance](provenance.md)*\n"
-msgstr ""
+msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 01](/provenance/prompts/01-build-myst-public-site-skeleton.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/about.md) · [AI provenance](provenance.md)*\n"
+msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۱](/provenance/prompts/01-build-myst-public-site-skeleton.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/about.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

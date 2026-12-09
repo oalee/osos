@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,207 +12,96 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
 msgid "(chap:disscussion)="
-msgstr ""
+msgstr "(chap:disscussion)="
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
 #, no-wrap
 msgid "Chapter 7: Discussion, Conclusion and Future Work"
-msgstr ""
+msgstr "فصل ۷: بحث، نتیجه‌گیری و کارهای آینده"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
-msgid ""
-"In this final chapter, the insights and findings from the investigation into"
-" the Iranian Twittersphere’s political dynamics are consolidated. The "
-"potential avenues for future exploration in this domain are also presented."
-msgstr ""
+msgid "In this final chapter, the insights and findings from the investigation into the Iranian Twittersphere’s political dynamics are consolidated. The potential avenues for future exploration in this domain are also presented."
+msgstr "در این فصل پایانی، بینش‌ها و یافته‌های بررسی پویایی‌های سیاسی توییتر ایران یکجا جمع‌بندی می‌شود. مسیرهای ممکن برای کاوش آینده در این حوزه هم ارائه می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
 #, no-wrap
 msgid "Discussion and Conclusion"
-msgstr ""
+msgstr "بحث و نتیجه‌گیری"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
-msgid ""
-"This study proposed a method to determine political ideologies by analyzing "
-"selected Twitter hashtags using unsupervised clustering and subsequent "
-"labeling of a set of hashtags. Applying this methodology, within the Iranian"
-" Twittersphere, three main political groups were identified: the Islamic "
-"Republic, the Monarchy, and the MEK. Their respective shares in the dataset "
-"were 4.1%, 3.5%, and 0.2%."
-msgstr ""
+msgid "This study proposed a method to determine political ideologies by analyzing selected Twitter hashtags using unsupervised clustering and subsequent labeling of a set of hashtags. Applying this methodology, within the Iranian Twittersphere, three main political groups were identified: the Islamic Republic, the Monarchy, and the MEK. Their respective shares in the dataset were 4.1%, 3.5%, and 0.2%."
+msgstr "این پژوهش روشی برای تعیین ایدئولوژی‌های سیاسی پیشنهاد کرد که با تحلیل هشتگ‌های برگزیده‌ی توییتر، با خوشه‌بندی بدون نظارت و سپس برچسب‌گذاری مجموعه‌ای از هشتگ‌ها کار می‌کند. با به‌کار بردن این روش در توییتر ایران، سه گروه سیاسی اصلی شناسایی شد: جمهوری اسلامی، سلطنت و مجاهدین خلق. سهم هر یک در مجموعه‌داده به‌ترتیب ۴٫۱٪، ۳٫۵٪ و ۰٫۲٪ بود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
-msgid ""
-"The death of Mahsa Amini served as a catalyst for these communities, leading"
-" to increased activity and an intensified use of radical hashtags, MEK using"
-" “Death to oppressor whether king or leader\" as their top hashtag, Monarchy"
-" using “Death to three corrupt, Mullahs, Lefits, Mojahedin (MEK)\" and the "
-"Islamic Republic using “Decisive Reaction” in support of protester "
-"oppression and “Do not execute the machete wielder” sarcastically to support"
-" executions of protesters. Each group utilized the Mahsa Amini hashtags to "
-"promote their ideology and agenda. The Islamic Republic uses “At your "
-"service O Khamenei” and took a denigrating stance, blaming the movement for "
-"the Shah Cheragh terrorist attacks, notably employing the Reductio ad "
-"Hitlerum (Guilt By Association) propaganda technique. Confirming "
-"Kermani’s [@kermani2023mahsaamini] observations, they further sought to "
-"dilute the movement’s online presence by deliberately misspelling the Mahsa "
-"Amini variation hashtag; the same tactic is also observed with OpIran "
-"hashtag, using ‘l’ instead of ‘I’. Conversely, both the MEK and Monarchy "
-"employ an “Appeal To Time\" technique, co-opting the Mahsa Amini hashtag "
-"with those of nationwide protests and strikes and appealing that the time "
-"has come for this action, implying urgency. MEK distinctively couples the "
-"Mahsa Amini hashtag with hashtags like “Death to oppressor whether king or "
-"leader\" and their leader, “Masoud Rajavi\". Monarchy, meanwhile, uses the "
-"hashtag with a conjunction of the “Everlasting King\" hashtag and ‘I Will "
-"Give Attorneyship‘ a campaign endorsing Prince Reza Pahlavi’s power of "
-"attorneyship for the people of Iran on change.org. In contrast, the "
-"“Women.Life.Freedom\" hashtag saw varied usage across factions: it was a "
-"centerpiece for the Monarchy, used to a lesser degree by the Islamic "
-"Republic, and is interestingly missing from the MEK’s top 50 most frequently"
-" used hashtags. While the Islamic Republic is using it to denigrate the "
-"hashtag, both use it to advocate for their agendas and ideologies similar to"
-" the Mahsa Amini hashtag. However, here the Islamic Republic introduces new "
-"hashtags such as ‘Women Life Martydom’, ‘Women Chaste Honor’, ‘Women Life "
-"Awareness’ to promote their ideology and denigrate the movement. "
-"Interestingly, both Islamic Republic and Monarchy use ‘Women Life Freedom’ "
-"hashtag in conjunction with ‘Men Homeland Propserity‘."
-msgstr ""
+msgid "The death of Mahsa Amini served as a catalyst for these communities, leading to increased activity and an intensified use of radical hashtags, MEK using “Death to oppressor whether king or leader\" as their top hashtag, Monarchy using “Death to three corrupt, Mullahs, Lefits, Mojahedin (MEK)\" and the Islamic Republic using “Decisive Reaction” in support of protester oppression and “Do not execute the machete wielder” sarcastically to support executions of protesters. Each group utilized the Mahsa Amini hashtags to promote their ideology and agenda. The Islamic Republic uses “At your service O Khamenei” and took a denigrating stance, blaming the movement for the Shah Cheragh terrorist attacks, notably employing the Reductio ad Hitlerum (Guilt By Association) propaganda technique. Confirming Kermani’s [@kermani2023mahsaamini] observations, they further sought to dilute the movement’s online presence by deliberately misspelling the Mahsa Amini variation hashtag; the same tactic is also observed with OpIran hashtag, using ‘l’ instead of ‘I’. Conversely, both the MEK and Monarchy employ an “Appeal To Time\" technique, co-opting the Mahsa Amini hashtag with those of nationwide protests and strikes and appealing that the time has come for this action, implying urgency. MEK distinctively couples the Mahsa Amini hashtag with hashtags like “Death to oppressor whether king or leader\" and their leader, “Masoud Rajavi\". Monarchy, meanwhile, uses the hashtag with a conjunction of the “Everlasting King\" hashtag and ‘I Will Give Attorneyship‘ a campaign endorsing Prince Reza Pahlavi’s power of attorneyship for the people of Iran on change.org. In contrast, the “Women.Life.Freedom\" hashtag saw varied usage across factions: it was a centerpiece for the Monarchy, used to a lesser degree by the Islamic Republic, and is interestingly missing from the MEK’s top 50 most frequently used hashtags. While the Islamic Republic is using it to denigrate the hashtag, both use it to advocate for their agendas and ideologies similar to the Mahsa Amini hashtag. However, here the Islamic Republic introduces new hashtags such as ‘Women Life Martydom’, ‘Women Chaste Honor’, ‘Women Life Awareness’ to promote their ideology and denigrate the movement. Interestingly, both Islamic Republic and Monarchy use ‘Women Life Freedom’ hashtag in conjunction with ‘Men Homeland Propserity‘."
+msgstr "مرگ مهسا امینی کاتالیزوری برای این جامعه‌ها بود و به فعالیت بیشتر و کاربرد شدیدتر هشتگ‌های رادیکال انجامید: مجاهدین «مرگ بر ستمگر، چه شاه باشد چه رهبر» را هشتگ برتر خود کردند، سلطنت «مرگ بر سه فاسد، آخوند، چپ، مجاهد» را، و جمهوری اسلامی «واکنش قاطع» را در حمایت از سرکوب معترضان و «قمه‌کش را اعدام نکنید» را به‌طعنه برای حمایت از اعدام معترضان. هر گروه از هشتگ‌های مهسا امینی برای ترویج ایدئولوژی و برنامه‌ی خود استفاده کرد. جمهوری اسلامی از «در خدمتیم ای خامنه‌ای» استفاده می‌کند و موضعی تحقیرآمیز گرفت و جنبش را مقصر حملات تروریستی شاهچراغ دانست، که به‌ویژه شگرد پروپاگانداییِ «ربط دادن به هیتلر» (گناه به‌واسطه‌ی همراهی) در آن به کار رفته است. این گروه، با تأیید مشاهده‌های کرمانی [@kermani2023mahsaamini]، با عمداً غلط نوشتن گونه‌ی هشتگ مهسا امینی کوشید حضور آنلاین جنبش را رقیق کند؛ همین تاکتیک با هشتگ OpIran هم دیده می‌شود، با استفاده از «l» به‌جای «I». در مقابل، مجاهدین و سلطنت هر دو از شگرد «توسل به زمان» استفاده می‌کنند، یعنی هشتگ مهسا امینی را با هشتگ‌های اعتراض‌ها و اعتصاب‌های سراسری همراه می‌کنند و می‌گویند زمان این اقدام فرا رسیده، که فوریت را می‌رساند. مجاهدین ویژه‌وار هشتگ مهسا امینی را با هشتگ‌هایی مثل «مرگ بر ستمگر، چه شاه باشد چه رهبر» و رهبر خود، «مسعود رجوی»، جفت می‌کنند. سلطنت از سوی دیگر هشتگ را با «شاه جاودان» و «وکالت می‌دهم» می‌آورد، کارزاری در change.org که وکالت شاهزاده رضا پهلوی را برای مردم ایران برای تغییر تأیید می‌کرد. در مقابل، هشتگ «زن.زندگی.آزادی» در جناح‌ها کاربرد متفاوتی داشت: محور اصلی سلطنت بود، جمهوری اسلامی کمتر آن را به کار برد، و جالب است که در ۵۰ هشتگ پرکاربرد مجاهدین نیست. جمهوری اسلامی آن را برای تحقیر هشتگ به کار می‌برد، و هر دو برای پیشبرد برنامه‌ها و ایدئولوژی‌هایشان، مثل هشتگ مهسا امینی، از آن استفاده می‌کنند. با این حال در اینجا جمهوری اسلامی هشتگ‌های تازه‌ای مثل «زن زندگی شهادت»، «زن عفت حیا» و «زن زندگی آگاهی» را برای ترویج ایدئولوژی خود و تحقیر جنبش وارد می‌کند. جالب اینکه جمهوری اسلامی و سلطنت هر دو هشتگ «زن زندگی آزادی» را همراه با «مرد میهن آبادی» به کار می‌برند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
-msgid ""
-"All groups leveraged emotionally charged hashtags: the Monarchy and MEK "
-"invoked victim-centric hashtags to evoke emotions, while the Islamic "
-"Republic frequently referenced the Shah Cheragh attack. Common propaganda "
-"techniques, such as Repetition, Reductio ad Hitlerum (Guilt By Association),"
-" Dictatorship, Appeal To Authority, Slogan, Flag Waving, Loaded Language, "
-"Name Calling/Labeling, and Virtue (Glistering Generalities), were pervasive "
-"across all groups in their hashtags."
-msgstr ""
+msgid "All groups leveraged emotionally charged hashtags: the Monarchy and MEK invoked victim-centric hashtags to evoke emotions, while the Islamic Republic frequently referenced the Shah Cheragh attack. Common propaganda techniques, such as Repetition, Reductio ad Hitlerum (Guilt By Association), Dictatorship, Appeal To Authority, Slogan, Flag Waving, Loaded Language, Name Calling/Labeling, and Virtue (Glistering Generalities), were pervasive across all groups in their hashtags."
+msgstr "همه‌ی گروه‌ها از هشتگ‌های پرشور عاطفی بهره بردند: سلطنت و مجاهدین هشتگ‌های قربانی‌محور را برای برانگیختن احساس‌ها به کار بردند، و جمهوری اسلامی بارها به حمله‌ی شاهچراغ اشاره کرد. شگردهای رایج پروپاگاندا مانند تکرار، ربط دادن به هیتلر (گناه به‌واسطه‌ی همراهی)، دیکتاتوری، توسل به مرجعیت، شعار، پرچم‌تکان‌دادن، زبان بارگذاری‌شده، نام‌گذاری تحقیرآمیز/برچسب‌زنی و فضیلت (کلی‌گویی‌های درخشان) در هشتگ‌های همه‌ی گروه‌ها فراگیر بود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
-msgid ""
-"The research also proposed an N-gram analysis method to uncover dominant "
-"discourse themes. This methodology illuminated the dominant discourse trends"
-" of the groups. The Monarchy leaned heavily into Dictatorship, Appeal To "
-"Fear, and Name Calling propaganda techniques. The Islamic Republic, on the "
-"other hand, employed Name Calling and the Appeal To Values, especially Shia-"
-"centered values. Remarkably, the monarchy network exhibited a tangible "
-"influence on public discourse. The slogan “Men Homeland Prosperity (M.H.P)\""
-" gained momentum due to Sherwin Hajipour’s Grammy award-winning song Baraye,"
-" composed of tweets. It was found that the primary propagator of M.H.P was "
-"from the Monarchy group, and 75% of the first 20 tweets contacting M.H.P "
-"came from monarchy users. Furthermore, the initial propagator employed the "
-"Reductio ad Hitlerum (Guilt By Association) propaganda technique by "
-"connecting Women Life Freedom to communism and suggesting it’s ‘incomplete’ "
-"without nationalistic and a masculine dimension, it introduces the "
-"counterpart ‘Men Homeland Prosperity’. This slogan became the most "
-"frequently used bi-gram after Mahsa and later spread to people’s chants in "
-"protests. Moreover, Reza Pahlavi emerged as a dominant bi-gram in "
-"discussions for seven weeks following the initiation of a change.org "
-"campaign. During the first week, public discourse mirrored the monarchy’s "
-"propaganda terms and techniques, especially the “Appeal To Fear\" technique "
-"associated with separatism and territorial integrity."
-msgstr ""
+msgid "The research also proposed an N-gram analysis method to uncover dominant discourse themes. This methodology illuminated the dominant discourse trends of the groups. The Monarchy leaned heavily into Dictatorship, Appeal To Fear, and Name Calling propaganda techniques. The Islamic Republic, on the other hand, employed Name Calling and the Appeal To Values, especially Shia-centered values. Remarkably, the monarchy network exhibited a tangible influence on public discourse. The slogan “Men Homeland Prosperity (M.H.P)\" gained momentum due to Sherwin Hajipour’s Grammy award-winning song Baraye, composed of tweets. It was found that the primary propagator of M.H.P was from the Monarchy group, and 75% of the first 20 tweets contacting M.H.P came from monarchy users. Furthermore, the initial propagator employed the Reductio ad Hitlerum (Guilt By Association) propaganda technique by connecting Women Life Freedom to communism and suggesting it’s ‘incomplete’ without nationalistic and a masculine dimension, it introduces the counterpart ‘Men Homeland Prosperity’. This slogan became the most frequently used bi-gram after Mahsa and later spread to people’s chants in protests. Moreover, Reza Pahlavi emerged as a dominant bi-gram in discussions for seven weeks following the initiation of a change.org campaign. During the first week, public discourse mirrored the monarchy’s propaganda terms and techniques, especially the “Appeal To Fear\" technique associated with separatism and territorial integrity."
+msgstr "این پژوهش همچنین روشی مبتنی بر ان‌گرام برای کشف موضوع‌های غالب گفتمان پیشنهاد کرد. این روش روندهای غالب گفتمان گروه‌ها را روشن کرد. سلطنت به‌شدت به شگردهای دیکتاتوری، توسل به ترس و نام‌گذاری تحقیرآمیز تکیه داشت. جمهوری اسلامی در مقابل از نام‌گذاری تحقیرآمیز و توسل به ارزش‌ها، به‌ویژه ارزش‌های شیعه‌محور، استفاده کرد. جالب است که شبکه‌ی سلطنت تأثیری ملموس بر گفتمان عمومی داشت. شعار «مرد میهن آبادی» به‌واسطه‌ی ترانه‌ی «برای» از شروین حاجی‌پور، برنده‌ی جایزه‌ی گرمی و ساخته‌شده از توییت‌ها، اوج گرفت. معلوم شد منتشرکننده‌ی اصلی «مرد میهن آبادی» از گروه سلطنت بود و ۷۵٪ از ۲۰ توییت نخست که «مرد میهن آبادی» را به کار بردند از کاربران سلطنت‌طلب بود. افزون بر این، نخستین منتشرکننده شگرد پروپاگاندای «ربط دادن به هیتلر» (گناه به‌واسطه‌ی همراهی) را به کار برد و زن زندگی آزادی را به کمونیسم ربط داد و گفت بدون بُعد ملی‌گرایانه و مردانه «ناقص» است، و همتای آن، «مرد میهن آبادی»، را معرفی کرد. این شعار پس از «مهسا» پرکاربردترین دوگرام شد و بعداً به شعارهای مردم در اعتراض‌ها هم راه یافت. افزون بر این، «رضا پهلوی» پس از آغاز کارزار change.org هفت هفته دوگرامی غالب در گفت‌وگوها بود. در هفته‌ی نخست گفتمان عمومی اصطلاح‌ها و شگردهای پروپاگاندای سلطنت را بازتاب می‌داد، به‌ویژه شگرد «توسل به ترس» که با تجزیه‌طلبی و تمامیت ارضی مرتبط بود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
-msgid ""
-"In addition, this research explored the capabilities of LLMs in the domain "
-"of persuasion technique identification and explanation and proposed a data "
-"augmentation methodology using ChatGPT to generate explanations with varied "
-"objectives. This augmented data was then used to fine-tune LaMMA 2 for three"
-" distinct tasks: generating explanations using two different prompts and "
-"objectives and standalone label prediction. Empirical findings suggest that "
-"fewer data annotations with explanations are required to fine-tune large "
-"language models to achieve top-tier accuracy. Acknowledging the limitations "
-"and inherent biases in AI-generated explanations, a methodology was outlined"
-" for the development and assessment of PropagandaTeacherGPT, an educational "
-"AI reinforced with human explanation annotations tailored for various "
-"audiences."
-msgstr ""
+msgid "In addition, this research explored the capabilities of LLMs in the domain of persuasion technique identification and explanation and proposed a data augmentation methodology using ChatGPT to generate explanations with varied objectives. This augmented data was then used to fine-tune LaMMA 2 for three distinct tasks: generating explanations using two different prompts and objectives and standalone label prediction. Empirical findings suggest that fewer data annotations with explanations are required to fine-tune large language models to achieve top-tier accuracy. Acknowledging the limitations and inherent biases in AI-generated explanations, a methodology was outlined for the development and assessment of PropagandaTeacherGPT, an educational AI reinforced with human explanation annotations tailored for various audiences."
+msgstr "علاوه بر این، این پژوهش توانایی LLMها را در تشخیص و توضیح شگردهای اقناع بررسی کرد و روشی برای افزایش داده با ChatGPT پیشنهاد داد که توضیح‌هایی با هدف‌های گوناگون تولید می‌کند. این داده‌ی افزوده سپس برای تنظیم دقیق LLaMA 2 در سه کار متمایز به کار رفت: تولید توضیح با دو دستور و هدف مختلف، و پیش‌بینی مستقل برچسب. یافته‌های تجربی نشان می‌دهد برای تنظیم دقیق مدل‌های زبانی بزرگ و رسیدن به دقتی در سطح بهترین‌ها به حاشیه‌نویسی‌های کمتری همراه با توضیح نیاز است. با پذیرش محدودیت‌ها و سوگیری‌های ذاتی توضیح‌های تولیدشده با هوش مصنوعی، روشی برای توسعه و ارزیابی PropagandaTeacherGPT ترسیم شد، یک هوش مصنوعی آموزشی که با حاشیه‌نویسی‌های توضیحی انسانی برای مخاطب‌های گوناگون تقویت شده است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
 #, no-wrap
 msgid "Future Work"
-msgstr ""
+msgstr "کارهای آینده"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
-msgid ""
-"Drawing from the insights of Reiter [@reiter2019nlg], explanations should "
-"account for the user’s background and the required complexity of the "
-"explanation. There’s potential for Large Language Models (LLMs) to be "
-"tailored with distinct prompts, enabling them to address a range of "
-"complexities. An intriguing avenue for exploration encompasses the "
-"development of the outlined PropagandaTeacherGPT, labeling data adhering to "
-"a proposed methodology and categorizing annotation of propaganda by "
-"techniques, explanations tailored for various audiences, positive and "
-"negative targets, and objectives. Such an approach can potentially bridge "
-"network-centric, NLP-driven, and explainable educational propaganda "
-"analyses."
-msgstr ""
+msgid "Drawing from the insights of Reiter [@reiter2019nlg], explanations should account for the user’s background and the required complexity of the explanation. There’s potential for Large Language Models (LLMs) to be tailored with distinct prompts, enabling them to address a range of complexities. An intriguing avenue for exploration encompasses the development of the outlined PropagandaTeacherGPT, labeling data adhering to a proposed methodology and categorizing annotation of propaganda by techniques, explanations tailored for various audiences, positive and negative targets, and objectives. Such an approach can potentially bridge network-centric, NLP-driven, and explainable educational propaganda analyses."
+msgstr "با الهام از دیدگاه رایتر [@reiter2019nlg]، توضیح‌ها باید پیشینه‌ی کاربر و پیچیدگی مورد نیاز توضیح را در نظر بگیرند. این امکان هست که LLMها با دستورهای متمایز سفارشی شوند و بتوانند طیفی از پیچیدگی‌ها را پاسخ دهند. مسیر جذاب برای کاوش شامل توسعه‌ی PropagandaTeacherGPT ترسیم‌شده، برچسب‌گذاری داده بر پایه‌ی روش پیشنهادی، و دسته‌بندی حاشیه‌نویسی پروپاگاندا بر پایه‌ی شگردها، توضیح‌های سفارشی برای مخاطب‌های گوناگون، هدف‌های مثبت و منفی، و مقصودهاست. چنین رویکردی می‌تواند میان تحلیل‌های پروپاگاندای شبکه‌محور، مبتنی بر NLP و آموزشیِ توضیح‌پذیر پل بزند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
-msgid ""
-"Within the Iranian Twittersphere, should data be available, future research "
-"could delve into bot dynamics and their behavioral patterns. Expanding the "
-"dataset to incorporate aspects such as retweet networks and “like\" patterns"
-" could enrich the analysis. A personal observation on Twitter brought to "
-"light certain accounts—suspected to be bots—demonstrated intriguing liking "
-"behavior spanning a wide opposite political spectrum, ranging from Khamenei,"
-" Iran’s supreme leader, to Reza Pahlavi and Israel’s foreign ministry. Such "
-"patterns might indicate sophisticated strategies in play. While the overt "
-"propaganda network of the Islamic Republic appears to exert minimal "
-"influence on the public, they might exploit bots and other strategies to "
-"intensify polarization and simultaneously bolster both Pro-Monarchy and "
-"Anti-Monarchy rhetoric to drive polarization further and redirect "
-"discussions."
-msgstr ""
+msgid "Within the Iranian Twittersphere, should data be available, future research could delve into bot dynamics and their behavioral patterns. Expanding the dataset to incorporate aspects such as retweet networks and “like\" patterns could enrich the analysis. A personal observation on Twitter brought to light certain accounts—suspected to be bots—demonstrated intriguing liking behavior spanning a wide opposite political spectrum, ranging from Khamenei, Iran’s supreme leader, to Reza Pahlavi and Israel’s foreign ministry. Such patterns might indicate sophisticated strategies in play. While the overt propaganda network of the Islamic Republic appears to exert minimal influence on the public, they might exploit bots and other strategies to intensify polarization and simultaneously bolster both Pro-Monarchy and Anti-Monarchy rhetoric to drive polarization further and redirect discussions."
+msgstr "در توییتر ایران، اگر داده در دسترس باشد، پژوهش آینده می‌تواند به پویایی ربات‌ها و الگوهای رفتاری‌شان بپردازد. گسترش مجموعه‌داده با شبکه‌ی بازتوییت و الگوهای «لایک» می‌تواند تحلیل را غنی‌تر کند. یک مشاهده‌ی شخصی در توییتر حساب‌هایی را نشان داد که مشکوک به ربات بودند و رفتار لایک‌کردنی جالبی در طیفی گسترده از مواضع سیاسی متضاد داشتند، از خامنه‌ای، رهبر ایران، تا رضا پهلوی و وزارت خارجه‌ی اسرائیل. چنین الگوهایی می‌تواند نشانه‌ی راهبردهای پیچیده باشد. اگرچه شبکه‌ی پروپاگاندای آشکار جمهوری اسلامی ظاهراً تأثیر اندکی بر عموم دارد، ممکن است از ربات‌ها و راهبردهای دیگر استفاده کند تا قطبی‌شدن را شدیدتر کند و هم‌زمان هم گفتار طرفدار سلطنت و هم ضدسلطنت را تقویت کند تا قطبی‌شدن را بیشتر کند و گفت‌وگوها را منحرف کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
-msgid ""
-"With the potential return of the API, tools like "
-"Botometer [@yang2022botometer] can be employed to scrutinize bot behavior "
-"within the dataset. Botometer, tailored to assess the automation likelihood "
-"of a Twitter account, can help distinguish between human and bot discourse. "
-"Additional research is necessary to further identify bots within the "
-"dataset, possibly enriched with external data. Recognizing their prevalence "
-"and patterns is crucial, given the significant role bots can play in molding"
-" narratives and potentially manipulating public discourse. The evolving "
-"nature of these bots in response to detection methods underscores the need "
-"for continual research in this domain."
-msgstr ""
+msgid "With the potential return of the API, tools like Botometer [@yang2022botometer] can be employed to scrutinize bot behavior within the dataset. Botometer, tailored to assess the automation likelihood of a Twitter account, can help distinguish between human and bot discourse. Additional research is necessary to further identify bots within the dataset, possibly enriched with external data. Recognizing their prevalence and patterns is crucial, given the significant role bots can play in molding narratives and potentially manipulating public discourse. The evolving nature of these bots in response to detection methods underscores the need for continual research in this domain."
+msgstr "با بازگشت احتمالی API، ابزارهایی مثل Botometer [@yang2022botometer] را می‌توان برای وارسی رفتار ربات‌ها در مجموعه‌داده به کار برد. Botometer، که برای سنجش احتمال خودکار بودن یک حساب توییتر ساخته شده، می‌تواند به تمایز گفتار انسان و ربات کمک کند. برای شناسایی بیشتر ربات‌ها در مجموعه‌داده، شاید با داده‌ی بیرونی غنی‌شده، پژوهش بیشتری لازم است. شناخت فراگیری و الگوهای آن‌ها، با توجه به نقش مهمی که ربات‌ها در شکل دادن به روایت‌ها و دستکاری احتمالی گفتمان عمومی دارند، حیاتی است. تحول این ربات‌ها در واکنش به روش‌های تشخیص نیاز به پژوهش مستمر در این حوزه را برجسته می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
-msgid ""
-"Furthermore, a more granular analysis of user affiliations utilizing labeled"
-" data could unveil a spectrum of affiliations. Moreover, Labeling tweets in "
-"accordance with the propaganda techniques would enable its training and "
-"subsequent analysis."
-msgstr ""
+msgid "Furthermore, a more granular analysis of user affiliations utilizing labeled data could unveil a spectrum of affiliations. Moreover, Labeling tweets in accordance with the propaganda techniques would enable its training and subsequent analysis."
+msgstr "افزون بر این، تحلیل ریزدانه‌تر وابستگی‌های کاربران با استفاده از داده‌ی برچسب‌خورده می‌تواند طیفی از وابستگی‌ها را آشکار کند. همچنین برچسب‌گذاری توییت‌ها بر پایه‌ی شگردهای پروپاگاندا آموزش آن و تحلیل بعدی را ممکن می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-7-discussion.md
 #, no-wrap
-msgid ""
-"*Human author (2023 thesis), converted to MyST by AI (model claude-"
-"sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-"
-"project-1-pages.md) · not yet reviewed by a person · "
-"[history](https://ososcience.duckdns.org/git/osos/wlf-"
-"propaganda/commits/branch/main/paper/wlf-paper-7-discussion.md) · [AI "
-"provenance](provenance.md)*\n"
-msgstr ""
+msgid "*Human author (2023 thesis), converted to MyST by AI (model claude-sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main/paper/wlf-paper-7-discussion.md) · [AI provenance](provenance.md)*\n"
+msgstr "*نویسنده‌ی انسانی (پایان‌نامه‌ی ۲۰۲۳)، تبدیل‌شده به MyST با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۴](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main/paper/wlf-paper-7-discussion.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

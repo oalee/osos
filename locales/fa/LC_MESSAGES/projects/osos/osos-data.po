@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,176 +12,141 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: projects/osos/osos-data.md
 #, no-wrap
 msgid "Data and code"
-msgstr ""
+msgstr "داده و کد"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-data.md
 #, no-wrap
-msgid ""
-"**All of the platform's code and content is public:** "
-"[ososcience.duckdns.org/git/osos/osos](https://ososcience.duckdns.org/git/osos/osos),"
-" with its [full history of "
-"changes](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main). "
-"Project #1 has its own repository: [osos/wlf-"
-"propaganda](https://ososcience.duckdns.org/git/osos/wlf-propaganda). Metrics"
-" and Zenodo DOIs are not published yet.\n"
-msgstr ""
+msgid "**All of the platform's code and content is public:** [ososcience.duckdns.org/git/osos/osos](https://ososcience.duckdns.org/git/osos/osos), with its [full history of changes](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main). Project #1 has its own repository: [osos/wlf-propaganda](https://ososcience.duckdns.org/git/osos/wlf-propaganda). Metrics and Zenodo DOIs are not published yet.\n"
+msgstr "**همه‌ی کد و محتوای بستر عمومی است:** [ososcience.duckdns.org/git/osos/osos](https://ososcience.duckdns.org/git/osos/osos)، با [تاریخچه‌ی کامل تغییرها](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main). پروژه‌ی شماره‌ی ۱ مخزن خودش را دارد: [osos/wlf-propaganda](https://ososcience.duckdns.org/git/osos/wlf-propaganda). معیارها و DOIهای Zenodo هنوز منتشر نشده‌اند.\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-data.md
 #, no-wrap
 msgid "What is in the repository now"
-msgstr ""
+msgstr "اکنون چه چیزی در مخزن است"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-data.md
 #, no-wrap
 msgid "| Folder or file | What it is |\n"
-msgstr ""
+msgstr "| پوشه یا پرونده | چیست |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-data.md
 #, no-wrap
-msgid ""
-"| "
-"[`site/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site)"
-" | The source of this website (MyST Markdown) |\n"
-msgstr ""
+msgid "| [`site/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site) | The source of this website (MyST Markdown) |\n"
+msgstr "| [`site/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site) | منبع این وب‌سایت (Markdown از نوع MyST) |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-data.md
 #, no-wrap
-msgid ""
-"| "
-"[`learn/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/learn)"
-" | The phone-first Learn view (HTML, CSS, JavaScript) |\n"
-msgstr ""
+msgid "| [`learn/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/learn) | The phone-first Learn view (HTML, CSS, JavaScript) |\n"
+msgstr "| [`learn/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/learn) | نمای یادگیری با اولویت تلفن همراه (HTML، CSS، JavaScript) |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-data.md
 #, no-wrap
-msgid ""
-"| "
-"[`provenance/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/provenance)"
-" | Every instruction given to AI, verbatim, the author's direction and the "
-"initial plan |\n"
-msgstr ""
+msgid "| [`provenance/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/provenance) | Every instruction given to AI, verbatim, the author's direction and the initial plan |\n"
+msgstr "| [`provenance/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/provenance) | هر دستوری که به هوش مصنوعی داده شده، کلمه‌به‌کلمه، همراه با جهت‌دهی نویسنده و طرح نخستین |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-data.md
 #, no-wrap
-msgid ""
-"| [`osos-"
-"project-0.md`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/osos-"
-"project-0.md) | The design document |\n"
-msgstr ""
+msgid "| [`osos-project-0.md`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/osos-project-0.md) | The design document |\n"
+msgstr "| [`osos-project-0.md`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/osos-project-0.md) | سند طراحی |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-data.md
 #, no-wrap
-msgid ""
-"| [`build-"
-"sites.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/build-"
-"sites.sh), "
-"[`publish.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/publish.sh)"
-" | How the site is built, privacy-checked and published |\n"
-msgstr ""
+msgid "| [`build-sites.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/build-sites.sh), [`publish.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/publish.sh) | How the site is built, privacy-checked and published |\n"
+msgstr "| [`build-sites.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/build-sites.sh)، [`publish.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/publish.sh) | سایت چگونه ساخته، از نظر حریم خصوصی بررسی و منتشر می‌شود |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-data.md
 #, no-wrap
-msgid ""
-"| "
-"[`dashboard/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/dashboard)"
-" | The live plan tracker and the script that extracts the AI provenance log "
-"|\n"
-msgstr ""
+msgid "| [`dashboard/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/dashboard) | The live plan tracker and the script that extracts the AI provenance log |\n"
+msgstr "| [`dashboard/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/dashboard) | پیگیر زنده‌ی طرح و اسکریپتی که گزارش منشأ هوش مصنوعی را استخراج می‌کند |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-data.md
-msgid ""
-"OSOS follows the open-science rule that data and code are open where "
-"possible. This page lists what project #0 will publish and where."
-msgstr ""
+msgid "OSOS follows the open-science rule that data and code are open where possible. This page lists what project #0 will publish and where."
+msgstr "اوسوس از قاعده‌ی علم باز پیروی می‌کند که داده و کد هر جا ممکن است باز باشند. این صفحه فهرست می‌کند پروژه‌ی شماره‌ی ۰ چه چیزی و کجا منتشر خواهد کرد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-data.md
 #, no-wrap
 msgid "What will be published"
-msgstr ""
+msgstr "چه چیزی منتشر خواهد شد"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-data.md
-msgid ""
-"**Process log:** every suggestion, comment, problem, fix and decision, with "
-"who made it and when. A public version is on the [process log](osos-process-"
-"log.md) page."
-msgstr ""
+msgid "**Process log:** every suggestion, comment, problem, fix and decision, with who made it and when. A public version is on the [process log](osos-process-log.md) page."
+msgstr "**گزارش روند:** هر پیشنهاد، نظر، مشکل، اصلاح و تصمیم، با اینکه چه کسی و کی آن را انجام داده. نسخه‌ی عمومی آن در صفحه‌ی [گزارش روند](osos-process-log.md) است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-data.md
-msgid ""
-"**Metrics:** the measures listed under \"What to measure\" in the "
-"[method](osos-method.md) page (review, contribution, quality, "
-"reproducibility, public learning and reviewer experience), published as they"
-" are logged from the first review round. Moderation actions and personal "
-"data are handled as the design document says: actions are logged in public, "
-"personal data is left out."
-msgstr ""
+msgid "**Metrics:** the measures listed under \"What to measure\" in the [method](osos-method.md) page (review, contribution, quality, reproducibility, public learning and reviewer experience), published as they are logged from the first review round. Moderation actions and personal data are handled as the design document says: actions are logged in public, personal data is left out."
+msgstr "**معیارها:** سنجه‌هایی که در بخش «چه چیزی را بسنجیم» صفحه‌ی [روش](osos-method.md) آمده (بازبینی، مشارکت، کیفیت، بازتولیدپذیری، یادگیری عمومی و تجربه‌ی بازبین)، از نخستین دور بازبینی به‌محض ثبت منتشر می‌شوند. اقدام‌های نظارتی و داده‌های شخصی مطابق سند طراحی اداره می‌شوند: اقدام‌ها عمومی ثبت می‌شوند و داده‌ی شخصی در آن‌ها نمی‌آید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-data.md
-msgid ""
-"**Platform code:** the glue code (export on publish, the site build and the "
-"experiment runs) and the design documents, including the [full paper](osos-"
-"paper.md)."
-msgstr ""
+msgid "**Platform code:** the glue code (export on publish, the site build and the experiment runs) and the design documents, including the [full paper](osos-paper.md)."
+msgstr "**کد بستر:** کد چسب (خروجی هنگام انتشار، ساخت سایت و اجرای آزمایش‌ها) و سندهای طراحی، از جمله [مقاله‌ی کامل](osos-paper.md)."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-data.md
 #, no-wrap
 msgid "Where"
-msgstr ""
+msgstr "کجا"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-data.md
-msgid ""
-"**Git repository:** the public record. Every version, comment and decision "
-"is kept there. Link to be added."
-msgstr ""
+msgid "**Git repository:** the public record. Every version, comment and decision is kept there. Link to be added."
+msgstr "**مخزن Git:** سابقه‌ی عمومی. هر نسخه، نظر و تصمیم آنجا نگه داشته می‌شود. پیوند افزوده خواهد شد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-data.md
-msgid ""
-"**Zenodo:** each released version gets a DOI. DOIs to be added after the "
-"first release."
-msgstr ""
+msgid "**Zenodo:** each released version gets a DOI. DOIs to be added after the first release."
+msgstr "**Zenodo:** هر نسخه‌ی منتشرشده یک DOI می‌گیرد. DOIها پس از نخستین انتشار افزوده می‌شوند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-data.md
-msgid ""
-"Backups follow the same rule: the Git repository, Zenodo and a local "
-"Markdown copy mean no single service holds the only copy."
-msgstr ""
+msgid "Backups follow the same rule: the Git repository, Zenodo and a local Markdown copy mean no single service holds the only copy."
+msgstr "پشتیبان‌گیری هم از همین قاعده پیروی می‌کند: مخزن Git، Zenodo و یک نسخه‌ی Markdown محلی یعنی هیچ سرویسی تنها نسخه را ندارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-data.md
-msgid ""
-"Content is licensed under CC BY 4.0, and data and results follow the FAIR "
-"principles."
-msgstr ""
+msgid "Content is licensed under CC BY 4.0, and data and results follow the FAIR principles."
+msgstr "محتوا با پروانه‌ی CC BY 4.0 منتشر می‌شود و داده و نتیجه‌ها از اصول FAIR پیروی می‌کنند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-data.md
 #, no-wrap
-msgid ""
-"*Made with AI (model claude-sonnet-5-5) from [prompt "
-"03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet "
-"reviewed by a person · "
-"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
-"data.md) · [AI provenance](provenance.md)*\n"
-msgstr ""
+msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-data.md) · [AI provenance](provenance.md)*\n"
+msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۳](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-data.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

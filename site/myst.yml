@@ -68,6 +68,8 @@ project:
         - file: about.md
 site:
   template: book-theme
+  parts:
+    primary_sidebar_footer: _parts/sidebar-footer.md
   nav:
     - title: "Projects"
       url: /projects/

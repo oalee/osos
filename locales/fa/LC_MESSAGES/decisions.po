@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,931 +12,917 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: decisions.md
 #, no-wrap
 msgid "Ideas, questions and decisions"
-msgstr ""
+msgstr "ایده‌ها، پرسش‌ها و تصمیم‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
-msgid ""
-"This is the public record of what OSOS has asked, decided and tried. Each "
-"entry has an ID and one of four kinds:"
-msgstr ""
+msgid "This is the public record of what OSOS has asked, decided and tried. Each entry has an ID and one of four kinds:"
+msgstr "این سابقه‌ی عمومی آن چیزی است که اوسوس پرسیده، تصمیم گرفته و آزموده است. هر مورد شناسه‌ای دارد و از یکی از چهار نوع است:"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "**Q** is a question that needs an answer. It can be open or answered."
-msgstr ""
+msgstr "**Q** پرسشی است که به پاسخ نیاز دارد. می‌تواند باز یا پاسخ‌داده‌شده باشد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "**P** is a problem that was found. It can be open or resolved."
-msgstr ""
+msgstr "**P** مشکلی است که پیدا شده. می‌تواند باز یا حل‌شده باشد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "**I** is an idea that has been proposed but not decided."
-msgstr ""
+msgstr "**I** ایده‌ای است که پیشنهاد شده ولی درباره‌اش تصمیمی گرفته نشده."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "**D** is a decision, with the question it answers."
-msgstr ""
+msgstr "**D** تصمیمی است، همراه با پرسشی که به آن پاسخ می‌دهد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
-msgid ""
-"Every entry links to its source (the author's instruction or the AI prompt "
-"behind it) and to the commits that implemented it in the public Git record. "
-"IDs never change; a later decision can supersede or revisit an earlier one. "
-"While sign-up is closed, only the author can add entries. Which editor will "
-"be used to keep this record is still open ([Q-002](#q-002)); we are testing,"
-" and this page is written by hand for now."
-msgstr ""
+msgid "Every entry links to its source (the author's instruction or the AI prompt behind it) and to the commits that implemented it in the public Git record. IDs never change; a later decision can supersede or revisit an earlier one. While sign-up is closed, only the author can add entries. Which editor will be used to keep this record is still open ([Q-002](#q-002)); we are testing, and this page is written by hand for now."
+msgstr "هر مورد به منبعش (دستور نویسنده یا دستور هوش مصنوعی پشت آن) و به کامیت‌هایی که آن را در سابقه‌ی عمومی Git پیاده کرده‌اند پیوند دارد. شناسه‌ها هرگز تغییر نمی‌کنند؛ تصمیمی بعدی می‌تواند تصمیمی قبلی را جایگزین یا بازبینی کند. تا وقتی ثبت‌نام بسته است، فقط نویسنده می‌تواند مورد اضافه کند. اینکه برای نگه‌داری این سابقه از کدام ویرایشگر استفاده شود هنوز باز است ([Q-002](#q-002))؛ در حال آزمایش هستیم و فعلاً این صفحه دستی نوشته می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
-msgid ""
-"While we are testing, nothing on this site has been verified by a person "
-"unless it says so."
-msgstr ""
+msgid "While we are testing, nothing on this site has been verified by a person unless it says so."
+msgstr "تا وقتی در حال آزمایش هستیم، هیچ چیز در این سایت را انسانی تأیید نکرده، مگر اینکه خودش بگوید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 msgid "(project-osos)="
-msgstr ""
+msgstr "(project-osos)="
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: decisions.md
 #, no-wrap
 msgid "Project #0: OSOS, the platform"
-msgstr ""
+msgstr "پروژه‌ی شماره‌ی ۰: اوسوس، خود بستر"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "Q-001 · Question · answered (2026-12-09)"
-msgstr ""
+msgstr "Q-001 · پرسش · پاسخ‌داده‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Which method defines audience levels?**\n"
-msgstr ""
+msgstr "**کدام روش سطح‌های مخاطب را تعریف می‌کند؟**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Pages affected: [how we choose levels](levels.md), [how it works](how-it-"
-"works.md)"
-msgstr ""
+msgid "Pages affected: [how we choose levels](levels.md), [how it works](how-it-works.md)"
+msgstr "صفحه‌های مرتبط: [چگونه سطح‌ها را برمی‌گزینیم](levels.md), [چگونه کار می‌کند](how-it-works.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: "
-"audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-"
-"levels-q-p-i-d-mcp.md) (2026-12-09T17:00:15)"
-msgstr ""
+msgid "Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md) (2026-12-09T17:00:15)"
+msgstr "منبع: [دستور 24-opus-plan-audience-levels-q-p-i-d-mcp: طرح اپوس: سطح‌های مخاطب، Q/P/I/D، MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md) (2026-12-09T17:00:15)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Implemented by: not implemented yet"
-msgstr ""
+msgstr "پیاده‌سازی: هنوز پیاده نشده"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Supersedes or revisits: Answered by [D-001](#d-001). Revisits "
-"[D-007](#d-007)."
-msgstr ""
+msgid "Supersedes or revisits: Answered by [D-001](#d-001). Revisits [D-007](#d-007)."
+msgstr "جایگزین یا بازبینی‌شده: [D-001](#d-001) به آن پاسخ داده است. [D-007](#d-007) را بازبینی می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "Q-002 · Question · open (2026-12-09)"
-msgstr ""
+msgstr "Q-002 · پرسش · باز (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Which writing and review editor?**\n"
-msgstr ""
+msgstr "**کدام ویرایشگر برای نوشتن و بازبینی؟**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Status: open. No editor is final."
-msgstr ""
+msgstr "وضعیت: باز. هیچ ویرایشگری نهایی نیست."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"History: Fidus Writer was chosen as the first candidate ([D-010](#d-010)). "
-"The author doubted its feel. Overleaf Community Edition was researched: the "
-"free edition has no comments or track changes. A hands-on comparison of "
-"Fidus Writer, Nextcloud Collectives, Docmost and Overleaf CE is in progress."
-msgstr ""
+msgid "History: Fidus Writer was chosen as the first candidate ([D-010](#d-010)). The author doubted its feel. Overleaf Community Edition was researched: the free edition has no comments or track changes. A hands-on comparison of Fidus Writer, Nextcloud Collectives, Docmost and Overleaf CE is in progress."
+msgstr "تاریخچه: فیدوس رایتر به‌عنوان نخستین نامزد برگزیده شد ([D-010](#d-010)). نویسنده درباره‌ی حس کار با آن تردید داشت. Overleaf Community Edition بررسی شد: نسخه‌ی رایگان نظر و پیگیری تغییرها ندارد. مقایسه‌ی عملی فیدوس رایتر، Nextcloud Collectives، Docmost و Overleaf CE در جریان است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Pages affected: [roadmap](roadmap.md), [OSOS process "
-"log](projects/osos/osos-process-log.md)"
-msgstr ""
+msgid "Pages affected: [roadmap](roadmap.md), [OSOS process log](projects/osos/osos-process-log.md)"
+msgstr "صفحه‌های مرتبط: [نقشه‌ی راه](roadmap.md), [گزارش روند اوسوس](projects/osos/osos-process-log.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T14:34:12 and 14:37:32); [prompt 13-research-overleaf-ce-vs-"
-"fidus-with-git: Research Overleaf CE vs Fidus with "
-"Git](/provenance/prompts/13-research-overleaf-ce-vs-fidus-with-git.md), "
-"[prompt 18-install-editor-bake-off-side-by-side: Install editor bake-off "
-"side by side](/provenance/prompts/18-install-editor-bake-off-side-by-"
-"side.md)"
-msgstr ""
+msgid "Source: [author's instructions](/provenance/direction.md) (2026-12-09T14:34:12 and 14:37:32); [prompt 13-research-overleaf-ce-vs-fidus-with-git: Research Overleaf CE vs Fidus with Git](/provenance/prompts/13-research-overleaf-ce-vs-fidus-with-git.md), [prompt 18-install-editor-bake-off-side-by-side: Install editor bake-off side by side](/provenance/prompts/18-install-editor-bake-off-side-by-side.md)"
+msgstr "منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T14:34:12 و 14:37:32)؛ [دستور 13-research-overleaf-ce-vs-fidus-with-git: پژوهش درباره‌ی Overleaf CE در برابر فیدوس با Git](/provenance/prompts/13-research-overleaf-ce-vs-fidus-with-git.md)، [دستور 18-install-editor-bake-off-side-by-side: نصب مقایسه‌ای ویرایشگرها در کنار هم](/provenance/prompts/18-install-editor-bake-off-side-by-side.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"Q-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=Q-002)"
-msgstr ""
+msgid "Implemented by: [commits mentioning Q-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=Q-002)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که Q-002 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=Q-002)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Supersedes or revisits: reopens [D-010](#d-010)."
-msgstr ""
+msgstr "جایگزین یا بازبینی‌شده: [D-010](#d-010) را دوباره باز می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "Q-003 · Question · open (2026-12-09)"
-msgstr ""
+msgstr "Q-003 · پرسش · باز (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
-msgid ""
-"**Citations:** can a reader cite a single section or experiment, not just a "
-"version? Should a substantial review get its own DOI, as open peer review "
-"journals do?\n"
-msgstr ""
+msgid "**Citations:** can a reader cite a single section or experiment, not just a version? Should a substantial review get its own DOI, as open peer review journals do?\n"
+msgstr "**ارجاع‌ها:** آیا خواننده می‌تواند به یک بخش یا آزمایش ارجاع بدهد، نه فقط به یک نسخه؟ آیا یک بازبینی اساسی باید DOI خودش را بگیرد، آن‌گونه که مجله‌های داوری باز انجام می‌دهند؟\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Pages affected: [OSOS process log](projects/osos/osos-process-log.md)"
-msgstr ""
+msgstr "صفحه‌های مرتبط: [گزارش روند اوسوس](projects/osos/osos-process-log.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [process log](projects/osos/osos-process-log.md) (moved from the "
-"open questions list of the process log)"
-msgstr ""
+msgid "Source: [process log](projects/osos/osos-process-log.md) (moved from the open questions list of the process log)"
+msgstr "منبع: [گزارش روند](projects/osos/osos-process-log.md) (از فهرست پرسش‌های باز گزارش روند منتقل شده)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Implemented by: not applicable, still open"
-msgstr ""
+msgstr "پیاده‌سازی: قابل‌اجرا نیست، هنوز باز است"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Supersedes or revisits: none"
-msgstr ""
+msgstr "جایگزین یا بازبینی‌شده: ندارد"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "Q-004 · Question · open (2026-12-09)"
-msgstr ""
+msgstr "Q-004 · پرسش · باز (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
-msgid ""
-"**Authorship rule:** what contribution turns a reviewer into a co-author? "
-"Base it on CRediT roles and publish it before inviting anyone.\n"
-msgstr ""
+msgid "**Authorship rule:** what contribution turns a reviewer into a co-author? Base it on CRediT roles and publish it before inviting anyone.\n"
+msgstr "**قاعده‌ی نویسندگی:** چه مشارکتی یک بازبین را هم‌نویسنده می‌کند؟ آن را بر نقش‌های CRediT بنا کنید و پیش از دعوت از هر کسی منتشر کنید.\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "Q-005 · Question · open (2026-12-09)"
-msgstr ""
+msgstr "Q-005 · پرسش · باز (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
-msgid ""
-"**Journal policy:** do the target journals accept a public draft (preprint) "
-"and an open review history? Check before the draft goes public; until then, "
-"keep the workspace private and the public site limited to project #0.\n"
-msgstr ""
+msgid "**Journal policy:** do the target journals accept a public draft (preprint) and an open review history? Check before the draft goes public; until then, keep the workspace private and the public site limited to project #0.\n"
+msgstr "**سیاست مجله‌ها:** آیا مجله‌های هدف پیش‌نویس عمومی (پیش‌چاپ) و تاریخچه‌ی بازبینی باز را می‌پذیرند؟ پیش از عمومی شدن پیش‌نویس بررسی کنید؛ تا آن زمان فضای کار را خصوصی و سایت عمومی را به پروژه‌ی شماره‌ی ۰ محدود نگه دارید.\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "Q-006 · Question · open (2026-12-09)"
-msgstr ""
+msgstr "Q-006 · پرسش · باز (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
-msgid ""
-"**ORCID login:** does Fidus Writer's login system support it as "
-"configured?\n"
-msgstr ""
+msgid "**ORCID login:** does Fidus Writer's login system support it as configured?\n"
+msgstr "**ورود با ORCID:** آیا سامانه‌ی ورود فیدوس رایتر با پیکربندی فعلی از آن پشتیبانی می‌کند؟\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "Q-007 · Question · open (2026-12-09)"
-msgstr ""
+msgstr "Q-007 · پرسش · باز (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
-msgid ""
-"**Identity:** the pseudonym plan in the Openroot roadmap still applies. How "
-"does a pseudonymous author fit with ORCID and journal authorship?\n"
-msgstr ""
+msgid "**Identity:** the pseudonym plan in the Openroot roadmap still applies. How does a pseudonymous author fit with ORCID and journal authorship?\n"
+msgstr "**هویت:** طرح نام مستعار در نقشه‌ی راه اپن‌روت همچنان برقرار است. نویسنده‌ی با نام مستعار چگونه با ORCID و نویسندگی در مجله‌ها جور می‌شود؟\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "Q-008 · Question · open (2026-12-09)"
-msgstr ""
+msgstr "Q-008 · پرسش · باز (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
-msgid ""
-"**Hosting:** where does the server run, who pays, and what is the backup "
-"plan?\n"
-msgstr ""
+msgid "**Hosting:** where does the server run, who pays, and what is the backup plan?\n"
+msgstr "**میزبانی:** سرور کجا اجرا می‌شود، چه کسی هزینه را می‌دهد، و برنامه‌ی پشتیبان‌گیری چیست؟\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "Q-009 · Question · open (2026-12-09)"
-msgstr ""
+msgstr "Q-009 · پرسش · باز (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
-msgid ""
-"**Certainty ratings:** who assigns them, how are raters chosen, and how is "
-"the rating protected from gaming and from pressure by any camp?\n"
-msgstr ""
+msgid "**Certainty ratings:** who assigns them, how are raters chosen, and how is the rating protected from gaming and from pressure by any camp?\n"
+msgstr "**رتبه‌های اطمینان:** چه کسی آن‌ها را تعیین می‌کند، رتبه‌دهنده‌ها چگونه انتخاب می‌شوند، و رتبه‌بندی چگونه از دستکاری و فشار هر گروهی محافظت می‌شود؟\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "Q-010 · Question · open (2026-12-09)"
-msgstr ""
+msgstr "Q-010 · پرسش · باز (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Name:** keep OSOS as the working name, or choose a public name now?\n"
-msgstr ""
+msgstr "**نام:** اوسوس را به‌عنوان نام کاری نگه داریم یا همین حالا یک نام عمومی برگزینیم؟\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "Q-011 · Question · open (2026-12-09)"
-msgstr ""
+msgstr "Q-011 · پرسش · باز (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**How is content verified before it counts as reviewed?**\n"
-msgstr ""
+msgstr "**محتوا پیش از اینکه بازبینی‌شده به حساب بیاید چگونه راستی‌آزمایی می‌شود؟**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
-msgid ""
-"There is no verification process yet. That is fine for development, but real"
-" use needs one, because of AI errors (\"AI slop\") and bugs. See "
-"[I-005](#i-005)."
-msgstr ""
+msgid "There is no verification process yet. That is fine for development, but real use needs one, because of AI errors (\"AI slop\") and bugs. See [I-005](#i-005)."
+msgstr "هنوز فرایند راستی‌آزمایی وجود ندارد. برای توسعه مشکلی نیست، اما استفاده‌ی واقعی به آن نیاز دارد، به دلیل خطاهای هوش مصنوعی («AI slop») و باگ‌ها. [I-005](#i-005) را ببینید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Pages affected: [AI provenance](provenance.md), "
-"[translating](translations.md)"
-msgstr ""
+msgid "Pages affected: [AI provenance](provenance.md), [translating](translations.md)"
+msgstr "صفحه‌های مرتبط: [منشأ هوش مصنوعی](provenance.md), [ترجمه‌کردن](translations.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Source: author instruction, 2026-12-09"
-msgstr ""
+msgstr "منبع: دستور نویسنده، 2026-12-09"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "D-001 · Decision · accepted (2026-12-09)"
-msgstr ""
+msgstr "D-001 · تصمیم · پذیرفته‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Interim audience levels**\n"
-msgstr ""
+msgstr "**سطح‌های موقت مخاطب**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Question answered: Q-001: Which method defines audience levels?"
-msgstr ""
+msgstr "پرسشی که پاسخ داده شد: Q-001: کدام روش سطح‌های مخاطب را تعریف می‌کند؟"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Pages affected: [how we choose levels](levels.md), [how it works](how-it-"
-"works.md), [OSOS explainer](projects/osos/osos-explainer.md)"
-msgstr ""
+msgid "Pages affected: [how we choose levels](levels.md), [how it works](how-it-works.md), [OSOS explainer](projects/osos/osos-explainer.md)"
+msgstr "صفحه‌های مرتبط: [چگونه سطح‌ها را برمی‌گزینیم](levels.md), [چگونه کار می‌کند](how-it-works.md), [توضیح اوسوس](projects/osos/osos-explainer.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: "
-"audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-"
-"levels-q-p-i-d-mcp.md); [author's instructions](/provenance/direction.md) "
-"(2026-12-09T17:03:14). Levels are anchored to PIAAC and ISO 24495-1. "
-"Validation not yet done."
-msgstr ""
+msgid "Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md); [author's instructions](/provenance/direction.md) (2026-12-09T17:03:14). Levels are anchored to PIAAC and ISO 24495-1. Validation not yet done."
+msgstr "منبع: [دستور 24-opus-plan-audience-levels-q-p-i-d-mcp: طرح اپوس: سطح‌های مخاطب، Q/P/I/D، MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)؛ [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T17:03:14). سطح‌ها به PIAAC و ISO 24495-1 لنگر انداخته‌اند. اعتبارسنجی هنوز انجام نشده."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"D-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-001)"
-msgstr ""
+msgid "Implemented by: [commits mentioning D-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-001)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که D-001 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-001)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Supersedes or revisits: Revisits [D-007](#d-007); answers [Q-001](#q-001)."
-msgstr ""
+msgid "Supersedes or revisits: Revisits [D-007](#d-007); answers [Q-001](#q-001)."
+msgstr "جایگزین یا بازبینی‌شده: [D-007](#d-007) را بازبینی می‌کند؛ به [Q-001](#q-001) پاسخ می‌دهد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "D-002 · Decision · accepted (2026-12-09)"
-msgstr ""
+msgstr "D-002 · تصمیم · پذیرفته‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Comments live inside the writing editor**\n"
-msgstr ""
+msgstr "**نظرها داخل ویرایشگر نوشتن هستند**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Pages affected: [how it works](how-it-works.md), [contribute](contribute.md)"
-msgstr ""
+msgid "Pages affected: [how it works](how-it-works.md), [contribute](contribute.md)"
+msgstr "صفحه‌های مرتبط: [چگونه کار می‌کند](how-it-works.md), [مشارکت](contribute.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T12:35:29: \"the comments should be in the collaborative writing "
-"platform\"); [process log](projects/osos/osos-process-log.md)"
-msgstr ""
+msgid "Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:35:29: \"the comments should be in the collaborative writing platform\"); [process log](projects/osos/osos-process-log.md)"
+msgstr "منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T12:35:29: «نظرها باید در پلتفرم نوشتن مشترک باشند»)؛ [گزارش روند](projects/osos/osos-process-log.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"D-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-002)"
-msgstr ""
+msgid "Implemented by: [commits mentioning D-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-002)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که D-002 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-002)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "D-003 · Decision · accepted (2026-12-09)"
-msgstr ""
+msgstr "D-003 · تصمیم · پذیرفته‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**No GitHub account needed to take part (email or ORCID planned)**\n"
-msgstr ""
+msgstr "**برای مشارکت به حساب گیت‌هاب نیازی نیست (ایمیل یا ORCID برنامه‌ریزی شده)**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Pages affected: [contribute](contribute.md), [how it works](how-it-works.md)"
-msgstr ""
+msgid "Pages affected: [contribute](contribute.md), [how it works](how-it-works.md)"
+msgstr "صفحه‌های مرتبط: [مشارکت](contribute.md), [چگونه کار می‌کند](how-it-works.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T12:34:28); [process log](projects/osos/osos-process-log.md)"
-msgstr ""
+msgid "Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:34:28); [process log](projects/osos/osos-process-log.md)"
+msgstr "منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T12:34:28)؛ [گزارش روند](projects/osos/osos-process-log.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"D-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-003)"
-msgstr ""
+msgid "Implemented by: [commits mentioning D-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-003)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که D-003 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-003)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "D-004 · Decision · accepted (2026-12-09)"
-msgstr ""
+msgstr "D-004 · تصمیم · پذیرفته‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Platform first; project #0 is OSOS itself**\n"
-msgstr ""
+msgstr "**اول بستر؛ پروژه‌ی شماره‌ی ۰ خود اوسوس است**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Pages affected: [projects](projects.md), [OSOS overview](projects/osos/osos-"
-"overview.md)"
-msgstr ""
+msgid "Pages affected: [projects](projects.md), [OSOS overview](projects/osos/osos-overview.md)"
+msgstr "صفحه‌های مرتبط: [پروژه‌ها](projects.md), [نمای کلی اوسوس](projects/osos/osos-overview.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T12:30:51 and 12:33:18)"
-msgstr ""
+msgid "Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:30:51 and 12:33:18)"
+msgstr "منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T12:30:51 و 12:33:18)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"D-004](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-004)"
-msgstr ""
+msgid "Implemented by: [commits mentioning D-004](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-004)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که D-004 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-004)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "D-005 · Decision · accepted (2026-12-09)"
-msgstr ""
+msgstr "D-005 · تصمیم · پذیرفته‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**MyST for the public site (PubPub ruled out)**\n"
-msgstr ""
+msgstr "**MyST برای سایت عمومی (PubPub کنار گذاشته شد)**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Pages affected: [OSOS method](projects/osos/osos-method.md), [OSOS process "
-"log](projects/osos/osos-process-log.md)"
-msgstr ""
+msgid "Pages affected: [OSOS method](projects/osos/osos-method.md), [OSOS process log](projects/osos/osos-process-log.md)"
+msgstr "صفحه‌های مرتبط: [روش اوسوس](projects/osos/osos-method.md), [گزارش روند اوسوس](projects/osos/osos-process-log.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [process log](projects/osos/osos-process-log.md): tool research; "
-"PubPub was ruled out because its legacy service becomes read-only after 31 "
-"Dec 2026."
-msgstr ""
+msgid "Source: [process log](projects/osos/osos-process-log.md): tool research; PubPub was ruled out because its legacy service becomes read-only after 31 Dec 2026."
+msgstr "منبع: [گزارش روند](projects/osos/osos-process-log.md): پژوهش درباره‌ی ابزارها؛ PubPub کنار گذاشته شد چون سرویس قدیمی‌اش پس از 31 دسامبر 2026 فقط‌خواندنی می‌شود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"D-005](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-005)"
-msgstr ""
+msgid "Implemented by: [commits mentioning D-005](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-005)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که D-005 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-005)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "D-006 · Decision · accepted (2026-12-09)"
-msgstr ""
+msgstr "D-006 · تصمیم · پذیرفته‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**One public Git repository per project**\n"
-msgstr ""
+msgstr "**یک مخزن Git عمومی برای هر پروژه**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Pages affected: [projects](projects.md), [OSOS process "
-"log](projects/osos/osos-process-log.md)"
-msgstr ""
+msgid "Pages affected: [projects](projects.md), [OSOS process log](projects/osos/osos-process-log.md)"
+msgstr "صفحه‌های مرتبط: [پروژه‌ها](projects.md), [گزارش روند اوسوس](projects/osos/osos-process-log.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T13:26:32); [prompt 10-create-project-1-git-repository: Create "
-"project #1 Git repository](/provenance/prompts/10-create-project-1-git-"
-"repository.md); [process log](projects/osos/osos-process-log.md)"
-msgstr ""
+msgid "Source: [author's instructions](/provenance/direction.md) (2026-12-09T13:26:32); [prompt 10-create-project-1-git-repository: Create project #1 Git repository](/provenance/prompts/10-create-project-1-git-repository.md); [process log](projects/osos/osos-process-log.md)"
+msgstr "منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T13:26:32)؛ [دستور 10-create-project-1-git-repository: ساخت مخزن Git پروژه‌ی شماره‌ی ۱](/provenance/prompts/10-create-project-1-git-repository.md)؛ [گزارش روند](projects/osos/osos-process-log.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"D-006](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006)"
-msgstr ""
+msgid "Implemented by: [commits mentioning D-006](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که D-006 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "D-007 · Decision · accepted (2026-12-09)"
-msgstr ""
+msgstr "D-007 · تصمیم · پذیرفته‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Levels x artifacts grid replaces the six layers**\n"
-msgstr ""
+msgstr "**شبکه‌ی سطح‌ها × محصول‌ها جای شش لایه را می‌گیرد**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Pages affected: [how it works](how-it-works.md), [projects](projects.md)"
-msgstr ""
+msgid "Pages affected: [how it works](how-it-works.md), [projects](projects.md)"
+msgstr "صفحه‌های مرتبط: [چگونه کار می‌کند](how-it-works.md), [پروژه‌ها](projects.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T13:25:18); [prompt 09-followup-7: Replace six layers with levels"
-" × artifacts model](/provenance/prompts/09-followup-7.md)"
-msgstr ""
+msgid "Source: [author's instructions](/provenance/direction.md) (2026-12-09T13:25:18); [prompt 09-followup-7: Replace six layers with levels × artifacts model](/provenance/prompts/09-followup-7.md)"
+msgstr "منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T13:25:18)؛ [دستور 09-followup-7: جایگزینی شش لایه با مدل سطح‌ها × محصول‌ها](/provenance/prompts/09-followup-7.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"D-007](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-007)"
-msgstr ""
+msgid "Implemented by: [commits mentioning D-007](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-007)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که D-007 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-007)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Supersedes or revisits: Revisited by [Q-001](#q-001) and [D-001](#d-001)."
-msgstr ""
+msgid "Supersedes or revisits: Revisited by [Q-001](#q-001) and [D-001](#d-001)."
+msgstr "جایگزین یا بازبینی‌شده: [Q-001](#q-001) و [D-001](#d-001) آن را بازبینی می‌کنند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "D-008 · Decision · accepted (2026-12-09)"
-msgstr ""
+msgstr "D-008 · تصمیم · پذیرفته‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Localization with gettext and po4a, served at /en and /fa**\n"
-msgstr ""
+msgstr "**بومی‌سازی با gettext و po4a، ارائه در /en و /fa**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Pages affected: [translations](translations.md), [how it works](how-it-"
-"works.md)"
-msgstr ""
+msgid "Pages affected: [translations](translations.md), [how it works](how-it-works.md)"
+msgstr "صفحه‌های مرتبط: [ترجمه‌ها](translations.md), [چگونه کار می‌کند](how-it-works.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [prompt 20-proper-i18n-for-site-gettext-po: Proper i18n for site "
-"(gettext/PO)](/provenance/prompts/20-proper-i18n-for-site-gettext-po.md)"
-msgstr ""
+msgid "Source: [prompt 20-proper-i18n-for-site-gettext-po: Proper i18n for site (gettext/PO)](/provenance/prompts/20-proper-i18n-for-site-gettext-po.md)"
+msgstr "منبع: [دستور 20-proper-i18n-for-site-gettext-po: چندزبانگی درست برای سایت (gettext/PO)](/provenance/prompts/20-proper-i18n-for-site-gettext-po.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"D-008](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-008)"
-msgstr ""
+msgid "Implemented by: [commits mentioning D-008](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-008)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که D-008 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-008)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "D-009 · Decision · accepted (2026-12-09)"
-msgstr ""
+msgstr "D-009 · تصمیم · پذیرفته‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
-msgid ""
-"**Public hosting: only the static site and a read-only Git record are "
-"public; editors stay private while testing**\n"
-msgstr ""
+msgid "**Public hosting: only the static site and a read-only Git record are public; editors stay private while testing**\n"
+msgstr "**میزبانی عمومی: فقط سایت ایستا و یک سابقه‌ی Git فقط‌خواندنی عمومی‌اند؛ ویرایشگرها در زمان آزمایش خصوصی می‌مانند**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Pages affected: [roadmap](roadmap.md), [how it works](how-it-works.md)"
-msgstr ""
+msgstr "صفحه‌های مرتبط: [نقشه‌ی راه](roadmap.md), [چگونه کار می‌کند](how-it-works.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T16:39:10); [prompt 20-followup-1: Public hosting URLs and learn/"
-" in build](/provenance/prompts/20-followup-1.md)"
-msgstr ""
+msgid "Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:39:10); [prompt 20-followup-1: Public hosting URLs and learn/ in build](/provenance/prompts/20-followup-1.md)"
+msgstr "منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T16:39:10)؛ [دستور 20-followup-1: نشانی‌های میزبانی عمومی و learn/ در ساخت](/provenance/prompts/20-followup-1.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"D-009](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-009)"
-msgstr ""
+msgid "Implemented by: [commits mentioning D-009](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-009)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که D-009 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-009)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "D-010 · Decision · accepted (2026-12-09)"
-msgstr ""
+msgstr "D-010 · تصمیم · پذیرفته‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Fidus Writer chosen as first editor candidate**\n"
-msgstr ""
+msgstr "**فیدوس رایتر به‌عنوان نخستین نامزد ویرایشگر برگزیده شد**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Pages affected: [OSOS process log](projects/osos/osos-process-log.md), "
-"[roadmap](roadmap.md)"
-msgstr ""
+msgid "Pages affected: [OSOS process log](projects/osos/osos-process-log.md), [roadmap](roadmap.md)"
+msgstr "صفحه‌های مرتبط: [گزارش روند اوسوس](projects/osos/osos-process-log.md), [نقشه‌ی راه](roadmap.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [process log](projects/osos/osos-process-log.md); [author's "
-"instructions](/provenance/direction.md) (2026-12-09T14:34:12 and 14:37:32); "
-"[prompt 17-followup-1: Include Fidus Writer on equal "
-"terms](/provenance/prompts/17-followup-1.md)"
-msgstr ""
+msgid "Source: [process log](projects/osos/osos-process-log.md); [author's instructions](/provenance/direction.md) (2026-12-09T14:34:12 and 14:37:32); [prompt 17-followup-1: Include Fidus Writer on equal terms](/provenance/prompts/17-followup-1.md)"
+msgstr "منبع: [گزارش روند](projects/osos/osos-process-log.md)؛ [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T14:34:12 و 14:37:32)؛ [دستور 17-followup-1: فیدوس رایتر با شرایط برابر](/provenance/prompts/17-followup-1.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"D-010](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-010)"
-msgstr ""
+msgid "Implemented by: [commits mentioning D-010](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-010)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که D-010 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-010)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Supersedes or revisits: Reopened by [Q-002](#q-002)."
-msgstr ""
+msgstr "جایگزین یا بازبینی‌شده: [Q-002](#q-002) آن را دوباره باز کرد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "P-001 · Problem · resolved (2026-12-09)"
-msgstr ""
+msgstr "P-001 · مشکل · حل‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Language switch crashed**\n"
-msgstr ""
+msgstr "**تغییر زبان از کار افتاد**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Pages affected: [translations](translations.md)"
-msgstr ""
+msgstr "صفحه‌های مرتبط: [ترجمه‌ها](translations.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T13:25:18: \"farsi crashes\"); [prompt 09-followup-5: Fix Farsi "
-"crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md)"
-msgstr ""
+msgid "Source: [author's instructions](/provenance/direction.md) (2026-12-09T13:25:18: \"farsi crashes\"); [prompt 09-followup-5: Fix Farsi crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md)"
+msgstr "منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T13:25:18: «فارسی از کار می‌افتد»)؛ [دستور 09-followup-5: رفع خطای فارسی؛ شروع با آرمان‌ها نه لایه‌ها](/provenance/prompts/09-followup-5.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"P-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-001)"
-msgstr ""
+msgid "Implemented by: [commits mentioning P-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-001)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که P-001 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-001)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "P-002 · Problem · resolved (2026-12-09)"
-msgstr ""
+msgstr "P-002 · مشکل · حل‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Public pages linked to local addresses**\n"
-msgstr ""
+msgstr "**صفحه‌های عمومی به نشانی‌های محلی پیوند داشتند**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Pages affected: [contribute](contribute.md), [about](about.md)"
-msgstr ""
+msgstr "صفحه‌های مرتبط: [مشارکت](contribute.md), [درباره‌ی اوسوس](about.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T16:42:34 and 16:45:16); [prompt 20-followup-3: Testing-phase "
-"wording; no local addresses](/provenance/prompts/20-followup-3.md)"
-msgstr ""
+msgid "Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:42:34 and 16:45:16); [prompt 20-followup-3: Testing-phase wording; no local addresses](/provenance/prompts/20-followup-3.md)"
+msgstr "منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T16:42:34 و 16:45:16)؛ [دستور 20-followup-3: عبارت‌بندی مرحله‌ی آزمایشی؛ بدون نشانی محلی](/provenance/prompts/20-followup-3.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"P-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-002)"
-msgstr ""
+msgid "Implemented by: [commits mentioning P-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-002)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که P-002 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-002)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "P-003 · Problem · resolved (2026-12-09)"
-msgstr ""
+msgstr "P-003 · مشکل · حل‌شده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Git record failed to load its files under /git/**\n"
-msgstr ""
+msgstr "**سابقه‌ی Git نتوانست پرونده‌هایش را زیر /git/ بارگذاری کند**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Pages affected: [how it works](how-it-works.md)"
-msgstr ""
+msgstr "صفحه‌های مرتبط: [چگونه کار می‌کند](how-it-works.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T16:44:29)"
-msgstr ""
+msgid "Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:44:29)"
+msgstr "منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T16:44:29)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"P-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-003)"
-msgstr ""
+msgid "Implemented by: [commits mentioning P-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-003)"
+msgstr "پیاده‌سازی: [کامیت‌هایی که P-003 را نام می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-003)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "I-001 · Idea · proposed (2026-12-09)"
-msgstr ""
+msgstr "I-001 · ایده · پیشنهادشده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**MCP server so AI assistants can navigate OSOS (read-only)**\n"
-msgstr ""
+msgstr "**سرور MCP تا دستیارهای هوش مصنوعی بتوانند در اوسوس راه خود را پیدا کنند (فقط‌خواندنی)**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Pages affected: [roadmap](roadmap.md)"
-msgstr ""
+msgstr "صفحه‌های مرتبط: [نقشه‌ی راه](roadmap.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: "
-"audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-"
-"levels-q-p-i-d-mcp.md)"
-msgstr ""
+msgid "Source: [prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)"
+msgstr "منبع: [دستور 24-opus-plan-audience-levels-q-p-i-d-mcp: طرح اپوس: سطح‌های مخاطب، Q/P/I/D، MCP](/provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "I-002 · Idea · proposed (2026-12-09)"
-msgstr ""
+msgstr "I-002 · ایده · پیشنهادشده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Questions, ideas and decisions with version history for everything**\n"
-msgstr ""
+msgstr "**پرسش‌ها، ایده‌ها و تصمیم‌ها با تاریخچه‌ی نسخه برای همه‌چیز**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Pages affected: [this page](decisions.md), [roadmap](roadmap.md)"
-msgstr ""
+msgstr "صفحه‌های مرتبط: [همین صفحه](decisions.md), [نقشه‌ی راه](roadmap.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "I-003 · Idea · proposed (2026-12-09)"
-msgstr ""
+msgstr "I-003 · ایده · پیشنهادشده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**Pol.is-style deliberation**\n"
-msgstr ""
+msgstr "**گفت‌وگوی مشورتی به سبک Pol.is**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Pages affected: [vision](vision.md), [roadmap](roadmap.md)"
-msgstr ""
+msgstr "صفحه‌های مرتبط: [چشم‌انداز](vision.md), [نقشه‌ی راه](roadmap.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T12:41:43)"
-msgstr ""
+msgid "Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:41:43)"
+msgstr "منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T12:41:43)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "I-004 · Idea · proposed (2026-12-09)"
-msgstr ""
+msgstr "I-004 · ایده · پیشنهادشده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
 msgid "**A history of what we know, with certainty levels**\n"
-msgstr ""
+msgstr "**تاریخچه‌ی آنچه می‌دانیم، با سطح‌های اطمینان**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T12:45:36)"
-msgstr ""
+msgid "Source: [author's instructions](/provenance/direction.md) (2026-12-09T12:45:36)"
+msgstr "منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T12:45:36)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "I-005 · Idea · proposed (2026-12-09)"
-msgstr ""
+msgstr "I-005 · ایده · پیشنهادشده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
-msgid ""
-"**Verification process: human and expert review of AI-made content, factual "
-"checks against sources, and bug reports, before anything is marked "
-"reviewed**\n"
-msgstr ""
+msgid "**Verification process: human and expert review of AI-made content, factual checks against sources, and bug reports, before anything is marked reviewed**\n"
+msgstr "**فرایند راستی‌آزمایی: بازبینی انسانی و کارشناسی محتوای ساخته‌شده با هوش مصنوعی، بررسی واقعیت‌ها در برابر منبع‌ها، و گزارش باگ، پیش از اینکه چیزی بازبینی‌شده علامت بخورد**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Pages affected: [AI provenance](provenance.md), [roadmap](roadmap.md)"
-msgstr ""
+msgstr "صفحه‌های مرتبط: [منشأ هوش مصنوعی](provenance.md), [نقشه‌ی راه](roadmap.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: decisions.md
 #, no-wrap
 msgid "I-006 · Idea · proposed (2026-12-09)"
-msgstr ""
+msgstr "I-006 · ایده · پیشنهادشده (2026-12-09)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 #, no-wrap
-msgid ""
-"**Living knowledge: papers stay alive; every claim shows its history, "
-"counter-claims and how they were addressed, how many researchers accept it "
-"and why, and consensus statistics over time, including for contested "
-"topics**\n"
-msgstr ""
+msgid "**Living knowledge: papers stay alive; every claim shows its history, counter-claims and how they were addressed, how many researchers accept it and why, and consensus statistics over time, including for contested topics**\n"
+msgstr "**دانش زنده: مقاله‌ها زنده می‌مانند؛ هر ادعا تاریخچه‌اش، ادعاهای مقابل و پاسخ به آن‌ها، اینکه چند پژوهشگر آن را می‌پذیرند و چرا، و آمار اجماع در طول زمان، از جمله برای موضوع‌های مناقشه‌برانگیز را نشان می‌دهد**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
-msgid ""
-"Pages affected: [vision](vision.md#living-knowledge), [roadmap](roadmap.md)"
-msgstr ""
+msgid "Pages affected: [vision](vision.md#living-knowledge), [roadmap](roadmap.md)"
+msgstr "صفحه‌های مرتبط: [چشم‌انداز](vision.md#living-knowledge), [نقشه‌ی راه](roadmap.md)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: decisions.md
 msgid "Supersedes or revisits: extends [I-004](#i-004)."
-msgstr ""
+msgstr "جایگزین یا بازبینی‌شده: [I-004](#i-004) را گسترش می‌دهد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
 msgid "(project-wlf)="
-msgstr ""
+msgstr "(project-wlf)="
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: decisions.md
 #, no-wrap
 msgid "Project #1: Woman Life Freedom propaganda"
-msgstr ""
+msgstr "پروژه‌ی شماره‌ی ۱: پروپاگاندای زن زندگی آزادی"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: decisions.md
-msgid ""
-"No entries yet. Questions, decisions and ideas for this project will be "
-"added here."
-msgstr ""
+msgid "No entries yet. Questions, decisions and ideas for this project will be added here."
+msgstr "هنوز موردی نیست. پرسش‌ها، تصمیم‌ها و ایده‌های این پروژه اینجا افزوده می‌شود."

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -13,11 +13,10 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: projects/osos/osos-explainer.md
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "OSOS explained"
 msgstr "توضیح اوسوس (OSOS)"
 
@@ -26,36 +25,26 @@ msgstr "توضیح اوسوس (OSOS)"
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**OSOS is a website where research is written, checked and explained in the "
-"open, so anyone can see how it was made and what it found.**\n"
-msgstr ""
-"**اوسوس وب‌سایتی است که در آن پژوهش در برابر چشم همه نوشته، بررسی و توضیح "
-"داده می‌شود، تا هر کسی ببیند چگونه انجام شده و به چه نتیجه‌ای رسیده است.**\n"
+msgid "**OSOS is a website where research is written, checked and explained in the open, so anyone can see how it was made and what it found.**\n"
+msgstr "**اوسوس وب‌سایتی است که در آن پژوهش در برابر چشم همه نوشته، بررسی و توضیح داده می‌شود، تا هر کسی ببیند چگونه انجام شده و به چه نتیجه‌ای رسیده است.**\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"Watch the short introduction first, or skip to the level that suits you."
-msgstr ""
+msgid "Watch the short introduction first, or skip to the level that suits you."
+msgstr "اول معرفی کوتاه را تماشا کنید، یا مستقیم به سطحی بروید که به کارتان می‌آید."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
 msgid "A short captioned introduction to OSOS (about 84 seconds, no sound)."
 msgstr "معرفی کوتاه اوسوس با زیرنویس (حدود ۸۴ ثانیه، بدون صدا)."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
 msgid "Pick the level that suits you. All five tabs tell the same story."
-msgstr ""
-"سطحی را که به کارتان می‌آید انتخاب کنید. هر پنج زبانه همان داستان را تعریف "
-"می‌کنند."
+msgstr "سطحی را که به کارتان می‌آید انتخاب کنید. هر پنج زبانه همان داستان را تعریف می‌کنند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -67,103 +56,50 @@ msgstr "آسان"
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"OSOS is built on four simple ideas about knowledge. It is **transparent**: "
-"you can see how it was made. It is **accessible**: free to read, in plain "
-"words. It is **shared**: anyone can use it again. And it is "
-"**collaborative**: people build it together."
-msgstr ""
-"اوسوس بر چهار فکر ساده درباره‌ی دانش ساخته شده است. **شفاف** است: می‌بینید "
-"چگونه ساخته شده. **در دسترس** است: خواندنش رایگان است و با کلمه‌های ساده. "
-"**اشتراکی** است: هر کس می‌تواند دوباره از آن استفاده کند. و **همکارانه** "
-"است: آدم‌ها آن را با هم می‌سازند."
+msgid "OSOS is built on four simple ideas about knowledge. It is **transparent**: you can see how it was made. It is **accessible**: free to read, in plain words. It is **shared**: anyone can use it again. And it is **collaborative**: people build it together."
+msgstr "اوسوس بر چهار فکر ساده درباره‌ی دانش ساخته شده است. **شفاف** است: می‌بینید چگونه ساخته شده. **در دسترس** است: خواندنش رایگان است و با کلمه‌های ساده. **اشتراکی** است: هر کس می‌تواند دوباره از آن استفاده کند. و **همکارانه** است: آدم‌ها آن را با هم می‌سازند."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"Think of a recipe notebook that the whole family can write in. Anyone can "
-"add a note: \"less salt,\" or \"bake ten minutes longer.\" Nothing is rubbed"
-" out. You can see who suggested what, and why the recipe changed."
-msgstr ""
-"دفترچه‌ی دستور پختی را در نظر بگیرید که همه‌ی خانواده می‌توانند در آن "
-"بنویسند. هر کس می‌تواند یادداشتی اضافه کند: «نمکش کمتر»، یا «ده دقیقه بیشتر "
-"بپز». چیزی پاک نمی‌شود. می‌توانید ببینید چه کسی چه پیشنهادی داده و چرا دستور"
-" تغییر کرده است."
+msgid "Think of a recipe notebook that the whole family can write in. Anyone can add a note: \"less salt,\" or \"bake ten minutes longer.\" Nothing is rubbed out. You can see who suggested what, and why the recipe changed."
+msgstr "دفترچه‌ی دستور پختی را در نظر بگیرید که همه‌ی خانواده می‌توانند در آن بنویسند. هر کس می‌تواند یادداشتی اضافه کند: «نمکش کمتر»، یا «ده دقیقه بیشتر بپز». چیزی پاک نمی‌شود. می‌توانید ببینید چه کسی چه پیشنهادی داده و چرا دستور تغییر کرده است."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"OSOS works in a similar way, but for research. Researchers are people who "
-"study a question carefully, such as why prices rise or how the climate is "
-"changing. Normally they work in private and show only the final result. Most"
-" of us never see the doubts, the mistakes or the corrections along the way."
-msgstr ""
-"اوسوس برای پژوهش همین‌طور کار می‌کند. پژوهشگران کسانی هستند که یک پرسش را با"
-" دقت بررسی می‌کنند، مثلاً اینکه چرا قیمت‌ها بالا می‌روند یا آب‌وهوا چگونه "
-"تغییر می‌کند. معمولاً آن‌ها در خلوت کار می‌کنند و فقط نتیجه‌ی نهایی را نشان "
-"می‌دهند. بیشتر ما هرگز تردیدها، اشتباه‌ها و اصلاح‌های میانه‌ی راه را "
-"نمی‌بینیم."
+msgid "OSOS works in a similar way, but for research. Researchers are people who study a question carefully, such as why prices rise or how the climate is changing. Normally they work in private and show only the final result. Most of us never see the doubts, the mistakes or the corrections along the way."
+msgstr "اوسوس برای پژوهش همین‌طور کار می‌کند. پژوهشگران کسانی هستند که یک پرسش را با دقت بررسی می‌کنند، مثلاً اینکه چرا قیمت‌ها بالا می‌روند یا آب‌وهوا چگونه تغییر می‌کند. معمولاً آن‌ها در خلوت کار می‌کنند و فقط نتیجه‌ی نهایی را نشان می‌دهند. بیشتر ما هرگز تردیدها، اشتباه‌ها و اصلاح‌های میانه‌ی راه را نمی‌بینیم."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"OSOS puts all of that on a public noticeboard. Researchers write together. "
-"Other experts read their work and point out problems. The writers answer and"
-" fix things, and every step is written down for anyone to see."
-msgstr ""
-"اوسوس همه‌ی این‌ها را روی یک تابلوی اعلانات عمومی می‌گذارد. پژوهشگران با هم "
-"می‌نویسند. متخصصان دیگر کار آن‌ها را می‌خوانند و ایرادها را نشان می‌دهند. "
-"نویسندگان پاسخ می‌دهند و اصلاح می‌کنند، و هر مرحله نوشته می‌شود تا هر کسی "
-"بتواند ببیند."
+msgid "OSOS puts all of that on a public noticeboard. Researchers write together. Other experts read their work and point out problems. The writers answer and fix things, and every step is written down for anyone to see."
+msgstr "اوسوس همه‌ی این‌ها را روی یک تابلوی اعلانات عمومی می‌گذارد. پژوهشگران با هم می‌نویسند. متخصصان دیگر کار آن‌ها را می‌خوانند و ایرادها را نشان می‌دهند. نویسندگان پاسخ می‌دهند و اصلاح می‌کنند، و هر مرحله نوشته می‌شود تا هر کسی بتواند ببیند."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"For you, there is a website. You choose how deep to go and in what form: a "
-"short sentence, a simple explanation, a picture, a video, or the full "
-"report. Every piece shows how it was made. You can stop wherever you like. "
-"It costs nothing, and you do not need to sign up to read."
-msgstr ""
-"برای شما یک وب‌سایت هست. خودتان انتخاب می‌کنید تا چه عمقی بروید و به چه شکلی"
-" بخوانید: یک جمله‌ی کوتاه، یک توضیح ساده، یک تصویر، یک ویدیو یا گزارش کامل. "
-"هر بخش نشان می‌دهد چگونه ساخته شده است. هر جا خواستید می‌توانید بایستید. "
-"خواندنش رایگان است و برای خواندن لازم نیست ثبت‌نام کنید."
+msgid "For you, there is a website. You choose how deep to go and in what form: a short sentence, a simple explanation, a picture, a video, or the full report. Every piece shows how it was made. You can stop wherever you like. It costs nothing, and you do not need to sign up to read."
+msgstr "برای شما یک وب‌سایت هست. خودتان انتخاب می‌کنید تا چه عمقی بروید و به چه شکلی بخوانید: یک جمله‌ی کوتاه، یک توضیح ساده، یک تصویر، یک ویدیو یا گزارش کامل. هر بخش نشان می‌دهد چگونه ساخته شده است. هر جا خواستید می‌توانید بایستید. خواندنش رایگان است و برای خواندن لازم نیست ثبت‌نام کنید."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"If something is unclear, you can ask a question. If you think something is "
-"wrong, you can say so. The researchers answer where everyone can see, like a"
-" family conversation where every voice is heard. A good question can even "
-"change the work, and your name can be thanked for it."
-msgstr ""
-"اگر چیزی روشن نبود، می‌توانید سؤال بپرسید. اگر فکر می‌کنید جایی اشتباه است، "
-"می‌توانید بگویید. پژوهشگران جلوی چشم همه جواب می‌دهند، مثل یک گفت‌وگوی "
-"خانوادگی که در آن صدای همه شنیده می‌شود. یک سؤال خوب حتی می‌تواند کار را "
-"تغییر دهد، و از شما هم تشکر می‌شود."
+msgid "If something is unclear, you can ask a question. If you think something is wrong, you can say so. The researchers answer where everyone can see, like a family conversation where every voice is heard. A good question can even change the work, and your name can be thanked for it."
+msgstr "اگر چیزی روشن نبود، می‌توانید سؤال بپرسید. اگر فکر می‌کنید جایی اشتباه است، می‌توانید بگویید. پژوهشگران جلوی چشم همه جواب می‌دهند، مثل یک گفت‌وگوی خانوادگی که در آن صدای همه شنیده می‌شود. یک سؤال خوب حتی می‌تواند کار را تغییر دهد، و از شما هم تشکر می‌شود."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"Why does it matter? Because you should not have to take anyone's word for "
-"it. You can see how the answer was reached, who checked it, and how sure "
-"people are today."
-msgstr ""
-"چرا مهم است؟ چون لازم نیست حرف کسی را بی‌دلیل باور کنید. می‌توانید ببینید "
-"جواب چگونه به دست آمده، چه کسانی آن را بررسی کرده‌اند، و امروز چقدر مطمئن "
-"هستیم."
+msgid "Why does it matter? Because you should not have to take anyone's word for it. You can see how the answer was reached, who checked it, and how sure people are today."
+msgstr "چرا مهم است؟ چون لازم نیست حرف کسی را بی‌دلیل باور کنید. می‌توانید ببینید جواب چگونه به دست آمده، چه کسانی آن را بررسی کرده‌اند، و امروز چقدر مطمئن هستیم."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -171,38 +107,22 @@ msgstr ""
 msgid "For children"
 msgstr "برای کودکان"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
-msgid ""
-"OSOS is built on four ideas. Transparent: you can see how things were made. "
-"Accessible: anyone can read it, for free. Shared: anyone can use it. "
-"Collaborative: people make it together."
-msgstr ""
-"اوسوس بر چهار فکر ساخته شده است. **شفاف**: می‌بینی چیزها چطور ساخته شده‌اند."
-" **در دسترس**: هر کس می‌تواند رایگان بخواند. **اشتراکی**: هر کس می‌تواند از "
-"آن استفاده کند. **همکارانه**: آدم‌ها آن را با هم می‌سازند."
+msgid "OSOS is built on four ideas. Transparent: you can see how things were made. Accessible: anyone can read it, for free. Shared: anyone can use it. Collaborative: people make it together."
+msgstr "اوسوس بر چهار فکر ساخته شده است. **شفاف**: می‌بینی چیزها چطور ساخته شده‌اند. **در دسترس**: هر کس می‌تواند رایگان بخواند. **اشتراکی**: هر کس می‌تواند از آن استفاده کند. **همکارانه**: آدم‌ها آن را با هم می‌سازند."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"Imagine a class project. Most science is like a project done behind a closed"
-" door. You only see the final poster. You never see the mistakes, or who "
-"fixed them."
-msgstr ""
-"یک پروژه‌ی کلاسی را تصور کن. بیشتر علم مثل پروژه‌ای است که پشت یک در بسته "
-"انجام می‌شود. فقط پوستر آخر را می‌بینی. اشتباه‌ها را نمی‌بینی و نمی‌دانی چه "
-"کسی درستشان کرده."
+msgid "Imagine a class project. Most science is like a project done behind a closed door. You only see the final poster. You never see the mistakes, or who fixed them."
+msgstr "یک پروژه‌ی کلاسی را تصور کن. بیشتر علم مثل پروژه‌ای است که پشت یک در بسته انجام می‌شود. فقط پوستر آخر را می‌بینی. اشتباه‌ها را نمی‌بینی و نمی‌دانی چه کسی درستشان کرده."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
 msgid "OSOS opens the door."
 msgstr "اوسوس در را باز می‌کند."
 
@@ -210,65 +130,36 @@ msgstr "اوسوس در را باز می‌کند."
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"On OSOS, scientists write their work together, like a shared notebook. Other"
-" experts read it. They say, \"I think this part is wrong,\" or \"Can you "
-"explain this?\" The writers fix it, and they say why."
-msgstr ""
-"در اوسوس، دانشمندان کارشان را با هم می‌نویسند، مثل یک دفتر مشترک. متخصص‌های "
-"دیگر آن را می‌خوانند. می‌گویند: «فکر می‌کنم این قسمت غلط است»، یا «می‌شود "
-"این را توضیح بدهی؟» نویسنده‌ها آن را درست می‌کنند و می‌گویند چرا."
+msgid "On OSOS, scientists write their work together, like a shared notebook. Other experts read it. They say, \"I think this part is wrong,\" or \"Can you explain this?\" The writers fix it, and they say why."
+msgstr "در اوسوس، دانشمندان کارشان را با هم می‌نویسند، مثل یک دفتر مشترک. متخصص‌های دیگر آن را می‌خوانند. می‌گویند: «فکر می‌کنم این قسمت غلط است»، یا «می‌شود این را توضیح بدهی؟» نویسنده‌ها آن را درست می‌کنند و می‌گویند چرا."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"All of this is saved. You can look at it. You can see who helped, what went "
-"wrong and how it was fixed."
-msgstr ""
-"همه‌ی این‌ها ذخیره می‌شود. می‌توانی نگاهش کنی. می‌توانی ببینی چه کسی کمک "
-"کرده، چه چیزی خراب شده و چطور درست شده."
+msgid "All of this is saved. You can look at it. You can see who helped, what went wrong and how it was fixed."
+msgstr "همه‌ی این‌ها ذخیره می‌شود. می‌توانی نگاهش کنی. می‌توانی ببینی چه کسی کمک کرده، چه چیزی خراب شده و چطور درست شده."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"OSOS also has a website for everyone. Every project has a short, simple "
-"explanation, like this one. You can read it for free. You do not need an "
-"account. You choose how deep to go and in what form: a summary, a picture, a"
-" video, the full story, the tests, or even the raw numbers. Every piece "
-"shows how it was made."
-msgstr ""
-"اوسوس یک وب‌سایت برای همه هم دارد. هر پروژه یک توضیح کوتاه و ساده دارد، مثل "
-"همین. رایگان می‌خوانی. حساب کاربری هم لازم نیست. خودت انتخاب می‌کنی تا کجا "
-"بروی و به چه شکلی: خلاصه، تصویر، ویدیو، ماجرای کامل، آزمایش‌ها یا حتی خود "
-"عددها. هر بخش نشان می‌دهد چطور ساخته شده است."
+msgid "OSOS also has a website for everyone. Every project has a short, simple explanation, like this one. You can read it for free. You do not need an account. You choose how deep to go and in what form: a summary, a picture, a video, the full story, the tests, or even the raw numbers. Every piece shows how it was made."
+msgstr "اوسوس یک وب‌سایت برای همه هم دارد. هر پروژه یک توضیح کوتاه و ساده دارد، مثل همین. رایگان می‌خوانی. حساب کاربری هم لازم نیست. خودت انتخاب می‌کنی تا کجا بروی و به چه شکلی: خلاصه، تصویر، ویدیو، ماجرای کامل، آزمایش‌ها یا حتی خود عددها. هر بخش نشان می‌دهد چطور ساخته شده است."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"If you find a mistake, you can say so. If you ask a good question, it can "
-"make the work better. Then you get thanks for it."
-msgstr ""
-"اگر اشتباهی پیدا کردی، می‌توانی بگویی. اگر سؤال خوبی بپرسی، ممکن است کار "
-"بهتر شود. بعد از تو تشکر می‌کنند."
+msgid "If you find a mistake, you can say so. If you ask a good question, it can make the work better. Then you get thanks for it."
+msgstr "اگر اشتباهی پیدا کردی، می‌توانی بگویی. اگر سؤال خوبی بپرسی، ممکن است کار بهتر شود. بعد از تو تشکر می‌کنند."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"Why does this matter? Because science is not magic. It is people checking "
-"each other's work and getting better answers over time. OSOS lets you watch "
-"that happen."
-msgstr ""
-"چرا این مهم است؟ چون علم جادو نیست. آدم‌هایی هستند که کار هم را وارسی "
-"می‌کنند و کم‌کم جواب‌های بهتری پیدا می‌کنند. اوسوس به تو اجازه می‌دهد این را"
-" ببینی."
+msgid "Why does this matter? Because science is not magic. It is people checking each other's work and getting better answers over time. OSOS lets you watch that happen."
+msgstr "چرا این مهم است؟ چون علم جادو نیست. آدم‌هایی هستند که کار هم را وارسی می‌کنند و کم‌کم جواب‌های بهتری پیدا می‌کنند. اوسوس به تو اجازه می‌دهد این را ببینی."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -280,61 +171,22 @@ msgstr "استاندارد"
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"OSOS starts from a definition of open science: \"transparent and accessible "
-"knowledge that is shared and developed through collaborative networks\" "
-"(Vicente-Saez and Martínez-Fuentes, 2018). That gives four pillars. "
-"**Transparent:** not only the results but the whole process is visible. "
-"**Accessible:** free to read and easy to understand. **Shared:** knowledge, "
-"code and data can be reused. **Collaborative:** knowledge is developed "
-"together."
-msgstr ""
-"اوسوس از یک تعریف علم باز شروع می‌کند: «دانشی شفاف و در دسترس که از راه "
-"شبکه‌های همکاری به اشتراک گذاشته و پرورانده می‌شود» (Vicente-Saez و "
-"Martínez-Fuentes، ۲۰۱۸). این تعریف چهار رکن می‌دهد. **شفاف:** نه فقط "
-"نتیجه‌ها، بلکه کل روند دیده می‌شود. **در دسترس:** خواندنش رایگان است و "
-"فهمیدنش آسان. **اشتراکی:** دانش، کد و داده را می‌شود دوباره به کار برد. "
-"**همکارانه:** دانش با هم ساخته می‌شود."
+msgid "OSOS starts from a definition of open science: \"transparent and accessible knowledge that is shared and developed through collaborative networks\" (Vicente-Saez and Martínez-Fuentes, 2018). That gives four pillars. **Transparent:** not only the results but the whole process is visible. **Accessible:** free to read and easy to understand. **Shared:** knowledge, code and data can be reused. **Collaborative:** knowledge is developed together."
+msgstr "اوسوس از یک تعریف علم باز شروع می‌کند: «دانشی شفاف و در دسترس که از راه شبکه‌های همکاری به اشتراک گذاشته و پرورانده می‌شود» (Vicente-Saez و Martínez-Fuentes، ۲۰۱۸). این تعریف چهار رکن می‌دهد. **شفاف:** نه فقط نتیجه‌ها، بلکه کل روند دیده می‌شود. **در دسترس:** خواندنش رایگان است و فهمیدنش آسان. **اشتراکی:** دانش، کد و داده را می‌شود دوباره به کار برد. **همکارانه:** دانش با هم ساخته می‌شود."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"Most research is written behind closed doors. A few experts read a draft, "
-"then it is published in a journal, and many journals charge readers to open "
-"the paper. Even when you can open it, a paper is hard to read. It uses "
-"special words. It rarely shows who found mistakes or how they were fixed. "
-"That makes science hard to trust, and hard to learn from."
-msgstr ""
-"بیشتر پژوهش‌ها پشت درهای بسته نوشته می‌شوند. چند متخصص پیش‌نویس را "
-"می‌خوانند، بعد در یک مجله منتشر می‌شود، و بسیاری از مجله‌ها برای باز کردن "
-"مقاله از خواننده پول می‌گیرند. حتی اگر بتوانید مقاله را باز کنید، خواندنش "
-"سخت است. پر از واژه‌های تخصصی است و به‌ندرت نشان می‌دهد چه کسی اشتباه‌ها را "
-"پیدا کرده و چطور درست شده‌اند. این باعث می‌شود اعتماد به علم و یادگرفتن از "
-"آن سخت شود."
+msgid "Most research is written behind closed doors. A few experts read a draft, then it is published in a journal, and many journals charge readers to open the paper. Even when you can open it, a paper is hard to read. It uses special words. It rarely shows who found mistakes or how they were fixed. That makes science hard to trust, and hard to learn from."
+msgstr "بیشتر پژوهش‌ها پشت درهای بسته نوشته می‌شوند. چند متخصص پیش‌نویس را می‌خوانند، بعد در یک مجله منتشر می‌شود، و بسیاری از مجله‌ها برای باز کردن مقاله از خواننده پول می‌گیرند. حتی اگر بتوانید مقاله را باز کنید، خواندنش سخت است. پر از واژه‌های تخصصی است و به‌ندرت نشان می‌دهد چه کسی اشتباه‌ها را پیدا کرده و چطور درست شده‌اند. این باعث می‌شود اعتماد به علم و یادگرفتن از آن سخت شود."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy, no-wrap
-msgid ""
-"**What OSOS does.** OSOS stands for Open Source Open Science. It does two "
-"things. First, it gives researchers a shared workspace, where they write "
-"papers together, comment on each other's work and suggest fixes. Second, it "
-"gives everyone a public website, where anyone can read the same work at the "
-"depth they choose. No payment and no account is needed to read. OSOS is "
-"built from existing open tools, and its own design is its first project. It "
-"follows the same open process as any paper.\n"
-msgstr ""
-"**اوسوس چه می‌کند.** اوسوس مخفف «منبع باز، علم باز» (Open Source Open "
-"Science) است و دو کار می‌کند. اول، یک فضای کار مشترک به پژوهشگران می‌دهد که "
-"در آن با هم مقاله می‌نویسند، درباره‌ی کار هم نظر می‌دهند و اصلاح پیشنهاد "
-"می‌کنند. دوم، یک وب‌سایت عمومی برای همه می‌سازد که هر کس می‌تواند همان کار "
-"را در عمقی که خودش انتخاب می‌کند بخواند. برای خواندن نه پولی لازم است و نه "
-"حساب کاربری. اوسوس از ابزارهای باز موجود ساخته شده و طراحی خودش اولین "
-"پروژه‌اش است. این پروژه همان روند باز را دنبال می‌کند که هر مقاله‌ی دیگر.\n"
+#, no-wrap
+msgid "**What OSOS does.** OSOS stands for Open Source Open Science. It does two things. First, it gives researchers a shared workspace, where they write papers together, comment on each other's work and suggest fixes. Second, it gives everyone a public website, where anyone can read the same work at the depth they choose. No payment and no account is needed to read. OSOS is built from existing open tools, and its own design is its first project. It follows the same open process as any paper.\n"
+msgstr "**اوسوس چه می‌کند.** اوسوس مخفف «منبع باز، علم باز» (Open Source Open Science) است و دو کار می‌کند. اول، یک فضای کار مشترک به پژوهشگران می‌دهد که در آن با هم مقاله می‌نویسند، درباره‌ی کار هم نظر می‌دهند و اصلاح پیشنهاد می‌کنند. دوم، یک وب‌سایت عمومی برای همه می‌سازد که هر کس می‌تواند همان کار را در عمقی که خودش انتخاب می‌کند بخواند. برای خواندن نه پولی لازم است و نه حساب کاربری. اوسوس از ابزارهای باز موجود ساخته شده و طراحی خودش اولین پروژه‌اش است. این پروژه همان روند باز را دنبال می‌کند که هر مقاله‌ی دیگر.\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -348,132 +200,66 @@ msgstr "**از پیش‌نویس تا انتشار.**\n"
 # not yet reviewed by a person)
 #. type: Bullet: '1. '
 #: projects/osos/osos-explainer.md
-msgid ""
-"**Writing.** An author writes a paper in the workspace. Figures link to the "
-"experiments behind them, so a reader can open the run that made a chart."
-msgstr ""
-"**نوشتن.** نویسنده مقاله را در فضای کار می‌نویسد. شکل‌ها به آزمایش‌هایشان "
-"وصل‌اند، پس خواننده می‌تواند اجرایی را که نمودار را ساخته باز کند."
+msgid "**Writing.** An author writes a paper in the workspace. Figures link to the experiments behind them, so a reader can open the run that made a chart."
+msgstr "**نوشتن.** نویسنده مقاله را در فضای کار می‌نویسد. شکل‌ها به آزمایش‌هایشان وصل‌اند، پس خواننده می‌تواند اجرایی را که نمودار را ساخته باز کند."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '2. '
 #: projects/osos/osos-explainer.md
-msgid ""
-"**Review.** The author invites reviewers. They comment and tag each comment "
-"as a problem, a question or a suggestion. They can also propose fixes."
-msgstr ""
-"**بازبینی.** نویسنده بازبین‌ها را دعوت می‌کند. آن‌ها نظر می‌دهند و هر نظر را"
-" «مشکل»، «پرسش» یا «پیشنهاد» برچسب می‌زنند. می‌توانند اصلاح هم پیشنهاد کنند."
+msgid "**Review.** The author invites reviewers. They comment and tag each comment as a problem, a question or a suggestion. They can also propose fixes."
+msgstr "**بازبینی.** نویسنده بازبین‌ها را دعوت می‌کند. آن‌ها نظر می‌دهند و هر نظر را «مشکل»، «پرسش» یا «پیشنهاد» برچسب می‌زنند. می‌توانند اصلاح هم پیشنهاد کنند."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '3. '
 #: projects/osos/osos-explainer.md
-msgid ""
-"**Decisions.** The author accepts or rejects each suggestion and gives a "
-"reason every time."
-msgstr ""
-"**تصمیم.** نویسنده هر پیشنهاد را می‌پذیرد یا رد می‌کند و هر بار دلیلش را "
-"می‌نویسد."
+msgid "**Decisions.** The author accepts or rejects each suggestion and gives a reason every time."
+msgstr "**تصمیم.** نویسنده هر پیشنهاد را می‌پذیرد یا رد می‌کند و هر بار دلیلش را می‌نویسد."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '4. '
 #: projects/osos/osos-explainer.md
-msgid ""
-"**Publishing.** The author publishes a version. It is saved with its own "
-"permanent ID, called a DOI, and the website is rebuilt."
-msgstr ""
-"**انتشار.** نویسنده یک نسخه منتشر می‌کند. آن نسخه با یک شناسه‌ی ماندگار به "
-"نام DOI ذخیره می‌شود و وب‌سایت دوباره ساخته می‌شود."
+msgid "**Publishing.** The author publishes a version. It is saved with its own permanent ID, called a DOI, and the website is rebuilt."
+msgstr "**انتشار.** نویسنده یک نسخه منتشر می‌کند. آن نسخه با یک شناسه‌ی ماندگار به نام DOI ذخیره می‌شود و وب‌سایت دوباره ساخته می‌شود."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '5. '
 #: projects/osos/osos-explainer.md
-msgid ""
-"**Explaining.** Every project gets a plain-language explainer, like this "
-"one. A person reviews it before it goes live."
-msgstr ""
-"**توضیح.** هر پروژه یک توضیح ساده دارد، مثل همین. پیش از انتشار، یک آدم آن "
-"را بازبینی می‌کند."
+msgid "**Explaining.** Every project gets a plain-language explainer, like this one. A person reviews it before it goes live."
+msgstr "**توضیح.** هر پروژه یک توضیح ساده دارد، مثل همین. پیش از انتشار، یک آدم آن را بازبینی می‌کند."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"A paper is never really finished. If a mistake is found later, the fix "
-"becomes a new version, and the older version shows a notice that a newer one"
-" exists."
-msgstr ""
-"مقاله هیچ‌وقت واقعاً تمام نمی‌شود. اگر بعداً اشتباهی پیدا شود، اصلاحش نسخه‌ی"
-" تازه‌ای می‌شود و روی نسخه‌ی قبلی اعلانی می‌آید که نسخه‌ی جدیدتری هست."
+msgid "A paper is never really finished. If a mistake is found later, the fix becomes a new version, and the older version shows a notice that a newer one exists."
+msgstr "مقاله هیچ‌وقت واقعاً تمام نمی‌شود. اگر بعداً اشتباهی پیدا شود، اصلاحش نسخه‌ی تازه‌ای می‌شود و روی نسخه‌ی قبلی اعلانی می‌آید که نسخه‌ی جدیدتری هست."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**Go as deep as you like.** An idea on OSOS is a grid, not a ladder. You "
-"choose your level of knowledge, from no background to researcher, and the "
-"form you want: summary, explainer, image, video, interactive, paper, method,"
-" data, code or reviews. Language is a setting. Every piece shows how it was "
-"made: its history, who or which AI made it, the prompt, and whether a person"
-" has reviewed it.\n"
-msgstr ""
-"**تا هر عمقی که خواستید بروید.** یک ایده در اوسوس یک جدول است، نه یک نردبان."
-" سطح دانش خودتان را انتخاب می‌کنید، از بدون پیش‌زمینه تا پژوهشگر، و شکلی را "
-"که می‌خواهید: خلاصه، توضیح، تصویر، ویدیو، تعاملی، مقاله، روش، داده، کد یا "
-"بازبینی‌ها. زبان یک تنظیم است. هر بخش نشان می‌دهد چگونه ساخته شده است: "
-"تاریخچه‌اش، چه کسی یا کدام هوش مصنوعی آن را ساخته، دستور (prompt) آن، و "
-"اینکه آدمی بازبینی‌اش کرده یا نه.\n"
+msgid "**Go as deep as you like.** An idea on OSOS is a grid, not a ladder. You choose your level of knowledge, from no background to researcher, and the form you want: summary, explainer, image, video, interactive, paper, method, data, code or reviews. Language is a setting. Every piece shows how it was made: its history, who or which AI made it, the prompt, and whether a person has reviewed it.\n"
+msgstr "**تا هر عمقی که خواستید بروید.** یک ایده در اوسوس یک جدول است، نه یک نردبان. سطح دانش خودتان را انتخاب می‌کنید، از بدون پیش‌زمینه تا پژوهشگر، و شکلی را که می‌خواهید: خلاصه، توضیح، تصویر، ویدیو، تعاملی، مقاله، روش، داده، کد یا بازبینی‌ها. زبان یک تنظیم است. هر بخش نشان می‌دهد چگونه ساخته شده است: تاریخچه‌اش، چه کسی یا کدام هوش مصنوعی آن را ساخته، دستور (prompt) آن، و اینکه آدمی بازبینی‌اش کرده یا نه.\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy, no-wrap
-msgid ""
-"**What you can do as a reader.** Read for free. Open the experiments. Check "
-"the process log. Sign in to ask a question or flag an error, and authors "
-"answer in public. A useful question can become a change, and you get the "
-"credit. You can share or cite an exact version using its DOI. You can use a "
-"pseudonym, because your real name is not required.\n"
-msgstr ""
-"**به‌عنوان خواننده چه کار می‌توانید بکنید.** رایگان بخوانید. آزمایش‌ها را "
-"باز کنید. گزارش روند کار را ببینید. وارد شوید و سؤال بپرسید یا خطایی را "
-"گزارش کنید، و نویسندگان علنی پاسخ می‌دهند. یک سؤال مفید می‌تواند به تغییری "
-"در متن تبدیل شود و اعتبارش به نام شما ثبت می‌شود. با DOI می‌توانید یک نسخه‌ی"
-" مشخص را به اشتراک بگذارید یا به آن ارجاع بدهید. می‌توانید از نام مستعار "
-"استفاده کنید، چون نام واقعی‌تان لازم نیست.\n"
+#, no-wrap
+msgid "**What you can do as a reader.** Read for free. Open the experiments. Check the process log. Sign in to ask a question or flag an error, and authors answer in public. A useful question can become a change, and you get the credit. You can share or cite an exact version using its DOI. You can use a pseudonym, because your real name is not required.\n"
+msgstr "**به‌عنوان خواننده چه کار می‌توانید بکنید.** رایگان بخوانید. آزمایش‌ها را باز کنید. گزارش روند کار را ببینید. وارد شوید و سؤال بپرسید یا خطایی را گزارش کنید، و نویسندگان علنی پاسخ می‌دهند. یک سؤال مفید می‌تواند به تغییری در متن تبدیل شود و اعتبارش به نام شما ثبت می‌شود. با DOI می‌توانید یک نسخه‌ی مشخص را به اشتراک بگذارید یا به آن ارجاع بدهید. می‌توانید از نام مستعار استفاده کنید، چون نام واقعی‌تان لازم نیست.\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**Why showing the process matters.** Science changes. New evidence arrives "
-"and old ideas get corrected. If you only see the final paper, you miss that "
-"story. Climate change is an example. The IPCC is the United Nations panel "
-"that reports on climate science. In its 2013 report (AR5) it said human "
-"influence on warming was \"extremely likely\" the dominant cause, meaning at"
-" least a 95% chance. In its 2021 report (AR6) it said human influence was "
-"\"unequivocal.\" The evidence piled up, and the certainty changed. OSOS aims"
-" to show that kind of history for its own work.\n"
-msgstr ""
-"**چرا نشان دادن روند مهم است.** علم تغییر می‌کند. شواهد تازه می‌رسند و "
-"ایده‌های قدیمی اصلاح می‌شوند. اگر فقط مقاله‌ی نهایی را ببینید، این داستان را"
-" از دست می‌دهید. تغییر اقلیم نمونه‌ای از این است. آی‌پی‌سی‌سی (IPCC) هیئت "
-"سازمان ملل است که درباره‌ی علم اقلیم گزارش می‌دهد. در گزارش سال ۲۰۱۳ (AR5) "
-"نوشت که تأثیر انسان بر گرمایش «بسیار محتمل» (extremely likely) عامل اصلی "
-"است، یعنی دست‌کم ۹۵ درصد احتمال. در گزارش سال ۲۰۲۱ (AR6) لحن قوی‌تر شد و "
-"تأثیر انسان را «بی‌چون‌وچرا» (unequivocal) خواند. شواهد روی هم جمع شد و "
-"میزان اطمینان تغییر کرد. اوسوس می‌خواهد چنین تاریخچه‌ای را برای کار خودش "
-"نشان بدهد.\n"
+msgid "**Why showing the process matters.** Science changes. New evidence arrives and old ideas get corrected. If you only see the final paper, you miss that story. Climate change is an example. The IPCC is the United Nations panel that reports on climate science. In its 2013 report (AR5) it said human influence on warming was \"extremely likely\" the dominant cause, meaning at least a 95% chance. In its 2021 report (AR6) it said human influence was \"unequivocal.\" The evidence piled up, and the certainty changed. OSOS aims to show that kind of history for its own work.\n"
+msgstr "**چرا نشان دادن روند مهم است.** علم تغییر می‌کند. شواهد تازه می‌رسند و ایده‌های قدیمی اصلاح می‌شوند. اگر فقط مقاله‌ی نهایی را ببینید، این داستان را از دست می‌دهید. تغییر اقلیم نمونه‌ای از این است. آی‌پی‌سی‌سی (IPCC) هیئت سازمان ملل است که درباره‌ی علم اقلیم گزارش می‌دهد. در گزارش سال ۲۰۱۳ (AR5) نوشت که تأثیر انسان بر گرمایش «بسیار محتمل» (extremely likely) عامل اصلی است، یعنی دست‌کم ۹۵ درصد احتمال. در گزارش سال ۲۰۲۱ (AR6) لحن قوی‌تر شد و تأثیر انسان را «بی‌چون‌وچرا» (unequivocal) خواند. شواهد روی هم جمع شد و میزان اطمینان تغییر کرد. اوسوس می‌خواهد چنین تاریخچه‌ای را برای کار خودش نشان بدهد.\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -486,205 +272,75 @@ msgstr "آگاهانه"
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**The pillars.** OSOS is built on an integrated definition of open science: "
-"\"transparent and accessible knowledge that is shared and developed through "
-"collaborative networks\" (Vicente-Saez and Martínez-Fuentes, 2018). It gives"
-" four pillars. Transparent: the whole process is visible, not only the "
-"results. Accessible: free to read and easy to understand. Shared: knowledge,"
-" code and data can be reused. Collaborative: knowledge is developed "
-"together, and every contribution is credited.\n"
-msgstr ""
-"**رکن‌ها.** اوسوس بر یک تعریف یکپارچه از علم باز ساخته شده است: «دانشی شفاف "
-"و در دسترس که از راه شبکه‌های همکاری به اشتراک گذاشته و پرورانده می‌شود» "
-"(Vicente-Saez و Martínez-Fuentes، ۲۰۱۸). این تعریف چهار رکن دارد. شفاف: کل "
-"روند دیده می‌شود، نه فقط نتیجه‌ها. در دسترس: خواندنش رایگان است و فهمیدنش "
-"آسان. اشتراکی: دانش، کد و داده را می‌شود دوباره به کار برد. همکارانه: دانش "
-"با هم ساخته می‌شود و سهم هر کس ثبت می‌شود.\n"
+msgid "**The pillars.** OSOS is built on an integrated definition of open science: \"transparent and accessible knowledge that is shared and developed through collaborative networks\" (Vicente-Saez and Martínez-Fuentes, 2018). It gives four pillars. Transparent: the whole process is visible, not only the results. Accessible: free to read and easy to understand. Shared: knowledge, code and data can be reused. Collaborative: knowledge is developed together, and every contribution is credited.\n"
+msgstr "**رکن‌ها.** اوسوس بر یک تعریف یکپارچه از علم باز ساخته شده است: «دانشی شفاف و در دسترس که از راه شبکه‌های همکاری به اشتراک گذاشته و پرورانده می‌شود» (Vicente-Saez و Martínez-Fuentes، ۲۰۱۸). این تعریف چهار رکن دارد. شفاف: کل روند دیده می‌شود، نه فقط نتیجه‌ها. در دسترس: خواندنش رایگان است و فهمیدنش آسان. اشتراکی: دانش، کد و داده را می‌شود دوباره به کار برد. همکارانه: دانش با هم ساخته می‌شود و سهم هر کس ثبت می‌شود.\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**The problem.** Research is usually written privately, read by a handful of"
-" reviewers, and then published in a journal, often behind a paywall. Even an"
-" open paper is written for specialists. It seldom records who found which "
-"problem, how it was resolved, or why an author rejected a suggestion. Data "
-"and code are not always available. The result is that the public cannot "
-"easily verify or learn from the science that affects them.\n"
-msgstr ""
-"**مسئله.** پژوهش معمولاً در خلوت نوشته می‌شود، چند بازبین آن را می‌خوانند و "
-"بعد در مجله‌ای منتشر می‌شود که اغلب پشت دیوار پرداخت است. حتی مقاله‌ی آزاد "
-"هم برای متخصصان نوشته شده است. به‌ندرت ثبت می‌کند چه کسی کدام مشکل را پیدا "
-"کرده، چگونه حل شده، یا چرا نویسنده پیشنهادی را رد کرده است. داده‌ها و کد هم "
-"همیشه در دسترس نیستند. نتیجه این است که مردم نمی‌توانند به‌راحتی علمی را که "
-"بر زندگی‌شان اثر می‌گذارد وارسی کنند یا از آن یاد بگیرند.\n"
+msgid "**The problem.** Research is usually written privately, read by a handful of reviewers, and then published in a journal, often behind a paywall. Even an open paper is written for specialists. It seldom records who found which problem, how it was resolved, or why an author rejected a suggestion. Data and code are not always available. The result is that the public cannot easily verify or learn from the science that affects them.\n"
+msgstr "**مسئله.** پژوهش معمولاً در خلوت نوشته می‌شود، چند بازبین آن را می‌خوانند و بعد در مجله‌ای منتشر می‌شود که اغلب پشت دیوار پرداخت است. حتی مقاله‌ی آزاد هم برای متخصصان نوشته شده است. به‌ندرت ثبت می‌کند چه کسی کدام مشکل را پیدا کرده، چگونه حل شده، یا چرا نویسنده پیشنهادی را رد کرده است. داده‌ها و کد هم همیشه در دسترس نیستند. نتیجه این است که مردم نمی‌توانند به‌راحتی علمی را که بر زندگی‌شان اثر می‌گذارد وارسی کنند یا از آن یاد بگیرند.\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**How OSOS works.** OSOS (Open Source Open Science) has two faces. The first"
-" is a collaborative workspace where authors, co-authors and reviewers write "
-"together. They comment on passages, tag each comment as a problem, a "
-"question or a suggestion, and propose fixes as suggested edits. The second "
-"is a public education site, built from the same work, where anyone can read "
-"at the depth they choose. Reading needs no account and no payment. OSOS is "
-"assembled from existing open-source tools rather than built from scratch. "
-"The editor is where people work, the Git repository is the public record, "
-"and everything the public sees is built from that record.\n"
-msgstr ""
-"**اوسوس چگونه کار می‌کند.** اوسوس (OSOS، «منبع باز، علم باز») دو روی دارد. "
-"روی اول یک فضای کار مشترک است که نویسندگان، هم‌نویسندگان و بازبین‌ها در آن "
-"با هم می‌نویسند. روی بخش‌های متن نظر می‌گذارند، هر نظر را «مشکل»، «پرسش» یا "
-"«پیشنهاد» برچسب می‌زنند و اصلاح‌ها را به شکل ویرایش پیشنهادی ارائه می‌کنند. "
-"روی دوم یک سایت آموزشی عمومی است که از همان کار ساخته می‌شود و هر کس "
-"می‌تواند در عمق دلخواه بخواند. خواندن نه حساب کاربری می‌خواهد و نه پول. "
-"اوسوس از ابزارهای متن‌باز (open-source) موجود سر هم شده و از صفر ساخته نشده "
-"است. ویرایشگر جایی است که مردم کار می‌کنند، مخزن گیت (Git) سابقه‌ی عمومی "
-"است، و هر چه مردم می‌بینند از همین سابقه ساخته می‌شود.\n"
+msgid "**How OSOS works.** OSOS (Open Source Open Science) has two faces. The first is a collaborative workspace where authors, co-authors and reviewers write together. They comment on passages, tag each comment as a problem, a question or a suggestion, and propose fixes as suggested edits. The second is a public education site, built from the same work, where anyone can read at the depth they choose. Reading needs no account and no payment. OSOS is assembled from existing open-source tools rather than built from scratch. The editor is where people work, the Git repository is the public record, and everything the public sees is built from that record.\n"
+msgstr "**اوسوس چگونه کار می‌کند.** اوسوس (OSOS، «منبع باز، علم باز») دو روی دارد. روی اول یک فضای کار مشترک است که نویسندگان، هم‌نویسندگان و بازبین‌ها در آن با هم می‌نویسند. روی بخش‌های متن نظر می‌گذارند، هر نظر را «مشکل»، «پرسش» یا «پیشنهاد» برچسب می‌زنند و اصلاح‌ها را به شکل ویرایش پیشنهادی ارائه می‌کنند. روی دوم یک سایت آموزشی عمومی است که از همان کار ساخته می‌شود و هر کس می‌تواند در عمق دلخواه بخواند. خواندن نه حساب کاربری می‌خواهد و نه پول. اوسوس از ابزارهای متن‌باز (open-source) موجود سر هم شده و از صفر ساخته نشده است. ویرایشگر جایی است که مردم کار می‌کنند، مخزن گیت (Git) سابقه‌ی عمومی است، و هر چه مردم می‌بینند از همین سابقه ساخته می‌شود.\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
-msgid ""
-"When an author publishes, the version is exported to Git, archived with a "
-"DOI, and the site and explainer are rebuilt. Authors accept or reject each "
-"suggestion and record the reason. Papers are living documents: a correction "
-"becomes a new version with a changelog, and older versions carry a notice "
-"that a newer one exists."
-msgstr ""
-"وقتی نویسنده منتشر می‌کند، نسخه به گیت صادر می‌شود، با DOI بایگانی می‌شود و "
-"سایت و توضیح ساده دوباره ساخته می‌شوند. نویسندگان هر پیشنهاد را می‌پذیرند یا"
-" رد می‌کنند و دلیلش را ثبت می‌کنند. مقاله‌ها اسنادی زنده‌اند: هر اصلاح یک "
-"نسخه‌ی تازه با یادداشت تغییرات می‌شود و نسخه‌های قدیمی اعلانی دارند که "
-"نسخه‌ی جدیدتری هست."
+msgid "When an author publishes, the version is exported to Git, archived with a DOI, and the site and explainer are rebuilt. Authors accept or reject each suggestion and record the reason. Papers are living documents: a correction becomes a new version with a changelog, and older versions carry a notice that a newer one exists."
+msgstr "وقتی نویسنده منتشر می‌کند، نسخه به گیت صادر می‌شود، با DOI بایگانی می‌شود و سایت و توضیح ساده دوباره ساخته می‌شوند. نویسندگان هر پیشنهاد را می‌پذیرند یا رد می‌کنند و دلیلش را ثبت می‌کنند. مقاله‌ها اسنادی زنده‌اند: هر اصلاح یک نسخه‌ی تازه با یادداشت تغییرات می‌شود و نسخه‌های قدیمی اعلانی دارند که نسخه‌ی جدیدتری هست."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**Levels, artifacts and language.** An idea on OSOS is a grid, and a reader "
-"picks a cell. One axis is the level of knowledge: no background, child, "
-"curious teen, informed adult, expert, and researcher. Another is the "
-"artifact, the form it takes: summary, explainer, image, video, interactive, "
-"paper, method, data, code, and reviews. The third, language, is a setting. "
-"Each project page shows which cells exist and which are missing, and missing"
-" cells are where help is needed.\n"
-msgstr ""
-"**سطح‌ها، مصنوع‌ها و زبان.** یک ایده در اوسوس یک جدول است و خواننده یک خانه "
-"از آن را انتخاب می‌کند. یک محور سطح دانش است: بدون پیش‌زمینه، کودک، نوجوان "
-"کنجکاو، بزرگسال مطلع، متخصص و پژوهشگر. محور دیگر مصنوع (artifact) است، یعنی "
-"شکلی که ایده به خود می‌گیرد: خلاصه، توضیح، تصویر، ویدیو، تعاملی، مقاله، روش،"
-" داده، کد و بازبینی‌ها. محور سوم، زبان، یک تنظیم است. صفحه‌ی هر پروژه نشان "
-"می‌دهد کدام خانه‌ها وجود دارند و کدام کم‌اند، و خانه‌های خالی جاهایی هستند "
-"که به کمک نیاز دارند.\n"
+msgid "**Levels, artifacts and language.** An idea on OSOS is a grid, and a reader picks a cell. One axis is the level of knowledge: no background, child, curious teen, informed adult, expert, and researcher. Another is the artifact, the form it takes: summary, explainer, image, video, interactive, paper, method, data, code, and reviews. The third, language, is a setting. Each project page shows which cells exist and which are missing, and missing cells are where help is needed.\n"
+msgstr "**سطح‌ها، مصنوع‌ها و زبان.** یک ایده در اوسوس یک جدول است و خواننده یک خانه از آن را انتخاب می‌کند. یک محور سطح دانش است: بدون پیش‌زمینه، کودک، نوجوان کنجکاو، بزرگسال مطلع، متخصص و پژوهشگر. محور دیگر مصنوع (artifact) است، یعنی شکلی که ایده به خود می‌گیرد: خلاصه، توضیح، تصویر، ویدیو، تعاملی، مقاله، روش، داده، کد و بازبینی‌ها. محور سوم، زبان، یک تنظیم است. صفحه‌ی هر پروژه نشان می‌دهد کدام خانه‌ها وجود دارند و کدام کم‌اند، و خانه‌های خالی جاهایی هستند که به کمک نیاز دارند.\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
-msgid ""
-"Transparency is not one cell of the grid. Every artifact carries its "
-"history, who or which AI made it, the prompt, and its review status. Most "
-"readers will pick a summary or explainer at their level. Researchers go on "
-"to the paper, method, data and code, and reviews. Where data is private, "
-"outsiders send code that runs on it."
-msgstr ""
-"شفافیت یک خانه‌ی جدا از جدول نیست. هر مصنوع تاریخچه‌اش، چه کسی یا کدام هوش "
-"مصنوعی آن را ساخته، دستور (prompt) آن و وضعیت بازبینی‌اش را همراه دارد. "
-"بیشتر خوانندگان یک خلاصه یا توضیح در سطح خودشان را انتخاب می‌کنند. پژوهشگران"
-" به سراغ مقاله، روش، داده و کد، و بازبینی‌ها می‌روند. اگر داده خصوصی باشد، "
-"افراد بیرونی کدی می‌فرستند که روی آن اجرا می‌شود (code-to-data)."
+msgid "Transparency is not one cell of the grid. Every artifact carries its history, who or which AI made it, the prompt, and its review status. Most readers will pick a summary or explainer at their level. Researchers go on to the paper, method, data and code, and reviews. Where data is private, outsiders send code that runs on it."
+msgstr "شفافیت یک خانه‌ی جدا از جدول نیست. هر محصول تاریخچه‌اش، چه کسی یا کدام هوش مصنوعی آن را ساخته، دستور (prompt) آن و وضعیت بازبینی‌اش را همراه دارد. بیشتر خوانندگان یک خلاصه یا توضیح در سطح خودشان را انتخاب می‌کنند. پژوهشگران به سراغ مقاله، روش، داده و کد، و بازبینی‌ها می‌روند. اگر داده خصوصی باشد، افراد بیرونی کدی می‌فرستند که روی آن اجرا می‌شود."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**The public's role.** The public is not an afterthought. The education site"
-" is the main way most people will meet the work. Readers can see who "
-"reviewed it and which problems were found. Planned: they will be able to ask"
-" a question or flag an error, optionally with a pseudonym. Authors answer in"
-" public, and a good question can become an edit credited to the reader. "
-"Contributors can become co-authors, reviewers are acknowledged, and "
-"resolving a problem counts for more than finding it.\n"
-msgstr ""
-"**نقش مردم.** مردم چیزی در حاشیه نیستند. سایت آموزشی راهی است که بیشتر مردم "
-"با این کار آشنا می‌شوند. خوانندگان می‌بینند چه کسی بازبینی کرده و چه "
-"مشکل‌هایی پیدا شده است. می‌توانند، اختیاری و با نام مستعار، وارد شوند و سؤال"
-" بپرسند یا خطایی را گزارش کنند. نویسندگان علنی پاسخ می‌دهند و یک سؤال خوب "
-"می‌تواند به ویرایشی تبدیل شود که به نام خواننده ثبت می‌شود. مشارکت‌کنندگان "
-"می‌توانند هم‌نویسنده شوند، از بازبین‌ها قدردانی می‌شود، و حل یک مشکل بیش از "
-"پیدا کردنش ارزش دارد.\n"
+msgid "**The public's role.** The public is not an afterthought. The education site is the main way most people will meet the work. Readers can see who reviewed it and which problems were found. Planned: they will be able to ask a question or flag an error, optionally with a pseudonym. Authors answer in public, and a good question can become an edit credited to the reader. Contributors can become co-authors, reviewers are acknowledged, and resolving a problem counts for more than finding it.\n"
+msgstr "**نقش مردم.** مردم چیزی در حاشیه نیستند. سایت آموزشی راهی است که بیشتر مردم با این کار آشنا می‌شوند. خوانندگان می‌بینند چه کسی بازبینی کرده و چه مشکل‌هایی پیدا شده است. می‌توانند، اختیاری و با نام مستعار، وارد شوند و سؤال بپرسند یا خطایی را گزارش کنند. نویسندگان علنی پاسخ می‌دهند و یک سؤال خوب می‌تواند به ویرایشی تبدیل شود که به نام خواننده ثبت می‌شود. مشارکت‌کنندگان می‌توانند هم‌نویسنده شوند، از بازبین‌ها قدردانی می‌شود، و حل یک مشکل بیش از پیدا کردنش ارزش دارد.\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**Open science.** OSOS puts into practice the UNESCO Recommendation on Open "
-"Science (2021). Papers, explainers, code and data are free to read and reuse"
-" under open licences. The tools can be self-hosted, so no one owns the "
-"platform. Citizens take part. Several languages are supported, Persian "
-"first. OSOS also opens the process itself, not only the results.\n"
-msgstr ""
-"**علم باز.** اوسوس «توصیه‌نامه‌ی یونسکو درباره‌ی علم باز» (UNESCO "
-"Recommendation on Open Science، ۲۰۲۱) را به عمل درمی‌آورد. مقاله‌ها، "
-"توضیح‌ها، کد و داده‌ها با پروانه‌های باز آزادانه خواندنی و قابل استفاده‌ی "
-"دوباره‌اند. ابزارها را می‌شود روی سرور خود نصب کرد، پس هیچ‌کس مالک پلتفرم "
-"نیست. شهروندان مشارکت می‌کنند. چند زبان پشتیبانی می‌شود و فارسی در اولویت "
-"است. اوسوس خود روند کار را هم باز می‌کند، نه فقط نتیجه‌ها را.\n"
+msgid "**Open science.** OSOS puts into practice the UNESCO Recommendation on Open Science (2021). Papers, explainers, code and data are free to read and reuse under open licences. The tools can be self-hosted, so no one owns the platform. Citizens take part. Several languages are supported, Persian first. OSOS also opens the process itself, not only the results.\n"
+msgstr "**علم باز.** اوسوس «توصیه‌نامه‌ی یونسکو درباره‌ی علم باز» (UNESCO Recommendation on Open Science، ۲۰۲۱) را به عمل درمی‌آورد. مقاله‌ها، توضیح‌ها، کد و داده‌ها با پروانه‌های باز آزادانه خواندنی و قابل استفاده‌ی دوباره‌اند. ابزارها را می‌شود روی سرور خود نصب کرد، پس هیچ‌کس مالک پلتفرم نیست. شهروندان مشارکت می‌کنند. چند زبان پشتیبانی می‌شود و فارسی در اولویت است. اوسوس خود روند کار را هم باز می‌کند، نه فقط نتیجه‌ها را.\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**Why process transparency matters.** Science is provisional and self-"
-"correcting, and a final paper hides that. Climate change shows what the "
-"history looks like. The IPCC is the United Nations panel that assesses "
-"climate science. In its 2013 report (AR5) it said human influence on warming"
-" was \"extremely likely\" the dominant cause, meaning at least a 95% "
-"probability. In its 2021 report (AR6) the wording grew stronger: human "
-"influence was \"unequivocal.\" Evidence accumulated and certainty changed. "
-"With a visible history, a reader can see why we believe something and how "
-"sure we are today. OSOS aims to record that history for its own work, and "
-"for later projects.\n"
-msgstr ""
-"**چرا شفافیت روند مهم است.** علم موقتی است و خودش را اصلاح می‌کند، و مقاله‌ی"
-" نهایی این را پنهان می‌کند. تغییر اقلیم نشان می‌دهد این تاریخچه چه شکلی است."
-" آی‌پی‌سی‌سی (IPCC) هیئت سازمان ملل است که علم اقلیم را ارزیابی می‌کند. در "
-"گزارش ۲۰۱۳ (AR5) نوشت که تأثیر انسان بر گرمایش «بسیار محتمل» (extremely "
-"likely) عامل اصلی است، یعنی دست‌کم ۹۵ درصد احتمال. در گزارش ۲۰۲۱ (AR6) عبارت"
-" قوی‌تر شد: تأثیر انسان «بی‌چون‌وچرا» (unequivocal) است. شواهد انباشته شد و "
-"میزان اطمینان تغییر کرد. با داشتن تاریخچه‌ی دیدنی، خواننده می‌بیند چرا چیزی "
-"را باور داریم و امروز چقدر مطمئنیم. اوسوس می‌خواهد این تاریخچه را برای کار "
-"خودش و پروژه‌های بعدی ثبت کند.\n"
+msgid "**Why process transparency matters.** Science is provisional and self-correcting, and a final paper hides that. Climate change shows what the history looks like. The IPCC is the United Nations panel that assesses climate science. In its 2013 report (AR5) it said human influence on warming was \"extremely likely\" the dominant cause, meaning at least a 95% probability. In its 2021 report (AR6) the wording grew stronger: human influence was \"unequivocal.\" Evidence accumulated and certainty changed. With a visible history, a reader can see why we believe something and how sure we are today. OSOS aims to record that history for its own work, and for later projects.\n"
+msgstr "**چرا شفافیت روند مهم است.** علم موقتی است و خودش را اصلاح می‌کند، و مقاله‌ی نهایی این را پنهان می‌کند. تغییر اقلیم نشان می‌دهد این تاریخچه چه شکلی است. آی‌پی‌سی‌سی (IPCC) هیئت سازمان ملل است که علم اقلیم را ارزیابی می‌کند. در گزارش ۲۰۱۳ (AR5) نوشت که تأثیر انسان بر گرمایش «بسیار محتمل» (extremely likely) عامل اصلی است، یعنی دست‌کم ۹۵ درصد احتمال. در گزارش ۲۰۲۱ (AR6) عبارت قوی‌تر شد: تأثیر انسان «بی‌چون‌وچرا» (unequivocal) است. شواهد انباشته شد و میزان اطمینان تغییر کرد. با داشتن تاریخچه‌ی دیدنی، خواننده می‌بیند چرا چیزی را باور داریم و امروز چقدر مطمئنیم. اوسوس می‌خواهد این تاریخچه را برای کار خودش و پروژه‌های بعدی ثبت کند.\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy, no-wrap
-msgid ""
-"**Status.** OSOS is an early MVP. Its own design, decisions and code are "
-"public, and it is its own first project.\n"
-msgstr ""
-"**وضعیت.** اوسوس هنوز یک محصول حداقلی اولیه (MVP) است. طراحی، تصمیم‌ها و کد "
-"آن عمومی است و خودش اولین پروژه‌ی خودش است.\n"
+#, no-wrap
+msgid "**Status.** OSOS is an early MVP. Its own design, decisions and code are public, and it is its own first project.\n"
+msgstr "**وضعیت.** اوسوس هنوز یک محصول حداقلی اولیه (MVP) است. طراحی، تصمیم‌ها و کد آن عمومی است و خودش اولین پروژه‌ی خودش است.\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -693,120 +349,43 @@ msgstr ""
 msgid "Expert"
 msgstr "متخصص"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy, no-wrap
-msgid ""
-"**Definition.** OSOS adopts an integrated definition from a systematic "
-"literature review: open science is \"transparent and accessible knowledge "
-"that is shared and developed through collaborative networks\" (Vicente-Saez "
-"and Martínez-Fuentes, 2018). Its four characteristics, transparent, "
-"accessible, shared and collaborative, are the platform's four pillars.\n"
-msgstr ""
-"**تعریف.** اوسوس تعریفی یکپارچه از یک مرور نظام‌مند ادبیات را می‌پذیرد: علم "
-"باز «دانشی شفاف و در دسترس است که از راه شبکه‌های همکاری به اشتراک گذاشته و "
-"پرورانده می‌شود» (Vicente-Saez و Martínez-Fuentes، ۲۰۱۸). چهار ویژگی آن، "
-"یعنی شفاف، در دسترس، اشتراکی و همکارانه، چهار رکن این پلتفرم‌اند.\n"
+#, no-wrap
+msgid "**Definition.** OSOS adopts an integrated definition from a systematic literature review: open science is \"transparent and accessible knowledge that is shared and developed through collaborative networks\" (Vicente-Saez and Martínez-Fuentes, 2018). Its four characteristics, transparent, accessible, shared and collaborative, are the platform's four pillars.\n"
+msgstr "**تعریف.** اوسوس تعریفی یکپارچه از یک مرور نظام‌مند ادبیات را می‌پذیرد: علم باز «دانشی شفاف و در دسترس است که از راه شبکه‌های همکاری به اشتراک گذاشته و پرورانده می‌شود» (Vicente-Saez و Martínez-Fuentes، ۲۰۱۸). چهار ویژگی آن، یعنی شفاف، در دسترس، اشتراکی و همکارانه، چهار رکن این بستر هستند.\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**Grid.** An idea is a grid of level of knowledge (no background to "
-"researcher), artifact (summary, explainer, image, video, interactive, paper,"
-" method, data, code, reviews) and language (a setting). Transparency is not "
-"an axis: every artifact carries its history, its maker (person or AI), the "
-"prompt and its review status.\n"
-msgstr ""
-"**جدول.** یک ایده جدولی است از سطح دانش (از بدون پیش‌زمینه تا پژوهشگر)، "
-"مصنوع (خلاصه، توضیح، تصویر، ویدیو، تعاملی، مقاله، روش، داده، کد، بازبینی‌ها)"
-" و زبان (یک تنظیم). شفافیت یک محور نیست: هر مصنوع تاریخچه، سازنده‌اش (آدم یا"
-" هوش مصنوعی)، دستور (prompt) و وضعیت بازبینی‌اش را همراه دارد.\n"
+msgid "**Grid.** An idea is a grid of level of knowledge (no background to researcher), artifact (summary, explainer, image, video, interactive, paper, method, data, code, reviews) and language (a setting). Transparency is not an axis: every artifact carries its history, its maker (person or AI), the prompt and its review status.\n"
+msgstr "**جدول.** یک ایده جدولی است از سطح دانش (از بدون پیش‌زمینه تا پژوهشگر)، مصنوع (خلاصه، توضیح، تصویر، ویدیو، تعاملی، مقاله، روش، داده، کد، بازبینی‌ها) و زبان (یک تنظیم). شفافیت یک محور نیست: هر مصنوع تاریخچه، سازنده‌اش (آدم یا هوش مصنوعی)، دستور (prompt) و وضعیت بازبینی‌اش را همراه دارد.\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**Positioning.** OSOS also operationalises the UNESCO Recommendation on Open"
-" Science (2021) across the Recommendation's four pillars. Open scientific "
-"knowledge: papers, explainers, code and data under open licences (such as CC"
-" BY), each version with a DOI. Open infrastructures: open-source components "
-"that anyone can self-host, archived on Zenodo, with no single owner. Open "
-"engagement of societal actors: public learners can ask questions and flag "
-"errors, with a ladder of participation planned. Open dialogue with other "
-"knowledge systems: several languages, Persian first, pseudonymous "
-"participation, and safe routes for contributors inside Iran. It also opens "
-"the process, in line with the Recommendation's values of transparency, "
-"scrutiny, critique and reproducibility, through open review, a public "
-"process log and re-runnable experiments. Outputs follow FAIR: findable "
-"(DOIs, rich metadata), accessible, interoperable (JATS, LaTeX, notebooks) "
-"and reusable (clear licences, provenance). Private data stays private, but "
-"its metadata and code-to-data access are open.\n"
-msgstr ""
-"**جایگاه.** اوسوس همچنین توصیه‌نامه‌ی یونسکو درباره‌ی علم باز (۲۰۲۱) را در "
-"هر چهار رکنِ آن توصیه‌نامه عملیاتی می‌کند. دانش علمی باز: مقاله، توضیح، کد و"
-" داده با پروانه‌های باز (مانند CC BY) و DOI برای هر نسخه. زیرساخت‌های علم "
-"باز: اجزای متن‌باز که هر کس می‌تواند خودمیزبان کند، بایگانی در زنودو "
-"(Zenodo)، و بدون مالک واحد. مشارکت باز کنشگران اجتماعی: یادگیرندگان عمومی "
-"سؤال می‌پرسند و خطا گزارش می‌کنند، و نردبان مشارکت (ladder of participation)"
-" برنامه‌ریزی شده است. گفت‌وگوی باز با دیگر نظام‌های دانش: چند زبان با اولویت"
-" فارسی، مشارکت با نام مستعار، و راه‌های امن برای مشارکت‌کنندگان داخل ایران. "
-"اوسوس همچنین فرایند را باز می‌کند، مطابق با ارزش‌های شفافیت، وارسی، نقد و "
-"تکرارپذیری در آن توصیه‌نامه، از راه بازبینی باز، گزارش عمومی روند کار و "
-"آزمایش‌های قابل اجرای دوباره. خروجی‌ها از اصول FAIR پیروی می‌کنند: یافتنی "
-"(DOI و فراداده‌ی غنی)، دسترس‌پذیر، تعامل‌پذیر (JATS، LaTeX و نوت‌بوک) و قابل"
-" استفاده‌ی دوباره (پروانه‌ی روشن و منشأ). داده‌های خصوصی خصوصی می‌مانند، اما"
-" فراداده و دسترسی «کد به داده» باز است.\n"
+msgid "**Positioning.** OSOS also operationalises the UNESCO Recommendation on Open Science (2021) across the Recommendation's four pillars. Open scientific knowledge: papers, explainers, code and data under open licences (such as CC BY), each version with a DOI. Open infrastructures: open-source components that anyone can self-host, archived on Zenodo, with no single owner. Open engagement of societal actors: public learners can ask questions and flag errors, with a ladder of participation planned. Open dialogue with other knowledge systems: several languages, Persian first, pseudonymous participation, and safe routes for contributors inside Iran. It also opens the process, in line with the Recommendation's values of transparency, scrutiny, critique and reproducibility, through open review, a public process log and re-runnable experiments. Outputs follow FAIR: findable (DOIs, rich metadata), accessible, interoperable (JATS, LaTeX, notebooks) and reusable (clear licences, provenance). Private data stays private, but its metadata and code-to-data access are open.\n"
+msgstr "**جایگاه.** اوسوس همچنین توصیه‌نامه‌ی یونسکو درباره‌ی علم باز (۲۰۲۱) را در هر چهار رکنِ آن توصیه‌نامه عملیاتی می‌کند. دانش علمی باز: مقاله، توضیح، کد و داده با پروانه‌های باز (مانند CC BY) و DOI برای هر نسخه. زیرساخت‌های علم باز: اجزای متن‌باز که هر کس می‌تواند خودمیزبان کند، بایگانی در زنودو (Zenodo)، و بدون مالک واحد. مشارکت باز کنشگران اجتماعی: یادگیرندگان عمومی سؤال می‌پرسند و خطا گزارش می‌کنند، و نردبان مشارکت (ladder of participation) برنامه‌ریزی شده است. گفت‌وگوی باز با دیگر نظام‌های دانش: چند زبان با اولویت فارسی، مشارکت با نام مستعار، و راه‌های امن برای مشارکت‌کنندگان داخل ایران. اوسوس همچنین فرایند را باز می‌کند، مطابق با ارزش‌های شفافیت، وارسی، نقد و تکرارپذیری در آن توصیه‌نامه، از راه بازبینی باز، گزارش عمومی روند کار و آزمایش‌های قابل اجرای دوباره. خروجی‌ها از اصول FAIR پیروی می‌کنند: یافتنی (DOI و فراداده‌ی غنی)، دسترس‌پذیر، تعامل‌پذیر (JATS، LaTeX و نوت‌بوک) و قابل استفاده‌ی دوباره (پروانه‌ی روشن و منشأ). داده‌های خصوصی خصوصی می‌مانند، اما فراداده و دسترسی «کد به داده» باز است.\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy, no-wrap
-msgid ""
-"**Architecture.** The editor is the workspace, the Git repository is the "
-"public record, and the public site is built from that record. The lead "
-"candidate for the editor is Fidus Writer (real-time co-writing, threaded "
-"comments, suggested edits, Zotero/BibTeX, LaTeX and JATS export, Git "
-"export). Accounts live in the editor, with email or ORCID, so reviewers "
-"never need GitHub. On publish, the document is exported to Git, notebooks "
-"rerun in CI, the site is rebuilt with MyST or Quarto, and Zenodo issues a "
-"DOI per release. The only custom code is the glue: export on publish, the "
-"site build and the experiment runs. Backup is spread across Git, Zenodo and "
-"a local Markdown copy. Both the editor and the site builder are still to be "
-"tested hands-on.\n"
-msgstr ""
-"**معماری.** ویرایشگر فضای کار است، مخزن گیت سابقه‌ی عمومی است و سایت عمومی "
-"از همان سابقه ساخته می‌شود. نامزد اصلی ویرایشگر فیدوس رایتر (Fidus Writer) "
-"است، با نوشتن هم‌زمان، نظرهای رشته‌ای، ویرایش پیشنهادی، منابع Zotero/BibTeX،"
-" خروجی LaTeX و JATS و خروجی به گیت. حساب‌ها در ویرایشگرند، با ایمیل یا "
-"ORCID، پس بازبین‌ها هرگز به GitHub نیاز ندارند. هنگام انتشار، سند به گیت "
-"صادر می‌شود، نوت‌بوک‌ها در CI دوباره اجرا می‌شوند، سایت با MyST یا Quarto "
-"ساخته می‌شود و زنودو برای هر انتشار یک DOI می‌دهد. تنها کد سفارشی چسب میان "
-"این اجزاست: خروجی هنگام انتشار، ساخت سایت و اجرای آزمایش‌ها. پشتیبان‌گیری "
-"میان گیت، زنودو و یک نسخه‌ی Markdown محلی پخش است. هم ویرایشگر و هم سازنده‌ی"
-" سایت هنوز باید عملاً آزموده شوند.\n"
+#, no-wrap
+msgid "**Architecture.** The editor is the workspace, the Git repository is the public record, and the public site is built from that record. The lead candidate for the editor is Fidus Writer (real-time co-writing, threaded comments, suggested edits, Zotero/BibTeX, LaTeX and JATS export, Git export). Accounts live in the editor, with email or ORCID, so reviewers never need GitHub. On publish, the document is exported to Git, notebooks rerun in CI, the site is rebuilt with MyST or Quarto, and Zenodo issues a DOI per release. The only custom code is the glue: export on publish, the site build and the experiment runs. Backup is spread across Git, Zenodo and a local Markdown copy. Both the editor and the site builder are still to be tested hands-on.\n"
+msgstr "**معماری.** ویرایشگر فضای کار است، مخزن گیت سابقه‌ی عمومی است و سایت عمومی از همان سابقه ساخته می‌شود. نامزد اصلی ویرایشگر فیدوس رایتر (Fidus Writer) است، با نوشتن هم‌زمان، نظرهای رشته‌ای، ویرایش پیشنهادی، منابع Zotero/BibTeX، خروجی LaTeX و JATS و خروجی به گیت. حساب‌ها در ویرایشگرند، با ایمیل یا ORCID، پس بازبین‌ها هرگز به GitHub نیاز ندارند. هنگام انتشار، سند به گیت صادر می‌شود، نوت‌بوک‌ها در CI دوباره اجرا می‌شوند، سایت با MyST یا Quarto ساخته می‌شود و زنودو برای هر انتشار یک DOI می‌دهد. تنها کد سفارشی چسب میان این اجزاست: خروجی هنگام انتشار، ساخت سایت و اجرای آزمایش‌ها. پشتیبان‌گیری میان گیت، زنودو و یک نسخه‌ی Markdown محلی پخش است. هم ویرایشگر و هم سازنده‌ی سایت هنوز باید عملاً آزموده شوند.\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**Hypothesis.** Writing, reviewing and recording research in the open "
-"improves its quality and makes it more understandable to the public. The "
-"platform's own history is the evidence, and a methodology paper will report "
-"it.\n"
-msgstr ""
-"**فرضیه.** نوشتن، بازبینی و ثبت پژوهش به‌صورت باز، کیفیت آن را بهتر می‌کند و"
-" آن را برای مردم قابل‌فهم‌تر می‌سازد. تاریخچه‌ی خود پلتفرم شاهد است و یک "
-"مقاله‌ی روش‌شناسی آن را گزارش خواهد کرد.\n"
+msgid "**Hypothesis.** Writing, reviewing and recording research in the open improves its quality and makes it more understandable to the public. The platform's own history is the evidence, and a methodology paper will report it.\n"
+msgstr "**فرضیه.** نوشتن، بازبینی و ثبت پژوهش به‌صورت باز، کیفیت آن را بهتر می‌کند و آن را برای مردم قابل‌فهم‌تر می‌سازد. تاریخچه‌ی خود پلتفرم شاهد است و یک مقاله‌ی روش‌شناسی آن را گزارش خواهد کرد.\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -820,27 +399,18 @@ msgstr "**معیارها**، که از نخستین دور بازبینی ثبت
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
-msgid ""
-"Review: suggestions made, accepted and rejected; time from suggestion to "
-"decision."
-msgstr ""
-"بازبینی: پیشنهادهای مطرح‌شده، پذیرفته‌شده و ردشده؛ فاصله‌ی زمانی پیشنهاد تا "
-"تصمیم."
+msgid "Review: suggestions made, accepted and rejected; time from suggestion to decision."
+msgstr "بازبینی: پیشنهادهای مطرح‌شده، پذیرفته‌شده و ردشده؛ فاصله‌ی زمانی پیشنهاد تا تصمیم."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
-#, fuzzy
 msgid "Contribution: problems reported versus resolved, per contributor."
-msgstr ""
-"مشارکت: مشکل‌های گزارش‌شده در برابر مشکل‌های حل‌شده، به تفکیک مشارکت‌کننده."
+msgstr "مشارکت: مشکل‌های گزارش‌شده در برابر مشکل‌های حل‌شده، به تفکیک مشارکت‌کننده."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
-#, fuzzy
 msgid "Quality: errors found before versus after publication."
 msgstr "کیفیت: خطاهای یافت‌شده پیش از انتشار در برابر پس از آن."
 
@@ -855,56 +425,30 @@ msgstr "تکرارپذیری: سهم شکل‌هایی که به یک اجرای
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
-msgid ""
-"Public learning: visitors by level and artifact reached, questions asked, "
-"questions that led to an edit."
-msgstr ""
-"یادگیری عمومی: بازدیدکنندگان به تفکیک سطح و مصنوع رسیده، سؤال‌های "
-"پرسیده‌شده، و سؤال‌هایی که به ویرایش انجامید."
+msgid "Public learning: visitors by level and artifact reached, questions asked, questions that led to an edit."
+msgstr "یادگیری عمومی: بازدیدکنندگان به تفکیک سطح و مصنوع رسیده، سؤال‌های پرسیده‌شده، و سؤال‌هایی که به ویرایش انجامید."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
-msgid ""
-"Reviewer experience: a short survey after each round, comparing it with "
-"email, Word or Overleaf."
-msgstr ""
-"تجربه‌ی بازبین: یک نظرسنجی کوتاه پس از هر دور، در مقایسه با ایمیل، Word یا "
-"Overleaf."
+msgid "Reviewer experience: a short survey after each round, comparing it with email, Word or Overleaf."
+msgstr "تجربه‌ی بازبین: یک نظرسنجی کوتاه پس از هر دور، در مقایسه با ایمیل، Word یا Overleaf."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-msgid ""
-"The MVP gate is one supervisor review round completed in the editor and at "
-"least one reader outside academia saying the explainer makes sense."
-msgstr ""
-"دروازه‌ی MVP این است: یک دور بازبینی سرپرست در ویرایشگر کامل شود و دست‌کم یک"
-" خواننده‌ی بیرون از دانشگاه بگوید توضیح ساده برایش قابل‌فهم است."
+msgid "The MVP gate is one supervisor review round completed in the editor and at least one reader outside academia saying the explainer makes sense."
+msgstr "دروازه‌ی MVP این است: یک دور بازبینی سرپرست در ویرایشگر کامل شود و دست‌کم یک خواننده‌ی بیرون از دانشگاه بگوید توضیح ساده برایش قابل‌فهم است."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"**Certainty history.** A planned extension gives each claim a timeline and a"
-" traceable certainty rating modelled on the IPCC. Evidence (limited, medium,"
-" robust) and agreement (low, medium, high) combine into a confidence level. "
-"Likelihood terms are added where numbers exist. The IPCC's wording on human "
-"influence moved from \"extremely likely\" (AR5, 2013) to \"unequivocal\" "
-"(AR6, 2021). Certainty, expert agreement and public opinion are kept as "
-"separate measures, and popularity never changes a certainty rating.\n"
-msgstr ""
-"**تاریخچه‌ی اطمینان.** یک افزونه‌ی برنامه‌ریزی‌شده برای هر ادعا خط زمانی و "
-"یک رتبه‌ی اطمینان ردیابی‌پذیر به الگوی آی‌پی‌سی‌سی می‌افزاید. شواهد (محدود، "
-"متوسط، قوی) و توافق (کم، متوسط، زیاد) با هم به یک سطح اطمینان می‌رسند. هر جا"
-" عدد ممکن باشد، عبارت‌های احتمال هم اضافه می‌شود. عبارت آی‌پی‌سی‌سی درباره‌ی"
-" تأثیر انسان از «بسیار محتمل» (AR5، ۲۰۱۳) به «بی‌چون‌وچرا» (AR6، ۲۰۲۱) رسید."
-" اطمینان، توافق متخصصان و افکار عمومی سه سنجه‌ی جدا هستند و محبوبیت هرگز "
-"رتبه‌ی اطمینان را تغییر نمی‌دهد.\n"
+msgid "**Certainty history.** A planned extension gives each claim a timeline and a traceable certainty rating modelled on the IPCC. Evidence (limited, medium, robust) and agreement (low, medium, high) combine into a confidence level. Likelihood terms are added where numbers exist. The IPCC's wording on human influence moved from \"extremely likely\" (AR5, 2013) to \"unequivocal\" (AR6, 2021). Certainty, expert agreement and public opinion are kept as separate measures, and popularity never changes a certainty rating.\n"
+msgstr "**تاریخچه‌ی اطمینان.** یک افزونه‌ی برنامه‌ریزی‌شده برای هر ادعا خط زمانی و یک رتبه‌ی اطمینان ردیابی‌پذیر به الگوی آی‌پی‌سی‌سی می‌افزاید. شواهد (محدود، متوسط، قوی) و توافق (کم، متوسط، زیاد) با هم به یک سطح اطمینان می‌رسند. هر جا عدد ممکن باشد، عبارت‌های احتمال هم اضافه می‌شود. عبارت آی‌پی‌سی‌سی درباره‌ی تأثیر انسان از «بسیار محتمل» (AR5، ۲۰۱۳) به «بی‌چون‌وچرا» (AR6، ۲۰۲۱) رسید. اطمینان، توافق متخصصان و افکار عمومی سه سنجه‌ی جدا هستند و محبوبیت هرگز رتبه‌ی اطمینان را تغییر نمی‌دهد.\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -918,23 +462,15 @@ msgstr "**پرسش‌های باز.**\n"
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
-msgid ""
-"Can a reader cite a single section or experiment, and should a substantial "
-"review get its own DOI?"
-msgstr ""
-"آیا خواننده می‌تواند به یک بخش یا آزمایش مشخص ارجاع دهد، و آیا یک بازبینی "
-"مهم باید DOI جدا داشته باشد؟"
+msgid "Can a reader cite a single section or experiment, and should a substantial review get its own DOI?"
+msgstr "آیا خواننده می‌تواند به یک بخش یا آزمایش مشخص ارجاع دهد، و آیا یک بازبینی مهم باید DOI جدا داشته باشد؟"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
-msgid ""
-"What contribution turns a reviewer into a co-author? The plan is to base the"
-" rule on CRediT roles."
-msgstr ""
-"چه مشارکتی بازبین را به هم‌نویسنده تبدیل می‌کند؟ برنامه این است که قاعده بر "
-"نقش‌های CRediT استوار شود."
+msgid "What contribution turns a reviewer into a co-author? The plan is to base the rule on CRediT roles."
+msgstr "چه مشارکتی بازبین را به هم‌نویسنده تبدیل می‌کند؟ برنامه این است که قاعده بر نقش‌های CRediT استوار شود."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -943,11 +479,9 @@ msgstr ""
 msgid "Do target journals accept a public draft and an open review history?"
 msgstr "آیا مجله‌های هدف پیش‌نویس عمومی و تاریخچه‌ی بازبینی باز را می‌پذیرند؟"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
-#, fuzzy
 msgid "Does Fidus Writer's login support ORCID as configured?"
 msgstr "آیا ورود با ORCID در فیدوس رایتر، با پیکربندی فعلی، پشتیبانی می‌شود؟"
 
@@ -956,28 +490,20 @@ msgstr "آیا ورود با ORCID در فیدوس رایتر، با پیکرب�
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
 msgid "How does a pseudonymous author fit with ORCID and journal authorship?"
-msgstr ""
-"نویسنده‌ی با نام مستعار چگونه با ORCID و نویسندگی در مجله‌ها جور می‌شود؟"
+msgstr "نویسنده‌ی با نام مستعار چگونه با ORCID و نویسندگی در مجله‌ها جور می‌شود؟"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
-#, fuzzy
 msgid "Where does the server run, who pays, and what is the backup plan?"
-msgstr ""
-"سرور کجا اجرا می‌شود، چه کسی هزینه را می‌دهد، و برنامه‌ی پشتیبان‌گیری چیست؟"
+msgstr "سرور کجا اجرا می‌شود، چه کسی هزینه را می‌دهد، و برنامه‌ی پشتیبان‌گیری چیست؟"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
-msgid ""
-"Who assigns certainty ratings, and how are they protected from gaming and "
-"pressure?"
-msgstr ""
-"چه کسی رتبه‌های اطمینان را تعیین می‌کند، و چگونه از دست‌کاری و فشار در امان "
-"می‌مانند؟"
+msgid "Who assigns certainty ratings, and how are they protected from gaming and pressure?"
+msgstr "چه کسی رتبه‌های اطمینان را تعیین می‌کند، و چگونه از دست‌کاری و فشار در امان می‌مانند؟"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -987,26 +513,24 @@ msgstr ""
 msgid "Want to go deeper?"
 msgstr "برای آشنایی بیشتر"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
 msgid "Learn how to help in [How to contribute](../../contribute.md)."
-msgstr ""
+msgstr "برای یادگیری راه‌های کمک، [چگونه مشارکت کنیم](../../contribute.md) را ببینید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
 msgid "See the project overview on the [project page](osos-overview.md)."
-msgstr ""
+msgstr "نمای کلی پروژه را در [صفحه‌ی پروژه](osos-overview.md) ببینید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid ""
-"*Made with AI (model claude-sonnet-5-5) from "
-"[prompt](/provenance/prompts/15-update-explainers-and-learn-to-new-model.md)"
-" · not yet reviewed by a person · "
-"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
-"explainer.md) · [AI provenance](provenance.md)*\n"
-msgstr ""
+msgid "*Made with AI (model claude-sonnet-5-5) from [prompt](/provenance/prompts/15-update-explainers-and-learn-to-new-model.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-explainer.md) · [AI provenance](provenance.md)*\n"
+msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور](/provenance/prompts/15-update-explainers-and-learn-to-new-model.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-explainer.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)

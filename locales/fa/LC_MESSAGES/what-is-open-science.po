@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -21,205 +21,189 @@ msgstr ""
 msgid "What is open science?"
 msgstr "علم باز چیست؟"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
-msgid ""
-"There is no single agreed definition of open science. This page gives the "
-"definition OSOS leads with, where the idea comes from, the main schools of "
-"thought, and the international recommendation OSOS follows. It also says "
-"where definitions differ."
-msgstr ""
+msgid "There is no single agreed definition of open science. This page gives the definition OSOS leads with, where the idea comes from, the main schools of thought, and the international recommendation OSOS follows. It also says where definitions differ."
+msgstr "تعریف واحد و مورد توافقی برای علم باز وجود ندارد. این صفحه تعریفی را که اوسوس بر آن بنا شده، ریشه‌های این ایده، مکتب‌های اصلی فکری و توصیه‌نامه‌ی بین‌المللی‌ای را که اوسوس از آن پیروی می‌کند می‌آورد. همچنین می‌گوید تعریف‌ها کجا با هم فرق دارند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: what-is-open-science.md
 #, no-wrap
 msgid "An integrated definition"
-msgstr ""
+msgstr "یک تعریف یکپارچه"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
-msgid ""
-"A systematic literature review proposed an integrated definition: open "
-"science is \"transparent and accessible knowledge that is shared and "
-"developed through collaborative networks\" [@vicentesaez2018open]. That "
-"gives four characteristics, which OSOS uses as its four pillars: "
-"transparent, accessible, shared and collaborative. How OSOS puts each into "
-"practice is on the [home page](index.md)."
-msgstr ""
+msgid "A systematic literature review proposed an integrated definition: open science is \"transparent and accessible knowledge that is shared and developed through collaborative networks\" [@vicentesaez2018open]. That gives four characteristics, which OSOS uses as its four pillars: transparent, accessible, shared and collaborative. How OSOS puts each into practice is on the [home page](index.md)."
+msgstr "یک مرور نظام‌مند ادبیات تعریفی یکپارچه پیشنهاد کرد: علم باز «دانشی شفاف و در دسترس است که از راه شبکه‌های همکاری به اشتراک گذاشته و توسعه داده می‌شود» [@vicentesaez2018open]. این چهار ویژگی می‌دهد که اوسوس آن‌ها را چهار رکن خود می‌گیرد: شفاف، در دسترس، به‌اشتراک‌گذاشته‌شده و مشارکتی. اینکه اوسوس هر کدام را چگونه به عمل درمی‌آورد در [صفحه‌ی اصلی](index.md) آمده است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: what-is-open-science.md
 #, no-wrap
 msgid "The roots: science was meant to be open"
-msgstr ""
+msgstr "ریشه‌ها: علم قرار بود باز باشد"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
-msgid ""
-"In 1942 the sociologist Robert K. Merton described the norms of science "
-"[@merton1942note]. They are known as CUDOS:"
-msgstr ""
+msgid "In 1942 the sociologist Robert K. Merton described the norms of science [@merton1942note]. They are known as CUDOS:"
+msgstr "در سال ۱۹۴۲ جامعه‌شناس رابرت کی. مرتون هنجارهای علم را توصیف کرد [@merton1942note]. این هنجارها به CUDOS معروف‌اند:"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: what-is-open-science.md
 msgid "**Communalism:** scientific results belong to the community."
-msgstr ""
+msgstr "**اشتراک‌گرایی:** نتیجه‌های علمی به جامعه تعلق دارند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: what-is-open-science.md
-msgid ""
-"**Universalism:** claims are judged on their merit, not on who makes them."
-msgstr ""
+msgid "**Universalism:** claims are judged on their merit, not on who makes them."
+msgstr "**جهان‌شمولی:** ادعاها بر پایه‌ی ارزش خودشان سنجیده می‌شوند، نه بر پایه‌ی گویندگانشان."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: what-is-open-science.md
 msgid "**Disinterestedness:** research is not driven by personal gain."
-msgstr ""
+msgstr "**بی‌طرفی:** پژوهش با سود شخصی پیش نمی‌رود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: what-is-open-science.md
-msgid ""
-"**Organised scepticism:** claims are scrutinised before they are accepted."
-msgstr ""
+msgid "**Organised scepticism:** claims are scrutinised before they are accepted."
+msgstr "**شک‌گرایی سازمان‌یافته:** ادعاها پیش از پذیرفته شدن موشکافی می‌شوند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
-msgid ""
-"Open science can be read as an attempt to put these norms into practice."
-msgstr ""
+msgid "Open science can be read as an attempt to put these norms into practice."
+msgstr "علم باز را می‌شود تلاشی برای به عمل درآوردن این هنجارها دانست."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: what-is-open-science.md
 #, no-wrap
 msgid "Five schools of thought"
-msgstr ""
+msgstr "پنج مکتب فکری"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
-msgid ""
-"Fecher and Friesike found that \"open science\" is used for several "
-"different ideas, and grouped them into five schools of thought "
-"[@fecher2014open]. The table shows how OSOS relates to each."
-msgstr ""
+msgid "Fecher and Friesike found that \"open science\" is used for several different ideas, and grouped them into five schools of thought [@fecher2014open]. The table shows how OSOS relates to each."
+msgstr "فِکر و فریسیکه دریافتند «علم باز» برای چند ایده‌ی متفاوت به کار می‌رود و آن‌ها را در پنج مکتب فکری دسته‌بندی کردند [@fecher2014open]. جدول نشان می‌دهد اوسوس با هر کدام چه نسبتی دارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
 #, no-wrap
 msgid "| School | Concern | What OSOS does |\n"
-msgstr ""
+msgstr "| مکتب | دغدغه | اوسوس چه می‌کند |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
 #, no-wrap
-msgid ""
-"| Democratic | Access to knowledge | Papers, explainers, code and data are "
-"free to read, with no account needed. |\n"
-msgstr ""
+msgid "| Democratic | Access to knowledge | Papers, explainers, code and data are free to read, with no account needed. |\n"
+msgstr "| دموکراتیک | دسترسی به دانش | مقاله‌ها، توضیح‌های ساده، کد و داده رایگان و بدون حساب کاربری قابل خواندن‌اند. |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
 #, no-wrap
-msgid ""
-"| Pragmatic | Collaborative research | Anyone can review, suggest fixes, or "
-"become an author. Every contribution is credited. |\n"
-msgstr ""
+msgid "| Pragmatic | Collaborative research | Anyone can review, suggest fixes, or become an author. Every contribution is credited. |\n"
+msgstr "| عمل‌گرا | پژوهش مشارکتی | هر کس می‌تواند بازبینی کند، اصلاح پیشنهاد دهد یا نویسنده شود. هر مشارکتی به نام صاحبش ثبت می‌شود. |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
 #, no-wrap
-msgid ""
-"| Infrastructure | Technical architecture | Built from existing open-source "
-"tools that anyone can self-host. |\n"
-msgstr ""
+msgid "| Infrastructure | Technical architecture | Built from existing open-source tools that anyone can self-host. |\n"
+msgstr "| زیرساخت | معماری فنی | از ابزارهای متن‌باز موجود ساخته شده که هر کس می‌تواند خودش میزبانی کند. |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
 #, no-wrap
-msgid ""
-"| Public | Accessibility of knowledge creation to citizens | Public learners"
-" can ask questions and flag errors, and the whole process is visible. |\n"
-msgstr ""
+msgid "| Public | Accessibility of knowledge creation to citizens | Public learners can ask questions and flag errors, and the whole process is visible. |\n"
+msgstr "| عمومی | دسترس‌پذیری تولید دانش برای شهروندان | یادگیرندگان عمومی می‌توانند سؤال بپرسند و خطا گزارش کنند، و کل روند دیده می‌شود. |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
 #, no-wrap
-msgid ""
-"| Measurement | Alternative impact measurement | The process log records who"
-" contributed what. Platform metrics are published. |\n"
-msgstr ""
+msgid "| Measurement | Alternative impact measurement | The process log records who contributed what. Platform metrics are published. |\n"
+msgstr "| اندازه‌گیری | سنجش جایگزین اثر | گزارش روند ثبت می‌کند چه کسی چه مشارکتی داشته است. معیارهای بستر منتشر می‌شوند. |\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: what-is-open-science.md
 #, no-wrap
 msgid "The UNESCO Recommendation on Open Science"
-msgstr ""
+msgstr "توصیه‌نامه‌ی یونسکو درباره‌ی علم باز"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
-msgid ""
-"In November 2021 the 41st General Conference of UNESCO adopted the "
-"Recommendation on Open Science [@unesco2021recommendation]. It names four "
-"pillars:"
-msgstr ""
+msgid "In November 2021 the 41st General Conference of UNESCO adopted the Recommendation on Open Science [@unesco2021recommendation]. It names four pillars:"
+msgstr "در نوامبر ۲۰۲۱ چهل‌ویکمین کنفرانس عمومی یونسکو توصیه‌نامه‌ی علم باز را پذیرفت [@unesco2021recommendation]. این توصیه‌نامه چهار رکن را نام می‌برد:"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '1. '
 #: what-is-open-science.md
 msgid "Open scientific knowledge."
-msgstr ""
+msgstr "دانش علمی باز."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '2. '
 #: what-is-open-science.md
 msgid "Open science infrastructures."
-msgstr ""
+msgstr "زیرساخت‌های علم باز."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '3. '
 #: what-is-open-science.md
 msgid "Science communication and engagement of societal actors."
-msgstr ""
+msgstr "ارتباط علمی و درگیر کردن کنشگران اجتماعی."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '4. '
 #: what-is-open-science.md
 msgid "Open dialogue with other knowledge systems."
-msgstr ""
+msgstr "گفت‌وگوی باز با دیگر نظام‌های دانش."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
-msgid ""
-"Among its guiding principles are transparency, scrutiny, critique and "
-"reproducibility, and collaboration, participation and inclusion. Its core "
-"values include quality and integrity, and diversity and inclusiveness. OSOS "
-"puts the recommendation into practice and opens the process as well as the "
-"results."
-msgstr ""
+msgid "Among its guiding principles are transparency, scrutiny, critique and reproducibility, and collaboration, participation and inclusion. Its core values include quality and integrity, and diversity and inclusiveness. OSOS puts the recommendation into practice and opens the process as well as the results."
+msgstr "از اصول راهنمای آن شفافیت، موشکافی، نقد و بازتولیدپذیری، و همکاری، مشارکت و شمول است. ارزش‌های بنیادین آن شامل کیفیت و درستکاری، و تنوع و فراگیری است. اوسوس این توصیه‌نامه را به عمل درمی‌آورد و فرایند را هم مثل نتیجه‌ها باز می‌کند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: what-is-open-science.md
 #, no-wrap
 msgid "Definitions differ"
-msgstr ""
+msgstr "تعریف‌ها فرق دارند"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
-msgid ""
-"These are not the only definitions, and they do not all agree. Some authors "
-"criticise a definition that covers only knowledge, because open science also"
-" concerns the process, the people and the tools. OSOS takes the integrated "
-"definition as a starting point, and the way it applies it is itself open to "
-"discussion."
-msgstr ""
+msgid "These are not the only definitions, and they do not all agree. Some authors criticise a definition that covers only knowledge, because open science also concerns the process, the people and the tools. OSOS takes the integrated definition as a starting point, and the way it applies it is itself open to discussion."
+msgstr "این‌ها تنها تعریف‌ها نیستند و همه با هم موافق نیستند. بعضی نویسندگان از تعریفی که فقط دانش را در بر می‌گیرد انتقاد می‌کنند، چون علم باز به فرایند، آدم‌ها و ابزارها هم مربوط است. اوسوس تعریف یکپارچه را نقطه‌ی شروع می‌گیرد و شیوه‌ی به‌کارگیری آن خودش برای بحث باز است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: what-is-open-science.md
 #, no-wrap
 msgid "References"
-msgstr ""
+msgstr "منبع‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: what-is-open-science.md
 #, no-wrap
-msgid ""
-"*Made with AI (model claude-sonnet-5-5) from [prompt 09, follow-up "
-"6](/provenance/prompts/09-followup-6.md) · not yet reviewed by a person · "
-"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-"
-"is-open-science.md) · [AI provenance](provenance.md)*\n"
-msgstr ""
+msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 09, follow-up 6](/provenance/prompts/09-followup-6.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-open-science.md) · [AI provenance](provenance.md)*\n"
+msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۹، پیگیری ۶](/provenance/prompts/09-followup-6.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-open-science.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 17:33+0000\n"
+"POT-Creation-Date: 2026-12-09 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,254 +12,217 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: projects/wlf-propaganda/wlf-method.md
 #, no-wrap
 msgid "Method and experiments"
-msgstr ""
+msgstr "روش و آزمایش‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"Draft based on a 2023 master's thesis. It is being revised into a paper in "
-"the open and will change."
-msgstr ""
+msgid "Draft based on a 2023 master's thesis. It is being revised into a paper in the open and will change."
+msgstr "پیش‌نویسی بر پایه‌ی یک پایان‌نامه‌ی کارشناسی ارشد در سال ۲۰۲۳. این متن در برابر چشم همه به یک مقاله بازنگری می‌شود و تغییر خواهد کرد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"This page summarises the methods used in the thesis. The full text is in "
-"[Chapter 5](wlf-paper-5-propaganda-analysis.md) and [Chapter 6](wlf-"
-"paper-6-explaining-persuasion.md) of the draft paper."
-msgstr ""
+msgid "This page summarises the methods used in the thesis. The full text is in [Chapter 5](wlf-paper-5-propaganda-analysis.md) and [Chapter 6](wlf-paper-6-explaining-persuasion.md) of the draft paper."
+msgstr "این صفحه روش‌های به‌کاررفته در پایان‌نامه را خلاصه می‌کند. متن کامل در [فصل ۵](wlf-paper-5-propaganda-analysis.md) و [فصل ۶](wlf-paper-6-explaining-persuasion.md) پیش‌نویس مقاله است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/wlf-propaganda/wlf-method.md
 #, no-wrap
 msgid "Methods used in the thesis"
-msgstr ""
+msgstr "روش‌های به‌کاررفته در پایان‌نامه"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/wlf-propaganda/wlf-method.md
 #, no-wrap
 msgid "Data collection"
-msgstr ""
+msgstr "گردآوری داده"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"Tweets were scraped with snscrape using three Persian search phrases "
-"(\"Women Life Freedom\", \"Men Homeland Prosperity\" and \"Mahsa Amini\"). "
-"The scrape ran from March 24 to April 1, 2023, and kept tweets posted after "
-"September 2022. It gave 464,712 users. Their full timelines were then "
-"collected in April 2023. There is no retweet network and no follower, "
-"retweet or like data. See [Data and code](wlf-data.md)."
-msgstr ""
+msgid "Tweets were scraped with snscrape using three Persian search phrases (\"Women Life Freedom\", \"Men Homeland Prosperity\" and \"Mahsa Amini\"). The scrape ran from March 24 to April 1, 2023, and kept tweets posted after September 2022. It gave 464,712 users. Their full timelines were then collected in April 2023. There is no retweet network and no follower, retweet or like data. See [Data and code](wlf-data.md)."
+msgstr "توییت‌ها با snscrape و با سه عبارت جست‌وجوی فارسی («زن زندگی آزادی»، «مرد میهن آبادی» و «مهسا امینی») گردآوری شدند. گردآوری از ۲۴ مارس تا ۱ آوریل ۲۰۲۳ انجام شد و توییت‌های پس از سپتامبر ۲۰۲۲ را نگه داشت. این کار ۴۶۴٬۷۱۲ کاربر داد. سپس خط زمانی کامل آن‌ها در آوریل ۲۰۲۳ گردآوری شد. شبکه‌ی بازتوییت و داده‌ی دنبال‌کننده، بازتوییت یا لایک وجود ندارد. [داده و کد](wlf-data.md) را ببینید."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/wlf-propaganda/wlf-method.md
 #, no-wrap
 msgid "Unsupervised clustering"
-msgstr ""
+msgstr "خوشه‌بندی بدون نظارت"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"The study built a bipartite graph of users and hashtags. A user is linked to"
-" a hashtag if they used it in the period. The edge weight is the number of "
-"times they used it. Only the top n hashtags are included. The Leiden "
-"community detection algorithm clusters the graph. This is done for two "
-"periods, \"Before Mahsa\" (January 2022 to September 14, 2022) and \"After "
-"Mahsa\" (September 14, 2022 to April 1, 2023). The value of n was adjusted "
-"by hand until the ideological clusters looked clearly separate. For the "
-"\"Before Mahsa\" period, 1,200 hashtags were used."
-msgstr ""
+msgid "The study built a bipartite graph of users and hashtags. A user is linked to a hashtag if they used it in the period. The edge weight is the number of times they used it. Only the top n hashtags are included. The Leiden community detection algorithm clusters the graph. This is done for two periods, \"Before Mahsa\" (January 2022 to September 14, 2022) and \"After Mahsa\" (September 14, 2022 to April 1, 2023). The value of n was adjusted by hand until the ideological clusters looked clearly separate. For the \"Before Mahsa\" period, 1,200 hashtags were used."
+msgstr "پژوهش یک گراف دوبخشی از کاربران و هشتگ‌ها ساخت. اگر کاربری در آن دوره هشتگی را به کار برده باشد به آن وصل است. وزن یال شمار دفعاتی است که آن را به کار برده. فقط n هشتگ برتر در نظر گرفته شده‌اند. الگوریتم تشخیص جامعه‌ی لایدن گراف را خوشه‌بندی می‌کند. این کار برای دو دوره انجام شده: «پیش از مهسا» (ژانویه‌ی ۲۰۲۲ تا ۱۴ سپتامبر ۲۰۲۲) و «پس از مهسا» (۱۴ سپتامبر ۲۰۲۲ تا ۱ آوریل ۲۰۲۳). مقدار n دستی تنظیم شد تا خوشه‌های ایدئولوژیک آشکارا جدا به نظر برسند. برای دوره‌ی «پیش از مهسا» ۱٬۲۰۰ هشتگ به کار رفت."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/wlf-propaganda/wlf-method.md
 #, no-wrap
 msgid "Hashtag labelling"
-msgstr ""
+msgstr "برچسب‌گذاری هشتگ‌ها"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"The author labelled a set of a few hundred hashtags by hand, based on the "
-"clusters. Hashtags either point to an ideology (Islamic Republic, Monarchy, "
-"MEK) or are \"negative towards\" one. Hashtags without a clear direct "
-"affiliation were assigned by a multi-step rule. It looks at which ideologies"
-" the hashtag attacks and which clusters use it most. The thesis proposes "
-"that other experts verify the labels. The hashtags were then analysed for "
-"the propaganda techniques they show."
-msgstr ""
+msgid "The author labelled a set of a few hundred hashtags by hand, based on the clusters. Hashtags either point to an ideology (Islamic Republic, Monarchy, MEK) or are \"negative towards\" one. Hashtags without a clear direct affiliation were assigned by a multi-step rule. It looks at which ideologies the hashtag attacks and which clusters use it most. The thesis proposes that other experts verify the labels. The hashtags were then analysed for the propaganda techniques they show."
+msgstr "نویسنده مجموعه‌ای از چند صد هشتگ را بر پایه‌ی خوشه‌ها دستی برچسب زد. هشتگ‌ها یا به یک ایدئولوژی (جمهوری اسلامی، سلطنت، مجاهدین) اشاره می‌کنند یا «نسبت به» آن «منفی» هستند. هشتگ‌های بدون وابستگی مستقیم و روشن با یک قاعده‌ی چندمرحله‌ای تخصیص یافتند. این قاعده می‌بیند هشتگ به کدام ایدئولوژی‌ها حمله می‌کند و کدام خوشه‌ها بیشتر از آن استفاده می‌کنند. پایان‌نامه پیشنهاد می‌کند متخصصان دیگر برچسب‌ها را وارسی کنند. سپس هشتگ‌ها از نظر شگردهای پروپاگاندایی که نشان می‌دهند تحلیل شدند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/wlf-propaganda/wlf-method.md
 #, no-wrap
 msgid "Assigning ideological affiliation"
-msgstr ""
+msgstr "تخصیص وابستگی ایدئولوژیک"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"Each user is assigned a group by counting their use of labelled hashtags. An"
-" affiliation is ignored if the user used its hashtags fewer than a threshold"
-" of 5 times. The user takes the most-used affiliation. Special rules apply "
-"to users who also use hashtags that are negative towards that affiliation. "
-"Users with no affiliation left are \"Unaffiliated People\". Groups under 1% "
-"of the dataset are left out of the trend analysis."
-msgstr ""
+msgid "Each user is assigned a group by counting their use of labelled hashtags. An affiliation is ignored if the user used its hashtags fewer than a threshold of 5 times. The user takes the most-used affiliation. Special rules apply to users who also use hashtags that are negative towards that affiliation. Users with no affiliation left are \"Unaffiliated People\". Groups under 1% of the dataset are left out of the trend analysis."
+msgstr "به هر کاربر با شمردن کاربردش از هشتگ‌های برچسب‌خورده یک گروه داده می‌شود. اگر کاربر هشتگ‌های یک وابستگی را کمتر از آستانه‌ی ۵ بار به کار برده باشد، آن وابستگی نادیده گرفته می‌شود. کاربر پرکاربردترین وابستگی را می‌گیرد. برای کاربرانی که از هشتگ‌های منفی نسبت به آن وابستگی هم استفاده می‌کنند قاعده‌های ویژه‌ای هست. کاربرانی که وابستگی‌ای برایشان نمانده «افراد بدون وابستگی» هستند. گروه‌های زیر ۱٪ مجموعه‌داده از تحلیل روند کنار گذاشته می‌شوند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/wlf-propaganda/wlf-method.md
 #, no-wrap
 msgid "Trend analysis with n-grams"
-msgstr ""
+msgstr "تحلیل روند با ان‌گرام"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"Tweets are cleaned, normalised, tokenised and lemmatised (reduced to base "
-"word forms), with stop words removed. N-grams of one to four words are then "
-"counted. The pipeline uses Spark NLP and runs on the whole dataset. N-grams "
-"are ranked by the number of unique users per day and per group, and the top "
-"10 are plotted. Periods with sharp peaks are then examined in shorter "
-"windows. The thesis chose n-grams because topic models such as BERT-based "
-"ones did not fit in memory at this scale, and because Persian lacks pre-"
-"trained models and labelled data."
-msgstr ""
+msgid "Tweets are cleaned, normalised, tokenised and lemmatised (reduced to base word forms), with stop words removed. N-grams of one to four words are then counted. The pipeline uses Spark NLP and runs on the whole dataset. N-grams are ranked by the number of unique users per day and per group, and the top 10 are plotted. Periods with sharp peaks are then examined in shorter windows. The thesis chose n-grams because topic models such as BERT-based ones did not fit in memory at this scale, and because Persian lacks pre-trained models and labelled data."
+msgstr "توییت‌ها پاک‌سازی، نرمال‌سازی، واژه‌بندی و ریشه‌یابی (کاهش به صورت پایه‌ی واژه) می‌شوند و واژه‌های توقف حذف می‌شوند. سپس ان‌گرام‌های یک تا چهار واژه‌ای شمرده می‌شوند. خط لوله از Spark NLP استفاده می‌کند و روی کل مجموعه‌داده اجرا می‌شود. ان‌گرام‌ها بر پایه‌ی شمار کاربران یکتا در هر روز و هر گروه رتبه‌بندی می‌شوند و ۱۰ ان‌گرام برتر رسم می‌شود. سپس دوره‌های دارای اوج‌های تند در پنجره‌های کوتاه‌تر بررسی می‌شوند. پایان‌نامه ان‌گرام را برگزید چون مدل‌های موضوعی مثل مدل‌های مبتنی بر BERT در این مقیاس در حافظه جا نمی‌شدند، و چون برای فارسی مدل پیش‌آموزش‌دیده و داده‌ی برچسب‌خورده کم است."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/wlf-propaganda/wlf-method.md
 #, no-wrap
 msgid "LLM-based analysis"
-msgstr ""
+msgstr "تحلیل مبتنی بر LLM"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"This part is separate from the Twitter data. It uses the SemEval 2023 Task 3"
-" persuasion technique dataset, which has news paragraphs in six languages."
-msgstr ""
+msgid "This part is separate from the Twitter data. It uses the SemEval 2023 Task 3 persuasion technique dataset, which has news paragraphs in six languages."
+msgstr "این بخش از داده‌ی توییتر جداست. از مجموعه‌داده‌ی شگردهای اقناع SemEval 2023 Task 3 استفاده می‌کند که بندهای خبری به شش زبان دارد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"GPT-3.5 wrote explanations for each labelled paragraph, with two prompts: "
-"one general, and one focused on targets and objectives."
-msgstr ""
+msgid "GPT-3.5 wrote explanations for each labelled paragraph, with two prompts: one general, and one focused on targets and objectives."
+msgstr "GPT-3.5 برای هر بند برچسب‌خورده، با دو دستور، توضیح نوشت: یکی عمومی و یکی متمرکز بر هدف‌ها و مقصودها."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-method.md
 msgid "Classes were balanced by random downsampling."
-msgstr ""
+msgstr "رده‌ها با کم‌نمونه‌گیری تصادفی متوازن شدند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"LLaMA 2 (chat variant) was fine-tuned on three prompt types: labels only, "
-"explanation, and objective. Training used one V100 GPU, a context length of "
-"1,024 tokens, batch size 16 and a learning rate of 2e-5."
-msgstr ""
+msgid "LLaMA 2 (chat variant) was fine-tuned on three prompt types: labels only, explanation, and objective. Training used one V100 GPU, a context length of 1,024 tokens, batch size 16 and a learning rate of 2e-5."
+msgstr "LLaMA 2 (نوع گفت‌وگو) روی سه نوع دستور تنظیم دقیق شد: فقط برچسب، توضیح، و مقصود. آموزش از یک GPU از نوع V100، طول بافت ۱٬۰۲۴ توکن، اندازه‌ی دسته‌ی ۱۶ و نرخ یادگیری 2e-5 استفاده کرد."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"Label predictions were scored with F1 micro and F1 macro by the SemEval "
-"organisers."
-msgstr ""
+msgid "Label predictions were scored with F1 micro and F1 macro by the SemEval organisers."
+msgstr "پیش‌بینی برچسب‌ها را برگزارکنندگان SemEval با F1 میکرو و F1 ماکرو سنجیدند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"The thesis also outlines a design for \"PropagandaTeacherGPT\", a model "
-"trained on human-written explanations for different audiences. This is a "
-"proposal, not an experiment."
-msgstr ""
+msgid "The thesis also outlines a design for \"PropagandaTeacherGPT\", a model trained on human-written explanations for different audiences. This is a proposal, not an experiment."
+msgstr "پایان‌نامه همچنین طرحی برای «PropagandaTeacherGPT» را شرح می‌دهد، مدلی که با توضیح‌های نوشته‌ی انسان برای مخاطب‌های مختلف آموزش دیده است. این یک پیشنهاد است، نه یک آزمایش."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
 #: projects/wlf-propaganda/wlf-method.md
 #, no-wrap
 msgid "An abandoned approach"
-msgstr ""
+msgstr "رویکردی رهاشده"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"The author also tried labelling tweets with a ChatGPT-assisted web tool, "
-"with human review. About 350 tweets were labelled in three weeks. The "
-"approach was dropped because it needs several labelers to agree, and there "
-"were not enough resources."
-msgstr ""
+msgid "The author also tried labelling tweets with a ChatGPT-assisted web tool, with human review. About 350 tweets were labelled in three weeks. The approach was dropped because it needs several labelers to agree, and there were not enough resources."
+msgstr "نویسنده برچسب‌گذاری توییت‌ها با یک ابزار وب مبتنی بر ChatGPT، همراه با بازبینی انسانی، را هم امتحان کرد. حدود ۳۵۰ توییت در سه هفته برچسب خورد. این رویکرد کنار گذاشته شد چون به توافق چند برچسب‌زن نیاز دارد و منابع کافی نبود."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/wlf-propaganda/wlf-method.md
 #, no-wrap
 msgid "Planned revisions for the paper"
-msgstr ""
+msgstr "بازنگری‌های برنامه‌ریزی‌شده برای مقاله"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-method.md
 msgid "These changes come from the author's own plan."
-msgstr ""
+msgstr "این تغییرها از طرح خود نویسنده می‌آیند."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '1. '
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"Collect or filter with neutral event terms (for example \"Mahsa Amini\" and "
-"the Persian slogan for Woman Life Freedom), and use partisan slogans only "
-"for labelling."
-msgstr ""
+msgid "Collect or filter with neutral event terms (for example \"Mahsa Amini\" and the Persian slogan for Woman Life Freedom), and use partisan slogans only for labelling."
+msgstr "گردآوری یا پالایش با واژه‌های خنثی برای رویدادها (مثلاً «مهسا امینی» و شعار فارسی زن زندگی آزادی)، و استفاده از شعارهای جناحی فقط برای برچسب‌گذاری."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '2. '
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"Report group proportions from the neutral subset, with the full data as a "
-"sensitivity check."
-msgstr ""
+msgid "Report group proportions from the neutral subset, with the full data as a sensitivity check."
+msgstr "گزارش سهم گروه‌ها از زیرمجموعه‌ی خنثی، با کل داده به‌عنوان بررسی حساسیت."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '3. '
 #: projects/wlf-propaganda/wlf-method.md
 msgid "Reconstruct the lost search terms from the data."
-msgstr ""
+msgstr "بازسازی واژه‌های جست‌وجوی ازدست‌رفته از روی داده."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '4. '
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"Label users by the share of their tweets with ideological hashtags, rather "
-"than a flat count."
-msgstr ""
+msgid "Label users by the share of their tweets with ideological hashtags, rather than a flat count."
+msgstr "برچسب‌گذاری کاربران بر پایه‌ی سهم توییت‌هایشان که هشتگ ایدئولوژیک دارند، نه شمار ساده."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '5. '
 #: projects/wlf-propaganda/wlf-method.md
-msgid ""
-"Score cluster contamination, and grid-search the usage threshold, the number"
-" of top hashtags and the clustering resolution."
-msgstr ""
+msgid "Score cluster contamination, and grid-search the usage threshold, the number of top hashtags and the clustering resolution."
+msgstr "امتیازدهی به آلودگی خوشه‌ها، و جست‌وجوی شبکه‌ای در آستانه‌ی استفاده، شمار هشتگ‌های برتر و وضوح خوشه‌بندی."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '6. '
 #: projects/wlf-propaganda/wlf-method.md
 msgid "Show the robustness of group proportions near the chosen settings."
-msgstr ""
+msgstr "نشان دادن پایداری سهم گروه‌ها در نزدیکی تنظیم‌های برگزیده."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '7. '
 #: projects/wlf-propaganda/wlf-method.md
 msgid "Detect bursts with a standard method such as Kleinberg's algorithm."
-msgstr ""
+msgstr "تشخیص جهش‌ها با یک روش استاندارد مانند الگوریتم کلاینبرگ."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '8. '
 #: projects/wlf-propaganda/wlf-method.md
 msgid "Hand-label a few hundred tweets to validate the hashtag labels."
-msgstr ""
+msgstr "برچسب‌گذاری دستی چند صد توییت برای اعتبارسنجی برچسب‌های هشتگ."
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-method.md
 #, no-wrap
-msgid ""
-"*Made with AI (model claude-sonnet-5-5) from [prompt "
-"04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet"
-" reviewed by a person · "
-"[history](https://ososcience.duckdns.org/git/osos/wlf-"
-"propaganda/commits/branch/main/paper/wlf-method.md) · [AI "
-"provenance](provenance.md)*\n"
-msgstr ""
+msgid "*Made with AI (model claude-sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main/paper/wlf-method.md) · [AI provenance](provenance.md)*\n"
+msgstr "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۴](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · هنوز توسط انسان بازبینی نشده · [تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-propaganda/commits/branch/main/paper/wlf-method.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
