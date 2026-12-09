@@ -3,7 +3,7 @@ title: "What is open science?"
 options:
   provenance:
     made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
-    prompt: provenance/prompts/PENDING.md
+    prompt: provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md
     human_reviewed: false
 ---
 

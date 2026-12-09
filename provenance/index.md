@@ -62,3 +62,4 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T19:40:55 | follow-up | Fold levels page into Q-001/D-001 record | (same worker) | [30-followup-1.md](prompts/30-followup-1.md) |
 | 2026-12-09T19:41:04 | follow-up | Answers are built from claims | (same worker) | [30-followup-2.md](prompts/30-followup-2.md) |
 | 2026-12-09T19:41:21 | follow-up | Reorder TOC: prerequisites before vision | (same worker) | [30-followup-3.md](prompts/30-followup-3.md) |
+| 2026-12-09T19:48:49 | task | W5: basics path, retire tabs/Learn, vision | sonnet | [31-w5-basics-path-retire-tabs-learn-vision.md](prompts/31-w5-basics-path-retire-tabs-learn-vision.md) |

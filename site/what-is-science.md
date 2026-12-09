@@ -3,7 +3,7 @@ title: "What is science?"
 options:
   provenance:
     made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
-    prompt: provenance/prompts/PENDING.md
+    prompt: provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md
     human_reviewed: false
 ---
 
@@ -41,7 +41,7 @@ Next year you try again with a new kind of soil. Now the evening plants do bette
 
 That is not a failure. It is science working. Science does not promise final truth. It gives the best answer the evidence supports today, and it changes when the evidence changes.
 
-A real example: for many years doctors thought stomach ulcers were caused by stress. Then two researchers showed a bacterium was the cause, and the advice changed.
+A real example: for many years doctors thought stomach ulcers were caused by stress. Then two researchers, Barry Marshall and Robin Warren, showed that a bacterium was the cause. Other doctors doubted them at first, until the evidence piled up. The advice changed, and in 2005 they received the Nobel Prize ([source](https://www.nobelprize.org/prizes/medicine/2005/press-release/)).
 
 ## What this means for you
 
