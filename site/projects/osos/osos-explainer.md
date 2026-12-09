@@ -46,4 +46,4 @@ You should not have to take anyone's word for it. On OSOS you can see how an ans
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-sonnet-5-5) from [prompt record pending](/provenance/prompts/PENDING.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-explainer.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-sonnet-5-5) from prompt record pending · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-explainer.md) · [AI provenance](provenance.md)*

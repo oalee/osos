@@ -2974,6 +2974,20 @@ msgid ""
 " section 8"
 msgstr ""
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Implemented by: [commits mentioning "
+#| "D-006](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006)"
+msgid ""
+"Implemented by: partly implemented in commit "
+"[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)"
+msgstr ""
+"پیاده‌سازی: [کامیت‌هایی که D-006 را نام "
+"می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006)"
+
 #. type: Bullet: '  - '
 #: decisions.md
 msgid ""
