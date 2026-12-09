@@ -3,7 +3,7 @@ title: "Wiki: main scientific topics"
 options:
   provenance:
     made_by: "AI: claude-opus-5-5 (index); page summaries quoted from Wikipedia"
-    prompt: provenance/prompts/PENDING.md
+    prompt: provenance/prompts/40-opus-wiki-import-proposal-seed.md
     human_reviewed: false
 ---
 

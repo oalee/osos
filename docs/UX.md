@@ -847,7 +847,7 @@ SVG: [ux-wireframes/landing-phone.svg](ux-wireframes/landing-phone.svg) · item 
 
 ```
 ┌─────────────────────────────────────┐
-│ OSOS                 [ 🔍 ]  [ ≡ ]  │
+│ OSOS               [ Find ]  [ ≡ ]  │
 ├─────────────────────────────────────┤
 │ Knowledge that anyone can find,     │
 │ understand, check and add to.       │

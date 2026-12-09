@@ -358,3 +358,47 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > its fine its only shared iwth a few known indviduals, dont worry for now
 
+**2026-12-09T21:50:03**
+
+> please tell me projects and differnte UIs and ways to access em are in plan to be done and then explain to me what is the project
+
+**2026-12-09T21:50:37**
+
+> like make differnet user stories, do proper UX
+
+**2026-12-09T21:51:35**
+
+> i want in the platform to be like one part ish wiki, and fill everytrhing scientic frim wiki there so map would be populated and also ideas/educations (but like queue those with cost analys, jsut do a few main subjects like we talked before)
+
+**2026-12-09T21:52:20**
+
+> so this is an idea for the project u get it?
+
+**2026-12-09T21:53:28**
+
+> import like top 100 topics and categoreis (scientifcially). you also know that like a project propsoal has pages, explainations deets
+
+**2026-12-09T21:53:38**
+
+> supported by claims
+
+**2026-12-09T21:55:33**
+
+> thats good but also linear wyas and other ways of visualizations are needed, the best possible for our goal (so we have a GOAL, something we want, and propsoals and ways for that goal). Like it would be greate to visualize the progression of different sceintific ideas on a topic (current graph play doesnt do that)
+
+**2026-12-09T21:56:55**
+
+> goal is accessible knowledge, so we do R&D and try different ways, to make that happen, with great UX, like imagine user stories,
+
+**2026-12-09T21:57:46**
+
+> the graph has too much deetails and is too much atm, maybe zoom through up and down idk
+
+**2026-12-09T22:00:05**
+
+> also reimagine the whole UX and landing page and re-evaluate all parts
+
+**2026-12-09T22:01:41**
+
+> like i dont know if MyST is the best soltuon for this thing we want? maybe more wikipedia like? but dont be biased based only on me
+

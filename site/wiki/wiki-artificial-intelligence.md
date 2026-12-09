@@ -4,7 +4,7 @@ license: CC-BY-SA-4.0
 options:
   provenance:
     made_by: "Wikipedia contributors (quoted lead summary); AI: claude-opus-5-5 (plain version, page assembly)"
-    prompt: provenance/prompts/PENDING.md
+    prompt: provenance/prompts/40-opus-wiki-import-proposal-seed.md
     human_reviewed: false
   wiki:
     source: "https://en.wikipedia.org/w/index.php?title=Artificial_intelligence&oldid=1390429593"

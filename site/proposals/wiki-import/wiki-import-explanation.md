@@ -3,7 +3,7 @@ title: "Import scientific knowledge from Wikipedia: plain explanation"
 options:
   provenance:
     made_by: "AI: claude-opus-5-5"
-    prompt: provenance/prompts/PENDING.md
+    prompt: provenance/prompts/40-opus-wiki-import-proposal-seed.md
     human_reviewed: false
 ---
 

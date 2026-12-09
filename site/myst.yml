@@ -77,8 +77,208 @@ project:
               children:
                 - title: "Label the WLF tweet dataset"
                   file: proposals/wlf-labelling.md
+            - title: "Import scientific knowledge from Wikipedia"
+              file: proposals/wiki-import/wiki-import.md
+              children:
+                - file: proposals/wiki-import/wiki-import-explanation.md
+                - file: proposals/wiki-import/wiki-import-details.md
             - title: "Digital democracy under dictatorship: Iran"
               file: proposals/digital-democracy-iran.md
+    - title: "Wiki"
+      file: wiki.md
+      children:
+        - file: wiki/wiki-anthropology.md
+          hidden: true
+        - file: wiki/wiki-applied-sciences.md
+          hidden: true
+        - file: wiki/wiki-argumentation.md
+          hidden: true
+        - file: wiki/wiki-artificial-intelligence.md
+          hidden: true
+        - file: wiki/wiki-astronomy.md
+          hidden: true
+        - file: wiki/wiki-authoritarianism.md
+          hidden: true
+        - file: wiki/wiki-biology.md
+          hidden: true
+        - file: wiki/wiki-chemistry.md
+          hidden: true
+        - file: wiki/wiki-citizen-science.md
+          hidden: true
+        - file: wiki/wiki-civic-education.md
+          hidden: true
+        - file: wiki/wiki-civic-tech.md
+          hidden: true
+        - file: wiki/wiki-climatology.md
+          hidden: true
+        - file: wiki/wiki-cognitive-biases.md
+          hidden: true
+        - file: wiki/wiki-cognitive-load.md
+          hidden: true
+        - file: wiki/wiki-cognitive-science.md
+          hidden: true
+        - file: wiki/wiki-communication-studies.md
+          hidden: true
+        - file: wiki/wiki-computational-propaganda.md
+          hidden: true
+        - file: wiki/wiki-computational-social-science.md
+          hidden: true
+        - file: wiki/wiki-computer-science.md
+          hidden: true
+        - file: wiki/wiki-critical-thinking.md
+          hidden: true
+        - file: wiki/wiki-data-annotation.md
+          hidden: true
+        - file: wiki/wiki-deliberative-democracy.md
+          hidden: true
+        - file: wiki/wiki-deliberative-polling.md
+          hidden: true
+        - file: wiki/wiki-democracy.md
+          hidden: true
+        - file: wiki/wiki-digital-authoritarianism.md
+          hidden: true
+        - file: wiki/wiki-digital-democracy.md
+          hidden: true
+        - file: wiki/wiki-disinformation.md
+          hidden: true
+        - file: wiki/wiki-earth-sciences.md
+          hidden: true
+        - file: wiki/wiki-ecology.md
+          hidden: true
+        - file: wiki/wiki-economics.md
+          hidden: true
+        - file: wiki/wiki-education.md
+          hidden: true
+        - file: wiki/wiki-educational-sciences.md
+          hidden: true
+        - file: wiki/wiki-engineering.md
+          hidden: true
+        - file: wiki/wiki-epistemology.md
+          hidden: true
+        - file: wiki/wiki-ethics.md
+          hidden: true
+        - file: wiki/wiki-evidence.md
+          hidden: true
+        - file: wiki/wiki-evolution.md
+          hidden: true
+        - file: wiki/wiki-explainable-ai.md
+          hidden: true
+        - file: wiki/wiki-feminism.md
+          hidden: true
+        - file: wiki/wiki-formal-sciences.md
+          hidden: true
+        - file: wiki/wiki-genetics.md
+          hidden: true
+        - file: wiki/wiki-geography.md
+          hidden: true
+        - file: wiki/wiki-history.md
+          hidden: true
+        - file: wiki/wiki-humanities.md
+          hidden: true
+        - file: wiki/wiki-hypothesis.md
+          hidden: true
+        - file: wiki/wiki-information-retrieval.md
+          hidden: true
+        - file: wiki/wiki-inter-annotator-agreement.md
+          hidden: true
+        - file: wiki/wiki-internet-research-ethics.md
+          hidden: true
+        - file: wiki/wiki-iranian-studies.md
+          hidden: true
+        - file: wiki/wiki-knowledge-graphs.md
+          hidden: true
+        - file: wiki/wiki-large-language-models.md
+          hidden: true
+        - file: wiki/wiki-law.md
+          hidden: true
+        - file: wiki/wiki-linguistics.md
+          hidden: true
+        - file: wiki/wiki-logic.md
+          hidden: true
+        - file: wiki/wiki-logical-fallacies.md
+          hidden: true
+        - file: wiki/wiki-machine-learning.md
+          hidden: true
+        - file: wiki/wiki-mathematics.md
+          hidden: true
+        - file: wiki/wiki-media-literacy.md
+          hidden: true
+        - file: wiki/wiki-medicine.md
+          hidden: true
+        - file: wiki/wiki-multimedia-learning.md
+          hidden: true
+        - file: wiki/wiki-natural-language-processing.md
+          hidden: true
+        - file: wiki/wiki-natural-sciences.md
+          hidden: true
+        - file: wiki/wiki-neuroscience.md
+          hidden: true
+        - file: wiki/wiki-open-access.md
+          hidden: true
+        - file: wiki/wiki-open-data.md
+          hidden: true
+        - file: wiki/wiki-open-science.md
+          hidden: true
+        - file: wiki/wiki-open-source.md
+          hidden: true
+        - file: wiki/wiki-peer-review.md
+          hidden: true
+        - file: wiki/wiki-persuasion.md
+          hidden: true
+        - file: wiki/wiki-philosophy-of-science.md
+          hidden: true
+        - file: wiki/wiki-philosophy.md
+          hidden: true
+        - file: wiki/wiki-physics.md
+          hidden: true
+        - file: wiki/wiki-plain-language.md
+          hidden: true
+        - file: wiki/wiki-polis.md
+          hidden: true
+        - file: wiki/wiki-political-science.md
+          hidden: true
+        - file: wiki/wiki-prebunking.md
+          hidden: true
+        - file: wiki/wiki-privacy.md
+          hidden: true
+        - file: wiki/wiki-propaganda.md
+          hidden: true
+        - file: wiki/wiki-psychology.md
+          hidden: true
+        - file: wiki/wiki-public-health.md
+          hidden: true
+        - file: wiki/wiki-quantum-mechanics.md
+          hidden: true
+        - file: wiki/wiki-replication.md
+          hidden: true
+        - file: wiki/wiki-research-ethics.md
+          hidden: true
+        - file: wiki/wiki-science-communication.md
+          hidden: true
+        - file: wiki/wiki-science.md
+          hidden: true
+        - file: wiki/wiki-scientific-method.md
+          hidden: true
+        - file: wiki/wiki-social-bots.md
+          hidden: true
+        - file: wiki/wiki-social-media.md
+          hidden: true
+        - file: wiki/wiki-social-movements.md
+          hidden: true
+        - file: wiki/wiki-social-network-analysis.md
+          hidden: true
+        - file: wiki/wiki-social-sciences.md
+          hidden: true
+        - file: wiki/wiki-sociology.md
+          hidden: true
+        - file: wiki/wiki-statistics.md
+          hidden: true
+        - file: wiki/wiki-theory.md
+          hidden: true
+        - file: wiki/wiki-version-control.md
+          hidden: true
+        - file: wiki/wiki-woman-life-freedom.md
+          hidden: true
     - title: "Ideas & decisions"
       file: decisions.md
     - title: "Explore"

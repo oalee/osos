@@ -1,0 +1,22 @@
+---
+timestamp: 2026-12-09T21:50:57
+kind: task
+description: Fable: UX research, user stories
+worker_model: fable
+coordinator_model: claude-opus-5-5
+redactions: local paths; personal names and identifying words
+---
+
+You are the lead UX designer for OSOS (Open Source Open Science). The author asked: "make different user stories, do proper UX". They have repeatedly rejected bad UX today (click-through level tabs, a separate Learn app, decorative images, project sidebars, card grids that don't scale, static map screenshots, vision before prerequisites). Do a proper UX foundation for the whole system. Write ONE file: <repo>/docs/UX.md. Do not edit anything else, do not build or publish.
+
+READ FIRST: <repo>/docs/DESIGN.md (binding system design; esp. 1, 1a layers, 3, 4, 5, 5a, 6, 6a, 7, 8, 9), <repo>/provenance/direction.md (all author messages, verbatim — the source of intent), site/decisions.md (D-001 levels method with test-reader profiles P1–P7), and look at the live site https://ososcience.duckdns.org/en/ , /en/decisions/ , /en/video-explanations/ , /explore/ (the Explorer is being updated right now; judge intent and structure).
+
+docs/UX.md must contain (concise, practical, no filler; tables where they help):
+1. **Method** — how this UX was made (proto-personas from the author's direction and published audience research, NOT yet validated with real users — say so), and how it will be validated (5-second tests, first-click tests, task-based usability tests with 5 users per persona; what counts as pass). Cite 2–4 real sources you verify (e.g. Nielsen Norman Group on 5 users / proto-personas / first-click; Cooper on personas; Mayer for learning) with URLs.
+2. **Personas (6–8 proto-personas)** spanning the layers: e.g. curious non-expert adult with low digital skill (the "grandma"), a teenager/student, a non-technical social scientist (author/reviewer), a computational researcher, the supervisor reviewing a paper, a citizen who wants to be heard on an issue (deliberation), a developer/contributor, a journalist/fact-checker, an AI assistant via MCP (machine persona). Each: goal, context/device, knowledge, frustrations, what success looks like, which layer is their main way in. Keep each short.
+3. **User stories** — grouped by layer (wiki, Git/history, collaborative writing, education, exploration/map, deliberation, proposals, finances/transparency, machines) in the form "As <persona>, I want <goal>, so that <reason>", each with 2–4 testable acceptance criteria (Given/When/Then or checklist) and a priority (Now / Next / Later) and status vs the live site (exists / partial / missing). ~40–60 stories total, prioritising the core flows the author named: find the paper; understand a topic from the basics at my level (length/difficulty reader setting); see how a decision was made; see history/versions of anything; explore how ideas connect and watch progress over time; find projects by topic at scale (10,000 projects); propose an idea easily (no expertise); write and review a paper with my supervisor; see costs; discuss an issue and be heard; an AI assistant finds and cites things.
+4. **Key user journeys** (5–7) as step-by-step flows across layers from entry point to success, marking where the current site breaks (concrete, with URLs). Include: a grandma reaching "what is propaganda and why it matters" from a shared link; the supervisor reviewing the WLF paper; a social scientist proposing a project; a citizen following the democracy → bug → digital democracy chain and joining a discussion; a developer finding the technical decision behind a feature; someone watching the idea map evolve.
+5. **Information architecture & navigation model** derived from the stories (what is a place vs an item; landing page as connector with global search; how each item has one identity across layers and links to its other views; how the reader setting for length/difficulty works on the same article — exact interaction proposal, accessible, remembered, never a gate). Flag any conflict with DESIGN.md and propose the change.
+6. **UX acceptance checks** for releases (measurable: tasks, success rates, time-on-task targets, click limits, mobile 375px, accessibility WCAG 2.2 AA basics, both languages later) and a lightweight way to run them with the author's friends now.
+7. **Top 10 gaps to fix next**, ordered, each linked to story IDs.
+Give every persona and story an ID (P-x, US-x) so workers can reference them. Report back a 10-line summary and the file path.
