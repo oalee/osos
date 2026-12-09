@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1080" viewBox="0 0 1080 1080" lang="en"><defs><marker id="a1B1F24" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B1F24"/></marker><marker id="a0F766E" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker><marker id="a5B6470" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6470"/></marker></defs><rect width="1080" height="1080" fill="#FAFAF8"/><rect x="92" y="96" width="110" height="10" rx="0" fill="#0F766E"/>
+<text x="92" y="180" font-family="Inter" font-size="34" font-weight="600" fill="#5B6470" text-anchor="start">Open Source Open Science platform</text>
+<text x="92" y="410" font-family="Inter" font-size="210" font-weight="700" fill="#0F766E" text-anchor="start">OSOS</text>
+<text x="92" y="570" font-family="Inter" font-size="62" font-weight="700" fill="#1B1F24" text-anchor="start">Research is written, reviewed,</text>
+<text x="92" y="652" font-family="Inter" font-size="62" font-weight="700" fill="#1B1F24" text-anchor="start">explained and reproduced</text>
+<text x="92" y="734" font-family="Inter" font-size="62" font-weight="700" fill="#1B1F24" text-anchor="start">in the open.</text>
+<rect x="92" y="830" width="896" height="3" rx="0" fill="#BFC5CE"/>
+<text x="92" y="900" font-family="Inter" font-size="34" font-weight="400" fill="#5B6470" text-anchor="start">A collaborative workspace for researchers.</text>
+<text x="92" y="948" font-family="Inter" font-size="34" font-weight="400" fill="#5B6470" text-anchor="start">A public education site for everyone.</text></svg>

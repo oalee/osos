@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="640" viewBox="0 0 1280 640" lang="fa"><defs><marker id="a1B1F24" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B1F24"/></marker><marker id="a0F766E" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker><marker id="a5B6470" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6470"/></marker></defs><rect width="1280" height="640" fill="#FAFAF8"/><rect x="1090" y="70" width="90" height="10" rx="0" fill="#0F766E"/>
+<text x="1180" y="170" font-family="Vazirmatn" font-size="48" font-weight="700" fill="#1B1F24" text-anchor="start" direction="rtl">شش لایه یک ایده</text>
+<text x="1180" y="480" font-family="Vazirmatn" font-size="26" font-weight="400" fill="#5B6470" text-anchor="start" direction="rtl">عموم لایه‌های بالا را می‌خوانند.</text>
+<text x="1180" y="518" font-family="Vazirmatn" font-size="26" font-weight="400" fill="#5B6470" text-anchor="start" direction="rtl">پژوهشگران عمیق‌تر می‌روند.</text>
+<circle cx="612" cy="98" r="28" fill="#0F766E"/>
+<text x="612" y="110" font-family="Vazirmatn" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">۱</text>
+<text x="560" y="110" font-family="Vazirmatn" font-size="36" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">یک‌جمله</text>
+<circle cx="612" cy="188" r="28" fill="#0F766E"/>
+<text x="612" y="200" font-family="Vazirmatn" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">۲</text>
+<text x="560" y="200" font-family="Vazirmatn" font-size="36" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">توضیح‌نامه</text>
+<circle cx="612" cy="278" r="28" fill="#1B1F24"/>
+<text x="612" y="290" font-family="Vazirmatn" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">۳</text>
+<text x="560" y="290" font-family="Vazirmatn" font-size="36" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">مقاله کامل</text>
+<circle cx="612" cy="368" r="28" fill="#1B1F24"/>
+<text x="612" y="380" font-family="Vazirmatn" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">۴</text>
+<text x="560" y="380" font-family="Vazirmatn" font-size="36" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">روش و آزمایش‌ها</text>
+<circle cx="612" cy="458" r="28" fill="#1B1F24"/>
+<text x="612" y="470" font-family="Vazirmatn" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">۵</text>
+<text x="560" y="470" font-family="Vazirmatn" font-size="36" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">داده و کد</text>
+<circle cx="612" cy="548" r="28" fill="#1B1F24"/>
+<text x="612" y="560" font-family="Vazirmatn" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">۶</text>
+<text x="560" y="560" font-family="Vazirmatn" font-size="36" font-weight="600" fill="#1B1F24" text-anchor="start" direction="rtl">گزارش فرایند</text></svg>

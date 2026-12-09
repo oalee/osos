@@ -1,0 +1,52 @@
+@import url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css");
+
+.rtl {
+  direction: rtl;
+  text-align: right;
+  font-family: Vazirmatn, Tahoma, sans-serif;
+  line-height: 1.9;
+}
+
+.rtl ul,
+.rtl ol {
+  padding-right: 1.5em;
+  padding-left: 0;
+  margin-right: 0;
+}
+
+.rtl li {
+  text-align: right;
+}
+
+.rtl table {
+  direction: rtl;
+}
+
+.rtl th,
+.rtl td {
+  text-align: right;
+}
+
+.rtl [role="tablist"],
+.rtl .tab-set,
+.rtl .tab-set > label {
+  direction: rtl;
+}
+
+.rtl [role="tab"],
+.rtl .tab-label {
+  font-family: Vazirmatn, Tahoma, sans-serif;
+}
+
+.rtl pre,
+.rtl code {
+  direction: ltr;
+  text-align: left;
+}
+
+.rtl blockquote {
+  border-right: 4px solid currentColor;
+  border-left: 0;
+  padding-right: 1em;
+  padding-left: 0;
+}

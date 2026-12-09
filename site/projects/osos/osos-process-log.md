@@ -1,0 +1,25 @@
+# Process log
+
+What has actually happened on project #0, newest first.
+
+| Date | What happened |
+| --- | --- |
+| 2026-12-09 | Contribute page, draft authorship rule and code of conduct v0.1 drafted. |
+| 2026-12-09 | Public site skeleton built with MyST. |
+| 2026-12-09 | ORCID login confirmed as supported by Fidus Writer's login system. It needs an ORCID API client ID once the editor is hosted. |
+| 2026-12-09 | Fidus Writer 4.1.23 installed locally for testing. |
+| 2026-12-09 | Decision: comments and suggestions live inside the editor. |
+| 2026-12-09 | Decision: reviewers sign in with email or ORCID and never need GitHub. |
+| 2026-12-09 | Tool research done. Fidus Writer chosen as the editor candidate. PubPub ruled out because its legacy service becomes read-only after 31 Dec 2026. MyST chosen for the public site. |
+| 2026-12-09 | Design document for project #0 written. |
+
+## Open questions
+
+- [ ] **Citations:** can a reader cite a single section or experiment, not just a version? Should a substantial review get its own DOI, as open peer review journals do?
+- [ ] **Authorship rule:** what contribution turns a reviewer into a co-author? Base it on CRediT roles and publish it before inviting anyone.
+- [ ] **Journal policy:** do the target journals accept a public draft (preprint) and an open review history? Check before the draft goes public; until then, keep the workspace private and the public site limited to project #0.
+- [ ] **ORCID login:** does Fidus Writer's login system support it as configured?
+- [ ] **Identity:** the pseudonym plan in the Openroot roadmap still applies. How does a pseudonymous author fit with ORCID and journal authorship?
+- [ ] **Hosting:** where does the server run, who pays, and what is the backup plan?
+- [ ] **Certainty ratings:** who assigns them, how are raters chosen, and how is the rating protected from gaming and from pressure by any camp?
+- [ ] **Name:** keep OSOS as the working name, or choose a public name now?

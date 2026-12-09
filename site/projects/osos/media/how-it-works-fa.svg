@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="740" viewBox="0 0 1200 740" lang="fa"><defs><marker id="a1B1F24" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B1F24"/></marker><marker id="a0F766E" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker><marker id="a5B6470" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6470"/></marker></defs><rect width="1200" height="740" fill="#FAFAF8"/><text x="1160" y="62" font-family="Vazirmatn" font-size="38" font-weight="700" fill="#1B1F24" text-anchor="start" direction="rtl">OSOS چگونه کار می‌کند</text>
+<rect x="1090" y="80" width="70" height="5" rx="0" fill="#0F766E"/>
+<text x="1160" y="118" font-family="Vazirmatn" font-size="19" font-weight="400" fill="#5B6470" text-anchor="start" direction="rtl">ویرایشگر، سپس سابقه عمومی، سپس سایت عمومی. آزمایش‌ها و آرشیو به سابقه متصل‌اند.</text>
+<rect x="945" y="330" width="225" height="135" rx="12" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<text x="1057.5" y="360" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">نویسنده‌ها، هم‌نویسنده‌ها</text>
+<text x="1057.5" y="383" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">و داوران</text>
+<text x="1057.5" y="410" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">حساب کاربری لازم است،</text>
+<text x="1057.5" y="429" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">نه گیت‌هاب</text>
+<rect x="640" y="330" width="225" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<text x="752.5" y="360" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">ویرایشگر فضای کار</text>
+<text x="752.5" y="383" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">(Fidus Writer)</text>
+<text x="752.5" y="410" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">نگارش همزمان، نظرها،</text>
+<text x="752.5" y="429" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">پیشنهادها</text>
+<text x="752.5" y="448" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">ورود با ایمیل یا ORCID</text>
+<rect x="335" y="330" width="225" height="135" rx="12" fill="#0F766E" stroke="#0F766E" stroke-width="2"/>
+<text x="447.5" y="360" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">سابقه عمومی</text>
+<text x="447.5" y="383" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">(مخزن Git)</text>
+<text x="447.5" y="410" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#D6ECE9" text-anchor="middle" direction="rtl">هر نسخه، نظر</text>
+<text x="447.5" y="429" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#D6ECE9" text-anchor="middle" direction="rtl">و تصمیم</text>
+<rect x="30" y="330" width="225" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<text x="142.5" y="360" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">سایت آموزشی عمومی</text>
+<text x="142.5" y="387" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">ساخته‌شده با MyST یا Quarto</text>
+<text x="142.5" y="406" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">توضیح‌نامه، مقاله،</text>
+<text x="142.5" y="425" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">آزمایش‌ها، گزارش</text>
+<rect x="335" y="150" width="225" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<text x="447.5" y="180" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">آرشیو Zenodo</text>
+<text x="447.5" y="207" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">یک DOI برای هر</text>
+<text x="447.5" y="226" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">نسخه منتشرشده</text>
+<rect x="335" y="520" width="225" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<text x="447.5" y="550" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">اجرای آزمایش‌ها</text>
+<text x="447.5" y="577" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">نوت‌بوک‌ها خودکار</text>
+<text x="447.5" y="596" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">دوباره اجرا می‌شوند (CI)</text>
+<text x="447.5" y="615" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">کد-به-داده برای</text>
+<text x="447.5" y="634" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">داده‌های خصوصی</text>
+<rect x="30" y="520" width="225" height="135" rx="12" fill="#FFFFFF" stroke="#1B1F24" stroke-width="2"/>
+<text x="142.5" y="550" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">یادگیرندگان عمومی</text>
+<text x="142.5" y="577" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">برای خواندن</text>
+<text x="142.5" y="596" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">حساب لازم نیست</text>
+<path d="M939,397.5 L871,397.5" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<text x="905.0" y="368.5" font-family="Vazirmatn" font-size="15" font-weight="600" fill="#5B6470" text-anchor="middle" direction="rtl">نوشتن، نظر،</text>
+<text x="905.0" y="385.5" font-family="Vazirmatn" font-size="15" font-weight="600" fill="#5B6470" text-anchor="middle" direction="rtl">پیشنهاد</text>
+<path d="M634,397.5 L566,397.5" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<text x="600.0" y="351.5" font-family="Vazirmatn" font-size="15" font-weight="600" fill="#5B6470" text-anchor="middle" direction="rtl">خروجی</text>
+<text x="600.0" y="368.5" font-family="Vazirmatn" font-size="15" font-weight="600" fill="#5B6470" text-anchor="middle" direction="rtl">هنگام</text>
+<text x="600.0" y="385.5" font-family="Vazirmatn" font-size="15" font-weight="600" fill="#5B6470" text-anchor="middle" direction="rtl">انتشار</text>
+<path d="M329,397.5 L261,397.5" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<text x="295.0" y="368.5" font-family="Vazirmatn" font-size="15" font-weight="600" fill="#5B6470" text-anchor="middle" direction="rtl">بازسازی</text>
+<text x="295.0" y="385.5" font-family="Vazirmatn" font-size="15" font-weight="600" fill="#5B6470" text-anchor="middle" direction="rtl">سایت</text>
+<path d="M447.5,324 L447.5,291" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<text x="433.5" y="308" font-family="Vazirmatn" font-size="15" font-weight="600" fill="#5B6470" text-anchor="start" direction="rtl">انتشار</text>
+<path d="M447.5,514 L447.5,471" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<text x="433.5" y="489" font-family="Vazirmatn" font-size="15" font-weight="600" fill="#5B6470" text-anchor="start" direction="rtl">نتایج</text>
+<path d="M142.5,471 L142.5,514" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<text x="128.5" y="485" font-family="Vazirmatn" font-size="15" font-weight="600" fill="#5B6470" text-anchor="start" direction="rtl">خواندن،</text>
+<text x="128.5" y="502" font-family="Vazirmatn" font-size="15" font-weight="600" fill="#5B6470" text-anchor="start" direction="rtl">پرسیدن</text>
+<rect x="300" y="686" width="600" height="44" rx="22" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"/>
+<text x="600" y="716" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#0F766E" text-anchor="middle" direction="rtl">برای خواندن سایت عمومی حساب کاربری لازم نیست</text></svg>

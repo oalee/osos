@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="640" viewBox="0 0 1280 640" lang="en"><defs><marker id="a1B1F24" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B1F24"/></marker><marker id="a0F766E" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker><marker id="a5B6470" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6470"/></marker></defs><rect width="1280" height="640" fill="#FAFAF8"/><rect x="100" y="50" width="90" height="10" rx="0" fill="#0F766E"/>
+<text x="100" y="135" font-family="Inter" font-size="48" font-weight="700" fill="#1B1F24" text-anchor="start">OSOS is open science</text>
+<rect x="100" y="189" width="8" height="120" rx="0" fill="#0F766E"/>
+<text x="132" y="233" font-family="Inter" font-size="40" font-weight="700" fill="#1B1F24" text-anchor="start">Free to read</text>
+<text x="132" y="277" font-family="Inter" font-size="27" font-weight="400" fill="#5B6470" text-anchor="start">No paywall. Papers, explainers, code and data</text>
+<text x="132" y="311" font-family="Inter" font-size="27" font-weight="400" fill="#5B6470" text-anchor="start">are free to read and reuse under open licences.</text>
+<rect x="100" y="329" width="8" height="120" rx="0" fill="#0F766E"/>
+<text x="132" y="373" font-family="Inter" font-size="40" font-weight="700" fill="#1B1F24" text-anchor="start">See how it was made</text>
+<text x="132" y="417" font-family="Inter" font-size="27" font-weight="400" fill="#5B6470" text-anchor="start">See who reviewed it, which problems were</text>
+<text x="132" y="451" font-family="Inter" font-size="27" font-weight="400" fill="#5B6470" text-anchor="start">found, and how they were fixed.</text>
+<rect x="100" y="469" width="8" height="120" rx="0" fill="#0F766E"/>
+<text x="132" y="513" font-family="Inter" font-size="40" font-weight="700" fill="#1B1F24" text-anchor="start">Anyone can contribute</text>
+<text x="132" y="557" font-family="Inter" font-size="27" font-weight="400" fill="#5B6470" text-anchor="start">From a comment to co-authorship.</text>
+<text x="132" y="591" font-family="Inter" font-size="27" font-weight="400" fill="#5B6470" text-anchor="start">Every contribution is credited.</text></svg>

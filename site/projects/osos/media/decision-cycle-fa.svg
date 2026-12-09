@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="700" viewBox="0 0 1200 700" lang="fa"><defs><marker id="a1B1F24" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B1F24"/></marker><marker id="a0F766E" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker><marker id="a5B6470" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6470"/></marker></defs><rect width="1200" height="700" fill="#FAFAF8"/><text x="1160" y="62" font-family="Vazirmatn" font-size="38" font-weight="700" fill="#1B1F24" text-anchor="start" direction="rtl">چرخه تصمیم‌گیری</text>
+<rect x="1090" y="80" width="70" height="5" rx="0" fill="#0F766E"/>
+<text x="1160" y="118" font-family="Vazirmatn" font-size="19" font-weight="400" fill="#5B6470" text-anchor="start" direction="rtl">چشم‌انداز بلندمدت: هر تصمیم از این چرخه می‌گذرد؛ برگرفته از vTaiwan.</text>
+<rect x="970" y="235" width="200" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<circle cx="1070.0" cy="263" r="16" fill="#1B1F24"/>
+<text x="1070.0" y="269" font-family="Vazirmatn" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">۱</text>
+<text x="1070.0" y="309" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">تعریف مسئله</text>
+<text x="1070.0" y="333" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">عبارت‌بندی بی‌طرف</text>
+<rect x="735" y="235" width="200" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<circle cx="835.0" cy="263" r="16" fill="#1B1F24"/>
+<text x="835.0" y="269" font-family="Vazirmatn" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">۲</text>
+<text x="835.0" y="309" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">نقشه نظرها</text>
+<text x="835.0" y="333" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">Pol.is،</text>
+<text x="835.0" y="352" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">نقاط مشترک</text>
+<rect x="500" y="235" width="200" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<circle cx="600.0" cy="263" r="16" fill="#1B1F24"/>
+<text x="600.0" y="269" font-family="Vazirmatn" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">۳</text>
+<text x="600.0" y="309" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">پیشنهاد</text>
+<text x="600.0" y="333" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">ایده‌های قابل انشعاب،</text>
+<text x="600.0" y="352" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">شواهد</text>
+<rect x="265" y="235" width="200" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<circle cx="365.0" cy="263" r="16" fill="#1B1F24"/>
+<text x="365.0" y="269" font-family="Vazirmatn" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">۴</text>
+<text x="365.0" y="309" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">گفت‌وگوی سنجیده</text>
+<text x="365.0" y="333" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">نقشه‌های استدلال،</text>
+<text x="365.0" y="352" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">پل‌زنی</text>
+<rect x="30" y="235" width="200" height="135" rx="12" fill="#0F766E" stroke="#0F766E" stroke-width="2"/>
+<circle cx="130.0" cy="263" r="16" fill="#FFFFFF"/>
+<text x="130.0" y="269" font-family="Vazirmatn" font-size="17" font-weight="700" fill="#0F766E" text-anchor="middle" direction="rtl">۵</text>
+<text x="130.0" y="309" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">تصمیم</text>
+<text x="130.0" y="333" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#D6ECE9" text-anchor="middle" direction="rtl">پذیرفتن آنچه همه</text>
+<text x="130.0" y="352" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#D6ECE9" text-anchor="middle" direction="rtl">گروه‌ها حمایت می‌کنند</text>
+<rect x="30" y="450" width="200" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<circle cx="130.0" cy="478" r="16" fill="#1B1F24"/>
+<text x="130.0" y="484" font-family="Vazirmatn" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">۶</text>
+<text x="130.0" y="524" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">اجرا</text>
+<text x="130.0" y="548" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">پیشنهاد تأمین‌مالی‌شده،</text>
+<text x="130.0" y="567" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">پرداخت مرحله‌به‌مرحله</text>
+<rect x="265" y="450" width="200" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<circle cx="365.0" cy="478" r="16" fill="#1B1F24"/>
+<text x="365.0" y="484" font-family="Vazirmatn" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" direction="rtl">۷</text>
+<text x="365.0" y="524" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle" direction="rtl">مرور</text>
+<text x="365.0" y="548" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">انتشار نتایج،</text>
+<text x="365.0" y="567" font-family="Vazirmatn" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle" direction="rtl">از جمله شکست‌ها</text>
+<path d="M966,302.5 L939,302.5" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<path d="M731,302.5 L704,302.5" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<path d="M496,302.5 L469,302.5" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<path d="M261,302.5 L234,302.5" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<path d="M130.0,374 L130.0,446" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<path d="M234,517.5 L261,517.5" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<path d="M130.0,231 L130.0,200 L600.0,200 L600.0,231" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a0F766E)"/>
+<text x="365.0" y="170" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#0F766E" text-anchor="middle" direction="rtl">توافق گسترده‌ای حاصل نشد:</text>
+<text x="365.0" y="191" font-family="Vazirmatn" font-size="16" font-weight="600" fill="#0F766E" text-anchor="middle" direction="rtl">دلایل منتشر می‌شود و به پیشنهادها برمی‌گردیم</text>
+<path d="M469,517.5 L1070.0,517.5 L1070.0,374" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<text x="817.5" y="503.5" font-family="Vazirmatn" font-size="17" font-weight="600" fill="#1B1F24" text-anchor="middle" direction="rtl">درس‌ها به دور بعدی می‌رسد</text>
+<rect x="300" y="630" width="600" height="44" rx="22" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"/>
+<text x="600" y="660" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#0F766E" text-anchor="middle" direction="rtl">هر گام سابقه‌ای عمومی بر جا می‌گذارد</text></svg>

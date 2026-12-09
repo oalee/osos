@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1080" viewBox="0 0 1080 1080" lang="en"><defs><marker id="a1B1F24" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B1F24"/></marker><marker id="a0F766E" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker><marker id="a5B6470" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6470"/></marker></defs><rect width="1080" height="1080" fill="#FAFAF8"/><rect x="92" y="96" width="110" height="10" rx="0" fill="#0F766E"/>
+<text x="92" y="200" font-family="Inter" font-size="62" font-weight="700" fill="#1B1F24" text-anchor="start">The six layers of an idea</text>
+<circle cx="126" cy="324" r="34" fill="#0F766E"/>
+<text x="126" y="337" font-family="Inter" font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="192" y="338" font-family="Inter" font-size="46" font-weight="600" fill="#1B1F24" text-anchor="start">One-liner</text>
+<circle cx="126" cy="424" r="34" fill="#0F766E"/>
+<text x="126" y="437" font-family="Inter" font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="192" y="438" font-family="Inter" font-size="46" font-weight="600" fill="#1B1F24" text-anchor="start">Explainer</text>
+<circle cx="126" cy="524" r="34" fill="#1B1F24"/>
+<text x="126" y="537" font-family="Inter" font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="192" y="538" font-family="Inter" font-size="46" font-weight="600" fill="#1B1F24" text-anchor="start">Full paper</text>
+<circle cx="126" cy="624" r="34" fill="#1B1F24"/>
+<text x="126" y="637" font-family="Inter" font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="192" y="638" font-family="Inter" font-size="46" font-weight="600" fill="#1B1F24" text-anchor="start">Method and experiments</text>
+<circle cx="126" cy="724" r="34" fill="#1B1F24"/>
+<text x="126" y="737" font-family="Inter" font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="192" y="738" font-family="Inter" font-size="46" font-weight="600" fill="#1B1F24" text-anchor="start">Data and code</text>
+<circle cx="126" cy="824" r="34" fill="#1B1F24"/>
+<text x="126" y="837" font-family="Inter" font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="192" y="838" font-family="Inter" font-size="46" font-weight="600" fill="#1B1F24" text-anchor="start">Process log</text>
+<text x="92" y="955" font-family="Inter" font-size="32" font-weight="400" fill="#5B6470" text-anchor="start">The public reads the top.</text>
+<text x="92" y="999" font-family="Inter" font-size="32" font-weight="400" fill="#5B6470" text-anchor="start">Researchers go deeper.</text></svg>

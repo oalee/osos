@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="700" viewBox="0 0 1200 700" lang="en"><defs><marker id="a1B1F24" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B1F24"/></marker><marker id="a0F766E" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker><marker id="a5B6470" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6470"/></marker></defs><rect width="1200" height="700" fill="#FAFAF8"/><text x="40" y="62" font-family="Inter" font-size="38" font-weight="700" fill="#1B1F24" text-anchor="start">The decision cycle</text>
+<rect x="40" y="80" width="70" height="5" rx="0" fill="#0F766E"/>
+<text x="40" y="118" font-family="Inter" font-size="19" font-weight="400" fill="#5B6470" text-anchor="start">Long-term vision: every decision follows this cycle, adapted from vTaiwan.</text>
+<rect x="30" y="235" width="200" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<circle cx="130.0" cy="263" r="16" fill="#1B1F24"/>
+<text x="130.0" y="269" font-family="Inter" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="130.0" y="309" font-family="Inter" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle">Frame problem</text>
+<text x="130.0" y="333" font-family="Inter" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle">neutral wording</text>
+<rect x="265" y="235" width="200" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<circle cx="365.0" cy="263" r="16" fill="#1B1F24"/>
+<text x="365.0" y="269" font-family="Inter" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="365.0" y="309" font-family="Inter" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle">Map opinion</text>
+<text x="365.0" y="333" font-family="Inter" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle">Pol.is,</text>
+<text x="365.0" y="352" font-family="Inter" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle">common ground</text>
+<rect x="500" y="235" width="200" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<circle cx="600.0" cy="263" r="16" fill="#1B1F24"/>
+<text x="600.0" y="269" font-family="Inter" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="600.0" y="309" font-family="Inter" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle">Propose</text>
+<text x="600.0" y="333" font-family="Inter" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle">forkable ideas,</text>
+<text x="600.0" y="352" font-family="Inter" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle">evidence</text>
+<rect x="735" y="235" width="200" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<circle cx="835.0" cy="263" r="16" fill="#1B1F24"/>
+<text x="835.0" y="269" font-family="Inter" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="835.0" y="309" font-family="Inter" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle">Deliberate</text>
+<text x="835.0" y="333" font-family="Inter" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle">argument maps,</text>
+<text x="835.0" y="352" font-family="Inter" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle">bridging</text>
+<rect x="970" y="235" width="200" height="135" rx="12" fill="#0F766E" stroke="#0F766E" stroke-width="2"/>
+<circle cx="1070.0" cy="263" r="16" fill="#FFFFFF"/>
+<text x="1070.0" y="269" font-family="Inter" font-size="17" font-weight="700" fill="#0F766E" text-anchor="middle">5</text>
+<text x="1070.0" y="309" font-family="Inter" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">Decide</text>
+<text x="1070.0" y="333" font-family="Inter" font-size="15" font-weight="400" fill="#D6ECE9" text-anchor="middle">adopt what all</text>
+<text x="1070.0" y="352" font-family="Inter" font-size="15" font-weight="400" fill="#D6ECE9" text-anchor="middle">groups support</text>
+<rect x="970" y="450" width="200" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<circle cx="1070.0" cy="478" r="16" fill="#1B1F24"/>
+<text x="1070.0" y="484" font-family="Inter" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="1070.0" y="524" font-family="Inter" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle">Act</text>
+<text x="1070.0" y="548" font-family="Inter" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle">funded proposal,</text>
+<text x="1070.0" y="567" font-family="Inter" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle">money by milestone</text>
+<rect x="735" y="450" width="200" height="135" rx="12" fill="#EEF0F3" stroke="#BFC5CE" stroke-width="2"/>
+<circle cx="835.0" cy="478" r="16" fill="#1B1F24"/>
+<text x="835.0" y="484" font-family="Inter" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="835.0" y="524" font-family="Inter" font-size="20" font-weight="700" fill="#1B1F24" text-anchor="middle">Review</text>
+<text x="835.0" y="548" font-family="Inter" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle">publish results,</text>
+<text x="835.0" y="567" font-family="Inter" font-size="15" font-weight="400" fill="#5B6470" text-anchor="middle">failures included</text>
+<path d="M234,302.5 L261,302.5" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<path d="M469,302.5 L496,302.5" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<path d="M704,302.5 L731,302.5" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<path d="M939,302.5 L966,302.5" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<path d="M1070.0,374 L1070.0,446" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<path d="M966,517.5 L939,517.5" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<path d="M1070.0,231 L1070.0,200 L600.0,200 L600.0,231" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a0F766E)"/>
+<text x="835.0" y="170" font-family="Inter" font-size="16" font-weight="600" fill="#0F766E" text-anchor="middle">No broad agreement: reasons are</text>
+<text x="835.0" y="191" font-family="Inter" font-size="16" font-weight="600" fill="#0F766E" text-anchor="middle">published, back to proposals</text>
+<path d="M731,517.5 L130.0,517.5 L130.0,374" fill="none" stroke="#1B1F24" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a1B1F24)"/>
+<text x="382.5" y="503.5" font-family="Inter" font-size="17" font-weight="600" fill="#1B1F24" text-anchor="middle">Lessons feed the next round</text>
+<rect x="300" y="630" width="600" height="44" rx="22" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"/>
+<text x="600" y="660" font-family="Inter" font-size="20" font-weight="700" fill="#0F766E" text-anchor="middle">Every step leaves a public record</text></svg>

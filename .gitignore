@@ -1,0 +1,17 @@
+# private / local-only
+test-accounts.txt
+sources/
+fiduswriter-docker/
+dashboard/
+.env*
+*.pem
+*.key
+*.log
+**/_build/
+**/node_modules/
+.DS_Store
+*.swp
+*~
+.venv/
+__pycache__/
+.claude/
