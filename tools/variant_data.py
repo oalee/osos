@@ -45,15 +45,20 @@ ITEMS = [
 ]
 # the thread, in reading order (labels are interface words; every target is an item above or a link out)
 THREAD = json.load(open(os.path.join(ROOT, "variants/thread.json"), encoding="utf-8"))["steps"]
-DEPTH = [
-    dict(label="Overview", item="wlf-propaganda"),
-    dict(label="Plain explanation", item="wlf-explainer"),
-    dict(label="Full paper", url=SITE + "/en/wlf-paper/"),
-    dict(label="Method", url=SITE + "/en/wlf-method/"),
-    dict(label="Data and code", url=SITE + "/en/wlf-data/"),
-]
+PROJ_REPO = os.path.join(os.path.dirname(ROOT), "osos-projects", "wlf-propaganda")   # the paper's own Git repository
+CHAPTERS = [("wlf-paper-1", "wlf-paper-1-introduction.md", "1 Introduction"),
+            ("wlf-paper-2", "wlf-paper-2-computational-propaganda.md", "2 Computational propaganda"),
+            ("wlf-paper-3", "wlf-paper-3-digital-dissidence.md", "3 Digital dissidence"),
+            ("wlf-paper-4", "wlf-paper-4-dataset.md", "4 Dataset"),
+            ("wlf-paper-5", "wlf-paper-5-propaganda-analysis.md", "5 Propaganda analysis"),
+            ("wlf-paper-6", "wlf-paper-6-explaining-persuasion.md", "6 Explaining persuasion"),
+            ("wlf-paper-7", "wlf-paper-7-discussion.md", "7 Discussion"),
+            ("wlf-paper-8", "wlf-paper-8-appendices.md", "8 Appendices"),
+            ("wlf-method", "wlf-method.md", "Method"), ("wlf-data", "wlf-data.md", "Data and code")]
+DEPTH = [dict(label="Overview", item="wlf-propaganda"), dict(label="Plain explanation", item="wlf-explainer")] + \
+        [dict(label=c[2], item=c[0]) for c in CHAPTERS]
 VIDEO = dict(title="Video: what propaganda is and what the paper found (about 2 minutes, with captions)",
-             src="../video/p4-best-en.mp4", vtt="../video/p4-best-en.vtt", poster="../video/p4-best-en.jpg",
+             src="/variants/video/p4-best-en.mp4", vtt="/variants/video/p4-best-en.vtt", poster="/variants/video/p4-best-en.jpg",
              file="video/out/p4-best-en.mp4")
 FIN_PROJECT = "wlf-propaganda"
 SKIP_HEADINGS = {"read on", "what you will find", "go deeper", "connections in osos", "in plain words", "summary"}
@@ -376,6 +381,97 @@ def build_item(spec, g, nodes, qas, item_nodes):
     )
 
 
+# ---------- full documents (paper chapters, method, data): a column each ----------
+def doc_text(body):
+    """MyST body -> the simple text the shell renders: headings, paragraphs, lists, quotes, tables, one-line figure notes."""
+    out, lines, i = [], body.split("\n"), 0
+    while i < len(lines):
+        l = lines[i]
+        m = re.match(r"^(:{3,})\{(\w+)\}\s*(.*)$", l)
+        if m:
+            fence, kind, arg = m.group(1), m.group(2), m.group(3)
+            j = i + 1
+            blk = []
+            while j < len(lines) and lines[j].strip() != fence:
+                blk.append(lines[j]); j += 1
+            if kind == "figure":
+                cap = [x for x in blk if x.strip() and not x.startswith(":")]
+                out.append("Figure (shown on the full page): " + clean(cap[0] if cap else arg))
+            elif kind == "table":
+                out.append("Table: " + clean(arg)); out.append(""); out.extend(doc_text("\n".join(blk)).split("\n"))
+            elif kind in ("note", "important", "warning", "tip", "admonition"):
+                out.extend(doc_text("\n".join(blk)).split("\n"))
+            else:
+                out.append("")
+            i = j + 1
+            continue
+        if re.match(r"^(:{3,}|:\w+:)", l.strip()) or re.match(r"^\([\w:.-]+\)=\s*$", l.strip()):
+            i += 1; continue
+        if l.strip().startswith("```"):
+            j = i + 1
+            while j < len(lines) and not lines[j].strip().startswith("```"):
+                j += 1
+            i = j + 1; continue
+        if l.strip() == "$$":
+            j = i + 1
+            while j < len(lines) and lines[j].strip() != "$$":
+                j += 1
+            out.append("Formula: " + " ".join(x.strip() for x in lines[i + 1:j])); i = j + 1; continue
+        if l.strip().startswith("$$"):
+            out.append("Formula: " + l.strip().strip("$").strip()); i += 1; continue
+        if l.strip().startswith("|"):
+            out.append(re.sub(r"\*\*|`", "", l.strip())); i += 1; continue
+        l = re.sub(r"\s*\[(?:-?@[^\]]*)\]", "", l)                         # citations [@key]
+        out.append(re.sub(r"\{[a-z]+\}`([^`]*)`", r"\1", l)); i += 1
+    txt = "\n".join(out)
+    cleaned = []
+    for ln in txt.split("\n"):
+        cleaned.append(ln if ln.lstrip().startswith("|") else clean(ln))
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(cleaned)).strip()
+
+
+def commits_of(file, repo=None, repo_path=None, forge=None):
+    """Last commits of a file: date, short hash, subject, link. No names of people."""
+    try:
+        r = subprocess.run(["git", "-C", repo or ROOT, "log", "-n", "12", "--format=%cs\t%h\t%s", "--", repo_path or file],
+                           capture_output=True, text=True)
+    except OSError:
+        return []
+    out = []
+    for ln in r.stdout.strip().split("\n"):
+        if ln.count("\t") >= 2:
+            d, h, sub = ln.split("\t", 2)
+            out.append(dict(date=d, hash=h, subject=sub, url="%s/git/osos/%s/commit/%s" % (SITE, forge or "osos", h)))
+    return out
+
+
+def doc_item(cid, fname, label):
+    rel = "site/projects/wlf-propaganda/" + fname
+    front, body = read_md(rel)
+    body = re.sub(r"^\([\w:.-]+\)=\s*$", "", body, flags=re.M)
+    body = re.sub(r"^Draft based on a 2023 master.*\n", "", body, flags=re.M)   # the "draft" note is shown as the AI chip
+    h1, intro, secs = split_sections(body)
+    prov = (front.get("options") or {}).get("provenance") or {}
+    ai = "Made by %s; %s" % (prov.get("made_by", "unknown"), "checked by a person." if prov.get("human_reviewed") else "not yet checked by a person.")
+    body2 = re.sub(r"^# .*\n", "", body, count=1, flags=re.M)
+    doc = doc_text(body2)
+    lead = first_sentence(clean(next(iter(prose(intro)), "") or next(iter(prose(secs[0][1] if secs else "")), "")))
+    para = trim(intro, 1) if prose(intro) else (first_sentence(doc))
+    wp = SITE + "/en/" + fname[:-3] + "/"
+    return dict(id=cid, title=h1 or label, kind="paper", sentence=lead or (h1 or label), paragraph=para or lead or label, doc=doc,
+                ai_note=ai, sections=[dict(heading=h1 or label, text=lead or label, file=rel)],
+                sources=[dict(title="This page on the site, with figures and tables", url=wp)],
+                neighbours=[dict(id="wlf-propaganda", title="Woman Life Freedom propaganda research", type="part-of", direction="out", kind="project", in_set=True, url="", item="wlf-propaganda")],
+                projects=[dict(id="wlf-propaganda", title="Woman Life Freedom propaganda research", distance=0, url=SITE + "/en/wlf-overview/")],
+                file=rel, changed=git_date_proj("paper/" + fname), site_url=wp, graph_id="wlf-propaganda",
+                commits=commits_of(None, PROJ_REPO, "paper/" + fname, "wlf-propaganda"), parent="wlf-propaganda")
+
+
+def git_date_proj(rel):
+    r = subprocess.run(["git", "-C", PROJ_REPO, "log", "-1", "--format=%cs", "--", rel], capture_output=True, text=True)
+    return r.stdout.strip() or datetime.date.today().isoformat()
+
+
 def build():
     g, nodes = load_graph()
     qas = load_qa()
@@ -394,7 +490,16 @@ def build():
             if not n["item"]:
                 n["item"] = "-"      # not one of the 12: link out to the current site
     titles = {it["id"]: it["title"] for it in items}
-    return dict(extras=[finances_item(titles)], thread=THREAD, generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    for it in items:
+        it["commits"] = commits_of(it["file"])
+        if not it["commits"] and it["file"].startswith("site/projects/wlf-propaganda/"):     # the paper lives in its own repository
+            it["commits"] = commits_of(None, PROJ_REPO, "paper/" + os.path.basename(it["file"]), "wlf-propaganda")
+        if it["id"] == "propaganda":      # M8: the history of ideas, one click from the prerequisite
+            it["links"] = [dict(label="How the idea developed: a story in chapters", url="/en/history/propaganda/"),
+                           dict(label="River of schools of thought", url="/en/history/river/")]
+    fin = finances_item(titles); fin["commits"] = commits_of(fin["file"])
+    docs = [doc_item(*c) for c in CHAPTERS]
+    return dict(extras=[fin] + docs, thread=THREAD, generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 note="Text copied from existing OSOS pages; AI drafts, not reviewed by a person. Built by tools/variant_data.py.",
                 items=items)
 
@@ -443,6 +548,25 @@ def check(data):
     return bad
 
 
+def write_sources(data, d):
+    """Read-only source of every item's file, for the Edit tab (review markup removed, like the public pages)."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from strip_critic import strip
+    import shutil
+    shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    for it in data["items"] + data.get("extras", []):
+        p = os.path.join(ROOT, it["file"])
+        txt = open(p, encoding="utf-8").read()
+        if it["file"].endswith("graph.yml"):
+            g = yaml.safe_load(txt)
+            nodes = g.get("nodes", g) if isinstance(g, dict) else g
+            hit = [n for n in nodes if isinstance(n, dict) and n.get("id") == it["graph_id"]]
+            txt = "# The idea \"%s\" inside site/map/graph.yml\n" % it["title"] + (yaml.safe_dump(hit[0], allow_unicode=True, sort_keys=False) if hit else "")
+        if it["file"].endswith(".md"):
+            txt = strip(txt)
+        open(os.path.join(d, it["id"] + ".txt"), "w", encoding="utf-8").write(txt)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out", nargs="?", default=DEFAULT_OUT)
@@ -455,6 +579,7 @@ def main():
         data = build()
         os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
         json.dump(data, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        write_sources(data, os.path.join(os.path.dirname(os.path.abspath(a.out)), "src"))
         print(f"wrote {a.out}: {len(data['items'])} items")
     if a.check or a.check_only:
         bad = check(data)

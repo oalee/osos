@@ -12,12 +12,30 @@ const s = finances.settings || {};
 const ai = finances.ai || null;
 const aiProj = ai && finances.projects.find((p) => p.slug === ai.project);
 const sub = aiProj ? (aiProj.lines.filter((l) => l.kind === 'subscription' && l.amount != null).slice(-1)[0] || {}).amount ?? null : null;
+// totals and who paid, first thing on the page (English only: translation is stopped)
+const eur = (x) => new Intl.NumberFormat('en', { style: 'currency', currency: s.currency || 'EUR' }).format(x);
+const topRows = finances.projects.map((p) => {
+  const by = new Map();
+  for (const l of p.lines) if (l.amount != null) for (const x of (l.paid_by || [])) by.set(x.payer, (by.get(x.payer) || 0) + l.amount * x.share);
+  const who = [...by].filter(([, a]) => a > 0).map(([n, a]) => ({ n, a }));
+  const names = [...new Set(p.lines.flatMap((l) => (l.paid_by || []).map((x) => x.payer)))];
+  return { p, who, names };
+});
 const en = lang === 'fa' ? { lang: 'en', dir: 'ltr' } : {};
 ---
 <Base title={F.title} lang={lang} desc={F.desc} place="progress" slug="finances" path="/finances/">
   <main id="main" class="finpage" data-pagefind-body>
     <span hidden data-pagefind-filter="kind:finances"></span>
     <h1 data-pagefind-weight="10">{F.title}</h1>
+    {lang === 'en' && topRows.length > 0 && <section class="fin-top" aria-label="Totals and who paid">
+      <h2>Totals so far, and who paid</h2>
+      <ul>{topRows.map(({ p, who, names }) => <li>
+        <a href={`#fin-${p.slug}`}><b>{p.title}</b></a>
+        <span class="tot">{p.total.amount > 0 ? eur(p.total.amount) : 'not given yet'}</span>
+        <span class="more">{Math.round(p.total.hours * 10) / 10} hours counted (estimate){p.total.unknown > 0 ? ` · ${p.total.unknown} cost${p.total.unknown === 1 ? '' : 's'} not given yet, never guessed` : ''}</span>
+        <span class="paid">Paid by: {who.length ? who.map((w) => `${w.n} (${eur(w.a)})`).join('; ') : names.join('; ')}</span>
+      </li>)}</ul>
+    </section>}
     <p class="lead">{F.intro}</p>
     {lang === 'fa' && <p class="more">{F.note}</p>}
     <dl class="fin-set">

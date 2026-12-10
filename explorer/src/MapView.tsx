@@ -3,7 +3,6 @@ import { Data, KG, KIND_HINT, KIND_PLURAL, VersionEntry, ancestors, cap, kindLab
 import { go, href } from "./router";
 import { GraphCanvas } from "./GraphCanvas";
 import { Dot, Panel } from "./Panel";
-import { OverviewCards, OverviewIslands } from "./Overview";
 import { Timeline } from "./Timeline";
 import { useDark } from "./theme";
 import { Filters, atFor, computeView, kidsOf, passes } from "./view";
@@ -27,19 +26,21 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
   const tech = params.get("tech") === "1", works = params.get("works") !== "0";
   const g = sha && verG && verG.sha === sha ? verG.g : data.g;
   const f: Filters = { tech, works };
-  const at = resolveId(g, params.get("at"));
+  // opens centred on OSOS; "Up" from there shows the hubs (the overview), kept in the address as hubs=1
+  const hubs = params.get("hubs") === "1";
+  const at = hubs ? null : resolveId(g, params.get("at")) ?? resolveId(g, "osos");
   const sel = resolveId(g, params.get("sel"));
   const grp = params.get("grp") ?? "", pg = +(params.get("pg") ?? 0) || 0;
-  const variant = ["a", "b", "c"].includes(params.get("variant") ?? "") ? params.get("variant")! : "a";
-  const cur: P = { variant: variant === "a" ? "" : variant, at, sel, grp, pg: pg ? String(pg) : "", tech: tech ? "1" : "", works: works ? "" : "0", v: sha };
-  const set = (patch: P, replace = false) => go("/map", { ...cur, ...patch }, replace);
+  const cur: P = { hubs: hubs ? "1" : "", at, sel, grp, pg: pg ? String(pg) : "", tech: tech ? "1" : "", works: works ? "" : "0", v: sha };
+  const withHubs = (p: P): P => ("at" in p ? { ...p, hubs: p.at ? "" : "1" } : p);
+  const set = (patch: P, replace = false) => go("/map", { ...cur, ...withHubs(patch) }, replace);
   const link = (id: string) => href("/map", { ...cur, focus: id, sel: null, grp: "", pg: "" });
 
   useEffect(() => {
     if (!["at", "tech", "works", "v", "sel", "focus"].some((k) => params.has(k))) {
       try {
         const s = JSON.parse(localStorage.getItem(STORE) || "{}");
-        if (s.at || s.tech || s.works) go("/map", { at: s.at, tech: s.tech, works: s.works }, true);
+        if (s.tech || s.works) go("/map", { tech: s.tech, works: s.works }, true);
       } catch { /* ignore */ }
     }
   }, []);
@@ -69,7 +70,8 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
     if (!focusId) { set({ focus: null }, true); return; }
     const n = g.nodes.get(focusId)!;
     const t = tech || n.audience === "technical";
-    go("/map", { ...cur, at: atFor(g, focusId, { ...f, tech: t }), sel: focusId, grp: "", pg: "", tech: t ? "1" : "", focus: null }, true);
+    const where = atFor(g, focusId, { ...f, tech: t });
+    go("/map", { ...cur, at: where, hubs: where ? "" : "1", sel: focusId, grp: "", pg: "", tech: t ? "1" : "", focus: null }, true);
   }, [params.get("focus"), g]);
 
   const view = useMemo(() => computeView(g, at, f, grp, pg, sel), [g, at, tech, works, grp, pg, sel]);
@@ -136,13 +138,9 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
         {view.crumbs.map((id) => <><span aria-hidden="true">›</span>
           <button class="crumb" onClick={() => crumbTo(id)} aria-current={id === view.at && !grp ? "true" : undefined}>{g.nodes.get(id)!.title}</button></>)}
         {grp && <><span aria-hidden="true">›</span><button class="crumb" onClick={() => set({ grp: "", pg: "" })} aria-current="true">{KIND_PLURAL[grp] ?? cap(grp)}</button></>}
-        <span class="hint-zoom muted small">{view.at ? "Click a node, or zoom in on it, to go inside. Zoom out or press Up to go back." : (variant === "a" ? "Click a project or a kind of content to open it. Lines show how they link." : "Click a project or a kind of content to open it.")}</span>
+        <span class="hint-zoom muted small">{view.at ? "Click a node, or zoom in on it, to go inside. Zoom out or press Up to go back." : "Click a project or a kind of content to open it. Lines show how they link."}</span>
       </nav>
-      {!view.at && <div class="vswitch" role="group" aria-label="First screen: choose a view">First screen:
-        {([["a", "A Hubs"], ["b", "B Cards"], ["c", "C Islands"]] as const).map(([k, l]) => <a href={href("/map", { ...cur, variant: k === "a" ? "" : k, sel: null })} aria-current={variant === k ? "true" : undefined}>{l}</a>)}</div>}
-      {!view.at && variant === "b" && <OverviewCards g={g} view={view} dark={dark} f={f} link={link} />}
-      {!view.at && variant === "c" && <OverviewIslands g={g} view={view} dark={dark} f={f} link={link} />}
-      {(view.at || variant === "a") && <div class="map-main">
+      <div class="map-main">
         <div class="map-col">
           {webgl ? (
             <GraphCanvas g={g} view={view} dark={dark} selected={sel} pulse={diff.added} pulseKey={diff.key}
@@ -183,7 +181,7 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
             ))}
           </details>}
         </aside>
-      </div>}
+      </div>
     </div>
   );
 }

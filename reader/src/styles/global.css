@@ -325,3 +325,11 @@ ol.steps li { margin:.7rem 0; }
 .tc-t th[aria-sort]::after { content:" ▲"; font-size:.7em; } .tc-t th[aria-sort=descending]::after { content:" ▼"; }
 .tc-id { font-family:ui-monospace,monospace; font-size:.8rem; color:var(--mute); }
 .tc-t th[scope=row] { font-weight:500; }
+
+.fin-top{border:1px solid var(--line);border-radius:12px;padding:.6rem 1rem .8rem;margin:.6rem 0 1rem;background:var(--surface)}
+.fin-top h2{font-size:1rem;margin:.2rem 0 .4rem}
+.fin-top ul{list-style:none;margin:0;padding:0}
+.fin-top li{display:grid;gap:.1rem;padding:.5rem 0;border-top:1px solid var(--line)}
+.fin-top li:first-child{border-top:0}
+.fin-top .tot{font-size:1.5rem;font-weight:700;line-height:1.2}
+.fin-top .paid{font-weight:600}

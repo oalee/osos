@@ -95,10 +95,20 @@ cp -r "$ROOT/learn/." "$DIST/learn/"
 
 # 5b. UX variants for side-by-side comparison (/variants/a|b|c/ and /variants/history/...)
 "$ROOT/variants/build.sh" "$ROOT/site/_build/variants" || echo "variants build failed (non-fatal)"
-[ -x "$ROOT/variants/history/build.sh" ] && { "$ROOT/variants/history/build.sh" || echo "history variants failed (non-fatal)"; }
 
 # 5c. explainer videos (rendered locally by video/*/run.sh; media is git-ignored) served at /variants/video/
 mkdir -p "$ROOT/site/_build/variants/video" && cp "$ROOT"/video/out/*.mp4 "$ROOT"/video/out/*.vtt "$ROOT/site/_build/variants/video/" 2>/dev/null || true
+
+# 5d. the site shell (shell/, was variant A) is the home of /en/: the old reader home moves to /en/about-osos/ (/en/about/ stays the governance page);
+#     the shell app lives in /en/_app/ with its content (variants/build.sh wrote content.json + src/); history of ideas under /en/history/
+mkdir -p "$DIST/en/about-osos" "$DIST/en/_app"
+mv "$DIST/en/index.html" "$DIST/en/about-osos/index.html"
+sed -i "s|rel=\"canonical\" href=\"$SITE_URL/en/\"|rel=\"canonical\" href=\"$SITE_URL/en/about-osos/\"|" "$DIST/en/about-osos/index.html"
+cp "$ROOT/shell/index.html" "$DIST/en/index.html"
+cp "$ROOT/shell/shell.js" "$ROOT/shell/shell.css" "$DIST/en/_app/"
+cp "$ROOT/site/_build/variants/content.json" "$DIST/en/_app/content.json"
+rm -rf "$DIST/en/_app/src"; cp -r "$ROOT/site/_build/variants/src" "$DIST/en/_app/src"
+"$ROOT/variants/history/build-en.sh" "$DIST/en/history"
 
 # 6. snapshot: keep this build as a frozen version of the whole platform (hard-linked, capped, prints disk use); /versions/
 "$ROOT/tools/snapshot.sh" "$DIST"

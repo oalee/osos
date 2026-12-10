@@ -16,8 +16,8 @@ var H = (function () {
     for (var i = 2; i < arguments.length; i++) if (arguments[i]) e.appendChild(arguments[i]);
     return e;
   }
-  function setTheme(t) { document.documentElement.setAttribute("data-theme", t); try { localStorage.setItem("osos-theme", t); } catch (e) {} }
-  var saved = null; try { saved = localStorage.getItem("osos-theme"); } catch (e) {}
+  function setTheme(t) { document.documentElement.setAttribute("data-theme", t); try { localStorage.setItem("osos-theme", t); localStorage.setItem("osos.theme", t); } catch (e) {} }
+  var saved = null; try { saved = localStorage.getItem("osos.theme") || localStorage.getItem("osos-theme"); } catch (e) {}
   setTheme(saved || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   var NAV = [["story", "story", "Story"], ["river", "river", "river"], ["tree", "family tree", "family tree"]];
   function chrome(current, title, lead) {

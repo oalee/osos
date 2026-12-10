@@ -242,9 +242,10 @@
  {
   "time": "2026-12-10T20:21:17+01:00",
   "who": "builder-site",
-  "status": "running",
+  "status": "closed",
   "ticket": "m1",
-  "what": "start"
+  "what": "start",
+  "ended": "2026-12-10T20:37:19+01:00"
  },
  {
   "time": "2026-12-10T20:23:56+01:00",
@@ -252,5 +253,28 @@
   "status": "done",
   "ticket": "j4",
   "what": "editor: KaTeX math, cite from bibliography, MyST admonitions and figures in preview and Rich boxes"
+ },
+ {
+  "time": "2026-12-10T20:26:43+01:00",
+  "who": "builder-site",
+  "status": "closed",
+  "ticket": "m1",
+  "what": "shell built; build running",
+  "ended": "2026-12-10T20:37:19+01:00"
+ },
+ {
+  "time": "2026-12-10T20:30:04+01:00",
+  "who": "builder-site",
+  "status": "closed",
+  "ticket": "m1",
+  "what": "shell+explorer+finances edits done; full build starting",
+  "ended": "2026-12-10T20:37:19+01:00"
+ },
+ {
+  "time": "2026-12-10T20:37:19+01:00",
+  "who": "builder-site",
+  "status": "done",
+  "ticket": "m1",
+  "what": "M1,M4-M10 built and checked; shell at /en/, old home at /en/about-osos/"
  }
 ]

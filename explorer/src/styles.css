@@ -251,7 +251,7 @@ progress { width: 6rem; vertical-align: middle; accent-color: var(--accent); }
   .timeline { grid-template-columns: auto 1fr; }
   .timeline .tl-slide { grid-column: 1 / -1; }
   .hint-zoom { display: none; }
-  .panel { position: static; max-height: none; box-shadow: var(--shadow); border-radius: 16px; padding-bottom: 1.1rem; }
+  .panel { position: relative; max-height: none; box-shadow: var(--shadow); border-radius: 16px; padding-bottom: 1.1rem; }
   .handle { display: none !important; }
   .stage { height: 62dvh; min-height: 320px; }
   .side { overflow: visible; max-height: none; }

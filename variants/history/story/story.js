@@ -77,6 +77,7 @@
       var body = el("div", {class: "body"}, el("div", {class: "when", text: "Chapter " + (i + 1) + " of " + CH.length + " · " + c.when}), el("h2", {text: c.title}), el("p", {class: "say", text: c.say}), people(c));
       if (c.now) {
         body.appendChild(el("p", {}, el("a", {class: "btn", href: d.wlf_url}, "Read about our research")));
+        body.appendChild(el("p", {}, el("a", {class: "btn", href: "../river/"}, "See the river of schools of thought")));
         body.appendChild(el("p", {class: "src", text: "Where the debate stands (not rated): " + d.now.text}));
       }
       var det = el("details", {class: "deeper"}, el("summary", {class: "hbtn", style: "display:inline-block"}, "Go deeper: " + (c.now ? "what our paper builds on" : c.ids.length + " events and their sources")));
