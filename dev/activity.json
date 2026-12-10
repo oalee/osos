@@ -460,9 +460,10 @@
  {
   "time": "2026-12-10T22:01:57+01:00",
   "who": "builder-editor",
-  "status": "running",
+  "status": "closed",
   "ticket": "c1",
-  "what": "Collab editor stage 1: invites, threads, presence, /edit/ online"
+  "what": "Collab editor stage 1: invites, threads, presence, /edit/ online",
+  "ended": "2026-12-10T22:26:54+01:00"
  },
  {
   "time": "2026-12-10T22:05:06+01:00",
@@ -492,5 +493,27 @@
   "status": "done",
   "ticket": "t2",
   "what": "case page + depth panel + home live (T2/T3); full build stops at po4a on taiwan-digital-democracy.md (not mine)"
+ },
+ {
+  "time": "2026-12-10T22:20:45+01:00",
+  "who": "builder-say",
+  "status": "closed",
+  "ticket": "t4",
+  "what": "start",
+  "ended": "2026-12-10T22:23:34+01:00"
+ },
+ {
+  "time": "2026-12-10T22:23:34+01:00",
+  "who": "builder-say",
+  "status": "done",
+  "ticket": "t4",
+  "what": "say/server.py, shared box shell/say.js, dashboard Messages queue, approved messages in build; tested locally; /say not public"
+ },
+ {
+  "time": "2026-12-10T22:26:54+01:00",
+  "who": "builder-editor",
+  "status": "done",
+  "ticket": "c1",
+  "what": "Collab editor stage 1 online at /edit/ (invites, threads, presence, phone, private review data)"
  }
 ]

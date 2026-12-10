@@ -9,6 +9,6 @@ const { chromium } = require('playwright');
     ed.state.doc.descendants((n, pos) => { if (from < 0 && n.isText) { const i = n.text.indexOf(s); if (i >= 0) from = pos + i; } });
     ed.chain().focus().setTextSelection({ from, to: from + s.length }).run(); });
   await p.waitForTimeout(150); await p.keyboard.type('hashtags, word patterns and retweets');
-  await p.fill('#msg', 'Edit one sentence in overview'); await p.click('#btn-save'); await p.waitForSelector('#toast.show.ok');
+  await p.click('#btn-version'); await p.fill('.modal input', 'Edit one sentence in overview'); await p.keyboard.press('Enter'); await p.waitForFunction(() => document.querySelector('#toast').textContent.includes('Version saved'));
   console.log('saved'); await b.close();
 })();

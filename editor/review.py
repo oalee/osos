@@ -22,7 +22,7 @@ def strip(text, accept=False):
         if m.group(1) is not None: return m.group(1) if accept else ''
         if m.group(2) is not None: return '' if accept else m.group(2)
         if m.group(3) is not None: return m.group(4) if accept else m.group(3)
-        if m.group(5) is not None: return m.group(5)
+        if m.group(5) is not None: return strip(m.group(5), accept)
         return ''
     return RE.sub(rep, text)
 

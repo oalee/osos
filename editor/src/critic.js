@@ -57,7 +57,7 @@ export function findCritic(text) {
   }
   // thread ids: {==x==}{>>c1abc<<} (comment) and {++x++}{>>s1abc<<} (suggestion: the id mark follows it directly)
   out.forEach((it, i) => {
-    if (it.type === 'hl' && it.comments.length && ID_RE.test(it.comments[0])) it.id = it.comments[0];
+    if (it.type === 'hl') { it.ids = it.comments.filter((x) => ID_RE.test(x)); it.id = it.ids[0]; }
     const n = out[i + 1];
     if (['add', 'del', 'sub'].includes(it.type) && n && n.type === 'cmt' && n.start === it.end && ID_RE.test(n.comments[0])) { it.id = n.comments[0]; it.idEnd = n.end; n.hidden = true; }
   });
@@ -140,4 +140,11 @@ export function addCommentMark(text, quote, before, id) {
   }
   if (best < 0) return null;
   return text.slice(0, best) + `{==${quote}==}{>>${id}<<}` + text.slice(best + quote.length);
+}
+
+/** Take one thread off a highlighted comment mark (the mark stays while other threads use it). */
+export function removeThreadMark(text, it, tid) {
+  if (it.ids.length === 1 && it.comments.length === 1) return text.slice(0, it.start) + it.text + text.slice(it.end);
+  const raw = it.raw.replace(`{>>${tid}<<}`, '');
+  return text.slice(0, it.start) + raw + text.slice(it.end);
 }

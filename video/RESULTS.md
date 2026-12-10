@@ -83,7 +83,7 @@ Whisper `small` was clearly worse on Persian (same 5 Piper samples: CER 13 to 24
 
 Dropped early without a full run: amir (worst sample), MMS (non-commercial and 13% CER), magnoliasis (no licence), reza_ibrahim after the full run.
 **Not tested (researched only, from model cards):** `mehdi-hf/pocket-tts-farsi-v2` (CC-BY-NC, so out); `nimaaaAI/MOSS-TTS-Nano-Persian` (Apache-2.0, 117 M parameters, 1.1 GB, voice cloning needs a reference clip and the project's own code; trained on Common Voice; **the most interesting newer model to try next**);
-`mazrba/Chatterbox-TTS-Persian-gguf` (MIT, about 1.5 GB GGUF, needs a llama.cpp-style runtime, likely slow on CPU); `KEYHAN-A/aava-tts-persian-3b` (Apache-2.0, Orpheus 3B, 7.6 GB, too slow on CPU); `ArminRahimi/Audio8-TTS-Persian` (Apache-2.0, 3.8 GB);
+`mazrba/Chatterbox-TTS-Persian-gguf` (MIT, about 1.5 GB GGUF, needs a llama.cpp-style runtime, likely slow on CPU); `KEYHAN-A/aava-tts-persian-3b` (Apache-2.0, Orpheus 3B, 7.6 GB, too slow on CPU)
 `C1Tech/OmniVoice_Persian_TTS` (Apache-2.0, 3.3 GB); `Kamtera/persian-tts-*-vits` (OpenRAIL or unstated, Coqui checkpoints of several GB, old).
 Kokoro (our English voice) has no Persian voice; XTTS v2 has no Persian and a non-commercial licence.
 Cloud and paid services were only noted, not used (no keys): from general knowledge (not checked today) Azure neural TTS has Persian voices (fa-IR Dilara and Farid), ElevenLabs and OpenAI TTS can read Persian text. None of these is open or local.

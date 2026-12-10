@@ -1,7 +1,7 @@
 import './style.css';
-import { createRich, collectItems, resolveSuggestion, setCommentText, removeComment, addComment } from './rich.js';
+import { createRich, collectItems, resolveSuggestion, removeComment, removeThread, ensureSuggestionIds, findQuote, commentTarget, markComment, textAround } from './rich.js';
 import { createSource, renderPreview } from './source.js';
-import { findCritic, resolveItem, replyTo, markupFor, splitComment, parseComment, COMMENT_SEP, cleanComment } from './critic.js';
+import { findCritic, resolveItem, markupFor, splitComment, parseComment, COMMENT_SEP, cleanComment, ensureIds, newId, addCommentMark, ID_RE, removeThreadMark } from './critic.js';
 import { ctx as renderCtx } from './render.js';
 import { diffWordsWithSpace as diffWords, diffLines } from 'diff';
 
@@ -13,42 +13,288 @@ const el = (tag, attrs = {}, ...kids) => {
   return e;
 };
 const S = {
-  files: [], id: null, version: null, saved: '', dirty: false, view: localStorage.getItem('osos-editor-view') || 'rich',
-  name: localStorage.getItem('osos-editor-name') || '', baseText: '', suggesting: false, uncommitted: false,
+  me: null, reviewer: false, files: [], id: null, version: null, saved: '', dirty: false, view: localStorage.getItem('osos-editor-view') || 'rich',
+  baseText: '', suggesting: false, threads: {}, threadSig: '', presence: [], draft: null, drafts: {}, since: null, highlight: [], sheet: false, panel: false,
 };
+const WIDE = () => window.innerWidth >= 1100;
+const PHONE = () => window.innerWidth < 700;
 
+// paths are relative so the editor works at / (local) and at /edit/ (behind the site's proxy)
 async function api(path, body) {
   const opt = body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-OSOS-Editor': '1' }, body: JSON.stringify(body) } : {};
-  const r = await fetch(path, opt);
+  const r = await fetch(path.replace(/^\//, ''), opt);
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(j.error || r.statusText); e.status = r.status; e.data = j; throw e; }
   return j;
 }
-function toast(msg, kind = '') {
-  const t = $('#toast'); t.textContent = msg; t.className = 'show ' + kind;
-  clearTimeout(toast.t); toast.t = setTimeout(() => (t.className = ''), 4200);
+function toast(msg, kind = '', action) {
+  const t = $('#toast'); t.replaceChildren(msg);
+  if (action) t.append(' ', el('button', { class: 'toast-act', onclick: () => { t.className = ''; action.fn(); } }, action.label));
+  t.className = 'show ' + kind; t.style.pointerEvents = action ? 'auto' : 'none';
+  clearTimeout(toast.t); toast.t = setTimeout(() => (t.className = ''), action ? 6000 : 4200);
 }
 const status = (m) => ($('#status-text').textContent = m);
 const fmtDate = (iso) => { try { return new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); } catch { return iso; } };
+const fmtShort = (iso) => { try { const d = new Date(iso); const sameDay = d.toDateString() === new Date().toDateString(); return sameDay ? d.toLocaleTimeString(undefined, { timeStyle: 'short' }) : d.toLocaleDateString(undefined, { weekday: 'short' }) + ' ' + d.toLocaleTimeString(undefined, { timeStyle: 'short' }); } catch { return iso; } };
+const initials = (n) => (n || '?').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const PALETTE = ['#d9480f', '#1c7ed6', '#2f9e44', '#ae3ec9', '#e8590c', '#0c8599', '#c2255c', '#5f3dc4'];
+const colorFor = (uid) => { const p = S.presence.find((x) => x.id === uid); if (p) return p.color; if (S.me && S.me.id === uid) return S.me.color; let h = 0; for (const c of uid || '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; };
+const avatar = (name, uid, cls = '') => el('span', { class: 'av ' + cls, style: `background:${colorFor(uid)}`, title: name }, initials(name));
 
 // ---- editors ----------------------------------------------------------------------------------------------
-const rich = createRich($('#rich'), { onChange: () => { setDirty(true); queueRichMargin(); }, onSelect: () => { updateToolbar(); queueRichMargin(true); } });
+const rich = createRich($('#rich'), { reviewer: () => S.reviewer, onChange: () => { setDirty(true); queueMargin(); }, onSelect: () => { updateToolbar(); queueMargin(true); updateChip(); } });
 let previewTimer = null;
 const source = createSource($('#cm'), {
   onChange: () => { if (!source.silent) setDirty(source.get() !== S.saved); clearTimeout(previewTimer); previewTimer = setTimeout(refreshPreview, 160); },
-  onSelect: () => {},
+  onSelect: () => updateChip(),
 });
 
 function setDirty(d) {
   S.dirty = d;
-  $('#btn-save').disabled = !S.id;
-  $('#btn-save').textContent = d ? 'Save' : 'Save';
-  $('#btn-save').classList.toggle('dirty', d);
-  if (S.id) status(d ? 'Unsaved changes' : status.last || 'No changes');
+  if (d) scheduleSave();
 }
 const getText = () => (S.view === 'rich' ? rich.commit() : source.get());
 
-// ---- margin ----------------------------------------------------------------------------------------------
+// ---- autosave: no Save button. Every change is sent 1.5 s after typing stops; the server merges with others' changes ----
+let saveTimer = null;
+function scheduleSave(ms = 1500) { clearTimeout(saveTimer); saveTimer = setTimeout(() => autosave(), ms); }
+function textForSave() {
+  if (S.view === 'rich') { ensureSuggestionIds(rich.editor); return rich.commit(); }
+  const t = source.get(), t2 = ensureIds(t);
+  if (t2 !== t) { source.silent = true; source.replace(t2, source.view.state.selection.main.head); source.silent = false; }
+  return t2;
+}
+async function autosave(opts = {}) {
+  if (!S.id) return;
+  if (S.saving) { S.again = true; return S.saving; }
+  const text = textForSave();
+  if (text === S.saved && !opts.named) { S.dirty = false; return; }
+  S.saving = (async () => {
+    status('Saving…');
+    try {
+      const r = await api('api/save', { id: S.id, text, base_version: S.version, base: S.baseText, named: !!opts.named, message: opts.message, force: !!opts.force });
+      S.refused = false;
+      if (r.merged && r.text) {
+        if (getText() === text) { adopt(r.text, r.version, 'Merged with the latest changes of others.'); }
+        else { setTimeout(() => scheduleSave(300), 0); }
+      } else { S.version = r.version; S.saved = S.baseText = text; S.dirty = getText() !== text; }
+      status.last = 'All changes saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      status(status.last);
+      if (r.commit) toast('Version saved: ' + r.commit.subject.replace(/^Version: /, ''), 'ok');
+      S.offline = false;
+    } catch (e) {
+      if (e.status === 409) { S.dirty = true; showConflict(text, e.data); status('Waiting for you: your change overlaps with someone else\'s'); }
+      else if (e.status === 403 || e.status === 401 || e.status === 413) { S.refused = true; status('Not saved: ' + e.message); toast(e.message, 'err'); if (e.status === 401) location.reload(); }
+      else if (e.status === 429) { status('Saving slowly: too many changes in a minute'); setTimeout(() => scheduleSave(), 5000); }
+      else { S.offline = true; status('Offline: your changes are kept and will be sent'); setTimeout(() => scheduleSave(), 5000); }
+    } finally { S.saving = null; if (S.again) { S.again = false; scheduleSave(200); } }
+  })();
+  return S.saving;
+}
+async function flushSave() { clearTimeout(saveTimer); if (S.saving) await S.saving; await autosave(); if (S.saving) await S.saving; }
+
+/** Show text that came from the server (others' changes, or a merge) without losing the reader's place. */
+function adopt(text, version, note) {
+  const sc = $(S.view === 'rich' ? '#pane-rich .scroll' : '#preview-scroll');
+  const top = sc ? sc.scrollTop : 0;
+  const cur = captureCursor();
+  S.version = version; S.saved = S.baseText = text;
+  enterView(S.view, text); S.dirty = false;
+  if (sc) sc.scrollTop = top;
+  restoreCursor(cur);
+  if (note) banner(note);
+}
+function captureCursor() {
+  if (S.view === 'rich') { if (!rich.editor.isFocused) return null; const $h = rich.editor.state.selection.$head; return { idx: $h.index(0), off: $h.parentOffset }; }
+  return source.view.hasFocus ? { head: source.view.state.selection.main.head } : null;
+}
+function restoreCursor(c) {
+  if (!c) return;
+  try {
+    if (S.view === 'rich') { const d = rich.editor.state.doc; const i = Math.min(c.idx, d.childCount - 1); let pos = 0; for (let k = 0; k < i; k++) pos += d.child(k).nodeSize; const n = d.child(i); rich.editor.commands.setTextSelection(Math.min(pos + 1 + c.off, pos + n.nodeSize - 1)); }
+    else source.view.dispatch({ selection: { anchor: Math.min(c.head, source.get().length) } });
+  } catch { /* leave the cursor where it is */ }
+}
+function banner(text, sticky) {
+  const b = $('#banner'); b.replaceChildren(el('span', {}, text), ' ', el('button', { class: 'btn small ghost', onclick: () => (b.className = '') }, 'Dismiss'));
+  b.className = 'on'; clearTimeout(banner.t); if (!sticky) banner.t = setTimeout(() => (b.className = ''), 20000);
+}
+
+function showConflict(mine, data) {
+  const b = $('#banner');
+  b.replaceChildren(el('span', {}, 'You and someone else changed the same sentence. Choose which to keep: '),
+    el('button', { class: 'btn small', onclick: () => { b.className = ''; S.dirty = true; autosave({ force: true }); } }, 'Keep mine'),
+    ' ', el('button', { class: 'btn small', onclick: () => { b.className = ''; adopt(data.current.text, data.current.version); } }, 'Keep theirs'),
+    ' ', el('button', { class: 'btn small', onclick: () => { b.className = ''; adopt(data.both, data.current.version); S.dirty = true; scheduleSave(200); } }, 'Keep both'));
+  b.className = 'on';
+}
+
+// ---- threads: comments and suggestions as cards -----------------------------------------------------------
+const th = (id) => S.threads[id];
+function openCount() { return Object.values(S.threads).filter((t) => t.status === 'open' && t.anchored).length; }
+function messageEls(t, skipFirstLabel) {
+  const list = el('div', { class: 'msgs' });
+  t.messages.forEach((m, i) => list.append(el('div', { class: 'msg' },
+    el('div', { class: 'who' }, avatar(m.who, m.uid), el('b', {}, m.who), el('span', { class: 'when' }, fmtShort(m.t)),
+      i > 0 && S.me && m.uid === S.me.id ? el('button', { class: 'x', title: 'Delete your reply', onclick: (e) => { e.stopPropagation(); act({ action: 'delete_message', tid: t.id, index: i }); } }, '×') : null),
+    el('div', { class: 'text' }, m.text))));
+  return list;
+}
+function replyBox(t, onSend) {
+  const ta = el('textarea', { class: 'reply-in', rows: 1, placeholder: 'Reply', 'aria-label': 'Reply' });
+  ta.value = S.drafts[t.id] || '';
+  ta.dataset.tid = t.id;
+  ta.addEventListener('input', () => { S.drafts[t.id] = ta.value; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const v = ta.value.trim(); if (v) { delete S.drafts[t.id]; onSend(v); } } if (e.key === 'Escape') ta.blur(); });
+  ta.addEventListener('click', (e) => e.stopPropagation());
+  return ta;
+}
+function threadCard(t, it, { active, onFocus }) {
+  const card = el('div', { class: `card ${t.kind === 'suggestion' ? 'suggest' : 'comment'}${active ? ' active' : ''}${S.highlight.includes(t.id) ? ' new' : ''}`, 'data-tid': t.id, onclick: () => onFocus && onFocus() });
+  if (t.kind === 'suggestion') {
+    const body = el('div', { class: 'sgbody' });
+    const add = it.add ?? t.new, del = it.del ?? t.old;
+    if (del && add) body.append(el('del', {}, short(del)), ' ', el('span', { class: 'arrow' }, 'becomes'), ' ', el('ins', {}, short(add)));
+    else if (add) body.append(el('span', { class: 'arrow' }, 'add '), el('ins', {}, short(add)));
+    else body.append(el('span', { class: 'arrow' }, 'delete '), el('del', {}, short(del)));
+    card.append(el('div', { class: 'who' }, avatar(t.author, t.uid), el('b', {}, t.author), el('span', { class: 'when' }, 'suggests · ' + fmtShort(t.created))), body);
+    if (t.messages.length) card.append(messageEls(t));
+    const row = el('div', { class: 'row' });
+    if (!S.reviewer) row.append(el('button', { class: 'btn small primary', onclick: (e) => { e.stopPropagation(); decide(t.id, 'accepted', it); } }, 'Accept'), el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); decide(t.id, 'rejected', it); } }, 'Reject'));
+    card.append(row, replyBox(t, (v) => act({ action: 'reply', tid: t.id, text: v })));
+  } else {
+    card.append(messageEls(t), replyBox(t, (v) => act({ action: 'reply', tid: t.id, text: v })),
+      el('div', { class: 'row' }, el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); resolveThread(t.id, it); } }, 'Resolve')));
+  }
+  return card;
+}
+function legacyCard(text, { onReply, onResolve, onFocus, active }) {
+  const parts = splitComment(text).map(parseComment);
+  const card = el('div', { class: 'card comment legacy' + (active ? ' active' : ''), onclick: () => onFocus && onFocus() });
+  parts.forEach((p) => card.append(el('div', { class: 'msg' }, p.who ? el('b', {}, p.who) : null, el('span', {}, p.body))));
+  const input = el('input', { type: 'text', placeholder: 'Reply', 'aria-label': 'Reply' });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && input.value.trim()) onReply(input.value.trim()); });
+  input.addEventListener('click', (e) => e.stopPropagation());
+  card.append(el('div', { class: 'reply' }, input, el('button', { class: 'btn small ghost', title: 'Remove this comment, keep the text', onclick: (ev) => { ev.stopPropagation(); onResolve(); } }, 'Resolve')));
+  return card;
+}
+function draftCard() {
+  const d = S.draft;
+  if (d.el) return d.el;
+  const ta = el('textarea', { class: 'reply-in draft-in', rows: 2, placeholder: 'Comment…  (Enter to send, Esc to cancel)', 'aria-label': 'Write a comment' });
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const v = ta.value.trim(); if (v) sendDraft(v); } if (e.key === 'Escape') cancelDraft(); });
+  const card = el('div', { class: 'card comment draft active' },
+    el('div', { class: 'who' }, avatar(S.me.name, S.me.id), el('b', {}, S.me.name), el('span', { class: 'when' }, 'new comment')),
+    el('div', { class: 'quote' }, '“' + short(d.quote, 90) + '”'), ta,
+    el('div', { class: 'row' }, el('button', { class: 'btn small primary', onclick: () => { const v = ta.value.trim(); if (v) sendDraft(v); } }, 'Send'), el('button', { class: 'btn small ghost', onclick: cancelDraft }, 'Cancel')));
+  d.el = card; d.ta = ta;
+  return card;
+}
+const short = (s, n = 140) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
+
+async function act(body) {
+  try {
+    const r = await api('api/thread', { id: S.id, ...body });
+    setThreads(r.threads); return r;
+  } catch (e) { toast(e.message, 'err'); }
+}
+function setThreads(list) {
+  const sig = JSON.stringify(list);
+  S.threads = Object.fromEntries(list.map((t) => [t.id, t]));
+  if (sig !== S.threadSig) { S.threadSig = sig; renderMargin(); renderRevbar(); }
+}
+
+// comment drafts
+function startComment() {
+  if (!S.id) return;
+  let target, around;
+  if (S.view === 'rich') {
+    const r = commentTarget(rich.editor);
+    if (!r) return toast('Put the cursor in a paragraph or select some words first.');
+    around = textAround(rich.editor, r);
+    target = { range: r, ...around, top: rich.editor.view.coordsAtPos(r.from).top };
+  } else {
+    let { from, to } = source.selection(); const t = source.get();
+    if (from === to) { const a = t.lastIndexOf('\n\n', from) + 2, b = t.indexOf('\n\n', from); from = Math.max(0, a); to = b < 0 ? t.length : Math.min(b, from + 240); }
+    const quote = t.slice(from, to);
+    if (!quote.trim()) return toast('Select some words first.');
+    target = { quote, before: t.slice(Math.max(0, from - 40), from), after: t.slice(to, to + 40), top: 0 };
+  }
+  S.draft = { id: newId('c'), ...target };
+  $('#chip').classList.remove('on');
+  if (!WIDE()) S.sheet = true;
+  renderMargin();
+}
+function cancelDraft() { S.draft = null; renderMargin(); }
+async function sendDraft(text) {
+  const d = S.draft; S.draft = null;
+  try {
+    if (S.view === 'rich') {
+      let r = d.range; const ed = rich.editor;
+      if (ed.state.doc.textBetween(r.from, r.to, ' ') !== d.quote) r = findQuote(ed, d.quote, d.before);
+      if (!r) return toast('The text moved. Select it again.', 'warn');
+      markComment(ed, r, d.id);
+    } else {
+      const t2 = addCommentMark(source.get(), d.quote, d.before, d.id);
+      if (!t2) return toast('The text moved. Select it again.', 'warn');
+      source.silent = false; source.replace(t2, source.view.state.selection.main.head);
+    }
+    await flushSave();
+    await act({ action: 'new', tid: d.id, quote: d.quote, before: d.before, after: d.after, text });
+    await act({ action: 'flush' });
+    status('Comment sent');
+  } catch (e) { toast(e.message, 'err'); }
+}
+
+// resolve / reopen / accept / reject
+async function resolveThread(tid, it) {
+  removeMark(tid, it);
+  await flushSave();
+  await act({ action: 'resolve', tid });
+  toast('Comment resolved. It stays under Resolved.', 'ok', { label: 'Undo', fn: () => reopenThread(tid) });
+}
+async function reopenThread(tid) {
+  const t = th(tid); if (!t) return;
+  let placed = false;
+  if (!t.anchored) {
+    if (S.view === 'rich') { const r = findQuote(rich.editor, t.quote, t.before); if (r) { markComment(rich.editor, r, tid); placed = true; } }
+    else { const t2 = addCommentMark(source.get(), t.quote, t.before, tid); if (t2) { source.replace(t2, source.view.state.selection.main.head); placed = true; } }
+  }
+  if (!placed && !t.anchored) toast('The text was changed, so this comment is listed under "Text changed".', 'warn');
+  await flushSave();
+  await act({ action: 'reopen', tid });
+  await act({ action: 'flush' });
+}
+function removeMark(tid, it) {
+  if (S.view === 'rich') { const item = collectItems(rich.editor).find((x) => x.kind === 'comment' && x.ids && x.ids.includes(tid)); if (item) removeThread(rich.editor, item, tid); }
+  else { const x = findCritic(source.get()).find((i) => i.ids && i.ids.includes(tid)); if (x) source.replace(removeThreadMark(source.get(), x, tid), source.view.state.selection.main.head); }
+}
+async function decide(tid, status_, it) {
+  const action = status_ === 'accepted' ? 'accept' : 'reject';
+  await api('api/decide', { id: S.id, items: [{ tid, status: status_ }] }).then((r) => setThreads(r.threads)).catch((e) => toast(e.message, 'err'));
+  if (S.view === 'rich') { const item = collectItems(rich.editor).find((x) => x.id === tid); if (item) resolveSuggestion(rich.editor, item, action); }
+  else { const x = findCritic(source.get()).find((i) => i.id === tid); if (x) source.replace(resolveItem(source.get(), x.index, action), source.view.state.selection.main.head); }
+  await flushSave(); await act({ action: 'flush' });
+}
+async function decideAll(status_) {
+  const action = status_ === 'accepted' ? 'accept' : 'reject';
+  const before = getText();
+  let text = before;
+  const items = findCritic(text).filter((x) => ['add', 'del', 'sub'].includes(x.type));
+  if (!items.length) return;
+  for (const x of [...items].reverse()) text = resolveItem(text, x.index, action);
+  const ids = items.filter((x) => x.id).map((x) => ({ tid: x.id, status: status_ }));
+  try { const r = await api('api/decide', { id: S.id, items: ids }); setThreads(r.threads); } catch (e) { return toast(e.message, 'err'); }
+  const sc = $(S.view === 'rich' ? '#pane-rich .scroll' : '#preview-scroll'); const top = sc ? sc.scrollTop : 0;
+  enterView(S.view, text); S.dirty = true; if (sc) sc.scrollTop = top;
+  await flushSave(); await act({ action: 'flush' });
+  toast(`${items.length} suggestion${items.length === 1 ? '' : 's'} ${status_}.`, 'ok', { label: 'Undo', fn: async () => {
+    await api('api/thread', { id: S.id, action: 'undo_decide', tids: ids.map((x) => x.tid) }).then((r) => setThreads(r.threads)).catch(() => {});
+    enterView(S.view, before); S.dirty = true; await flushSave(); await act({ action: 'flush' });
+  } });
+}
+
+// ---- margin -----------------------------------------------------------------------------------------------
 function layoutMargin(margin, wrap, entries) {
   margin.replaceChildren();
   const base = wrap.getBoundingClientRect().top;
@@ -62,104 +308,101 @@ function layoutMargin(margin, wrap, entries) {
   }
   wrap.style.minHeight = y + 40 + 'px';
 }
-function commentCard(text, { onReply, onResolve, onFocus, active }) {
-  const parts = splitComment(text).map(parseComment);
-  const card = el('div', { class: 'card comment' + (active ? ' active' : ''), onclick: () => onFocus && onFocus() });
-  parts.forEach((p, i) => card.append(el('div', { class: 'msg' }, p.who ? el('b', {}, p.who) : null, el('span', {}, p.body))));
-  const reply = el('div', { class: 'reply' });
-  const input = el('input', { type: 'text', placeholder: 'Reply', 'aria-label': 'Reply' });
-  const send = el('button', { class: 'btn small', onclick: (ev) => { ev.stopPropagation(); if (input.value.trim()) onReply(input.value.trim()); } }, 'Reply');
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && input.value.trim()) onReply(input.value.trim()); });
-  input.addEventListener('click', (e) => e.stopPropagation());
-  reply.append(input, send, el('button', { class: 'btn small ghost', title: 'Remove this comment, keep the text', onclick: (ev) => { ev.stopPropagation(); onResolve(); } }, 'Resolve'));
-  card.append(reply);
-  return card;
+function threadEntry(it, top, { active, onFocus, legacy }) {
+  if (it.id) {
+    const t = th(it.id);
+    if (!t) return null;                       // mark just saved, thread still on its way
+    if (t.status !== 'open') return null;
+    return { top, card: threadCard(t, it, { active, onFocus }), id: it.id };
+  }
+  return legacy ? { top, card: legacy() } : null;
 }
-function suggestCard({ add, del, onAccept, onReject, onFocus }) {
-  const card = el('div', { class: 'card suggest', onclick: () => onFocus && onFocus() });
-  let head = 'Suggested change';
-  const body = el('div', { class: 'sgbody' });
-  if (del && add) { head = 'Suggested replacement'; body.append(el('del', {}, del), ' ', el('span', { class: 'arrow' }, 'becomes'), ' ', el('ins', {}, add)); }
-  else if (add) { head = 'Suggested addition'; body.append(el('ins', {}, add)); }
-  else { head = 'Suggested deletion'; body.append(el('del', {}, del)); }
-  card.append(el('div', { class: 'sghead' }, head), body, el('div', { class: 'row' },
-    el('button', { class: 'btn small primary', onclick: (e) => { e.stopPropagation(); onAccept(); } }, 'Accept'),
-    el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); onReject(); } }, 'Reject')));
-  return card;
-}
-const short = (s, n = 140) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
-
-let richRaf = 0;
-function queueRichMargin() { cancelAnimationFrame(richRaf); richRaf = requestAnimationFrame(renderRichMargin); }
-function renderRichMargin() {
-  if (S.view !== 'rich') return;
-  const ed = rich.editor, view = ed.view;
-  const sel = ed.state.selection;
-  const entries = collectItems(ed).map((it) => {
-    let top;
-    try { top = view.coordsAtPos(it.from).top; } catch { top = 0; }
-    const focus = () => ed.chain().focus().setTextSelection(it.point ? it.from : { from: it.from, to: it.to }).run();
-    let card;
+function richEntries() {
+  const ed = rich.editor, view = ed.view, sel = ed.state.selection;
+  const out = [];
+  for (const it of collectItems(ed)) {
+    let top; try { top = view.coordsAtPos(it.from).top; } catch { top = 0; }
+    const focus = () => { ed.chain().focus().setTextSelection(it.point ? it.from : { from: it.from, to: it.to }).run(); };
+    const active = sel.from >= it.from && sel.from <= it.to;
+    if (it.ids && it.ids.length) { it.ids.forEach((id) => { const e = threadEntry({ ...it, id }, top, { active, onFocus: focus }); if (e) out.push(e); }); continue; }
+    if (it.id) { const e = threadEntry(it, top, { active, onFocus: focus }); if (e) out.push(e); continue; }
     if (it.kind === 'comment') {
-      const active = sel.from >= it.from && sel.from <= it.to;
-      card = commentCard(it.text, {
-        active, onFocus: focus,
-        onReply: (r) => setCommentText(ed, it, it.text + COMMENT_SEP + cleanComment(S.name + ': ' + r)),
-        onResolve: () => removeComment(ed, it),
-      });
-    } else {
-      card = suggestCard({ add: short(it.add), del: short(it.del), onFocus: focus,
-        onAccept: () => resolveSuggestion(ed, it, 'accept'), onReject: () => resolveSuggestion(ed, it, 'reject') });
-    }
-    return { top, card };
-  });
-  layoutMargin($('#rich-margin'), $('#rich-wrap'), entries);
+      out.push({ top, card: legacyCard(it.text, { active, onFocus: focus, onReply: (r) => { const item = it; const t = it.text + COMMENT_SEP + cleanComment((S.me.name) + ': ' + r); ed.view.dispatch(item.point ? ed.state.tr.setNodeMarkup(item.from, undefined, { text: t }) : ed.state.tr.removeMark(item.from, item.to, ed.schema.marks.comment).addMark(item.from, item.to, ed.schema.marks.comment.create({ text: t }))); }, onResolve: () => removeComment(ed, it) }) });
+    } else out.push({ top, card: suggestPlain({ add: short(it.add), del: short(it.del), onFocus: focus, onAccept: () => resolveSuggestion(ed, it, 'accept'), onReject: () => resolveSuggestion(ed, it, 'reject') }) });
+  }
+  return out;
 }
-window.addEventListener('resize', () => { queueRichMargin(); queuePreviewMargin(); });
-document.addEventListener('load', () => { queueRichMargin(); queuePreviewMargin(); }, true);
+function suggestPlain({ add, del, onAccept, onReject, onFocus }) {
+  const card = el('div', { class: 'card suggest', onclick: () => onFocus && onFocus() });
+  const body = el('div', { class: 'sgbody' });
+  if (del && add) body.append(el('del', {}, del), ' ', el('span', { class: 'arrow' }, 'becomes'), ' ', el('ins', {}, add)); else if (add) body.append(el('ins', {}, add)); else body.append(el('del', {}, del));
+  card.append(el('div', { class: 'sghead' }, 'Suggested change'), body);
+  if (!S.reviewer) card.append(el('div', { class: 'row' }, el('button', { class: 'btn small primary', onclick: (e) => { e.stopPropagation(); onAccept(); } }, 'Accept'), el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); onReject(); } }, 'Reject')));
+  return card;
+}
+function sourceEntries() {
+  const text = source.get(), out = [];
+  const pos = (i) => { const n = $('#preview').querySelector(`[data-ci="${i}"]`); return n ? n.getBoundingClientRect().top : 0; };
+  const apply = (t) => source.replace(t, source.view.state.selection.main.head);
+  for (const it of findCritic(text)) {
+    if (it.hidden) continue;
+    const top = pos(it.index);
+    const focus = () => source.view.dispatch({ selection: { anchor: it.start }, scrollIntoView: true });
+    if (it.ids && it.ids.length) { it.ids.forEach((id) => { const e = threadEntry({ ...it, id }, top, { onFocus: focus }); if (e) out.push(e); }); continue; }
+    if (it.id) { const e = threadEntry(it, top, { onFocus: focus }); if (e) out.push(e); continue; }
+    if (it.type === 'hl' || it.type === 'cmt') {
+      out.push({ top, card: legacyCard(it.comments.join(COMMENT_SEP), { onFocus: focus,
+        onReply: (r) => apply(text.slice(0, it.end) + `{>>${cleanComment(S.me.name + ': ' + r)}<<}` + text.slice(it.end)),
+        onResolve: () => apply(resolveItem(text, it.index, 'accept')) }) });
+    } else {
+      const add = it.type === 'add' ? it.text : it.type === 'sub' ? it.new : '', del = it.type === 'del' ? it.text : it.type === 'sub' ? it.old : '';
+      out.push({ top, card: suggestPlain({ add: short(add), del: short(del), onFocus: focus, onAccept: () => apply(resolveItem(text, it.index, 'accept')), onReject: () => apply(resolveItem(text, it.index, 'reject')) }) });
+    }
+  }
+  return out;
+}
+let marginRaf = 0;
+function queueMargin() { cancelAnimationFrame(marginRaf); marginRaf = requestAnimationFrame(renderMargin); }
+function renderMargin() {
+  if (!S.id || !['rich', 'source'].includes(S.view) || $('#pane-history').classList.contains('on')) return;
+  const ae = document.activeElement;
+  const focused = ae && ae.classList && ae.classList.contains('reply-in') ? { tid: ae.dataset.tid, draft: S.draft && ae === S.draft.ta, pos: ae.selectionStart } : null;
+  const entries = S.view === 'rich' ? richEntries() : sourceEntries();
+  if (S.draft) entries.push({ top: S.draft.top || 0, card: draftCard(), draft: true });
+  if (WIDE()) {
+    const margin = S.view === 'rich' ? $('#rich-margin') : $('#preview-margin'), wrap = S.view === 'rich' ? $('#rich-wrap') : $('#preview-wrap');
+    layoutMargin(margin, wrap, entries);
+  } else {
+    const list = $('#sheet-list'); list.replaceChildren();
+    entries.forEach((e) => { e.card.style.position = 'static'; list.append(e.card); });
+    if (!entries.length) list.append(el('div', { class: 'none' }, 'No open comments or suggestions in this document.'));
+    $('#sheet').classList.toggle('on', S.sheet);
+  }
+  document.querySelectorAll('.reply-in:not(.draft-in)').forEach((ta) => { if (ta.value) ta.style.height = ta.scrollHeight + 'px'; });
+  if (focused) { const ta = focused.draft ? S.draft.ta : document.querySelector(`.reply-in[data-tid="${focused.tid}"]`); if (ta) { ta.focus(); ta.setSelectionRange(focused.pos, focused.pos); } }
+  if (S.draft && !S.draft.focused) { S.draft.focused = true; S.draft.ta.focus(); }
+  renderBars();
+  const n = entries.filter((e) => !e.draft).length;
+  $('#btn-sheet').textContent = 'Comments' + (n ? ` (${n})` : '');
+  $('#btn-sheet').hidden = WIDE();
+}
+window.addEventListener('resize', () => { queueMargin(); updateChip(); });
+document.addEventListener('load', () => queueMargin(), true);
+$('#btn-sheet').addEventListener('click', () => { S.sheet = !S.sheet; renderMargin(); $('#sheet').classList.toggle('on', S.sheet); });
+$('#sheet-close').addEventListener('click', () => { S.sheet = false; $('#sheet').classList.remove('on'); });
+// tapping highlighted text on a phone opens the sheet at that card
+document.addEventListener('click', (e) => {
+  const m = e.target.closest && e.target.closest('mark.cm-hl'); if (!m || WIDE()) return;
+  S.sheet = true; renderMargin(); $('#sheet').classList.add('on');
+  const id = m.dataset.text; const c = $(`#sheet-list [data-tid="${id}"]`); if (c) c.scrollIntoView({ block: 'nearest' });
+});
 
-function queuePreviewMargin() { requestAnimationFrame(renderPreviewMargin); }
+function queuePreviewMargin() { requestAnimationFrame(renderMargin); }
 function refreshPreview() {
   if (S.view !== 'source') return;
   $('#preview').innerHTML = renderPreview(source.get());
-  renderPreviewMargin();
+  renderMargin();
 }
-function applySource(newText) {
-  const c = source.view.state.selection.main.head;
-  source.replace(newText, c);
-}
-function renderPreviewMargin() {
-  if (S.view !== 'source') return;
-  const text = source.get();
-  const items = findCritic(text);
-  const wrap = $('#preview-wrap');
-  const entries = [];
-  const pos = (i) => { const n = $('#preview').querySelector(`[data-ci="${i}"]`); return n ? n.getBoundingClientRect().top : 0; };
-  const nameOf = () => S.name;
-  const seenSub = new Set();
-  for (const it of items) {
-    const top = pos(it.index);
-    if (it.type === 'hl' || it.type === 'cmt') {
-      const t = it.comments.join(COMMENT_SEP);
-      entries.push({ top, card: commentCard(t, {
-        onReply: (r) => applySource(replyTo(text, it.index, nameOf() + ': ' + r)),
-        onResolve: () => applySource(resolveItem(text, it.index, 'accept')),
-        onFocus: () => { source.view.dispatch({ selection: { anchor: it.start }, scrollIntoView: true }); },
-      }) });
-    } else {
-      const add = it.type === 'add' ? it.text : it.type === 'sub' ? it.new : '';
-      const del = it.type === 'del' ? it.text : it.type === 'sub' ? it.old : '';
-      entries.push({ top, card: suggestCard({ add: short(add), del: short(del),
-        onFocus: () => { source.view.dispatch({ selection: { anchor: it.start }, scrollIntoView: true }); },
-        onAccept: () => applySource(resolveItem(text, it.index, 'accept')),
-        onReject: () => applySource(resolveItem(text, it.index, 'reject')) }) });
-    }
-  }
-  void seenSub;
-  layoutMargin($('#preview-margin'), wrap, entries);
-}
-// keep the preview roughly in step with the editor
-$('#cm').addEventListener('scroll', () => {}, true);
 (() => {
   const sc = $('#cm .cm-scroller');
   sc && sc.addEventListener('scroll', () => {
@@ -169,6 +412,131 @@ $('#cm').addEventListener('scroll', () => {}, true);
   });
 })();
 
+// selection chip: select, one click, type
+function updateChip() {
+  const chip = $('#chip');
+  if (!S.id || S.draft || !['rich', 'source'].includes(S.view) || $('#pane-history').classList.contains('on')) { chip.classList.remove('on'); return; }
+  let c = null;
+  try {
+    if (S.view === 'rich') { const s = rich.editor.state.selection; if (!s.empty && rich.editor.isFocused) c = rich.editor.view.coordsAtPos(s.to); }
+    else { const s = source.selection(); if (s.from !== s.to && source.view.hasFocus) c = source.view.coordsAtPos(s.to); }
+  } catch { c = null; }
+  if (!c) { chip.classList.remove('on'); return; }
+  chip.style.left = Math.max(8, Math.min(window.innerWidth - 120, c.left - 10)) + 'px';
+  chip.style.top = Math.max(60, c.top - 40) + 'px';
+  chip.classList.add('on');
+}
+$('#chip').addEventListener('mousedown', (e) => e.preventDefault());
+$('#chip').addEventListener('click', startComment);
+document.addEventListener('keydown', (e) => { if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'm') { e.preventDefault(); startComment(); } });
+
+// ---- revbar: since line, counts, resolved list, accept all ---------------------------------------------------
+function renderRevbar() {
+  const bar = $('#revbar'); bar.replaceChildren();
+  if (!S.id) { bar.className = ''; return; }
+  bar.className = 'on';
+  const left = el('div', { class: 'since' });
+  const sn = S.since;
+  if (sn && !sn.none && sn.counts && !S.sinceDismissed) {
+    const c = sn.counts, parts = [];
+    if (c.comments) parts.push(`left ${c.comments} comment${c.comments > 1 ? 's' : ''}`);
+    if (c.suggestions) parts.push(`${c.suggestions} suggestion${c.suggestions > 1 ? 's' : ''}`);
+    const who = sn.who.join(' and ');
+    let line = `Since ${fmtShort(sn.since)}: ${who} ${parts.length ? parts.join(' and ') : ''}`;
+    const extra = []; if (c.replies) extra.push(`${parts.length ? 'answered' : 'answered'} ${c.replies}`); if (c.resolved) extra.push(`resolved ${c.resolved}`);
+    if (extra.length) line += (parts.length ? ', and ' : '') + extra.join(', ');
+    left.append(el('span', {}, line + ' · '), el('button', { class: 'linkish', onclick: showSince }, S.highlight.length ? 'Next' : 'Show'), ' ', el('button', { class: 'linkish', title: 'Hide this line', onclick: () => { S.sinceDismissed = true; S.highlight = []; renderRevbar(); renderMargin(); } }, '×'));
+  }
+  bar.append(left, el('span', { class: 'grow' }));
+  const all = Object.values(S.threads);
+  const sugg = all.filter((t) => t.kind === 'suggestion' && t.status === 'open').length;
+  if (!S.reviewer && sugg > 0) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted') }, `Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, 'Reject all'));
+  const resolved = all.filter((t) => t.status === 'resolved'), lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
+  bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, `Resolved (${resolved.length})` + (lost.length ? ` · Text changed (${lost.length})` : '')));
+  renderPanel();
+  document.title = (S.highlight.length || (sn && sn.ids && !S.sinceDismissed) ? `(${(sn && sn.ids ? sn.ids.length : 0)}) ` : '') + 'OSOS Writing';
+}
+function showSince() {
+  const ids = (S.since && S.since.ids) || [];
+  if (!ids.length) return;
+  S.highlight = ids; S.sinceIdx = ((S.sinceIdx ?? -1) + 1) % ids.length;
+  renderMargin(); renderRevbar();
+  const tid = ids[S.sinceIdx];
+  if (!WIDE()) { S.sheet = true; renderMargin(); }
+  const c = document.querySelector(`.card[data-tid="${tid}"]`);
+  if (c) { c.scrollIntoView({ block: 'center', behavior: 'smooth' }); c.classList.add('pulse'); setTimeout(() => c.classList.remove('pulse'), 1600); }
+  const t = th(tid); const mk = document.querySelector(`mark.cm-hl[data-text="${tid}"], [data-tid="${tid}"]`);
+  if (mk && mk.scrollIntoView) { const sc = $(S.view === 'rich' ? '#pane-rich .scroll' : '#preview-scroll'); if (sc && t) mk.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+}
+function renderPanel() {
+  let p = $('#resolved-panel');
+  if (!S.panel || !S.id) { p.className = ''; return; }
+  const all = Object.values(S.threads);
+  const resolved = all.filter((t) => t.status === 'resolved').sort((a, b) => (b.closed || '').localeCompare(a.closed || ''));
+  const lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
+  p.replaceChildren(el('div', { class: 'ptitle' }, 'Resolved comments', el('button', { class: 'x', onclick: () => { S.panel = false; renderPanel(); } }, '×')));
+  const row = (t, label, btn) => el('div', { class: 'prow' }, el('div', { class: 'pq' }, '“' + short(t.quote, 70) + '”'), el('div', { class: 'pm' }, `${t.messages[0].who}: ${short(t.messages[t.messages.length - 1].text, 90)}`), el('div', { class: 'pw' }, label), btn);
+  lost.forEach((t) => p.append(row(t, 'The text was changed, so this comment has no place in the text.', el('button', { class: 'btn small', onclick: () => act({ action: 'resolve', tid: t.id }) }, 'Resolve'))));
+  resolved.forEach((t) => p.append(row(t, `Resolved by ${t.closed_by || ''} ${t.closed ? fmtShort(t.closed) : ''}`, el('button', { class: 'btn small', onclick: () => reopenThread(t.id) }, 'Reopen'))));
+  if (!resolved.length && !lost.length) p.append(el('div', { class: 'none' }, 'Nothing resolved yet.'));
+  p.className = 'on';
+}
+
+// ---- presence ---------------------------------------------------------------------------------------------
+function renderPeople() {
+  const box = $('#people'); box.replaceChildren();
+  const here = S.presence.filter((p) => p.file === S.id);
+  here.forEach((p) => box.append(el('span', { class: 'av' + (S.me && p.id === S.me.id ? ' me' : ''), style: `background:${p.color}`, tabindex: 0, title: `${p.name}${S.me && p.id === S.me.id ? ' (you)' : ''} · ${p.section || 'this document'} · ${p.age < 15 ? 'now' : p.age + ' s ago'}`, 'aria-label': p.name }, initials(p.name))));
+  box.setAttribute('aria-label', 'In this document now: ' + here.map((p) => p.name).join(', '));
+  document.querySelectorAll('#file-list .file').forEach((b) => {
+    b.querySelectorAll('.pdot').forEach((d) => d.remove());
+    S.presence.filter((p) => p.file === b.dataset.id && (!S.me || p.id !== S.me.id)).forEach((p) => b.append(el('span', { class: 'pdot', style: `background:${p.color}`, title: p.name + ' is here' })));
+  });
+  renderBars();
+}
+function renderBars() {
+  const layer = $('#bars'); layer.replaceChildren();
+  if (S.view !== 'rich' || !S.id || !$('#pane-rich').classList.contains('on')) return;
+  const dom = rich.editor.view.dom, wrap = $('#rich-wrap').getBoundingClientRect();
+  S.presence.filter((p) => p.file === S.id && S.me && p.id !== S.me.id && p.para != null && p.para >= 0).forEach((p) => {
+    const b = dom.children[p.para]; if (!b) return;
+    const r = b.getBoundingClientRect();
+    layer.append(el('div', { class: 'pbar', style: `top:${r.top - wrap.top}px;height:${Math.max(r.height, 20)}px;background:${p.color}` }, el('span', { class: 'flag', style: `background:${p.color}` }, p.name)));
+  });
+}
+function cursorInfo() {
+  try {
+    if (S.view === 'rich') {
+      const d = rich.editor.state.doc, $h = rich.editor.state.selection.$head, idx = $h.index(0);
+      let section = '';
+      for (let k = Math.min(idx, d.childCount - 1); k >= 0; k--) { const n = d.child(k); if (n.type.name === 'heading') { section = n.textContent; break; } }
+      return { para: idx, section };
+    }
+    const t = source.get(), head = source.view.state.selection.main.head;
+    const lines = t.slice(0, head).split('\n'); let section = '';
+    for (let k = lines.length - 1; k >= 0; k--) { const m = lines[k].match(/^#{1,4}\s+(.*)/); if (m) { section = m[1]; break; } }
+    return { para: -1, section };
+  } catch { return { para: -1, section: '' }; }
+}
+async function pollOnce() {
+  if (!S.id) return;
+  try {
+    const r = await api('api/presence', { id: S.id, ...cursorInfo() });
+    S.presence = r.presence; renderPeople();
+    setThreads(r.threads);
+    if (r.version !== S.version && !S.saving && !S.dirty && !S.draft && !S.refused) {
+      const f = await api('api/file?id=' + encodeURIComponent(S.id));
+      const w = r.writer || {};
+      adopt(f.text, f.version, w.external || !w.name ? 'Changed outside the editor.' : `Changed by ${w.name} at ${fmtShort(w.at)}.`);
+      setThreads(f.threads);
+    }
+    if (S.offline && !S.saving) { S.offline = false; status(status.last || 'Ready'); }
+  } catch (e) { if (e.status === 401) location.reload(); }
+}
+setInterval(pollOnce, 6000);
+let cursorT = null;
+const cursorTick = () => { clearTimeout(cursorT); cursorT = setTimeout(pollOnce, 1200); };
+
 // ---- toolbar ----------------------------------------------------------------------------------------------
 function composer({ title, placeholder, submit, value = '', multiline = true }) {
   closeModal();
@@ -177,10 +545,10 @@ function composer({ title, placeholder, submit, value = '', multiline = true }) 
   const go = () => { const v = input.value.trim(); if (!v) return; closeModal(); submit(v); };
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || !multiline)) { e.preventDefault(); go(); } if (e.key === 'Escape') closeModal(); });
   const box = el('div', { class: 'modal small', role: 'dialog', 'aria-label': title }, el('h3', {}, title), input,
-    el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: closeModal }, 'Cancel'), el('button', { class: 'btn primary', onclick: go }, 'Add')));
+    el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: closeModal }, 'Cancel'), el('button', { class: 'btn primary', onclick: go }, 'OK')));
   showModal(box); input.focus();
 }
-function showModal(box, wide) {
+function showModal(box) {
   const root = $('#modal-root'); root.replaceChildren(el('div', { class: 'overlay', onmousedown: (e) => { if (e.target.classList.contains('overlay') && !box.dataset.sticky) closeModal(); } }, box));
   root.className = 'on';
 }
@@ -190,6 +558,8 @@ function btn(label, title, fn, cls = '') { return el('button', { class: 'tb ' + 
 function buildToolbar() {
   const tb = $('#toolbar'); tb.replaceChildren();
   if (!S.id) return;
+  const commentBtn = btn('Comment', 'Select some text, then click here (Ctrl+Alt+M). No selection: comments on this paragraph.', startComment, 'accent');
+  if (S.reviewer) { tb.append(commentBtn, el('span', { class: 'grow' }), el('span', { class: 'hint' }, 'Your typing is recorded as suggestions for the author.')); return; }
   if (S.view === 'rich') {
     const ed = rich.editor, c = () => ed.chain().focus();
     tb.append(
@@ -199,34 +569,30 @@ function buildToolbar() {
       btn('Text', 'Normal paragraph', () => c().setParagraph().run()),
       el('span', { class: 'sep' }),
       btn('Bullets', 'Bulleted list', () => c().toggleBulletList().run()), btn('Numbers', 'Numbered list', () => c().toggleOrderedList().run()), btn('Quote', 'Quote', () => c().toggleBlockquote().run()),
-      el('span', { class: 'sep' }),
-      btn('Comment', 'Select some text, then add a comment', () => composer({ title: 'Add a comment', placeholder: 'Write your comment', submit: (t) => addComment(ed, S.name + ': ' + t) }), 'accent'),
-      el('span', { class: 'grow' }),
+      el('span', { class: 'sep' }), commentBtn, el('span', { class: 'grow' }),
       el('div', { class: 'seg mode', id: 'mode-switch', title: 'Editing changes the text. Suggesting records your changes so the author can accept or reject them.' },
         el('button', { 'data-mode': 'edit', class: S.suggesting ? '' : 'on', onclick: () => setSuggesting(false) }, 'Editing'),
         el('button', { 'data-mode': 'suggest', class: S.suggesting ? 'on' : '', onclick: () => setSuggesting(true) }, 'Suggesting')));
   } else {
     const cmSel = () => source.selection();
-    const act = (kind, ask) => {
+    const act2 = (kind, ask) => {
       const { from, to } = cmSel(); const sel = source.get().slice(from, to);
       const apply = (extra) => { source.view.dispatch({ changes: { from, to, insert: markupFor(kind, sel, extra) } }); source.focus(); };
       if (kind === 'delete') return apply();
-      if (kind !== 'comment' && kind !== 'insert' && !sel) return toast('Select the text to replace first.');
-      composer({ title: ask.title, placeholder: ask.ph, value: kind === 'replace' ? '' : '', submit: (t) => apply(kind === 'comment' ? S.name + ': ' + t : t) });
+      if (kind !== 'insert' && !sel) return toast('Select the text to replace first.');
+      composer({ title: ask.title, placeholder: ask.ph, submit: (t) => apply(t) });
     };
-    tb.append(
-      btn('Comment', 'Select text, then comment on it', () => act('comment', { title: 'Add a comment', ph: 'Write your comment' }), 'accent'),
-      btn('Suggest deletion', 'Mark the selected text for deletion', () => { const { from, to } = cmSel(); if (from === to) return toast('Select the text to delete first.'); act('delete'); }),
-      btn('Suggest replacement', 'Propose new wording for the selected text', () => act('replace', { title: 'Suggest replacement', ph: 'The new wording' })),
-      btn('Suggest insertion', 'Propose text to add at the cursor', () => act('insert', { title: 'Suggest an addition', ph: 'The text to add' })),
+    tb.append(commentBtn,
+      btn('Suggest deletion', 'Mark the selected text for deletion', () => { const { from, to } = cmSel(); if (from === to) return toast('Select the text to delete first.'); act2('delete'); }),
+      btn('Suggest replacement', 'Propose new wording for the selected text', () => act2('replace', { title: 'Suggest replacement', ph: 'The new wording' })),
+      btn('Suggest insertion', 'Propose text to add at the cursor', () => act2('insert', { title: 'Suggest an addition', ph: 'The text to add' })),
       el('span', { class: 'grow' }),
       el('span', { class: 'hint' }, 'Comments and suggestions are written into the file as CriticMarkup.'));
   }
 }
 function updateToolbar() {
-  if (S.view !== 'rich') return;
+  if (S.view !== 'rich' || S.reviewer) return;
   const ed = rich.editor;
-  const map = { B: 'bold', I: 'italic' };
   document.querySelectorAll('#toolbar .tb.b,#toolbar .tb.i').forEach((b) => b.classList.toggle('on', ed.isActive(b.classList.contains('b') ? 'bold' : 'italic')));
 }
 function setSuggesting(v) {
@@ -234,7 +600,7 @@ function setSuggesting(v) {
   document.querySelectorAll('#mode-switch button').forEach((b) => b.classList.toggle('on', (b.dataset.mode === 'suggest') === v));
   $('#pane-rich').classList.toggle('suggesting', v);
   status(v ? 'Suggesting: your typing and deleting are recorded as suggestions' : 'Editing');
-  rich.editor.commands.focus();
+  if (!S.reviewer) rich.editor.commands.focus();
 }
 
 // ---- views ------------------------------------------------------------------------------------------------
@@ -242,6 +608,7 @@ function showPane(name) {
   document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('on', p.id === 'pane-' + name));
 }
 function enterView(v, text) {
+  if (S.reviewer) v = 'rich';
   S.view = v; localStorage.setItem('osos-editor-view', v);
   document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
   if (!S.id) { showPane('empty'); return; }
@@ -249,29 +616,29 @@ function enterView(v, text) {
     showPane('rich');
     const ok = rich.load(text);
     if (!ok) toast('This file has unusual structure. Rich text may reformat parts you change; Source is safest.', 'warn');
-    $('#status-hint').textContent = 'Rich text keeps front matter, equations and MyST blocks exactly as written.';
-    queueRichMargin();
+    $('#status-hint').textContent = S.reviewer ? '' : 'Rich text keeps front matter, equations and MyST blocks exactly as written.';
   } else {
     showPane('source');
     source.silent = true; source.set(text); source.silent = false;
     $('#status-hint').textContent = 'Source view: edit Markdown on the left, live preview on the right.';
     refreshPreview();
   }
-  buildToolbar();
+  if (S.reviewer) setSuggesting(true);
+  buildToolbar(); renderMargin(); renderBars(); updateChip();
 }
-function switchView(v) {
+async function switchView(v) {
+  if (S.reviewer) return;
   if (v === S.view && $('#pane-' + v).classList.contains('on')) return;
   if (!S.id) { S.view = v; document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === v)); return; }
   const text = S.view && $('#pane-history').classList.contains('on') ? S.pending : getText();
-  const changed = text !== S.saved;
   enterView(v, text);
-  setDirty(changed);
+  setDirty(text !== S.saved);
 }
 document.querySelectorAll('#view-switch button').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
 
 // ---- files ------------------------------------------------------------------------------------------------
 async function loadFiles() {
-  const j = await api('/api/files');
+  const j = await api('api/files');
   S.files = j.files; renderFiles();
 }
 function renderFiles() {
@@ -279,87 +646,51 @@ function renderFiles() {
   const box = $('#file-list'); box.replaceChildren();
   const roots = {};
   S.files.filter((f) => !q || f.id.toLowerCase().includes(q)).forEach((f) => (roots[f.root] ||= []).push(f));
+  const single = Object.keys(roots).length === 1;
   for (const [root, fs] of Object.entries(roots)) {
-    box.append(el('div', { class: 'root' }, root));
+    if (!single) box.append(el('div', { class: 'root' }, root));
     for (const f of fs) {
       const parts = f.path.split('/'); const name = parts.pop();
-      box.append(el('button', { class: 'file' + (f.id === S.id ? ' on' : ''), title: f.path, onclick: () => openFile(f.id) },
+      box.append(el('button', { class: 'file' + (f.id === S.id ? ' on' : ''), 'data-id': f.id, title: f.path, onclick: () => { openFile(f.id); if (PHONE()) document.body.classList.add('nofiles'); } },
         el('span', { class: 'fname' }, name), parts.length ? el('span', { class: 'fdir' }, parts.join('/')) : null));
     }
   }
   if (!Object.keys(roots).length) box.append(el('div', { class: 'none' }, 'No files found.'));
+  renderPeople();
 }
 $('#file-q').addEventListener('input', renderFiles);
 $('#btn-files').addEventListener('click', () => document.body.classList.toggle('nofiles'));
 
 async function openFile(id) {
-  if (S.dirty && !confirm('You have unsaved changes. Open another file anyway?')) return;
+  if (S.id && S.id !== id) { leave(); await flushSave(); }
   try {
-    const f = await api('/api/file?id=' + encodeURIComponent(id));
+    const f = await api('api/file?id=' + encodeURIComponent(id));
     renderCtx.fileId = id;
-    try { const b = await api('/api/bib?id=' + encodeURIComponent(id)); renderCtx.bib = b.entries; renderCtx.bibFiles = b.files; } catch { renderCtx.bib = {}; renderCtx.bibFiles = []; }
-    S.id = id; S.version = f.version; S.saved = f.text; S.baseText = f.text; S.uncommitted = f.uncommitted;
+    try { const b = await api('api/bib?id=' + encodeURIComponent(id)); renderCtx.bib = b.entries; renderCtx.bibFiles = b.files; } catch { renderCtx.bib = {}; renderCtx.bibFiles = []; }
+    S.id = id; S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
+    S.threads = Object.fromEntries((f.threads || []).map((t) => [t.id, t])); S.threadSig = JSON.stringify(f.threads || []);
     const parts = id.split('/');
-    $('#title-name').textContent = parts[parts.length - 1];
-    $('#title-path').textContent = parts.slice(0, -1).join(' / ') + (f.repo ? '  ·  Git: ' + f.repo : '  ·  not in Git');
+    $('#title-name').textContent = parts[parts.length - 1].replace(/\.md$/, '');
+    $('#title-path').textContent = parts.slice(0, -1).join(' / ');
     $('#btn-history').disabled = !f.git;
     status.last = f.last ? `Last saved by ${f.last.author}, ${fmtDate(f.last.date)}` : 'Opened';
     enterView(S.view, f.text);
-    setDirty(false); status(status.last);
-    if (f.uncommitted) toast('This file already had changes in Git that are not committed. Saving will include them.', 'warn');
-    renderFiles();
+    S.dirty = false; status(status.last);
+    if (f.uncommitted && !S.reviewer) toast('This file already had changes in Git that are not committed. They are included in the next save.', 'warn');
+    renderFiles(); renderRevbar();
     if (history.replaceState) history.replaceState(null, '', '#' + encodeURIComponent(id));
+    pollOnce();
+    const h = location.hash.match(/p=(\d+)/);
+    if (h) setTimeout(() => { const b = rich.editor.view.dom.children[+h[1]]; if (b && S.view === 'rich') b.scrollIntoView({ block: 'center' }); }, 300);
   } catch (e) { toast(e.message, 'err'); }
 }
-
-// ---- save + merge -----------------------------------------------------------------------------------------
-async function save(force = false, textOverride = null) {
+function leave() {
   if (!S.id) return;
-  if (!S.name) return askName(() => save(force, textOverride));
-  const text = textOverride ?? getText();
-  try {
-    const r = await api('/api/save', { id: S.id, text, base_version: S.version, author: S.name, message: $('#msg').value, force });
-    S.version = r.version; S.saved = text; S.baseText = text; $('#msg').value = '';
-    if (S.view === 'source' && source.get() !== text) { source.silent = true; source.set(text); source.silent = false; }
-    if (r.unchanged) { status.last = 'No changes to save'; toast('Nothing changed, so nothing was saved.'); }
-    else if (r.commit) { status.last = `Saved by ${r.commit.author} at ${fmtDate(r.commit.date)} (commit ${r.commit.short})`; toast(`Saved as commit ${r.commit.short} by ${r.commit.author}`, 'ok'); }
-    else { status.last = 'Saved (file is not in Git)'; toast('Saved. This file is not in a Git repository, so no commit was made.', 'warn'); }
-    setDirty(false); status(status.last); closeModal();
-  } catch (e) {
-    if (e.status === 409) return mergeDialog(text, e.data.current);
-    toast(e.message, 'err');
-  }
+  try { navigator.sendBeacon('api/leave', new Blob([JSON.stringify({ id: S.id })], { type: 'application/json' })); } catch {}
 }
-$('#btn-save').addEventListener('click', () => save());
-document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); } });
-window.addEventListener('beforeunload', (e) => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
-
-async function mergeDialog(mine, current) {
-  let merged = null;
-  try { merged = await api('/api/merge', { id: S.id, base: S.baseText, mine }); } catch {}
-  const theirs = diffBlock(S.baseText, current.text, 'Changed on disk since you opened the file');
-  const yours = diffBlock(S.baseText, mine, 'Your changes');
-  const last = current.last ? `Last saved by ${current.last.author}, ${fmtDate(current.last.date)}.` : '';
-  const clean = merged && merged.conflicts === 0;
-  const row = el('div', { class: 'row end wrap' },
-    el('button', { class: 'btn ghost', onclick: closeModal }, 'Keep editing'),
-    el('button', { class: 'btn', title: 'Throw away your changes and show the file as it is now', onclick: () => { closeModal(); reloadFrom(current); } }, 'Use the version on disk'),
-    el('button', { class: 'btn', title: 'Replace the disk version with yours', onclick: () => save(true, mine) }, 'Replace it with mine'),
-    clean ? el('button', { class: 'btn primary', onclick: () => { closeModal(); S.version = merged.version; S.baseText = current.text; reloadText(merged.merged, true); toast('Both sets of changes were combined. Look it over, then Save.', 'ok'); } }, 'Combine both') : null);
-  const box = el('div', { class: 'modal wide', role: 'dialog', 'aria-label': 'The file changed' },
-    el('h3', {}, 'Someone else changed this file'),
-    el('p', {}, `The file was changed after you opened it, so your save was held back and nothing was overwritten. ${last}`),
-    el('p', { class: clean ? 'ok-note' : 'warn-note' }, clean ? 'The two sets of changes do not overlap, so they can be combined automatically.' : 'Some changes overlap, so they cannot be combined automatically. Choose which version to keep, or copy your text first.'),
-    el('div', { class: 'two' }, theirs, yours), row);
-  box.dataset.sticky = '1';
-  showModal(box);
-}
-function reloadFrom(cur) { S.version = cur.version; S.saved = cur.text; S.baseText = cur.text; reloadText(cur.text, false); }
-function reloadText(text, dirty) {
-  if (!dirty) S.saved = text;
-  enterView(S.view, text); setDirty(dirty);
-}
-
+window.addEventListener('pagehide', leave);
+window.addEventListener('beforeunload', (e) => { if (S.dirty && !S.saving && S.refused) { e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); flushSave(); } });
 // ---- diff rendering ---------------------------------------------------------------------------------------
 function pairLines(dels, adds) {
   const out = [];
@@ -427,22 +758,22 @@ async function openHistory() {
   const pane = $('#pane-history'); pane.replaceChildren(el('div', { class: 'empty' }, 'Loading history'));
   showPane('history'); $('#toolbar').replaceChildren();
   try {
-    const h = await api('/api/history?id=' + encodeURIComponent(S.id));
+    const h = await api('api/history?id=' + encodeURIComponent(S.id));
     const list = el('div', { class: 'hlist' }), detail = el('div', { class: 'hdetail scroll' }, el('div', { class: 'empty' }, h.commits.length ? 'Pick a save on the left to see what changed.' : 'No saves in Git yet.'));
     const rows = [];
     async function show(c, row) {
       rows.forEach((r) => r.classList.remove('on')); row.classList.add('on');
       detail.replaceChildren(el('div', { class: 'empty' }, 'Loading'));
       try {
-        const d = await api(`/api/diff?id=${encodeURIComponent(S.id)}&rev=${c.hash}`);
+        const d = await api(`api/diff?id=${encodeURIComponent(S.id)}&rev=${c.hash}`);
         detail.replaceChildren(
           el('div', { class: 'dhead' }, el('h3', {}, d.message.split('\n')[0] || c.subject), el('div', { class: 'meta' }, `${d.author}  ·  ${fmtDate(d.date)}  ·  commit ${c.short}`)),
           d.patch ? renderPatch(d.patch) : el('div', { class: 'dnone' }, 'No text changes in this save.'),
-          el('div', { class: 'row' }, el('button', { class: 'btn', title: 'Load this older version into the editor. Nothing is saved until you press Save.', onclick: () => restore(c) }, 'Bring this version back into the editor')));
+          el('div', { class: 'row' }, el('button', { class: 'btn', title: 'Put this older version back as the current text. It becomes a new version; nothing is lost.', onclick: () => restore(c) }, 'Restore this version')));
       } catch (e) { detail.replaceChildren(el('div', { class: 'empty' }, e.message)); }
     }
     h.commits.forEach((c) => {
-      const row = el('button', { class: 'hrow', onclick: () => show(c, row) }, el('div', { class: 'hsub' }, c.subject || '(no message)'), el('div', { class: 'hmeta' }, el('b', {}, c.author), '  ' + fmtDate(c.date)));
+      const row = el('button', { class: 'hrow', onclick: () => show(c, row) }, el('div', { class: 'hsub' + (/^Version: /.test(c.subject) ? ' named' : '') }, c.subject || '(no message)'), el('div', { class: 'hmeta' }, el('b', {}, c.author), '  ' + fmtDate(c.date)));
       rows.push(row); list.append(row);
     });
     pane.replaceChildren(el('div', { class: 'hwrap' }, el('div', { class: 'hside' },
@@ -450,36 +781,37 @@ async function openHistory() {
     if (rows[0]) rows[0].click();
   } catch (e) { pane.replaceChildren(el('div', { class: 'empty' }, e.message)); }
 }
-function closeHistory() { const t = S.pending; enterView(S.beforeHistory, t); setDirty(t !== S.saved); }
+function closeHistory() { const t = S.pending; enterView(S.beforeHistory, t); setDirty(t !== S.saved); renderRevbar(); }
 async function restore(c) {
-  const f = await api(`/api/file?id=${encodeURIComponent(S.id)}&rev=${c.hash}`);
+  const f = await api(`api/file?id=${encodeURIComponent(S.id)}&rev=${c.hash}`);
   S.pending = f.text; closeHistory(); enterView(S.view, f.text); setDirty(f.text !== S.saved);
-  toast(`Version ${c.short} is in the editor. Press Save to keep it.`, 'ok');
+  toast(`Version ${c.short} is back in the editor and is saved automatically.`, 'ok');
 }
 $('#btn-history').addEventListener('click', openHistory);
 
-// ---- name, theme ------------------------------------------------------------------------------------------
-function showName() { $('#btn-name').textContent = S.name ? 'Writing as ' + S.name : 'Enter your name'; }
-function askName(after) {
-  const input = el('input', { type: 'text', placeholder: 'Your name', maxlength: 60, value: S.name, 'aria-label': 'Your name' });
-  const go = () => { const v = input.value.replace(/[<>]/g, '').trim(); if (!v) return; S.name = v; localStorage.setItem('osos-editor-name', v); showName(); closeModal(); after && after(); };
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
-  const box = el('div', { class: 'modal small', role: 'dialog', 'aria-label': 'Your name' }, el('h3', {}, 'Who is writing?'),
-    el('p', {}, 'Your name is stored with every save, so the history shows who changed what. There is no login yet.'), input,
-    el('div', { class: 'row end' }, S.name ? el('button', { class: 'btn ghost', onclick: closeModal }, 'Cancel') : null, el('button', { class: 'btn primary', onclick: go }, 'Continue')));
-  box.dataset.sticky = '1'; showModal(box); input.focus(); input.select();
-}
-$('#btn-name').addEventListener('click', () => askName());
+
+// ---- theme, start -----------------------------------------------------------------------------------------
 function applyTheme(t) { document.documentElement.dataset.theme = t; $('#btn-theme').textContent = t === 'dark' ? 'Light' : 'Dark'; }
 $('#btn-theme').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('osos-editor-theme', t); applyTheme(t); });
 applyTheme(document.documentElement.dataset.theme);
+$('#btn-version').addEventListener('click', () => composer({ title: 'Save a named version', placeholder: 'For example: Draft sent to the committee', multiline: false, submit: async (m) => { await flushSave(); await autosave({ named: true, message: m }); } }));
 
-// ---- start ------------------------------------------------------------------------------------------------
-document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === S.view));
-showName();
-loadFiles().then(() => {
-  const h = decodeURIComponent(location.hash.slice(1));
-  if (h && S.files.some((f) => f.id === h)) openFile(h);
-}).catch((e) => toast(e.message, 'err'));
-if (!S.name) askName();
-window.__osos = { S, rich, source };
+async function start() {
+  try { S.me = await api('api/me'); } catch (e) { document.body.textContent = 'This is the private writing space. You need an invite link.'; return; }
+  S.reviewer = S.me.role === 'reviewer';
+  document.body.classList.toggle('reviewer', S.reviewer);
+  if (S.reviewer) S.view = 'rich';
+  if (PHONE()) document.body.classList.add('nofiles');
+  $('#btn-name').textContent = S.me.name; $('#btn-name').title = 'You are signed in with a personal link';
+  if (S.reviewer) { $('#btn-version').hidden = true; $('#btn-history').hidden = true; }
+  document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === S.view));
+  await loadFiles();
+  if (S.reviewer && S.files.length <= 1) document.body.classList.add('nofiles');
+  const h = decodeURIComponent(location.hash.slice(1)).replace(/&?p=\d+$/, '');
+  const target = S.files.some((f) => f.id === h) ? h : (S.me.start && S.files.some((f) => f.id === S.me.start) ? S.me.start : null);
+  if (target) openFile(target);
+  else if (S.reviewer && S.files.length === 1) openFile(S.files[0].id);
+}
+start().catch((e) => toast(e.message, 'err'));
+document.addEventListener('selectionchange', cursorTick);
+window.__osos = { S, rich, source, flushSave, pollOnce };

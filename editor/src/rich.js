@@ -11,6 +11,7 @@ import { Markdown } from 'tiptap-markdown';
 import { Plugin, TextSelection } from '@tiptap/pm/state';
 import { splitFront, protect, expand, splitBlocks, reconcile, joinPieces } from './docmodel.js';
 import { COMMENT_SEP, cleanComment, ID_RE, newId } from './critic.js';
+const idsOf = (t) => (t || '').split(COMMENT_SEP).filter((x) => ID_RE.test(x));
 import { renderRaw, sanitize } from './render.js';
 
 const decode = (s) => { try { return decodeURIComponent(s || ''); } catch { return s || ''; } };
@@ -46,7 +47,7 @@ const CommentPoint = Node.create({
   name: 'commentPoint', group: 'inline', inline: true, atom: true, selectable: true,
   addAttributes: () => ({ text: { default: '' } }),
   parseHTML: () => [{ tag: 'span[data-c="point"]', getAttrs: (el) => ({ text: decode(el.getAttribute('data-text')) }) }],
-  renderHTML: ({ node }) => ['span', { class: 'cm-point', 'data-text': node.attrs.text, title: 'Comment' }],
+  renderHTML: ({ node }) => ['span', { class: ID_RE.test(node.attrs.text) && node.attrs.text[0] === 's' ? 'cm-point sid' : 'cm-point', 'data-text': node.attrs.text, title: 'Comment' }],
   addStorage: () => ({ markdown: { serialize: (state, node) => state.write('{>>' + node.attrs.text + '<<}') } }),
 });
 const RawInline = Node.create({
@@ -227,7 +228,7 @@ export function collectItems(editor) {
     const c = node.marks.find((m) => m.type === cm);
     if (c) {
       if (curC && curC.text === c.attrs.text && curC.to === pos) curC.to = pos + node.nodeSize;
-      else { curC = { kind: 'comment', from: pos, to: pos + node.nodeSize, text: c.attrs.text, id: ID_RE.test(c.attrs.text) ? c.attrs.text : null }; items.push(curC); }
+      else { curC = { kind: 'comment', from: pos, to: pos + node.nodeSize, text: c.attrs.text, ids: idsOf(c.attrs.text), id: idsOf(c.attrs.text)[0] || null }; items.push(curC); }
     } else curC = null;
     const a = node.marks.some((m) => m.type === ad), d = node.marks.some((m) => m.type === dl);
     if (a || d) {
@@ -284,8 +285,25 @@ export function commentTarget(editor) {
   return { from: start, to: start + Math.min(end, b.content.size) };
 }
 
+/** Comment on a range. Where text already carries a comment, the new thread joins that mark ({==x==}{>>c1<<}{>>c2<<}). */
 export function markComment(editor, range, id) {
-  editor.chain().setTextSelection(range).setMark('comment', { text: id }).setTextSelection(range.to).run();
+  const { state } = editor, tr = state.tr, cm = state.schema.marks.comment;
+  state.doc.nodesBetween(range.from, range.to, (node, pos) => {
+    if (!node.isText) return;
+    const s = Math.max(pos, range.from), e = Math.min(pos + node.nodeSize, range.to);
+    const old = node.marks.find((m) => m.type === cm);
+    tr.addMark(s, e, cm.create({ text: old ? old.attrs.text + COMMENT_SEP + id : id }));
+  });
+  tr.setSelection(TextSelection.create(tr.doc, range.to));
+  editor.view.dispatch(tr);
+}
+/** Remove one thread from the comment marks of this item (the mark goes when it was the last one). */
+export function removeThread(editor, item, tid) {
+  const tr = editor.state.tr, cm = editor.schema.marks.comment;
+  const rest = item.text.split(COMMENT_SEP).filter((x) => x !== tid).join(COMMENT_SEP);
+  tr.removeMark(item.from, item.to, cm);
+  if (rest) tr.addMark(item.from, item.to, cm.create({ text: rest }));
+  editor.view.dispatch(tr);
 }
 export function textAround(editor, range) {
   const d = editor.state.doc;

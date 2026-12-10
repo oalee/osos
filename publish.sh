@@ -33,6 +33,10 @@ for pat in "Username:" "password"; do
   n=$(git grep --cached -I -i -c -- "$pat" -- . "${EX[@]}" ':!provenance' | wc -l || true); hits=$((hits+n))
   [ "$n" -eq 0 ] || echo "PRIVACY HIT: '$pat' in:" $(git grep --cached -I -i -l -- "$pat" -- . "${EX[@]}" ':!provenance')
 done
+# Review marks written by the online editor (comments and suggestions carry a thread id, e.g. {>>c7k2m<<}) stay private (A-017):
+# threads live outside this repository; the marks in the text must be accepted, rejected or resolved before publishing.
+n=$(git grep --cached -I -l -E '\{>>[cs][a-z0-9]{4,8}<<\}' -- '*.md' ':!publish.sh' ':!docs' | wc -l || true); hits=$((hits+n))
+[ "$n" -eq 0 ] || echo "REVIEW MARKS (unresolved comments or suggestions of the editor) in:" $(git grep --cached -I -l -E '\{>>[cs][a-z0-9]{4,8}<<\}' -- '*.md' ':!publish.sh' ':!docs')
 if [ "$hits" -ne 0 ]; then
   git reset -q; echo "Refusing to commit: $hits privacy hit(s)." >&2; exit 1
 fi

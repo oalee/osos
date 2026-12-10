@@ -2,9 +2,10 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OSOS Writing</title>
-<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="app.css">
 <link rel="icon" href="data:,">
 <script>try{var t=localStorage.getItem('osos-editor-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -18,26 +19,32 @@
       <button role="tab" data-view="source">Source</button>
     </div>
     <span class="grow"></span>
-    <input id="msg" type="text" maxlength="200" placeholder="What did you change? (optional)" aria-label="Short description of your change">
-    <button id="btn-save" class="btn primary" disabled>Save</button>
+    <div id="people" role="list" aria-label="In this document now"></div>
+    <button id="btn-sheet" class="btn" hidden>Comments</button>
+    <button id="btn-version" class="btn" title="Give this moment a name, for example: Draft sent to the committee">Save version</button>
     <button id="btn-history" class="btn" disabled>History</button>
-    <button id="btn-name" class="btn ghost" title="Change the name used for your saves"></button>
+    <span id="btn-name" class="who-am-i"></span>
     <button id="btn-theme" class="btn ghost" title="Light or dark">Dark</button>
   </header>
   <div id="toolbar"></div>
+  <div id="revbar"></div>
+  <div id="banner" role="status"></div>
   <div id="body">
     <aside id="files"><input id="file-q" type="search" placeholder="Find a file" aria-label="Find a file"><div id="file-list"></div></aside>
     <main id="stage">
-      <section id="pane-empty" class="pane on"><div class="empty"><h2>Write together, every save is kept</h2><p>Pick a file on the left. Use <b>Rich text</b> to write like in a word processor, or <b>Source</b> to see the Markdown with a live preview. Comments and suggested changes are stored inside the file, so they travel with it in Git.</p></div></section>
-      <section id="pane-rich" class="pane"><div class="scroll"><div id="rich-wrap" class="doc-wrap"><div id="rich" class="page"></div><div id="rich-margin" class="margin"></div></div></div></section>
+      <section id="pane-empty" class="pane on"><div class="empty"><h2>Write together, every change is kept</h2><p>Pick a document on the left. Use <b>Rich text</b> to write like in a word processor, or <b>Source</b> to see the Markdown with a live preview. Changes are saved as you type.</p></div></section>
+      <section id="pane-rich" class="pane"><div class="scroll"><div id="rich-wrap" class="doc-wrap"><div id="rich" class="page"></div><div id="bars"></div><div id="rich-margin" class="margin"></div></div></div></section>
       <section id="pane-source" class="pane"><div id="split"><div id="cm"></div><div class="scroll" id="preview-scroll"><div id="preview-wrap" class="doc-wrap"><article id="preview" class="page"></article><div id="preview-margin" class="margin"></div></div></div></div></section>
       <section id="pane-history" class="pane"></section>
     </main>
   </div>
   <footer id="status"><span id="status-text">Ready.</span><span class="grow"></span><span id="status-hint"></span></footer>
 </div>
+<div id="resolved-panel"></div>
+<button id="chip" class="chip">Comment</button>
+<div id="sheet" role="dialog" aria-label="Comments"><div class="sheet-bar"><b>Comments and suggestions</b><button id="sheet-close" class="btn small ghost">Close</button></div><div id="sheet-list"></div></div>
 <div id="modal-root"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="/app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

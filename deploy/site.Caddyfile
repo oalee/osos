@@ -20,6 +20,20 @@ http://:{$SITE_PORT:8091} {
 	@variants path /variants /variants/*
 	@always path /versions /versions/* /osos-version-bar.js /osos-versions.json
 
+	# collaborative writing editor (editor/server.py, 127.0.0.1:8130; systemd --user unit osos-editor). Only people with a personal
+	# invite link get in (the server shows a one-line notice to everyone else). caddy:2-alpine has no rate_limit module, so the
+	# limits (60 writes a minute per person, 10 invite tries and 30 anonymous requests a minute per address) are enforced in
+	# editor/server.py. The prefix is stripped here and handed on in X-Forwarded-Prefix.
+	redir /edit /edit/
+	handle_path /edit/* {
+		request_body {
+			max_size 12MB
+		}
+		reverse_proxy 127.0.0.1:8130 {
+			header_up X-Forwarded-Prefix /edit
+		}
+	}
+
 	# read-only MCP server (osos-mcp, 127.0.0.1:8093); it applies its own rate limit per client address
 	handle @mcp {
 		reverse_proxy 127.0.0.1:8093 {

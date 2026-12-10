@@ -127,6 +127,7 @@ class Store:
         self.shadow_dirs = {}
         self.top_cache = {}
         self.seen_file = self.review_dir / "seen.json"
+        self.seen_t = {}
         self.lock = SAVE_LOCK
         for label in self.private:
             if label in self.roots:
@@ -250,11 +251,11 @@ class Store:
             out.append({"hash": h, "short": h[:7], "author": an, "date": ad, "subject": sub})
         return out
 
-    def last_commit(self, label, p):
+    def last_commit(self, label, p, anywhere=False):
         v = self.vcs(label, p)
         if not v:
             return None
-        r = git(v[0], *v[1], "log", "-1", "--format=%H%x1f%an%x1f%aI%x1f%s", "--", v[2], check=False)
+        r = git(v[0], *v[1], "log", "-1", "--format=%H%x1f%an%x1f%aI%x1f%s", *([] if anywhere else ["--", v[2]]), check=False)
         return self.parse_log(r.stdout)[0] if r.stdout.strip() else None
 
     def read(self, fid, rev=None, user=None):
@@ -330,7 +331,9 @@ class Store:
             if data == cur:
                 self.known.setdefault(fid, {"version": cur_v, "by": None, "at": review.now(), "external": False})
                 if named:
-                    self.flush(fid, user["id"], named=message)
+                    e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": user["name"], "comments": 0, "replies": 0, "suggestions": 0})
+                    e["last"] = time.time()
+                    return {"unchanged": True, "version": cur_v, "text": text if merged else None, "commit": self.flush(fid, user["id"], named=message)}
                 return {"unchanged": True, "version": cur_v, "text": text if merged else None}
             fd, tmp = tempfile.mkstemp(dir=p.parent, prefix=".edit-")
             try:
@@ -373,6 +376,16 @@ class Store:
         self.threads.update(fid, fn, user["name"], f"{user['name']}: suggestions in {fid}")
 
     def title_of(self, fid):
+        """First heading of the document (what people call it), else the file name."""
+        try:
+            label, root, p = self.resolve(fid)
+            for line in p.read_text("utf-8").splitlines()[:60]:
+                if line.startswith("#"):
+                    t = line.lstrip("# ").strip()
+                    if t:
+                        return t[:70]
+        except Exception:
+            pass
         return Path(fid).stem
 
     def flush(self, fid=None, uid=None, named=None):
@@ -403,23 +416,24 @@ class Store:
             if e["comments"]: parts.append(f"{e['comments']} comment" + ("s" if e["comments"] != 1 else ""))
             if e["suggestions"]: parts.append(f"{e['suggestions']} suggestion" + ("s" if e["suggestions"] != 1 else ""))
             if e["replies"]: parts.append(f"{e['replies']} repl" + ("ies" if e["replies"] != 1 else "y"))
+            if e.get("decided"): parts.append(f"{e['decided']} suggestion decision" + ("s" if e["decided"] != 1 else ""))
         if named:
             msg = "Version: " + named.strip()[:200]
         else:
-            msg = f"{main['name']}: " + (", ".join(parts) + " in " if parts else "edited ") + self.title_of(fid)
+            msg = f"{main['name']}: " + (", ".join(parts) + " in " if parts else "changes in ") + self.title_of(fid)
         if others:
             msg += "\n\n" + "\n".join(f"Co-authored-by: {n} <{slugify(n)}@editor.osos.local>" for n in sorted(set(others)))
         slug = slugify(main["name"])
         ident = {"GIT_AUTHOR_NAME": main["name"], "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local",
                  "GIT_COMMITTER_NAME": main["name"], "GIT_COMMITTER_EMAIL": f"{slug}@editor.osos.local"}
         git(v[0], *v[1], "add", "--", v[2], check=False)
-        r = git(v[0], *v[1], "-c", "commit.gpgsign=false", "commit", "-q", "-m", msg, "--only", "--", v[2], env=ident, check=False)
+        r = git(v[0], *v[1], "-c", "commit.gpgsign=false", "commit", "-q", "-m", msg, "--only", "--allow-empty", "--", v[2], env=ident, check=False)
         for k in keys:
             self.pending.pop(k, None)
         if r.returncode != 0 and "nothing to commit" not in (r.stdout + r.stderr) and "no changes added" not in (r.stdout + r.stderr):
             sys.stderr.write("commit failed: " + (r.stderr or r.stdout)[:200] + "\n")
             return None
-        return self.last_commit(label, p)
+        return self.last_commit(label, p, anywhere=bool(named))
 
     def ticker(self):
         while True:
@@ -485,6 +499,15 @@ class Store:
                            "quote": q, "before": (d.get("before") or "")[-40:], "after": (d.get("after") or "")[:40], "messages": [{**me, "text": text}]}
                 counters["comments"] = 1
                 return
+            if act == "flush":
+                return
+            if act == "undo_decide":
+                if user["role"] != "author":
+                    raise Api(403, "Only the author can undo a decision")
+                for i in d.get("tids") or []:
+                    if i in th and th[i]["kind"] == "suggestion" and th[i]["status"] in ("accepted", "rejected"):
+                        th[i]["status"] = "open"; th[i].pop("closed_by", None); th[i].pop("closed", None)
+                return
             t = th.get(tid)
             if not t:
                 raise Api(404, "No such thread")
@@ -533,10 +556,17 @@ class Store:
                 if t and t["kind"] == "suggestion" and st in ("accepted", "rejected") and t["status"] == "open":
                     t["status"] = st; t["closed_by"] = user["name"]; t["closed"] = review.now()
         self.threads.update(fid, fn, user["name"], f"{user['name']}: {len(items)} suggestion decisions in {fid}")
+        with self.lock:
+            e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": user["name"], "comments": 0, "replies": 0, "suggestions": 0})
+            e["decided"] = e.get("decided", 0) + len(items); e["last"] = time.time()
         return {"threads": self.thread_list(fid, p.read_text("utf-8"))}
 
     # ---- presence, since, poll ---------------------------------------------------------------------------------
     def report(self, user, fid, para, section):
+        k = (user["id"], fid)
+        if time.time() - self.seen_t.get(k, 0) > 20 and fid:
+            self.seen_t[k] = time.time()
+            self.mark_seen(user, fid)   # while a document is open, what happens in it is seen (the "since" line starts from the last visit)
         with self.lock:
             self.presence[user["id"]] = {"id": user["id"], "name": user["name"], "color": user["color"], "file": fid, "para": para,
                                          "section": (section or "")[:120], "t": time.time()}
@@ -680,8 +710,6 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 u = urlparse(self.path)
-                if self.remote() and not limits.ok(("ip", self.client()), 30):
-                    return self.send(429, {"error": "Too many requests, slow down"})
                 m = re.fullmatch(r"/i/([A-Za-z0-9_-]{10,80})", u.path)
                 if m:
                     if not limits.ok(("invite", self.client()), 10):
@@ -695,6 +723,8 @@ def make_handler(store, port, public_host):
                     return self.send(302, b"", "text/plain", [("Set-Cookie", ck), ("Location", (pre or "") + "/")])
                 usr = self.user()
                 if not usr:
+                    if not limits.ok(("ip", self.client()), 30):
+                        return self.send(429, {"error": "Too many requests, slow down"})
                     if u.path.startswith("/api/"):
                         return self.send(401, {"error": "Not signed in"})
                     return self.notice("This is the private writing space. You need an invite link.")

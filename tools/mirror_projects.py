@@ -23,7 +23,9 @@ LICENSES = ["LICENSE", "LICENSE-CC-BY-4.0.txt", "LICENSE-MIT.txt"]
 # Never mirrored, whatever repos.yml says.
 NEVER = [".env*", "*.local.json", ".privacy-*", ".bake-secrets/*", "share/*", "bakeoff/*", "test-accounts.txt",
          "*/node_modules/*", "node_modules/*", "video/out/*", "editor/static/app.js", "*.pem", "*.key", "*.log",
-         "__pycache__/*", "*/__pycache__/*", ".session-env"]
+         "__pycache__/*", "*/__pycache__/*", ".session-env",
+         # collaborative editor (A-016/A-017): invite links, sessions, review threads and comment marks are private
+         "editor/*.local.*", "*.threads.jsonl", ".review/*", "*/.review/*", "editor/data/*"]
 MARK = "<!-- mirror-line -->"
 
 
