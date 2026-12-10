@@ -34,8 +34,7 @@ const faRow = (r) => {
 <Base title={title} lang={lang} desc={X.intro.slice(0, 160)} place="records" slug="decisions" path="/decisions/">
   <main id="main" data-pagefind-body>
     <span hidden data-pagefind-filter="kind:page"></span><span hidden data-pagefind-meta={`title:${title}`}></span>
-    <div lang={fa ? 'en' : undefined} dir={fa ? 'ltr' : undefined} style={fa ? 'text-align:left' : ''}>
-    {fa && <p class="notice" role="status"><span lang="fa" dir="rtl">این بخش هنوز ترجمه نشده است</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
+    <div>
     <h1>{fa ? X.h1 : 'Ideas, questions and decisions'}</h1>
     <p class="ixintro">{X.intro} <a href="#expl">{X.expl}</a></p>
     <p class="testnote">{X.noteTesting}</p>
