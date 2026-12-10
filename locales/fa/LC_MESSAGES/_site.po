@@ -197,6 +197,46 @@ msgstr "مشارکت"
 msgid "AI dev workbench"
 msgstr ""
 
+#. myst.yml
+msgid "Taiwan's digital democracy (case study)"
+msgstr ""
+
+#. myst.yml
+msgid "vTaiwan and its four stages"
+msgstr ""
+
+#. myst.yml
+msgid "Pol.is and opinion mapping"
+msgstr ""
+
+#. myst.yml
+msgid "Join, participation officers and the Presidential Hackathon"
+msgstr ""
+
+#. myst.yml
+msgid "g0v civic tech"
+msgstr ""
+
+#. myst.yml
+msgid "COVID mask map and open data"
+msgstr ""
+
+#. myst.yml
+msgid "1922 SMS contact tracing"
+msgstr ""
+
+#. myst.yml
+msgid "Cofacts and humour over rumour"
+msgstr ""
+
+#. myst.yml
+msgid "Alignment Assemblies on AI"
+msgstr ""
+
+#. myst.yml
+msgid "What OSOS can learn from Taiwan"
+msgstr ""
+
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid "Ideas & decisions"
 #~ msgstr "ایده‌ها و تصمیم‌ها"

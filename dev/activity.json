@@ -415,9 +415,10 @@
  {
   "time": "2026-12-10T21:50:56+01:00",
   "who": "builder-video",
-  "status": "running",
+  "status": "closed",
   "ticket": "v-fa",
-  "what": "Farsi video: voice candidates tested, building RTL visuals"
+  "what": "Farsi video: voice candidates tested, building RTL visuals",
+  "ended": "2026-12-10T22:12:27+01:00"
  },
  {
   "time": "2026-12-10T21:56:23+01:00",
@@ -451,9 +452,10 @@
  {
   "time": "2026-12-10T22:01:14+01:00",
   "who": "builder-video",
-  "status": "running",
+  "status": "closed",
   "ticket": "v-fa",
-  "what": "Farsi: voice CER tests done (ganji_adabi best CC0), building full p4-best-fa"
+  "what": "Farsi: voice CER tests done (ganji_adabi best CC0), building full p4-best-fa",
+  "ended": "2026-12-10T22:12:27+01:00"
  },
  {
   "time": "2026-12-10T22:01:57+01:00",
@@ -468,5 +470,27 @@
   "status": "done",
   "ticket": "r2b",
   "what": "items 4-6 and issue kind done, re-walk 0 failures"
+ },
+ {
+  "time": "2026-12-10T22:12:27+01:00",
+  "who": "builder-video",
+  "status": "done",
+  "ticket": "v-fa",
+  "what": "Farsi P4: out/p4-best-fa.mp4 (ganji_adabi, CER 6.4%), 8 voice samples, RESULTS Farsi section"
+ },
+ {
+  "time": "2026-12-10T22:12:56+01:00",
+  "who": "builder-site",
+  "status": "closed",
+  "ticket": "t2",
+  "what": "case page, depth panel, home (T2/T3)",
+  "ended": "2026-12-10T22:15:08+01:00"
+ },
+ {
+  "time": "2026-12-10T22:15:08+01:00",
+  "who": "builder-site",
+  "status": "done",
+  "ticket": "t2",
+  "what": "case page + depth panel + home live (T2/T3); full build stops at po4a on taiwan-digital-democracy.md (not mine)"
  }
 ]

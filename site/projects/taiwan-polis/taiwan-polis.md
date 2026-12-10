@@ -5,7 +5,11 @@ project:
   status: active
   kind: case study
   part_of: taiwan-digital-democracy
-  topics: ["polis", "deliberative-democracy", "consensus-measurement", "taiwan"]
+  topics:
+    - polis
+    - deliberative-democracy
+    - consensus-measurement
+    - taiwan
   opened: 2026-12-10
   opened_by: "the author"
   reviewed: false

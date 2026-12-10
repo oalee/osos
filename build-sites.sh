@@ -105,7 +105,8 @@ mkdir -p "$DIST/en/about-osos" "$DIST/en/_app"
 mv "$DIST/en/index.html" "$DIST/en/about-osos/index.html"
 sed -i "s|rel=\"canonical\" href=\"$SITE_URL/en/\"|rel=\"canonical\" href=\"$SITE_URL/en/about-osos/\"|" "$DIST/en/about-osos/index.html"
 cp "$ROOT/shell/index.html" "$DIST/en/index.html"
-cp "$ROOT/shell/shell.js" "$ROOT/shell/shell.css" "$DIST/en/_app/"
+cp "$ROOT/shell/shell.js" "$ROOT/shell/shell.css" "$ROOT/shell/case.js" "$DIST/en/_app/"
+mkdir -p "$DIST/en/case/wlf-propaganda"; cp "$ROOT/shell/case.html" "$DIST/en/case/wlf-propaganda/index.html"   # the case page (docs/CORE-EXPERIENCE.md T2): story from site/projects/wlf-propaganda/case.yml via content.json
 cp "$ROOT/shell/topbar.js" "$DIST/assets/osos-topbar.js"; cp "$ROOT/shell/topbar.css" "$DIST/assets/osos-topbar.css"   # the one top bar of every page
 cp "$ROOT/site/_build/variants/content.json" "$DIST/en/_app/content.json"
 rm -rf "$DIST/en/_app/src"; cp -r "$ROOT/site/_build/variants/src" "$DIST/en/_app/src"

@@ -43,8 +43,11 @@ ITEMS = [
     dict(id="video-explanations", node="video-explanations", file=P + "video-explanations/video-explanations.md",
          kind="project", sentence="graph", more=[P + "video-explanations/video-explanations-explanation.md"]),
 ]
-# the thread, in reading order (labels are interface words; every target is an item above or a link out)
-THREAD = json.load(open(os.path.join(ROOT, "variants/thread.json"), encoding="utf-8"))["steps"]
+# the case: one scrolling page of seven parts, written in the project's own case.yml (docs/CORE-EXPERIENCE.md, T1/T2);
+# the old 8-step thread (variants/thread.json) is replaced by it
+THREAD = json.load(open(os.path.join(ROOT, "variants/thread.json"), encoding="utf-8"))["steps"]   # only the archived variants a/b/c still read it; the shell does not
+CASE_FILE = "site/projects/wlf-propaganda/case.yml"
+DOOR_ITEMS = {"wlf-overview": "wlf-propaganda", "wlf-explainer": "wlf-explainer", "wlf-method": "wlf-method", "wlf-paper": "paper"}
 PROJ_REPO = os.path.join(os.path.dirname(ROOT), "osos-projects", "wlf-propaganda")   # the paper's own Git repository
 CHAPTERS = [("wlf-paper-1", "wlf-paper-1-introduction.md", "1 Introduction"),
             ("wlf-paper-2", "wlf-paper-2-computational-propaganda.md", "2 Computational propaganda"),
@@ -504,7 +507,10 @@ def build():
                            dict(label="River of schools of thought", url="/en/history/river/")]
     fin = finances_item(titles); fin["commits"] = commits_of(fin["file"])
     docs = [doc_item(*c) for c in CHAPTERS]
-    return dict(extras=[fin] + docs, thread=THREAD, generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    case = yaml.safe_load(open(os.path.join(ROOT, CASE_FILE), encoding="utf-8"))
+    case["file"] = CASE_FILE
+    case["changed"] = git_date_proj("case.yml")
+    return dict(extras=[fin] + docs, thread=THREAD, case=case, generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 note="Text copied from existing OSOS pages; AI drafts, not reviewed by a person. Built by tools/variant_data.py.",
                 items=items)
 
@@ -545,11 +551,20 @@ def check(data):
         if it.get("file") and not os.path.exists(os.path.join(ROOT, it["file"])):
             bad.append(f"{it['id']}: file {it['file']} does not exist")
     known = {i["id"] for i in items} | {i["id"] for i in data.get("extras", [])}
-    for st in data.get("thread", []):
-        if st.get("item") and st["item"] not in known:
-            bad.append("thread step %s points to unknown item %s" % (st.get("id"), st["item"]))
-        if not st.get("item") and not st.get("url"):
-            bad.append("thread step %s has neither item nor url" % st.get("id"))
+    case = data.get("case") or {}
+    if len(case.get("parts", [])) != 7:
+        bad.append("case: expected 7 parts, found %d" % len(case.get("parts", [])))
+    for k in ("question", "project"):
+        if empty(case.get(k)):
+            bad.append("case: %s is empty" % k)
+    for p in case.get("parts", []):
+        for k in ("id", "title", "text"):
+            if empty(p.get(k)):
+                bad.append("case part %s: %s is empty" % (p.get("id"), k))
+        for d in p.get("doors", []) + p.get("more", []):
+            t = DOOR_ITEMS.get(d["doc"])
+            if t is None or (t != "paper" and t not in known):
+                bad.append("case part %s: door %s points to no item" % (p.get("id"), d["doc"]))
     return bad
 
 

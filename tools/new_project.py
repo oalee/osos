@@ -40,6 +40,8 @@ def main():
         sys.exit(f"status must be one of {sorted(STATUSES)}")
     slug = slugify(o.slug or title)
     topics = [slugify(t) for t in o.topics.split(",") if t.strip()]
+    # block list: po4a (translation step of the build) rejects inline lists in front matter
+    topics_block = "".join("\n    - " + t for t in topics) if topics else " []"
     d = SITE / "projects" / slug
     graph = (SITE / "map" / "graph.yml").read_text()
     if d.exists() or re.search(rf"\{{slug: {re.escape(slug)},", graph):
@@ -51,7 +53,7 @@ title: {q(title)}
 project:
   slug: {slug}
   status: {o.status}
-  topics: {json.dumps(topics)}
+  topics:{topics_block}
   opened: {today}
   opened_by: {q(o.by)}
   reviewed: false

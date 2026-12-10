@@ -544,45 +544,18 @@
   }
 
 
-  /* ---------- the first screen: two wordings, ?home=b shows the second (see dev/options.yml, O-012) ---------- */
-  var HOMES = {
-    a: { lead: 'A place where research is done in the open: you can read every idea in plain words, see how we know it, see every change, and correct it.',
-      three: [['Open science', 'The questions, methods, drafts and mistakes are public, not only the final paper.'],
-        ['Open source', 'The text, code and data are free to copy, with their full history.'],
-        ['For everyone', 'Each idea is explained simply first; more depth is one click away.']],
-      honest: 'Built by one researcher with AI. Every page is an AI draft until a person has reviewed it. ',
-      cost: 'Costs are public.',
-      btn: ['See it work: one real study, from problem to paper', '8 steps, 2-minute video'] },
-    b: { lead: 'OSOS is a website where research is written, checked and explained in the open.',
-      three: [['Open science', 'Anyone can see the questions, the drafts and the mistakes, not just the final paper.'],
-        ['Open source', 'The text, code and data are free to copy, and every change is recorded.'],
-        ['Simple first', 'Each idea starts in plain words; go deeper only if you want to.']],
-      honest: 'One researcher built this with AI. Every page is an AI draft until a person checks it. ',
-      cost: 'What it costs is public.',
-      btn: ['See one real study, start to finish', '8 steps, 2-minute video'] }
-  };
-  function renderHome() {
-    var v = (new URLSearchParams(location.search).get('home') || 'a').toLowerCase(), H = HOMES[v] || HOMES.a;
-    var t = $('hero-text'); t.textContent = '';
-    t.appendChild(el('h1', { text: 'OSOS: Open Source Open Science' }));
-    t.appendChild(el('p', { 'class': 'lead', text: H.lead }));
-    var dl = el('dl', { 'class': 'three' });
-    H.three.forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
-    t.appendChild(dl);
-    t.appendChild(el('p', { 'class': 'honest' }, [H.honest, el('a', { href: '/en/finances/', text: H.cost })]));
-    var b = el('button', { type: 'button', 'class': 'thread-btn', id: 'thread-hero' }, [el('strong', { text: H.btn[0] }), el('span', { text: H.btn[1] })]);
-    b.onclick = function () { go(['osos', data.thread[0].item]); };
-    t.appendChild(b);
-    var side = $('homesteps'); side.textContent = '';
-    side.appendChild(el('h2', { text: 'The first case in 8 steps' }));
-    side.appendChild(el('p', { 'class': 'ainote', text: 'Propaganda around Woman Life Freedom, from the problem to the paper.' }));
-    var ol = el('ol', { 'class': 'list steps' });
-    data.thread.forEach(function (s) {
-      var it = s.item && items[s.item], bt;
-      if (it) { bt = el('button', { type: 'button' }, [el('span', { 'class': 't', text: s.step }), el('small', { text: it.title })]); bt.onclick = function () { go(['osos', s.item]); }; ol.appendChild(el('li', {}, [bt])); }
-      else ol.appendChild(el('li', {}, [el('a', { href: s.url }, [el('span', { 'class': 't', text: s.step }), el('small', { text: s.note || '' })])]));
-    });
-    side.appendChild(ol);
+  /* ---------- the first screen (static HTML in index.html): the video plays in place; the case is its own page ---------- */
+  var CASE_URL = '/en/case/wlf-propaganda/';
+  var OLD_THREAD = { 'manipulation': 1, 'wlf-research-methodology': 1, 'wlf-explainer': 1, 'propaganda': 1, 'computational-propaganda': 1, 'wlf-propaganda': 1, 'wlf-labelling': 1, 'finances': 1 };
+  /* the old 8-step thread lived at #/osos/<step>; those addresses now lead to the case page */
+  function oldThreadHash() {
+    var t = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    return t[0] === 'osos' && t.length > 1 && (OLD_THREAD[t[1].split('~')[0]] || t[1] === 'list~thread') ? true : false;
+  }
+  function homeInit() {
+    var b = $('homeplay'), box = $('homeplayer'), v = box && box.querySelector('video');
+    if (!b || !v) return;
+    b.onclick = function () { v.controls = true; b.hidden = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
   }
 
   function title(key) {
@@ -613,7 +586,7 @@
       if (p[0] === 'list') c = listCol(i, p[1]);
       else if (p[1]) c = panelCol(items[p[0]], p[1], i);
       else c = itemCol(items[p[0]], i);
-      if (i < from) c.classList.add('hidden');
+      if (i < from || key === 'osos') c.classList.add('hidden');   /* the platform card is not on the home */
       cols.appendChild(c);
     });
     var tr = $('trail'); tr.textContent = '';
@@ -642,11 +615,13 @@
   window.addEventListener('resize', (function (t) { return function () { clearTimeout(t); t = setTimeout(render, 150); }; })());
 
   /* ---------- start ---------- */
+  if (oldThreadHash()) { location.replace(CASE_URL); return; }
+  homeInit();
+  window.addEventListener('hashchange', function () { if (oldThreadHash()) location.replace(CASE_URL); });
   fetch(APP + 'content.json').then(function (r) { return r.json(); }).then(function (d) {
-    data = d; COMMIT = (d.generated_at || '').slice(0, 10);
+    data = d; COMMIT = (d.generated_at || '').slice(0, 10); data.thread = [];   /* the case is case.js now */
     (d.extras || []).forEach(function (o) { items[o.id] = o; });
     d.items.forEach(function (o) { items[o.id] = o; if (o.kind !== 'explainer' && !byGraph[o.graph_id]) byGraph[o.graph_id] = o.id; });
-    renderHome();
     trail = readHash();
     render();
   }).catch(function () {

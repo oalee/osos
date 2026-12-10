@@ -5,7 +5,11 @@ project:
   status: active
   kind: case study
   part_of: taiwan-digital-democracy
-  topics: ["digital-democracy", "deliberative-democracy", "platform", "taiwan"]
+  topics:
+    - digital-democracy
+    - deliberative-democracy
+    - platform
+    - taiwan
   opened: 2026-12-10
   opened_by: "the author"
   reviewed: false

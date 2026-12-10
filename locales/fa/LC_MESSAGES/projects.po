@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 17:16+0000\n"
+"POT-Creation-Date: 2026-12-10 21:06+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -97,6 +97,68 @@ msgstr ""
 #, no-wrap
 msgid "Proposals and ideas"
 msgstr "طرح‌های پیشنهادی و ایده‌ها"
+
+#. type: Bullet: '- '
+#: projects.md
+msgid ""
+"[Taiwan's digital democracy (case study)](projects/taiwan-digital-"
+"democracy/taiwan-digital-democracy.md): a case study in parts"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects.md
+msgid ""
+"[vTaiwan and its four stages](projects/taiwan-vtaiwan/taiwan-vtaiwan.md)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects.md
+msgid "[Pol.is and opinion mapping](projects/taiwan-polis/taiwan-polis.md)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects.md
+msgid ""
+"[Join, participation officers and the Presidential "
+"Hackathon](projects/taiwan-join/taiwan-join.md)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects.md
+msgid "[g0v civic tech](projects/taiwan-g0v/taiwan-g0v.md)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects.md
+msgid ""
+"[COVID mask map and open data](projects/taiwan-mask-map/taiwan-mask-map.md)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects.md
+msgid ""
+"[1922 SMS contact tracing](projects/taiwan-1922-sms/taiwan-1922-sms.md)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects.md
+msgid ""
+"[Cofacts and humour over rumour](projects/taiwan-cofacts/taiwan-cofacts.md)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects.md
+msgid ""
+"[Alignment Assemblies on AI](projects/taiwan-alignment-assemblies/taiwan-"
+"alignment-assemblies.md)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects.md
+msgid ""
+"[What OSOS can learn from Taiwan](projects/taiwan-lessons-for-osos/taiwan-"
+"lessons-for-osos.md)"
+msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

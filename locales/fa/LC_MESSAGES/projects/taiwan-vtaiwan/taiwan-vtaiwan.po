@@ -1,0 +1,483 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-10 21:15+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Yaml Front Matter Array Element: project topics
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, no-wrap
+msgid "digital-democracy"
+msgstr ""
+
+#. type: Yaml Front Matter Array Element: project topics
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, no-wrap
+msgid "deliberative-democracy"
+msgstr ""
+
+#. type: Yaml Front Matter Array Element: project topics
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, no-wrap
+msgid "polis"
+msgstr ""
+
+#. type: Yaml Front Matter Array Element: project topics
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, no-wrap
+msgid "taiwan"
+msgstr ""
+
+#. type: Title #
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "vTaiwan and its four stages"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"vTaiwan is an open process where citizens, experts, companies and officials "
+"work on one policy question together, partly online and partly in a room. It"
+" moves through four stages: **proposal, opinion, reflection, legislation**. "
+"Its best-known case, Uber in 2015–2016, ended in new rules that all sides "
+"could live with."
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"**Status:** case study, part of [Taiwan's digital democracy](../taiwan-"
+"digital-democracy/taiwan-digital-democracy.md) · **Slug:** `taiwan-"
+"vtaiwan`\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"**AI draft, not reviewed.** Sources were read on 2026-12-10. The main "
+"description of the stages comes from a 2018 paper written by people who ran "
+"vTaiwan (one of them Audrey Tang), so it is an insider account.\n"
+msgstr ""
+
+#. type: Title ##
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "In short"
+msgstr ""
+
+#. type: Bullet: '1. '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Proposal.** Someone brings an issue to a weekly open meeting. It only goes"
+" ahead if a government agency agrees to be accountable for it and a "
+"facilitator takes charge."
+msgstr ""
+
+#. type: Bullet: '2. '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Opinion.** People give their views online. In Pol.is they vote agree, "
+"disagree or pass on short statements; the tool shows opinion groups and the "
+"statements that most people in every group accept."
+msgstr ""
+
+#. type: Bullet: '3. '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Reflection.** A livestreamed meeting with officials, experts, companies "
+"and online participants discusses the result face to face."
+msgstr ""
+
+#. type: Bullet: '4. '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Legislation.** The agency turns the agreement into a guideline, a "
+"regulation or a draft bill."
+msgstr ""
+
+#. type: Title ##
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "The stages in more depth"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"The description below follows Hsiao, Lin, Tang, Narayanan and Sarahe, "
+"*vTaiwan: An Empirical Study of Open Consultation Process in Taiwan*, "
+"SocArXiv, July 2018 "
+"([doi:10.31235/osf.io/xyhft](https://doi.org/10.31235/osf.io/xyhft), "
+"accessed 2026-12-10)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Where it came from.** In December 2014 the minister without portfolio "
+"Jaclyn Tsai attended a g0v hackathon and asked contributors to build a "
+"platform for \"rational discussion\" of public matters at national scale. "
+"vTaiwan followed. The authors list vTaiwan (2014), Join (2015) and "
+"participatory budgeting (2016) as results of the revival of participation "
+"after the 2014 Sunflower Movement."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**A facilitator per issue.** Every issue has a facilitator who uses the ORID"
+" method: **o**bjective (facts), **r**eflective (feelings), **i**nterpretive "
+"(values and opinions), **d**ecisional (decisions)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**No fixed timetable.** \"There is no strict policy in the vTaiwan process "
+"to move from one stage to the next\"; the community decides by consensus "
+"when to move on, and can go back a stage."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Stage 1, proposal.** Weekly mini-hackathons, open to anyone. \"An issue "
+"will not move into the vTaiwan process without a government authority being "
+"accountable for the issue and a facilitator taking charge.\" Notes are "
+"shared in real-time editors (Hackpad at the time); background documents are "
+"posted for everyone."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Stage 2, opinion.** First a survey of known stakeholders, who name further"
+" stakeholders. Then online opinion through Discourse, Pol.is, Typeform and "
+"Sli.do. On Discourse the agency had to **answer comments within seven "
+"days**. Each opinion round lasted at least one month; there was no limit on "
+"rounds."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Stage 3, reflection.** An in-person consultation with scholars, officials,"
+" companies and community participants, livestreamed (LIVEhouse.in and "
+"YouTube) with a chat room; the facilitator relays online questions into the "
+"room and takes notes on a projector screen in real time; videos are posted "
+"for further comment."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Stage 4, legislation.** The consensus becomes a guideline, policy or "
+"statement by the agency, or a draft bill sent to the Legislative Yuan."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Three supporting mechanisms:** interpretation (translating jargon into "
+"plain words), facilitation (from conflict to consensus) and documentation "
+"(everything public)."
+msgstr ""
+
+#. type: Title ##
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "Tools over time"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "| Stage | Tools named in sources |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"| Proposal | Weekly mini-hackathons; Hackpad, later HackMD; SlideShare "
+"(Hsiao et al. 2018) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "| Opinion | Pol.is, Discourse, Typeform, Sli.do (Hsiao et al. 2018) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"| Reflection | Livestream on LIVEhouse.in and YouTube; Facebook for videos "
+"(Hsiao et al. 2018) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"| 2023 onward | Pol.is plus large language models to explain the groups; "
+"Talk to the City (an open-source tool by the AI Objectives Institute that "
+"clusters comments with an LLM); Mentimeter in hybrid meetings ([People "
+"Powered, 2025](https://www.peoplepowered.org/news-content/digital-"
+"participation-case-study-taiwan); [moda transcript, Nov "
+"2023](https://moda.gov.tw/press/background-information/8857), both accessed "
+"2026-12-10) |\n"
+msgstr ""
+
+#. type: Title ##
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "Cases and outcomes"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "| Case | What happened | Source (accessed 2026-12-10) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"| **UberX (2015–2016)** | 12th vTaiwan topic, first to use Pol.is (survey 15"
+" July to 15 August 2015). Four groups merged into two (45% and 55% of "
+"participants). 1,875 people followed the livestreamed meeting. On 23 May "
+"2016 the administration pledged to ratify all Pol.is consensus items; an "
+"amended regulation took effect on 25 October 2016: taxis need not be yellow,"
+" app-based premium taxis may operate if they do not undercut taxi fares, "
+"apps must show car and driver identity, fare estimate and rating, and per-"
+"ride tax must be reported. | Hsiao et al. 2018 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"| Uber, other figures | \"More than 4,000 participants\" in a four-week "
+"Pol.is survey | [Computational Democracy Project case "
+"study](https://compdemocracy.org/Case-studies/2014-vtaiwan/) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"| **Fintech sandbox** | vTaiwan helped pass the act that lets fintech firms "
+"run small experiments | [vTaiwan site](https://info.vtaiwan.tw/); [MIT "
+"Technology Review, "
+"2018](https://www.technologyreview.com/2018/08/21/240284/the-simple-but-"
+"ingenious-system-taiwan-uses-to-crowdsource-its-laws/) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"| **Online alcohol sales** | About 450 citizens drafted recommendations in "
+"weeks; a draft bill went to parliament but did not become law | MIT "
+"Technology Review, 2018; Hsiao et al. 2018 (see disagreement below) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"| **Non-consensual intimate images** | Pol.is survey 7 June to 21 July 2017;"
+" outcome not stated on the vTaiwan site | [vTaiwan "
+"site](https://info.vtaiwan.tw/) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"| **Airbnb / short-term rentals** | Often listed among vTaiwan topics; **not"
+" confirmed** in the sources read for this page | none read |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"| Overall | \"More than 28 cases ... 80% of them have led to some decisive "
+"government action\" (vTaiwan site, last updated December 2023); 26 cases and"
+" \"more than 80%\" in 2018 (Hsiao et al.) | as listed |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "**Where sources disagree.**\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"*Uber groups.* MIT Technology Review says the anti-Uber side was \"about "
+"twice as large\"; the 2018 paper gives 45% and 55%. The paper is closer to "
+"the data (it cites the Pol.is report)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"*Alcohol bill.* The 2018 paper says the Legislative Yuan **rejected** the "
+"draft because it conflicted with existing policy; MIT Technology Review says"
+" it was **dropped when the new administration withdrew pending bills**. Both"
+" agree it did not become law."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"*\"80% led to action.\"* This is vTaiwan's own figure. People Powered (2025)"
+" notes that vTaiwan \"has no quantitative measure\" of how many policies its"
+" work shaped."
+msgstr ""
+
+#. type: Title ##
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "Criticism and decline"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Not binding.** A former legislator who helped start vTaiwan called it \"a "
+"tiger without teeth\"; a g0v co-founder warned that ignored recommendations "
+"would make it \"openwashing\" ([MIT Technology Review, "
+"2018](https://www.technologyreview.com/2018/08/21/240284/the-simple-but-"
+"ingenious-system-taiwan-uses-to-crowdsource-its-laws/))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Narrow topics.** Mostly digital-economy questions; agencies could refuse a"
+" topic, and \"very few cases are proposed by citizens\" (Hsiao et al. 2018, "
+"who list these limits themselves)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Faded after 2018.** A 2023 article reports that vTaiwan had not been used "
+"for a major government decision since 2018, that it was hard to use, that "
+"\"legislators don't take it seriously\", and that Join \"made vTaiwan "
+"redundant\" (quoting the same former legislator; [Daily Beast via Yahoo, 1 "
+"November 2023](https://ca.news.yahoo.com/taiwan-tried-digitize-democracy-"
+"huge-084810185.html)). That article relies mainly on one insider and one "
+"World Bank researcher."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Revival as volunteers.** In 2023 vTaiwan worked with Chatham House and the"
+" AI Objectives Institute in OpenAI's \"Democratic Inputs to AI\" programme "
+"([vTaiwan site](https://info.vtaiwan.tw/)). Since 2024 it is \"fully "
+"volunteer-driven, with no direct government support\", run by five to seven "
+"active contributors, with events of about 50 people; its input reached the "
+"National Human Rights Commission's comments on the draft AI Basic Act in "
+"March 2025 ([People Powered, 20 October "
+"2025](https://www.peoplepowered.org/news-content/digital-participation-case-"
+"study-taiwan))."
+msgstr ""
+
+#. type: Title ##
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "What OSOS can take from it"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"The **accountability gate** in stage 1: no case starts unless someone with "
+"power to act has agreed to answer."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"The **interpretation** step: rewrite jargon into plain statements before "
+"anyone votes. OSOS already writes plain explanations first."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Documentation by default**: everything public, which OSOS does with Git."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text
+msgid ""
+"See [What OSOS can learn](../taiwan-lessons-for-osos/taiwan-lessons-for-"
+"osos.md) for the full mapping."
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"**Next:** [Pol.is and opinion mapping](../taiwan-polis/taiwan-polis.md) · "
+"**Up:** [Taiwan's digital democracy](../taiwan-digital-democracy/taiwan-"
+"digital-democracy.md)\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"*Made with AI (model claude-opus-5-5) from [prompt "
+"52](https://ososcience.duckdns.org/provenance-files/prompts/52-taiwan-"
+"digital-democracy-case-study.md) · not yet reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/taiwan-"
+"vtaiwan/commits/branch/main/site/projects/taiwan-vtaiwan/taiwan-vtaiwan.md) "
+"· [AI provenance](../../provenance.md)*\n"
+msgstr ""

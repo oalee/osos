@@ -174,6 +174,207 @@
    "url": "https://ososcience.duckdns.org/en/projects/"
   },
   {
+   "id": "taiwan-digital-democracy",
+   "type": "project",
+   "kind": "project",
+   "scope": "taiwan-digital-democracy",
+   "audience": "general",
+   "status": "active",
+   "title": "Taiwan's digital democracy (case study)",
+   "repo": "osos/taiwan-digital-democracy",
+   "goal": "How Taiwan's government and civic hackers let citizens shape decisions online since 2014: vTaiwan, Pol.is, Join, g0v, COVID open data and contact tracing, Cofacts, and citizen assemblies on AI; what worked, what is disputed, and what OSOS can learn.",
+   "topics": [
+    "digital-democracy",
+    "deliberative-democracy",
+    "civic-tech",
+    "taiwan",
+    "case-study"
+   ],
+   "page": "projects/taiwan-digital-democracy/taiwan-digital-democracy.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/taiwan-digital-democracy/"
+  },
+  {
+   "id": "taiwan-vtaiwan",
+   "type": "project",
+   "kind": "project",
+   "scope": "taiwan-vtaiwan",
+   "audience": "general",
+   "status": "active",
+   "title": "vTaiwan and its four stages",
+   "repo": "osos/taiwan-vtaiwan",
+   "goal": "How vTaiwan took a policy question through proposal, opinion, reflection and legislation; its cases (Uber, fintech sandbox, online alcohol sales), outcomes, decline after 2018 and volunteer revival.",
+   "topics": [
+    "digital-democracy",
+    "deliberative-democracy",
+    "polis",
+    "taiwan"
+   ],
+   "page": "projects/taiwan-vtaiwan/taiwan-vtaiwan.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/taiwan-vtaiwan/"
+  },
+  {
+   "id": "taiwan-polis",
+   "type": "project",
+   "kind": "project",
+   "scope": "taiwan-polis",
+   "audience": "general",
+   "status": "active",
+   "title": "Pol.is and opinion mapping",
+   "repo": "osos/taiwan-polis",
+   "goal": "How Pol.is maps agree/disagree votes on short statements into opinion groups and common ground, as used in Taiwan, with its limits and newer AI summaries.",
+   "topics": [
+    "polis",
+    "deliberative-democracy",
+    "consensus-measurement",
+    "taiwan"
+   ],
+   "page": "projects/taiwan-polis/taiwan-polis.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/taiwan-polis/"
+  },
+  {
+   "id": "taiwan-join",
+   "type": "project",
+   "kind": "project",
+   "scope": "taiwan-join",
+   "audience": "general",
+   "status": "active",
+   "title": "Join, participation officers and the Presidential Hackathon",
+   "repo": "osos/taiwan-join",
+   "goal": "Taiwan's government participation platform: petitions that need 5,000 signatures in 60 days for a public answer, the participation officers inside ministries, and the Presidential Hackathon.",
+   "topics": [
+    "digital-democracy",
+    "civic-tech",
+    "e-petitions",
+    "taiwan"
+   ],
+   "page": "projects/taiwan-join/taiwan-join.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/taiwan-join/"
+  },
+  {
+   "id": "taiwan-g0v",
+   "type": "project",
+   "kind": "project",
+   "scope": "taiwan-g0v",
+   "audience": "general",
+   "status": "active",
+   "title": "g0v civic tech",
+   "repo": "osos/taiwan-g0v",
+   "goal": "The volunteer community that rebuilds government information as open websites and built many of Taiwan's participation tools.",
+   "topics": [
+    "civic-tech",
+    "open-source",
+    "open-data",
+    "taiwan"
+   ],
+   "page": "projects/taiwan-g0v/taiwan-g0v.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/taiwan-g0v/"
+  },
+  {
+   "id": "taiwan-mask-map",
+   "type": "project",
+   "kind": "project",
+   "scope": "taiwan-mask-map",
+   "audience": "general",
+   "status": "active",
+   "title": "COVID mask map and open data",
+   "repo": "osos/taiwan-mask-map",
+   "goal": "Mask rationing in Taiwan in 2020: pharmacy stock published as open data, over 100 apps built on it within weeks, and the eMask preorder system.",
+   "topics": [
+    "open-data",
+    "civic-tech",
+    "public-health",
+    "taiwan"
+   ],
+   "page": "projects/taiwan-mask-map/taiwan-mask-map.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/taiwan-mask-map/"
+  },
+  {
+   "id": "taiwan-1922-sms",
+   "type": "project",
+   "kind": "project",
+   "scope": "taiwan-1922-sms",
+   "audience": "general",
+   "status": "active",
+   "title": "1922 SMS contact tracing",
+   "repo": "osos/taiwan-1922-sms",
+   "goal": "Check-in by text message in Taiwan from 2021: how it was designed to collect little data, and the dispute about police access.",
+   "topics": [
+    "privacy",
+    "public-health",
+    "digital-democracy",
+    "taiwan"
+   ],
+   "page": "projects/taiwan-1922-sms/taiwan-1922-sms.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/taiwan-1922-sms/"
+  },
+  {
+   "id": "taiwan-cofacts",
+   "type": "project",
+   "kind": "project",
+   "scope": "taiwan-cofacts",
+   "audience": "general",
+   "status": "active",
+   "title": "Cofacts and humour over rumour",
+   "repo": "osos/taiwan-cofacts",
+   "goal": "A crowd fact-checking chatbot on LINE, and the government's fast, funny corrections of rumours instead of takedowns.",
+   "topics": [
+    "disinformation",
+    "civic-tech",
+    "prebunking",
+    "taiwan"
+   ],
+   "page": "projects/taiwan-cofacts/taiwan-cofacts.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/taiwan-cofacts/"
+  },
+  {
+   "id": "taiwan-alignment-assemblies",
+   "type": "project",
+   "kind": "project",
+   "scope": "taiwan-alignment-assemblies",
+   "audience": "general",
+   "status": "active",
+   "title": "Alignment Assemblies on AI",
+   "repo": "osos/taiwan-alignment-assemblies",
+   "goal": "Taiwan's citizen deliberations on AI from 2023, including a national online assembly of 447 randomly invited people in March 2024 and its policy use.",
+   "topics": [
+    "deliberative-polling",
+    "artificial-intelligence",
+    "deliberative-democracy",
+    "taiwan"
+   ],
+   "page": "projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/taiwan-alignment-assemblies/"
+  },
+  {
+   "id": "taiwan-lessons-for-osos",
+   "type": "project",
+   "kind": "project",
+   "scope": "taiwan-lessons-for-osos",
+   "audience": "general",
+   "status": "active",
+   "title": "What OSOS can learn from Taiwan",
+   "repo": "osos/taiwan-lessons-for-osos",
+   "goal": "What transfers from Taiwan's digital democracy to the OSOS democratic layer, what does not, and the safety limits for participants who need anonymity.",
+   "topics": [
+    "digital-democracy",
+    "deliberative-democracy",
+    "platform",
+    "taiwan"
+   ],
+   "page": "projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/taiwan-lessons-for-osos/"
+  },
+  {
    "id": "osos/Q-001",
    "type": "record",
    "kind": "question",
@@ -3784,6 +3985,158 @@
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation"
   },
   {
+   "id": "claim/vtaiwan-uber-regulation",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "vTaiwan's Uber case ended in a new regulation",
+   "summary": "In the vTaiwan Uber case, the administration pledged on 23 May 2016 to ratify all Pol.is consensus items, and an amended regulation took effect on 25 October 2016.",
+   "note": "Insider account: the authors ran vTaiwan. Accessed 2026-12-10.",
+   "source_url": "https://doi.org/10.31235/osf.io/xyhft",
+   "sources": [
+    "work/hsiao2018vtaiwan"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/vtaiwan-uber-regulation"
+  },
+  {
+   "id": "claim/vtaiwan-80-percent-action",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "vTaiwan says 80% of its cases led to government action",
+   "summary": "vTaiwan reports that more than 28 cases were discussed through its process and 80% of them led to some decisive government action.",
+   "note": "Self-reported by vTaiwan (page last updated December 2023); People Powered (2025) notes vTaiwan has no quantitative measure of its policy influence. Accessed 2026-12-10.",
+   "source_url": "https://info.vtaiwan.tw/",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/vtaiwan-80-percent-action"
+  },
+  {
+   "id": "claim/vtaiwan-faded-after-2018",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "vTaiwan was not binding and faded after 2018",
+   "summary": "vTaiwan's recommendations were not binding on government, and by 2023 it had not been used for a major government decision since 2018.",
+   "note": "Daily Beast, 1 November 2023, relying mainly on one co-creator and one World Bank researcher. Accessed 2026-12-10.",
+   "source_url": "https://ca.news.yahoo.com/taiwan-tried-digitize-democracy-huge-084810185.html",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/vtaiwan-faded-after-2018"
+  },
+  {
+   "id": "claim/vtaiwan-volunteer-since-2024",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "vTaiwan has run on volunteers since 2024",
+   "summary": "Since 2024 vTaiwan has been fully volunteer-driven with no direct government support, with five to seven active contributors and events of about 50 participants.",
+   "note": "People Powered, 20 October 2025. Accessed 2026-12-10.",
+   "source_url": "https://www.peoplepowered.org/news-content/digital-participation-case-study-taiwan",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/vtaiwan-volunteer-since-2024"
+  },
+  {
+   "id": "claim/join-petitions-policy-change",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "About 4 in 10 successful Join petitions changed policy",
+   "summary": "Of 262 Join petitions that passed 5,000 signatures between September 2015 and May 2022, 38.5% led to policy change; animal protection petitions reached 75%.",
+   "note": "Chen 2026, Information, Communication & Society; read through the Faunalytics summary, not the paper. Accessed 2026-12-10.",
+   "source_url": "https://doi.org/10.1080/1369118X.2025.2558150",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/join-petitions-policy-change"
+  },
+  {
+   "id": "claim/taiwan-mask-apps",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Open mask-stock data led to over 100 apps in six weeks",
+   "summary": "After Taiwan published pharmacy mask stock as open data from February 2020, 134 mask-availability applications were recorded by 15 March 2020.",
+   "note": "Yuan et al. 2020, J Chin Med Assoc; data released at three-minute intervals; usage was not measured. Accessed 2026-12-10.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199767",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/taiwan-mask-apps"
+  },
+  {
+   "id": "claim/sms-1922-police-use",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Police used 1922 check-in data (human-rights group)",
+   "summary": "The Taiwan Association for Human Rights states that police used 1922 SMS contact-tracing data obtained from a telecom, breaking the promise of pandemic-only use.",
+   "note": "TAHR, 20 January 2022, based on a Taichung judge's June 2021 account. Accessed 2026-12-10.",
+   "source_url": "https://www.tahr.org.tw/en/news/3126/",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/sms-1922-police-use"
+  },
+  {
+   "id": "claim/sms-1922-never-used-by-police",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "1922 data was never used in criminal investigations (regulator)",
+   "summary": "Taiwan's National Communications Commission said in June 2021 that the 1922 service had never been used in criminal investigations and that only the epidemic command centre could request its data.",
+   "note": "Taipei Times, 22 June 2021. A later government blog describes steps to exclude 1922 from law-enforcement surveillance without repeating the denial. Accessed 2026-12-10.",
+   "source_url": "https://taipeitimes.com/News/taiwan/archives/2021/06/22/2003759599",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/sms-1922-never-used-by-police"
+  },
+  {
+   "id": "claim/humour-over-rumour-rule",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Humour over rumour: two hours, two pictures, under 200 characters",
+   "summary": "Taiwan's government answered trending rumours within two hours with two pictures of under 200 characters each, aiming to spread further than the rumour.",
+   "note": "Audrey Tang interview, 3 November 2020; other transcripts say 200 words; a '20 minutes' version has no primary source. No study of its effect was found. Accessed 2026-12-10.",
+   "source_url": "https://archive.tw/speech/440478",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/humour-over-rumour-rule"
+  },
+  {
+   "id": "claim/taiwan-2024-assembly-platforms",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "A random-sample assembly wanted platforms to take responsibility for information integrity",
+   "summary": "In Taiwan's online deliberation of 23 March 2024, 447 citizens recruited by 200,000 random text messages took part; 85% said large platforms should take primary responsibility for information integrity and 89% supported detecting AI-generated content.",
+   "note": "Ministry of Digital Affairs page (updated 5 June 2024); the page also reports 436 participants in one section. Accessed 2026-12-10.",
+   "source_url": "https://moda.gov.tw/en/major-policies/alignment-assemblies/2024-deliberative-assembly/1521",
+   "sources": [],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/taiwan-2024-assembly-platforms"
+  },
+  {
    "id": "claim/computational-propaganda-rising",
    "type": "claim",
    "kind": "claim",
@@ -5002,6 +5355,181 @@
    "from": "video-explanations",
    "type": "supports",
    "to": "explaining-propaganda"
+  },
+  {
+   "from": "taiwan-vtaiwan",
+   "type": "part-of",
+   "to": "taiwan-digital-democracy"
+  },
+  {
+   "from": "taiwan-polis",
+   "type": "part-of",
+   "to": "taiwan-digital-democracy"
+  },
+  {
+   "from": "taiwan-join",
+   "type": "part-of",
+   "to": "taiwan-digital-democracy"
+  },
+  {
+   "from": "taiwan-g0v",
+   "type": "part-of",
+   "to": "taiwan-digital-democracy"
+  },
+  {
+   "from": "taiwan-mask-map",
+   "type": "part-of",
+   "to": "taiwan-digital-democracy"
+  },
+  {
+   "from": "taiwan-1922-sms",
+   "type": "part-of",
+   "to": "taiwan-digital-democracy"
+  },
+  {
+   "from": "taiwan-cofacts",
+   "type": "part-of",
+   "to": "taiwan-digital-democracy"
+  },
+  {
+   "from": "taiwan-alignment-assemblies",
+   "type": "part-of",
+   "to": "taiwan-digital-democracy"
+  },
+  {
+   "from": "taiwan-lessons-for-osos",
+   "type": "part-of",
+   "to": "taiwan-digital-democracy"
+  },
+  {
+   "from": "taiwan-lessons-for-osos",
+   "type": "supports",
+   "to": "osos"
+  },
+  {
+   "from": "taiwan-digital-democracy",
+   "type": "about",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "taiwan-digital-democracy",
+   "type": "about",
+   "to": "topic/democracy"
+  },
+  {
+   "from": "taiwan-digital-democracy",
+   "type": "about",
+   "to": "topic/civic-tech"
+  },
+  {
+   "from": "taiwan-digital-democracy",
+   "type": "relates-to",
+   "to": "case/vtaiwan"
+  },
+  {
+   "from": "taiwan-vtaiwan",
+   "type": "relates-to",
+   "to": "case/vtaiwan"
+  },
+  {
+   "from": "taiwan-vtaiwan",
+   "type": "about",
+   "to": "topic/deliberative-democracy"
+  },
+  {
+   "from": "taiwan-vtaiwan",
+   "type": "cites",
+   "to": "work/hsiao2018vtaiwan"
+  },
+  {
+   "from": "taiwan-polis",
+   "type": "about",
+   "to": "topic/polis"
+  },
+  {
+   "from": "taiwan-polis",
+   "type": "cites",
+   "to": "work/small2021polis"
+  },
+  {
+   "from": "taiwan-polis",
+   "type": "relates-to",
+   "to": "osos/I-003"
+  },
+  {
+   "from": "taiwan-join",
+   "type": "about",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "taiwan-g0v",
+   "type": "about",
+   "to": "topic/civic-tech"
+  },
+  {
+   "from": "taiwan-g0v",
+   "type": "about",
+   "to": "topic/open-source"
+  },
+  {
+   "from": "taiwan-mask-map",
+   "type": "about",
+   "to": "topic/open-data"
+  },
+  {
+   "from": "taiwan-mask-map",
+   "type": "about",
+   "to": "topic/public-health"
+  },
+  {
+   "from": "taiwan-1922-sms",
+   "type": "about",
+   "to": "topic/privacy"
+  },
+  {
+   "from": "taiwan-1922-sms",
+   "type": "about",
+   "to": "topic/public-health"
+  },
+  {
+   "from": "taiwan-cofacts",
+   "type": "about",
+   "to": "topic/disinformation"
+  },
+  {
+   "from": "taiwan-cofacts",
+   "type": "relates-to",
+   "to": "bug/manipulation"
+  },
+  {
+   "from": "taiwan-alignment-assemblies",
+   "type": "about",
+   "to": "topic/deliberative-polling"
+  },
+  {
+   "from": "taiwan-alignment-assemblies",
+   "type": "about",
+   "to": "topic/artificial-intelligence"
+  },
+  {
+   "from": "taiwan-lessons-for-osos",
+   "type": "relates-to",
+   "to": "proposal/digital-democracy-iran"
+  },
+  {
+   "from": "taiwan-lessons-for-osos",
+   "type": "relates-to",
+   "to": "osos/I-012"
+  },
+  {
+   "from": "taiwan-lessons-for-osos",
+   "type": "relates-to",
+   "to": "osos/I-015"
+  },
+  {
+   "from": "taiwan-lessons-for-osos",
+   "type": "relates-to",
+   "to": "bug/manipulation"
   },
   {
    "from": "osos/D-001",
@@ -7344,6 +7872,111 @@
    "to": "topic/democracy"
   },
   {
+   "from": "claim/vtaiwan-uber-regulation",
+   "type": "cites",
+   "to": "work/hsiao2018vtaiwan"
+  },
+  {
+   "from": "claim/vtaiwan-uber-regulation",
+   "type": "supports",
+   "to": "case/vtaiwan"
+  },
+  {
+   "from": "claim/vtaiwan-uber-regulation",
+   "type": "supports",
+   "to": "taiwan-vtaiwan"
+  },
+  {
+   "from": "claim/vtaiwan-80-percent-action",
+   "type": "supports",
+   "to": "taiwan-vtaiwan"
+  },
+  {
+   "from": "claim/vtaiwan-faded-after-2018",
+   "type": "supports",
+   "to": "taiwan-vtaiwan"
+  },
+  {
+   "from": "claim/vtaiwan-faded-after-2018",
+   "type": "supports",
+   "to": "taiwan-lessons-for-osos"
+  },
+  {
+   "from": "claim/vtaiwan-faded-after-2018",
+   "type": "contradicts",
+   "to": "claim/vtaiwan-80-percent-action"
+  },
+  {
+   "from": "claim/vtaiwan-volunteer-since-2024",
+   "type": "supports",
+   "to": "taiwan-vtaiwan"
+  },
+  {
+   "from": "claim/vtaiwan-volunteer-since-2024",
+   "type": "supports",
+   "to": "taiwan-lessons-for-osos"
+  },
+  {
+   "from": "claim/join-petitions-policy-change",
+   "type": "supports",
+   "to": "taiwan-join"
+  },
+  {
+   "from": "claim/join-petitions-policy-change",
+   "type": "supports",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "claim/taiwan-mask-apps",
+   "type": "supports",
+   "to": "taiwan-mask-map"
+  },
+  {
+   "from": "claim/taiwan-mask-apps",
+   "type": "supports",
+   "to": "topic/open-data"
+  },
+  {
+   "from": "claim/sms-1922-police-use",
+   "type": "supports",
+   "to": "taiwan-1922-sms"
+  },
+  {
+   "from": "claim/sms-1922-police-use",
+   "type": "supports",
+   "to": "topic/privacy"
+  },
+  {
+   "from": "claim/sms-1922-police-use",
+   "type": "contradicts",
+   "to": "claim/sms-1922-never-used-by-police"
+  },
+  {
+   "from": "claim/sms-1922-never-used-by-police",
+   "type": "supports",
+   "to": "taiwan-1922-sms"
+  },
+  {
+   "from": "claim/sms-1922-never-used-by-police",
+   "type": "contradicts",
+   "to": "claim/sms-1922-police-use"
+  },
+  {
+   "from": "claim/humour-over-rumour-rule",
+   "type": "supports",
+   "to": "taiwan-cofacts"
+  },
+  {
+   "from": "claim/taiwan-2024-assembly-platforms",
+   "type": "supports",
+   "to": "taiwan-alignment-assemblies"
+  },
+  {
+   "from": "claim/taiwan-2024-assembly-platforms",
+   "type": "supports",
+   "to": "topic/deliberative-polling"
+  },
+  {
    "from": "claim/computational-propaganda-rising",
    "type": "cites",
    "to": "work/woolley2018computational"
@@ -7946,22 +8579,24 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
+    "taiwan-lessons-for-osos",
+    "taiwan-polis",
     "video-explanations",
     "osos/D-011",
     "osos/D-023",
+    "osos/I-003",
     "osos/I-016",
     "osos/D-024",
-    "osos/I-003",
     "osos/D-001",
     "osos/D-007",
     "osos/D-013",
     "osos/I-007",
+    "osos/I-012",
+    "osos/I-015",
     "osos/Q-011",
     "osos/Q-013",
     "osos/I-006",
     "osos/I-010",
-    "osos/I-012",
-    "osos/I-015",
     "osos/Q-012",
     "osos/D-014",
     "osos/D-018",
@@ -7973,11 +8608,9 @@
     "osos/D-003",
     "osos/D-012",
     "osos/D-017",
-    "osos/I-004",
-    "osos/I-009",
-    "osos/I-014"
+    "osos/I-004"
    ],
-   "total": 50
+   "total": 52
   },
   {
    "key": "questions",
@@ -7999,13 +8632,13 @@
     "osos/Q-007",
     "osos/Q-010",
     "video-explanations",
-    "osos/I-016",
     "osos/I-003",
+    "osos/I-016",
     "osos/D-001",
     "osos/D-007",
     "osos/I-007",
-    "osos/I-006",
     "osos/I-012",
+    "osos/I-006",
     "osos/D-018",
     "osos/I-008",
     "osos/I-013",
@@ -8033,13 +8666,13 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
-    "osos/I-016",
     "osos/I-003",
+    "osos/I-016",
     "osos/I-007",
-    "osos/I-006",
-    "osos/I-010",
     "osos/I-012",
     "osos/I-015",
+    "osos/I-006",
+    "osos/I-010",
     "osos/I-002",
     "osos/I-008",
     "osos/I-013",
@@ -8049,20 +8682,22 @@
     "osos/I-001",
     "osos/I-005",
     "osos/I-011",
-    "proposal/wiki-import",
     "proposal/digital-democracy-iran",
+    "proposal/wiki-import",
     "osos/D-023",
+    "taiwan-lessons-for-osos",
     "osos/D-024",
     "osos/D-013",
     "osos/Q-011",
     "osos/Q-013",
     "osos/Q-012",
     "osos/D-018",
+    "taiwan-polis",
     "osos/D-017",
     "osos/Q-009",
     "osos/D-020"
    ],
-   "total": 28
+   "total": 30
   },
   {
    "key": "decisions",
@@ -8090,9 +8725,9 @@
     "osos/D-002",
     "osos/D-016",
     "osos/I-016",
+    "osos/I-012",
     "osos/Q-013",
     "osos/I-010",
-    "osos/I-012",
     "osos/I-002",
     "osos/I-013",
     "osos/Q-001",
@@ -8112,22 +8747,23 @@
     "collaborative-editor",
     "dev-dashboard",
     "qa",
+    "taiwan-lessons-for-osos",
     "video-explanations",
     "osos/D-011",
     "osos/D-023",
+    "osos/I-003",
     "osos/I-016",
     "osos/D-024",
-    "osos/I-003",
     "osos/D-001",
     "osos/D-007",
     "osos/D-013",
     "osos/I-007",
+    "osos/I-012",
+    "osos/I-015",
     "osos/Q-011",
     "osos/Q-013",
     "osos/I-006",
     "osos/I-010",
-    "osos/I-012",
-    "osos/I-015",
     "osos/Q-002",
     "osos/Q-012",
     "osos/D-014",
@@ -8136,10 +8772,9 @@
     "osos/I-008",
     "osos/I-013",
     "osos/Q-001",
-    "osos/Q-016",
-    "osos/D-003"
+    "osos/Q-016"
    ],
-   "total": 67
+   "total": 69
   },
   {
    "key": "project-wlf-propaganda",
@@ -8218,6 +8853,129 @@
    "total": 2
   },
   {
+   "key": "project-taiwan-digital-democracy",
+   "title": "Taiwan's digital democracy (case study)",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "taiwan-digital-democracy",
+    "taiwan-1922-sms",
+    "taiwan-alignment-assemblies",
+    "taiwan-cofacts",
+    "taiwan-g0v",
+    "taiwan-join",
+    "taiwan-lessons-for-osos",
+    "taiwan-mask-map",
+    "taiwan-polis",
+    "taiwan-vtaiwan"
+   ],
+   "total": 10
+  },
+  {
+   "key": "project-taiwan-vtaiwan",
+   "title": "vTaiwan and its four stages",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "taiwan-vtaiwan",
+    "taiwan-digital-democracy"
+   ],
+   "total": 2
+  },
+  {
+   "key": "project-taiwan-polis",
+   "title": "Pol.is and opinion mapping",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "taiwan-polis",
+    "taiwan-digital-democracy",
+    "osos/I-003"
+   ],
+   "total": 3
+  },
+  {
+   "key": "project-taiwan-join",
+   "title": "Join, participation officers and the Presidential Hackathon",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "taiwan-join",
+    "taiwan-digital-democracy"
+   ],
+   "total": 2
+  },
+  {
+   "key": "project-taiwan-g0v",
+   "title": "g0v civic tech",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "taiwan-g0v",
+    "taiwan-digital-democracy"
+   ],
+   "total": 2
+  },
+  {
+   "key": "project-taiwan-mask-map",
+   "title": "COVID mask map and open data",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "taiwan-mask-map",
+    "taiwan-digital-democracy"
+   ],
+   "total": 2
+  },
+  {
+   "key": "project-taiwan-1922-sms",
+   "title": "1922 SMS contact tracing",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "taiwan-1922-sms",
+    "taiwan-digital-democracy"
+   ],
+   "total": 2
+  },
+  {
+   "key": "project-taiwan-cofacts",
+   "title": "Cofacts and humour over rumour",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "taiwan-cofacts",
+    "taiwan-digital-democracy"
+   ],
+   "total": 2
+  },
+  {
+   "key": "project-taiwan-alignment-assemblies",
+   "title": "Alignment Assemblies on AI",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "taiwan-alignment-assemblies",
+    "taiwan-digital-democracy"
+   ],
+   "total": 2
+  },
+  {
+   "key": "project-taiwan-lessons-for-osos",
+   "title": "What OSOS can learn from Taiwan",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "taiwan-lessons-for-osos",
+    "osos",
+    "taiwan-digital-democracy",
+    "proposal/digital-democracy-iran",
+    "osos/I-012",
+    "osos/I-015"
+   ],
+   "total": 6
+  },
+  {
    "key": "topics",
    "title": "Topics",
    "page": "https://ososcience.duckdns.org/explore/#/map",
@@ -8226,33 +8984,33 @@
     "topic/science",
     "topic/humanities",
     "topic/education",
+    "topic/digital-democracy",
     "topic/open-science",
     "topic/social-media",
+    "topic/deliberative-democracy",
     "topic/social-sciences",
     "topic/communication-studies",
-    "topic/deliberative-democracy",
-    "topic/digital-democracy",
     "topic/computer-science",
     "topic/natural-language-processing",
     "topic/psychology",
     "topic/scientific-method",
-    "topic/biology",
     "topic/disinformation",
+    "topic/biology",
+    "topic/deliberative-polling",
+    "topic/democracy",
     "topic/iranian-studies",
     "topic/natural-sciences",
     "topic/philosophy",
-    "topic/democracy",
+    "topic/artificial-intelligence",
     "topic/digital-authoritarianism",
     "topic/formal-sciences",
     "topic/knowledge-graphs",
     "topic/plain-language",
     "topic/argumentation",
-    "topic/artificial-intelligence",
-    "topic/deliberative-polling",
     "topic/peer-review",
     "topic/political-science",
-    "topic/social-bots",
-    "topic/applied-sciences"
+    "topic/privacy",
+    "topic/social-bots"
    ],
    "total": 103
   },
@@ -8262,38 +9020,38 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
-    "proposal/wiki-import",
     "proposal/digital-democracy-iran",
+    "proposal/wiki-import",
     "proposal/wlf-research-methodology",
     "proposal/wlf-labelling",
     "wlf-propaganda",
     "osos",
+    "topic/digital-democracy",
     "topic/computational-propaganda",
     "topic/open-science",
     "topic/deliberative-democracy",
-    "topic/digital-democracy",
     "topic/persuasion",
     "topic/science-communication",
     "topic/data-annotation",
     "osos/I-016",
+    "taiwan-lessons-for-osos",
     "topic/large-language-models",
     "way/w-1",
     "case/iran",
-    "topic/iranian-studies",
     "osos/I-015",
+    "topic/iranian-studies",
     "topic/digital-authoritarianism",
     "topic/knowledge-graphs",
     "topic/plain-language",
     "topic/inter-annotator-agreement",
+    "topic/privacy",
     "topic/social-network-analysis",
     "way/w-6",
     "claim/claude-prices-2026-12",
     "osos/E-015",
-    "topic/internet-research-ethics",
-    "topic/research-methods",
-    "way/w-5"
+    "topic/internet-research-ethics"
    ],
-   "total": 56
+   "total": 57
   },
   {
    "key": "works",
@@ -8302,12 +9060,12 @@
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "work/kermani2023mahsaamini",
+    "work/hsiao2018vtaiwan",
     "work/piskorski-etal-2023-semeval",
-    "work/da-san-martino-etal-2020-semeval",
     "work/small2021polis",
+    "work/da-san-martino-etal-2020-semeval",
     "work/guo2014video",
     "work/hobbs2014teaching",
-    "work/hsiao2018vtaiwan",
     "work/jowett2018propaganda",
     "work/jrc132862",
     "work/kermani2022hashtag",
@@ -8332,7 +9090,7 @@
     "work/vosoughi2018spread",
     "work/woolley2017computational"
    ],
-   "total": 60
+   "total": 62
   }
  ]
 }

@@ -5,7 +5,11 @@ project:
   status: active
   kind: case study
   part_of: taiwan-digital-democracy
-  topics: ["digital-democracy", "civic-tech", "e-petitions", "taiwan"]
+  topics:
+    - digital-democracy
+    - civic-tech
+    - e-petitions
+    - taiwan
   opened: 2026-12-10
   opened_by: "the author"
   reviewed: false

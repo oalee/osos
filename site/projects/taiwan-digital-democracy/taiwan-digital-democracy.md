@@ -4,7 +4,12 @@ project:
   slug: taiwan-digital-democracy
   status: active
   kind: case study
-  topics: ["digital-democracy", "deliberative-democracy", "civic-tech", "taiwan", "case-study"]
+  topics:
+    - digital-democracy
+    - deliberative-democracy
+    - civic-tech
+    - taiwan
+    - case-study
   opened: 2026-12-10
   opened_by: "the author"
   reviewed: false

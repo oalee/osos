@@ -15,7 +15,7 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 4392 sentences translated (4286 of them AI drafts not yet reviewed by a person, 106 reviewed), 22 fuzzy, 861 untranslated.
+Whole language: 4392 sentences translated (4286 of them AI drafts not yet reviewed by a person, 106 reviewed), 22 fuzzy, 1202 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Whole language: 4392 sentences translated (4286 of them AI drafts not yet review
 | [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-science.po) | 27 / 0 / 0 | 27 | 0 |
 | [what-is-open-source.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-source.po) | 20 / 0 / 0 | 20 | 0 |
 | [open-source-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/open-source-open-science.po) | 23 / 0 / 0 | 23 | 0 |
-| [projects.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects.po) | 16 / 0 / 1 | 16 | 0 |
+| [projects.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects.po) | 16 / 0 / 11 | 16 | 0 |
 | [projects/osos/osos-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-overview.po) | 13 / 0 / 0 | 13 | 0 |
 | [projects/osos/osos-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-explainer.po) | 21 / 0 / 0 | 21 | 0 |
 | [projects/osos/osos-paper.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-paper.po) | 225 / 8 / 0 | 225 | 0 |
@@ -167,7 +167,7 @@ Whole language: 4392 sentences translated (4286 of them AI drafts not yet review
 | [about.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/about.po) | 28 / 0 / 0 | 28 | 0 |
 | [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 52 / 0 / 0 | 52 | 0 |
 
-Not translated yet (shown in English, with a notice): 10 pages, 858 sentences. Pages: `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `projects/dev-dashboard/dev-dashboard.md`, `idea-map.md`, `translations.md`, `provenance.md`.
+Not translated yet (shown in English, with a notice): 20 pages, 1189 sentences. Pages: `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `projects/dev-dashboard/dev-dashboard.md`, `projects/taiwan-digital-democracy/taiwan-digital-democracy.md`, `projects/taiwan-vtaiwan/taiwan-vtaiwan.md`, `projects/taiwan-polis/taiwan-polis.md`, `projects/taiwan-join/taiwan-join.md`, `projects/taiwan-g0v/taiwan-g0v.md`, `projects/taiwan-mask-map/taiwan-mask-map.md`, `projects/taiwan-1922-sms/taiwan-1922-sms.md`, `projects/taiwan-cofacts/taiwan-cofacts.md`, `projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md`, `projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md`, `idea-map.md`, `translations.md`, `provenance.md`.
 
 
 The interface words of the site theme (search, menu, buttons, table-of-contents labels) are produced by the theme and stay in English on every page; only the page content is translated.
@@ -216,6 +216,16 @@ Derived from the design document. How they are made: see the media README (`proj
 | [projects/osos/osos-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-overview.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 31](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) | no |
 | [projects/osos/osos-paper.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-paper.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) | no |
 | [projects/osos/osos-process-log.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-process-log.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) | no |
+| [projects/taiwan-1922-sms/taiwan-1922-sms.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/taiwan-1922-sms/taiwan-1922-sms.md) | AI: claude-opus-5-5 | [prompt 52](/provenance/prompts/52-taiwan-digital-democracy-case-study.md) | no |
+| [projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md) | AI: claude-opus-5-5 | [prompt 52](/provenance/prompts/52-taiwan-digital-democracy-case-study.md) | no |
+| [projects/taiwan-cofacts/taiwan-cofacts.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/taiwan-cofacts/taiwan-cofacts.md) | AI: claude-opus-5-5 | [prompt 52](/provenance/prompts/52-taiwan-digital-democracy-case-study.md) | no |
+| [projects/taiwan-digital-democracy/taiwan-digital-democracy.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/taiwan-digital-democracy/taiwan-digital-democracy.md) | AI: claude-opus-5-5 | [prompt 52](/provenance/prompts/52-taiwan-digital-democracy-case-study.md) | no |
+| [projects/taiwan-g0v/taiwan-g0v.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/taiwan-g0v/taiwan-g0v.md) | AI: claude-opus-5-5 | [prompt 52](/provenance/prompts/52-taiwan-digital-democracy-case-study.md) | no |
+| [projects/taiwan-join/taiwan-join.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/taiwan-join/taiwan-join.md) | AI: claude-opus-5-5 | [prompt 52](/provenance/prompts/52-taiwan-digital-democracy-case-study.md) | no |
+| [projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md) | AI: claude-opus-5-5 | [prompt 52](/provenance/prompts/52-taiwan-digital-democracy-case-study.md) | no |
+| [projects/taiwan-mask-map/taiwan-mask-map.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/taiwan-mask-map/taiwan-mask-map.md) | AI: claude-opus-5-5 | [prompt 52](/provenance/prompts/52-taiwan-digital-democracy-case-study.md) | no |
+| [projects/taiwan-polis/taiwan-polis.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/taiwan-polis/taiwan-polis.md) | AI: claude-opus-5-5 | [prompt 52](/provenance/prompts/52-taiwan-digital-democracy-case-study.md) | no |
+| [projects/taiwan-vtaiwan/taiwan-vtaiwan.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/taiwan-vtaiwan/taiwan-vtaiwan.md) | AI: claude-opus-5-5 | [prompt 52](/provenance/prompts/52-taiwan-digital-democracy-case-study.md) | no |
 | [projects/video-explanations/scripts/wlf-propaganda-en.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/video-explanations/scripts/wlf-propaganda-en.md) | (not recorded) |  | no |
 | [projects/video-explanations/video-explanations-details.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/video-explanations/video-explanations-details.md) | AI: claude-opus-5-5 | [prompt 51](/provenance/prompts/51-restructure-proposals-with-claims.md) | no |
 | [projects/video-explanations/video-explanations-explanation.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/video-explanations/video-explanations-explanation.md) | AI: claude-opus-5-5 | [prompt 35](/provenance/prompts/35-opus-write-real-project-proposals.md) | no |

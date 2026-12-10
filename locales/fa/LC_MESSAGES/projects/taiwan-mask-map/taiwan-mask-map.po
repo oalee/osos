@@ -1,0 +1,310 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-10 21:15+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Yaml Front Matter Array Element: project topics
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, no-wrap
+msgid "open-data"
+msgstr ""
+
+#. type: Yaml Front Matter Array Element: project topics
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, no-wrap
+msgid "civic-tech"
+msgstr ""
+
+#. type: Yaml Front Matter Array Element: project topics
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, no-wrap
+msgid "public-health"
+msgstr ""
+
+#. type: Yaml Front Matter Array Element: project topics
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, no-wrap
+msgid "taiwan"
+msgstr ""
+
+#. type: Title #
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid "COVID mask map and open data"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text
+msgid ""
+"In February 2020 masks were scarce in Taiwan. The government rationed them "
+"(**two masks per person per seven days**, bought with the health insurance "
+"card at pharmacies) and published **how many masks every pharmacy had "
+"left**, as open data updated every few minutes. Volunteers and companies "
+"turned that data into more than 100 maps and apps within weeks, so people "
+"could see where to go before queueing."
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid ""
+"**Status:** case study, part of [Taiwan's digital democracy](../taiwan-"
+"digital-democracy/taiwan-digital-democracy.md) · **Slug:** `taiwan-mask-"
+"map`\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid ""
+"**AI draft, not reviewed.** Sources read on 2026-12-10. Popular accounts say"
+" the data refreshed \"every 30 seconds\"; the only measured figure found is "
+"**every three minutes** (Yuan et al. 2020). The 30-second figure is not "
+"confirmed.\n"
+msgstr ""
+
+#. type: Title ##
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid "Timeline"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid "| Date (2020) | What happened | Source (accessed 2026-12-10) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid ""
+"| early February | A software engineer in Tainan built a map where people "
+"reported which shops had masks; it drew wide attention. A g0v account says "
+"the government then announced pharmacy sales and official stock data. | "
+"[Google blog](https://blog.google/around-the-globe/google-asia/25-covid-"
+"mask-map) (search summary); [g0v × WIRED "
+"notes](https://g0v.hackmd.io/WNGkzWvTSs6CGck2jr_fdA) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid ""
+"| 6 February | Name-based rationing starts: two masks per resident per seven"
+" days, with the National Health Insurance (NHI) card. Audrey Tang announced "
+"the stock data platform on the same day. | [Yuan et al. "
+"2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7199767); search summaries "
+"|\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid ""
+"| February–March | The NHI Administration publishes real-time sales and "
+"stock for contracted pharmacies and some health centres \"at an interval of "
+"three minutes\". | Yuan et al. 2020 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid ""
+"| by 15 March | The government's digital innovation office had recorded "
+"**134** apps; 110 were analysed: 67 websites, 21 social-network tools, 19 "
+"mobile apps, 3 others; made by 70 individuals, 37 companies, 2 governments, "
+"1 NGO. | Yuan et al. 2020 |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid ""
+"| 12 March | **eMask** (\"name-based mask distribution 2.0\"): order online "
+"with the NHI card or citizen digital certificate, pay, and pick up at a "
+"convenience store; the first round was a trial for about 2.33 million "
+"people. | MOHW and NHI pages, Taiwan News, Taipei Times (search summaries) "
+"|\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid ""
+"| 22 April | Version 3.0: order at kiosks in over 10,000 convenience stores."
+" Versions 2.0 and 3.0 ended on 24 October 2021. | [NHI "
+"Administration](https://www.nhi.gov.tw/en/cp-294-dc8aa-8-2.html) (search "
+"summary) |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text
+msgid ""
+"The academic source is: Yuan, Hsu, Lee, Chen, Chou and Hwang, \"Where to buy"
+" face masks? Survey of applications using Taiwan's open data in the time of "
+"coronavirus disease 2019\", *Journal of the Chinese Medical Association* "
+"83(6):557–560, 2020 "
+"([PMC7199767](https://pmc.ncbi.nlm.nih.gov/articles/PMC7199767), accessed "
+"2026-12-10)."
+msgstr ""
+
+#. type: Title ##
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid "How the open data was built"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text
+msgid ""
+"The datasets were the **remaining mask count per NHI-contracted pharmacy**, "
+"combined with the list of pharmacies and clinics and their opening hours, "
+"released on a \"Mask Supply and Demand Information Platform\"; Audrey Tang "
+"worked with the NHI Administration to prepare them ([data.gov.tw "
+"news](https://data.gov.tw/en/news/13242), accessed 2026-12-10)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text
+msgid ""
+"g0v volunteers built a **pharmacies map** and **kept the cleaned data on "
+"GitHub \"which can handle high traffic\"**; another volunteer's app let "
+"users report wrong information, which was fed back into the shared data "
+"([g0v × WIRED notes](https://g0v.hackmd.io/WNGkzWvTSs6CGck2jr_fdA))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text
+msgid ""
+"The number of pharmacies differs between sources (about 5,860, 6,336 or "
+"6,505), probably because they count at different dates or include health "
+"centres."
+msgstr ""
+
+#. type: Title ##
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid "How decisions were made and communicated"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text
+msgid ""
+"Rationing was set by the Central Epidemic Command Center (CECC) (Yuan et al."
+" 2020). The stock data was published on the day rationing started, not "
+"after."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text
+msgid ""
+"Feedback changed the design: eMask was added because working people and "
+"students had no time to queue (NHI Administration), and kiosks were added "
+"later."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text
+msgid ""
+"Tang later summarised the approach as \"no lockdown\" for the pandemic and "
+"\"no takedown\" for the infodemic, and said data \"is about making the state"
+" transparent to the people, not the people transparent to the state\" "
+"([GovInsider, 2020](https://govinsider.asia/intl-en/article/audrey-tang-"
+"digital-minister-how-taiwan-used-memes-to-fight-pandemic-rumours), accessed "
+"2026-12-10)."
+msgstr ""
+
+#. type: Title ##
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid "What worked, and what is not shown"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text
+msgid ""
+"**Worked:** within weeks there were many independent tools, built on one "
+"public dataset with no special permission. GovInsider quotes Tang that "
+"convenience-store partnerships gave over 95% of citizens access to masks (a "
+"claim, not independently checked)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text
+msgid ""
+"**Not shown:** Yuan et al. did not measure how much the apps were used or "
+"whether they made distribution fairer. Whether the map, as opposed to "
+"rationing itself, reduced queues was not measured in any source read."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text
+msgid ""
+"**Not everyone could use eMask easily:** foreign residents needed a "
+"registered NHI card and a card reader (Taipei Times, search summary)."
+msgstr ""
+
+#. type: Title ##
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid "What OSOS can take from it"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text
+msgid ""
+"**Publish the raw numbers early and let others build.** OSOS's finances "
+"pages and idea map are open data in Git in the same spirit; an API that "
+"others can build on is the next step."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text
+msgid ""
+"**Fix the data where people see the error**: a \"report a correction\" link "
+"on any number, routed back to the source file."
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid ""
+"**Next:** [1922 SMS contact tracing](../taiwan-1922-sms/taiwan-1922-sms.md) "
+"· **Up:** [Taiwan's digital democracy](../taiwan-digital-democracy/taiwan-"
+"digital-democracy.md)\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/taiwan-mask-map/taiwan-mask-map.md
+#, markdown-text, no-wrap
+msgid ""
+"*Made with AI (model claude-opus-5-5) from [prompt "
+"52](https://ososcience.duckdns.org/provenance-files/prompts/52-taiwan-"
+"digital-democracy-case-study.md) · not yet reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/taiwan-mask-"
+"map/commits/branch/main/site/projects/taiwan-mask-map/taiwan-mask-map.md) · "
+"[AI provenance](../../provenance.md)*\n"
+msgstr ""
