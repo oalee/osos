@@ -115,6 +115,7 @@ rm -rf "$DIST/en/_app/src"; cp -r "$ROOT/site/_build/variants/src" "$DIST/en/_ap
 PAPER_COMMIT=$(git -C /home/al/claude/osos-projects/wlf-propaganda rev-parse --short HEAD 2>/dev/null || echo unknown)
 OSOS_COMMIT=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)
 sg docker -c "docker run --rm --user 1000:1000 -e HOME=/tmp -e PAPER_COMMIT=$PAPER_COMMIT -e OSOS_COMMIT=$OSOS_COMMIT -v $ROOT:/osos -v $DIST:/dist -w /osos node:22-slim node tools/shell_docs.mjs /dist /dist/en/_app"
+python3 "$ROOT/tools/paper_blocks.py" /home/al/claude/osos-projects/wlf-propaganda/paper "$DIST/en/_app/doc" "$DIST/en/_app"   # paragraph number -> block number for the "Comment in the editor" links
 python3 "$ROOT/tools/inject_topbar.py" "$DIST"
 
 # 6. snapshot: keep this build as a frozen version of the whole platform (hard-linked, capped, prints disk use); /versions/

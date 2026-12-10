@@ -67,6 +67,7 @@
   function partEl(p, i) {
     var sec = el('section', { 'class': 'part', id: p.id, 'aria-labelledby': 'h-' + p.id });
     sec.appendChild(el('h2', { id: 'h-' + p.id }, [el('span', { 'class': 'pn', text: String(i + 1) }), p.title]));
+    if (p.findings) sec.appendChild(el('p', { 'class': 'ainote vidnote' }, richText(p.text)));
     if (p.video) {
       var v = items['wlf-explainer'] && items['wlf-explainer'].video;
       if (v) {
@@ -76,9 +77,15 @@
         sec.appendChild(tr);
       }
     }
+    if (p.findings) {
+      sec.appendChild(el('h3', { 'class': 'found', text: 'What it found' }));
+      var fo = el('ol', { 'class': 'findings' });
+      p.findings.forEach(function (f) { fo.appendChild(el('li', {}, richText(f))); });
+      sec.appendChild(fo);
+    }
     var txt = p.text, q = /^"([^"]+)"\s*([\s\S]*)$/.exec(txt);
     if (q) { sec.appendChild(el('blockquote', { 'class': 'lead', text: '“' + q[1] + '”' })); txt = q[2]; }
-    sec.appendChild(el('p', { 'class': 'ptext' }, richText(txt)));
+    if (!p.findings) sec.appendChild(el('p', { 'class': 'ptext' }, richText(txt)));
     if (p.more) {
       var ul = el('ul', { 'class': 'doors' });
       p.more.forEach(function (d) { ul.appendChild(doorLi(d.label, d.doc, d.anchor)); });
@@ -94,19 +101,30 @@
       sec.appendChild(el('p', { 'class': 'plain' }, [cb]));
     }
     var foot = el('div', { 'class': 'pfoot' });
-    var say = el('button', { type: 'button', 'class': 'say', 'aria-expanded': 'false', text: 'Say something about this' }), box = null;
-    say.onclick = function () {
-      if (!box) { box = window.OSOSsay.form({ project: C.project, part: p.id, label: p.title }); sec.insertBefore(box, foot); }
-      else { box.hidden = !box.hidden; }
-      say.setAttribute('aria-expanded', box.hidden ? 'false' : 'true');
-    };
+    var box = null, btns = [];
+    function openBox(kind, btn) {
+      if (!box) { box = window.OSOSsay.form({ project: C.project, part: p.id, label: p.title, kind: kind }); box._kind = kind; sec.insertBefore(box, foot); }
+      else if (!box.hidden && box._kind === kind) { box.hidden = true; }
+      else { box.hidden = false; box._kind = kind; if (box.setKind) box.setKind(kind); }
+      btns.forEach(function (b) { b.setAttribute('aria-expanded', !box.hidden && b === btn ? 'true' : 'false'); });
+    }
+    var ACT = { 'me-too': ['remark', 'Me too'], 'build-on': ['build', 'Build on this'], 'i-can-help': ['build', 'I can help'], 'remark': ['remark', 'Make a remark'], 'something-wrong': ['wrong', 'Something is wrong'] };
+    var acts = (p.actions || []).filter(function (a) { return ACT[a]; });
+    var three = acts.length >= 3;
+    if (!three) acts.push('');   // the general button, last
+    acts.forEach(function (a) {
+      var kind = a ? ACT[a][0] : 'remark', label = a ? ACT[a][1] : 'Say something about this';
+      var b = el('button', { type: 'button', 'class': 'say' + (three ? ' act' : ''), 'aria-expanded': 'false', text: label });
+      b.onclick = function () { openBox(kind, b); };
+      btns.push(b);
+    });
     var ms = (C.messages || []).filter(function (m) { return m.part === p.id; });
     if (ms.length) {
       var ul = el('ul', { 'class': 'msgs', 'aria-label': 'Messages from readers' });
       ms.forEach(function (m) { ul.appendChild(el('li', {}, [el('span', { 'class': 'mwho', text: (m.name || 'A reader') + ' · ' + m.date + ' · ' + ({ wrong: 'Something is wrong', build: 'Wants to build on this' }[m.kind] || 'A remark') }), m.text])); });
       sec.appendChild(ul);
     }
-    foot.appendChild(say);
+    btns.forEach(function (b) { foot.appendChild(b); });
     foot.appendChild(el('span', { 'class': 'plinks' }, [
       el('a', { href: FORGE + '/commits/branch/main/paper/case.yml', target: '_blank', rel: 'noopener', text: 'History' }), ' · ',
       el('a', { href: FORGE + '/src/branch/main/paper/case.yml', target: '_blank', rel: 'noopener', text: 'Source' })]));
@@ -140,6 +158,7 @@
   function spy() {
     var k = 0, y = innerHeight * 0.35;
     parts.forEach(function (p, i) { if (document.getElementById(p.id).getBoundingClientRect().top <= y) k = i; });
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 160) k = parts.length - 1;   /* near the page end: the last part, even if it is short */
     if (k !== current) setCurrent(k);
   }
   var ticking = false;
@@ -151,6 +170,7 @@
   }
 
   /* ---------- the depth panel ---------- */
+  var want = null;   /* the number text just clicked: only its sentence is highlighted */
   var panel, pbody, ptitle, lastFocus = null;
   function buildPanel() {
     panel = $('cpanel');
@@ -188,6 +208,7 @@
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || a.closest('#clist,#crail')) return;
     var h = a.getAttribute('href').slice(1);
+    want = a.classList.contains('num') && /^(\d|A)\.\d+$/.test(h) ? a.textContent : null;
     if (isDepth(h)) { e.preventDefault(); nav(h); }
   });
   function isDepth(h) { return /^(\d|A)\.\d+$/.test(h) || /^(doc:|cost$)/.test(h); }
@@ -256,6 +277,7 @@
   }
   function showPaper(id, anchorId, title) {
     var it = items[id]; if (!it) return;
+    var num = want; want = null;
     openUI(title || it.title.split(':')[0]);
     var box = el('div', { 'class': 'doc nums', 'data-id': id }, [el('p', { 'class': 'ainote', text: 'Loading the chapter…' })]);
     pbody.appendChild(box); loadKatex();
@@ -265,9 +287,48 @@
       Array.prototype.forEach.call(box.querySelectorAll('img'), function (m) { m.loading = 'lazy'; });
       chapterNav(box, id);
       box.appendChild(links(it));
+      if (/^wlf-paper/.test(id)) box.lastChild.appendChild(el('span', { 'class': 'edwho' }, [editorLink(it, null), ' (for the author and reviewers)']));
       wireDoc(box, id);
-      if (anchorId) setTimeout(function () { if (!revealAnchor(box, anchorId, true)) revealAnchor(box, 'd-' + id + '-' + anchorId); }, 30);
+      if (anchorId) setTimeout(function () { if (!paragraphIn(box, id, it, anchorId, num) && !revealAnchor(box, anchorId, true)) revealAnchor(box, 'd-' + id + '-' + anchorId); }, 30);
     }).catch(function () { box.textContent = 'The chapter could not be loaded. Open it on its own page: ' + it.site_url; });
+  }
+  /* a paper paragraph asked for by number: one plain line above it, and only the sentence with the number marked */
+  function paragraphIn(box, id, it, anchorId, num) {
+    var p = document.getElementById(anchorId);
+    if (!p || !box.contains(p) || !p.hasAttribute('data-pn')) return false;
+    var pn = p.getAttribute('data-pn'), ch = pn.split('.')[0];
+    var marked = num && markSentence(p, num);
+    revealAnchor(box, anchorId, false);
+    if (!marked) p.classList.add('hit');
+    var line = el('p', { 'class': 'pfrom' }, [el('span', { text: 'From the paper, ' + (ch === 'A' ? 'appendices' : 'chapter ' + ch) + ', paragraph ' + pn }), ' · ', editorLink(it, blocks[pn])]);
+    p.parentNode.insertBefore(line, p);
+    pbody.scrollTop = Math.max(0, line.getBoundingClientRect().top - pbody.getBoundingClientRect().top + pbody.scrollTop - 12);
+    return true;
+  }
+  function markSentence(p, num) {
+    var text = p.textContent, at = text.indexOf(num); if (at < 0) return false;
+    var start = 0, end = text.length, re = /[.!?]+["”’')\]]*\s+(?=[^a-z\s])/g, m;
+    while ((m = re.exec(text))) {
+      var cut = m.index + m[0].replace(/\s+$/, '').length;
+      if (cut <= at) start = m.index + m[0].length; else { end = cut; break; }
+    }
+    var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [], pos = 0, n;
+    while ((n = w.nextNode())) { var len = n.nodeValue.length; if (pos + len > start && pos < end) nodes.push([n, Math.max(0, start - pos), Math.min(len, end - pos)]); pos += len; }
+    nodes.forEach(function (x) {
+      var t = x[0], a = x[1], b = x[2];
+      if (b <= a) return;
+      var mid = a > 0 ? t.splitText(a) : t;
+      if (b - a < mid.nodeValue.length) mid.splitText(b - a);
+      var mk = el('mark', { 'class': 'sent' }); mid.parentNode.insertBefore(mk, mid); mk.appendChild(mid);
+    });
+    return true;
+  }
+  /* the editor opens a file by "#<file id>&p=<block>"; the block number of each paragraph is in paper-blocks.json (tools/paper_blocks.py) */
+  var blocks = {};
+  fetch(APP + 'paper-blocks.json').then(function (r) { return r.json(); }).then(function (j) { blocks = j; }).catch(function () {});
+  function editorLink(it, idx) {
+    var f = it.file ? it.file.split('/').pop() : '';
+    return el('a', { href: SITE + '/edit/#' + encodeURIComponent('WLF paper/' + f) + (idx != null ? '&p=' + idx : ''), target: '_blank', rel: 'noopener', 'class': 'edlink', title: 'For the author and reviewers: you need a personal invite', text: 'Comment in the editor' });
   }
   function wireDoc(box, id) {
     box.addEventListener('click', function (e) {

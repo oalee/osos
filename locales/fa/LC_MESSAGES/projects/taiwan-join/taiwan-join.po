@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 21:15+0000\n"
+"POT-Creation-Date: 2026-12-10 21:28+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -38,13 +38,13 @@ msgstr ""
 
 #. type: Title #
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Join, participation officers and the Presidential Hackathon"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Join** (join.gov.tw) is the government's own participation website, "
 "launched in 2015. Anyone can start a petition; if it gets **5,000 signatures"
@@ -56,7 +56,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** case study, part of [Taiwan's digital democracy](../taiwan-"
 "digital-democracy/taiwan-digital-democracy.md) · **Slug:** `taiwan-join`\n"
@@ -64,7 +64,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**AI draft, not reviewed.** Sources read on 2026-12-10. The official rules "
 "document (*Directions for Implementing Online Participation in Public "
@@ -74,13 +74,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Join in more depth"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "**Threshold and answer.** A petition needs 5,000 signatures within 60 days; "
 "an agency is then assigned and must publish a response on the platform "
@@ -93,7 +92,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "**Other functions.** Join also hosts comment periods on draft regulations. "
 "Audrey Tang mentioned a 30 to 60 day pre-announcement window in a 2023 "
@@ -103,7 +101,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "**Reach.** In 2018 \"nearly 5 million\" of Taiwan's 23 million people had "
 "joined ([MIT Technology "
@@ -117,7 +114,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "**Does it change policy?** The best evidence found is a peer-reviewed study:"
 " Chen, T. T.-Y. (2026), \"When does digital democracy work? How policy "
@@ -135,7 +131,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "**A known example.** A petition to introduce caning drew over 10,000 votes, "
 "but the discussion moved towards crime prevention instead (MIT Technology "
@@ -144,13 +139,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Participation officers (POs)"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "Each ministry names people who connect public input to policy. The "
 "Computational Democracy Project says agency staff who can change policy must"
@@ -161,7 +155,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "From search summaries only (not read in full): Audrey Tang described the "
 "network as starting with one volunteer per ministry; officers often came "
@@ -172,13 +165,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Presidential Hackathon"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "Held yearly (at least since 2019, when the theme \"Smart Nation\" drew over "
 "100 proposals) under the Office of the President; in recent years "
@@ -195,7 +187,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "A Join-related project (\"Join Plus\") reached the final 20 in a "
 "Presidential Hackathon but not the top 5 ([moda transcript, "
@@ -204,13 +195,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Criticism"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "Join's success depends on whether the ministry was already open to the idea "
 "(Chen 2026)."
@@ -218,7 +208,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "Advocacy groups unhappy with responses came to doubt the platform's role (a "
 "2023 National Taiwan University thesis, seen in a search summary only)."
@@ -226,7 +215,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "A former legislator argued that Join confused people and \"made vTaiwan "
 "redundant\" ([Daily Beast via Yahoo, 2023](https://ca.news.yahoo.com/taiwan-"
@@ -235,13 +223,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What OSOS can take from it"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "A **clear threshold that obliges an answer** is simple and understandable. "
 "OSOS could use \"me too\" counts on a problem the same way: past a number, a"
@@ -250,7 +237,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text
 msgid ""
 "An answer has **fixed outcomes** (adopt, partly adopt, set aside, reject) "
 "and reasons. OSOS records already have statuses; the answer could use these "
@@ -259,7 +245,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** [g0v civic tech](../taiwan-g0v/taiwan-g0v.md) · **Up:** [Taiwan's "
 "digital democracy](../taiwan-digital-democracy/taiwan-digital-"
@@ -268,7 +254,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-join/taiwan-join.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-opus-5-5) from [prompt "
 "52](https://ososcience.duckdns.org/provenance-files/prompts/52-taiwan-"

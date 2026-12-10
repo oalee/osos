@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 21:15+0000\n"
+"POT-Creation-Date: 2026-12-10 21:28+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -44,13 +44,12 @@ msgstr ""
 
 #. type: Title #
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Cofacts and \"humour over rumour\""
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text
 msgid ""
 "Two answers to false rumours. **Cofacts** is a chatbot on LINE, the chat app"
 " most people in Taiwan use: you forward a doubtful message, and volunteers' "
@@ -62,7 +61,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** case study, part of [Taiwan's digital democracy](../taiwan-"
 "digital-democracy/taiwan-digital-democracy.md) · **Slug:** `taiwan-"
@@ -71,7 +70,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**AI draft, not reviewed.** Sources read on 2026-12-10. The Cofacts "
 "\"about\" page refused automated access; Cofacts facts come from Nieman Lab "
@@ -80,13 +79,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Cofacts in more depth"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text
 msgid ""
 "**What it is.** \"Collaborative fact-checking\", built by the g0v community."
 " Users forward suspicious LINE messages to the bot; they go into a public "
@@ -100,7 +98,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text
 msgid ""
 "**Why LINE matters.** Rumours circulate in closed family groups, where they "
 "are \"convenient to forward, but not easy to rebut\", and outsiders never "
@@ -109,7 +106,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text
 msgid ""
 "**Numbers (2018).** Over three months, more than 46,000 messages received, "
 "35,180 answered automatically; about 250 new messages a week; fewer than 12 "
@@ -120,7 +116,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text
 msgid ""
 "**Open data.** The database is published as a dataset (on Hugging Face as "
 "`Cofacts/line-msg-fact-check-tw`), under CC BY-SA 4.0 with a data user "
@@ -130,7 +125,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text
 msgid ""
 "**Limits** named in 2018: a rogue editor could hijack the open model; few "
 "editors mean long waits; Cofacts cannot see rumours among users who do not "
@@ -142,13 +136,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Humour over rumour in more depth"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text
 msgid ""
 "**The rule.** Audrey Tang described a \"triple-two\" principle: within **two"
 " hours**, release **two pictures**, each under **200 characters**, so the "
@@ -162,7 +155,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text
 msgid ""
 "**Earlier target.** In 2019 Tang said each ministry had a team that must "
 "produce \"an equally or more convincing narrative\" within an hour of "
@@ -174,7 +166,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text
 msgid ""
 "**Example.** In February 2020 a rumour said toilet paper would run out "
 "because its pulp was used for masks. Within hours the Premier posted a "
@@ -188,7 +179,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text
 msgid ""
 "**Evidence.** The sources read give examples, not measurements. No study was"
 " found that measures whether humour-over-rumour reduced belief in rumours."
@@ -196,13 +186,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What OSOS can take from it"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text
 msgid ""
 "OSOS's [propaganda research](../../projects/wlf-propaganda/wlf-overview.md) "
 "studies manipulation; Cofacts shows a **public, open database of reported "
@@ -212,7 +201,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text
 msgid ""
 "Fast, plain, friendly corrections fit OSOS's plain-language principle and "
 "its [Explaining propaganda](../../projects/explaining-propaganda/explaining-"
@@ -222,7 +210,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** [Alignment Assemblies on AI](../taiwan-alignment-"
 "assemblies/taiwan-alignment-assemblies.md) · **Up:** [Taiwan's digital "
@@ -231,7 +219,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-cofacts/taiwan-cofacts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-opus-5-5) from [prompt "
 "52](https://ososcience.duckdns.org/provenance-files/prompts/52-taiwan-"

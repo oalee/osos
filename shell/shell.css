@@ -405,3 +405,18 @@ body.panel-open{overflow:hidden}
 .sayline{font-size:15px}
 .sayline button{border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0;min-height:38px}
 @media print{.sayform,.pfoot .say{display:none}}
+
+/* ===== T6 fixes: findings, sentence highlight, three actions, case footer ===== */
+.vidnote{margin:0 0 8px}
+.part h3.found{font-size:17px;margin:14px 0 6px}
+ol.findings{margin:0 0 10px;padding-left:1.5em;font-size:18px;line-height:1.5}
+ol.findings li{margin:0 0 6px;padding-left:4px}
+ol.findings li::marker{font-weight:700;color:var(--accent)}
+@media (max-width:760px){ol.findings{font-size:17px}}
+.cpbody mark.sent{background:var(--accent-bg);color:inherit;outline:2px solid var(--accent);outline-offset:1px;border-radius:3px;padding:0 1px}
+.cpbody .pfrom{margin:14px 0 4px;font-size:14px;font-weight:600;color:var(--muted)}
+.cpbody .pfrom a,.edwho a{font-weight:400;font-size:13px}
+.edwho{font-size:13px;color:var(--muted);display:block;margin-top:8px}
+button.say.act{min-height:46px;padding:6px 18px;font-size:16px;font-weight:600;border-color:var(--accent)}
+.casefoot{margin-top:10px}
+.part h3.found{font-weight:700;font-size:18px}

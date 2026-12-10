@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 21:15+0000\n"
+"POT-Creation-Date: 2026-12-10 21:28+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -38,13 +38,12 @@ msgstr ""
 
 #. type: Title #
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Pol.is and opinion mapping"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "Pol.is is a website where many people react to short statements: **agree, "
 "disagree or pass**. They can add their own statements but cannot reply to "
@@ -55,7 +54,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** case study, part of [Taiwan's digital democracy](../taiwan-"
 "digital-democracy/taiwan-digital-democracy.md) · **Slug:** `taiwan-polis`\n"
@@ -63,19 +62,18 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "**AI draft, not reviewed.** Sources read on 2026-12-10.\n"
 msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "How it works, step by step"
 msgstr ""
 
 #. type: Bullet: '1. '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "Organisers write a question and 10–20 **seed statements** in plain language."
 " In the Uber case, the vTaiwan community first \"interpreted legal jargon to"
@@ -86,7 +84,6 @@ msgstr ""
 
 #. type: Bullet: '2. '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "Participants see one statement at a time and vote. They may add a statement;"
 " moderators approve it before others see it."
@@ -94,7 +91,6 @@ msgstr ""
 
 #. type: Bullet: '3. '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "The software places each person on a map by their votes and finds groups. "
 "The 2018 paper names the methods: principal component analysis and k-means "
@@ -105,7 +101,6 @@ msgstr ""
 
 #. type: Bullet: '4. '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "A live report shows the groups, what divides them, and the statements with "
 "broad agreement across groups."
@@ -113,7 +108,6 @@ msgstr ""
 
 #. type: Bullet: '5. '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "Because people see the map while voting, many write statements that might "
 "win the other side. In the Uber case this produced a short list of points "
@@ -126,13 +120,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Example: Uber, 2015"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "Four groups first appeared (taxi drivers, Uber drivers, Uber passengers, "
 "non-Uber passengers) and merged into two. 87% of group 1 agreed that the "
@@ -144,13 +137,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Who makes it and the licence"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "Pol.is was created in Seattle in 2011 (MIT Technology Review, 2018) and is "
 "maintained by the Computational Democracy Project, a US non-profit "
@@ -159,7 +151,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "The code is open source under \"AGPLv3 with additional permission under "
 "section 7\", and self-hosting is documented "
@@ -172,7 +163,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "The project calls vTaiwan \"the longest-running national-scale use of "
 "Polis\" ([compdemocracy.org case study](https://compdemocracy.org/Case-"
@@ -181,13 +171,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Newer developments (2023–2026)"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "**LLM summaries.** vTaiwan now uses Pol.is to map groups and large language "
 "models to explain what separates them, with a person checking every AI "
@@ -199,7 +188,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "**Talk to the City**, an open-source tool from the AI Objectives Institute, "
 "uses an LLM to extract arguments from free text and cluster them; it was "
@@ -211,7 +199,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "**Polis 2.0.** A conference write-up says Polis 2.0 was launched at TICTeC "
 "2025. The Computational Democracy Project home page and GitHub README read "
@@ -221,13 +208,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Limits"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "**Self-selection.** Whoever turns up votes; results describe participants, "
 "not the population."
@@ -235,7 +221,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "**Seeding and moderation shape the map.** Which statements are seeded and "
 "which are approved matters. OSOS's Q&A design already says every result must"
@@ -245,7 +230,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "**Manipulation.** Coordinated accounts could vote in blocks. This is the "
 "OSOS [bug \"people can be "
@@ -255,7 +239,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text
 msgid ""
 "**Hosting.** The hosted pol.is service sees participants' network data; for "
 "sensitive topics only a self-hosted instance after a threat model is "
@@ -264,7 +247,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** [Join, participation officers and the Presidential "
 "Hackathon](../taiwan-join/taiwan-join.md) · **Up:** [Taiwan's digital "
@@ -273,7 +256,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-polis/taiwan-polis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-opus-5-5) from [prompt "
 "52](https://ososcience.duckdns.org/provenance-files/prompts/52-taiwan-"

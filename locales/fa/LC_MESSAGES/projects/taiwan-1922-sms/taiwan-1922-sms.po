@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 21:15+0000\n"
+"POT-Creation-Date: 2026-12-10 21:28+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -38,13 +38,12 @@ msgstr ""
 
 #. type: Title #
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "1922 SMS contact tracing"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text
 msgid ""
 "From May 2021, people in Taiwan checked in at shops and restaurants by "
 "scanning a QR code that opened a ready-made text message to the number "
@@ -56,7 +55,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** case study, part of [Taiwan's digital democracy](../taiwan-"
 "digital-democracy/taiwan-digital-democracy.md) · **Slug:** "
@@ -65,7 +64,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**AI draft, not reviewed.** Sources read on 2026-12-10. The government's "
 "account and the human-rights group's account disagree on police use; both "
@@ -74,13 +73,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "How it was designed"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text
 msgid ""
 "From Audrey Tang and Sheau-Tyng Peng, \"The Gold Standard: 1922 SMS\", PDIS "
 "blog, 26 August 2021 "
@@ -90,7 +88,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text
 msgid ""
 "**No app**: the phone camera opens a text message; anyone with any phone can"
 " use it."
@@ -98,14 +95,12 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text
 msgid ""
 "**Data stays with the phone company**, not in a central government database."
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text
 msgid ""
 "Contact tracers request records for a number through a \"Contact Tracing "
 "Assistance Platform\"; records \"can only be accessed online and never "
@@ -114,7 +109,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text
 msgid ""
 "**Anyone can check** whether tracers looked up their number in the last 28 "
 "days (an access-record service, from 4 August 2021)."
@@ -122,7 +116,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text
 msgid ""
 "Principle: \"Data can only be appropriately used if it's appropriately "
 "sourced.\""
@@ -130,13 +123,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Scale and end"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text
 msgid ""
 "Launched 19 May 2021 under the nationwide level 3 alert ([Taipei Times, 22 "
 "June "
@@ -146,7 +138,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text
 msgid ""
 "More than **4.77 billion** texts over its lifetime according to Taiwan's "
 "CDC; a legislator cited NT\\$0.1 per text and said a NT\\$300 million budget"
@@ -158,19 +149,19 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "The dispute about police access"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Who | What they said | Source (accessed 2026-12-10) |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| A Taichung District Court judge (June 2021) | Wrote in a newspaper that "
 "the Criminal Investigation Bureau had used 1922 data to track a suspect, "
@@ -181,7 +172,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| National Communications Commission (20 June 2021) | The service \"has "
 "never been used in criminal investigations\"; only the CECC can request "
@@ -191,7 +182,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Deputy Interior Minister | Police stations had been reminded to exclude "
 "1922 messages from criminal investigations | Taipei Times, same article |\n"
@@ -199,7 +190,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Tang and Peng (August 2021) | After the judge's concern, the Ministry of "
 "Justice concluded 1922 SMS \"does not constitute a private communication\" "
@@ -209,7 +200,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Taiwan Association for Human Rights (January 2022) | Police had used 1922 "
 "data obtained from a telecom; the CDC broke its promise of pandemic-only "
@@ -221,7 +212,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Reading the dispute.** The NCC denied police use; the later government "
 "blog does not repeat the denial but describes steps to close the gap the "
@@ -234,13 +225,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What OSOS can take from it"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text
 msgid ""
 "**Collect the minimum and say who holds it.** 1922 stored three fields with "
 "a deletion date. OSOS's privacy rules (pseudonyms, no IP addresses, deletion"
@@ -249,7 +239,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text
 msgid ""
 "**Let people check who looked at their data.** The access-record service is "
 "a good pattern for any OSOS data about participants."
@@ -257,7 +246,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text
 msgid ""
 "**Promises need rules, not only goodwill.** For OSOS, and above all for "
 "Iranian participants, a privacy promise must be backed by design (data that "
@@ -266,7 +254,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** [Cofacts and \"humour over rumour\"](../taiwan-cofacts/taiwan-"
 "cofacts.md) · **Up:** [Taiwan's digital democracy](../taiwan-digital-"
@@ -275,7 +263,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-opus-5-5) from [prompt "
 "52](https://ososcience.duckdns.org/provenance-files/prompts/52-taiwan-"

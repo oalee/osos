@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 21:15+0000\n"
+"POT-Creation-Date: 2026-12-10 21:28+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -38,13 +38,12 @@ msgstr ""
 
 #. type: Title #
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Alignment Assemblies on AI"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text
 msgid ""
 "How should AI be governed, and who decides? From 2023 Taiwan's Ministry of "
 "Digital Affairs (moda) asked citizens, together with the Collective "
@@ -57,7 +56,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** case study, part of [Taiwan's digital democracy](../taiwan-"
 "digital-democracy/taiwan-digital-democracy.md) · **Slug:** `taiwan-"
@@ -66,7 +65,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**AI draft, not reviewed.** Sources read on 2026-12-10. moda's overview page"
 " gives no findings; the findings below come from moda's page on the 2024 "
@@ -75,19 +74,19 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What happened"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| When | What | Source (accessed 2026-12-10) |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| May 2023 | moda joins CIP's Alignment Assemblies, to build public "
 "consensus on AI's needs and risks | [moda "
@@ -97,7 +96,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| July 2023 | \"Democratizing AI Futures\": the vTaiwan process adapted to "
 "generative AI (copyright, fair compensation, bias and discrimination, fair "
@@ -107,7 +106,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 26 August and 2 September 2023 | Deliberative workshops with CIP and the "
 "Taiwan AI Academy Foundation (an \"Ideathon\") | moda overview |\n"
@@ -115,7 +114,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 2023 | vTaiwan, Chatham House and the AI Objectives Institute in OpenAI's "
 "\"Democratic Inputs to AI\" programme; Talk to the City used alongside "
@@ -125,7 +124,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **23 March 2024** | National online deliberation \"Utilizing AI to Enhance"
 " Information Integrity\", with Stanford's Deliberative Democracy Lab and "
@@ -138,13 +137,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "The March 2024 assembly in more depth"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text
 msgid ""
 "All from the [moda page](https://moda.gov.tw/en/major-policies/alignment-"
 "assemblies/2024-deliberative-assembly/1521) (created 17 May 2024, updated 5 "
@@ -153,7 +151,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text
 msgid ""
 "**Recruitment.** \"200,000 text messages were randomly sent out\" from the "
 "government's 111 SMS number; 1,760 valid replies, 573 of them digital "
@@ -164,7 +161,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text
 msgid ""
 "**Format.** 447 citizens attended both sessions, in 44 groups of about 10 "
 "(12 groups of digital practitioners, 32 general), on Stanford's Online "
@@ -174,7 +170,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text
 msgid ""
 "**Four questions:** platform self-regulation versus government oversight; "
 "how platforms should use AI to analyse threats; to help users; to raise "
@@ -183,7 +178,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text
 msgid ""
 "**Results:** 85% said large platforms should self-regulate more and take "
 "primary responsibility; 89% supported platforms detecting AI-generated "
@@ -195,7 +189,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text
 msgid ""
 "**Policy use:** at a meeting on 17 April 2024, international platforms "
 "presented measures (content labelling and signing, SynthID, user reporting) "
@@ -207,7 +200,6 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text
 msgid ""
 "Note: the moda page reports both 447 and 436 participants in different "
 "sections."
@@ -215,13 +207,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "The setting in 2025–2026"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text
 msgid ""
 "**AI Basic Act.** Passed by the Legislative Yuan on 23 December 2025; "
 "promulgated and in force from 14 January 2026; the National Science and "
@@ -238,7 +229,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text
 msgid ""
 "**People.** Audrey Tang left the ministry on 20 May 2024; Yi-Jing Lin has "
 "been minister since 1 September 2025 "
@@ -249,13 +239,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Deliberative polling versus Pol.is"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text
 msgid ""
 "These are two different methods. Pol.is is open to whoever comes (self-"
 "selected, large, light). A deliberative poll picks a **random, "
@@ -268,13 +257,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What OSOS can take from it"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text
 msgid ""
 "**Random invitation** is a defence against manipulation: a small coordinated"
 " group cannot flood a sample drawn at random. OSOS cannot send government "
@@ -284,7 +272,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text
 msgid ""
 "**Measure before and after**, and publish drops as well as rises, as moda "
 "did."
@@ -292,7 +279,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** [What OSOS can learn](../taiwan-lessons-for-osos/taiwan-lessons-"
 "for-osos.md) · **Up:** [Taiwan's digital democracy](../taiwan-digital-"
@@ -301,7 +288,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-opus-5-5) from [prompt "
 "52](https://ososcience.duckdns.org/provenance-files/prompts/52-taiwan-"

@@ -1,6 +1,6 @@
 /* The one message box, everywhere (docs/CORE-EXPERIENCE.md section 3, T4): a text field, an optional name, three choices,
    Send. No account, no e-mail program, no cookies. It posts to /say (say/server.py). If /say does not answer, the box
-   says "Writing to the author opens soon. Nothing was sent." instead of a form.
+   says "Writing to the author opens soon." instead of a form.
    window.OSOSsay.form({project, part, label, para}) -> element. */
 (function () {
   'use strict';
@@ -13,16 +13,18 @@
   }
   var KINDS = [['remark', 'A remark'], ['wrong', 'Something is wrong'], ['build', 'I want to build on this']];
   function form(o) {
-    var uid = 'say' + (++n), box = el('div', { 'class': 'sayform' });
+    var uid = 'say' + (++n), box = el('div', { 'class': 'sayform' }), radios = [], kind0 = o.kind || 'remark';
+    box.setKind = function (k) { kind0 = k; radios.forEach(function (r) { if (r.value === k) { r.checked = true; r.dispatchEvent(new Event('change')); } }); };
     box.appendChild(el('p', { 'class': 'ainote', text: 'Checking…' }));
     fetch('/say', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { if (!j || j.ok !== true) throw 0; box.textContent = ''; fill(); })
-      .catch(function () { box.textContent = ''; box.appendChild(el('p', { 'class': 'sayoff', role: 'status', text: 'Writing to the author opens soon. Nothing was sent.' })); });
+      .catch(function () { box.textContent = ''; box.appendChild(el('p', { 'class': 'sayoff', role: 'status', text: 'Writing to the author opens soon.' })); });
     function fill() {
-      var kind = 'remark', fs = el('fieldset', { 'class': 'saykinds' }, [el('legend', { text: 'This is' })]);
+      var kind = kind0, fs = el('fieldset', { 'class': 'saykinds' }, [el('legend', { text: 'This is' })]);
       KINDS.forEach(function (k, i) {
         var r = el('input', { type: 'radio', name: uid + 'k', value: k[0], id: uid + 'k' + i });
-        if (i === 0) r.checked = true;
+        if (k[0] === kind) r.checked = true;
         r.onchange = function () { kind = k[0]; };
+        radios.push(r);
         fs.appendChild(el('label', { 'class': 'saykind', 'for': uid + 'k' + i }, [r, el('span', { text: k[1] })]));
       });
       box.appendChild(fs);

@@ -35,14 +35,16 @@ if len(parts) != PARTS: err(f'{len(parts)} parts, expected {PARTS}')
 total = 0
 for p in parts:
     t = p['text']
+    fl = p.get('findings', [])
     # all counted text of the part: text, door and "more" labels
     extra = [d['label'] for d in p.get('doors', []) + p.get('more', [])]
-    n = words(t) + sum(len(x.split()) for x in extra)
+    n = words(t) + sum(words(f) for f in fl) + sum(len(x.split()) for x in extra)
     total += n
     if n > MAX_PART: err(f"part {p['id']}: {n} words, max {MAX_PART}")
     norm = lambda x: re.sub(r'[^a-z0-9 ]', '', plain(x).lower()).strip()
     if norm(t).startswith(norm(p['title'])): err(f"part {p['id']}: text starts with its title")
     # every digit-containing number must be inside a link
+    t = ' '.join([t] + fl)   # the findings list (part 2) is checked like the text
     stripped = LINK.sub(' ', t)
     for m in re.finditer(r'\S*\d\S*', stripped):
         err(f"part {p['id']}: number '{m.group(0)}' has no anchor")

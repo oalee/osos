@@ -515,5 +515,28 @@
   "status": "done",
   "ticket": "c1",
   "what": "Collab editor stage 1 online at /edit/ (invites, threads, presence, phone, private review data)"
+ },
+ {
+  "time": "2026-12-10T22:30:55+01:00",
+  "who": "builder-site",
+  "status": "closed",
+  "ticket": "t6fix",
+  "what": "start",
+  "ended": "2026-12-10T22:40:33+01:00"
+ },
+ {
+  "time": "2026-12-10T22:33:08+01:00",
+  "who": "builder-site",
+  "status": "closed",
+  "ticket": "t6fix",
+  "what": "code edited, building",
+  "ended": "2026-12-10T22:40:33+01:00"
+ },
+ {
+  "time": "2026-12-10T22:40:33+01:00",
+  "who": "builder-site",
+  "status": "done",
+  "ticket": "t6fix",
+  "what": "defects 2-5 done"
  }
 ]

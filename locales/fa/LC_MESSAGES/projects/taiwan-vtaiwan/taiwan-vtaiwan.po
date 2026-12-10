@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 21:15+0000\n"
+"POT-Creation-Date: 2026-12-10 21:28+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -38,13 +38,12 @@ msgstr ""
 
 #. type: Title #
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "vTaiwan and its four stages"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "vTaiwan is an open process where citizens, experts, companies and officials "
 "work on one policy question together, partly online and partly in a room. It"
@@ -55,7 +54,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** case study, part of [Taiwan's digital democracy](../taiwan-"
 "digital-democracy/taiwan-digital-democracy.md) · **Slug:** `taiwan-"
@@ -64,7 +63,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**AI draft, not reviewed.** Sources were read on 2026-12-10. The main "
 "description of the stages comes from a 2018 paper written by people who ran "
@@ -73,13 +72,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In short"
 msgstr ""
 
 #. type: Bullet: '1. '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Proposal.** Someone brings an issue to a weekly open meeting. It only goes"
 " ahead if a government agency agrees to be accountable for it and a "
@@ -88,7 +86,6 @@ msgstr ""
 
 #. type: Bullet: '2. '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Opinion.** People give their views online. In Pol.is they vote agree, "
 "disagree or pass on short statements; the tool shows opinion groups and the "
@@ -97,7 +94,6 @@ msgstr ""
 
 #. type: Bullet: '3. '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Reflection.** A livestreamed meeting with officials, experts, companies "
 "and online participants discusses the result face to face."
@@ -105,7 +101,6 @@ msgstr ""
 
 #. type: Bullet: '4. '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Legislation.** The agency turns the agreement into a guideline, a "
 "regulation or a draft bill."
@@ -113,13 +108,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "The stages in more depth"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "The description below follows Hsiao, Lin, Tang, Narayanan and Sarahe, "
 "*vTaiwan: An Empirical Study of Open Consultation Process in Taiwan*, "
@@ -130,7 +124,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Where it came from.** In December 2014 the minister without portfolio "
 "Jaclyn Tsai attended a g0v hackathon and asked contributors to build a "
@@ -142,7 +135,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**A facilitator per issue.** Every issue has a facilitator who uses the ORID"
 " method: **o**bjective (facts), **r**eflective (feelings), **i**nterpretive "
@@ -151,7 +143,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**No fixed timetable.** \"There is no strict policy in the vTaiwan process "
 "to move from one stage to the next\"; the community decides by consensus "
@@ -160,7 +151,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Stage 1, proposal.** Weekly mini-hackathons, open to anyone. \"An issue "
 "will not move into the vTaiwan process without a government authority being "
@@ -171,7 +161,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Stage 2, opinion.** First a survey of known stakeholders, who name further"
 " stakeholders. Then online opinion through Discourse, Pol.is, Typeform and "
@@ -182,7 +171,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Stage 3, reflection.** An in-person consultation with scholars, officials,"
 " companies and community participants, livestreamed (LIVEhouse.in and "
@@ -193,7 +181,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Stage 4, legislation.** The consensus becomes a guideline, policy or "
 "statement by the agency, or a draft bill sent to the Legislative Yuan."
@@ -201,7 +188,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Three supporting mechanisms:** interpretation (translating jargon into "
 "plain words), facilitation (from conflict to consensus) and documentation "
@@ -210,19 +196,19 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Tools over time"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Stage | Tools named in sources |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Proposal | Weekly mini-hackathons; Hackpad, later HackMD; SlideShare "
 "(Hsiao et al. 2018) |\n"
@@ -230,13 +216,13 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Opinion | Pol.is, Discourse, Typeform, Sli.do (Hsiao et al. 2018) |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Reflection | Livestream on LIVEhouse.in and YouTube; Facebook for videos "
 "(Hsiao et al. 2018) |\n"
@@ -244,7 +230,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 2023 onward | Pol.is plus large language models to explain the groups; "
 "Talk to the City (an open-source tool by the AI Objectives Institute that "
@@ -257,19 +243,19 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Cases and outcomes"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Case | What happened | Source (accessed 2026-12-10) |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **UberX (2015–2016)** | 12th vTaiwan topic, first to use Pol.is (survey 15"
 " July to 15 August 2015). Four groups merged into two (45% and 55% of "
@@ -283,7 +269,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Uber, other figures | \"More than 4,000 participants\" in a four-week "
 "Pol.is survey | [Computational Democracy Project case "
@@ -292,7 +278,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Fintech sandbox** | vTaiwan helped pass the act that lets fintech firms "
 "run small experiments | [vTaiwan site](https://info.vtaiwan.tw/); [MIT "
@@ -303,7 +289,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Online alcohol sales** | About 450 citizens drafted recommendations in "
 "weeks; a draft bill went to parliament but did not become law | MIT "
@@ -312,7 +298,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Non-consensual intimate images** | Pol.is survey 7 June to 21 July 2017;"
 " outcome not stated on the vTaiwan site | [vTaiwan "
@@ -321,7 +307,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Airbnb / short-term rentals** | Often listed among vTaiwan topics; **not"
 " confirmed** in the sources read for this page | none read |\n"
@@ -329,7 +315,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Overall | \"More than 28 cases ... 80% of them have led to some decisive "
 "government action\" (vTaiwan site, last updated December 2023); 26 cases and"
@@ -338,13 +324,12 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "**Where sources disagree.**\n"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "*Uber groups.* MIT Technology Review says the anti-Uber side was \"about "
 "twice as large\"; the 2018 paper gives 45% and 55%. The paper is closer to "
@@ -353,7 +338,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "*Alcohol bill.* The 2018 paper says the Legislative Yuan **rejected** the "
 "draft because it conflicted with existing policy; MIT Technology Review says"
@@ -363,7 +347,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "*\"80% led to action.\"* This is vTaiwan's own figure. People Powered (2025)"
 " notes that vTaiwan \"has no quantitative measure\" of how many policies its"
@@ -372,13 +355,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Criticism and decline"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Not binding.** A former legislator who helped start vTaiwan called it \"a "
 "tiger without teeth\"; a g0v co-founder warned that ignored recommendations "
@@ -389,7 +371,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Narrow topics.** Mostly digital-economy questions; agencies could refuse a"
 " topic, and \"very few cases are proposed by citizens\" (Hsiao et al. 2018, "
@@ -398,7 +379,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Faded after 2018.** A 2023 article reports that vTaiwan had not been used "
 "for a major government decision since 2018, that it was hard to use, that "
@@ -411,7 +391,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Revival as volunteers.** In 2023 vTaiwan worked with Chatham House and the"
 " AI Objectives Institute in OpenAI's \"Democratic Inputs to AI\" programme "
@@ -426,13 +405,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What OSOS can take from it"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "The **accountability gate** in stage 1: no case starts unless someone with "
 "power to act has agreed to answer."
@@ -440,7 +418,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "The **interpretation** step: rewrite jargon into plain statements before "
 "anyone votes. OSOS already writes plain explanations first."
@@ -448,14 +425,12 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "**Documentation by default**: everything public, which OSOS does with Git."
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text
 msgid ""
 "See [What OSOS can learn](../taiwan-lessons-for-osos/taiwan-lessons-for-"
 "osos.md) for the full mapping."
@@ -463,7 +438,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** [Pol.is and opinion mapping](../taiwan-polis/taiwan-polis.md) · "
 "**Up:** [Taiwan's digital democracy](../taiwan-digital-democracy/taiwan-"
@@ -472,7 +447,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-opus-5-5) from [prompt "
 "52](https://ososcience.duckdns.org/provenance-files/prompts/52-taiwan-"
