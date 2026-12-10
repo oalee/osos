@@ -8,7 +8,7 @@
   area: Public site
   title: The core experience, from landing to editing
   goal: A visitor learns what OSOS is, understands one idea with more depth on request, sees what it connects to, opens a project and changes a sentence.
-  status: exploring
+  status: dropped
   current:
     option: side-by-side
     by: fable
@@ -53,6 +53,7 @@
     state: ready
     url: https://ososcience.duckdns.org/variants/c/
     screenshot: variant-c-desktop.png
+  note: closed by docs/CORE-EXPERIENCE.md
 - id: O-002
   area: Editors
   title: Writing in your preferred editor on the same Git data
@@ -168,7 +169,7 @@
   area: Explorer
   title: What the map shows first
   goal: The first screen of the map shows what OSOS actually has, and a newcomer can tell what to click.
-  status: exploring
+  status: dropped
   current:
     option: site-content-only
     by: fable
@@ -234,6 +235,7 @@
     state: ready
     url: https://ososcience.duckdns.org/explore/
     screenshot: opt-O-004-disciplines-first.png
+  note: closed by docs/CORE-EXPERIENCE.md
 - id: O-005
   area: Taking part
   title: The first way for a visitor to send something
@@ -391,7 +393,7 @@
   area: Explorer
   title: 'Map: one thing in the middle, its connections around'
   goal: Show how one project or idea connects (the platform itself by default), and go into detail by clicking. Not for the history of science.
-  status: exploring
+  status: dropped
   current:
     option: centred
     by: fable
@@ -424,11 +426,12 @@
     state: ready
     url: https://ososcience.duckdns.org/explore/#/map
     screenshot: map-a.png
+  note: closed by docs/CORE-EXPERIENCE.md
 - id: O-010
   area: Education
   title: How ideas in a field developed over time
   goal: 'A regular person sees how thinking about a topic (first: propaganda) developed: who introduced what, who challenged it, what replaced what, and where today''s research (the WLF paper) fits.'
-  status: exploring
+  status: dropped
   current:
     option: story
     by: fable
@@ -475,6 +478,7 @@
     state: ready
     url: https://ososcience.duckdns.org/en/wiki-propaganda/
     screenshot: opt-O-010-lanes-now.png
+  note: closed by docs/CORE-EXPERIENCE.md
 - id: O-011
   area: Education
   title: Video pipeline for explainers
@@ -549,7 +553,7 @@
   area: Public site
   title: Home first screen
   goal: A first-time visitor learns in five lines what OSOS is (open source, open science, for everyone), that it is an AI draft, and where to start, all visible on a phone (375 x 667) without scrolling; on a wide screen the 8 steps of the first case are listed beside it.
-  status: exploring
+  status: dropped
   current:
     option: a-review-text
     by: fable
@@ -581,11 +585,12 @@
     state: ready
     url: https://ososcience.duckdns.org/en/?home=b
     screenshot: r2-home-b-1366-light.png
+  note: closed by docs/CORE-EXPERIENCE.md
 - id: O-013
   area: Public site
   title: Supervisor feedback without the online editor
   goal: 'A supervisor reading the paper can answer: comment on a section or a numbered paragraph without an account and without the online editor.'
-  status: exploring
+  status: dropped
   current:
     option: email-and-print
     by: fable
@@ -643,11 +648,12 @@
     state: ready
     url: https://ososcience.duckdns.org/en/#/osos/wlf-paper-5
     screenshot: r2-feedback-numbers-1366-light.png
+  note: closed by docs/CORE-EXPERIENCE.md
 - id: O-014
   area: Public site
   title: 'The map opened on OSOS: what to show first'
   goal: 'The map opened on OSOS shows what OSOS is for (the goal), what it has (the projects) and the first case, not bugs and grey "+N more" dots. Switch by address: /explore/#/map (A) or /explore/#/map?centre=b (B).'
-  status: exploring
+  status: dropped
   current:
     option: groups-as-dots
     by: claude-sonnet-5-5
@@ -677,6 +683,7 @@
     state: ready
     url: https://ososcience.duckdns.org/explore/#/map?centre=b
     screenshot: r2b-y-1366-light-map-b.png
+  note: closed by docs/CORE-EXPERIENCE.md
 - id: O-015
   area: Democratic layer
   title: Problem → proposal process (from vTaiwan)

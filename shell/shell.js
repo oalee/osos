@@ -263,8 +263,7 @@
     if (!(it.commits || []).length) ul.appendChild(el('li', {}, [el('span', { text: 'No saved change is listed for this file yet.' })]));
     p.appendChild(ul);
     p.appendChild(el('div', { 'class': 'btns' }, [
-      el('a', { href: GIT + '/commits/branch/main/' + it.file, target: '_blank', rel: 'noopener', text: 'Full history in Git' }),
-      el('a', { href: it.site_url, text: 'Same page in the long reader' })]));
+      el('a', { href: GIT + '/commits/branch/main/' + it.file, target: '_blank', rel: 'noopener', text: 'Full history in Git' })]));
     return p;
   }
   function editPane(it) {
