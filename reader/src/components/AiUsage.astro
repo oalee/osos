@@ -1,0 +1,65 @@
+---
+// AI token usage and its API-equivalent cost vs the flat subscription. Data: api/finances.json -> ai (tools/finances.py tokens).
+// Table first, bars after. The API-equivalent is an estimate and is never added to money spent.
+import { ui } from '../lib/ui.mjs';
+const { ai, subscription = null, currency = 'EUR', lang = 'en' } = Astro.props;
+const A = ui(lang).fin.ai || ui('en').fin.ai;   // English only for now: no Farsi strings for this section
+const secLang = ui(lang).fin.ai ? {} : { lang: 'en', dir: 'ltr' };
+const T = ai.total;
+const px = ai.prices;
+const nf = (x, d = 0) => x.toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d });
+const mt = (x) => nf(x / 1e6, 1) + ' ' + A.mt;
+const usd = (x) => new Intl.NumberFormat('en', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(x);
+const eur = (x) => new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 }).format(x);
+const both = (u, e) => `${usd(u)} (${eur(e)})`;
+const plain = A.plain.replace('{x}', both(T.cost_usd, T.cost_eur)).replace('{y}', subscription != null ? eur(subscription) : '–');
+const est = A.estimate.replace('{d}', px.read_on).replace('{s}', px.source).replace('{fd}', px.fx.date).replace('{fx}', px.fx.usd_per_eur);
+const pct = subscription != null && T.cost_eur > 0 ? Math.round((subscription / T.cost_eur) * 100) : null;
+const maxC = Math.max(1, ...ai.by_day.map((d) => d.cost_usd));
+const maxT = Math.max(1, ...ai.by_day.map((d) => d.tokens));
+const cols = [['input', A.tokensIn], ['cache_write_5m', A.cw5], ['cache_write_1h', A.cw1], ['cache_read', A.cr], ['output', A.out]];
+const ltr = lang === 'fa' ? { lang: 'en', dir: 'ltr' } : {};
+---
+<section class="fin ai" id="ai-usage" aria-labelledby="ai-usage-h" {...secLang}>
+  <h2 id="ai-usage-h">{A.title}</h2>
+  <p>{A.intro}</p>
+  <p class="ai-key" {...ltr}>{plain}</p>
+  <dl class="fin-set">
+    <div><dt>{A.apiEq}</dt><dd dir="ltr">{both(T.cost_usd, T.cost_eur)} <span class="fin-est">{ui(lang).fin.estimate}</span></dd></div>
+    <div><dt>{A.paid}</dt><dd dir="ltr">{subscription != null ? eur(subscription) + ' / ' + ui(lang).fin.month.toLowerCase() : ui(lang).fin.notGiven} <span class="fin-ok">{ui(lang).fin.exact}</span></dd></div>
+    <div><dt>{A.tokens}</dt><dd dir="ltr">{mt(T.tokens)} · {nf(T.requests)} {A.requests.toLowerCase()}</dd></div>
+  </dl>
+  <p class="more">{est}</p>
+  {pct != null && <p class="more">{A.ratio.replace('{p}', pct)}</p>}
+  {ai.attribution && <p class="more">{A.attrib.replace('{a}', ai.attribution)}</p>}
+
+  <div class="fin-wrap"><table class="fin-t">
+    <caption>{A.byRole}</caption>
+    <thead><tr><th scope="col">{A.role}</th><th scope="col" class="n">{A.requests}</th>{cols.map(([k, l]) => <th scope="col" class="n">{l}</th>)}<th scope="col" class="n">{A.tokens}</th><th scope="col" class="n">{A.usd}</th><th scope="col" class="n">{A.eur}</th></tr></thead>
+    <tbody>{ai.by_role.map((r) => <tr><th scope="row">{A.roles[r.role] || r.role}</th><td class="n">{nf(r.requests)}</td>{cols.map(([k]) => <td class="n">{mt(r[k])}</td>)}<td class="n">{mt(r.tokens)}</td><td class="n">{nf(r.cost_usd, 2)}</td><td class="n">{nf(r.cost_eur, 2)}</td></tr>)}</tbody>
+    <tfoot><tr><th scope="row">{ui(lang).fin.allTime}</th><td class="n">{nf(T.requests)}</td>{cols.map(([k]) => <td class="n">{mt(T[k])}</td>)}<td class="n">{mt(T.tokens)}</td><td class="n">{nf(T.cost_usd, 2)}</td><td class="n">{nf(T.cost_eur, 2)}</td></tr></tfoot>
+  </table></div>
+  <p class="more">{A.tokenKinds}</p>
+
+  <div class="fin-wrap"><table class="fin-t">
+    <caption>{A.byModel}</caption>
+    <thead><tr><th scope="col">{A.model}</th><th scope="col" class="n">{A.requests}</th><th scope="col" class="n">{A.tokens}</th><th scope="col" class="n">{A.usd}</th><th scope="col" class="n">{A.eur}</th></tr></thead>
+    <tbody>{ai.by_model.map((r) => <tr><th scope="row" dir="ltr">{r.name}</th><td class="n">{nf(r.requests)}</td><td class="n">{mt(r.tokens)}</td><td class="n">{nf(r.cost_usd, 2)}</td><td class="n">{nf(r.cost_eur, 2)}</td></tr>)}</tbody>
+  </table></div>
+
+  <div class="fin-wrap"><table class="fin-t">
+    <caption>{A.byDay}</caption>
+    <thead><tr><th scope="col">{A.day}</th><th scope="col" class="n">{A.requests}</th>{cols.map(([k, l]) => <th scope="col" class="n">{l}</th>)}<th scope="col" class="n">{A.tokens}</th><th scope="col" class="n">{A.usd}</th><th scope="col" class="n">{A.eur}</th></tr></thead>
+    <tbody>{ai.by_day.map((r) => <tr><th scope="row" dir="ltr">{r.date}</th><td class="n">{nf(r.requests)}</td>{cols.map(([k]) => <td class="n">{mt(r[k])}</td>)}<td class="n">{mt(r.tokens)}</td><td class="n">{nf(r.cost_usd, 2)}</td><td class="n">{nf(r.cost_eur, 2)}</td></tr>)}</tbody>
+  </table></div>
+
+  <figure class="fin-chart" aria-label={A.chartCost}>
+    <figcaption>{A.chartCost}</figcaption>
+    {ai.by_day.map((d) => <div class="fbar"><span class="bl" dir="ltr">{d.date.slice(5)}</span><span class="track"><span class="fill" style={`width:${Math.max(2, (d.cost_usd / maxC) * 100)}%`}></span></span><span class="bv" dir="ltr">{usd(d.cost_usd)} <span class="fin-est">{ui(lang).fin.estimate}</span></span></div>)}
+  </figure>
+  <figure class="fin-chart" aria-label={A.chartTok}>
+    <figcaption>{A.chartTok}</figcaption>
+    {ai.by_day.map((d) => <div class="fbar"><span class="bl" dir="ltr">{d.date.slice(5)}</span><span class="track"><span class="fill m" style={`width:${Math.max(2, (d.tokens / maxT) * 100)}%`}></span></span><span class="bv" dir="ltr">{mt(d.tokens)}</span></div>)}
+  </figure>
+  <p class="more" {...ltr}>{A.sourceNote.replace('{s}', ai.source)}</p>
+</section>

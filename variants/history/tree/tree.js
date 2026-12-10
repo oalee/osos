@@ -5,7 +5,7 @@
     var main = document.getElementById("main");
     main.appendChild(el("h1", {text: "Family tree of works: who built on whom"}));
     main.appendChild(el("p", {class: "lead", text: "Each box is a key work, oldest at the top. Choose a work to see what it built on and who built on it."}));
-    main.appendChild(el("div", {class: "wlfbox"}, el("p", {html: "<strong>Where today's research fits:</strong> our paper on propaganda on Persian Twitter around Woman Life Freedom is the newest box, at the bottom, joined to the works it cites."}), el("a", {class: "btn", href: d.wlf_url}, "Read about our research")));
+    main.appendChild(el("div", {class: "wlfbox"}, el("p", {html: "<strong>Where today's research fits:</strong> our paper on propaganda on Persian Twitter around Woman Life Freedom (a 2023 thesis, being revised in 2026) is the last box, at the bottom, joined to the works it cites."}), el("a", {class: "btn", href: d.wlf_url}, "Read about our research")));
     var lg = el("div", {class: "legend deskonly"});
     lg.appendChild(el("span", {}, S("svg", {viewBox: "0 0 46 14"}, S("path", {d: "M4 7H42M36 2l7 5-7 5", class: "lg-b"})), "Solid line: the newer work builds on the older one (arrow points to the newer)"));
     lg.appendChild(el("span", {}, S("svg", {viewBox: "0 0 46 14"}, S("path", {d: "M4 7H42M36 2l7 5-7 5", class: "lg-c"})), "Dashed red line: the newer work challenges the older one"));
@@ -19,7 +19,7 @@
       if (last && last.year === e.year && !last.lanes[e.lane]) { last.lanes[e.lane] = 1; row[e.id] = rows.length - 1; }
       else { rows.push({year: e.year, lanes: (function () { var o = {}; o[e.lane] = 1; return o; })()}); row[e.id] = rows.length - 1; }
     });
-    rows.push({year: "now", lanes: {}}); row.wlf = rows.length - 1;
+    rows.push({year: "2023→26", lanes: {}}); row.wlf = rows.length - 1;
     var W = LX + lanes.length * CW + 6, Ht = TOP + rows.length * RH + 6;
     var pos = {};
     d.events.forEach(function (e) { pos[e.id] = {x: LX + lanes.indexOf(e.lane) * CW + CW / 2, y: TOP + row[e.id] * RH + RH / 2}; });
@@ -45,18 +45,19 @@
       var g = S("g", {class: "nd", tabindex: 0, role: "button", "aria-label": e.work.authors + " " + e.work.year + ": " + e.short, transform: "translate(" + (p.x - w / 2) + " " + (p.y - NH / 2) + ")"});
       g.appendChild(S("rect", {width: w, height: NH, rx: 9, stroke: col}));
       var au = e.work.authors; if (au.length > 22) au = au.slice(0, 21).replace(/\s*\S*$/, "") + "…";
-      g.appendChild(S("text", {x: 10, y: 17, class: "a", text: (e.isWlf ? "" : e.year + " · ") + au + (!e.isWlf && e.work.year != e.year ? " (" + e.work.year + ")" : "")}));
-      wrap(e.short, 31, 2).forEach(function (s, k) { g.appendChild(S("text", {x: 10, y: 34 + k * 14, class: "t", text: s})); });
+      g.appendChild(S("text", {x: 10, y: 17, class: "a", text: (e.isWlf ? "2023 thesis, revised 2026" : e.year + " · " + au) + (!e.isWlf && e.work.year != e.year ? " (" + e.work.year + ")" : "")}));
+      wrap(e.isWlf ? "Our WLF paper" : e.short, 31, 2).forEach(function (s, k) { g.appendChild(S("text", {x: 10, y: 34 + k * 14, class: "t", text: s})); });
       g.addEventListener("click", function () { select(e.id); });
       g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(e.id); } });
       gN.appendChild(g); nodes[e.id] = g;
     });
-    var box = el("div", {class: "chartbox"}, svg), side = el("aside", {class: "side", "aria-live": "polite"}), sel = null;
+    var allBtn = el("button", {class: "hbtn", type: "button", onclick: function () { var on = !svg.classList.contains("all"); svg.classList.toggle("all", on); allBtn.textContent = on ? "Hide all links" : "Show all links"; }}, "Show all links");
+    var box = el("div", {class: "chartbox"}, el("div", {class: "tools"}, el("span", {class: "src", text: "Links are drawn for the selected work."}), allBtn), svg), side = el("aside", {class: "side", "aria-live": "polite"}), sel = null;
     function showCard() { side.textContent = ""; side.appendChild(sel ? H.eventCard(d, d.by[sel], select, "h2") : el("div", {class: "card empty", text: "Select a work to see what it built on, who built on it, and where to read it."})); }
     function select(id) {
       sel = id; var rel = {}; rel[id] = 1;
       edges.forEach(function (ed) { var on = ed.from === id || ed.to === id; ed.path.classList.toggle("hi", on); if (on) { rel[ed.from] = rel[ed.to] = 1; } });
-      svg.classList.add("dim");
+      svg.classList.add("dim", "has");
       Object.keys(nodes).forEach(function (k) { nodes[k].classList.toggle("sel", k === id); nodes[k].classList.toggle("rel", !!rel[k]); });
       showCard(); renderMobile();
     }
@@ -65,10 +66,10 @@
     function renderMobile() {
       vl.textContent = "";
       vl.appendChild(el("p", {class: "src", text: "Oldest first. Tap a work to see its source and its family."}));
-      evs.slice().sort(function (a, b) { return a.year - b.year; }).forEach(function (e) {
+      evs.slice().sort(function (a, b) { return (a.isWlf ? 9999 : a.year) - (b.isWlf ? 9999 : b.year); }).forEach(function (e) {
         var open = sel === e.id, from = e.out.map(function (l) { return H.REL[l.type] + " " + d.by[l.to].work.authors + " " + d.by[l.to].work.year; });
         vl.appendChild(el("button", {type: "button", class: "vitem " + e.lane, "aria-expanded": open ? "true" : "false", onclick: function () { sel = open ? null : e.id; renderMobile(); }},
-          el("strong", {text: (e.isWlf ? "Now" : e.year) + " · " + e.work.authors}), el("b", {text: e.short}), from.length ? el("small", {text: "↑ " + from.join("; ")}) : null));
+          el("strong", {text: e.isWlf ? "Our research · 2023 thesis, revised 2026" : e.year + " · " + e.work.authors}), el("b", {text: e.short}), from.length ? el("small", {text: "↑ " + from.join("; ")}) : null));
         if (open) vl.appendChild(H.eventCard(d, e, function (id) { select(id); }, "h3"));
       });
     }

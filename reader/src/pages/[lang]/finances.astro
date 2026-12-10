@@ -1,12 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Finances from '../../components/Finances.astro';
+import AiUsage from '../../components/AiUsage.astro';
 import { finances, LANGS, SITE } from '../../lib/data.mjs';
 import { ui } from '../../lib/ui.mjs';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props;
 const F = ui(lang).fin;
 const s = finances.settings || {};
+const ai = finances.ai || null;
+const aiProj = ai && finances.projects.find((p) => p.slug === ai.project);
+const sub = aiProj ? (aiProj.lines.filter((l) => l.kind === 'subscription' && l.amount != null).slice(-1)[0] || {}).amount ?? null : null;
 const en = lang === 'fa' ? { lang: 'en', dir: 'ltr' } : {};
 ---
 <Base title={F.title} lang={lang} desc={F.desc} place="progress" slug="finances" path="/finances/">
@@ -25,8 +29,9 @@ const en = lang === 'fa' ? { lang: 'en', dir: 'ltr' } : {};
     <h2>{F.how}</h2>
     <p {...en}>{finances.method}</p>
     <p class="more">{F.hoursNote} {F.ledger}: <code>site/finances/</code></p>
+    {ai && <AiUsage ai={ai} subscription={sub} lang={lang} />}
     {finances.projects.length === 0 && <p class="placeholder">{F.none}</p>}
     {finances.projects.length > 1 && <ul class="fin-toc">{finances.projects.map((p) => <li><a href={`#fin-${p.slug}`}>{p.title}</a></li>)}</ul>}
-    {finances.projects.map((p) => <Finances project={p} lang={lang} settings={s} />)}
+    {finances.projects.map((p) => <Finances project={p} lang={lang} settings={s} ai={ai && ai.project === p.slug ? ai.total : null} />)}
   </main>
 </Base>

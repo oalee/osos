@@ -21,3 +21,6 @@ People: **the lead** (the person in charge; little time, sometimes on a phone), 
 
 ## Priority
 S13 + S2 (it must show what happens), S1, S3, S14, S5, S6, then S8, S9, S10, S12.
+
+## Direction (author, 2026-12-10)
+Open source. Single-user today; it must become **collaborative in design and usage** later: several people with roles (lead, collaborator, reviewer), shared decisions and reviews with names, per-person views (S12), notifications, and agents serving more than one person. Keep the data model ready for that now: every answer, review, instruction and option click records `by`.

@@ -1,6 +1,6 @@
 /* Shared helpers for the history-of-ideas variants. Plain JS, no dependencies. */
 var H = (function () {
-  var SHORT = {lippmann1922:"Lippmann: pictures in our heads",lasswell1927:"Lasswell: propaganda as technique",bernays1928:"Bernays: persuasion by experts",ipa1937:"Teaching people to spot it",peopleschoice1944:"Voters: campaigns reinforce",katz1955:"Two-step flow of influence",mcguire1961:"Inoculation theory",hermanchomsky1988:"Propaganda model of news",bineham1988:"Was the 'needle' ever a theory?",woolley2016:"Computational propaganda",allcott2017:"Fake news: little seen",woolley2018:"Country case studies",vosoughi2018:"False news spreads faster",bail2020:"Troll exposure: no effect",sanmartino2020:"Detecting techniques automatically",roozenbeek2022:"Prebunking videos help",eady2023:"Troll exposure was narrow",wlf:"Our WLF paper"};
+  var SHORT = {lippmann1922:"Lippmann: pictures in our heads",lasswell1927:"Lasswell: propaganda as technique",bernays1928:"Bernays: persuasion by experts",ipa1937:"Teaching people to spot it",peopleschoice1944:"Voters: campaigns reinforce",katz1955:"Two-step flow of influence",mcguire1961:"Inoculation theory",hermanchomsky1988:"Propaganda model of news",bineham1988:"Was the 'needle' ever a theory?",woolley2016:"Computational propaganda",allcott2017:"Fake news: little seen",woolley2018:"Country case studies",vosoughi2018:"False news spreads faster",bail2020:"Troll exposure: no effect",sanmartino2020:"Detecting techniques automatically",roozenbeek2022:"Prebunking videos help",eady2023:"Troll exposure was narrow",wlf:"Our WLF paper: 2023 thesis, revised 2026"};
   var KIND = {theory: "Idea", finding: "Study result", challenge: "Pushback", method: "Method"};
   var REL = {"builds-on": "builds on", "challenges": "challenges", "supersedes": "replaces"};
   var REL_BY = {"builds-on": "built on by", "challenges": "challenged by", "supersedes": "replaced by"};
@@ -40,9 +40,9 @@ var H = (function () {
     d.events.forEach(function (e) { d.by[e.id] = e; e.out = []; e.in = []; e.short = SHORT[e.id] || e.title; });
     d.events.forEach(function (e) { e.links.forEach(function (l) { e.out.push(l); d.by[l.to].in.push({type: l.type, to: e.id}); }); });
     // Our paper: built from the works the WLF project cites (graph.yml cited_by), shown as a distinct node.
-    var w = {id: "wlf", year: 2025, kind: "paper", lane: "wlf", title: "Our research: propaganda on Persian Twitter around Woman Life Freedom", short: SHORT.wlf, isWlf: true,
-      text: "A paper written in the open. It studies propaganda on Twitter around the Woman Life Freedom movement, and it is still being revised. It cites the works linked here, so it sits where the debate stands today.",
-      links: d.wlf_builds_on.map(function (id) { return {type: "builds-on", to: id}; }), in: [], out: [], work: {title: "Propaganda on Twitter around Woman Life Freedom (work in progress)", authors: "OSOS project", year: "now", link: d.wlf_url}};
+    var w = {id: "wlf", year: 2023, kind: "paper", lane: "wlf", title: "Our research: propaganda on Persian Twitter around Woman Life Freedom", short: SHORT.wlf, isWlf: true,
+      text: "A draft based on a 2023 master's thesis, being revised into a paper in the open (2026) and expected to change. It studies propaganda on Twitter around the Woman Life Freedom movement. It cites the works linked here, so it sits where the debate stands today.",
+      links: d.wlf_builds_on.map(function (id) { return {type: "builds-on", to: id}; }), in: [], out: [], work: {title: "Propaganda on Twitter around Woman Life Freedom (draft)", authors: "OSOS project", year: "2023 thesis, revised 2026", link: d.wlf_url}};
     w.out = w.links.slice(); w.links.forEach(function (l) { d.by[l.to].in.push({type: l.type, to: "wlf"}); });
     d.by.wlf = w; d.wlf = w; d.lane.wlf = "Our research";
     return d;

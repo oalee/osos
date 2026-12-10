@@ -39,7 +39,7 @@ x3,4 Now,Audience levels from a methodology (not arbitrary personas),Done,"Inter
 x4,4 Now,"Questions, problems, ideas, decisions + selectable versions",Done,"Decisions page + every page: breadcrumb, project tabs, Versions dropdown, related decisions; 0 broken links"
 x5,4 Now,MCP server so AI assistants can navigate OSOS (read-only),Blocked,MCP server built and tested locally (9 read-only tools). Waiting: author runs sudo sh deploy/add-mcp-route.sh
 x6,4 Now,Roadmap as data-driven tables + graphic,To do,Graphic ready; page merge after the plan above
-x7,4 Now,"Review Farsi translations (72 uncertain, 0 reviewed)",In progress,Worker translating every missing Farsi sentence (Farsi pages were mixed)
+x7,4 Now,"Review Farsi translations (72 uncertain, 0 reviewed)",Paused,Translation stopped by the author 2026-12-10; Worker translating every missing Farsi sentence (Farsi pages were mixed)
 y1,5 Next cycle,"Idea map: ideas, problems, projects linked (prerequisites, addresses, subproject)",Done,"Knowledge graph live in data: 194 items (topics, bugs, claims, case studies, works, proposals)"
 y2,5 Next cycle,"Related project: AI video explanations with audio (proposal, compare pipelines, accept outside videos)",Done,Full research proposal with costs and sources
 y3,5 Next cycle,Replace level tabs and Learn view with better UX; images only when they help learning,Done,Level tabs and Learn view retired; basics path science → open science → open source → why both
@@ -74,3 +74,4 @@ j5,8 WLF thread,Video for the WLF thread: script and storyboard; pipeline option
 j6,8 WLF thread,"Build on this / Suggest a change on every idea and proposal",To do,
 cv1,8 WLF thread,"Public profile (CV) of the author: role R&D, projects, contributions, hours; pseudonymous display name; anonymised variant for Iranian contributors later",To do,author 2026-12-10
 j7,8 WLF thread,"Better hours: count the author's active time from session timestamps (aggregate only, nothing private published), separate from AI-agent time",To do,Git history starts 2026-12-09 so Git-based hours (14.6 h) are far too low
+w1,7 Projects,"AI dev workbench: collaborative design and usage (roles, names on every action, per-person views, notifications)",To do,author 2026-12-10; single-user for now

@@ -1,0 +1,23 @@
+# List prices of the Claude API, USD per million tokens (MTok). Read from the official pricing page; never from memory.
+# Written by hand from the source; tools/finances.py tokens multiplies token counts by these numbers.
+source: https://platform.claude.com/docs/en/about-claude/pricing
+read_on: "2026-12-10"
+note: "Standard (non-batch, non-fast-mode, global) list prices. Cache read rates differ by model (0.025x or 0.05x of input for the newest models)."
+fx:
+  usd_per_eur: 1.0855
+  source: https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml
+  date: "2026-12-10"
+  note: "ECB euro foreign exchange reference rate: 1 EUR = 1.0855 USD. USD amounts are divided by this rate."
+models:
+  claude-fable-5-2:   {name: "Claude Fable 5.2",  input: 8,   cache_write_5m: 10,    cache_write_1h: 16, cache_read: 0.20, output: 40}
+  claude-opus-5-5:    {name: "Claude Opus 5.5",   input: 4,   cache_write_5m: 5,     cache_write_1h: 8,  cache_read: 0.20, output: 20}
+  claude-sonnet-5-5:  {name: "Claude Sonnet 5.5", input: 2,   cache_write_5m: 2.5,   cache_write_1h: 4,  cache_read: 0.10, output: 10}
+  claude-haiku-5-5:
+    name: "Claude Haiku 5.5"
+    input: 0.10
+    cache_write_5m: 0.125
+    cache_write_1h: 0.20
+    cache_read: 0.01
+    output: 0.50
+    # a request whose whole prompt (input + cache writes + cache reads) is over this many tokens pays the higher prices
+    long_context: {threshold: 100000, input: 0.50, cache_write_5m: 0.625, cache_write_1h: 1.0, cache_read: 0.05, output: 2.50}

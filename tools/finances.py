@@ -2,6 +2,7 @@
 """OSOS public finances (docs/DESIGN.md section 10, docs/JOURNEY-WLF.md item 6).
 
   finances.py hours       estimate the author's hours per project per day from Git history -> site/finances/<slug>.hours.yml
+  finances.py tokens      count AI tokens per day x model x (main session | subagent) from Claude Code transcripts -> site/finances/ai-usage.yml
   finances.py check       validate settings.yml and every ledger (exit 1 on a problem)
   finances.py [DIST]      check, then write DIST/api/finances.json  (DIST default: site/_build/html)
   finances.py --self-test
@@ -21,7 +22,7 @@ belongs to the day it started (local time of the commit). Always `estimate: true
 author spent in the repository, not hours the author worked. Repos: this repository (project osos) and
 /home/al/claude/osos-projects/<slug> (other projects). Stdlib + PyYAML.
 """
-import datetime, json, os, subprocess, sys
+import datetime, glob, json, os, subprocess, sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,7 +42,7 @@ def load(path):
 
 
 def slugs():
-    return sorted(f[:-4] for f in os.listdir(DIR) if f.endswith(".yml") and f != "settings.yml" and not f.endswith(".hours.yml"))
+    return sorted(f[:-4] for f in os.listdir(DIR) if f.endswith(".yml") and f not in ("settings.yml", "ai-prices.yml", "ai-usage.yml") and not f.endswith(".hours.yml"))
 
 
 def repo_of(slug):
@@ -91,6 +92,129 @@ def write_hours():
             for e in entries:
                 f.write("  - " + json.dumps(e) + "\n")
         print("finances: %s: %d days, %.1f hours (estimate)" % (slug, len(entries), sum(e["hours"] for e in entries)))
+
+
+# ---- AI token usage (privacy: only numbers are read from the transcripts) -------------------------------------------
+TRANSCRIPTS = "/home/al/.claude/projects/-home-al-claude"
+TKEYS = ("input", "cache_write_5m", "cache_write_1h", "cache_read", "output")
+
+
+def request_cost(m, u):
+    """API-equivalent USD of one request at list prices. m = model prices, u = token dict."""
+    p = m
+    lc = m.get("long_context")
+    if lc and u["input"] + u["cache_write_5m"] + u["cache_write_1h"] + u["cache_read"] > lc["threshold"]:
+        p = lc
+    return sum(u[k] * p[k] for k in TKEYS) / 1e6
+
+
+def role_of(source, model):
+    if source == "main":
+        return "coordinator"
+    return "reviewer" if "fable" in (model or "") else "builder"
+
+
+def scan_transcripts(root=TRANSCRIPTS):
+    """Reads ONLY timestamp, message.model, message.usage, requestId from each line; one count per requestId.
+    Returns {requestId-or-None-key: (date, model, source, tokens)}. Never touches or keeps any text."""
+    reqs, anon = {}, []
+    for path in glob.glob(os.path.join(root, "**", "*.jsonl"), recursive=True):
+        source = "subagent" if os.sep + "subagents" + os.sep in path else "main"
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                msg = o.get("message") if isinstance(o, dict) else None
+                u = msg.get("usage") if isinstance(msg, dict) else None
+                if not isinstance(u, dict) or not o.get("timestamp"):
+                    continue
+                model = msg.get("model")
+                if not model or model.startswith("<"):
+                    continue  # synthetic entries, no real request
+                cc = u.get("cache_creation") or {}
+                w5, w1 = cc.get("ephemeral_5m_input_tokens"), cc.get("ephemeral_1h_input_tokens")
+                total_w = u.get("cache_creation_input_tokens") or 0
+                if w5 is None and w1 is None:
+                    w5, w1 = total_w, 0
+                else:
+                    w5, w1 = w5 or 0, w1 or 0
+                t = {"input": u.get("input_tokens") or 0, "cache_write_5m": w5, "cache_write_1h": w1,
+                     "cache_read": u.get("cache_read_input_tokens") or 0, "output": u.get("output_tokens") or 0}
+                try:
+                    day = datetime.datetime.fromisoformat(o["timestamp"].replace("Z", "+00:00")).astimezone().date().isoformat()
+                except ValueError:
+                    continue
+                rid = o.get("requestId")
+                rec = (day, model, source, t)
+                if not rid:
+                    anon.append(rec); continue
+                old = reqs.get(rid)
+                if old:  # streamed duplicates of one request: keep the largest count of each type
+                    t = {k: max(t[k], old[3][k]) for k in TKEYS}
+                    rec = (old[0], old[1], old[2], t)
+                reqs[rid] = rec
+    return list(reqs.values()) + anon
+
+
+def write_tokens():
+    prices = load(os.path.join(DIR, "ai-prices.yml"))
+    rows, unpriced = {}, set()
+    for day, model, source, t in scan_transcripts():
+        r = rows.setdefault((day, model, source), {"requests": 0, **{k: 0 for k in TKEYS}, "cost_usd": 0.0})
+        r["requests"] += 1
+        for k in TKEYS: r[k] += t[k]
+        mp = prices["models"].get(model)
+        if mp: r["cost_usd"] += request_cost(mp, t)
+        else: unpriced.add(model)
+    out = []
+    for (day, model, source) in sorted(rows):
+        r = rows[(day, model, source)]
+        out.append({"date": day, "model": model, "source": source, "role": role_of(source, model), "requests": r["requests"],
+                    **{k: r[k] for k in TKEYS}, "cost_usd": round(r["cost_usd"], 4) if model in prices["models"] else None})
+    with open(os.path.join(DIR, "ai-usage.yml"), "w", encoding="utf-8") as f:
+        f.write("# Written by tools/finances.py tokens. Do not edit by hand. Only numbers: no text, no file names, no session ids.\n")
+        f.write("# Counted once per API request. cost_usd is API-equivalent at list prices (ai-prices.yml), an estimate, not money spent.\n")
+        f.write("project: osos\n")
+        f.write("attribution: \"All of this work is counted for project osos unless clearly otherwise.\"\n")
+        f.write("source: \"Claude Code session transcripts (main sessions and subagents), usage fields only\"\n")
+        f.write("generated: \"%s\"\n" % datetime.date.today().isoformat())
+        f.write("rows:\n")
+        for e in out: f.write("  - " + json.dumps(e) + "\n")
+    tot = sum(sum(e[k] for k in TKEYS) for e in out)
+    print("finances: ai-usage.yml: %d rows, %d requests, %d tokens, API-equivalent %.2f USD%s" % (
+        len(out), sum(e["requests"] for e in out), tot, sum(e["cost_usd"] or 0 for e in out),
+        (", unpriced models: " + ", ".join(sorted(unpriced))) if unpriced else ""))
+
+
+def ai_block():
+    """The `ai` part of finances.json: rows, prices, totals, comparison with the subscription."""
+    up, pp = os.path.join(DIR, "ai-usage.yml"), os.path.join(DIR, "ai-prices.yml")
+    if not (os.path.exists(up) and os.path.exists(pp)):
+        return None
+    u, p = load(up), load(pp)
+    fx = p["fx"]["usd_per_eur"]
+    rows = []
+    for r in u.get("rows") or []:
+        r = dict(r); r["cost_eur"] = round(r["cost_usd"] / fx, 4) if r.get("cost_usd") is not None else None
+        r["tokens"] = sum(r[k] for k in TKEYS)
+        rows.append(r)
+    def agg(keyf):
+        d = {}
+        for r in rows:
+            a = d.setdefault(keyf(r), {"requests": 0, "tokens": 0, "cost_usd": 0.0, **{k: 0 for k in TKEYS}})
+            a["requests"] += r["requests"]; a["tokens"] += r["tokens"]; a["cost_usd"] += r["cost_usd"] or 0
+            for k in TKEYS: a[k] += r[k]
+        for a in d.values():
+            a["cost_usd"] = round(a["cost_usd"], 2); a["cost_eur"] = round(a["cost_usd"] / fx, 2)
+        return d
+    return {"project": u.get("project"), "attribution": u.get("attribution"), "source": u.get("source"), "generated": u.get("generated"),
+            "prices": p, "rows": rows, "total": agg(lambda r: "all")["all"] if rows else None,
+            "by_day": [{"date": k, **v} for k, v in sorted(agg(lambda r: r["date"]).items())],
+            "by_model": [{"model": k, "name": (p["models"].get(k) or {}).get("name", k), **v} for k, v in sorted(agg(lambda r: r["model"]).items(), key=lambda kv: -kv[1]["cost_usd"])],
+            "by_role": [{"role": k, **v} for k, v in sorted(agg(lambda r: r["role"]).items())],
+            "by_day_role": [{"date": k[0], "role": k[1], **v} for k, v in sorted(agg(lambda r: (r["date"], r["role"])).items())]}
 
 
 def check_entry(e, where, errs, hours_file=False):
@@ -200,6 +324,8 @@ def build_json():
 def main(argv):
     if argv and argv[0] == "hours":
         return write_hours()
+    if argv and argv[0] == "tokens":
+        return write_tokens()
     if argv and argv[0] == "check":
         _, _, errs = collect()
         print("\n".join(errs) or "finances: ledger ok"); sys.exit(1 if errs else 0)
@@ -211,6 +337,7 @@ def main(argv):
         print("finances: self-test ok"); return
     dist = argv[0] if argv else os.path.join(ROOT, "site", "_build", "html")
     data = build_json()
+    data["ai"] = ai_block()
     try:
         commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip() or None
     except Exception:

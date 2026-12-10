@@ -434,7 +434,7 @@
     cons:
     - Linear; hides parallel schools
     state: ready
-    url: http://127.0.0.1:8122/history/story/
+    url: https://ososcience.duckdns.org/variants/history/story/
     screenshot: history-story-desktop.png
   - id: river
     name: River of schools
@@ -444,7 +444,7 @@
     cons:
     - Needs care on phones
     state: ready
-    url: http://127.0.0.1:8122/history/river/
+    url: https://ososcience.duckdns.org/variants/history/river/
     screenshot: history-river-desktop.png
   - id: family-tree
     name: Family tree of works
@@ -454,7 +454,7 @@
     cons:
     - Feels academic
     state: ready
-    url: http://127.0.0.1:8122/history/tree/
+    url: https://ososcience.duckdns.org/variants/history/tree/
     screenshot: history-tree-desktop.png
   - id: lanes-now
     name: Current timeline (lanes)
