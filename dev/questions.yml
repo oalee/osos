@@ -3,20 +3,31 @@
 #         status (open | decided | answered | withdrawn), answer {choice: [labels], note, date}
 #         decided = decided for the author by Fable (decision {choice, by, reason, date}); the author can still answer, and an answer overrides the decision.
 # The coordinator reads answered items at the start of each work cycle and acts on them.
-
 - id: A-001
   asked: 2026-12-10
   area: Projects
   question: Who can start a new project, and does it need approval?
-  context: The author said "all should be possible". The proposed default is that all three ways exist and differ only in who must approve.
+  context: The author said "all should be possible". The proposed default is that all three ways exist and differ only in
+    who must approve.
   multi: true
   options:
-    - {label: "Anyone, no account; author approves", detail: "Short form on the site; after approval the Git repository and page are created automatically", recommended: true}
-    - {label: "Anyone with a Git account, no approval", detail: "Sign up on the OSOS Forgejo and create a project; it appears on the site at once, marked unreviewed"}
-    - {label: "Author, directly", detail: "One button or command"}
+  - label: Anyone, no account; author approves
+    detail: Short form on the site; after approval the Git repository and page are created automatically
+    recommended: true
+  - label: Anyone with a Git account, no approval
+    detail: Sign up on the OSOS Forgejo and create a project; it appears on the site at once, marked unreviewed
+  - label: Author, directly
+    detail: One button or command
   status: decided
-  decision: {choice: ["Author, directly", "Anyone, no account; author approves"], by: fable, reason: "A project is a folder in the main Git repository (tools/new_project.py and the dashboard button), so the author can open one today with no account. The no-account request form follows as soon as the public message form exists (A-004); the Git-account way is dropped.", date: 2026-12-10}
-
+  decision:
+    choice:
+    - Author, directly
+    - Anyone, no account; author approves
+    by: fable
+    reason: A project is a folder in the main Git repository (tools/new_project.py and the dashboard button), so the author
+      can open one today with no account. The no-account request form follows as soon as the public message form exists (A-004);
+      the Git-account way is dropped.
+    date: 2026-12-10
 - id: A-002
   asked: 2026-12-10
   area: Editors
@@ -24,99 +35,159 @@
   context: Overleaf Community Edition, Docmost and Nextcloud are already installed in the editor trial (http://127.0.0.1:8099).
   multi: false
   options:
-    - {label: "Overleaf + Docmost", detail: "Overleaf for LaTeX and source-view writers; Docmost (rich text with comments) for everyone else; Git sync written for both", recommended: true}
-    - {label: "Overleaf + Nextcloud", detail: "Closer to Word and Google Docs, but heavier to run and harder to keep in Git"}
-    - {label: "Decide after trying both", detail: "Links to try both before anything goes public"}
-    - {label: "Two built-in editors on the Git files", detail: "Source view with live preview and rich-text view on the same Markdown files; every save is a Git commit; no sync layer (added by Fable, 2026-12-10)"}
+  - label: Overleaf + Docmost
+    detail: Overleaf for LaTeX and source-view writers; Docmost (rich text with comments) for everyone else; Git sync written
+      for both
+    recommended: true
+  - label: Overleaf + Nextcloud
+    detail: Closer to Word and Google Docs, but heavier to run and harder to keep in Git
+  - label: Decide after trying both
+    detail: Links to try both before anything goes public
+  - label: Two built-in editors on the Git files
+    detail: Source view with live preview and rich-text view on the same Markdown files; every save is a Git commit; no sync
+      layer (added by Fable, 2026-12-10)
   status: decided
-  decision: {choice: ["Two built-in editors on the Git files"], by: fable, reason: "The trial showed Overleaf CE has no comments, no track changes and no Git bridge, and Docmost has no Git path, so 'Overleaf + Docmost' means writing two sync layers. Build two thin editors on the same Markdown files instead: a source view with live preview (Overleaf-like) and a rich-text view (Google-Docs-like), each save a Git commit; local first, Overleaf stays an option for LaTeX papers later.", date: 2026-12-10}
-
+  decision:
+    choice:
+    - Two built-in editors on the Git files
+    by: fable
+    reason: 'The trial showed Overleaf CE has no comments, no track changes and no Git bridge, and Docmost has no Git path,
+      so ''Overleaf + Docmost'' means writing two sync layers. Build two thin editors on the same Markdown files instead:
+      a source view with live preview (Overleaf-like) and a rich-text view (Google-Docs-like), each save a Git commit; local
+      first, Overleaf stays an option for LaTeX papers later.'
+    date: 2026-12-10
 - id: A-003
   asked: 2026-12-09
   area: Privacy
-  question: Public log of the author's instructions (provenance/direction.md) — keep the exact words, or publish a typo-corrected version?
+  question: Public log of the author's instructions (provenance/direction.md) — keep the exact words, or publish a typo-corrected
+    version?
   context: Writing style can identify a person; relevant for Iran-related research.
   multi: false
   options:
-    - {label: "Typo-corrected version", detail: "Same meaning, normalised spelling and style", recommended: true}
-    - {label: "Keep exact words"}
-    - {label: "Stop publishing it"}
+  - label: Typo-corrected version
+    detail: Same meaning, normalised spelling and style
+    recommended: true
+  - label: Keep exact words
+  - label: Stop publishing it
   status: decided
-  decision: {choice: ["Typo-corrected version"], by: fable, reason: "Writing style can identify a person and the Iran-related work is public; the corrected log keeps the meaning. The exact words remain in old commits of the public Git record, and removing them from history stays an author action.", date: 2026-12-10}
-
+  decision:
+    choice:
+    - Typo-corrected version
+    by: fable
+    reason: Writing style can identify a person and the Iran-related work is public; the corrected log keeps the meaning.
+      The exact words remain in old commits of the public Git record, and removing them from history stays an author action.
+    date: 2026-12-10
 - id: A-004
   asked: 2026-12-09
   area: Public editing
   question: Before public wiki editing, start with a moderated message form (anyone sends a question or idea, a person approves)?
   multi: false
   options:
-    - {label: "Yes, message form first", recommended: true}
-    - {label: "No, go straight to wiki editing"}
+  - label: Yes, message form first
+    recommended: true
+  - label: No, go straight to wiki editing
   status: decided
-  decision: {choice: ["Yes, message form first"], by: fable, reason: "It is the smallest working write path and ends the 'not open yet' pages. Messages go to a private, git-ignored queue shown in the dashboard and are never published without approval; rate-limited.", date: 2026-12-10}
-
+  decision:
+    choice:
+    - Yes, message form first
+    by: fable
+    reason: It is the smallest working write path and ends the 'not open yet' pages. Messages go to a private, git-ignored
+      queue shown in the dashboard and are never published without approval; rate-limited.
+    date: 2026-12-10
 - id: A-005
   asked: 2026-12-09
   area: Public editing
   question: MediaWiki for public editing — conditions.
-  context: The trial recommends MediaWiki for the wiki layer only. If adopted, the wiki database is the record for articles (mirrored to Git), sign-up is open, and someone must patrol spam.
+  context: The trial recommends MediaWiki for the wiki layer only. If adopted, the wiki database is the record for articles
+    (mirrored to Git), sign-up is open, and someone must patrol spam.
   multi: false
   options:
-    - {label: "Defer until the message form works", recommended: true}
-    - {label: "Adopt now with these conditions"}
-    - {label: "Do not use MediaWiki"}
+  - label: Defer until the message form works
+    recommended: true
+  - label: Adopt now with these conditions
+  - label: Do not use MediaWiki
   status: decided
-  decision: {choice: ["Defer until the message form works"], by: fable, reason: "A third system for one maintainer is not justified before any outside person has tried to write; articles stay as Markdown in Git, edited with the built-in editors (A-002).", date: 2026-12-10}
-
+  decision:
+    choice:
+    - Defer until the message form works
+    by: fable
+    reason: A third system for one maintainer is not justified before any outside person has tried to write; articles stay
+      as Markdown in Git, edited with the built-in editors (A-002).
+    date: 2026-12-10
 - id: A-006
   asked: 2026-12-09
   area: Review
   question: Who checks AI drafts (osos/Q-011)? Five FAQ answers and five showcase articles are waiting.
   multi: true
   options:
-    - {label: "The author, for now"}
-    - {label: "Invited reviewers (named later)"}
-    - {label: "Anyone signed in; two approvals needed"}
+  - label: The author, for now
+  - label: Invited reviewers (named later)
+  - label: Anyone signed in; two approvals needed
   status: decided
-  decision: {choice: ["The author, for now"], by: fable, reason: "There are no accounts and no named reviewers yet. The dashboard gets a review queue with one 'checked' button per item so the ten waiting drafts can be cleared in one sitting.", date: 2026-12-10}
-
+  decision:
+    choice:
+    - The author, for now
+    by: fable
+    reason: There are no accounts and no named reviewers yet. The dashboard gets a review queue with one 'checked' button
+      per item so the ten waiting drafts can be cleared in one sitting.
+    date: 2026-12-10
 - id: A-007
   asked: 2026-12-09
   area: Q&A
   question: How should questions be numbered?
-  context: Today general questions use one shared scope (qa/Q-17), which grows like a global number against the "find by topic, never by number" principle.
+  context: Today general questions use one shared scope (qa/Q-17), which grows like a global number against the "find by topic,
+    never by number" principle.
   multi: false
   options:
-    - {label: "Readable slugs only (no numbers shown)", recommended: true}
-    - {label: "Per topic scope (qa-science/Q-3)"}
-    - {label: "Keep qa/Q-n for now"}
+  - label: Readable slugs only (no numbers shown)
+    recommended: true
+  - label: Per topic scope (qa-science/Q-3)
+  - label: Keep qa/Q-n for now
   status: decided
-  decision: {choice: ["Readable slugs only (no numbers shown)"], by: fable, reason: "It follows 'find by topic, never by number'. Existing qa/Q-n addresses keep working as redirects.", date: 2026-12-10}
-
+  decision:
+    choice:
+    - Readable slugs only (no numbers shown)
+    by: fable
+    reason: It follows 'find by topic, never by number'. Existing qa/Q-n addresses keep working as redirects.
+    date: 2026-12-10
 - id: A-008
   asked: 2026-12-09
   area: Q&A
   question: Pol.is — use the hosted service or only self-hosted?
   multi: false
   options:
-    - {label: "Self-hosted only", detail: "Already running in the local trial", recommended: true}
-    - {label: "Hosted pol.is is fine"}
+  - label: Self-hosted only
+    detail: Already running in the local trial
+    recommended: true
+  - label: Hosted pol.is is fine
   status: decided
-  decision: {choice: ["Self-hosted only"], by: fable, reason: "Votes and opinions on Iran-related topics must not go to an outside service; the self-hosted trial already runs.", date: 2026-12-10}
-
+  decision:
+    choice:
+    - Self-hosted only
+    by: fable
+    reason: Votes and opinions on Iran-related topics must not go to an outside service; the self-hosted trial already runs.
+    date: 2026-12-10
 - id: A-009
   asked: 2026-12-09
   area: Hosting
   question: Add the public route for the MCP server? It needs one command with sudo.
-  context: "Run: sudo sh /home/al/claude/osos/deploy/add-mcp-route.sh"
+  context: 'Run: sudo sh /home/al/claude/osos/deploy/add-mcp-route.sh'
   multi: false
   options:
-    - {label: "Done, I ran it"}
-    - {label: "Not now"}
-    - {label: "Route it through the site container (no sudo)", detail: "The site container on port 8091 forwards /mcp to the MCP server; read-only (added by Fable, 2026-12-10)"}
+  - label: Done, I ran it
+  - label: Not now
+  - label: Route it through the site container (no sudo)
+    detail: The site container on port 8091 forwards /mcp to the MCP server; read-only (added by Fable, 2026-12-10)
   status: decided
-  decision: {choice: ["Route it through the site container (no sudo)"], by: fable, reason: "Way around the sudo step: the public web server already forwards everything to the site container on port 8091, which the agent controls. Replacing its plain file server with one that also forwards /mcp to the read-only MCP server needs no author action. Note for the author: this exposes one new public, read-only endpoint over data that is already public; say 'Not now' to stop it.", date: 2026-12-10}
-
+  decision:
+    choice:
+    - Route it through the site container (no sudo)
+    by: fable
+    reason: 'Way around the sudo step: the public web server already forwards everything to the site container on port 8091,
+      which the agent controls. Replacing its plain file server with one that also forwards /mcp to the read-only MCP server
+      needs no author action. Note for the author: this exposes one new public, read-only endpoint over data that is already
+      public; say ''Not now'' to stop it.'
+    date: 2026-12-10
 - id: A-010
   asked: 2026-12-09
   area: Finances
@@ -124,22 +195,29 @@
   context: Write the answer in the note, for example "30 EUR".
   multi: false
   options:
-    - {label: "Leave blank for now"}
-  status: decided
-  decision: {choice: ["Leave blank for now"], by: fable, reason: "Way around: the ledger shows hours only, with the rate marked 'not stated', until the author writes a rate in the note.", date: 2026-12-10}
-
+  - label: Leave blank for now
+  status: withdrawn
+  decision:
+    choice:
+    - Leave blank for now
+    by: fable
+    reason: 'Way around: the ledger shows hours only, with the rate marked ''not stated'', until the author writes a rate
+      in the note.'
+    date: 2026-12-10
+  withdrawn_reason: Merged into A-014 (all finance numbers).
 - id: A-011
   asked: 2026-12-10
   area: Projects
   question: May the agent create project repositories on Forgejo? This needs an API token.
-  context: "Plan: docs/PROJECTS-FLOW.md, way 1. On Forgejo, go to Settings > Applications and create a token with repository write access. Save it in the file /home/al/claude/osos/.forgejo-token (git-ignored; the agent never prints it)."
+  context: 'Plan: docs/PROJECTS-FLOW.md, way 1. On Forgejo, go to Settings > Applications and create a token with repository
+    write access. Save it in the file /home/al/claude/osos/.forgejo-token (git-ignored; the agent never prints it).'
   multi: false
   options:
-    - {label: "Done, token saved", recommended: true}
-    - {label: "No, I create repositories myself"}
+  - label: Done, token saved
+    recommended: true
+  - label: No, I create repositories myself
   status: withdrawn
-  withdrawn_reason: "Author: not a blocker. Projects are folders in the main Git repository, opened from the dashboard (tools/new_project.py)."
-
+  withdrawn_reason: 'Author: not a blocker. Projects are folders in the main Git repository, opened from the dashboard (tools/new_project.py).'
 - id: A-012
   asked: 2026-12-10
   area: Projects
@@ -147,19 +225,34 @@
   context: This is an account setting, so the author changes it. New projects show as "unreviewed" until approved.
   multi: false
   options:
-    - {label: "Yes, open sign-up"}
-    - {label: "Invite-only for now", recommended: true}
+  - label: Yes, open sign-up
+  - label: Invite-only for now
+    recommended: true
   status: withdrawn
-  withdrawn_reason: "Author: not a blocker. Projects are folders in the main Git repository, opened from the dashboard (tools/new_project.py)."
-
+  withdrawn_reason: 'Author: not a blocker. Projects are folders in the main Git repository, opened from the dashboard (tools/new_project.py).'
 - id: A-013
   asked: 2026-12-10
   area: Projects
-  question: Add a public route for the "open a project" form (way 3, no account needed)? This needs one sudo command, like the MCP route.
-  context: The agent writes the script (deploy/add-form-route.sh) and the author runs it. Requests are rate-limited and wait for the author's approval in this dashboard.
+  question: Add a public route for the "open a project" form (way 3, no account needed)? This needs one sudo command, like
+    the MCP route.
+  context: The agent writes the script (deploy/add-form-route.sh) and the author runs it. Requests are rate-limited and wait
+    for the author's approval in this dashboard.
   multi: false
   options:
-    - {label: "Yes, write the script and I will run it", recommended: true}
-    - {label: "Not yet"}
+  - label: Yes, write the script and I will run it
+    recommended: true
+  - label: Not yet
   status: withdrawn
-  withdrawn_reason: "Author: not a blocker. Projects are folders in the main Git repository, opened from the dashboard (tools/new_project.py)."
+  withdrawn_reason: 'Author: not a blocker. Projects are folders in the main Git repository, opened from the dashboard (tools/new_project.py).'
+- id: A-014
+  asked: 2026-12-10
+  area: Finances
+  question: Your numbers for the public finances. Write them in the note, for example "rate 25 EUR/h; Claude Max 100 USD/month
+    since 2026-11; server electricity 10 EUR/month".
+  context: Shown publicly per project. Anything you leave out shows as "not given yet", never guessed. Hours are taken from
+    the work log and marked as estimates until you confirm them.
+  multi: false
+  options:
+  - label: Numbers in the note
+  - label: Show hours only, no money yet
+  status: open
