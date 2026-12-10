@@ -44,16 +44,7 @@ ITEMS = [
          kind="project", sentence="graph", more=[P + "video-explanations/video-explanations-explanation.md"]),
 ]
 # the thread, in reading order (labels are interface words; every target is an item above or a link out)
-THREAD = [
-    dict(step="Problem", item="manipulation"),
-    dict(step="Proposal", item="wlf-research-methodology"),
-    dict(step="Video and plain explanation", item="wlf-explainer"),
-    dict(step="Prerequisite: what is propaganda?", item="propaganda"),
-    dict(step="Prerequisite: how is it studied on Twitter?", item="computational-propaganda", side=True),
-    dict(step="The paper, at the depth you choose", item="wlf-propaganda"),
-    dict(step="This research continues", item="wlf-labelling"),
-    dict(step="What it costs", url=SITE + "/en/finances/", note="The public ledger is being built."),
-]
+THREAD = json.load(open(os.path.join(ROOT, "variants/thread.json"), encoding="utf-8"))["steps"]
 DEPTH = [
     dict(label="Overview", item="wlf-propaganda"),
     dict(label="Plain explanation", item="wlf-explainer"),
@@ -61,7 +52,10 @@ DEPTH = [
     dict(label="Method", url=SITE + "/en/wlf-method/"),
     dict(label="Data and code", url=SITE + "/en/wlf-data/"),
 ]
-VIDEO_PLACEHOLDER = "Video coming: script and storyboard"
+VIDEO = dict(title="Video: what propaganda is and what the paper found (about 2 minutes, with captions)",
+             src="../video/p4-best-en.mp4", vtt="../video/p4-best-en.vtt", poster="../video/p4-best-en.jpg",
+             file="video/out/p4-best-en.mp4")
+FIN_PROJECT = "wlf-propaganda"
 SKIP_HEADINGS = {"read on", "what you will find", "go deeper", "connections in osos", "in plain words", "summary"}
 KIND_ORDER = ["project", "topic", "bug", "case-study", "idea", "question", "claim", "proposal", "work"]
 MAX_SECTIONS, MAX_PARAS, MAX_NEIGHBOURS = 6, 3, 12
@@ -246,6 +240,51 @@ def claim_section(g, nodes, nid):
 
 
 # ---------- build one item ----------
+def video_transcript():
+    """Transcript text = the captions file of the video, joined into paragraphs."""
+    f = os.path.join(ROOT, "video/out/p4-best-en.vtt")
+    if not os.path.exists(f):
+        return ""
+    cues = []
+    for blk in re.split(r"\n\s*\n", open(f, encoding="utf-8").read()):
+        lines = [l for l in blk.split("\n") if l.strip() and "-->" not in l and not l.startswith("WEBVTT") and not re.match(r"^\d+$", l.strip())]
+        if lines:
+            cues.append(" ".join(lines))
+    return "\n\n".join(cues)
+
+
+def finances_item(nodes_by_item):
+    """The last step of the thread: the WLF project's public totals, copied from api/finances.json (never guessed)."""
+    f = os.path.join(ROOT, "site/_build/html/api/finances.json")
+    d = json.load(open(f, encoding="utf-8"))
+    p = next(x for x in d["projects"] if x["slug"] == FIN_PROJECT)
+    cur = d["settings"]["currency"]
+    t, m = p["total"], p["months"][-1]
+    payers = sorted({x["payer"] for l in p["lines"] if l["amount"] for x in l.get("paid_by", [])})
+    unknown = [l["item"] for l in p["lines"] if l["amount"] is None]
+    paid = [("%s: %.2f %s" % (l["item"], l["amount"], cur)) if l["amount"] is not None else ("%s: not given yet" % l["item"]) for l in p["lines"]]
+    fin = dict(project=p["title"], currency=cur, total_amount=t["amount"], total_hours=t["hours"], month=m["month"],
+               month_amount=m["amount"], month_hours=m["hours"], unknown=t["unknown"], payers=payers, lines=paid,
+               rate=d["settings"]["author_hourly_rate"], estimate_note="Hours are estimates from Git history; the amount is hours times the rate.",
+               generated_at=d["generated_at"],
+               ledger_url=SITE + "/en/finances/#fin-" + FIN_PROJECT, per_task_url=SITE + "/en/finances/#per-task")
+    sentence = "%s: %.2f %s so far. Paid by %s." % (p["title"], t["amount"], cur, "; ".join(payers))
+    para = ("So far %.2f %s: %.1f hours of work counted from the Git history at %.2f %s an hour. This month (%s) it is %.2f %s. Paid by: %s. %d cost%s not given yet; nothing is guessed."
+            % (t["amount"], cur, t["hours"], fin["rate"], cur, m["month"], m["amount"], cur, "; ".join(payers), t["unknown"], "" if t["unknown"] == 1 else "s"))
+    return dict(
+        id="finances", title="What it costs", kind="finances", sentence=sentence, paragraph=para,
+        ai_note="Numbers copied from the public finances API (%s). Estimates are marked as estimates." % d["generated_at"][:10],
+        sections=[dict(heading="Where each number comes from", text=clean(d["method"]), file="site/finances/%s.hours.yml" % FIN_PROJECT),
+                  dict(heading="Lines in this project's ledger", text="\n".join("- " + x for x in paid), file="site/finances/%s.yml" % FIN_PROJECT)],
+        sources=[dict(title="Public finances page, this project's ledger", url=fin["ledger_url"]),
+                 dict(title="Cost per task", url=fin["per_task_url"]), dict(title="finances.json (the data)", url=SITE + "/api/finances.json")],
+        neighbours=[dict(id="wlf-propaganda", title=nodes_by_item["wlf-propaganda"], type="relates-to", direction="out", kind="project", in_set=True, url="", item="wlf-propaganda"),
+                    dict(id="osos", title=nodes_by_item["osos"], type="relates-to", direction="out", kind="project", in_set=True, url="", item="osos")],
+        projects=[dict(id="wlf-propaganda", title=p["title"], distance=0, url=SITE + "/en/wlf-overview/")],
+        file="site/finances/%s.yml" % FIN_PROJECT, changed=git_date("site/finances/%s.yml" % FIN_PROJECT), graph_id="finances",
+        site_url=fin["ledger_url"], finance=fin)
+
+
 def build_item(spec, g, nodes, qas, item_nodes):
     nid = spec["node"]
     gn = nodes[nid]
@@ -325,7 +364,7 @@ def build_item(spec, g, nodes, qas, item_nodes):
     extra = {}
     if spec.get("video"):
         tr = [paragraph] + [x["text"] for x in sections[:1]]
-        extra["video"] = dict(placeholder=VIDEO_PLACEHOLDER, transcript=clean("\n\n".join(t for t in tr if t)))
+        extra["video"] = dict(VIDEO, transcript=video_transcript() or clean("\n\n".join(t for t in tr if t)))
     if spec.get("depth"):
         extra["depth"] = DEPTH
     return dict(
@@ -354,7 +393,8 @@ def build():
         for n in it["neighbours"]:
             if not n["item"]:
                 n["item"] = "-"      # not one of the 12: link out to the current site
-    return dict(thread=THREAD, generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    titles = {it["id"]: it["title"] for it in items}
+    return dict(extras=[finances_item(titles)], thread=THREAD, generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 note="Text copied from existing OSOS pages; AI drafts, not reviewed by a person. Built by tools/variant_data.py.",
                 items=items)
 
@@ -369,7 +409,7 @@ def check(data):
     items = data.get("items", [])
     if len(items) != 12:
         bad.append(f"expected 12 items, found {len(items)}")
-    for it in items:
+    for it in items + data.get("extras", []):
         for k in ("id", "title", "kind", "sentence", "paragraph", "ai_note", "sections", "sources", "neighbours",
                   "projects", "file", "changed", "site_url"):
             if empty(it.get(k)):
@@ -387,13 +427,19 @@ def check(data):
                 if empty(n.get(k)):
                     bad.append(f"{it['id']}: neighbours[{i}].{k} is empty")
         if "video" in it:
-            for k in ("placeholder", "transcript"):
+            for k in ("title", "src", "vtt", "poster", "transcript"):
                 if empty(it["video"].get(k)):
                     bad.append(f"{it['id']}: video.{k} is empty")
         if it.get("paragraph") and words(it["paragraph"]) > 150:
             bad.append(f"{it['id']}: paragraph has {words(it['paragraph'])} words (max 150)")
         if it.get("file") and not os.path.exists(os.path.join(ROOT, it["file"])):
             bad.append(f"{it['id']}: file {it['file']} does not exist")
+    known = {i["id"] for i in items} | {i["id"] for i in data.get("extras", [])}
+    for st in data.get("thread", []):
+        if st.get("item") and st["item"] not in known:
+            bad.append("thread step %s points to unknown item %s" % (st.get("id"), st["item"]))
+        if not st.get("item") and not st.get("url"):
+            bad.append("thread step %s has neither item nor url" % st.get("id"))
     return bad
 
 

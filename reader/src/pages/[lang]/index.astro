@@ -62,6 +62,7 @@ const tiles = fa ? faCards.map((c) => ({ b: '', t: c.title, s: c.sub, href: c.hr
     <section class="hero">
       <h1 data-pagefind-weight="10">{title}</h1>
       {!fa && <p class="lede">{LT.lede}</p>}
+      <p style="margin:1rem 0 .4rem"><a class="first-case" lang="en" dir="ltr" href="https://ososcience.duckdns.org/variants/a/" style="display:inline-block;background:var(--accent);color:var(--accent-ink);padding:.8rem 1.3rem;border-radius:10px;font-weight:700;font-size:1.1rem;text-decoration:none;min-height:48px;line-height:1.7">The first case: from a problem to a paper ›</a></p>
       {fa && faLead && <p lang={/[\u0600-\u06FF]/.test(faLead) ? undefined : 'en'} dir={/[\u0600-\u06FF]/.test(faLead) ? undefined : 'ltr'} class="lede">{faLead}</p>}
       <div class="whatis">
         <div><h2>{LT.os_h}</h2><p>{LT.os_t}</p><a href={`${SITE}/git/osos/osos`}>{LT.os_l}</a></div>

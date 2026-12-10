@@ -17,9 +17,11 @@ body{width:1280px;height:720px;overflow:hidden;font-family:'DejaVu Sans','Noto S
 .chip{background:#fff;border:2px solid #6b7690;color:#4a5570;border-radius:30px;padding:8px 20px;font-size:24px}
 .fa{font-family:'Noto Naskh Arabic','Noto Sans Arabic',serif;font-size:64px;direction:rtl}
 .grp{display:flex;align-items:center;gap:16px;margin:10px 0;width:100%}
-.grp .n{width:230px;font-size:26px;font-weight:700;color:var(--c)}
-.grp .bar{height:34px;border-radius:6px;background:var(--c);width:calc(var(--w) * 70px);min-width:6px;transform-origin:left}
-.grp .v{font-size:24px;color:#1d2433;white-space:nowrap}
+.grp .n{width:200px;font-size:26px;font-weight:700;color:var(--c)}
+.grp .track{width:500px;height:34px;background:#dde2ec;border-radius:4px;position:relative;flex:0 0 500px}
+.grp .bar{height:34px;border-radius:4px;background:var(--c);width:calc(var(--w) * 5px);min-width:3px;transform-origin:left}
+.axis{display:flex;justify-content:space-between;margin:2px 0 0 216px;width:500px;font-size:16px;color:#6b7690}
+.grp .v{font-size:24px;color:#1d2433;white-space:nowrap;font-weight:700}
 .mx{border-collapse:collapse;font-size:23px}
 .mx th{padding:6px 18px;font-size:23px;color:var(--c)}
 .mx td{padding:7px 18px;border-top:1px solid #cfd6e4;text-align:center}
@@ -54,7 +56,7 @@ def stage(n):
     if n == 2:
         def pt(l, y, tt, d, t): return f'<div class="pt a" style="--t:{t};left:{l}"><i></i><b>{y}</b><span><strong>{tt}</strong><br>{d}</span></div>'
         return ('<div class="tl"><div class="line grow"></div>' + pt("14%", "1922", "Lippmann", "we know the world through pictures in our heads", .1)
-                + pt("50%", "1928", "Bernays", "experts do shape public opinion", .4) + pt("86%", "Today", "Computers", "fake accounts and automation spread a message fast", .7) + '</div>')
+                + pt("50%", "1928", "Bernays", "experts do shape public opinion", .4) + '<div class="a" style="--t:.6;position:absolute;left:68%;top:26px;margin-left:-90px;width:180px;white-space:nowrap;text-align:center;font-size:18px;color:#6b7690">about 100 years</div>' + pt("86%", "Today", "Computers", "fake accounts and automation spread a message fast", .7) + '</div>')
     if n == 3:
         return ('<div style="width:100%;text-align:center"><div class="fa a" style="--t:.03">زن، زندگی، آزادی</div>'
                 '<div class="a" style="--t:.05;font-size:28px;color:#2b5cab;font-weight:700;margin:2px 0 26px">Woman, Life, Freedom</div>'
@@ -63,11 +65,14 @@ def stage(n):
                 '<div class="box a" style="--t:.38">Protests<small>become a movement</small></div><div class="arrow a" style="--t:.52">&rarr;</div>'
                 '<div class="box a" style="--t:.62">Twitter<small>media in Iran is tightly controlled</small></div></div></div>')
     if n == 4:
-        g = lambda nm_c, v, t: (f'<div class="grp" style="--c:{nm_c[1]}"><div class="n">{nm_c[0]}</div><div class="bar a" style="--w:{v};--t:{t}"></div><div class="v a" style="--t:{t}">{v}% of users</div></div>')
-        return ('<div class="row"><div style="flex:0 0 300px"><div class="box a" style="--t:.02">465 thousand users<small>1 billion tweets</small></div></div>'
-                '<div class="arrow a" style="--t:.5;text-align:center;flex:0 0 130px;font-size:20px;color:#6b7690">grouped by<br>their hashtags<br><span style="font-size:46px">&rarr;</span></div>'
-                '<div style="flex:1">' + g(IR, 4.1, .62) + g(MO, 3.5, .68) + g(MK, 0.2, .74)
-                + '<div class="a" style="--t:.8;font-size:20px;color:#6b7690;margin-top:6px">Everyone else is &ldquo;unaffiliated&rdquo;: that does not mean no views.</div></div></div>')
+        def g(nm_c, v, t, lab=None):
+            return (f'<div class="grp a" style="--c:{nm_c[1]};--t:{t}"><div class="n">{nm_c[0]}</div>'
+                    f'<div class="track"><div class="bar a" style="--w:{v};--t:{t}"></div></div><div class="v">{v}%</div></div>')
+        return ('<div class="row" style="gap:30px"><div style="flex:0 0 230px"><div class="box a" style="--t:.02">465 thousand users<small>1 billion tweets</small></div>'
+                '<div class="a" style="--t:.3;font-size:19px;color:#6b7690;margin-top:10px;text-align:center">grouped by the hashtags they use</div></div>'
+                '<div style="flex:1"><div class="a" style="--t:.4;font-size:20px;color:#4a5570;margin-bottom:4px">Share of all users (scale 0 to 100%)</div>'
+                + g(IR, 4.1, .5) + g(MO, 3.5, .56) + g(MK, 0.2, .62) + g(("Not in any group", "#7a8499"), 92.2, .74)
+                + '<div class="axis"><span>0%</span><span>50%</span><span>100%</span></div></div></div>')
     if n == 5:
         rows = [("Slogans", 1, 1, 1), ("Flag-waving", 1, 1, 1), ("Loaded words", 1, 1, 1), ("Name-calling", 1, 1, 1), ("Look-alike spellings of the Mahsa Amini hashtag", 1, 0, 0)]
         s = ('<div style="width:100%"><div class="a" style="--t:.05;text-align:center;font-size:24px;margin-bottom:10px;color:#4a5570">After Mahsa Amini&rsquo;s death all three groups: <b>more active, harsher hashtags</b></div>'

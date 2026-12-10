@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var SITE = 'https://ososcience.duckdns.org', GIT = SITE + '/git/osos/osos';
-  var data, items = {}, byGraph = {}, cols = document.getElementById('cols');
+  var pending = false, data, items = {}, byGraph = {}, cols = document.getElementById('cols');
   var trail = ['osos'];
 
   var $ = function (id) { return document.getElementById(id); };
@@ -38,6 +38,7 @@
     return t.length ? t : ['osos'];
   }
   function go(t) {
+    pending = true;
     var h = '#/' + t.join('/');
     if (t.length === 1 && t[0] === 'osos') h = '#/';
     if (location.hash === h || (h === '#/' && !location.hash)) { trail = t; render(); return; }
@@ -46,7 +47,6 @@
   function openFrom(i, key) {
     if (trail[i + 1] === key && trail.length === i + 2) return;
     go(trail.slice(0, i + 1).concat(key));
-    if (visibleCount() === 1) window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', function () { trail = readHash(); render(); });
   $('brand').addEventListener('click', function (e) { e.preventDefault(); go(['osos']); });
@@ -56,20 +56,39 @@
 
   /* ---------- text ---------- */
   function renderText(text) {
-    var box = document.createDocumentFragment();
-    text.split(/\n\s*\n/).forEach(function (blk) {
-      var lines = blk.split('\n');
-      if (lines.every(function (l) { return /^- /.test(l); })) {
-        var ul = el('ul', { 'class': 'txt' });
-        lines.forEach(function (l) { ul.appendChild(el('li', { text: l.slice(2) })); });
-        box.appendChild(ul);
-      } else if (/^> /.test(blk)) {
-        box.appendChild(el('blockquote', { text: blk.replace(/^> ?/gm, '') }));
-      } else {
-        box.appendChild(el('p', { text: blk.replace(/\n/g, ' ') }));
-      }
+    var f = document.createDocumentFragment(), lines = text.split('\n'), para = [], list = null, quote = [];
+    function flush() {
+      if (para.length) { f.appendChild(el('p', { text: para.join(' ') })); para = []; }
+      if (list) { f.appendChild(list); list = null; }
+      if (quote.length) { f.appendChild(el('blockquote', { text: quote.join(' ') })); quote = []; }
+    }
+    lines.forEach(function (l) {
+      var h = /^(#{1,6})\s+(.*)$/.exec(l);
+      if (h) { flush(); f.appendChild(el(h[1].length <= 2 ? 'h3' : 'h4', { 'class': 'sub', text: h[2] })); }
+      else if (/^- /.test(l)) { if (para.length || quote.length) flush(); if (!list) list = el('ul', { 'class': 'txt' }); list.appendChild(el('li', { text: l.slice(2) })); }
+      else if (/^> ?/.test(l)) { if (para.length || list) flush(); quote.push(l.replace(/^> ?/, '')); }
+      else if (!l.trim()) flush();
+      else { if (list || quote.length) flush(); para.push(l.trim()); }
     });
-    return box;
+    flush();
+    return f;
+  }
+  function videoBox(v) {
+    var vid = el('video', { controls: 'controls', preload: 'metadata', playsinline: 'playsinline', poster: v.poster, 'aria-label': v.title });
+    vid.appendChild(el('source', { src: v.src, type: 'video/mp4' }));
+    vid.appendChild(el('track', { kind: 'captions', src: v.vtt, srclang: 'en', label: 'English', 'default': 'default' }));
+    return el('div', { 'class': 'video' }, [vid, el('p', { 'class': 'vcap', text: v.title }),
+      el('details', {}, [el('summary', { text: 'Read the transcript' }), renderText(v.transcript)])]);
+  }
+  function finBox(f) {
+    var rows = [['So far', f.total_amount.toFixed(2) + ' ' + f.currency + ' (' + f.total_hours.toFixed(1) + ' hours)'],
+      ['This month (' + f.month + ')', f.month_amount.toFixed(2) + ' ' + f.currency], ['Paid by', f.payers.join('; ')],
+      ['Not given yet', f.unknown + ' cost' + (f.unknown === 1 ? '' : 's') + ', never guessed']];
+    var dl = el('dl', { 'class': 'fin' });
+    rows.forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
+    return el('div', { 'class': 'finbox' }, [dl, el('p', { 'class': 'ainote', text: f.estimate_note + ' Data of ' + f.generated_at.slice(0, 10) + '.' }),
+      el('div', { 'class': 'btns' }, [el('a', { href: f.ledger_url, target: '_blank', rel: 'noopener', text: 'The full ledger of this project ↗' }),
+        el('a', { href: f.per_task_url, target: '_blank', rel: 'noopener', text: 'Cost per task ↗' })])]);
   }
 
   /* words in a paragraph that name another item become links that open it beside */
@@ -111,9 +130,10 @@
     if (n.item && n.item !== '-') openFrom(colIndex, n.item);
     else if (n.url) window.open(n.url, '_blank', 'noopener');
   }
-  function kindLabel(k) { return { project: 'Project', proposal: 'Proposal', idea: 'Idea', problem: 'Problem', case: 'Case', explainer: 'Explainer' }[k] || k; }
+  function kindLabel(k) { return { finances: 'Costs', project: 'Project', proposal: 'Proposal', idea: 'Idea', problem: 'Problem', case: 'Case', explainer: 'Explainer' }[k] || k; }
   function shortTitle(o) { return { 'wlf-propaganda': 'WLF paper', 'wlf-explainer': 'WLF explainer', 'manipulation': 'The problem: manipulation', 'wlf-research-methodology': 'Proposal: methodology', 'wlf-labelling': 'Next: labelling', 'digital-democracy-iran': 'Proposal: Iran' }[o.id] || (o.title.length > 34 ? o.title.slice(0, 32) + '…' : o.title); }
 
+  function stepIndex(id) { var k = -1; data.thread.forEach(function (s, n) { if (k < 0 && s.item === id) k = n; }); return k; }
   function nextStep(id) {
     var t = data.thread, k = -1;
     t.forEach(function (s, n) { if (k < 0 && s.item === id) k = n; });
@@ -129,11 +149,10 @@
     c.appendChild(el('h2', { text: it.title }));
     if (!home) c.appendChild(el('p', { 'class': 'sentence', text: it.sentence }));
     c.appendChild(linkWords(it.paragraph, it.id, i));
+    if (it.finance) c.appendChild(finBox(it.finance));
     c.appendChild(el('details', { 'class': 'aichip' }, [el('summary', { text: 'AI draft', title: it.ai_note }), el('span', { text: it.ai_note })]));
     if (it.video) {
-      var v = el('div', { 'class': 'video' }, [el('strong', { text: it.video.placeholder }),
-        el('details', {}, [el('summary', { text: 'Read the transcript text' }), renderText(it.video.transcript)])]);
-      c.appendChild(v);
+      c.appendChild(videoBox(it.video));
     }
     if (it.depth) {
       c.appendChild(el('h3', { text: 'Choose your depth' }));
@@ -144,6 +163,12 @@
         dl.appendChild(el('li', {}, [b]));
       });
       c.appendChild(dl);
+    }
+    var si = stepIndex(it.id);
+    if (si >= 0) {
+      var sb = el('button', { type: 'button', 'class': 'stepchip', text: 'Step ' + (si + 1) + ' of ' + data.thread.length + ' in the first case · all steps' });
+      sb.onclick = function () { openFrom(i, 'list~thread'); };
+      c.appendChild(sb);
     }
     var nx = nextStep(it.id);
     if (nx) {
@@ -335,9 +360,18 @@
       tr.appendChild(b);
     });
     var hb = $('thread-hero');
-    hb.setAttribute('aria-expanded', trail[1] === 'list~thread' ? 'true' : 'false');
-    hb.onclick = function () { go(['osos', 'list~thread']); };
+    
+    hb.onclick = function () { go(['osos', data.thread[0].item]); };
     $('hero').style.display = trail.length > 1 && vis === 1 ? 'none' : '';
+    if (pending) {
+      pending = false;
+      var vc = cols.querySelectorAll('.col:not(.hidden)'), last = vc[vc.length - 1], h2 = last && last.querySelector('h2');
+      if (last && trail.length > 1) {
+        if (h2) { h2.setAttribute('tabindex', '-1'); h2.focus({ preventScroll: true }); }
+        var rt = last.getBoundingClientRect();
+        if (rt.top < 70 || rt.top > innerHeight - 120) last.scrollIntoView({ block: 'start' });
+      }
+    }
     document.title = (trail.length > 1 ? title(trail[trail.length - 1]) + ' · ' : '') + 'OSOS (variant A)';
   }
   window.addEventListener('resize', (function (t) { return function () { clearTimeout(t); t = setTimeout(render, 150); }; })());
@@ -363,6 +397,7 @@
   /* ---------- start ---------- */
   fetch('../content.json').then(function (r) { return r.json(); }).then(function (d) {
     data = d;
+    (d.extras || []).forEach(function (o) { items[o.id] = o; });
     d.items.forEach(function (o) { items[o.id] = o; if (o.kind !== 'explainer' && !byGraph[o.graph_id]) byGraph[o.graph_id] = o.id; });
     $('lead').textContent = items.osos.sentence;
     trail = readHash();

@@ -3,7 +3,7 @@
   'use strict';
   var SITE = 'https://ososcience.duckdns.org', GIT = SITE + '/git/osos/osos';
   var NS = 'http://www.w3.org/2000/svg';
-  var data, items = {}, byGraph = {}, sel = 'osos', mode = { read: false, focus: false };
+  var pending = false, data, items = {}, byGraph = {}, sel = 'osos', mode = { read: false, focus: false };
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
@@ -27,7 +27,7 @@
     mode = { read: p.indexOf('read') > 0, focus: p.indexOf('focus') > 0 };
   }
   function go(id, m) {
-    m = m || {};
+    m = m || {}; pending = true;
     var h = '#/' + id + (m.read ? '/read' : '') + (m.focus ? '/focus' : '');
     if (id === 'osos' && !m.read && !m.focus) h = '#/';
     if (location.hash === h || (h === '#/' && !location.hash)) { readHash(); render(); return; }
@@ -38,7 +38,7 @@
   $('thread-hero').onclick = function () { go(data.thread[0].item); };
 
   function short(o) { return { 'wlf-propaganda': 'WLF paper', 'wlf-explainer': 'WLF explainer', 'manipulation': 'The problem', 'wlf-research-methodology': 'Methodology proposal', 'wlf-labelling': 'Labelling proposal', 'digital-democracy-iran': 'Iran proposal', 'computational-propaganda': 'Computational propaganda', 'explaining-propaganda': 'Explaining propaganda', 'video-explanations': 'Video explanations', 'digital-democracy': 'Digital democracy' }[o.id] || o.title.replace(/, the platform$/, ''); }
-  function kindName(k) { return { project: 'Project', idea: 'Idea', problem: 'Problem', proposal: 'Proposal', explainer: 'Explainer', case: 'Case' }[k] || k; }
+  function kindName(k) { return { finances: 'Costs', project: 'Project', idea: 'Idea', problem: 'Problem', proposal: 'Proposal', explainer: 'Explainer', case: 'Case' }[k] || k; }
   function shape(kind, x, y, r) {
     var s;
     if (kind === 'project') s = sv('rect', { x: x - r, y: y - r, width: 2 * r, height: 2 * r, rx: 3 });
@@ -58,14 +58,39 @@
 
   /* text */
   function renderText(text) {
-    var f = document.createDocumentFragment();
-    text.split(/\n\s*\n/).forEach(function (blk) {
-      var lines = blk.split('\n');
-      if (lines.every(function (l) { return /^- /.test(l); })) { var ul = el('ul', { 'class': 'txt' }); lines.forEach(function (l) { ul.appendChild(el('li', { text: l.slice(2) })); }); f.appendChild(ul); }
-      else if (/^> /.test(blk)) f.appendChild(el('blockquote', { text: blk.replace(/^> ?/gm, '') }));
-      else f.appendChild(el('p', { text: blk.replace(/\n/g, ' ') }));
+    var f = document.createDocumentFragment(), lines = text.split('\n'), para = [], list = null, quote = [];
+    function flush() {
+      if (para.length) { f.appendChild(el('p', { text: para.join(' ') })); para = []; }
+      if (list) { f.appendChild(list); list = null; }
+      if (quote.length) { f.appendChild(el('blockquote', { text: quote.join(' ') })); quote = []; }
+    }
+    lines.forEach(function (l) {
+      var h = /^(#{1,6})\s+(.*)$/.exec(l);
+      if (h) { flush(); f.appendChild(el(h[1].length <= 2 ? 'h3' : 'h4', { 'class': 'sub', text: h[2] })); }
+      else if (/^- /.test(l)) { if (para.length || quote.length) flush(); if (!list) list = el('ul', { 'class': 'txt' }); list.appendChild(el('li', { text: l.slice(2) })); }
+      else if (/^> ?/.test(l)) { if (para.length || list) flush(); quote.push(l.replace(/^> ?/, '')); }
+      else if (!l.trim()) flush();
+      else { if (list || quote.length) flush(); para.push(l.trim()); }
     });
+    flush();
     return f;
+  }
+  function videoBox(v) {
+    var vid = el('video', { controls: 'controls', preload: 'metadata', playsinline: 'playsinline', poster: v.poster, 'aria-label': v.title });
+    vid.appendChild(el('source', { src: v.src, type: 'video/mp4' }));
+    vid.appendChild(el('track', { kind: 'captions', src: v.vtt, srclang: 'en', label: 'English', 'default': 'default' }));
+    return el('div', { 'class': 'video' }, [vid, el('p', { 'class': 'vcap', text: v.title }),
+      el('details', {}, [el('summary', { text: 'Read the transcript' }), renderText(v.transcript)])]);
+  }
+  function finBox(f) {
+    var rows = [['So far', f.total_amount.toFixed(2) + ' ' + f.currency + ' (' + f.total_hours.toFixed(1) + ' hours)'],
+      ['This month (' + f.month + ')', f.month_amount.toFixed(2) + ' ' + f.currency], ['Paid by', f.payers.join('; ')],
+      ['Not given yet', f.unknown + ' cost' + (f.unknown === 1 ? '' : 's') + ', never guessed']];
+    var dl = el('dl', { 'class': 'fin' });
+    rows.forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
+    return el('div', { 'class': 'finbox' }, [dl, el('p', { 'class': 'ainote', text: f.estimate_note + ' Data of ' + f.generated_at.slice(0, 10) + '.' }),
+      el('div', { 'class': 'btns' }, [el('a', { href: f.ledger_url, target: '_blank', rel: 'noopener', text: 'The full ledger of this project ↗' }),
+        el('a', { href: f.per_task_url, target: '_blank', rel: 'noopener', text: 'Cost per task ↗' })])]);
   }
 
   /* the card */
@@ -77,8 +102,8 @@
     c.appendChild(el('details', { 'class': 'chip' }, [el('summary', { text: 'AI draft', title: it.ai_note }), el('span', { text: it.ai_note })]));
     c.appendChild(el('div', { text: '' }));
     c.appendChild(renderText(it.paragraph));
-    if (it.video) c.appendChild(el('div', { 'class': 'video' }, [el('strong', { text: it.video.placeholder }),
-      el('details', {}, [el('summary', { text: 'Read the transcript text' }), renderText(it.video.transcript)])]));
+    if (it.finance) c.appendChild(finBox(it.finance));
+    if (it.video) c.appendChild(videoBox(it.video));
     var a = el('div', { 'class': 'actions' });
     var nx = nextStep(it.id);
     if (nx) {
@@ -201,6 +226,12 @@
   function render() {
     if (!data) return;
     tabs(); card(); listUi(); mapUi();
+    if (pending) {
+      pending = false;
+      var cd = $('card'), rt = cd.getBoundingClientRect();
+      if (rt.top < 70 || rt.top > innerHeight - 120) cd.scrollIntoView({ block: 'start' });
+      var h2 = cd.querySelector('h2'); if (h2) { h2.setAttribute('tabindex', '-1'); h2.focus({ preventScroll: true }); }
+    }
     document.title = (sel === 'osos' ? '' : short(items[sel]) + ' · ') + 'OSOS (variant B)';
   }
   window.addEventListener('resize', (function (t) { return function () { clearTimeout(t); t = setTimeout(mapUi, 150); }; })());
@@ -221,7 +252,7 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.search')) res.hidden = true; });
 
   fetch('../content.json').then(function (r) { return r.json(); }).then(function (d) {
-    data = d; d.items.forEach(function (o) { items[o.id] = o; });
+    data = d; (d.extras || []).forEach(function (o) { items[o.id] = o; }); d.items.forEach(function (o) { items[o.id] = o; });
     $('lead').textContent = items.osos.sentence;
     readHash(); render();
   }).catch(function () { $('card').textContent = 'The content file could not be loaded. Try ' + SITE + '/en/'; });

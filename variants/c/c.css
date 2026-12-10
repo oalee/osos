@@ -80,3 +80,10 @@ h2.h{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
   .tabs button{padding:8px 12px}
   .bar .note{display:none}
 }
+.video video{width:100%;display:block;border-radius:8px;background:#000;aspect-ratio:16/9}
+.video .vcap{font-size:13px;color:var(--muted);margin:6px 0 4px}
+.body .sub{font-size:16px;margin:14px 0 4px}
+.finbox{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--panel)}
+.fin{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}.fin dt{color:var(--muted)}.fin dd{margin:0;font-weight:600}
+.finbox .ainote{font-size:13px;color:var(--muted);margin:8px 0}
+.finbox .btns{display:flex;gap:8px;flex-wrap:wrap}.finbox .btns a{border:1px solid var(--line);border-radius:6px;padding:8px 12px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}

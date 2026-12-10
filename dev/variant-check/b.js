@@ -24,23 +24,25 @@ const sizes = { desktop: { width: 1366, height: 768 }, phone: { width: 375, heig
       const h0 = await p.evaluate(() => document.documentElement.scrollHeight);
       ok(h0 <= 3 * vp.height, `${tag} home height ${h0} <= ${3 * vp.height}`);
       await p.screenshot({ path: `/out/shot-${name}-${scheme}-home.png` });
+      const titleVisible = async (tg, what) => ok(await p.evaluate(() => { const r = document.querySelector('#card h2').getBoundingClientRect(); return r.top >= document.querySelector('.top').getBoundingClientRect().bottom - 2 && r.bottom <= innerHeight; }), `${tg} card title visible after ${what}`);
+      const hasVideo = async (tg, what) => { const v = card().locator('video'); ok(await v.count() === 1 && await v.locator('track[kind=captions]').count() === 1 && /p4-best-en\.mp4/.test(await v.locator('source').getAttribute('src')) && await v.getAttribute('poster') !== null, `${tg} ${what} has video + captions track + poster`); ok(/propaganda/i.test(await card().locator('.video details').evaluate(e => e.textContent)), `${tg} ${what} transcript below`); };
       await click(p.locator('#thread-hero'));
-      ok(/organised campaigns|manipulate/i.test(await card().innerText()), tag + ' t2 problem');
-      await click(card().locator('.btn.next'));
-      ok(/proposal/i.test(await card().locator('.k').innerText()), tag + ' t2 proposal');
-      await click(card().locator('.btn.next'));
-      ok(/Video coming: script and storyboard/.test(await card().innerText()), tag + ' t3 video slot');
-      await click(card().locator('.btn.next'));
-      ok(/Deliberate, systematic|push people towards/.test(await card().innerText()), tag + ' t3 propaganda');
-      await click(card().locator('.btn.next'));
-      ok(/Woman Life Freedom/.test(await card().innerText()), tag + ' t4 paper');
+      ok(/organised campaigns|manipulate/i.test(await card().innerText()), tag + ' t2 problem'); await titleVisible(tag, 'hero');
+      await click(card().locator('.btn.next')); ok(/proposal/i.test(await card().locator('.k').innerText()), tag + ' t2 proposal'); await titleVisible(tag, 'next 1');
+      await click(card().locator('.btn.next')); await hasVideo(tag, 'explainer step'); await titleVisible(tag, 'next 2');
+      await click(card().locator('.btn.next')); ok(/Deliberate, systematic|push people towards/.test(await card().innerText()), tag + ' t3 propaganda'); await titleVisible(tag, 'next 3');
+      await click(card().locator('.btn.next')); ok(/Computational propaganda/.test(await card().locator('h2').innerText()), tag + ' t3 studied on Twitter (not skipped)'); await titleVisible(tag, 'next 4');
+      await click(card().locator('.btn.next')); ok(/Woman Life Freedom/.test(await card().innerText()), tag + ' t4 paper'); await hasVideo(tag, 'paper step'); await titleVisible(tag, 'next 5');
+      ok(clicks <= 6, `${tag} clicks for tasks 1-4: ${clicks} (<= 6)`);
       await click(card().locator('.btn.primary'));
       ok(/choose your depth/i.test(await card().innerText()), tag + ' t4 depth choice after Open project');
-      // clicks counted incl. Open project -> subtract it for the 6-click budget check
-      ok(clicks - 1 <= 6, `${tag} clicks for tasks 1-4: ${clicks - 1} (+1 optional Read) (<= 6)`);
+      ok(await card().locator('h3, h4', { hasText: /^#/ }).count() === 0 && !/(^|\n)#{2,} /.test(await card().innerText()), tag + ' no raw ### headings in the opened project');
       await p.screenshot({ path: `/out/shot-${name}-${scheme}-paper.png` });
-      await card().locator('.btn.next').click(); await p.waitForTimeout(200);
-      ok(/label/i.test(await card().innerText()) && await card().locator('.btn.next[href$="/en/finances/"]').count() === 1, tag + ' t5 next proposal + finances');
+      await p.goto(BASE + '#/wlf-propaganda'); await p.waitForSelector('#card h2');
+      await click(card().locator('.btn.next')); ok(/label/i.test(await card().innerText()), tag + ' t5 next proposal');
+      await click(card().locator('.btn.next')); await titleVisible(tag, 'next to finances');
+      ok(/135\.38/.test(await card().locator('.finbox').innerText()), tag + ' t5 finances totals inline');
+      ok((await card().locator('.finbox a').first().getAttribute('href')).endsWith('/en/finances/#fin-wlf-propaganda'), tag + ' finances link');
       // focus view on the map
       await p.goto(BASE + '#/propaganda/focus'); await p.waitForSelector('#card h2');
       if (name === 'phone') await p.locator('#tabs button', { hasText: 'Map' }).click();

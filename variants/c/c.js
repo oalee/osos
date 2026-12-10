@@ -11,7 +11,7 @@
     (kids || []).forEach(function (c) { e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return e;
   }
-  var KINDS = { project: 'Project', idea: 'Idea', problem: 'Problem', proposal: 'Proposal', explainer: 'Explainer' };
+  var KINDS = { finances: 'Cost', project: 'Project', idea: 'Idea', problem: 'Problem', proposal: 'Proposal', explainer: 'Explainer' };
 
   var themeBtn = $('theme');
   function setTheme(t) { document.documentElement.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark'; try { localStorage.setItem('osos-variant-theme', t); } catch (e) {} }
@@ -29,7 +29,7 @@
     if (location.hash === h || (h === '#/' && !location.hash)) { readHash(); render(); return; }
     location.hash = h;
   }
-  window.addEventListener('hashchange', function () { readHash(); render(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', function () { readHash(); render(); window.scrollTo(0, 0); var h1 = document.querySelector('.doc h1'); if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); } });
   $('brand').addEventListener('click', function (e) { e.preventDefault(); go(null); });
 
   function nextStep(id) {
@@ -40,14 +40,39 @@
     return null;
   }
   function renderText(text) {
-    var f = document.createDocumentFragment();
-    text.split(/\n\s*\n/).forEach(function (blk) {
-      var lines = blk.split('\n');
-      if (lines.every(function (l) { return /^- /.test(l); })) { var ul = el('ul', { 'class': 'txt' }); lines.forEach(function (l) { ul.appendChild(el('li', { text: l.slice(2) })); }); f.appendChild(ul); }
-      else if (/^> /.test(blk)) f.appendChild(el('blockquote', { text: blk.replace(/^> ?/gm, '') }));
-      else f.appendChild(el('p', { text: blk.replace(/\n/g, ' ') }));
+    var f = document.createDocumentFragment(), lines = text.split('\n'), para = [], list = null, quote = [];
+    function flush() {
+      if (para.length) { f.appendChild(el('p', { text: para.join(' ') })); para = []; }
+      if (list) { f.appendChild(list); list = null; }
+      if (quote.length) { f.appendChild(el('blockquote', { text: quote.join(' ') })); quote = []; }
+    }
+    lines.forEach(function (l) {
+      var h = /^(#{1,6})\s+(.*)$/.exec(l);
+      if (h) { flush(); f.appendChild(el(h[1].length <= 2 ? 'h3' : 'h4', { 'class': 'sub', text: h[2] })); }
+      else if (/^- /.test(l)) { if (para.length || quote.length) flush(); if (!list) list = el('ul', { 'class': 'txt' }); list.appendChild(el('li', { text: l.slice(2) })); }
+      else if (/^> ?/.test(l)) { if (para.length || list) flush(); quote.push(l.replace(/^> ?/, '')); }
+      else if (!l.trim()) flush();
+      else { if (list || quote.length) flush(); para.push(l.trim()); }
     });
+    flush();
     return f;
+  }
+  function videoBox(v) {
+    var vid = el('video', { controls: 'controls', preload: 'metadata', playsinline: 'playsinline', poster: v.poster, 'aria-label': v.title });
+    vid.appendChild(el('source', { src: v.src, type: 'video/mp4' }));
+    vid.appendChild(el('track', { kind: 'captions', src: v.vtt, srclang: 'en', label: 'English', 'default': 'default' }));
+    return el('div', { 'class': 'video' }, [vid, el('p', { 'class': 'vcap', text: v.title }),
+      el('details', {}, [el('summary', { text: 'Read the transcript' }), renderText(v.transcript)])]);
+  }
+  function finBox(f) {
+    var rows = [['So far', f.total_amount.toFixed(2) + ' ' + f.currency + ' (' + f.total_hours.toFixed(1) + ' hours)'],
+      ['This month (' + f.month + ')', f.month_amount.toFixed(2) + ' ' + f.currency], ['Paid by', f.payers.join('; ')],
+      ['Not given yet', f.unknown + ' cost' + (f.unknown === 1 ? '' : 's') + ', never guessed']];
+    var dl = el('dl', { 'class': 'fin' });
+    rows.forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
+    return el('div', { 'class': 'finbox' }, [dl, el('p', { 'class': 'ainote', text: f.estimate_note + ' Data of ' + f.generated_at.slice(0, 10) + '.' }),
+      el('div', { 'class': 'btns' }, [el('a', { href: f.ledger_url, target: '_blank', rel: 'noopener', text: 'The full ledger of this project ↗' }),
+        el('a', { href: f.per_task_url, target: '_blank', rel: 'noopener', text: 'Cost per task ↗' })])]);
   }
   function chip(it) { return el('details', { 'class': 'chip' }, [el('summary', { text: 'AI draft', title: it.ai_note }), el('span', { text: it.ai_note })]); }
 
@@ -57,9 +82,10 @@
     var acts = el('div', { 'class': 'acts' });
     var th = el('button', { type: 'button', 'class': 'btn primary', id: 'thread-hero', text: 'The first case: problem to paper' });
     th.onclick = function () { go(data.thread[0].item); };
-    var op = el('button', { type: 'button', 'class': 'btn', id: 'open-project', text: 'Open a project' });
+    var op = el('button', { type: 'button', 'class': 'btn', id: 'open-project', text: 'Projects' });
     op.onclick = function () { filter = 'project'; render(); document.querySelector('.worklist').scrollIntoView(); };
     acts.appendChild(th); acts.appendChild(op);
+    acts.appendChild(el('a', { 'class': 'btn', id: 'start-project', href: SITE + '/en/start-a-project/', target: '_blank', rel: 'noopener', title: 'Opening a project is not open to visitors yet; this page says how it will work', text: 'Start a project ↗' }));
     app.appendChild(el('div', { 'class': 'intro' }, [el('div', {}, [el('h1', { text: 'OSOS: Open Source Open Science' }), el('p', { text: items.osos.sentence })]), acts]));
     var work = el('div', { 'class': 'work' });
     var f = el('nav', { 'class': 'filters', 'aria-label': 'Filter by kind' }, [el('h2', { text: 'Show' })]);
@@ -115,8 +141,8 @@
     b.appendChild(el('p', { 'class': 'lead', text: it.sentence }));
     b.appendChild(chip(it));
     b.appendChild(renderText(it.paragraph));
-    if (it.video) b.appendChild(el('div', { 'class': 'video' }, [el('strong', { text: it.video.placeholder }),
-      el('details', {}, [el('summary', { text: 'Read the transcript text' }), renderText(it.video.transcript)])]));
+    if (it.finance) b.appendChild(finBox(it.finance));
+    if (it.video) b.appendChild(videoBox(it.video));
     var nx = nextStep(it.id);
     if (nx) {
       var n = nx.item ? el('button', { type: 'button', 'class': 'next' }) : el('a', { href: nx.url, 'class': 'next' });
@@ -235,6 +261,6 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.search')) res.hidden = true; });
 
   fetch('../content.json').then(function (r) { return r.json(); }).then(function (d) {
-    data = d; d.items.forEach(function (o) { items[o.id] = o; }); readHash(); render();
+    data = d; (d.extras || []).forEach(function (o) { items[o.id] = o; }); d.items.forEach(function (o) { items[o.id] = o; }); readHash(); render();
   }).catch(function () { app.textContent = 'The content file could not be loaded. Try ' + SITE + '/en/'; });
 })();

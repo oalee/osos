@@ -35,10 +35,10 @@ built_from:
 - **Source:** wlf-explainer.md ("What happened online?").
 
 ## Scene 4: What we did
-- **Narration:** We looked at tweets that used three Persian phrases from the movement. Then we collected everything those users had tweeted. In the end: about 465 thousand people and about one billion tweets. A computer grouped people by the hashtags they used. We sorted the hashtags by the side they point to: the Islamic Republic, the Monarchy, or the MEK, an opposition group.
+- **Narration:** We looked at tweets that used three Persian phrases from the movement. Then we collected everything those users had tweeted. In the end: about 465 thousand people and about one billion tweets. A computer grouped people by the hashtags they used. We sorted the hashtags by the side they point to: the Islamic Republic, the Monarchy, or the MEK, an opposition group. Together these three groups were only about eight percent of the users. The rest were not placed in any group.
 - **On-screen:** 465 thousand users, one billion tweets
-- **Visual idea:** Numbers count up. Then dots split into three coloured clusters, labelled with the three sides.
-- **Source:** wlf-explainer.md ("What did the study look at, and how?").
+- **Visual idea:** The user count, then four bars on one 0 to 100 percent scale: three small coloured bars and one long grey bar, the rest (92.2 percent).
+- **Source:** wlf-explainer.md ("What did the study look at, and how?" and "What did it find?"; the rest is 100 minus 4.1, 3.5 and 0.2).
 
 ## Scene 5: What we found
 - **Narration:** After Mahsa Amini's death, all three groups became more active, and used harsher hashtags, like ones that begin with death to. Everyone used the Mahsa Amini hashtag, but each group added its own message. The Islamic Republic group used many look-alike spellings of it, which can water down the real movement. And all three groups used the same tricks: slogans, flag-waving, loaded words and name-calling.

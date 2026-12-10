@@ -1,0 +1,13 @@
+{
+  "note": "The first case, in reading order. One list for every variant: the step list and every 'Next step' read it. item = an id from content.json; url = a link out; side = left out of 'Next'; finances = the step shows the WLF totals.",
+  "steps": [
+    {"id": "problem", "step": "Problem", "item": "manipulation"},
+    {"id": "proposal", "step": "Proposal", "item": "wlf-research-methodology"},
+    {"id": "video", "step": "Video and plain explanation", "item": "wlf-explainer"},
+    {"id": "prereq-propaganda", "step": "Prerequisite: what is propaganda?", "item": "propaganda"},
+    {"id": "prereq-twitter", "step": "Prerequisite: how is it studied on Twitter?", "item": "computational-propaganda"},
+    {"id": "paper", "step": "The paper, at the depth you choose", "item": "wlf-propaganda"},
+    {"id": "next", "step": "This research continues", "item": "wlf-labelling"},
+    {"id": "finances", "step": "What it costs", "item": "finances"}
+  ]
+}

@@ -202,5 +202,33 @@
   "status": "failed",
   "ticket": "j4",
   "what": "Editor online at /edit/ was blocked by the agent safety check; waiting for the author's explicit OK (A-016)"
+ },
+ {
+  "time": "2026-12-10T20:08:37+01:00",
+  "who": "fable",
+  "status": "done",
+  "what": "Review: picks for all options, top 10 defects, migration plan",
+  "link": "doc:docs/REVIEW-2026-12-10.md"
+ },
+ {
+  "time": "2026-12-10T20:08:39+01:00",
+  "who": "builder-video",
+  "status": "closed",
+  "ticket": "O-011",
+  "what": "fixing P4 scene 4 scale (true 0-100%)",
+  "ended": "2026-12-10T20:17:41+01:00"
+ },
+ {
+  "time": "2026-12-10T20:14:13+01:00",
+  "who": "builder-variants",
+  "status": "done",
+  "what": "Variants A/B/C: real video with captions, thread from one file (8 steps), finances totals inline, title scrolled into view, raw ### headings rendered, front-page first-case button"
+ },
+ {
+  "time": "2026-12-10T20:17:41+01:00",
+  "who": "builder-video",
+  "status": "done",
+  "ticket": "O-011",
+  "what": "P4 scene 4 fixed: true 0-100% scale with 'Not in any group 92.2%'; timeline gap marked"
  }
 ]
