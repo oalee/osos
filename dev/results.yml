@@ -1,0 +1,14 @@
+# Results of tickets: ticket id -> links (screenshots, reports, live pages). Shown in the ticket detail and in architecture panels.
+# url forms: "doc:<repo path>.md" (opens in the dashboard viewer), "dev/shots/<name>.png" (enlarge), or http(s) URL.
+# Links in a ticket's note (docs/..., trial/..., dev/shots/...png, https://...) are detected automatically.
+u1:
+  - {label: "Map variant A", url: dev/shots/map-a.png}
+  - {label: "Map variant B", url: dev/shots/map-b.png}
+  - {label: "Map variant C", url: dev/shots/map-c.png}
+  - {label: "Open the map", url: "https://ososcience.duckdns.org/explore/#/map"}
+p5:
+  - {label: "Dev dashboard", url: "http://127.0.0.1:8090"}
+j1:
+  - {label: "Journey of the WLF thread", url: "doc:docs/JOURNEY-WLF.md"}
+d2:
+  - {label: "Bake-off README", url: "doc:bakeoff/README.md"}

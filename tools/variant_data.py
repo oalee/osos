@@ -23,22 +23,45 @@ P = "site/projects/"
 ITEMS = [
     dict(id="osos", node="osos", file=P + "osos/osos-overview.md", kind="project", sentence="graph",
          paragraph="qa:what-is-osos", more=[P + "osos/osos-explainer.md", P + "osos/osos-method.md"]),
-    dict(id="open-science", node="topic/open-science", file="site/wiki/wiki-open-science.md", kind="idea"),
-    dict(id="open-source", node="topic/open-source", file="site/wiki/wiki-open-source.md", kind="idea"),
-    dict(id="propaganda", node="topic/propaganda", file="site/wiki/wiki-propaganda.md", kind="idea"),
-    dict(id="democracy", node="topic/democracy", file="site/wiki/wiki-democracy.md", kind="idea"),
+    # the first real thread (docs/JOURNEY-WLF.md): problem -> proposal -> video -> prerequisites -> paper -> next proposal
     dict(id="manipulation", node="bug/manipulation", file="site/map/graph.yml", kind="problem"),
-    dict(id="digital-democracy", node="topic/digital-democracy", file="site/wiki/wiki-digital-democracy.md", kind="idea"),
-    dict(id="vtaiwan", node="case/vtaiwan", file="site/map/graph.yml", kind="case"),
-    dict(id="wlf-propaganda", node="wlf-propaganda", file=P + "wlf-propaganda/wlf-overview.md", kind="project",
-         sentence="graph", more=[P + "wlf-propaganda/wlf-method.md"]),
+    dict(id="wlf-research-methodology", node="proposal/wlf-research-methodology", file="site/proposals/wlf-research-methodology.md",
+         kind="proposal", sentence="graph", more=["site/proposals/wlf-research-methodology-explanation.md"]),
     dict(id="wlf-explainer", node="wlf-propaganda", file=P + "wlf-propaganda/wlf-explainer.md", kind="explainer",
-         title="Explainer: propaganda around Woman Life Freedom", sentence="lead", paragraph="first-section"),
-    dict(id="video-explanations", node="video-explanations", file=P + "video-explanations/video-explanations.md",
-         kind="project", sentence="graph", more=[P + "video-explanations/video-explanations-explanation.md"]),
+         title="Explainer: propaganda around Woman Life Freedom", sentence="lead", paragraph="first-section", video=True),
+    dict(id="propaganda", node="topic/propaganda", file="site/wiki/wiki-propaganda.md", kind="idea"),
+    dict(id="computational-propaganda", node="topic/computational-propaganda", file="site/wiki/wiki-computational-propaganda.md", kind="idea"),
+    dict(id="wlf-propaganda", node="wlf-propaganda", file=P + "wlf-propaganda/wlf-overview.md", kind="project",
+         sentence="graph", more=[P + "wlf-propaganda/wlf-method.md"], video=True, depth=True),
+    dict(id="wlf-labelling", node="proposal/wlf-labelling", file="site/proposals/wlf-labelling.md",
+         kind="proposal", sentence="graph", more=["site/proposals/wlf-labelling-explanation.md"]),
+    dict(id="digital-democracy-iran", node="proposal/digital-democracy-iran", file="site/proposals/digital-democracy-iran.md",
+         kind="proposal", sentence="graph", more=["site/proposals/digital-democracy-iran-explanation.md"]),
+    dict(id="digital-democracy", node="topic/digital-democracy", file="site/wiki/wiki-digital-democracy.md", kind="idea"),
     dict(id="explaining-propaganda", node="explaining-propaganda", file=P + "explaining-propaganda/explaining-propaganda.md",
          kind="project", sentence="graph", more=[P + "explaining-propaganda/explaining-propaganda-explanation.md"]),
+    dict(id="video-explanations", node="video-explanations", file=P + "video-explanations/video-explanations.md",
+         kind="project", sentence="graph", more=[P + "video-explanations/video-explanations-explanation.md"]),
 ]
+# the thread, in reading order (labels are interface words; every target is an item above or a link out)
+THREAD = [
+    dict(step="Problem", item="manipulation"),
+    dict(step="Proposal", item="wlf-research-methodology"),
+    dict(step="Video and plain explanation", item="wlf-explainer"),
+    dict(step="Prerequisite: what is propaganda?", item="propaganda"),
+    dict(step="Prerequisite: how is it studied on Twitter?", item="computational-propaganda", side=True),
+    dict(step="The paper, at the depth you choose", item="wlf-propaganda"),
+    dict(step="This research continues", item="wlf-labelling"),
+    dict(step="What it costs", url="/en/finances/", note="The public ledger is being built."),
+]
+DEPTH = [
+    dict(label="Overview", item="wlf-propaganda"),
+    dict(label="Plain explanation", item="wlf-explainer"),
+    dict(label="Full paper", url="/en/wlf-paper/"),
+    dict(label="Method", url="/en/wlf-method/"),
+    dict(label="Data and code", url="/en/wlf-data/"),
+]
+VIDEO_PLACEHOLDER = "Video coming: script and storyboard"
 SKIP_HEADINGS = {"read on", "what you will find", "go deeper", "connections in osos", "in plain words", "summary"}
 KIND_ORDER = ["project", "topic", "bug", "case-study", "idea", "question", "claim", "proposal", "work"]
 MAX_SECTIONS, MAX_PARAS, MAX_NEIGHBOURS = 6, 3, 12
@@ -47,7 +70,7 @@ MAX_SECTIONS, MAX_PARAS, MAX_NEIGHBOURS = 6, 3, 12
 # ---------- text helpers ----------
 def clean(t):
     t = re.sub(r"\[\[?([^\]]*)\]\]?\([^)]*\)", r"\1", t)          # [text](url) -> text
-    t = re.sub(r"\[(C\d+|X\d+)\]", "", t)                             # claim markers
+    t = re.sub(r"\s*\[(C\d+|X\d+)\]", "", t)                             # claim markers
     t = re.sub(r"\*\*(.+?)\*\*", r"\1", t)
     t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\1", t)
     t = t.replace("\\$", "$").replace("`", "")
@@ -299,8 +322,14 @@ def build_item(spec, g, nodes, qas, item_nodes):
         srcs.append(dict(title=gn["title"], url=gn["source_url"]))
     if not sentence:
         sentence = first_sentence(paragraph)
+    extra = {}
+    if spec.get("video"):
+        tr = [paragraph] + [x["text"] for x in sections[:1]]
+        extra["video"] = dict(placeholder=VIDEO_PLACEHOLDER, transcript=clean("\n\n".join(t for t in tr if t)))
+    if spec.get("depth"):
+        extra["depth"] = DEPTH
     return dict(
-        id=spec["id"], title=title, kind=spec["kind"], sentence=sentence, paragraph=paragraph,
+        **extra, id=spec["id"], title=title, kind=spec["kind"], sentence=sentence, paragraph=paragraph,
         ai_note=ai_note, sections=sections[:MAX_SECTIONS], sources=dedupe(srcs),
         neighbours=neighbours(g, nodes, nid, item_nodes), projects=nearby_projects(g, nodes, nid),
         file=file, changed=git_date(file), graph_id=nid,
@@ -316,7 +345,8 @@ def build():
     # a neighbour that is one of the 12 items gets the item id, so the app can open it
     by_node = {}
     for it in items:
-        by_node.setdefault(it["graph_id"], it["id"])
+        if it["kind"] != "explainer":
+            by_node.setdefault(it["graph_id"], it["id"])
     for it in items:
         for n in it["neighbours"]:
             n["item"] = by_node.get(n["id"], "")
@@ -324,7 +354,7 @@ def build():
         for n in it["neighbours"]:
             if not n["item"]:
                 n["item"] = "-"      # not one of the 12: link out to the current site
-    return dict(generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    return dict(thread=THREAD, generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 note="Text copied from existing OSOS pages; AI drafts, not reviewed by a person. Built by tools/variant_data.py.",
                 items=items)
 
@@ -356,6 +386,10 @@ def check(data):
             for k in ("id", "title", "type"):
                 if empty(n.get(k)):
                     bad.append(f"{it['id']}: neighbours[{i}].{k} is empty")
+        if "video" in it:
+            for k in ("placeholder", "transcript"):
+                if empty(it["video"].get(k)):
+                    bad.append(f"{it['id']}: video.{k} is empty")
         if it.get("paragraph") and words(it["paragraph"]) > 150:
             bad.append(f"{it['id']}: paragraph has {words(it['paragraph'])} words (max 150)")
         if it.get("file") and not os.path.exists(os.path.join(ROOT, it["file"])):

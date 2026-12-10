@@ -255,4 +255,10 @@
   options:
   - label: Numbers in the note
   - label: Show hours only, no money yet
-  status: open
+  status: answered
+  answer:
+    choice:
+    - Numbers in the note
+    note: 5600 per month for a 40 h/week contract; role R&D (author, in chat 2026-12-10). Currency assumed EUR until confirmed.
+      Subscription and server costs not given yet.
+    date: '2026-12-10'

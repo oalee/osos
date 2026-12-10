@@ -25,9 +25,9 @@
     cons:
     - Columns need care on a phone
     - Small map only
-    state: idea
-    url: https://ososcience.duckdns.org/variants/a/
-    screenshot: null
+    state: ready
+    url: http://127.0.0.1:8121/a/
+    screenshot: variant-a-desktop-light-paper.png
   - id: map-of-what-is-here
     name: B. The map of what is here
     summary: The home is a small map of the projects and the topics that have an article (15 to 25 nodes). A click opens a
