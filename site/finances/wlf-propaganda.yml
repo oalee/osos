@@ -5,5 +5,5 @@ project: wlf-propaganda
 title: Woman Life Freedom propaganda research
 page: wlf-overview
 entries:
-  - {date: "2026-12-01", kind: subscription, item: "Claude subscription (shared with other projects)", amount: null, currency: null, period: month, source: "not given yet; the author states the real price", estimate: false}
+  - {date: "2026-12-01", kind: subscription, item: "Claude subscription (counted once under the OSOS platform)", amount: 0, currency: EUR, period: month, source: "The shared subscription is counted in the OSOS platform ledger, not twice", estimate: false}
   - {date: "2026-12-01", kind: server, item: "Home server electricity and internet (shared)", amount: null, currency: null, period: month, source: "not given yet; the author states the real cost", estimate: false}
