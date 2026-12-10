@@ -94,7 +94,18 @@
       sec.appendChild(el('p', { 'class': 'plain' }, [cb]));
     }
     var foot = el('div', { 'class': 'pfoot' });
-    var say = el('a', { href: '#say:' + p.id, 'class': 'say', text: 'Say something' });
+    var say = el('button', { type: 'button', 'class': 'say', 'aria-expanded': 'false', text: 'Say something about this' }), box = null;
+    say.onclick = function () {
+      if (!box) { box = window.OSOSsay.form({ project: C.project, part: p.id, label: p.title }); sec.insertBefore(box, foot); }
+      else { box.hidden = !box.hidden; }
+      say.setAttribute('aria-expanded', box.hidden ? 'false' : 'true');
+    };
+    var ms = (C.messages || []).filter(function (m) { return m.part === p.id; });
+    if (ms.length) {
+      var ul = el('ul', { 'class': 'msgs', 'aria-label': 'Messages from readers' });
+      ms.forEach(function (m) { ul.appendChild(el('li', {}, [el('span', { 'class': 'mwho', text: (m.name || 'A reader') + ' · ' + m.date + ' · ' + ({ wrong: 'Something is wrong', build: 'Wants to build on this' }[m.kind] || 'A remark') }), m.text])); });
+      sec.appendChild(ul);
+    }
     foot.appendChild(say);
     foot.appendChild(el('span', { 'class': 'plinks' }, [
       el('a', { href: FORGE + '/commits/branch/main/paper/case.yml', target: '_blank', rel: 'noopener', text: 'History' }), ' · ',
@@ -179,14 +190,13 @@
     var h = a.getAttribute('href').slice(1);
     if (isDepth(h)) { e.preventDefault(); nav(h); }
   });
-  function isDepth(h) { return /^(\d|A)\.\d+$/.test(h) || /^(doc:|say:|cost$)/.test(h); }
+  function isDepth(h) { return /^(\d|A)\.\d+$/.test(h) || /^(doc:|cost$)/.test(h); }
 
   function show(h) {
     if (!h) { closePanel(true); return; }
     var m;
     if ((m = /^(\d|A)\.(\d+)$/.exec(h))) { showPaper(m[1] === 'A' ? 'wlf-paper-8' : 'wlf-paper-' + m[1], 'd-' + (m[1] === 'A' ? 'wlf-paper-8' : 'wlf-paper-' + m[1]) + '-p' + m[2], 'Paper, paragraph ' + h); }
     else if (h === 'cost') showCost();
-    else if (/^say:/.test(h)) showSay(h.slice(4));
     else if ((m = /^doc:([\w-]+)(?::(.+))?$/.exec(h))) showDoc(m[1], m[2]);
     else {
       closePanel(true);
@@ -198,12 +208,6 @@
     b.appendChild(el('a', { href: it.site_url, text: 'Open this page on its own' }));
     b.appendChild(el('a', { href: 'https://ososcience.duckdns.org/git/osos/' + (/^wlf-(paper|method|data)/.test(it.id) ? 'wlf-propaganda' : 'osos') + '/commits/branch/main/' + (/^wlf-(paper|method|data)/.test(it.id) ? 'paper/' + it.file.split('/').pop() : it.file), target: '_blank', rel: 'noopener', text: 'History' }));
     return b;
-  }
-
-  function showSay(partId) {
-    var p = parts.filter(function (x) { return x.id === partId; })[0];
-    openUI('Say something' + (p ? ' about “' + p.title + '”' : ''));
-    pbody.appendChild(el('p', { 'class': 'big', text: 'Coming next: a box to write to the author. Nothing is sent yet.' }));
   }
 
   function showCost() {
@@ -321,7 +325,7 @@
       })(n);
       pbody.appendChild(ul);
       pbody.appendChild(el('p', { 'class': 'ainote', text: 'Tip: in every chapter, each paragraph has a number such as 5.86. The same numbers are in the printed paper.' }));
-      pbody.appendChild(el('div', { 'class': 'btns' }, [el('a', { href: '/en/print/', text: 'Print the paper with numbered paragraphs' })]));
+      pbody.appendChild(el('p', { 'class': 'ainote' }, [el('a', { href: '/en/print/', text: 'Print the paper' })]));
       return;
     }
     var it = items[id]; if (!it) { closePanel(true); return; }

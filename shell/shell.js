@@ -168,7 +168,7 @@
       var nb = el('button', { type: 'button', 'class': 'fbtoggle', 'aria-pressed': 'false', text: 'Show paragraph numbers' });
       nb.onclick = function () { var on = !box.classList.contains('nums'); box.classList.toggle('nums', on); nb.setAttribute('aria-pressed', on ? 'true' : 'false'); nb.textContent = on ? 'Hide paragraph numbers' : 'Show paragraph numbers'; };
       bar.appendChild(nb);
-      bar.appendChild(el('a', { 'class': 'fbtoggle', href: '/en/print/#ch' + (it.id.replace('wlf-paper-', '') === '8' ? 'A' : it.id.replace('wlf-paper-', '')), target: '_blank', rel: 'noopener', text: 'Print the paper with numbered paragraphs' }));
+      bar.appendChild(el('a', { 'class': 'fbtoggle', href: '/en/print/#ch' + (it.id.replace('wlf-paper-', '') === '8' ? 'A' : it.id.replace('wlf-paper-', '')), target: '_blank', rel: 'noopener', text: 'Print the paper' }));
     }
     body.insertBefore(bar, body.firstChild);
     var ci = CHAPTERS.indexOf(it.id);
@@ -242,46 +242,16 @@
     ['Questions', '/en/questions/'], ['All projects', '/en/projects/'], ['How it works', '/en/how-it-works/'], ['About OSOS', '/en/about-osos/']];
 
 
-  /* ---------- feedback without the editor: e-mail (A), printable paper (C), Git issue (B) ---------- */
+  /* ---------- the one message box (shell/say.js): posts to /say, no e-mail program, no account ---------- */
   var COMMIT = '';   /* filled from content.json */
   function repoOf(it) { return /^wlf-(paper|method|data)/.test(it.id) ? 'wlf-propaganda' : 'osos'; }
   function feedbackBox(it, where, opts) {
     opts = opts || {};
-    var box = el('div', { 'class': 'fb' }), uid = 'fb' + (++fbN);
-    box.appendChild(el('h4', { 'class': 'fbh', text: 'Comment on ' + where }));
-    box.appendChild(el('p', { 'class': 'ainote', text: 'Nothing is sent from this page. Each button opens your e-mail program or the Git site with your text already filled in; you press send there.' }));
-    var pn = null;
-    if (opts.para) {
-      pn = el('input', { type: 'text', id: uid + 'p', placeholder: 'for example 5.12', 'class': 'fbp', autocomplete: 'off' });
-      box.appendChild(el('label', { 'for': uid + 'p', text: 'Paragraph number (optional; show the numbers with the button above the chapter)' })); box.appendChild(pn);
-    }
-    var ta = el('textarea', { id: uid + 't', rows: '5', placeholder: 'What should change, and why?' });
-    box.appendChild(el('label', { 'for': uid + 't', text: 'Your comment' })); box.appendChild(ta);
-    var url = SITE + '/en/#/osos/' + it.id;
-    function text() {
-      var p = pn && pn.value.trim();
-      return 'About: ' + where + '\nPage: ' + url + (p ? '\nParagraph: ' + p : '') + '\nPage last changed: ' + it.changed + (COMMIT ? '\nBuild: ' + COMMIT : '') + '\n\n' + ta.value.trim() + '\n';
-    }
-    function subject() { var p = pn && pn.value.trim(); return 'OSOS comment: ' + where + (p ? ', paragraph ' + p : ''); }
-    var mail = el('a', { 'class': 'fbbtn primary', href: '#', text: 'Write an e-mail' });
-    var print = el('a', { 'class': 'fbbtn primary', href: '/en/print/', target: '_blank', rel: 'noopener', text: 'Print the paper with numbered paragraphs' });
-    var git = el('a', { 'class': 'fbbtn', href: '#', target: '_blank', rel: 'noopener', text: 'Open a Git issue' });
-    var cp = el('button', { type: 'button', 'class': 'fbbtn', text: 'Copy the text' });
-    var msg = el('span', { 'class': 'ainote', role: 'status' });
-    function refresh() {
-      mail.href = 'mailto:?subject=' + encodeURIComponent(subject()) + '&body=' + encodeURIComponent(text().slice(0, 1500));
-      git.href = SITE + '/git/osos/' + repoOf(it) + '/issues/new?title=' + encodeURIComponent(subject().slice(0, 120)) + '&body=' + encodeURIComponent(text());
-    }
-    ['input', 'change'].forEach(function (ev) { box.addEventListener(ev, refresh); }); refresh();
-    cp.onclick = function () { navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text()).then(function () { msg.textContent = ' Copied.'; }, function () { msg.textContent = ' Select the text and copy it.'; }) : (msg.textContent = ' Select the text and copy it.'); };
-    var row1 = el('div', { 'class': 'btns' }, [mail, print]);
-    box.appendChild(row1);
-    box.appendChild(el('p', { 'class': 'ainote', text: 'E-mail: the To line stays empty; type the address of the person you are writing to. Print: write the paragraph number (for example 5.12) beside each comment on the sheet at the end, and hand it back.' }));
-    box.appendChild(el('div', { 'class': 'btns' }, [git, cp, msg]));
-    box.appendChild(el('p', { 'class': 'ainote', text: 'A Git issue is public and needs an account on the OSOS Git site.' }));
+    var box = el('div', { 'class': 'fb' });
+    box.appendChild(el('h4', { 'class': 'fbh', text: 'Say something about ' + where }));
+    box.appendChild(window.OSOSsay.form({ project: repoOf(it), part: it.id, label: where, para: opts.para }));
     return box;
   }
-  var fbN = 0;
 
   function historyPane(it) {
     var p = el('div', { 'class': 'pane' });

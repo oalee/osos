@@ -510,6 +510,8 @@ def build():
     case = yaml.safe_load(open(os.path.join(ROOT, CASE_FILE), encoding="utf-8"))
     case["file"] = CASE_FILE
     case["changed"] = git_date_proj("case.yml")
+    mf = os.path.join(ROOT, "site/messages", case.get("project", "") + ".yml")      # approved messages from readers (T4): date, part, kind, text, optional name
+    case["messages"] = (yaml.safe_load(open(mf, encoding="utf-8")) or []) if os.path.exists(mf) else []
     return dict(extras=[fin] + docs, thread=THREAD, case=case, generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 note="Text copied from existing OSOS pages; AI drafts, not reviewed by a person. Built by tools/variant_data.py.",
                 items=items)

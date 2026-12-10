@@ -282,6 +282,7 @@ details.mp .body{padding:0 12px 12px}
   <section class="view" id="v-overview" role="tabpanel" aria-labelledby="t-overview"></section>
   <section class="view" id="v-results" role="tabpanel" aria-labelledby="t-results"></section>
   <section class="view" id="v-decisions" role="tabpanel" aria-labelledby="t-decisions"></section>
+  <section class="view" id="v-messages" role="tabpanel" aria-labelledby="t-messages"></section>
   <section class="view" id="v-try" role="tabpanel" aria-labelledby="t-try"></section>
   <section class="view" id="v-ask" role="tabpanel" aria-labelledby="t-ask"></section>
   <section class="view" id="v-instructions" role="tabpanel" aria-labelledby="t-instructions">
@@ -354,7 +355,7 @@ const clear = e => { while (e.firstChild) e.removeChild(e.firstChild); return e;
 
 let D = null, lastKey = "";
 const state = { rtype: "all", rticket: "", rgroup: "", rq: "", dfilter: "all", docq: "", docPath: "", cameFrom: false, tab: "overview", archSel: null, editing: new Set(), drafts: {}, phase: "", q: "" };
-const TABS = [["overview","Overview"],["results","Results"],["try","Try & compare"],["decisions","Decisions"],["instructions","Instructions"],["tickets","Tickets"],["roadmap","Roadmap"],["architecture","Architecture"],["research","Research"],["activity","Activity"]];
+const TABS = [["overview","Overview"],["results","Results"],["try","Try & compare"],["decisions","Decisions"],["messages","Messages"],["instructions","Instructions"],["tickets","Tickets"],["roadmap","Roadmap"],["architecture","Architecture"],["research","Research"],["activity","Activity"]];
 const SK = { "To do":"todo", "In progress":"prog", "Paused":"paused", "Blocked":"blocked", "Done":"done" };
 const COLS = ["To do","In progress","Paused","Blocked","Done"];
 
@@ -671,7 +672,7 @@ function renderHeader() {
   p.style.setProperty("--c", n ? "var(--prog)" : "var(--done)");
   const tabs = $("#tabs"); clear(tabs);
   TABS.forEach(([id, label]) => tabs.append(h("button", { role: "tab", id: "t-" + id, "aria-selected": String(state.tab === id), "aria-controls": "v-" + id, tabindex: state.tab === id ? 0 : -1, onclick: () => go(id), onkeydown: tabKey },
-    label)));
+    label, id === "messages" && (D.messages || []).length ? h("span", { class: "badge" }, String((D.messages || []).length)) : null)));
 }
 function tabKey(e) {
   const i = TABS.findIndex(t => t[0] === state.tab); let j = i;
@@ -1155,8 +1156,24 @@ function renderActivity() {
       h("div", { class: "card" }, h("h3", {}, "Last commits"), D.commits.length ? h("ul", { class: "plain small" }, D.commits.map(c => h("li", {}, h("code", {}, c.slice(0, 7)), " " + c.slice(7)))) : h("p", { class: "muted" }, "No Git history found."))));
 }
 
+/* ---- messages from readers (private queue; Approve writes to Git, Discard deletes) ---- */
+const KIND_LBL = { remark: "A remark", wrong: "Something is wrong", build: "Wants to build on this" };
+function renderMessages() {
+  const v = clear($("#v-messages")), ms = [...(D.messages || [])].reverse();
+  v.append(h("h2", {}, "Messages"), h("p", { class: "lead" }, "Sent from the boxes on the site. They wait here, private, until you approve one; Approve saves it in Git (site/messages/) and it shows under its part at the next build. Discard deletes it. No address or device detail is kept."));
+  if (!ms.length) { v.append(h("p", { class: "muted" }, "No message waiting.")); return; }
+  ms.forEach(m => {
+    const msg = h("span", { class: "msg", role: "status" });
+    const act = async (what) => { try { msg.className = "msg"; msg.textContent = "Saving..."; await api("/api/message/" + what, { id: m.id }); await load(true); } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } };
+    v.append(h("div", { class: "card", style: "margin-bottom:12px" },
+      h("div", { class: "row" }, h("span", { class: "pill s-prog" }, KIND_LBL[m.kind] || m.kind), h("span", { class: "muted small" }, m.time + " \u00b7 " + m.project + " \u00b7 part: " + m.part + " \u00b7 " + (m.name ? "name: " + m.name : "no name"))),
+      h("p", { style: "white-space:pre-wrap;margin:10px 0" }, m.text),
+      h("div", { class: "row" }, h("button", { class: "btn primary small", type: "button", onclick: () => act("approve") }, "Approve"), h("button", { class: "btn small", type: "button", onclick: () => act("discard") }, "Discard"), msg)));
+  });
+}
+
 /* ---- orchestration ---- */
-const renderers = { research: renderResearch, overview: renderOverview, results: renderResults, try: renderTry, decisions: renderDecisions, tickets: renderTickets, roadmap: renderRoadmap, architecture: renderArch, activity: renderActivity, instructions: renderInstructions };
+const renderers = { research: renderResearch, overview: renderOverview, results: renderResults, try: renderTry, decisions: renderDecisions, messages: renderMessages, tickets: renderTickets, roadmap: renderRoadmap, architecture: renderArch, activity: renderActivity, instructions: renderInstructions };
 const busy = id => { const a = document.activeElement; return a && a !== document.body && $("#v-" + id).contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName); };
 function renderAll(force) {
   renderHeader();

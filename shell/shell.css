@@ -289,8 +289,9 @@ body.casepage{padding-bottom:40px}
 p.plain{margin:6px 0 10px}
 p.plain .doorb{display:inline-flex}
 .pfoot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 0 4px;padding-top:8px;border-top:1px solid var(--line)}
-a.say{display:inline-flex;align-items:center;min-height:38px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);text-decoration:none;font-size:15px}
-a.say:hover{border-color:var(--accent);background:var(--accent-bg)}
+a.say,button.say{display:inline-flex;align-items:center;min-height:38px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);text-decoration:none;font-size:15px}
+a.say:hover,button.say:hover{border-color:var(--accent);background:var(--accent-bg)}
+button.say{font:inherit;font-size:15px;cursor:pointer}
 .plinks{font-size:13px;color:var(--muted)}
 .plinks a{color:var(--muted);padding:6px 2px}
 /* the phone bar */
@@ -381,3 +382,26 @@ body.panel-open{overflow:hidden}
   .firstcase h2{font-size:20px;margin-bottom:8px}
   .casebtn{padding:9px 14px}
 }
+
+/* the one message box (shell/say.js) and approved messages under a part */
+.sayform{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 14px 12px;margin:8px 0 12px}
+.sayform label{display:block;font-weight:600;margin:10px 0 4px;font-size:15px}
+.sayform .saytext{width:100%;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:42px}
+.sayform fieldset{border:0;margin:0;padding:0}
+.sayform legend{font-weight:600;font-size:15px;padding:0;margin-bottom:2px}
+.sayform label.saykind{display:flex;align-items:center;gap:10px;font-weight:400;min-height:44px;margin:0;cursor:pointer}
+.sayform .saykind input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.sayhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sayrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.saygo{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:8px 22px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
+.saygo:disabled{opacity:.6}
+.saymsg{margin:0;color:#b00020;font-size:15px}
+.sayok{margin:4px 0;font-size:17px}
+.sayoff{margin:4px 0;font-size:16px}
+.saymore{margin:8px 0 0}
+.msgs{margin:10px 0 4px;padding:0;list-style:none}
+.msgs li{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:8px 0;font-size:16px}
+.msgs .mwho{display:block;font-size:13px;color:var(--muted)}
+.sayline{font-size:15px}
+.sayline button{border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0;min-height:38px}
+@media print{.sayform,.pfoot .say{display:none}}

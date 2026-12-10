@@ -567,6 +567,7 @@ def status():
         "activity": read_activity(),
         "commits": git_log(),
         "costs": read_costs(),
+        "messages": read_messages(),
     }
 
 
@@ -603,7 +604,78 @@ def new_project(d):
     return {"ok": True, "slug": slug, "note": cfg.get("note", "")}
 
 
+# ---- reader messages (T4): the private queue is written by say/server.py outside Git; Approve copies one message to site/messages/ ----
+def say_path():
+    return Path(CFG.get("say_pending", "/home/al/claude/osos-say/pending.jsonl"))
+
+
+class _SayLock:
+    def __enter__(self):
+        import fcntl
+        self.f = open(str(say_path()) + ".lock", "a")
+        fcntl.flock(self.f, fcntl.LOCK_EX)
+
+    def __exit__(self, *a):
+        import fcntl
+        fcntl.flock(self.f, fcntl.LOCK_UN)
+        self.f.close()
+
+
+def read_messages():
+    try:
+        out = []
+        for line in say_path().read_text(encoding="utf-8").splitlines():
+            try:
+                out.append(json.loads(line))
+            except ValueError:
+                pass
+        return out
+    except FileNotFoundError:
+        return []
+
+
+def _take_message(mid):
+    """remove message mid from the queue; return it"""
+    with _SayLock():
+        rows = read_messages()
+        hit = [m for m in rows if m.get("id") == mid]
+        if not hit:
+            raise BadRequest("that message is no longer in the queue")
+        atomic_write(say_path(), "".join(json.dumps(m, ensure_ascii=False) + "\n" for m in rows if m.get("id") != mid))
+        os.chmod(say_path(), 0o600)
+        return hit[0]
+
+
+def message_discard(d):
+    _take_message(str(d.get("id", "")))
+    return {"ok": True}
+
+
+def message_approve(d):
+    mid = str(d.get("id", ""))
+    text = clean_text(d.get("text", None), "text") if d.get("text") else None
+    with _SayLock():
+        hit = [m for m in read_messages() if m.get("id") == mid]
+    if not hit:
+        raise BadRequest("that message is no longer in the queue")
+    m = hit[0]
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,59}", m.get("project", "")) or not (ROOT / "site/projects" / m["project"]).is_dir():
+        raise BadRequest("unknown project")
+    f = ROOT / "site/messages" / (m["project"] + ".yml")
+    rows = (yaml.safe_load(f.read_text(encoding="utf-8")) or []) if f.exists() else []
+    row = {"date": datetime.now().strftime("%Y-%m-%d"), "part": m["part"], "kind": m["kind"], "text": text or m["text"]}
+    if m.get("name"):
+        row["name"] = m["name"]
+    rows.append(row)
+    atomic_write(f, "# Approved messages from readers (dashboard, Messages). Shown under their part of the case at the next build.\n"
+                 + yaml.dump(rows, Dumper=Dumper, allow_unicode=True, sort_keys=False, width=110))
+    _take_message(mid)
+    return {"ok": True}
+
+
 ROUTES = {
+    "/api/message/approve": message_approve,
+    "/api/message/discard": message_discard,
     "/api/project/new": new_project,
     "/api/option": option_action,
     "/api/review": review,
