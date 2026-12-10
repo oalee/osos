@@ -239,7 +239,10 @@ def undo_option(item_id, oid, header, data, item):
         raise BadRequest("nothing to undo")
     target["undone"] = True
     if target.get("action") == "use":
-        prev = target.get("prev") or {}
+        prev = target.get("prev")
+        if prev is None:  # clicks saved before undo existed: fall back to the earlier pick
+            earlier = [e for e in fb if e is not target and e.get("action") == "use" and not e.get("undone")]
+            prev = {"current": {"option": earlier[-1]["option"], "by": "author"}, "status": "picked"} if earlier else {}
         if prev.get("current"):
             item["current"] = prev["current"]
         else:
