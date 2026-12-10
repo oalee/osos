@@ -139,10 +139,10 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
       </nav>
       {qs.length > 0 && <section class="cq" id="common-questions">
         <h2>{T.commonQuestions}</h2>
-        <ul class="qlist" lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{qs.slice(0, 5).map((q) => <li>
-          <a href={`/${lang}/questions/${q.slug}/`}><b>{q.title}</b></a> <QaBits q={q} />
-          <small class="more">{q.short}</small>
-        </li>)}</ul>
+        <ul class="qlist">{qs.slice(0, 5).map((q) => { const f = lang === 'fa' ? q.fa : null; return <li lang={lang === 'fa' ? (f ? 'fa' : 'en') : undefined} dir={lang === 'fa' ? (f ? 'rtl' : 'ltr') : undefined}>
+          <a href={`/${lang}/questions/${q.slug}/`}><b>{f?.title || q.title}</b></a> <QaBits q={q} lang={lang} />
+          <small class="more">{f?.short || q.short}</small>
+        </li>; })}</ul>
         <p class="more">{qs.length > 5 ? `${moreN(qs.length - 5)} · ` : ''}<a href={`/${lang}/questions/`}>{T.allQuestions}</a> · <a href={`/${lang}/ask/`}>{T.askAbout}</a></p>
       </section>}
       <section class="conn" id="connections">

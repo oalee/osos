@@ -1,87 +1,97 @@
 ---
 // One question: short answer first, reading setting short/full, claims with sources and counter-claims, status badge,
 // "Challenge this claim", related items. Same template for site/qa questions and for decision-answered questions (osos/Q-001).
+// Farsi: when the question file has a `fa:` draft (api.json "fa"), the page is Farsi (title, answers, claim statements, counter-claims);
+// quotes and source titles stay in their original language. Without a Farsi draft the English page is shown with a notice.
 import Base from '../layouts/Base.astro';
 import QaBits from './QaBits.astro';
-import { byId, hrefOf, recHref, KIND_LABEL, QTYPE_LABEL, EXPLORE, stats, SITE } from '../lib/data.mjs';
+import { byId, hrefOf, recHref, KIND_LABEL, EXPLORE } from '../lib/data.mjs';
+import { ui } from '../lib/ui.mjs';
 const { q, lang = 'en' } = Astro.props;
 const fa = lang === 'fa';
+const F = fa ? q.fa : null;                      // Farsi draft, if any
+const useFa = !!F;
+const Q = useFa || !fa ? ui(lang).qa : ui('en').qa;      // labels in the language of the content shown
+const T = ui(lang);
+const title = F?.title || q.title, shortA = F?.short || q.short, fullA = F?.full || q.full;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const fullHtml = (q.full || '').split(/\n\s*\n/).map((p) => '<p>' + esc(p).replace(/\[(C\d+)\]/g, (m, c) => `<sup><a class="cref" href="#claim-${c.toLowerCase()}">${c}</a></sup>`) + '</p>').join('');
-const STATUS = { open: 'Open: nobody has answered it yet', drafted: 'Drafted: only an AI draft exists; no person has checked it', answered: 'Answered: a person checked the answer', accepted: 'Accepted', contested: 'Contested', duplicate: 'Duplicate', moved: 'Moved' };
+const fullHtml = (fullA || '').split(/\n\s*\n/).map((p) => '<p>' + esc(p).replace(/\[(C\d+)\]/g, (m, c) => `<sup><a class="cref" href="#claim-${c.toLowerCase()}">${c}</a></sup>`) + '</p>').join('');
 const about = (q.asks_about || []).map((id) => byId.get(id)).filter(Boolean);
-const self = byId.get(q.id);
 const answeredBy = q.answered_by ? byId.get(q.answered_by) : null;
 const L = (p) => (p ? `/${lang}/${p}/` : `/${lang}/`);
 const decisionHref = answeredBy ? recHref(answeredBy.id, lang) : null;
+const statusKey = (Q.status[q.status] || q.status);
+const wrap = fa ? (useFa ? { lang: 'fa', dir: 'rtl' } : { lang: 'en', dir: 'ltr', style: 'text-align:left' }) : {};
+const EN = { lang: 'en', dir: 'ltr' };            // source titles, quotes and ids stay in their own language
 ---
-<Base title={q.title} lang={lang} desc={(q.short || '').slice(0, 160)} place="records" slug="questions" path={`/questions/${q.slug}/`}>
+<Base title={title} lang={lang} desc={(shortA || '').slice(0, 160)} place="records" slug="questions" path={`/questions/${q.slug}/`}>
   <main id="main" data-pagefind-body data-item={q.id}>
     <span hidden data-pagefind-filter="kind:question"></span><span hidden data-pagefind-meta={`id:${q.id}`}></span><span hidden data-pagefind-meta={`hist:${q.history_url}`}></span>
-    <div lang="en" dir="ltr" style={fa ? 'text-align:left' : ''}>
-    {fa && <p class="notice" role="status"><span lang="fa" dir="rtl">این بخش هنوز ترجمه نشده است</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
-    <p class="kind">Question · {QTYPE_LABEL[q.type] || q.type} · {q.status}</p>
-    <nav class="crumbs" data-pagefind-ignore aria-label="Path"><a href={L('')}>Home</a>{' › '}<a href={L('questions')}>Questions</a>{' › '}<span aria-current="page">{q.title}</span></nav>
-    <h1 data-pagefind-weight="10">{q.title}</h1>
-    <p class="qline"><QaBits q={q} /> <span class="more">Question status: {STATUS[q.status] || q.status}.</span></p>
+    <div {...wrap}>
+    {fa && !useFa && <p class="notice" role="status"><span lang="fa" dir="rtl">{T.untranslated || 'این بخش هنوز ترجمه نشده است'}</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
+    {useFa && <p class="notice" role="status" data-pagefind-ignore>{T.testing}</p>}
+    <p class="kind">{Q.question} · {Q.qtype[q.type] || q.type} · {statusKey.split(':')[0]}</p>
+    <nav class="crumbs" data-pagefind-ignore aria-label={Q.crumbPath}><a href={L('')}>{Q.home}</a>{' › '}<a href={L('questions')}>{Q.questions}</a>{' › '}<span aria-current="page">{title}</span></nav>
+    <h1 data-pagefind-weight="10">{title}</h1>
+    <p class="qline"><QaBits q={q} lang={useFa || !fa ? lang : 'en'} /> <span class="more">{Q.statusWord}: {statusKey}.</span></p>
     <div class="pagebar" data-pagefind-ignore>
-      <div class="seg" role="group" aria-label="Reading setting: how much of the answer to show" id="len-seg">
-        <span class="seglab">Reading setting</span>
-        <button type="button" class="btn" data-len="short" aria-pressed="false">Short</button>
-        <button type="button" class="btn" data-len="full" aria-pressed="true">Full</button>
+      <div class="seg" role="group" aria-label={Q.readingAria} id="len-seg">
+        <span class="seglab">{Q.readingSetting}</span>
+        <button type="button" class="btn" data-len="short" aria-pressed="false">{Q.short}</button>
+        <button type="button" class="btn" data-len="full" aria-pressed="true">{Q.full}</button>
       </div>
-      <a class="btn" href={q.history_url}>History</a>
-      <a class="btn" href={`${EXPLORE}#/map?focus=${q.id}`}>Map</a>
-      <a class="btn" href={L('ask')}>How asking will work</a>
+      <a class="btn" href={q.history_url}>{Q.history}</a>
+      <a class="btn" href={`${EXPLORE}#/map?focus=${q.id}`}>{Q.map}</a>
+      <a class="btn" href={L('ask')}>{Q.howAsking}</a>
     </div>
 
     <section class="shortans" aria-labelledby="short-h">
-      <h2 id="short-h">Short answer</h2>
-      <p class="lead">{q.short}</p>
-      {q.answer_status === 'ai-draft' && <p class="draftnote" data-pagefind-ignore><b>An AI draft is waiting for a person to check it.</b> Treat it as a starting point, not as a checked answer.</p>}
+      <h2 id="short-h">{Q.shortAnswer}</h2>
+      <p class="lead">{shortA}</p>
+      {q.answer_status === 'ai-draft' && <p class="draftnote" data-pagefind-ignore><b>{Q.draftBold}</b>{Q.draftRest}</p>}
     </section>
 
     <section id="full-answer" aria-labelledby="full-h">
-      <h2 id="full-h">Full answer</h2>
+      <h2 id="full-h">{Q.fullAnswer}</h2>
       <div set:html={fullHtml} />
     </section>
     <noscript><style>#full-answer[hidden]{display:block!important}</style></noscript>
 
     {answeredBy && <section class="went" data-pagefind-ignore>
-      <h2>Where the answer comes from</h2>
-      <p>This is a "how we chose" question. Its answer is a decision record: <a href={decisionHref}>{answeredBy.display_id || answeredBy.id}, {answeredBy.title}</a>. {q.answer_note}</p>
+      <h2>{Q.whereFrom}</h2>
+      <p>{Q.howWeChose} <a href={decisionHref}>{answeredBy.display_id || answeredBy.id}, {answeredBy.title}</a>. {q.answer_note}</p>
     </section>}
 
     <section id="claims" aria-labelledby="claims-h">
-      <h2 id="claims-h">Claims and sources</h2>
-      <p class="more">Each claim is one sentence with its source. Certainty is "not rated": nobody has rated how sure we are yet, and an AI never does.</p>
+      <h2 id="claims-h">{Q.claimsH}</h2>
+      <p class="more">{Q.claimsIntro}</p>
       {q.claims.map((c) => <article class="claim" id={`claim-${c.id.toLowerCase()}`}>
-        <h3><span class="cid">{c.id}</span> {c.statement}</h3>
-        <p class="src">{c.sources.length ? <>Source: {c.sources.map((s, i) => <>{i > 0 ? '; ' : ''}<a href={s.url} rel="noopener">{s.title}</a></>)}</> : 'Source: see the record'}</p>
-        {c.quote && <blockquote class="qt"><span class="more">Quote from the source:</span> “{c.quote}”</blockquote>}
-        <p class="more">Certainty: {c.certainty} · Checked by a person: {q.reviewed ? 'yes' : 'not yet'}</p>
+        <h3><span class="cid">{c.id}</span> {(F && F.claims[c.id]) || c.statement}</h3>
+        <p class="src">{c.sources.length ? <>{Q.source}: {c.sources.map((s, i) => <>{i > 0 ? '; ' : ''}<a href={s.url} rel="noopener" {...(useFa ? EN : {})}>{s.title}</a></>)}</> : Q.sourceSee}</p>
+        {c.quote && <blockquote class="qt"><span class="more">{Q.quoteFrom}</span> <q lang="en" dir="ltr">{c.quote}</q></blockquote>}
+        <p class="more">{Q.certainty}: {useFa || !fa ? (c.certainty === 'not rated' ? Q.notRated : c.certainty) : c.certainty} · {Q.checkedByPerson}: {q.reviewed ? Q.yes : Q.notYet}</p>
         {c.counter_claims.length > 0 ? <div class="cc">
-          <p class="kind">Counter-claims</p>
-          {c.counter_claims.map((x) => <p class={'con cc-' + x.status}><b>{x.id} ({x.status}).</b> {x.statement}{x.source_url && <> <a href={x.source_url} rel="noopener">{x.source_title || 'source'}</a></>}{x.reply && <><br /><span class="more">Reply: {x.reply}</span></>}</p>)}
-        </div> : <p class="more">No counter-claims recorded yet.</p>}
-        <p data-pagefind-ignore><a class="btn" href={L('contribute')}>Challenge this claim</a></p>
+          <p class="kind">{Q.counterClaims}</p>
+          {c.counter_claims.map((x) => { const fx = F?.counter_claims?.[x.id]; const rep = fx ? fx.reply : x.reply; return <p class={'con cc-' + x.status}><b>{x.id} ({x.status}).</b> {fx?.statement || x.statement}{x.source_url && <> <a href={x.source_url} rel="noopener" {...(useFa ? EN : {})}>{x.source_title || Q.sourceWord}</a></>}{rep && <><br /><span class="more">{Q.reply}: {rep}</span></>}</p>; })}
+        </div> : <p class="more">{Q.noCounter}</p>}
+        <p data-pagefind-ignore><a class="btn" href={L('contribute')}>{Q.challenge}</a></p>
       </article>)}
     </section>
 
     <section class="conn" data-pagefind-ignore>
-      <h2>Related</h2>
-      {about.length > 0 ? <ul>{about.map((a) => <li><a href={hrefOf(a.id, lang)}>{a.title}</a><span class="k">{KIND_LABEL[a.kind]}</span></li>)}</ul> : <p class="placeholder">No related items recorded.</p>}
-      <p class="more"><a href={`${EXPLORE}#/map?focus=${q.id}`}>See this question on the map</a> · <a href={L('questions')}>All questions</a> · <a href={L('faq')}>Common questions</a></p>
+      <h2>{Q.related}</h2>
+      {about.length > 0 ? <ul>{about.map((a) => <li><a href={hrefOf(a.id, lang)}>{a.title}</a><span class="k">{(useFa && T.kinds?.[a.kind]) || KIND_LABEL[a.kind]}</span></li>)}</ul> : <p class="placeholder">{Q.noRelated}</p>}
+      <p class="more"><a href={`${EXPLORE}#/map?focus=${q.id}`}>{Q.seeOnMap}</a> · <a href={L('questions')}>{Q.allQuestions}</a> · <a href={L('faq')}>{Q.commonQuestions}</a></p>
     </section>
 
     <section data-pagefind-ignore>
-      <h2>History</h2>
-      <ul class="tl">{q.history.map((h) => <li><b>{h.date}</b>{h.event}{h.by ? <span class="more"> · {h.by}</span> : ''}</li>)}</ul>
+      <h2>{Q.historyH}</h2>
+      <ul class="tl">{q.history.map((h) => <li><b>{h.date}</b> {h.event === 'drafted' ? Q.evDrafted : h.event}{h.by ? <span class="more"> · <bdi dir="ltr">{h.by}</bdi></span> : ''}</li>)}</ul>
     </section>
 
     <footer class="prov" data-pagefind-ignore>
-      <p>Answer status: {q.answer_status}. {q.made_by ? <>Drafted by {q.made_by}. </> : ''}{q.checked_by ? <>Checked by {q.checked_by} on {q.checked_on}. </> : 'Checked by a person: nobody yet. '}{q.prompt ? <>Prompt: {q.prompt}. </> : ''}Asked by: {q.asked_by}.</p>
-      <p>Question and answer are a file in Git: <a href={q.history_url}>history</a>. Question IDs here are readable slugs (<code>{q.id}</code>); whether to keep slugs or use numbers is an open decision of the author.</p>
+      <p>{Q.answerStatus}: {Q.badge[q.answer_status] || q.answer_status}. {q.made_by ? <>{Q.draftedBy} <bdi dir="ltr">{q.made_by}</bdi>. </> : ''}{q.checked_by ? <>{Q.checkedBy} {q.checked_by} {Q.on} {q.checked_on}. </> : Q.nobodyChecked + ' '}{q.prompt ? <>{Q.prompt}: <bdi dir="ltr">{q.prompt}</bdi>. </> : ''}{Q.askedBy}: <span {...(useFa ? EN : {})}>{q.asked_by}</span>.</p>
+      <p>{Q.fileInGit} <a href={q.history_url}>{Q.historyLink}</a>. <bdi dir="ltr"><code>{q.id}</code></bdi>. {Q.slugNote}</p>
     </footer>
     </div>
   </main>

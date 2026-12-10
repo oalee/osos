@@ -41,3 +41,22 @@ answers:
         quote: "Costs, donations and spending are meant to appear in a public ledger from the first euro."
 history:
   - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}
+
+# Farsi translation (AI draft, claude-sonnet-5-5): read by tools/api.py, shown on /fa/ pages. English stays the source.
+fa:
+  status: ai-draft
+  made_by: 'AI: claude-sonnet-5-5'
+  note: Farsi draft of the answer, translated from the English text in this file; no native speaker has checked it. Quotes of sources stay in their original language.
+  date: '2026-12-10'
+  title: چه کسی هزینه‌ی اوسوس را می‌پردازد؟
+  short: فعلاً نویسنده می‌پردازد. قرار است هزینه‌ها عمومی باشند، برای هر پروژه، و زمان نویسنده به‌صورت کار بی‌مزد نشان داده شود. یک دفتر کل عمومی برنامه‌ریزی شده اما هنوز منتشر نشده است.
+  full: |
+    طرح می‌گوید همه‌ی هزینه‌ها عمومی‌اند، برای هر پروژه و در مجموع، و نویسنده فعلاً هزینه‌ی پروژه‌ها را می‌پردازد [C1].
+
+    زمان نویسنده برابر با ساعت‌ها ضرب در یک نرخ ساعتی اعلام‌شده شمرده می‌شود. آشکارا نشان داده می‌شود و غیرنقدی برچسب می‌خورد، یعنی پرداخت‌نشده [C2].
+
+    صفحه‌ی «درباره» می‌گوید قرار است هزینه‌ها، کمک‌های مالی و خرج‌ها از نخستین یورو در یک دفتر کل عمومی بیایند [C3]. آن دفتر کل هنوز منتشر نشده است.
+  claims:
+    C1: قرار است همه‌ی هزینه‌ها عمومی باشند، برای هر پروژه و در مجموع، و فعلاً نویسنده هزینه‌ی پروژه‌ها را می‌پردازد.
+    C2: زمان نویسنده آشکارا به‌صورت ساعت‌ها ضرب در نرخ ساعتی اعلام‌شده نشان داده می‌شود و غیرنقدی (بی‌مزد) برچسب می‌خورد.
+    C3: اوسوس برنامه دارد هزینه‌ها، کمک‌های مالی و خرج‌ها از نخستین یورو در یک دفتر کل عمومی ظاهر شوند.

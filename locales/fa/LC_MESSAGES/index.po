@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 01:52+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -21,70 +21,63 @@ msgstr ""
 msgid "OSOS: Open Source Open Science"
 msgstr "اوسوس: منبع باز، علم باز"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: index.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "The platform is open itself. Every page, paper, decision and line of code "
-#| "has a public history. If you find an error, it can be corrected, and the "
-#| "correction is recorded for everyone to see. Knowledge is more trustworthy "
-#| "when anyone can see how it was made, and more useful when anyone can "
-#| "understand it."
+#, no-wrap
 msgid ""
 "**OSOS is open science, put into practice. It is open itself: every page, "
 "paper, decision and line of code has a public history. If you find an error,"
 " it can be corrected, and the correction is recorded for everyone to "
 "see.**\n"
 msgstr ""
-"خود این بستر هم باز است. هر صفحه، مقاله، تصمیم و خط کد سابقه‌ی عمومی دارد. "
-"اگر خطایی پیدا کنید، می‌شود آن را اصلاح کرد و اصلاحش هم برای همه ثبت می‌شود."
-" دانش وقتی قابل‌اعتمادتر است که هر کس بتواند ببیند چگونه ساخته شده، و وقتی "
-"مفیدتر است که هر کس بتواند آن را بفهمد."
+"**اوسوس علم باز را در عمل پیاده می‌کند. خودش هم باز است: هر صفحه، مقاله، "
+"تصمیم و خط کد سابقه‌ی عمومی دارد. اگر خطایی پیدا کنید، می‌شود آن را اصلاح "
+"کرد و اصلاحش هم برای همه ثبت می‌شود.**\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: index.md
-#, fuzzy
-#| msgid ""
-#| "The idea is simple: knowledge is more trustworthy when anyone can see how it"
-#| " was made, and more useful when anyone can read it. These are the values "
-#| "OSOS is built on."
 msgid ""
 "Knowledge is more trustworthy when anyone can see how it was made, and more "
 "useful when anyone can understand it."
 msgstr ""
-"ایده ساده است: دانش وقتی قابل‌اعتمادتر است که هر کس بتواند ببیند چگونه ساخته"
-" شده، و وقتی مفیدتر است که هر کس بتواند آن را بخواند. اوسوس بر این ارزش‌ها "
-"بنا شده است."
+"دانش وقتی قابل‌اعتمادتر است که هر کس بتواند ببیند چگونه ساخته شده، و وقتی "
+"مفیدتر است که هر کس بتواند آن را بفهمد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: index.md
 #, no-wrap
 msgid "**Start with the basics**\n"
-msgstr ""
+msgstr "**از مبانی شروع کنید**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: index.md
 msgid ""
 "What science is, then open science and open source. Plain words, five "
 "minutes each."
-msgstr ""
+msgstr "علم چیست، و سپس علم باز و منبع باز. با زبان ساده، هر کدام پنج دقیقه."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: index.md
 #, no-wrap
 msgid "**Projects**\n"
-msgstr ""
+msgstr "**پروژه‌ها**\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: index.md
-#, fuzzy
-#| msgid "The papers, methods, data and code of each project."
 msgid "The research itself: papers, methods, data and code."
-msgstr "مقاله، روش، داده و کد هر پروژه."
+msgstr "خود پژوهش: مقاله‌ها، روش‌ها، داده‌ها و کد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -99,62 +92,72 @@ msgstr "**ایده‌ها و تصمیم‌ها**\n"
 msgid "The questions, ideas and decisions behind OSOS, in the open."
 msgstr "پرسش‌ها، ایده‌ها و تصمیم‌های پشت اوسوس، در برابر چشم همه."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: index.md
-#, fuzzy, no-wrap
-#| msgid "**Collaborative**\n"
+#, no-wrap
 msgid "**Explore**\n"
-msgstr "**مشارکتی**\n"
+msgstr "**کاوش**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: index.md
 msgid ""
 "Browse projects, follow how ideas and decisions connect, and see what is "
 "being done now."
 msgstr ""
+"پروژه‌ها را مرور کنید، ببینید ایده‌ها و تصمیم‌ها چگونه به هم وصل می‌شوند، و "
+"ببینید اکنون چه کاری در جریان است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: index.md
 #, no-wrap
 msgid "**Explore how projects and ideas connect**\n"
-msgstr ""
+msgstr "**ببینید پروژه‌ها و ایده‌ها چگونه به هم وصل می‌شوند**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: index.md
 msgid ""
 "Open the interactive map: search, zoom and click to see what depends on "
 "what."
 msgstr ""
+"نقشه‌ی تعاملی را باز کنید: جست‌وجو کنید، بزرگ‌نمایی کنید و با کلیک ببینید چه"
+" چیزی به چه چیزی وابسته است."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: index.md
-#, fuzzy
-#| msgid ""
-#| "Read [our vision](vision.md) for what we want to make possible."
 msgid ""
 "Read the [vision](vision.md) for what we want to make possible, or the "
 "[roadmap](roadmap.md) for what is done and what comes next."
 msgstr ""
-"برای دانستن آنچه می‌خواهیم ممکن کنیم، [چشم‌انداز ما](vision.md) را بخوانید."
+"برای دانستن آنچه می‌خواهیم ممکن کنیم، [چشم‌انداز](vision.md) را بخوانید، و "
+"برای دیدن آنچه انجام شده و آنچه در ادامه می‌آید، [نقشه‌ی راه](roadmap.md) "
+"را."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: index.md
 msgid ""
 "OSOS is an early draft. Some pages are placeholders, and nothing is reviewed"
 " by a person unless it says so."
 msgstr ""
+"اوسوس هنوز پیش‌نویسی اولیه است. بعضی صفحه‌ها جای‌نگه‌دارند، و هیچ چیز "
+"بازبینی‌شده‌ی انسانی نیست مگر اینکه خودش بگوید."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: index.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*Made with AI (model claude-sonnet-5-5) from [prompt 09, follow-up "
-#| "6](/provenance/prompts/09-followup-6.md) · not yet reviewed by a person · "
-#| "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/index.md)"
-#| " · [AI provenance](provenance.md)*\n"
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-sonnet-5-5), coordinated by claude-opus-5-5 · "
 "from [prompt 31](https://ososcience.duckdns.org/provenance-"
@@ -163,8 +166,10 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/index.md)"
 " · [AI provenance](provenance.md)*\n"
 msgstr ""
-"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۹، پیگیری "
-"۶](/provenance/prompts/09-followup-6.md) · هنوز توسط انسان بازبینی نشده · "
+"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5)، با هماهنگی claude-opus-5-5"
+" · از [دستور ۳۱](https://ososcience.duckdns.org/provenance-"
+"files/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) · هنوز توسط "
+"انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/index.md)"
 " · [منشأ هوش مصنوعی](provenance.md)*\n"
 

@@ -36,3 +36,21 @@ answers:
         quote: "Everything in OSOS serves one goal: knowledge that anyone can reach, understand, check and improve."
 history:
   - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}
+
+# Farsi translation (AI draft, claude-sonnet-5-5): read by tools/api.py, shown on /fa/ pages. English stays the source.
+fa:
+  status: ai-draft
+  made_by: 'AI: claude-sonnet-5-5'
+  note: Farsi draft of the answer, translated from the English text in this file; no native speaker has checked it. Quotes of sources stay in their original language.
+  date: '2026-12-10'
+  title: اوسوس چیست؟
+  short: 'اوسوس علم باز است که در عمل پیاده شده. خودش هم باز است: هر صفحه، مقاله، تصمیم و خط کد سابقه‌ی عمومی دارد. اگر خطایی پیدا کنید، می‌شود آن را اصلاح کرد و اصلاحش هم برای همه ثبت می‌شود.'
+  full: |
+    اوسوس علم باز است که در عمل پیاده شده. خودش هم باز است: هر صفحه، مقاله، تصمیم و خط کد سابقه‌ی عمومی دارد. اگر خطایی پیدا کنید، می‌شود آن را اصلاح کرد و اصلاحش هم برای همه ثبت می‌شود [C1].
+
+    هدف پشت آن دانشِ در دسترس است: دانشی که هر کس بتواند به آن برسد، بفهمدش، بررسی‌اش کند و بهترش کند [C2].
+
+    اوسوس هنوز در مرحله‌ی آزمایش است. صفحه‌هایش با هوش مصنوعی نوشته شده‌اند و تا وقتی صفحه‌ای نگوید، هیچ انسانی بازبینی‌شان نکرده است (پرسش درباره‌ی بازبینی را ببینید).
+  claims:
+    C1: 'اوسوس خودش را علم باز در عمل توصیف می‌کند، که خودش هم باز است: هر صفحه، مقاله، تصمیم و خط کد سابقه‌ی عمومی دارد و اصلاح‌ها برای همه ثبت می‌شوند.'
+    C2: 'هر چیز در اوسوس در خدمت یک هدف است: دانشی که هر کس بتواند به آن برسد، بفهمدش، بررسی‌اش کند و بهترش کند.'

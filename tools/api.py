@@ -207,6 +207,19 @@ def claim_out(aid, c):
                                for x in c.get("counter_claims") or []]}
 
 
+def fa_out(q):
+    """The optional Farsi draft of a question file (`fa:` block): title, short, full, claim statements, counter-claim texts.
+    Quotes of sources are never translated. Returns None when the file has no Farsi draft."""
+    f = q.get("fa")
+    if not f:
+        return None
+    return {"status": f.get("status", "ai-draft"), "made_by": f.get("made_by"), "date": str(f.get("date") or ""),
+            "title": f["title"].strip(), "short": f["short"].strip(), "full": f["full"].strip(),
+            "claims": {k: v.strip() for k, v in (f.get("claims") or {}).items()},
+            "counter_claims": {k: {"statement": (v.get("statement") or "").strip(), "reply": (v.get("reply") or None)}
+                               for k, v in (f.get("counter_claims") or {}).items()}}
+
+
 def build_questions(nodes, links, qs, faqs, recs, dclaims):
     """qa.json and faq.json content: files in site/qa/ plus decisions that answer a question (osos/Q-001 -> osos/D-001)."""
     out, ids = [], {}
@@ -223,7 +236,8 @@ def build_questions(nodes, links, qs, faqs, recs, dclaims):
                "claims": [claim_out(aid, dict(c, sources=([{"title": c["source_title"], "url": c["source_url"]}] if c.get("source_url") else [])))
                           for c in a.get("claims") or []],
                "history": [{"date": str(h["date"]), "event": h["event"], "by": h.get("by")} for h in q.get("history") or []],
-               "history_url": "%s/osos/osos/commits/branch/main/%s" % (FORGE_BASE, q["_file"]), "file": q["_file"], "answered_by": None}
+               "history_url": "%s/osos/osos/commits/branch/main/%s" % (FORGE_BASE, q["_file"]), "file": q["_file"], "answered_by": None,
+               "fa": fa_out(q)}
         out.append(ent); ids[ent["id"]] = ent
     for l in links:                                          # a decision that answers a question is that question's answer
         if l["type"] != "answers":
@@ -257,6 +271,7 @@ def build_questions(nodes, links, qs, faqs, recs, dclaims):
             q = ids["qa/%s" % e["question"]]
             entries.append({"order": e["order"], "question_id": q["id"], "question": q["title"], "url": q["url"], "short": q["short"],
                             "answer_status": q["answer_status"], "reviewed": q["reviewed"], "reason": e["reason"],
+                            "fa": ({"question": q["fa"]["title"], "short": q["fa"]["short"]} if q.get("fa") else None),
                             "picked_by": e["picked_by"], "approved_by": e.get("approved_by"),
                             "approved_on": str(e["approved_on"]) if e.get("approved_on") else None,
                             "source_pages": e["source_pages"]})

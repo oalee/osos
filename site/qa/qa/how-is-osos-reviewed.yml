@@ -36,3 +36,21 @@ answers:
         quote: "Open. Until a process exists, every AI-made page says that no person has reviewed it."
 history:
   - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}
+
+# Farsi translation (AI draft, claude-sonnet-5-5): read by tools/api.py, shown on /fa/ pages. English stays the source.
+fa:
+  status: ai-draft
+  made_by: 'AI: claude-sonnet-5-5'
+  note: Farsi draft of the answer, translated from the English text in this file; no native speaker has checked it. Quotes of sources stay in their original language.
+  date: '2026-12-10'
+  title: آیا انسانی آنچه را اینجا می‌خوانم بررسی کرده است؟
+  short: معمولاً هنوز نه. تا وقتی اوسوس در آزمایش است، هیچ چیز بازبینی‌شده به حساب نمی‌آید مگر اینکه انسانی بازبینی‌اش کرده باشد و صفحه چنین بگوید. اینکه بررسی چگونه کار خواهد کرد هنوز پرسشی باز است.
+  full: |
+    قاعده‌ی طراحی این است که هیچ چیز بازبینی‌شده خوانده نمی‌شود تا انسانی بازبینی‌اش کند [C1].
+
+    هنوز فرایند بررسی‌ای نیست. تا وقتی باشد، هر صفحه‌ی ساخته‌شده با هوش مصنوعی می‌گوید هیچ انسانی بازبینی‌اش نکرده است [C2].
+
+    به همین دلیل این پاسخ هم پیش‌نویس هوش مصنوعی برچسب خورده است.
+  claims:
+    C1: 'اصل وضعیت صادقانه‌ی اوسوس: چیزهای ناتمام، ناآزموده و راستی‌آزمایی‌نشده این را می‌گویند، و هیچ چیز بازبینی‌شده نیست تا انسانی بازبینی‌اش کند.'
+    C2: سابقه‌ی osos/Q-011 می‌گوید هنوز فرایند راستی‌آزمایی وجود ندارد، و تا وقتی باشد هر صفحه‌ی ساخته‌شده با هوش مصنوعی می‌گوید هیچ انسانی بازبینی‌اش نکرده است.

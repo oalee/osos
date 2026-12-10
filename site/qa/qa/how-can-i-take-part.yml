@@ -41,3 +41,22 @@ answers:
         quote: "Ideas reach the author directly, and the author records them here with credit to the person."
 history:
   - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}
+
+# Farsi translation (AI draft, claude-sonnet-5-5): read by tools/api.py, shown on /fa/ pages. English stays the source.
+fa:
+  status: ai-draft
+  made_by: 'AI: claude-sonnet-5-5'
+  note: Farsi draft of the answer, translated from the English text in this file; no native speaker has checked it. Quotes of sources stay in their original language.
+  date: '2026-12-10'
+  title: چگونه می‌توانم مشارکت کنم؟
+  short: خواندن به حساب کاربری نیاز ندارد. فرستادن پرسش، ایده و اصلاح هنوز باز نیست. فعلاً ایده‌ها به نویسنده می‌رسند و او با ذکر نام شما ثبتشان می‌کند.
+  full: |
+    خواندن به حساب کاربری نیاز ندارد [C1].
+
+    راه‌های کمکی که اوسوس برنامه‌ریزی کرده عبارت‌اند از پرسیدن، علامت‌زدن خطاها، نظردادن، پیشنهاد اصلاح، بازبینی و همنویسندگی. هیچ‌کدام هنوز باز نیستند [C2].
+
+    فعلاً ایده‌ها مستقیم به نویسنده می‌رسند و نویسنده آن‌ها را با ذکر نام صاحبشان ثبت می‌کند [C3]. صفحه‌ی «پرسیدن هنوز باز نیست» توضیح می‌دهد پرسیدن چگونه کار خواهد کرد.
+  claims:
+    C1: خواندن اوسوس به حساب کاربری نیاز ندارد.
+    C2: راه‌های مشارکتی که در صفحه‌ی مشارکت توصیف شده‌اند یک فرایند برنامه‌ریزی‌شده‌اند؛ هیچ‌کدام هنوز باز نیستند.
+    C3: پاسخ موقت در سوابق اوسوس این است که مشارکت هنوز باز نیست؛ ایده‌ها مستقیم به نویسنده می‌رسند و او با ذکر نام صاحبشان ثبتشان می‌کند.

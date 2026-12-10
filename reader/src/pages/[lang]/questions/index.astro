@@ -1,25 +1,26 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import QaBits from '../../../components/QaBits.astro';
-import { questions, LANGS, hrefOf, QTYPE_LABEL } from '../../../lib/data.mjs';
+import { questions, LANGS, hrefOf } from '../../../lib/data.mjs';
+import { ui } from '../../../lib/ui.mjs';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props;
+const fa = lang === 'fa';
+const Q = ui(lang).qa;
 const L = (p) => `/${lang}/${p}/`;
 const qs = [...questions].sort((a, b) => (a.id.startsWith('qa/') ? 0 : 1) - (b.id.startsWith('qa/') ? 0 : 1) || a.title.localeCompare(b.title));
+const att = (q) => (fa && !q.fa ? { lang: 'en', dir: 'ltr' } : {});
 ---
-<Base title="Questions" lang={lang} desc="Questions asked in OSOS, with answers built from sourced claims." place="records" slug="questions" path="/questions/">
+<Base title={Q.qTitle} lang={lang} desc={Q.qDesc} place="records" slug="questions" path="/questions/">
   <main id="main" data-pagefind-body>
     <span hidden data-pagefind-filter="kind:page"></span>
-    <div lang="en" dir="ltr" style={lang === 'fa' ? 'text-align:left' : ''}>
-    {lang === 'fa' && <p class="notice" role="status"><span lang="fa" dir="rtl">این بخش هنوز ترجمه نشده است</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
-    <h1>Questions</h1>
-    <p>Each question has a short answer, a full answer, and the claims and sources behind it. Every answer here is an AI draft that no person has checked yet, and each says so. <a href={L('faq')}>Common questions about OSOS</a> · <a href={L('ask')}>Ask a question (not open yet)</a></p>
+    <h1>{Q.qTitle}</h1>
+    <p>{Q.qIntro} <a href={L('faq')}>{Q.faqAbout}</a> · <a href={L('ask')}>{Q.askNotOpen}</a></p>
     <ul class="qlist">
-      {qs.map((q) => <li>
-        <a href={hrefOf(q.id, lang)}><b>{q.title}</b></a> <QaBits q={q} /> <span class="more">· {QTYPE_LABEL[q.type]}</span>
-        <small class="more">{q.short}</small>
+      {qs.map((q) => <li {...att(q)}>
+        <a href={hrefOf(q.id, lang)}><b>{(fa && q.fa?.title) || q.title}</b></a> <QaBits q={q} lang={lang} /> <span class="more">· {Q.qtype[q.type] || q.type}</span>
+        <small class="more">{(fa && q.fa?.short) || q.short}</small>
       </li>)}
     </ul>
-    </div>
   </main>
 </Base>

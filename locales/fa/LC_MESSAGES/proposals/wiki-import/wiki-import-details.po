@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 01:52+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,18 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "Import scientific knowledge from Wikipedia: details"
-msgstr ""
+msgstr "وارد کردن دانش علمی از ویکی‌پدیا: جزئیات"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "Wikipedia import: method, budget, risks and claims"
-msgstr ""
+msgstr "واردکردن ویکی‌پدیا: روش، بودجه، خطرها و ادعاها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -32,19 +38,28 @@ msgid ""
 "claim behind the [Wikipedia import proposal](wiki-import.md), with sources "
 "and counter-claims.** All prices and counts were checked on 2026-12-09.\n"
 msgstr ""
+"**این صفحه روش، محاسبه‌ی هزینه، خطرها و هر ادعای پشت [طرح پیشنهادی واردکردن "
+"ویکی‌پدیا](wiki-import.md) را همراه با منبع‌ها و ادعاهای مخالف می‌دهد.** "
+"همه‌ی قیمت‌ها و شمارش‌ها در 2026-12-09 بررسی شده‌اند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "1. Scope options"
-msgstr ""
+msgstr "۱. گزینه‌های دامنه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "| Scope | How the articles are chosen | Count | Source |\n"
-msgstr ""
+msgstr "| دامنه | مقاله‌ها چگونه انتخاب می‌شوند | تعداد | منبع |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -57,7 +72,16 @@ msgid ""
 "match (the five schools of open science, research methods, consensus "
 "measurement) stay map-only. | 96 pages | The seed, 2026-12-09 |\n"
 msgstr ""
+"| **A. موضوع‌های اصلی (حدود ۱۰۰)** | هر موضوعی که از پیش روی نقشه‌ی اوسوس "
+"است و مقاله‌ی ویکی‌پدیای متناظر دارد، به‌اضافه‌ی شاخه‌ها و رشته‌های "
+"«Branches of science» و «Outline of academic disciplines» در ویکی‌پدیا (علوم"
+" صوری، طبیعی، اجتماعی و کاربردی، علوم انسانی، و رشته‌هایی مثل فیزیک، "
+"زیست‌شناسی، اقتصاد، زبان‌شناسی). موضوع‌هایی که تطبیق روشنی ندارند (پنج مکتب "
+"علم باز، روش‌های پژوهش، سنجش اجماع) فقط روی نقشه می‌مانند. | 96 صفحه | دانه،"
+" 2026-12-09 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -67,7 +91,13 @@ msgid ""
 "Wikidata items that are an \"academic discipline\" (Q11862829) and have an "
 "English article (2,028, C6), without duplicates | about 5,000 | C5, C6 |\n"
 msgstr ""
+"| **B. زیرمجموعه‌ی علمی (حدود 5,000)** | بخش‌های مرتبط با علم در *Vital "
+"articles, level 4* ویکی‌پدیا (5,022 مقاله، C5)، ادغام‌شده با موردهای "
+"ویکی‌داده که «academic discipline» (Q11862829) هستند و مقاله‌ی انگلیسی دارند"
+" (2,028، C6)، بدون تکرار | حدود 5,000 | C5، C6 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -77,7 +107,13 @@ msgid ""
 "alone, or STEM plus society, education, philosophy and religion, and "
 "politics and government | 1,137,127 to 1,778,063 | C4 |\n"
 msgstr ""
+"| **C. همه‌ی مقاله‌های علمی و دانشگاهی** | برچسب‌های موضوعی خود ویکی‌پدیا "
+"(مدل «articletopic» ORES، قابل جست‌وجو با `articletopic:`): فقط STEM، یا "
+"STEM به‌اضافه‌ی جامعه، آموزش، فلسفه و دین، و سیاست و حکومت | 1,137,127 تا "
+"1,778,063 | C4 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
@@ -85,13 +121,20 @@ msgid ""
 "for example on single species. They are an upper bound for \"everything "
 "scientific\", not a target."
 msgstr ""
+"شمارش‌های C با زندگینامه‌ها هم‌پوشانی دارند و مقاله‌های کوتاه بسیاری را شامل"
+" می‌شوند، مثلاً درباره‌ی گونه‌های منفرد. آن‌ها کران بالایی برای «هر چیز "
+"علمی»‌اند، نه هدف."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "2. Licence"
-msgstr ""
+msgstr "۲. پروانه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
@@ -100,7 +143,13 @@ msgid ""
 "notice, and license changes under CC BY-SA 4.0 or later (C1). A link to the "
 "article is generally accepted as credit (C2)."
 msgstr ""
+"متن ویکی‌پدیا CC BY-SA 4.0 است، و بیشتر آن GFDL هم هست (C1). کسی که دوباره "
+"از آن استفاده می‌کند باید به نویسندگان اعتبار بدهد، بگوید متن تغییر کرده، یک"
+" اعلامیه‌ی پروانه بگنجاند، و تغییرها را تحت CC BY-SA 4.0 یا جدیدتر پروانه "
+"دهد (C1). یک پیوند به مقاله معمولاً به‌عنوان ذکر منبع پذیرفته می‌شود (C2)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
@@ -111,7 +160,15 @@ msgid ""
 " written by OSOS\". OSOS additions on the same page (plain version, "
 "connections) are adaptations and are CC BY-SA 4.0 too."
 msgstr ""
+"**اوسوس صفحه‌های واردشده را چگونه علامت می‌زند.** هر صفحه در front matter "
+"خود `license: CC-BY-SA-4.0` را تعیین می‌کند، متن ویکی‌پدیا را در یک بلوک "
+"نقل‌قول می‌آورد، و زیر آن نام مقاله را می‌گوید، به **نسخه‌ی دقیق** کپی‌شده "
+"پیوند می‌دهد، به تاریخچه‌ی صفحه به‌عنوان فهرست نویسندگان پیوند می‌دهد، و "
+"می‌گوید «Text from Wikipedia, not written by OSOS». افزوده‌های اوسوس در همان"
+" صفحه (نسخه‌ی ساده، ارتباط‌ها) اقتباس‌اند و آن‌ها هم CC BY-SA 4.0 هستند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
@@ -120,14 +177,24 @@ msgid ""
 "`data/wiki/`. No Wikipedia text is copied into CC-BY pages; those link to "
 "the wiki page instead. The site licence stays CC-BY 4.0 for everything else."
 msgstr ""
+"**جدا از محتوای CC-BY.** صفحه‌های واردشده فقط زیر `site/wiki/` (نشانی‌های "
+"`/en/wiki-<topic>/`) و داده‌ی خامشان زیر `data/wiki/` هستند. هیچ متن "
+"ویکی‌پدیایی در صفحه‌های CC-BY کپی نمی‌شود؛ آن‌ها به‌جایش به صفحه‌ی ویکی "
+"پیوند می‌دهند. پروانه‌ی سایت برای همه‌ی چیزهای دیگر CC-BY 4.0 می‌ماند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
 "**Not covered:** images and non-free content on Wikipedia have their own "
 "licences (C1). The import takes text only."
 msgstr ""
+"**پوشش داده نمی‌شود:** تصویرها و محتوای غیرآزاد در ویکی‌پدیا پروانه‌های "
+"خودشان را دارند (C1). واردکردن فقط متن را می‌گیرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
@@ -135,13 +202,20 @@ msgid ""
 "link plus history link meets the attribution terms for every page type, and "
 "whether the GFDL dual licence matters for OSOS."
 msgstr ""
+"**برای بررسی توسط یک انسان (D2):** اینکه بلوک نقل‌قول به‌اضافه‌ی پیوند نسخه "
+"و پیوند تاریخچه شرایط ذکر منبع را برای هر نوع صفحه برآورده می‌کند یا نه، و "
+"اینکه پروانه‌ی دوگانه‌ی GFDL برای اوسوس اهمیت دارد یا نه."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "3. Method"
-msgstr ""
+msgstr "۳. روش"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -157,7 +231,19 @@ msgid ""
 "the official dumps, about 26 GB compressed for the article text (C8), or "
 "fetches single pages on demand and caches them.\n"
 msgstr ""
+"**گرفتن.** دامنه‌های A و B از نقطه‌ی پایانی خلاصه‌ی صفحه‌ی REST ویکی‌پدیا "
+"(`/api/rest_v1/page/summary/<title>`) استفاده می‌کنند که متن آغازین، شناسه‌ی"
+" نسخه و شناسه‌ی ویکی‌داده را در یک فراخوان برمی‌گرداند. متن کامل‌تر برای "
+"نسخه‌های عمیق‌تر از Action API می‌آید. آداب (C7): یک درخواست در هر زمان، "
+"فاصله میان درخواست‌ها (دانه یک ثانیه به‌کار می‌برد)، عقب‌نشینی هنگام خطا، و "
+"یک User-Agent که نام ابزار و یک نشانی تماس را می‌دهد اما داده‌ی شخصی ندارد: "
+"`OSOS-wiki-seed/0.1 (open science platform; "
+"+https://ososcience.duckdns.org)`. دامنه‌ی C API را خزش نمی‌کند: از نسخه‌های"
+" رسمی پشتیبان استفاده می‌کند، حدود 26 گیگابایت فشرده برای متن مقاله‌ها (C8)،"
+" یا صفحه‌های منفرد را در لحظه‌ی درخواست می‌گیرد و حافظه‌ی نهان می‌کند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -167,7 +253,14 @@ msgid ""
 " OSOS topics. At most two broader topics per node, as the map rules require."
 " In the seed they were set by hand following \"Branches of science\".\n"
 msgstr ""
+"**سلسله‌مراتب موضوع.** پیوندهای `broader` از ویکی‌داده («subclass of»، «part"
+" of»، «facet of») و از رئوس‌مطلب ویکی‌پدیا می‌آیند و به موضوع‌های موجود "
+"اوسوس نگاشت می‌شوند. به‌ازای هر گره حداکثر دو موضوع گسترده‌تر، چنان‌که "
+"قاعده‌های نقشه می‌خواهند. در دانه این‌ها دستی و بر اساس «Branches of "
+"science» تعیین شدند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -177,13 +270,21 @@ msgid ""
 "script is `tools/wiki_seed.py` (Python standard library only): `fetch` gets "
 "the data, `write` makes the pages, the wiki index and the map fields.\n"
 msgstr ""
+"**بازتولیدپذیری.** هر پاسخ دریافت‌شده به‌صورت جی‌سان در "
+"`data/wiki/<topic>.json` همراه با درخواست، زمان و User-Agent ذخیره می‌شود. "
+"اسکریپت `tools/wiki_seed.py` است (فقط کتابخانه‌ی استاندارد پایتون): `fetch` "
+"داده را می‌گیرد، `write` صفحه‌ها، نمایه‌ی ویکی و فیلدهای نقشه را می‌سازد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "4. How it fits the map and the wiki"
-msgstr ""
+msgstr "۴. چگونه با نقشه و ویکی جور درمی‌آید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
@@ -193,7 +294,13 @@ msgid ""
 "Records, projects, proposals, claims and works connect to topics with "
 "`about`, as before."
 msgstr ""
+"**نقشه.** هر مقاله یک گره‌ی موضوع (`topic/<id>`) است با تعریفی یک‌خطی، یک "
+"سطح (۱ رشته، ۲ حوزه، ۳ مفهوم)، پیوندهای `broader`، و دو فیلد تازه: `page` "
+"(صفحه‌ی ویکی اوسوس) و `wikipedia` (مقاله). رکوردها، پروژه‌ها، طرح‌های "
+"پیشنهادی، ادعاها و آثار با `about` مثل قبل به موضوع‌ها وصل می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
@@ -204,20 +311,33 @@ msgid ""
 "the same page (design document, section 1a), related bugs, claims and "
 "proposals, and the page's history."
 msgstr ""
+"**صفحه‌ی ویکی.** خلاصه‌ی آغازین ویکی‌پدیا با ذکر منبع، سپس لایه‌های اوسوس: "
+"«به زبان ساده» (پیش‌نویس هوش مصنوعی تا بازبینی)، «ارتباط‌ها در اوسوس» "
+"(تولیدشده از نقشه)، «عمیق‌تر بروید» (ویکی‌پدیا و منبع‌هایی که از پیش روی "
+"نقشه‌اند). بعداً: یک تنظیم خواننده برای طول و دشواری روی همان صفحه (سند "
+"طراحی، بخش ۱a)، اشکال‌ها، ادعاها و طرح‌های مرتبط، و تاریخچه‌ی صفحه."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
 "**At scale** the map never shows everything; each page shows its "
 "neighbourhood, and search finds the rest (design document, section 5)."
 msgstr ""
+"**در مقیاس بزرگ** نقشه هرگز همه‌چیز را نشان نمی‌دهد؛ هر صفحه همسایگی خودش را"
+" نشان می‌دهد و جست‌وجو بقیه را می‌یابد (سند طراحی، بخش ۵)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "5. Updates"
-msgstr ""
+msgstr "۵. به‌روزرسانی‌ها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
@@ -227,13 +347,23 @@ msgid ""
 "versions whose source changed are marked \"source changed since review\" "
 "until re-checked. Every state stays in Git."
 msgstr ""
+"`tools/wiki_seed.py fetch --refresh` دوباره می‌گیرد. یک گام تفاوت‌یابی "
+"برنامه‌ریزی‌شده (D4) نسخه‌ی جدید را با نسخه‌ی ذخیره‌شده مقایسه می‌کند، و اگر"
+" متن ویکی‌پدیا تغییر کرده باشد، تغییر را به‌صورت یک کامیت Git می‌نویسد که "
+"نام هر دو نسخه را می‌برد. نسخه‌های سادهای که منبعشان تغییر کرده تا بازبینی "
+"دوباره با «منبع از زمان بازبینی تغییر کرده» علامت می‌خورند. هر حالت در Git "
+"می‌ماند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "6. AI-derived content and its cost {#budget}"
-msgstr ""
+msgstr "۶. محتوای مشتق از هوش مصنوعی و هزینه‌ی آن {#budget}"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -243,7 +373,13 @@ msgid ""
 "**Per main topic (A, and the top 500 of B):** a short lesson with a five-"
 "question quiz.\n"
 msgstr ""
+"**هوش مصنوعی برای هر مقاله چه می‌نویسد:** یک نسخه‌ی ساده، یک نسخه‌ی کوتاه‌تر"
+" و یک نسخه‌ی عمیق‌تر برای تنظیم طول و دشواری، و پیوندهای پیشنهادی نقشه. "
+"**برای هر موضوع اصلی (A، و 500 موضوع برتر B):** یک درس کوتاه با آزمون "
+"پنج‌پرسشی.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -253,26 +389,40 @@ msgid ""
 "batch \\$2 / \\$10; Claude Haiku 5.5 \\$0.10 / \\$0.50 for prompts up to "
 "100,000 tokens.\n"
 msgstr ""
+"**قیمت‌های واحد (C9)**، دلار آمریکا به ازای هر میلیون توکن، ورودی / خروجی: "
+"Claude Sonnet 5.5 \\$2 / \\$10، دسته‌ای \\$1 / \\$5؛ Claude Opus 5.5 \\$4 / "
+"\\$20، دسته‌ای \\$2 / \\$10؛ Claude Haiku 5.5 \\$0.10 / \\$0.50 برای "
+"پرامپت‌هایی تا 100,000 توکن.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "**Tokens per article (assumptions, not measured):**\n"
-msgstr ""
+msgstr "**توکن‌ها برای هر مقاله (فرض‌ها، اندازه‌گیری نشده):**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "| Case | Model and mode | Input | Output | Cost per article |\n"
-msgstr ""
+msgstr "| حالت | مدل و شیوه | ورودی | خروجی | هزینه به ازای هر مقاله |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid ""
 "| Low | Sonnet 5.5, batch: lead only, one pass | 2,000 | 600 | \\$0.005 |\n"
 msgstr ""
+"| کم | Sonnet 5.5، دسته‌ای: فقط متن آغازین، یک گذر | 2,000 | 600 | \\$0.005 "
+"|\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -280,37 +430,53 @@ msgid ""
 "| High | Opus 5.5, standard: full article, three versions, then an AI self-"
 "check against the source | 27,000 | 4,000 | \\$0.188 |\n"
 msgstr ""
+"| زیاد | Opus 5.5، استاندارد: مقاله‌ی کامل، سه نسخه، سپس یک خودبررسی هوش "
+"مصنوعی در برابر منبع | 27,000 | 4,000 | \\$0.188 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "| Lesson, low | Sonnet 5.5, batch | 6,000 | 1,500 | \\$0.0135 |\n"
-msgstr ""
+msgstr "| درس، کم | Sonnet 5.5، دسته‌ای | 6,000 | 1,500 | \\$0.0135 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "| Lesson, high | Opus 5.5, standard | 15,000 | 4,000 | \\$0.14 |\n"
-msgstr ""
+msgstr "| درس، زیاد | Opus 5.5، استاندارد | 15,000 | 4,000 | \\$0.14 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "**Cost table per scope**\n"
-msgstr ""
+msgstr "**جدول هزینه به ازای هر دامنه**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "| Item | A (about 100) | B (about 5,000) | C (1.14 to 1.78 million) |\n"
-msgstr ""
+msgstr "| مورد | A (حدود ۱۰۰) | B (حدود 5,000) | C (1.14 تا 1.78 میلیون) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "| Wikipedia API or dumps | free | free | free (dumps) |\n"
 msgstr ""
+"| API یا نسخه‌های پشتیبان ویکی‌پدیا | رایگان | رایگان | رایگان (نسخه‌های "
+"پشتیبان) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -318,7 +484,11 @@ msgid ""
 "| AI, articles | \\$0.50 to \\$19 | \\$25 to \\$940 | \\$5,686 to \\$334,276"
 " if done for every article |\n"
 msgstr ""
+"| هوش مصنوعی، مقاله‌ها | \\$0.50 تا \\$19 | \\$25 تا \\$940 | \\$5,686 تا "
+"\\$334,276 اگر برای هر مقاله انجام شود |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -326,7 +496,11 @@ msgid ""
 "| AI, lessons | \\$1.35 to \\$14 (100 lessons) | \\$6.75 to \\$70 (500 "
 "lessons) | none planned; on demand |\n"
 msgstr ""
+"| هوش مصنوعی، درس‌ها | \\$1.35 تا \\$14 (100 درس) | \\$6.75 تا \\$70 (500 "
+"درس) | برنامه‌ریزی نشده؛ در لحظه‌ی درخواست |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -335,7 +509,12 @@ msgid ""
 "\\$334,276**, or on demand: about \\$57 to \\$3,343 if 1 % of articles are "
 "ever opened |\n"
 msgstr ""
+"| **جمع هوش مصنوعی** | **\\$2 تا \\$33** | **\\$32 تا \\$1,010** | "
+"**\\$5,686 تا \\$334,276**، یا در لحظه‌ی درخواست: حدود \\$57 تا \\$3,343 اگر"
+" 1٪ مقاله‌ها هرگز باز شوند |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -343,7 +522,12 @@ msgid ""
 "| Storage | under 1 MB | about 35 MB | 26 GB compressed dump (C8) plus a "
 "database several times larger (not measured) |\n"
 msgstr ""
+"| ذخیره‌سازی | کمتر از 1 مگابایت | حدود 35 مگابایت | نسخه‌ی پشتیبان فشرده‌ی "
+"26 گیگابایتی (C8) به‌اضافه‌ی یک پایگاه داده چند برابر بزرگ‌تر (اندازه‌گیری "
+"نشده) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -352,7 +536,13 @@ msgid ""
 "script or rendered by the Explorer from `/api/` JSON | On-demand rendering "
 "from the API or dump with a cache, or a MediaWiki import of the dump |\n"
 msgstr ""
+"| موتور | صفحه‌های ایستای MyST، مثل اکنون | صفحه‌هایی که با یک اسکریپت کوچک "
+"از داده تولید می‌شوند یا کاوشگر از جی‌سان `/api/` نمایش می‌دهد | نمایش در "
+"لحظه‌ی درخواست از API یا نسخه‌ی پشتیبان با حافظه‌ی نهان، یا واردکردن نسخه‌ی "
+"پشتیبان به MediaWiki |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -361,7 +551,12 @@ msgid ""
 " or a 2 vCPU, 4 GB server at €16.99 a month, C12) | €204 to €1,026 (4 GB to "
 "24 GB servers at €16.99 to €85.49 a month, C12) |\n"
 msgstr ""
+"| میزبانی در سال | €0 اضافه (سرور فعلی) | €0 تا €204 (سرور فعلی، یا سروری با"
+" 2 vCPU و 4 گیگابایت به €16.99 در ماه، C12) | €204 تا €1,026 (سرورهای 4 تا "
+"24 گیگابایتی به €16.99 تا €85.49 در ماه، C12) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -370,7 +565,12 @@ msgid ""
 "articles plus all 500 lessons: **210 to 420 h**; full review 958 to 1,917 h "
 "| 0.1 % to 1 % sample at 10 to 20 min: **190 to 5,927 h** |\n"
 msgstr ""
+"| بازبینی انسانی | 100 × 25 تا 50 دقیقه = **42 تا 83 ساعت** | نمونه‌ی ۱۰٪ "
+"مقاله‌ها به‌اضافه‌ی هر 500 درس: **210 تا 420 ساعت**؛ بازبینی کامل 958 تا "
+"1,917 ساعت | نمونه‌ی ۰٫۱٪ تا ۱٪ با 10 تا 20 دقیقه: **190 تا 5,927 ساعت** |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -378,7 +578,11 @@ msgid ""
 "| Review cost | hours × rate **not yet set** | hours × rate **not yet set** "
 "| hours × rate **not yet set** |\n"
 msgstr ""
+"| هزینه‌ی بازبینی | ساعت‌ها × نرخ **هنوز تعیین نشده** | ساعت‌ها × نرخ **هنوز"
+" تعیین نشده** | ساعت‌ها × نرخ **هنوز تعیین نشده** |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -389,7 +593,14 @@ msgid ""
 " engine such as MediaWiki is built for millions of pages, and an on-demand "
 "renderer only stores what is read.\n"
 msgstr ""
+"**چرا MyST برای B و C نه.** MyST هر صفحه را در هر ساخت می‌سازد. سایت فعلی "
+"چند ده صفحه دارد؛ اینکه زمان ساخت تا 5,000 یا یک میلیون صفحه چگونه رشد "
+"می‌کند اندازه‌گیری نشده (فرض، قرار است در D5 آزموده شود). یک موتور ویکی مثل "
+"MediaWiki برای میلیون‌ها صفحه ساخته شده، و یک نمایشگر لحظه‌ی درخواست فقط "
+"آنچه را خوانده می‌شود ذخیره می‌کند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -402,13 +613,23 @@ msgid ""
 "alone (about 10,000 output tokens) would be about \\$0.20 on Opus 5.5; the "
 "whole session, with research and code, cost more.\n"
 msgstr ""
+"**دانه واقعاً چه به‌کار برد (2026-12-09).** حدود 140 درخواست به ویکی‌پدیا و "
+"ویکی‌داده (96 خلاصه به‌اضافه‌ی بررسی‌های عنوان، شمارش و پروانه)، بدون هزینه."
+" نسخه‌های ساده (حدود 6,000 واژه) را claude-opus-5-5 درون یک نشست Claude Code"
+" نوشت؛ مصرف توکن نشست را اسکریپت نمی‌سنجید و اینجا ثبت نشده است. با قیمت "
+"فهرست، فقط پیش‌نویس‌نویسی (حدود 10,000 توکن خروجی) روی Opus 5.5 حدود \\$0.20"
+" می‌شد؛ کل نشست، با پژوهش و کد، بیشتر هزینه داشت.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "7. Verification"
-msgstr ""
+msgstr "۷. راستی‌آزمایی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
@@ -421,19 +642,33 @@ msgid ""
 "against the quoted source and record a verdict in Git; contested topics "
 "(politics, health) get two reviewers."
 msgstr ""
+"علمِ ساده‌شده با هوش مصنوعی باید پیش از آنکه بازبینی‌شده به حساب بیاید بررسی"
+" شود ([osos/Q-011](../../decisions.md#q-011)، "
+"[osos/I-005](../../decisions.md#i-005)). تا وقتی فرایندی نیست: هر نسخه‌ی "
+"ساده می‌گوید «پیش‌نویس هوش مصنوعی، هنوز توسط انسان بررسی نشده»؛ گزینه‌ی "
+"پرهزینه یک خودبررسی هوش مصنوعی در برابر منبع می‌افزاید که خطاها را کم می‌کند"
+" اما حذف نمی‌کند (C10)؛ بازبین‌ها هر جمله‌ی نسخه‌ی ساده را با منبع نقل‌شده "
+"می‌سنجند و حکمی را در Git ثبت می‌کنند؛ موضوع‌های مناقشه‌برانگیز (سیاست، "
+"سلامت) دو بازبین می‌گیرند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "8. Risks"
-msgstr ""
+msgstr "۸. خطرها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "| Risk | Effect | Mitigation |\n"
-msgstr ""
+msgstr "| خطر | اثر | کاهش |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -442,7 +677,12 @@ msgid ""
 "| Separate folder and licence field; attribution block generated, never "
 "typed by hand; D2 review |\n"
 msgstr ""
+"| اشتباه در پروانه | متن ویکی‌پدیا با CC-BY منتشر شود؛ ذکر منبع جا بیفتد | "
+"پوشه و فیلد پروانه‌ی جداگانه؛ بلوک ذکر منبع تولیدی است و هرگز دستی تایپ "
+"نمی‌شود؛ بازبینی D2 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -451,7 +691,12 @@ msgid ""
 "become outdated | Revision link on every page; sync and diff (D4); \"source "
 "changed\" flag |\n"
 msgstr ""
+"| فاصله گرفتن از منبع | ویکی‌پدیا تغییر می‌کند؛ نسخه‌ی کپی و نسخه‌ی ساده‌ی "
+"اوسوس کهنه می‌شوند | پیوند نسخه در هر صفحه؛ همگام‌سازی و تفاوت‌یابی (D4)؛ "
+"پرچم «منبع تغییر کرده» |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -459,7 +704,11 @@ msgid ""
 "| Errors in Wikipedia | Wrong facts repeated (C11) | Link the exact "
 "revision; corrections go upstream to Wikipedia too |\n"
 msgstr ""
+"| خطا در ویکی‌پدیا | واقعیت‌های غلط تکرار می‌شوند (C11) | پیوند به نسخه‌ی "
+"دقیق؛ اصلاح‌ها به ویکی‌پدیا هم برگردانده می‌شود |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -467,7 +716,11 @@ msgid ""
 "| AI errors | Plain version says something the source does not (C10) | AI-"
 "draft label; human review; Q-011 |\n"
 msgstr ""
+"| خطای هوش مصنوعی | نسخه‌ی ساده چیزی می‌گوید که منبع نمی‌گوید (C10) | برچسب "
+"پیش‌نویس هوش مصنوعی؛ بازبینی انسانی؛ Q-011 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -475,7 +728,12 @@ msgid ""
 "| Scale | Builds too slow; map unreadable; API overuse | Engine per scope; "
 "neighbourhood views; dumps instead of crawling (C7, C8) |\n"
 msgstr ""
+"| مقیاس | ساخت‌ها بیش از حد کند؛ نقشه ناخوانا؛ استفاده‌ی بیش از حد از API | "
+"موتور برای هر دامنه؛ نماهای همسایگی؛ نسخه‌های پشتیبان به‌جای خزش (C7، C8) "
+"|\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -483,7 +741,11 @@ msgid ""
 "| Quality and bias | Wikipedia's coverage of non-Western science is thinner "
 "| Note gaps; add sources; later scopes in other languages |\n"
 msgstr ""
+"| کیفیت و سوگیری | پوشش ویکی‌پدیا از علم غیرغربی کم‌مایه‌تر است | یادداشت "
+"خلأها؛ افزودن منبع؛ دامنه‌های بعدی به زبان‌های دیگر |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -491,20 +753,30 @@ msgid ""
 "| Cost overrun | Prices change | Batch mode; spending cap; costs reported as"
 " measured |\n"
 msgstr ""
+"| فراتر رفتن از هزینه | قیمت‌ها تغییر می‌کنند | شیوه‌ی دسته‌ای؛ سقف هزینه؛ "
+"هزینه‌ها آن‌گونه که اندازه‌گیری شده گزارش می‌شوند |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "9. Open questions"
-msgstr ""
+msgstr "۹. پرسش‌های باز"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
 "Which review process and rate? ([osos/Q-011](../../decisions.md#q-011); rate"
 " not set)"
 msgstr ""
+"کدام فرایند بازبینی و کدام نرخ؟ ([osos/Q-011](../../decisions.md#q-011)؛ نرخ"
+" تعیین نشده)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
@@ -512,27 +784,41 @@ msgid ""
 "`broader`? Categories are messy; Wikidata is cleaner but sparse for some "
 "fields."
 msgstr ""
+"آیا اوسوس برای `broader` رده‌های ویکی‌پدیا را هم بگیرد یا فقط ویکی‌داده را؟ "
+"رده‌ها درهم‌ریخته‌اند؛ ویکی‌داده تمیزتر است اما برای بعضی حوزه‌ها خلوت."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
 "Farsi: Persian Wikipedia has its own licence notice and different articles; "
 "not in scope until English is stable (osos/D-021)."
 msgstr ""
+"فارسی: ویکی‌پدیای فارسی اعلامیه‌ی پروانه‌ی خودش و مقاله‌های متفاوتی دارد؛ تا"
+" پایدارشدن انگلیسی در دامنه نیست (osos/D-021)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
 msgid "10. Claims {#claims}"
-msgstr ""
+msgstr "۱۰. ادعاها {#claims}"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 msgid ""
 "Each claim is a node on the map that supports this proposal. Counter-claims "
 "and limits are in the last column."
 msgstr ""
+"هر ادعا گره‌ای روی نقشه است که از این طرح پشتیبانی می‌کند. ادعاهای مخالف و "
+"محدودیت‌ها در ستون آخر هستند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -540,7 +826,11 @@ msgid ""
 "| ID | Claim | Source (checked 2026-12-09) | Counter-claims and limits | Map"
 " |\n"
 msgstr ""
+"| شناسه | ادعا | منبع (بررسی‌شده 2026-12-09) | ادعاهای مخالف و محدودیت‌ها | "
+"نقشه |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -555,7 +845,18 @@ msgid ""
 "sa](https://ososcience.duckdns.org/explore/#/map?focus=claim/wikipedia-cc-"
 "by-sa) |\n"
 msgstr ""
+"| C1 | متن ویکی‌پدیا تحت CC BY-SA 4.0 پروانه شده است (بیشترش GFDL هم هست)؛ "
+"کسانی که دوباره استفاده می‌کنند باید به نویسندگان اعتبار بدهند، تغییرها را "
+"اعلام کنند، اعلامیه‌ی پروانه بگنجانند و تغییرها را تحت CC BY-SA 4.0 یا "
+"جدیدتر به اشتراک بگذارند. تصویرها و نقل‌قول‌های غیرآزاد مستثنا هستند. | "
+"[Wikipedia:Copyrights](https://en.wikipedia.org/wiki/Wikipedia:Copyrights) |"
+" بعضی متن‌ها فقط CC BY-SA هستند، نه GFDL. صفحه‌ی سیاست مشاوره‌ی حقوقی نیست. "
+"| [claim/wikipedia-cc-by-"
+"sa](https://ososcience.duckdns.org/explore/#/map?focus=claim/wikipedia-cc-"
+"by-sa) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -568,7 +869,16 @@ msgid ""
 "attribution](https://ososcience.duckdns.org/explore/#/map?focus=claim/wikipedia-"
 "link-attribution) |\n"
 msgstr ""
+"| C2 | معمولاً تصور می‌شود پیوندی به مقاله شرط ذکر منبع ویکی‌پدیا را برآورده"
+" می‌کند. | "
+"[Wikipedia:Copyrights](https://en.wikipedia.org/wiki/Wikipedia:Copyrights) |"
+" «معمولاً تصور می‌شود» تضمین نیست؛ اوسوس تاریخچه را هم به‌عنوان فهرست "
+"نویسندگان پیوند می‌دهد. | [claim/wikipedia-link-"
+"attribution](https://ososcience.duckdns.org/explore/#/map?focus=claim/wikipedia-"
+"link-attribution) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -579,7 +889,14 @@ msgid ""
 "size](https://ososcience.duckdns.org/explore/#/map?focus=claim/enwiki-size) "
 "|\n"
 msgstr ""
+"| C3 | ویکی‌پدیای انگلیسی در 2026-12-09 تعداد 7,275,588 صفحه‌ی محتوا داشت. |"
+" [Special:Statistics](https://en.wikipedia.org/wiki/Special:Statistics) | یک"
+" تصویر لحظه‌ای؛ Pew Research «حدود ۷ میلیون» می‌گوید. | [claim/enwiki-"
+"size](https://ososcience.duckdns.org/explore/#/map?focus=claim/enwiki-size) "
+"|\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -594,7 +911,17 @@ msgid ""
 "articles](https://ososcience.duckdns.org/explore/#/map?focus=claim/enwiki-"
 "science-articles) |\n"
 msgstr ""
+"| C4 | مدل موضوعی ویکی‌پدیا 1,137,127 مقاله‌ی انگلیسی را STEM، و 1,778,063 "
+"را STEM، جامعه، آموزش، فلسفه و دین، یا سیاست و حکومت برچسب می‌زند. | "
+"[Wikipedia search API, "
+"`articletopic:stem`](https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=articletopic:stem&srinfo=totalhits&srlimit=1&format=json)"
+" | برچسب‌های ماشینی، هم‌پوشان، شامل زندگینامه‌ها و مقاله‌های ناقص؛ «علمی» "
+"بسته به تعریف گسترده‌تر یا محدودتر است. | [claim/enwiki-science-"
+"articles](https://ososcience.duckdns.org/explore/#/map?focus=claim/enwiki-"
+"science-articles) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -609,7 +936,17 @@ msgid ""
 "science](https://ososcience.duckdns.org/explore/#/map?focus=claim/vital-"
 "articles-science) |\n"
 msgstr ""
+"| C5 | سطح ۴ مقاله‌های حیاتی ویکی‌پدیا 10,011 مقاله دارد؛ بخش‌های مرتبط با "
+"علم آن (فلسفه و دین، جامعه و علوم اجتماعی، زیست‌شناسی و سلامت، علوم فیزیکی، "
+"ریاضیات، فناوری) 5,022 مقاله را در بر می‌گیرند. | [Vital articles, level "
+"4](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level/4) (جدول "
+"به‌روز در 2026-11-30) | گزینش ویراستاران، نه نمونه‌ی بی‌طرف؛ دین را هم شامل "
+"می‌شود. | [claim/vital-articles-"
+"science](https://ososcience.duckdns.org/explore/#/map?focus=claim/vital-"
+"articles-science) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -622,7 +959,16 @@ msgid ""
 "disciplines](https://ososcience.duckdns.org/explore/#/map?focus=claim/wikidata-"
 "academic-disciplines) |\n"
 msgstr ""
+"| C6 | ویکی‌داده 4,639 مورد دارد که نمونه‌ای از «academic discipline» "
+"(Q11862829) هستند؛ 2,028 تای آن‌ها مقاله‌ی ویکی‌پدیای انگلیسی دارند. | "
+"[Wikidata Query Service](https://query.wikidata.org/) (پرس‌وجوی "
+"`WIKIDATA_DISCIPLINES_QUERY` در `tools/wiki_seed.py`؛ اجرا در 2026-12-09) | "
+"فقط نمونه‌های مستقیم؛ زیررده‌ها شمرده نشده‌اند. | [claim/wikidata-academic-"
+"disciplines](https://ososcience.duckdns.org/explore/#/map?focus=claim/wikidata-"
+"academic-disciplines) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -638,7 +984,19 @@ msgid ""
 "etiquette](https://ososcience.duckdns.org/explore/#/map?focus=claim/wikimedia-"
 "api-etiquette) |\n"
 msgstr ""
+"| C7 | کلاینت‌های API باید یک User-Agent آگاهی‌بخش با اطلاعات تماس (ایمیل، "
+"وب‌سایت یا کاربر ویکی) بفرستند، درخواست‌ها را پشت‌سرهم بدهند، و برای کارهای "
+"غیرتعاملی از `maxlag` استفاده کنند؛ برای داده‌ی انبوه راه‌های سریع‌تر از API"
+" وجود دارد. | [API:Etiquette](https://www.mediawiki.org/wiki/API:Etiquette)؛"
+" [User-Agent "
+"policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-"
+"Agent_Policy) | محدودیت‌های نرخ خود REST API در صفحه‌های بررسی‌شده یافت نشد."
+" | [claim/wikimedia-api-"
+"etiquette](https://ososcience.duckdns.org/explore/#/map?focus=claim/wikimedia-"
+"api-etiquette) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -650,7 +1008,16 @@ msgid ""
 "size](https://ososcience.duckdns.org/explore/#/map?focus=claim/enwiki-dump-"
 "size) |\n"
 msgstr ""
+"| C8 | نسخه‌ی پشتیبان مقاله‌های ویکی‌پدیای انگلیسی در ۳ دسامبر ۲۰۲۶ به‌صورت "
+"فشرده 26,008,885,529 بایت (حدود 26 گیگابایت) است. | "
+"[dumps.wikimedia.org/enwiki/latest](https://dumps.wikimedia.org/enwiki/latest/)"
+" | اندازه‌ی بازشده و اندازه‌ی پایگاه داده اندازه‌گیری نشده است. | "
+"[claim/enwiki-dump-"
+"size](https://ososcience.duckdns.org/explore/#/map?focus=claim/enwiki-dump-"
+"size) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -664,7 +1031,17 @@ msgid ""
 "prices-2026-12](https://ososcience.duckdns.org/explore/#/map?focus=claim/claude-"
 "prices-2026-12) |\n"
 msgstr ""
+"| C9 | Claude Sonnet 5.5 به ازای هر میلیون توکن ورودی / خروجی \\$2 / \\$10 "
+"هزینه دارد، Opus 5.5 \\$4 / \\$20، Haiku 5.5 \\$0.10 / \\$0.50 (پرامپت‌هایی "
+"تا 100,000 توکن)؛ Batch API این‌ها را نصف می‌کند. | [Anthropic "
+"pricing](https://platform.claude.com/docs/en/about-claude/pricing) | قیمت‌ها"
+" تغییر می‌کنند؛ مدل‌های جدیدتر از توکنایزری استفاده می‌کنند که برای همان متن"
+" حدود ۳۰٪ توکن بیشتر دارد. | [claim/claude-"
+"prices-2026-12](https://ososcience.duckdns.org/explore/#/map?focus=claim/claude-"
+"prices-2026-12) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -677,7 +1054,16 @@ msgid ""
 "hallucination](https://ososcience.duckdns.org/explore/#/map?focus=claim/llm-"
 "hallucination) |\n"
 msgstr ""
+"| C10 | مدل‌های زبانی می‌توانند متنی روان تولید کنند که به منبعش وفادار نیست"
+" («توهم»). | Ji et al. 2023, [Survey of Hallucination in Natural Language "
+"Generation](https://doi.org/10.1145/3571730) | نرخ‌ها بسته به مدل و تکلیف "
+"فرق می‌کنند؛ مدل‌های جدیدتر ممکن است کمتر خطا کنند؛ برای تکلیف اوسوس "
+"اندازه‌گیری نشده است. | [claim/llm-"
+"hallucination](https://ososcience.duckdns.org/explore/#/map?focus=claim/llm-"
+"hallucination) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -692,7 +1078,18 @@ msgid ""
 "accuracy](https://ososcience.duckdns.org/explore/#/map?focus=claim/wikipedia-"
 "science-accuracy) |\n"
 msgstr ""
+"| C11 | در یک مقایسه‌ی سال 2005 از 42 مقاله‌ی علمی، متخصصان ویکی‌پدیا را "
+"تقریباً به دقت دایرةالمعارف بریتانیکا یافتند، با خطاهای بیشتر در هر مقاله "
+"(حدود چهار در برابر سه). | Giles 2005, [Internet encyclopaedias go head to "
+"head](https://doi.org/10.1038/438900a) | بریتانیکا در 2006 روش را مورد "
+"مناقشه قرار داد؛ پژوهش قدیمی است و فقط علم را پوشش می‌داد. فراداده‌ی مقاله "
+"در Crossref بررسی شد؛ شمار خطاها در 2026-12-09 دوباره خوانده نشد چون مقاله "
+"پشت دیوار پرداخت است. | [claim/wikipedia-science-"
+"accuracy](https://ososcience.duckdns.org/explore/#/map?focus=claim/wikipedia-"
+"science-accuracy) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -706,7 +1103,18 @@ msgid ""
 "prices-2026-12](https://ososcience.duckdns.org/explore/#/map?focus=claim/hetzner-"
 "prices-2026-12) |\n"
 msgstr ""
+"| C12 | سرورهای ابری Hetzner در هلسینکی ماهانه €16.99 (2 vCPU، 4 گیگابایت، "
+"80 گیگابایت)، €30.49 (4 vCPU، 8 گیگابایت، 160 گیگابایت)، €59.49 (8 vCPU، 16 "
+"گیگابایت، 320 گیگابایت) و €85.49 (12 vCPU، 24 گیگابایت، 480 گیگابایت) هزینه "
+"دارند، بدون مالیات بر ارزش افزوده. | [Hetzner Cloud, regular "
+"performance](https://www.hetzner.com/cloud/regular-performance/) | مکان‌های "
+"دیگر گران‌ترند؛ میزبان فعلی اوسوس ممکن است فرق کند "
+"([osos/Q-008](../../decisions.md#q-008)). | [claim/hetzner-"
+"prices-2026-12](https://ososcience.duckdns.org/explore/#/map?focus=claim/hetzner-"
+"prices-2026-12) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -715,7 +1123,12 @@ msgid ""
 "article (section 6); review minutes per article; the build time of MyST at "
 "5,000 pages and more.\n"
 msgstr ""
+"**فرض‌هایی که ادعا نیستند** (باید اندازه‌گیری شوند، نه ارجاع داده شوند): "
+"توکن‌ها برای هر مقاله (بخش ۶)؛ دقیقه‌های بازبینی برای هر مقاله؛ زمان ساخت "
+"MyST در 5,000 صفحه و بیشتر.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wiki-import/wiki-import-details.md
 #, no-wrap
@@ -723,3 +1136,5 @@ msgid ""
 "**Next:** back to the [overview](wiki-import.md), or open the "
 "[wiki](../../wiki.md).\n"
 msgstr ""
+"**گام بعد:** برگردید به [نمای کلی](wiki-import.md)، یا [ویکی](../../wiki.md)"
+" را باز کنید.\n"

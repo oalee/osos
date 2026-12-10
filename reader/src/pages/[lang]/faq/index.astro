@@ -2,31 +2,34 @@
 import Base from '../../../layouts/Base.astro';
 import QaBits from '../../../components/QaBits.astro';
 import { faqs, LANGS } from '../../../lib/data.mjs';
+import { ui } from '../../../lib/ui.mjs';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props;
+const fa = lang === 'fa';
+const Q = ui(lang).qa;
 const L = (p) => `/${lang}/${p}/`;
 const f = faqs.find((x) => x.scope === 'osos') || { entries: [], title: 'Common questions about OSOS' };
 const pending = f.entries.filter((e) => !e.approved_by).length;
+const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
+// Each entry shows Farsi when the question file has a Farsi draft; otherwise the English entry, marked lang="en".
+const att = (e) => (fa && !e.fa ? { lang: 'en', dir: 'ltr' } : {});
 ---
-<Base title="Common questions about OSOS" lang={lang} desc="Common questions about OSOS, each with a short answer, its sources and a link to the full answer." place="take" slug="faq" path="/faq/">
+<Base title={Q.faqTitle} lang={lang} desc={Q.faqDesc} place="take" slug="faq" path="/faq/">
   <main id="main" data-pagefind-body>
     <span hidden data-pagefind-filter="kind:faq"></span>
-    <div lang="en" dir="ltr" style={lang === 'fa' ? 'text-align:left' : ''}>
-    {lang === 'fa' && <p class="notice" role="status"><span lang="fa" dir="rtl">این بخش هنوز ترجمه نشده است</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
-    <h1 data-pagefind-weight="10">{f.title}</h1>
-    <p>Quick answers to the questions people ask most about OSOS. Each answer is short, links to the pages it was drafted from, and links to the full answer with its claims and sources.</p>
-    {pending > 0 && <p class="notice" role="status"><b>{pending} of {f.entries.length} entries are AI drafts awaiting the author.</b> They were drafted only from pages that already exist on this site. No person has checked them or approved them yet; each entry says so.</p>}
+    <h1 data-pagefind-weight="10">{Q.faqTitle}</h1>
+    <p>{Q.faqIntro}</p>
+    {pending > 0 && <p class="notice" role="status"><b>{fmt(Q.faqPending, { n: pending, m: f.entries.length })}</b>{Q.faqPendingRest}</p>}
     <div class="faq">
-      {f.entries.map((e) => <article class="faqitem" id={e.question_id.replace('qa/', '')}>
-        <h2><a href={`/${lang}/questions/${e.question_id.replace('qa/', '')}/`}>{e.question}</a></h2>
-        <p class="lead">{e.short}</p>
-        <p><QaBits q={e} /></p>
-        <p><a class="btn" href={`/${lang}/questions/${e.question_id.replace('qa/', '')}/`}>Read the full answer ›</a></p>
-        <p class="more"><b>Drafted from:</b> {e.source_pages.map((s, i) => <>{i > 0 ? ' · ' : ''}<a href={s.url}>{s.title}</a></>)}</p>
-        <p class="more"><b>Why it is listed:</b> {e.reason === 'picked' ? 'picked' : e.reason} by {e.picked_by}. <b>Approved by:</b> {e.approved_by ? `${e.approved_by} on ${e.approved_on}` : 'nobody yet'}.</p>
+      {f.entries.map((e) => <article class="faqitem" id={e.question_id.replace('qa/', '')} {...att(e)}>
+        <h2><a href={`/${lang}/questions/${e.question_id.replace('qa/', '')}/`}>{(fa && e.fa?.question) || e.question}</a></h2>
+        <p class="lead">{(fa && e.fa?.short) || e.short}</p>
+        <p><QaBits q={e} lang={lang} /></p>
+        <p><a class="btn" href={`/${lang}/questions/${e.question_id.replace('qa/', '')}/`}>{Q.readFull}</a></p>
+        <p class="more"><b>{Q.draftedFrom}</b> {e.source_pages.map((s, i) => <>{i > 0 ? ' · ' : ''}<a href={s.url} lang="en" dir="ltr">{s.title}</a></>)}</p>
+        <p class="more"><b>{Q.whyListed}</b> {Q.picked} {Q.by} <bdi>{e.picked_by}</bdi>. <b>{Q.approvedBy}</b> {e.approved_by ? `${e.approved_by} ${Q.on} ${e.approved_on}` : Q.nobody}.</p>
       </article>)}
     </div>
-    <p class="more" data-pagefind-ignore>Last change: {f.last_change ? f.last_change.slice(0, 10) : 'not yet committed'} · <a href={f.history_url}>history of this list in Git</a> · <a href={L('questions')}>All questions</a> · <a href={L('ask')}>Ask a question (not open yet)</a></p>
-    </div>
+    <p class="more" data-pagefind-ignore>{Q.lastChange}: {f.last_change ? f.last_change.slice(0, 10) : Q.notCommitted} · <a href={f.history_url}>{Q.faqHistory}</a> · <a href={L('questions')}>{Q.allQuestions}</a> · <a href={L('ask')}>{Q.askNotOpen}</a></p>
   </main>
 </Base>
