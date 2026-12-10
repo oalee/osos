@@ -747,7 +747,7 @@ function tile(item, o) {
   const shot = o.shot || o.screenshot, src = shot ? "/shots/" + encodeURIComponent(shot) : null;
   const thumb = src ? h("button", { type: "button", class: "thumb", "aria-label": "Enlarge screenshot of " + o.name, onclick: () => enlarge(src, o.name) }, h("img", { src, alt: "Screenshot of " + o.name }),
       inUse ? h("span", { class: "inuse" }, "In use \u2014 picked by " + (BY[item.current.by] || item.current.by)) : null)
-    : h("div", { class: "thumb none s-" + (o.state === "building" ? "prog" : "todo") }, h("span", { style: "font-size:1.5rem" }, o.state === "building" ? "Being built" : "No screenshot yet"), inUse ? h("span", { class: "inuse" }, "In use \u2014 picked by " + (BY[item.current.by] || item.current.by)) : null);
+    : h("div", { class: "thumb none s-" + (o.state === "building" ? "prog" : "todo") }, h("span", { style: "font-size:1.5rem" }, o.state === "building" ? "Being built" : o.url ? "No screenshot yet" : "Not built yet"), inUse ? h("span", { class: "inuse" }, "In use \u2014 picked by " + (BY[item.current.by] || item.current.by)) : null);
   const btn = (label, action, extra) => h("button", { type: "button", class: "btn small" + (st === action ? " on" : ""), "aria-pressed": String(st === action), onclick: () => sendOpt({ item: item.id, option: o.id, action: st === action ? "undo" : action }), title: st === action ? "Click again to take it back" : "" }, label);
   const fbTxt = { use: "You chose this", more: "You asked for more like this", drop: "You dropped this" }[st];
   return h("article", { class: "tile" + (inUse ? " use" : "") + (dropped ? " dropped" : "") },

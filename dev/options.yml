@@ -3,23 +3,20 @@
 #         options [{id, name, summary, pros, cons, state (idea | building | ready | picked | dropped), url, screenshot}]
 # "current" is the default that work proceeds on so nothing blocks; the author can pick another option at any time.
 # First items written by claude-fable-5-2 (AI), 2026-12-10. Details: docs/UX-DIRECTIONS.md.
+
 - id: O-001
   area: Public site
   title: The core experience, from landing to editing
-  goal: A visitor learns what OSOS is, understands one idea with more depth on request, sees what it connects to, opens a
-    project and changes a sentence.
+  goal: A visitor learns what OSOS is, understands one idea with more depth on request, sees what it connects to, opens a project and changes a sentence.
   status: exploring
   current:
     option: side-by-side
     by: fable
-    reason: 'Mix. A is the base: it is the only one that reads well on a phone and keeps your place. Take from C the Read
-      / Edit / History tabs and the file path on each column; take from B only the small map, as the picture inside ''Connected
-      ideas''. B''s map is not a home page and C''s Edit and History are stubs.'
+    reason: 'Mix. A is the base: it is the only one that reads well on a phone and keeps your place. Take from C the Read / Edit / History tabs and the file path on each column; take from B only the small map, as the picture inside ''Connected ideas''. B''s map is not a home page and C''s Edit and History are stubs.'
   options:
   - id: side-by-side
     name: A. Side by side
-    summary: A short article on the left; anything deeper (more detail, sources, connected ideas, projects) opens in a column
-      beside it. The row of columns is your trail.
+    summary: A short article on the left; anything deeper (more detail, sources, connected ideas, projects) opens in a column beside it. The row of columns is your trail.
     pros:
     - Depth only on request
     - Works from a shared link to one idea
@@ -33,8 +30,7 @@
     screenshot: variant-a-desktop-light-paper.png
   - id: map-of-what-is-here
     name: B. The map of what is here
-    summary: The home is a small map of the projects and the topics that have an article (15 to 25 nodes). A click opens a
-      card that can grow into the article.
+    summary: The home is a small map of the projects and the topics that have an article (15 to 25 nodes). A click opens a card that can grow into the article.
     pros:
     - Shows connections first
     - Honest about what exists
@@ -47,8 +43,7 @@
     screenshot: variant-b-desktop.png
   - id: workbench
     name: C. The workbench
-    summary: A list of what is being worked on now. Every idea and project part is a document with three tabs, Read, Edit
-      and History, and a Source or Rich text switch.
+    summary: A list of what is being worked on now. Every idea and project part is a document with three tabs, Read, Edit and History, and a Source or Rich text switch.
     pros:
     - Opening and editing a project is the main thing
     - Familiar to people who know GitHub or Google Docs
@@ -62,15 +57,14 @@
   area: Editors
   title: Writing in your preferred editor on the same Git data
   goal: A technical writer and a social scientist edit the same file, each in a familiar editor, and every save is a Git commit.
-  status: exploring
+  status: picked
   current:
     option: built-in-pair
-    by: fable
+    by: author
   options:
   - id: built-in-pair
     name: Two built-in editors on the Markdown files
-    summary: A source view with live preview (Overleaf-like) and a rich-text view (Google-Docs-like) in the dashboard, both
-      on the same file.
+    summary: A source view with live preview (Overleaf-like) and a rich-text view (Google-Docs-like) in the dashboard, both on the same file.
     pros:
     - No sync layer
     - Works today on project folders
@@ -95,11 +89,10 @@
     - Two more systems to run
     state: idea
     url: http://127.0.0.1:8099
-    screenshot: null
+    screenshot: opt-O-002-overleaf-docmost.png
   - id: one-collab-editor
     name: One live editor with both views
-    summary: A single shared-typing editor (for example HedgeDoc or a Yjs-based editor) with a source mode and a rich mode,
-      saving to Git on a timer.
+    summary: A single shared-typing editor (for example HedgeDoc or a Yjs-based editor) with a source mode and a rich mode, saving to Git on a timer.
     pros:
     - Live typing together
     - One system
@@ -109,19 +102,25 @@
     state: idea
     url: null
     screenshot: null
+  feedback:
+  - date: 2026-12-10 21:29
+    action: use
+    option: one-collab-editor
+  - date: 2026-12-10 21:29
+    action: use
+    option: built-in-pair
 - id: O-003
   area: Platform
   title: Switching the whole platform to an earlier version
   goal: The author views the interface and the algorithms as they were on any earlier date, not only earlier text.
-  status: exploring
+  status: picked
   current:
     option: frozen-builds-cookie
-    by: fable
+    by: author
   options:
   - id: frozen-builds-cookie
     name: Frozen builds, switched by a cookie
-    summary: Every publish keeps a copy of the build (unchanged files shared, 5 to 30 MB each, 10 GB limit). A version page
-      sets a cookie and the same addresses serve the old build.
+    summary: Every publish keeps a copy of the build (unchanged files shared, 5 to 30 MB each, 10 GB limit). A version page sets a cookie and the same addresses serve the old build.
     pros:
     - Old pages
     - Explorer and data work together unchanged
@@ -132,7 +131,7 @@
     - Needs the new site server
     state: idea
     url: https://ososcience.duckdns.org/versions/
-    screenshot: null
+    screenshot: opt-O-003-frozen-builds-cookie.png
   - id: frozen-builds-path
     name: Frozen builds under their own address
     summary: Each build is also served at /v/<date>/ with its links rewritten.
@@ -158,6 +157,13 @@
     state: idea
     url: null
     screenshot: null
+  feedback:
+  - date: 2026-12-10 21:30
+    action: use
+    option: frozen-builds-path
+  - date: 2026-12-10 21:30
+    action: use
+    option: frozen-builds-cookie
 - id: O-004
   area: Explorer
   title: What the map shows first
@@ -166,8 +172,7 @@
   current:
     option: site-content-only
     by: fable
-    reason: 'A Hubs stays, but one level up (the ''Overview'' you reach with Up), not as the first screen: the author wants
-      one item in the middle (O-009). Hubs is the only overview that shows links; drop B Cards and C Islands.'
+    reason: 'A Hubs stays, but one level up (the ''Overview'' you reach with Up), not as the first screen: the author wants one item in the middle (O-009). Hubs is the only overview that shows links; drop B Cards and C Islands.'
   options:
   - id: site-content-only
     name: 'A. Hubs: what the site has'
@@ -228,7 +233,7 @@
     - The author rejected it
     state: ready
     url: https://ososcience.duckdns.org/explore/
-    screenshot: null
+    screenshot: opt-O-004-disciplines-first.png
 - id: O-005
   area: Taking part
   title: The first way for a visitor to send something
@@ -306,7 +311,7 @@
     - Spam patrol needed
     state: idea
     url: http://127.0.0.1:8101
-    screenshot: null
+    screenshot: opt-O-006-mediawiki-mirror.png
 - id: O-007
   area: Projects
   title: How a project gets opened
@@ -326,7 +331,7 @@
     - Only the author
     state: building
     url: http://127.0.0.1:8090
-    screenshot: null
+    screenshot: opt-O-007-dashboard-button.png
   - id: public-request
     name: Public request, author approves
     summary: Three questions on the site; Approve in the dashboard runs the same tool.
@@ -385,19 +390,16 @@
 - id: O-009
   area: Explorer
   title: 'Map: one thing in the middle, its connections around'
-  goal: Show how one project or idea connects (the platform itself by default), and go into detail by clicking. Not for the
-    history of science.
+  goal: Show how one project or idea connects (the platform itself by default), and go into detail by clicking. Not for the history of science.
   status: exploring
   current:
     option: centred
     by: fable
-    reason: The author asked for it and it already works at /explore/#/map?focus=osos. Make it what /explore/#/map opens on;
-      Hubs is reached with Up. No second ring until labels stop being cut.
+    reason: The author asked for it and it already works at /explore/#/map?focus=osos. Make it what /explore/#/map opens on; Hubs is reached with Up. No second ring until labels stop being cut.
   options:
   - id: centred
     name: Centred on one item
-    summary: The chosen item (OSOS by default) in the middle; connected items in a ring by kind; click one to make it the
-      centre.
+    summary: The chosen item (OSOS by default) in the middle; connected items in a ring by kind; click one to make it the centre.
     pros:
     - Shows connections of exactly what you look at
     - Same view for project, idea, claim
@@ -425,20 +427,16 @@
 - id: O-010
   area: Education
   title: How ideas in a field developed over time
-  goal: 'A regular person sees how thinking about a topic (first: propaganda) developed: who introduced what, who challenged
-    it, what replaced what, and where today''s research (the WLF paper) fits.'
+  goal: 'A regular person sees how thinking about a topic (first: propaganda) developed: who introduced what, who challenged it, what replaced what, and where today''s research (the WLF paper) fits.'
   status: exploring
   current:
     option: story
     by: fable
-    reason: 'Mix. Story is the entry for everyone and doubles as the video script. Link River from the last chapter as ''see
-      all schools at once'' (it is good on desktop and falls back to a clean list on a phone). Drop the family tree: 10 px
-      text, academic, and its ''builds on'' links for our paper are not checked against the thesis.'
+    reason: 'Mix. Story is the entry for everyone and doubles as the video script. Link River from the last chapter as ''see all schools at once'' (it is good on desktop and falls back to a clean list on a phone). Drop the family tree: 10 px text, academic, and its ''builds on'' links for our paper are not checked against the thesis.'
   options:
   - id: story
     name: Story in chapters
-    summary: A narrated sequence of short chapter cards (1920s mass media → wartime → the internet → bots and AI → our paper),
-      each with a picture, two sentences and "go deeper".
+    summary: A narrated sequence of short chapter cards (1920s mass media → wartime → the internet → bots and AI → our paper), each with a picture, two sentences and "go deeper".
     pros:
     - Easiest for anyone
     - Works as a video script
@@ -476,22 +474,20 @@
     - Dense; mixed with other views
     state: ready
     url: https://ososcience.duckdns.org/en/wiki-propaganda/
+    screenshot: opt-O-010-lanes-now.png
 - id: O-011
   area: Education
   title: Video pipeline for explainers
-  goal: 'A regular person watches a 2 to 3 minute narrated video that explains a page (first: what propaganda is and what
-    the WLF study found), made by an open pipeline anyone can run locally.'
+  goal: 'A regular person watches a 2 to 3 minute narrated video that explains a page (first: what propaganda is and what the WLF study found), made by an open pipeline anyone can run locally.'
   status: exploring
   current:
     option: p4
     by: fable
-    reason: P4 is the only one whose pictures carry the study's facts and whose captions follow the voice. Fix the scene 4
-      bars first (they hide the 92% unaffiliated). Keep P1 as the 30-second draft pipeline.
+    reason: P4 is the only one whose pictures carry the study's facts and whose captions follow the voice. Fix the scene 4 bars first (they hide the 92% unaffiliated). Keep P1 as the 30-second draft pipeline.
   options:
   - id: slides
     name: P1 Slides + voice
-    summary: Clean slides rendered from HTML, Piper voice, captions burned in plus a WebVTT file. Renders 2 minutes of video
-      in 30 seconds on CPU.
+    summary: Clean slides rendered from HTML, Piper voice, captions burned in plus a WebVTT file. Renders 2 minutes of video in 30 seconds on CPU.
     pros:
     - Fastest (30 s) and easiest to change
     - Small model (63 MB)
@@ -521,8 +517,7 @@
     screenshot: video-p2-2.png
   - id: karaoke
     name: P3 Karaoke captions + speech check
-    summary: 'No slides: a dark card with the on-screen text and the narration highlighted word by word, timed by speech recognition
-      that also checks the voice against the script.'
+    summary: 'No slides: a dark card with the on-screen text and the narration highlighted word by word, timed by speech recognition that also checks the voice against the script.'
     pros:
     - Accurate word timing
     - Gives a free pronunciation check (word error rate 1.9%)
@@ -536,8 +531,7 @@
     screenshot: video-p3-2.png
   - id: p4
     name: 'P4 Best: animated diagrams + Kokoro + Whisper captions'
-    summary: P2 look with diagrams that carry the point (timeline, grouping with shares, tricks table), Kokoro voice with
-      names respelled for speech only, captions timed from Whisper word times, speech check built in.
+    summary: P2 look with diagrams that carry the point (timeline, grouping with shares, tricks table), Kokoro voice with names respelled for speech only, captions timed from Whisper word times, speech check built in.
     pros:
     - Captions follow the voice (no drift)
     - 'Names checked by speech recognition: Lippmann, Bernays, Mahsa Amini, MEK all recognised'
@@ -554,20 +548,16 @@
 - id: O-012
   area: Public site
   title: Home first screen
-  goal: A first-time visitor learns in five lines what OSOS is (open source, open science, for everyone), that it is an AI
-    draft, and where to start, all visible on a phone (375 x 667) without scrolling; on a wide screen the 8 steps of the first
-    case are listed beside it.
+  goal: A first-time visitor learns in five lines what OSOS is (open source, open science, for everyone), that it is an AI draft, and where to start, all visible on a phone (375 x 667) without scrolling; on a wide screen the 8 steps of the first case are listed beside it.
   status: exploring
   current:
     option: a-review-text
     by: fable
-    reason: A is the wording the second review asked for; B is plainer and shorter. Both fit 375 x 667 and both explain open
-      source and open science in the first screen. Pick by reading the two screenshots.
+    reason: A is the wording the second review asked for; B is plainer and shorter. Both fit 375 x 667 and both explain open source and open science in the first screen. Pick by reading the two screenshots.
   options:
   - id: a-review-text
     name: A. The review text
-    summary: 'Title; one sentence ("A place where research is done in the open: ..."); three lines (Open science, Open source,
-      For everyone); one honest line; the button "See it work: one real study, from problem to paper".'
+    summary: 'Title; one sentence ("A place where research is done in the open: ..."); three lines (Open science, Open source, For everyone); one honest line; the button "See it work: one real study, from problem to paper".'
     pros:
     - Exactly the text the review asked for
     - Says "correct it" and "see every change"
@@ -580,15 +570,13 @@
     screenshot: r2-home-a-1366-light.png
   - id: b-plainer
     name: B. Plainer and shorter
-    summary: 'Same five lines, shorter words: "OSOS is a website where research is written, checked and explained in the open.";
-      Open science / Open source / Simple first; "One researcher built this with AI."'
+    summary: 'Same five lines, shorter words: "OSOS is a website where research is written, checked and explained in the open."; Open science / Open source / Simple first; "One researcher built this with AI."'
     pros:
     - Shorter sentence (14 words)
     - No "correct it", so less promise to keep
     - Reads well aloud
     cons:
-    - Drops "see every change" and "see how we know it" from the first sentence (kept in the Open source line as "every change
-      is recorded")
+    - Drops "see every change" and "see how we know it" from the first sentence (kept in the Open source line as "every change is recorded")
     - Less distinctive
     state: ready
     url: https://ososcience.duckdns.org/en/?home=b
@@ -596,19 +584,16 @@
 - id: O-013
   area: Public site
   title: Supervisor feedback without the online editor
-  goal: 'A supervisor reading the paper can answer: comment on a section or a numbered paragraph without an account and without
-    the online editor.'
+  goal: 'A supervisor reading the paper can answer: comment on a section or a numbered paragraph without an account and without the online editor.'
   status: exploring
   current:
     option: email-and-print
     by: fable
-    reason: A and C together need no account. B (Git issue) is built too and sits as a smaller button, for people who have
-      an account on the OSOS Git site.
+    reason: A and C together need no account. B (Git issue) is built too and sits as a smaller button, for people who have an account on the OSOS Git site.
   options:
   - id: email
     name: A. Prefilled e-mail
-    summary: '"Comment on this section" opens the e-mail program with chapter, section, paragraph number, link and the visitor''s
-      text filled in. The To line stays empty: no address is published on the site.'
+    summary: '"Comment on this section" opens the e-mail program with chapter, section, paragraph number, link and the visitor''s text filled in. The To line stays empty: no address is published on the site.'
     pros:
     - No account
     - Familiar for a supervisor
@@ -622,8 +607,7 @@
     screenshot: r2-feedback-form-1366-light.png
   - id: git-issue
     name: B. Prefilled Git issue
-    summary: The same button opens a new public issue in the OSOS Git site (osos/wlf-propaganda for the paper) with title
-      and body filled in.
+    summary: The same button opens a new public issue in the OSOS Git site (osos/wlf-propaganda for the paper) with title and body filled in.
     pros:
     - Comments are public and tracked with the text
     - No mail program needed
@@ -637,8 +621,7 @@
     screenshot: r2-feedback-source-1366-light.png
   - id: print
     name: C. Printable paper with numbered paragraphs
-    summary: /en/print/ is the whole paper with every paragraph numbered (5.12 = chapter 5, paragraph 12), print CSS, a running
-      header with the commit ids, and a comment sheet at the end.
+    summary: /en/print/ is the whole paper with every paragraph numbered (5.12 = chapter 5, paragraph 12), print CSS, a running header with the commit ids, and a comment sheet at the end.
     pros:
     - No account, no mail program
     - Numbered paragraphs make every comment exact
@@ -660,3 +643,37 @@
     state: ready
     url: https://ososcience.duckdns.org/en/#/osos/wlf-paper-5
     screenshot: r2-feedback-numbers-1366-light.png
+- id: O-014
+  area: Public site
+  title: 'The map opened on OSOS: what to show first'
+  goal: 'The map opened on OSOS shows what OSOS is for (the goal), what it has (the projects) and the first case, not bugs and grey "+N more" dots. Switch by address: /explore/#/map (A) or /explore/#/map?centre=b (B).'
+  status: exploring
+  current:
+    option: groups-as-dots
+    by: claude-sonnet-5-5
+    reason: A keeps the grey group dots on the map itself so one picture shows everything; picked as default until the author chooses. B is built and one address away.
+  options:
+  - id: groups-as-dots
+    name: A. Named nodes plus grey group dots
+    summary: The goal, the 7 projects (the first case is one of them), the proposal and the first questions are named; everything else is folded into grey "+N more questions / ideas / decisions" dots that open that group. Bugs and technical issues are never named.
+    pros:
+    - One picture shows how much more there is
+    - A click on a dot opens the group on the map
+    cons:
+    - The grey dots are still a little noisy
+    - Eight dots and nine named nodes crowd a small screen
+    state: ready
+    url: https://ososcience.duckdns.org/explore/#/map
+    screenshot: r2b-y-1366-light-map-a.png
+  - id: groups-as-buttons
+    name: B. Named nodes only, groups as buttons below the map
+    summary: The same named nodes, no grey dots on the map. The other groups are buttons under the map ("16 ideas", "19 decisions") that open that group.
+    pros:
+    - The map holds only things with names
+    - Counts are plain text that a screen reader reads
+    cons:
+    - Groups are less visible than dots
+    - One more row under the map
+    state: ready
+    url: https://ososcience.duckdns.org/explore/#/map?centre=b
+    screenshot: r2b-y-1366-light-map-b.png
