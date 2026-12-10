@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:27+0000\n"
+"POT-Creation-Date: 2026-12-10 01:15+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -13,12 +13,16 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: start-a-project.md
 #, no-wrap
 msgid "Propose an idea or a project"
-msgstr ""
+msgstr "ایده یا پروژه‌ای پیشنهاد دهید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
@@ -26,7 +30,11 @@ msgid ""
 "**Anyone can propose an idea for OSOS. You do not need to be a scientist: if"
 " you can answer eight plain questions, you can write a proposal.**\n"
 msgstr ""
+"**هر کس می‌تواند برای اوسوس ایده‌ای پیشنهاد دهد. لازم نیست دانشمند باشید: "
+"اگر بتوانید به هشت پرسش ساده پاسخ دهید، می‌توانید طرح پیشنهادی بنویسید.**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
@@ -36,20 +44,32 @@ msgid ""
 " the author records them here with credit to you. An easy guided form is "
 "planned ([I-013](decisions.md#i-013)).\n"
 msgstr ""
+"**فرستادن هنوز باز نیست.** هنوز حساب کاربری و فرمی وجود ندارد "
+"([Q-013](decisions.md#q-013)). فعلاً ایده‌ها مستقیم به نویسنده می‌رسند و او "
+"آن‌ها را اینجا با ذکر نام شما ثبت می‌کند. یک فرم راهنمای آسان برنامه‌ریزی "
+"شده است ([I-013](decisions.md#i-013)).\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: start-a-project.md
 #, no-wrap
 msgid "How it works"
-msgstr ""
+msgstr "چگونه کار می‌کند"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '1. '
 #: start-a-project.md
 msgid ""
 "**You answer the questions below.** Short, honest answers are enough. \"I "
 "don't know\" is a fine answer."
 msgstr ""
+"**به پرسش‌های زیر پاسخ می‌دهید.** پاسخ‌های کوتاه و صادقانه کافی است. "
+"«نمی‌دانم» پاسخ خوبی است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '2. '
 #: start-a-project.md
 msgid ""
@@ -57,7 +77,11 @@ msgid ""
 "[Ideas, questions and decisions](decisions.md) page, with your name or a "
 "pseudonym."
 msgstr ""
+"**به یک ایده تبدیل می‌شود.** پاسخ‌های شما با نام یا نام مستعارتان به‌صورت یک"
+" سابقه در صفحه‌ی [ایده‌ها، پرسش‌ها و تصمیم‌ها](decisions.md) منتشر می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '3. '
 #: start-a-project.md
 msgid ""
@@ -65,7 +89,12 @@ msgid ""
 "and questions. Later, a discussion where people find common ground is "
 "planned for every idea ([I-012](decisions.md#i-012))."
 msgstr ""
+"**مردم آن را بهتر می‌کنند.** دیگران می‌توانند منبع، استدلال له و علیه، و "
+"پرسش اضافه کنند. بعدتر برای هر ایده گفت‌وگویی برنامه‌ریزی شده است که در آن "
+"مردم زمینه‌ی مشترک پیدا می‌کنند ([I-012](decisions.md#i-012))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '4. '
 #: start-a-project.md
 msgid ""
@@ -73,7 +102,12 @@ msgid ""
 "deliverables, a cost estimate and risks. A project gets its own Git "
 "repository and page ([D-017](decisions.md#d-017))."
 msgstr ""
+"**می‌تواند به طرح پیشنهادی و سپس پروژه تبدیل شود.** طرح پیشنهادی خروجی‌های "
+"قابل‌سنجش، برآورد هزینه و خطرها را اضافه می‌کند. پروژه مخزن گیت و صفحه‌ی "
+"خودش را می‌گیرد ([D-017](decisions.md#d-017))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '5. '
 #: start-a-project.md
 msgid ""
@@ -81,7 +115,12 @@ msgid ""
 "related problems, questions and projects in the "
 "[map](https://ososcience.duckdns.org/explore/)."
 msgstr ""
+"**روی نقشه می‌آید.** هر ایده، طرح پیشنهادی و پروژه در "
+"[نقشه](https://ososcience.duckdns.org/explore/) به مسئله‌ها، پرسش‌ها و "
+"پروژه‌های مرتبط وصل است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
@@ -90,13 +129,21 @@ msgid ""
 "may read and reuse it with credit. It is kept in Git, so every change is "
 "visible and can be undone. Costs are public ([D-018](decisions.md#d-018)).\n"
 msgstr ""
+"**باز و نسخه‌دار.** هر طرح پیشنهادی با پروانه‌ی CC-BY 4.0 منتشر می‌شود: هر "
+"کس می‌تواند با ذکر نام آن را بخواند و دوباره به کار ببرد. در گیت نگه داشته "
+"می‌شود، پس هر تغییر دیدنی و قابل‌بازگشت است. هزینه‌ها عمومی‌اند "
+"([D-018](decisions.md#d-018)).\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: start-a-project.md
 #, no-wrap
 msgid "The template"
-msgstr ""
+msgstr "قالب"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 msgid ""
@@ -105,6 +152,10 @@ msgid ""
 "template](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/proposal-"
 "template.md)."
 msgstr ""
+"این پرسش‌ها را کپی کنید و با زبان خودتان پاسخ دهید. یک نسخه‌ی Markdown در "
+"مخزن هست: [قالب طرح "
+"پیشنهادی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/proposal-"
+"template.md)."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -115,12 +166,16 @@ msgstr ""
 msgid "| Question | Example answer |\n"
 msgstr "| پرسش | اکنون (MVP) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
 msgid "| **Title** | Narrated videos that explain science papers |\n"
-msgstr ""
+msgstr "| **عنوان** | ویدئوهای گفتاری که مقاله‌های علمی را توضیح می‌دهند |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
@@ -128,7 +183,11 @@ msgid ""
 "| **1. What problem do you see?** | Most people never read research papers "
 "because they are too hard to understand. |\n"
 msgstr ""
+"| **۱. چه مشکلی می‌بینید؟** | بیشتر مردم هرگز مقاله‌های پژوهشی را نمی‌خوانند"
+" چون فهمیدنشان خیلی سخت است. |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
@@ -136,7 +195,11 @@ msgid ""
 "| **2. Why does it matter? Who is affected?** | People make decisions about "
 "health and politics without the evidence. |\n"
 msgstr ""
+"| **۲. چرا اهمیت دارد؟ چه کسانی تأثیر می‌پذیرند؟** | مردم درباره‌ی سلامت و "
+"سیاست بدون شواهد تصمیم می‌گیرند. |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
@@ -144,7 +207,11 @@ msgid ""
 "| **3. What do you want to do?** | Test three ways of turning a paper into a"
 " 90-second narrated video with AI. |\n"
 msgstr ""
+"| **۳. می‌خواهید چه کاری بکنید؟** | سه روش تبدیل مقاله به ویدئوی گفتاری ۹۰ "
+"ثانیه‌ای با هوش مصنوعی را آزمایش کنم. |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
@@ -152,7 +219,11 @@ msgid ""
 "| **4. What would show it worked?** | Viewers answer 4 of 5 questions "
 "correctly after watching, compared with 2 of 5 before. |\n"
 msgstr ""
+"| **۴. چه چیزی نشان می‌دهد کار جواب داده است؟** | بینندگان پس از تماشا به ۴ "
+"از ۵ پرسش درست پاسخ می‌دهند، در برابر ۲ از ۵ پیش از آن. |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
@@ -160,7 +231,11 @@ msgid ""
 "| **5. What will it cost?** | About \\$300 to \\$2,000 for AI services, plus"
 " my time. A rough range is fine. |\n"
 msgstr ""
+"| **۵. چقدر هزینه دارد؟** | حدود \\$300 تا \\$2,000 برای خدمات هوش مصنوعی، "
+"به‌علاوه‌ی وقت خودم. بازه‌ی تقریبی کافی است. |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
@@ -168,7 +243,12 @@ msgid ""
 "| **6. What backs this up? (sources)** | A study of 6.9 million video views "
 "found that short videos keep people watching [@guo2014video]. |\n"
 msgstr ""
+"| **۶. چه چیزی از آن پشتیبانی می‌کند؟ (منبع‌ها)** | پژوهشی روی ۶٫۹ میلیون "
+"بازدید ویدئو نشان داد ویدئوهای کوتاه بیننده را بیشتر نگه می‌دارند "
+"[@guo2014video]. |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
@@ -176,7 +256,11 @@ msgid ""
 "| **7. What could go wrong?** | The AI may invent facts, so a person checks "
 "every sentence against the paper. |\n"
 msgstr ""
+"| **۷. چه چیزی ممکن است خراب شود؟** | هوش مصنوعی ممکن است واقعیت‌هایی از "
+"خودش بسازد، پس یک نفر هر جمله را با مقاله تطبیق می‌دهد. |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
@@ -184,40 +268,60 @@ msgid ""
 "| **8. What questions are open?** | Which computer voice sounds natural in "
 "Farsi? |\n"
 msgstr ""
+"| **۸. چه پرسش‌هایی باز است؟** | کدام صدای رایانه‌ای در فارسی طبیعی به نظر "
+"می‌رسد؟ |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 msgid ""
 "You can also say how your idea connects to other ideas or projects, but you "
 "do not have to."
 msgstr ""
+"می‌توانید بگویید ایده‌تان چگونه به ایده‌ها یا پروژه‌های دیگر مربوط است، اما "
+"لازم نیست."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: start-a-project.md
 #, no-wrap
 msgid "Examples of full proposals"
-msgstr ""
+msgstr "نمونه‌هایی از طرح‌های کامل"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: start-a-project.md
 msgid ""
 "[Video explanations with AI](projects/video-explanations/video-"
 "explanations.md): a full research proposal with costs and deliverables."
 msgstr ""
+"[توضیح ویدئویی با هوش مصنوعی](projects/video-explanations/video-"
+"explanations.md): یک طرح پژوهشی کامل با هزینه‌ها و خروجی‌ها."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: start-a-project.md
 msgid ""
 "[Collaborative writing and review editor](projects/collaborative-"
 "editor/collaborative-editor.md): a comparison with findings so far."
 msgstr ""
+"[ویرایشگر نوشتن و بازبینی مشترک](projects/collaborative-"
+"editor/collaborative-editor.md): یک مقایسه با یافته‌های تا امروز."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: start-a-project.md
 msgid ""
 "[Explaining propaganda](projects/explaining-propaganda/explaining-"
 "propaganda.md): an early idea, with open questions."
 msgstr ""
+"[توضیح تبلیغات سیاسی](projects/explaining-propaganda/explaining-"
+"propaganda.md): ایده‌ای اولیه، با پرسش‌های باز."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -245,6 +349,8 @@ msgid ""
 msgstr ""
 "| مالک یک پروژه کیست؟ | نویسندگان آن. نویسنده‌ی اصلی نگه‌دارنده است. |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
@@ -253,6 +359,9 @@ msgid ""
 "the open, with the reason recorded. How OSOS will be governed democratically"
 " is open ([Q-012](decisions.md#q-012)). |\n"
 msgstr ""
+"| چه کسی تصمیم می‌گیرد ایده‌ای به پروژه تبدیل شود؟ | فعلاً نویسنده، آشکارا و"
+" با ثبت دلیل. چگونگی اداره‌ی دموکراتیک اوسوس باز است "
+"([Q-012](decisions.md#q-012)). |\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -294,11 +403,13 @@ msgstr ""
 " و یک مشارکت اساسی می‌تواند به هم‌نویسندگی برسد. قاعده‌ی نویسندگی پیش‌نویس "
 "است و برای بحث باز است: [چگونه مشارکت کنیم](contribute.md) را ببینید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
 msgid "**Next:** [Ideas, questions and decisions](decisions.md)\n"
-msgstr ""
+msgstr "**بعدی:** [ایده‌ها، پرسش‌ها و تصمیم‌ها](decisions.md)\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text

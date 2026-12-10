@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:39+0000\n"
+"POT-Creation-Date: 2026-12-10 01:15+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,18 +12,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: proposals/digital-democracy-iran.md
 #, no-wrap
 msgid "Digital democracy under dictatorship: Iran as a case study (proposal)"
 msgstr ""
+"دموکراسی دیجیتال زیر دیکتاتوری: ایران به‌عنوان مطالعه‌ی موردی (طرح پیشنهادی)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: proposals/digital-democracy-iran.md
 #, no-wrap
 msgid "Digital democracy under dictatorship: Iran as a case study"
-msgstr ""
+msgstr "دموکراسی دیجیتال زیر دیکتاتوری: ایران به‌عنوان مطالعه‌ی موردی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/digital-democracy-iran.md
 msgid ""
@@ -32,7 +39,13 @@ msgid ""
 "safely, with a literature review and a threat model, and run a small pilot "
 "with the Iranian diaspora only if the safety case holds."
 msgstr ""
+"آیا کسانی که زیر دیکتاتوری زندگی می‌کنند یا از آن گریخته‌اند می‌توانند بدون "
+"به خطر انداختن خود آنلاین گفت‌وگو کنند و زمینه‌ی مشترک پیدا کنند؟ ما با "
+"احتیاط شروع می‌کنیم، با مرور پیشینه و مدل تهدید، و فقط اگر استدلال ایمنی "
+"پابرجا بماند یک آزمایش کوچک با ایرانیان خارج از کشور اجرا می‌کنیم."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/digital-democracy-iran.md
 #, no-wrap
@@ -41,7 +54,12 @@ msgid ""
 "\\$1,200 to €3,464 + \\$4,400 for the estimated items; security review, "
 "ethics review and researcher time not estimated\n"
 msgstr ""
+"**وضعیت:** ایده، به‌صورت طرح پیشنهادی نوشته شده، شروع نشده · **هزینه:** "
+"€1,270 + \\$1,200 تا €3,464 + \\$4,400 برای موارد برآوردشده؛ بررسی امنیتی، "
+"بررسی اخلاقی و وقت پژوهشگر برآورد نشده است\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/digital-democracy-iran.md
 #, no-wrap
@@ -52,115 +70,177 @@ msgid ""
 "map](https://ososcience.duckdns.org/explore/#/map?focus=proposal/digital-"
 "democracy-iran) · Funding: none\n"
 msgstr ""
+"**شناسه:** `proposal/digital-democracy-iran` · **به آن می‌پردازد:** "
+"[osos/I-015](../decisions.md#i-015) · **مرتبط:** "
+"[osos/I-007](../decisions.md#i-007) · [نمایش روی "
+"نقشه](https://ososcience.duckdns.org/explore/#/map?focus=proposal/digital-"
+"democracy-iran) · تأمین مالی: ندارد\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/digital-democracy-iran.md
 msgid ""
 "This is an open proposal (CC-BY 4.0), drafted by AI from one sentence of the"
 " author. No person has reviewed it yet."
 msgstr ""
+"این یک طرح پیشنهادی باز است (CC-BY 4.0) که هوش مصنوعی از روی یک جمله‌ی "
+"نویسنده پیش‌نویس کرده است. هنوز کسی آن را بازبینی نکرده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/digital-democracy-iran.md
 #, no-wrap
 msgid "Deliverables at a glance"
-msgstr ""
+msgstr "خروجی‌ها در یک نگاه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran.md
 msgid "**Literature review** with at least 40 sources (month 3)"
-msgstr ""
+msgstr "**مرور پیشینه** با دست‌کم ۴۰ منبع (ماه ۳)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran.md
 msgid ""
 "**Threat model and safety case,** reviewed by two people with security "
 "experience (month 4)"
 msgstr ""
+"**مدل تهدید و استدلال ایمنی،** بازبینی‌شده توسط دو نفر با تجربه‌ی امنیتی "
+"(ماه ۴)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran.md
 msgid "**Ethics approval,** in writing (month 5)"
-msgstr ""
+msgstr "**تأیید اخلاقی،** مکتوب (ماه ۵)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran.md
 msgid ""
 "**Pilot:** 100 to 300 diaspora participants, an opinion map and a "
 "manipulation check (month 7)"
 msgstr ""
+"**آزمایش:** ۱۰۰ تا ۳۰۰ شرکت‌کننده از ایرانیان خارج از کشور، نقشه‌ی دیدگاه‌ها"
+" و بررسی دست‌کاری (ماه ۷)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran.md
 msgid "**Report and open data:** aggregated results only (month 8)"
-msgstr ""
+msgstr "**گزارش و داده‌ی باز:** فقط نتایج تجمیعی (ماه ۸)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/digital-democracy-iran.md
 #, no-wrap
 msgid "Read on"
-msgstr ""
+msgstr "ادامه بدهید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran.md
 msgid ""
 "**Explanation:** [the problem, the idea and how it would work](digital-"
 "democracy-iran-explanation.md)"
 msgstr ""
+"**توضیح:** [مسئله، ایده و چگونگی کار](digital-democracy-iran-explanation.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran.md
 msgid ""
 "**Details:** [deliverables with measures, cost, risks, open questions and "
 "claims](digital-democracy-iran-details.md)"
 msgstr ""
+"**جزئیات:** [خروجی‌ها با معیارها، هزینه، خطرها، پرسش‌های باز و "
+"ادعاها](digital-democracy-iran-details.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/digital-democracy-iran.md
 #, no-wrap
 msgid "What this rests on"
-msgstr ""
+msgstr "این طرح بر چه چیزی تکیه دارد"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/digital-democracy-iran.md
 msgid ""
 "Key claims (AI drafts, each with a source and counter-claims in the "
 "[details](digital-democracy-iran-details.md#digital-democracy-iran-claims)):"
 msgstr ""
+"ادعاهای کلیدی (پیش‌نویس هوش مصنوعی، هر یک با منبع و ادعاهای مخالف در "
+"[جزئیات](digital-democracy-iran-details.md#digital-democracy-iran-claims)):"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran.md
 msgid ""
 "**C1** Pol.is lets thousands of people state positions, vote on each other's"
 " statements and see where they agree."
 msgstr ""
+"**C1** Pol.is به هزاران نفر اجازه می‌دهد موضع خود را بیان کنند، به جمله‌های "
+"یکدیگر رأی بدهند و ببینند کجا توافق دارند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran.md
 msgid ""
 "**C2** Taiwan's vTaiwan used such tools in open consultations with the "
 "government."
 msgstr ""
+"**C2** vTaiwan در تایوان چنین ابزارهایی را در رایزنی‌های باز با دولت به کار "
+"برد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran.md
 msgid ""
 "**C3** Under dictatorship the same tools meet surveillance, censorship and "
 "organised manipulation."
 msgstr ""
+"**C3** زیر دیکتاتوری همین ابزارها با نظارت، سانسور و دست‌کاری سازمان‌یافته "
+"روبه‌رو می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran.md
 msgid "**C4** Pol.is is open source (AGPL-3.0), so it can be self-hosted."
 msgstr ""
+"**C4** Pol.is منبع باز است (AGPL-3.0)، پس می‌توان آن را روی سرور خود نصب "
+"کرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran.md
 msgid ""
 "**C5** Iranian Twitter activism took place in times of computational "
 "propaganda, so any tool must expect manipulation."
 msgstr ""
+"**C5** کنش‌گری ایرانیان در توییتر در زمانه‌ی تبلیغات محاسباتی انجام شد، پس "
+"هر ابزاری باید انتظار دست‌کاری را داشته باشد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/digital-democracy-iran.md
 #, no-wrap
@@ -171,7 +251,14 @@ msgid ""
 "[Woman Life Freedom propaganda](../projects/wlf-propaganda/wlf-overview.md) "
 "project\n"
 msgstr ""
+"**مرتبط:** به [osos/I-015](../decisions.md#i-015) می‌پردازد · به "
+"[osos/I-007](../decisions.md#i-007) (دموکراسی دیجیتال مشورتی)، "
+"[osos/I-003](../decisions.md#i-003) (گفت‌وگوی مشورتی به سبک Pol.is) و "
+"پروژه‌ی [تبلیغات سیاسی زن زندگی آزادی](../projects/wlf-propaganda/wlf-"
+"overview.md) مربوط است\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/digital-democracy-iran.md
 #, no-wrap
@@ -182,3 +269,8 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/proposals/digital-"
 "democracy-iran.md) · [AI provenance](../provenance.md)*\n"
 msgstr ""
+"*ساخته‌شده با هوش مصنوعی (مدل claude-opus-5-5) از [دستور "
+"۳۶](https://ososcience.duckdns.org/provenance-files/prompts/36-opus-"
+"knowledge-graph-content-schema.md) · هنوز توسط انسان بازبینی نشده · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/proposals/digital-"
+"democracy-iran.md) · [منشأ هوش مصنوعی](../provenance.md)*\n"

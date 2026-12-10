@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 01:15+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: what-is-open-source.md
 #, no-wrap
 msgid "What is open source?"
-msgstr ""
+msgstr "منبع باز چیست؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-source.md
 #, no-wrap
@@ -25,13 +29,19 @@ msgid ""
 "**This page explains open source: what it is, what a licence is, and how Git"
 " keeps the history of every change.**\n"
 msgstr ""
+"**این صفحه منبع باز را توضیح می‌دهد: چیست، پروانه چیست و گیت چگونه تاریخچه‌ی"
+" هر تغییر را نگه می‌دارد.**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-open-source.md
 #, no-wrap
 msgid "Code anyone can read"
-msgstr ""
+msgstr "کدی که هر کس می‌تواند بخواند"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-source.md
 msgid ""
@@ -39,7 +49,12 @@ msgid ""
 "**open source** when that text is public. Anyone can read it, use it, change"
 " it and share it."
 msgstr ""
+"برنامه‌های رایانه‌ای به شکل متن نوشته می‌شوند که به آن **کد منبع** می‌گویند."
+" برنامه‌ای **منبع باز** است که این متن عمومی باشد. هر کس می‌تواند آن را "
+"بخواند، به کار ببرد، تغییر دهد و با دیگران به اشتراک بگذارد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-source.md
 msgid ""
@@ -47,42 +62,61 @@ msgid ""
 "you cannot see how it was made. An open-source program is the recipe itself."
 " You can cook it, adapt it and pass it on."
 msgstr ""
+"یک دستور آشپزی را در نظر بگیرید. برنامه‌ی بسته مثل کیکی در مغازه است: "
+"می‌توانید آن را بخورید اما نمی‌بینید چگونه پخته شده است. برنامه‌ی منبع باز "
+"خود دستور پخت است. می‌توانید آن را بپزید، با سلیقه‌ی خود تغییر دهید و به "
+"دیگران بدهید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-open-source.md
 #, no-wrap
 msgid "Why it helps"
-msgstr ""
+msgstr "چرا مفید است"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: what-is-open-source.md
 msgid "**Checking.** Anyone can look for mistakes or hidden behaviour."
-msgstr ""
+msgstr "**وارسی.** هر کس می‌تواند دنبال اشتباه یا رفتار پنهان بگردد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: what-is-open-source.md
 msgid ""
 "**Trust.** You do not need to take the maker's word for what the program "
 "does."
-msgstr ""
+msgstr "**اعتماد.** لازم نیست حرف سازنده را درباره‌ی کار برنامه بپذیرید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: what-is-open-source.md
 msgid ""
 "**Reuse.** People build on each other's work instead of starting again."
 msgstr ""
+"**استفاده‌ی دوباره.** مردم به‌جای شروع از صفر، روی کار یکدیگر بنا می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: what-is-open-source.md
 msgid "**Independence.** If the maker stops, others can carry on."
-msgstr ""
+msgstr "**استقلال.** اگر سازنده دست بکشد، دیگران می‌توانند ادامه دهند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-open-source.md
 #, no-wrap
 msgid "A licence says what you may do"
-msgstr ""
+msgstr "پروانه می‌گوید چه کاری مجاز است"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-source.md
 msgid ""
@@ -92,13 +126,22 @@ msgid ""
 "Commons licences such as CC BY do the same job. CC BY asks only that you "
 "give credit."
 msgstr ""
+"هر اثر به‌طور پیش‌فرض محفوظ است. **پروانه** بیانیه‌ای کوتاه و عمومی است که "
+"می‌گوید دیگران با اثر چه کارهایی می‌توانند بکنند. پروانه‌های منبع باز، مانند"
+" MIT، خواندن، استفاده، تغییر و اشتراک‌گذاری را مجاز می‌کنند. برای متن و "
+"تصویر، پروانه‌های کریتیو کامنز مانند CC BY همین کار را می‌کنند. CC BY فقط "
+"می‌خواهد نام صاحب اثر را بیاورید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-open-source.md
 #, no-wrap
 msgid "Git: the history of every change"
-msgstr ""
+msgstr "گیت: تاریخچه‌ی هر تغییر"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-source.md
 msgid ""
@@ -107,7 +150,13 @@ msgid ""
 " it records three things: what changed, who changed it, and a short note "
 "saying why."
 msgstr ""
+"برنامه‌نویس‌ها کارشان را در ابزاری به نام **گیت** نگه می‌دارند. گیت هر بار "
+"که کسی تغییری می‌دهد یک تصویر لحظه‌ای ذخیره می‌کند. هر تصویر **کامیت** نام "
+"دارد و سه چیز را ثبت می‌کند: چه چیزی تغییر کرد، چه کسی تغییر داد و یادداشتی "
+"کوتاه که می‌گوید چرا."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-source.md
 msgid ""
@@ -117,7 +166,13 @@ msgid ""
 "line, the new line, who made the change and the reason. You can also go back"
 " to any older version."
 msgstr ""
+"یک مثال. فایل متنی‌ای را تصور کنید که دستور پخت در آن است. کسی «۲۰ دقیقه "
+"بپز» را به «۳۰ دقیقه بپز» تغییر می‌دهد و می‌نویسد: «وسطش خام بود.» ماه‌ها "
+"بعد می‌توانید تاریخچه را باز کنید و دقیقاً همین را ببینید: خط قدیم، خط جدید،"
+" کسی که تغییر داد و دلیلش. همچنین می‌توانید به هر نسخه‌ی قدیمی‌تر برگردید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-source.md
 msgid ""
@@ -125,13 +180,21 @@ msgid ""
 "repository, try their own changes and offer them back. The owners then "
 "accept or refuse each change, and the decision is recorded too."
 msgstr ""
+"پروژه‌ای که در گیت نگه داشته می‌شود **مخزن** نام دارد. افراد بسیاری "
+"می‌توانند یک مخزن را کپی کنند، تغییرهای خودشان را امتحان کنند و آن‌ها را "
+"پیشنهاد بدهند. سپس مالکان هر تغییر را می‌پذیرند یا رد می‌کنند و این تصمیم هم"
+" ثبت می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-open-source.md
 #, no-wrap
 msgid "Not only for code"
-msgstr ""
+msgstr "فقط برای کد نیست"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-source.md
 msgid ""
@@ -139,14 +202,24 @@ msgid ""
 "the same history. You can see who changed a sentence and why. If a mistake "
 "is found, the fix is a new commit, and nothing is hidden."
 msgstr ""
+"گیت روی هر متنی کار می‌کند. یعنی مقاله‌ها، تصمیم‌ها و صفحه‌های وب هم "
+"می‌توانند همین تاریخچه را داشته باشند. می‌توانید ببینید چه کسی جمله‌ای را "
+"تغییر داده و چرا. اگر اشتباهی پیدا شود، اصلاح آن یک کامیت تازه است و چیزی "
+"پنهان نمی‌ماند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-source.md
 msgid ""
 "You do not need to use Git to read OSOS. But every page on this site links "
 "to its history in Git, so you can check it if you want."
 msgstr ""
+"برای خواندن اوسوس لازم نیست از گیت استفاده کنید. اما هر صفحه‌ی این سایت به "
+"تاریخچه‌اش در گیت پیوند دارد، تا اگر خواستید بتوانید آن را وارسی کنید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-source.md
 #, no-wrap
@@ -158,3 +231,9 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-"
 "is-open-source.md) · [AI provenance](provenance.md)*\n"
 msgstr ""
+"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5)، با هماهنگی claude-opus-5-5"
+" از [دستور ۳۱](https://ososcience.duckdns.org/provenance-"
+"files/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) · هنوز توسط "
+"انسان بازبینی نشده · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-"
+"is-open-source.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

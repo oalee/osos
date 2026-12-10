@@ -1,0 +1,52 @@
+# English TAB Farsi. Source: existing PO translations (about, start-a-project, how-it-works), reader/src/i18n/fa.json. Used by tools/translate.py.
+OSOS	اوسوس
+open science	علم باز
+open source	منبع باز
+science	علم
+scientist	دانشمند
+researcher	پژوهشگر
+research	پژوهش
+claim	ادعا
+counter-claim	ادعای مخالف
+evidence	شواهد
+peer review	داوری همتا
+reviewer	بازبین
+review	بازبینی
+paper	مقاله
+author	نویسنده
+maintainer	نگه‌دارنده
+project	پروژه
+proposal	طرح پیشنهادی
+dataset	مجموعه‌داده
+data	داده
+code	کد
+license	پروانه
+transparency	شفافیت
+decision	تصمیم
+question	پرسش
+AI	هوش مصنوعی
+draft	پیش‌نویس
+translation	ترجمه
+Farsi	فارسی
+reader	خواننده
+plain language	زبان ساده
+account	حساب کاربری
+history	تاریخچه
+version	نسخه
+provenance	منشأ
+source	منبع
+funding	تأمین مالی
+cost	هزینه
+risk	خطر
+deliverable	خروجی
+reproducib	بازتولیدپذیری
+replicat	تکرار
+citation	ارجاع
+Git	Git
+founder	بنیان‌گذار
+moderation	نظارت
+code of conduct	آیین‌نامه‌ی رفتاری
+contribute	مشارکت
+knowledge	دانش
+open access	دسترسی آزاد
+open data	داده‌ی باز

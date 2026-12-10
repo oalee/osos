@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 01:15+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -21,6 +21,8 @@ msgstr ""
 msgid "What is open science?"
 msgstr "علم باز چیست؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
 #, no-wrap
@@ -28,19 +30,27 @@ msgid ""
 "**This page explains open science in plain words: what it is, where the idea"
 " comes from, and what it asks for.**\n"
 msgstr ""
+"**این صفحه علم باز را به زبان ساده توضیح می‌دهد: چیست، ایده‌اش از کجا آمده و"
+" چه چیزی می‌خواهد.**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-open-science.md
 #, no-wrap
 msgid "The short answer"
-msgstr ""
+msgstr "پاسخ کوتاه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
 msgid ""
 "Open science means doing research in a way that everyone can see, read, use "
 "and join in."
 msgstr ""
+"علم باز یعنی پژوهش را طوری انجام دهیم که همه بتوانند آن را ببینند، بخوانند، "
+"به کار ببرند و در آن شریک شوند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -65,34 +75,48 @@ msgstr ""
 " می‌گیرد: شفاف، در دسترس، به‌اشتراک‌گذاشته‌شده و مشارکتی. اینکه اوسوس هر "
 "کدام را چگونه به عمل درمی‌آورد در [صفحه‌ی اصلی](index.md) آمده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: what-is-open-science.md
 msgid ""
 "**Transparent.** You can see the whole process, not only the result. Think "
 "of a cook who shows the full recipe, including the failed tries."
 msgstr ""
+"**شفاف.** کل روند کار را می‌بینید، نه فقط نتیجه را. آشپزی را در نظر بگیرید "
+"که دستور کامل را نشان می‌دهد، با تلاش‌های ناموفق."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: what-is-open-science.md
 msgid "**Accessible.** Anyone can read it, free of charge, and understand it."
-msgstr ""
+msgstr "**در دسترس.** هر کس می‌تواند آن را رایگان بخواند و بفهمد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: what-is-open-science.md
 msgid "**Shared.** Others can reuse the data, the code and the text."
-msgstr ""
+msgstr "**مشترک.** دیگران می‌توانند داده، کد و متن را دوباره به کار ببرند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: what-is-open-science.md
 msgid "**Collaborative.** People build knowledge together."
-msgstr ""
+msgstr "**همکارانه.** مردم دانش را با هم می‌سازند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-open-science.md
 #, no-wrap
 msgid "Why it matters"
-msgstr ""
+msgstr "چرا اهمیت دارد"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
 msgid ""
@@ -101,6 +125,10 @@ msgid ""
 "away, nobody can check the claim. If the paper is behind a paywall, most "
 "people cannot read it."
 msgstr ""
+"صفحه‌ی قبل گفت علم با وارسی و اصلاح کار می‌کند. این وقتی بهتر کار می‌کند که "
+"دیگران واقعاً ببینند چه شده است. اگر داده‌ها قفل باشند، هیچ‌کس نمی‌تواند "
+"ادعا را وارسی کند. اگر مقاله پشت دیوار پرداخت باشد، بیشتر مردم نمی‌توانند آن"
+" را بخوانند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -110,12 +138,16 @@ msgstr ""
 msgid "Open science tries to remove those barriers."
 msgstr "زیرساخت‌های علم باز."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-open-science.md
 #, no-wrap
 msgid "The idea is old"
-msgstr ""
+msgstr "این ایده قدیمی است"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
 msgid ""
@@ -126,12 +158,20 @@ msgid ""
 "they are accepted. Open science can be read as an attempt to live by these "
 "norms."
 msgstr ""
+"در سال ۱۹۴۲ جامعه‌شناس رابرت کی. مرتون توضیح داد علم باید چگونه کار کند "
+"[@merton1942note]. یکی از هنجارهای او این بود که نتیجه‌ها به جامعه تعلق "
+"دارند. دیگری این بود که ادعاها را بر پایه‌ی ارزششان بسنجند، نه بر پایه‌ی "
+"اینکه چه کسی آن‌ها را مطرح کرده است. سومی شک‌گرایی سازمان‌یافته بود: ادعاها "
+"پیش از پذیرفته شدن بررسی می‌شوند. علم باز را می‌توان تلاشی برای زیستن بر "
+"پایه‌ی همین هنجارها دانست."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-open-science.md
 #, no-wrap
 msgid "Different people mean different things"
-msgstr ""
+msgstr "آدم‌های مختلف معناهای مختلفی از آن اراده می‌کنند"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -149,43 +189,60 @@ msgstr ""
 "آن‌ها را در پنج مکتب فکری دسته‌بندی کردند [@fecher2014open]. جدول نشان "
 "می‌دهد اوسوس با هر کدام چه نسبتی دارد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '1. '
 #: what-is-open-science.md
 msgid "**Democratic:** everyone should be able to get at knowledge."
-msgstr ""
+msgstr "**دموکراتیک:** همه باید بتوانند به دانش دسترسی داشته باشند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '2. '
 #: what-is-open-science.md
 msgid "**Pragmatic:** research goes better when people work together."
-msgstr ""
+msgstr "**عمل‌گرایانه:** وقتی مردم با هم کار کنند، پژوهش بهتر پیش می‌رود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '3. '
 #: what-is-open-science.md
 msgid "**Infrastructure:** we need open tools to do it."
-msgstr ""
+msgstr "**زیرساخت:** برای این کار به ابزارهای باز نیاز داریم."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '4. '
 #: what-is-open-science.md
 msgid "**Public:** citizens can take part in science."
-msgstr ""
+msgstr "**عمومی:** شهروندان می‌توانند در علم مشارکت کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '5. '
 #: what-is-open-science.md
 msgid "**Measurement:** we need new ways to show that work is valuable."
 msgstr ""
+"**سنجش:** به راه‌های تازه‌ای نیاز داریم تا ارزشمند بودن کار را نشان دهیم."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
 msgid ""
 "Most projects pursue one or two. A later page shows how OSOS aims at all "
 "five."
 msgstr ""
+"بیشتر پروژه‌ها یکی دو مورد را دنبال می‌کنند. یکی از صفحه‌های بعد نشان می‌دهد"
+" اوسوس چگونه هر پنج مورد را هدف گرفته است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-open-science.md
 #, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "عمیق‌تر بروید"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text

@@ -12,20 +12,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: proposals/wlf-research-methodology-explanation.md
 #, no-wrap
 msgid "Research methodology for the WLF dataset: explanation"
-msgstr ""
+msgstr "روش‌شناسی پژوهش برای مجموعه‌داده‌ی WLF: توضیح"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text, no-wrap
 msgid ""
 "Research methodology for the WLF dataset: the problem, the idea and how it "
 "would work"
-msgstr ""
+msgstr "روش‌شناسی پژوهش برای مجموعه‌داده‌ی WLF: مسئله، ایده و چگونگی کار"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text, no-wrap
@@ -34,13 +40,20 @@ msgid ""
 "would work.** Numbers in brackets like (C1) point to the claims in the "
 "[details](wlf-research-methodology-details.md).\n"
 msgstr ""
+"**این صفحه به زبان ساده توضیح می‌دهد چرا این طرح پیشنهادی وجود دارد و چگونه "
+"کار می‌کند.** شماره‌های داخل پرانتز مانند (C1) به ادعاهای [جزئیات](wlf-"
+"research-methodology-details.md) اشاره می‌کنند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text, no-wrap
 msgid "Summary"
-msgstr ""
+msgstr "خلاصه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -55,13 +68,26 @@ msgid ""
 "research plan, adds human-labelled tweets as a check, and puts the safety of"
 " people in Iran first."
 msgstr ""
+"[پروژه‌ی WLF](../projects/wlf-propaganda/wlf-overview.md) یک مجموعه‌داده‌ی "
+"بزرگ دارد: ۴۶۴٬۷۱۲ کاربر و حدود ۱ میلیارد توییت که در آوریل ۲۰۲۳ گردآوری شده"
+" است ([داده و کد](../projects/wlf-propaganda/wlf-data.md)). پایان‌نامه‌ی "
+"۲۰۲۳ سه گروه ایدئولوژیک یافت و فن‌های تبلیغاتی آن‌ها را از روی هشتگ‌ها توصیف"
+" کرد. روش آن برای داده‌ی بدون برچسب ساخته شده بود و نویسنده‌اش از پیش "
+"تغییرهایی را برای قوی‌تر کردنش فهرست کرده بود ([روش](../projects/wlf-"
+"propaganda/wlf-method.md)). این طرح آن تغییرها را به یک برنامه‌ی پژوهشی "
+"تبدیل می‌کند، توییت‌های برچسب‌خورده‌ی انسانی را به‌عنوان سنجه اضافه می‌کند و"
+" ایمنی مردم در ایران را در اولویت می‌گذارد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text, no-wrap
 msgid "Problem"
-msgstr ""
+msgstr "مسئله"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -70,7 +96,12 @@ msgid ""
 "person. No tweet has a human label ([wlf-"
 "propaganda/P-001](../decisions.md#wlf-propaganda-p-001))."
 msgstr ""
+"**توییت برچسب‌خورده نیست.** فقط چند صد هشتگ را یک نفر برچسب زده است. هیچ "
+"توییتی برچسب انسانی ندارد ([wlf-propaganda/P-001](../decisions.md#wlf-"
+"propaganda-p-001))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -80,7 +111,13 @@ msgid ""
 "separate\" ([Method](../projects/wlf-propaganda/wlf-method.md)). Nobody "
 "knows how much the group sizes depend on them."
 msgstr ""
+"**انتخاب‌های دستی.** شمار هشتگ‌ها در خوشه‌بندی و آستانه‌ی کاربرد دستی تنظیم "
+"شد تا خوشه‌ها «به‌روشنی جدا به نظر برسند» ([روش](../projects/wlf-"
+"propaganda/wlf-method.md)). هیچ‌کس نمی‌داند اندازه‌ی گروه‌ها چقدر به آن‌ها "
+"بستگی دارد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -89,7 +126,12 @@ msgid ""
 "them, \"Men Homeland Prosperity\", is itself a partisan slogan, so the user "
 "pool may over-represent one group."
 msgstr ""
+"**نمونه‌گیری سوگیرانه.** کاربران با سه عبارت جست‌وجو یافته شدند. یکی از "
+"آن‌ها، «من، میهن، آبادانی»، خودش یک شعار جناحی است، پس ممکن است مجموعه‌ی "
+"کاربران یک گروه را بیش از اندازه نشان دهد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -98,13 +140,20 @@ msgid ""
 "targeted by a state that punishes dissent. Any published detail that helps "
 "identify them is a danger."
 msgstr ""
+"**انسان‌های واقعی در خطرند.** این توییت‌ها از مردمی است که اعتراض کردند یا "
+"هدف حکومتی شدند که مخالفت را مجازات می‌کند. هر جزئیات منتشرشده‌ای که به "
+"شناسایی آن‌ها کمک کند خطرناک است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text, no-wrap
 msgid "Research questions"
-msgstr ""
+msgstr "پرسش‌های پژوهش"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -115,7 +164,15 @@ msgid ""
 "propaganda (RQ4) ([Chapter 1](../projects/wlf-propaganda/wlf-"
 "paper-1-introduction.md)). This plan keeps those questions and adds checks:"
 msgstr ""
+"پایان‌نامه پرسید گروه‌ها چه کسانی‌اند (RQ1)، چگونه از هشتگ‌ها و فن‌های "
+"تبلیغاتی استفاده می‌کنند (RQ2)، در طول زمان چه راهبردهایی به کار می‌برند و "
+"کدام‌یک بر گفتمان عمومی اثر گذاشت (RQ3)، و مدل‌های زبانی چگونه می‌توانند به "
+"مقابله با تبلیغات کمک کنند (RQ4) ([فصل ۱](../projects/wlf-propaganda/wlf-"
+"paper-1-introduction.md)). این برنامه آن پرسش‌ها را نگه می‌دارد و سنجه‌هایی "
+"اضافه می‌کند:"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -126,7 +183,13 @@ msgid ""
 "other thresholds, other numbers of hashtags and other clustering "
 "resolutions?"
 msgstr ""
+"**M1 استواری.** نسبت گروه‌ها (جمهوری اسلامی ۴٫۱٪، سلطنت ۳٫۵٪، مجاهدین خلق "
+"۰٫۲٪ در پایان‌نامه، [فصل ۷](../projects/wlf-propaganda/wlf-"
+"paper-7-discussion.md)) با عبارت‌های نمونه‌گیری بی‌طرف، آستانه‌های دیگر، "
+"شمارهای دیگر هشتگ و رزولوشن‌های دیگر خوشه‌بندی چقدر تغییر می‌کند؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -134,7 +197,11 @@ msgid ""
 "**M2 Validity.** Do the hashtag-based labels agree with what trained people "
 "see in the tweets themselves?"
 msgstr ""
+"**M2 اعتبار.** آیا برچسب‌های مبتنی بر هشتگ با آنچه افراد آموزش‌دیده در خود "
+"توییت‌ها می‌بینند همخوان است؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -142,7 +209,11 @@ msgid ""
 "**M3 Techniques in tweets.** Which persuasion techniques does each group use"
 " in tweets, not only in hashtags, before and after September 2022?"
 msgstr ""
+"**M3 فن‌ها در توییت‌ها.** هر گروه پیش و پس از سپتامبر ۲۰۲۲ کدام فن‌های اقناع"
+" را در توییت‌ها، نه فقط در هشتگ‌ها، به کار می‌برد؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -151,7 +222,12 @@ msgid ""
 "them? (The thesis traced \"Men Homeland Prosperity\" to the Monarchy group "
 "by hand.)"
 msgstr ""
+"**M4 زمان‌بندی.** انفجارهای یک شعار کی شروع می‌شوند و کدام گروه آن‌ها را "
+"آغاز می‌کند؟ (پایان‌نامه «من، میهن، آبادانی» را دستی تا گروه سلطنت‌طلب "
+"ردیابی کرد.)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -160,13 +236,20 @@ msgid ""
 " techniques in Persian tweets well enough to help, and how far are its "
 "labels from human labels?"
 msgstr ""
+"**M5 مدل‌ها.** آیا مدلی که با توییت‌های برچسب‌خورده آموزش دیده یا به آن‌ها "
+"دستور داده شده می‌تواند فن‌ها را در توییت‌های فارسی به‌اندازه‌ی کافی خوب "
+"بیابد تا مفید باشد، و برچسب‌هایش چقدر از برچسب‌های انسانی دور است؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text, no-wrap
 msgid "Background"
-msgstr ""
+msgstr "پیشینه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -182,13 +265,26 @@ msgid ""
 "#MahsaAmini movement as Twitter activism in times of computational "
 "propaganda [@kermani2023mahsaamini]."
 msgstr ""
+"تبلیغات محاسباتی یعنی استفاده از الگوریتم، خودکارسازی و گزینش انسانی برای "
+"پخش اطلاعات گمراه‌کننده در شبکه‌های اجتماعی [@woolley2017computational]. "
+"تشخیص خودکار آن به داده‌ی برچسب‌خورده وابسته است و برچسب‌زدن سخت است، چون "
+"برچسب‌زنان باید قصد را قضاوت کنند و فن‌ها تغییر می‌کنند "
+"[@martino2020survey]. پایان‌نامه از رده‌بندی فن‌های اقناع وظیفه‌ی ۳ در "
+"SemEval-2023 با ۲۳ فن در شش گروه استفاده کرد [@piskorski-etal-2023-semeval]،"
+" که وظیفه‌ی پیشین فن‌های تبلیغاتی را گسترش می‌دهد [@da-san-martino-"
+"etal-2020-semeval]. کرمانی جنبش #MahsaAmini را کنش‌گری در توییتر در زمانه‌ی "
+"تبلیغات محاسباتی توصیف کرد [@kermani2023mahsaamini]."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text, no-wrap
 msgid "Method"
-msgstr ""
+msgstr "روش"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -196,7 +292,12 @@ msgid ""
 "Each step lists the thesis's own planned change it implements "
 "([Method](../projects/wlf-propaganda/wlf-method.md), \"Planned revisions\")."
 msgstr ""
+"هر گام تغییر برنامه‌ریزی‌شده‌ی خود پایان‌نامه را که اجرا می‌کند فهرست می‌کند"
+" ([روش](../projects/wlf-propaganda/wlf-method.md)، «بازنگری‌های "
+"برنامه‌ریزی‌شده»)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '1. '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -206,7 +307,13 @@ msgid ""
 "Woman Life Freedom. Partisan slogans are used only for labelling. "
 "Reconstruct the lost search terms from the data."
 msgstr ""
+"**نمونه‌ی هسته‌ی بی‌طرف** (بازنگری‌های ۱ تا ۳). جمعیت تحلیل‌شده را با "
+"عبارت‌های رویداد بی‌طرف تعریف کنید، مانند «Mahsa Amini» و شعار فارسی زن "
+"زندگی آزادی. شعارهای جناحی فقط برای برچسب‌زدن به کار می‌روند. عبارت‌های "
+"جست‌وجوی ازدست‌رفته را از روی داده بازسازی کنید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '2. '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -214,7 +321,11 @@ msgid ""
 "**Group assignment by share** (revision 4). Assign a user to a group by the "
 "share of their tweets with that group's hashtags, not by a flat count."
 msgstr ""
+"**تخصیص گروه بر پایه‌ی سهم** (بازنگری ۴). کاربر را بر پایه‌ی سهم توییت‌هایش "
+"با هشتگ‌های آن گروه به یک گروه اختصاص دهید، نه با شمارش ساده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '3. '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -223,7 +334,13 @@ msgid ""
 "a grid of thresholds, numbers of top hashtags and clustering resolutions. "
 "Report how group proportions move, and score cluster contamination."
 msgstr ""
+"**شبکه‌ی حساسیت** (بازنگری‌های ۵ تا ۶). خوشه‌بندی و تخصیص را روی شبکه‌ای از "
+"آستانه‌ها، شمار هشتگ‌های برتر و رزولوشن‌های خوشه‌بندی دوباره اجرا کنید. "
+"گزارش دهید نسبت گروه‌ها چگونه جابه‌جا می‌شود و آلودگی خوشه‌ها را امتیاز "
+"دهید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '4. '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -232,7 +349,13 @@ msgid ""
 "trained people: see [Label the WLF tweet dataset](wlf-labelling.md). This "
 "answers M2 and M3 and gives a test set for M5."
 msgstr ""
+"**برچسب‌های انسانی** (بازنگری ۸). نمونه‌ای طبقه‌بندی‌شده از توییت‌ها را "
+"افراد آموزش‌دیده برچسب می‌زنند: [برچسب‌زدن مجموعه‌داده‌ی توییت‌های WLF](wlf-"
+"labelling.md) را ببینید. این به M2 و M3 پاسخ می‌دهد و مجموعه‌ی آزمونی برای "
+"M5 می‌دهد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '5. '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -240,7 +363,11 @@ msgid ""
 "**Bursts** (revision 7). Detect bursts with a standard method (Kleinberg's "
 "algorithm) and compare which group's users start them."
 msgstr ""
+"**انفجارها** (بازنگری ۷). انفجارها را با یک روش استاندارد (الگوریتم "
+"کلاینبرگ) تشخیص دهید و مقایسه کنید کاربران کدام گروه آن‌ها را شروع می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '6. '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -249,7 +376,12 @@ msgid ""
 "and a prompted large language model against the human test set, with F1 per "
 "technique."
 msgstr ""
+"**مدل‌ها** (M5). یک مدل با وزن باز و تنظیم‌دقیق‌شده، مانند پایان‌نامه، و یک "
+"مدل زبانی بزرگ دستوردهی‌شده را در برابر مجموعه‌ی آزمون انسانی با F1 برای هر "
+"فن مقایسه کنید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '7. '
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text
@@ -258,7 +390,11 @@ msgid ""
 "thresholds into the Git repository with a date, so later changes are "
 "visible."
 msgstr ""
+"**پیش‌ثبت‌نام.** پیش از گام‌های ۳ تا ۶، طرح تحلیل و آستانه‌ها را با تاریخ در"
+" مخزن گیت بنویسید تا تغییرهای بعدی دیدنی باشند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-explanation.md
 #, markdown-text, no-wrap
@@ -267,3 +403,6 @@ msgid ""
 "with measures, cost, risks, open questions and claims. Or go back to the "
 "[overview](wlf-research-methodology.md).\n"
 msgstr ""
+"**بعدی:** [جزئیات](wlf-research-methodology-details.md): خروجی‌ها با "
+"معیارها، هزینه، خطرها، پرسش‌های باز و ادعاها. یا به [نمای کلی](wlf-research-"
+"methodology.md) برگردید.\n"

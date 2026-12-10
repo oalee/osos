@@ -99,6 +99,7 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
     </div>
     {showReading && <div class="notice" data-pagefind-ignore id="reading-notice" hidden role="status" aria-live="polite"></div>}
     {lang === 'fa' && (p.untranslated || wl) && <p class="notice" role="status"><span lang="fa" dir="rtl">{T.untranslated}</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
+    {lang === 'fa' && p.fm?.options?.ai_draft_share > 0 && <p class="notice aidraft" role="status" lang="fa" dir="rtl"><a href="/fa/provenance/">ترجمه با هوش مصنوعی، هنوز بازبینی نشده ({String(p.fm.options.ai_draft_share).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d])}٪)</a></p>}
     {p.headings && p.headings.length >= 6 && <details class="toc" data-pagefind-ignore><summary>{T.onThisPage}</summary><ol>{p.headings.map((h) => <li><a href={'#' + h.id}>{h.text}</a></li>)}</ol></details>}
 
     {lang === 'fa' && wl && wfa && <section class="wpfa" lang="fa" dir="rtl" aria-label="ویکی‌پدیای فارسی">

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 01:15+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,19 +12,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
 msgid "Label the WLF tweet dataset: explanation"
-msgstr ""
+msgstr "برچسب‌زدن مجموعه‌داده‌ی توییت‌های WLF: توضیح"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
 msgid ""
 "Label the WLF tweet dataset: the problem, the idea and how it would work"
-msgstr ""
+msgstr "برچسب‌زدن مجموعه‌داده‌ی توییت‌های WLF: مسئله، ایده و چگونگی کار"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
@@ -33,13 +39,20 @@ msgid ""
 "would work.** Numbers in brackets like (C1) point to the claims in the "
 "[details](wlf-labelling-details.md).\n"
 msgstr ""
+"**این صفحه به زبان ساده توضیح می‌دهد چرا این طرح پیشنهادی وجود دارد و چگونه "
+"کار می‌کند.** شماره‌های داخل پرانتز مانند (C1) به ادعاهای [جزئیات](wlf-"
+"labelling-details.md) اشاره می‌کنند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
 msgid "Summary"
-msgstr ""
+msgstr "خلاصه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -50,13 +63,24 @@ msgid ""
 "a stratified sample of 3,000 tweets, three times each, after a 300-tweet "
 "pilot. It compares four ways to get the labels and gives their costs."
 msgstr ""
+"هیچ توییتی در مجموعه‌داده‌ی زن زندگی آزادی برچسب انسانی ندارد ([wlf-"
+"propaganda/P-001](../decisions.md#wlf-propaganda-p-001)). نویسنده نوشت: "
+"«آن‌وقت می‌توانم یک طرح برچسب‌زدن داده با هزینه‌ی x داشته باشم، به‌عنوان "
+"بخشی از یک طرح روش‌شناسی برای انجام پژوهش روی مجموعه‌داده». این طرح یک "
+"نمونه‌ی طبقه‌بندی‌شده‌ی ۳٬۰۰۰ توییتی را، هر یک سه بار، پس از یک آزمایش ۳۰۰ "
+"توییتی برچسب می‌زند. چهار راه گرفتن برچسب‌ها را مقایسه می‌کند و هزینه‌شان را"
+" می‌دهد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
 msgid "Why labels are needed"
-msgstr ""
+msgstr "چرا برچسب لازم است"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -64,12 +88,18 @@ msgid ""
 "themselves (research question M2 of the [methodology](wlf-research-"
 "methodology.md))."
 msgstr ""
+"برای وارسی برچسب‌های گروهِ مبتنی بر هشتگ در پایان‌نامه با خود توییت‌ها (پرسش"
+" پژوهشی M2 در [روش‌شناسی](wlf-research-methodology.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid "To measure persuasion techniques in tweets, not only in hashtags (M3)."
-msgstr ""
+msgstr "برای سنجش فن‌های اقناع در توییت‌ها، نه فقط در هشتگ‌ها (M3)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -77,7 +107,12 @@ msgid ""
 " news paragraphs in six European languages ([Method](../projects/wlf-"
 "propaganda/wlf-method.md))."
 msgstr ""
+"برای آزمودن مدل‌ها روی توییت‌های فارسی واقعی (M5). پایان‌نامه مدل‌ها را فقط "
+"روی بندهای خبری در شش زبان اروپایی آزمود ([روش](../projects/wlf-"
+"propaganda/wlf-method.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -86,20 +121,32 @@ msgid ""
 "there were not enough resources ([Method](../projects/wlf-propaganda/wlf-"
 "method.md))."
 msgstr ""
+"تلاشی پیشین حدود ۳۵۰ توییت را در سه هفته با ابزاری کمک‌گرفته از ChatGPT "
+"برچسب زد و کنار گذاشته شد، چون چند برچسب‌زن باید با هم موافق باشند و منابع "
+"کافی نبود ([روش](../projects/wlf-propaganda/wlf-method.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
 msgid "Annotation scheme"
-msgstr ""
+msgstr "طرح برچسب‌گذاری"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 msgid ""
 "Each tweet gets three layers. Layer 2 uses the taxonomy the thesis already "
 "uses, so results can be compared with its Chapter 6."
 msgstr ""
+"هر توییت سه لایه برچسب می‌گیرد. لایه‌ی ۲ از رده‌بندی‌ای استفاده می‌کند که "
+"پایان‌نامه از پیش به کار برده است، تا نتیجه‌ها با فصل ۶ آن قابل مقایسه "
+"باشند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '1. '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -108,7 +155,13 @@ msgid ""
 " in the thesis ([Chapter 7](../projects/wlf-propaganda/wlf-"
 "paper-7-discussion.md))."
 msgstr ""
+"**موضع و گروه.** توییت از کدام گروه پشتیبانی می‌کند، اگر از گروهی پشتیبانی "
+"کند: جمهوری اسلامی، سلطنت، مجاهدین خلق، دیگر، هیچ، یا نامشخص. این‌ها "
+"گروه‌هایی‌اند که در پایان‌نامه یافت شدند ([فصل ۷](../projects/wlf-"
+"propaganda/wlf-paper-7-discussion.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '2. '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -119,7 +172,14 @@ msgid ""
 "can have several techniques or none. The thesis also found \"Appeal to "
 "Time\" and \"Repetition\" in hashtags; both are in the taxonomy."
 msgstr ""
+"**فن‌های اقناع.** هر یک از ۲۳ فن وظیفه‌ی ۳ در SemEval-2023، در شش گروه: حمله"
+" به اعتبار، توجیه، ساده‌سازی، انحراف توجه، فراخوان و واژه‌گزینی فریبنده "
+"[@piskorski-etal-2023-semeval]. تعریف‌های مفصل همان راهنمای منتشرشده است "
+"[@JRC132862]. یک توییت می‌تواند چند فن داشته باشد یا هیچ. پایان‌نامه «توسل "
+"به زمان» و «تکرار» را هم در هشتگ‌ها یافت؛ هر دو در رده‌بندی هستند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '3. '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -128,26 +188,39 @@ msgid ""
 "([Chapter 6](../projects/wlf-propaganda/wlf-paper-6-explaining-"
 "persuasion.md))."
 msgstr ""
+"**هدف‌ها (اختیاری).** چه کسی مثبت نشان داده می‌شود، چه کسی منفی، و هدف پیام "
+"چیست، همان‌گونه که در برچسب‌گذاری پیشنهادی پایان‌نامه برای توضیح‌ها آمده "
+"([فصل ۶](../projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 msgid ""
 "A short guideline in Persian and English, with examples, is written in the "
 "pilot and versioned in Git."
 msgstr ""
+"یک راهنمای کوتاه به فارسی و انگلیسی، با مثال، در آزمایش نوشته و در گیت "
+"نسخه‌دار می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
 msgid "Sample"
-msgstr ""
+msgstr "نمونه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
 "**Pilot:** 300 tweets, to test the guideline and measure the time per tweet."
-msgstr ""
+msgstr "**آزمایش:** ۳۰۰ توییت، برای آزمودن راهنما و سنجش زمان هر توییت."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -157,18 +230,29 @@ msgid ""
 "choice, not a statistical target. Agreement is measured per technique, so "
 "the report shows which techniques have enough examples."
 msgstr ""
+"**مجموعه‌ی اصلی:** ۳٬۰۰۰ توییت، طبقه‌بندی‌شده بر پایه‌ی گروه (از تخصیص "
+"پایان‌نامه، به‌علاوه‌ی کاربران بی‌وابستگی) و دوره (پیش و پس از ۱۴ سپتامبر "
+"۲۰۲۲). فن‌های نادر همچنان نادر خواهند بود؛ عدد ۳٬۰۰۰ انتخابی بودجه‌ای است، "
+"نه هدفی آماری. توافق برای هر فن جدا سنجیده می‌شود، پس گزارش نشان می‌دهد کدام"
+" فن‌ها نمونه‌ی کافی دارند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid "**Three annotators per tweet.** Disagreements go to an adjudicator."
-msgstr ""
+msgstr "**سه برچسب‌زن برای هر توییت.** اختلاف‌ها نزد یک داور می‌روند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
 msgid "Who labels: options"
-msgstr ""
+msgstr "چه کسی برچسب می‌زند: گزینه‌ها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -177,13 +261,21 @@ msgid ""
 " calls for executing protesters ([Chapter 5](../projects/wlf-propaganda/wlf-"
 "paper-5-propaganda-analysis.md))."
 msgstr ""
+"برچسب‌زنان باید فارسی را روان بخوانند، از جمله زبان محاوره، طعنه و اشاره‌های"
+" سیاسی. پایان‌نامه برای نمونه شعاری طعنه‌آمیز را ذکر می‌کند که خواستار اعدام"
+" معترضان است ([فصل ۵](../projects/wlf-propaganda/wlf-paper-5-propaganda-"
+"analysis.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
 msgid "| Option | Strengths | Risks |\n"
-msgstr ""
+msgstr "| گزینه | نقاط قوت | خطرها |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
@@ -193,7 +285,13 @@ msgid ""
 "adjudicator | Can be trained and kept for the whole project; good for "
 "agreement | Recruiting enough Persian speakers at one university |\n"
 msgstr ""
+"| **الف. دانشجویان آموزش‌دیده** (فارسی‌زبان‌های بومی، علوم اجتماعی یا "
+"زبان‌شناسی)، با دستمزد دستیار دانشجو در دانشگاه، با یک داور متخصص | می‌توان "
+"آموزش‌شان داد و در کل پروژه نگه‌شان داشت؛ برای توافق خوب است | جذب "
+"فارسی‌زبان کافی در یک دانشگاه |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
@@ -202,7 +300,12 @@ msgid ""
 "language and context knowledge | Hard to verify skills; rates vary widely; "
 "less control over safety |\n"
 msgstr ""
+"| **ب. متخصصان آزاد** (مترجمان یا ایران‌شناسان) | دانش زبانی و زمینه‌ای قوی "
+"| راستی‌آزمایی مهارت سخت است؛ نرخ‌ها بسیار متفاوت است؛ کنترل کمتر بر ایمنی "
+"|\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
@@ -213,7 +316,13 @@ msgid ""
 "number of Persian speakers; little training; tweets leave the project's "
 "control; workers' locations and safety unknown |\n"
 msgstr ""
+"| **پ. بستر جمعی** (Prolific؛ Amazon Mechanical Turk طبق [صفحه‌ی "
+"قیمت‌گذاری](https://www.mturk.com/pricing) خودش در ۳۰ سپتامبر ۲۰۲۶ بسته شد، "
+"بررسی‌شده در 2026-12-09) | سریع | شمار فارسی‌زبانان نامعلوم؛ آموزش اندک؛ "
+"توییت‌ها از کنترل پروژه خارج می‌شوند؛ محل و ایمنی کارکنان نامعلوم |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
@@ -222,7 +331,12 @@ msgid ""
 "Errors in Persian; may anchor annotators to its answer; sends data to a "
 "company unless run locally |\n"
 msgstr ""
+"| **ت. پیش‌برچسب‌زنی با هوش مصنوعی** با بازبینی انسانی | برای هر توییت "
+"ارزان؛ یکدست | خطا در فارسی؛ ممکن است برچسب‌زنان را به پاسخ خودش لنگر "
+"بیندازد؛ اگر محلی اجرا نشود داده را نزد یک شرکت می‌فرستد |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
@@ -233,7 +347,14 @@ msgid ""
 "are told about violent and abusive content before they start and can stop at"
 " any time.\n"
 msgstr ""
+"**ایمنی برچسب‌زنان.** برچسب‌زنان با نام مستعار کار می‌کنند و توییت‌های "
+"بی‌نام‌ونشان‌شده را می‌بینند. هیچ‌کس در داخل ایران برای این کار جذب نمی‌شود،"
+" چون کار با محتوای مخالفان و حکومت می‌تواند آن‌ها را در معرض خطر قرار دهد. "
+"پیش از شروع درباره‌ی محتوای خشونت‌آمیز و توهین‌آمیز به برچسب‌زنان گفته "
+"می‌شود و هر زمان می‌توانند متوقف شوند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
@@ -241,13 +362,19 @@ msgid ""
 "**Recommendation:** A for the gold-standard labels, with D tested against "
 "them. C only for a non-sensitive pilot of the guideline, if at all.\n"
 msgstr ""
+"**توصیه:** گزینه‌ی الف برای برچسب‌های مرجع، با آزمودن گزینه‌ی ت در برابر "
+"آن‌ها. گزینه‌ی پ فقط برای آزمایش غیرحساس راهنما، اگر اصلاً.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
 msgid "Agreement"
-msgstr ""
+msgstr "توافق"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -256,7 +383,13 @@ msgid ""
 "computational linguistics recommends reporting chance-corrected coefficients"
 " and discusses thresholds [@artstein2008inter]."
 msgstr ""
+"آلفای کریپندورف برای هر لایه و هر فن، با دیدن هر فن به‌عنوان یک تصمیم "
+"بله/خیر. مروری بر معیارهای توافق در زبان‌شناسی محاسباتی توصیه می‌کند "
+"ضریب‌های اصلاح‌شده برای شانس گزارش شوند و درباره‌ی آستانه‌ها بحث می‌کند "
+"[@artstein2008inter]."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -264,27 +397,42 @@ msgid ""
 "0.8 counts as reliable; 0.67 to 0.8 is reported as tentative; below 0.67 the"
 " technique is not used for conclusions."
 msgstr ""
+"آستانه‌های برنامه‌ریزی‌شده، که در پیش‌ثبت‌نام تعیین می‌شوند: آلفای دست‌کم "
+"۰٫۸ قابل‌اعتماد حساب می‌شود؛ ۰٫۶۷ تا ۰٫۸ به‌عنوان آزمایشی گزارش می‌شود؛ زیر "
+"۰٫۶۷ آن فن برای نتیجه‌گیری به کار نمی‌رود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
 "After the pilot, the guideline is revised once and the pilot tweets are re-"
 "labelled."
 msgstr ""
+"پس از آزمایش، راهنما یک بار بازنگری می‌شود و توییت‌های آزمایشی دوباره برچسب "
+"می‌خورند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
 msgid "AI pre-labelling (option D)"
-msgstr ""
+msgstr "پیش‌برچسب‌زنی با هوش مصنوعی (گزینه‌ی ت)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 msgid ""
 "A large language model gets the guideline and a tweet and proposes labels "
 "with a one-line reason. Annotators then see either the proposal or nothing."
 msgstr ""
+"یک مدل زبانی بزرگ راهنما و یک توییت را می‌گیرد و برچسب‌ها را با دلیلی یک‌خطی"
+" پیشنهاد می‌کند. سپس برچسب‌زنان یا پیشنهاد را می‌بینند یا هیچ."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -292,7 +440,12 @@ msgid ""
 "proposal (blind). The AI's labels are compared with these human labels (F1 "
 "per technique, and alpha as if the AI were a fourth annotator)."
 msgstr ""
+"**اعتبارسنجی:** ۱٬۰۰۰ توییت از ۳٬۰۰۰ توییت بدون پیشنهاد هوش مصنوعی برچسب "
+"می‌خورند (کور). برچسب‌های هوش مصنوعی با این برچسب‌های انسانی مقایسه می‌شوند "
+"(F1 برای هر فن، و آلفا با فرض اینکه هوش مصنوعی برچسب‌زن چهارم است)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -302,7 +455,15 @@ msgid ""
 "this kind of influence in AI-assisted annotation ([Chapter "
 "6](../projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md))."
 msgstr ""
+"**بررسی لنگرانداختن:** توافق با هوش مصنوعی را در توییت‌های کور و توییت‌های "
+"کمک‌گرفته از هوش مصنوعی مقایسه کنید. اگر برچسب‌زنان وقتی پیشنهاد را می‌بینند"
+" خیلی بیشتر با هوش مصنوعی موافق باشند، هوش مصنوعی دارد آن‌ها را هدایت "
+"می‌کند. پایان‌نامه پژوهش‌هایی را بحث می‌کند که چنین تأثیری را در برچسب‌زنی "
+"کمک‌گرفته از هوش مصنوعی یافته‌اند ([فصل ۶](../projects/wlf-propaganda/wlf-"
+"paper-6-explaining-persuasion.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
@@ -311,7 +472,13 @@ msgid ""
 "alternative is an open-weight model run locally; its cost is GPU time, not "
 "estimated here."
 msgstr ""
+"**حفاظت از داده:** رابط برنامه‌نویسی تجاری فقط پس از بررسی‌های اخلاقی و "
+"حقوقی در [روش‌شناسی](wlf-research-methodology.md) به کار می‌رود. جایگزین آن "
+"یک مدل با وزن باز است که محلی اجرا شود؛ هزینه‌اش زمان GPU است که اینجا "
+"برآورد نشده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
 #, no-wrap
@@ -320,3 +487,5 @@ msgid ""
 "measures, cost, risks, open questions and claims. Or go back to the "
 "[overview](wlf-labelling.md).\n"
 msgstr ""
+"**بعدی:** [جزئیات](wlf-labelling-details.md): خروجی‌ها با معیارها، هزینه، "
+"خطرها، پرسش‌های باز و ادعاها. یا به [نمای کلی](wlf-labelling.md) برگردید.\n"

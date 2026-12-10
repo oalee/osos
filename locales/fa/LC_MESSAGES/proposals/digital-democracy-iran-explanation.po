@@ -12,20 +12,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: proposals/digital-democracy-iran-explanation.md
 #, no-wrap
 msgid "Digital democracy under dictatorship: Iran: explanation"
-msgstr ""
+msgstr "دموکراسی دیجیتال زیر دیکتاتوری: ایران: توضیح"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text, no-wrap
 msgid ""
 "Digital democracy under dictatorship: Iran: the problem, the idea and how it"
 " would work"
-msgstr ""
+msgstr "دموکراسی دیجیتال زیر دیکتاتوری: ایران: مسئله، ایده و چگونگی کار"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text, no-wrap
@@ -34,13 +40,20 @@ msgid ""
 "would work.** Numbers in brackets like (C1) point to the claims in the "
 "[details](digital-democracy-iran-details.md).\n"
 msgstr ""
+"**این صفحه به زبان ساده توضیح می‌دهد چرا این طرح پیشنهادی وجود دارد و چگونه "
+"کار می‌کند.** شماره‌های داخل پرانتز مانند (C1) به ادعاهای [جزئیات](digital-"
+"democracy-iran-details.md) اشاره می‌کنند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text, no-wrap
 msgid "Summary"
-msgstr ""
+msgstr "خلاصه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text
@@ -57,13 +70,28 @@ msgid ""
 "literature review and a threat model, and only then, if the safety case "
 "holds, a small pilot with people from the Iranian diaspora."
 msgstr ""
+"دموکراسی مشورتی می‌خواهد تصمیم‌ها از گفت‌وگوی مستدل میان کسانی بیرون بیاید "
+"که از آن‌ها تأثیر می‌پذیرند [@bachtiger2018oxford]. ابزارهای آنلاین مانند "
+"Pol.is به هزاران نفر اجازه می‌دهند موضع خود را بیان کنند، به جمله‌های یکدیگر"
+" رأی بدهند و ببینند کجا توافق دارند [@small2021polis]. در تایوان فرایند "
+"vTaiwan چنین ابزارهایی را در رایزنی‌های باز با دولت به کار برد "
+"[@hsiao2018vtaiwan]. آن‌ها دموکراسی‌اند. زیر دیکتاتوری همین ابزارها با "
+"نظارت، سانسور و دست‌کاری سازمان‌یافته روبه‌رو می‌شوند [@feldstein2021rise; "
+"@deibert2019road]. این پروژه می‌پرسد مشورت دیجیتال آنجا چه کاری از دستش "
+"برمی‌آید و چگونه می‌توان آن را امن کرد. با مرور پیشینه و مدل تهدید شروع "
+"می‌شود و فقط پس از آن، اگر استدلال ایمنی پابرجا بماند، یک آزمایش کوچک با "
+"ایرانیان خارج از کشور."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text, no-wrap
 msgid "Why Iran"
-msgstr ""
+msgstr "چرا ایران"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text
@@ -73,7 +101,13 @@ msgid ""
 " online discourse, so the project has language skills, context and data on "
 "propaganda in this setting."
 msgstr ""
+"**مورد نویسنده.** پروژه‌ی اوسوس درباره‌ی [تبلیغات پیرامون زن زندگی "
+"آزادی](../projects/wlf-propaganda/wlf-overview.md) از پیش گفتمان آنلاین "
+"ایرانی را بررسی می‌کند، پس این پروژه مهارت زبانی، زمینه و داده درباره‌ی "
+"تبلیغات در این فضا دارد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text
@@ -85,7 +119,15 @@ msgid ""
 "7](../projects/wlf-propaganda/wlf-paper-7-discussion.md)). Any deliberation "
 "tool here must expect manipulation."
 msgstr ""
+"**فضای آنلاین مورد مناقشه.** پژوهش‌ها کنش‌گری ایرانیان در توییتر را «در "
+"زمانه‌ی تبلیغات محاسباتی» توصیف می‌کنند [@kermani2023mahsaamini]، و "
+"پایان‌نامه‌ی WLF گروه‌های ایدئولوژیک هماهنگی را یافت که از همان هشتگ‌های "
+"جنبش برای هدف‌های متضاد استفاده می‌کردند ([فصل ۷](../projects/wlf-"
+"propaganda/wlf-paper-7-discussion.md)). هر ابزار مشورتی در اینجا باید انتظار"
+" دست‌کاری را داشته باشد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text
@@ -93,13 +135,19 @@ msgid ""
 "**A large diaspora** that discusses Iran's future in public, often under "
 "pseudonyms. Its size and composition are not estimated here."
 msgstr ""
+"**یک جمعیت بزرگ در خارج از کشور** که درباره‌ی آینده‌ی ایران علناً گفت‌وگو "
+"می‌کند، اغلب با نام مستعار. اندازه و ترکیب آن اینجا برآورد نشده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text, no-wrap
 msgid "Research questions"
-msgstr ""
+msgstr "پرسش‌های پژوهش"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text
@@ -108,7 +156,12 @@ msgid ""
 "participation under authoritarian rule: what has been tried, what harmed "
 "participants, what worked?"
 msgstr ""
+"**RQ1 پیشینه.** درباره‌ی مشورت و مشارکت آنلاین زیر حکومت اقتدارگرا چه "
+"می‌دانیم: چه چیزی امتحان شده، چه چیزی به شرکت‌کنندگان آسیب زده و چه چیزی "
+"جواب داده است؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text
@@ -117,7 +170,12 @@ msgid ""
 "safe enough for participants and their families? What must never be "
 "collected?"
 msgstr ""
+"**RQ2 ایمنی.** چه مدل تهدید و چه پادمان‌هایی مشورت آنلاین را برای "
+"شرکت‌کنندگان و خانواده‌هایشان به‌اندازه‌ی کافی امن می‌کند؟ چه چیزی را هرگز "
+"نباید گردآوری کرد؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text
@@ -126,7 +184,12 @@ msgid ""
 "part, does the opinion map show groups and statements that bridge them, and "
 "does manipulation appear?"
 msgstr ""
+"**RQ3 امکان‌پذیری.** در یک آزمایش با شرکت‌کنندگانی از خارج از کشور، آیا مردم"
+" مشارکت می‌کنند، آیا نقشه‌ی دیدگاه‌ها گروه‌ها و جمله‌هایی را که میانشان پل "
+"می‌زنند نشان می‌دهد، و آیا دست‌کاری پدیدار می‌شود؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text
@@ -135,13 +198,20 @@ msgid ""
 "example vTaiwan) to authoritarian settings, and what does not? Cases are "
 "chosen in the literature review."
 msgstr ""
+"**RQ4 مقایسه.** چه چیزی از مشورت در دموکراسی‌ها (مثلاً vTaiwan) به محیط‌های "
+"اقتدارگرا منتقل می‌شود و چه چیزی نمی‌شود؟ موردها در مرور پیشینه انتخاب "
+"می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text, no-wrap
 msgid "Method options"
-msgstr ""
+msgstr "گزینه‌های روش"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '1. '
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text
@@ -151,7 +221,12 @@ msgid ""
 "contexts, starting from the cited works. Output: a report and an annotated "
 "bibliography in the OSOS citation tree."
 msgstr ""
+"**مرور پیشینه** (RQ1، RQ4). مروری ساختارمند بر پژوهش‌های سرکوب دیجیتال، "
+"مشورت آنلاین و مشارکت در زمینه‌های اقتدارگرا، با شروع از آثار ذکرشده. خروجی:"
+" یک گزارش و کتاب‌نامه‌ی حاشیه‌دار در درخت ارجاع اوسوس."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '2. '
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text
@@ -159,7 +234,11 @@ msgid ""
 "**Threat model and safety case** (RQ2). Written with security practitioners "
 "and people from the diaspora; published."
 msgstr ""
+"**مدل تهدید و استدلال ایمنی** (RQ2). با کارشناسان امنیت و افرادی از ایرانیان"
+" خارج از کشور نوشته و منتشر می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '3. '
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text
@@ -170,13 +249,23 @@ msgid ""
 "[osos/I-008](../decisions.md#i-008)), in Persian and English, with 100 to "
 "300 participants, moderated by Persian speakers."
 msgstr ""
+"**آزمایش مشورت در میان ایرانیان خارج از کشور** (RQ3). یک گفت‌وگو به سبک "
+"Pol.is درباره‌ی پرسشی که با گروه‌های ایرانیان خارج از کشور انتخاب می‌شود "
+"(مثلاً اینکه چه اصولی باید راهنمای یک قانون اساسی آینده باشند، با پیوند به "
+"[osos/I-008](../decisions.md#i-008))، به فارسی و انگلیسی، با ۱۰۰ تا ۳۰۰ "
+"شرکت‌کننده و با مدیریت فارسی‌زبان‌ها."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '4. '
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text
 msgid "**Comparative case study** (RQ4), if the review finds suitable cases."
 msgstr ""
+"**مطالعه‌ی موردی مقایسه‌ای** (RQ4)، اگر مرور پیشینه موردهای مناسبی بیابد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/digital-democracy-iran-explanation.md
 #, markdown-text, no-wrap
@@ -185,3 +274,6 @@ msgid ""
 "with measures, cost, risks, open questions and claims. Or go back to the "
 "[overview](digital-democracy-iran.md).\n"
 msgstr ""
+"**بعدی:** [جزئیات](digital-democracy-iran-details.md): خروجی‌ها با معیارها، "
+"هزینه، خطرها، پرسش‌های باز و ادعاها. یا به [نمای کلی](digital-democracy-"
+"iran.md) برگردید.\n"

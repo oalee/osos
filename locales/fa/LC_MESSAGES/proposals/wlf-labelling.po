@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:39+0000\n"
+"POT-Creation-Date: 2026-12-10 01:15+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,18 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: proposals/wlf-labelling.md
 #, no-wrap
 msgid "Label the WLF tweet dataset: proposal"
-msgstr ""
+msgstr "برچسب‌زدن مجموعه‌داده‌ی توییت‌های WLF: طرح پیشنهادی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: proposals/wlf-labelling.md
 #, no-wrap
 msgid "Label the WLF tweet dataset"
-msgstr ""
+msgstr "برچسب‌زدن مجموعه‌داده‌ی توییت‌های WLF"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling.md
 msgid ""
@@ -32,7 +38,14 @@ msgid ""
 "tweets for ideology and persuasion technique, measure how well they agree, "
 "and test whether AI pre-labelling saves effort without steering them."
 msgstr ""
+"هیچ توییتی در مجموعه‌داده‌ی زن زندگی آزادی برچسب انسانی ندارد، پس هیچ‌کس "
+"نمی‌تواند ادعاهای پژوهش را وارسی کند. می‌خواهیم فارسی‌زبانان آموزش‌دیده "
+"۳٬۰۰۰ توییت را از نظر ایدئولوژی و فن اقناع برچسب بزنند، میزان توافقشان را "
+"بسنجیم و آزمایش کنیم که آیا پیش‌برچسب‌زنی با هوش مصنوعی بدون جهت‌دادن به "
+"آن‌ها در زحمت صرفه‌جویی می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling.md
 #, no-wrap
@@ -40,7 +53,11 @@ msgid ""
 "**Status:** proposal, not started · **Cost:** €3,504 + \\$4 to €7,287 + "
 "\\$17 (recommended plan, estimate); other options \\$3,285 to \\$20,790\n"
 msgstr ""
+"**وضعیت:** طرح پیشنهادی، شروع نشده · **هزینه:** €3,504 + \\$4 تا €7,287 + "
+"\\$17 (طرح توصیه‌شده، برآورد)؛ گزینه‌های دیگر \\$3,285 تا \\$20,790\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling.md
 #, no-wrap
@@ -51,119 +68,182 @@ msgid ""
 "map](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
 "labelling) · Funding: none yet\n"
 msgstr ""
+"**شناسه:** `proposal/wlf-labelling` · **بخشی از:** [روش‌شناسی پژوهش برای "
+"مجموعه‌داده‌ی WLF](wlf-research-methodology.md) · **به آن می‌پردازد:** [wlf-"
+"propaganda/P-001](../decisions.md#wlf-propaganda-p-001) · [نمایش روی "
+"نقشه](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
+"labelling) · تأمین مالی: هنوز ندارد\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling.md
 msgid ""
 "This is an open proposal (CC-BY 4.0), drafted by AI from the author's "
 "direction and the 2023 thesis. No person has reviewed it yet."
 msgstr ""
+"این یک طرح پیشنهادی باز است (CC-BY 4.0) که هوش مصنوعی از روی جهت‌گیری "
+"نویسنده و پایان‌نامه‌ی ۲۰۲۳ پیش‌نویس کرده است. هنوز کسی آن را بازبینی نکرده "
+"است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-labelling.md
 #, no-wrap
 msgid "Deliverables at a glance"
-msgstr ""
+msgstr "خروجی‌ها در یک نگاه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
 msgid ""
 "**Guideline v1** in Persian and English, with 20 worked examples (month 1)"
-msgstr ""
+msgstr "**راهنمای نسخه‌ی ۱** به فارسی و انگلیسی، با ۲۰ مثال کار‌شده (ماه ۱)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
 msgid "**Pilot report:** 300 tweets, time per tweet, agreement (month 2)"
 msgstr ""
+"**گزارش آزمایشی:** ۳۰۰ توییت، زمان صرف‌شده برای هر توییت، توافق (ماه ۲)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
 msgid ""
 "**Labelled main set:** 3,000 tweets, three labels each, adjudicated (month "
 "4)"
 msgstr ""
+"**مجموعه‌ی اصلی برچسب‌خورده:** ۳٬۰۰۰ توییت، سه برچسب برای هر یک، داوری‌شده "
+"(ماه ۴)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
 msgid "**Agreement report** per layer and per technique (month 4)"
-msgstr ""
+msgstr "**گزارش توافق** به تفکیک لایه و فن اقناع (ماه ۴)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
 msgid "**AI pre-labelling evaluation** on 1,000 blind tweets (month 5)"
-msgstr ""
+msgstr "**ارزیابی پیش‌برچسب‌زنی با هوش مصنوعی** روی ۱٬۰۰۰ توییت کور (ماه ۵)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-labelling.md
 #, no-wrap
 msgid "Read on"
-msgstr ""
+msgstr "ادامه بدهید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
 msgid ""
 "**Explanation:** [the problem, the idea and how it would work](wlf-"
 "labelling-explanation.md)"
-msgstr ""
+msgstr "**توضیح:** [مسئله، ایده و چگونگی کار](wlf-labelling-explanation.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
 msgid ""
 "**Details:** [deliverables with measures, cost, risks, open questions and "
 "claims](wlf-labelling-details.md)"
 msgstr ""
+"**جزئیات:** [خروجی‌ها با معیارها، هزینه، خطرها، پرسش‌های باز و ادعاها](wlf-"
+"labelling-details.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-labelling.md
 #, no-wrap
 msgid "What this rests on"
-msgstr ""
+msgstr "این طرح بر چه چیزی تکیه دارد"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling.md
 msgid ""
 "Key claims (AI drafts, each with a source and counter-claims in the "
 "[details](wlf-labelling-details.md#wlf-labelling-claims)):"
 msgstr ""
+"ادعاهای کلیدی (پیش‌نویس هوش مصنوعی، هر یک با منبع و ادعاهای مخالف در "
+"[جزئیات](wlf-labelling-details.md#wlf-labelling-claims)):"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
 msgid ""
 "**C1** SemEval-2023 Task 3 defines 23 persuasion techniques in six groups, "
 "the scheme used here."
 msgstr ""
+"**C1** وظیفه‌ی ۳ در SemEval-2023، ۲۳ فن اقناع را در شش گروه تعریف می‌کند که "
+"طرحی است که اینجا به کار می‌رود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
 msgid ""
 "**C2** Annotation agreement should be reported with chance-corrected "
 "coefficients such as Krippendorff's alpha."
 msgstr ""
+"**C2** توافق برچسب‌زنان باید با ضریب‌های اصلاح‌شده برای شانس مانند آلفای "
+"کریپندورف گزارش شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
 msgid ""
 "**C3** Prolific requires at least \\$8 per hour, recommends \\$12, and "
 "charges academics 33.3%."
 msgstr ""
+"**C3** Prolific دست‌کم \\$8 در ساعت لازم دارد، \\$12 توصیه می‌کند و از "
+"دانشگاهیان ۳۳٫۳٪ کارمزد می‌گیرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
 msgid "**C4** Amazon Mechanical Turk is closed, so it is not an option."
-msgstr ""
+msgstr "**C4** Amazon Mechanical Turk بسته شده است، پس گزینه نیست."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
 msgid ""
 "**C5** German state guidelines cap student assistant pay at €15.20 and "
 "graduate assistant pay at €21.03 an hour."
 msgstr ""
+"**C5** دستورالعمل‌های ایالتی آلمان سقف دستمزد دستیار دانشجو را €15.20 و "
+"دستیار کارشناسی‌ارشد را €21.03 در ساعت تعیین می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-labelling.md
 msgid "**C6** The AI pre-labelling cost uses Anthropic's public list prices."
 msgstr ""
+"**C6** هزینه‌ی پیش‌برچسب‌زنی با هوش مصنوعی از قیمت‌های عمومی Anthropic "
+"استفاده می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling.md
 #, no-wrap
@@ -173,7 +253,13 @@ msgid ""
 "propaganda/P-001](../decisions.md#wlf-propaganda-p-001) · project [Woman "
 "Life Freedom propaganda](../projects/wlf-propaganda/wlf-overview.md)\n"
 msgstr ""
+"**مرتبط:** بخشی از [روش‌شناسی پژوهش برای مجموعه‌داده‌ی WLF](wlf-research-"
+"methodology.md) · به [wlf-propaganda/P-001](../decisions.md#wlf-"
+"propaganda-p-001) می‌پردازد · پروژه‌ی [تبلیغات زن زندگی "
+"آزادی](../projects/wlf-propaganda/wlf-overview.md)\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-labelling.md
 #, no-wrap
@@ -184,3 +270,8 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/proposals/wlf-"
 "labelling.md) · [AI provenance](../provenance.md)*\n"
 msgstr ""
+"*ساخته‌شده با هوش مصنوعی (مدل claude-opus-5-5) از [دستور "
+"۳۶](https://ososcience.duckdns.org/provenance-files/prompts/36-opus-"
+"knowledge-graph-content-schema.md) · هنوز توسط انسان بازبینی نشده · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/proposals/wlf-"
+"labelling.md) · [منشأ هوش مصنوعی](../provenance.md)*\n"

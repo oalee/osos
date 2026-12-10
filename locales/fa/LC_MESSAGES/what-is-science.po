@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 01:15+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: what-is-science.md
 #, no-wrap
 msgid "What is science?"
-msgstr ""
+msgstr "علم چیست؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 #, no-wrap
@@ -25,27 +29,41 @@ msgid ""
 "**This page shows how we come to know things, and why science can change its"
 " mind.**\n"
 msgstr ""
+"**این صفحه نشان می‌دهد ما چگونه چیزها را می‌فهمیم و چرا علم می‌تواند نظرش را"
+" عوض کند.**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-science.md
 #, no-wrap
 msgid "A claim needs evidence"
-msgstr ""
+msgstr "ادعا به شواهد نیاز دارد"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 msgid ""
 "Say your neighbour tells you, \"Basil grows better if you water it in the "
 "morning.\" That is a **claim**: a statement that could be true or false."
 msgstr ""
+"فرض کنید همسایه‌تان می‌گوید: «ریحان اگر صبح آبیاری شود بهتر رشد می‌کند.» این"
+" یک **ادعا** است: گزاره‌ای که می‌تواند درست یا نادرست باشد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 msgid ""
 "Do you believe it? You could ask a question first. What did they see? How "
 "many plants? Did they try the evening too?"
 msgstr ""
+"آیا باور می‌کنید؟ می‌توانید اول بپرسید. چه دیده است؟ چند بوته؟ آیا عصر هم "
+"امتحان کرده است؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -53,27 +71,42 @@ msgid ""
 "Here, you could grow six basil plants. Water three in the morning and three "
 "in the evening. Then measure them after a month."
 msgstr ""
+"پاسخ **شواهد** است: چیزی که می‌توانید برای سنجش ادعا به آن نگاه کنید. مثلاً "
+"می‌توانید شش بوته‌ی ریحان بکارید. سه بوته را صبح و سه بوته را عصر آب بدهید. "
+"بعد از یک ماه آن‌ها را اندازه بگیرید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 msgid ""
 "That is the heart of science. A claim is not true because someone says it. "
 "It is believed to the degree that the evidence supports it."
 msgstr ""
+"این قلب علم است. ادعا فقط به این دلیل که کسی گفته درست نمی‌شود. به همان "
+"اندازه باور می‌شود که شواهد از آن پشتیبانی کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-science.md
 #, no-wrap
 msgid "Doubt is useful"
-msgstr ""
+msgstr "تردید مفید است"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 msgid ""
 "Suppose your three morning plants grew taller. Is the claim proven? Not yet."
 " Maybe those pots got more sun. Maybe you just had good seeds."
 msgstr ""
+"فرض کنید سه بوته‌ی صبح بلندتر شدند. آیا ادعا ثابت شد؟ هنوز نه. شاید آن "
+"گلدان‌ها آفتاب بیشتری گرفتند. شاید هم بذرهایتان خوب بودند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -81,13 +114,21 @@ msgid ""
 "their own results first. They then change the test to rule out the other "
 "explanations. Doubt is not rudeness. It is how mistakes get found."
 msgstr ""
+"تردید یعنی پرسیدن اینکه «چه چیز دیگری می‌تواند این را توضیح دهد؟» دانشمندان "
+"خوب اول به نتیجه‌ی خودشان شک می‌کنند. سپس آزمایش را طوری تغییر می‌دهند که "
+"توضیح‌های دیگر کنار بروند. تردید بی‌ادبی نیست. راهی است که با آن اشتباه‌ها "
+"پیدا می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-science.md
 #, no-wrap
 msgid "Others check your work"
-msgstr ""
+msgstr "دیگران کار شما را وارسی می‌کنند"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -95,7 +136,12 @@ msgid ""
 "they get the same result, your claim becomes stronger. If they do not, you "
 "both learn something."
 msgstr ""
+"به همسایه‌تان می‌گویید چه کرده‌اید. او در باغچه‌ی خودش امتحان می‌کند. اگر "
+"همان نتیجه را بگیرد، ادعای شما قوی‌تر می‌شود. اگر نگیرد، هر دو چیزی یاد "
+"می‌گیرید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -104,20 +150,32 @@ msgid ""
 "peer is someone who works in the same field. They ask: is the method sound, "
 "and does the evidence really support the claim?"
 msgstr ""
+"پژوهشگران همین کار را در مقیاسی بزرگ‌تر انجام می‌دهند. پیش از انتشار یک "
+"پژوهش، متخصصان دیگر آن را می‌خوانند و نقطه‌ضعف‌ها را جست‌وجو می‌کنند. به این"
+" کار **داوری همتا** می‌گویند. همتا کسی است که در همان رشته کار می‌کند. آن‌ها"
+" می‌پرسند: آیا روش درست است و آیا شواهد واقعاً از ادعا پشتیبانی می‌کنند؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 msgid ""
 "Peer review is useful, but it is not perfect. Reviewers can miss things. "
 "That is why checking continues after publication."
 msgstr ""
+"داوری همتا مفید است اما بی‌نقص نیست. داوران ممکن است چیزی را نبینند. برای "
+"همین وارسی بعد از انتشار هم ادامه می‌یابد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-science.md
 #, no-wrap
 msgid "Correction is a strength"
-msgstr ""
+msgstr "اصلاح نقطه‌ی قوت است"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -125,7 +183,12 @@ msgid ""
 "better. So your first claim was too simple. You change it: \"Watering time "
 "matters less than the soil.\""
 msgstr ""
+"سال بعد دوباره با نوع تازه‌ای از خاک امتحان می‌کنید. این بار بوته‌های عصر "
+"بهتر رشد می‌کنند. پس ادعای اول شما بیش از حد ساده بود. آن را تغییر می‌دهید: "
+"«زمان آبیاری از خاک اهمیت کمتری دارد.»"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -133,7 +196,12 @@ msgid ""
 " truth. It gives the best answer the evidence supports today, and it changes"
 " when the evidence changes."
 msgstr ""
+"این شکست نیست. علم دارد کار می‌کند. علم وعده‌ی حقیقت نهایی نمی‌دهد. بهترین "
+"پاسخی را می‌دهد که شواهد امروز از آن پشتیبانی می‌کنند، و وقتی شواهد عوض شوند"
+" تغییر می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -144,31 +212,48 @@ msgid ""
 "Prize ([source](https://www.nobelprize.org/prizes/medicine/2005/press-"
 "release/))."
 msgstr ""
+"یک نمونه‌ی واقعی: سال‌ها پزشکان فکر می‌کردند زخم معده از استرس است. بعد دو "
+"پژوهشگر، بری مارشال و رابین وارن، نشان دادند علت آن یک باکتری است. پزشکان "
+"دیگر در ابتدا شک کردند، تا اینکه شواهد روی هم انباشته شد. توصیه‌ها عوض شد و "
+"آن‌ها در سال ۲۰۰۵ جایزه‌ی نوبل گرفتند "
+"([منبع](https://www.nobelprize.org/prizes/medicine/2005/press-release/))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: what-is-science.md
 #, no-wrap
 msgid "What this means for you"
-msgstr ""
+msgstr "این برای شما چه معنایی دارد"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: what-is-science.md
 msgid ""
 "You do not have to take anyone's word for it. You can ask for the evidence."
-msgstr ""
+msgstr "لازم نیست حرف کسی را بی‌دلیل بپذیرید. می‌توانید شواهد را بخواهید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: what-is-science.md
 msgid "\"We are not sure yet\" is an honest answer, not a weakness."
-msgstr ""
+msgstr "«هنوز مطمئن نیستیم» پاسخی صادقانه است، نه نقطه‌ضعف."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: what-is-science.md
 msgid ""
 "A claim with many independent checks is stronger than one with a single "
 "study."
 msgstr ""
+"ادعایی که وارسی‌های مستقل بسیار دارد، از ادعایی که فقط یک پژوهش پشت آن است "
+"قوی‌تر است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -176,7 +261,12 @@ msgid ""
 "the finished paper, not the doubts, the errors found or the corrections. The"
 " next page shows how open science tries to fix that."
 msgstr ""
+"اما یک مشکل هست. بیشتر این وارسی‌ها دور از چشم انجام می‌شود. شما مقاله‌ی "
+"تمام‌شده را می‌بینید، نه تردیدها، نه خطاهای پیداشده و نه اصلاح‌ها را. صفحه‌ی"
+" بعد نشان می‌دهد علم باز چگونه می‌کوشد این را حل کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-science.md
 #, no-wrap
@@ -188,3 +278,9 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-"
 "is-science.md) · [AI provenance](provenance.md)*\n"
 msgstr ""
+"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5)، با هماهنگی claude-opus-5-5"
+" از [دستور ۳۱](https://ososcience.duckdns.org/provenance-"
+"files/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) · هنوز توسط "
+"انسان بازبینی نشده · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-"
+"is-science.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

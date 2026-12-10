@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:27+0000\n"
+"POT-Creation-Date: 2026-12-10 01:15+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: vision.md
 #, no-wrap
 msgid "Vision"
-msgstr ""
+msgstr "چشم‌انداز"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 #, no-wrap
@@ -25,7 +29,11 @@ msgid ""
 "**Everyone, whatever their background, should be able to learn from "
 "research, read the papers and the decisions behind them, and be heard.**\n"
 msgstr ""
+"**همه، با هر پیشینه‌ای، باید بتوانند از پژوهش بیاموزند، مقاله‌ها و تصمیم‌های"
+" پشت آن‌ها را بخوانند و صدایشان شنیده شود.**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 msgid ""
@@ -33,20 +41,31 @@ msgid ""
 "now and what does not. New to the ideas? Read the [basics](what-is-"
 "science.md) first."
 msgstr ""
+"بیشتر این صفحه جهت‌گیری است، نه وعده. هر بخش می‌گوید چه چیزی اکنون وجود دارد"
+" و چه چیزی وجود ندارد. با این ایده‌ها تازه آشنا شده‌اید؟ اول [مبانی](what-"
+"is-science.md) را بخوانید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: vision.md
 #, no-wrap
 msgid "Learning for everyone"
-msgstr ""
+msgstr "یادگیری برای همه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 msgid ""
 "Being allowed to open a paper is not the same as understanding it. OSOS aims"
 " for understanding."
 msgstr ""
+"اجازه‌ی باز کردن یک مقاله با فهمیدن آن یکی نیست. اوسوس فهمیدن را هدف "
+"می‌گیرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid ""
@@ -54,14 +73,23 @@ msgid ""
 " in everyday words. Method, paper and data follow for those who want them. "
 "The writing rules come from [osos/D-001](decisions.md#d-001)."
 msgstr ""
+"**اول ساده، عمیق‌تر در صورت درخواست.** هر پروژه با توضیحی به زبان روزمره "
+"شروع می‌شود. روش، مقاله و داده برای کسانی می‌آید که آن‌ها را بخواهند. قواعد "
+"نوشتن از [osos/D-001](decisions.md#d-001) می‌آیند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid ""
 "**Your own language.** English first, then Farsi and others. Machine "
 "translations are marked as drafts until a native speaker reviews them."
 msgstr ""
+"**به زبان خودتان.** اول انگلیسی، سپس فارسی و زبان‌های دیگر. ترجمه‌های ماشینی"
+" تا وقتی یک گویشور بومی بازبینی‌شان نکرده پیش‌نویس علامت می‌خورند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid ""
@@ -70,7 +98,12 @@ msgid ""
 "explanations](decisions.md#q-014) tests which way of making them teaches "
 "best."
 msgstr ""
+"**ویدئوی گفتاری.** قالب هدف یک ویدئوی کوتاه با روایت، زیرنویس و متن کامل "
+"است. پروژه‌ی پژوهشی [video-explanations](decisions.md#q-014) آزمایش می‌کند "
+"کدام شیوه‌ی ساخت بهتر آموزش می‌دهد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 #, no-wrap
@@ -78,18 +111,24 @@ msgid ""
 "**Status:** plain pages in English exist now, as an early draft. Farsi and "
 "video are not ready.\n"
 msgstr ""
+"**وضعیت:** صفحه‌های ساده به انگلیسی اکنون وجود دارند، به‌صورت پیش‌نویس "
+"اولیه. فارسی و ویدئو هنوز آماده نیستند.\n"
 
 #. type: Plain text
 #: vision.md
 msgid "(living-knowledge)="
-msgstr ""
+msgstr "(living-knowledge)="
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: vision.md
 #, no-wrap
 msgid "Living knowledge"
-msgstr ""
+msgstr "دانش زنده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 msgid ""
@@ -98,31 +137,47 @@ msgid ""
 "cannot easily see whether a finding still holds, who disputes it, or whether"
 " the field has moved on."
 msgstr ""
+"امروز مقاله در روز انتشارش منجمد می‌شود. نقد، اصلاح و شواهد تازه جای دیگری "
+"هستند، اگر اصلاً نوشته شوند. به‌آسانی نمی‌توان دید که یافته‌ای هنوز پابرجاست"
+" یا نه، چه کسی آن را زیر سؤال می‌برد، یا آیا میدان پژوهش از آن گذشته است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 msgid ""
 "On OSOS, papers stay alive, like software, with a full version history. For "
 "each main claim you would see:"
 msgstr ""
+"در اوسوس مقاله‌ها مانند نرم‌افزار زنده می‌مانند و تاریخچه‌ی کامل نسخه‌ها را "
+"دارند. برای هر ادعای اصلی این‌ها را می‌دیدید:"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid "when it was proposed, and what evidence was added;"
-msgstr ""
+msgstr "چه زمانی مطرح شد و چه شواهدی به آن افزوده شد؛"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid "the counter-claims, and how they were argued and addressed;"
-msgstr ""
+msgstr "ادعاهای مخالف، و اینکه چگونه استدلال و پاسخ داده شدند؛"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid ""
 "how many researchers have assessed it, how many accept it, and their "
 "reasons;"
 msgstr ""
+"چند پژوهشگر آن را ارزیابی کرده‌اند، چند نفر آن را می‌پذیرند و دلیل‌هایشان؛"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid ""
@@ -130,7 +185,11 @@ msgid ""
 "opinion are shown as three separate things. Popularity never changes a "
 "certainty rating."
 msgstr ""
+"چقدر مطمئنیم. قوت شواهد، توافق متخصصان و افکار عمومی به‌صورت سه چیز جدا نشان"
+" داده می‌شوند. محبوبیت هرگز رتبه‌ی اطمینان را تغییر نمی‌دهد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 msgid ""
@@ -139,7 +198,13 @@ msgid ""
 "likely\" the dominant cause in 2013, \"unequivocal\" in 2021. A claim page "
 "would let you watch that happen."
 msgstr ""
+"تغییر اقلیم نشان می‌دهد این چگونه به نظر می‌رسد. بیانیه‌ی IPCC درباره‌ی "
+"تأثیر انسان بر گرمایش با انباشته شدن شواهد قوی‌تر شد: در ۲۰۱۳ «بسیار محتمل» "
+"که علت اصلی است و در ۲۰۲۱ «بی‌ابهام». صفحه‌ی ادعا به شما اجازه می‌داد این "
+"روند را تماشا کنید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 msgid ""
@@ -148,7 +213,13 @@ msgid ""
 "or contradicts each one, and how researchers' positions have changed. People"
 " can take part under a pseudonym."
 msgstr ""
+"این بیش از همه جایی اهمیت دارد که احساسات بالاست، مانند جنگ غزه. اوسوس طرف "
+"کسی را نمی‌گیرد. نشان می‌دهد ادعاها چیستند، چه شواهدی از هر یک پشتیبانی یا "
+"آن را رد می‌کند و موضع پژوهشگران چگونه تغییر کرده است. مردم می‌توانند با نام"
+" مستعار مشارکت کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 msgid ""
@@ -158,7 +229,13 @@ msgid ""
 "([nanopublications](https://nanopub.net)), and expert-agreement methods such"
 " as the Delphi method."
 msgstr ""
+"این طرح بر آنچه هست بنا شده است: مرورهای نظام‌مند زنده، گراف‌های دانش پژوهشی"
+" مانند [Open Research Knowledge Graph](https://orkg.org)، ادعاهای "
+"قابل‌خواندن برای ماشین ([nanopublications](https://nanopub.net)) و روش‌های "
+"سنجش توافق متخصصان مانند روش دلفی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 #, no-wrap
@@ -167,13 +244,19 @@ msgid ""
 "decisions exist. Claims, counter-claims and consensus measurement are not "
 "built.\n"
 msgstr ""
+"**وضعیت: جهت‌گیری.** تاریخچه‌ی صفحه و ثبت عمومی پرسش‌ها و تصمیم‌ها وجود "
+"دارد. ادعاها، ادعاهای مخالف و سنجش اجماع هنوز ساخته نشده‌اند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: vision.md
 #, no-wrap
 msgid "Five schools of open science"
-msgstr ""
+msgstr "پنج مکتب علم باز"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 msgid ""
@@ -181,13 +264,20 @@ msgid ""
 "grouped them into five schools [@fecher2014open]. Most projects pursue one "
 "or two. OSOS is built to implement all five, and to be open itself."
 msgstr ""
+"مردم از «علم باز» معناهای مختلفی اراده می‌کنند. فشر و فریسیکه آن‌ها را در "
+"پنج مکتب دسته‌بندی کرده‌اند [@fecher2014open]. بیشتر پروژه‌ها یکی دو مورد را"
+" دنبال می‌کنند. اوسوس ساخته می‌شود تا هر پنج را عملی کند و خودش هم باز باشد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 #, no-wrap
 msgid "| School | What it asks for | How OSOS answers it | Status |\n"
-msgstr ""
+msgstr "| مکتب | چه می‌خواهد | اوسوس چگونه پاسخ می‌دهد | وضعیت |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 #, no-wrap
@@ -195,7 +285,11 @@ msgid ""
 "| **Democratic** | Access to knowledge | Free to read without an account, "
 "and explained so that everyone can understand it | Exists in early form |\n"
 msgstr ""
+"| **دموکراتیک** | دسترسی به دانش | خواندن رایگان و بدون حساب کاربری، با "
+"توضیحی که همه بفهمند | به شکل اولیه وجود دارد |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 #, no-wrap
@@ -203,7 +297,12 @@ msgid ""
 "| **Pragmatic** | Collaborative research | Anyone can review, suggest fixes "
 "or co-author, with credit | Planned: opens after testing |\n"
 msgstr ""
+"| **عمل‌گرایانه** | پژوهش مشارکتی | هر کس می‌تواند بازبینی کند، اصلاح "
+"پیشنهاد دهد یا با ذکر نام هم‌نویسنده شود | برنامه‌ریزی‌شده: پس از آزمایش باز"
+" می‌شود |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 #, no-wrap
@@ -211,7 +310,11 @@ msgid ""
 "| **Infrastructure** | Open tools | Open-source tools; papers stay updatable"
 " with a full version history | Exists in early form |\n"
 msgstr ""
+"| **زیرساخت** | ابزارهای باز | ابزارهای منبع باز؛ مقاله‌ها با تاریخچه‌ی کامل"
+" نسخه قابل‌به‌روزرسانی می‌مانند | به شکل اولیه وجود دارد |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 #, no-wrap
@@ -219,7 +322,11 @@ msgid ""
 "| **Public** | Citizens taking part | Questions, problems and ideas from "
 "anyone; later, deliberation | Records exist; participation planned |\n"
 msgstr ""
+"| **عمومی** | مشارکت شهروندان | پرسش، مشکل و ایده از هر کس؛ بعدتر، گفت‌وگوی "
+"جمعی | سوابق وجود دارند؛ مشارکت برنامه‌ریزی شده است |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 #, no-wrap
@@ -227,13 +334,19 @@ msgid ""
 "| **Measurement** | New ways to show value | Every project has deliverables "
 "that can be checked | Direction |\n"
 msgstr ""
+"| **سنجش** | راه‌های تازه برای نشان‌دادن ارزش | هر پروژه خروجی‌هایی دارد که "
+"قابل بررسی‌اند | جهت‌گیری |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: vision.md
 #, no-wrap
 msgid "Democratic, not only open"
-msgstr ""
+msgstr "دموکراتیک، نه فقط باز"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 msgid ""
@@ -241,7 +354,12 @@ msgid ""
 " ideas are research and development, not products. Each one is an open "
 "record you can read and challenge."
 msgstr ""
+"دسترسی آزاد به مردم اجازه‌ی خواندن می‌دهد. دموکراسی به مردم اجازه می‌دهد با "
+"هم تصمیم بگیرند. این ایده‌ها پژوهش و توسعه‌اند، نه محصول. هر یک سابقه‌ای باز"
+" است که می‌توانید بخوانید و به چالش بکشید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid ""
@@ -249,7 +367,12 @@ msgid ""
 " ground instead of arguing to win. See [osos/I-007](decisions.md#i-007). "
 "Status: direction."
 msgstr ""
+"**دموکراسی دیجیتال مشورتی.** ابزارهایی که به گروه‌های بزرگ کمک می‌کنند "
+"به‌جای بحث برای بردن، زمینه‌ی مشترک پیدا کنند. "
+"[osos/I-007](decisions.md#i-007) را ببینید. وضعیت: جهت‌گیری."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid ""
@@ -257,7 +380,12 @@ msgid ""
 "version everyone understands, linked clause by clause. See "
 "[osos/I-008](decisions.md#i-008). Status: direction."
 msgstr ""
+"**قانون اساسی در دو نسخه.** یک متن حقوقی حرفه‌ای و یک نسخه‌ی ساده که همه "
+"می‌فهمند، بند به بند به هم پیوند خورده‌اند. [osos/I-008](decisions.md#i-008)"
+" را ببینید. وضعیت: جهت‌گیری."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid ""
@@ -265,7 +393,12 @@ msgid ""
 "sign-up is closed. See the open question [osos/Q-013](decisions.md#q-013). "
 "Status: open question."
 msgstr ""
+"**راهی برای شنیده شدن.** هر کس باید بتواند ایده پیشنهاد دهد، حتی وقتی "
+"ثبت‌نام بسته است. پرسش باز [osos/Q-013](decisions.md#q-013) را ببینید. "
+"وضعیت: پرسش باز."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid ""
@@ -273,7 +406,12 @@ msgid ""
 "solutions, not for attention. See [osos/I-009](decisions.md#i-009). Status: "
 "direction."
 msgstr ""
+"**شبکه‌ی اجتماعی دموکراتیک.** بستری که رتبه‌بندی‌اش برای راه‌حل‌های مدنی "
+"تنظیم شده، نه برای جلب توجه. [osos/I-009](decisions.md#i-009) را ببینید. "
+"وضعیت: جهت‌گیری."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 msgid ""
@@ -282,7 +420,13 @@ msgid ""
 " Openroot, may come later. A legal review for sanctions comes before any "
 "work touches Iran."
 msgstr ""
+"آشکارا حرف زدن می‌تواند خطرناک باشد، مثلاً در ایران. راه‌های امن مشارکت، "
+"مانند نام مستعار، پیش از هر چیز دیگر می‌آیند. ممکن است بعدتر یک تلاش "
+"جداگانه‌ی فناوری مدنی به نام Openroot بیاید. پیش از آنکه کاری به ایران مربوط"
+" شود، بررسی حقوقی درباره‌ی تحریم‌ها انجام می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 #, no-wrap
@@ -293,55 +437,86 @@ msgid ""
 " checks against sources, and bug reports. It is tracked as "
 "[osos/Q-011](decisions.md#q-011).\n"
 msgstr ""
+"**راستی‌آزمایی هنوز برقرار نیست.** تا وقتی آزمایش می‌کنیم، هوش مصنوعی بخش "
+"بزرگی از متن را پیش‌نویس می‌کند و هیچ‌چیز اینجا بررسی انسانی نشده، مگر آنکه "
+"خلافش نوشته شده باشد. پیش از استفاده‌ی واقعی، اوسوس به فرایند راستی‌آزمایی "
+"نیاز دارد: بازبینی انسانی و متخصص، تطبیق با منبع‌ها و گزارش اشکال. این مورد "
+"با شناسه‌ی [osos/Q-011](decisions.md#q-011) پیگیری می‌شود.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: vision.md
 #, no-wrap
 msgid "Principles we won't trade away"
-msgstr ""
+msgstr "اصولی که معامله نمی‌کنیم"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid ""
 "**Transparent.** Every draft, review, decision, translation and AI prompt is"
 " visible, with its history."
 msgstr ""
+"**شفاف.** هر پیش‌نویس، بازبینی، تصمیم، ترجمه و دستور هوش مصنوعی با "
+"تاریخچه‌اش دیدنی است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid "**Accessible.** Free to read, easy to understand, in your language."
-msgstr ""
+msgstr "**در دسترس.** خواندنش رایگان است، فهمیدنش آسان و به زبان خودتان."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid "**Shared.** Open licences, open data where safe."
-msgstr ""
+msgstr "**مشترک.** پروانه‌های باز، و داده‌ی باز هرجا امن باشد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid ""
 "**Collaborative.** Anyone can review, suggest or become an author, with "
 "credit."
 msgstr ""
+"**همکارانه.** هر کس می‌تواند بازبینی کند، پیشنهاد دهد یا با ذکر نام نویسنده "
+"شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid "**Safe.** Open about what is done, private about who does it."
 msgstr ""
+"**امن.** درباره‌ی آنچه انجام می‌شود باز است، درباره‌ی اینکه چه کسی انجام "
+"می‌دهد خصوصی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: vision.md
 msgid ""
 "**Independent.** Built from open-source tools anyone can self-host, with the"
 " code, rules and money in public."
 msgstr ""
+"**مستقل.** با ابزارهای منبع بازی ساخته شده که هر کس می‌تواند روی سرور خود "
+"نصب کند، و کد، قواعد و پول عمومی هستند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: vision.md
 #, no-wrap
 msgid "Where to go next"
-msgstr ""
+msgstr "گام بعدی کجاست"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 msgid ""
@@ -349,13 +524,20 @@ msgid ""
 "research in [projects](projects.md), or bring your own idea: [start a "
 "project](start-a-project.md)."
 msgstr ""
+"در [نقشه‌ی راه](roadmap.md) ببینید چه انجام شده و چه می‌آید، پژوهش‌ها را در "
+"[پروژه‌ها](projects.md) بخوانید، یا ایده‌ی خودتان را بیاورید: [شروع یک "
+"پروژه](start-a-project.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 #, no-wrap
 msgid "**Next:** [Roadmap](roadmap.md)\n"
-msgstr ""
+msgstr "**بعدی:** [نقشه‌ی راه](roadmap.md)\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: vision.md
 #, no-wrap
@@ -366,3 +548,8 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/vision.md)"
 " · [AI provenance](provenance.md)*\n"
 msgstr ""
+"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور "
+"۳۱](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
+"path-retire-tabs-learn-vision.md) · هنوز توسط انسان بازبینی نشده · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/vision.md)"
+" · [منشأ هوش مصنوعی](provenance.md)*\n"

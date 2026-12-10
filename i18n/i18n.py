@@ -223,6 +223,19 @@ def slug_url(lang, page):
     return "/%s/" % lang if b == "index" else "/%s/%s/" % (lang, b)
 
 
+def add_ai_share(text, pct):
+    """Record the AI-draft share of a translated page in its frontmatter (options.ai_draft_share); the reader shows it."""
+    if pct <= 0:
+        return text
+    fm, rest = split_frontmatter(text)
+    line = "  ai_draft_share: %d\n" % pct
+    if not fm:
+        return "---\noptions:\n%s---\n%s" % (line, rest)
+    if re.search(r"^options:\s*$", fm, flags=re.M):
+        return re.sub(r"^options:\s*\n", lambda m: m.group(0) + line, fm, count=1, flags=re.M) + rest
+    return fm[: -len("---\n")] + "options:\n" + line + "---\n" + rest
+
+
 def add_notice(text, lang, page, partial, draft):
     n = NOTICE[lang]
     if not (partial or draft):
@@ -299,6 +312,7 @@ def build(lang):
             problems += verify(p, read(os.path.join(SITE, p)), text)
             t, f, u, ai, rev = stats(polib.pofile(pp))
             partial, draft = (f + u) > 0, ai > 0
+            text = add_ai_share(text, round(100 * ai / (t + f + u)) if (t + f + u) else 0)
         if lang != SOURCE_LANG:
             text = localise_media(text, p)
             text = add_notice(text, lang, p, partial, draft)

@@ -135,7 +135,7 @@ def link_targets(s):
     """Sorted list of things that must survive translation unchanged."""
     items = re.findall(r"\]\(([^)\s]+)", s)
     items += re.findall(r"\[@[^\]]+\]", s) + re.findall(r"\{[a-z:]+\}`[^`]*`", s)
-    items += re.findall(r"\$[^$\n]+\$", s) + re.findall(r"https?://[^\s)>\]]+", s)
+    items += re.findall(r"(?<!\\)\$[^$\n]+(?<!\\)\$", s) + re.findall(r"https?://[^\s)>\]]+", s)
     return sorted(items)
 
 
@@ -144,6 +144,6 @@ def is_trivial(msgid):
     s = re.sub(r"<!--.*?-->", "", msgid, flags=re.S)
     s = re.sub(r"\]\([^)]*\)", "]", s)
     s = re.sub(r"https?://\S+", "", s)
-    s = re.sub(r"\$[^$]*\$", "", s)
+    s = re.sub(r"(?<!\\)\$[^$]*(?<!\\)\$", "", s)
     s = re.sub(r"`[^`]*`", "", s)
     return not re.search(r"[^\W\d_]{2}", s)
