@@ -291,3 +291,36 @@
   - label: Always private
   - label: Public, she agrees on the invite page
   status: open
+- id: A-018
+  asked: '2026-12-11'
+  area: Public site
+  question: Switch on the public "Say something" box (a /say address that accepts messages from anyone; nothing shows until you approve it in Messages)?
+  context: 'Built and tested locally: rate limit, no account, no stored addresses, approve/discard queue in this dashboard. Live it now says "Writing to the author opens soon." Fable: the case is not ready for the phone test (T7) without it.'
+  multi: false
+  options:
+  - label: Yes, switch it on
+    recommended: true
+  - label: Not yet
+  status: open
+- id: A-019
+  asked: '2026-12-11'
+  area: Writing
+  question: 'Names on the two editor invite links (they appear on every commit). Write them in the note, e.g. "me: …, supervisor: …".'
+  context: Now "Author" and "Supervisor". New links are made and the old ones revoked when you answer. The links themselves are only in editor/invites.local.txt on this computer.
+  multi: false
+  options:
+  - label: Use the names in my note
+    recommended: true
+  - label: Keep "Author" and "Supervisor"
+  status: open
+- id: A-020
+  asked: '2026-12-11'
+  area: Paper
+  question: '"4.1% of the dataset" (paper 5.86, 7.2): is that 4.1% of users or of tweets?'
+  context: The case page and the video say "of users"; the paper says "of the dataset". The paper should say which.
+  multi: false
+  options:
+  - label: Of users
+  - label: Of tweets
+  - label: Something else (note)
+  status: open
