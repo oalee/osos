@@ -21,6 +21,11 @@ const LT = fa ? T.landing : {
   order: 'Read in order ›', all: 'Browse all topics ›', map: 'Open the full map ›', svg: 'Small map of the ideas in this path',
   ro: 'Research in the open', draft: '(draft)', overview: 'Overview', paper: 'Read the paper', proposal: 'Proposal: research method', hist: 'History', more: 'More projects ›',
   goal: 'The goal and where we are', steps: '{total} planned steps: {done} done, {ip} in progress, {todo} to do, {paused} paused, {blocked} blocked.', bar: 'Progress of planned steps',
+  lede: 'Knowledge that anyone can find, understand, check and add to.',
+  os_h: 'Open source', os_t: 'Everything here is public: the text, the code, the data and every change. Anyone can read it, copy it and reuse it.', os_l: 'See every change ›',
+  sci_h: 'Open science', sci_t: 'Research happens in the open: the questions, methods, drafts, decisions and mistakes, not only the final paper.', sci_l: 'See the decisions ›',
+  all_h: 'For everyone', all_t: 'Each idea is explained in plain words first, with more depth for those who want it, in your own language.', all_l: 'Start with the basics ›',
+  why: 'Why we are doing this ›',
   seg: ['Done', 'In progress', 'To do', 'Paused', 'Blocked'], progress: 'Progress ›', roadmap: 'Roadmap ›', records: 'Records ›', explorations: 'Explorations ›',
 };
 const E = fa ? { lang: 'en', dir: 'ltr' } : {};   // English content (titles, summaries) on a Farsi page is marked, never silent
@@ -47,7 +52,7 @@ const st = stats.status; const count = (w) => st.filter((i) => i.status === w).l
 const segKeys = ['Done', 'In progress', 'To do', 'Paused', 'Blocked'];
 const seg = [['#2e9a4d'], ['#0b7a85'], ['#9a9482'], ['#c9a227'], ['#d9534f']].map(([c], i) => [segKeys[i], c, LT.seg[i]]);
 const kinds = {}; for (const it of items.filter((i) => i.real)) kinds[it.kind] = (kinds[it.kind] || 0) + 1;
-const title = fa ? idx.fm.title : 'Knowledge that anyone can find, understand, check and add to';
+const title = fa ? idx.fm.title : 'OSOS: Open Source Open Science';
 const tiles = fa ? faCards.map((c) => ({ b: '', t: c.title, s: c.sub, href: c.href.startsWith('/explore') ? c.href : `/${lang}${c.href}/` }))
   : [{ b: 'UNDERSTAND', s: 'Start from the basics, 5 minutes', href: L('what-is-science') }, { b: 'EXPLORE', s: 'See how ideas connect', href: EXPLORE }, { b: 'CHECK', s: 'See how we know and who decided', href: L('decisions') }, { b: 'TAKE PART', s: 'Ask, propose an idea, review a draft', href: L('contribute') }];
 ---
@@ -55,7 +60,14 @@ const tiles = fa ? faCards.map((c) => ({ b: '', t: c.title, s: c.sub, href: c.hr
   <main id="main" class="wide" data-pagefind-body>
     <section class="hero">
       <h1 data-pagefind-weight="10">{title}</h1>
-      {fa && faLead && <p lang={/[\u0600-\u06FF]/.test(faLead) ? undefined : 'en'} dir={/[\u0600-\u06FF]/.test(faLead) ? undefined : 'ltr'} style="max-width:40rem;margin:0 auto 1rem">{faLead}</p>}
+      {!fa && <p class="lede">{LT.lede}</p>}
+      {fa && faLead && <p lang={/[\u0600-\u06FF]/.test(faLead) ? undefined : 'en'} dir={/[\u0600-\u06FF]/.test(faLead) ? undefined : 'ltr'} class="lede">{faLead}</p>}
+      <div class="whatis">
+        <div><h2>{LT.os_h}</h2><p>{LT.os_t}</p><a href={`${SITE}/git/osos/osos`}>{LT.os_l}</a></div>
+        <div><h2>{LT.sci_h}</h2><p>{LT.sci_t}</p><a href={L('decisions')}>{LT.sci_l}</a></div>
+        <div><h2>{LT.all_h}</h2><p>{LT.all_t}</p><a href={L('what-is-science')}>{LT.all_l}</a></div>
+      </div>
+      <p class="try"><a href={L('vision')}>{LT.why}</a></p>
       {fa && !hasFa(faLead) && <p class="notice" role="status"><span lang="fa" dir="rtl">این بخش هنوز ترجمه نشده است</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
       <Search big lang={lang} placeholder={fa ? T.searchOrAsk : 'Search or ask'} />
       <p class="try"><a href={L('ask')}>{LT.ask}</a> · <a href={L('faq')}>{LT.faq}</a> · <a href={L('questions')}>{LT.questions}</a></p>
