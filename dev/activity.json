@@ -1,1 +1,59 @@
-[]
+[
+ {
+  "time": "2026-12-10T18:31:39+01:00",
+  "who": "fable",
+  "status": "done",
+  "what": "Decided 9 open questions; wrote 3 UX directions and the 12-hour plan",
+  "link": "doc:docs/UX-DIRECTIONS.md"
+ },
+ {
+  "time": "2026-12-10T18:31:39+01:00",
+  "who": "builder-map",
+  "status": "done",
+  "ticket": "u1",
+  "what": "Map first screen: what the site has (A hubs, B cards, C islands); more-detail links inside ideas",
+  "link": "https://ososcience.duckdns.org/explore/#/map"
+ },
+ {
+  "time": "2026-12-10T18:31:39+01:00",
+  "who": "builder-variants",
+  "status": "done",
+  "ticket": "O-001",
+  "what": "Variant A (side by side) built along the WLF thread",
+  "link": "http://127.0.0.1:8121/a/"
+ },
+ {
+  "time": "2026-12-10T18:31:39+01:00",
+  "who": "builder-variants",
+  "status": "running",
+  "ticket": "O-001",
+  "what": "Building Variant B (map of what is here), then C (workbench)"
+ },
+ {
+  "time": "2026-12-10T18:31:39+01:00",
+  "who": "builder-versions",
+  "status": "running",
+  "what": "Project addresses, real 404, History button, whole-platform versions, public /mcp"
+ },
+ {
+  "time": "2026-12-10T18:31:39+01:00",
+  "who": "builder-finances",
+  "status": "running",
+  "ticket": "j1",
+  "what": "Public finances (rate 32.31 EUR/h), then public profile page"
+ },
+ {
+  "time": "2026-12-10T18:31:39+01:00",
+  "who": "builder-dashboard",
+  "status": "running",
+  "ticket": "p5",
+  "what": "Links from architecture, document viewer, ticket results, Decisions tab"
+ },
+ {
+  "time": "2026-12-10T18:31:39+01:00",
+  "who": "coordinator",
+  "status": "done",
+  "what": "Wrote the workbench user stories; dashboard checked against them: mostly fails",
+  "link": "doc:dashboard/STORIES.md"
+ }
+]
