@@ -18,20 +18,20 @@ author:
   cost_eur: 203.45
 total:
   author_eur: 203.45
-  ai_cost_usd: 185.02
-  ai_cost_eur: 170.45
-  tokens: 541767373
-  requests: 3899
+  ai_cost_usd: 186.72
+  ai_cost_eur: 172.01
+  tokens: 549197416
+  requests: 3942
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 3899
-    tokens: 541767371
-    cost_usd: 185.02
+    requests: 3942
+    tokens: 549197413
+    cost_usd: 186.72
   tasks_yml:
-    requests: 3899
-    tokens: 541767373
-    cost_usd: 185.02
+    requests: 3942
+    tokens: 549197416
+    cost_usd: 186.72
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 377.8
@@ -40,21 +40,22 @@ reconciliation:
   unmapped_task_labels:
   - Fable review of today's builds
   - Migrate variant A to /en/
+  - 'Paper chapters: figures, tables, math'
   - Writing editor with comments
 projects:
 - tickets: 41
   author_minutes: 310.4
   author_eur: 167.13
-  tokens_total: 443049412
-  requests: 3233.5
-  cost_usd: 152.92
-  cost_eur: 140.87
+  tokens_total: 450198848
+  requests: 3275.7
+  cost_usd: 154.54
+  cost_eur: 142.37
   server_eur: null
-  total_eur_excl_server: 308.0
+  total_eur_excl_server: 309.5
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 140.87
+    ai_eur: 142.37
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 167.15
@@ -125,16 +126,16 @@ projects:
 - tickets: 1
   author_minutes: 5.4
   author_eur: 2.88
-  tokens_total: 17196193
-  requests: 119.3
-  cost_usd: 4.74
-  cost_eur: 4.37
+  tokens_total: 17476800
+  requests: 120.1
+  cost_usd: 4.81
+  cost_eur: 4.44
   server_eur: null
-  total_eur_excl_server: 7.25
+  total_eur_excl_server: 7.32
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 4.37
+    ai_eur: 4.44
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 2.88
@@ -536,17 +537,17 @@ tasks:
   author_minutes: 5.4
   author_eur: 2.88
   tokens:
-    input: 246
+    input: 247
     cache_write_5m: 557599
-    cache_write_1h: 33835
-    cache_read: 16367233
-    output: 175635
-  tokens_total: 17134548
-  requests: 112.3
-  cost_usd: 7.5973
-  cost_eur: 6.9989
+    cache_write_1h: 34961
+    cache_read: 16646214
+    output: 176133
+  tokens_total: 17415155
+  requests: 113.1
+  cost_usd: 7.6721
+  cost_eur: 7.0678
   cost_usd_direct: 6.2531
-  cost_usd_coordinator_estimate: 1.3442
+  cost_usd_coordinator_estimate: 1.4189
   server_eur: null
   agents: 2
   models:
@@ -558,7 +559,7 @@ tasks:
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 6.9989
+    ai_eur: 7.0678
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 2.8837
@@ -635,6 +636,41 @@ tasks:
     ai_eur: 0.0
     server_eur: null
   estimate: true
+- ticket: unassigned
+  title: Unassigned agents (task label not in task-map.yml)
+  project: osos
+  proposal: null
+  author_minutes: 0.0
+  author_eur: 0.0
+  tokens:
+    input: 386
+    cache_write_5m: 766789
+    cache_write_1h: 0
+    cache_read: 22605877
+    output: 253501
+  tokens_total: 23626553
+  requests: 189
+  cost_usd: 9.0991
+  cost_eur: 8.3824
+  cost_usd_direct: 9.0991
+  cost_usd_coordinator_estimate: 0.0
+  server_eur: null
+  agents: 4
+  models:
+  - claude-fable-5-2
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 8.3824
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 0.0
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
 - ticket: e4
   title: Write a paper section with citations and an equation
   project: collaborative-editor
@@ -670,41 +706,6 @@ tasks:
     ai_eur: 0.0
     server_eur: null
   estimate: true
-- ticket: unassigned
-  title: Unassigned agents (task label not in task-map.yml)
-  project: osos
-  proposal: null
-  author_minutes: 0.0
-  author_eur: 0.0
-  tokens:
-    input: 316
-    cache_write_5m: 676598
-    cache_write_1h: 0
-    cache_read: 17977625
-    output: 222829
-  tokens_total: 18877368
-  requests: 154
-  cost_usd: 8.1039
-  cost_eur: 7.4656
-  cost_usd_direct: 8.1039
-  cost_usd_coordinator_estimate: 0.0
-  server_eur: null
-  agents: 3
-  models:
-  - claude-fable-5-2
-  - claude-sonnet-5-5
-  first: '2026-12-10'
-  last: '2026-12-10'
-  paid_by:
-  - payer: the author (Claude subscription, 140 EUR/month)
-    time_eur: 0.0
-    ai_eur: 7.4656
-    server_eur: null
-  - payer: the author (own time, unpaid)
-    time_eur: 0.0
-    ai_eur: 0.0
-    server_eur: null
-  estimate: true
 - ticket: O-011
   title: Video pipeline for explainers
   project: video-explanations
@@ -712,17 +713,17 @@ tasks:
   author_minutes: 5.4
   author_eur: 2.88
   tokens:
-    input: 263
+    input: 264
     cache_write_5m: 316587
-    cache_write_1h: 49225
-    cache_read: 16737597
-    output: 92522
-  tokens_total: 17196193
-  requests: 119.3
-  cost_usd: 4.7401
-  cost_eur: 4.3667
+    cache_write_1h: 50350
+    cache_read: 17016578
+    output: 93020
+  tokens_total: 17476800
+  requests: 120.1
+  cost_usd: 4.8149
+  cost_eur: 4.4356
   cost_usd_direct: 2.4356
-  cost_usd_coordinator_estimate: 2.3045
+  cost_usd_coordinator_estimate: 2.3792
   server_eur: null
   agents: 1
   models:
@@ -733,7 +734,7 @@ tasks:
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 4.3667
+    ai_eur: 4.4356
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 2.8837
@@ -1299,6 +1300,41 @@ tasks:
     ai_eur: 0.0
     server_eur: null
   estimate: true
+- ticket: m4
+  title: Public education site with MyST or Quarto
+  project: osos
+  proposal: null
+  author_minutes: 4.0
+  author_eur: 2.16
+  tokens:
+    input: 72
+    cache_write_5m: 33487
+    cache_write_1h: 26545
+    cache_read: 4682601
+    output: 21038
+  tokens_total: 4763742
+  requests: 31.8
+  cost_usd: 1.4952
+  cost_eur: 1.3774
+  cost_usd_direct: 0.2422
+  cost_usd_coordinator_estimate: 1.253
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.3774
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.1605
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
 - ticket: u1
   title: 'Learn view for the public: phone-first story mode, FA/EN'
   project: osos
@@ -1398,41 +1434,6 @@ tasks:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
     ai_eur: 1.0965
-    server_eur: null
-  - payer: the author (own time, unpaid)
-    time_eur: 2.1605
-    ai_eur: 0.0
-    server_eur: null
-  estimate: true
-- ticket: m4
-  title: Public education site with MyST or Quarto
-  project: osos
-  proposal: null
-  author_minutes: 4.0
-  author_eur: 2.16
-  tokens:
-    input: 60
-    cache_write_5m: 33487
-    cache_write_1h: 20154
-    cache_read: 3132721
-    output: 18889
-  tokens_total: 3205310
-  requests: 27.0
-  cost_usd: 1.0911
-  cost_eur: 1.0051
-  cost_usd_direct: 0.2422
-  cost_usd_coordinator_estimate: 0.8489
-  server_eur: null
-  agents: 1
-  models:
-  - claude-opus-5-5
-  - claude-sonnet-5-5
-  first: '2026-12-09'
-  last: '2026-12-09'
-  paid_by:
-  - payer: the author (Claude subscription, 140 EUR/month)
-    time_eur: 0.0
-    ai_eur: 1.0051
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 2.1605
@@ -1753,6 +1754,40 @@ tasks:
     ai_eur: 0.0
     server_eur: null
   estimate: true
+- ticket: j4
+  title: 'Supervisor editing: comments + suggested changes saved to Git (3 options)'
+  project: osos
+  proposal: null
+  author_minutes: 0.0
+  author_eur: 0.0
+  tokens:
+    input: 41
+    cache_write_5m: 0
+    cache_write_1h: 21780
+    cache_read: 5034805
+    output: 9153
+  tokens_total: 5065780
+  requests: 16.8
+  cost_usd: 1.3644
+  cost_eur: 1.257
+  cost_usd_direct: 0.0
+  cost_usd_coordinator_estimate: 1.3644
+  server_eur: null
+  agents: 0
+  models:
+  - claude-opus-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.257
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 0.0
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
 - ticket: z12
   title: 'Goal view: accessible knowledge, ways, proposals, deliverables'
   project: osos
@@ -1788,40 +1823,6 @@ tasks:
     ai_eur: 0.0
     server_eur: null
   estimate: true
-- ticket: j4
-  title: 'Supervisor editing: comments + suggested changes saved to Git (3 options)'
-  project: osos
-  proposal: null
-  author_minutes: 0.0
-  author_eur: 0.0
-  tokens:
-    input: 40
-    cache_write_5m: 0
-    cache_write_1h: 20655
-    cache_read: 4755824
-    output: 8655
-  tokens_total: 4785174
-  requests: 16.0
-  cost_usd: 1.2897
-  cost_eur: 1.1881
-  cost_usd_direct: 0.0
-  cost_usd_coordinator_estimate: 1.2897
-  server_eur: null
-  agents: 0
-  models:
-  - claude-opus-5-5
-  first: '2026-12-10'
-  last: '2026-12-10'
-  paid_by:
-  - payer: the author (Claude subscription, 140 EUR/month)
-    time_eur: 0.0
-    ai_eur: 1.1881
-    server_eur: null
-  - payer: the author (own time, unpaid)
-    time_eur: 0.0
-    ai_eur: 0.0
-    server_eur: null
-  estimate: true
 - ticket: m1
   title: Self-host the editor with email login
   project: osos
@@ -1829,17 +1830,17 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 10
+    input: 12
     cache_write_5m: 0
-    cache_write_1h: 5265
-    cache_read: 1270899
-    output: 1651
-  tokens_total: 1277826
-  requests: 4.0
-  cost_usd: 0.3294
-  cost_eur: 0.3034
+    cache_write_1h: 6391
+    cache_read: 1549880
+    output: 2149
+  tokens_total: 1558432
+  requests: 4.8
+  cost_usd: 0.4041
+  cost_eur: 0.3723
   cost_usd_direct: 0.0
-  cost_usd_coordinator_estimate: 0.3294
+  cost_usd_coordinator_estimate: 0.4041
   server_eur: null
   agents: 0
   models:
@@ -1849,7 +1850,7 @@ tasks:
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 0.3034
+    ai_eur: 0.3723
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 0.0

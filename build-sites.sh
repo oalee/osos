@@ -109,6 +109,8 @@ cp "$ROOT/shell/shell.js" "$ROOT/shell/shell.css" "$DIST/en/_app/"
 cp "$ROOT/site/_build/variants/content.json" "$DIST/en/_app/content.json"
 rm -rf "$DIST/en/_app/src"; cp -r "$ROOT/site/_build/variants/src" "$DIST/en/_app/src"
 "$ROOT/variants/history/build-en.sh" "$DIST/en/history"
+# the paper chapters as HTML (math, tables, figures, references) for the shell: reader/src/lib/mdast.mjs on the MyST JSON; figures and KaTeX files go to /en/_app/
+sg docker -c "docker run --rm --user 1000:1000 -e HOME=/tmp -v $ROOT:/osos -v $DIST:/dist -w /osos node:22-slim node tools/shell_docs.mjs /dist /dist/en/_app"
 
 # 6. snapshot: keep this build as a frozen version of the whole platform (hard-linked, capped, prints disk use); /versions/
 "$ROOT/tools/snapshot.sh" "$DIST"

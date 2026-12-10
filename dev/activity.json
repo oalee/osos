@@ -276,5 +276,20 @@
   "status": "done",
   "ticket": "m1",
   "what": "M1,M4-M10 built and checked; shell at /en/, old home at /en/about-osos/"
+ },
+ {
+  "time": "2026-12-10T20:40:40+01:00",
+  "who": "builder-site",
+  "status": "closed",
+  "ticket": "m4",
+  "what": "paper rendering in shell",
+  "ended": "2026-12-10T20:48:03+01:00"
+ },
+ {
+  "time": "2026-12-10T20:48:03+01:00",
+  "who": "builder-site",
+  "status": "done",
+  "ticket": "m4",
+  "what": "paper chapters render math, tables, figures, citations in the shell"
  }
 ]
