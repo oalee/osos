@@ -276,3 +276,16 @@
     by: coordinator
     reason: Assumed; shown on the finances page as "currency assumed EUR (to be confirmed)".
     date: '2026-12-10'
+- id: A-016
+  asked: '2026-12-10'
+  area: Writing
+  question: Put the writing editor online at /edit/ with personal invite links (you and your supervisor)?
+  context: 'The safety check on the agent blocked this as a risky public write path, so it needs your explicit yes. Plan:
+    invite-link login only; reviewers can only comment and suggest; every save is a local commit with the name; nothing is
+    published without the privacy check; rate limits.'
+  multi: false
+  options:
+  - label: Yes, put it online with invite links
+    recommended: true
+  - label: Keep it local for now
+  status: open

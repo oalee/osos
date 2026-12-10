@@ -12,6 +12,9 @@
   current:
     option: side-by-side
     by: fable
+    reason: 'Mix. A is the base: it is the only one that reads well on a phone and keeps your place. Take from C the Read
+      / Edit / History tabs and the file path on each column; take from B only the small map, as the picture inside ''Connected
+      ideas''. B''s map is not a home page and C''s Edit and History are stubs.'
   options:
   - id: side-by-side
     name: A. Side by side
@@ -163,6 +166,8 @@
   current:
     option: site-content-only
     by: fable
+    reason: 'A Hubs stays, but one level up (the ''Overview'' you reach with Up), not as the first screen: the author wants
+      one item in the middle (O-009). Hubs is the only overview that shows links; drop B Cards and C Islands.'
   options:
   - id: site-content-only
     name: 'A. Hubs: what the site has'
@@ -350,7 +355,8 @@
   status: exploring
   current:
     option: layered
-    by: agent
+    by: fable
+    reason: Layered bands show who uses what; the flat diagram mixes platforms and tools and is already replaced.
   options:
   - id: layered
     name: Layered bands
@@ -384,7 +390,9 @@
   status: exploring
   current:
     option: centred
-    by: coordinator
+    by: fable
+    reason: The author asked for it and it already works at /explore/#/map?focus=osos. Make it what /explore/#/map opens on;
+      Hubs is reached with Up. No second ring until labels stop being cut.
   options:
   - id: centred
     name: Centred on one item
@@ -422,7 +430,10 @@
   status: exploring
   current:
     option: story
-    by: coordinator
+    by: fable
+    reason: 'Mix. Story is the entry for everyone and doubles as the video script. Link River from the last chapter as ''see
+      all schools at once'' (it is good on desktop and falls back to a clean list on a phone). Drop the family tree: 10 px
+      text, academic, and its ''builds on'' links for our paper are not checked against the thesis.'
   options:
   - id: story
     name: Story in chapters
@@ -473,7 +484,9 @@
   status: exploring
   current:
     option: p4
-    by: coordinator
+    by: fable
+    reason: P4 is the only one whose pictures carry the study's facts and whose captions follow the voice. Fix the scene 4
+      bars first (they hide the 92% unaffiliated). Keep P1 as the 30-second draft pipeline.
   options:
   - id: slides
     name: P1 Slides + voice
