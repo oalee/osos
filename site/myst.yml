@@ -81,6 +81,36 @@ project:
           children:
             - file: projects/explaining-propaganda/explaining-propaganda-explanation.md
             - file: projects/explaining-propaganda/explaining-propaganda-details.md
+        - title: "Taiwan's digital democracy (case study)"
+          hidden: true
+          file: projects/taiwan-digital-democracy/taiwan-digital-democracy.md
+        - title: "vTaiwan and its four stages"
+          hidden: true
+          file: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
+        - title: "Pol.is and opinion mapping"
+          hidden: true
+          file: projects/taiwan-polis/taiwan-polis.md
+        - title: "Join, participation officers and the Presidential Hackathon"
+          hidden: true
+          file: projects/taiwan-join/taiwan-join.md
+        - title: "g0v civic tech"
+          hidden: true
+          file: projects/taiwan-g0v/taiwan-g0v.md
+        - title: "COVID mask map and open data"
+          hidden: true
+          file: projects/taiwan-mask-map/taiwan-mask-map.md
+        - title: "1922 SMS contact tracing"
+          hidden: true
+          file: projects/taiwan-1922-sms/taiwan-1922-sms.md
+        - title: "Cofacts and humour over rumour"
+          hidden: true
+          file: projects/taiwan-cofacts/taiwan-cofacts.md
+        - title: "Alignment Assemblies on AI"
+          hidden: true
+          file: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
+        - title: "What OSOS can learn from Taiwan"
+          hidden: true
+          file: projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md
         - title: "Proposals"
           hidden: true
           children:

@@ -137,6 +137,10 @@ def first_sentence(s):
 # ---------- data ----------
 def load_graph():
     g = json.load(open(GRAPH, encoding="utf-8"))
+    # technical issues (kind "issue") are not on the public map or in the shell
+    gone = {n["id"] for n in g["nodes"] if n["kind"] == "issue"}
+    g["nodes"] = [n for n in g["nodes"] if n["id"] not in gone]
+    g["links"] = [l for l in g["links"] if l["from"] not in gone and l["to"] not in gone]
     nodes = {n["id"]: n for n in g["nodes"]}
     return g, nodes
 
@@ -273,9 +277,10 @@ def finances_item(nodes_by_item):
                rate=d["settings"]["author_hourly_rate"], estimate_note="Hours are estimates from Git history; the amount is hours times the rate.",
                generated_at=d["generated_at"],
                ledger_url=SITE + "/en/finances/#fin-" + FIN_PROJECT, per_task_url=SITE + "/en/finances/#per-task")
-    sentence = "%s: %.2f %s so far. Paid by %s." % (p["title"], t["amount"], cur, "; ".join(payers))
-    para = ("So far %.2f %s: %.1f hours of work counted from the Git history at %.2f %s an hour. This month (%s) it is %.2f %s. Paid by: %s. %d cost%s not given yet; nothing is guessed."
-            % (t["amount"], cur, t["hours"], fin["rate"], cur, m["month"], m["amount"], cur, "; ".join(payers), t["unknown"], "" if t["unknown"] == 1 else "s"))
+    # the number is shown once (in the box below); the words say what it is and what it is not
+    sentence = "What it has cost to put this study on OSOS so far: the author's time plus AI work, counted from the record of changes. It is not the cost of the original 2023 study. Paid by %s." % "; ".join(payers)
+    para = ("The hours are counted from the Git history at %.2f %s an hour, since December 2026 when the work moved to this platform; the thesis work before that is not counted. %d cost%s not given yet; nothing is guessed."
+            % (fin["rate"], cur, t["unknown"], "" if t["unknown"] == 1 else "s"))
     return dict(
         id="finances", title="What it costs", kind="finances", sentence=sentence, paragraph=para,
         ai_note="Numbers copied from the public finances API (%s). Estimates are marked as estimates." % d["generated_at"][:10],

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:32+0000\n"
+"POT-Creation-Date: 2026-12-10 20:34+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -61,10 +61,16 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Slug:** `collaborative-editor` · **Repository:** not created yet · [Show "
+#| "in map](https://ososcience.duckdns.org/explore/#/map?focus=collaborative-"
+#| "editor) · Funding: the author, for now\n"
 msgid ""
-"**Slug:** `collaborative-editor` · **Repository:** not created yet · [Show "
-"in map](https://ososcience.duckdns.org/explore/#/map?focus=collaborative-"
+"**Slug:** `collaborative-editor` · **Repository:** [osos/collaborative-"
+"editor](https://ososcience.duckdns.org/git/osos/collaborative-editor) · "
+"[Show in "
+"map](https://ososcience.duckdns.org/explore/#/map?focus=collaborative-"
 "editor) · Funding: the author, for now\n"
 msgstr ""
 "**شناسه:** `collaborative-editor` · **مخزن:** هنوز ساخته نشده · [نمایش روی "

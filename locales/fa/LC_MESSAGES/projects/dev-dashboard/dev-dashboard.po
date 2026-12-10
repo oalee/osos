@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 17:16+0000\n"
+"POT-Creation-Date: 2026-12-10 20:34+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,13 +20,12 @@ msgstr ""
 
 #. type: Title #
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "AI dev workbench"
 msgstr ""
 
 #. type: Plain text
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text
 msgid ""
 "Software that helps people use AI to build software. An AI agent does the "
 "building work. A person stays in charge from one dashboard. The agent never "
@@ -37,7 +36,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** being built, first version for OSOS itself · **Cost:** none "
 "beyond the existing home server · **Licence:** open source (MIT)\n"
@@ -45,29 +44,27 @@ msgstr ""
 
 #. type: Plain text
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
-"**Slug:** `dev-dashboard` · **Repository:** code in [osos/osos, folder "
-"dashboard/](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/dashboard)"
-" for now; its own repository once it works · [Show in "
+"**Slug:** `dev-dashboard` · **Repository:** [osos/dev-"
+"dashboard](https://ososcience.duckdns.org/git/osos/dev-dashboard) (mirrored "
+"from osos/osos) · [Show in "
 "map](https://ososcience.duckdns.org/explore/#/map?focus=dev-dashboard)\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text
 msgid "This is an AI draft. Nothing here is final."
 msgstr ""
 
 #. type: Title ##
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What the person sees"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text
 msgid ""
 "**Overview:** the system architecture, the roadmap, ticket counts and the "
 "latest activity on one screen."
@@ -75,7 +72,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text
 msgid ""
 "**Ask me:** the agent's open questions, each with options and a recommended "
 "choice. One click answers."
@@ -83,7 +79,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text
 msgid ""
 "**Instructions:** standing instructions the agent reads before each work "
 "cycle."
@@ -91,13 +86,11 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text
 msgid "**Tickets and roadmap:** the plan as a board and as phases over time."
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text
 msgid ""
 "**Activity:** what the agent and its helpers are doing now, and recent "
 "changes."
@@ -105,13 +98,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "How the agent uses it"
 msgstr ""
 
 #. type: Plain text
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text
 msgid ""
 "Before each work cycle the agent reads the answers and instructions. It acts"
 " on them, updates the tickets and activity, and adds new questions instead "
@@ -121,13 +113,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Why"
 msgstr ""
 
 #. type: Plain text
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text
 msgid ""
 "Today an AI agent stops whenever it needs a decision, and the work waits "
 "until the person reads the chat. Questions also get lost in long "
@@ -137,13 +128,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Deliverables"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text
 msgid ""
 "**D1** Local dashboard with overview, questions, instructions, tickets, "
 "roadmap, architecture and activity (in progress)"
@@ -151,7 +141,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text
 msgid ""
 "**D2** Used to build OSOS itself, with a record of which questions were "
 "asked and how long they waited"
@@ -159,7 +148,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/dev-dashboard/dev-dashboard.md
-#, markdown-text
 msgid ""
 "**D3** Own repository, setup guide and example configuration so any project "
 "can use it"

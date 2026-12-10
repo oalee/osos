@@ -263,82 +263,6 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Pages affected: [video explanations](projects/video-explanations/video-explanations.md)
   - Supersedes or revisits: related to [P-005](#p-005), [Q-014](#q-014)
 
-(p-004)=
-### P-004 · Problem · open (2026-12-09)
-
-**Level-tab explainers and the Learn view are bad UX**
-
-`osos/P-004` · audience: feature · Readers must pick a level before reading, and there is a second navigation system. Fix: [D-011](#d-011).
-
-- **What happened:** The explainer pages show the same explanation in tabs for five audience levels, and a separate Learn view exists (built in prompts 07, 11 and 15). The author said the UX is the priority: "THINK IN TERMS OF UX" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)). The specific complaint about the tabs is in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
-- **Impact:** A reader has to choose a level before getting any value. A second app competes with the main site. The design document names both as breaking its UX rules 2 and 6 ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 9).
-- **Fix:** Retire the level tabs and the Learn view: [D-011](#d-011). Not done yet.
-- **Status history:**
-  - 2026-12-09 raised
-  - 2026-12-09 fix accepted for the next build ([D-011](#d-011))
-- **Links:**
-  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T17:03:14); the author's instructions of 2026-12-09 (evening)
-  - Implemented by: not implemented yet
-  - Pages affected: [OSOS explainer](projects/osos/osos-explainer.md), Learn view
-  - Supersedes or revisits: addressed by [D-011](#d-011)
-
-(p-005)=
-### P-005 · Problem · open (2026-12-09)
-
-**Explanations need narrated video**
-
-`osos/P-005` · audience: feature · The explainers are text and diagrams. The target format is narrated video.
-
-- **What happened:** The explanations exist as text and images. An early video exists and was marked outdated in commit [3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e). The author wrote earlier: "ALSO VIDEO WILL FIND A WAY LATER TO MAKE IT BETTER" ([author's instructions](/provenance/direction.md) (2026-12-09T14:13:14)). The request for narrated video is in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
-- **Impact:** Understanding by everyone is the platform's hardest requirement (principle 3 in the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 2). Not recorded: any measurement of how well the text explains.
-- **Fix:** A research project, `video-explanations`, compares at least three pipelines on the same 60 to 90 second video ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 3). Not started. See [Q-014](#q-014).
-- **Status history:**
-  - 2026-12-09 raised
-  - 2026-12-09 research project proposed in the design document
-- **Links:**
-  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T14:13:14); the author's instructions of 2026-12-09 (evening)
-  - Implemented by: not implemented yet
-  - Pages affected: [OSOS explainer](projects/osos/osos-explainer.md)
-  - Supersedes or revisits: related to [Q-014](#q-014)
-
-(p-006)=
-### P-006 · Problem · open (2026-12-09)
-
-**The sidebar project list does not make sense**
-
-`osos/P-006` · audience: feature · The sidebar does not show projects in a way readers can follow. Fix: [D-014](#d-014) and [D-015](#d-015).
-
-- **What happened:** The author reported it in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). Exactly what was confusing: Not recorded. The sidebar currently mixes numbered project names (project #0, project #1) with page lists.
-- **Impact:** Not recorded. The author's general rule is: "if I want to find the paper it should be easy ... navigation should be easy" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)).
-- **Fix:** List each project by title, with only its own pages beneath it ([D-014](#d-014), [D-015](#d-015)). Not done yet.
-- **Status history:**
-  - 2026-12-09 raised
-  - 2026-12-09 fix accepted for the next build
-- **Links:**
-  - Source: the author's instructions of 2026-12-09 (evening)
-  - Implemented by: not implemented yet
-  - Pages affected: every page (sidebar)
-  - Supersedes or revisits: addressed by [D-014](#d-014), [D-015](#d-015)
-
-(p-007)=
-### P-007 · Problem · resolved (2026-12-09)
-
-**Static SVG idea maps are not interactive**
-
-`osos/P-007` · audience: feature · The idea maps were pictures: no zoom, no search, no way to follow a link without leaving the page. Resolved by [D-023](#d-023).
-
-- **What happened:** The first idea map ([D-013](#d-013)) was built as static SVG pictures. The author rejected them in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)): "the idea maps need to be interactive, not just a screenshot." The author said at the same time that the project dashboard "doesn't make sense in the UI we have now; it needs another web service."
-- **Impact:** A reader could not search, filter, zoom or explore a neighbourhood. A static page cannot give a usable projects dashboard either. Not recorded in more detail.
-- **Fix:** A separate interactive application, OSOS Explorer ([D-023](#d-023)).
-- **Status history:**
-  - 2026-12-09 raised
-  - 2026-12-09 resolved by [D-023](#d-023)
-- **Links:**
-  - Source: the author's instructions of 2026-12-09 (evening)
-  - Implemented by: [D-023](#d-023)
-  - Pages affected: [idea map](idea-map.md), [projects](projects.md)
-  - Supersedes or revisits: addressed by [D-023](#d-023); revisits [D-013](#d-013)
-
 (i-002)=
 ### I-002 · Idea · proposed (2026-12-09)
 
@@ -1188,64 +1112,6 @@ Records about how the OSOS platform is built: editors, hosting, build tools and 
   - Pages affected: [OSOS process log](projects/osos/osos-process-log.md)
   - Supersedes or revisits: related to [D-009](#d-009), [D-018](#d-018)
 
-(p-001)=
-### P-001 · Problem · resolved (2026-12-09)
-
-**Language switch crashed**
-
-`osos/P-001` · audience: feature · Clicking the language link showed an error page.
-
-- **What happened:** The author: "farsi crashes" ([author's instructions](/provenance/direction.md) (2026-12-09T13:25:18)). Clicking the Farsi link showed "Unexpected Error Occurred — No result found for routeId routes/$" and a React hydration error ([prompt 09-followup-5: Fix Farsi crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md)).
-- **Impact:** Readers could not reach the Farsi site by the switch.
-- **Fix:** The English app treated the link as an internal route. The fix: force a full page load with absolute URLs, then check by clicking in a headless browser in both directions. Later replaced by the proper localization of [D-008](#d-008).
-- **Status history:**
-  - 2026-12-09T13:25:18 reported
-  - 2026-12-09T13:25:57 fix prompted
-  - 2026-12-09 resolved
-- **Links:**
-  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T13:25:18); [prompt 09-followup-5: Fix Farsi crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md)
-  - Implemented by: [commits mentioning P-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-001)
-  - Pages affected: [translations](translations.md)
-  - Supersedes or revisits: none
-
-(p-002)=
-### P-002 · Problem · resolved (2026-12-09)
-
-**Public pages linked to local addresses**
-
-`osos/P-002` · audience: technical · Contribution pages pointed to addresses that only work on the author's machine.
-
-- **What happened:** The author: "dude ways to contribute with local address? bruh? say we are testing things" ([author's instructions](/provenance/direction.md) (2026-12-09T16:42:34)) and "eng to fa goes to localhost dude proper" ([author's instructions](/provenance/direction.md) (2026-12-09T16:45:16)).
-- **Impact:** Public readers hit dead links to the author's private editor.
-- **Fix:** Every local address was removed from the public pages. A testing-phase notice was added to every page. Checked by grepping the sources and the built HTML for local addresses ([prompt 20-followup-3: Testing-phase wording; no local addresses](/provenance/prompts/20-followup-3.md); [prompt 20-followup-1: Public hosting URLs and learn/ in build](/provenance/prompts/20-followup-1.md)). The count reported by the worker: Not recorded.
-- **Status history:**
-  - 2026-12-09T16:42:34 reported
-  - 2026-12-09 resolved
-- **Links:**
-  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:42:34) and [author's instructions](/provenance/direction.md) (2026-12-09T16:45:16); [prompt 20-followup-3: Testing-phase wording; no local addresses](/provenance/prompts/20-followup-3.md)
-  - Implemented by: [commits mentioning P-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-002); [f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd)
-  - Pages affected: [contribute](contribute.md), [about](about.md)
-  - Supersedes or revisits: none
-
-(p-003)=
-### P-003 · Problem · resolved (2026-12-09)
-
-**The Git record failed to load its files under /git/**
-
-`osos/P-003` · audience: technical · The forge pages showed an asset error when served under a path.
-
-- **What happened:** The author pasted the error: "Failed to load asset files ... Please make sure the asset files can be accessed" ([author's instructions](/provenance/direction.md) (2026-12-09T16:44:29)).
-- **Impact:** The public Git record was unusable.
-- **Fix:** Not recorded. No prompt for the fix is saved.
-- **Status history:**
-  - 2026-12-09T16:44:29 reported
-  - 2026-12-09 resolved
-- **Links:**
-  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:44:29)
-  - Implemented by: [commits mentioning P-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-003)
-  - Pages affected: [how it works](how-it-works.md)
-  - Supersedes or revisits: none
-
 (i-001)=
 ### I-001 · Idea · proposed (2026-12-09)
 
@@ -1400,6 +1266,144 @@ Records about how the OSOS platform is built: editors, hosting, build tools and 
   - Supersedes or revisits: reopened by [Q-002](#q-002)
 
 (project-wlf)=
+## OSOS: Technical issues (how the platform was fixed)
+
+Things that broke or fell short while building the platform. They are not problems of the world or of the research, so they are not on the public idea map; they stay here so the history of how OSOS was fixed is complete. Kind **P** (the ids never change); the kind is "issue".
+
+(p-001)=
+### P-001 · Issue · resolved (2026-12-09)
+
+**Language switch crashed**
+
+`osos/P-001` · audience: feature · Clicking the language link showed an error page.
+
+- **What happened:** The author: "farsi crashes" ([author's instructions](/provenance/direction.md) (2026-12-09T13:25:18)). Clicking the Farsi link showed "Unexpected Error Occurred — No result found for routeId routes/$" and a React hydration error ([prompt 09-followup-5: Fix Farsi crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md)).
+- **Impact:** Readers could not reach the Farsi site by the switch.
+- **Fix:** The English app treated the link as an internal route. The fix: force a full page load with absolute URLs, then check by clicking in a headless browser in both directions. Later replaced by the proper localization of [D-008](#d-008).
+- **Status history:**
+  - 2026-12-09T13:25:18 reported
+  - 2026-12-09T13:25:57 fix prompted
+  - 2026-12-09 resolved
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T13:25:18); [prompt 09-followup-5: Fix Farsi crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md)
+  - Implemented by: [commits mentioning P-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-001)
+  - Pages affected: [translations](translations.md)
+  - Supersedes or revisits: none
+
+(p-002)=
+### P-002 · Issue · resolved (2026-12-09)
+
+**Public pages linked to local addresses**
+
+`osos/P-002` · audience: technical · Contribution pages pointed to addresses that only work on the author's machine.
+
+- **What happened:** The author: "dude ways to contribute with local address? bruh? say we are testing things" ([author's instructions](/provenance/direction.md) (2026-12-09T16:42:34)) and "eng to fa goes to localhost dude proper" ([author's instructions](/provenance/direction.md) (2026-12-09T16:45:16)).
+- **Impact:** Public readers hit dead links to the author's private editor.
+- **Fix:** Every local address was removed from the public pages. A testing-phase notice was added to every page. Checked by grepping the sources and the built HTML for local addresses ([prompt 20-followup-3: Testing-phase wording; no local addresses](/provenance/prompts/20-followup-3.md); [prompt 20-followup-1: Public hosting URLs and learn/ in build](/provenance/prompts/20-followup-1.md)). The count reported by the worker: Not recorded.
+- **Status history:**
+  - 2026-12-09T16:42:34 reported
+  - 2026-12-09 resolved
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:42:34) and [author's instructions](/provenance/direction.md) (2026-12-09T16:45:16); [prompt 20-followup-3: Testing-phase wording; no local addresses](/provenance/prompts/20-followup-3.md)
+  - Implemented by: [commits mentioning P-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-002); [f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd)
+  - Pages affected: [contribute](contribute.md), [about](about.md)
+  - Supersedes or revisits: none
+
+(p-003)=
+### P-003 · Issue · resolved (2026-12-09)
+
+**The Git record failed to load its files under /git/**
+
+`osos/P-003` · audience: technical · The forge pages showed an asset error when served under a path.
+
+- **What happened:** The author pasted the error: "Failed to load asset files ... Please make sure the asset files can be accessed" ([author's instructions](/provenance/direction.md) (2026-12-09T16:44:29)).
+- **Impact:** The public Git record was unusable.
+- **Fix:** Not recorded. No prompt for the fix is saved.
+- **Status history:**
+  - 2026-12-09T16:44:29 reported
+  - 2026-12-09 resolved
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:44:29)
+  - Implemented by: [commits mentioning P-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-003)
+  - Pages affected: [how it works](how-it-works.md)
+  - Supersedes or revisits: none
+
+(p-004)=
+### P-004 · Issue · open (2026-12-09)
+
+**Level-tab explainers and the Learn view are bad UX**
+
+`osos/P-004` · audience: feature · Readers must pick a level before reading, and there is a second navigation system. Fix: [D-011](#d-011).
+
+- **What happened:** The explainer pages show the same explanation in tabs for five audience levels, and a separate Learn view exists (built in prompts 07, 11 and 15). The author said the UX is the priority: "THINK IN TERMS OF UX" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)). The specific complaint about the tabs is in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
+- **Impact:** A reader has to choose a level before getting any value. A second app competes with the main site. The design document names both as breaking its UX rules 2 and 6 ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 9).
+- **Fix:** Retire the level tabs and the Learn view: [D-011](#d-011). Not done yet.
+- **Status history:**
+  - 2026-12-09 raised
+  - 2026-12-09 fix accepted for the next build ([D-011](#d-011))
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T17:03:14); the author's instructions of 2026-12-09 (evening)
+  - Implemented by: not implemented yet
+  - Pages affected: [OSOS explainer](projects/osos/osos-explainer.md), Learn view
+  - Supersedes or revisits: addressed by [D-011](#d-011)
+
+(p-005)=
+### P-005 · Issue · open (2026-12-09)
+
+**Explanations need narrated video**
+
+`osos/P-005` · audience: feature · The explainers are text and diagrams. The target format is narrated video.
+
+- **What happened:** The explanations exist as text and images. An early video exists and was marked outdated in commit [3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e). The author wrote earlier: "ALSO VIDEO WILL FIND A WAY LATER TO MAKE IT BETTER" ([author's instructions](/provenance/direction.md) (2026-12-09T14:13:14)). The request for narrated video is in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
+- **Impact:** Understanding by everyone is the platform's hardest requirement (principle 3 in the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 2). Not recorded: any measurement of how well the text explains.
+- **Fix:** A research project, `video-explanations`, compares at least three pipelines on the same 60 to 90 second video ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 3). Not started. See [Q-014](#q-014).
+- **Status history:**
+  - 2026-12-09 raised
+  - 2026-12-09 research project proposed in the design document
+- **Links:**
+  - Source: [author's instructions](/provenance/direction.md) (2026-12-09T14:13:14); the author's instructions of 2026-12-09 (evening)
+  - Implemented by: not implemented yet
+  - Pages affected: [OSOS explainer](projects/osos/osos-explainer.md)
+  - Supersedes or revisits: related to [Q-014](#q-014)
+
+(p-006)=
+### P-006 · Issue · open (2026-12-09)
+
+**The sidebar project list does not make sense**
+
+`osos/P-006` · audience: feature · The sidebar does not show projects in a way readers can follow. Fix: [D-014](#d-014) and [D-015](#d-015).
+
+- **What happened:** The author reported it in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). Exactly what was confusing: Not recorded. The sidebar currently mixes numbered project names (project #0, project #1) with page lists.
+- **Impact:** Not recorded. The author's general rule is: "if I want to find the paper it should be easy ... navigation should be easy" ([author's instructions](/provenance/direction.md) (2026-12-09T17:03:14)).
+- **Fix:** List each project by title, with only its own pages beneath it ([D-014](#d-014), [D-015](#d-015)). Not done yet.
+- **Status history:**
+  - 2026-12-09 raised
+  - 2026-12-09 fix accepted for the next build
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening)
+  - Implemented by: not implemented yet
+  - Pages affected: every page (sidebar)
+  - Supersedes or revisits: addressed by [D-014](#d-014), [D-015](#d-015)
+
+(p-007)=
+### P-007 · Issue · resolved (2026-12-09)
+
+**Static SVG idea maps are not interactive**
+
+`osos/P-007` · audience: feature · The idea maps were pictures: no zoom, no search, no way to follow a link without leaving the page. Resolved by [D-023](#d-023).
+
+- **What happened:** The first idea map ([D-013](#d-013)) was built as static SVG pictures. The author rejected them in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)): "the idea maps need to be interactive, not just a screenshot." The author said at the same time that the project dashboard "doesn't make sense in the UI we have now; it needs another web service."
+- **Impact:** A reader could not search, filter, zoom or explore a neighbourhood. A static page cannot give a usable projects dashboard either. Not recorded in more detail.
+- **Fix:** A separate interactive application, OSOS Explorer ([D-023](#d-023)).
+- **Status history:**
+  - 2026-12-09 raised
+  - 2026-12-09 resolved by [D-023](#d-023)
+- **Links:**
+  - Source: the author's instructions of 2026-12-09 (evening)
+  - Implemented by: [D-023](#d-023)
+  - Pages affected: [idea map](idea-map.md), [projects](projects.md)
+  - Supersedes or revisits: addressed by [D-023](#d-023); revisits [D-013](#d-013)
+
 ## wlf-propaganda: Woman Life Freedom propaganda
 
 Questions, problems, ideas and decisions for the [Woman Life Freedom propaganda](projects/wlf-propaganda/wlf-overview.md) project. IDs belong to this project, for example `wlf-propaganda/P-001`.

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:32+0000\n"
+"POT-Creation-Date: 2026-12-10 20:34+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -60,12 +60,18 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Slug:** `video-explanations` · **Repository:** not created yet · [Show in "
+#| "map](https://ososcience.duckdns.org/explore/#/map?focus=video-explanations) "
+#| "· [Questions & decisions](../../decisions.md#p-005) · Funding: the author, "
+#| "for now\n"
 msgid ""
-"**Slug:** `video-explanations` · **Repository:** not created yet · [Show in "
-"map](https://ososcience.duckdns.org/explore/#/map?focus=video-explanations) "
-"· [Questions & decisions](../../decisions.md#p-005) · Funding: the author, "
-"for now\n"
+"**Slug:** `video-explanations` · **Repository:** [osos/video-"
+"explanations](https://ososcience.duckdns.org/git/osos/video-explanations) · "
+"[Show in map](https://ososcience.duckdns.org/explore/#/map?focus=video-"
+"explanations) · [Questions & decisions](../../decisions.md#p-005) · Funding:"
+" the author, for now\n"
 msgstr ""
 "**شناسه:** `video-explanations` · **مخزن:** هنوز ساخته نشده · [نمایش روی "
 "نقشه](https://ososcience.duckdns.org/explore/#/map?focus=video-explanations)"

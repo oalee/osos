@@ -25,6 +25,14 @@ const mix = (hex: string, bg: string, t: number) => {
   return "#" + [16, 8, 0].map((sh) => c(sh).toString(16).padStart(2, "0")).join("");
 };
 const trunc = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
+// labels run over two lines (cut with "…" only after that), so names stay readable instead of ending at 25 characters
+function wrap(s: string, n: number): string {
+  if (s.length <= n) return s;
+  const words = s.split(" "); let a = "", i = 0;
+  while (i < words.length && (a ? a + " " : "").length + words[i].length <= n) { a = a ? a + " " + words[i] : words[i]; i++; }
+  if (!a) { a = words[0].slice(0, n); i = 1; }
+  return a + "\n" + trunc(words.slice(i).join(" "), n);
+}
 
 interface LabelData { x: number; y: number; size: number; label: string | null; side?: number; hub?: boolean }
 let DARK = false;
@@ -32,12 +40,16 @@ function drawLabel(ctx: CanvasRenderingContext2D, a: LabelData, labelSize: numbe
   if (!a.label) return;
   const size = labelSize + (a.hub ? 2 : 0);
   ctx.font = `${a.hub ? "700" : "600"} ${size}px ${FONT}`;
-  const w = ctx.measureText(a.label).width;
-  let x: number, y: number;
-  if (a.hub) { x = a.x - w / 2; y = a.y + a.size + size + 6; }
-  else { x = a.side === -1 ? a.x - a.size - 7 - w : a.x + a.size + 7; y = a.y + size / 3; }
-  ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.strokeStyle = DARK ? "#14171d" : "#ffffff"; ctx.strokeText(a.label, x, y);
-  ctx.fillStyle = DARK ? "#f2f4f8" : "#10141c"; ctx.fillText(a.label, x, y);
+  const lines = a.label.split("\n"), lh = size * 1.18, cw = ctx.canvas.clientWidth || 9999;
+  lines.forEach((ln, k) => {
+    const w = ctx.measureText(ln).width;
+    let x: number, y: number;
+    if (a.hub) { x = a.x - w / 2; y = a.y + a.size + size + 6 + k * lh; }
+    else { x = a.side === -1 ? a.x - a.size - 7 - w : a.x + a.size + 7; y = a.y + size / 3 + (k - (lines.length - 1) / 2) * lh; }
+    x = Math.max(4, Math.min(x, cw - 4 - w));   // never cross the edge of the map
+    ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.strokeStyle = DARK ? "#14171d" : "#ffffff"; ctx.strokeText(ln, x, y);
+    ctx.fillStyle = DARK ? "#f2f4f8" : "#10141c"; ctx.fillText(ln, x, y);
+  });
 }
 
 export function GraphCanvas(p: Props) {
@@ -146,7 +158,7 @@ export function GraphCanvas(p: Props) {
       const size = (nar ? 0.8 : 1) * (isHub ? 26 : vn.chip ? 8 : v.at ? (vn.kids ? 14 : vn.level >= 4 ? 7 : 10) : Math.min(34, 16 + Math.sqrt(vn.kids) * 1.6));
       const base = vn.chip ? (q.dark ? "#8b95a8" : "#8590a2") : kindColor(vn.kind, q.dark);
       const attrs = {
-        label: trunc(vn.title, nar ? 15 : v.at ? 30 : 28) + (vn.kids && !isHub ? "  · " + vn.kids : ""), full: vn.title, level: vn.level, size, color: base, base, hub: isHub,
+        label: wrap(vn.title + (vn.kids && !isHub ? "  · " + vn.kids : ""), nar ? 17 : 26), full: vn.title, level: vn.level, size, color: base, base, hub: isHub,
         side: pos.get(vn.id)!.side, zIndex: isHub ? 3 : 1, chip: !!vn.chip,
       };
       if (graph.hasNode(vn.id)) graph.mergeNodeAttributes(vn.id, attrs);
@@ -167,7 +179,7 @@ export function GraphCanvas(p: Props) {
       if (l.from === v.at || l.to === v.at) continue;
       graph.addEdgeWithKey("x:" + l.from + ">" + l.to + ":" + l.type, l.from, l.to, { size: 2, type: "arrow", color: CROSS[l.type], ltype: l.type, zIndex: 1 });
     }
-    s.setSetting("stagePadding", v.at ? (nar ? 85 : 135) : 70);
+    s.setSetting("stagePadding", v.at ? (nar ? 85 : 48) : 70);
     const xs = [...pos.values()].map((a) => a.x), ys = [...pos.values()].map((a) => a.y);
     const pad = 30;
     s.setCustomBBox({ x: [Math.min(...xs) - pad, Math.max(...xs) + pad], y: [Math.min(...ys) - pad, Math.max(...ys) + pad] });

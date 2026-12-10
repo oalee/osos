@@ -64,8 +64,8 @@ OUTWORD = {"depends-on": "depends on", "supports": "supports", "part-of": "is pa
 KINDS = {"Q": "question", "P": "problem", "I": "idea", "D": "decision"}
 KIND_PLURAL = {"question": "Questions", "problem": "Problems", "idea": "Ideas", "decision": "Decisions",
                "topic": "Topics", "work": "Works", "proposal": "Proposals", "bug": "Bugs", "claim": "Claims",
-               "case-study": "Case studies", "exploration": "Explorations", "goal": "Goals", "way": "Ways"}
-NODE_KINDS = ("project", "proposal", "topic", "bug", "claim", "case-study", "work", "question", "problem", "idea", "decision",
+               "case-study": "Case studies", "exploration": "Explorations", "goal": "Goals", "way": "Ways", "issue": "Technical issues"}
+NODE_KINDS = ("project", "proposal", "topic", "bug", "claim", "case-study", "work", "question", "problem", "issue", "idea", "decision",
               "exploration", "answer", "discussion", "goal", "way")
 AUDIENCES = ("general", "feature", "technical")
 RECORD_STATUS = ("open", "answered", "proposed", "accepted", "planned", "resolved", "drafted", "contested", "duplicate", "moved")
@@ -83,7 +83,7 @@ HISTORY_STATUS = ("retired", "superseded")          # records with these statuse
 PROJECT_STATUS = ("idea", "proposal", "active", "paused", "done")
 WAY_STATUS = ("untested", "testing", "supported", "not-supported")   # a way is "supported" only with a linked test result with people (docs/UX.md 8.3)
 OUTCOMES = ("kept", "changed", "dropped", "in-progress")   # exploration outcomes (docs/DESIGN.md section 4a)
-TESTED_KINDS = ("question", "problem", "idea", "decision", "project", "proposal")
+TESTED_KINDS = ("question", "problem", "issue", "idea", "decision", "project", "proposal")
 PREFIX = {"goal": "goal/", "way": "way/", "topic": "topic/", "work": "work/", "proposal": "proposal/", "bug": "bug/", "claim": "claim/", "case-study": "case/"}
 RESERVED = ("goal", "way", "topic", "work", "proposal", "bug", "claim", "case", "api", "explore")   # may not be project slugs
 DEFAULT_LEVEL = {"goal": 1, "way": 2, "project": 2, "proposal": 3, "bug": 3, "claim": 3, "case-study": 3, "work": 4, "exploration": 3}
@@ -487,7 +487,7 @@ def check(g, decs, qa=None):
         recs[full] = r
         if r.get("scope") not in projects:
             errs.append("record %s: scope %r is not a project" % (full, r.get("scope")))
-        if not re.fullmatch(r"[QPID]-\d+", str(r.get("id"))) or KINDS.get(str(r.get("id"))[:1]) != r.get("kind"):
+        if not re.fullmatch(r"[QPID]-\d+", str(r.get("id"))) or (KINDS.get(str(r.get("id"))[:1]) != r.get("kind") and not (r.get("kind") == "issue" and str(r.get("id"))[:1] == "P")):
             errs.append("record %s: id and kind %r disagree" % (full, r.get("kind")))
         if r.get("audience") not in AUDIENCES:
             errs.append("record %s: bad audience %r" % (full, r.get("audience")))
@@ -504,7 +504,7 @@ def check(g, decs, qa=None):
             continue
         if not r:
             errs.append("decisions.md has %s but graph.yml has no node for it" % full); continue
-        if r.get("kind") != d["kind"] or r.get("audience") != d["audience"]:
+        if (r.get("kind") != d["kind"] and not (r.get("kind") == "issue" and d["kind"] == "problem")) or r.get("audience") != d["audience"]:
             errs.append("%s: graph.yml says %s/%s, decisions.md says %s/%s"
                         % (full, r.get("kind"), r.get("audience"), d["kind"], d["audience"]))
     for full in recs:
@@ -775,7 +775,7 @@ def check(g, decs, qa=None):
                 errs.append("%s: a topic is not about a topic; use broader (%s -> %s)" % (kind, a, b))
             if t == "cites" and (kb != "work" or ka not in ("project", "proposal", "work", "bug", "claim", "case-study")):
                 errs.append("%s: cites goes from a project, proposal, work, bug, claim or case study to a work (%s -> %s)" % (kind, a, b))
-            if t == "addresses" and (kb not in ("problem", "question", "idea", "bug") or ka in ("work", "claim")):
+            if t == "addresses" and (kb not in ("problem", "issue", "question", "idea", "bug") or ka in ("work", "claim")):
                 errs.append("%s: addresses goes from a solution to a problem, question, idea or bug (%s -> %s)" % (kind, a, b))
             if t == "supports" and ka not in ("project", "claim"):
                 errs.append("%s: supports runs between projects, or from a claim (%s -> %s)" % (kind, a, b))
@@ -955,7 +955,7 @@ def views(nodes, links, g):
     for l in links:
         adj[l["from"]].add(l["to"]); adj[l["to"]].add(l["from"])
     # "general" views show what is visible by default: general and feature records (technical ones are hidden)
-    general = [k for k, n in nodes.items() if n["type"] == "record" and n["audience"] != "technical"]
+    general = [k for k, n in nodes.items() if n["type"] == "record" and n["audience"] != "technical" and n["kind"] != "issue"]
     out = []
 
     def pick(focus, context_ok):
@@ -967,7 +967,7 @@ def views(nodes, links, g):
 
     def ok_general(k):
         n = nodes[k]
-        return n["type"] in ("project", "proposal") or (n["type"] == "record" and n["audience"] != "technical")
+        return n["type"] in ("project", "proposal") or (n["type"] == "record" and n["audience"] != "technical" and n["kind"] != "issue")
 
     # all general records: the records themselves, plus only the projects they link to
     projs = sorted({o for f in general for o in adj[f] if nodes[o]["type"] == "project"})
@@ -981,7 +981,7 @@ def views(nodes, links, g):
                         chosen=ch, total=tot, what="general-audience %s records, with the records and projects next to them" % kind))
     for p in g["projects"]:
         slug = p["slug"]
-        focus = [k for k, n in nodes.items() if n["type"] == "record" and n["scope"] == slug and
+        focus = [k for k, n in nodes.items() if n["type"] == "record" and n["scope"] == slug and n["kind"] != "issue" and
                  (slug == "osos" or n["audience"] == "general")]
         ctx_ok = (lambda k: nodes[k]["type"] in ("project", "proposal", "record")) if slug == "osos" else ok_general
         proj_first = [slug] + sorted(o for o in adj[slug] if nodes[o]["type"] == "project")
@@ -1047,7 +1047,7 @@ def relations(nodes, links, k):
 
 
 def page_md(nodes, links):
-    keep = [k for k, n in nodes.items() if n["audience"] != "technical"]
+    keep = [k for k, n in nodes.items() if n["audience"] != "technical" and n["kind"] != "issue"]
     o = ["---\ntitle: \"Idea map\"\noptions:\n  provenance:\n    made_by: \"AI: claude-sonnet-5-5, coordinated by claude-opus-5-5\"\n"
          "    prompt: " + PROMPT + "\n    human_reviewed: false\n---\n\n# Idea map\n\n",
          "**The idea map is interactive now. [Open it in OSOS Explorer](%s#/map): drag, zoom, search, and click any question, problem, idea, decision, proposal, project, topic or cited work.**\n\n" % EXPLORE,

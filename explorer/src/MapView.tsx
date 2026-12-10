@@ -31,7 +31,8 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
   const at = hubs ? null : resolveId(g, params.get("at")) ?? resolveId(g, "osos");
   const sel = resolveId(g, params.get("sel"));
   const grp = params.get("grp") ?? "", pg = +(params.get("pg") ?? 0) || 0;
-  const cur: P = { hubs: hubs ? "1" : "", at, sel, grp, pg: pg ? String(pg) : "", tech: tech ? "1" : "", works: works ? "" : "0", v: sha };
+  const centre = params.get("centre") === "b" ? "b" : "a";
+  const cur: P = { centre: centre === "b" ? "b" : "", hubs: hubs ? "1" : "", at, sel, grp, pg: pg ? String(pg) : "", tech: tech ? "1" : "", works: works ? "" : "0", v: sha };
   const withHubs = (p: P): P => ("at" in p ? { ...p, hubs: p.at ? "" : "1" } : p);
   const set = (patch: P, replace = false) => go("/map", { ...cur, ...withHubs(patch) }, replace);
   const link = (id: string) => href("/map", { ...cur, focus: id, sel: null, grp: "", pg: "" });
@@ -74,7 +75,7 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
     go("/map", { ...cur, at: where, hubs: where ? "" : "1", sel: focusId, grp: "", pg: "", tech: t ? "1" : "", focus: null }, true);
   }, [params.get("focus"), g]);
 
-  const view = useMemo(() => computeView(g, at, f, grp, pg, sel), [g, at, tech, works, grp, pg, sel]);
+  const view = useMemo(() => computeView(g, at, f, grp, pg, sel, centre), [g, at, tech, works, grp, pg, sel, centre]);
   const hasKids = (id: string) => kidsOf(g, id, f).length > 0;
   const descend = (id: string) => set({ at: id, sel: id, grp: "", pg: "" });
   const ascend = () => set({ at: view.up, sel: view.at, grp: "", pg: "" });
@@ -147,6 +148,12 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
               resetKey={sha + ":" + (view.at ?? "") + ":" + grp + ":" + pg + tech + works} onClick={click} onBackground={() => set({ sel: null })}
               onZoom={onZoom} onFail={() => setWebgl(false)} onStats={(s) => setStats(s as Record<string, unknown>)} />
           ) : <p class="notice">The map needs WebGL, which this browser does not offer. The list of items works the same way.</p>}
+          {centre === "b" && view.at && !grp && view.rest.length > 0 && (
+            <nav class="rest-groups" aria-label={"More inside " + (atNode?.title ?? "")}>
+              <span class="muted small">Also inside {atNode?.title}:</span>
+              {view.rest.map((r) => <button class="btn ghost" onClick={() => set({ grp: r.kind, pg: "" })}>{r.count} {(KIND_PLURAL[r.kind] ?? r.kind).toLowerCase()}</button>)}
+            </nav>
+          )}
           {!view.at && <p class="ov-note muted small">Left: the projects. Right: the kinds of content. The number is how many items each holds; a line means they link (thicker is more links; hover for the types).</p>}
           <ul class="legend" aria-label="Legend: colour shows the kind of item">
             {kindsPresent.map((k) => <li title={KIND_HINT[k]}><Dot kind={k} />{kindLabel(k)}</li>)}

@@ -1,7 +1,7 @@
 # OSOS idea map: source of truth for links between projects and records.
 # Validated by tools/idea_map.py --check at every build (docs/DESIGN.md section 5).
 # Node references: a project slug (osos) or a record "<scope>/<id>" (osos/D-001).
-# Node kinds: project, record (question, problem, idea, decision), topic, work, proposal, bug, claim, case-study
+# Node kinds: project, record (question, problem, idea, decision; issue = a platform/implementation problem, id prefix P-, kept out of the public map), topic, work, proposal, bug, claim, case-study
 # (docs/DESIGN.md section 5a), exploration ("osos/E-003", docs/DESIGN.md section 4a; listed under explorations:).
 # Link types: depends-on, supports, part-of, addresses, answers, supersedes, relates-to, broader, about, cites,
 # affects, contradicts, case-of, implements, tested (exploration -> what it tried), led-to (exploration -> decision).
@@ -22,6 +22,16 @@ projects:
   - {slug: video-explanations, page: "projects/video-explanations/video-explanations.md", title: "Video explanations with AI", status: proposal, repo: osos/video-explanations, goal: "Find which pipeline makes narrated explainer videos that people learn from.", topics: [explaining, video]}
   - {slug: dev-dashboard, page: "projects/dev-dashboard/dev-dashboard.md", title: "AI dev workbench", status: active, repo: osos/dev-dashboard, goal: "Software that helps people use AI to build software: the agent keeps working while a person answers questions and sets direction from one dashboard.", topics: [tools, software]}
   - {slug: qa, title: "Questions and answers", status: active, repo: osos/qa, goal: "Questions anyone can ask, answered from sourced claims and checked by a person; a first read-only slice (docs/QA.md). Question ids here are slugs (qa/<slug>), an open author decision.", topics: []}
+  - {slug: taiwan-digital-democracy, page: "projects/taiwan-digital-democracy/taiwan-digital-democracy.md", title: "Taiwan's digital democracy (case study)", status: active, repo: osos/taiwan-digital-democracy, goal: "How Taiwan's government and civic hackers let citizens shape decisions online since 2014: vTaiwan, Pol.is, Join, g0v, COVID open data and contact tracing, Cofacts, and citizen assemblies on AI; what worked, what is disputed, and what OSOS can learn.", topics: ["digital-democracy", "deliberative-democracy", "civic-tech", "taiwan", "case-study"]}
+  - {slug: taiwan-vtaiwan, page: "projects/taiwan-vtaiwan/taiwan-vtaiwan.md", title: "vTaiwan and its four stages", status: active, repo: osos/taiwan-vtaiwan, goal: "How vTaiwan took a policy question through proposal, opinion, reflection and legislation; its cases (Uber, fintech sandbox, online alcohol sales), outcomes, decline after 2018 and volunteer revival.", topics: ["digital-democracy", "deliberative-democracy", "polis", "taiwan"], nested_in: taiwan-digital-democracy}
+  - {slug: taiwan-polis, page: "projects/taiwan-polis/taiwan-polis.md", title: "Pol.is and opinion mapping", status: active, repo: osos/taiwan-polis, goal: "How Pol.is maps agree/disagree votes on short statements into opinion groups and common ground, as used in Taiwan, with its limits and newer AI summaries.", topics: ["polis", "deliberative-democracy", "consensus-measurement", "taiwan"], nested_in: taiwan-digital-democracy}
+  - {slug: taiwan-join, page: "projects/taiwan-join/taiwan-join.md", title: "Join, participation officers and the Presidential Hackathon", status: active, repo: osos/taiwan-join, goal: "Taiwan's government participation platform: petitions that need 5,000 signatures in 60 days for a public answer, the participation officers inside ministries, and the Presidential Hackathon.", topics: ["digital-democracy", "civic-tech", "e-petitions", "taiwan"], nested_in: taiwan-digital-democracy}
+  - {slug: taiwan-g0v, page: "projects/taiwan-g0v/taiwan-g0v.md", title: "g0v civic tech", status: active, repo: osos/taiwan-g0v, goal: "The volunteer community that rebuilds government information as open websites and built many of Taiwan's participation tools.", topics: ["civic-tech", "open-source", "open-data", "taiwan"], nested_in: taiwan-digital-democracy}
+  - {slug: taiwan-mask-map, page: "projects/taiwan-mask-map/taiwan-mask-map.md", title: "COVID mask map and open data", status: active, repo: osos/taiwan-mask-map, goal: "Mask rationing in Taiwan in 2020: pharmacy stock published as open data, over 100 apps built on it within weeks, and the eMask preorder system.", topics: ["open-data", "civic-tech", "public-health", "taiwan"], nested_in: taiwan-digital-democracy}
+  - {slug: taiwan-1922-sms, page: "projects/taiwan-1922-sms/taiwan-1922-sms.md", title: "1922 SMS contact tracing", status: active, repo: osos/taiwan-1922-sms, goal: "Check-in by text message in Taiwan from 2021: how it was designed to collect little data, and the dispute about police access.", topics: ["privacy", "public-health", "digital-democracy", "taiwan"], nested_in: taiwan-digital-democracy}
+  - {slug: taiwan-cofacts, page: "projects/taiwan-cofacts/taiwan-cofacts.md", title: "Cofacts and humour over rumour", status: active, repo: osos/taiwan-cofacts, goal: "A crowd fact-checking chatbot on LINE, and the government's fast, funny corrections of rumours instead of takedowns.", topics: ["disinformation", "civic-tech", "prebunking", "taiwan"], nested_in: taiwan-digital-democracy}
+  - {slug: taiwan-alignment-assemblies, page: "projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md", title: "Alignment Assemblies on AI", status: active, repo: osos/taiwan-alignment-assemblies, goal: "Taiwan's citizen deliberations on AI from 2023, including a national online assembly of 447 randomly invited people in March 2024 and its policy use.", topics: ["deliberative-polling", "artificial-intelligence", "deliberative-democracy", "taiwan"], nested_in: taiwan-digital-democracy}
+  - {slug: taiwan-lessons-for-osos, page: "projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md", title: "What OSOS can learn from Taiwan", status: active, repo: osos/taiwan-lessons-for-osos, goal: "What transfers from Taiwan's digital democracy to the OSOS democratic layer, what does not, and the safety limits for participants who need anonymity.", topics: ["digital-democracy", "deliberative-democracy", "platform", "taiwan"], nested_in: taiwan-digital-democracy}
 project_links:
   - {from: dev-dashboard, type: supports, to: osos}
   - {from: qa, type: supports, to: osos}
@@ -32,6 +42,16 @@ project_links:
   - {from: video-explanations, type: supports, to: osos}
   - {from: video-explanations, type: supports, to: wlf-propaganda}
   - {from: video-explanations, type: supports, to: explaining-propaganda}
+  - {from: taiwan-vtaiwan, type: part-of, to: taiwan-digital-democracy}
+  - {from: taiwan-polis, type: part-of, to: taiwan-digital-democracy}
+  - {from: taiwan-join, type: part-of, to: taiwan-digital-democracy}
+  - {from: taiwan-g0v, type: part-of, to: taiwan-digital-democracy}
+  - {from: taiwan-mask-map, type: part-of, to: taiwan-digital-democracy}
+  - {from: taiwan-1922-sms, type: part-of, to: taiwan-digital-democracy}
+  - {from: taiwan-cofacts, type: part-of, to: taiwan-digital-democracy}
+  - {from: taiwan-alignment-assemblies, type: part-of, to: taiwan-digital-democracy}
+  - {from: taiwan-lessons-for-osos, type: part-of, to: taiwan-digital-democracy}
+  - {from: taiwan-lessons-for-osos, type: supports, to: osos}
 records:
   - {id: Q-001, scope: osos, kind: question, audience: general, status: answered, title: "Which method defines audience levels?"}
   - {id: Q-003, scope: osos, kind: question, audience: feature, status: open, title: "Citations"}
@@ -46,10 +66,10 @@ records:
   - {id: Q-014, scope: osos, kind: question, audience: general, status: open, title: "How are outside video pipelines and hand-made videos evaluated and credited?"}
   - {id: Q-015, scope: osos, kind: question, audience: general, status: open, title: "Is the shared-cost rule fair?"}
   - {id: Q-016, scope: osos, kind: question, audience: general, status: open, title: "Which text-to-speech gives acceptable Farsi narration?"}
-  - {id: P-004, scope: osos, kind: problem, audience: feature, status: open, title: "Level-tab explainers and the Learn view are bad UX"}
-  - {id: P-005, scope: osos, kind: problem, audience: feature, status: open, title: "Explanations need narrated video"}
-  - {id: P-006, scope: osos, kind: problem, audience: feature, status: open, title: "The sidebar project list does not make sense"}
-  - {id: P-007, scope: osos, kind: problem, audience: feature, status: resolved, title: "Static SVG idea maps are not interactive"}
+  - {id: P-004, scope: osos, kind: issue, audience: feature, status: open, title: "Level-tab explainers and the Learn view are bad UX"}
+  - {id: P-005, scope: osos, kind: issue, audience: feature, status: open, title: "Explanations need narrated video"}
+  - {id: P-006, scope: osos, kind: issue, audience: feature, status: open, title: "The sidebar project list does not make sense"}
+  - {id: P-007, scope: osos, kind: issue, audience: feature, status: resolved, title: "Static SVG idea maps are not interactive"}
   - {id: I-002, scope: osos, kind: idea, audience: feature, status: proposed, title: "Questions, ideas and decisions with version history for everything"}
   - {id: I-003, scope: osos, kind: idea, audience: feature, status: proposed, title: "Pol.is-style deliberation"}
   - {id: I-004, scope: osos, kind: idea, audience: general, status: proposed, title: "A history of what we know, with certainty levels"}
@@ -88,9 +108,9 @@ records:
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
   - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
   - {id: Q-008, scope: osos, kind: question, audience: technical, status: open, title: "Hosting"}
-  - {id: P-001, scope: osos, kind: problem, audience: feature, status: resolved, title: "Language switch crashed"}
-  - {id: P-002, scope: osos, kind: problem, audience: technical, status: resolved, title: "Public pages linked to local addresses"}
-  - {id: P-003, scope: osos, kind: problem, audience: technical, status: resolved, title: "The Git record failed to load its files under /git/"}
+  - {id: P-001, scope: osos, kind: issue, audience: feature, status: resolved, title: "Language switch crashed"}
+  - {id: P-002, scope: osos, kind: issue, audience: technical, status: resolved, title: "Public pages linked to local addresses"}
+  - {id: P-003, scope: osos, kind: issue, audience: technical, status: resolved, title: "The Git record failed to load its files under /git/"}
   - {id: I-001, scope: osos, kind: idea, audience: feature, status: proposed, title: "MCP server so AI assistants can navigate OSOS (read-only)"}
   - {id: D-005, scope: osos, kind: decision, audience: technical, status: accepted, title: "MyST for the public site (PubPub ruled out)"}
   - {id: D-006, scope: osos, kind: decision, audience: technical, status: accepted, title: "One public Git repository per project"}
@@ -98,6 +118,31 @@ records:
   - {id: D-009, scope: osos, kind: decision, audience: technical, status: accepted, title: "Public hosting: static site and read-only Git record; editors stay private while testing"}
   - {id: D-010, scope: osos, kind: decision, audience: technical, status: accepted, title: "Fidus Writer chosen as first editor candidate"}
 links:
+  - {from: taiwan-digital-democracy, type: about, to: topic/digital-democracy}
+  - {from: taiwan-digital-democracy, type: about, to: topic/democracy}
+  - {from: taiwan-digital-democracy, type: about, to: topic/civic-tech}
+  - {from: taiwan-digital-democracy, type: relates-to, to: case/vtaiwan}
+  - {from: taiwan-vtaiwan, type: relates-to, to: case/vtaiwan}
+  - {from: taiwan-vtaiwan, type: about, to: topic/deliberative-democracy}
+  - {from: taiwan-vtaiwan, type: cites, to: work/hsiao2018vtaiwan}
+  - {from: taiwan-polis, type: about, to: topic/polis}
+  - {from: taiwan-polis, type: cites, to: work/small2021polis}
+  - {from: taiwan-polis, type: relates-to, to: osos/I-003}
+  - {from: taiwan-join, type: about, to: topic/digital-democracy}
+  - {from: taiwan-g0v, type: about, to: topic/civic-tech}
+  - {from: taiwan-g0v, type: about, to: topic/open-source}
+  - {from: taiwan-mask-map, type: about, to: topic/open-data}
+  - {from: taiwan-mask-map, type: about, to: topic/public-health}
+  - {from: taiwan-1922-sms, type: about, to: topic/privacy}
+  - {from: taiwan-1922-sms, type: about, to: topic/public-health}
+  - {from: taiwan-cofacts, type: about, to: topic/disinformation}
+  - {from: taiwan-cofacts, type: relates-to, to: bug/manipulation}
+  - {from: taiwan-alignment-assemblies, type: about, to: topic/deliberative-polling}
+  - {from: taiwan-alignment-assemblies, type: about, to: topic/artificial-intelligence}
+  - {from: taiwan-lessons-for-osos, type: relates-to, to: proposal/digital-democracy-iran}
+  - {from: taiwan-lessons-for-osos, type: relates-to, to: osos/I-012}
+  - {from: taiwan-lessons-for-osos, type: relates-to, to: osos/I-015}
+  - {from: taiwan-lessons-for-osos, type: relates-to, to: bug/manipulation}
   - {from: osos/D-001, type: answers, to: osos/Q-001}
   - {from: osos/D-001, type: relates-to, to: osos/D-007}
   - {from: osos/D-001, type: relates-to, to: osos/D-011}
@@ -452,6 +497,16 @@ bugs:
   - {id: manipulation, title: "People can be manipulated: propaganda works", statement: "Democracy assumes that citizens form their own views, but organised campaigns use propaganda, bots and coordinated accounts to manipulate public opinion, and some of them change what people talk about.", evidence: [woolley2018computational, kermani2023mahsaamini], affects: [topic/democracy]}
 # claims: one sourced statement each. source lists work keys; source_url is used when the source is not a work.
 claims:
+  - {id: "vtaiwan-uber-regulation", title: "vTaiwan's Uber case ended in a new regulation", statement: "In the vTaiwan Uber case, the administration pledged on 23 May 2016 to ratify all Pol.is consensus items, and an amended regulation took effect on 25 October 2016.", source: [hsiao2018vtaiwan], source_url: "https://doi.org/10.31235/osf.io/xyhft", note: "Insider account: the authors ran vTaiwan. Accessed 2026-12-10.", supports: [case/vtaiwan, taiwan-vtaiwan], contradicts: []}
+  - {id: "vtaiwan-80-percent-action", title: "vTaiwan says 80% of its cases led to government action", statement: "vTaiwan reports that more than 28 cases were discussed through its process and 80% of them led to some decisive government action.", source: [], source_url: "https://info.vtaiwan.tw/", note: "Self-reported by vTaiwan (page last updated December 2023); People Powered (2025) notes vTaiwan has no quantitative measure of its policy influence. Accessed 2026-12-10.", supports: [taiwan-vtaiwan], contradicts: []}
+  - {id: "vtaiwan-faded-after-2018", title: "vTaiwan was not binding and faded after 2018", statement: "vTaiwan's recommendations were not binding on government, and by 2023 it had not been used for a major government decision since 2018.", source: [], source_url: "https://ca.news.yahoo.com/taiwan-tried-digitize-democracy-huge-084810185.html", note: "Daily Beast, 1 November 2023, relying mainly on one co-creator and one World Bank researcher. Accessed 2026-12-10.", supports: [taiwan-vtaiwan, taiwan-lessons-for-osos], contradicts: [claim/vtaiwan-80-percent-action]}
+  - {id: "vtaiwan-volunteer-since-2024", title: "vTaiwan has run on volunteers since 2024", statement: "Since 2024 vTaiwan has been fully volunteer-driven with no direct government support, with five to seven active contributors and events of about 50 participants.", source: [], source_url: "https://www.peoplepowered.org/news-content/digital-participation-case-study-taiwan", note: "People Powered, 20 October 2025. Accessed 2026-12-10.", supports: [taiwan-vtaiwan, taiwan-lessons-for-osos], contradicts: []}
+  - {id: "join-petitions-policy-change", title: "About 4 in 10 successful Join petitions changed policy", statement: "Of 262 Join petitions that passed 5,000 signatures between September 2015 and May 2022, 38.5% led to policy change; animal protection petitions reached 75%.", source: [], source_url: "https://doi.org/10.1080/1369118X.2025.2558150", note: "Chen 2026, Information, Communication & Society; read through the Faunalytics summary, not the paper. Accessed 2026-12-10.", supports: [taiwan-join, topic/digital-democracy], contradicts: []}
+  - {id: "taiwan-mask-apps", title: "Open mask-stock data led to over 100 apps in six weeks", statement: "After Taiwan published pharmacy mask stock as open data from February 2020, 134 mask-availability applications were recorded by 15 March 2020.", source: [], source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199767", note: "Yuan et al. 2020, J Chin Med Assoc; data released at three-minute intervals; usage was not measured. Accessed 2026-12-10.", supports: [taiwan-mask-map, topic/open-data], contradicts: []}
+  - {id: "sms-1922-police-use", title: "Police used 1922 check-in data (human-rights group)", statement: "The Taiwan Association for Human Rights states that police used 1922 SMS contact-tracing data obtained from a telecom, breaking the promise of pandemic-only use.", source: [], source_url: "https://www.tahr.org.tw/en/news/3126/", note: "TAHR, 20 January 2022, based on a Taichung judge's June 2021 account. Accessed 2026-12-10.", supports: [taiwan-1922-sms, topic/privacy], contradicts: [claim/sms-1922-never-used-by-police]}
+  - {id: "sms-1922-never-used-by-police", title: "1922 data was never used in criminal investigations (regulator)", statement: "Taiwan's National Communications Commission said in June 2021 that the 1922 service had never been used in criminal investigations and that only the epidemic command centre could request its data.", source: [], source_url: "https://taipeitimes.com/News/taiwan/archives/2021/06/22/2003759599", note: "Taipei Times, 22 June 2021. A later government blog describes steps to exclude 1922 from law-enforcement surveillance without repeating the denial. Accessed 2026-12-10.", supports: [taiwan-1922-sms], contradicts: [claim/sms-1922-police-use]}
+  - {id: "humour-over-rumour-rule", title: "Humour over rumour: two hours, two pictures, under 200 characters", statement: "Taiwan's government answered trending rumours within two hours with two pictures of under 200 characters each, aiming to spread further than the rumour.", source: [], source_url: "https://archive.tw/speech/440478", note: "Audrey Tang interview, 3 November 2020; other transcripts say 200 words; a '20 minutes' version has no primary source. No study of its effect was found. Accessed 2026-12-10.", supports: [taiwan-cofacts], contradicts: []}
+  - {id: "taiwan-2024-assembly-platforms", title: "A random-sample assembly wanted platforms to take responsibility for information integrity", statement: "In Taiwan's online deliberation of 23 March 2024, 447 citizens recruited by 200,000 random text messages took part; 85% said large platforms should take primary responsibility for information integrity and 89% supported detecting AI-generated content.", source: [], source_url: "https://moda.gov.tw/en/major-policies/alignment-assemblies/2024-deliberative-assembly/1521", note: "Ministry of Digital Affairs page (updated 5 June 2024); the page also reports 436 participants in one section. Accessed 2026-12-10.", supports: [taiwan-alignment-assemblies, topic/deliberative-polling], contradicts: []}
   - {id: computational-propaganda-rising, title: "Computational propaganda is on the rise worldwide", statement: "The use of social media platforms, automated accounts, algorithms and big data to manipulate public opinion is on the rise around the globe.", source: [woolley2018computational], source_url: null, note: null, supports: [bug/manipulation], contradicts: []}
   - {id: wlf-slogan-spread, title: "A partisan slogan spread from one network into the protests", statement: "In the WLF tweets, the slogan 'Men Homeland Prosperity' was spread mainly by the Monarchy group (75% of the first 20 tweets using it), became the most frequent two-word phrase after 'Mahsa', and later spread to protest chants.", source: [], source_url: "https://ososcience.duckdns.org/en/wlf-paper-7-discussion/", note: "From the 2023 master's thesis behind the WLF project; not peer reviewed.", supports: [bug/manipulation, proposal/wlf-research-methodology], contradicts: []}
   - {id: deliberative-polls-change-views, title: "Deliberation changes considered opinions", statement: "In Deliberative Polls, random samples of citizens who discuss an issue with balanced information and experts show statistically significant changes in their views.", source: [luskin2002considered], source_url: "https://deliberation.stanford.edu/what-deliberative-pollingr", note: "Whether the earlier views came from advertising or propaganda was not measured in these sources.", supports: [topic/deliberative-polling], contradicts: []}

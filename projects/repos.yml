@@ -25,3 +25,24 @@ digital-democracy-iran:
   paths: ["site/proposals/digital-democracy-iran*.md"]
 wiki-import:
   paths: [site/proposals/wiki-import/]
+# Taiwan's digital democracy case study (opened 2026-12-10): the main project and its nine parts, one repository each.
+taiwan-digital-democracy:
+  paths: [site/projects/taiwan-digital-democracy/]
+taiwan-vtaiwan:
+  paths: [site/projects/taiwan-vtaiwan/]
+taiwan-polis:
+  paths: [site/projects/taiwan-polis/]
+taiwan-join:
+  paths: [site/projects/taiwan-join/]
+taiwan-g0v:
+  paths: [site/projects/taiwan-g0v/]
+taiwan-mask-map:
+  paths: [site/projects/taiwan-mask-map/]
+taiwan-1922-sms:
+  paths: [site/projects/taiwan-1922-sms/]
+taiwan-cofacts:
+  paths: [site/projects/taiwan-cofacts/]
+taiwan-alignment-assemblies:
+  paths: [site/projects/taiwan-alignment-assemblies/]
+taiwan-lessons-for-osos:
+  paths: [site/projects/taiwan-lessons-for-osos/, docs/VTAIWAN-FOR-OSOS.md]

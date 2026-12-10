@@ -30,7 +30,7 @@ const WORD = { 'not-started': 'not started', 'in-progress': 'in progress', draft
 export const statusWord = (st) => WORD[st] || st || 'not set';
 export const KIND_LABEL = {
   topic: 'Topic', bug: 'Bug', claim: 'Claim', 'case-study': 'Case study', proposal: 'Proposal', exploration: 'Exploration',
-  project: 'Project', goal: 'Goal', way: 'Way', work: 'Work', question: 'Question', problem: 'Problem', idea: 'Idea', decision: 'Decision',
+  project: 'Project', goal: 'Goal', way: 'Way', work: 'Work', question: 'Question', problem: 'Problem', issue: 'Technical issue', idea: 'Idea', decision: 'Decision',
 };
 export const KIND_ORDER = ['goal', 'way', 'topic', 'bug', 'claim', 'case-study', 'proposal', 'project', 'question', 'problem', 'idea', 'decision', 'exploration', 'work'];
 
@@ -142,7 +142,7 @@ for (const it of items) {
   it.prov = { label: 'AI draft, not yet reviewed' };
   if (it.kind === 'topic') {
     if (it.definition) { V.plain = text(it.definition); if (it.source_url) V.expert = { short: V.plain.short, full: `<p>${escH(it.definition)}</p><p>Source: <a href="${escH(it.source_url)}" rel="noopener">${escH(it.source_url)}</a></p>` }; }
-  } else if (['question', 'problem', 'idea', 'decision', 'exploration'].includes(it.kind)) {
+  } else if (['question', 'problem', 'issue', 'idea', 'decision', 'exploration'].includes(it.kind)) {
     const fields = Object.entries(it.fields || {}).map(([k, v]) => `<dt>${escH(k)}</dt><dd>${escH(v)}</dd>`).join('');
     const claims = (it.claims || []).map((c) => `<li>${escH(c.text)}</li>`).join('');
     V.plain = { short: `<p>${escH(it.summary || '')}</p>`, full: `<p>${escH(it.summary || '')}</p>${fields ? `<dl class="fields">${fields}</dl>` : ''}${claims ? `<h4>Claims in this record</h4><ul>${claims}</ul>` : ''}` };

@@ -88,9 +88,10 @@
       el('details', {}, [el('summary', { text: 'Read the transcript' }), renderText(v.transcript)])]);
   }
   function finBox(f) {
-    var rows = [['So far', f.total_amount.toFixed(2) + ' ' + f.currency + ' (' + f.total_hours.toFixed(1) + ' hours)'],
-      ['This month (' + f.month + ')', f.month_amount.toFixed(2) + ' ' + f.currency], ['Paid by', f.payers.join('; ')],
-      ['Not given yet', f.unknown + ' cost' + (f.unknown === 1 ? '' : 's') + ', never guessed']];
+    var rows = [['Cost of this project on OSOS so far (author time + AI), not the cost of the original study', f.total_amount.toFixed(2) + ' ' + f.currency + ' (' + f.total_hours.toFixed(1) + ' hours)']];
+    if (f.month_amount !== f.total_amount) rows.push(['This month (' + f.month + ')', f.month_amount.toFixed(2) + ' ' + f.currency]);
+    rows = rows.concat([['Paid by', f.payers.join('; ')],
+      ['Not given yet', f.unknown + ' cost' + (f.unknown === 1 ? '' : 's') + ', never guessed']]);
     var dl = el('dl', { 'class': 'fin' });
     rows.forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
     return el('div', { 'class': 'finbox' }, [dl, el('p', { 'class': 'ainote', text: f.estimate_note + ' Data of ' + f.generated_at.slice(0, 10) + '.' }),
@@ -147,6 +148,7 @@
     var f = t.querySelector('summary,a') || t; if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
     return true;
   }
+  var CHAPTERS = ['wlf-paper-1', 'wlf-paper-2', 'wlf-paper-3', 'wlf-paper-4', 'wlf-paper-5', 'wlf-paper-6', 'wlf-paper-7', 'wlf-paper-8'];
   function decorateDoc(box, it) {
     var body = box.querySelector('.docbody'); if (!body) return;
     var chap = it.title.split(':')[0], numbered = /^wlf-paper/.test(it.id);
@@ -169,6 +171,19 @@
       bar.appendChild(el('a', { 'class': 'fbtoggle', href: '/en/print/#ch' + (it.id.replace('wlf-paper-', '') === '8' ? 'A' : it.id.replace('wlf-paper-', '')), target: '_blank', rel: 'noopener', text: 'Print the paper with numbered paragraphs' }));
     }
     body.insertBefore(bar, body.firstChild);
+    var ci = CHAPTERS.indexOf(it.id);
+    if (ci >= 0) {      /* previous / next chapter, at the end of the chapter */
+      var cn = el('nav', { 'class': 'chapnav', 'aria-label': 'Chapters' });
+      function chapBtn(k, cls, lead) {
+        var t = items[CHAPTERS[k]] ? items[CHAPTERS[k]].title : CHAPTERS[k];
+        var b = el('button', { type: 'button', 'class': cls }, [el('small', { text: lead }), el('strong', { text: t })]);
+        b.onclick = function () { var idx = trail.indexOf(it.id); go(trail.slice(0, idx >= 0 ? idx : trail.length).concat(CHAPTERS[k])); window.scrollTo(0, 0); };
+        return b;
+      }
+      if (ci > 0) cn.appendChild(chapBtn(ci - 1, 'prev', '‹ Previous chapter'));
+      if (ci < CHAPTERS.length - 1) cn.appendChild(chapBtn(ci + 1, 'next', 'Next chapter ›'));
+      body.appendChild(cn);
+    }
     Array.prototype.forEach.call(box.querySelectorAll('details.sec'), function (d) {
       var h = d.querySelector('summary h3'), sb = d.querySelector('.secbody');
       if (!h || !sb || /-(references|notes)$/.test(d.id)) return;
@@ -293,6 +308,27 @@
     return p;
   }
 
+  /* the end of the first case: what it showed, and what to do next */
+  function closingCard(i) {
+    var d = el('section', { 'class': 'closing', 'aria-labelledby': 'closing-h' });
+    d.appendChild(el('h3', { id: 'closing-h', text: 'You have seen the whole case' }));
+    d.appendChild(el('p', { text: 'One study, from a problem to a paper, in the open: a stated problem, a proposal, a plain-words video, a paper you can read at three depths, a next step and a public cost. What you learned: every claim has its source and its history, every page says it is an AI draft until a person has checked it, and anyone can comment or correct.' }));
+    d.appendChild(el('p', { 'class': 'closing-q', text: 'What you can do now' }));
+    var ul = el('ul', { 'class': 'closing-acts' });
+    function act(label, small, fn, href) {
+      var b = href ? el('a', { href: href }) : el('button', { type: 'button' });
+      b.appendChild(el('strong', { text: label })); b.appendChild(el('small', { text: small })); if (fn) b.onclick = fn;
+      ul.appendChild(el('li', {}, [b]));
+    }
+    act('Comment on the paper', 'Every chapter and section has a comment button that needs no account.', function () { go(['osos', 'wlf-propaganda']); window.scrollTo(0, 0); });
+    act('Follow the labelling proposal', 'The next step of this research: what could be built next.', function () { openFrom(i, 'wlf-labelling'); });
+    act('See the costs', 'The full public ledger, hour by hour.', null, '/en/finances/');
+    act('Explore the map', 'How this study connects to other ideas.', null, '/explore/#/map');
+    act('Start the case again', 'Back to step 1.', function () { go(['osos', data.thread[0].item]); window.scrollTo(0, 0); });
+    d.appendChild(ul);
+    return d;
+  }
+
   function itemCol(it, i) {
     var home = i === 0 && it.id === 'osos';
     var col = el('section', { 'class': 'col', 'aria-label': it.title }), c = col;
@@ -352,6 +388,7 @@
       if (nx.item) nb.onclick = function () { openFrom(i, nx.item); };
       c.appendChild(nb);
     }
+    if (!nx && si >= 0 && si === data.thread.length - 1) c.appendChild(closingCard(i));
     var rows = el('ul', { 'class': 'rows' });
     [['detail', 'More detail', it.doc ? 0 : it.sections.length],
      ['sources', 'How we know: sources', it.doc ? 0 : it.sources.length],

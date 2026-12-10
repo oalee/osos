@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Personal invite links for the OSOS editor (https://ososcience.duckdns.org/edit/). No sign-up: the link signs a browser in.
+
+  tools/invite.py create --name "Name as shown on commits" --role author|reviewer [--roots "WLF paper"]
+  tools/invite.py list
+  tools/invite.py revoke USER_ID
+
+`create` writes the link ONLY into editor/invites.local.txt (git-ignored, mode 600) and prints just the user id.
+Tokens are stored hashed (editor/users.local.json); a lost link cannot be recovered: revoke and create a new one.
+Revoking ends that person's sessions at once.
+"""
+import argparse, os, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "editor"))
+import auth  # noqa: E402
+
+BASE = os.environ.get("OSOS_EDIT_URL", "https://ososcience.duckdns.org/edit")
+OUT = ROOT / "editor" / "invites.local.txt"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("create"); c.add_argument("--name", required=True); c.add_argument("--role", required=True, choices=auth.ROLES)
+    c.add_argument("--start", help="document the link opens, e.g. 'WLF paper/wlf-paper-5-propaganda-analysis.md'")
+    c.add_argument("--roots", help="comma-separated root labels a reviewer may open, e.g. 'WLF paper'")
+    sub.add_parser("list")
+    r = sub.add_parser("revoke"); r.add_argument("id")
+    a = ap.parse_args()
+    if a.cmd == "create":
+        roots = [x.strip() for x in a.roots.split(",")] if a.roots else None
+        if a.role == "reviewer" and not roots:
+            sys.exit("a reviewer needs --roots")
+        uid, token = auth.create(a.name, a.role, roots, a.start)
+        fd = os.open(OUT, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        with os.fdopen(fd, "a") as f:
+            f.write(f"{uid}  {a.role:8}  {a.name}\n{BASE}/i/{token}\n\n")
+        os.chmod(OUT, 0o600)
+        print(f"created {uid} ({a.role}, {a.name}); link written to {OUT.relative_to(ROOT)}")
+    elif a.cmd == "list":
+        for u in auth.listing():
+            print(f"{u['id']}  {u['role']:8}  {'REVOKED' if u['revoked'] else 'active':7}  {u['name']}  roots={','.join(u['roots'])}  last_seen={u['last_seen'] or '-'}")
+    else:
+        print("revoked" if auth.revoke(a.id) else "no such user")
+
+
+if __name__ == "__main__":
+    main()

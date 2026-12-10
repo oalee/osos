@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:52+0000\n"
+"POT-Creation-Date: 2026-12-10 20:35+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -1334,424 +1334,6 @@ msgstr ""
 #: decisions.md
 msgid "Supersedes or revisits: related to [P-005](#p-005), [Q-014](#q-014)"
 msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [P-005](#p-005)، [Q-014](#q-014)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Title ###
-#: decisions.md
-#, no-wrap
-msgid "P-004 · Problem · open (2026-12-09)"
-msgstr "P-004 · مسئله · باز (2026-12-09)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Plain text
-#: decisions.md
-#, no-wrap
-msgid "**Level-tab explainers and the Learn view are bad UX**\n"
-msgstr ""
-"**توضیح‌های دارای برگه‌ی سطح و نمای یادگیری، تجربه‌ی کاربری بدی دارند**\n"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Plain text
-#: decisions.md
-msgid ""
-"`osos/P-004` · audience: feature · Readers must pick a level before reading,"
-" and there is a second navigation system. Fix: [D-011](#d-011)."
-msgstr ""
-"`osos/P-004` · مخاطب: قابلیت · خواننده باید پیش از خواندن سطحی را انتخاب کند"
-" و یک سامانه‌ی ناوبری دوم هم هست. راه‌حل: [D-011](#d-011)."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**What happened:** The explainer pages show the same explanation in tabs for"
-" five audience levels, and a separate Learn view exists (built in prompts "
-"07, 11 and 15). The author said the UX is the priority: \"THINK IN TERMS OF "
-"UX\" ([author's instructions](/provenance/direction.md) "
-"(2026-12-09T17:03:14)). The specific complaint about the tabs is in the "
-"author's instructions of 2026-12-09 (evening; the verbatim text is not yet "
-"in the [instructions log](/provenance/direction.md))."
-msgstr ""
-"**چه رخ داد:** صفحه‌های توضیح همان توضیح را در برگه‌هایی برای پنج سطح مخاطب "
-"نشان می‌دهند و یک نمای یادگیری جداگانه هم هست (ساخته‌شده در دستورهای ۰۷، ۱۱ "
-"و ۱۵). نویسنده گفت تجربه‌ی کاربری اولویت است: «THINK IN TERMS OF UX» "
-"([دستورهای نویسنده](/provenance/direction.md) (2026-12-09T17:03:14)). شکایت "
-"مشخص درباره‌ی برگه‌ها در دستورهای نویسنده در 2026-12-09 (عصر؛ متن کامل هنوز "
-"در [گزارش دستورها](/provenance/direction.md) نیست) آمده است."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**Impact:** A reader has to choose a level before getting any value. A "
-"second app competes with the main site. The design document names both as "
-"breaking its UX rules 2 and 6 ([design "
-"document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
-" section 9)."
-msgstr ""
-"**تأثیر:** خواننده باید پیش از دریافت هر ارزشی سطحی را انتخاب کند. یک "
-"برنامه‌ی دوم با سایت اصلی رقابت می‌کند. سند طراحی هر دو را ناقض قاعده‌های ۲ "
-"و ۶ تجربه‌ی کاربری خود می‌نامد ([سند "
-"طراحی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md)،"
-" بخش ۹)."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**Fix:** Retire the level tabs and the Learn view: [D-011](#d-011). Not done"
-" yet."
-msgstr ""
-"**راه‌حل:** برگه‌های سطح و نمای یادگیری را کنار بگذار: [D-011](#d-011). هنوز"
-" انجام نشده."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "2026-12-09 fix accepted for the next build ([D-011](#d-011))"
-msgstr "2026-12-09 راه‌حل برای ساخت بعدی پذیرفته شد ([D-011](#d-011))"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T17:03:14); the author's instructions of 2026-12-09 (evening)"
-msgstr ""
-"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T17:03:14)؛ "
-"دستورهای نویسنده در 2026-12-09 (عصر)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid ""
-"Pages affected: [OSOS explainer](projects/osos/osos-explainer.md), Learn "
-"view"
-msgstr ""
-"صفحه‌های تحت تأثیر: [توضیح‌دهنده‌ی اوسوس](projects/osos/osos-explainer.md)، "
-"نمای یادگیری"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "Supersedes or revisits: addressed by [D-011](#d-011)"
-msgstr "جایگزین یا بازبینی‌کننده: با [D-011](#d-011) رسیدگی می‌شود"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Title ###
-#: decisions.md
-#, no-wrap
-msgid "P-005 · Problem · open (2026-12-09)"
-msgstr "P-005 · مسئله · باز (2026-12-09)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Plain text
-#: decisions.md
-#, no-wrap
-msgid "**Explanations need narrated video**\n"
-msgstr "**توضیح‌ها به ویدیوی گویادار نیاز دارند**\n"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Plain text
-#: decisions.md
-msgid ""
-"`osos/P-005` · audience: feature · The explainers are text and diagrams. The"
-" target format is narrated video."
-msgstr ""
-"`osos/P-005` · مخاطب: قابلیت · توضیح‌ها متن و نمودارند. قالب هدف ویدیوی "
-"گویادار است."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**What happened:** The explanations exist as text and images. An early video"
-" exists and was marked outdated in commit "
-"[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e). The "
-"author wrote earlier: \"ALSO VIDEO WILL FIND A WAY LATER TO MAKE IT BETTER\""
-" ([author's instructions](/provenance/direction.md) (2026-12-09T14:13:14)). "
-"The request for narrated video is in the author's instructions of 2026-12-09"
-" (evening; the verbatim text is not yet in the [instructions "
-"log](/provenance/direction.md))."
-msgstr ""
-"**چه رخ داد:** توضیح‌ها به‌صورت متن و تصویر وجود دارند. یک ویدیوی اولیه هست "
-"که در کامیت "
-"[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e) منسوخ"
-" علامت خورد. نویسنده پیش‌تر نوشته بود: «ALSO VIDEO WILL FIND A WAY LATER TO "
-"MAKE IT BETTER» ([دستورهای نویسنده](/provenance/direction.md) "
-"(2026-12-09T14:13:14)). درخواست ویدیوی گویادار در دستورهای نویسنده در "
-"2026-12-09 (عصر؛ متن کامل هنوز در [گزارش دستورها](/provenance/direction.md) "
-"نیست) آمده است."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**Impact:** Understanding by everyone is the platform's hardest requirement "
-"(principle 3 in the [design "
-"document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
-" section 2). Not recorded: any measurement of how well the text explains."
-msgstr ""
-"**تأثیر:** فهم همگانی سخت‌ترین الزام بستر است (اصل ۳ در [سند "
-"طراحی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md)،"
-" بخش ۲). ثبت نشده: هرگونه سنجش اینکه متن چقدر خوب توضیح می‌دهد."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**Fix:** A research project, `video-explanations`, compares at least three "
-"pipelines on the same 60 to 90 second video ([design "
-"document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
-" section 3). Not started. See [Q-014](#q-014)."
-msgstr ""
-"**راه‌حل:** یک پروژه‌ی پژوهشی به نام `video-explanations` دست‌کم سه خط‌لوله "
-"را روی یک ویدیوی ۶۰ تا ۹۰ ثانیه‌ی یکسان مقایسه می‌کند ([سند "
-"طراحی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md)،"
-" بخش ۳). هنوز شروع نشده. ببینید [Q-014](#q-014)."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "2026-12-09 research project proposed in the design document"
-msgstr "2026-12-09 پروژه‌ی پژوهشی در سند طراحی پیشنهاد شد"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T14:13:14); the author's instructions of 2026-12-09 (evening)"
-msgstr ""
-"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T14:13:14)؛ "
-"دستورهای نویسنده در 2026-12-09 (عصر)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "Pages affected: [OSOS explainer](projects/osos/osos-explainer.md)"
-msgstr ""
-"صفحه‌های تحت تأثیر: [توضیح‌دهنده‌ی اوسوس](projects/osos/osos-explainer.md)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "Supersedes or revisits: related to [Q-014](#q-014)"
-msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [Q-014](#q-014)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Title ###
-#: decisions.md
-#, no-wrap
-msgid "P-006 · Problem · open (2026-12-09)"
-msgstr "P-006 · مسئله · باز (2026-12-09)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Plain text
-#: decisions.md
-#, no-wrap
-msgid "**The sidebar project list does not make sense**\n"
-msgstr "**فهرست پروژه‌ها در نوار کناری معنا ندارد**\n"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Plain text
-#: decisions.md
-msgid ""
-"`osos/P-006` · audience: feature · The sidebar does not show projects in a "
-"way readers can follow. Fix: [D-014](#d-014) and [D-015](#d-015)."
-msgstr ""
-"`osos/P-006` · مخاطب: قابلیت · نوار کناری پروژه‌ها را به شکلی که خواننده "
-"بتواند دنبال کند نشان نمی‌دهد. راه‌حل: [D-014](#d-014) و [D-015](#d-015)."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**What happened:** The author reported it in the author's instructions of "
-"2026-12-09 (evening; the verbatim text is not yet in the [instructions "
-"log](/provenance/direction.md)). Exactly what was confusing: Not recorded. "
-"The sidebar currently mixes numbered project names (project #0, project #1) "
-"with page lists."
-msgstr ""
-"**چه رخ داد:** نویسنده در دستورهای نویسنده در 2026-12-09 (عصر؛ متن کامل هنوز"
-" در [گزارش دستورها](/provenance/direction.md) نیست) گزارش داد. دقیقاً چه "
-"چیزی گیج‌کننده بود: ثبت نشده. نوار کناری فعلاً نام‌های شماره‌دار پروژه "
-"(پروژه‌ی #0، پروژه‌ی #1) را با فهرست صفحه‌ها درهم می‌آمیزد."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**Impact:** Not recorded. The author's general rule is: \"if I want to find "
-"the paper it should be easy ... navigation should be easy\" ([author's "
-"instructions](/provenance/direction.md) (2026-12-09T17:03:14))."
-msgstr ""
-"**تأثیر:** ثبت نشده. قاعده‌ی کلی نویسنده این است: «if I want to find the "
-"paper it should be easy ... navigation should be easy» ([دستورهای "
-"نویسنده](/provenance/direction.md) (2026-12-09T17:03:14))."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**Fix:** List each project by title, with only its own pages beneath it "
-"([D-014](#d-014), [D-015](#d-015)). Not done yet."
-msgstr ""
-"**راه‌حل:** هر پروژه را با عنوانش فهرست کن و فقط صفحه‌های خودش را زیرش بگذار"
-" ([D-014](#d-014)، [D-015](#d-015)). هنوز انجام نشده."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "2026-12-09 fix accepted for the next build"
-msgstr "2026-12-09 راه‌حل برای ساخت بعدی پذیرفته شد"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "Pages affected: every page (sidebar)"
-msgstr "صفحه‌های تحت تأثیر: همه‌ی صفحه‌ها (نوار کناری)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "Supersedes or revisits: addressed by [D-014](#d-014), [D-015](#d-015)"
-msgstr ""
-"جایگزین یا بازبینی‌کننده: با [D-014](#d-014)، [D-015](#d-015) رسیدگی می‌شود"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Title ###
-#: decisions.md
-#, no-wrap
-msgid "P-007 · Problem · resolved (2026-12-09)"
-msgstr "P-007 · مسئله · حل‌شده (2026-12-09)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Plain text
-#: decisions.md
-#, no-wrap
-msgid "**Static SVG idea maps are not interactive**\n"
-msgstr "**نقشه‌های ایده‌ی SVGِ ثابت تعاملی نیستند**\n"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Plain text
-#: decisions.md
-msgid ""
-"`osos/P-007` · audience: feature · The idea maps were pictures: no zoom, no "
-"search, no way to follow a link without leaving the page. Resolved by "
-"[D-023](#d-023)."
-msgstr ""
-"`osos/P-007` · مخاطب: قابلیت · نقشه‌های ایده تصویر بودند: بدون بزرگ‌نمایی، "
-"بدون جست‌وجو، و بدون راهی برای دنبال‌کردن یک پیوند بی‌آنکه صفحه را ترک کنی. "
-"با [D-023](#d-023) حل شد."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**What happened:** The first idea map ([D-013](#d-013)) was built as static "
-"SVG pictures. The author rejected them in the author's instructions of "
-"2026-12-09 (evening; the verbatim text is not yet in the [instructions "
-"log](/provenance/direction.md)): \"the idea maps need to be interactive, not"
-" just a screenshot.\" The author said at the same time that the project "
-"dashboard \"doesn't make sense in the UI we have now; it needs another web "
-"service.\""
-msgstr ""
-"**چه رخ داد:** نخستین نقشه‌ی ایده ([D-013](#d-013)) به‌صورت تصویرهای SVGِ "
-"ثابت ساخته شد. نویسنده آن‌ها را در دستورهای نویسنده در 2026-12-09 (عصر؛ متن "
-"کامل هنوز در [گزارش دستورها](/provenance/direction.md) نیست) رد کرد: «the "
-"idea maps need to be interactive, not just a screenshot.» نویسنده هم‌زمان "
-"گفت داشبورد پروژه «doesn't make sense in the UI we have now; it needs "
-"another web service.»"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**Impact:** A reader could not search, filter, zoom or explore a "
-"neighbourhood. A static page cannot give a usable projects dashboard either."
-" Not recorded in more detail."
-msgstr ""
-"**تأثیر:** خواننده نمی‌توانست جست‌وجو، پالایش، بزرگ‌نمایی یا گشت‌وگذار در "
-"همسایگی را انجام دهد. یک صفحه‌ی ثابت هم نمی‌تواند داشبورد پروژه‌ی "
-"قابل‌استفاده‌ای باشد. جزئیات بیشتر ثبت نشده."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**Fix:** A separate interactive application, OSOS Explorer "
-"([D-023](#d-023))."
-msgstr ""
-"**راه‌حل:** یک برنامه‌ی تعاملی جداگانه، کاوشگر اوسوس ([D-023](#d-023))."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "2026-12-09 resolved by [D-023](#d-023)"
-msgstr "2026-12-09 با [D-023](#d-023) حل شد"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "Implemented by: [D-023](#d-023)"
-msgstr "پیاده‌سازی با: [D-023](#d-023)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "Pages affected: [idea map](idea-map.md), [projects](projects.md)"
-msgstr ""
-"صفحه‌های تحت تأثیر: [نقشه‌ی ایده](idea-map.md)، [پروژه‌ها](projects.md)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid ""
-"Supersedes or revisits: addressed by [D-023](#d-023); revisits "
-"[D-013](#d-013)"
-msgstr ""
-"جایگزین یا بازبینی‌کننده: با [D-023](#d-023) رسیدگی شد؛ [D-013](#d-013) را "
-"بازبینی می‌کند"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
@@ -7101,304 +6683,6 @@ msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [D-009]
 #. type: Title ###
 #: decisions.md
 #, no-wrap
-msgid "P-001 · Problem · resolved (2026-12-09)"
-msgstr "P-001 · مشکل · حل‌شده (2026-12-09)"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: decisions.md
-#, no-wrap
-msgid "**Language switch crashed**\n"
-msgstr "**تغییر زبان از کار افتاد**\n"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Plain text
-#: decisions.md
-msgid ""
-"`osos/P-001` · audience: feature · Clicking the language link showed an "
-"error page."
-msgstr ""
-"`osos/P-001` · مخاطب: فنی · کلیک روی پیوند زبان یک صفحه‌ی خطا نشان می‌داد."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**What happened:** The author: \"farsi crashes\" ([author's "
-"instructions](/provenance/direction.md) (2026-12-09T13:25:18)). Clicking the"
-" Farsi link showed \"Unexpected Error Occurred — No result found for routeId"
-" routes/$\" and a React hydration error ([prompt 09-followup-5: Fix Farsi "
-"crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md))."
-msgstr ""
-"**چه رخ داد:** نویسنده: «farsi crashes» ([دستورهای "
-"نویسنده](/provenance/direction.md) (2026-12-09T13:25:18)). کلیک روی پیوند "
-"فارسی «Unexpected Error Occurred — No result found for routeId routes/$» و "
-"یک خطای هیدراتاسیون React نشان می‌داد ([دستور 09-followup-5: Fix Farsi "
-"crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md))."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid "**Impact:** Readers could not reach the Farsi site by the switch."
-msgstr "**تأثیر:** خوانندگان نمی‌توانستند با کلید تعویض به سایت فارسی برسند."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**Fix:** The English app treated the link as an internal route. The fix: "
-"force a full page load with absolute URLs, then check by clicking in a "
-"headless browser in both directions. Later replaced by the proper "
-"localization of [D-008](#d-008)."
-msgstr ""
-"**راه‌حل:** برنامه‌ی انگلیسی پیوند را یک مسیر درونی می‌پنداشت. رفع: بارگذاری"
-" کامل صفحه با نشانی‌های مطلق اجباری شد، سپس با کلیک در یک مرورگر بدون سر در "
-"هر دو جهت بررسی شد. بعداً با بومی‌سازی درست [D-008](#d-008) جایگزین شد."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "2026-12-09T13:25:18 reported"
-msgstr "2026-12-09T13:25:18 گزارش شد"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "2026-12-09T13:25:57 fix prompted"
-msgstr "2026-12-09T13:25:57 رفع درخواست شد"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "2026-12-09 resolved"
-msgstr "2026-12-09 حل شد"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T13:25:18); [prompt 09-followup-5: Fix Farsi crash; lead with "
-"ideals not layers](/provenance/prompts/09-followup-5.md)"
-msgstr ""
-"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T13:25:18)؛ "
-"[دستور 09-followup-5: Fix Farsi crash; lead with ideals not "
-"layers](/provenance/prompts/09-followup-5.md)"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '  - '
-#: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"P-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-001)"
-msgstr ""
-"پیاده‌سازی: [کامیت‌هایی که P-001 را نام "
-"می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-001)"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Title ###
-#: decisions.md
-#, no-wrap
-msgid "P-002 · Problem · resolved (2026-12-09)"
-msgstr "P-002 · مشکل · حل‌شده (2026-12-09)"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: decisions.md
-#, no-wrap
-msgid "**Public pages linked to local addresses**\n"
-msgstr "**صفحه‌های عمومی به نشانی‌های محلی پیوند داشتند**\n"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Plain text
-#: decisions.md
-msgid ""
-"`osos/P-002` · audience: technical · Contribution pages pointed to addresses"
-" that only work on the author's machine."
-msgstr ""
-"`osos/P-002` · مخاطب: فنی · صفحه‌های مشارکت به نشانی‌هایی اشاره می‌کردند که "
-"فقط روی رایانه‌ی نویسنده کار می‌کنند."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**What happened:** The author: \"dude ways to contribute with local address?"
-" bruh? say we are testing things\" ([author's "
-"instructions](/provenance/direction.md) (2026-12-09T16:42:34)) and \"eng to "
-"fa goes to localhost dude proper\" ([author's "
-"instructions](/provenance/direction.md) (2026-12-09T16:45:16))."
-msgstr ""
-"**چه رخ داد:** نویسنده: «dude ways to contribute with local address? bruh? "
-"say we are testing things» ([دستورهای نویسنده](/provenance/direction.md) "
-"(2026-12-09T16:42:34)) و «eng to fa goes to localhost dude proper» "
-"([دستورهای نویسنده](/provenance/direction.md) (2026-12-09T16:45:16))."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**Impact:** Public readers hit dead links to the author's private editor."
-msgstr ""
-"**تأثیر:** خوانندگان عمومی به پیوندهای مرده‌ی ویرایشگر خصوصی نویسنده "
-"می‌رسیدند."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**Fix:** Every local address was removed from the public pages. A testing-"
-"phase notice was added to every page. Checked by grepping the sources and "
-"the built HTML for local addresses ([prompt 20-followup-3: Testing-phase "
-"wording; no local addresses](/provenance/prompts/20-followup-3.md); [prompt "
-"20-followup-1: Public hosting URLs and learn/ in "
-"build](/provenance/prompts/20-followup-1.md)). The count reported by the "
-"worker: Not recorded."
-msgstr ""
-"**راه‌حل:** همه‌ی نشانی‌های محلی از صفحه‌های عمومی حذف شد. یک اعلامیه‌ی "
-"مرحله‌ی آزمایش به هر صفحه افزوده شد. با جست‌وجوی منبع‌ها و HTML ساخته‌شده "
-"برای نشانی‌های محلی بررسی شد ([دستور 20-followup-3: Testing-phase wording; "
-"no local addresses](/provenance/prompts/20-followup-3.md)؛ [دستور "
-"20-followup-1: Public hosting URLs and learn/ in "
-"build](/provenance/prompts/20-followup-1.md)). تعدادی که کارگر گزارش داد: "
-"ثبت نشده."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "2026-12-09T16:42:34 reported"
-msgstr "2026-12-09T16:42:34 گزارش شد"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T16:42:34) and [author's instructions](/provenance/direction.md) "
-"(2026-12-09T16:45:16); [prompt 20-followup-3: Testing-phase wording; no "
-"local addresses](/provenance/prompts/20-followup-3.md)"
-msgstr ""
-"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T16:42:34) و "
-"[دستورهای نویسنده](/provenance/direction.md) (2026-12-09T16:45:16)؛ [دستور "
-"20-followup-3: Testing-phase wording; no local "
-"addresses](/provenance/prompts/20-followup-3.md)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"P-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-002);"
-" [f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd)"
-msgstr ""
-"پیاده‌سازی با: [کامیت‌هایی که P-002 را ذکر "
-"می‌کنند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-002)؛"
-" [f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd)"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "Pages affected: [contribute](contribute.md), [about](about.md)"
-msgstr "صفحه‌های مرتبط: [مشارکت](contribute.md), [درباره‌ی اوسوس](about.md)"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Title ###
-#: decisions.md
-#, no-wrap
-msgid "P-003 · Problem · resolved (2026-12-09)"
-msgstr "P-003 · مشکل · حل‌شده (2026-12-09)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Plain text
-#: decisions.md
-#, no-wrap
-msgid "**The Git record failed to load its files under /git/**\n"
-msgstr "**سابقه‌ی Git نتوانست فایل‌هایش را زیر /git/ بارگذاری کند**\n"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Plain text
-#: decisions.md
-msgid ""
-"`osos/P-003` · audience: technical · The forge pages showed an asset error "
-"when served under a path."
-msgstr ""
-"`osos/P-003` · مخاطب: فنی · وقتی صفحه‌های مخزن زیر یک مسیر ارائه می‌شدند "
-"خطای دارایی نشان می‌دادند."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid ""
-"**What happened:** The author pasted the error: \"Failed to load asset files"
-" ... Please make sure the asset files can be accessed\" ([author's "
-"instructions](/provenance/direction.md) (2026-12-09T16:44:29))."
-msgstr ""
-"**چه رخ داد:** نویسنده خطا را چسباند: «Failed to load asset files ... Please"
-" make sure the asset files can be accessed» ([دستورهای "
-"نویسنده](/provenance/direction.md) (2026-12-09T16:44:29))."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid "**Impact:** The public Git record was unusable."
-msgstr "**تأثیر:** سابقه‌ی عمومی Git غیرقابل‌استفاده بود."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: decisions.md
-msgid "**Fix:** Not recorded. No prompt for the fix is saved."
-msgstr "**راه‌حل:** ثبت نشده. دستوری برای رفع ذخیره نشده است."
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-msgid "2026-12-09T16:44:29 reported"
-msgstr "2026-12-09T16:44:29 گزارش شد"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '  - '
-#: decisions.md
-msgid ""
-"Source: [author's instructions](/provenance/direction.md) "
-"(2026-12-09T16:44:29)"
-msgstr ""
-"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T16:44:29)"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '  - '
-#: decisions.md
-msgid ""
-"Implemented by: [commits mentioning "
-"P-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-003)"
-msgstr ""
-"پیاده‌سازی: [کامیت‌هایی که P-003 را نام "
-"می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-003)"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Title ###
-#: decisions.md
-#, no-wrap
 msgid "I-001 · Idea · proposed (2026-12-09)"
 msgstr "I-001 · ایده · پیشنهادشده (2026-12-09)"
 
@@ -8405,6 +7689,744 @@ msgstr "جایگزین یا بازبینی‌کننده: با [Q-002](#q-002) د
 #: decisions.md
 msgid "(project-wlf)="
 msgstr "(project-wlf)="
+
+#. type: Title ##
+#: decisions.md
+#, no-wrap
+msgid "OSOS: Technical issues (how the platform was fixed)"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"Things that broke or fell short while building the platform. They are not "
+"problems of the world or of the research, so they are not on the public idea"
+" map; they stay here so the history of how OSOS was fixed is complete. Kind "
+"**P** (the ids never change); the kind is \"issue\"."
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "P-001 · Problem · resolved (2026-12-09)"
+msgid "P-001 · Issue · resolved (2026-12-09)"
+msgstr "P-001 · مشکل · حل‌شده (2026-12-09)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Language switch crashed**\n"
+msgstr "**تغییر زبان از کار افتاد**\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/P-001` · audience: feature · Clicking the language link showed an "
+"error page."
+msgstr ""
+"`osos/P-001` · مخاطب: فنی · کلیک روی پیوند زبان یک صفحه‌ی خطا نشان می‌داد."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**What happened:** The author: \"farsi crashes\" ([author's "
+"instructions](/provenance/direction.md) (2026-12-09T13:25:18)). Clicking the"
+" Farsi link showed \"Unexpected Error Occurred — No result found for routeId"
+" routes/$\" and a React hydration error ([prompt 09-followup-5: Fix Farsi "
+"crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md))."
+msgstr ""
+"**چه رخ داد:** نویسنده: «farsi crashes» ([دستورهای "
+"نویسنده](/provenance/direction.md) (2026-12-09T13:25:18)). کلیک روی پیوند "
+"فارسی «Unexpected Error Occurred — No result found for routeId routes/$» و "
+"یک خطای هیدراتاسیون React نشان می‌داد ([دستور 09-followup-5: Fix Farsi "
+"crash; lead with ideals not layers](/provenance/prompts/09-followup-5.md))."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid "**Impact:** Readers could not reach the Farsi site by the switch."
+msgstr "**تأثیر:** خوانندگان نمی‌توانستند با کلید تعویض به سایت فارسی برسند."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Fix:** The English app treated the link as an internal route. The fix: "
+"force a full page load with absolute URLs, then check by clicking in a "
+"headless browser in both directions. Later replaced by the proper "
+"localization of [D-008](#d-008)."
+msgstr ""
+"**راه‌حل:** برنامه‌ی انگلیسی پیوند را یک مسیر درونی می‌پنداشت. رفع: بارگذاری"
+" کامل صفحه با نشانی‌های مطلق اجباری شد، سپس با کلیک در یک مرورگر بدون سر در "
+"هر دو جهت بررسی شد. بعداً با بومی‌سازی درست [D-008](#d-008) جایگزین شد."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "2026-12-09T13:25:18 reported"
+msgstr "2026-12-09T13:25:18 گزارش شد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "2026-12-09T13:25:57 fix prompted"
+msgstr "2026-12-09T13:25:57 رفع درخواست شد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "2026-12-09 resolved"
+msgstr "2026-12-09 حل شد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T13:25:18); [prompt 09-followup-5: Fix Farsi crash; lead with "
+"ideals not layers](/provenance/prompts/09-followup-5.md)"
+msgstr ""
+"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T13:25:18)؛ "
+"[دستور 09-followup-5: Fix Farsi crash; lead with ideals not "
+"layers](/provenance/prompts/09-followup-5.md)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"P-001](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-001)"
+msgstr ""
+"پیاده‌سازی: [کامیت‌هایی که P-001 را نام "
+"می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-001)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "P-002 · Problem · resolved (2026-12-09)"
+msgid "P-002 · Issue · resolved (2026-12-09)"
+msgstr "P-002 · مشکل · حل‌شده (2026-12-09)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Public pages linked to local addresses**\n"
+msgstr "**صفحه‌های عمومی به نشانی‌های محلی پیوند داشتند**\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/P-002` · audience: technical · Contribution pages pointed to addresses"
+" that only work on the author's machine."
+msgstr ""
+"`osos/P-002` · مخاطب: فنی · صفحه‌های مشارکت به نشانی‌هایی اشاره می‌کردند که "
+"فقط روی رایانه‌ی نویسنده کار می‌کنند."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**What happened:** The author: \"dude ways to contribute with local address?"
+" bruh? say we are testing things\" ([author's "
+"instructions](/provenance/direction.md) (2026-12-09T16:42:34)) and \"eng to "
+"fa goes to localhost dude proper\" ([author's "
+"instructions](/provenance/direction.md) (2026-12-09T16:45:16))."
+msgstr ""
+"**چه رخ داد:** نویسنده: «dude ways to contribute with local address? bruh? "
+"say we are testing things» ([دستورهای نویسنده](/provenance/direction.md) "
+"(2026-12-09T16:42:34)) و «eng to fa goes to localhost dude proper» "
+"([دستورهای نویسنده](/provenance/direction.md) (2026-12-09T16:45:16))."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Impact:** Public readers hit dead links to the author's private editor."
+msgstr ""
+"**تأثیر:** خوانندگان عمومی به پیوندهای مرده‌ی ویرایشگر خصوصی نویسنده "
+"می‌رسیدند."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Fix:** Every local address was removed from the public pages. A testing-"
+"phase notice was added to every page. Checked by grepping the sources and "
+"the built HTML for local addresses ([prompt 20-followup-3: Testing-phase "
+"wording; no local addresses](/provenance/prompts/20-followup-3.md); [prompt "
+"20-followup-1: Public hosting URLs and learn/ in "
+"build](/provenance/prompts/20-followup-1.md)). The count reported by the "
+"worker: Not recorded."
+msgstr ""
+"**راه‌حل:** همه‌ی نشانی‌های محلی از صفحه‌های عمومی حذف شد. یک اعلامیه‌ی "
+"مرحله‌ی آزمایش به هر صفحه افزوده شد. با جست‌وجوی منبع‌ها و HTML ساخته‌شده "
+"برای نشانی‌های محلی بررسی شد ([دستور 20-followup-3: Testing-phase wording; "
+"no local addresses](/provenance/prompts/20-followup-3.md)؛ [دستور "
+"20-followup-1: Public hosting URLs and learn/ in "
+"build](/provenance/prompts/20-followup-1.md)). تعدادی که کارگر گزارش داد: "
+"ثبت نشده."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "2026-12-09T16:42:34 reported"
+msgstr "2026-12-09T16:42:34 گزارش شد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T16:42:34) and [author's instructions](/provenance/direction.md) "
+"(2026-12-09T16:45:16); [prompt 20-followup-3: Testing-phase wording; no "
+"local addresses](/provenance/prompts/20-followup-3.md)"
+msgstr ""
+"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T16:42:34) و "
+"[دستورهای نویسنده](/provenance/direction.md) (2026-12-09T16:45:16)؛ [دستور "
+"20-followup-3: Testing-phase wording; no local "
+"addresses](/provenance/prompts/20-followup-3.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"P-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-002);"
+" [f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd)"
+msgstr ""
+"پیاده‌سازی با: [کامیت‌هایی که P-002 را ذکر "
+"می‌کنند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-002)؛"
+" [f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "Pages affected: [contribute](contribute.md), [about](about.md)"
+msgstr "صفحه‌های مرتبط: [مشارکت](contribute.md), [درباره‌ی اوسوس](about.md)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "P-003 · Problem · resolved (2026-12-09)"
+msgid "P-003 · Issue · resolved (2026-12-09)"
+msgstr "P-003 · مشکل · حل‌شده (2026-12-09)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**The Git record failed to load its files under /git/**\n"
+msgstr "**سابقه‌ی Git نتوانست فایل‌هایش را زیر /git/ بارگذاری کند**\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/P-003` · audience: technical · The forge pages showed an asset error "
+"when served under a path."
+msgstr ""
+"`osos/P-003` · مخاطب: فنی · وقتی صفحه‌های مخزن زیر یک مسیر ارائه می‌شدند "
+"خطای دارایی نشان می‌دادند."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**What happened:** The author pasted the error: \"Failed to load asset files"
+" ... Please make sure the asset files can be accessed\" ([author's "
+"instructions](/provenance/direction.md) (2026-12-09T16:44:29))."
+msgstr ""
+"**چه رخ داد:** نویسنده خطا را چسباند: «Failed to load asset files ... Please"
+" make sure the asset files can be accessed» ([دستورهای "
+"نویسنده](/provenance/direction.md) (2026-12-09T16:44:29))."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid "**Impact:** The public Git record was unusable."
+msgstr "**تأثیر:** سابقه‌ی عمومی Git غیرقابل‌استفاده بود."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid "**Fix:** Not recorded. No prompt for the fix is saved."
+msgstr "**راه‌حل:** ثبت نشده. دستوری برای رفع ذخیره نشده است."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "2026-12-09T16:44:29 reported"
+msgstr "2026-12-09T16:44:29 گزارش شد"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T16:44:29)"
+msgstr ""
+"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T16:44:29)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: [commits mentioning "
+"P-003](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-003)"
+msgstr ""
+"پیاده‌سازی: [کامیت‌هایی که P-003 را نام "
+"می‌برند](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-003)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "P-004 · Problem · open (2026-12-09)"
+msgid "P-004 · Issue · open (2026-12-09)"
+msgstr "P-004 · مسئله · باز (2026-12-09)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Level-tab explainers and the Learn view are bad UX**\n"
+msgstr ""
+"**توضیح‌های دارای برگه‌ی سطح و نمای یادگیری، تجربه‌ی کاربری بدی دارند**\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/P-004` · audience: feature · Readers must pick a level before reading,"
+" and there is a second navigation system. Fix: [D-011](#d-011)."
+msgstr ""
+"`osos/P-004` · مخاطب: قابلیت · خواننده باید پیش از خواندن سطحی را انتخاب کند"
+" و یک سامانه‌ی ناوبری دوم هم هست. راه‌حل: [D-011](#d-011)."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**What happened:** The explainer pages show the same explanation in tabs for"
+" five audience levels, and a separate Learn view exists (built in prompts "
+"07, 11 and 15). The author said the UX is the priority: \"THINK IN TERMS OF "
+"UX\" ([author's instructions](/provenance/direction.md) "
+"(2026-12-09T17:03:14)). The specific complaint about the tabs is in the "
+"author's instructions of 2026-12-09 (evening; the verbatim text is not yet "
+"in the [instructions log](/provenance/direction.md))."
+msgstr ""
+"**چه رخ داد:** صفحه‌های توضیح همان توضیح را در برگه‌هایی برای پنج سطح مخاطب "
+"نشان می‌دهند و یک نمای یادگیری جداگانه هم هست (ساخته‌شده در دستورهای ۰۷، ۱۱ "
+"و ۱۵). نویسنده گفت تجربه‌ی کاربری اولویت است: «THINK IN TERMS OF UX» "
+"([دستورهای نویسنده](/provenance/direction.md) (2026-12-09T17:03:14)). شکایت "
+"مشخص درباره‌ی برگه‌ها در دستورهای نویسنده در 2026-12-09 (عصر؛ متن کامل هنوز "
+"در [گزارش دستورها](/provenance/direction.md) نیست) آمده است."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Impact:** A reader has to choose a level before getting any value. A "
+"second app competes with the main site. The design document names both as "
+"breaking its UX rules 2 and 6 ([design "
+"document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
+" section 9)."
+msgstr ""
+"**تأثیر:** خواننده باید پیش از دریافت هر ارزشی سطحی را انتخاب کند. یک "
+"برنامه‌ی دوم با سایت اصلی رقابت می‌کند. سند طراحی هر دو را ناقض قاعده‌های ۲ "
+"و ۶ تجربه‌ی کاربری خود می‌نامد ([سند "
+"طراحی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md)،"
+" بخش ۹)."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Fix:** Retire the level tabs and the Learn view: [D-011](#d-011). Not done"
+" yet."
+msgstr ""
+"**راه‌حل:** برگه‌های سطح و نمای یادگیری را کنار بگذار: [D-011](#d-011). هنوز"
+" انجام نشده."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "2026-12-09 fix accepted for the next build ([D-011](#d-011))"
+msgstr "2026-12-09 راه‌حل برای ساخت بعدی پذیرفته شد ([D-011](#d-011))"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T17:03:14); the author's instructions of 2026-12-09 (evening)"
+msgstr ""
+"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T17:03:14)؛ "
+"دستورهای نویسنده در 2026-12-09 (عصر)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Pages affected: [OSOS explainer](projects/osos/osos-explainer.md), Learn "
+"view"
+msgstr ""
+"صفحه‌های تحت تأثیر: [توضیح‌دهنده‌ی اوسوس](projects/osos/osos-explainer.md)، "
+"نمای یادگیری"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "Supersedes or revisits: addressed by [D-011](#d-011)"
+msgstr "جایگزین یا بازبینی‌کننده: با [D-011](#d-011) رسیدگی می‌شود"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "P-005 · Problem · open (2026-12-09)"
+msgid "P-005 · Issue · open (2026-12-09)"
+msgstr "P-005 · مسئله · باز (2026-12-09)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Explanations need narrated video**\n"
+msgstr "**توضیح‌ها به ویدیوی گویادار نیاز دارند**\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/P-005` · audience: feature · The explainers are text and diagrams. The"
+" target format is narrated video."
+msgstr ""
+"`osos/P-005` · مخاطب: قابلیت · توضیح‌ها متن و نمودارند. قالب هدف ویدیوی "
+"گویادار است."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**What happened:** The explanations exist as text and images. An early video"
+" exists and was marked outdated in commit "
+"[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e). The "
+"author wrote earlier: \"ALSO VIDEO WILL FIND A WAY LATER TO MAKE IT BETTER\""
+" ([author's instructions](/provenance/direction.md) (2026-12-09T14:13:14)). "
+"The request for narrated video is in the author's instructions of 2026-12-09"
+" (evening; the verbatim text is not yet in the [instructions "
+"log](/provenance/direction.md))."
+msgstr ""
+"**چه رخ داد:** توضیح‌ها به‌صورت متن و تصویر وجود دارند. یک ویدیوی اولیه هست "
+"که در کامیت "
+"[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e) منسوخ"
+" علامت خورد. نویسنده پیش‌تر نوشته بود: «ALSO VIDEO WILL FIND A WAY LATER TO "
+"MAKE IT BETTER» ([دستورهای نویسنده](/provenance/direction.md) "
+"(2026-12-09T14:13:14)). درخواست ویدیوی گویادار در دستورهای نویسنده در "
+"2026-12-09 (عصر؛ متن کامل هنوز در [گزارش دستورها](/provenance/direction.md) "
+"نیست) آمده است."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Impact:** Understanding by everyone is the platform's hardest requirement "
+"(principle 3 in the [design "
+"document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
+" section 2). Not recorded: any measurement of how well the text explains."
+msgstr ""
+"**تأثیر:** فهم همگانی سخت‌ترین الزام بستر است (اصل ۳ در [سند "
+"طراحی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md)،"
+" بخش ۲). ثبت نشده: هرگونه سنجش اینکه متن چقدر خوب توضیح می‌دهد."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Fix:** A research project, `video-explanations`, compares at least three "
+"pipelines on the same 60 to 90 second video ([design "
+"document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
+" section 3). Not started. See [Q-014](#q-014)."
+msgstr ""
+"**راه‌حل:** یک پروژه‌ی پژوهشی به نام `video-explanations` دست‌کم سه خط‌لوله "
+"را روی یک ویدیوی ۶۰ تا ۹۰ ثانیه‌ی یکسان مقایسه می‌کند ([سند "
+"طراحی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md)،"
+" بخش ۳). هنوز شروع نشده. ببینید [Q-014](#q-014)."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "2026-12-09 research project proposed in the design document"
+msgstr "2026-12-09 پروژه‌ی پژوهشی در سند طراحی پیشنهاد شد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Source: [author's instructions](/provenance/direction.md) "
+"(2026-12-09T14:13:14); the author's instructions of 2026-12-09 (evening)"
+msgstr ""
+"منبع: [دستورهای نویسنده](/provenance/direction.md) (2026-12-09T14:13:14)؛ "
+"دستورهای نویسنده در 2026-12-09 (عصر)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "Pages affected: [OSOS explainer](projects/osos/osos-explainer.md)"
+msgstr ""
+"صفحه‌های تحت تأثیر: [توضیح‌دهنده‌ی اوسوس](projects/osos/osos-explainer.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "Supersedes or revisits: related to [Q-014](#q-014)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [Q-014](#q-014)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "P-006 · Problem · open (2026-12-09)"
+msgid "P-006 · Issue · open (2026-12-09)"
+msgstr "P-006 · مسئله · باز (2026-12-09)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**The sidebar project list does not make sense**\n"
+msgstr "**فهرست پروژه‌ها در نوار کناری معنا ندارد**\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/P-006` · audience: feature · The sidebar does not show projects in a "
+"way readers can follow. Fix: [D-014](#d-014) and [D-015](#d-015)."
+msgstr ""
+"`osos/P-006` · مخاطب: قابلیت · نوار کناری پروژه‌ها را به شکلی که خواننده "
+"بتواند دنبال کند نشان نمی‌دهد. راه‌حل: [D-014](#d-014) و [D-015](#d-015)."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**What happened:** The author reported it in the author's instructions of "
+"2026-12-09 (evening; the verbatim text is not yet in the [instructions "
+"log](/provenance/direction.md)). Exactly what was confusing: Not recorded. "
+"The sidebar currently mixes numbered project names (project #0, project #1) "
+"with page lists."
+msgstr ""
+"**چه رخ داد:** نویسنده در دستورهای نویسنده در 2026-12-09 (عصر؛ متن کامل هنوز"
+" در [گزارش دستورها](/provenance/direction.md) نیست) گزارش داد. دقیقاً چه "
+"چیزی گیج‌کننده بود: ثبت نشده. نوار کناری فعلاً نام‌های شماره‌دار پروژه "
+"(پروژه‌ی #0، پروژه‌ی #1) را با فهرست صفحه‌ها درهم می‌آمیزد."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Impact:** Not recorded. The author's general rule is: \"if I want to find "
+"the paper it should be easy ... navigation should be easy\" ([author's "
+"instructions](/provenance/direction.md) (2026-12-09T17:03:14))."
+msgstr ""
+"**تأثیر:** ثبت نشده. قاعده‌ی کلی نویسنده این است: «if I want to find the "
+"paper it should be easy ... navigation should be easy» ([دستورهای "
+"نویسنده](/provenance/direction.md) (2026-12-09T17:03:14))."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Fix:** List each project by title, with only its own pages beneath it "
+"([D-014](#d-014), [D-015](#d-015)). Not done yet."
+msgstr ""
+"**راه‌حل:** هر پروژه را با عنوانش فهرست کن و فقط صفحه‌های خودش را زیرش بگذار"
+" ([D-014](#d-014)، [D-015](#d-015)). هنوز انجام نشده."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "2026-12-09 fix accepted for the next build"
+msgstr "2026-12-09 راه‌حل برای ساخت بعدی پذیرفته شد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "Pages affected: every page (sidebar)"
+msgstr "صفحه‌های تحت تأثیر: همه‌ی صفحه‌ها (نوار کناری)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "Supersedes or revisits: addressed by [D-014](#d-014), [D-015](#d-015)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: با [D-014](#d-014)، [D-015](#d-015) رسیدگی می‌شود"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "P-007 · Problem · resolved (2026-12-09)"
+msgid "P-007 · Issue · resolved (2026-12-09)"
+msgstr "P-007 · مسئله · حل‌شده (2026-12-09)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Static SVG idea maps are not interactive**\n"
+msgstr "**نقشه‌های ایده‌ی SVGِ ثابت تعاملی نیستند**\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/P-007` · audience: feature · The idea maps were pictures: no zoom, no "
+"search, no way to follow a link without leaving the page. Resolved by "
+"[D-023](#d-023)."
+msgstr ""
+"`osos/P-007` · مخاطب: قابلیت · نقشه‌های ایده تصویر بودند: بدون بزرگ‌نمایی، "
+"بدون جست‌وجو، و بدون راهی برای دنبال‌کردن یک پیوند بی‌آنکه صفحه را ترک کنی. "
+"با [D-023](#d-023) حل شد."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**What happened:** The first idea map ([D-013](#d-013)) was built as static "
+"SVG pictures. The author rejected them in the author's instructions of "
+"2026-12-09 (evening; the verbatim text is not yet in the [instructions "
+"log](/provenance/direction.md)): \"the idea maps need to be interactive, not"
+" just a screenshot.\" The author said at the same time that the project "
+"dashboard \"doesn't make sense in the UI we have now; it needs another web "
+"service.\""
+msgstr ""
+"**چه رخ داد:** نخستین نقشه‌ی ایده ([D-013](#d-013)) به‌صورت تصویرهای SVGِ "
+"ثابت ساخته شد. نویسنده آن‌ها را در دستورهای نویسنده در 2026-12-09 (عصر؛ متن "
+"کامل هنوز در [گزارش دستورها](/provenance/direction.md) نیست) رد کرد: «the "
+"idea maps need to be interactive, not just a screenshot.» نویسنده هم‌زمان "
+"گفت داشبورد پروژه «doesn't make sense in the UI we have now; it needs "
+"another web service.»"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Impact:** A reader could not search, filter, zoom or explore a "
+"neighbourhood. A static page cannot give a usable projects dashboard either."
+" Not recorded in more detail."
+msgstr ""
+"**تأثیر:** خواننده نمی‌توانست جست‌وجو، پالایش، بزرگ‌نمایی یا گشت‌وگذار در "
+"همسایگی را انجام دهد. یک صفحه‌ی ثابت هم نمی‌تواند داشبورد پروژه‌ی "
+"قابل‌استفاده‌ای باشد. جزئیات بیشتر ثبت نشده."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Fix:** A separate interactive application, OSOS Explorer "
+"([D-023](#d-023))."
+msgstr ""
+"**راه‌حل:** یک برنامه‌ی تعاملی جداگانه، کاوشگر اوسوس ([D-023](#d-023))."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "2026-12-09 resolved by [D-023](#d-023)"
+msgstr "2026-12-09 با [D-023](#d-023) حل شد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "Implemented by: [D-023](#d-023)"
+msgstr "پیاده‌سازی با: [D-023](#d-023)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "Pages affected: [idea map](idea-map.md), [projects](projects.md)"
+msgstr ""
+"صفحه‌های تحت تأثیر: [نقشه‌ی ایده](idea-map.md)، [پروژه‌ها](projects.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: addressed by [D-023](#d-023); revisits "
+"[D-013](#d-013)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: با [D-023](#d-023) رسیدگی شد؛ [D-013](#d-013) را "
+"بازبینی می‌کند"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

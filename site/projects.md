@@ -21,6 +21,16 @@ A project is a piece of research done in the open: its question, method, data, c
 
 ## Proposals and ideas
 
+- [Taiwan's digital democracy (case study)](projects/taiwan-digital-democracy/taiwan-digital-democracy.md): a case study in parts
+  - [vTaiwan and its four stages](projects/taiwan-vtaiwan/taiwan-vtaiwan.md)
+  - [Pol.is and opinion mapping](projects/taiwan-polis/taiwan-polis.md)
+  - [Join, participation officers and the Presidential Hackathon](projects/taiwan-join/taiwan-join.md)
+  - [g0v civic tech](projects/taiwan-g0v/taiwan-g0v.md)
+  - [COVID mask map and open data](projects/taiwan-mask-map/taiwan-mask-map.md)
+  - [1922 SMS contact tracing](projects/taiwan-1922-sms/taiwan-1922-sms.md)
+  - [Cofacts and humour over rumour](projects/taiwan-cofacts/taiwan-cofacts.md)
+  - [Alignment Assemblies on AI](projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md)
+  - [What OSOS can learn from Taiwan](projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md)
 - [Video explanations with AI](projects/video-explanations/video-explanations.md)
 - [Collaborative writing and review editor](projects/collaborative-editor/collaborative-editor.md)
 - [Explaining propaganda](projects/explaining-propaganda/explaining-propaganda.md)

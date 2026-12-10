@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:32+0000\n"
+"POT-Creation-Date: 2026-12-10 20:34+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -60,10 +60,16 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Slug:** `explaining-propaganda` · **Repository:** not created yet · [Show "
+#| "in map](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
+#| "propaganda) · Funding: none yet\n"
 msgid ""
-"**Slug:** `explaining-propaganda` · **Repository:** not created yet · [Show "
-"in map](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
+"**Slug:** `explaining-propaganda` · **Repository:** [osos/explaining-"
+"propaganda](https://ososcience.duckdns.org/git/osos/explaining-propaganda) ·"
+" [Show in "
+"map](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
 "propaganda) · Funding: none yet\n"
 msgstr ""
 "**شناسه:** `explaining-propaganda` · **مخزن:** هنوز ساخته نشده · [نمایش روی "

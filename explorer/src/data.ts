@@ -48,7 +48,11 @@ async function get<T>(path: string): Promise<T> {
 // topic -> broader topics; anything -> topic it is about; bug -> what it affects; case study -> its topic; claim -> what it
 // supports; work -> topics it is about and whatever cites it; technical item -> what it implements; proposal -> part-of.
 // A record also hangs under its project (last resort), so nothing is unreachable.
-export function buildKG(rawNodes: GNode[], links: GLink[]): KG {
+export function buildKG(allNodes: GNode[], allLinks: GLink[]): KG {
+  // technical issues (kind "issue") stay in the decisions log; they are not on the public map
+  const rawNodes = allNodes.filter((r) => (r.kind || r.type) !== "issue");
+  const gone = new Set(allNodes.filter((r) => (r.kind || r.type) === "issue").map((r) => r.id));
+  const links = allLinks.filter((l) => !gone.has(l.from) && !gone.has(l.to));
   const nodes = new Map<string, GNode>();
   for (const r of rawNodes) {
     const n: GNode = { ...r };

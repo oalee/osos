@@ -1,0 +1,478 @@
+[
+ {
+  "tag": "r2b-y-1366-light",
+  "n": "ch5",
+  "h2top": 166,
+  "body": 12,
+  "minHead": 17,
+  "nHead": 36,
+  "capSample": [
+   "Figure 5.1:",
+   "Table 5.1:",
+   "Table 5.2:",
+   "Table 5.3:"
+  ],
+  "chapnav": [
+   "‹ Previous chapterChapter 4: Dataset: Iranian Twittersphere",
+   "Next chapter ›Chapter 6: Explaining Persuasion Techniques With LLMs"
+  ]
+ },
+ {
+  "tag": "r2b-y-1366-light",
+  "n": "xref",
+  "t": "Figure A.1"
+ },
+ {
+  "tag": "r2b-y-1366-light",
+  "n": "xref-landing",
+  "id": "d-wlf-paper-8-fig-wordcloud-community-0",
+  "top": 72,
+  "barBottom": 57,
+  "capTop": 708,
+  "vh": 768
+ },
+ {
+  "tag": "r2b-y-1366-light",
+  "n": "after-next",
+  "url": "https://ososcience.duckdns.org/en/#/osos/wlf-propaganda/wlf-paper-6",
+  "sy": 0,
+  "title": "Chapter 6: Explaining Persuasion Techniques With LLMs"
+ },
+ {
+  "tag": "r2b-y-1366-light",
+  "n": "step8",
+  "cost": 1,
+  "closing": true,
+  "label": true,
+  "acts": [
+   "Comment on the paper",
+   "Follow the labelling proposal",
+   "See the costs",
+   "Explore the map",
+   "Start the case again"
+  ]
+ },
+ {
+  "tag": "r2b-y-1366-light",
+  "n": "map-a",
+  "titles": [
+   "OSOS platform",
+   "Accessible knowledge",
+   "AI dev workbench",
+   "Collaborative writing and review editor",
+   "Explaining propaganda",
+   "Propaganda on Twitter around Woman Life Freedom",
+   "Questions and answers",
+   "Video explanations with AI",
+   "Import scientific knowledge from Wikipedia",
+   "How is content verified before it counts as reviewed?",
+   "Authorship rule",
+   "Certainty ratings",
+   "Citations",
+   "+9 more questions",
+   "+16 more ideas",
+   "+19 more decisions",
+   "+4 more works",
+   "+13 more explorations"
+  ],
+  "at": "osos"
+ },
+ {
+  "tag": "r2b-y-1366-light",
+  "n": "map-b",
+  "titles": [
+   "OSOS platform",
+   "Accessible knowledge",
+   "AI dev workbench",
+   "Collaborative writing and review editor",
+   "Explaining propaganda",
+   "Propaganda on Twitter around Woman Life Freedom",
+   "Questions and answers",
+   "Video explanations with AI",
+   "Import scientific knowledge from Wikipedia",
+   "How is content verified before it counts as reviewed?",
+   "Authorship rule",
+   "Certainty ratings",
+   "Citations"
+  ],
+  "groups": [
+   "9 questions",
+   "16 ideas",
+   "19 decisions",
+   "4 works",
+   "13 explorations"
+  ]
+ },
+ {
+  "tag": "r2b-y-1366-light",
+  "n": "story",
+  "fixed": [],
+  "tree": true,
+  "script": false,
+  "back": true,
+  "navTop": 305,
+  "vh": 768
+ },
+ {
+  "tag": "r2b-y-1366-light",
+  "n": "tree-public-status",
+  "s": 404
+ },
+ {
+  "tag": "r2b-y-375-light",
+  "n": "ch5",
+  "h2top": 239,
+  "body": 12,
+  "minHead": 16,
+  "nHead": 36,
+  "capSample": [
+   "Figure 5.1:",
+   "Table 5.1:",
+   "Table 5.2:",
+   "Table 5.3:"
+  ],
+  "chapnav": [
+   "‹ Previous chapterChapter 4: Dataset: Iranian Twittersphere",
+   "Next chapter ›Chapter 6: Explaining Persuasion Techniques With LLMs"
+  ]
+ },
+ {
+  "tag": "r2b-y-375-light",
+  "n": "xref",
+  "t": "Figure A.1"
+ },
+ {
+  "tag": "r2b-y-375-light",
+  "n": "xref-landing",
+  "id": "d-wlf-paper-8-fig-wordcloud-community-0",
+  "top": 136,
+  "barBottom": 97,
+  "capTop": 367,
+  "vh": 667
+ },
+ {
+  "tag": "r2b-y-375-light",
+  "n": "after-next",
+  "url": "https://ososcience.duckdns.org/en/#/osos/wlf-propaganda/wlf-paper-6",
+  "sy": 0,
+  "title": "Chapter 6: Explaining Persuasion Techniques With LLMs"
+ },
+ {
+  "tag": "r2b-y-375-light",
+  "n": "step8",
+  "cost": 1,
+  "closing": true,
+  "label": true,
+  "acts": [
+   "Comment on the paper",
+   "Follow the labelling proposal",
+   "See the costs",
+   "Explore the map",
+   "Start the case again"
+  ]
+ },
+ {
+  "tag": "r2b-y-375-light",
+  "n": "map-a",
+  "titles": [
+   "OSOS platform",
+   "Accessible knowledge",
+   "AI dev workbench",
+   "Collaborative writing and review editor",
+   "Explaining propaganda",
+   "Propaganda on Twitter around Woman Life Freedom",
+   "Questions and answers",
+   "Video explanations with AI",
+   "Import scientific knowledge from Wikipedia",
+   "How is content verified before it counts as reviewed?",
+   "Authorship rule",
+   "Certainty ratings",
+   "Citations",
+   "+9 more questions",
+   "+16 more ideas",
+   "+19 more decisions",
+   "+4 more works",
+   "+13 more explorations"
+  ],
+  "at": "osos"
+ },
+ {
+  "tag": "r2b-y-375-light",
+  "n": "map-b",
+  "titles": [
+   "OSOS platform",
+   "Accessible knowledge",
+   "AI dev workbench",
+   "Collaborative writing and review editor",
+   "Explaining propaganda",
+   "Propaganda on Twitter around Woman Life Freedom",
+   "Questions and answers",
+   "Video explanations with AI",
+   "Import scientific knowledge from Wikipedia",
+   "How is content verified before it counts as reviewed?",
+   "Authorship rule",
+   "Certainty ratings",
+   "Citations"
+  ],
+  "groups": [
+   "9 questions",
+   "16 ideas",
+   "19 decisions",
+   "4 works",
+   "13 explorations"
+  ]
+ },
+ {
+  "tag": "r2b-y-375-light",
+  "n": "story",
+  "fixed": [],
+  "tree": true,
+  "script": false,
+  "back": true,
+  "navTop": 387.953125,
+  "vh": 667
+ },
+ {
+  "tag": "r2b-y-375-light",
+  "n": "tree-public-status",
+  "s": 404
+ },
+ {
+  "tag": "r2b-y-1366-dark",
+  "n": "ch5",
+  "h2top": 166,
+  "body": 12,
+  "minHead": 17,
+  "nHead": 36,
+  "capSample": [
+   "Figure 5.1:",
+   "Table 5.1:",
+   "Table 5.2:",
+   "Table 5.3:"
+  ],
+  "chapnav": [
+   "‹ Previous chapterChapter 4: Dataset: Iranian Twittersphere",
+   "Next chapter ›Chapter 6: Explaining Persuasion Techniques With LLMs"
+  ]
+ },
+ {
+  "tag": "r2b-y-1366-dark",
+  "n": "xref",
+  "t": "Figure A.1"
+ },
+ {
+  "tag": "r2b-y-1366-dark",
+  "n": "xref-landing",
+  "id": "d-wlf-paper-8-fig-wordcloud-community-0",
+  "top": 72,
+  "barBottom": 57,
+  "capTop": 708,
+  "vh": 768
+ },
+ {
+  "tag": "r2b-y-1366-dark",
+  "n": "after-next",
+  "url": "https://ososcience.duckdns.org/en/#/osos/wlf-propaganda/wlf-paper-6",
+  "sy": 0,
+  "title": "Chapter 6: Explaining Persuasion Techniques With LLMs"
+ },
+ {
+  "tag": "r2b-y-1366-dark",
+  "n": "step8",
+  "cost": 1,
+  "closing": true,
+  "label": true,
+  "acts": [
+   "Comment on the paper",
+   "Follow the labelling proposal",
+   "See the costs",
+   "Explore the map",
+   "Start the case again"
+  ]
+ },
+ {
+  "tag": "r2b-y-1366-dark",
+  "n": "map-a",
+  "titles": [
+   "OSOS platform",
+   "Accessible knowledge",
+   "AI dev workbench",
+   "Collaborative writing and review editor",
+   "Explaining propaganda",
+   "Propaganda on Twitter around Woman Life Freedom",
+   "Questions and answers",
+   "Video explanations with AI",
+   "Import scientific knowledge from Wikipedia",
+   "How is content verified before it counts as reviewed?",
+   "Authorship rule",
+   "Certainty ratings",
+   "Citations",
+   "+9 more questions",
+   "+16 more ideas",
+   "+19 more decisions",
+   "+4 more works",
+   "+13 more explorations"
+  ],
+  "at": "osos"
+ },
+ {
+  "tag": "r2b-y-1366-dark",
+  "n": "map-b",
+  "titles": [
+   "OSOS platform",
+   "Accessible knowledge",
+   "AI dev workbench",
+   "Collaborative writing and review editor",
+   "Explaining propaganda",
+   "Propaganda on Twitter around Woman Life Freedom",
+   "Questions and answers",
+   "Video explanations with AI",
+   "Import scientific knowledge from Wikipedia",
+   "How is content verified before it counts as reviewed?",
+   "Authorship rule",
+   "Certainty ratings",
+   "Citations"
+  ],
+  "groups": [
+   "9 questions",
+   "16 ideas",
+   "19 decisions",
+   "4 works",
+   "13 explorations"
+  ]
+ },
+ {
+  "tag": "r2b-y-1366-dark",
+  "n": "story",
+  "fixed": [],
+  "tree": true,
+  "script": false,
+  "back": true,
+  "navTop": 305,
+  "vh": 768
+ },
+ {
+  "tag": "r2b-y-1366-dark",
+  "n": "tree-public-status",
+  "s": 404
+ },
+ {
+  "tag": "r2b-y-375-dark",
+  "n": "ch5",
+  "h2top": 239,
+  "body": 12,
+  "minHead": 16,
+  "nHead": 36,
+  "capSample": [
+   "Figure 5.1:",
+   "Table 5.1:",
+   "Table 5.2:",
+   "Table 5.3:"
+  ],
+  "chapnav": [
+   "‹ Previous chapterChapter 4: Dataset: Iranian Twittersphere",
+   "Next chapter ›Chapter 6: Explaining Persuasion Techniques With LLMs"
+  ]
+ },
+ {
+  "tag": "r2b-y-375-dark",
+  "n": "xref",
+  "t": "Figure A.1"
+ },
+ {
+  "tag": "r2b-y-375-dark",
+  "n": "xref-landing",
+  "id": "d-wlf-paper-8-fig-wordcloud-community-0",
+  "top": 136,
+  "barBottom": 97,
+  "capTop": 367,
+  "vh": 667
+ },
+ {
+  "tag": "r2b-y-375-dark",
+  "n": "after-next",
+  "url": "https://ososcience.duckdns.org/en/#/osos/wlf-propaganda/wlf-paper-6",
+  "sy": 0,
+  "title": "Chapter 6: Explaining Persuasion Techniques With LLMs"
+ },
+ {
+  "tag": "r2b-y-375-dark",
+  "n": "step8",
+  "cost": 1,
+  "closing": true,
+  "label": true,
+  "acts": [
+   "Comment on the paper",
+   "Follow the labelling proposal",
+   "See the costs",
+   "Explore the map",
+   "Start the case again"
+  ]
+ },
+ {
+  "tag": "r2b-y-375-dark",
+  "n": "map-a",
+  "titles": [
+   "OSOS platform",
+   "Accessible knowledge",
+   "AI dev workbench",
+   "Collaborative writing and review editor",
+   "Explaining propaganda",
+   "Propaganda on Twitter around Woman Life Freedom",
+   "Questions and answers",
+   "Video explanations with AI",
+   "Import scientific knowledge from Wikipedia",
+   "How is content verified before it counts as reviewed?",
+   "Authorship rule",
+   "Certainty ratings",
+   "Citations",
+   "+9 more questions",
+   "+16 more ideas",
+   "+19 more decisions",
+   "+4 more works",
+   "+13 more explorations"
+  ],
+  "at": "osos"
+ },
+ {
+  "tag": "r2b-y-375-dark",
+  "n": "map-b",
+  "titles": [
+   "OSOS platform",
+   "Accessible knowledge",
+   "AI dev workbench",
+   "Collaborative writing and review editor",
+   "Explaining propaganda",
+   "Propaganda on Twitter around Woman Life Freedom",
+   "Questions and answers",
+   "Video explanations with AI",
+   "Import scientific knowledge from Wikipedia",
+   "How is content verified before it counts as reviewed?",
+   "Authorship rule",
+   "Certainty ratings",
+   "Citations"
+  ],
+  "groups": [
+   "9 questions",
+   "16 ideas",
+   "19 decisions",
+   "4 works",
+   "13 explorations"
+  ]
+ },
+ {
+  "tag": "r2b-y-375-dark",
+  "n": "story",
+  "fixed": [],
+  "tree": true,
+  "script": false,
+  "back": true,
+  "navTop": 387.953125,
+  "vh": 667
+ },
+ {
+  "tag": "r2b-y-375-dark",
+  "n": "tree-public-status",
+  "s": 404
+ }
+]

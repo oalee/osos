@@ -27,3 +27,5 @@
 .sred{stroke:var(--l-strong);fill:none;stroke-width:4;stroke-linecap:round}
 .sgrn{stroke:var(--l-defence);fill:none;stroke-width:4;stroke-linecap:round}
 .st{fill:var(--fg);font:600 13px system-ui,sans-serif}
+
+.stage>.nav:first-of-type,.stage .dots+.nav{margin:0 0 12px}

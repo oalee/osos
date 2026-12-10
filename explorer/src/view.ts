@@ -6,10 +6,15 @@ export interface VNode { id: string; title: string; kind: string; level: number;
 export interface View {
   at: string | null; nodes: VNode[]; ids: string[]; parent: Map<string, string | null>; crumbs: string[]; up: string | null;
   childCount: number; shown: number; grp: string; page: number; edges: VEdge[];
+  rest: { kind: string; count: number }[];   // kinds left out of the named nodes of a project's centre (option B shows them as buttons)
 }
 export const LIMIT = 14, GROUP_LIMIT = 24;
+// What a project's first view names: the goal, the projects, the cases, then proposals and questions. Bugs, decisions, topics, claims and
+// works are only reached as groups ("+N more"), so the first screen says what the project is for, not what is broken.
+export const CENTRE_KINDS = ["goal", "project", "case-study", "proposal", "question"];
 
-export const passes = (n: GNode, f: Filters) => (f.tech || n.audience !== "technical") && (f.works || n.kind !== "work");
+// "issue" = a platform/implementation problem: it stays in the decisions log, never on the public map
+export const passes = (n: GNode, f: Filters) => n.kind !== "issue" && (f.tech || n.audience !== "technical") && (f.works || n.kind !== "work");
 
 // Top of the map: what the site has. The projects (each a hub) and the areas of content (topics, claims, questions, ...).
 // Older versions of the graph have fewer kinds: areas with nothing inside are left out.
@@ -68,7 +73,7 @@ export function atFor(g: KG, id: string, f: Filters): string | null {
 
 // One level at a time, like a map: the node you are in, with what is directly inside it. At most ~14 labelled nodes;
 // the rest are folded into "+N kind" chips that open that group.
-export function computeView(g: KG, at: string | null, f: Filters, grp: string, page: number, sel: string | null): View {
+export function computeView(g: KG, at: string | null, f: Filters, grp: string, page: number, sel: string | null, centre: "a" | "b" = "a"): View {
   const parent = new Map<string, string | null>(), nodes: VNode[] = [];
   const add = (id: string, hub: string | null) => {
     const n = g.nodes.get(id)!;
@@ -76,7 +81,7 @@ export function computeView(g: KG, at: string | null, f: Filters, grp: string, p
     nodes.push({ id, title: n.title, kind: area ? n.rep ?? "topic" : n.kind, level: n.level, kids: area ? areaCount(g, id, f) : kidsOf(g, id, f).length, area, summary: area ? n.summary : undefined });
     parent.set(id, hub);
   };
-  let list: string[], crumbs: string[] = [], childCount = 0, edges: VEdge[] = [];
+  let list: string[], crumbs: string[] = [], childCount = 0, edges: VEdge[] = [], rest: { kind: string; count: number }[] = [];
   if (!at || !g.nodes.has(at)) {
     list = rootsOf(g, f); childCount = list.length; at = null;
     list.forEach((id) => add(id, null));
@@ -98,7 +103,18 @@ export function computeView(g: KG, at: string | null, f: Filters, grp: string, p
       const other = all.length - of.length;
       if (other > 0) chips.set("*", other);
     } else if (all.length <= LIMIT + 2) pick.push(...all);
-    else {
+    else if (g.nodes.get(at)!.kind === "project" && all.some((i) => CENTRE_KINDS.includes(g.nodes.get(i)!.kind))) {
+      // the goal and the projects come first even when the graph does not hang them under this project
+      const pinned = [...g.nodes.values()].filter((n) => (n.kind === "goal" || (n.kind === "project" && n.id !== at)) && passes(n, f))
+        .sort((a, b) => kindRank(a.kind) - kindRank(b.kind) || a.title.localeCompare(b.title)).map((n) => n.id);
+      pick.push(...pinned.slice(0, LIMIT - 4));
+      for (const k of CENTRE_KINDS) for (const i of all.filter((x) => g.nodes.get(x)!.kind === k).slice(0, 4)) if (pick.length < LIMIT && !pick.includes(i)) pick.push(i);
+      const left = new Map<string, number>();
+      for (const i of all) if (!pick.includes(i)) { const k = g.nodes.get(i)!.kind; left.set(k, (left.get(k) ?? 0) + 1); }
+      const kinds = [...left].sort((a, b) => kindRank(a[0]) - kindRank(b[0]));
+      rest = kinds.map(([kind, count]) => ({ kind, count }));
+      if (centre === "a") kinds.forEach(([k, n]) => chips.set(k, n));
+    } else {
       const by = new Map<string, string[]>();
       for (const i of all) { const k = g.nodes.get(i)!.kind; by.set(k, [...(by.get(k) ?? []), i]); }
       const q = [...by.values()].map((a) => [...a]);
@@ -118,5 +134,5 @@ export function computeView(g: KG, at: string | null, f: Filters, grp: string, p
   }
   const real = nodes.filter((n) => !n.chip).length;
   void real;
-  return { at, nodes, ids: nodes.map((n) => n.id), parent, crumbs, up: crumbs.length > 1 ? crumbs[crumbs.length - 2] : null, childCount, shown: nodes.length, grp, page, edges };
+  return { at, nodes, ids: nodes.map((n) => n.id), parent, crumbs, up: crumbs.length > 1 ? crumbs[crumbs.length - 2] : null, childCount, shown: nodes.length, grp, page, edges, rest };
 }

@@ -15,7 +15,7 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 4402 sentences translated (4296 of them AI drafts not yet reviewed by a person, 106 reviewed), 12 fuzzy, 859 untranslated.
+Whole language: 4392 sentences translated (4286 of them AI drafts not yet reviewed by a person, 106 reviewed), 22 fuzzy, 861 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
@@ -39,13 +39,13 @@ Whole language: 4402 sentences translated (4296 of them AI drafts not yet review
 | [projects/wlf-propaganda/wlf-method.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-method.po) | 34 / 0 / 0 | 34 | 0 |
 | [projects/wlf-propaganda/wlf-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-data.po) | 16 / 0 / 0 | 16 | 0 |
 | [projects/wlf-propaganda/wlf-process-log.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-process-log.po) | 16 / 0 / 0 | 16 | 0 |
-| [projects/video-explanations/video-explanations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/video-explanations/video-explanations.po) | 25 / 0 / 0 | 25 | 0 |
+| [projects/video-explanations/video-explanations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/video-explanations/video-explanations.po) | 24 / 1 / 0 | 24 | 0 |
 | [projects/video-explanations/video-explanations-explanation.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/video-explanations/video-explanations-explanation.po) | 44 / 0 / 0 | 44 | 0 |
 | [projects/video-explanations/video-explanations-details.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/video-explanations/video-explanations-details.po) | 91 / 0 / 0 | 90 | 1 |
-| [projects/collaborative-editor/collaborative-editor.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/collaborative-editor/collaborative-editor.po) | 24 / 0 / 0 | 24 | 0 |
+| [projects/collaborative-editor/collaborative-editor.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/collaborative-editor/collaborative-editor.po) | 23 / 1 / 0 | 23 | 0 |
 | [projects/collaborative-editor/collaborative-editor-explanation.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/collaborative-editor/collaborative-editor-explanation.po) | 22 / 0 / 0 | 22 | 0 |
 | [projects/collaborative-editor/collaborative-editor-details.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/collaborative-editor/collaborative-editor-details.po) | 51 / 0 / 0 | 50 | 1 |
-| [projects/explaining-propaganda/explaining-propaganda.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/explaining-propaganda/explaining-propaganda.po) | 23 / 0 / 0 | 23 | 0 |
+| [projects/explaining-propaganda/explaining-propaganda.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/explaining-propaganda/explaining-propaganda.po) | 22 / 1 / 0 | 22 | 0 |
 | [projects/explaining-propaganda/explaining-propaganda-explanation.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/explaining-propaganda/explaining-propaganda-explanation.po) | 15 / 0 / 0 | 15 | 0 |
 | [projects/explaining-propaganda/explaining-propaganda-details.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/explaining-propaganda/explaining-propaganda-details.po) | 32 / 0 / 0 | 31 | 1 |
 | [proposals/wlf-research-methodology.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/proposals/wlf-research-methodology.po) | 24 / 0 / 0 | 24 | 0 |
@@ -157,7 +157,7 @@ Whole language: 4402 sentences translated (4296 of them AI drafts not yet review
 | [wiki/wiki-theory.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-theory.po) | 15 / 0 / 0 | 14 | 1 |
 | [wiki/wiki-version-control.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-version-control.po) | 16 / 0 / 0 | 15 | 1 |
 | [wiki/wiki-woman-life-freedom.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-woman-life-freedom.po) | 17 / 0 / 0 | 16 | 1 |
-| [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 788 / 0 / 0 | 785 | 3 |
+| [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 781 / 7 / 2 | 778 | 3 |
 | [explorations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/explorations.po) | 236 / 0 / 0 | 236 | 0 |
 | [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/vision.po) | 48 / 0 / 0 | 47 | 1 |
 | [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 50 / 0 / 0 | 50 | 0 |

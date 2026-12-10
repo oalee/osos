@@ -677,3 +677,47 @@
     state: ready
     url: https://ososcience.duckdns.org/explore/#/map?centre=b
     screenshot: r2b-y-1366-light-map-b.png
+- id: O-015
+  area: Democratic layer
+  title: Problem → proposal process (from vTaiwan)
+  goal: 'A problem raised on OSOS gets a named owner, a discussion, and a public answer (adopt, partly adopt, set aside or reject) that links to the proposal or decision it led to; participants, including Iranians who need anonymity, can take part under a pseudonym. Details: docs/VTAIWAN-FOR-OSOS.md; case study: site/projects/taiwan-digital-democracy/.'
+  status: exploring
+  current: null
+  options:
+  - id: four-stage-polis
+    name: A. Four-stage page per problem with a self-hosted Polis map
+    summary: Each problem page shows Raised (owner, due date), Opinions (embedded self-hosted Polis, 10-20 plain seed statements), Reflection (written synthesis, two weeks of comments) and Outcome. Polis exports are imported into Git as opinion claims.
+    pros:
+    - Opinion groups and common ground across groups, the part that made vTaiwan work for Uber
+    - Reuses an open-source tool (AGPL) already trialled locally
+    - Results land in Git as claims with sources
+    cons:
+    - A server to run and secure (about €9-17 a month)
+    - Polis must be checked to run with no login and resist ballot stuffing
+    - Maps say little under about 30 voters
+    state: idea
+  - id: git-statements
+    name: B. Agree/disagree statements stored in Git
+    summary: No Polis. Each problem has a statements.yml with agree / disagree / pass counts from a small no-account form; new statements are pre-moderated; a script computes shares and flags broad agreement.
+    pros:
+    - No new server
+    - Everything reviewable and versioned in Git
+    - Stores counts only, so little to leak
+    cons:
+    - No per-person votes, so no opinion groups
+    - Ballot stuffing harder to detect
+    - Home-made code to maintain
+    state: idea
+  - id: written-rounds
+    name: C. Facilitated written rounds (ORID), Polis later
+    summary: 'vTaiwan''s ORID method by hand: facts, written reactions and positions through the moderated queue for two weeks, a facilitator''s synthesis, and the owner''s outcome. A Polis step is added when a problem draws enough people. Recommended start in the design note.'
+    pros:
+    - Almost no build cost
+    - Works with tens of people
+    - Safe for pseudonymous participants over Tor
+    - Tests the accountable answer first
+    cons:
+    - Does not scale
+    - The synthesis can bias the result
+    - Less engaging than voting
+    state: idea

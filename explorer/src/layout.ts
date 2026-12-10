@@ -7,7 +7,7 @@ export function layoutFocus(ids: string[], hub: string | null, narrow: boolean):
   const ring = ids.filter((i) => i !== hub), n = ring.length;
   if (hub) pos.set(hub, { x: 0, y: 0, side: 1 });
   if (hub && n > 8) { // many things inside: two columns, the node in the middle, labels outward; rows never touch
-    const half = Math.ceil(n / 2), row = narrow ? 40 : 46, X = narrow ? 120 : 185;
+    const half = Math.ceil(n / 2), row = narrow ? 42 : 52, X = narrow ? 120 : 185;
     ring.forEach((id, i) => {
       const side = i < half ? 1 : -1, j = i < half ? i : i - half, cnt = i < half ? half : n - half;
       pos.set(id, { x: side * X, y: (j - (cnt - 1) / 2) * row, side });

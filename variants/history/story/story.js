@@ -2,7 +2,7 @@
   var el = H.el, S = H.svg;
   var ART = {
     // 1: newspaper -> head with a picture in a thought bubble
-    c1: function () { return '<rect class="sfill" x="20" y="35" width="90" height="110" rx="6"/><rect class="sacc" x="30" y="46" width="70" height="22" rx="3"/><path class="sline" d="M30 82h70M30 96h70M30 110h50M30 124h60"/><path class="sline" d="M122 90h42"/><path class="sline" d="M156 82l10 8-10 8"/><circle class="sfill" cx="230" cy="105" r="30"/><path class="sline" d="M200 150c0-22 60-22 60 0"/><circle class="sfill" cx="262" cy="42" r="30"/><circle class="sfill" cx="246" cy="76" r="5"/><circle class="sfill" cx="238" cy="88" r="3"/><path class="sred" d="M246 50l12-10 8 10 10-14"/><text class="st" x="206" y="14">picture in the head</text>'; },
+    c1: function () { return '<rect class="sfill" x="20" y="35" width="90" height="110" rx="6"/><rect class="sacc" x="30" y="46" width="70" height="22" rx="3"/><path class="sline" d="M30 82h70M30 96h70M30 110h50M30 124h60"/><path class="sline" d="M122 90h42"/><path class="sline" d="M156 82l10 8-10 8"/><circle class="sfill" cx="230" cy="105" r="30"/><path class="sline" d="M200 150c0-22 60-22 60 0"/><circle class="sfill" cx="262" cy="42" r="30"/><circle class="sfill" cx="246" cy="76" r="5"/><circle class="sfill" cx="238" cy="88" r="3"/><path class="sred" d="M246 50l12-10 8 10 10-14"/><text class="st" x="190" y="164">picture in the head</text>'; },
     // 2: opinion leader passing a message, with a small shield
     c2: function () { return '<circle class="sfill" cx="50" cy="90" r="24"/><path class="sline" d="M76 90h42"/><circle class="sacc" cx="145" cy="90" r="22"/><path class="sline" d="M168 78l40-32M168 90h42M168 102l40 32"/><circle class="sfill" cx="228" cy="42" r="14"/><circle class="sfill" cx="232" cy="90" r="14"/><circle class="sfill" cx="228" cy="138" r="14"/><path class="sgrn" d="M278 56l24 8v22c0 18-14 28-24 32-10-4-24-14-24-32V64z"/><text class="st" x="22" y="140">media</text><text class="st" x="108" y="136">trusted person</text><text class="st" x="246" y="30">shield</text>'; },
     // 3: funnel with filters
@@ -41,8 +41,7 @@
     var host = el("div");
     main.appendChild(el("h1", {text: "How ideas about propaganda developed"}));
     main.appendChild(el("p", {class: "lead", text: "A story in six short chapters, from the 1920s to today. Use the arrow keys or the buttons."}));
-    var toggle = el("button", {class: "hbtn", type: "button", onclick: function () { script = !script; render(); }});
-    main.appendChild(el("p", {}, toggle));
+    main.appendChild(el("p", {}, el("a", {class: "linkbtn", href: "/en/#/osos/wlf-propaganda"}, "Back to the first case")));
     main.appendChild(host);
     function people(c) {
       var seen = {}, ul = el("ul", {class: "people", "aria-label": "Key people and works"});
@@ -66,8 +65,7 @@
       return box;
     }
     function render() {
-      host.textContent = ""; toggle.textContent = script ? "Back to the story" : "Script view (for a video)";
-      if (script) { host.appendChild(renderScript()); return; }
+      host.textContent = "";
       var c = CH[i], stage = el("div", {class: "stage"});
       var dots = el("div", {class: "dots", role: "group", "aria-label": "Chapters"});
       CH.forEach(function (_, n) { dots.appendChild(el("button", {type: "button", "aria-label": "Chapter " + (n + 1) + ": " + CH[n].title, "aria-current": n === i ? "true" : "false", class: n < i ? "done" : "", onclick: function () { go(n); }}, String(n + 1))); });
@@ -85,6 +83,7 @@
       (c.now ? d.wlf_builds_on.concat([]) : c.ids).forEach(function (id) { evs.appendChild(H.eventCard(d, d.by[id], null, "h3")); });
       if (c.now) { evs.insertBefore(el("p", {class: "src", text: "Our paper cites these works from the history:"}), evs.firstChild); }
       det.appendChild(evs); body.appendChild(det);
+      stage.appendChild(el("div", {class: "nav"}, el("button", {class: "btn ghost", type: "button", disabled: i === 0 ? "" : null, onclick: function () { go(i - 1); }}, "Back"), el("button", {class: "btn", type: "button", disabled: i === CH.length - 1 ? "" : null, onclick: function () { go(i + 1); }}, "Next chapter")));
       stage.appendChild(el("article", {class: "card chap"}, art, body));
       stage.appendChild(el("div", {class: "nav"}, el("button", {class: "btn ghost", type: "button", disabled: i === 0 ? "" : null, onclick: function () { go(i - 1); }}, "Back"), el("button", {class: "btn", type: "button", disabled: i === CH.length - 1 ? "" : null, onclick: function () { go(i + 1); }}, "Next chapter")));
       stage.appendChild(el("p", {class: "hint", text: "Tip: left and right arrow keys move between chapters."}));
