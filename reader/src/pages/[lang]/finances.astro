@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Finances from '../../components/Finances.astro';
+import { finances, LANGS, SITE } from '../../lib/data.mjs';
+import { ui } from '../../lib/ui.mjs';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang }, props: { lang } })); }
+const { lang } = Astro.props;
+const F = ui(lang).fin;
+const s = finances.settings || {};
+const en = lang === 'fa' ? { lang: 'en', dir: 'ltr' } : {};
+---
+<Base title={F.title} lang={lang} desc={F.desc} place="progress" slug="finances" path="/finances/">
+  <main id="main" class="finpage" data-pagefind-body>
+    <span hidden data-pagefind-filter="kind:finances"></span>
+    <h1 data-pagefind-weight="10">{F.title}</h1>
+    <p class="lead">{F.intro}</p>
+    {lang === 'fa' && <p class="more">{F.note}</p>}
+    <dl class="fin-set">
+      <div><dt>{F.rate}</dt><dd dir="ltr">{s.author_hourly_rate != null ? s.author_hourly_rate + (s.currency ? ' ' + s.currency + '/h' : '') : <span class="fin-ng">{F.notGiven}</span>}</dd></div>
+      <div><dt>{F.currency}</dt><dd dir="ltr">{s.currency || <span class="fin-ng">{F.notGiven}</span>}</dd></div>
+    </dl>
+    <div class="fin-set"><div><dt>{F.role}</dt><dd>{s.role || F.notGiven}</dd></div></div>
+    {s.currency_note && <p class="more">{F.curNote.replace('{n}', s.currency_note)}</p>}
+    {s.calculation ? <><h2>{F.calcTitle}</h2><p dir="ltr">{F.calc.replaceAll('{m}', s.calculation.contract_monthly).replaceAll('{h}', s.calculation.hours_per_week).replaceAll('{hm}', s.calculation.hours_per_month).replaceAll('{r}', s.calculation.rate)}</p><p class="more">{F.costNote}</p></> : s.author_hourly_rate == null && <p class="more">{F.rate}: {F.ratePlain}</p>}
+    <h2>{F.how}</h2>
+    <p {...en}>{finances.method}</p>
+    <p class="more">{F.hoursNote} {F.ledger}: <code>site/finances/</code></p>
+    {finances.projects.length === 0 && <p class="placeholder">{F.none}</p>}
+    {finances.projects.length > 1 && <ul class="fin-toc">{finances.projects.map((p) => <li><a href={`#fin-${p.slug}`}>{p.title}</a></li>)}</ul>}
+    {finances.projects.map((p) => <Finances project={p} lang={lang} settings={s} />)}
+  </main>
+</Base>

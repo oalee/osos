@@ -1,0 +1,9 @@
+# Finance settings (docs/DESIGN.md section 10). Only the author fills these in. null means "not given yet"; nothing here is guessed.
+# The author's contract: a monthly amount for a number of hours per week. The hourly rate is derived from it:
+#   rate = contract_monthly / (contract_hours_per_week x 52 / 12)
+role: "R&D"
+contract_monthly: 5600
+contract_hours_per_week: 40
+currency: EUR
+currency_note: "assumed EUR (to be confirmed)"   # the author did not state the currency; remove this line once confirmed
+author_hourly_rate: null     # leave null to derive from the contract; a number here overrides it

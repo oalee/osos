@@ -376,3 +376,86 @@
     state: ready
     url: null
     screenshot: null
+- id: O-009
+  area: Explorer
+  title: 'Map: one thing in the middle, its connections around'
+  goal: Show how one project or idea connects (the platform itself by default), and go into detail by clicking. Not for the
+    history of science.
+  status: exploring
+  current:
+    option: centred
+    by: coordinator
+  options:
+  - id: centred
+    name: Centred on one item
+    summary: The chosen item (OSOS by default) in the middle; connected items in a ring by kind; click one to make it the
+      centre.
+    pros:
+    - Shows connections of exactly what you look at
+    - Same view for project, idea, claim
+    cons:
+    - Only one step of connections at a time
+    state: building
+  - id: centred-two-rings
+    name: Two rings
+    summary: Like the centred map, with a faint second ring of what the neighbours connect to.
+    pros:
+    - More context
+    cons:
+    - Busier
+    state: idea
+  - id: hubs
+    name: 'Hubs: what the site has'
+    summary: 'Current first screen: projects and kinds of content with counts.'
+    pros:
+    - Overview of the site
+    cons:
+    - Not about one item
+    state: ready
+    url: https://ososcience.duckdns.org/explore/#/map
+    screenshot: map-a.png
+- id: O-010
+  area: Education
+  title: How ideas in a field developed over time
+  goal: 'A regular person sees how thinking about a topic (first: propaganda) developed: who introduced what, who challenged
+    it, what replaced what, and where today''s research (the WLF paper) fits.'
+  status: exploring
+  current:
+    option: story
+    by: coordinator
+  options:
+  - id: story
+    name: Story in chapters
+    summary: A narrated sequence of short chapter cards (1920s mass media → wartime → the internet → bots and AI → our paper),
+      each with a picture, two sentences and "go deeper".
+    pros:
+    - Easiest for anyone
+    - Works as a video script
+    cons:
+    - Linear; hides parallel schools
+    state: building
+  - id: river
+    name: River of schools
+    summary: Time left to right; each school of thought is a lane; events sit on lanes; arrows show builds-on and challenges.
+    pros:
+    - Shows parallel schools and conflicts
+    cons:
+    - Needs care on phones
+    state: building
+  - id: family-tree
+    name: Family tree of works
+    summary: 'Key works as a tree by citations: each work shows what it built on and who built on it.'
+    pros:
+    - Grounded in sources
+    cons:
+    - Feels academic
+    state: building
+  - id: lanes-now
+    name: Current timeline (lanes)
+    summary: The existing propaganda timeline on the topic page.
+    pros:
+    - Exists
+    cons:
+    - Dense; mixed with other views
+    state: ready
+    url: https://ososcience.duckdns.org/en/wiki-propaganda/

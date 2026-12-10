@@ -1,0 +1,10 @@
+# Public profile of a person. Everything shown is generated from the record (Git, the graph, the finance ledger) except `about`.
+# A person may use a pseudonym: display_name is the only name published; a real name never goes in this file (the privacy gate blocks personal names).
+# `show` lets the person choose what the page shows. Set a field to false to hide it. Nothing hidden here is published in api/people.json.
+id: maintainer
+display_name: "OSOS maintainer"
+pseudonym: false          # true for a person who works under a pseudonym (planned for Iranian contributors)
+role: "R&D"
+about: null               # the person writes this; empty means "not written yet"
+projects: [osos, wlf-propaganda]
+show: {role: true, about: true, projects: true, commits: true, pages: true, records: true, hours: true, finances: true}

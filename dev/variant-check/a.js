@@ -37,7 +37,7 @@ const sizes = { desktop: { width: 1366, height: 768 }, phone: { width: 375, heig
       await p.screenshot({ path: `/out/shot-${name}-${scheme}-paper.png` });
       // task 5: next proposal and the finances link
       await click(last().locator('.next-btn'));
-      ok(/label/i.test(await last().innerText()) && await last().locator('.next-btn[href="/en/finances/"]').count() === 1, tag + ' t5 next proposal + finances link');
+      ok(/label/i.test(await last().innerText()) && await last().locator('.next-btn[href$="/en/finances/"]').count() === 1, tag + ' t5 next proposal + finances link');
       // connections of propaganda (map)
       await p.goto(BASE + '#/propaganda/propaganda~map'); await p.waitForSelector('svg.map');
       ok(await p.locator('svg.map .node').count() >= 3, tag + ' map renders');

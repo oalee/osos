@@ -38,9 +38,10 @@
  {
   "time": "2026-12-10T18:31:39+01:00",
   "who": "builder-finances",
-  "status": "running",
+  "status": "closed",
   "ticket": "j1",
-  "what": "Public finances (rate 32.31 EUR/h), then public profile page"
+  "what": "Public finances (rate 32.31 EUR/h), then public profile page",
+  "ended": "2026-12-10T18:33:50+01:00"
  },
  {
   "time": "2026-12-10T18:31:39+01:00",
@@ -55,5 +56,20 @@
   "status": "done",
   "what": "Wrote the workbench user stories; dashboard checked against them: mostly fails",
   "link": "doc:dashboard/STORIES.md"
+ },
+ {
+  "time": "2026-12-10T18:33:03+01:00",
+  "who": "builder-history",
+  "status": "running",
+  "ticket": "O-010",
+  "what": "History of ideas: story, river, family tree variants"
+ },
+ {
+  "time": "2026-12-10T18:33:50+01:00",
+  "who": "builder-finances",
+  "status": "done",
+  "ticket": "j1",
+  "what": "Finances page (32.31 EUR/h, hours estimated from Git) and maintainer profile page built; not yet live",
+  "link": "doc:dev/shots/finances-dark.png"
  }
 ]

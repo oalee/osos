@@ -1,0 +1,41 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { people, LANGS } from '../../../../lib/data.mjs';
+import { ui } from '../../../../lib/ui.mjs';
+export function getStaticPaths() { return LANGS.flatMap((lang) => people.map((p) => ({ params: { lang, id: p.id }, props: { lang, p } }))); }
+const { lang, p } = Astro.props;
+const P = ui(lang).ppl;
+const en = lang === 'fa' ? { lang: 'en', dir: 'ltr' } : {};
+const h1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
+const total = (k) => p.projects.reduce((a, x) => a + (x[k] || 0), 0);
+---
+<Base title={p.display_name} lang={lang} desc={P.desc} place="take" slug="people" path={`/people/${p.id}/`}>
+  <main id="main" class="finpage" data-pagefind-body>
+    <span hidden data-pagefind-filter="kind:person"></span>
+    <p class="kind">{P.crumb}</p>
+    <h1 data-pagefind-weight="10" {...en}>{p.display_name}</h1>
+    <p class="lead">{P.intro}</p>
+    {lang === 'fa' && <p class="more">{P.note}</p>}
+    {p.pseudonym && <p class="more">{P.pseudo}</p>}
+    <dl class="fin-set">
+      {p.role && <div><dt>{P.role}</dt><dd dir="ltr">{p.role}</dd></div>}
+    </dl>
+    <h2>{P.about}</h2>
+    {p.about ? <p set:html={p.about.replace(/&/g, '&amp;').replace(/</g, '&lt;')} /> : <p><span class="fin-ng">{P.aboutNone}</span></p>}
+    {p.projects.length > 0 && <>
+      <h2>{P.projects}</h2>
+      <div class="fin-wrap"><table class="fin-t">
+        <thead><tr><th scope="col">{P.project}</th>{p.projects[0].commits !== undefined && <th scope="col" class="n">{P.commits}</th>}{p.projects[0].pages !== undefined && <th scope="col" class="n">{P.pages}</th>}{p.projects[0].records && <th scope="col">{P.records}</th>}{p.projects[0].hours_estimate !== undefined && <th scope="col" class="n">{P.hours}</th>}</tr></thead>
+        <tbody>{p.projects.map((x) => <tr>
+          <th scope="row" lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{x.page ? <a href={`/${lang}/${x.page}/`}>{x.title}</a> : x.title}</th>
+          {x.commits !== undefined && <td class="n">{x.commits ?? '–'}</td>}
+          {x.pages !== undefined && <td class="n">{x.pages}</td>}
+          {x.records && <td>{Object.keys(x.records).length ? Object.entries(x.records).map(([k, n]) => `${P.recKinds[k] || k}: ${n}`).join(', ') : P.none}</td>}
+          {x.hours_estimate !== undefined && <td class="n">{h1(x.hours_estimate)} <span class="fin-est">{P.est}</span></td>}
+        </tr>)}</tbody>
+        <tfoot><tr><th scope="row">{ui(lang).fin.total}</th>{p.projects[0].commits !== undefined && <td class="n">{total('commits')}</td>}{p.projects[0].pages !== undefined && <td class="n">{total('pages')}</td>}{p.projects[0].records && <td></td>}{p.projects[0].hours_estimate !== undefined && <td class="n">{h1(total('hours_estimate'))} <span class="fin-est">{P.est}</span></td>}</tr></tfoot>
+      </table></div>
+    </>}
+    {p.finances && <p><a href={`/${lang}/finances/`}>{P.finance} ›</a></p>}
+  </main>
+</Base>

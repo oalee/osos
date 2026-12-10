@@ -1,0 +1,9 @@
+# Ledger for project "wlf-propaganda". Edit by hand; tools/finances.py validates it and writes api/finances.json.
+# One line per cost per month. amount: null means "not given yet" (never guess). kind: subscription | server | hours | other.
+# Hours are NOT written here: tools/finances.py estimates them from Git history into wlf-propaganda.hours.yml.
+project: wlf-propaganda
+title: Woman Life Freedom propaganda research
+page: wlf-overview
+entries:
+  - {date: "2026-12-01", kind: subscription, item: "Claude subscription (shared with other projects)", amount: null, currency: null, period: month, source: "not given yet; the author states the real price", estimate: false}
+  - {date: "2026-12-01", kind: server, item: "Home server electricity and internet (shared)", amount: null, currency: null, period: month, source: "not given yet; the author states the real cost", estimate: false}
