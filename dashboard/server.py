@@ -183,7 +183,7 @@ def answer_question(d):
 
 
 # ---- options (try & compare) ----
-ACTIONS = ("use", "more", "drop", "other")
+ACTIONS = ("use", "more", "drop", "other", "undo")
 
 
 def option_action(d):
@@ -198,6 +198,8 @@ def option_action(d):
     item = next((x for x in data if x.get("id") == item_id), None)
     if item is None:
         raise BadRequest("unknown item id")
+    if action == "undo":
+        return undo_option(item_id, clean_text(d.get("option"), "option", False), header, data, item)
     opt = None
     if action != "other":
         oid = clean_text(d.get("option"), "option", True)
@@ -211,11 +213,42 @@ def option_action(d):
         entry["note"] = note
     item.setdefault("feedback", []).append(entry)
     if action == "use":
+        entry["prev"] = {"current": item.get("current"), "status": item.get("status")}
         item["current"] = {"option": opt["id"], "by": "author"}
         item["status"] = "picked"
         acts = read_activity()
         acts.append({"time": now_str(), "who": "author", "what": f"chose {opt.get('name', opt['id'])} for {item.get('title', item_id)}", "status": "done"})
         atomic_write(P("activity"), json.dumps(acts, indent=2, ensure_ascii=False) + "\n")
+    write_questions(header, data, "options")
+    return {"ok": True}
+
+
+def undo_option(item_id, oid, header, data, item):
+    """Take back the author's latest click on this item (or on one option of it).
+    Nothing is deleted: the click is marked undone and an undo entry is added."""
+    fb = item.get("feedback") or []
+    target = None
+    for e in reversed(fb):
+        if e.get("action") in ("undo", "other") or e.get("undone"):
+            continue
+        if oid and e.get("option") != oid:
+            continue
+        target = e
+        break
+    if target is None:
+        raise BadRequest("nothing to undo")
+    target["undone"] = True
+    if target.get("action") == "use":
+        prev = target.get("prev") or {}
+        if prev.get("current"):
+            item["current"] = prev["current"]
+        else:
+            item.pop("current", None)
+        item["status"] = prev.get("status") or "open"
+    fb.append({"date": now_str(), "action": "undo", "option": target.get("option"), "of": target.get("action")})
+    acts = read_activity()
+    acts.append({"time": now_str(), "who": "author", "what": f"took back '{target.get('action')}' on {target.get('option')} for {item.get('title', item_id)}", "status": "done"})
+    atomic_write(P("activity"), json.dumps(acts, indent=2, ensure_ascii=False) + "\n")
     write_questions(header, data, "options")
     return {"ok": True}
 

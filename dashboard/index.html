@@ -721,10 +721,22 @@ function renderArch() {
 
 const BY = { agent: "the agent", fable: "Fable", author: "you" };
 function optState(item, o) {
-  const fb = (item.feedback || []).filter(f => f.option === o.id);
+  const fb = (item.feedback || []).filter(f => f.option === o.id && !f.undone && f.action !== "undo");
   return fb.length ? fb[fb.length - 1].action : null;
 }
-async function sendOpt(body) { try { await api("/api/option", body); document.activeElement && document.activeElement.blur(); await load(true); } catch (e) { alert(e.message); } }
+const OPT_DONE = { use: "Now in use", more: "Asked for more like this", drop: "Dropped", other: "Idea sent", undo: "Taken back" };
+async function sendOpt(body) {
+  try {
+    await api("/api/option", body); document.activeElement && document.activeElement.blur(); await load(true);
+    if (body.action !== "other") optToast(OPT_DONE[body.action] || "Saved", body.action === "undo" ? null : () => sendOpt({ item: body.item, option: body.option, action: "undo" }));
+  } catch (e) { alert(e.message); }
+}
+function optToast(msg, undo) {
+  let t = document.getElementById("opttoast"); if (t) t.remove();
+  t = h("div", { id: "opttoast", role: "status", style: "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:var(--fg,#222);color:var(--bg,#fff);padding:10px 16px;border-radius:8px;display:flex;gap:14px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.25)" },
+    h("span", {}, msg), undo ? h("button", { type: "button", style: "background:transparent;color:inherit;border:1px solid currentColor;border-radius:6px;padding:4px 12px;font:inherit;font-weight:600;cursor:pointer", onclick: () => { t.remove(); undo(); } }, "Undo") : null);
+  document.body.append(t); setTimeout(() => t.isConnected && t.remove(), 8000);
+}
 function enlarge(src, name) {
   const d = clear($("#dlg")); d.classList.add("big");
   d.append(h("div", { class: "row" }, h("h3", { id: "dlg-title", style: "flex:1" }, name), h("button", { class: "btn small", type: "button", onclick: () => d.close() }, "Close")), h("img", { src: src, alt: "Screenshot of " + name }));
@@ -736,7 +748,7 @@ function tile(item, o) {
   const thumb = src ? h("button", { type: "button", class: "thumb", "aria-label": "Enlarge screenshot of " + o.name, onclick: () => enlarge(src, o.name) }, h("img", { src, alt: "Screenshot of " + o.name }),
       inUse ? h("span", { class: "inuse" }, "In use \u2014 picked by " + (BY[item.current.by] || item.current.by)) : null)
     : h("div", { class: "thumb none s-" + (o.state === "building" ? "prog" : "todo") }, h("span", { style: "font-size:1.5rem" }, o.state === "building" ? "Being built" : "No screenshot yet"), inUse ? h("span", { class: "inuse" }, "In use \u2014 picked by " + (BY[item.current.by] || item.current.by)) : null);
-  const btn = (label, action, extra) => h("button", { type: "button", class: "btn small" + (st === action ? " on" : ""), "aria-pressed": String(st === action), onclick: () => sendOpt({ item: item.id, option: o.id, action }) }, label);
+  const btn = (label, action, extra) => h("button", { type: "button", class: "btn small" + (st === action ? " on" : ""), "aria-pressed": String(st === action), onclick: () => sendOpt({ item: item.id, option: o.id, action: st === action ? "undo" : action }), title: st === action ? "Click again to take it back" : "" }, label);
   const fbTxt = { use: "You chose this", more: "You asked for more like this", drop: "You dropped this" }[st];
   return h("article", { class: "tile" + (inUse ? " use" : "") + (dropped ? " dropped" : "") },
     thumb,
@@ -746,11 +758,12 @@ function tile(item, o) {
       (o.reason || o.why || o.sources) ? h("details", { class: "why" }, h("summary", {}, "Why?"), h("p", { style: "margin:6px 0;font-size:.8125rem" }, o.reason || o.why || ""), o.sources ? h("ul", { class: "plain small" }, [].concat(o.sources).map(s => h("li", {}, /^(https?:|doc:|docs\/)/.test(s) ? linkEl({ label: s, url: s }) : s))) : null) : null,
       fbTxt ? h("div", { class: "fb" }, fbTxt) : null,
       h("div", { class: "acts" }, o.url ? h("a", { class: "btn small", href: o.url, target: "_blank", rel: "noopener" }, "Try it \u2197") : null,
-        h("button", { type: "button", class: "btn small primary", disabled: inUse, onclick: () => sendOpt({ item: item.id, option: o.id, action: "use" }) }, inUse ? "In use" : "Use this"), btn("More like this", "more"), btn("Drop", "drop"))));
+        (inUse && item.current.by === "author" ? h("button", { type: "button", class: "btn small", title: "Go back to what was in use before", onclick: () => sendOpt({ item: item.id, option: o.id, action: "undo" }) }, "Undo pick")
+          : h("button", { type: "button", class: "btn small primary", disabled: inUse, onclick: () => sendOpt({ item: item.id, option: o.id, action: "use" }) }, inUse ? "In use" : "Use this")), btn("More like this", "more"), btn("Drop", "drop"))));
 }
 function renderTry() {
   const v = clear($("#v-try")), items = D.options || [];
-  v.append(h("h2", {}, "Try & compare"), h("p", { class: "lead" }, "Options to look at side by side. One click per option; nothing waits for you, the agent keeps going with the one in use."));
+  v.append(h("h2", {}, "Try & compare"), h("p", { class: "lead" }, "Options to look at side by side. Open each with \u201cTry it\u201d first. Every click can be taken back: click the same button again, or press Undo. Nothing waits for you; the agent keeps going with the one in use."));
   if (!items.length) v.append(h("p", { class: "muted" }, "No items yet."));
   items.forEach(item => {
     const ta = h("textarea", { id: "oth-" + item.id, maxlength: 5000, placeholder: "Another idea? Write it here.", "aria-label": "Other idea for " + item.title, value: state.drafts["o" + item.id] || "", oninput: e => state.drafts["o" + item.id] = e.target.value });
