@@ -5,7 +5,7 @@ import { animateNodes } from "sigma/utils";
 import { EdgeArrowProgram, EdgeLineProgram } from "sigma/rendering";
 import { KG, kindColor, kindLabel, cap, LINK_OUT } from "./data";
 import { View } from "./view";
-import { layoutFocus } from "./layout";
+import { layoutFocus, layoutOverview } from "./layout";
 
 interface Props {
   g: KG; view: View; dark: boolean; selected: string | null; pulse: string[]; pulseKey: number; resetKey: string;
@@ -94,12 +94,13 @@ export function GraphCanvas(p: Props) {
       hovered.current = node; box.current!.style.cursor = "pointer";
       const vn = P.current.view.nodes.find((x) => x.id === node), n = P.current.g.nodes.get(node);
       const d = s.getNodeDisplayData(node)!, v = s.framedGraphToViewport({ x: d.x, y: d.y });
-      place(vn?.chip ? vn.title : n?.title ?? node, vn?.chip ? "Click to show them" : kindLabel(n?.kind ?? "") + (n?.status ? " · " + cap(n.status) : "") + (vn && vn.kids ? " · click to go inside" : ""), v);
+      place(vn?.chip ? vn.title : n?.title ?? node, vn?.chip ? "Click to show them" : n?.kind === "area" ? n.summary + " Click to open." : kindLabel(n?.kind ?? "") + (n?.status ? " · " + cap(n.status) : "") + (vn && vn.kids ? " · click to go inside" : ""), v);
       s.refresh({ skipIndexation: true });
     });
     s.on("leaveNode", () => { hovered.current = null; box.current!.style.cursor = ""; setTip(null); s.refresh({ skipIndexation: true }); });
     s.on("enterEdge", ({ edge, event }) => {
-      const t = graph.getEdgeAttribute(edge, "ltype") as string | undefined;
+      const t = graph.getEdgeAttribute(edge, "ltype") as string | undefined, tp = graph.getEdgeAttribute(edge, "tip") as string | undefined;
+      if (tp) { place(graph.getNodeAttribute(graph.source(edge), "full") + " and " + graph.getNodeAttribute(graph.target(edge), "full"), tp, event); return; }
       if (t) place(LINK_OUT[t] ?? t, graph.getNodeAttribute(graph.source(edge), "full") + " → " + graph.getNodeAttribute(graph.target(edge), "full"), event);
     });
     s.on("leaveEdge", () => setTip(null));
@@ -136,16 +137,16 @@ export function GraphCanvas(p: Props) {
   function sync() {
     const cur = sg.current; if (!cur) return;
     const { s, g: graph } = cur, q = P.current, kg = q.g, v = q.view, nar = narrow();
-    const pos = layoutFocus(v.ids, v.at, nar);
+    const pos = v.at ? layoutFocus(v.ids, v.at, nar) : layoutOverview(v.nodes, nar);
     const keep = new Set(v.ids);
     for (const id of graph.nodes()) if (!keep.has(id) && !fx.current.fade.has(id)) fx.current.fade.set(id, 0);
     for (const id of v.ids) if (fx.current.fade.has(id)) { fx.current.fade.delete(id); }
     for (const vn of v.nodes) {
       const isHub = vn.id === v.at;
-      const size = (nar ? 0.8 : 1) * (isHub ? 26 : vn.chip ? 8 : v.at ? (vn.kids ? 14 : vn.level >= 4 ? 7 : 10) : 24);
+      const size = (nar ? 0.8 : 1) * (isHub ? 26 : vn.chip ? 8 : v.at ? (vn.kids ? 14 : vn.level >= 4 ? 7 : 10) : Math.min(34, 16 + Math.sqrt(vn.kids) * 1.6));
       const base = vn.chip ? (q.dark ? "#8b95a8" : "#8590a2") : kindColor(vn.kind, q.dark);
       const attrs = {
-        label: trunc(vn.title, nar ? 15 : 30) + (vn.kids && !isHub ? "  · " + vn.kids : ""), full: vn.title, level: vn.level, size, color: base, base, hub: isHub,
+        label: trunc(vn.title, nar ? 15 : v.at ? 30 : 28) + (vn.kids && !isHub ? "  · " + vn.kids : ""), full: vn.title, level: vn.level, size, color: base, base, hub: isHub,
         side: pos.get(vn.id)!.side, zIndex: isHub ? 3 : 1, chip: !!vn.chip,
       };
       if (graph.hasNode(vn.id)) graph.mergeNodeAttributes(vn.id, attrs);
@@ -157,11 +158,16 @@ export function GraphCanvas(p: Props) {
     graph.clearEdges();
     const tree = q.dark ? "#566075" : "#b4bac6";
     for (const vn of v.nodes) { const h = v.parent.get(vn.id); if (h) graph.addEdgeWithKey("t:" + h + ">" + vn.id, h, vn.id, { size: 1.6, color: tree, zIndex: 0 }); }
+    for (const e of v.edges) {
+      graph.addEdgeWithKey("o:" + e.from + ">" + e.to, e.from, e.to, { size: Math.min(5, 1 + Math.sqrt(e.n) * 0.6), color: q.dark ? "#6b7690" : "#aab1c0", zIndex: 1, tip: e.tip });
+    }
     for (const l of kg.links) {
+      if (v.edges.length) break;
       if (!keep.has(l.from) || !keep.has(l.to) || !CROSS[l.type]) continue;
       if (l.from === v.at || l.to === v.at) continue;
       graph.addEdgeWithKey("x:" + l.from + ">" + l.to + ":" + l.type, l.from, l.to, { size: 2, type: "arrow", color: CROSS[l.type], ltype: l.type, zIndex: 1 });
     }
+    s.setSetting("stagePadding", v.at ? (nar ? 85 : 135) : 70);
     const xs = [...pos.values()].map((a) => a.x), ys = [...pos.values()].map((a) => a.y);
     const pad = 30;
     s.setCustomBBox({ x: [Math.min(...xs) - pad, Math.max(...xs) + pad], y: [Math.min(...ys) - pad, Math.max(...ys) + pad] });

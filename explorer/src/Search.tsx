@@ -29,7 +29,7 @@ export function GlobalSearch({ data }: { data: Data }) {
   const [open, setOpen] = useState(false);
   const [act, setAct] = useState(0);
   const ref = useRef<HTMLInputElement>(null);
-  const all = useMemo(() => [...data.g.nodes.values()], [data]);
+  const all = useMemo(() => [...data.g.nodes.values()].filter((n) => n.kind !== "area"), [data]);
   const res = useMemo(() => {
     const r = searchNodes(all, q, 40), by = new Map<string, GNode[]>();
     for (const n of r) by.set(n.kind, [...(by.get(n.kind) ?? []), n]);

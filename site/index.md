@@ -16,10 +16,10 @@ Knowledge is more trustworthy when anyone can see how it was made, and more usef
 ::::{grid} 1 1 2 4
 
 :::{card}
-:link: what-is-science.md
-**Start with the basics**
+:link: wiki/wiki-propaganda.md
+**See an idea explained**
 
-What science is, then open science and open source. Plain words, five minutes each.
+Propaganda in plain words first. Then go deeper wherever you want more.
 :::
 
 :::{card}

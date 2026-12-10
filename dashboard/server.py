@@ -132,8 +132,8 @@ def new_ticket(d):
 
 
 # ---- questions ----
-def read_questions():
-    p = P("questions")
+def read_questions(key="questions"):
+    p = P(key)
     text = p.read_text(encoding="utf-8") if p.exists() else ""
     header = []
     for line in text.splitlines():
@@ -145,10 +145,10 @@ def read_questions():
     return "\n".join(header).rstrip() + "\n\n", data
 
 
-def write_questions(header, data):
+def write_questions(header, data, key="questions"):
     body = yaml.dump(data, Dumper=Dumper, sort_keys=False, allow_unicode=True, width=10000, default_flow_style=None)
     body = re.sub(r"\n(- id:)", r"\n\n\1", body)
-    atomic_write(P("questions"), header + body)
+    atomic_write(P(key), header + body)
 
 
 def answer_question(d):
@@ -174,6 +174,50 @@ def answer_question(d):
     q["answer"] = {"choice": choice, "note": note, "date": now_str()}
     write_questions(header, data)
     return {"ok": True}
+
+
+# ---- options (try & compare) ----
+ACTIONS = ("use", "more", "drop", "other")
+
+
+def option_action(d):
+    if "options" not in CFG:
+        raise BadRequest("options not configured")
+    item_id = clean_text(d.get("item"), "item", True)
+    action = d.get("action")
+    if action not in ACTIONS:
+        raise BadRequest("unknown action")
+    note = clean_text(d.get("note"), "note", action == "other")
+    header, data = read_questions("options")
+    item = next((x for x in data if x.get("id") == item_id), None)
+    if item is None:
+        raise BadRequest("unknown item id")
+    opt = None
+    if action != "other":
+        oid = clean_text(d.get("option"), "option", True)
+        opt = next((o for o in item.get("options") or [] if o.get("id") == oid), None)
+        if opt is None:
+            raise BadRequest("unknown option id")
+    entry = {"date": now_str(), "action": action}
+    if opt:
+        entry["option"] = opt["id"]
+    if note:
+        entry["note"] = note
+    item.setdefault("feedback", []).append(entry)
+    if action == "use":
+        item["current"] = {"option": opt["id"], "by": "author"}
+        item["status"] = "picked"
+        acts = read_activity()
+        acts.append({"time": now_str(), "who": "author", "what": f"chose {opt.get('name', opt['id'])} for {item.get('title', item_id)}", "status": "done"})
+        atomic_write(P("activity"), json.dumps(acts, indent=2, ensure_ascii=False) + "\n")
+    write_questions(header, data, "options")
+    return {"ok": True}
+
+
+def read_options():
+    if "options" not in CFG or not P("options").exists():
+        return []
+    return read_questions("options")[1]
 
 
 # ---- instructions ----
@@ -266,6 +310,7 @@ def status():
                    "new_project_statuses": (CFG.get("new_project") or {}).get("statuses", ["idea", "proposal", "active"])},
         "statuses": STATUSES,
         "questions": qs,
+        "options": read_options(),
         "instructions": ins,
         "plan": plan,
         "architecture": read_yaml("architecture"),
@@ -309,6 +354,7 @@ def new_project(d):
 
 ROUTES = {
     "/api/project/new": new_project,
+    "/api/option": option_action,
     "/api/answer": answer_question,
     "/api/instruction": add_instruction,
     "/api/instruction/status": set_instruction,
@@ -335,6 +381,13 @@ class Handler(BaseHTTPRequestHandler):
             with LOCK:
                 s = status()
             self._json(200, s["questions"] if path == "/api/questions" else s)
+        elif path.startswith("/shots/") and "shots_dir" in CFG:
+            name = path[len("/shots/"):]
+            f = (P("shots_dir") / name).resolve() if re.fullmatch(r"[A-Za-z0-9._-]+", name) else None
+            types = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml"}
+            if f is None or P("shots_dir") not in f.parents or not f.is_file() or f.suffix.lower() not in types:
+                return self.send_error(404)
+            self._send(200, f.read_bytes(), types[f.suffix.lower()])
         elif path in ("/", "/index.html"):
             self._send(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
         else:

@@ -29,5 +29,7 @@
       "active"
     ],
     "note": "Saved in Git working copy; goes live with the next publish."
-  }
+  },
+  "options": "dev/options.yml",
+  "shots_dir": "dev/shots"
 }

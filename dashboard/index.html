@@ -127,29 +127,91 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .road.mini .box{padding:10px}
 .road.mini h3{font-size:.875rem}
 @media (max-width:700px){.road{flex-direction:column;overflow:visible}.ph{max-width:none;flex-basis:auto}.ph .mark u{display:none}}
+/* try */
+.item{margin-bottom:24px}
+.item h3{font-size:1.25rem;display:block;margin:0}
+.item .goal{margin:4px 0 16px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card)}
+.tile.use{border:2px solid var(--done)}
+.tile.dropped{opacity:.6}
+.thumb{display:block;position:relative;aspect-ratio:16/10;background:color-mix(in srgb,var(--c,var(--todo)) 10%,var(--bg));border:0;padding:0;width:100%;cursor:zoom-in;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.thumb.none{aspect-ratio:16/6;cursor:default;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--muted);font-weight:600}
+.thumb .inuse{position:absolute;left:10px;top:10px;background:var(--done);color:var(--card);border-radius:999px;padding:3px 12px;font-size:.8125rem;font-weight:700}
+.tbody{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tbody h4{font-size:1.0625rem}
+.pc{display:grid;grid-template-columns:1fr;gap:2px;font-size:.8125rem;margin:0;padding:0;list-style:none}
+.pc li::before{font-weight:700;margin-right:6px}
+.pc .pro::before{content:"+";color:var(--done)}
+.pc .con::before{content:"\2212";color:var(--blocked)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.acts .btn.on{background:color-mix(in srgb,var(--accent) 16%,var(--card));border-color:var(--accent)}
+.other{display:flex;gap:10px;margin-top:16px;align-items:flex-end;flex-wrap:wrap}
+.other textarea{flex:1;min-width:220px;min-height:48px}
+.fb{font-size:.75rem;color:var(--muted)}
+dialog.big{max-width:min(1100px,96vw);padding:12px}
+dialog.big img{width:100%;height:auto;display:block;border-radius:8px}
 /* arch */
-.archwrap{overflow-x:auto}
-svg.arch{width:100%;height:auto;display:block;min-width:560px}
-svg.arch text{fill:var(--text);font-family:system-ui,sans-serif}
-svg.arch .node rect{fill:color-mix(in srgb,var(--c) 14%,var(--card));stroke:var(--c);stroke-width:2.5}
-svg.arch .node.center rect{fill:color-mix(in srgb,var(--c) 26%,var(--card));stroke-width:4}
-svg.arch .node{cursor:pointer}
-svg.arch .node:hover rect,svg.arch .node:focus-visible rect,svg.arch .node.sel rect{stroke:var(--accent);stroke-width:5}
-svg.arch .node:focus-visible{outline:none}
-svg.arch .nm{font-size:22px;font-weight:700}
-svg.arch .st{font-size:16px;font-weight:700;fill:var(--c)}
-svg.arch .el{font-size:15px;fill:var(--muted);paint-order:stroke;stroke:var(--card);stroke-width:5px}
-svg.arch .edge{stroke:var(--muted);stroke-width:2;fill:none}
-svg.arch marker path{fill:var(--muted)}
+.s-idea{--c:var(--todo)}
+.archlayout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.archside{position:sticky;top:12px}
+.archstage{position:relative;display:grid;gap:48px}
+.archstage svg.lines{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.band{position:relative;z-index:1;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px 16px}
+.band>h3{font-size:.9375rem;margin:0 0 2px}
+.band>p{margin:0 0 12px;color:var(--muted);font-size:.8125rem}
+.cards{display:grid;gap:10px}
+.cards.p{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.cards.t{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+.cardbtn{text-align:left;position:relative;background:color-mix(in srgb,var(--c) 9%,var(--card));border:1px solid var(--border);border-left:5px solid var(--c);border-radius:10px;padding:0;display:flex;flex-direction:column;transition:opacity .15s}
+.cmain{background:none;border:0;color:inherit;text-align:left;cursor:pointer;padding:8px 10px;display:flex;flex-direction:column;gap:3px;width:100%;flex:1;border-radius:10px}
+.cardbtn a.open{align-self:flex-start;margin:0 10px 8px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 9px;font-size:.75rem;font-weight:700;text-decoration:none;display:inline-flex;gap:6px;background:var(--card)}
+.cardbtn a.open:hover{background:var(--accent);color:var(--accent-text)}
+.cardbtn a.open .ul{font-weight:500;color:inherit;opacity:.85}
+.cardbtn:hover{border-color:var(--accent);border-left-color:var(--c)}
+.cardbtn .nm{font-weight:700;font-size:.9375rem;line-height:1.25}
+.cardbtn .who{font-size:.75rem;color:var(--muted);line-height:1.3}
+.cardbtn .stt{font-size:.75rem;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.03em}
+.cardbtn.t .nm{font-size:.8125rem}
+.cardbtn.sel{outline:3px solid var(--accent);outline-offset:1px}
+.cardbtn.hl{border-color:var(--accent);border-left-color:var(--c)}
+.archstage.active .cardbtn:not(.hl):not(.sel){opacity:.5}
+.sub{grid-column:1/-1;font-size:.8125rem;font-weight:700;color:var(--muted);margin-top:6px;padding-top:8px;border-top:1px dashed var(--border)}
+.cc{margin-top:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 16px}
+.cc h3{font-size:.875rem;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--border);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:.8125rem;font-weight:600;cursor:pointer}
+.chip:hover,.chip.sel{border-color:var(--accent)}
+.chip.sel{outline:2px solid var(--accent)}
+svg.lines path.ln{fill:none;stroke:var(--muted);stroke-width:1.5;opacity:.35}
+svg.lines path.ln.hi{stroke:var(--accent);stroke-width:3;opacity:1}
+svg.lines.active path.ln:not(.hi){opacity:.07}
+svg.flows{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+svg.flows path.fl{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:7 5}
+svg.flows marker path{fill:var(--accent)}
+svg.flows text{font:600 12px system-ui,sans-serif;fill:var(--text);paint-order:stroke;stroke:var(--card);stroke-width:5px;text-anchor:middle}
+.togglebar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.togglebar label{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer}
+.togglebar input{width:18px;height:18px;accent-color:var(--accent)}
+.archmobile{display:none}
 .archlist li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
-.legend-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.archlist h4{margin:16px 0 4px;font-size:.9375rem}
+.legend-row{display:flex;gap:14px;flex-wrap:wrap}
 .hint{color:var(--muted);font-size:.875rem}
+.ovp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+@media (max-width:1180px){.archlayout{grid-template-columns:minmax(0,1fr)}.archside{position:static;order:-1}}
+@media (max-width:760px){.archstage,.archside-d{display:none}.archmobile{display:block}.togglebar .flowt{display:none}.ovp{grid-template-columns:1fr 1fr}}
+details.mp{border:1px solid var(--border);border-left:5px solid var(--c);border-radius:10px;background:var(--card);margin-bottom:8px;padding:0}
+details.mp summary{cursor:pointer;padding:10px 12px;display:flex;flex-direction:column;gap:2px;list-style:none}
+details.mp summary::-webkit-details-marker{display:none}
+details.mp .body{padding:0 12px 12px}
 </style>
 </head>
 <body>
 <header class="top">
   <h1 id="title">Dev dashboard</h1>
-  <span class="pill" id="hdrq" style="--c:var(--prog)">0 open questions</span>
+  <a class="pill" id="hdrq" href="#ask" style="--c:var(--prog);text-decoration:none">0 need you</a>
   <span class="sp"></span>
   <span class="meta" id="refreshed" aria-live="off">Loading...</span>
   <button class="btn small" id="themebtn" type="button"></button>
@@ -157,6 +219,7 @@ svg.arch marker path{fill:var(--muted)}
 <nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
 <main>
   <section class="view" id="v-overview" role="tabpanel" aria-labelledby="t-overview"></section>
+  <section class="view" id="v-try" role="tabpanel" aria-labelledby="t-try"></section>
   <section class="view" id="v-ask" role="tabpanel" aria-labelledby="t-ask"></section>
   <section class="view" id="v-instructions" role="tabpanel" aria-labelledby="t-instructions">
     <h2>Instructions</h2>
@@ -218,7 +281,7 @@ const clear = e => { while (e.firstChild) e.removeChild(e.firstChild); return e;
 
 let D = null, lastKey = "";
 const state = { tab: "overview", archSel: null, editing: new Set(), drafts: {}, phase: "", q: "" };
-const TABS = [["overview","Overview"],["ask","Ask me"],["instructions","Instructions"],["tickets","Tickets"],["roadmap","Roadmap"],["architecture","Architecture"],["activity","Activity"]];
+const TABS = [["overview","Overview"],["try","Try & compare"],["instructions","Instructions"],["tickets","Tickets"],["roadmap","Roadmap"],["architecture","Architecture"],["activity","Activity"]];
 const SK = { "To do":"todo", "In progress":"prog", "Paused":"paused", "Blocked":"blocked", "Done":"done" };
 const COLS = ["To do","In progress","Paused","Blocked","Done"];
 
@@ -281,51 +344,118 @@ const statusPill = s => h("span", { class: "pill s-" + SK[s] }, s);
 function show(label, id) { return h("button", { class: "btn small", type: "button", onclick: () => go(id) }, label); }
 function go(tab) { location.hash = "#" + tab; }
 
-/* ---- architecture svg ---- */
-const BW = 210, BH = 72;
-function archSvg(compact) {
-  const A = D.architecture || { nodes: [], edges: [] }, N = A.nodes || [];
-  if (!N.length) return h("p", { class: "muted" }, "No architecture data.");
-  const pos = {}; N.forEach(n => pos[n.id] = { x: n.x ?? 0, y: n.y ?? 0 });
-  const W = Math.max(...N.map(n => pos[n.id].x + BW)) + 20, H = Math.max(...N.map(n => pos[n.id].y + BH)) + 20;
-  const svg = h("svg:svg", { class: "arch", viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": "Architecture diagram. The same content is listed below the diagram." },
-    h("svg:defs", {}, h("svg:marker", { id: "ah" + (compact ? "c" : ""), viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: "auto-start-reverse" }, h("svg:path", { d: "M0 0L10 5L0 10z" }))));
-  const ctr = id => ({ x: pos[id].x + BW / 2, y: pos[id].y + BH / 2 });
-  const clip = (c, d, m) => { const t = Math.min(BW / 2 / Math.abs(d.x || 1e-9), BH / 2 / Math.abs(d.y || 1e-9)); return { x: c.x + d.x * t + d.x * m, y: c.y + d.y * t + d.y * m }; };
-  (A.edges || []).forEach(([a, b, label]) => {
-    if (!pos[a] || !pos[b]) return;
-    const ca = ctr(a), cb = ctr(b), d = { x: cb.x - ca.x, y: cb.y - ca.y }, len = Math.hypot(d.x, d.y) || 1, u = { x: d.x / len, y: d.y / len };
-    const p1 = clip(ca, u, 0), p2 = clip(cb, { x: -u.x, y: -u.y }, 0.012);
-    svg.append(h("svg:line", { class: "edge", x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, "marker-end": `url(#ah${compact ? "c" : ""})` }));
-    if (!compact && label) svg.append(h("svg:text", { class: "el", x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 - 4, "text-anchor": "middle" }, label));
-  });
-  N.forEach(n => {
-    const p = pos[n.id];
-    const g = h("svg:g", { class: `node s-${n.status}${n.center ? " center" : ""}${state.archSel === n.id ? " sel" : ""}`, tabindex: 0, role: "button",
-      "aria-label": `${n.name}, ${n.status}. ${n.desc || ""}`, transform: `translate(${p.x} ${p.y})`,
-      onclick: () => selectNode(n.id, compact), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectNode(n.id, compact); } } },
-      h("svg:rect", { width: BW, height: BH, rx: 12 }),
-      h("svg:text", { class: "nm", x: 14, y: 31 }, n.name),
-      h("svg:text", { class: "st", x: 14, y: 55 }, n.status.toUpperCase()));
-    svg.append(g);
-  });
-  return h("div", { class: "archwrap" }, svg);
-}
-function selectNode(id, fromOverview) { state.archSel = id; if (fromOverview) go("architecture"); else renderArch(); }
+/* ---- architecture (layers) ---- */
+const ARCH = () => D.architecture || {};
+const archNodes = () => ARCH().nodes || [];
+const nodeById = id => archNodes().find(n => n.id === id);
+const inLayer = l => archNodes().filter(n => n.layer === l);
+const usedBy = id => inLayer("platform").filter(p => (p.uses || []).includes(id));
 function related(n) {
   const kws = [n.name, ...(n.keywords || [])].map(k => String(k).toLowerCase());
   return D.plan.filter(r => { const t = (r.step + " " + r.note).toLowerCase(); return kws.some(k => new RegExp("(^|[^a-z0-9])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)").test(t)); });
 }
+function orderedTech() {
+  const seen = new Set(), out = [];
+  inLayer("platform").forEach(p => (p.uses || []).forEach(u => { if (!seen.has(u) && nodeById(u)) { seen.add(u); out.push(nodeById(u)); } }));
+  const shared = inLayer("tech").filter(n => !seen.has(n.id));
+  return { used: out, shared };
+}
+const openLink = n => n.url ? h("a", { class: "open", href: n.url, target: "_blank", rel: "noopener", title: n.url_label || n.url, "aria-label": "Open " + n.name + (n.url_label ? " (" + n.url_label + ")" : "") + " in a new tab" }, "Open \u2197") : null;
+const archCard = (n, kind, onclick) => h("div", { class: `cardbtn ${kind} s-${n.status}`, "data-id": n.id, "data-url": n.url || "" },
+  h("button", { type: "button", class: "cmain", "aria-pressed": String(state.archSel === n.id), onclick },
+    h("span", { class: "nm" }, n.name), kind === "p" ? h("span", { class: "who" }, n.for || "") : null, h("span", { class: "stt" }, n.status)), openLink(n));
+const platCard = n => archCard(n, "p"), techCard = n => archCard(n, "t");
+let stageEl = null;
+function archHL() {
+  if (!stageEl) return;
+  const id = state.archHover || state.archSel, n = id && nodeById(id), set = new Set();
+  if (n) { set.add(id); if (n.layer === "platform") (n.uses || []).forEach(u => set.add(u)); else usedBy(id).forEach(p => set.add(p.id)); }
+  stageEl.classList.toggle("active", set.size > 1);
+  stageEl.querySelectorAll(".cardbtn").forEach(b => { b.classList.toggle("hl", set.has(b.dataset.id) && b.dataset.id !== id); b.classList.toggle("sel", b.dataset.id === state.archSel); b.firstChild.setAttribute("aria-pressed", String(b.dataset.id === state.archSel)); });
+  const svg = stageEl.querySelector("svg.lines"); svg.classList.toggle("active", set.size > 1);
+  svg.querySelectorAll("path.ln").forEach(p => p.classList.toggle("hi", set.size > 1 && set.has(p.dataset.p) && set.has(p.dataset.t) && (p.dataset.p === id || p.dataset.t === id)));
+}
+function archLines() {
+  if (!stageEl || !stageEl.offsetParent) return;
+  const svg = stageEl.querySelector("svg.lines"), fsvg = stageEl.querySelector("svg.flows"), box = stageEl.getBoundingClientRect();
+  while (svg.firstChild) svg.removeChild(svg.firstChild); while (fsvg.firstChild) fsvg.removeChild(fsvg.firstChild);
+  fsvg.append(h("svg:defs", {}, h("svg:marker", { id: "fa", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" }, h("svg:path", { d: "M0 0L10 5L0 10z" }))));
+  const R = id => { const e = stageEl.querySelector(`.cardbtn[data-id="${id}"]`); if (!e) return null; const r = e.getBoundingClientRect(); return { l: r.left - box.left, r: r.right - box.left, t: r.top - box.top, b: r.bottom - box.top }; };
+  inLayer("platform").forEach(p => (p.uses || []).forEach(u => {
+    const a = R(p.id), b = R(u); if (!a || !b) return;
+    const x1 = (a.l + a.r) / 2, y1 = a.b, x2 = (b.l + b.r) / 2, y2 = b.t, d = Math.max(20, (y2 - y1) / 2);
+    svg.append(h("svg:path", { class: "ln", d: `M${x1} ${y1}C${x1} ${y1 + d},${x2} ${y2 - d},${x2} ${y2}`, "data-p": p.id, "data-t": u }));
+  }));
+  if (state.archFlows) (ARCH().flows || []).forEach(([f, to, label]) => {
+    const a = R(f), b = R(to); if (!a || !b) return;
+    const c1 = { x: (a.l + a.r) / 2, y: (a.t + a.b) / 2 }, c2 = { x: (b.l + b.r) / 2, y: (b.t + b.b) / 2 };
+    const dx = c2.x - c1.x, dy = c2.y - c1.y, k = Math.min((a.r - a.l) / 2 / (Math.abs(dx) || 1e-9), (a.b - a.t) / 2 / (Math.abs(dy) || 1e-9));
+    const k2 = Math.min((b.r - b.l) / 2 / (Math.abs(dx) || 1e-9), (b.b - b.t) / 2 / (Math.abs(dy) || 1e-9));
+    const p1 = { x: c1.x + dx * k, y: c1.y + dy * k }, p2 = { x: c2.x - dx * k2 * 1.04, y: c2.y - dy * k2 * 1.04 };
+    fsvg.append(h("svg:path", { class: "fl", d: `M${p1.x} ${p1.y}L${p2.x} ${p2.y}`, "marker-end": "url(#fa)" }));
+    fsvg.append(h("svg:text", { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 - 4 }, label));
+  });
+  archHL();
+}
+function selectArch(id) { state.archSel = state.archSel === id ? null : id; archHL(); renderArchPanel(); }
+function archStage() {
+  const A = ARCH(), L = A.layers || [], { used, shared } = orderedTech();
+  const band = (l, kids) => h("section", { class: "band", "aria-label": l.name }, h("h3", {}, l.name), h("p", {}, l.desc || ""), kids);
+  const ev = { onclick: e => { if (e.target.closest("a.open")) return; const b = e.target.closest(".cardbtn"); if (b) selectArch(b.dataset.id); },
+    ondblclick: e => { const b = e.target.closest(".cardbtn"); if (b && b.dataset.url) window.open(b.dataset.url, "_blank", "noopener"); },
+    onmouseover: e => { const b = e.target.closest(".cardbtn"); const id = b ? b.dataset.id : null; if (id !== state.archHover) { state.archHover = id; archHL(); } },
+    onmouseleave: () => { state.archHover = null; archHL(); },
+    onfocusin: e => { const b = e.target.closest(".cardbtn"); if (b) { state.archHover = b.dataset.id; archHL(); } },
+    onfocusout: () => { state.archHover = null; archHL(); } };
+  const [lp, lt, li] = ["platform", "tech", "infra"].map(id => L.find(x => x.id === id) || { id, name: id });
+  stageEl = h("div", { class: "archstage", ...ev }, h("svg:svg", { class: "lines", "aria-hidden": "true" }), h("svg:svg", { class: "flows", "aria-hidden": "true" }),
+    band(lp, h("div", { class: "cards p" }, inLayer("platform").map(platCard))),
+    band(lt, h("div", { class: "cards t" }, used.map(techCard), shared.length ? [h("div", { class: "sub" }, "Shared by all platforms"), shared.map(techCard)] : null)),
+    band(li, h("div", { class: "cards t" }, inLayer("infra").map(techCard))));
+  return stageEl;
+}
+function ccBand() {
+  const cc = ARCH().crosscutting || [];
+  return h("div", { class: "cc" }, h("h3", {}, "Applies to every layer"), h("div", { class: "chips" }, cc.map((c, i) => h("button", { type: "button", class: "chip" + (state.archSel === "cc" + i ? " sel" : ""), title: c.desc,
+    onclick: () => { state.archSel = state.archSel === "cc" + i ? null : "cc" + i; archHL(); document.querySelectorAll(".chip").forEach((x, j) => x.classList.toggle("sel", state.archSel === "cc" + j)); renderArchPanel(); } }, c.name))));
+}
+function nodeBtn(n) { return h("button", { type: "button", class: "btn small", style: "margin:0 6px 6px 0", onclick: () => { state.archSel = n.id; archHL(); renderArchPanel(); } }, n.name, " · ", n.status); }
+function renderArchPanel() {
+  const box = document.querySelector("#archpanel"); if (!box) return; clear(box);
+  const id = state.archSel, A = ARCH();
+  if (id && id.startsWith("cc")) { const c = (A.crosscutting || [])[+id.slice(2)]; if (c) { box.append(h("h3", {}, c.name), h("p", {}, c.desc), h("p", { class: "hint" }, "A rule that applies to every platform, technology and piece of infrastructure.")); return; } }
+  const n = id && nodeById(id);
+  if (!n) { box.append(h("h3", {}, "Details"), h("p", { class: "hint" }, "Select a platform, technology or infrastructure item. A platform highlights the technology it uses; a technology highlights the platforms that use it."),
+    h("ul", { class: "plain small" }, (A.layers || []).map(l => h("li", {}, h("b", {}, l.name), h("br"), l.desc)))); return; }
+  const layer = ((A.layers || []).find(l => l.id === n.layer) || {}).name || n.layer, rel = related(n);
+  box.append(h("h3", { style: "font-size:1.125rem" }, n.name, h("span", { class: "pill s-" + n.status }, n.status)), h("p", { class: "muted small", style: "margin:2px 0 10px" }, layer),
+    n.for ? h("p", { style: "margin:0 0 6px" }, h("b", {}, "For: "), n.for) : null, h("p", { style: "margin:0 0 10px" }, n.desc));
+  if (n.url) box.append(h("p", { style: "margin:0 0 12px" }, h("a", { class: "btn primary", href: n.url, target: "_blank", rel: "noopener" }, "Open \u2197" + (n.url_label ? " " + n.url_label : ""))));
+  if (n.uses && n.uses.length) box.append(h("h4", { style: "margin:8px 0 6px" }, "Uses"), h("div", {}, n.uses.map(nodeById).filter(Boolean).map(nodeBtn)));
+  const ub = n.layer === "tech" ? usedBy(n.id) : [];
+  if (n.layer === "tech") box.append(h("h4", { style: "margin:8px 0 6px" }, "Used by"), ub.length ? h("div", {}, ub.map(nodeBtn)) : h("p", { class: "muted small", style: "margin:0" }, "Shared by all platforms (no single platform)."));
+  box.append(h("h4", { style: "margin:8px 0 6px" }, "Related tickets"), rel.length ? h("ul", { class: "plain small" }, rel.slice(0, 8).map(r => h("li", {}, statusPill(r.status), " ", h("span", { class: "muted" }, r.id + " "), r.step)), rel.length > 8 ? h("li", { class: "muted" }, `+ ${rel.length - 8} more`) : null) : h("p", { class: "muted small", style: "margin:0" }, "No ticket mentions this yet."));
+}
+function archMobile() {
+  return h("div", { class: "archmobile" }, inLayer("platform").map(p => h("details", { class: "mp s-" + p.status },
+    h("summary", {}, h("span", { class: "nm", style: "font-weight:700" }, p.name), h("span", { class: "stt", style: "color:var(--c);font-weight:700;font-size:.75rem;text-transform:uppercase" }, p.status), h("span", { class: "muted small" }, "For: " + (p.for || ""))),
+    h("div", { class: "body" }, h("p", { style: "margin:0 0 8px" }, p.desc), h("b", { class: "small" }, "Uses"),
+      h("ul", { class: "plain small" }, (p.uses || []).map(nodeById).filter(Boolean).map(n => h("li", {}, n.name + " ", h("span", { class: "pill s-" + n.status }, n.status))))))));
+}
+function archPlatformsCompact() {
+  return h("div", { class: "ovp" }, inLayer("platform").map(n => archCard(n, "p", () => { state.archSel = n.id; go("architecture"); })));
+}
+window.addEventListener("resize", () => archLines());
 
 /* ---- views ---- */
 function renderHeader() {
   $("#title").textContent = D.config.title; document.title = D.config.title;
   const n = openQs().length;
-  const p = $("#hdrq"); p.textContent = n + (n === 1 ? " open question" : " open questions");
+  const p = $("#hdrq"); p.textContent = n ? `${n} need${n === 1 ? "s" : ""} you` : "Nothing needs you"; p.title = "Questions that need an account or money";
   p.style.setProperty("--c", n ? "var(--prog)" : "var(--done)");
   const tabs = $("#tabs"); clear(tabs);
   TABS.forEach(([id, label]) => tabs.append(h("button", { role: "tab", id: "t-" + id, "aria-selected": String(state.tab === id), "aria-controls": "v-" + id, tabindex: state.tab === id ? 0 : -1, onclick: () => go(id), onkeydown: tabKey },
-    label, id === "ask" ? h("span", { class: "badge" + (n ? "" : " zero"), "aria-label": n + " open" }, n) : null)));
+    label)));
 }
 function tabKey(e) {
   const i = TABS.findIndex(t => t[0] === state.tab); let j = i;
@@ -342,8 +472,8 @@ function renderOverview() {
     D.config.new_project ? h("button", { class: "btn primary", type: "button", onclick: openProject }, "+ Open a project") : null));
   const stat = (num, lbl, c) => h("div", { class: "card stat " + (c || "") }, h("div", { class: "num", style: c ? "color:var(--c)" : "" }, num), h("div", { class: "lbl" }, lbl));
   v.append(h("div", { class: "grid stats" },
-    h("div", { class: "card stat" }, h("div", { class: "num" }, qs.length), h("div", { class: "lbl" }, qs.length === 1 ? "question needs you" : "questions need you"),
-      h("div", { style: "margin-top:10px" }, h("button", { class: "btn primary small", type: "button", onclick: () => go("ask") }, qs.length ? "Answer questions" : "Open Ask me"))),
+    h("div", { class: "card stat" }, h("div", { class: "num" }, qs.length), h("div", { class: "lbl" }, qs.length === 1 ? "needs you (account or money)" : "need you (account or money)"),
+      h("div", { style: "margin-top:10px" }, h("button", { class: "btn primary small", type: "button", onclick: () => go("ask") }, qs.length ? "Answer" : "Open"))),
     stat(cnt("In progress"), "in progress", "s-prog"), stat(cnt("Blocked"), "blocked", "s-blocked"), stat(cnt("To do"), "to do", "s-todo"), stat(cnt("Done"), "done", "s-done")));
   // architecture + tickets
   const prog = P.filter(r => r.status === "In progress"), blocked = P.filter(r => r.status === "Blocked");
@@ -352,13 +482,13 @@ function renderOverview() {
     prog.length ? h("ul", { class: "plain" }, prog.slice(0, 5).map(r => h("li", {}, h("span", { class: "muted small" }, r.id + " "), r.step)), prog.length > 5 ? h("li", { class: "muted small" }, `+ ${prog.length - 5} more on the board`) : null) : h("p", { class: "muted small" }, "Nothing in progress."),
     blocked.length ? [h("h4", { style: "margin:12px 0 4px" }, "Blocked"), h("ul", { class: "plain" }, blocked.slice(0, 3).map(r => h("li", {}, h("span", { class: "muted small" }, r.id + " "), r.step)), blocked.length > 3 ? h("li", { class: "muted small" }, `+ ${blocked.length - 3} more on the board`) : null)] : null);
   v.append(h("div", { class: "grid ov2" },
-    h("div", { class: "card" }, h("h3", {}, "Architecture", show("Details", "architecture")), archSvg(true), h("p", { class: "hint", style: "margin:8px 0 0" }, "Colour and label show status: live, trial or planned. Click a box for details.")), tk));
+    h("div", { class: "card" }, h("h3", {}, "Platforms", h("button", { class: "btn small", type: "button", onclick: () => go("architecture") }, "See all layers ›")), archPlatformsCompact(), h("p", { class: "hint", style: "margin:10px 0 0" }, "Each platform shows its status. Open Architecture for the technology and infrastructure behind it.")), tk));
   // roadmap strip
   v.append(h("div", { class: "card", style: "margin-top:20px" }, h("h3", {}, "Roadmap", show("Details", "roadmap")), roadmap(order, cur, true)));
   // needs you + activity
   const act = [...D.activity].sort((a, b) => String(b.time).localeCompare(String(a.time))).slice(0, 4);
   v.append(h("div", { class: "grid ov3" },
-    h("div", { class: "card" }, h("h3", {}, "Needs your answer", show("Ask me", "ask")),
+    h("div", { class: "card" }, h("h3", {}, "Needs you (account or money)", show("Answer", "ask")),
       qs.length ? h("ul", { class: "plain" }, qs.slice(0, 4).map(q => h("li", {}, h("span", { class: "muted small" }, q.id + " " + (q.area || "") + ": "), q.question))) : h("p", { class: "muted" }, "No open questions.")),
     h("div", { class: "card" }, h("h3", {}, "Latest activity", show("All activity", "activity")),
       act.length ? h("ul", { class: "plain" }, act.map(actItem)) : h("p", { class: "muted" }, "No agent activity recorded yet."),
@@ -385,26 +515,72 @@ function renderRoadmap() {
 }
 
 function renderArch() {
-  const v = clear($("#v-architecture")), A = D.architecture || { nodes: [], edges: [] }, N = A.nodes || [];
-  const sel = N.find(n => n.id === state.archSel);
-  v.append(h("h2", {}, "Architecture"), h("p", { class: "lead" }, "Everything is saved into one Git record; the public site and tools are built from it."),
-    h("div", { class: "legend-row" }, ["live","trial","planned"].map(s => h("span", { class: "pill s-" + s }, s))), h("div", { class: "card" }, archSvg(false)));
-  const nm = id => (N.find(n => n.id === id) || {}).name || id;
-  if (sel) {
-    const rel = related(sel);
-    v.append(h("div", { class: "card", style: "margin-top:20px" }, h("h3", {}, sel.name, h("span", { class: "pill s-" + sel.status }, sel.status)), h("p", {}, sel.desc),
-      h("h4", {}, "Related tickets"), rel.length ? h("ul", { class: "plain" }, rel.map(r => h("li", {}, statusPill(r.status), " ", h("span", { class: "muted small" }, r.id + " "), r.step))) : h("p", { class: "muted small" }, "No ticket mentions this yet.")));
-  } else v.append(h("p", { class: "hint", style: "margin-top:12px" }, "Select a box to see details and related tickets."));
-  v.append(h("div", { class: "card", style: "margin-top:20px" }, h("h3", {}, "As a list"), h("ul", { class: "plain archlist" }, N.map(n => {
-    const out = (A.edges || []).filter(e => e[0] === n.id).map(e => nm(e[1])), inn = (A.edges || []).filter(e => e[1] === n.id).map(e => nm(e[0]));
+  const v = clear($("#v-architecture")), A = ARCH();
+  v.append(h("h2", {}, "Architecture"), h("p", { class: "lead" }, "Ten connected platforms, the technology behind them, and where it runs."));
+  if (!archNodes().length) { v.append(h("p", { class: "muted" }, "No architecture data.")); return; }
+  const cb = h("input", { type: "checkbox", id: "flowtog", checked: !!state.archFlows, onchange: e => { state.archFlows = e.target.checked; archLines(); } });
+  v.append(h("div", { class: "togglebar" }, h("span", { class: "legend-row" }, ["live", "trial", "planned", "idea"].map(s => h("span", { class: "pill s-" + s }, s))),
+    h("label", { class: "flowt", for: "flowtog" }, cb, "Show data flow")));
+  const panel = h("aside", { class: "card archside archside-d", id: "archpanel", "aria-live": "polite" });
+  v.append(h("div", { class: "archlayout" }, h("div", {}, archStage(), ccBand(), archMobile()), panel));
+  renderArchPanel();
+  const nm = id => (nodeById(id) || {}).name || id;
+  const grp = l => h("div", {}, h("h4", { style: "margin:16px 0 4px" }, l.name), h("ul", { class: "plain archlist" }, inLayer(l.id).map(n => {
+    const uses = (n.uses || []).map(nm), by = l.id === "tech" ? usedBy(n.id).map(p => p.name) : [];
     return h("li", {}, h("b", {}, n.name), h("span", { class: "pill s-" + n.status }, n.status), h("span", {}, n.desc),
-      (out.length || inn.length) ? h("span", { class: "muted small" }, [inn.length ? "Receives from: " + inn.join(", ") + ". " : "", out.length ? "Sends to: " + out.join(", ") + "." : ""]) : null);
-  }))));
+      n.for ? h("span", { class: "muted small" }, "For: " + n.for + ". ") : null, uses.length ? h("span", { class: "muted small" }, "Uses: " + uses.join(", ") + ". ") : null,
+      l.id === "tech" ? h("span", { class: "muted small" }, by.length ? "Used by: " + by.join(", ") + "." : "Shared by all platforms.") : null);
+  })));
+  const flows = (A.flows || []).map(([f, t, lb]) => `${nm(f)} → ${nm(t)} (${lb})`);
+  v.append(h("div", { class: "card", style: "margin-top:20px" }, h("h3", {}, "As a list"), (A.layers || []).map(grp),
+    h("h4", { style: "margin:16px 0 4px" }, "Applies to every layer"), h("ul", { class: "plain archlist" }, (A.crosscutting || []).map(c => h("li", {}, h("b", {}, c.name), h("span", {}, c.desc)))),
+    flows.length ? [h("h4", { style: "margin:16px 0 4px" }, "Data flow between platforms"), h("ul", { class: "plain small" }, flows.map(f => h("li", {}, f)))] : null));
+  requestAnimationFrame(archLines);
+}
+
+const BY = { agent: "the agent", fable: "Fable", author: "you" };
+function optState(item, o) {
+  const fb = (item.feedback || []).filter(f => f.option === o.id);
+  return fb.length ? fb[fb.length - 1].action : null;
+}
+async function sendOpt(body) { try { await api("/api/option", body); document.activeElement && document.activeElement.blur(); await load(true); } catch (e) { alert(e.message); } }
+function enlarge(src, name) {
+  const d = clear($("#dlg")); d.classList.add("big");
+  d.append(h("div", { class: "row" }, h("h3", { id: "dlg-title", style: "flex:1" }, name), h("button", { class: "btn small", type: "button", onclick: () => d.close() }, "Close")), h("img", { src: src, alt: "Screenshot of " + name }));
+  d.addEventListener("close", () => d.classList.remove("big"), { once: true }); d.showModal();
+}
+function tile(item, o) {
+  const inUse = item.current && item.current.option === o.id, st = optState(item, o), dropped = st === "drop" && !inUse;
+  const shot = o.shot || o.screenshot, src = shot ? "/shots/" + encodeURIComponent(shot) : null;
+  const thumb = src ? h("button", { type: "button", class: "thumb", "aria-label": "Enlarge screenshot of " + o.name, onclick: () => enlarge(src, o.name) }, h("img", { src, alt: "Screenshot of " + o.name }),
+      inUse ? h("span", { class: "inuse" }, "In use \u2014 picked by " + (BY[item.current.by] || item.current.by)) : null)
+    : h("div", { class: "thumb none s-" + (o.state === "building" ? "prog" : "todo") }, h("span", { style: "font-size:1.5rem" }, o.state === "building" ? "Being built" : "No screenshot yet"), inUse ? h("span", { class: "inuse" }, "In use \u2014 picked by " + (BY[item.current.by] || item.current.by)) : null);
+  const btn = (label, action, extra) => h("button", { type: "button", class: "btn small" + (st === action ? " on" : ""), "aria-pressed": String(st === action), onclick: () => sendOpt({ item: item.id, option: o.id, action }) }, label);
+  const fbTxt = { use: "You chose this", more: "You asked for more like this", drop: "You dropped this" }[st];
+  return h("article", { class: "tile" + (inUse ? " use" : "") + (dropped ? " dropped" : "") },
+    thumb,
+    h("div", { class: "tbody" }, h("div", { class: "row", style: "justify-content:space-between;gap:8px" }, h("h4", {}, o.name), h("span", { class: "pill s-" + (["built", "ready", "picked"].includes(o.state) ? "done" : o.state === "building" ? "prog" : "todo") }, o.state)),
+      h("p", { class: "muted small", style: "margin:0" }, o.summary),
+      (o.pros || o.cons || []).length || (o.pros || []).length ? h("ul", { class: "pc" }, (o.pros || []).map(x => h("li", { class: "pro" }, x)), (o.cons || []).map(x => h("li", { class: "con" }, x))) : null,
+      fbTxt ? h("div", { class: "fb" }, fbTxt) : null,
+      h("div", { class: "acts" }, o.url ? h("a", { class: "btn small", href: o.url, target: "_blank", rel: "noopener" }, "Try it \u2197") : null,
+        h("button", { type: "button", class: "btn small primary", disabled: inUse, onclick: () => sendOpt({ item: item.id, option: o.id, action: "use" }) }, inUse ? "In use" : "Use this"), btn("More like this", "more"), btn("Drop", "drop"))));
+}
+function renderTry() {
+  const v = clear($("#v-try")), items = D.options || [];
+  v.append(h("h2", {}, "Try & compare"), h("p", { class: "lead" }, "Options to look at side by side. One click per option; nothing waits for you, the agent keeps going with the one in use."));
+  if (!items.length) v.append(h("p", { class: "muted" }, "No items yet."));
+  items.forEach(item => {
+    const ta = h("textarea", { id: "oth-" + item.id, maxlength: 5000, placeholder: "Another idea? Write it here.", "aria-label": "Other idea for " + item.title, value: state.drafts["o" + item.id] || "", oninput: e => state.drafts["o" + item.id] = e.target.value });
+    v.append(h("section", { class: "card item", "aria-label": item.title }, h("div", { class: "row", style: "justify-content:space-between" }, h("div", {}, h("div", { class: "muted small" }, item.area || ""), h("h3", {}, item.title)), h("span", { class: "pill s-" + (item.status === "picked" ? "done" : item.status === "dropped" ? "todo" : "prog") }, item.status)),
+      h("p", { class: "goal" }, item.goal), h("div", { class: "tiles" }, (item.options || []).map(o => tile(item, o))),
+      h("div", { class: "other" }, ta, h("button", { class: "btn", type: "button", onclick: () => { const note = ta.value; sendOpt({ item: item.id, action: "other", note }).then(() => { state.drafts["o" + item.id] = ""; }); } }, "Send idea"))));
+  });
 }
 
 function renderAsk() {
   const v = clear($("#v-ask")), qs = D.questions, open = qs.filter(q => q.status === "open"), ans = qs.filter(q => q.status === "answered");
-  v.append(h("h2", {}, "Ask me"), h("p", { class: "lead" }, open.length ? `${open.length} open. Pick an option, add a note if you want, then Save.` : "Nothing is waiting for you."));
+  v.append(h("h2", {}, "Needs you"), h("p", { class: "lead" }, open.length ? `${open.length} open. Only things that need your own account or money. Pick an option, add a note if you want, then Save.` : "Nothing is waiting for you."), h("p", {}, h("button", { class: "btn small", type: "button", onclick: () => go("overview") }, "\u2039 Back to overview")));
   open.forEach(q => v.append(qCard(q)));
   if (ans.length) {
     v.append(h("h3", { style: "margin:28px 0 8px" }, `Answered (${ans.length})`));
@@ -473,7 +649,7 @@ function renderTickets() {
 }
 function openTicket(r) {
   const d = clear($("#dlg"));
-  d.append(h("div", { class: "row" }, h("h3", { id: "dlg-title", style: "flex:1" }, r.id + ": " + r.step), h("button", { class: "btn small", type: "button", onclick: () => d.close() }, "Close")),
+  d.classList.remove("big"); d.append(h("div", { class: "row" }, h("h3", { id: "dlg-title", style: "flex:1" }, r.id + ": " + r.step), h("button", { class: "btn small", type: "button", onclick: () => d.close() }, "Close")),
     h("p", { class: "muted" }, "Phase: " + r.phase), h("p", {}, statusPill(r.status)), h("p", { style: "white-space:pre-wrap" }, r.note || "No note."),
     h("p", { class: "hint" }, "Change the status with the select on the card."));
   d.showModal();
@@ -505,7 +681,7 @@ function renderActivity() {
 }
 
 /* ---- orchestration ---- */
-const renderers = { overview: renderOverview, ask: renderAsk, tickets: renderTickets, roadmap: renderRoadmap, architecture: renderArch, activity: renderActivity, instructions: renderInstructions };
+const renderers = { overview: renderOverview, try: renderTry, ask: renderAsk, tickets: renderTickets, roadmap: renderRoadmap, architecture: renderArch, activity: renderActivity, instructions: renderInstructions };
 const busy = id => { const a = document.activeElement; return a && a !== document.body && $("#v-" + id).contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName); };
 function renderAll(force) {
   renderHeader();
@@ -513,11 +689,12 @@ function renderAll(force) {
   if (D.config) { }
 }
 function route() {
-  const t = location.hash.slice(1); state.tab = TABS.some(x => x[0] === t) ? t : "overview";
+  const t = location.hash.slice(1); state.tab = TABS.some(x => x[0] === t) || t === "ask" ? t : "overview";
   document.querySelectorAll("section.view").forEach(s => s.classList.toggle("on", s.id === "v-" + state.tab));
   if (D) renderHeader();
 }
 window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => requestAnimationFrame(archLines));
 route(); load(true); setInterval(() => load(false), 30000);
 </script>
 </body>

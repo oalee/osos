@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:32+0000\n"
+"POT-Creation-Date: 2026-12-10 17:16+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -81,6 +81,14 @@ msgstr ""
 "[پروپاگاندا در توییتر پیرامون زن، زندگی، آزادی](projects/wlf-propaganda/wlf-"
 "overview.md): تحلیلی از پروپاگاندا در توییتر فارسی که از یک پایان‌نامه‌ی "
 "کارشناسی ارشد سال ۲۰۲۳ در برابر چشم همه به مقاله بازنگری می‌شود."
+
+#. type: Bullet: '- '
+#: projects.md
+msgid ""
+"[AI dev workbench](projects/dev-dashboard/dev-dashboard.md): open-source "
+"software that helps people use AI to build software; the agent keeps working"
+" while a person answers its questions from one dashboard."
+msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

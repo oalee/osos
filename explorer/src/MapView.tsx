@@ -3,10 +3,12 @@ import { Data, KG, KIND_HINT, KIND_PLURAL, VersionEntry, ancestors, cap, kindLab
 import { go, href } from "./router";
 import { GraphCanvas } from "./GraphCanvas";
 import { Dot, Panel } from "./Panel";
+import { OverviewCards, OverviewIslands } from "./Overview";
 import { Timeline } from "./Timeline";
 import { useDark } from "./theme";
 import { Filters, atFor, computeView, kidsOf, passes } from "./view";
 
+const short = (t: string) => { const c = t.replace(/\s+/g, " ").trim(); if (c.length <= 110) return c; const i = c.lastIndexOf(" ", 107); return c.slice(0, i > 60 ? i : 107).replace(/[\s,;:(]+$/, "") + "…"; };
 type P = Record<string, string | null | undefined>;
 const STORE = "osos.explorer.map";
 
@@ -27,7 +29,8 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
   const at = resolveId(g, params.get("at"));
   const sel = resolveId(g, params.get("sel"));
   const grp = params.get("grp") ?? "", pg = +(params.get("pg") ?? 0) || 0;
-  const cur: P = { at, sel, grp, pg: pg ? String(pg) : "", tech: tech ? "1" : "", works: works ? "" : "0", v: sha };
+  const variant = ["a", "b", "c"].includes(params.get("variant") ?? "") ? params.get("variant")! : "a";
+  const cur: P = { variant: variant === "a" ? "" : variant, at, sel, grp, pg: pg ? String(pg) : "", tech: tech ? "1" : "", works: works ? "" : "0", v: sha };
   const set = (patch: P, replace = false) => go("/map", { ...cur, ...patch }, replace);
   const link = (id: string) => href("/map", { ...cur, focus: id, sel: null, grp: "", pg: "" });
 
@@ -96,54 +99,74 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   });
 
-  const available = [...g.nodes.values()].filter((n) => passes(n, f)).length;
+  const available = [...g.nodes.values()].filter((n) => n.kind !== "area" && passes(n, f)).length;
   useEffect(() => {
     (window as unknown as { __osos: () => unknown }).__osos = () => ({
-      ...stats, total: g.nodes.size, available, links: g.links.length, version: sha || "current", shown: view.ids.length, at: view.at, selected: sel,
+      ...stats, total: [...g.nodes.values()].filter((n) => n.kind !== "area").length, available, links: g.links.length, version: sha || "current", shown: view.ids.length, at: view.at, selected: sel,
       ids: view.ids, titles: view.nodes.map((n) => n.title), tech, works, loading, childCount: view.childCount,
     });
   });
   const node = sel ? g.nodes.get(sel) ?? null : null;
   const grouped = [...new Set(view.nodes.map((n) => n.kind))].sort((a, b) => kindRank(a) - kindRank(b))
     .map((k) => [k, view.nodes.filter((n) => n.kind === k && !n.chip)] as const).filter(([, l]) => l.length);
-  const kindsPresent = [...new Set([...g.nodes.values()].map((n) => n.kind))].sort((a, b) => kindRank(a) - kindRank(b));
+  const kindsPresent = [...new Set([...g.nodes.values()].filter((n) => n.kind !== "area").map((n) => n.kind))].sort((a, b) => kindRank(a) - kindRank(b));
   const crumbTo = (id: string | null) => set({ at: id, sel: id, grp: "", pg: "" });
   const atNode = view.at ? g.nodes.get(view.at) : null;
 
   return (
-    <div class="map-page">
+    <div class={"map-page" + (view.at ? "" : " overview")}>
       <div class="map-bar">
         <label class="check"><input type="checkbox" checked={tech} onChange={(e) => set({ tech: (e.target as HTMLInputElement).checked ? "1" : "", grp: "", pg: "" }, true)} />Show technical</label>
         <label class="check"><input type="checkbox" checked={works} onChange={(e) => set({ works: (e.target as HTMLInputElement).checked ? "" : "0", grp: "", pg: "" }, true)} />Show works</label>
         <span class="count" role="status" aria-live="polite">
-          {view.at ? <>{view.childCount} inside {atNode?.title}{grp ? ", showing " + (KIND_PLURAL[grp] ?? grp).toLowerCase() : ""}</> : <>{view.ids.length} disciplines</>}
+          {view.at ? <>{view.childCount} inside {atNode?.title}{grp ? ", showing " + (KIND_PLURAL[grp] ?? grp).toLowerCase() : ""}</> : <>{view.nodes.filter((n) => n.kind === "project" || n.area).length} places to start</>}
           {" · "}{available} items in all{sha ? " (this version)" : ""}
         </span>
       </div>
       <Timeline version={sha} busy={loading} onEntries={setEntries} onPick={(s) => set({ v: s || null, sel: null, at: null, grp: "", pg: "" })} />
       <nav class="crumbs" aria-label="Where you are">
         <button class="ghost up" onClick={ascend} disabled={!view.at} aria-label="Up one level">↑ Up</button>
-        <button class="crumb" onClick={() => crumbTo(null)} aria-current={!view.at ? "true" : undefined}>All science</button>
+        <button class="crumb" onClick={() => crumbTo(null)} aria-current={!view.at ? "true" : undefined}>Overview: what the site has</button>
         {view.crumbs.map((id) => <><span aria-hidden="true">›</span>
           <button class="crumb" onClick={() => crumbTo(id)} aria-current={id === view.at && !grp ? "true" : undefined}>{g.nodes.get(id)!.title}</button></>)}
         {grp && <><span aria-hidden="true">›</span><button class="crumb" onClick={() => set({ grp: "", pg: "" })} aria-current="true">{KIND_PLURAL[grp] ?? cap(grp)}</button></>}
-        <span class="hint-zoom muted small">Click a node, or zoom in on it, to go inside. Zoom out or press Up to go back.</span>
+        <span class="hint-zoom muted small">{view.at ? "Click a node, or zoom in on it, to go inside. Zoom out or press Up to go back." : (variant === "a" ? "Click a project or a kind of content to open it. Lines show how they link." : "Click a project or a kind of content to open it.")}</span>
       </nav>
-      <div class="map-main">
+      {!view.at && <div class="vswitch" role="group" aria-label="First screen: choose a view">First screen:
+        {([["a", "A Hubs"], ["b", "B Cards"], ["c", "C Islands"]] as const).map(([k, l]) => <a href={href("/map", { ...cur, variant: k === "a" ? "" : k, sel: null })} aria-current={variant === k ? "true" : undefined}>{l}</a>)}</div>}
+      {!view.at && variant === "b" && <OverviewCards g={g} view={view} dark={dark} f={f} link={link} />}
+      {!view.at && variant === "c" && <OverviewIslands g={g} view={view} dark={dark} f={f} link={link} />}
+      {(view.at || variant === "a") && <div class="map-main">
         <div class="map-col">
           {webgl ? (
             <GraphCanvas g={g} view={view} dark={dark} selected={sel} pulse={diff.added} pulseKey={diff.key}
               resetKey={sha + ":" + (view.at ?? "") + ":" + grp + ":" + pg + tech + works} onClick={click} onBackground={() => set({ sel: null })}
               onZoom={onZoom} onFail={() => setWebgl(false)} onStats={(s) => setStats(s as Record<string, unknown>)} />
           ) : <p class="notice">The map needs WebGL, which this browser does not offer. The list of items works the same way.</p>}
+          {!view.at && <p class="ov-note muted small">Left: the projects. Right: the kinds of content. The number is how many items each holds; a line means they link (thicker is more links; hover for the types).</p>}
           <ul class="legend" aria-label="Legend: colour shows the kind of item">
             {kindsPresent.map((k) => <li title={KIND_HINT[k]}><Dot kind={k} />{kindLabel(k)}</li>)}
             <li class="muted">The number after a name is how many items are inside it. Grey lines: inside. Coloured arrows: addresses (green), supports (blue), contradicts (red); hover a line for its type.</li>
           </ul>
         </div>
         <aside class="side" aria-label="Details and list">
-          {node && <Panel data={data} g={g} node={node} link={link} isOpen={view.at === node.id} canOpen={hasKids(node.id) && view.at !== node.id} onToggle={() => descend(node.id)} onClose={() => set({ sel: null })} />}
-          <details class="list" open={!node}><summary><h2>The {view.ids.length} items shown, as text</h2></summary>
+          {node && node.kind === "area" && <div class="panel area-note"><h2>{node.title}</h2><p>{node.summary}</p></div>}
+          {node && node.kind !== "area" && <Panel data={data} g={g} node={node} link={link} isOpen={view.at === node.id} canOpen={hasKids(node.id) && view.at !== node.id} onToggle={() => descend(node.id)} onClose={() => set({ sel: null })} />}
+          {!view.at && (
+            <section class="ov-list" aria-label="What the site has">
+              {[["Projects", view.nodes.filter((n) => !n.area)], ["Kinds of content", view.nodes.filter((n) => n.area)]].map(([h, l]) => (
+                <>
+                  <h2>{h as string}</h2>
+                  <ul class="ov-cards">{(l as typeof view.nodes).map((n) => (
+                    <li><a href={link(n.id)} aria-label={n.title + ", " + n.kids + " items"}>
+                      <Dot kind={n.kind} /><span class="ov-t">{n.title}</span><span class="ov-n">{n.kids}</span>
+                      <span class="ov-s">{n.summary ?? short(g.nodes.get(n.id)?.summary ?? "")}</span></a></li>
+                  ))}</ul>
+                </>
+              ))}
+            </section>
+          )}
+          {view.at && <details class="list" open={!node}><summary><h2>The {view.ids.length} items shown, as text</h2></summary>
             {grouped.map(([k, items]) => (
               <>
                 <h3>{KIND_PLURAL[k] ?? cap(k)}</h3>
@@ -152,9 +175,9 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
                 ))}</ul>
               </>
             ))}
-          </details>
+          </details>}
         </aside>
-      </div>
+      </div>}
     </div>
   );
 }

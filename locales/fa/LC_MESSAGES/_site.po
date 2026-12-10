@@ -193,6 +193,10 @@ msgstr "سوابق"
 msgid "Take part"
 msgstr "مشارکت"
 
+#. myst.yml
+msgid "AI dev workbench"
+msgstr ""
+
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid "Ideas & decisions"
 #~ msgstr "ایده‌ها و تصمیم‌ها"

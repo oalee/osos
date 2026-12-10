@@ -8,6 +8,7 @@ import QaBits from './QaBits.astro';
 import IdeaViews from './IdeaViews.astro';
 import { questionsAbout, KIND_LABEL, groups, argumentsOf, timelineOf, ideaViewsOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, projectOf, wikiLangs, wikiLangList } from '../lib/data.mjs';
 import { ui, isFallback, hasFa } from '../lib/ui.mjs';
+import { pages, out, inn } from '../lib/data.mjs';
 import faStrings from '../i18n/fa.json';
 const { p, it = null, lang = 'en', path, slug = null } = Astro.props;
 const T = ui(lang);
@@ -42,10 +43,26 @@ const statusHtml = `<p class="testnote" data-pagefind-ignore>${escH(statusText)}
 const withTest = (html) => (html && html.includes('</p>') ? html.replace('</p>', `</p>${statusHtml}`) : (html ? html + statusHtml : html));
 const hasLead = !!p.lead;
 const fixL = (h) => (h || '').replaceAll('{L}', '/' + lang);
+// "More detail" / "Explain more simply": an inline link right after the paragraph that explains the idea, to the deeper or the plainer page.
+// Uses what exists: a page's -explanation and -details siblings (proposals, projects), and a topic's narrower / broader topics.
+const sib = (suffix) => (slug && pages.en.has(slug + suffix) ? `/${lang}/${slug}${suffix}/` : null);
+const baseSlug = slug ? slug.replace(/-(explanation|details)$/, '') : null;
+const more = [];   // { href, text, ctx }
+if (slug && /-details$/.test(slug)) { if (pages.en.has(baseSlug + '-explanation')) more.push({ href: `/${lang}/${baseSlug}-explanation/`, text: T.explainSimpler, ctx: pageTitle(baseSlug + '-explanation', lang) }); }
+else if (slug && /-explanation$/.test(slug)) { if (pages.en.has(baseSlug + '-details')) more.push({ href: `/${lang}/${baseSlug}-details/`, text: T.moreDetail, ctx: pageTitle(baseSlug + '-details', lang) }); }
+else if (sib('-explanation')) more.push({ href: sib('-explanation'), text: T.moreDetail, ctx: pageTitle(slug + '-explanation', lang) });
+if (it?.kind === 'topic') {
+  const narrower = (inn.get(it.id) || []).filter((l) => l.type === 'broader').map((l) => byId.get(l.from)).filter(Boolean);
+  const broader = (out.get(it.id) || []).filter((l) => l.type === 'broader').map((l) => byId.get(l.to)).filter(Boolean);
+  if (narrower[0]) more.push({ href: hrefOf(narrower[0].id, lang), text: T.moreDetail, ctx: narrower[0].title });
+  if (broader[0]) more.push({ href: hrefOf(broader[0].id, lang), text: T.explainSimpler, ctx: broader[0].title });
+}
+const moreHtml = more.length ? ' <span class="moredetail" data-pagefind-ignore>' + more.map((m) => `<a href="${m.href}">${escH(m.text)}<span class="sr"> ${escH(T.moreDetailOn)} ${escH(m.ctx || '')}</span> ›</a>`).join(' ') + '</span>' : '';
+const inject = (html) => (moreHtml && html && html.includes('</p>') ? html.replace('</p>', `${moreHtml}</p>`) : html);
 let leadHtml = p.lead || '', mainHtml = p.main || '';
 let injected = false;
-if (hasLead) { leadHtml = withTest(leadHtml); injected = true; } else if (!DIFFS.length && mainHtml) { mainHtml = withTest(mainHtml); injected = true; }
-const verHtml = (d, l) => { const h = fixL(versions[d][l]); return injected ? h : withTest(h); };
+if (hasLead) { leadHtml = withTest(inject(leadHtml)); injected = true; } else if (!DIFFS.length && mainHtml) { mainHtml = withTest(inject(mainHtml)); injected = true; }
+const verHtml = (d, l) => { const h = fixL(versions[d][l]); return injected ? h : withTest(hasLead ? h : inject(h)); };
 const qs = it ? questionsAbout(it.id) : [];
 const gr = it ? groups(it) : []; const args = it ? argumentsOf(it) : { pro: [], con: [] }; const tl = it ? timelineOf(it, lang) : [];
 const iv = it ? ideaViewsOf(it) : null;

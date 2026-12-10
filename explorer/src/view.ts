@@ -1,20 +1,46 @@
-import { GNode, KG, kindLabel, kindRank, KIND_PLURAL } from "./data";
+import { AREAS, GNode, KG, areaId, areaOfKind, kindLabel, kindRank, KIND_PLURAL } from "./data";
 
 export interface Filters { tech: boolean; works: boolean }
-export interface VNode { id: string; title: string; kind: string; level: number; kids: number; chip?: { kind: string; count: number } }
+export interface VEdge { from: string; to: string; n: number; tip: string }
+export interface VNode { id: string; title: string; kind: string; level: number; kids: number; area?: boolean; summary?: string; chip?: { kind: string; count: number } }
 export interface View {
   at: string | null; nodes: VNode[]; ids: string[]; parent: Map<string, string | null>; crumbs: string[]; up: string | null;
-  childCount: number; shown: number; grp: string; page: number;
+  childCount: number; shown: number; grp: string; page: number; edges: VEdge[];
 }
 export const LIMIT = 14, GROUP_LIMIT = 24;
 
 export const passes = (n: GNode, f: Filters) => (f.tech || n.audience !== "technical") && (f.works || n.kind !== "work");
 
-// Top of the map: the disciplines (level 1). Older versions have no topics: then the level-2 items without a parent.
+// Top of the map: what the site has. The projects (each a hub) and the areas of content (topics, claims, questions, ...).
+// Older versions of the graph have fewer kinds: areas with nothing inside are left out.
 export function rootsOf(g: KG, f: Filters): string[] {
-  let r = [...g.nodes.values()].filter((n) => n.level === 1 && passes(n, f));
-  if (!r.length) r = [...g.nodes.values()].filter((n) => n.level <= 2 && passes(n, f) && !(g.parents.get(n.id) ?? []).length);
-  return r.sort((a, b) => a.title.localeCompare(b.title)).map((n) => n.id);
+  const projects = [...g.nodes.values()].filter((n) => n.kind === "project" && passes(n, f)).sort((a, b) => a.title.localeCompare(b.title)).map((n) => n.id);
+  const areas = AREAS.map((a) => areaId(a.key)).filter((id) => areaCount(g, id, f) > 0);
+  return [...projects, ...areas];
+}
+// how many items an area gathers (all of its kinds, not only the ones shown at its first level)
+export function areaCount(g: KG, id: string, f: Filters): number {
+  const kinds = g.nodes.get(id)?.kinds ?? [];
+  let n = 0; for (const x of g.nodes.values()) if (kinds.includes(x.kind) && passes(x, f)) n++;
+  return n;
+}
+// where things connect at the top: links between projects and areas, counted. Membership (an item whose scope is a project)
+// counts as a link too, so each project is tied to the kinds of content it holds.
+function overviewEdges(g: KG, ids: string[]): VEdge[] {
+  const shown = new Set(ids), m = new Map<string, { n: number; types: Map<string, number> }>();
+  const home = (id: string) => { const n = g.nodes.get(id)!; return n.kind === "project" ? id : areaOfKind(n.kind); };
+  const bump = (a: string | null, b: string | null, t: string) => {
+    if (!a || !b || a === b || !shown.has(a) || !shown.has(b)) return;
+    if ((g.nodes.get(a)!.kind === "area") === (g.nodes.get(b)!.kind === "area") && a.startsWith("area/")) return; // same column: would run behind the nodes
+    const k = a < b ? a + "|" + b : b + "|" + a, e = m.get(k) ?? { n: 0, types: new Map() };
+    e.n++; e.types.set(t, (e.types.get(t) ?? 0) + 1); m.set(k, e);
+  };
+  for (const l of g.links) if (l.type !== "broader") bump(home(l.from), home(l.to), l.type);
+  for (const n of g.nodes.values()) if (n.scope && n.kind !== "project" && g.nodes.get(n.scope)?.kind === "project") bump(n.scope, home(n.id), "in project");
+  return [...m].filter(([, e]) => e.n >= 2).sort((a, b) => b[1].n - a[1].n).slice(0, 18).map(([k, e]) => {
+    const [from, to] = k.split("|");
+    return { from, to, n: e.n, tip: e.n + " links: " + [...e.types].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t, c]) => c + " " + t).join(", ") };
+  });
 }
 export const kidsOf = (g: KG, id: string, f: Filters) =>
   (g.children.get(id) ?? []).filter((c) => c !== id && passes(g.nodes.get(c)!, f));
@@ -23,11 +49,14 @@ export const kidsOf = (g: KG, id: string, f: Filters) =>
 export function pathTo(g: KG, id: string, f: Filters): string[] {
   const path = [id], seen = new Set([id]);
   let c = g.nodes.get(id);
-  while (c && c.level > 1) {
+  while (c && c.level > 1 && c.kind !== "project") {
     const p = (g.parents.get(c.id) ?? []).find((x) => !seen.has(x) && passes(g.nodes.get(x)!, { ...f, tech: true }));
     if (!p) break;
     path.unshift(p); seen.add(p); c = g.nodes.get(p);
   }
+  // the area it belongs to comes first, so "Overview > Topics (wiki) > ..." works as a breadcrumb
+  const top = g.nodes.get(path[0]), ar = top && top.kind !== "project" && top.kind !== "area" ? areaOfKind(top.kind) : null;
+  if (ar && g.nodes.has(ar)) path.unshift(ar);
   return path;
 }
 // the level a node is reached from: itself if it has things inside, otherwise its parent
@@ -43,13 +72,15 @@ export function computeView(g: KG, at: string | null, f: Filters, grp: string, p
   const parent = new Map<string, string | null>(), nodes: VNode[] = [];
   const add = (id: string, hub: string | null) => {
     const n = g.nodes.get(id)!;
-    nodes.push({ id, title: n.title, kind: n.kind, level: n.level, kids: kidsOf(g, id, f).length });
+    const area = n.kind === "area";
+    nodes.push({ id, title: n.title, kind: area ? n.rep ?? "topic" : n.kind, level: n.level, kids: area ? areaCount(g, id, f) : kidsOf(g, id, f).length, area, summary: area ? n.summary : undefined });
     parent.set(id, hub);
   };
-  let list: string[], crumbs: string[] = [], childCount = 0;
+  let list: string[], crumbs: string[] = [], childCount = 0, edges: VEdge[] = [];
   if (!at || !g.nodes.has(at)) {
     list = rootsOf(g, f); childCount = list.length; at = null;
     list.forEach((id) => add(id, null));
+    edges = overviewEdges(g, list);
   } else {
     crumbs = pathTo(g, at, f);
     add(at, null);
@@ -87,5 +118,5 @@ export function computeView(g: KG, at: string | null, f: Filters, grp: string, p
   }
   const real = nodes.filter((n) => !n.chip).length;
   void real;
-  return { at, nodes, ids: nodes.map((n) => n.id), parent, crumbs, up: crumbs.length > 1 ? crumbs[crumbs.length - 2] : null, childCount, shown: nodes.length, grp, page };
+  return { at, nodes, ids: nodes.map((n) => n.id), parent, crumbs, up: crumbs.length > 1 ? crumbs[crumbs.length - 2] : null, childCount, shown: nodes.length, grp, page, edges };
 }

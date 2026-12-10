@@ -211,7 +211,7 @@ export const stats = { nodes: graph.nodes.length, links: graph.links.length, sta
 
 // ---------- "five places" (docs/UX.md 5.1, 9.4): every content page belongs to one
 export const PLACES = [
-  { key: 'start', main: 'what-is-science', subs: ['what-is-science', 'what-is-open-science', 'what-is-open-source', 'open-source-open-science', 'vision', 'wiki'] },
+  { key: 'start', main: 'wiki-propaganda', subs: ['what-is-science', 'what-is-open-science', 'what-is-open-source', 'open-source-open-science', 'vision', 'wiki'] },
   { key: 'explore', main: null, href: EXPLORE, subs: ['projects', 'idea-map'] },
   { key: 'progress', main: 'goal', subs: ['goal', 'roadmap'] },
   { key: 'records', main: 'decisions', subs: ['decisions', 'questions', 'explorations', 'how-it-works', 'provenance', 'translations'] },

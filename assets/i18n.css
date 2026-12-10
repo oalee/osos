@@ -102,12 +102,12 @@ article p > em:only-child:has(> a[href*="provenance"]) { font-size: .72rem; line
 html.dark article p > em:only-child:has(> a[href*="provenance"]) { color: #9ca3af; }
 article p > em:only-child > a[href*="provenance"] { color: inherit; }
 
-/* ---- Home cards: bold, slightly larger titles; "Start with the basics" is the primary entry ---- */
+/* ---- Home cards: bold, slightly larger titles; "See an idea explained" is the primary entry ---- */
 .myst-card .myst-card-body > p:first-child strong { font-size: 1.12rem; font-weight: 700; }
-a.myst-card[href$="/what-is-science"] { border: 2px solid #1d4ed8 !important; background: rgba(29, 78, 216, .07); }
-html.dark a.myst-card[href$="/what-is-science"] { border-color: #60a5fa !important; background: rgba(96, 165, 250, .10); }
-a.myst-card[href$="/what-is-science"] .myst-card-body > p:first-child strong { color: #1d4ed8; }
-html.dark a.myst-card[href$="/what-is-science"] .myst-card-body > p:first-child strong { color: #93c5fd; }
+a.myst-card[href$="/wiki-propaganda"] { border: 2px solid #1d4ed8 !important; background: rgba(29, 78, 216, .07); }
+html.dark a.myst-card[href$="/wiki-propaganda"] { border-color: #60a5fa !important; background: rgba(96, 165, 250, .10); }
+a.myst-card[href$="/wiki-propaganda"] .myst-card-body > p:first-child strong { color: #1d4ed8; }
+html.dark a.myst-card[href$="/wiki-propaganda"] .myst-card-body > p:first-child strong { color: #93c5fd; }
 
 /* ---- Dark mode (DESIGN rule 13): figures drawn for a light page sit on a light panel ---- */
 html.dark article figure img, html.dark article .myst-figure img, html.dark article p > img { background: #fff; padding: .5rem; border-radius: .4rem; }

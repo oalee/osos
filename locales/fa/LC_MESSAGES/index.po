@@ -52,17 +52,16 @@ msgstr ""
 #. type: Plain text
 #: index.md
 #, no-wrap
-msgid "**Start with the basics**\n"
-msgstr "**از مبانی شروع کنید**\n"
+msgid "**See an idea explained**\n"
+msgstr "**ببینید یک ایده چگونه توضیح داده می‌شود**\n"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Plain text
 #: index.md
 msgid ""
-"What science is, then open science and open source. Plain words, five "
-"minutes each."
-msgstr "علم چیست، و سپس علم باز و منبع باز. با زبان ساده، هر کدام پنج دقیقه."
+"Propaganda in plain words first. Then go deeper wherever you want more."
+msgstr "پروپاگاندا، نخست با زبان ساده. سپس هرجا بیشتر خواستید، عمیق‌تر بروید."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

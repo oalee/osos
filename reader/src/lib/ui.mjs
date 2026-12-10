@@ -3,6 +3,7 @@
 const en = {
   skip: 'Skip to content', home: 'Home', menu: 'Menu', search: 'Search', searchPh: 'Search topics, papers, projects, decisions', searchAll: 'Search everything',
   nav: { start: 'Start here', explore: 'Explore', progress: 'Progress', records: 'Records', take: 'Take part' },
+  moreDetail: 'More detail', explainSimpler: 'Explain more simply', moreDetailOn: 'on', simplerOn: 'about',
   theme: 'Theme', system: 'System', light: 'Light', dark: 'Dark',
   versions: 'Changes', compare: 'Compare with current', noVersions: 'No earlier versions recorded yet', current: 'current',
   qd: 'Questions & decisions about this page', recordsAbout: 'Records about this page',

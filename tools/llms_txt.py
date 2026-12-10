@@ -9,7 +9,7 @@ SITE_URL = os.environ.get("SITE_URL", "https://ososcience.duckdns.org").rstrip("
 SECTIONS = [
     ("Start here", [
         ("en/", "OSOS home: what the platform is and where to begin"),
-        ("en/what-is-science/", "What science is, in plain language (the first page to read)"),
+        ("en/what-is-science/", "What science is, in plain language (one of the Basics pages)"),
         ("en/what-is-open-science/", "Plain-language introduction to open science"),
         ("en/what-is-open-source/", "Plain-language introduction to open source"),
         ("en/open-source-open-science/", "Why both: how OSOS joins open science and open source"),

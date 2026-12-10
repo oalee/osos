@@ -8,6 +8,7 @@ export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang 
 const { lang } = Astro.props;
 const T = ui(lang);
 const fa = lang === 'fa';
+const START_IDEA = 'topic/propaganda';   // the plain first explanation: its page opens with the idea in plain words, with "More detail" links inside
 const g = (id) => byId.get(id);
 const L = (p) => `/${lang}/${p}/`;
 // Farsi: the translated front page (existing PO translation) supplies the title, the lead and the four cards
@@ -24,7 +25,7 @@ const LT = fa ? T.landing : {
   lede: 'Knowledge that anyone can find, understand, check and add to.',
   os_h: 'Open source', os_t: 'Everything here is public: the text, the code, the data and every change. Anyone can read it, copy it and reuse it.', os_l: 'See every change ›',
   sci_h: 'Open science', sci_t: 'Research happens in the open: the questions, methods, drafts, decisions and mistakes, not only the final paper.', sci_l: 'See the decisions ›',
-  all_h: 'For everyone', all_t: 'Each idea is explained in plain words first, with more depth for those who want it, in your own language.', all_l: 'Start with the basics ›',
+  all_h: 'For everyone', all_t: 'Each idea is explained in plain words first. Where you want more, a "More detail" link sits right there in the idea, in your own language.', all_l: 'See an idea explained, then go deeper ›',
   why: 'Why we are doing this ›',
   seg: ['Done', 'In progress', 'To do', 'Paused', 'Blocked'], progress: 'Progress ›', roadmap: 'Roadmap ›', records: 'Records ›', explorations: 'Explorations ›',
 };
@@ -54,7 +55,7 @@ const seg = [['#2e9a4d'], ['#0b7a85'], ['#9a9482'], ['#c9a227'], ['#d9534f']].ma
 const kinds = {}; for (const it of items.filter((i) => i.real)) kinds[it.kind] = (kinds[it.kind] || 0) + 1;
 const title = fa ? idx.fm.title : 'OSOS: Open Source Open Science';
 const tiles = fa ? faCards.map((c) => ({ b: '', t: c.title, s: c.sub, href: c.href.startsWith('/explore') ? c.href : `/${lang}${c.href}/` }))
-  : [{ b: 'UNDERSTAND', s: 'Start from the basics, 5 minutes', href: L('what-is-science') }, { b: 'EXPLORE', s: 'See how ideas connect', href: EXPLORE }, { b: 'CHECK', s: 'See how we know and who decided', href: L('decisions') }, { b: 'TAKE PART', s: 'Ask, propose an idea, review a draft', href: L('contribute') }];
+  : [{ b: 'UNDERSTAND', s: 'See an idea explained, then go deeper', href: hrefOf(START_IDEA, lang) }, { b: 'EXPLORE', s: 'See how ideas connect', href: EXPLORE }, { b: 'CHECK', s: 'See how we know and who decided', href: L('decisions') }, { b: 'TAKE PART', s: 'Ask, propose an idea, review a draft', href: L('contribute') }];
 ---
 <Base title={title} lang={lang} landing={true} path="/" desc="OSOS: knowledge that anyone can find, understand, check and add to." slug="index">
   <main id="main" class="wide" data-pagefind-body>
@@ -65,7 +66,7 @@ const tiles = fa ? faCards.map((c) => ({ b: '', t: c.title, s: c.sub, href: c.hr
       <div class="whatis">
         <div><h2>{LT.os_h}</h2><p>{LT.os_t}</p><a href={`${SITE}/git/osos/osos`}>{LT.os_l}</a></div>
         <div><h2>{LT.sci_h}</h2><p>{LT.sci_t}</p><a href={L('decisions')}>{LT.sci_l}</a></div>
-        <div><h2>{LT.all_h}</h2><p>{LT.all_t}</p><a href={L('what-is-science')}>{LT.all_l}</a></div>
+        <div><h2>{LT.all_h}</h2><p>{LT.all_t}</p><a href={hrefOf(START_IDEA, lang)}>{LT.all_l}</a></div>
       </div>
       <p class="try"><a href={L('vision')}>{LT.why}</a></p>
       {fa && !hasFa(faLead) && <p class="notice" role="status"><span lang="fa" dir="rtl">این بخش هنوز ترجمه نشده است</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}

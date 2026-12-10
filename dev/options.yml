@@ -219,3 +219,27 @@
       state: idea
       url: null
       screenshot: null
+
+- id: O-008
+  area: Dashboard
+  title: Architecture view
+  goal: Show how the platforms, the technology and the infrastructure fit together at a glance.
+  status: exploring
+  current: {option: layered, by: agent}
+  options:
+    - id: layered
+      name: Layered bands
+      summary: Three bands (platforms, technology, infrastructure) with lines from each platform to the technology it uses.
+      pros: [Shows who uses what, Click a box to highlight, Works on a phone as a list]
+      cons: [Many cards in the technology band]
+      state: ready
+      url: "http://127.0.0.1:8090/#architecture"
+      screenshot: arch-layered.png
+    - id: flat
+      name: Flat diagram
+      summary: One picture with Git in the middle and boxes around it (the first version, replaced).
+      pros: [Simple, Shows the main data flow]
+      cons: [Mixes platforms and tools, Hand-placed boxes]
+      state: ready
+      url: null
+      screenshot: null

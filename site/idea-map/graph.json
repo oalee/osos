@@ -140,6 +140,24 @@
    "url": "https://ososcience.duckdns.org/en/video-explanations/"
   },
   {
+   "id": "dev-dashboard",
+   "type": "project",
+   "kind": "project",
+   "scope": "dev-dashboard",
+   "audience": "general",
+   "status": "active",
+   "title": "AI dev workbench",
+   "repo": null,
+   "goal": "Software that helps people use AI to build software: the agent keeps working while a person answers questions and sets direction from one dashboard.",
+   "topics": [
+    "tools",
+    "software"
+   ],
+   "page": "projects/dev-dashboard/dev-dashboard.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/dev-dashboard/"
+  },
+  {
    "id": "qa",
    "type": "project",
    "kind": "project",
@@ -4940,6 +4958,11 @@
  ],
  "links": [
   {
+   "from": "dev-dashboard",
+   "type": "supports",
+   "to": "osos"
+  },
+  {
    "from": "qa",
    "type": "supports",
    "to": "osos"
@@ -8100,6 +8123,7 @@
    "nodes": [
     "osos",
     "collaborative-editor",
+    "dev-dashboard",
     "qa",
     "video-explanations",
     "osos/D-011",
@@ -8126,10 +8150,9 @@
     "osos/I-008",
     "osos/I-013",
     "osos/P-006",
-    "osos/Q-001",
-    "osos/Q-016"
+    "osos/Q-001"
    ],
-   "total": 69
+   "total": 70
   },
   {
    "key": "project-wlf-propaganda",
@@ -8185,6 +8208,17 @@
     "osos/Q-016"
    ],
    "total": 6
+  },
+  {
+   "key": "project-dev-dashboard",
+   "title": "AI dev workbench",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "dev-dashboard",
+    "osos"
+   ],
+   "total": 2
   },
   {
    "key": "project-qa",

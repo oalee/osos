@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""Shared content for the three site variants (A side by side, B map, C workbench).
+
+Writes content.json with the 12 central items. All text is copied from existing
+pages (site/wiki, site/projects, site/qa, site/map/graph.yml); nothing is written
+here. Sources of data: site/_build/html/api/graph.json (neighbours), the Markdown
+and YAML files named in ITEMS.
+
+  tools/variant_data.py [OUT]            write OUT (default site/_build/variants/content.json)
+  tools/variant_data.py --check [OUT]    build, then fail if any field of any item is empty
+  tools/variant_data.py --check-only F   check an existing file F
+"""
+import argparse, collections, datetime, json, os, re, subprocess, sys
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_OUT = os.path.join(ROOT, "site/_build/variants/content.json")
+GRAPH = os.path.join(ROOT, "site/_build/html/api/graph.json")
+SITE = "https://ososcience.duckdns.org"
+
+P = "site/projects/"
+# id, graph node, git file, kind, how the one sentence is taken, extra pages for deeper sections
+ITEMS = [
+    dict(id="osos", node="osos", file=P + "osos/osos-overview.md", kind="project", sentence="graph",
+         paragraph="qa:what-is-osos", more=[P + "osos/osos-explainer.md", P + "osos/osos-method.md"]),
+    dict(id="open-science", node="topic/open-science", file="site/wiki/wiki-open-science.md", kind="idea"),
+    dict(id="open-source", node="topic/open-source", file="site/wiki/wiki-open-source.md", kind="idea"),
+    dict(id="propaganda", node="topic/propaganda", file="site/wiki/wiki-propaganda.md", kind="idea"),
+    dict(id="democracy", node="topic/democracy", file="site/wiki/wiki-democracy.md", kind="idea"),
+    dict(id="manipulation", node="bug/manipulation", file="site/map/graph.yml", kind="problem"),
+    dict(id="digital-democracy", node="topic/digital-democracy", file="site/wiki/wiki-digital-democracy.md", kind="idea"),
+    dict(id="vtaiwan", node="case/vtaiwan", file="site/map/graph.yml", kind="case"),
+    dict(id="wlf-propaganda", node="wlf-propaganda", file=P + "wlf-propaganda/wlf-overview.md", kind="project",
+         sentence="graph", more=[P + "wlf-propaganda/wlf-method.md"]),
+    dict(id="wlf-explainer", node="wlf-propaganda", file=P + "wlf-propaganda/wlf-explainer.md", kind="explainer",
+         title="Explainer: propaganda around Woman Life Freedom", sentence="lead", paragraph="first-section"),
+    dict(id="video-explanations", node="video-explanations", file=P + "video-explanations/video-explanations.md",
+         kind="project", sentence="graph", more=[P + "video-explanations/video-explanations-explanation.md"]),
+    dict(id="explaining-propaganda", node="explaining-propaganda", file=P + "explaining-propaganda/explaining-propaganda.md",
+         kind="project", sentence="graph", more=[P + "explaining-propaganda/explaining-propaganda-explanation.md"]),
+]
+SKIP_HEADINGS = {"read on", "what you will find", "go deeper", "connections in osos", "in plain words", "summary"}
+KIND_ORDER = ["project", "topic", "bug", "case-study", "idea", "question", "claim", "proposal", "work"]
+MAX_SECTIONS, MAX_PARAS, MAX_NEIGHBOURS = 6, 3, 12
+
+
+# ---------- text helpers ----------
+def clean(t):
+    t = re.sub(r"\[\[?([^\]]*)\]\]?\([^)]*\)", r"\1", t)          # [text](url) -> text
+    t = re.sub(r"\[(C\d+|X\d+)\]", "", t)                             # claim markers
+    t = re.sub(r"\*\*(.+?)\*\*", r"\1", t)
+    t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\1", t)
+    t = t.replace("\\$", "$").replace("`", "")
+    return re.sub(r"[ \t]+\n", "\n", re.sub(r" {2,}", " ", t)).strip()
+
+
+def read_md(rel):
+    raw = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+    front = {}
+    m = re.match(r"---\n(.*?)\n---\n", raw, re.S)
+    if m:
+        front = yaml.safe_load(m.group(1)) or {}
+        raw = raw[m.end():]
+    raw = raw.split("<!-- provenance-footer -->")[0]
+    lines = [l for l in raw.split("\n") if not re.match(r"^:::", l.strip()) and not l.startswith("**Next:**")
+             and not l.startswith("Next:")]
+    return front, "\n".join(lines)
+
+
+def split_sections(body):
+    """-> (title, intro_text, [(heading, text)]) for H1 / H2."""
+    title, intro, secs, cur = None, [], [], None
+    for line in body.split("\n"):
+        if line.startswith("# ") and title is None:
+            title = line[2:].strip()
+        elif line.startswith("## "):
+            cur = [line[3:].strip(), []]
+            secs.append(cur)
+        elif cur is None:
+            intro.append(line)
+        else:
+            cur[1].append(line)
+    return title, "\n".join(intro).strip(), [(h, "\n".join(t).strip()) for h, t in secs]
+
+
+def paras(text):
+    return [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+
+
+def prose(text):
+    """Paragraphs that are real prose (not navigation, status lines or tables)."""
+    out = []
+    for p in paras(text):
+        if re.match(r"^(\[.*\]\(.*\)( · |$))+", p) or p.startswith("|") or p.startswith("**Status") \
+                or p.startswith("**Slug") or p.startswith("*AI draft") or p.startswith("**Related"):
+            continue
+        out.append(p)
+    return out
+
+
+def trim(text, n=MAX_PARAS):
+    ps = paras(text)
+    return clean("\n\n".join(ps[:n]))
+
+
+def words(s):
+    return len(s.split())
+
+
+def first_sentence(s):
+    m = re.match(r"(.+?[.!?])(\s|$)", s.replace("\n", " "), re.S)
+    return (m.group(1) if m else s).strip()
+
+
+# ---------- data ----------
+def load_graph():
+    g = json.load(open(GRAPH, encoding="utf-8"))
+    nodes = {n["id"]: n for n in g["nodes"]}
+    return g, nodes
+
+
+def load_qa():
+    d = os.path.join(ROOT, "site/qa/qa")
+    out = []
+    for f in sorted(os.listdir(d)):
+        if f.endswith(".yml"):
+            y = yaml.safe_load(open(os.path.join(d, f), encoding="utf-8"))
+            y["_file"] = "site/qa/qa/" + f
+            out.append(y)
+    return out
+
+
+def git_date(rel):
+    try:
+        r = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%cs", "--", rel], capture_output=True, text=True)
+        if r.stdout.strip():
+            return r.stdout.strip()
+    except OSError:
+        pass
+    return datetime.date.fromtimestamp(os.path.getmtime(os.path.join(ROOT, rel))).isoformat()
+
+
+def neighbours(g, nodes, nid, item_nodes):
+    seen, out = set(), []
+    for l in g["links"]:
+        if nid not in (l["from"], l["to"]):
+            continue
+        other = l["to"] if l["from"] == nid else l["from"]
+        if other == nid or other not in nodes or (other, l["type"]) in seen:
+            continue
+        seen.add((other, l["type"]))
+        n = nodes[other]
+        out.append(dict(id=other, title=n["title"], type=l["type"], direction="out" if l["from"] == nid else "in",
+                        kind=n["kind"], in_set=other in item_nodes, url=n.get("url") or ""))
+    def key(x):
+        return (not x["in_set"], KIND_ORDER.index(x["kind"]) if x["kind"] in KIND_ORDER else 99, x["title"])
+    out.sort(key=key)
+    return out[:MAX_NEIGHBOURS]
+
+
+def nearby_projects(g, nodes, nid):
+    adj = collections.defaultdict(set)
+    for l in g["links"]:
+        adj[l["from"]].add(l["to"]); adj[l["to"]].add(l["from"])
+    dist, frontier, found = {nid: 0}, [nid], []
+    for d in range(1, 4):
+        nxt = []
+        for x in frontier:
+            for y in adj[x]:
+                if y in dist or y not in nodes:
+                    continue
+                dist[y] = d
+                if nodes[y]["kind"] == "project":
+                    found.append((d, y))
+                elif nodes[y]["kind"] not in ("work", "exploration", "question"):
+                    nxt.append(y)
+        frontier = nxt
+    own = [(0, nid)] if nodes[nid]["kind"] == "project" else []
+    best = sorted(own + found, key=lambda t: (t[0], t[1]))
+    return [dict(id=y, title=nodes[y]["title"], distance=d, url=nodes[y].get("url") or "") for d, y in best[:4]]
+
+
+def work_sources(g, nodes, nid):
+    out = []
+    for l in g["links"]:
+        if nid in (l["from"], l["to"]):
+            o = l["to"] if l["from"] == nid else l["from"]
+            if o in nodes and nodes[o]["kind"] == "work":
+                n = nodes[o]
+                out.append(dict(title=f"{n.get('authors','')} ({n.get('year','')}). {n['title']}".strip(), url=n.get("url") or ""))
+    return out
+
+
+def qa_for(qas, nid):
+    return [q for q in qas if nid in (q.get("asks_about") or [])]
+
+
+def qa_section(q):
+    a = q["answers"][0]
+    return dict(heading=q["title"], text=clean(a["full"]), file=q["_file"]), \
+        [dict(title=c.get("source_title") or c["source_url"], url=c["source_url"]) for c in a.get("claims", []) if c.get("source_url")]
+
+
+def dedupe(srcs):
+    seen, out = set(), []
+    for s in srcs:
+        if s["url"] and s["url"] not in seen:
+            seen.add(s["url"]); out.append(s)
+    return out
+
+
+def claim_section(g, nodes, nid):
+    items = []
+    for l in g["links"]:
+        if nid in (l["from"], l["to"]):
+            o = l["to"] if l["from"] == nid else l["from"]
+            if o in nodes and nodes[o]["kind"] == "claim":
+                c = nodes[o]
+                items.append(f"- {c['title']}. {c['summary']}" + (f" ({c['note']})" if c.get("note") else ""))
+                if c.get("source_url"):
+                    pass
+    return items
+
+
+# ---------- build one item ----------
+def build_item(spec, g, nodes, qas, item_nodes):
+    nid = spec["node"]
+    gn = nodes[nid]
+    front, srcs, sections, ai_note = {}, [], [], ""
+    file = spec["file"]
+    title, sentence, paragraph = spec.get("title") or gn["title"], "", ""
+
+    if file.endswith(".md"):
+        front, body = read_md(file)
+        h1, intro, secs = split_sections(body)
+        title = spec.get("title") or h1 or title
+        prov = (front.get("options") or {}).get("provenance") or {}
+        ai_note = f"Made by {prov.get('made_by','unknown')}; " + ("checked by a person." if prov.get("human_reviewed") else "not yet checked by a person.")
+        secd = {h.lower(): t for h, t in secs}
+        if "in plain words" in secd:                                  # wiki article
+            plain = [p for p in prose(secd["in plain words"])]
+            paragraph = clean(" ".join(plain)) if plain else ""
+            m = re.search(r"^\*\*(.+?)\*\*", intro, re.M)
+            sentence = clean(m.group(1)) if m else ""
+            if "go deeper" in secd:
+                for mm in re.finditer(r"\[([^\]]+)\]\((https?://[^)]+)\)", secd["go deeper"]):
+                    srcs.append(dict(title=mm.group(1), url=mm.group(2)))
+            wm = re.search(r"\[revision \d+\]\((https?://[^)]+)\)", secd.get("from wikipedia", ""))
+            if wm:
+                srcs.insert(0, dict(title=f"{title}, Wikipedia (quoted summary)", url=wm.group(1)))
+        else:
+            ps = prose(intro)
+            if spec.get("sentence") == "lead":
+                m = re.search(r"^\*\*(.+?)\*\*", intro, re.M)
+                sentence = clean(m.group(1)) if m else first_sentence(clean(ps[0]))
+            if spec.get("paragraph") == "first-section" and secs:
+                paragraph = trim(secs[0][1], 3)
+                secs = secs[1:]
+            elif ps:
+                paragraph = clean(" ".join(p for p in ps[:2] if not p.startswith("**")))
+        if spec.get("sentence") == "graph":
+            sentence = gn["summary"]
+        for f in spec.get("more", []):
+            _, b2 = read_md(f)
+            secs = secs + split_sections(b2)[2]
+        for h, t in secs:
+            if h.lower() in SKIP_HEADINGS and "in plain words" not in secd:
+                continue
+            if h.lower() in SKIP_HEADINGS - {"summary"}:
+                continue
+            txt = trim(t)
+            if txt:
+                sections.append(dict(heading=h, text=txt, file=file))
+    else:                                                              # item lives in the idea map only
+        ai_note = "Written for the idea map (site/map/graph.yml) by AI; not yet checked by a person."
+        sentence = gn["title"] if gn["kind"] == "bug" else first_sentence(qa_for(qas, nid)[0]["answers"][0]["short"])
+        paragraph = gn["summary"]
+        cl = claim_section(g, nodes, nid)
+        if cl:
+            sections.append(dict(heading="Claims and evidence in the idea map", text="\n".join(cl), file=file))
+
+    for q in qa_for(qas, nid):                                         # plain answers to real questions
+        s, qs = qa_section(q)
+        sections.append(s); srcs += qs
+        if spec["id"] == "osos" and not paragraph:
+            pass
+    if spec.get("paragraph", "").startswith("qa:"):
+        q = next(q for q in qas if q["id"] == spec["paragraph"][3:])
+        paragraph = clean("\n\n".join(paras(q["answers"][0]["full"])[:2]))
+        sections = [s for s in sections if s["heading"] != q["title"]]
+    if not paragraph and sections:
+        paragraph = first_sentence(sections[0]["text"])
+    if spec["kind"] == "idea" and gn["kind"] == "topic" and nid != "":
+        cl = claim_section(g, nodes, nid)
+        if cl:
+            sections.append(dict(heading="Claims we track", text="\n".join(cl), file="site/map/graph.yml"))
+    srcs += work_sources(g, nodes, nid)
+    if gn.get("source_url"):
+        srcs.append(dict(title=gn["title"], url=gn["source_url"]))
+    if not sentence:
+        sentence = first_sentence(paragraph)
+    return dict(
+        id=spec["id"], title=title, kind=spec["kind"], sentence=sentence, paragraph=paragraph,
+        ai_note=ai_note, sections=sections[:MAX_SECTIONS], sources=dedupe(srcs),
+        neighbours=neighbours(g, nodes, nid, item_nodes), projects=nearby_projects(g, nodes, nid),
+        file=file, changed=git_date(file), graph_id=nid,
+        site_url=gn.get("url") if gn["kind"] in ("project",) else f"{SITE}/en/{os.path.basename(file)[:-3]}/" if "wiki" in file else (gn.get("url") or ""),
+    )
+
+
+def build():
+    g, nodes = load_graph()
+    qas = load_qa()
+    item_nodes = {s["node"] for s in ITEMS}
+    items = [build_item(s, g, nodes, qas, item_nodes) for s in ITEMS]
+    # a neighbour that is one of the 12 items gets the item id, so the app can open it
+    by_node = {}
+    for it in items:
+        by_node.setdefault(it["graph_id"], it["id"])
+    for it in items:
+        for n in it["neighbours"]:
+            n["item"] = by_node.get(n["id"], "")
+    for it in items:
+        for n in it["neighbours"]:
+            if not n["item"]:
+                n["item"] = "-"      # not one of the 12: link out to the current site
+    return dict(generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                note="Text copied from existing OSOS pages; AI drafts, not reviewed by a person. Built by tools/variant_data.py.",
+                items=items)
+
+
+# ---------- check ----------
+def empty(v):
+    return v is None or (isinstance(v, (str, list, dict)) and len(v) == 0) or (isinstance(v, str) and not v.strip())
+
+
+def check(data):
+    bad = []
+    items = data.get("items", [])
+    if len(items) != 12:
+        bad.append(f"expected 12 items, found {len(items)}")
+    for it in items:
+        for k in ("id", "title", "kind", "sentence", "paragraph", "ai_note", "sections", "sources", "neighbours",
+                  "projects", "file", "changed", "site_url"):
+            if empty(it.get(k)):
+                bad.append(f"{it.get('id')}: {k} is empty")
+        for i, s in enumerate(it.get("sections") or []):
+            for k in ("heading", "text", "file"):
+                if empty(s.get(k)):
+                    bad.append(f"{it['id']}: sections[{i}].{k} is empty")
+        for i, s in enumerate(it.get("sources") or []):
+            for k in ("title", "url"):
+                if empty(s.get(k)):
+                    bad.append(f"{it['id']}: sources[{i}].{k} is empty")
+        for i, n in enumerate(it.get("neighbours") or []):
+            for k in ("id", "title", "type"):
+                if empty(n.get(k)):
+                    bad.append(f"{it['id']}: neighbours[{i}].{k} is empty")
+        if it.get("paragraph") and words(it["paragraph"]) > 150:
+            bad.append(f"{it['id']}: paragraph has {words(it['paragraph'])} words (max 150)")
+        if it.get("file") and not os.path.exists(os.path.join(ROOT, it["file"])):
+            bad.append(f"{it['id']}: file {it['file']} does not exist")
+    return bad
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("out", nargs="?", default=DEFAULT_OUT)
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--check-only", metavar="FILE")
+    a = ap.parse_args()
+    if a.check_only:
+        data = json.load(open(a.check_only, encoding="utf-8"))
+    else:
+        data = build()
+        os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+        json.dump(data, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"wrote {a.out}: {len(data['items'])} items")
+    if a.check or a.check_only:
+        bad = check(data)
+        for b in bad:
+            print("FAIL", b)
+        if bad:
+            sys.exit(1)
+        print("check ok: no empty field in", len(data["items"]), "items")
+
+
+if __name__ == "__main__":
+    main()

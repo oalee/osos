@@ -1,0 +1,166 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-10 17:16+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Yaml Front Matter Hash Value: title
+#: projects/dev-dashboard/dev-dashboard.md
+#, no-wrap
+msgid "AI dev workbench: keep an AI agent building, with a person in charge"
+msgstr ""
+
+#. type: Title #
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text, no-wrap
+msgid "AI dev workbench"
+msgstr ""
+
+#. type: Plain text
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text
+msgid ""
+"Software that helps people use AI to build software. An AI agent does the "
+"building work. A person stays in charge from one dashboard. The agent never "
+"has to stop and wait in a chat window. It leaves questions on the dashboard "
+"and keeps working on the next thing it can do. The person answers by "
+"clicking, whenever they have time."
+msgstr ""
+
+#. type: Plain text
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text, no-wrap
+msgid ""
+"**Status:** being built, first version for OSOS itself · **Cost:** none "
+"beyond the existing home server · **Licence:** open source (MIT)\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text, no-wrap
+msgid ""
+"**Slug:** `dev-dashboard` · **Repository:** code in [osos/osos, folder "
+"dashboard/](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/dashboard)"
+" for now; its own repository once it works · [Show in "
+"map](https://ososcience.duckdns.org/explore/#/map?focus=dev-dashboard)\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text
+msgid "This is an AI draft. Nothing here is final."
+msgstr ""
+
+#. type: Title ##
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text, no-wrap
+msgid "What the person sees"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text
+msgid ""
+"**Overview:** the system architecture, the roadmap, ticket counts and the "
+"latest activity on one screen."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text
+msgid ""
+"**Ask me:** the agent's open questions, each with options and a recommended "
+"choice. One click answers."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text
+msgid ""
+"**Instructions:** standing instructions the agent reads before each work "
+"cycle."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text
+msgid "**Tickets and roadmap:** the plan as a board and as phases over time."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text
+msgid ""
+"**Activity:** what the agent and its helpers are doing now, and recent "
+"changes."
+msgstr ""
+
+#. type: Title ##
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text, no-wrap
+msgid "How the agent uses it"
+msgstr ""
+
+#. type: Plain text
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text
+msgid ""
+"Before each work cycle the agent reads the answers and instructions. It acts"
+" on them, updates the tickets and activity, and adds new questions instead "
+"of stopping. Everything is stored as plain files in Git, so every answer and"
+" every change has a history."
+msgstr ""
+
+#. type: Title ##
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text, no-wrap
+msgid "Why"
+msgstr ""
+
+#. type: Plain text
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text
+msgid ""
+"Today an AI agent stops whenever it needs a decision, and the work waits "
+"until the person reads the chat. Questions also get lost in long "
+"conversations. This workbench separates the two: the agent keeps working, "
+"and decisions collect in one place."
+msgstr ""
+
+#. type: Title ##
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text, no-wrap
+msgid "Deliverables"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text
+msgid ""
+"**D1** Local dashboard with overview, questions, instructions, tickets, "
+"roadmap, architecture and activity (in progress)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text
+msgid ""
+"**D2** Used to build OSOS itself, with a record of which questions were "
+"asked and how long they waited"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/dev-dashboard/dev-dashboard.md
+#, markdown-text
+msgid ""
+"**D3** Own repository, setup guide and example configuration so any project "
+"can use it"
+msgstr ""
