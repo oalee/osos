@@ -18,17 +18,6 @@
     return e;
   }
 
-  /* ---------- theme ---------- */
-  var themeBtn = $('theme');
-  function setTheme(t) {
-    document.documentElement.setAttribute('data-theme', t);
-    themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
-    try { localStorage.setItem('osos.theme', t); } catch (e) {}
-  }
-  var saved = null; try { saved = localStorage.getItem('osos.theme'); } catch (e) {}
-  setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-  themeBtn.onclick = function () { setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); };
-
   /* ---------- routing ---------- */
   function validKey(k) { var p = k.split('~'); return p[0] === 'list' ? (p[1] === 'projects' || p[1] === 'thread') : !!items[p[0]]; }
   function readHash() {
@@ -49,8 +38,8 @@
     go(trail.slice(0, i + 1).concat(key));
   }
   window.addEventListener('hashchange', function () { trail = readHash(); render(); });
-  $('brand').addEventListener('click', function (e) { e.preventDefault(); go(['osos']); });
-  $('projects-btn').onclick = function () { go(['osos', 'list~projects']); };
+  /* the shared top bar (topbar.js) calls these so a search hit or the logo does not reload the page */
+  window.ososShell = { open: function (id) { go(id === 'osos' ? ['osos'] : ['osos', id]); window.scrollTo(0, 0); } };
 
   function visibleCount() { var w = window.innerWidth; return w >= 1100 ? 3 : w >= 760 ? 2 : 1; }
 
@@ -158,10 +147,41 @@
     var f = t.querySelector('summary,a') || t; if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
     return true;
   }
+  function decorateDoc(box, it) {
+    var body = box.querySelector('.docbody'); if (!body) return;
+    var chap = it.title.split(':')[0], numbered = /^wlf-paper/.test(it.id);
+    function toggler(host, where, para) {
+      var b = el('button', { type: 'button', 'class': 'fbtoggle', 'aria-expanded': 'false', text: 'Comment on ' + (para ? 'this chapter' : 'this section') }), form = null;
+      b.onclick = function () {
+        if (!form) { form = feedbackBox(it, where, { para: numbered }); host.insertBefore(form, b.nextSibling); form.hidden = true; }
+        form.hidden = !form.hidden; b.setAttribute('aria-expanded', form.hidden ? 'false' : 'true'); if (!form.hidden) form.querySelector('textarea').focus();
+      };
+      return b;
+    }
+    var bar = el('div', { 'class': 'pnbar' });
+    var chapBox = el('div', { 'class': 'fbhost' });
+    chapBox.appendChild(toggler(chapBox, chap, true));
+    bar.appendChild(chapBox);
+    if (numbered) {
+      var nb = el('button', { type: 'button', 'class': 'fbtoggle', 'aria-pressed': 'false', text: 'Show paragraph numbers' });
+      nb.onclick = function () { var on = !box.classList.contains('nums'); box.classList.toggle('nums', on); nb.setAttribute('aria-pressed', on ? 'true' : 'false'); nb.textContent = on ? 'Hide paragraph numbers' : 'Show paragraph numbers'; };
+      bar.appendChild(nb);
+      bar.appendChild(el('a', { 'class': 'fbtoggle', href: '/en/print/#ch' + (it.id.replace('wlf-paper-', '') === '8' ? 'A' : it.id.replace('wlf-paper-', '')), target: '_blank', rel: 'noopener', text: 'Print the paper with numbered paragraphs' }));
+    }
+    body.insertBefore(bar, body.firstChild);
+    Array.prototype.forEach.call(box.querySelectorAll('details.sec'), function (d) {
+      var h = d.querySelector('summary h3'), sb = d.querySelector('.secbody');
+      if (!h || !sb || /-(references|notes)$/.test(d.id)) return;
+      var host = el('div', { 'class': 'fbhost sec' });
+      host.appendChild(toggler(host, chap + ', section “' + h.textContent.trim() + '”', false));
+      sb.insertBefore(host, sb.firstChild);
+    });
+  }
   function docBox(it, i) {
     var box = el('div', { 'class': 'doc', 'data-id': it.id, 'aria-busy': 'true' }, [el('p', { 'class': 'ainote', text: 'Loading the chapter…' })]);
     function show(html) {
       box.removeAttribute('aria-busy'); box.innerHTML = html;
+      decorateDoc(box, it);
       Array.prototype.forEach.call(box.querySelectorAll('img'), function (m) { m.loading = 'lazy'; m.decoding = 'async'; });
       if (wantAnchor && wantAnchor.col === it.id) { var a = wantAnchor; wantAnchor = null; setTimeout(function () { revealAnchor(box, 'd-' + it.id + '-' + a.anchor); }, 30); }
     }
@@ -206,6 +226,48 @@
   var HOME_LINKS = [['Explore the map', '/explore/'], ['History of ideas', '/en/history/'], ['Finances', '/en/finances/'], ['Decisions', '/en/decisions/'],
     ['Questions', '/en/questions/'], ['All projects', '/en/projects/'], ['How it works', '/en/how-it-works/'], ['About OSOS', '/en/about-osos/']];
 
+
+  /* ---------- feedback without the editor: e-mail (A), printable paper (C), Git issue (B) ---------- */
+  var COMMIT = '';   /* filled from content.json */
+  function repoOf(it) { return /^wlf-(paper|method|data)/.test(it.id) ? 'wlf-propaganda' : 'osos'; }
+  function feedbackBox(it, where, opts) {
+    opts = opts || {};
+    var box = el('div', { 'class': 'fb' }), uid = 'fb' + (++fbN);
+    box.appendChild(el('h4', { 'class': 'fbh', text: 'Comment on ' + where }));
+    box.appendChild(el('p', { 'class': 'ainote', text: 'Nothing is sent from this page. Each button opens your e-mail program or the Git site with your text already filled in; you press send there.' }));
+    var pn = null;
+    if (opts.para) {
+      pn = el('input', { type: 'text', id: uid + 'p', placeholder: 'for example 5.12', 'class': 'fbp', autocomplete: 'off' });
+      box.appendChild(el('label', { 'for': uid + 'p', text: 'Paragraph number (optional; show the numbers with the button above the chapter)' })); box.appendChild(pn);
+    }
+    var ta = el('textarea', { id: uid + 't', rows: '5', placeholder: 'What should change, and why?' });
+    box.appendChild(el('label', { 'for': uid + 't', text: 'Your comment' })); box.appendChild(ta);
+    var url = SITE + '/en/#/osos/' + it.id;
+    function text() {
+      var p = pn && pn.value.trim();
+      return 'About: ' + where + '\nPage: ' + url + (p ? '\nParagraph: ' + p : '') + '\nPage last changed: ' + it.changed + (COMMIT ? '\nBuild: ' + COMMIT : '') + '\n\n' + ta.value.trim() + '\n';
+    }
+    function subject() { var p = pn && pn.value.trim(); return 'OSOS comment: ' + where + (p ? ', paragraph ' + p : ''); }
+    var mail = el('a', { 'class': 'fbbtn primary', href: '#', text: 'Write an e-mail' });
+    var print = el('a', { 'class': 'fbbtn primary', href: '/en/print/', target: '_blank', rel: 'noopener', text: 'Print the paper with numbered paragraphs' });
+    var git = el('a', { 'class': 'fbbtn', href: '#', target: '_blank', rel: 'noopener', text: 'Open a Git issue' });
+    var cp = el('button', { type: 'button', 'class': 'fbbtn', text: 'Copy the text' });
+    var msg = el('span', { 'class': 'ainote', role: 'status' });
+    function refresh() {
+      mail.href = 'mailto:?subject=' + encodeURIComponent(subject()) + '&body=' + encodeURIComponent(text().slice(0, 1500));
+      git.href = SITE + '/git/osos/' + repoOf(it) + '/issues/new?title=' + encodeURIComponent(subject().slice(0, 120)) + '&body=' + encodeURIComponent(text());
+    }
+    ['input', 'change'].forEach(function (ev) { box.addEventListener(ev, refresh); }); refresh();
+    cp.onclick = function () { navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text()).then(function () { msg.textContent = ' Copied.'; }, function () { msg.textContent = ' Select the text and copy it.'; }) : (msg.textContent = ' Select the text and copy it.'); };
+    var row1 = el('div', { 'class': 'btns' }, [mail, print]);
+    box.appendChild(row1);
+    box.appendChild(el('p', { 'class': 'ainote', text: 'E-mail: the To line stays empty; type the address of the person you are writing to. Print: write the paragraph number (for example 5.12) beside each comment on the sheet at the end, and hand it back.' }));
+    box.appendChild(el('div', { 'class': 'btns' }, [git, cp, msg]));
+    box.appendChild(el('p', { 'class': 'ainote', text: 'A Git issue is public and needs an account on the OSOS Git site.' }));
+    return box;
+  }
+  var fbN = 0;
+
   function historyPane(it) {
     var p = el('div', { 'class': 'pane' });
     p.appendChild(el('p', { 'class': 'ainote', text: 'Every saved change to ' + it.file + ' in Git. Last changed ' + it.changed + '.' }));
@@ -222,31 +284,21 @@
   }
   function editPane(it) {
     var p = el('div', { 'class': 'pane' });
-    p.appendChild(el('p', { text: 'This is the source of the page, read only. Signing in to change it directly is not part of this page.' }));
+    p.appendChild(feedbackBox(it, it.kind === 'paper' || /^wlf-paper/.test(it.id) ? it.title.split(':')[0] : '“' + it.title + '”', { para: /^wlf-paper/.test(it.id) }));
+    p.appendChild(el('h4', { 'class': 'fbh', text: 'Source of the page (read only)' }));
     var pre = el('pre', { 'class': 'src', tabindex: '0', 'aria-label': 'Source of ' + it.title, text: 'Loading the source…' });
     p.appendChild(pre);
     fetch(APP + 'src/' + it.id + '.txt').then(function (r) { if (!r.ok) throw 0; return r.text(); })
       .then(function (t) { pre.textContent = t; }).catch(function () { pre.textContent = 'The source could not be loaded. Open the file in Git: ' + it.file; });
-    var open = el('button', { type: 'button', 'class': 'sugbtn', 'aria-expanded': 'false', text: 'Suggest a change' });
-    var box = el('div', { 'class': 'sugbox', hidden: 'hidden' });
-    var ta = el('textarea', { id: 'sug-' + it.id, rows: '5', placeholder: 'What should change, and why?' });
-    box.appendChild(el('label', { 'for': 'sug-' + it.id, text: 'Your suggestion' }));
-    box.appendChild(ta);
-    box.appendChild(el('p', { 'class': 'warnnote', text: 'This sends nothing yet. Your text stays in this box on your device. You can copy it and send it to the author by hand.' }));
-    var cp = el('button', { type: 'button', text: 'Copy my suggestion' });
-    var msg = el('span', { 'class': 'ainote', role: 'status' });
-    cp.onclick = function () { ta.select(); try { document.execCommand('copy'); msg.textContent = ' Copied.'; } catch (e) { msg.textContent = ' Select the text and copy it.'; } };
-    box.appendChild(cp); box.appendChild(msg);
-    open.onclick = function () { var h = box.hasAttribute('hidden'); if (h) box.removeAttribute('hidden'); else box.setAttribute('hidden', 'hidden'); open.setAttribute('aria-expanded', h ? 'true' : 'false'); if (h) ta.focus(); };
-    p.insertBefore(el('p', {}, [open]), pre); p.insertBefore(box, pre);
     return p;
   }
 
   function itemCol(it, i) {
     var home = i === 0 && it.id === 'osos';
     var col = el('section', { 'class': 'col', 'aria-label': it.title }), c = col;
-    c.appendChild(el('span', { 'class': 'kind', text: kindLabel(it.kind) }));
-    c.appendChild(el('h2', { text: it.title }));
+    var homeIntro = home && trail.length === 1;     /* the first screen says it all; the card below holds only ways to go on */
+    if (!home) c.appendChild(el('span', { 'class': 'kind', text: kindLabel(it.kind) }));
+    c.appendChild(el('h2', { 'class': homeIntro ? 'sr' : '', text: it.title }));
     var read = el('div', { 'class': 'pane read' }), panes = { read: read };
     var tabs = el('div', { 'class': 'tabs', role: 'tablist', 'aria-label': 'View of ' + it.title });
     function tab(name, label, mk) {
@@ -258,13 +310,14 @@
       };
       tabs.appendChild(b);
     }
-    tab('read', 'Read'); tab('history', 'History', function () { return historyPane(it); }); tab('edit', 'Edit', function () { return editPane(it); });
-    col.appendChild(tabs); col.appendChild(read); c = read;
+    tab('read', 'Read'); tab('history', 'History', function () { return historyPane(it); }); tab('edit', 'Source', function () { return editPane(it); });
+    if (!home) col.appendChild(tabs);
+    col.appendChild(read); c = read;
     if (it.doc) {
       c.appendChild(docBox(it, i));
     } else {
       if (!home) c.appendChild(el('p', { 'class': 'sentence', text: it.sentence }));
-      c.appendChild(linkWords(it.paragraph, it.id, i));
+      if (!homeIntro) c.appendChild(linkWords(it.paragraph, it.id, i));
     }
     if (it.finance) c.appendChild(finBox(it.finance));
     c.appendChild(el('details', { 'class': 'aichip' }, [el('summary', { text: 'AI draft', title: it.ai_note }), el('span', { text: it.ai_note })]));
@@ -453,6 +506,48 @@
     return c;
   }
 
+
+  /* ---------- the first screen: two wordings, ?home=b shows the second (see dev/options.yml, O-012) ---------- */
+  var HOMES = {
+    a: { lead: 'A place where research is done in the open: you can read every idea in plain words, see how we know it, see every change, and correct it.',
+      three: [['Open science', 'The questions, methods, drafts and mistakes are public, not only the final paper.'],
+        ['Open source', 'The text, code and data are free to copy, with their full history.'],
+        ['For everyone', 'Each idea is explained simply first; more depth is one click away.']],
+      honest: 'Built by one researcher with AI. Every page is an AI draft until a person has reviewed it. ',
+      cost: 'Costs are public.',
+      btn: ['See it work: one real study, from problem to paper', '8 steps, 2-minute video'] },
+    b: { lead: 'OSOS is a website where research is written, checked and explained in the open.',
+      three: [['Open science', 'Anyone can see the questions, the drafts and the mistakes, not just the final paper.'],
+        ['Open source', 'The text, code and data are free to copy, and every change is recorded.'],
+        ['Simple first', 'Each idea starts in plain words; go deeper only if you want to.']],
+      honest: 'One researcher built this with AI. Every page is an AI draft until a person checks it. ',
+      cost: 'What it costs is public.',
+      btn: ['See one real study, start to finish', '8 steps, 2-minute video'] }
+  };
+  function renderHome() {
+    var v = (new URLSearchParams(location.search).get('home') || 'a').toLowerCase(), H = HOMES[v] || HOMES.a;
+    var t = $('hero-text'); t.textContent = '';
+    t.appendChild(el('h1', { text: 'OSOS: Open Source Open Science' }));
+    t.appendChild(el('p', { 'class': 'lead', text: H.lead }));
+    var dl = el('dl', { 'class': 'three' });
+    H.three.forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
+    t.appendChild(dl);
+    t.appendChild(el('p', { 'class': 'honest' }, [H.honest, el('a', { href: '/en/finances/', text: H.cost })]));
+    var b = el('button', { type: 'button', 'class': 'thread-btn', id: 'thread-hero' }, [el('strong', { text: H.btn[0] }), el('span', { text: H.btn[1] })]);
+    b.onclick = function () { go(['osos', data.thread[0].item]); };
+    t.appendChild(b);
+    var side = $('homesteps'); side.textContent = '';
+    side.appendChild(el('h2', { text: 'The first case in 8 steps' }));
+    side.appendChild(el('p', { 'class': 'ainote', text: 'Propaganda around Woman Life Freedom, from the problem to the paper.' }));
+    var ol = el('ol', { 'class': 'list steps' });
+    data.thread.forEach(function (s) {
+      var it = s.item && items[s.item], bt;
+      if (it) { bt = el('button', { type: 'button' }, [el('span', { 'class': 't', text: s.step }), el('small', { text: it.title })]); bt.onclick = function () { go(['osos', s.item]); }; ol.appendChild(el('li', {}, [bt])); }
+      else ol.appendChild(el('li', {}, [el('a', { href: s.url }, [el('span', { 'class': 't', text: s.step }), el('small', { text: s.note || '' })])]));
+    });
+    side.appendChild(ol);
+  }
+
   function title(key) {
     var p = key.split('~');
     if (p[0] === 'list') return p[1] === 'thread' ? 'The first case' : 'Projects';
@@ -484,9 +579,6 @@
       if (i < from) c.classList.add('hidden');
       cols.appendChild(c);
     });
-    if (vis > 1 && trail.length === 1) {
-      cols.appendChild(el('div', { 'class': 'ghost', text: 'Pick a word, a row or a name on the left. More detail opens here, beside it, so you do not lose your place.' }));
-    }
     var tr = $('trail'); tr.textContent = '';
     tr.hidden = trail.length < 2;
     var showFrom = vis === 1 ? Math.max(0, trail.length - 2) : 0;
@@ -498,10 +590,7 @@
       b.onclick = function () { go(trail.slice(0, i + 1)); };
       tr.appendChild(b);
     });
-    var hb = $('thread-hero');
-    
-    hb.onclick = function () { go(['osos', data.thread[0].item]); };
-    $('hero').style.display = trail.length > 1 && vis === 1 ? 'none' : '';
+    $('hero').style.display = trail.length > 1 ? 'none' : '';
     if (pending) {
       pending = false;
       var vc = cols.querySelectorAll('.col:not(.hidden)'), last = vc[vc.length - 1], h2 = last && last.querySelector('h2');
@@ -515,44 +604,12 @@
   }
   window.addEventListener('resize', (function (t) { return function () { clearTimeout(t); t = setTimeout(render, 150); }; })());
 
-  /* ---------- search: the shell's own items first, then every page of the site (Pagefind) ---------- */
-  var pf = null, pfLoading = null, seq = 0;
-  function loadPf() {
-    return pfLoading || (pfLoading = import('/pagefind/pagefind.js').then(function (m) { return m.options({ baseUrl: '/' }).then(function () { return m.init(); }).then(function () { pf = m; }); }).catch(function () { pfLoading = null; }));
-  }
-  var q = $('q'), res = $('results');
-  q.addEventListener('focus', loadPf);
-  q.addEventListener('input', function () {
-    var s = q.value.trim().toLowerCase(), my = ++seq; res.textContent = '';
-    if (!s || !data) { res.hidden = true; return; }
-    var hits = data.items.filter(function (o) { return (o.title + ' ' + o.sentence + ' ' + o.paragraph).toLowerCase().indexOf(s) >= 0; })
-      .sort(function (a, b) { return (b.title.toLowerCase().indexOf(s) >= 0) - (a.title.toLowerCase().indexOf(s) >= 0); }).slice(0, 4);
-    hits.forEach(function (o) {
-      var b = el('button', { type: 'button' }, [el('span', { text: o.title }), el('small', { text: o.sentence.slice(0, 90) })]);
-      b.onclick = function () { res.hidden = true; q.value = ''; go(o.id === 'osos' ? ['osos'] : ['osos', o.id]); };
-      res.appendChild(el('li', {}, [b]));
-    });
-    var more = el('li', { 'class': 'pfhead', text: 'Elsewhere on the site' }); res.appendChild(more);
-    res.hidden = false;
-    loadPf().then(function () {
-      if (!pf || my !== seq) { if (!pf && my === seq) more.textContent = 'Search of the whole site is not available now.'; return; }
-      return pf.search(q.value.trim()).then(function (r) { return Promise.all(r.results.slice(0, 40).map(function (x) { return x.data(); })); }).then(function (rs) {
-        if (my !== seq) return;
-        rs = rs.filter(function (d) { return /^\/en\//.test(d.url) && (d.url !== '/en/' ); }).slice(0, 6);
-        if (!rs.length) { more.textContent = 'Nothing else found for this word.'; return; }
-        rs.forEach(function (d) { res.appendChild(el('li', {}, [el('a', { href: d.url }, [el('span', { text: (d.meta && d.meta.title) || d.url }), el('small', { text: d.url })])])); });
-      });
-    });
-  });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.search')) res.hidden = true; });
-  q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { res.hidden = true; } });
-
   /* ---------- start ---------- */
   fetch(APP + 'content.json').then(function (r) { return r.json(); }).then(function (d) {
-    data = d;
+    data = d; COMMIT = (d.generated_at || '').slice(0, 10);
     (d.extras || []).forEach(function (o) { items[o.id] = o; });
     d.items.forEach(function (o) { items[o.id] = o; if (o.kind !== 'explainer' && !byGraph[o.graph_id]) byGraph[o.graph_id] = o.id; });
-    $('lead').textContent = items.osos.sentence;
+    renderHome();
     trail = readHash();
     render();
   }).catch(function () {

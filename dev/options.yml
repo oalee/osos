@@ -551,3 +551,112 @@
     state: ready
     url: https://ososcience.duckdns.org/variants/video/p4-best-en.mp4
     screenshot: video-p4-2.png
+- id: O-012
+  area: Public site
+  title: Home first screen
+  goal: A first-time visitor learns in five lines what OSOS is (open source, open science, for everyone), that it is an AI
+    draft, and where to start, all visible on a phone (375 x 667) without scrolling; on a wide screen the 8 steps of the first
+    case are listed beside it.
+  status: exploring
+  current:
+    option: a-review-text
+    by: fable
+    reason: A is the wording the second review asked for; B is plainer and shorter. Both fit 375 x 667 and both explain open
+      source and open science in the first screen. Pick by reading the two screenshots.
+  options:
+  - id: a-review-text
+    name: A. The review text
+    summary: 'Title; one sentence ("A place where research is done in the open: ..."); three lines (Open science, Open source,
+      For everyone); one honest line; the button "See it work: one real study, from problem to paper".'
+    pros:
+    - Exactly the text the review asked for
+    - Says "correct it" and "see every change"
+    - Costs link inside the honest line
+    cons:
+    - 'Longer: the sentence is 27 words'
+    - '"For everyone" is less concrete than B''s "Simple first"'
+    state: ready
+    url: https://ososcience.duckdns.org/en/?home=a
+    screenshot: r2-home-a-1366-light.png
+  - id: b-plainer
+    name: B. Plainer and shorter
+    summary: 'Same five lines, shorter words: "OSOS is a website where research is written, checked and explained in the open.";
+      Open science / Open source / Simple first; "One researcher built this with AI."'
+    pros:
+    - Shorter sentence (14 words)
+    - No "correct it", so less promise to keep
+    - Reads well aloud
+    cons:
+    - Drops "see every change" and "see how we know it" from the first sentence (kept in the Open source line as "every change
+      is recorded")
+    - Less distinctive
+    state: ready
+    url: https://ososcience.duckdns.org/en/?home=b
+    screenshot: r2-home-b-1366-light.png
+- id: O-013
+  area: Public site
+  title: Supervisor feedback without the online editor
+  goal: 'A supervisor reading the paper can answer: comment on a section or a numbered paragraph without an account and without
+    the online editor.'
+  status: exploring
+  current:
+    option: email-and-print
+    by: fable
+    reason: A and C together need no account. B (Git issue) is built too and sits as a smaller button, for people who have
+      an account on the OSOS Git site.
+  options:
+  - id: email
+    name: A. Prefilled e-mail
+    summary: '"Comment on this section" opens the e-mail program with chapter, section, paragraph number, link and the visitor''s
+      text filled in. The To line stays empty: no address is published on the site.'
+    pros:
+    - No account
+    - Familiar for a supervisor
+    - Works on a phone
+    cons:
+    - The visitor must know where to send it (To line is empty on purpose)
+    - Needs a mail program set up in the browser
+    - Long texts are cut at about 1500 characters in the link
+    state: ready
+    url: https://ososcience.duckdns.org/en/#/osos/wlf-paper-5
+    screenshot: r2-feedback-form-1366-light.png
+  - id: git-issue
+    name: B. Prefilled Git issue
+    summary: The same button opens a new public issue in the OSOS Git site (osos/wlf-propaganda for the paper) with title
+      and body filled in.
+    pros:
+    - Comments are public and tracked with the text
+    - No mail program needed
+    - Author can reply in the thread
+    cons:
+    - Needs an account on the OSOS Git site
+    - Public by default
+    - A supervisor may find a Git site unfamiliar
+    state: ready
+    url: https://ososcience.duckdns.org/en/#/osos/wlf-paper-5
+    screenshot: r2-feedback-source-1366-light.png
+  - id: print
+    name: C. Printable paper with numbered paragraphs
+    summary: /en/print/ is the whole paper with every paragraph numbered (5.12 = chapter 5, paragraph 12), print CSS, a running
+      header with the commit ids, and a comment sheet at the end.
+    pros:
+    - No account, no mail program
+    - Numbered paragraphs make every comment exact
+    - Works offline and on paper
+    cons:
+    - The author must copy comments into the editor by hand
+    - Numbers change if paragraphs are added
+    state: ready
+    url: https://ososcience.duckdns.org/en/print/
+    screenshot: r2-print-top-1366-light.png
+  - id: email-and-print
+    name: A + C together (default)
+    summary: The two buttons without an account sit side by side; the Git issue is a smaller button below.
+    pros:
+    - Covers a reader with a screen and a reader with a printer
+    - No account
+    cons:
+    - Two routes for the author to collect
+    state: ready
+    url: https://ososcience.duckdns.org/en/#/osos/wlf-paper-5
+    screenshot: r2-feedback-numbers-1366-light.png

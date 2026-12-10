@@ -61,6 +61,23 @@ function prep(root, id, ids) {
 
 function flatten(root) { const out = []; const g = (n) => (n.type === 'root' || n.type === 'block' ? (n.children || []).forEach(g) : out.push(n)); g(root); return out; }
 
+// Paragraph numbers for comments ("5.12" = chapter 5, paragraph 12): every body paragraph of a paper chapter, in reading order;
+// not those in the contents box, tables, figure captions, notes and references. Appendices are chapter "A".
+const TITLES = {};
+const CH = { 'wlf-paper-1': '1', 'wlf-paper-2': '2', 'wlf-paper-3': '3', 'wlf-paper-4': '4', 'wlf-paper-5': '5', 'wlf-paper-6': '6', 'wlf-paper-7': '7', 'wlf-paper-8': 'A' };
+function numberParagraphs(html, id) {
+  const ch = CH[id]; if (!ch) return html;
+  const cut = html.search(/<details class="sec" id="d-[^"]*-(?:notes|references)"/);
+  const head = cut >= 0 ? html.slice(0, cut) : html, tail = cut >= 0 ? html.slice(cut) : '';
+  let n = 0; const skip = { nav: 0, table: 0, figcaption: 0 };
+  const out = head.replace(/<(\/?)(nav|table|figcaption)\b[^>]*>|<p(?=[\s>])([^>]*)>/g, (m, close, tag, pa) => {
+    if (tag) { skip[tag] += close ? -1 : 1; if (skip[tag] < 0) skip[tag] = 0; return m; }
+    if (skip.nav || skip.table || skip.figcaption) return m;
+    n++; return `<p${pa}${/\sid=/.test(pa) ? '' : ` id="d-${id}-p${n}"`} data-pn="${ch}.${n}">`;
+  });
+  return out + tail;
+}
+
 function build(slug, id) {
   const j = JSON.parse(fs.readFileSync(path.join(DIST, 'en', slug + '.json'), 'utf8'));
   const ids = new Set(); prep(j.mdast, id, ids);
@@ -102,7 +119,9 @@ function build(slug, id) {
     .replace(/ href="#([^"]+)"/g, (_, x) => ` href="#${P}${x}" data-local="1"`)
     .replace(/ href="x-col:([^:"]+):([^"]*)"/g, (_, c, a) => ` href="#/osos/${c}" data-col="${c}" data-anchor="${esc(a)}"`)
     .replace(/<th( |>)/g, '<th scope="col"$1');
+  html = numberParagraphs(html, id);
   fs.writeFileSync(path.join(APP, 'doc', id + '.html'), html);
+  TITLES[id] = (j.frontmatter && j.frontmatter.title) || id;
   return html.length;
 }
 
@@ -111,3 +130,70 @@ let copied = 0, miss = [];
 for (const f of used) { const s = path.join(DIST, 'en/_public', f); if (fs.existsSync(s)) { fs.copyFileSync(s, path.join(APP, 'img', f)); copied++; } else miss.push(f); }
 console.log('images copied', copied, 'missing', miss.length, miss.slice(0, 3).join(' '), JSON.stringify(stats));
 if (unknownTypes.size) console.log('unknown node types', [...unknownTypes]);
+
+// ---- the printable paper: /en/print/ = all chapters with numbered paragraphs, print CSS, a header with the commit ids, a comment sheet ----
+{
+  const PAPER = process.env.PAPER_COMMIT || 'unknown', PLATFORM = process.env.OSOS_COMMIT || 'unknown', DATE = new Date().toISOString().slice(0, 10);
+  const order = Object.keys(CH);
+  const chapters = order.map((id) => {
+    let h = fs.readFileSync(path.join(APP, 'doc', id + '.html'), 'utf8');
+    h = h.replace(/<nav class="toc"[\s\S]*?<\/nav>/, '').replace(/<details class="sec"([^>]*?)( open)?>/g, '<details class="sec"$1 open>')
+      .replace(/ href="#\/osos\/([^"]+)" data-col="[^"]*" data-anchor="([^"]*)"/g, (_, c, a) => ` href="#${a ? `d-${c}-${a}` : 'ch' + (CH[c] || c)}"`)
+      .replace(/ data-local="1"/g, '');
+    const t = TITLES[id] || id;
+    return `<section class="chapter" id="ch${CH[id]}"><h2>${esc(t)}</h2>${h}</section>`;
+  }).join('\n');
+  const rows = Array.from({ length: 24 }, () => '<tr><td></td><td></td><td></td></tr>').join('');
+  const toc = order.map((id) => `<li><a href="#ch${CH[id]}">${esc(TITLES[id] || id)}</a></li>`).join('');
+  const page = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The WLF paper, printable, with numbered paragraphs · OSOS</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/en/_app/katex/katex.min.css"><link rel="stylesheet" href="/assets/osos-topbar.css">
+<style>
+:root{--bg:#fbfaf7;--text:#1d1f23;--muted:#585d65;--line:#d9d5cb;--accent:#1f5f8b;--panel:#fff}
+[data-theme=dark]{--bg:#14171a;--text:#e8e6e1;--muted:#a5aab1;--line:#30363c;--accent:#86c0e8;--panel:#1b1f23}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:780px;margin:0 auto;padding:16px 16px 60px}
+a{color:var(--accent)}h1{font-size:28px;line-height:1.2;margin:.4em 0}h2{font-size:24px;line-height:1.25;margin:0 0 .6em;border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:19px;margin:1.2em 0 .3em}h4{font-size:17px;margin:1em 0 .3em}h5,h6{font-size:16px}
+.how{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 16px;background:var(--panel);font:16px/1.5 system-ui,sans-serif}
+.how button,.how a.b{border:1px solid var(--accent);background:var(--panel);color:var(--text);border-radius:8px;padding:8px 14px;min-height:42px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.meta{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.chapter{margin:2em 0}
+p[data-pn]::before{content:attr(data-pn);display:inline-block;font:600 12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--accent);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.secbody,.docbody{display:block}details.sec>summary{list-style:none;cursor:default}details.sec>summary::-webkit-details-marker{display:none}details.sec>summary h3{display:block;margin:1em 0 .3em}
+img{max-width:100%;height:auto;display:block;margin:0 auto}figure{margin:1em 0}figcaption{font-size:14px;color:var(--muted)}
+main table{border-collapse:collapse;font-size:13px}main th,main td{border:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}.tablewrap{overflow-x:auto;max-width:100%}
+.math{overflow-x:auto;max-width:100%}ol.refs,ol.footnotes{font-size:14px}pre{white-space:pre-wrap}
+.pt,.pt>tbody,.pt>tbody>tr,.pt>tbody>tr>td{display:block;padding:0;border:0}.pt>thead{display:none}
+.sheet table{width:100%;font:15px/1.3 system-ui,sans-serif}.sheet th{background:var(--panel)}.sheet td{height:46px}.sheet td:first-child{width:14%}.sheet td:nth-child(2){width:46%}
+@page{margin:18mm 16mm 18mm}
+@media print{
+  html,body{background:#fff!important;color:#000!important;font-size:11pt}
+  :root{--bg:#fff;--text:#000;--muted:#333;--line:#999;--accent:#000;--panel:#fff}
+  main{max-width:none;padding:0}.how,.noprint{display:none!important}
+  .pt{display:table;width:100%;border-collapse:collapse}.pt>thead{display:table-header-group}.pt>tbody{display:table-row-group}.pt>tbody>tr,.pt>thead>tr{display:table-row}.pt>tbody>tr>td,.pt>thead>tr>td{display:table-cell;padding:0;border:0}
+  .running{font:8pt/1.2 system-ui,sans-serif;color:#333;border-bottom:.5pt solid #999;padding-bottom:1mm;margin-bottom:4mm}
+  .chapter{break-before:page}.chapter:first-of-type{break-before:auto}.sheet{break-before:page}
+  h2,h3,h4{break-after:avoid}figure,table,tr,.math{break-inside:avoid}a{color:#000;text-decoration:none}
+  p[data-pn]::before{border:.5pt solid #000;color:#000}
+}
+</style></head><body>
+<script src="/assets/osos-topbar.js"></script>
+<table class="pt"><thead><tr><td><div class="running">OSOS · Propaganda on Twitter around Woman Life Freedom · AI draft, not reviewed by a person · text commit ${esc(PAPER)} · platform commit ${esc(PLATFORM)} · ${DATE}</div></td></tr></thead><tbody><tr><td>
+<main>
+<h1>Propaganda on Twitter around Woman Life Freedom: the paper, for printing</h1>
+<p class="meta">AI draft based on a 2023 thesis, not reviewed by a person. Text commit ${esc(PAPER)}, platform commit ${esc(PLATFORM)}, printed ${DATE}. Online: https://ososcience.duckdns.org/en/#/osos/wlf-propaganda</p>
+<div class="how"><p><strong>How to comment on paper.</strong> Print this page (the browser's Print command, or Save as PDF). Every paragraph has a number such as <strong>5.12</strong> (chapter 5, paragraph 12; A is the appendices). Write your comments on the sheet at the end, one row per comment, starting with that number. Hand the sheet back or photograph it; the author copies each comment into the editor.</p>
+<p><button type="button" onclick="window.print()">Print or save as PDF</button> <a class="b" href="#sheet">Go to the comment sheet</a> <a class="b" href="/en/#/osos/wlf-propaganda">Read online</a></p></div>
+<nav aria-label="Chapters" style="margin-top:1.4em"><h2>Chapters</h2><ol>${toc}</ol></nav>
+${chapters}
+<section class="chapter sheet" id="sheet"><h2>Comment sheet</h2>
+<p class="meta">Text commit ${esc(PAPER)} · platform commit ${esc(PLATFORM)} · ${DATE}. Name or initials: ______________________</p>
+<table><thead><tr><th>Paragraph (e.g. 5.12)</th><th>Comment</th><th>Suggested wording</th></tr></thead><tbody>${rows}</tbody></table></section>
+</main></td></tr></tbody></table></body></html>`;
+  const out = path.join(DIST, 'en/print'); fs.mkdirSync(out, { recursive: true });
+  fs.writeFileSync(path.join(out, 'index.html'), page);
+  console.log('print page', page.length, 'bytes');
+}

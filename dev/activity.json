@@ -298,5 +298,35 @@
   "status": "done",
   "ticket": "m4",
   "what": "reading mode for chapter columns"
+ },
+ {
+  "time": "2026-12-10T21:04:57+01:00",
+  "who": "fable",
+  "status": "done",
+  "what": "Second review: 7 of 10 earlier defects fixed; new top 10; home does not yet explain OSOS first",
+  "link": "doc:docs/REVIEW-2-2026-12-10.md"
+ },
+ {
+  "time": "2026-12-10T21:05:15+01:00",
+  "who": "builder-site",
+  "status": "closed",
+  "ticket": "r2",
+  "what": "items 1-3 start",
+  "ended": "2026-12-10T21:17:53+01:00"
+ },
+ {
+  "time": "2026-12-10T21:11:43+01:00",
+  "who": "builder-site",
+  "status": "closed",
+  "ticket": "r2",
+  "what": "items 1-3: feedback, home, shared top bar; building",
+  "ended": "2026-12-10T21:17:53+01:00"
+ },
+ {
+  "time": "2026-12-10T21:17:53+01:00",
+  "who": "builder-site",
+  "status": "done",
+  "ticket": "r2",
+  "what": "items 1-3 done: feedback options, home A/B, shared top bar and search"
  }
 ]

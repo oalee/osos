@@ -1,0 +1,186 @@
+/* The one OSOS top bar: logo, search, Projects, Map, theme. Loaded by the shell, the reader pages, the Explorer,
+   the history pages and the 404 page, so the whole site has one header. Plain JS, no dependencies.
+   Search: the shell's own items and paper chapters first (with the matched words marked), then every page of the site
+   (Pagefind excerpt with the word marked). Enter opens the first result. Where an item exists in the shell, the hit opens there. */
+(function () {
+  'use strict';
+  if (document.getElementById('osos-bar')) return;
+  var APP = '/en/_app/';
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in (attrs || {})) { if (k === 'text') e.textContent = attrs[k]; else if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  var root = document.documentElement;
+
+  /* ---------- the bar ---------- */
+  var input = el('input', { type: 'search', placeholder: 'Search ideas and projects', 'aria-label': 'Search ideas and projects', autocomplete: 'off', id: 'ob-q' });
+  var results = el('ul', { 'class': 'ob-results', id: 'ob-results', hidden: 'hidden' });
+  var themeBtn = el('button', { 'class': 'ob-btn', type: 'button', 'aria-label': 'Switch between light and dark', id: 'ob-theme', text: 'Theme' });
+  var brand = el('a', { 'class': 'ob-brand', href: '/en/', id: 'ob-brand', 'aria-label': 'OSOS, home', text: 'OSOS' });
+  var projects = el('a', { 'class': 'ob-btn', href: '/en/#/osos/list~projects', id: 'ob-projects', text: 'Projects' });
+  var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand,
+    el('div', { 'class': 'ob-search', role: 'search' }, [input, results]),
+    projects, el('a', { 'class': 'ob-btn', href: '/explore/#/map', text: 'Map' }), themeBtn]);
+  function put() { document.body.insertBefore(bar, document.body.firstChild); }
+  if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
+
+  /* ---------- theme ---------- */
+  function effective() { var t = root.getAttribute('data-theme'); return t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function label() { themeBtn.textContent = effective() === 'dark' ? 'Light' : 'Dark'; }
+  function setTheme(t) {
+    root.setAttribute('data-theme', t); label();
+    try { localStorage.setItem('osos.theme', t); localStorage.setItem('osos-theme', t); } catch (e) {}
+    try { window.dispatchEvent(new Event('osos-theme')); } catch (e) {}
+  }
+  var saved = null; try { saved = localStorage.getItem('osos.theme'); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  label();
+  themeBtn.onclick = function () { setTheme(effective() === 'dark' ? 'light' : 'dark'); };
+
+  /* ---------- keep what the old headers offered, as a thin second row ---------- */
+  document.addEventListener('DOMContentLoaded', function () {
+    var nav = document.getElementById('sitenav');            /* the reader's section links */
+    if (nav) {
+      var sub = el('nav', { 'class': 'osos-sub', 'aria-label': 'Sections' });
+      Array.prototype.forEach.call(nav.querySelectorAll('a:not(.mobsub)'), function (a) {
+        var c = el('a', { href: a.getAttribute('href'), text: a.textContent });
+        if (a.getAttribute('aria-current')) c.setAttribute('aria-current', 'true');
+        sub.appendChild(c);
+      });
+      if (sub.children.length) bar.parentNode.insertBefore(sub, bar.nextSibling);
+    }
+    var mo = new MutationObserver(function () {              /* the history pages draw their header with a script */
+      var ai = document.querySelector('header.top .ai');
+      if (ai) { mo.disconnect(); bar.parentNode.insertBefore(el('p', { 'class': 'osos-note', text: 'History of ideas. ' + ai.textContent }), bar.nextSibling); }
+    });
+    if (/^\/en\/history\//.test(location.pathname)) { mo.observe(document.body, { childList: true }); setTimeout(function () { mo.disconnect(); }, 5000); }
+  });
+
+  /* ---------- shell hooks: inside the shell, a hit or the logo does not reload the page ---------- */
+  function openItem(id) {
+    if (window.ososShell) { window.ososShell.open(id); return; }
+    location.href = '/en/#/' + (id === 'osos' ? '' : 'osos/' + id);
+  }
+  brand.addEventListener('click', function (e) { if (window.ososShell && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); window.ososShell.open('osos'); } });
+
+  /* ---------- search ---------- */
+  var pf = null, pfLoading = null, data = null, dataLoading = null, seq = 0, byPath = {}, sorry = false;
+  function loadPf() {
+    return pfLoading || (pfLoading = import('/pagefind/pagefind.js').then(function (m) { return m.options({ baseUrl: '/' }).then(function () { return m.init(); }).then(function () { pf = m; }); }).catch(function () { pfLoading = null; sorry = true; }));
+  }
+  function loadData() {
+    return dataLoading || (dataLoading = fetch(APP + 'content.json').then(function (r) { return r.json(); }).then(function (d) {
+      data = d; var all = d.items.concat(d.extras || []);
+      all.forEach(function (o) {
+        if (!o.site_url) return;
+        var p = o.site_url.replace(/^https?:\/\/[^/]+/, '');
+        if (/^\/en\/[^#?]+\/$/.test(p) && o.kind !== 'explainer' && !byPath[p]) byPath[p] = o.id;
+      });
+      byPath['/en/osos-overview/'] = 'osos';
+    }).catch(function () { dataLoading = null; }));
+  }
+  input.addEventListener('focus', function () { loadPf(); loadData(); });
+
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function terms(q) { return q.toLowerCase().split(/\s+/).filter(function (t) { return t.length > 1 || /\d/.test(t) || q.trim().length === 1; }); }
+  function markText(text, ts) {   /* escape, then wrap the matched words */
+    if (!ts.length) return esc(text);
+    var re = new RegExp('(' + ts.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
+    return esc(text).replace(re, '<mark>$1</mark>');
+  }
+  function snippet(text, ts) {    /* about 150 characters around the first matched word, cut at word borders */
+    text = text.replace(/\s+/g, ' ').replace(/[#*_`>|]/g, '').trim();
+    var low = text.toLowerCase(), at = -1, i;
+    for (i = 0; i < ts.length; i++) { var k = low.indexOf(ts[i]); if (k >= 0 && (at < 0 || k < at)) at = k; }
+    if (at < 0) return null;
+    var a = Math.max(0, at - 60), b = Math.min(text.length, at + 100);
+    if (a > 0) { var s = text.indexOf(' ', a); a = s >= 0 && s < at ? s + 1 : a; }
+    if (b < text.length) { var e = text.lastIndexOf(' ', b); b = e > at ? e : b; }
+    return (a > 0 ? '… ' : '') + text.slice(a, b) + (b < text.length ? ' …' : '');
+  }
+  function row(href, titleHtml, snipHtml, onclick, kind) {
+    var a = el('a', { href: href });
+    var t = el('span', { 'class': 'ob-t' }); t.innerHTML = titleHtml;
+    if (kind) t.appendChild(el('span', { 'class': 'ob-w', text: kind }));
+    a.appendChild(t);
+    if (snipHtml) { var s = el('span', { 'class': 'ob-s' }); s.innerHTML = snipHtml; a.appendChild(s); }
+    if (onclick) a.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); onclick(); });
+    return el('li', {}, [a]);
+  }
+  function close() { results.hidden = true; }
+  function markFirst() {
+    Array.prototype.forEach.call(results.querySelectorAll('.ob-first'), function (x) { x.classList.remove('ob-first'); });
+    var a = results.querySelector('a'); if (a) a.classList.add('ob-first');
+  }
+  var KIND = { project: 'project', proposal: 'proposal', idea: 'idea', problem: 'problem', explainer: 'explainer', paper: 'paper', finances: 'costs', 'case': 'case' };
+  var lastDone = Promise.resolve();
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim(), my = ++seq, ts = terms(q);
+    results.textContent = '';
+    if (!q) { close(); lastDone = Promise.resolve(); return; }
+    results.hidden = false;
+    var shownIds = {};
+    var work = loadData().then(function () {
+      if (my !== seq || !data) return;
+      var all = data.items.concat(data.extras || []), hits = [];
+      all.forEach(function (o) {
+        var title = o.title.toLowerCase(), body = [o.sentence || '', o.paragraph || '', o.doc || ''].concat((o.sections || []).map(function (s) { return s.text; })).join(' ');
+        var inTitle = ts.every(function (t) { return title.indexOf(t) >= 0; }), inBody = ts.some(function (t) { return body.toLowerCase().indexOf(t) >= 0; });
+        if (!inTitle && !inBody) return;
+        hits.push({ o: o, score: (title.indexOf(q.toLowerCase()) >= 0 ? 4 : 0) + (inTitle ? 2 : 0) + (o.kind === 'paper' ? 0 : 1) });
+      });
+      hits.sort(function (a, b) { return b.score - a.score; });
+      hits.slice(0, 4).forEach(function (h) {
+        var o = h.o, body = [o.sentence || '', o.paragraph || ''].concat((o.sections || []).map(function (s) { return s.text; })).concat([o.doc || '']).join(' ');
+        var sn = snippet(body, ts) || (o.sentence || '').slice(0, 140);
+        shownIds[o.id] = 1;
+        results.appendChild(row('/en/#/' + (o.id === 'osos' ? '' : 'osos/' + o.id), markText(o.title, ts), markText(sn, ts), function () { close(); input.value = ''; openItem(o.id); }, KIND[o.kind] || ''));
+      });
+      markFirst();
+    });
+    var head = el('li', { 'class': 'ob-head', text: 'Elsewhere on the site' });
+    var more = work.then(function () { if (my === seq) results.appendChild(head); return loadPf(); }).then(function () {
+      if (my !== seq) return;
+      if (!pf) { head.textContent = 'Search of the whole site is not available now.'; return; }
+      return pf.search(q).then(function (r) { return Promise.all(r.results.slice(0, 40).map(function (x) { return x.data(); })); }).then(function (rs) {
+        if (my !== seq) return;
+        var seen = {}, n = 0;
+        rs.forEach(function (d) {
+          if (n >= 6 || !/^\/en\//.test(d.url) || d.url === '/en/' || /^\/en\/(print|history\/data)/.test(d.url)) return;
+          var path = d.url.replace(/[#?].*$/, ''), id = byPath[path];
+          if (id && shownIds[id]) return;
+          if (seen[path]) return; seen[path] = 1; n++;
+          var title = (d.meta && d.meta.title) || d.url;
+          var ex = d.excerpt || '';
+          var href = id ? '/en/#/' + (id === 'osos' ? '' : 'osos/' + id) : d.url;
+          if (/<mark>/.test(ex) === false) { var s2 = snippet(d.content || '', ts); ex = s2 ? markText(s2, ts) : ex; }
+          results.appendChild(row(href, markText(title, ts), ex, id ? function () { close(); input.value = ''; openItem(id); } : null, id ? 'opens in the reader' : ''));
+        });
+        if (!n) head.textContent = 'Nothing else found for this word.';
+        if (!results.querySelector('a')) head.textContent = 'Nothing found for “' + q + '”. Try a shorter word.';
+        markFirst();
+      });
+    });
+    lastDone = more;
+  });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'ArrowDown') { var a = results.querySelector('a'); if (a) { e.preventDefault(); a.focus(); } return; }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      var go = function () { var a = results.querySelector('a'); if (a) a.click(); };
+      if (results.querySelector('a')) go(); else lastDone.then(go);
+    }
+  });
+  results.addEventListener('keydown', function (e) {
+    var cur = document.activeElement;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      var all = Array.prototype.slice.call(results.querySelectorAll('a')), i = all.indexOf(cur), n = all[i + (e.key === 'ArrowDown' ? 1 : -1)];
+      e.preventDefault(); if (n) n.focus(); else if (e.key === 'ArrowUp') input.focus();
+    } else if (e.key === 'Escape') { close(); input.focus(); }
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.ob-search')) close(); });
+})();

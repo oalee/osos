@@ -106,11 +106,15 @@ mv "$DIST/en/index.html" "$DIST/en/about-osos/index.html"
 sed -i "s|rel=\"canonical\" href=\"$SITE_URL/en/\"|rel=\"canonical\" href=\"$SITE_URL/en/about-osos/\"|" "$DIST/en/about-osos/index.html"
 cp "$ROOT/shell/index.html" "$DIST/en/index.html"
 cp "$ROOT/shell/shell.js" "$ROOT/shell/shell.css" "$DIST/en/_app/"
+cp "$ROOT/shell/topbar.js" "$DIST/assets/osos-topbar.js"; cp "$ROOT/shell/topbar.css" "$DIST/assets/osos-topbar.css"   # the one top bar of every page
 cp "$ROOT/site/_build/variants/content.json" "$DIST/en/_app/content.json"
 rm -rf "$DIST/en/_app/src"; cp -r "$ROOT/site/_build/variants/src" "$DIST/en/_app/src"
 "$ROOT/variants/history/build-en.sh" "$DIST/en/history"
 # the paper chapters as HTML (math, tables, figures, references) for the shell: reader/src/lib/mdast.mjs on the MyST JSON; figures and KaTeX files go to /en/_app/
-sg docker -c "docker run --rm --user 1000:1000 -e HOME=/tmp -v $ROOT:/osos -v $DIST:/dist -w /osos node:22-slim node tools/shell_docs.mjs /dist /dist/en/_app"
+PAPER_COMMIT=$(git -C /home/al/claude/osos-projects/wlf-propaganda rev-parse --short HEAD 2>/dev/null || echo unknown)
+OSOS_COMMIT=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)
+sg docker -c "docker run --rm --user 1000:1000 -e HOME=/tmp -e PAPER_COMMIT=$PAPER_COMMIT -e OSOS_COMMIT=$OSOS_COMMIT -v $ROOT:/osos -v $DIST:/dist -w /osos node:22-slim node tools/shell_docs.mjs /dist /dist/en/_app"
+python3 "$ROOT/tools/inject_topbar.py" "$DIST"
 
 # 6. snapshot: keep this build as a frozen version of the whole platform (hard-linked, capped, prints disk use); /versions/
 "$ROOT/tools/snapshot.sh" "$DIST"

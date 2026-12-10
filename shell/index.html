@@ -9,21 +9,21 @@
 <script>(function(){try{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#/" id="brand">OSOS</a>
-  <div class="search" role="search">
-    <input id="q" type="search" placeholder="Search ideas and projects" aria-label="Search ideas and projects" autocomplete="off">
-    <ul id="results" class="results" hidden></ul>
-  </div>
-  <button id="projects-btn" class="hbtn" type="button">Projects</button>
-  <a class="hbtn" href="/explore/#/map">Map</a>
-  <button id="theme" class="hbtn" type="button" aria-label="Switch between light and dark">Theme</button>
-</header>
+<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>
 <main>
-  <div class="hero" id="hero">
-    <h1>OSOS: Open Source Open Science</h1>
-    <p class="lead" id="lead"></p>
-    <button type="button" class="thread-btn" id="thread-hero"><strong>The first case: from a problem to a paper</strong><span>Propaganda around Woman Life Freedom, step by step</span></button>
+  <div class="home" id="hero">
+    <div class="hero" id="hero-text">
+      <h1>OSOS: Open Source Open Science</h1>
+      <p class="lead">A place where research is done in the open: you can read every idea in plain words, see how we know it, see every change, and correct it.</p>
+      <dl class="three">
+        <dt>Open science</dt><dd>The questions, methods, drafts and mistakes are public, not only the final paper.</dd>
+        <dt>Open source</dt><dd>The text, code and data are free to copy, with their full history.</dd>
+        <dt>For everyone</dt><dd>Each idea is explained simply first; more depth is one click away.</dd>
+      </dl>
+      <p class="honest">Built by one researcher with AI. Every page is an AI draft until a person has reviewed it. <a href="/en/finances/">Costs are public.</a></p>
+      <button type="button" class="thread-btn" id="thread-hero"><strong>See it work: one real study, from problem to paper</strong><span>8 steps, 2-minute video</span></button>
+    </div>
+    <aside class="homesteps" id="homesteps" aria-label="The 8 steps of the first case"></aside>
   </div>
   <nav class="trail" id="trail" aria-label="Your trail" hidden></nav>
   <div class="cols" id="cols"></div>
