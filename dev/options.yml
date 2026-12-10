@@ -1,0 +1,221 @@
+# Options to build and compare. The dev dashboard's "Try & compare" tab shows these; the author picks from screenshots.
+# Fields: id, area, title, goal, status (exploring | picked | dropped), current {option, by},
+#         options [{id, name, summary, pros, cons, state (idea | building | ready | picked | dropped), url, screenshot}]
+# "current" is the default that work proceeds on so nothing blocks; the author can pick another option at any time.
+# First items written by claude-fable-5-2 (AI), 2026-12-10. Details: docs/UX-DIRECTIONS.md.
+
+- id: O-001
+  area: Public site
+  title: The core experience, from landing to editing
+  goal: A visitor learns what OSOS is, understands one idea with more depth on request, sees what it connects to, opens a project and changes a sentence.
+  status: exploring
+  current: {option: side-by-side, by: fable}
+  options:
+    - id: side-by-side
+      name: "A. Side by side"
+      summary: A short article on the left; anything deeper (more detail, sources, connected ideas, projects) opens in a column beside it. The row of columns is your trail.
+      pros: [Depth only on request, Works from a shared link to one idea, No hand-written steps, Reuses existing texts]
+      cons: [Columns need care on a phone, Small map only]
+      state: idea
+      url: /variants/a/
+      screenshot: null
+    - id: map-of-what-is-here
+      name: "B. The map of what is here"
+      summary: The home is a small map of the projects and the topics that have an article (15 to 25 nodes). A click opens a card that can grow into the article.
+      pros: [Shows connections first, Honest about what exists, Mostly reuses the Explorer]
+      cons: [Weak for long reading, Map is harder on a phone and with a screen reader]
+      state: idea
+      url: /variants/b/
+      screenshot: null
+    - id: workbench
+      name: "C. The workbench"
+      summary: A list of what is being worked on now. Every idea and project part is a document with three tabs, Read, Edit and History, and a Source or Rich text switch.
+      pros: [Opening and editing a project is the main thing, Familiar to people who know GitHub or Google Docs]
+      cons: [No map, Less inviting for a first-time reader]
+      state: idea
+      url: /variants/c/
+      screenshot: null
+
+- id: O-002
+  area: Editors
+  title: Writing in your preferred editor on the same Git data
+  goal: A technical writer and a social scientist edit the same file, each in a familiar editor, and every save is a Git commit.
+  status: exploring
+  current: {option: built-in-pair, by: fable}
+  options:
+    - id: built-in-pair
+      name: Two built-in editors on the Markdown files
+      summary: A source view with live preview (Overleaf-like) and a rich-text view (Google-Docs-like) in the dashboard, both on the same file.
+      pros: [No sync layer, Works today on project folders, One switch between the two]
+      cons: [No live typing together at first, Rich text must leave special blocks untouched, Own code to maintain]
+      state: idea
+      url: null
+      screenshot: null
+    - id: overleaf-docmost
+      name: Overleaf plus Docmost with Git sync
+      summary: The two installed tools, each with a sync script into the project folder.
+      pros: [Mature editors, Live typing together, Real LaTeX]
+      cons: [Overleaf Community has no comments or track changes, Neither has a Git path so two sync layers must be written, Two more systems to run]
+      state: idea
+      url: "http://127.0.0.1:8099"
+      screenshot: null
+    - id: one-collab-editor
+      name: One live editor with both views
+      summary: A single shared-typing editor (for example HedgeDoc or a Yjs-based editor) with a source mode and a rich mode, saving to Git on a timer.
+      pros: [Live typing together, One system]
+      cons: [Rich mode is weaker than Google Docs, Sync to Git must be written]
+      state: idea
+      url: null
+      screenshot: null
+
+- id: O-003
+  area: Platform
+  title: Switching the whole platform to an earlier version
+  goal: The author views the interface and the algorithms as they were on any earlier date, not only earlier text.
+  status: exploring
+  current: {option: frozen-builds-cookie, by: fable}
+  options:
+    - id: frozen-builds-cookie
+      name: Frozen builds, switched by a cookie
+      summary: Every publish keeps a copy of the build (unchanged files shared, 5 to 30 MB each, 10 GB limit). A version page sets a cookie and the same addresses serve the old build.
+      pros: [Old pages, Explorer and data work together unchanged, Instant switch, Cheap]
+      cons: [A link cannot name a version, Needs the new site server]
+      state: idea
+      url: /versions/
+      screenshot: null
+    - id: frozen-builds-path
+      name: Frozen builds under their own address
+      summary: Each build is also served at /v/<date>/ with its links rewritten.
+      pros: [A link can name a version, Two versions open in two tabs]
+      cons: [Every link and data address must be rewritten at snapshot time, Old Explorer builds may break]
+      state: idea
+      url: null
+      screenshot: null
+    - id: rebuild-on-demand
+      name: Rebuild any commit on demand
+      summary: Pick a commit; the server builds it in a Git worktree and shows it.
+      pros: [No stored copies, Any commit, also re-runs algorithms]
+      cons: [About ten minutes per switch, Old builds may no longer build]
+      state: idea
+      url: null
+      screenshot: null
+
+- id: O-004
+  area: Explorer
+  title: What the map shows first
+  goal: The first screen of the map shows what OSOS actually has, and a newcomer can tell what to click.
+  status: exploring
+  current: {option: site-content-only, by: fable}
+  options:
+    - id: site-content-only
+      name: Only what the site has
+      summary: Projects and the topics that have an article, with their links; history controls behind one button.
+      pros: [The author asked for this, Nothing empty, Readable on a phone]
+      cons: [Stops working as one screen beyond about 50 items]
+      state: building
+      url: /explore/
+      screenshot: null
+    - id: around-one-item
+      name: Start around one item
+      summary: The map opens on the neighbourhood of the page you came from (or of OSOS itself), and grows as you click.
+      pros: [Scales to any size, Always relevant]
+      cons: [No overview]
+      state: idea
+      url: null
+      screenshot: null
+    - id: disciplines-first
+      name: Disciplines first (as today)
+      summary: Nine fields of science; click to go inside.
+      pros: [Scales, Familiar classification]
+      cons: [Shows what the site does not have, Projects are two clicks deep, The author rejected it]
+      state: ready
+      url: /explore/
+      screenshot: null
+
+- id: O-005
+  area: Taking part
+  title: The first way for a visitor to send something
+  goal: A visitor without an account can ask, correct or propose, and nothing is published without approval.
+  status: exploring
+  current: {option: message-form, by: fable}
+  options:
+    - id: message-form
+      name: A message form on every page
+      summary: Two fields; messages go to a private queue in the dashboard with Approve and Discard.
+      pros: [Smallest working path, Ends the "not open yet" pages]
+      cons: [The author must read every message]
+      state: idea
+      url: null
+      screenshot: null
+    - id: suggest-a-change
+      name: Suggest a change in the editor
+      summary: The public Edit button opens the text; the visitor changes it and sends the difference to the same queue.
+      pros: [The correction is exact and one click to accept]
+      cons: [Needs the editors first, More to abuse]
+      state: idea
+      url: null
+      screenshot: null
+    - id: statements
+      name: Statements to agree or disagree with (self-hosted Pol.is)
+      summary: Each topic has a short discussion where visitors vote on statements and add their own.
+      pros: [Finds common ground, Already running locally]
+      cons: [Ten containers, Needs moderation of new statements, Not a way to fix an error]
+      state: idea
+      url: null
+      screenshot: null
+
+- id: O-006
+  area: Wiki
+  title: Where articles are edited by the public later
+  goal: Many people can improve articles in the browser while Git stays the complete record.
+  status: exploring
+  current: {option: markdown-in-git, by: fable}
+  options:
+    - id: markdown-in-git
+      name: Markdown in Git with the built-in editors
+      summary: Articles stay files in project folders; the editors of O-002 and the queue of O-005 are the way in.
+      pros: [One system, Git is the only record]
+      cons: [No watchlists, talk pages or anti-vandal tools]
+      state: idea
+      url: null
+      screenshot: null
+    - id: mediawiki-mirror
+      name: MediaWiki, mirrored to Git
+      summary: The wiki database is the record for articles and is copied to Git.
+      pros: [Proven tools for open editing at scale, Translations and talk pages included]
+      cons: [A third system, Two records to keep in step, Spam patrol needed]
+      state: idea
+      url: "http://127.0.0.1:8101"
+      screenshot: null
+
+- id: O-007
+  area: Projects
+  title: How a project gets opened
+  goal: Opening a project takes under a minute and needs no outside account.
+  status: exploring
+  current: {option: dashboard-button, by: fable}
+  options:
+    - id: dashboard-button
+      name: Dashboard button (author)
+      summary: Title and summary in the dashboard create the folder and page.
+      pros: [Works now, No account]
+      cons: [Only the author]
+      state: building
+      url: "http://127.0.0.1:8090"
+      screenshot: null
+    - id: public-request
+      name: Public request, author approves
+      summary: Three questions on the site; Approve in the dashboard runs the same tool.
+      pros: [Anyone can start, Nothing appears unapproved]
+      cons: [Depends on the message queue (O-005)]
+      state: idea
+      url: null
+      screenshot: null
+    - id: new-document
+      name: '"New document" inside the workbench'
+      summary: In variant C a project is just a folder; adding a document to an empty folder opens the project.
+      pros: [No form at all]
+      cons: [Only exists if variant C is kept]
+      state: idea
+      url: null
+      screenshot: null

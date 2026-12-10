@@ -1,28 +1,71 @@
-# Architecture shown by the dev dashboard.
-# nodes: id, x, y (pixel position in a 1200x560 canvas), name, status (live|trial|planned), desc, keywords (to find related tickets), center (bool)
-# edges: [from, to, label]  (data flow)
+# Architecture shown by the dev dashboard, in layers (top: what people use; bottom: what runs it).
+# layers: id, name, desc (in display order)
+# nodes: id, layer, name, status (live|trial|planned|idea), desc, keywords (to find related tickets),
+#        url (open it: live page or local trial), url_label (optional, e.g. "Local trial"),
+#        uses: [ids in the layer below that implement it], for: who uses it (platform layer only)
+# crosscutting: rules that apply to every layer
+# flows: [from, to, label]  main data flow between platforms
+layers:
+  - {id: platform, name: "1 · Platforms", desc: "The connected platforms people use. Same knowledge, different ways in. Each item has one identity across all of them."}
+  - {id: tech, name: "2 · Technology", desc: "The software that implements each platform. Reuse first, then fork and extend, then build."}
+  - {id: infra, name: "3 · Infrastructure", desc: "Where it runs and how it is built, checked and published."}
+
 nodes:
-  - {id: git, x: 330, y: 190, name: "Git (Forgejo)", status: live, center: true, desc: "One source of truth: every project is a repository, read-only for the public.", keywords: [git, forgejo, repo, record]}
-  - {id: editors_src, x: 20, y: 40, name: "Editors: source", status: trial, desc: "Overleaf-like editor for LaTeX and source writers; syncs to Git.", keywords: [overleaf, latex, editor]}
-  - {id: editors_rich, x: 20, y: 140, name: "Editors: rich text", status: trial, desc: "Google-Docs-like editor for rich-text writers; syncs to the same Git.", keywords: [docmost, nextcloud, fidus, editor]}
-  - {id: myst, x: 640, y: 190, name: "MyST", status: live, desc: "Content compiler: turns the Git content into documents and pages.", keywords: [myst]}
-  - {id: reader, x: 960, y: 60, name: "Reader site", status: live, desc: "Public pages built with Astro, light and dark, searchable.", keywords: [reader, astro, public, site]}
-  - {id: explorer, x: 960, y: 190, name: "Explorer", status: live, desc: "Interactive map of projects, ideas and status.", keywords: [explorer, map]}
-  - {id: api, x: 960, y: 320, name: "API + MCP", status: trial, desc: "Read-only API and MCP server so AI assistants can navigate OSOS.", keywords: [api, mcp]}
-  - {id: qa, x: 330, y: 460, name: "Q&A", status: trial, desc: "Questions and FAQ; first slice built, answers can be checked.", keywords: [q&a, faq, questions]}
-  - {id: polis, x: 20, y: 460, name: "Pol.is", status: trial, desc: "Deliberation: find common ground on a problem or idea.", keywords: [pol.is, polis, deliberation]}
-  - {id: wiki, x: 20, y: 240, name: "MediaWiki", status: trial, desc: "Public browser editing for the wiki layer only, if adopted.", keywords: [mediawiki, wiki]}
-  - {id: i18n, x: 20, y: 340, name: "Translation", status: live, desc: "Gettext PO files; AI makes drafts, people review them.", keywords: [translation, gettext, farsi, localization]}
-  - {id: dash, x: 640, y: 460, name: "Dev dashboard", status: live, desc: "This tool: plan, tickets, questions, instructions, activity.", keywords: [dashboard]}
-edges:
-  - [editors_src, git, "saves"]
-  - [editors_rich, git, "saves"]
-  - [wiki, git, "mirrored"]
-  - [i18n, git, "PO files"]
-  - [git, myst, "content"]
-  - [myst, reader, "pages"]
-  - [myst, explorer, "data"]
-  - [myst, api, "data"]
-  - [qa, git, "records"]
-  - [polis, qa, "link"]
-  - [dash, git, "reads"]
+  # 1 Platforms
+  - {id: p_wiki, layer: platform, name: "Wiki", status: live, for: "Everyone", desc: "Read about anything; choose length and difficulty on the same article.", uses: [t_myst, t_reader, t_pagefind, t_mediawiki, t_wikidata], keywords: [wiki, article, reader, levels], url: "https://ososcience.duckdns.org/en/wiki/"}
+  - {id: p_git, layer: platform, name: "Git record", status: live, for: "Coders, checkers", desc: "The record: history of every project, page, decision and line of code.", uses: [t_forgejo], keywords: [git, forgejo, history, version], url: "https://ososcience.duckdns.org/git/osos/osos"}
+  - {id: p_write, layer: platform, name: "Collaborative writing", status: trial, for: "Authors, reviewers", desc: "Write and review together in the editor you prefer: source/LaTeX (Overleaf-like) or rich text (Google-Docs-like). Both save to Git.", uses: [t_overleaf, t_docmost, t_gitsync], keywords: [editor, overleaf, docmost, writing, review], url: "http://127.0.0.1:8099", url_label: "Editor comparison (local)"}
+  - {id: p_learn, layer: platform, name: "Education", status: planned, for: "Learners", desc: "Ideas explained plainly first, more depth on request; learning paths and narrated videos.", uses: [t_reader, t_video], keywords: [learn, education, video, path], url: "https://ososcience.duckdns.org/en/what-is-science/"}
+  - {id: p_explore, layer: platform, name: "Exploration", status: live, for: "Anyone looking for connections", desc: "Map of what the site has, projects, goal and ways, timelines, argument trees.", uses: [t_explorer, t_graph], keywords: [explorer, map, timeline, goal], url: "https://ososcience.duckdns.org/explore/"}
+  - {id: p_qa, layer: platform, name: "Questions and answers", status: trial, for: "Everyone", desc: "Ask a question; answers are built from sourced claims and checked by a person; FAQ.", uses: [t_reader, t_graph], keywords: ["q&a", faq, question, answer], url: "https://ososcience.duckdns.org/en/questions/"}
+  - {id: p_delib, layer: platform, name: "Deliberation", status: trial, for: "Everyone affected", desc: "Pol.is discussion attached to a problem, idea or question, finding common ground.", uses: [t_polis], keywords: [polis, "pol.is", deliberation], url: "http://127.0.0.1:8103", url_label: "Pol.is trial (local)"}
+  - {id: p_projects, layer: platform, name: "Projects and proposals", status: trial, for: "Anyone with an idea", desc: "Open a project or propose an idea in plain questions; idea → proposal → project.", uses: [t_newproject, t_myst, t_reader], keywords: [project, proposal, open a project], url: "https://ososcience.duckdns.org/en/projects/"}
+  - {id: p_machines, layer: platform, name: "Machines (API, MCP)", status: live, for: "AI assistants, tools", desc: "Read-only API and MCP server over the same data.", uses: [t_api, t_mcp], keywords: [api, mcp], url: "https://ososcience.duckdns.org/api/graph.json"}
+  - {id: p_dev, layer: platform, name: "AI dev workbench", status: trial, for: "Builders of OSOS (and any project)", desc: "The agent keeps building; the person answers questions and sets direction here.", uses: [t_dashboard], keywords: [dashboard, workbench, tickets], url: "http://127.0.0.1:8090"}
+
+  # 2 Technology
+  - {id: t_forgejo, layer: tech, name: "Forgejo", status: live, desc: "Git hosting, history, compare; read-only for the public.", keywords: [forgejo], url: "https://ososcience.duckdns.org/git/"}
+  - {id: t_myst, layer: tech, name: "MyST", status: live, desc: "Content compiler: Markdown/MyST → structured page data (JSON) and PDFs.", keywords: [myst], url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site/myst.yml", url_label: "Config in Git"}
+  - {id: t_reader, layer: tech, name: "Reader (Astro)", status: live, desc: "The public site: renders MyST data, item and record pages, light and dark.", keywords: [reader, astro], url: "https://ososcience.duckdns.org/en/"}
+  - {id: t_pagefind, layer: tech, name: "Pagefind", status: live, desc: "Search across all pages, without a server.", keywords: [pagefind, search], url: "https://ososcience.duckdns.org/en/"}
+  - {id: t_explorer, layer: tech, name: "Explorer (React)", status: live, desc: "Map, projects, status, version timeline.", keywords: [explorer, react], url: "https://ososcience.duckdns.org/explore/"}
+  - {id: t_graph, layer: tech, name: "Knowledge graph", status: live, desc: "graph.yml + idea_map.py: topics, works, claims, questions, goal and ways, with typed links.", keywords: [graph, idea_map], url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site/map/graph.yml", url_label: "Data in Git"}
+  - {id: t_api, layer: tech, name: "JSON API", status: live, desc: "api.py writes graph, projects, records, status, Q&A as static JSON.", keywords: [api], url: "https://ososcience.duckdns.org/api/graph.json"}
+  - {id: t_mcp, layer: tech, name: "MCP server", status: trial, desc: "Python MCP server over the same JSON; local until its route is added.", keywords: [mcp], url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/mcp/server.py", url_label: "Code in Git (server is local)"}
+  - {id: t_overleaf, layer: tech, name: "Overleaf CE", status: trial, desc: "Source and LaTeX editor (editor trial).", keywords: [overleaf, latex], url: "http://127.0.0.1:8098", url_label: "Local trial"}
+  - {id: t_docmost, layer: tech, name: "Docmost", status: trial, desc: "Rich-text editor with comments (editor trial).", keywords: [docmost], url: "http://127.0.0.1:8097", url_label: "Local trial"}
+  - {id: t_gitsync, layer: tech, name: "Editor ↔ Git sync", status: planned, desc: "Saves each editor's documents into the project's Git folder and back.", keywords: [sync, editor]}
+  - {id: t_mediawiki, layer: tech, name: "MediaWiki", status: trial, desc: "Public browser editing for the wiki layer, if adopted; mirrored to Git.", keywords: [mediawiki], url: "http://127.0.0.1:8101", url_label: "Local trial"}
+  - {id: t_wikidata, layer: tech, name: "Wikipedia reuse", status: live, desc: "Existing articles and their language versions reused first (wiki_langs.py).", keywords: [wikipedia, wiki_langs], url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/tools/wiki_langs.py", url_label: "Code in Git"}
+  - {id: t_polis, layer: tech, name: "Pol.is", status: trial, desc: "Self-hosted deliberation (local trial).", keywords: [polis], url: "http://127.0.0.1:8103", url_label: "Local trial"}
+  - {id: t_newproject, layer: tech, name: "new_project.py", status: live, desc: "Opens a project as a folder in Git; used by the dashboard.", keywords: [new_project], url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/tools/new_project.py", url_label: "Code in Git"}
+  - {id: t_video, layer: tech, name: "Video pipeline", status: idea, desc: "Narrated explainer videos with captions (research project).", keywords: [video], url: "https://ososcience.duckdns.org/en/video-explanations/", url_label: "Proposal"}
+  - {id: t_i18n, layer: tech, name: "Translation (gettext)", status: live, desc: "PO files, AI drafts marked as drafts, people review; Farsi first after English.", keywords: [translation, gettext, farsi, po], url: "https://ososcience.duckdns.org/en/translations/"}
+  - {id: t_dashboard, layer: tech, name: "Dashboard server", status: live, desc: "Python + one HTML page; plain files in Git as its data.", keywords: [dashboard], url: "http://127.0.0.1:8090"}
+
+  # 3 Infrastructure
+  - {id: i_server, layer: infra, name: "Home server", status: live, desc: "One machine runs everything; disk and backups are the limits.", keywords: [server, disk]}
+  - {id: i_docker, layer: infra, name: "Docker containers", status: live, desc: "Each service runs in its own container.", keywords: [docker, container]}
+  - {id: i_web, layer: infra, name: "Web server + domain", status: live, desc: "Public HTTPS entry; only the site, Git and API are public.", keywords: [caddy, domain, https]}
+  - {id: i_build, layer: infra, name: "Build pipeline", status: live, desc: "build-sites.sh: MyST → translations → reader, Explorer, API.", keywords: [build], url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/build-sites.sh", url_label: "Code in Git"}
+  - {id: i_gate, layer: infra, name: "Privacy gate + publish", status: live, desc: "publish.sh blocks any publish with identifying data, then commits and pushes.", keywords: [privacy, publish], url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/publish.sh", url_label: "Code in Git"}
+  - {id: i_versions, layer: infra, name: "Platform versions", status: planned, desc: "Every published build kept, so the whole platform (UI and algorithms) can be switched to any earlier version.", keywords: [version, snapshot]}
+
+crosscutting:
+  - {name: "One identity", desc: "Every item has one ID across all platforms; each platform links to the same item elsewhere."}
+  - {name: "Everything versioned", desc: "Text, data, code and the built platform itself."}
+  - {name: "All languages", desc: "English first, then every language; reuse existing translations, then AI drafts marked as drafts."}
+  - {name: "Honest status", desc: "Untested, unreviewed and AI-made things say so."}
+  - {name: "Privacy", desc: "Pseudonyms allowed; nothing identifying is published."}
+  - {name: "Light and dark", desc: "Every screen in both themes."}
+
+flows:
+  - [p_write, p_git, "saves"]
+  - [p_projects, p_git, "opens"]
+  - [p_git, p_wiki, "builds"]
+  - [p_git, p_explore, "builds"]
+  - [p_git, p_machines, "builds"]
+  - [p_qa, p_git, "records"]
+  - [p_delib, p_qa, "feeds"]
+  - [p_dev, p_git, "plans, tickets"]
+  - [p_learn, p_wiki, "paths over"]
