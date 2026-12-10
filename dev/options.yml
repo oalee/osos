@@ -465,3 +465,59 @@
     - Dense; mixed with other views
     state: ready
     url: https://ososcience.duckdns.org/en/wiki-propaganda/
+- id: O-011
+  area: Education
+  title: Video pipeline for explainers
+  goal: 'A regular person watches a 2 to 3 minute narrated video that explains a page (first: what propaganda is and what
+    the WLF study found), made by an open pipeline anyone can run locally.'
+  status: exploring
+  current:
+    option: animated
+    by: builder-video
+  options:
+  - id: slides
+    name: P1 Slides + voice
+    summary: Clean slides rendered from HTML, Piper voice, captions burned in plus a WebVTT file. Renders 2 minutes of video
+      in 30 seconds on CPU.
+    pros:
+    - Fastest (30 s) and easiest to change
+    - Small model (63 MB)
+    - Clear, calm look
+    cons:
+    - Robotic Piper voice
+    - No motion
+    - Captions timed by text share, drift up to a second
+    - Names like Lippmann and Mahsa not reliable
+    state: ready
+    url: https://ososcience.duckdns.org/variants/video/p1-slides-en.mp4
+    screenshot: video-p1-2.png
+  - id: animated
+    name: P2 Animated scenes
+    summary: The same scene cards with CSS animation recorded by Playwright, Kokoro voice (Apache-2.0), captions burned in.
+    pros:
+    - Most natural voice
+    - Motion follows the narration
+    - Still only HTML and CSS
+    cons:
+    - About 5 minutes to render (real-time recording)
+    - Animation adds little meaning
+    - Captions timed like P1
+    - Needs the 2.7 GB Playwright image
+    state: ready
+    url: https://ososcience.duckdns.org/variants/video/p2-animated-en.mp4
+    screenshot: video-p2-2.png
+  - id: karaoke
+    name: P3 Karaoke captions + speech check
+    summary: 'No slides: a dark card with the on-screen text and the narration highlighted word by word, timed by speech recognition
+      that also checks the voice against the script.'
+    pros:
+    - Accurate word timing
+    - Gives a free pronunciation check (word error rate 1.9%)
+    - No browser needed
+    cons:
+    - Visually plain
+    - Whisper model adds 464 MB
+    - One voice error still found (Mahsa Amini run together)
+    state: ready
+    url: https://ososcience.duckdns.org/variants/video/p3-karaoke-en.mp4
+    screenshot: video-p3-2.png

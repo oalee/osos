@@ -95,6 +95,9 @@ cp -r "$ROOT/learn/." "$DIST/learn/"
 "$ROOT/variants/build.sh" "$ROOT/site/_build/variants" || echo "variants build failed (non-fatal)"
 [ -x "$ROOT/variants/history/build.sh" ] && { "$ROOT/variants/history/build.sh" || echo "history variants failed (non-fatal)"; }
 
+# 5c. explainer videos (rendered locally by video/*/run.sh; media is git-ignored) served at /variants/video/
+mkdir -p "$ROOT/site/_build/variants/video" && cp "$ROOT"/video/out/*.mp4 "$ROOT"/video/out/*.vtt "$ROOT/site/_build/variants/video/" 2>/dev/null || true
+
 # 6. snapshot: keep this build as a frozen version of the whole platform (hard-linked, capped, prints disk use); /versions/
 "$ROOT/tools/snapshot.sh" "$DIST"
 

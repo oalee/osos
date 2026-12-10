@@ -9,7 +9,7 @@ body{width:1280px;height:720px;overflow:hidden;font-family:'DejaVu Sans','Noto S
  background:linear-gradient(135deg,#f7f4ee,#e9eef5);position:relative}
 .tag{position:absolute;left:48px;top:34px;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:#6b7690}
 .title{position:absolute;left:48px;right:48px;top:80px;font-size:58px;font-weight:700;line-height:1.1}
-.stage{position:absolute;left:48px;right:48px;top:230px;bottom:110px;display:flex;align-items:center;justify-content:center;gap:36px}
+.stage{position:absolute;left:48px;right:48px;top:210px;bottom:175px;display:flex;align-items:center;justify-content:center;gap:36px}
 .foot{position:absolute;left:48px;right:48px;bottom:26px;font-size:15px;color:#7a8499;display:flex;justify-content:space-between}
 .chip{background:#fff;border:3px solid #2b5cab;color:#2b5cab;border-radius:40px;padding:14px 30px;font-size:36px;font-weight:600}
 .dot{width:34px;height:34px;border-radius:50%;background:#2b5cab}
@@ -20,7 +20,7 @@ body{width:1280px;height:720px;overflow:hidden;font-family:'DejaVu Sans','Noto S
 .fa{font-family:'Noto Naskh Arabic','Noto Sans Arabic',serif;font-size:76px;direction:rtl;color:#1d2433}
 .q{font-size:70px;font-weight:700;text-align:center;line-height:1.15;color:#2b5cab}
 .sub{font-size:26px;text-align:center;color:#6b7690;margin-top:22px}
-.cl{position:relative;width:240px;height:240px}
+.cl{position:relative;width:240px;height:200px;transform:scale(.85)}
 .cl i{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--c)}
 .lab{text-align:center;font-size:26px;font-weight:600;margin-top:8px;color:var(--c)}
 /* animation: every .a element fades and rises at a time that is a share of the scene length D */
@@ -60,7 +60,7 @@ def stage(n):
                 '<div class="a" style="--t:.45;font-size:44px;font-weight:700;color:#2b5cab">Woman, Life, Freedom</div></div>')
     if n == 4:
         cl = [("Islamic Republic", "#b3402f"), ("Monarchy", "#c18a12"), ("MEK", "#2f8f6a")]
-        s = ('<div style="text-align:center;margin-right:30px"><div class="big a" style="--t:.02">465 thousand</div><div class="a" style="--t:.05;font-size:32px">users</div>'
+        s = ('<div style="text-align:center;margin-right:30px"><div class="big a" style="--t:.02">465 thousand</div><div class="a" style="--t:.05;font-size:28px">users</div>'
              '<div class="big a" style="--t:.1;margin-top:18px">1 billion</div><div class="a" style="--t:.12;font-size:32px">tweets</div></div>')
         for i, (nm, c) in enumerate(cl):
             s += f'<div><div class="cl">{dots(i+3, c)}</div><div class="lab a" style="--t:.5;--c:{c}">{nm}</div></div>'

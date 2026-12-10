@@ -85,9 +85,10 @@
  {
   "time": "2026-12-10T18:35:46+01:00",
   "who": "builder-video",
-  "status": "running",
+  "status": "closed",
   "ticket": "O-011",
-  "what": "starting video pipelines"
+  "what": "starting video pipelines",
+  "ended": "2026-12-10T19:06:58+01:00"
  },
  {
   "time": "2026-12-10T18:39:13+01:00",
@@ -157,5 +158,12 @@
   "ticket": "j9",
   "what": "Per-task cost: author time, AI tokens, who paid; per project roll-up",
   "link": "https://ososcience.duckdns.org/en/finances/"
+ },
+ {
+  "time": "2026-12-10T19:06:58+01:00",
+  "who": "builder-video",
+  "status": "done",
+  "ticket": "O-011",
+  "what": "3 English pipelines (slides, animated, karaoke) built and compared; see video/RESULTS.md"
  }
 ]
