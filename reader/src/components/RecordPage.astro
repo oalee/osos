@@ -2,8 +2,9 @@
 // One page per record (docs/UX.md M2, US-25/26/27): decision sentence, status and date first, then the full record, the question and
 // answer pair, related records, map and history, provenance. Content comes from the MyST page site/decisions.md (split at the record).
 import Base from '../layouts/Base.astro';
-import { recBlocks, recHref, hrefOf, groups, byId, mapUrl, historyUrl, decisionsFm, EXPLORE } from '../lib/data.mjs';
+import { recBlocks, recBlocksFa, recHref, hrefOf, groups, byId, mapUrl, historyUrl, decisionsFm, EXPLORE } from '../lib/data.mjs';
 import { recordParts } from '../lib/records.mjs';
+import { textOf } from '../lib/mdast.mjs';
 import { ui } from '../lib/ui.mjs';
 const { r, lang = 'en' } = Astro.props;
 const T = ui(lang), R = T.rec;
@@ -11,7 +12,12 @@ const fa = lang === 'fa';
 const it = byId.get(r.id);
 const letter = r.id.split('/')[1][0];
 const shortId = r.id.split('/')[1];
-const parts = recordParts(recBlocks.get(r.anchor) || [], lang, R.claimLink);
+const faBlocks = fa ? recBlocksFa.get(r.anchor) : null;
+const useFa = !!(faBlocks && faBlocks.some((b) => /[\u0600-\u06FF]/.test(textOf(b))));   // Farsi from the PO files; untranslated sentences stay English and are marked
+const blocks = useFa ? faBlocks : (recBlocks.get(r.anchor) || []);
+const parts = recordParts(blocks, lang, R.claimLink);
+const tp = blocks.find((b) => b.type === 'paragraph');   // the bold title line of the record
+const faTitle = useFa && tp?.children?.length === 1 && tp.children[0].type === 'strong' ? textOf(tp).trim() : '';
 const gr = groups(it, 50).filter((g) => g.rows.every((o) => o && o.kind !== 'work'));
 const pair = gr.filter((g) => g.label === 'Answers' || g.label === 'Answered by');
 const rel = gr.filter((g) => g.label !== 'Answers' && g.label !== 'Answered by');
@@ -21,20 +27,22 @@ const prov = decisionsFm.options?.provenance || {};
 const L = (p) => `/${lang}/${p}/`;
 const statusClass = /^(accepted|answered|done|decided)/.test(r.status || '') ? 'ok' : /^(open|proposed|drafted)/.test(r.status || '') ? 'open' : 'other';
 const scopeName = r.scope === 'osos' ? 'osos' : r.scope;
-const title = r.title;
+const title = (useFa && faTitle) || r.title;
+const stWord = (useFa && R.status?.[r.status]) || r.status;
 const hist = historyUrl(it);
 const sectionIds = parts.sections.map((s) => ({ id: s.id, label: s.label }));
 ---
 <Base title={`${shortId} ${title}`} lang={lang} desc={(r.summary || '').slice(0, 160)} place="records" slug="decisions" path={`/records/${r.id}/`}>
   <main id="main" data-pagefind-body data-item={r.id}>
     <span hidden data-pagefind-filter={`kind:${it.kind}`}></span><span hidden data-pagefind-meta={`id:${r.id}`}></span><span hidden data-pagefind-meta={`hist:${hist}`}></span><span hidden data-pagefind-meta={`title:${shortId} ${title.replace(/[,:]/g, ' ')}`}></span>
-    <div lang="en" dir="ltr" style={fa ? 'text-align:left' : ''}>
-    {fa && <p class="notice" role="status"><span lang="fa" dir="rtl">{T.untranslated || 'این بخش هنوز ترجمه نشده است'}</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
+    <div {...(fa && !useFa ? { lang: 'en', dir: 'ltr', style: 'text-align:left' } : {})}>
+    {fa && !useFa && <p class="notice" role="status"><span lang="fa" dir="rtl">{T.untranslated || 'این بخش هنوز ترجمه نشده است'}</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
+    {useFa && <p class="notice" role="status" data-pagefind-ignore>{T.testing}</p>}
     <nav class="crumbs" data-pagefind-ignore aria-label="Path"><a href={L('')} >{fa ? T.home : 'Home'}</a>{' › '}<a href={L('decisions')}>{fa ? R.crumb : 'Decisions and questions'}</a>{' › '}<span aria-current="page">{shortId}</span></nav>
     <p class="kind">{kindWord} · <span dir="ltr">{r.id}</span>{r.scope !== 'osos' && <> · {R.scopeLabel}: {scopeName}</>}</p>
     <h1 data-pagefind-weight="10"><span class="rid" dir="ltr">{shortId}</span> {title}</h1>
-    {parts.lead ? <div class="reclead" set:html={parts.lead} /> : (r.summary && <p class="reclead lead">{r.summary}</p>)}
-    <p class="recmeta"><span class={`rbadge ${statusClass}`}>{r.status}</span> <time datetime={r.date}>{r.date}</time> <span class={`abadge ${r.audience}`}>{R.aud[r.audience] || r.audience}</span></p>
+    {parts.lead ? <div class="reclead" set:html={parts.lead} /> : (r.summary && <p class="reclead lead" {...(fa && !useFa ? {} : {})}>{r.summary}</p>)}
+    <p class="recmeta"><span class={`rbadge ${statusClass}`}>{stWord}</span> <time datetime={r.date}>{r.date}</time> <span class={`abadge ${r.audience}`}>{R.aud[r.audience] || r.audience}</span></p>
     {r.audience === 'technical' && <p class="more" data-pagefind-ignore>{R.technical}</p>}
     <div class="pagebar" data-pagefind-ignore>
       <a class="btn" href={mapUrl(it)}>{R.map}</a>

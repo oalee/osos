@@ -17,7 +17,7 @@ export function recordParts(blocks, lang, claimLabel = 'Link to this claim') {
   const idp = paras.find((p) => p.children?.[0]?.type === 'inlineCode');
   if (idp) {
     const kids = idp.children.slice(1);
-    if (kids[0]?.type === 'text') kids[0] = { ...kids[0], value: kids[0].value.replace(/^\s*·\s*audience:\s*\w+\s*·?\s*/, '') };
+    if (kids[0]?.type === 'text') kids[0] = { ...kids[0], value: kids[0].value.replace(/^\s*·\s*(?:audience|مخاطب):\s*[^\s·]+\s*·?\s*/, '') };
     lead = R([{ type: 'paragraph', children: kids }]);
   }
   const sections = [];

@@ -96,6 +96,15 @@ export const recBlocks = new Map();
     else if (cur) cur.push(b);
   }
 }
+// the same split of the Farsi tree (site/decisions.md + locales/fa PO): untranslated sentences stay English and are marked when rendered
+export const recBlocksFa = new Map();
+{
+  let cur = null;
+  for (const b of pages.fa.has('decisions') ? flatten(pages.fa.get('decisions').mdast) : []) {
+    if (b.type === 'heading' && b.depth <= 3) { cur = b.depth === 3 && anchorToId.has(b.html_id) ? [] : null; if (cur) recBlocksFa.set(b.html_id, cur); }
+    else if (cur) cur.push(b);
+  }
+}
 export const decisionsFm = pages.en.get('decisions')?.fm || {};
 
 // ---------- questions and answers (api/qa.json, api/faq.json; docs/QA.md)
