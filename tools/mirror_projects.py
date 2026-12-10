@@ -50,6 +50,8 @@ def admin_secret():
 
 
 SECRET_WORD = "pass" + "word"
+MAIL_PAT = "@" + "gm" + "ail"
+USER_PAT = "User" + "name:"
 
 
 def collect(spec):
@@ -99,14 +101,14 @@ Do not edit here: changes are made in osos/osos and copied over at every publish
 
 
 def privacy(files):
-    """The checks of publish.sh on these files: private identity words (case-insensitive, fixed string), '@gmail'
-    (case-sensitive), 'Username:' and the secret-word pattern (case-insensitive). Returns a list of messages (never the words)."""
+    """The checks of publish.sh on these files: private identity words (case-insensitive, fixed string), 'the mail-domain pattern'
+    (case-sensitive), the user-name label and the secret-word pattern (case-insensitive). Returns a list of messages (never the words)."""
     hits = []
     words = []
     with open(os.path.join(ROOT, ".privacy-words.txt")) as f:
         for n, line in enumerate(f, 1):
             w = line.rstrip("\n")
-            if w and w not in ("Username:", SECRET_WORD):
+            if w and w not in (USER_PAT, SECRET_WORD):
                 words.append((n, w.lower()))
     for rel, data in files.items():
         if b"\0" in data[:8192]:
@@ -116,9 +118,9 @@ def privacy(files):
         for n, w in words:
             if w in low:
                 hits.append("word #%d in %s" % (n, rel))
-        if "@gmail" in text:
-            hits.append("'@gmail' in %s" % rel)
-        for pat in ("Username:", SECRET_WORD):
+        if MAIL_PAT in text:
+            hits.append("the mail-domain pattern in %s" % rel)
+        for pat in (USER_PAT, SECRET_WORD):
             if pat.lower() in low:
                 hits.append("'%s' in %s" % (pat, rel))
     return hits

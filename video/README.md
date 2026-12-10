@@ -2,7 +2,7 @@
 
 AI draft, 2026-12-10. Three open pipelines turn one script
 ([`wlf-propaganda-en.md`](../site/projects/video-explanations/scripts/wlf-propaganda-en.md)) into a 2 minute narrated video.
-Everything runs locally, on CPU, with open-source tools, no API keys and no paid services. English only for now (Farsi is paused).
+Everything runs locally, on CPU, with open-source tools, no API keys and no paid services. English first; a Farsi build of P4 exists (see below).
 
 | Pipeline | One command | Picture | Voice |
 |---|---|---|---|
@@ -25,6 +25,13 @@ none of this needs a GPU anyway: all runs were CPU only (16 cores).
   `visuals.py` the scene HTML; `browser.py` Playwright slides or recording; `assemble.py` ffmpeg, WebVTT and burned captions;
   `karaoke.py` ASS word highlighting; `frames.sh` three screenshots.
 - `docker/` the two Dockerfiles.
+
+## Farsi (P4 in Persian, AI draft)
+`video/p4-best/run-fa.sh [piper-voice] [speaker]` builds `out/p4-best-fa.mp4` from `scripts-fa/wlf-propaganda-fa.md` (AI draft translation, needs a native
+speaker's review): right-to-left diagram scenes (`common/visuals4_fa.py`), Vazirmatn font (`fonts/`, SIL OFL 1.1, embedded, no CDN), Persian Piper voice
+(default `fa_IR-ganji_adabi-medium`, CC0), Whisper medium for word times and a CER check. Helpers: `common/fa_text.py` (numbers to words for the voice,
+Persian digits for captions), `common/pronounce-fa.json`, `common/tts_fa.py`, `common/align_fa.py`, `common/asr_fa.py`, `common/sample_fa.py`.
+Voice comparison and what to listen for: the "Farsi" section of [RESULTS.md](RESULTS.md).
 
 ## Licences of what is used
 | Item | Licence | Notes |

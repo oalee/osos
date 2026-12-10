@@ -10,7 +10,7 @@ import TableCell from '@tiptap/extension-table-cell';
 import { Markdown } from 'tiptap-markdown';
 import { Plugin, TextSelection } from '@tiptap/pm/state';
 import { splitFront, protect, expand, splitBlocks, reconcile, joinPieces } from './docmodel.js';
-import { COMMENT_SEP, cleanComment } from './critic.js';
+import { COMMENT_SEP, cleanComment, ID_RE, newId } from './critic.js';
 import { renderRaw, sanitize } from './render.js';
 
 const decode = (s) => { try { return decodeURIComponent(s || ''); } catch { return s || ''; } };
@@ -119,11 +119,21 @@ function suggestDelete(view, back) {
   }
   return false;
 }
-function suggestPlugin(getMode) {
+function suggestPlugin(getMode, reviewer) {
   return new Plugin({
     props: {
+      // a reviewer can only suggest word changes: no paragraph splits, no formatting, no drops
+      handleDrop: () => reviewer(),
+      handleKeyDown(view, ev) {
+        if (reviewer() && (ev.key === 'Enter' || ((ev.ctrlKey || ev.metaKey) && ['b', 'i', 'u', 'k', 'e', 'j'].includes(ev.key.toLowerCase())))) return true;
+        if (!getMode() || ev.ctrlKey || ev.metaKey || ev.altKey || ev.isComposing) return false;
+        if (ev.key === 'Backspace') return suggestDelete(view, true);
+        if (ev.key === 'Delete') return suggestDelete(view, false);
+        return false;
+      },
       handleDOMEvents: {
         beforeinput(view, ev) {
+          if (reviewer() && (ev.inputType === 'insertParagraph' || ev.inputType === 'insertLineBreak' || ev.inputType.startsWith('format'))) { ev.preventDefault(); return true; }
           if (!getMode() || ev.isComposing) return false;
           let done = false;
           if ((ev.inputType === 'insertText' || ev.inputType === 'insertReplacementText') && ev.data) done = suggestInsert(view, ev.data);
@@ -135,12 +145,6 @@ function suggestPlugin(getMode) {
           return done;
         },
       },
-      handleKeyDown(view, ev) {
-        if (!getMode() || ev.ctrlKey || ev.metaKey || ev.altKey || ev.isComposing) return false;
-        if (ev.key === 'Backspace') return suggestDelete(view, true);
-        if (ev.key === 'Delete') return suggestDelete(view, false);
-        return false;
-      },
       handlePaste(view, ev) {
         if (!getMode()) return false;
         const text = ev.clipboardData && ev.clipboardData.getData('text/plain');
@@ -150,7 +154,7 @@ function suggestPlugin(getMode) {
   });
 }
 
-export function createRich(el, { onChange, onSelect }) {
+export function createRich(el, { onChange, onSelect, reviewer = () => false }) {
   let suggesting = false;
   const editor = new Editor({
     element: el,
@@ -160,7 +164,7 @@ export function createRich(el, { onChange, onSelect }) {
       Image, Table.configure({ resizable: false }), TableRow, TableHeader, TableCell,
       SuggestAdd, SuggestDel, CommentMark, CommentPoint, RawInline, RawBlock,
       Markdown.configure({ html: true, tightLists: true, bulletListMarker: '-', linkify: false, breaks: false, transformPastedText: false }),
-      Extension.create({ name: 'suggestMode', addProseMirrorPlugins: () => [suggestPlugin(() => suggesting)] }),
+      Extension.create({ name: 'suggestMode', priority: 1000, addProseMirrorPlugins: () => [suggestPlugin(() => suggesting, reviewer)] }),
     ],
     editorProps: { attributes: { class: 'rich-doc', spellcheck: 'true' } },
     onUpdate: () => onChange && onChange(),
@@ -214,12 +218,16 @@ export function collectItems(editor) {
   const cm = schema.marks.comment, ad = schema.marks.suggestAdd, dl = schema.marks.suggestDel;
   let curC = null, curS = null;
   doc.descendants((node, pos) => {
-    if (node.type.name === 'commentPoint') { items.push({ kind: 'comment', from: pos, to: pos + 1, text: node.attrs.text, point: true }); curC = null; return; }
+    if (node.type.name === 'commentPoint') {
+      const t = node.attrs.text;
+      if (ID_RE.test(t) && t[0] === 's' && curS && curS.to === pos) { curS.id = t; curS.idPos = pos; curS = null; curC = null; return; }
+      items.push({ kind: 'comment', from: pos, to: pos + 1, text: t, point: true, id: ID_RE.test(t) ? t : null }); curC = null; return;
+    }
     if (!node.isText) { if (node.isTextblock) { curC = null; curS = null; } return; }
     const c = node.marks.find((m) => m.type === cm);
     if (c) {
       if (curC && curC.text === c.attrs.text && curC.to === pos) curC.to = pos + node.nodeSize;
-      else { curC = { kind: 'comment', from: pos, to: pos + node.nodeSize, text: c.attrs.text }; items.push(curC); }
+      else { curC = { kind: 'comment', from: pos, to: pos + node.nodeSize, text: c.attrs.text, id: ID_RE.test(c.attrs.text) ? c.attrs.text : null }; items.push(curC); }
     } else curC = null;
     const a = node.marks.some((m) => m.type === ad), d = node.marks.some((m) => m.type === dl);
     if (a || d) {
@@ -231,12 +239,66 @@ export function collectItems(editor) {
   return items;
 }
 
+/** Every suggestion without an id gets an id mark behind it. The selection stays where it was. */
+export function ensureSuggestionIds(editor) {
+  const todo = collectItems(editor).filter((i) => i.kind === 'suggest' && !i.id);
+  if (!todo.length) return false;
+  const { state } = editor;
+  const tr = state.tr;
+  const sel = state.selection;
+  todo.reverse().forEach((i) => tr.insert(i.to, editor.schema.nodes.commentPoint.create({ text: newId('s') })));
+  // keep the cursor before the id marks that were put in behind it
+  tr.setSelection(TextSelection.create(tr.doc, tr.mapping.map(sel.from, -1), tr.mapping.map(sel.to, -1)));
+  editor.view.dispatch(tr);
+  return true;
+}
+
+/** Document range of a plain-text quote inside one paragraph (prefer the occurrence with the same text before it). */
+export function findQuote(editor, quote, before) {
+  if (!quote) return null;
+  let hit = null, first = null;
+  editor.state.doc.descendants((node, pos) => {
+    if (hit || !node.isTextblock) return;
+    let text = '', map = [];
+    node.forEach((child, off) => { if (child.isText) { for (let k = 0; k < child.text.length; k++) map.push(pos + 1 + off + k); text += child.text; } else { map.push(-1); text += '\u0001'; } });
+    let from = 0, i;
+    while ((i = text.indexOf(quote, from)) >= 0) {
+      const r = { from: map[i], to: map[i + quote.length - 1] + 1 };
+      if (!first) first = r;
+      if (before && text.slice(Math.max(0, i - before.length), i) === before) { hit = r; return; }
+      from = i + 1;
+    }
+  });
+  return hit || first;
+}
+
+/** The range to comment on: the selection, or the paragraph (first sentence run) around the cursor. */
+export function commentTarget(editor) {
+  const { from, to, empty, $from } = editor.state.selection;
+  if (!empty) return { from, to };
+  const b = $from.parent;
+  if (!b.isTextblock || !b.textContent.trim()) return null;
+  const start = $from.start(), text = b.textContent;
+  let end = text.length;
+  if (end > 240) { const m = text.slice(0, 240).match(/^[\s\S]*[.!?]\s/); end = m ? m[0].length : 240; }
+  return { from: start, to: start + Math.min(end, b.content.size) };
+}
+
+export function markComment(editor, range, id) {
+  editor.chain().setTextSelection(range).setMark('comment', { text: id }).setTextSelection(range.to).run();
+}
+export function textAround(editor, range) {
+  const d = editor.state.doc;
+  return { quote: d.textBetween(range.from, range.to, ' '), before: d.textBetween(Math.max(0, range.from - 40), range.from, ' ').slice(-40), after: d.textBetween(range.to, Math.min(d.content.size, range.to + 40), ' ') };
+}
+
 export function resolveSuggestion(editor, item, action) {
   const { schema } = editor.state;
   const tr = editor.state.tr;
   const ad = schema.marks.suggestAdd, dl = schema.marks.suggestDel;
   const dropMark = action === 'accept' ? dl : ad, keepMark = action === 'accept' ? ad : dl;
   const del = [];
+  if (item.idPos != null) tr.delete(item.idPos, item.idPos + 1);
   tr.doc.nodesBetween(item.from, item.to, (node, pos) => {
     if (!node.isText) return;
     const s = Math.max(pos, item.from), e = Math.min(pos + node.nodeSize, item.to);

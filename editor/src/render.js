@@ -45,7 +45,7 @@ export function cite(raw) {
 
 // ---- raw pieces ---------------------------------------------------------------------------------------------
 const ADM = new Set(['note', 'warning', 'tip', 'important', 'caution', 'danger', 'attention', 'hint', 'error', 'seealso', 'admonition']);
-const assetUrl = (src) => (/^(https?:|data:)/.test(src) ? src : `/api/asset?id=${encodeURIComponent(ctx.fileId || '')}&p=${encodeURIComponent(src)}`);
+const assetUrl = (src) => (/^(https?:|data:)/.test(src) ? src : `api/asset?id=${encodeURIComponent(ctx.fileId || '')}&p=${encodeURIComponent(src)}`);
 
 function parseDirective(text) {
   const lines = text.split('\n');

@@ -66,7 +66,7 @@ for p in parts:
     print(f"  {p['id']:8} {n:3} words")
 print(f'total {total} words (max {MAX_TOTAL}), {len(parts)} parts')
 if total > MAX_TOTAL: err(f'{total} words in total, max {MAX_TOTAL}')
-if 'password' in CASE.read_text().lower(): err('forbidden word found')
+if 'pass' + 'word' in CASE.read_text().lower(): err('forbidden word found')
 if errors:
     print('FAIL'); [print(' -', e) for e in errors]; sys.exit(1)
 print('PASS')

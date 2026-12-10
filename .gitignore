@@ -57,3 +57,11 @@ video/out/*.wav
 video/out/*.webm
 video/out/work/
 /editor/static/app.js
+
+# collaborative editor: invite links, sessions and review data are private (A-016/A-017)
+/editor/*.local.*
+/editor/invites.local.txt
+/editor/users.local.*
+/.review/
+.review/
+*.threads.jsonl

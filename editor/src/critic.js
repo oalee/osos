@@ -5,6 +5,8 @@ const CAP = '(' + NB + ')';
 const SRC =
   `\\{\\+\\+${CAP}\\+\\+\\}|\\{--${CAP}--\\}|\\{~~${CAP}~>${CAP}~~\\}|\\{==${CAP}==\\}((?:\\{>>${NB}<<\\})*)|\\{>>${CAP}<<\\}`;
 
+export const ID_RE = /^[cs][a-z0-9]{4,8}$/;
+export const newId = (kind) => kind + Math.random().toString(36).slice(2, 7).padEnd(5, 'x');
 export const COMMENT_SEP = '<<}{>>'; // replies are further {>>..<<} right after the first one
 
 /** Ranges of the text where markup must be left alone: front matter, code fences, inline code. */
@@ -53,6 +55,20 @@ export function findCritic(text) {
     else it = { type: 'cmt', comments: [m[7]] };
     out.push({ ...it, start, end, raw: m[0], index: out.length });
   }
+  // thread ids: {==x==}{>>c1abc<<} (comment) and {++x++}{>>s1abc<<} (suggestion: the id mark follows it directly)
+  out.forEach((it, i) => {
+    if (it.type === 'hl' && it.comments.length && ID_RE.test(it.comments[0])) it.id = it.comments[0];
+    const n = out[i + 1];
+    if (['add', 'del', 'sub'].includes(it.type) && n && n.type === 'cmt' && n.start === it.end && ID_RE.test(n.comments[0])) { it.id = n.comments[0]; it.idEnd = n.end; n.hidden = true; }
+  });
+  return out;
+}
+
+/** Give every suggestion mark without an id one (a new id mark right behind it). Returns the new text. */
+export function ensureIds(text) {
+  const items = findCritic(text);
+  let out = text;
+  for (const it of items.filter((x) => ['add', 'del', 'sub'].includes(x.type) && !x.id).reverse()) out = out.slice(0, it.end) + `{>>${newId('s')}<<}` + out.slice(it.end);
   return out;
 }
 
@@ -71,7 +87,8 @@ export function criticToHtml(text, mode = 'editor') {
   for (const it of items) {
     out += text.slice(pos, it.start);
     pos = it.end;
-    const ci = mode === 'preview' ? ` data-ci="${it.index}"` : '';
+    const ci = (mode === 'preview' ? ` data-ci="${it.index}"` : '') + (it.id ? ` data-tid="${it.id}"` : '');
+    if (it.hidden && mode === 'preview') continue;
     const enc = (c) => encodeURIComponent(c.join(COMMENT_SEP));
     if (it.type === 'add') out += `<ins data-c="add"${ci}>${it.text}</ins>`;
     else if (it.type === 'del') out += `<del data-c="del"${ci}>${it.text}</del>`;
@@ -92,7 +109,7 @@ export function resolveItem(text, index, action) {
   else if (it.type === 'sub') rep = accept ? it.new : it.old;
   else if (it.type === 'hl') rep = it.text;
   else rep = '';
-  return text.slice(0, it.start) + rep + text.slice(it.end);
+  return text.slice(0, it.start) + rep + text.slice(it.idEnd || it.end);
 }
 
 export function replyTo(text, index, reply) {
@@ -109,4 +126,18 @@ export function markupFor(kind, sel, extra) {
   if (kind === 'delete') return `{--${sel}--}`;
   if (kind === 'insert') return `{++${extra}++}`;
   return `{~~${sel}~>${extra}~~}`;
+}
+
+/** Put a comment mark with this id around the first occurrence of quote (prefer the one with the same text before it). */
+export function addCommentMark(text, quote, before, id) {
+  if (!quote) return null;
+  const zones = protectedRanges(text), marks = findCritic(text);
+  const ok = (i) => !zones.some(([a, b]) => i >= a && i < b) && !marks.some((m) => i >= m.start && i < m.end);
+  let best = -1, from = 0, i;
+  while ((i = text.indexOf(quote, from)) >= 0) {
+    if (ok(i)) { if (best < 0) best = i; if (before && text.slice(Math.max(0, i - before.length), i) === before) { best = i; break; } }
+    from = i + 1;
+  }
+  if (best < 0) return null;
+  return text.slice(0, best) + `{==${quote}==}{>>${id}<<}` + text.slice(best + quote.length);
 }

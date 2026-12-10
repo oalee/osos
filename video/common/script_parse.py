@@ -15,7 +15,8 @@ for blk in re.split(r"^## Scene ", t, flags=re.M)[1:]:
     def f(key):
         m = re.search(r"^- \*\*%s:\*\*\s*(.+)$" % key, body, re.M)
         return m.group(1).strip() if m else ""
-    scenes.append({"n": int(n), "name": name.strip(), "narration": f("Narration"),
-                   "onscreen": f("On-screen"), "visual": f("Visual idea"), "source": f("Source")})
+    zw = (lambda x: x.replace("_", "\u200c")) if lang == "fa" else (lambda x: x)   # fa scripts write ZWNJ as "_"
+    scenes.append({"n": int(n), "name": name.strip(), "narration": zw(f("Narration")),
+                   "onscreen": zw(f("On-screen")), "visual": f("Visual idea"), "source": f("Source")})
 json.dump({"lang": lang, "title": title, "scenes": scenes}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"{len(scenes)} scenes, {sum(len(s['narration'].split()) for s in scenes)} words ({lang})")

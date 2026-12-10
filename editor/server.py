@@ -3,14 +3,24 @@
 
     python3 editor/server.py [--port 8130] [--config editor/config.json]
 
-Serves the editor page and a JSON API: list / open / save (a Git commit with the writer's name) / history / diff /
-merge. Binds to 127.0.0.1 only. It never pushes: it only commits locally in the repository that owns the file.
-Real login comes later; until then the name typed in the browser is used as the commit author.
+Serves the editor page and a JSON API: list / open / autosave / threads (comments, replies, suggestions) / presence /
+history / diff. Binds to 127.0.0.1 only; https://ososcience.duckdns.org/edit/ reaches it through the site's Caddy.
+It never pushes: it only commits locally. Access is by personal invite link (auth.py); requests that came through the
+proxy need a session, requests straight to 127.0.0.1 are the person at this computer (the first author).
+
+RATE LIMITS (enforced here, the caddy:2-alpine image has no rate-limit module): signed-in people 60 writes a minute;
+invite-link tries 10 a minute and anything without a session 30 requests a minute, per client address.
+PRIVACY (A-017, default private): comment threads live in review_dir (outside every public repository). Roots listed in
+"private_roots" are committed to a private shadow repository in review_dir, not to the project's own repository, because
+their files carry unaccepted suggestions. See docs/COLLAB-UX.md section 5 and editor/README notes in this file's config.
 """
-import argparse, hashlib, json, os, re, subprocess, sys, tempfile, threading, mimetypes
+import argparse, hashlib, json, os, re, secrets, signal, subprocess, sys, tempfile, threading, time, mimetypes, collections
+from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import auth, review
 
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
@@ -18,7 +28,7 @@ DEFAULT_ROOTS = [
     {"label": "Site", "path": str(HERE.parent / "site")},
     {"label": "WLF paper", "path": "/home/al/claude/osos-projects/wlf-propaganda/paper"},
 ]
-SAVE_LOCK = threading.Lock()
+SAVE_LOCK = threading.RLock()
 MAX_BYTES = 5_000_000
 
 
@@ -94,13 +104,90 @@ def git(cwd, *args, check=True, input=None, env=None):
     return r
 
 
+NOTICE = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+          "<meta name=robots content=noindex><title>Private</title><body style=\"font:18px/1.5 system-ui;max-width:30em;margin:18vh auto;padding:0 1.2em;color:#222\">"
+          "<p>%s</p>")
+HOOK_RE = r"\{>>[cs][a-z0-9]{4,8}<<\}"
+
+
 class Store:
+    IMG = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
+
     def __init__(self, cfg):
         self.roots = {r["label"]: Path(r["path"]).resolve() for r in cfg["roots"]}
         self.extra_bib = {r["label"]: [Path(b) for b in r.get("bib", [])] for r in cfg["roots"]}
+        self.private = set(cfg.get("private_roots", []))
+        self.review_dir = Path(cfg.get("review_dir") or HERE.parent.parent / "osos-review")
+        self.review_dir.mkdir(parents=True, exist_ok=True)
+        os.chmod(self.review_dir, 0o700)
+        self.threads = review.Threads(self.review_dir)
+        self.pending = {}    # (fid, uid) -> {first,last,name,comments,replies,suggestions}
+        self.known = {}      # fid -> {version, by, at, external}
+        self.presence = {}   # uid -> {...}
+        self.shadow_dirs = {}
+        self.top_cache = {}
+        self.seen_file = self.review_dir / "seen.json"
+        self.lock = SAVE_LOCK
+        for label in self.private:
+            if label in self.roots:
+                self.shadow(label)
+                self.guard_public(label)
 
+    # ---- repositories ----------------------------------------------------------------------------------
+    def top(self, label):
+        if label not in self.top_cache:
+            r = git(self.roots[label], "rev-parse", "--show-toplevel", check=False)
+            self.top_cache[label] = Path(r.stdout.strip()) if r.returncode == 0 else None
+        return self.top_cache[label]
+
+    def shadow(self, label):
+        """Private shadow repository of a private root: a bare clone (full history) with the project's files as work tree.
+        It has no remote. Editor commits go here, so suggestions and comment marks never enter the public repository."""
+        if label in self.shadow_dirs:
+            return self.shadow_dirs[label]
+        top = self.top(label)
+        d = self.review_dir / (re.sub(r"[^A-Za-z0-9]+", "-", label).strip("-").lower() + ".git")
+        if not d.exists():
+            r = subprocess.run(["git", "clone", "-q", "--bare", str(top), str(d)], capture_output=True, text=True)
+            if r.returncode:
+                raise Api(500, "Could not create the private history: " + r.stderr.strip()[:200])
+            subprocess.run(["git", "--git-dir", str(d), "remote", "remove", "origin"], capture_output=True)
+            subprocess.run(["git", "--git-dir", str(d), "--work-tree", str(top), "read-tree", "HEAD"], capture_output=True)
+        self.shadow_dirs[label] = d
+        return d
+
+    def guard_public(self, label):
+        """Hooks in the project's public repository: refuse commits and pushes that contain review marks."""
+        top = self.top(label)
+        hooks = top / ".git" / "hooks"
+        if not hooks.is_dir():
+            return
+        body = ("#!/bin/sh\n# written by the OSOS editor: review marks (comments, suggestions) must not enter this public repository\n"
+                "# set OSOS_ALLOW_MARKS=1 to override on purpose\n[ -n \"$OSOS_ALLOW_MARKS\" ] && exit 0\n%s\n")
+        pre_commit = ("if git diff --cached -U0 --diff-filter=AM -- '*.md' | grep -E '^\\+.*(" + HOOK_RE + ")' >/dev/null; then\n"
+                      "  echo 'Refused: review marks of the OSOS editor are in the staged text (private by default). Accept or reject them first.' >&2; exit 1; fi")
+        pre_push = ("while read lref lsha rref rsha; do [ \"$lsha\" = 0000000000000000000000000000000000000000 ] && continue\n"
+                    "  if git grep -E '" + HOOK_RE + "' \"$lsha\" -- '*.md' >/dev/null 2>&1; then\n"
+                    "    echo 'Refused: review marks of the OSOS editor are in the text being pushed (private by default).' >&2; exit 1; fi; done")
+        for name, b in (("pre-commit", pre_commit), ("pre-push", pre_push)):
+            f = hooks / name
+            if f.exists() and "written by the OSOS editor" not in f.read_text(errors="replace"):
+                continue
+            f.write_text(body % b); f.chmod(0o755)
+
+    def vcs(self, label, p):
+        top = self.top(label)
+        if not top:
+            return None
+        a = ["--git-dir", str(self.shadow(label)), "--work-tree", str(top)] if label in self.private else []
+        return top, a, str(p.relative_to(top))
+
+    def g(self, label, p, *args, **kw):
+        v = self.vcs(label, p)
+        return git(v[0], *v[1], *args, **kw) if v else None
+
+    # ---- files -----------------------------------------------------------------------------------------
     def bib(self, fid):
-        """Bibliography entries for a file: *.bib next to it, in the root, and the root's configured extras."""
         label, root, p = self.resolve(fid)
         files = sorted(p.parent.glob("*.bib")) + sorted(root.glob("*.bib")) + self.extra_bib.get(label, [])
         out, seen = {}, set()
@@ -112,8 +199,6 @@ class Store:
                 out.setdefault(k, v)
         return {"entries": out, "files": [str(f.name) for f in seen]}
 
-    IMG = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
-
     def asset(self, fid, rel):
         label, root, p = self.resolve(fid)
         rel = (rel or "").split("#")[0].split("?")[0]
@@ -123,11 +208,13 @@ class Store:
                 return f
         raise Api(404, "No such image")
 
-    def resolve(self, fid):
+    def resolve(self, fid, user=None):
         label, _, rel = (fid or "").partition("/")
         root = self.roots.get(label)
         if not root or not rel or not rel.endswith(".md"):
             raise Api(404, "Unknown file")
+        if user is not None and not self.can_open(user, label):
+            raise Api(403, "This document is not part of your invitation")
         p = (root / rel).resolve()
         if root not in p.parents or any(part.startswith(".") for part in Path(rel).parts):
             raise Api(404, "Unknown file")
@@ -135,10 +222,14 @@ class Store:
             raise Api(404, "File not found")
         return label, root, p
 
-    def list(self):
+    @staticmethod
+    def can_open(user, label):
+        return "*" in user["roots"] or label in user["roots"]
+
+    def list(self, user):
         out = []
         for label, root in self.roots.items():
-            if not root.is_dir():
+            if not root.is_dir() or not self.can_open(user, label):
                 continue
             r = git(root, "ls-files", "-co", "--exclude-standard", "--", "*.md", check=False)
             if r.returncode == 0:
@@ -152,15 +243,6 @@ class Store:
         return out
 
     @staticmethod
-    def repo_of(p):
-        r = git(p.parent, "rev-parse", "--show-toplevel", check=False)
-        return Path(r.stdout.strip()) if r.returncode == 0 else None
-
-    def last_commit(self, p):
-        r = git(p.parent, "log", "-1", "--format=%H%x1f%an%x1f%aI%x1f%s", "--", p.name, check=False)
-        return self.parse_log(r.stdout)[0] if r.stdout.strip() else None
-
-    @staticmethod
     def parse_log(s):
         out = []
         for line in s.strip().splitlines():
@@ -168,38 +250,88 @@ class Store:
             out.append({"hash": h, "short": h[:7], "author": an, "date": ad, "subject": sub})
         return out
 
-    def read(self, fid, rev=None):
-        label, root, p = self.resolve(fid)
+    def last_commit(self, label, p):
+        v = self.vcs(label, p)
+        if not v:
+            return None
+        r = git(v[0], *v[1], "log", "-1", "--format=%H%x1f%an%x1f%aI%x1f%s", "--", v[2], check=False)
+        return self.parse_log(r.stdout)[0] if r.stdout.strip() else None
+
+    def read(self, fid, rev=None, user=None):
+        label, root, p = self.resolve(fid, user)
         if rev:
             if not re.fullmatch(r"[0-9a-f]{7,40}", rev):
                 raise Api(400, "Bad revision")
-            r = git(p.parent, "show", f"{rev}:./{p.name}")
+            v = self.vcs(label, p)
+            r = git(v[0], *v[1], "show", f"{rev}:{v[2]}")
             return {"text": r.stdout, "version": hashlib.sha1(r.stdout.encode()).hexdigest(), "rev": rev}
         data = p.read_bytes()
-        repo = self.repo_of(p)
+        v = self.vcs(label, p)
         dirty = False
-        if repo:
-            dirty = bool(git(p.parent, "status", "--porcelain", "--", p.name, check=False).stdout.strip())
+        if v and label not in self.private:
+            dirty = bool(git(v[0], "status", "--porcelain", "--", v[2], check=False).stdout.strip())
         return {"id": fid, "text": data.decode("utf-8"), "version": hashlib.sha1(data).hexdigest(),
-                "repo": repo.name if repo else None, "git": bool(repo), "uncommitted": dirty,
-                "last": self.last_commit(p) if repo else None}
+                "repo": v[0].name if v else None, "git": bool(v), "uncommitted": dirty, "private": label in self.private,
+                "last": self.last_commit(label, p) if v else None}
 
-    def save(self, fid, text, base_version, author, message, force=False):
-        label, root, p = self.resolve(fid)
-        author = re.sub(r"[<>\r\n\x00]", "", author or "").strip()[:80]
-        if not author:
-            raise Api(400, "Please tell us your name first.")
+    # ---- saving: autosave, merge, role check, batched commits ----------------------------------------------
+    def merge3(self, base, mine, disk):
+        with tempfile.TemporaryDirectory() as d:
+            files = []
+            for name, content in (("mine", mine), ("base", base), ("disk", disk)):
+                f = Path(d) / name; f.write_text(content, "utf-8"); files.append(str(f))
+            r = subprocess.run(["git", "merge-file", "-p", "-L", "yours", "-L", "original", "-L", "on disk", *files], capture_output=True, text=True)
+        if r.returncode < 0 or r.returncode > 127:
+            raise Api(500, "Merge failed")
+        return r.stdout, r.returncode
+
+    def union(self, base, mine, disk):
+        with tempfile.TemporaryDirectory() as d:
+            files = []
+            for name, content in (("mine", mine), ("base", base), ("disk", disk)):
+                f = Path(d) / name; f.write_text(content, "utf-8"); files.append(str(f))
+            r = subprocess.run(["git", "merge-file", "-p", "--union", *files], capture_output=True, text=True)
+        return r.stdout
+
+    def check_reviewer(self, user, cur, new, label, fid):
+        """A reviewer's change is accepted only if rejecting every suggestion in it gives back the text that was there."""
+        if review.strip(new) != review.strip(cur):
+            raise Api(403, "Reviewers can only comment and suggest. Your change to the text itself was not saved; "
+                           "write it as a suggestion (Suggesting mode) and try again.")
+        th = self.threads.load(fid)
+        gone = set(review.mark_ids(cur)) - set(review.mark_ids(new))
+        for i in gone:
+            t = th.get(i)
+            if t and t["kind"] == "suggestion" and t["status"] == "open" and t["uid"] != user["id"]:
+                raise Api(403, "Only the author can accept or reject someone else's suggestion.")
+
+    def save(self, fid, text, base_version, base_text, user, message=None, force=False, named=False):
+        label, root, p = self.resolve(fid, user)
         if len(text.encode()) > MAX_BYTES:
             raise Api(413, "File too large")
+        if named and user["role"] != "author":
+            raise Api(403, "Only the author can name a version")
+        merged = False
         with SAVE_LOCK:
             cur = p.read_bytes()
             cur_v = hashlib.sha1(cur).hexdigest()
+            cur_t = cur.decode("utf-8")
             if cur_v != base_version and not force:
-                raise Api(409, "The file changed since you opened it.", current=self.read(fid))
+                if base_text is None:
+                    raise Api(409, "The file changed since you opened it.", current=self.read(fid))
+                out, conflicts = self.merge3(base_text, text, cur_t)
+                if conflicts:
+                    raise Api(409, "Your change overlaps with a change someone else just made.", current=self.read(fid), conflicts=conflicts,
+                              both=self.union(base_text, text, cur_t))
+                text, merged = out, True
+            if user["role"] == "reviewer":
+                self.check_reviewer(user, cur_t, text, label, fid)
             data = text.encode("utf-8")
             if data == cur:
-                return {"unchanged": True, "version": cur_v}
-            repo = self.repo_of(p)
+                self.known.setdefault(fid, {"version": cur_v, "by": None, "at": review.now(), "external": False})
+                if named:
+                    self.flush(fid, user["id"], named=message)
+                return {"unchanged": True, "version": cur_v, "text": text if merged else None}
             fd, tmp = tempfile.mkstemp(dir=p.parent, prefix=".edit-")
             try:
                 os.write(fd, data); os.close(fd)
@@ -208,57 +340,304 @@ class Store:
             except Exception:
                 if os.path.exists(tmp): os.unlink(tmp)
                 raise
-            commit = None
-            if repo:
-                msg = (message or "").strip()[:300] or f"Edit {p.name}"
-                slug = re.sub(r"[^a-z0-9]+", ".", author.lower()).strip(".") or "author"
-                ident = {"GIT_AUTHOR_NAME": author, "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local",
-                         "GIT_COMMITTER_NAME": author, "GIT_COMMITTER_EMAIL": f"{slug}@editor.osos.local"}
-                git(repo, "add", "--", str(p))
-                r = git(repo, "-c", "commit.gpgsign=false", "commit", "-q", "-m", msg, "--only", "--", str(p), env=ident, check=False)
-                if r.returncode != 0:
-                    raise Api(500, "Saved to the file, but the Git commit failed: " + (r.stderr or r.stdout).strip())
-                commit = self.last_commit(p)
-            return {"version": hashlib.sha1(data).hexdigest(), "commit": commit, "git": bool(repo)}
+            ver = hashlib.sha1(data).hexdigest()
+            self.known[fid] = {"version": ver, "by": user["name"], "at": review.now(), "external": False}
+            self.note_threads(fid, cur_t, text, user)
+            e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": user["name"], "comments": 0, "replies": 0, "suggestions": 0})
+            e["last"] = time.time()
+        res = {"version": ver, "text": text if merged else None, "merged": merged, "git": bool(self.top(label))}
+        if named:
+            res["commit"] = self.flush(fid, user["id"], named=message)
+        return res
 
-    def history(self, fid):
+    def note_threads(self, fid, old, new, user):
+        """Suggestion marks with an id get a thread record (who, when); marks that vanished without a decision are withdrawn."""
+        sg = suggestions_in(new)
+        oldids = review.mark_ids(old)
+        newids = review.mark_ids(new)
+        created = [i for i in sg if i not in oldids]
+        gone = [i for i in oldids if i not in newids and i[0] == "s"]
+        if not created and not gone:
+            return
+
+        def fn(th):
+            for i in created:
+                if i not in th:
+                    th[i] = {"id": i, "kind": "suggestion", "status": "open", "uid": user["id"], "author": user["name"], "created": review.now(),
+                             "quote": sg[i]["old"] or sg[i]["new"], "old": sg[i]["old"], "new": sg[i]["new"], "before": sg[i]["before"], "after": sg[i]["after"], "messages": []}
+                    e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": user["name"], "comments": 0, "replies": 0, "suggestions": 0})
+                    e["suggestions"] += 1
+            for i in gone:
+                if i in th and th[i]["status"] == "open":
+                    th[i]["status"] = "withdrawn"; th[i]["closed"] = review.now()
+        self.threads.update(fid, fn, user["name"], f"{user['name']}: suggestions in {fid}")
+
+    def title_of(self, fid):
+        return Path(fid).stem
+
+    def flush(self, fid=None, uid=None, named=None):
+        """Commit pending work. Per person: when she pauses (2 min), leaves, or after 10 min of steady typing; named versions and
+        thread actions at once. Others with unsaved-to-Git work on the same file become Co-authored-by."""
+        commit = None
+        with self.lock:
+            keys = [k for k in self.pending if (fid is None or k[0] == fid) and (uid is None or k[1] == uid)]
+            byfile = {}
+            for k in keys:
+                byfile.setdefault(k[0], []).append(k)
+            for f, ks in byfile.items():
+                with SAVE_LOCK:
+                    commit = self.commit_file(f, ks, named) or commit
+        return commit
+
+    def commit_file(self, fid, keys, named):
         label, root, p = self.resolve(fid)
-        r = git(p.parent, "log", "-n", "300", "--follow", "--format=%H%x1f%an%x1f%aI%x1f%s", "--", p.name, check=False)
+        v = self.vcs(label, p)
+        if not v:
+            for k in keys: self.pending.pop(k, None)
+            return None
+        ents = [(k, self.pending[k]) for k in keys]
+        main_k, main = ents[0]
+        others = [e["name"] for k, e in ents[1:] if e["name"] != main["name"]]
+        parts = []
+        for e in [main]:
+            if e["comments"]: parts.append(f"{e['comments']} comment" + ("s" if e["comments"] != 1 else ""))
+            if e["suggestions"]: parts.append(f"{e['suggestions']} suggestion" + ("s" if e["suggestions"] != 1 else ""))
+            if e["replies"]: parts.append(f"{e['replies']} repl" + ("ies" if e["replies"] != 1 else "y"))
+        if named:
+            msg = "Version: " + named.strip()[:200]
+        else:
+            msg = f"{main['name']}: " + (", ".join(parts) + " in " if parts else "edited ") + self.title_of(fid)
+        if others:
+            msg += "\n\n" + "\n".join(f"Co-authored-by: {n} <{slugify(n)}@editor.osos.local>" for n in sorted(set(others)))
+        slug = slugify(main["name"])
+        ident = {"GIT_AUTHOR_NAME": main["name"], "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local",
+                 "GIT_COMMITTER_NAME": main["name"], "GIT_COMMITTER_EMAIL": f"{slug}@editor.osos.local"}
+        git(v[0], *v[1], "add", "--", v[2], check=False)
+        r = git(v[0], *v[1], "-c", "commit.gpgsign=false", "commit", "-q", "-m", msg, "--only", "--", v[2], env=ident, check=False)
+        for k in keys:
+            self.pending.pop(k, None)
+        if r.returncode != 0 and "nothing to commit" not in (r.stdout + r.stderr) and "no changes added" not in (r.stdout + r.stderr):
+            sys.stderr.write("commit failed: " + (r.stderr or r.stdout)[:200] + "\n")
+            return None
+        return self.last_commit(label, p)
+
+    def ticker(self):
+        while True:
+            time.sleep(10)
+            try:
+                now = time.time()
+                for k, e in list(self.pending.items()):
+                    if now - e.get("last", now) >= 120 or now - e["first"] >= 600:
+                        self.flush(k[0], k[1])
+            except Exception as ex:
+                sys.stderr.write(f"ticker: {ex}\n")
+
+    # ---- history, diff -------------------------------------------------------------------------------------
+    def history(self, fid, user=None):
+        label, root, p = self.resolve(fid, user)
+        v = self.vcs(label, p)
+        r = git(v[0], *v[1], "log", "-n", "300", "--follow", "--format=%H%x1f%an%x1f%aI%x1f%s", "--", v[2], check=False)
         return {"commits": self.parse_log(r.stdout)}
 
-    def diff(self, fid, rev):
-        label, root, p = self.resolve(fid)
+    def diff(self, fid, rev, user=None):
+        label, root, p = self.resolve(fid, user)
         if not re.fullmatch(r"[0-9a-f]{7,40}", rev or ""):
             raise Api(400, "Bad revision")
-        r = git(p.parent, "show", "--no-color", "--format=%H%x1f%an%x1f%aI%x1f%B%x1e", "-U2", "--follow", rev, "--", p.name)
+        v = self.vcs(label, p)
+        r = git(v[0], *v[1], "show", "--no-color", "--format=%H%x1f%an%x1f%aI%x1f%B%x1e", "-U2", "--follow", rev, "--", v[2])
         head, _, patch = r.stdout.partition("\x1e")
         h, an, ad, body = (head.strip().split("\x1f") + ["", "", "", ""])[:4]
         i = patch.find("@@")
         return {"hash": h, "author": an, "date": ad, "message": body.strip(), "patch": patch[i:] if i >= 0 else ""}
 
-    def merge(self, fid, base, mine):
-        label, root, p = self.resolve(fid)
-        with tempfile.TemporaryDirectory() as d:
-            files = []
-            for name, content in (("mine", mine), ("base", base), ("disk", p.read_text("utf-8"))):
-                f = Path(d) / name; f.write_text(content, "utf-8"); files.append(str(f))
-            r = subprocess.run(["git", "merge-file", "-p", "-L", "yours", "-L", "original", "-L", "on disk", *files],
-                               capture_output=True, text=True)
-        if r.returncode < 0 or r.returncode > 127:
-            raise Api(500, "Merge failed")
-        return {"merged": r.stdout, "conflicts": r.returncode, "version": hashlib.sha1(p.read_bytes()).hexdigest()}
+    def merge(self, fid, base, mine, user=None):
+        label, root, p = self.resolve(fid, user)
+        out, c = self.merge3(base, mine, p.read_text("utf-8"))
+        return {"merged": out, "conflicts": c, "version": hashlib.sha1(p.read_bytes()).hexdigest()}
+
+    # ---- threads -----------------------------------------------------------------------------------------
+    def thread_list(self, fid, text=None):
+        th = self.threads.load(fid)
+        present = review.mark_ids(text) if text is not None else {}
+        out = []
+        for t in th.values():
+            t = dict(t)
+            t["anchored"] = t["id"] in present
+            out.append(t)
+        return out
+
+    def thread_action(self, fid, user, d):
+        label, root, p = self.resolve(fid, user)
+        act = d.get("action")
+        tid = d.get("tid") or ""
+        text = (d.get("text") or "").strip()
+        if len(text) > 2000:
+            raise Api(413, "A message can have at most 2,000 characters")
+        me = {"uid": user["id"], "who": user["name"], "t": review.now()}
+        counters = {"comments": 0, "replies": 0, "suggestions": 0}
+
+        def fn(th):
+            if act == "new":
+                if not review.ID.match(tid) or tid[0] != "c" or tid in th or not text:
+                    raise Api(400, "Bad comment")
+                q = (d.get("quote") or "")[:600]
+                th[tid] = {"id": tid, "kind": "comment", "status": "open", "uid": user["id"], "author": user["name"], "created": me["t"],
+                           "quote": q, "before": (d.get("before") or "")[-40:], "after": (d.get("after") or "")[:40], "messages": [{**me, "text": text}]}
+                counters["comments"] = 1
+                return
+            t = th.get(tid)
+            if not t:
+                raise Api(404, "No such thread")
+            if act == "reply":
+                if not text:
+                    raise Api(400, "Empty reply")
+                t["messages"].append({**me, "text": text}); counters["replies"] = 1
+            elif act == "resolve":
+                if t["kind"] != "comment":
+                    raise Api(400, "Suggestions are accepted or rejected")
+                t["status"] = "resolved"; t["closed_by"] = user["name"]; t["closed"] = me["t"]
+            elif act == "reopen":
+                if t["status"] not in ("resolved",):
+                    raise Api(400, "Nothing to reopen")
+                t["status"] = "open"; t.pop("closed_by", None); t.pop("closed", None)
+            elif act == "decide":
+                if user["role"] != "author":
+                    raise Api(403, "Only the author can accept or reject suggestions")
+                st = d.get("status")
+                if st not in ("accepted", "rejected") or t["kind"] != "suggestion":
+                    raise Api(400, "Bad decision")
+                t["status"] = st; t["closed_by"] = user["name"]; t["closed"] = me["t"]
+            elif act == "delete_message":
+                i = int(d.get("index", -1))
+                if i < 1 or i >= len(t["messages"]) or t["messages"][i]["uid"] != user["id"]:
+                    raise Api(403, "You can delete your own replies only")
+                t["messages"].pop(i)
+            else:
+                raise Api(400, "Unknown action")
+        self.threads.update(fid, fn, user["name"], f"{user['name']}: {act} {tid} in {fid}")
+        with self.lock:
+            e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": user["name"], "comments": 0, "replies": 0, "suggestions": 0})
+            for k, n in counters.items(): e[k] += n
+            e["last"] = time.time()
+        commit = self.flush(fid, user["id"])
+        return {"threads": self.thread_list(fid, p.read_text("utf-8")), "commit": commit}
+
+    def decide_many(self, fid, user, items):
+        if user["role"] != "author":
+            raise Api(403, "Only the author can accept or reject suggestions")
+        label, root, p = self.resolve(fid, user)
+
+        def fn(th):
+            for tid, st in items:
+                t = th.get(tid)
+                if t and t["kind"] == "suggestion" and st in ("accepted", "rejected") and t["status"] == "open":
+                    t["status"] = st; t["closed_by"] = user["name"]; t["closed"] = review.now()
+        self.threads.update(fid, fn, user["name"], f"{user['name']}: {len(items)} suggestion decisions in {fid}")
+        return {"threads": self.thread_list(fid, p.read_text("utf-8"))}
+
+    # ---- presence, since, poll ---------------------------------------------------------------------------------
+    def report(self, user, fid, para, section):
+        with self.lock:
+            self.presence[user["id"]] = {"id": user["id"], "name": user["name"], "color": user["color"], "file": fid, "para": para,
+                                         "section": (section or "")[:120], "t": time.time()}
+
+    def online(self):
+        now = time.time()
+        with self.lock:
+            for k in [k for k, v in self.presence.items() if now - v["t"] > 30]:
+                del self.presence[k]
+            return [dict(v, age=int(now - v["t"])) for v in self.presence.values()]
+
+    def poll(self, user, fid):
+        label, root, p = self.resolve(fid, user)
+        data = p.read_bytes()
+        ver = hashlib.sha1(data).hexdigest()
+        k = self.known.get(fid)
+        if not k or k["version"] != ver:
+            self.known[fid] = k = {"version": ver, "by": None, "at": review.now(), "external": True}
+        return {"version": ver, "writer": {"name": k["by"], "at": k["at"], "external": k["external"]},
+                "threads": self.thread_list(fid, data.decode("utf-8")), "presence": self.online()}
+
+    def seen_load(self):
+        try:
+            return json.loads(self.seen_file.read_text())
+        except Exception:
+            return {}
+
+    def mark_seen(self, user, fid):
+        with self.lock:
+            s = self.seen_load()
+            s.setdefault(user["id"], {})[fid] = review.now()
+            self.seen_file.write_text(json.dumps(s))
+
+    def since(self, user, fid):
+        last = self.seen_load().get(user["id"], {}).get(fid)
+        if not last:
+            return None
+        n = {"comments": 0, "suggestions": 0, "replies": 0, "resolved": 0}
+        ids, who = [], set()
+        for t in self.threads.load(fid).values():
+            hit = False
+            if t["created"] > last and t["uid"] != user["id"]:
+                n["comments" if t["kind"] == "comment" else "suggestions"] += 1; hit = True; who.add(t["author"])
+            for m in t["messages"][1 if t["kind"] == "comment" else 0:]:
+                if m["t"] > last and m["uid"] != user["id"]:
+                    n["replies"] += 1; hit = True; who.add(m["who"])
+            if t.get("closed") and t["closed"] > last and t.get("closed_by") != user["name"]:
+                n["resolved"] += 1; hit = True; who.add(t["closed_by"])
+            if hit: ids.append(t["id"])
+        if not ids:
+            return {"since": last, "none": True}
+        return {"since": last, "counts": n, "ids": ids, "who": sorted(who)}
 
 
-def make_handler(store, port):
-    allowed_hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
+def suggestions_in(text):
+    """{id: {old,new,before,after}} for suggestion marks followed by their id."""
+    out = {}
+    for m in review.RE.finditer(text):
+        if m.group(5) is not None or m.group(7) is not None:
+            continue
+        nxt = review.ID_MARK.match(text, m.end())
+        if not nxt:
+            continue
+        old = m.group(2) if m.group(2) is not None else (m.group(3) or "")
+        new = m.group(1) if m.group(1) is not None else (m.group(4) or "")
+        out[nxt.group(1)] = {"old": old[:500], "new": new[:500], "before": text[max(0, m.start() - 40):m.start()], "after": text[nxt.end():nxt.end() + 40]}
+    return out
+
+
+def slugify(n):
+    return re.sub(r"[^a-z0-9]+", ".", n.lower()).strip(".") or "author"
+
+
+class Limits:
+    def __init__(self):
+        self.hits = collections.defaultdict(collections.deque)
+        self.lock = threading.Lock()
+
+    def ok(self, key, n, per=60):
+        now = time.time()
+        with self.lock:
+            q = self.hits[key]
+            while q and now - q[0] > per:
+                q.popleft()
+            if len(q) >= n:
+                return False
+            q.append(now)
+            return True
+
+
+def make_handler(store, port, public_host):
+    allowed_local = {f"127.0.0.1:{port}", f"localhost:{port}"}
+    limits = Limits()
 
     class H(BaseHTTPRequestHandler):
-        server_version = "OSOSEditor/0.1"
+        server_version = "OSOSEditor/0.2"
 
         def log_message(self, *a):
             pass
 
-        def send(self, code, body, ctype="application/json; charset=utf-8"):
+        def send(self, code, body, ctype="application/json; charset=utf-8", headers=()):
             if not isinstance(body, bytes):
                 body = json.dumps(body).encode()
             self.send_response(code)
@@ -266,31 +645,84 @@ def make_handler(store, port):
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Robots-Tag", "noindex, nofollow")
+            self.send_header("Referrer-Policy", "no-referrer")
+            for k, v in headers:
+                self.send_header(k, v)
             self.end_headers()
             self.wfile.write(body)
 
+        def remote(self):
+            return bool(self.headers.get("X-Forwarded-For") or self.headers.get("X-Forwarded-Host")) or self.headers.get("Host", "") not in allowed_local
+
+        def client(self):
+            return (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[-1].strip()
+
+        def prefix(self):
+            return (self.headers.get("X-Forwarded-Prefix") or "").rstrip("/")
+
         def guard(self):
-            if self.headers.get("Host", "") not in allowed_hosts:
+            host = self.headers.get("Host", "")
+            if host not in allowed_local and host != public_host:
                 raise Api(403, "Bad host")
+
+        def user(self):
+            if not self.remote():
+                return {**auth.local_user(), "local": True}
+            c = SimpleCookie(self.headers.get("Cookie", ""))
+            m = c.get("osos_ed")
+            return auth.user_for_cookie(m.value if m else None)
+
+        def notice(self, text, code=401):
+            self.send(code, (NOTICE % text).encode(), "text/html; charset=utf-8")
 
         def do_GET(self):
             try:
                 self.guard()
                 u = urlparse(self.path)
+                if self.remote() and not limits.ok(("ip", self.client()), 30):
+                    return self.send(429, {"error": "Too many requests, slow down"})
+                m = re.fullmatch(r"/i/([A-Za-z0-9_-]{10,80})", u.path)
+                if m:
+                    if not limits.ok(("invite", self.client()), 10):
+                        return self.notice("Too many tries. Wait a minute.", 429)
+                    usr, cookie = auth.redeem(m.group(1))
+                    if not usr or not cookie:
+                        return self.notice("This link no longer works. Ask the author for a new one.", 410)
+                    pre = self.prefix()
+                    secure = "; Secure" if (self.headers.get("X-Forwarded-Proto") == "https" or pre) else ""
+                    ck = f"osos_ed={cookie}; Path={pre or ''}/; HttpOnly; SameSite=Lax; Max-Age={auth.SESSION_DAYS*86400}{secure}"
+                    return self.send(302, b"", "text/plain", [("Set-Cookie", ck), ("Location", (pre or "") + "/")])
+                usr = self.user()
+                if not usr:
+                    if u.path.startswith("/api/"):
+                        return self.send(401, {"error": "Not signed in"})
+                    return self.notice("This is the private writing space. You need an invite link.")
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
+                if u.path == "/api/me":
+                    return self.send(200, {k: usr.get(k) for k in ("id", "name", "role", "color", "roots", "start")} | {"local": bool(usr.get("local"))})
                 if u.path == "/api/files":
-                    return self.send(200, {"files": store.list(), "roots": list(store.roots)})
+                    return self.send(200, {"files": store.list(usr), "roots": [r for r in store.roots if store.can_open(usr, r)]})
                 if u.path == "/api/file":
-                    return self.send(200, store.read(q.get("id"), q.get("rev")))
+                    j = store.read(q.get("id"), q.get("rev"), usr)
+                    if not q.get("rev"):
+                        j["since"] = store.since(usr, q.get("id"))
+                        j["threads"] = store.thread_list(q.get("id"), j["text"])
+                        store.known.setdefault(q.get("id"), {"version": j["version"], "by": None, "at": review.now(), "external": False})
+                    return self.send(200, j)
+                if u.path == "/api/poll":
+                    return self.send(200, store.poll(usr, q.get("id")))
                 if u.path == "/api/bib":
+                    store.resolve(q.get("id"), usr)
                     return self.send(200, store.bib(q.get("id")))
                 if u.path == "/api/asset":
+                    store.resolve(q.get("id"), usr)
                     f = store.asset(q.get("id"), q.get("p"))
                     return self.send(200, f.read_bytes(), mimetypes.guess_type(f.name)[0] or "application/octet-stream")
                 if u.path == "/api/history":
-                    return self.send(200, store.history(q.get("id")))
+                    return self.send(200, store.history(q.get("id"), usr))
                 if u.path == "/api/diff":
-                    return self.send(200, store.diff(q.get("id"), q.get("rev")))
+                    return self.send(200, store.diff(q.get("id"), q.get("rev"), usr))
                 if u.path.startswith("/api/"):
                     raise Api(404, "Unknown call")
                 rel = "index.html" if u.path in ("/", "") else u.path.lstrip("/")
@@ -309,18 +741,45 @@ def make_handler(store, port):
         def do_POST(self):
             try:
                 self.guard()
+                usr = self.user()
+                path = urlparse(self.path).path
+                if not usr:
+                    raise Api(401, "Not signed in")
+                origin = self.headers.get("Origin")
+                if origin and urlparse(origin).netloc != self.headers.get("Host", ""):
+                    raise Api(403, "Bad origin")
+                if path == "/api/leave":
+                    # sendBeacon cannot add headers: the cookie plus the origin check above stand in for them
+                    n = int(self.headers.get("Content-Length", "0"))
+                    d = json.loads(self.rfile.read(min(n, 10000)) or b"{}")
+                    if d.get("id"):
+                        store.flush(d["id"], usr["id"])
+                        store.mark_seen(usr, d["id"])
+                    store.presence.pop(usr["id"], None)
+                    return self.send(200, {"ok": True})
                 if self.headers.get("X-OSOS-Editor") != "1":
                     raise Api(403, "Missing header")
                 n = int(self.headers.get("Content-Length", "0"))
                 if n > MAX_BYTES * 2:
                     raise Api(413, "Too large")
                 d = json.loads(self.rfile.read(n) or b"{}")
-                path = urlparse(self.path).path
+                if path != "/api/presence" and not limits.ok(("w", usr["id"]), 60):
+                    raise Api(429, "Too many changes in a minute. Wait a few seconds.")
+                if path == "/api/presence":
+                    store.report(usr, d.get("id"), d.get("para"), d.get("section"))
+                    out = store.poll(usr, d.get("id"))
+                    return self.send(200, out)
                 if path == "/api/save":
-                    return self.send(200, store.save(d.get("id"), d.get("text", ""), d.get("base_version"), d.get("author"),
-                                                     d.get("message"), bool(d.get("force"))))
+                    return self.send(200, store.save(d.get("id"), d.get("text", ""), d.get("base_version"), d.get("base"), usr,
+                                                     d.get("message"), bool(d.get("force")), bool(d.get("named"))))
+                if path == "/api/thread":
+                    return self.send(200, store.thread_action(d.get("id"), usr, d))
+                if path == "/api/decide":
+                    return self.send(200, store.decide_many(d.get("id"), usr, [(x["tid"], x["status"]) for x in d.get("items", [])]))
+                if path == "/api/seen":
+                    store.mark_seen(usr, d.get("id")); return self.send(200, {"ok": True})
                 if path == "/api/merge":
-                    return self.send(200, store.merge(d.get("id"), d.get("base", ""), d.get("mine", "")))
+                    return self.send(200, store.merge(d.get("id"), d.get("base", ""), d.get("mine", ""), usr))
                 raise Api(404, "Unknown call")
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})
@@ -338,9 +797,20 @@ def main():
     cfg = load_config(a.config)
     port = a.port or cfg["port"]
     store = Store(cfg)
-    srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(store, port))
+    srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(store, port, cfg.get("public_host", "ososcience.duckdns.org")))
+    threading.Thread(target=store.ticker, daemon=True).start()
+
+    def bye(*_):
+        try:
+            store.flush()
+        finally:
+            os._exit(0)
+    signal.signal(signal.SIGTERM, bye)
     print(f"OSOS editor on http://127.0.0.1:{port}/  roots: {', '.join(f'{k}={v}' for k, v in store.roots.items())}", flush=True)
-    srv.serve_forever()
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        bye()
 
 
 if __name__ == "__main__":
