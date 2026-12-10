@@ -12,7 +12,7 @@ Software that helps people use AI to build software. An AI agent does the buildi
 
 **Status:** being built, first version for OSOS itself · **Cost:** none beyond the existing home server · **Licence:** open source (MIT)
 
-**Slug:** `dev-dashboard` · **Repository:** code in [osos/osos, folder dashboard/](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/dashboard) for now; its own repository once it works · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=dev-dashboard)
+**Slug:** `dev-dashboard` · **Repository:** [osos/dev-dashboard](https://ososcience.duckdns.org/git/osos/dev-dashboard) (mirrored from osos/osos) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=dev-dashboard)
 
 This is an AI draft. Nothing here is final.
 

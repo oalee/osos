@@ -13,7 +13,7 @@ We want an open-source editor where authors and reviewers write, comment and sug
 
 **Status:** active research, comparison running, decision pending ([Q-002](../../decisions.md#q-002)) · **Cost:** no new purchase; about 9.7 GB of disk on the existing home server, the author's time unpaid
 
-**Slug:** `collaborative-editor` · **Repository:** not created yet · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=collaborative-editor) · Funding: the author, for now
+**Slug:** `collaborative-editor` · **Repository:** [osos/collaborative-editor](https://ososcience.duckdns.org/git/osos/collaborative-editor) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=collaborative-editor) · Funding: the author, for now
 
 This is an open research proposal (CC-BY 4.0), drafted by AI. Nothing here is final; corrections are welcome.
 

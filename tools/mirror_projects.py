@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""Mirror every project of the main repo (osos/osos) into its own public repository osos/<slug> on the Forgejo.
+
+Usage: tools/mirror_projects.py [--dry-run] [--only SLUG ...]
+Which paths belong to which project: projects/repos.yml. Each project is assembled from those paths (only files
+Git does not ignore), plus a generated README.md and the licence files, in a working clone under
+/home/al/claude/osos-mirrors/<slug>. A commit is made only when the content changed ("Mirror of osos/osos <sha>:
+<main commit subject>") and pushed to osos/<slug>. Missing repositories are created through the Forgejo API.
+The privacy check of publish.sh (same patterns, from the same private word list) runs on every project first; a hit
+refuses that project. The admin credential is read from the same file publish.sh uses and handed to Git only through
+the environment (credential helper); it is never printed, logged or written. Exit code 0 unless a project failed.
+"""
+import fnmatch, json, os, re, shutil, subprocess, sys, base64, urllib.request, urllib.error
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MIRRORS = "/home/al/claude/osos-mirrors"
+FORGE = "http://127.0.0.1:3001"
+PUBLIC = "https://ososcience.duckdns.org"
+ORG = "osos"
+ADMIN = "osos-admin"
+LICENSES = ["LICENSE", "LICENSE-CC-BY-4.0.txt", "LICENSE-MIT.txt"]
+# Never mirrored, whatever repos.yml says.
+NEVER = [".env*", "*.local.json", ".privacy-*", ".bake-secrets/*", "share/*", "bakeoff/*", "test-accounts.txt",
+         "*/node_modules/*", "node_modules/*", "video/out/*", "editor/static/app.js", "*.pem", "*.key", "*.log",
+         "__pycache__/*", "*/__pycache__/*", ".session-env"]
+MARK = "<!-- mirror-line -->"
+
+
+def sh(*a, cwd=ROOT, env=None, check=True):
+    r = subprocess.run(a, cwd=cwd, capture_output=True, text=True, env=env)
+    if check and r.returncode:
+        raise RuntimeError("%s failed: %s" % (" ".join(a[:3]), (r.stderr or r.stdout).strip()[:300]))
+    return r.stdout
+
+
+def never(rel):
+    parts = rel.split("/")
+    return any(fnmatch.fnmatch(rel, p) or any(fnmatch.fnmatch(x, p) for x in parts) for p in NEVER)
+
+
+def password():
+    # Same source and extraction as publish.sh: the last "Password: " line of test-accounts.txt. Never printed.
+    pw = None
+    with open(os.path.join(ROOT, "test-accounts.txt")) as f:
+        for line in f:
+            if line.startswith("Password: "):
+                pw = line.rstrip("\n").split(" ")[1]
+    return pw
+
+
+def collect(spec):
+    """(rel paths) of the files that belong to a project: Git-visible (not ignored) files matching paths minus exclude."""
+    out = set()
+    for p in spec["paths"]:
+        pat = p.rstrip("/")
+        for rel in sh("git", "ls-files", "-co", "--exclude-standard", "-z", "--", pat).split("\0"):
+            if rel and os.path.isfile(os.path.join(ROOT, rel)):
+                out.add(rel)
+    out = {r for r in out if not any(fnmatch.fnmatch(r, e) for e in spec.get("exclude") or []) and not never(r)}
+    return sorted(out)
+
+
+def info(slug, graph):
+    for p in graph.get("projects") or []:
+        if p["slug"] == slug:
+            return {"title": p["title"], "status": p.get("status"), "summary": p.get("goal"), "page": p.get("page"), "kind": "project"}
+    for p in graph.get("proposals") or []:
+        if p["slug"] == slug:
+            return {"title": p["title"], "status": p.get("status"), "summary": p.get("summary"), "page": p.get("page"), "kind": "proposal"}
+    raise RuntimeError("no entry for %s in site/map/graph.yml" % slug)
+
+
+def live_url(slug, i):
+    tgt = "questions" if slug == "qa" else (os.path.splitext(os.path.basename(i["page"]))[0] if i.get("page") else slug)
+    return "%s/en/%s/" % (PUBLIC, tgt)
+
+
+def readme(slug, i, sha, subject):
+    kind = "proposal" if i["kind"] == "proposal" else "project"
+    return """# %s
+
+%s
+
+- **Status:** %s (%s of the OSOS platform)
+- **Live page:** %s
+- **Main repository:** %s/git/osos/osos (this repository is a read-only mirror of the files that belong to this %s)
+- **This repository:** %s/git/osos/%s
+
+Text and figures are CC BY 4.0, code is MIT; see `LICENSE`, `LICENSE-CC-BY-4.0.txt` and `LICENSE-MIT.txt`.
+Do not edit here: changes are made in osos/osos and copied over at every publish.
+
+%s Mirrored from osos/osos %s: %s
+""" % (i["title"], i["summary"], i["status"], kind, live_url(slug, i), PUBLIC, kind, PUBLIC, slug, MARK, sha, subject)
+
+
+def privacy(files):
+    """The checks of publish.sh on these files: private identity words (case-insensitive, fixed string), '@gmail'
+    (case-sensitive), 'Username:' and 'password' (case-insensitive). Returns a list of messages (never the words)."""
+    hits = []
+    words = []
+    with open(os.path.join(ROOT, ".privacy-words.txt")) as f:
+        for n, line in enumerate(f, 1):
+            w = line.rstrip("\n")
+            if w and w not in ("Username:", "password"):
+                words.append((n, w.lower()))
+    for rel, data in files.items():
+        if b"\0" in data[:8192]:
+            continue   # binary: git grep -I skips it as well
+        text = data.decode("utf-8", "replace")
+        low = text.lower()
+        for n, w in words:
+            if w in low:
+                hits.append("word #%d in %s" % (n, rel))
+        if "@gmail" in text:
+            hits.append("'@gmail' in %s" % rel)
+        for pat in ("Username:", "password"):
+            if pat.lower() in low:
+                hits.append("'%s' in %s" % (pat, rel))
+    return hits
+
+
+def api(method, path, body=None, pw=None):
+    req = urllib.request.Request(FORGE + path, method=method, data=json.dumps(body).encode() if body is not None else None)
+    req.add_header("Content-Type", "application/json")
+    if pw:
+        req.add_header("Authorization", "Basic " + base64.b64encode(("%s:%s" % (ADMIN, pw)).encode()).decode())
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+
+
+def gitenv(pw):
+    env = dict(os.environ)
+    env["OSOS_MIRROR_PW"] = pw
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    return env
+
+
+HELPER = 'credential.helper=!f() { echo username=%s; echo "password=$OSOS_MIRROR_PW"; }; f' % ADMIN
+
+
+def mirror(slug, spec, graph, head, dry, pw):
+    i = info(slug, graph)
+    rels = collect(spec)
+    if not rels:
+        raise RuntimeError("no files match the paths of %s" % slug)
+    files = {r: open(os.path.join(ROOT, r), "rb").read() for r in rels}
+    files["README.md"] = readme(slug, i, head[0], head[1]).encode()
+    for lic in LICENSES:
+        files[lic] = open(os.path.join(ROOT, lic), "rb").read()
+    hits = privacy(files)
+    total = sum(len(v) for v in files.values())
+    if dry:
+        print("== %s: %d files, %.1f KB, privacy: %s" % (slug, len(files), total / 1024, "%d hit(s)" % len(hits) if hits else "0 hits"))
+        for h in hits:
+            print("   PRIVACY HIT:", h)
+        for r in sorted(files):
+            print("   %7d  %s" % (len(files[r]), r))
+        return "dry-run"
+    if hits:
+        for h in hits:
+            print("   PRIVACY HIT (%s): %s" % (slug, h))
+        raise RuntimeError("refused: %d privacy hit(s)" % len(hits))
+    env = gitenv(pw)
+    code, _ = api("GET", "/api/v1/repos/%s/%s" % (ORG, slug))
+    created = False
+    if code == 404:
+        c, b = api("POST", "/api/v1/orgs/%s/repos" % ORG, {"name": slug, "description": (i["summary"] or i["title"])[:250],
+                   "private": False, "default_branch": "main", "auto_init": False}, pw)
+        if c not in (200, 201):
+            raise RuntimeError("repo create failed: HTTP %s" % c)
+        created = True
+    elif code != 200:
+        raise RuntimeError("repo lookup failed: HTTP %s" % code)
+    c, _ = api("PATCH", "/api/v1/repos/%s/%s" % (ORG, slug), {"website": live_url(slug, i), "description": (i["summary"] or i["title"])[:250]}, pw)
+    wd = os.path.join(MIRRORS, slug)
+    url = "%s/%s/%s.git" % (FORGE, ORG, slug)
+    G = ["git", "-c", "credential.helper=", "-c", HELPER, "-c", "user.name=osos-mirror", "-c", "user.email=osos-mirror@localhost"]
+    if not os.path.isdir(os.path.join(wd, ".git")):
+        os.makedirs(wd, exist_ok=True)
+        sh("git", "init", "-q", "-b", "main", cwd=wd)
+        sh("git", "remote", "add", "origin", url, cwd=wd)
+        if not created:
+            r = subprocess.run(G + ["fetch", "-q", "origin", "main"], cwd=wd, env=env, capture_output=True, text=True)
+            if r.returncode == 0:
+                sh("git", "reset", "-q", "--hard", "FETCH_HEAD", cwd=wd)
+    # replace the working tree by the project content
+    for e in os.listdir(wd):
+        if e != ".git":
+            p = os.path.join(wd, e)
+            shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
+    for rel, data in files.items():
+        d = os.path.join(wd, rel)
+        os.makedirs(os.path.dirname(d), exist_ok=True)
+        open(d, "wb").write(data)
+    sh("git", "add", "-A", cwd=wd)
+    changed = sh("git", "diff", "--cached", "--name-only", cwd=wd).split()
+    if changed == ["README.md"]:   # only the "mirrored from <sha>" line differs: not a change of content
+        a = sh("git", "show", "HEAD:README.md", cwd=wd)
+        old = [l for l in a.splitlines() if not l.startswith(MARK)]
+        new = [l for l in files["README.md"].decode().splitlines() if not l.startswith(MARK)]
+        if old == new:
+            sh("git", "reset", "-q", "--hard", "HEAD", cwd=wd)
+            changed = []
+    ahead = subprocess.run(["git", "rev-parse", "--verify", "-q", "HEAD"], cwd=wd, capture_output=True).returncode == 0
+    if not changed and ahead:
+        unpushed = sh("git", "status", "-sb", cwd=wd).splitlines()[0]
+        if "ahead" not in unpushed and not created:
+            return "unchanged"
+    if changed or not ahead:
+        sh("git", "-c", "user.name=osos-mirror", "-c", "user.email=osos-mirror@localhost", "commit", "-q", "-m", "Mirror of osos/osos %s: %s" % head, cwd=wd)
+    r = subprocess.run(G + ["push", "-q", "origin", "main"], cwd=wd, env=env, capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError("push failed: %s" % (r.stderr.replace(pw, "***")[:200]))
+    return ("created+pushed" if created else "pushed") + " (%d files)" % len(files)
+
+
+def main():
+    args = sys.argv[1:]
+    dry = "--dry-run" in args
+    only = [a for a in args if not a.startswith("--")]
+    repos = yaml.safe_load(open(os.path.join(ROOT, "projects/repos.yml")))
+    graph = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml")))
+    head = (sh("git", "rev-parse", "--short", "HEAD").strip(), sh("git", "log", "-1", "--format=%s").strip())
+    pw = None if dry else password()
+    if not dry and not pw:
+        print("mirror: no admin credential found", file=sys.stderr)
+        return 1
+    failed = 0
+    for slug, spec in repos.items():
+        if only and slug not in only:
+            continue
+        try:
+            res = mirror(slug, spec, graph, head, dry, pw)
+        except Exception as e:
+            failed += 1
+            res = "FAILED: %s" % " ".join(str(e).replace(pw or "\0", "***").split())[:160]
+        if not dry:
+            print("mirror %-26s %s  %s/git/%s/%s" % (slug, res, PUBLIC, ORG, slug))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -13,7 +13,7 @@ We want plain explanations of what propaganda is and how it works, so anyone can
 
 **Status:** idea, not started · **Cost:** not estimated; mainly the author's time, a video would cost about \$0.21 to \$21 per finished minute
 
-**Slug:** `explaining-propaganda` · **Repository:** not created yet · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=explaining-propaganda) · Funding: none yet
+**Slug:** `explaining-propaganda` · **Repository:** [osos/explaining-propaganda](https://ososcience.duckdns.org/git/osos/explaining-propaganda) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=explaining-propaganda) · Funding: none yet
 
 This is an idea-stage proposal (CC-BY 4.0), drafted by AI. It says what the project would do and what is still unknown.
 

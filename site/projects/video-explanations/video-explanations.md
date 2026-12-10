@@ -13,7 +13,7 @@ We want to find out which open, AI-assisted way turns a paper or wiki page into 
 
 **Status:** proposal, not started · **Cost:** about \$280 to \$2,000 in cash (estimate, list prices of 2026-12-09), plus the author's unpaid time
 
-**Slug:** `video-explanations` · **Repository:** not created yet · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=video-explanations) · [Questions & decisions](../../decisions.md#p-005) · Funding: the author, for now
+**Slug:** `video-explanations` · **Repository:** [osos/video-explanations](https://ososcience.duckdns.org/git/osos/video-explanations) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=video-explanations) · [Questions & decisions](../../decisions.md#p-005) · Funding: the author, for now
 
 This is an open research proposal (CC-BY 4.0), drafted by AI. Anyone may read it, reuse it, criticise it or propose a better plan.
 

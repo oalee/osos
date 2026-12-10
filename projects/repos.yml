@@ -1,0 +1,27 @@
+# Which paths of the main repo (osos/osos) belong to which project repository (osos/<slug>), pages and code.
+# tools/mirror_projects.py copies exactly these (only files Git does not ignore) into osos/<slug>, keeping the same paths.
+# paths: files, folders or globs relative to the repository root. exclude: globs removed again.
+# Never mirrored, whatever is listed (also enforced in the script): .env*, *.local.json, .privacy-*, .bake-secrets/,
+# share/, bakeoff/, test-accounts.txt, node_modules/, video/out/, built bundles. wlf-propaganda has its own repository
+# (the source of truth) and osos is the main repository itself: neither is mirrored.
+explaining-propaganda:
+  paths: [site/projects/explaining-propaganda/]
+collaborative-editor:
+  paths: [site/projects/collaborative-editor/, editor/]
+  exclude: ["editor/config.json", "editor/static/app.js", "editor/static/*.map"]
+video-explanations:
+  paths: [site/projects/video-explanations/, video/]
+  exclude: ["video/out/*"]
+dev-dashboard:
+  paths: [site/projects/dev-dashboard/, dashboard/, dev/log.py, dev/architecture.yml, dev/instructions.md]
+  exclude: ["dashboard/config.json", "dashboard/plan.csv"]
+qa:
+  paths: [site/qa/]
+wlf-research-methodology:
+  paths: ["site/proposals/wlf-research-methodology*.md"]
+wlf-labelling:
+  paths: ["site/proposals/wlf-labelling*.md"]
+digital-democracy-iran:
+  paths: ["site/proposals/digital-democracy-iran*.md"]
+wiki-import:
+  paths: [site/proposals/wiki-import/]
