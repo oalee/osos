@@ -3,7 +3,7 @@ title: "Collaborative writing and review editor: details"
 options:
   provenance:
     made_by: "AI: claude-opus-5-5"
-    prompt: provenance/prompts/35-opus-write-real-project-proposals.md
+    prompt: provenance/prompts/51-restructure-proposals-with-claims.md
     human_reviewed: false
 ---
 

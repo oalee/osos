@@ -3,7 +3,7 @@ title: "Video explanations with AI: details"
 options:
   provenance:
     made_by: "AI: claude-opus-5-5"
-    prompt: provenance/prompts/35-opus-write-real-project-proposals.md
+    prompt: provenance/prompts/51-restructure-proposals-with-claims.md
     human_reviewed: false
 ---
 
@@ -123,9 +123,9 @@ Each claim is one sentence with its source and what speaks against it, and is a 
 
 | ID | Claim | Source | Counter-claims and limits | Map |
 |---|---|---|---|---|
-| C1 | A systematic review of randomised trials in higher education found a small learning gain when video replaced existing teaching (g = 0.28) and a larger one when video was added to it (g = 0.80). | [Noetel et al. 2021, record](https://api.crossref.org/works/10.3102/0034654321990713) | The authors warn of possible experimental and publication bias. Higher education only; AI-made videos and Farsi were not studied. | [claim/video-learning-gain](https://ososcience.duckdns.org/explore/#/map?focus=claim/video-learning-gain) |
+| C1 | A systematic review of randomised trials in higher education found a small learning gain when video replaced existing teaching (g = 0.28) and a larger one when video was added to it (g = 0.80). | [Noetel et al. 2021, record](https://doi.org/10.3102/0034654321990713) | The authors warn of possible experimental and publication bias. Higher education only; AI-made videos and Farsi were not studied. | [claim/video-learning-gain](https://ososcience.duckdns.org/explore/#/map?focus=claim/video-learning-gain) |
 | C2 | Mayer's research on multimedia learning gives design principles with experimental support: coherence, signalling, redundancy, segmenting, pre-training and modality. | [Mayer, Multimedia Learning (2020)](https://doi.org/10.1017/9781316941355) | Not tested on Farsi narration or on AI-made videos, which is the gap this project addresses (see the explanation). | [claim/mayer-multimedia-principles](https://ososcience.duckdns.org/explore/#/map?focus=claim/mayer-multimedia-principles) |
-| C3 | In 6.9 million viewing sessions on edX, engagement dropped sharply for videos longer than about six minutes, and informal, hand-drawn styles held attention well. | [Guo et al. 2014, record](https://api.crossref.org/works/10.1145/2556325.2566239) | Engagement is watching time, not learning; MOOC viewers are not the general public. | [claim/mooc-video-length](https://ososcience.duckdns.org/explore/#/map?focus=claim/mooc-video-length) |
+| C3 | In 6.9 million viewing sessions on edX, engagement dropped sharply for videos longer than about six minutes, and informal, hand-drawn styles held attention well. | [Guo et al. 2014, record](https://doi.org/10.1145/2556325.2566239) | Engagement is watching time, not learning; MOOC viewers are not the general public. | [claim/mooc-video-length](https://ososcience.duckdns.org/explore/#/map?focus=claim/mooc-video-length) |
 | C4 | Open-source research systems already generate explanatory videos: Paper2Video (paper to slides, speech and talking head) and Code2Video (agents write Manim animation code). | [Paper2Video, arXiv 2510.05096](https://arxiv.org/abs/2510.05096); [Code2Video, arXiv 2510.01174](https://arxiv.org/abs/2510.01174) | Neither reports Farsi results or money cost per minute in the sources checked; Paper2Video needs a 48 GB GPU per its README. | [claim/open-video-generation-systems](https://ososcience.duckdns.org/explore/#/map?focus=claim/open-video-generation-systems) |
 | C5 | Claude Sonnet 5.5 costs \$2 / \$10 per million input / output tokens and Opus 5.5 \$4 / \$20; other prices used are in the cost table. | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) | Prices change monthly (Gemini TTS doubles on 2027-01-01); costs will be reported as measured. | [claim/claude-prices-2026-12](https://ososcience.duckdns.org/explore/#/map?focus=claim/claude-prices-2026-12) |
 

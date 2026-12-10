@@ -98,3 +98,5 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T23:03:33 | task | Replace site with new reader | sonnet | [48-replace-site-with-new-reader.md](prompts/48-replace-site-with-new-reader.md) |
 | 2026-12-09T23:20:51 | follow-up | Keep credentials out of tracked files | (same worker) | [45-followup-1.md](prompts/45-followup-1.md) |
 | 2026-12-09T23:50:49 | task | Q&A and FAQ first slice | sonnet | [49-q-a-and-faq-first-slice.md](prompts/49-q-a-and-faq-first-slice.md) |
+| 2026-12-10T00:05:06 | task | Translations: reuse Wikipedia languages | sonnet | [50-translations-reuse-wikipedia-languages.md](prompts/50-translations-reuse-wikipedia-languages.md) |
+| 2026-12-10T00:19:24 | task | Restructure proposals with claims | sonnet | [51-restructure-proposals-with-claims.md](prompts/51-restructure-proposals-with-claims.md) |

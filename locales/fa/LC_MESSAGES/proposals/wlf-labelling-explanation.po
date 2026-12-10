@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:23+0000\n"
+"POT-Creation-Date: 2026-12-10 00:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,14 +20,14 @@ msgstr ""
 
 #. type: Title #
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "Label the WLF tweet dataset: the problem, the idea and how it would work"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**This page explains in plain language why the proposal exists and how it "
 "would work.** Numbers in brackets like (C1) point to the claims in the "
@@ -36,13 +36,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Summary"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "No tweet in the Woman Life Freedom dataset has a human label ([wlf-"
 "propaganda/P-001](../decisions.md#wlf-propaganda-p-001)). The author wrote: "
@@ -54,13 +53,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Why labels are needed"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "To check the thesis's hashtag-based group labels against the tweets "
 "themselves (research question M2 of the [methodology](wlf-research-"
@@ -69,13 +67,11 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid "To measure persuasion techniques in tweets, not only in hashtags (M3)."
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "To test models on real Persian tweets (M5). The thesis tested models only on"
 " news paragraphs in six European languages ([Method](../projects/wlf-"
@@ -84,7 +80,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "An earlier attempt labelled about 350 tweets in three weeks with a ChatGPT-"
 "assisted tool and was dropped, because several labellers must agree and "
@@ -94,13 +89,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Annotation scheme"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "Each tweet gets three layers. Layer 2 uses the taxonomy the thesis already "
 "uses, so results can be compared with its Chapter 6."
@@ -108,7 +102,6 @@ msgstr ""
 
 #. type: Bullet: '1. '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "**Stance and group.** Which group the tweet supports, if any: Islamic "
 "Republic, Monarchy, MEK, other, none, or unclear. These are the groups found"
@@ -118,7 +111,6 @@ msgstr ""
 
 #. type: Bullet: '2. '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "**Persuasion techniques.** Any of the 23 techniques of SemEval-2023 Task 3, "
 "in six groups: attack on reputation, justification, simplification, "
@@ -130,7 +122,6 @@ msgstr ""
 
 #. type: Bullet: '3. '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "**Targets (optional).** Who is shown positively, who negatively, and the aim"
 " of the message, as in the thesis's proposed annotation for explanations "
@@ -140,7 +131,6 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "A short guideline in Persian and English, with examples, is written in the "
 "pilot and versioned in Git."
@@ -148,20 +138,18 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Sample"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "**Pilot:** 300 tweets, to test the guideline and measure the time per tweet."
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "**Main set:** 3,000 tweets, stratified by group (from the thesis's "
 "assignment, plus unaffiliated users) and by period (before and after 14 "
@@ -172,19 +160,17 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid "**Three annotators per tweet.** Disagreements go to an adjudicator."
 msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Who labels: options"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "Annotators must read Persian fluently, including slang, sarcasm and "
 "political references. The thesis notes, for example, a sarcastic slogan that"
@@ -194,13 +180,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Option | Strengths | Risks |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **A. Trained students** (Persian native speakers, social science or "
 "linguistics), paid as university student assistants, with an expert "
@@ -210,7 +196,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **B. Freelance experts** (translators or Iran specialists) | Strong "
 "language and context knowledge | Hard to verify skills; rates vary widely; "
@@ -219,7 +205,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **C. Crowd platform** (Prolific; Amazon Mechanical Turk closed on 30 "
 "September 2026 according to its own [pricing "
@@ -230,7 +216,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **D. AI pre-labelling** with human review | Cheap per tweet; consistent | "
 "Errors in Persian; may anchor annotators to its answer; sends data to a "
@@ -239,7 +225,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Safety for annotators.** Annotators work under pseudonyms and see "
 "pseudonymised tweets. Nobody inside Iran is recruited for this work, because"
@@ -250,7 +236,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Recommendation:** A for the gold-standard labels, with D tested against "
 "them. C only for a non-sensitive pilot of the guideline, if at all.\n"
@@ -258,13 +244,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Agreement"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "Krippendorff's alpha per layer and per technique, with each technique "
 "treated as a yes/no decision. A review of agreement measures in "
@@ -274,7 +259,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "Planned thresholds, to be fixed in the pre-registration: alpha of at least "
 "0.8 counts as reliable; 0.67 to 0.8 is reported as tentative; below 0.67 the"
@@ -283,7 +267,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "After the pilot, the guideline is revised once and the pilot tweets are re-"
 "labelled."
@@ -291,13 +274,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "AI pre-labelling (option D)"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "A large language model gets the guideline and a tweet and proposes labels "
 "with a one-line reason. Annotators then see either the proposal or nothing."
@@ -305,7 +287,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "**Validation:** 1,000 of the 3,000 tweets are labelled without the AI "
 "proposal (blind). The AI's labels are compared with these human labels (F1 "
@@ -314,7 +295,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "**Anchoring check:** compare agreement with the AI on blind and AI-assisted "
 "tweets. If annotators agree with the AI much more when they see its "
@@ -325,7 +305,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text
 msgid ""
 "**Data protection:** a commercial API is used only after the ethics and "
 "legal checks in the [methodology](wlf-research-methodology.md). The "
@@ -335,7 +314,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** the [details](wlf-labelling-details.md): deliverables with "
 "measures, cost, risks, open questions and claims. Or go back to the "

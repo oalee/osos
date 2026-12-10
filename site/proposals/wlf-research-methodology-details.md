@@ -3,7 +3,7 @@ title: "Research methodology for the WLF dataset: details"
 options:
   provenance:
     made_by: "AI: claude-opus-5-5"
-    prompt: provenance/prompts/36-opus-knowledge-graph-content-schema.md
+    prompt: provenance/prompts/51-restructure-proposals-with-claims.md
     human_reviewed: false
 ---
 
@@ -74,7 +74,7 @@ Each claim is one sentence with its source and what speaks against it, and is a 
 |---|---|---|---|---|
 | C1 | Computational propaganda is the use of algorithms, automation and human curation to spread misleading information on social media. | [Woolley and Howard 2017](https://demtech.oii.ox.ac.uk/research/posts/computational-propaganda-worldwide-executive-summary/) | An executive summary of a country-by-country study, not a settled definition. | [claim/computational-propaganda-definition](https://ososcience.duckdns.org/explore/#/map?focus=claim/computational-propaganda-definition) |
 | C2 | Automatic propaganda detection depends on labelled data, and labelling is hard because annotators must judge intent and techniques change. | [Da San Martino et al. 2020, IJCAI survey](https://doi.org/10.24963/ijcai.2020/672) | A survey of mostly English-language work; Persian is little covered. | [claim/propaganda-detection-needs-labels](https://ososcience.duckdns.org/explore/#/map?focus=claim/propaganda-detection-needs-labels) |
-| C3 | The #MahsaAmini movement on Twitter has been described as activism in times of computational propaganda. | [Kermani 2023, record](https://api.crossref.org/works/10.1080/14742837.2023.2180354) | One scholarly account; it does not measure the groups' sizes. | [claim/kermani-mahsaamini-twitter](https://ososcience.duckdns.org/explore/#/map?focus=claim/kermani-mahsaamini-twitter) |
+| C3 | The #MahsaAmini movement on Twitter has been described as activism in times of computational propaganda. | [Kermani 2023, record](https://doi.org/10.1080/14742837.2023.2180354) | One scholarly account; it does not measure the groups' sizes. | [claim/kermani-mahsaamini-twitter](https://ososcience.duckdns.org/explore/#/map?focus=claim/kermani-mahsaamini-twitter) |
 | C4 | In the WLF tweets, the slogan 'Men Homeland Prosperity' was spread mainly by the Monarchy group (75% of the first 20 tweets using it). | [WLF paper, discussion chapter](https://ososcience.duckdns.org/en/wlf-paper-7-discussion/) | From the 2023 master's thesis behind the project; not peer reviewed. | [claim/wlf-slogan-spread](https://ososcience.duckdns.org/explore/#/map?focus=claim/wlf-slogan-spread) |
 | C5 | SemEval-2023 Task 3 labels persuasion techniques in online news with a taxonomy of 23 techniques in six groups. | [Piskorski et al. 2023](https://doi.org/10.18653/v1/2023.semeval-1.317) | Built and tested on news in six European languages, not on Persian tweets. | [claim/semeval-2023-persuasion-techniques](https://ososcience.duckdns.org/explore/#/map?focus=claim/semeval-2023-persuasion-techniques) |
 

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:23+0000\n"
+"POT-Creation-Date: 2026-12-10 00:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #. type: Title #
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "Research methodology for the WLF dataset: deliverables, cost, risks and "
 "claims"
@@ -28,7 +28,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**This page gives the measurable deliverables, the cost, the risks, the open"
 " questions and the claims with sources behind the [proposal](wlf-research-"
@@ -38,19 +38,17 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Ethics and safety"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid "This comes before any analysis."
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "**No identifying output.** No usernames, user IDs, profile details or "
 "verbatim tweets in any publication, figure or appendix. Examples are "
@@ -61,7 +59,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "**Groups, not people.** Results are reported for groups. Groups or clusters "
 "below a minimum size are suppressed."
@@ -69,7 +66,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "**Pseudonymised working data.** Annotators and analysts see tweets with user"
 " IDs replaced by random codes and with mentions of private accounts masked."
@@ -77,7 +73,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "**Code-to-data.** Outside researchers send code and get aggregated results "
 "back. They never get the data."
@@ -85,7 +80,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "**Ethics review.** An institutional ethics board reviews the plan before "
 "labelling starts. Not done yet; who reviews it is open."
@@ -93,7 +87,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "**Platform terms and law.** The data were collected with a scraper after API"
 " access ended ([Chapter 4](../projects/wlf-propaganda/wlf-"
@@ -104,7 +97,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "**Annotators.** Annotators read hostile and violent content, and some may "
 "have family in Iran. They work under pseudonyms, are never named without "
@@ -113,7 +105,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "**Third-party processors.** Sending tweets to a commercial AI service moves "
 "personal data to another company. This needs the ethics and legal checks "
@@ -122,19 +113,19 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Deliverables"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| # | Deliverable | Measure | Due | Status |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 1 | Pre-registered analysis plan in Git | file committed with date, before"
 " analysis | month 1 | not started |\n"
@@ -142,7 +133,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 2 | Ethics approval and legal check | written approval; check memo | month"
 " 2 | not started |\n"
@@ -150,7 +141,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 3 | Sensitivity report (M1) | group proportions over the full grid, with "
 "contamination scores | month 4 | not started |\n"
@@ -158,7 +149,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 4 | Labelled tweet set (from [the labelling proposal](wlf-labelling.md)) |"
 " 3,000 tweets, 3 labels each, agreement reported | month 5 | not started |\n"
@@ -166,7 +157,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 5 | Validity and technique report (M2, M3) | agreement of hashtag labels "
 "with human labels; techniques per group | month 6 | not started |\n"
@@ -174,7 +165,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 6 | Burst analysis (M4) | bursts per slogan with the first group | month 6"
 " | not started |\n"
@@ -182,7 +173,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 7 | Model comparison (M5) | F1 per technique against the human test set | "
 "month 7 | not started |\n"
@@ -190,7 +181,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 8 | Revised paper and released code | paper revision in Git; code passes "
 "the privacy check | month 8 | not started |\n"
@@ -198,25 +189,24 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid "Months count from the start of funding. There is no start date yet."
 msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Cost estimate"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Item | Low | High | Source and date |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Labelling (recommended option: trained student annotators plus an expert "
 "adjudicator) | €3,504 | €7,287 | [Labelling proposal](wlf-labelling-"
@@ -226,7 +216,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| LLM pre-labelling of the 3,000-tweet sample (optional) | \\$4 | \\$17 | "
 "Claude API price list, checked 2026-12-09 (see the labelling proposal) |\n"
@@ -234,7 +224,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Secure server for code-to-data, 12 months (optional) | €108 | €198 | "
 "Hetzner cloud price list (CX33 €8.99, CX43 €16.49 per month, excluding VAT),"
@@ -244,7 +234,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Researcher time (analysis and writing) | not estimated | not estimated | "
 "The author's time is unpaid so far |\n"
@@ -252,7 +242,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Re-running the pipeline on 1 billion tweets | not estimated | not "
 "estimated | The thesis ran it with Spark NLP; its compute cost was not "
@@ -261,7 +251,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Ethics review and legal check | not estimated | not estimated | Depends on"
 " the institution |\n"
@@ -269,7 +259,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Total of estimated items** | **about €3,600 + \\$4** | **about €7,500 + "
 "\\$17** | Excludes all \"not estimated\" items and employer costs |\n"
@@ -277,13 +267,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Risks"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "**The groups may not hold up.** That is a result, not a failure: M1 is "
 "designed to find it out."
@@ -291,7 +280,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "**Labels may disagree.** Low agreement on some techniques means they cannot "
 "be measured reliably in tweets. The report says so per technique."
@@ -299,7 +287,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "**Legal limits** may stop further processing of scraped data. Then only "
 "aggregated results already produced can be used."
@@ -307,7 +294,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "**Harm to people.** If any output could identify a person, it is withdrawn, "
 "and the incident is recorded in the open without the identifying detail."
@@ -315,13 +301,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Open questions"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "Which ethics board can review this, given that the author's thesis "
 "institution may not be the host?"
@@ -329,7 +314,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "Should the thesis's group names (Islamic Republic, Monarchy, MEK) be kept, "
 "or described by their hashtags only, to avoid labelling people?"
@@ -337,7 +321,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "Is a code-to-data server worth it before anyone outside has asked for "
 "access?"
@@ -345,7 +328,6 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "These are not yet recorded as records. The labelling questions are in [the "
 "labelling proposal](wlf-labelling.md)."
@@ -353,13 +335,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Claims {#claims}"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text
 msgid ""
 "Each claim is one sentence with its source and what speaks against it, and "
 "is a node on the map that supports this proposal. All claims are AI drafts: "
@@ -368,13 +349,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| ID | Claim | Source | Counter-claims and limits | Map |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C1 | Computational propaganda is the use of algorithms, automation and "
 "human curation to spread misleading information on social media. | [Woolley "
@@ -388,7 +369,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C2 | Automatic propaganda detection depends on labelled data, and "
 "labelling is hard because annotators must judge intent and techniques "
@@ -402,7 +383,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C3 | The #MahsaAmini movement on Twitter has been described as activism in"
 " times of computational propaganda. | [Kermani 2023, "
@@ -415,7 +396,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C4 | In the WLF tweets, the slogan 'Men Homeland Prosperity' was spread "
 "mainly by the Monarchy group (75% of the first 20 tweets using it). | [WLF "
@@ -428,7 +409,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C5 | SemEval-2023 Task 3 labels persuasion techniques in online news with "
 "a taxonomy of 23 techniques in six groups. | [Piskorski et al. "
@@ -441,7 +422,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Related:** addresses [wlf-propaganda/P-001](../decisions.md#wlf-"
 "propaganda-p-001) · part of [Woman Life Freedom propaganda](../projects/wlf-"
@@ -451,7 +432,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** back to the [overview](wlf-research-methodology.md) or the "
 "[explanation](wlf-research-methodology-explanation.md).\n"

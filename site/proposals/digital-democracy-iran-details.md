@@ -3,7 +3,7 @@ title: "Digital democracy under dictatorship: Iran: details"
 options:
   provenance:
     made_by: "AI: claude-opus-5-5"
-    prompt: provenance/prompts/36-opus-knowledge-graph-content-schema.md
+    prompt: provenance/prompts/51-restructure-proposals-with-claims.md
     human_reviewed: false
 ---
 
@@ -71,9 +71,9 @@ Each claim is one sentence with its source and what speaks against it, and is a 
 |---|---|---|---|---|
 | C1 | Pol.is scales deliberation by mapping high-dimensional opinion spaces, so large groups can see where they agree. | [Small et al. 2021](https://doi.org/10.6035/recerca.5516) | Built for and described in democratic settings; safety under surveillance is not shown. | [claim/polis-opinion-mapping](https://ososcience.duckdns.org/explore/#/map?focus=claim/polis-opinion-mapping) |
 | C2 | vTaiwan used online tools in open consultations with the Taiwanese government, in four stages from proposal to legislation. | [Hsiao et al. 2018](https://doi.org/10.31235/osf.io/xyhft) | A democracy with free media; what carries over to an authoritarian state is research question RQ4. | [claim/vtaiwan-open-consultation](https://ososcience.duckdns.org/explore/#/map?focus=claim/vtaiwan-open-consultation) |
-| C3 | Authoritarian states use digital technology for surveillance, censorship and manipulation of social media. | [Feldstein 2021, record](https://api.crossref.org/works/10.1093/oso/9780190057497.001.0001); [Deibert 2019](https://doi.org/10.1353/jod.2019.0002) | General accounts; neither is about Iran alone. | [claim/digital-repression-and-unfreedom](https://ososcience.duckdns.org/explore/#/map?focus=claim/digital-repression-and-unfreedom) |
+| C3 | Authoritarian states use digital technology for surveillance, censorship and manipulation of social media. | [Feldstein 2021, record](https://doi.org/10.1093/oso/9780190057497.001.0001); [Deibert 2019](https://doi.org/10.1353/jod.2019.0002) | General accounts; neither is about Iran alone. | [claim/digital-repression-and-unfreedom](https://ososcience.duckdns.org/explore/#/map?focus=claim/digital-repression-and-unfreedom) |
 | C4 | The Pol.is code is published as open source under the AGPL-3.0 licence. | [Pol.is repository](https://github.com/compdemocracy/polis) | Whether it can run without any login is still to be checked in its code. | [claim/polis-open-source-agpl](https://ososcience.duckdns.org/explore/#/map?focus=claim/polis-open-source-agpl) |
-| C5 | The #MahsaAmini movement on Twitter has been described as activism in times of computational propaganda. | [Kermani 2023, record](https://api.crossref.org/works/10.1080/14742837.2023.2180354) | One scholarly account. | [claim/kermani-mahsaamini-twitter](https://ososcience.duckdns.org/explore/#/map?focus=claim/kermani-mahsaamini-twitter) |
+| C5 | The #MahsaAmini movement on Twitter has been described as activism in times of computational propaganda. | [Kermani 2023, record](https://doi.org/10.1080/14742837.2023.2180354) | One scholarly account. | [claim/kermani-mahsaamini-twitter](https://ososcience.duckdns.org/explore/#/map?focus=claim/kermani-mahsaamini-twitter) |
 
 **Related:** addresses [osos/I-015](../decisions.md#i-015) · relates to [osos/I-007](../decisions.md#i-007) (deliberative digital democracy), [osos/I-003](../decisions.md#i-003) (Pol.is-style deliberation) and the [Woman Life Freedom propaganda](../projects/wlf-propaganda/wlf-overview.md) project
 

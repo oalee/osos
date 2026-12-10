@@ -3,7 +3,7 @@ title: "Explaining propaganda: details"
 options:
   provenance:
     made_by: "AI: claude-opus-5-5"
-    prompt: provenance/prompts/35-opus-write-real-project-proposals.md
+    prompt: provenance/prompts/51-restructure-proposals-with-claims.md
     human_reviewed: false
 ---
 
@@ -48,7 +48,7 @@ Each claim is one sentence with its source and what speaks against it, and is a 
 | C1 | Jowett and O'Donnell define propaganda as "the deliberate, systematic attempt to shape perceptions, manipulate cognitions, and direct behavior to achieve a response that furthers the desired intent of the propagandist". | [Propaganda & Persuasion (Open Library)](https://openlibrary.org/works/OL21068850W) | Definitions differ, and critics find this one close to some definitions of public relations. | [claim/propaganda-definition-jowett](https://ososcience.duckdns.org/explore/#/map?focus=claim/propaganda-definition-jowett) |
 | C2 | Classroom materials made by the Institute for Propaganda Analysis in the 1930s are seen as an early form of media literacy education. | [Hobbs and McGee 2014](https://doi.org/10.23860/jmle-6-2-5) | A historical account; it does not show that such teaching works today. | [claim/ipa-early-media-literacy](https://ososcience.duckdns.org/explore/#/map?focus=claim/ipa-early-media-literacy) |
 | C3 | A widely used research scheme labels text fragments with eighteen propaganda techniques, such as loaded language, name calling and flag-waving. | [Da San Martino et al. 2019](https://doi.org/10.18653/v1/D19-1565) | Spotting a technique in a sentence does not prove the author is a propagandist, and automatic detection makes mistakes. | [claim/eighteen-propaganda-techniques](https://ososcience.duckdns.org/explore/#/map?focus=claim/eighteen-propaganda-techniques) |
-| C4 | Short videos that explain manipulation techniques improved people's recognition of those techniques in six randomised studies and a field study on YouTube. | [Roozenbeek et al. 2022, record](https://api.crossref.org/works/10.1126/sciadv.abo6254) | Measured recognition of techniques, not later behaviour. | [claim/prebunking-works](https://ososcience.duckdns.org/explore/#/map?focus=claim/prebunking-works) |
+| C4 | Short videos that explain manipulation techniques improved people's recognition of those techniques in six randomised studies and a field study on YouTube. | [Roozenbeek et al. 2022, record](https://doi.org/10.1126/sciadv.abo6254) | Measured recognition of techniques, not later behaviour. | [claim/prebunking-works](https://ososcience.duckdns.org/explore/#/map?focus=claim/prebunking-works) |
 
 **Related projects:** supports [Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md); supported by [Video explanations](../video-explanations/video-explanations.md).
 

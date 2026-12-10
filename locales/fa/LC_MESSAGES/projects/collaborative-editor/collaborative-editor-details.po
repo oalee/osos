@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:23+0000\n"
+"POT-Creation-Date: 2026-12-10 00:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #. type: Title #
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "Collaborative writing and review editor: deliverables, cost, risks and "
 "claims"
@@ -28,7 +28,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**This page gives the measurable deliverables, the cost, the risks, the open"
 " questions and the claims with sources behind the [proposal](collaborative-"
@@ -38,19 +38,19 @@ msgstr ""
 
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Findings so far"
 msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| | Fidus Writer | Nextcloud Collectives | Docmost | Overleaf CE |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Comments | Yes (documented, not tested) | Yes (tested) | Yes (tested, with"
 " reply and resolve) | No (verified absent) |\n"
@@ -58,7 +58,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Suggestions / track changes | Menu present, not exercised | No | No | No "
 "(paid edition only) |\n"
@@ -66,7 +66,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Citations | Yes (BibTeX, citation styles) | No | No | Yes (BibTeX); Zotero"
 " sync paid only |\n"
@@ -74,7 +74,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Version history | Saved revisions | Versions tab | None found | History "
 "with labels |\n"
@@ -82,7 +82,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Export | HTML, LaTeX, JATS, DOCX, ODT, PDF and more | Markdown only | "
 "Markdown, HTML, DOCX | PDF, source ZIP |\n"
@@ -90,7 +90,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Git path | Export module present, not tested | None (files reachable over "
 "WebDAV) | None | Paid edition only |\n"
@@ -98,7 +98,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Farsi | Right-to-left runs work | Yes, per paragraph | Yes, automatic per "
 "paragraph | Only after extra TeX setup (XeLaTeX, xepersian) |\n"
@@ -106,7 +106,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Learning curve (estimate, not measured) | Moderate | Easy editor, complex "
 "platform | Easiest | Steep for non-technical people |\n"
@@ -114,7 +114,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**In short:** only Fidus Writer combines comments, a track-changes feature "
 "and citations, but its test instance was overloaded and the reviewer test "
@@ -125,7 +125,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Not tested anywhere:** two people typing at the same moment, a DOCX round "
 "trip with tracked changes, restoring a version, Zotero, and a real journal "
@@ -134,13 +134,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Decision pending"
 msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text
 msgid ""
 "The question stays open ([Q-002](../../decisions.md#q-002)). Before a "
 "decision, the remaining tests must run on a healthy instance of each serious"
@@ -150,25 +149,24 @@ msgstr ""
 
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Deliverables"
 msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text
 msgid "Months are counted from the restart of the comparison (M0, not set)."
 msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| ID | Deliverable | Acceptance criterion | Due |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D1 | Comparison report | Every criterion above tested or marked \"not "
 "tested\" with a reason, for all four editors; published in Git with "
@@ -177,7 +175,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D2 | Completed tests | Two-person typing, reviewer comment, suggestion "
 "accept/reject, version restore and Farsi paragraph tested on each remaining "
@@ -186,7 +184,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D3 | User test | At least 3 people without technical background do the "
 "review flow; time and problems recorded | M2 |\n"
@@ -194,7 +192,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D4 | Decision record | A decision answering Q-002 with options, claims, "
 "counter-claims and who decided | M2 |\n"
@@ -202,7 +200,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D5 | Git bridge prototype | The chosen editor's document saved into a "
 "project repository with history | M3 |\n"
@@ -210,13 +208,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Cost estimate"
 msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text
 msgid ""
 "Self-hosting has no licence fees; the costs are hardware, disk, electricity "
 "and time."
@@ -224,13 +221,13 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Item | Estimate | Basis |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Server | Existing home server, no new purchase | Shared cost, split by the"
 " OSOS rule ([D-018](../../decisions.md#d-018), "
@@ -239,7 +236,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Disk for the test | About 9.7 GB (8.4 GB container images, 1.3 GB data), "
 "plus 2.5 GB for an automated browser used for checks | Measured in the "
@@ -248,7 +245,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Disk for one chosen editor in use | A few GB plus documents | Overleaf "
 "about 4.5 GB, Nextcloud about 1.5 GB, Docmost about 0.5 GB of images |\n"
@@ -256,13 +253,13 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Electricity | Not measured | To be logged |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Public hosting later | Not decided ([Q-008](../../decisions.md#q-008)) | "
 "|\n"
@@ -270,20 +267,19 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Author's time | Hours logged, in-kind | Hourly rate not recorded yet |\n"
 msgstr ""
 
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Risks"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text
 msgid ""
 "**No tool fits.** Then OSOS may combine tools (for example writing in one, "
 "reviewing in Git) or contribute the missing feature upstream."
@@ -291,7 +287,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text
 msgid ""
 "**Paid-only features.** Comments and track changes in Overleaf, and Zotero "
 "sync, are in the paid edition only; OSOS uses only open-source editions."
@@ -299,7 +294,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text
 msgid ""
 "**Maintenance.** Each editor brings databases and updates to look after; a "
 "small team can run one, not four."
@@ -307,7 +301,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text
 msgid ""
 "**Privacy.** Editors stay private while testing "
 "([D-009](../../decisions.md#d-009)); account details are never published."
@@ -315,7 +308,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text
 msgid ""
 "**Bias.** The first candidate was chosen before the comparison; the report "
 "keeps failures first and marks estimates as estimates."
@@ -323,13 +315,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Claims {#claims}"
 msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text
 msgid ""
 "Each claim is one sentence with its source and what speaks against it, and "
 "is a node on the map that supports this proposal. All claims are AI drafts: "
@@ -338,13 +329,13 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| ID | Claim | Source | Counter-claims and limits | Map |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C1 | Fidus Writer is an online collaborative editor made especially for "
 "academics who need citations and formulas, with the content separate from "
@@ -358,7 +349,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C2 | Overleaf Community Edition is meant for trusted users; tracked "
 "changes are listed as a feature of the paid Overleaf Server Pro. | [Overleaf"
@@ -371,7 +362,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C3 | Docmost lists comments with resolvable threads and page history; its "
 "core is licensed AGPL 3.0 and enterprise features are under a separate "
@@ -384,7 +375,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C4 | Nextcloud Collectives offers collaborative page editing through the "
 "Text app, with Markdown formatting and full-text search. | [Collectives "
@@ -397,7 +388,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Related projects:** supports [OSOS](../osos/osos-overview.md) and [Woman "
 "Life Freedom propaganda](../wlf-propaganda/wlf-overview.md).\n"
@@ -405,13 +396,13 @@ msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "**Next:** [Propose an idea or a project](../../start-a-project.md)\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** back to the [overview](collaborative-editor.md) or the "
 "[explanation](collaborative-editor-explanation.md).\n"

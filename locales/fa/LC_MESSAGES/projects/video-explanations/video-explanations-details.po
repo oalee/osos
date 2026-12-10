@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:23+0000\n"
+"POT-Creation-Date: 2026-12-10 00:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,13 +20,13 @@ msgstr ""
 
 #. type: Title #
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Video explanations with AI: deliverables, cost, risks and claims"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**This page gives the measurable deliverables, the cost, the risks, the open"
 " questions and the claims with sources behind the [proposal](video-"
@@ -36,19 +36,19 @@ msgstr ""
 
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Evaluation"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Criterion | Measure | How |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Learning effect (RQ1) | Gain from a 5-question quiz before and after; one "
 "transfer question | Participants randomly assigned to one pipeline or to "
@@ -57,7 +57,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Accuracy (RQ2) | Share of script sentences supported by the source; count "
 "of wrong or invented claims | Two people label each sentence; disagreements "
@@ -66,7 +66,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Cost (RQ3) | Money per finished minute, from the cost log | Sum of API "
 "charges or electricity per run, including failed attempts |\n"
@@ -74,7 +74,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Time (RQ3) | Human minutes per finished minute | Logged by whoever runs "
 "the pipeline |\n"
@@ -82,7 +82,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Openness (RQ5) | Licences of code, models, voices and outputs | Checklist;"
 " flag any non-commercial or unclear licence |\n"
@@ -90,7 +90,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Farsi quality (RQ4) | Native speakers rate intelligibility and naturalness"
 " from 1 to 5; pronunciation errors per minute | At least three native "
@@ -99,7 +99,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Accessibility (RQ6) | Captions, transcript, chapters, length at most six "
 "minutes, contrast | Checklist from the design document, section 9 |\n"
@@ -107,7 +107,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Provenance (RQ6) | Models, prompts, sources, costs and reviewer recorded |"
 " Provenance file must validate |\n"
@@ -115,32 +115,30 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid "Negative and null results are published."
 msgstr ""
 
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Deliverables"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "Months are counted from the project start (M0). The start date is not set."
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| ID | Deliverable | Acceptance criterion | Due |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D1 | Test set and rubric | 3 sources in 2 languages with checked key-claim"
 " lists; rubric with the 8 criteria above and a scoring scale; published in "
@@ -149,7 +147,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D2 | Open pipeline code | At least 3 pipelines (target 5) in `osos/video-"
 "explanations` under an OSI licence; a person other than the author makes a "
@@ -158,7 +156,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D3 | Contribution guide for outside pipelines | Explains how to submit a "
 "pipeline or a hand-made video and how it is credited "
@@ -167,7 +165,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D4 | Video set | Each pipeline × 3 sources × 2 languages; every video 60 "
 "to 90 s with captions, transcript and a provenance file | M3 |\n"
@@ -175,7 +173,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D5 | Accuracy and cost report | Sentence-level accuracy and measured cost "
 "and time per finished minute for every pipeline, compared with this estimate"
@@ -184,7 +182,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D6 | Learning pilot | Plan published before data; at least 30 participants"
 " for English and, if recruitable, 15 for Farsi; results published including "
@@ -193,7 +191,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D7 | Recommendation | A decision record naming the pipeline OSOS uses by "
 "default, with its claims and counter-claims; full report under CC-BY 4.0 | "
@@ -202,13 +200,13 @@ msgstr ""
 
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Cost estimate"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Assumptions.** One finished minute is about 150 spoken words, about 900 "
 "characters of script. Prices are public list prices in US dollars, checked "
@@ -219,19 +217,19 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "**Unit prices used**\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Item | Price | Source (checked 2026-12-09) |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| LLM, Claude Sonnet 5.5 | \\$2 input / \\$10 output per million tokens | "
 "[Anthropic pricing](https://platform.claude.com/docs/en/about-"
@@ -240,7 +238,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| LLM, Claude Opus 5.5 | \\$4 input / \\$20 output per million tokens | same"
 " |\n"
@@ -248,7 +246,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| TTS, OpenAI tts-1 / tts-1-hd | \\$15 / \\$30 per million characters | "
 "[OpenAI pricing](https://developers.openai.com/api/docs/pricing) |\n"
@@ -256,7 +254,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| TTS, Gemini 3.8 Flash TTS | \\$9 per million audio tokens (25 tokens per "
 "second); doubles on 2027-01-01 | [Gemini API "
@@ -265,7 +263,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| TTS, ElevenLabs | \\$0.08 per 1,000 characters (v4, v3, Multilingual v2); "
 "\\$0.04 (Flash/Turbo) | [ElevenLabs API "
@@ -274,7 +272,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Image, Gemini image models | \\$0.0336 to \\$0.134 per 1K image | [Gemini "
 "API pricing](https://aistudio.google.com/docs/pricing) |\n"
@@ -282,7 +280,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Video, Gemini Omni 1.2 Flash | about \\$0.07 per second at 720p, \\$0.104 "
 "at 1080p | [Gemini API pricing](https://aistudio.google.com/docs/pricing) "
@@ -291,7 +289,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| GPU rental, RTX 4090 | \\$0.34 to \\$0.89 per hour | [RunPod "
 "pricing](https://www.runpod.io/pricing) |\n"
@@ -299,7 +297,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Electricity, EU households | €0.28 per kWh on average (€0.11 to €0.39 by "
 "country), first half of 2026 | [Euronews, from "
@@ -309,7 +307,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Study participants (if paid) | Prolific minimum \\$8 per hour, recommended"
 " \\$12 per hour | [Prolific researcher help](https://researcher-"
@@ -318,13 +316,13 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "**Per finished minute**\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Pipeline | LLM tokens | TTS | Images | Video generation | Total, low to "
 "high |\n"
@@ -332,7 +330,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| A. Diagrams and slides | \\$0.20 to \\$2.40 (50k in / 10k out on Sonnet; "
 "300k in / 60k out on Opus) | \\$0.01 to \\$0.07 | \\$0 to \\$0.27 (0 to 2 "
@@ -341,7 +339,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| B. Code-drawn animation | \\$0.50 to \\$5.00 (more code iterations) | "
 "\\$0.01 to \\$0.07 | none | none | **\\$0.51 to \\$5.07** |\n"
@@ -349,7 +347,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C. Generated stills | \\$0.20 to \\$2.40 | \\$0.01 to \\$0.07 | \\$0.20 to"
 " \\$1.61 (6 to 12 images) | none | **\\$0.42 to \\$4.08** |\n"
@@ -357,7 +355,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D. Direct video generation | \\$0.20 to \\$2.40 | \\$0.01 to \\$0.07 | "
 "none | \\$6.30 to \\$18.72 (60 s × 1.5 to 3 takes) | **\\$6.51 to \\$21.19**"
@@ -366,7 +364,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| E. Fully local | \\$0 (open weights) | \\$0 | \\$0 | optional, local | "
 "**€0.03 to €0.67 electricity** (0.5 to 3.8 GPU hours at an assumed 0.45 kW),"
@@ -375,7 +373,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Whole R&D phase.** 3 sources × 2 languages × 1.5 minutes × 4 iterations = "
 "36 generated minutes per pipeline.\n"
@@ -383,37 +381,37 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Item | Low | High |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Pipeline A (36 min) | \\$8 | \\$99 |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Pipeline B (36 min) | \\$18 | \\$183 |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Pipeline C (36 min) | \\$15 | \\$147 |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Pipeline D (36 min) | \\$234 | \\$763 |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Pipeline E (36 min): electricity, or GPU rental if no local GPU | €1 | "
 "\\$122 |\n"
@@ -421,7 +419,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Learning pilot: volunteers (low) or 60 paid participants × 20 min at \\$12"
 " per hour plus platform fee (high; fee not verified) | \\$0 | \\$350 |\n"
@@ -429,19 +427,19 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Contingency, 20 % of the high cash total | \\$0 | \\$333 |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| **Cash total (estimate)** | **about \\$280** | **about \\$2,000** |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Author's time (in-kind, not paid) | hours logged | rate not recorded yet "
 "|\n"
@@ -449,7 +447,6 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "Pipeline D dominates the cost. If the money is short, D is tested on one "
 "source only, which lowers the high total to about \\$1,400."
@@ -457,13 +454,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Budget and funding"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "The author pays for now. Every cost goes into the open ledger with its "
 "project, category and evidence reference, under the OSOS finance rules "
@@ -477,13 +473,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Risks and ethics"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "**No cloning of real people's voices or faces.** Only synthetic stock voices"
 " and no talking heads of real people. Paper2Video's voice cloning and "
@@ -492,7 +487,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "**Disclosure.** Every video says in its first seconds and in its caption "
 "file that it was made with AI, names the models and links its provenance "
@@ -501,7 +495,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "**Hallucination.** AI scripts can state things the source does not say. No "
 "video is published without the sentence-level check in step 3 and the "
@@ -511,7 +504,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "**Licences.** Some open models are non-commercial (MMS-TTS) or have unclear "
 "terms; each output records the licences of everything used in it. API terms "
@@ -520,7 +512,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "**Bias and tone.** A neutral narration can still frame a political topic "
 "one-sidedly, which matters for the propaganda work. Scripts on contested "
@@ -529,7 +520,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "**Cost overrun.** Prices change monthly. Each run stops at a spending cap "
 "set by the user, and costs are reported as measured."
@@ -537,7 +527,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "**Participants.** The learning pilot collects no names or contact data, uses"
 " informed consent, and publishes only aggregated results."
@@ -545,13 +534,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Open questions"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "These are recorded as records in [Ideas, questions and "
 "decisions](../../decisions.md):"
@@ -559,7 +547,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "[Q-016](../../decisions.md#q-016) Which text-to-speech gives acceptable "
 "Farsi narration?"
@@ -567,7 +554,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "[Q-014](../../decisions.md#q-014) How are outside pipelines and hand-made "
 "videos evaluated and credited?"
@@ -575,7 +561,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "[Q-011](../../decisions.md#q-011) How is content verified before it counts "
 "as reviewed?"
@@ -583,7 +568,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "Not yet recorded: which open-weight LLM to use for pipeline E, and whether "
 "paid study participants are worth the money."
@@ -591,19 +575,17 @@ msgstr ""
 
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "How to contribute"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid "Run a pipeline with your own key and share the cost log."
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "Submit your own pipeline, or a hand-made video of one of the three test "
 "sources; it is judged with the same rubric and credited "
@@ -612,13 +594,11 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid "Rate Farsi narration as a native speaker."
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "Challenge this proposal: a wrong price, a missing tool or a weak method is a"
 " welcome correction."
@@ -626,7 +606,6 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "Submission is not open yet; ideas reach the author, who records them with "
 "credit ([Q-013](../../decisions.md#q-013)). See [Propose an idea or a "
@@ -635,13 +614,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Claims {#claims}"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text
 msgid ""
 "Each claim is one sentence with its source and what speaks against it, and "
 "is a node on the map that supports this proposal. All claims are AI drafts: "
@@ -650,13 +628,13 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| ID | Claim | Source | Counter-claims and limits | Map |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C1 | A systematic review of randomised trials in higher education found a "
 "small learning gain when video replaced existing teaching (g = 0.28) and a "
@@ -670,7 +648,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C2 | Mayer's research on multimedia learning gives design principles with "
 "experimental support: coherence, signalling, redundancy, segmenting, pre-"
@@ -684,7 +662,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C3 | In 6.9 million viewing sessions on edX, engagement dropped sharply "
 "for videos longer than about six minutes, and informal, hand-drawn styles "
@@ -698,7 +676,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C4 | Open-source research systems already generate explanatory videos: "
 "Paper2Video (paper to slides, speech and talking head) and Code2Video "
@@ -713,7 +691,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C5 | Claude Sonnet 5.5 costs \\$2 / \\$10 per million input / output "
 "tokens and Opus 5.5 \\$4 / \\$20; other prices used are in the cost table. |"
@@ -726,7 +704,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Related projects:** supports [OSOS](../osos/osos-overview.md), [Woman Life"
 " Freedom propaganda](../wlf-propaganda/wlf-overview.md) and [Explaining "
@@ -735,13 +713,13 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "**Next:** [Propose an idea or a project](../../start-a-project.md)\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** back to the [overview](video-explanations.md) or the "
 "[explanation](video-explanations-explanation.md).\n"

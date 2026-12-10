@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:23+0000\n"
+"POT-Creation-Date: 2026-12-10 00:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,14 +20,14 @@ msgstr ""
 
 #. type: Title #
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "Video explanations with AI: the problem, the idea and how it would work"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**This page explains in plain language why the proposal exists and how it "
 "would work.** Numbers in brackets like (C1) point to the claims in the "
@@ -36,13 +36,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Summary"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid ""
 "OSOS wants every explanation to exist as a short narrated video, because "
 "understanding by everyone is its hardest requirement "
@@ -58,13 +57,13 @@ msgstr ""
 
 #. type: Title ##
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Problem"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Text alone does not reach everyone.** The OSOS explainers are text and "
 "still images. An early video exists but is outdated "
@@ -73,7 +72,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Narrated video, done well, helps learning.** A systematic review of "
 "randomised trials in higher education found that replacing existing teaching"
@@ -95,7 +94,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Making such videos by hand is slow and expensive.** AI can now write "
 "scripts, draw diagrams with code, synthesise speech and even generate video."
@@ -107,13 +106,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Research questions"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid ""
 "**RQ1 Learning.** Which pipeline produces the largest learning gain for non-"
 "experts (score after watching minus score before), compared with reading the"
@@ -122,7 +120,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid ""
 "**RQ2 Accuracy.** How many of a video's claims are supported by the source, "
 "and how many are wrong or invented?"
@@ -130,7 +127,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid ""
 "**RQ3 Cost and time.** What does one finished minute cost in money and in "
 "human time, per pipeline?"
@@ -138,7 +134,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid ""
 "**RQ4 Farsi.** Which text-to-speech (TTS) gives Farsi narration that native "
 "speakers rate as acceptable? (Recorded as "
@@ -147,7 +142,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid ""
 "**RQ5 Openness.** Can a pipeline that runs only on open-weight models, on "
 "the user's own computer, reach quality close to the paid ones?"
@@ -155,7 +149,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid ""
 "**RQ6 Accessibility and provenance.** Does every video meet the OSOS rules "
 "(captions, transcript, chapters, alt text for stills) and carry a complete "
@@ -164,13 +157,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Prior work"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid ""
 "Several open-source research systems already generate explanatory video. "
 "This project reuses them where possible rather than building from scratch."
@@ -178,13 +170,13 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| System | What it does | Licence | Notes |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Paper2Video / PaperTalker [@zhu2025paper2video] | Paper → slides, "
 "subtitles, speech, cursor and talking head; benchmark of 101 papers with "
@@ -196,7 +188,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Code2Video [@chen2025code2video] | Planner, coder and critic agents write "
 "Manim animation code for teaching videos; TeachQuiz metric for knowledge "
@@ -207,7 +199,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| TheoremExplainAgent [@ku2025theoremexplainagent] | Agents plan a story and"
 " write Manim code for long theorem explanations; TheoremExplainBench | Not "
@@ -217,7 +209,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Manim Community | Python library for drawing explanatory animations with "
 "code | MIT ([repo](https://github.com/ManimCommunity/manim)) | Basis of the "
@@ -226,7 +218,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Piper TTS voices | Fast local TTS; Persian voices (`fa_IR`, for example "
 "\"amir\") exist | Repository MIT; each voice has its own model card "
@@ -236,7 +228,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Meta MMS-TTS Persian | Open-weight Persian TTS | CC-BY-NC 4.0 "
 "([model](https://huggingface.co/facebook/mms-tts-fas)) | Non-commercial: "
@@ -245,7 +237,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Wan 2.2 TI2V-5B | Open-weight text/image-to-video, 720p at 24 fps | Apache"
 " 2.0 ([repo](https://github.com/Wan-Video/Wan2.2)) | Reported under 9 "
@@ -256,7 +248,6 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid ""
 "None of these systems reports Farsi results or money cost per minute in the "
 "sources checked, and none was evaluated with a learning test on lay "
@@ -265,13 +256,13 @@ msgstr ""
 
 #. type: Title ##
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Approach"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Input:** a source text with a stable identity (a paper section or a wiki "
 "page at a given Git commit). **Output:** a 60 to 90 second video, captions "
@@ -280,20 +271,17 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid "All pipelines share the first steps:"
 msgstr ""
 
 #. type: Bullet: '1. '
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid ""
 "**Extract** the key claims of the source (an LLM drafts, a person checks)."
 msgstr ""
 
 #. type: Bullet: '2. '
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid ""
 "**Script** a narration of about 150 words per minute that only uses checked "
 "claims, following Mayer's principles (one idea per segment, key terms first,"
@@ -302,7 +290,6 @@ msgstr ""
 
 #. type: Bullet: '3. '
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid ""
 "**Verify** the script against the source: every sentence is linked to the "
 "claim it states; unsupported sentences are removed (see "
@@ -311,25 +298,23 @@ msgstr ""
 
 #. type: Bullet: '4. '
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid "**Narrate** with TTS."
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text
 msgid "Then the pipelines differ in how pictures are made:"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Pipeline | Pictures | Assembly | Runs on |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **A. Diagrams and slides** | Diagrams written as code (Mermaid, SVG) and "
 "simple slides | ffmpeg | API keys or local |\n"
@@ -337,7 +322,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **B. Code-drawn animation** | Manim animations written by an agent, as in "
 "Code2Video | Manim + ffmpeg | API keys or local |\n"
@@ -345,7 +330,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **C. Generated stills** | 6 to 12 generated images per minute, with slow "
 "pan and zoom | ffmpeg | API keys |\n"
@@ -353,7 +338,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **D. Direct video generation** | A video model makes the moving pictures "
 "from the script | ffmpeg (narration laid over) | API keys |\n"
@@ -361,7 +346,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **E. Fully local** | A or B with an open-weight LLM, Piper or MMS TTS, "
 "optionally Wan 2.2 | ffmpeg | User's own computer, no keys |\n"
@@ -369,7 +354,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Bring your own key.** All code is open source in the repository "
 "`osos/video-explanations`. Paid services are called with the user's own API "
@@ -380,7 +365,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Same inputs for everyone.** Three test sources (one Basics page, one OSOS "
 "decision record, one finding from the [Woman Life Freedom paper](../wlf-"
@@ -391,7 +376,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** the [details](video-explanations-details.md): deliverables with "
 "measures, cost, risks, open questions and claims. Or go back to the "

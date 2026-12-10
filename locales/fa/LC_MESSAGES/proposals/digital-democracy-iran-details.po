@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:23+0000\n"
+"POT-Creation-Date: 2026-12-10 00:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #. type: Title #
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "Digital democracy under dictatorship: Iran: deliverables, cost, risks and "
 "claims"
@@ -28,7 +28,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**This page gives the measurable deliverables, the cost, the risks, the open"
 " questions and the claims with sources behind the [proposal](digital-"
@@ -38,13 +38,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Safety and ethics first"
 msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text
 msgid ""
 "No data are collected until this section is done, reviewed by people with "
 "security experience, and approved by an ethics board."
@@ -52,19 +51,19 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "**Threat model (draft).**\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Who could cause harm | What they might do | Main safeguard |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| State security services | Identify participants or their families; "
 "pressure them | Collect no identifying data; no participants inside Iran in "
@@ -73,7 +72,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Organised propaganda networks | Flood the discussion, fake consensus, "
 "discredit the process | Moderation rules published in advance; analysis of "
@@ -82,7 +81,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Other participants | Expose or harass someone | Pseudonyms only; no direct"
 " messages; statements are moderated |\n"
@@ -90,7 +89,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| The platform host or a data breach | Leak logs | Self-hosting; no IP "
 "address or e-mail stored; minimum retention; published deletion date |\n"
@@ -98,13 +97,12 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "**Rules.**\n"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text
 msgid ""
 "**Pseudonymity.** Participants never give a real name, e-mail, phone number "
 "or social media account. Whether Pol.is can run without any login is to be "
@@ -114,7 +112,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text
 msgid ""
 "**No identifying data.** No IP addresses, device fingerprints or location "
 "are stored. Demographic questions are limited to broad categories and are "
@@ -123,7 +120,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text
 msgid ""
 "**No participants inside Iran** in the first pilot. Any later step inside "
 "Iran needs a separate safety case."
@@ -131,7 +127,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text
 msgid ""
 "**Informed consent in Persian and English**, saying plainly what is stored, "
 "who can see it, and the remaining risks."
@@ -139,7 +134,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text
 msgid ""
 "**Only aggregates are published:** groups, statements and vote shares, never"
 " individual voting records."
@@ -147,7 +141,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text
 msgid ""
 "**Stop rules.** The pilot stops if there are signs of infiltration, doxxing "
 "or threats, and the reason is published."
@@ -155,19 +148,19 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Deliverables"
 msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| # | Deliverable | Measure | Due | Status |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 1 | Literature review | report and annotated bibliography, at least 40 "
 "sources | month 3 | not started |\n"
@@ -175,7 +168,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 2 | Threat model and safety case | published; reviewed by at least two "
 "people with security experience | month 4 | not started |\n"
@@ -183,13 +176,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| 3 | Ethics approval | written approval | month 5 | not started |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 4 | Pilot | 100 to 300 participants; opinion map; manipulation check | "
 "month 7 | not started |\n"
@@ -197,7 +190,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 5 | Report and open data | report; aggregated data in Git | month 8 | not "
 "started |\n"
@@ -205,19 +198,19 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Cost estimate"
 msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Item | Low | High | Price source and date |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Literature review: 80 h at €15.20 / 160 h at €21.03 (research assistant) |"
 " €1,216 | €3,365 | German states' guideline for student and graduate "
@@ -229,7 +222,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Self-hosted Pol.is server, 6 months (CX33 €8.99 / CX43 €16.49 per month, "
 "excluding VAT) | €54 | €99 | [Hetzner cloud price "
@@ -239,7 +232,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Persian moderation and translation, 40 to 80 h at \\$15 to \\$25 | \\$600 "
 "| \\$2,000 | Indicative only: web search of Upwork rates for Persian work on"
@@ -248,7 +241,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Participant compensation, 100 to 300 people × 30 minutes at \\$12 per "
 "hour, recruited directly / through Prolific (+33.3% fee) | \\$600 | \\$2,400"
@@ -260,13 +253,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Security review | not estimated | not estimated | |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Ethics review | not estimated | not estimated | Depends on the institution"
 " |\n"
@@ -274,13 +267,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Researcher time | not estimated | not estimated | |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Total of estimated items** | **€1,270 + \\$1,200** | **€3,464 + "
 "\\$4,400** | Excludes all \"not estimated\" items |\n"
@@ -288,19 +281,17 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Open questions"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text
 msgid "Who hosts the project and its ethics review?"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text
 msgid ""
 "Can a pilot be safe enough at all, or should the project stop at the "
 "literature review and the threat model?"
@@ -308,7 +299,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text
 msgid ""
 "Should the first question be chosen by diaspora groups, and how are those "
 "groups chosen fairly?"
@@ -316,7 +306,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text
 msgid ""
 "How can deliberation be protected against the coordinated campaigns the WLF "
 "project studies, without excluding real participants?"
@@ -324,13 +313,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Claims {#claims}"
 msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text
 msgid ""
 "Each claim is one sentence with its source and what speaks against it, and "
 "is a node on the map that supports this proposal. All claims are AI drafts: "
@@ -339,13 +327,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| ID | Claim | Source | Counter-claims and limits | Map |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C1 | Pol.is scales deliberation by mapping high-dimensional opinion "
 "spaces, so large groups can see where they agree. | [Small et al. "
@@ -358,7 +346,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C2 | vTaiwan used online tools in open consultations with the Taiwanese "
 "government, in four stages from proposal to legislation. | [Hsiao et al. "
@@ -371,7 +359,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C3 | Authoritarian states use digital technology for surveillance, "
 "censorship and manipulation of social media. | [Feldstein 2021, "
@@ -384,7 +372,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C4 | The Pol.is code is published as open source under the AGPL-3.0 "
 "licence. | [Pol.is repository](https://github.com/compdemocracy/polis) | "
@@ -396,7 +384,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C5 | The #MahsaAmini movement on Twitter has been described as activism in"
 " times of computational propaganda. | [Kermani 2023, "
@@ -408,7 +396,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Related:** addresses [osos/I-015](../decisions.md#i-015) · relates to "
 "[osos/I-007](../decisions.md#i-007) (deliberative digital democracy), "
@@ -419,7 +407,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/digital-democracy-iran-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** back to the [overview](digital-democracy-iran.md) or the "
 "[explanation](digital-democracy-iran-explanation.md).\n"

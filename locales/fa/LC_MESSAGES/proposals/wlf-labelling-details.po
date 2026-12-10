@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:23+0000\n"
+"POT-Creation-Date: 2026-12-10 00:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,13 +20,13 @@ msgstr ""
 
 #. type: Title #
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Label the WLF tweet dataset: deliverables, cost, risks and claims"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**This page gives the measurable deliverables, the cost, the risks, the open"
 " questions and the claims with sources behind the [proposal](wlf-"
@@ -36,13 +36,13 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Cost estimate"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Assumptions** (to be replaced by the pilot's measurements): 1.0 to 1.5 "
 "minutes per tweet per annotator; 8 hours of training per annotator for "
@@ -53,19 +53,19 @@ msgstr ""
 
 #. type: Title ###
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Option A: trained students plus expert adjudicator (recommended)"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Item | Low | High | Price source |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Annotators, 189 h at €15.20 (student) / 271.5 h at €21.03 (graduate) | "
 "€2,873 | €5,710 | Maximum hourly rates from summer semester 2026 in the "
@@ -78,13 +78,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Adjudicator, 30 to 75 h at €21.03 | €631 | €1,577 | same |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Total A** | **€3,504** | **€7,287** | Employer social contributions not "
 "included |\n"
@@ -92,13 +92,13 @@ msgstr ""
 
 #. type: Title ###
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Option B: freelance experts"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Annotators, 189 h at \\$15 / 271.5 h at \\$60 | \\$2,835 | \\$16,290 | "
 "Indicative only. Web search on 2026-12-09: Upwork job posts for Persian work"
@@ -109,13 +109,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Adjudication, 30 h at \\$15 / 75 h at \\$60 | \\$450 | \\$4,500 | same |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Total B** | **\\$3,285** | **\\$20,790** | Platform fees not included "
 "|\n"
@@ -123,13 +123,12 @@ msgstr ""
 
 #. type: Title ###
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Option C: crowd platform (Prolific)"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text
 msgid ""
 "Five workers per tweet instead of three, because training is short; 2 hours "
 "of paid qualification for each of 20 workers."
@@ -137,7 +136,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Workers, 315 h at \\$8 / 452.5 h at \\$12, plus 33.3% platform fee | "
 "\\$3,360 | \\$7,240 | Prolific: minimum pay \\$8 per hour, recommended at "
@@ -149,13 +148,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Expert adjudicator (as in A) | €631 | €1,577 | as in A |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Total C** | **\\$3,360 + €631** | **\\$7,240 + €1,577** | Whether "
 "Prolific has enough Persian speakers was **not checked** |\n"
@@ -163,13 +162,12 @@ msgstr ""
 
 #. type: Title ###
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Option D: AI pre-labelling (in addition to A, B or C)"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text
 msgid ""
 "Assumptions: per tweet 250 input tokens (tweet and instructions) and 200 "
 "output tokens; a 4,000-token guideline sent once and then read from the "
@@ -178,13 +176,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Model and mode | 3,000 tweets | 100,000 tweets | Price source |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Claude Opus 5.5, standard | \\$17 | \\$580 | \\$4 input, \\$20 output, "
 "\\$0.20 cache read per million tokens ([Claude API "
@@ -194,13 +192,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Claude Opus 5.5, Batch API (50% off) | \\$9 | \\$290 | same page |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Claude Sonnet 5.5, standard | \\$9 | \\$290 | \\$2 input, \\$10 output, "
 "\\$0.10 cache read per million tokens, same page |\n"
@@ -208,13 +206,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Claude Sonnet 5.5, Batch API | \\$4 | \\$145 | same page |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Open-weight model run locally | not estimated | not estimated | GPU time "
 "|\n"
@@ -222,7 +220,6 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text
 msgid ""
 "AI labels do not replace the human gold standard. They are only used for a "
 "larger set if they pass the validation in the explanation (AI pre-"
@@ -231,19 +228,19 @@ msgstr ""
 
 #. type: Title ###
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Summary"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Plan | Low | High |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| **Recommended: A + D (Sonnet, batch)** | **€3,504 + \\$4** | **€7,287 + "
 "\\$17** |\n"
@@ -251,25 +248,24 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| A only | €3,504 | €7,287 |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| B only | \\$3,285 | \\$20,790 |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| C + adjudicator | \\$3,360 + €631 | \\$7,240 + €1,577 |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text
 msgid ""
 "Not included in any option: the author's time to write the guideline and run"
 " the project, ethics review, legal check, and employer costs."
@@ -277,19 +273,19 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Deliverables"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| # | Deliverable | Measure | Due | Status |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 1 | Guideline v1 (Persian and English) | in Git, with 20 worked examples |"
 " month 1 | not started |\n"
@@ -297,7 +293,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 2 | Pilot report | 300 tweets; time per tweet; alpha per layer | month 2 |"
 " not started |\n"
@@ -305,7 +301,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 3 | Labelled main set | 3,000 tweets × 3 labels, adjudicated | month 4 | "
 "not started |\n"
@@ -313,7 +309,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 4 | Agreement report | alpha per layer and per technique | month 4 | not "
 "started |\n"
@@ -321,7 +317,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 5 | AI pre-labelling evaluation | F1 per technique on 1,000 blind tweets; "
 "anchoring check | month 5 | not started |\n"
@@ -329,7 +325,6 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text
 msgid ""
 "The labels are published only as aggregates and as code. The labelled tweets"
 " themselves stay private, under the project's [release "
@@ -338,13 +333,12 @@ msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Open questions"
 msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-details.md
-#, markdown-text
 msgid ""
 "Is three annotators per tweet enough for the rare techniques, or should the "
 "budget go to fewer tweets with five annotators?"
@@ -352,7 +346,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-details.md
-#, markdown-text
 msgid ""
 "Should layer 3 (targets and aims) wait until layers 1 and 2 reach good "
 "agreement?"
@@ -360,19 +353,17 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-details.md
-#, markdown-text
 msgid "Which university or organisation employs the annotators?"
 msgstr ""
 
 #. type: Title ##
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Claims {#claims}"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text
 msgid ""
 "Each claim is one sentence with its source and what speaks against it, and "
 "is a node on the map that supports this proposal. All claims are AI drafts: "
@@ -381,13 +372,13 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| ID | Claim | Source | Counter-claims and limits | Map |\n"
 msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C1 | SemEval-2023 Task 3 labels persuasion techniques in online news with "
 "a taxonomy of 23 techniques in six groups. | [Piskorski et al. "
@@ -400,7 +391,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C2 | A review of agreement measures in computational linguistics "
 "recommends reporting chance-corrected coefficients and discusses thresholds."
@@ -414,7 +405,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C3 | Prolific sets minimum pay at \\$8 per hour, recommends at least "
 "\\$12, and charges a platform fee of 33.3% of participant rewards for "
@@ -428,7 +419,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C4 | Amazon Mechanical Turk permanently closed on 30 September 2026, "
 "according to its own pricing page. | [MTurk pricing "
@@ -439,7 +430,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C5 | The German states' guideline for student and graduate assistants "
 "(summer semester 2026) sets maximum hourly rates of €15.20 without a degree "
@@ -454,7 +445,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| C6 | Claude Sonnet 5.5 costs \\$2 / \\$10 per million input / output "
 "tokens and Opus 5.5 \\$4 / \\$20; the Batch API halves these. | [Anthropic "
@@ -466,7 +457,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Related:** part of [Research methodology for the WLF dataset](wlf-"
 "research-methodology.md) · addresses [wlf-"
@@ -476,7 +467,7 @@ msgstr ""
 
 #. type: Plain text
 #: proposals/wlf-labelling-details.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** back to the [overview](wlf-labelling.md) or the [explanation](wlf-"
 "labelling-explanation.md).\n"

@@ -3,7 +3,7 @@ title: "Label the WLF tweet dataset: details"
 options:
   provenance:
     made_by: "AI: claude-opus-5-5"
-    prompt: provenance/prompts/36-opus-knowledge-graph-content-schema.md
+    prompt: provenance/prompts/51-restructure-proposals-with-claims.md
     human_reviewed: false
 ---
 
@@ -91,7 +91,7 @@ Each claim is one sentence with its source and what speaks against it, and is a 
 | ID | Claim | Source | Counter-claims and limits | Map |
 |---|---|---|---|---|
 | C1 | SemEval-2023 Task 3 labels persuasion techniques in online news with a taxonomy of 23 techniques in six groups. | [Piskorski et al. 2023](https://doi.org/10.18653/v1/2023.semeval-1.317) | Built and tested on news in six European languages, not on Persian tweets. | [claim/semeval-2023-persuasion-techniques](https://ososcience.duckdns.org/explore/#/map?focus=claim/semeval-2023-persuasion-techniques) |
-| C2 | A review of agreement measures in computational linguistics recommends reporting chance-corrected coefficients and discusses thresholds. | [Artstein and Poesio 2008, record](https://api.crossref.org/works/10.1162/coli.07-034-R2) | Thresholds are conventions; the 0.8 and 0.67 limits here are this proposal's plan, to be fixed in pre-registration. | [claim/chance-corrected-agreement](https://ososcience.duckdns.org/explore/#/map?focus=claim/chance-corrected-agreement) |
+| C2 | A review of agreement measures in computational linguistics recommends reporting chance-corrected coefficients and discusses thresholds. | [Artstein and Poesio 2008, record](https://doi.org/10.1162/coli.07-034-R2) | Thresholds are conventions; the 0.8 and 0.67 limits here are this proposal's plan, to be fixed in pre-registration. | [claim/chance-corrected-agreement](https://ososcience.duckdns.org/explore/#/map?focus=claim/chance-corrected-agreement) |
 | C3 | Prolific sets minimum pay at \$8 per hour, recommends at least \$12, and charges a platform fee of 33.3% of participant rewards for academic and non-profit researchers. | [Prolific pricing help article](https://researcher-help.prolific.com/en/articles/445239-what-is-your-pricing) | Whether Prolific has enough Persian speakers was not checked. | [claim/prolific-pay-and-fee](https://ososcience.duckdns.org/explore/#/map?focus=claim/prolific-pay-and-fee) |
 | C4 | Amazon Mechanical Turk permanently closed on 30 September 2026, according to its own pricing page. | [MTurk pricing page](https://www.mturk.com/pricing) | None known. | [claim/mturk-closed-2026](https://ososcience.duckdns.org/explore/#/map?focus=claim/mturk-closed-2026) |
 | C5 | The German states' guideline for student and graduate assistants (summer semester 2026) sets maximum hourly rates of €15.20 without a degree and €21.03 with a master's degree. | [TdL guideline, PDF (University of Siegen)](https://www.uni-siegen.de/files/default/media/documents/2026-04/2026-04-01__rl__tdl_arbeitsbedingungen_whk_shk_april_2026.pdf) | Maximum rates in one country; employer social contributions are not included. | [claim/tdl-student-assistant-rates](https://ososcience.duckdns.org/explore/#/map?focus=claim/tdl-student-assistant-rates) |
