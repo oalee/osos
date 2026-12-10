@@ -113,6 +113,41 @@ def parse_records(text=None):
     return out
 
 
+def decision_claims(text=None):
+    """site/decisions.md -> {full id: [{id, statement, sources:[{title,url}], counters:[{statement,status,reply}]}]}.
+    Keeps the links that parse_records() strips, so a decision's claims can be shown as the claims of an answer."""
+    out, scope, cur = {}, None, None
+    for line in (open(im.DECISIONS, encoding="utf-8").read() if text is None else text).splitlines():
+        if line.startswith("## "):
+            h = line[3:].strip()
+            m = re.match(r"([a-z][a-z0-9-]*):", h)
+            scope = m.group(1) if m else ("osos" if h.startswith("OSOS") else scope)
+            cur = None
+            continue
+        m = re.match(r"### ([QPID])-(\d+) · ", line)
+        if m:
+            cur = out["%s/%s-%s" % (scope, m.group(1), m.group(2))] = []
+            continue
+        m = re.match(r"^\s+- \*\*[A-Z]-\d+/(C\d+)\*\*\s*(.*)$", line)
+        if m and cur is not None:
+            body = m.group(2)
+            stmt, _, rest = body.partition(" Evidence: ")
+            ev, _, co = rest.partition(" Counter-claims: ")
+            srcs = []
+            for t, u in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", ev):
+                if u.startswith("/provenance/"):
+                    u = SITE_URL + "/provenance-files/" + u[len("/provenance/"):]
+                if u.startswith("https://"):
+                    srcs.append({"title": plain(t), "url": u})
+            counters = []
+            co = plain(co)
+            if co and not co.lower().startswith("none recorded"):
+                cstmt, _, reply = co.partition(" Addressed: ")
+                counters.append({"statement": cstmt.strip(), "status": "addressed" if reply else "open", "reply": reply.strip() or None})
+            cur.append({"id": m.group(1), "statement": plain(stmt), "sources": srcs, "counters": counters})
+    return out
+
+
 EXPL_FIELDS = {"Summary": "summary", "Hypothesis": "hypothesis", "What was tried": "tried", "Result": "result",
                "Outcome": "outcome_note", "Reason": "reason", "Decided by": "decided_by", "Dates": "dates",
                "Commits": "commits_text", "Prompts": "prompts_text", "Related": "related_text"}
@@ -157,13 +192,89 @@ def pretty(status):
     return status[:1].upper() + status[1:]
 
 
+# ------------------------------------------------------------------------------------------------ questions and answers
+def question_url(slug):
+    return "%s/en/questions/%s/" % (SITE_URL, slug)
+
+
+def claim_out(aid, c):
+    return {"id": c["id"], "full_id": "%s/%s" % (aid, c["id"]), "statement": c["statement"].strip(),
+            "sources": c["sources"], "quote": c.get("quote"), "certainty": "not rated", "basis": c.get("basis") or "evidence",
+            "ref": c.get("ref"),
+            "counter_claims": [{"id": x.get("id"), "statement": x["statement"].strip(), "status": x["status"], "reply": x.get("reply"),
+                                "source_url": x.get("source_url"), "source_title": x.get("source_title"),
+                                "raised_by": x.get("raised_by"), "raised_on": str(x["raised_on"]) if x.get("raised_on") else None}
+                               for x in c.get("counter_claims") or []]}
+
+
+def build_questions(nodes, links, qs, faqs, recs, dclaims):
+    """qa.json and faq.json content: files in site/qa/ plus decisions that answer a question (osos/Q-001 -> osos/D-001)."""
+    out, ids = [], {}
+    for slug, q in qs.items():
+        a = (q.get("answers") or [{}])[0]
+        aid = "qa/%s/%s" % (slug, a.get("id"))
+        reviewed = a.get("status") in ("checked", "accepted")
+        ent = {"id": "qa/%s" % slug, "slug": slug, "url": question_url(slug), "kind": "question", "type": q["type"], "status": q["status"],
+               "audience": q.get("audience", "general"), "title": q["title"], "asked": str(q["asked"]), "asked_by": q["asked_by"],
+               "asks_about": [t for t in q.get("asks_about") or []], "answer_status": a.get("status"), "reviewed": reviewed,
+               "checked_by": a.get("checked_by"), "checked_on": str(a["checked_on"]) if a.get("checked_on") else None,
+               "made_by": a.get("made_by"), "prompt": a.get("prompt"), "answer_id": a.get("id"),
+               "short": a["short"].strip(), "full": a["full"].strip(),
+               "claims": [claim_out(aid, dict(c, sources=([{"title": c["source_title"], "url": c["source_url"]}] if c.get("source_url") else [])))
+                          for c in a.get("claims") or []],
+               "history": [{"date": str(h["date"]), "event": h["event"], "by": h.get("by")} for h in q.get("history") or []],
+               "history_url": "%s/osos/osos/commits/branch/main/%s" % (FORGE_BASE, q["_file"]), "file": q["_file"], "answered_by": None}
+        out.append(ent); ids[ent["id"]] = ent
+    for l in links:                                          # a decision that answers a question is that question's answer
+        if l["type"] != "answers":
+            continue
+        d, qn = nodes.get(l["from"]), nodes.get(l["to"])
+        if not d or not qn or d["kind"] != "decision" or qn["kind"] != "question" or qn["type"] != "record":
+            continue
+        dr, qr = recs.get(l["from"], {}), recs.get(l["to"], {})
+        dec = dr.get("fields", {}).get("Decision") or dr.get("summary", "")
+        short = dec if len(im.words_of(dec)) <= im.SHORT_MAX_WORDS else re.sub(r"\s*(Interim|Revised).*$", "", dr.get("summary", ""))
+        slug = l["to"].lower().replace("/", "-")
+        aid = "%s/A1" % l["to"]
+        full = "\n\n".join(x for x in (dec, dr.get("fields", {}).get("Consequences")) if x)
+        cl = dclaims.get(l["from"], [])
+        ent = {"id": l["to"], "slug": slug, "url": question_url(slug), "kind": "question", "type": "how-we-chose", "status": qn["status"],
+               "audience": qn["audience"], "title": qn["title"] if qn["title"].endswith("?") else qn["title"] + "?", "asked": qr.get("date"),
+               "asked_by": "the author (see the record)", "asks_about": [], "answer_status": "ai-draft", "reviewed": False,
+               "checked_by": None, "checked_on": None, "made_by": "AI planner (claude-opus-5-5), recorded in the decision",
+               "prompt": None, "answer_id": "A1", "short": short.strip(), "full": full.strip(),
+               "claims": [claim_out(aid, {"id": c["id"], "statement": c["statement"], "sources": c["sources"],
+                                          "counter_claims": [dict(x, id="X%d" % (i + 1)) for i, x in enumerate(c["counters"])]}) for c in cl],
+               "history": [{"date": qr.get("date"), "event": "question recorded", "by": None},
+                           {"date": dr.get("date"), "event": "answered by decision %s (%s)" % (l["from"], dr.get("status_text")), "by": None}],
+               "history_url": "%s/osos/osos/commits/branch/main/site/decisions.md" % FORGE_BASE, "file": "site/decisions.md",
+               "answered_by": l["from"], "answer_note": "This answer is a decision record. Whether a person approved it is not recorded."}
+        out.append(ent); ids[ent["id"]] = ent
+    faq_out = []
+    for scope, f in faqs.items():
+        entries = []
+        for e in sorted(f.get("entries") or [], key=lambda e: e["order"]):
+            q = ids["qa/%s" % e["question"]]
+            entries.append({"order": e["order"], "question_id": q["id"], "question": q["title"], "url": q["url"], "short": q["short"],
+                            "answer_status": q["answer_status"], "reviewed": q["reviewed"], "reason": e["reason"],
+                            "picked_by": e["picked_by"], "approved_by": e.get("approved_by"),
+                            "approved_on": str(e["approved_on"]) if e.get("approved_on") else None,
+                            "source_pages": e["source_pages"]})
+        last = git("log", "-1", "--format=%cI", "--", f["_file"]) or None
+        faq_out.append({"scope": scope, "title": f["title"], "url": "%s/en/faq/" % SITE_URL if scope == "osos" else None,
+                        "entries": entries, "last_change": last, "file": f["_file"],
+                        "history_url": "%s/osos/osos/commits/branch/main/%s" % (FORGE_BASE, f["_file"])})
+    return out, faq_out
+
+
 # ------------------------------------------------------------------------------------------------ build
 def build(dist):
     g = im.load_graph()
-    errs = im.check(g, im.load_decisions())
+    qa = im.load_qa()
+    errs = im.check(g, im.load_decisions(), qa)
     if errs:
         sys.exit("api.py: graph.yml check failed:\n  - " + "\n  - ".join(errs))
-    nodes, links = im.build_model(g)
+    nodes, links = im.build_model(g, qa)
     recs = parse_records()
     pw = words()
     st = stamp()
@@ -177,9 +288,17 @@ def build(dist):
         print("api/%s" % name)
 
     # ---- graph.json: nodes and typed links
-    gnodes = graph_nodes(nodes, recs, parse_explorations())
+    qlist, flist = build_questions(nodes, links, qa[0], qa[1], recs, decision_claims())
+    qamap = {x["id"]: x for x in qlist}
+    gnodes = graph_nodes(nodes, recs, parse_explorations(), qamap)
     write("graph.json", {"link_types": list(im.LINK_TYPES), "node_kinds": list(im.NODE_KINDS),
                          "audiences": list(im.AUDIENCES), "nodes": gnodes, "links": links})
+
+    write("qa.json", {"note": "Questions with answers, claims and sources (docs/QA.md). reviewed is true only when a person has checked "
+                              "the answer; every answer here is an AI draft. Question ids are slugs in the qa scope, an open author decision.",
+                      "questions": qlist})
+    write("faq.json", {"note": "FAQ lists curated from answered questions (docs/QA.md 1.5). Entries whose approved_by is empty are "
+                              "AI drafts awaiting the author.", "faqs": flist})
 
     # ---- records.json
     rlist = []
@@ -256,9 +375,10 @@ def build(dist):
     write_versions(api, st)
 
 
-def graph_nodes(nodes, recs, expl=None):
+def graph_nodes(nodes, recs, expl=None, qamap=None):
     """Node list for graph.json. Every node: id, type, kind, scope, audience, status, level, title, summary, url."""
     expl = expl or {}
+    qamap = qamap or {}
     out = []
     for k, n in nodes.items():
         item = {"id": k, "type": n["type"], "kind": n["kind"], "scope": n["scope"], "audience": n["audience"],
@@ -284,6 +404,12 @@ def graph_nodes(nodes, recs, expl=None):
         elif n["type"] == "exploration":
             item.update(display_id=k.split("/")[1] if n["scope"] == "osos" else k, outcome=n.get("outcome"),
                         summary=expl.get(k, {}).get("summary", ""), started=n.get("started"), decided=n.get("decided"))
+        if n["id"] in qamap:                         # a question with an answer: link its page, show the answer's status
+            qx = qamap[n["id"]]
+            item.update(qa_slug=qx["slug"], qa_type=qx["type"], answer_status=qx["answer_status"], reviewed=qx["reviewed"],
+                        url=qx["url"])
+            if n["type"] == "question":
+                item["summary"] = qx["short"]
         out.append(item)
     return out
 

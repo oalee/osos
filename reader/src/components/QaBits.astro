@@ -1,0 +1,6 @@
+---
+// Small pieces shared by the question page, the FAQ and "Common questions" on item pages.
+const { q, kind = 'badge' } = Astro.props;
+const LABEL = { 'ai-draft': 'AI draft, not checked by a person', checked: 'Checked by a person', accepted: 'Accepted', contested: 'Contested', superseded: 'Replaced by a newer answer' };
+---
+<span class={'qbadge ' + (q.answer_status === 'ai-draft' ? 'draft' : 'ok')} lang="en">{LABEL[q.answer_status] || q.answer_status}</span>

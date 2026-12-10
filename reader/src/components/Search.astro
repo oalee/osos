@@ -9,8 +9,8 @@ const id = big ? 'q-big' : 'q-head';
   <div class="results" id={id + '-r'} hidden></div>
 </div>
 <script>
-  const ORDER = ['topic','bug','claim','case-study','proposal','project','question','problem','idea','decision','exploration','work','page'];
-  const LABEL: Record<string,string> = { topic:'Topics','case-study':'Case studies', bug:'Bugs', claim:'Claims', proposal:'Proposals', project:'Projects', question:'Questions', problem:'Problems', idea:'Ideas', decision:'Decisions', exploration:'Explorations', work:'Works', page:'Pages' };
+  const ORDER = ['question','faq','topic','bug','claim','case-study','proposal','project','problem','idea','decision','exploration','work','page'];
+  const LABEL: Record<string,string> = { topic:'Topics','case-study':'Case studies', bug:'Bugs', claim:'Claims', proposal:'Proposals', project:'Projects', question:'Questions', faq:'Common questions (FAQ)', problem:'Problems', idea:'Ideas', decision:'Decisions', exploration:'Explorations', work:'Works', page:'Pages' };
   let pf: any = null, loading: Promise<void> | null = null;
   const load = () => loading ??= (async () => {
     const url = '/pagefind/pagefind.js';
@@ -41,7 +41,8 @@ const id = big ? 'q-big' : 'q-head';
           html += `<div class="row"><a class="t" href="${h.url}">${esc(h.meta?.title || h.url)}</a><span class="s">${h.excerpt}</span><span class="w"><a href="${h.url}">${lang === 'fa' ? 'خواندن' : 'Read'}</a>${id ? `<a href="/explore/#/map?focus=${encodeURIComponent(id).replace(/%2F/g,'/')}">${lang === 'fa' ? 'نقشه' : 'Map'}</a>` : ''}${hist ? `<a href="${hist}">${lang === 'fa' ? 'تاریخچه' : 'History'}</a>` : ''}</span></div>`;
         }
       }
-      res.innerHTML = html || `<div class="empty">Nothing found for “${esc(q)}”. Try a shorter word.</div>`;
+      const ask = `<div class="askrow">Did not find it? <a href="/${lang}/ask/">${lang === 'fa' ? 'Ask a question' : 'Ask a question'}</a> <span class="more">(not open yet: see how it will work)</span></div>`;
+      res.innerHTML = (html || `<div class="empty">Nothing found for “${esc(q)}”. Try a shorter word.</div>`) + ask;
       res.hidden = false; input.setAttribute('aria-expanded','true');
     };
     input.addEventListener('focus', () => load());

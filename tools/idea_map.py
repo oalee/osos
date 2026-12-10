@@ -47,25 +47,38 @@ EXPLORATIONS = os.path.join(SITE, "explorations.md")
 OUT = os.path.join(SITE, "idea-map")
 SITE_URL = os.environ.get("SITE_URL", "https://ososcience.duckdns.org").rstrip("/")
 LINK_TYPES = ("depends-on", "supports", "part-of", "addresses", "answers", "supersedes", "relates-to",
-              "broader", "about", "cites", "affects", "contradicts", "case-of", "implements", "tested", "led-to")
+              "broader", "about", "cites", "affects", "contradicts", "case-of", "implements", "tested", "led-to",
+              "asks-about", "duplicate-of", "became", "discusses")
 INVERSE = {"depends-on": "needed by", "supports": "supported by", "part-of": "contains", "addresses": "addressed by",
            "answers": "answered by", "supersedes": "superseded by", "relates-to": "related to",
            "broader": "narrower", "about": "topic of", "cites": "cited by", "affects": "affected by",
            "contradicts": "contradicted by", "case-of": "has case study", "implements": "implemented by",
-           "tested": "tried out by", "led-to": "came out of"}
+           "tested": "tried out by", "led-to": "came out of",
+           "asks-about": "asked about by", "duplicate-of": "asked again as", "became": "came from", "discusses": "discussed in"}
 OUTWORD = {"depends-on": "depends on", "supports": "supports", "part-of": "is part of", "addresses": "addresses",
            "answers": "answers", "supersedes": "supersedes", "relates-to": "relates to",
            "broader": "is part of the broader topic", "about": "is about", "cites": "cites", "affects": "affects",
            "contradicts": "contradicts", "case-of": "is a case of", "implements": "implements",
-           "tested": "tried out", "led-to": "led to"}
+           "tested": "tried out", "led-to": "led to",
+           "asks-about": "asks about", "duplicate-of": "is a duplicate of", "became": "became", "discusses": "discusses"}
 KINDS = {"Q": "question", "P": "problem", "I": "idea", "D": "decision"}
 KIND_PLURAL = {"question": "Questions", "problem": "Problems", "idea": "Ideas", "decision": "Decisions",
                "topic": "Topics", "work": "Works", "proposal": "Proposals", "bug": "Bugs", "claim": "Claims",
                "case-study": "Case studies", "exploration": "Explorations"}
 NODE_KINDS = ("project", "proposal", "topic", "bug", "claim", "case-study", "work", "question", "problem", "idea", "decision",
-              "exploration")
+              "exploration", "answer", "discussion")
 AUDIENCES = ("general", "feature", "technical")
-RECORD_STATUS = ("open", "answered", "proposed", "accepted", "planned", "resolved")
+RECORD_STATUS = ("open", "answered", "proposed", "accepted", "planned", "resolved", "drafted", "contested", "duplicate", "moved")
+# questions and answers (docs/QA.md): files in site/qa/. Question ids are slugs in the `qa` scope (qa/<slug>), not running numbers
+# (open author decision, docs/QA.md 5.1); answers are A1.., claims C1.., counter-claims X1.. inside the question file.
+QA_DIR = os.path.join(SITE, "qa")
+QUESTION_TYPES = ("fact", "explanation", "how-we-chose", "values", "research", "error")
+ANSWER_STATUS = ("ai-draft", "checked", "accepted", "contested", "superseded")
+COUNTER_STATUS = ("open", "addressed", "accepted")
+FAQ_REASONS = ("picked", "most-asked", "most-viewed")
+SHORT_MAX_WORDS, SHORT_MAX_SENTENCE = 50, 15      # D-001 "Easy": about 15 words per sentence
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+PHONE = re.compile(r"(?:\+|00)?\d(?:[\s().-]?\d){8,}")
 HISTORY_STATUS = ("retired", "superseded")          # records with these statuses are not in the current graph
 PROJECT_STATUS = ("idea", "proposal", "active", "paused", "done")
 OUTCOMES = ("kept", "changed", "dropped", "in-progress")   # exploration outcomes (docs/DESIGN.md section 4a)
@@ -201,8 +214,186 @@ def node_id(kind, slug):
     return PREFIX[kind] + (slug.lower() if kind == "work" else slug)
 
 
+def load_qa():
+    """Question files site/qa/qa/<slug>.yml -> {slug: dict}, and FAQ files site/qa/faq/<scope>.yml -> {scope: dict}.
+    Needs PyYAML (the files hold multi-line text). Each dict also gets `_file` (path relative to the repository)."""
+    qs, faqs = {}, {}
+    if not os.path.isdir(QA_DIR):
+        return qs, faqs
+    try:
+        import yaml
+    except ImportError:
+        sys.exit("idea_map: PyYAML is needed to read site/qa/ (pip install pyyaml)")
+    for kind, store in (("qa", qs), ("faq", faqs)):
+        for f in sorted(glob.glob(os.path.join(QA_DIR, kind, "*.yml"))):
+            key = os.path.basename(f)[:-4]
+            d = yaml.safe_load(open(f, encoding="utf-8").read()) or {}
+            d["_file"] = os.path.relpath(f, ROOT)
+            d["_key"] = key
+            d["_text"] = open(f, encoding="utf-8").read()
+            store[key] = d
+    return qs, faqs
+
+
+def words_of(t):
+    return re.findall(r"[^\s]+", t or "")
+
+
+def sentences_of(t):
+    return [x for x in re.split(r"(?<=[.!?])\s+", (t or "").strip()) if x]
+
+
+def check_qa(qs, faqs, ids, kind_of):
+    """Validate question and FAQ files (docs/QA.md 5.3). Returns a list of error strings."""
+    errs = []
+    answer_of = {}                                   # slug -> status of its first (current) answer
+    for slug, q in qs.items():
+        w = "qa/%s" % slug
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", slug):
+            errs.append("%s: file name is not a lowercase slug" % w)
+        if str(q.get("id")) != slug:
+            errs.append("%s: id %r must equal the file name" % (w, q.get("id")))
+        if q.get("scope") != "qa" or q.get("kind") != "question":
+            errs.append("%s: scope must be qa and kind question" % w)
+        if q.get("type") not in QUESTION_TYPES:
+            errs.append("%s: type must be one of %s, not %r" % (w, ", ".join(QUESTION_TYPES), q.get("type")))
+        if q.get("status") not in RECORD_STATUS:
+            errs.append("%s: bad status %r" % (w, q.get("status")))
+        if q.get("audience") not in AUDIENCES:
+            errs.append("%s: bad audience %r" % (w, q.get("audience")))
+        if not (q.get("title") or "").strip().endswith("?"):
+            errs.append("%s: the title must be a question ending with '?'" % w)
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(q.get("asked"))):
+            errs.append("%s: asked must be a date YYYY-MM-DD" % w)
+        if not q.get("asked_by"):
+            errs.append("%s: asked_by is needed (a pseudonym or \"a reader\"; never an email or IP)" % w)
+        for a in q.get("asks_about") or []:
+            if a not in ids:
+                errs.append("%s: asks_about %r is not a node id" % (w, a))
+        text = re.sub(r"https?://\S+", " ", q.get("_text", ""))
+        if EMAIL.search(text):
+            errs.append("%s: an e-mail address is in the file (never published)" % w)
+        if PHONE.search(text):
+            errs.append("%s: a phone-number-like string is in the file" % w)
+        answers = q.get("answers") or []
+        seen_a = set()
+        for a in answers:
+            aid = "%s/%s" % (w, a.get("id"))
+            if not re.fullmatch(r"A\d+", str(a.get("id"))) or a.get("id") in seen_a:
+                errs.append("%s: answer id must be A<n> and unique" % aid)
+            seen_a.add(a.get("id"))
+            st = a.get("status")
+            if st not in ANSWER_STATUS:
+                errs.append("%s: answer status must be one of %s, not %r" % (aid, ", ".join(ANSWER_STATUS), st))
+            if st == "ai-draft":
+                if not a.get("made_by"):
+                    errs.append("%s: an ai-draft needs made_by (the model)" % aid)
+                pr = str(a.get("prompt") or "")
+                if not (pr.startswith("pending:") or os.path.exists(os.path.join(ROOT, pr))):
+                    errs.append("%s: an ai-draft needs prompt: a saved prompt file, or \"pending: <why>\"" % aid)
+                if a.get("checked_by"):
+                    errs.append("%s: ai-draft but checked_by is set; change the status when a person has checked" % aid)
+            if st in ("checked", "accepted") and not (a.get("checked_by") and a.get("checked_on")):
+                errs.append("%s: %s needs checked_by and checked_on" % (aid, st))
+            sh = (a.get("short") or "").strip()
+            if not sh:
+                errs.append("%s: needs a short answer" % aid)
+            else:
+                if len(words_of(sh)) > SHORT_MAX_WORDS:
+                    errs.append("%s: short answer has %d words (at most %d)" % (aid, len(words_of(sh)), SHORT_MAX_WORDS))
+                ss = sentences_of(sh)
+                avg = len(words_of(sh)) / max(1, len(ss))
+                if avg > SHORT_MAX_SENTENCE:
+                    errs.append("%s: short answer averages %.1f words per sentence (at most %d)" % (aid, avg, SHORT_MAX_SENTENCE))
+            if not (a.get("full") or "").strip():
+                errs.append("%s: needs a full answer" % aid)
+            claims = a.get("claims") or []
+            if not claims:
+                errs.append("%s: an answer needs claims" % aid)
+            cids = set()
+            for c in claims:
+                cid = "%s/%s" % (aid, c.get("id"))
+                if not re.fullmatch(r"C\d+", str(c.get("id"))) or c.get("id") in cids:
+                    errs.append("%s: claim id must be C<n> and unique" % cid)
+                cids.add(c.get("id"))
+                if not (c.get("statement") or "").strip():
+                    errs.append("%s: claim has no statement" % cid)
+                url = c.get("source_url")
+                if c.get("ref"):
+                    if c["ref"] not in ids:
+                        errs.append("%s: ref %r is not a node id" % (cid, c["ref"]))
+                elif c.get("basis") == "opinion":
+                    errs.append("%s: opinion claims need a discussion export (not in this slice)" % cid)
+                elif not url:
+                    errs.append("%s: a claim needs a source_url (or a ref to a graph claim)" % cid)
+                if url and (not str(url).startswith("https://") or not (c.get("source_title") or "").strip()):
+                    errs.append("%s: source_url must be https and come with a source_title" % cid)
+                cert = c.get("certainty") or {}
+                if st == "ai-draft" and any(cert.get(k) for k in ("likelihood", "confidence", "rated_by")):
+                    errs.append("%s: an AI draft may not rate certainty" % cid)
+                xids = set()
+                for x in c.get("counter_claims") or []:
+                    xid = "%s/%s" % (cid, x.get("id"))
+                    if not re.fullmatch(r"X\d+", str(x.get("id"))) or x.get("id") in xids:
+                        errs.append("%s: counter-claim id must be X<n> and unique" % xid)
+                    xids.add(x.get("id"))
+                    if not (x.get("statement") or "").strip() or x.get("status") not in COUNTER_STATUS:
+                        errs.append("%s: counter-claim needs a statement and a status (%s)" % (xid, ", ".join(COUNTER_STATUS)))
+                    if x.get("status") in ("addressed", "accepted") and not x.get("reply"):
+                        errs.append("%s: %s needs a reply" % (xid, x.get("status")))
+                    if x.get("source_url") and not str(x["source_url"]).startswith("https://"):
+                        errs.append("%s: source_url must be https" % xid)
+            for m in re.findall(r"\[(C\d+)\]", a.get("full") or ""):
+                if m not in cids:
+                    errs.append("%s: full answer cites [%s], which is not a claim" % (aid, m))
+        sts = [a.get("status") for a in answers]
+        answer_of[slug] = sts
+        if q.get("status") == "answered" and not any(x in ("checked", "accepted") for x in sts):
+            errs.append("%s: status answered needs a checked or accepted answer" % w)
+        if q.get("status") == "drafted" and "ai-draft" not in sts:
+            errs.append("%s: status drafted needs an ai-draft answer" % w)
+        if q.get("status") == "duplicate" and q.get("duplicate_of") not in ids:
+            errs.append("%s: duplicate needs duplicate_of (a question id)" % w)
+        if q.get("status") == "moved" and q.get("became") not in ids:
+            errs.append("%s: moved needs became (a node id)" % w)
+        if not q.get("history"):
+            errs.append("%s: needs a history" % w)
+    for scope, f in faqs.items():
+        w = "faq/%s" % scope
+        if not (f.get("title") or "").strip() or f.get("scope") != scope:
+            errs.append("%s: needs a title and scope equal to the file name" % w)
+        entries = f.get("entries") or []
+        if not entries:
+            errs.append("%s: no entries" % w)
+        orders = [e.get("order") for e in entries]
+        if len(set(orders)) != len(orders) or not all(isinstance(o, int) for o in orders):
+            errs.append("%s: every entry needs a unique integer order" % w)
+        for e in entries:
+            q = e.get("question")
+            if q not in qs:
+                errs.append("%s: entry %r is not a question in site/qa/qa/" % (w, q)); continue
+            if e.get("reason") not in FAQ_REASONS:
+                errs.append("%s/%s: reason must be one of %s" % (w, q, ", ".join(FAQ_REASONS)))
+            if not e.get("picked_by"):
+                errs.append("%s/%s: says who picked it (picked_by)" % (w, q))
+            if not e.get("source_pages"):
+                errs.append("%s/%s: lists the pages it was drafted from (source_pages)" % (w, q))
+            for sp in e.get("source_pages") or []:
+                if not (sp.get("title") and str(sp.get("url", "")).startswith("https://")):
+                    errs.append("%s/%s: source page needs a title and an https url" % (w, q))
+            sts = answer_of[q]
+            if e.get("approved_by"):
+                if not e.get("approved_on"):
+                    errs.append("%s/%s: approved_by needs approved_on" % (w, q))
+                if not any(x in ("checked", "accepted") for x in sts):
+                    errs.append("%s/%s: approved, but the answer is not checked or accepted" % (w, q))
+            elif not str(e.get("picked_by")).startswith("AI draft"):
+                errs.append("%s/%s: without approved_by, picked_by must say \"AI draft, awaiting ...\"" % (w, q))
+    return errs
+
+
 # ---------------------------------------------------------------------------------------------- check
-def check(g, decs):
+def check(g, decs, qa=None):
     errs = []
     projects = {p["slug"]: p for p in g.get("projects") or []}
     if len(projects) != len(g.get("projects") or []):
@@ -410,7 +601,12 @@ def check(g, decs):
     for full in page:
         if full not in expl:
             errs.append("site/explorations.md has %s but graph.yml has no node for it" % full)
-    ids |= tids | wids | pids | set(extra) | set(expl)
+    qs, faqs = qa if qa is not None else load_qa()
+    qids = {"qa/%s" % s for s in qs}
+    for x in qids:
+        if x in ids:
+            errs.append("question %s clashes with another id" % x)
+    ids |= tids | wids | pids | set(extra) | set(expl) | qids
     allk = {}
     for x in projects:
         allk[x] = "project"
@@ -419,6 +615,7 @@ def check(g, decs):
     allk.update({x: "topic" for x in tids}); allk.update({x: "work" for x in wids}); allk.update({x: "proposal" for x in pids})
     allk.update({x: v[0] for x, v in extra.items()})
     allk.update({x: "exploration" for x in expl})
+    allk.update({x: "question" for x in qids})
     for full, x in expl.items():
         for t in x.get("tested") or []:
             if allk.get(t) not in TESTED_KINDS:
@@ -497,17 +694,33 @@ def check(g, decs):
                 errs.append("%s: tested goes from an exploration to a record, project or proposal (%s -> %s)" % (kind, a, b))
             if t == "led-to" and (ka != "exploration" or kb != "decision"):
                 errs.append("%s: led-to goes from an exploration to a decision (%s -> %s)" % (kind, a, b))
+            if t == "asks-about" and ka != "question":
+                errs.append("%s: asks-about goes from a question (%s -> %s)" % (kind, a, b))
+            if t == "duplicate-of" and (ka != "question" or kb != "question"):
+                errs.append("%s: duplicate-of goes from a question to a question (%s -> %s)" % (kind, a, b))
+            if t == "became" and (ka != "question" or kb not in ("question", "proposal", "project", "idea", "discussion")):
+                errs.append("%s: became goes from a question to a question, proposal, project, idea or discussion (%s -> %s)" % (kind, a, b))
+            if t == "discusses" and (ka != "discussion" or kb not in ("question", "problem", "idea", "bug", "claim", "proposal")):
+                errs.append("%s: discusses goes from a discussion to a question, problem, idea, bug, claim or proposal (%s -> %s)" % (kind, a, b))
             if kind == "project_links" and (a not in projects or b not in projects):
                 errs.append("project_links: %s -> %s must join two projects" % (a, b))
     for p in projects.values():
         if p.get("nested_in") and p["nested_in"] not in projects:
             errs.append("project %s: nested_in %r is not a project" % (p["slug"], p["nested_in"]))
+    errs += check_qa(qs, faqs, ids, kind_of)
     return errs
 
 
 # ---------------------------------------------------------------------------------------------- model
-def build_model(g):
-    """Nodes and links of the current graph. Tolerant of old graph.yml versions (no topics, works or proposals)."""
+def qa_status(q):
+    """Status of the answer shown for a question: the first answer, or None."""
+    a = (q.get("answers") or [{}])[0]
+    return a.get("status")
+
+
+def build_model(g, qa=None):
+    """Nodes and links of the current graph. Tolerant of old graph.yml versions (no topics, works or proposals).
+    qa = (questions, faqs) from load_qa(); omitted for old versions of the graph (api versions)."""
     nodes = {}
     for p in g.get("projects") or []:
         nodes[p["slug"]] = {"id": p["slug"], "type": "project", "kind": "project", "scope": p["slug"], "audience": "general",
@@ -571,6 +784,18 @@ def build_model(g):
                     "level": x.get("level") or DEFAULT_LEVEL["exploration"]}
         links += [{"from": k, "type": "tested", "to": t} for t in x.get("tested") or []]
         links += [{"from": k, "type": "led-to", "to": t} for t in x.get("led_to") or []]
+    for slug, q in (qa[0] if qa else {}).items():
+        k = "qa/%s" % slug
+        a = (q.get("answers") or [{}])[0]
+        nodes[k] = {"id": k, "type": "question", "kind": "question", "scope": "qa", "audience": q.get("audience", "general"),
+                    "status": q.get("status"), "title": q.get("title"), "summary": (a.get("short") or "").strip(),
+                    "qa_slug": slug, "qa_type": q.get("type"), "answer_status": a.get("status"),
+                    "reviewed": a.get("status") in ("checked", "accepted")}
+        links += [{"from": k, "type": "asks-about", "to": t} for t in q.get("asks_about") or []]
+        if q.get("duplicate_of"):
+            links.append({"from": k, "type": "duplicate-of", "to": q["duplicate_of"]})
+        if q.get("became"):
+            links.append({"from": k, "type": "became", "to": q["became"]})
     tl = {node_id("topic", t["id"]): t.get("level") for t in g.get("topics") or []}
     for k, n in nodes.items():
         if "level" not in n:
@@ -586,6 +811,8 @@ def build_model(g):
 
 
 def node_url(n):
+    if n["type"] == "question":
+        return "/en/questions/%s/" % n["qa_slug"]
     if n["type"] == "record":
         return "/en/decisions/#" + n["anchor"]
     if n["type"] == "exploration":
@@ -682,6 +909,8 @@ EXPLORE = "https://ososcience.duckdns.org/explore/"
 
 
 def md_target(n):
+    if n["type"] == "question":
+        return SITE_URL + n["url"]
     if n["type"] == "record":
         return "decisions.md#" + n["anchor"]
     if n["type"] == "exploration":
@@ -774,14 +1003,15 @@ def page_md(nodes, links):
 def main():
     g = load_graph()
     decs = load_decisions()
-    errs = check(g, decs)
+    qa = load_qa()
+    errs = check(g, decs, qa)
     if errs:
         print("idea_map check: %d error(s)" % len(errs), file=sys.stderr)
         for e in errs:
             print("  - " + e, file=sys.stderr)
         sys.exit(1)
     if "--check" in sys.argv:
-        nodes, links = build_model(g)
+        nodes, links = build_model(g, qa)
         kinds, types = {}, {}
         for n in nodes.values():
             kinds[n["kind"]] = kinds.get(n["kind"], 0) + 1
@@ -790,8 +1020,9 @@ def main():
         print("idea_map check: OK (%d nodes, %d links)" % (len(nodes), len(links)))
         print("  nodes by kind: " + ", ".join("%s %d" % (k, kinds.get(k, 0)) for k in NODE_KINDS))
         print("  links by type: " + ", ".join("%s %d" % (t, types.get(t, 0)) for t in LINK_TYPES))
+        print("  questions: %d, FAQ files: %d (%d entries)" % (len(qa[0]), len(qa[1]), sum(len(f.get("entries") or []) for f in qa[1].values())))
         return
-    nodes, links = build_model(g)
+    nodes, links = build_model(g, qa)
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(os.path.join(OUT, "*.svg")) + glob.glob(os.path.join(SITE, "idea-map-*.md")):
         os.remove(old)                                # retired static views

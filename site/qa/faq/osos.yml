@@ -1,0 +1,53 @@
+# Site FAQ for OSOS (docs/QA.md 1.5). Every entry points to a question file in site/qa/qa/.
+# All five entries are AI drafts drafted only from existing pages; "picked_by" says so until the author approves them.
+# To approve an entry the author checks the answer (answer status checked, checked_by, checked_on) and sets picked_by,
+# approved_by and approved_on here; the check rejects an approval over an unchecked answer.
+scope: osos
+title: "Common questions about OSOS"
+entries:
+  - question: what-is-osos
+    order: 1
+    reason: picked
+    picked_by: "AI draft, awaiting author"
+    approved_by: null
+    approved_on: null
+    source_pages:
+      - {title: "OSOS front page text (site/index.md)", url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site/index.md"}
+      - {title: "Design document, sections 0 and 1", url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"}
+  - question: how-is-osos-reviewed
+    order: 2
+    reason: picked
+    picked_by: "AI draft, awaiting author"
+    approved_by: null
+    approved_on: null
+    source_pages:
+      - {title: "Records page, osos/Q-011", url: "https://ososcience.duckdns.org/en/decisions/#q-011"}
+      - {title: "Design document, section 2 (principle 4)", url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"}
+  - question: who-pays-for-osos
+    order: 3
+    reason: picked
+    picked_by: "AI draft, awaiting author"
+    approved_by: null
+    approved_on: null
+    source_pages:
+      - {title: "Design document, section 10 (finances)", url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"}
+      - {title: "About, governance and transparency", url: "https://ososcience.duckdns.org/en/about/"}
+  - question: how-can-i-take-part
+    order: 4
+    reason: picked
+    picked_by: "AI draft, awaiting author"
+    approved_by: null
+    approved_on: null
+    source_pages:
+      - {title: "How to contribute", url: "https://ososcience.duckdns.org/en/contribute/"}
+      - {title: "Records page, osos/Q-013", url: "https://ososcience.duckdns.org/en/decisions/#q-013"}
+  - question: how-is-ai-used
+    order: 5
+    reason: picked
+    picked_by: "AI draft, awaiting author"
+    approved_by: null
+    approved_on: null
+    source_pages:
+      - {title: "AI provenance", url: "https://ososcience.duckdns.org/en/provenance/"}
+      - {title: "Design document, sections 2 and 13", url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"}
+      - {title: "About, governance and transparency", url: "https://ososcience.duckdns.org/en/about/"}

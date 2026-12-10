@@ -383,3 +383,14 @@ Checked 2026-12-10 unless marked.
 - [S8] Polis, AGPL-3.0, Docker Compose self-hosting, services: https://github.com/compdemocracy/polis ; Small et al. 2021 (`work/small2021polis` in graph.yml).
 - [S9] Polis exports (CSV: summary, comments, votes, participant votes; anonymous integer IDs; schema in beta): https://compdemocracy.org/export/ ; open data exports including `vtaiwan.uberx`, CC BY 4.0: https://github.com/compdemocracy/openData
 - [S10] IPCC calibrated language: Mastrandrea et al. 2010, Guidance Note for Lead Authors of the IPCC Fifth Assessment Report on Consistent Treatment of Uncertainties, https://www.ipcc.ch/site/assets/uploads/2017/08/AR5_Uncertainty_Guidance_Note.pdf (fetch refused today; the terms are given from the note as commonly quoted and must be re-read before use on the site).
+
+## Built (2026-12-10): static first slice
+
+Read-only parts only: no public sending, no form endpoint, no inbox, no live Pol.is.
+
+- Data: `site/qa/qa/<slug>.yml` (9 AI-draft questions) and `site/qa/faq/osos.yml` (5 entries); a `qa` project in graph.yml. Validation in `tools/idea_map.py` (kinds, link types asks-about, duplicate-of, became, discusses, statuses, short-answer limits, privacy patterns). API: `api/qa.json`, `api/faq.json`; osos/Q-001 is shown as a question answered by osos/D-001.
+- Question IDs are slugs in the `qa` scope (qa/how-is-osos-reviewed), not numbers. This is an open author decision (5.1), not settled.
+- Everything is `ai-draft` with `checked_by` empty; who may check is open. FAQ entries say "AI draft, awaiting author"; the check allows an unapproved entry only with that label and rejects an approval over an unchecked answer.
+- The AI prompt of the seed run is not saved (`prompt: "pending: ..."`).
+- Reader: `/en/questions/`, `/en/questions/<slug>/`, `/en/faq/`, `/en/ask/`, "Common questions" on item pages, Pagefind kinds question and faq. `tools/qa_sources.py` checks source URLs and quotes.
+- Not built: ask form, triage, drafter, MCP tools, Atom feeds, Pol.is import, Farsi.

@@ -46,7 +46,8 @@ const tiles = fa ? faCards.map((c) => ({ b: '', t: c.title, s: c.sub, href: c.hr
     <section class="hero">
       <h1 data-pagefind-weight="10">{title}</h1>
       {fa && faLead && <p lang={/[\u0600-\u06FF]/.test(faLead) ? undefined : 'en'} dir={/[\u0600-\u06FF]/.test(faLead) ? undefined : 'ltr'} style="max-width:40rem;margin:0 auto 1rem">{faLead}</p>}
-      <Search big lang={lang} placeholder={T.searchPh} />
+      <Search big lang={lang} placeholder={fa ? T.searchPh : 'Search or ask'} />
+      <p class="try" lang="en" dir="ltr"><a href={L('ask')}>Ask a question</a> · <a href={L('faq')}>Common questions</a> · <a href={L('questions')}>Questions</a></p>
       <p class="try" lang="en" dir="ltr">Try: <a href="#" data-q="propaganda">propaganda</a> · <a href="#" data-q="democracy">democracy</a> · <a href="#" data-q="woman life freedom">the Woman Life Freedom paper</a></p>
       <p><span class="status" lang={fa ? 'en' : undefined} dir={fa ? 'ltr' : undefined}>Testing: written with AI, not yet reviewed by a person unless a page says so</span></p>
     </section>

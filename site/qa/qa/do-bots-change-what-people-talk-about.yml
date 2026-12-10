@@ -1,0 +1,54 @@
+# Question qa/do-bots-change-what-people-talk-about. AI draft written 2026-12-10; no person has checked it.
+id: do-bots-change-what-people-talk-about
+scope: qa
+kind: question
+type: fact
+status: drafted
+audience: general
+title: "Do bots really change what people talk about?"
+asked: 2026-12-10
+asked_by: "seed question written with the first slice (the wording is the example in docs/QA.md; no reader asked it yet)"
+asks_about: [topic/computational-propaganda, topic/social-bots, bug/manipulation, claim/computational-propaganda-rising]
+answers:
+  - id: A1
+    status: ai-draft
+    made_by: "AI: claude-sonnet-5-5"
+    prompt: "pending: the brief of this seed run is not yet saved in provenance/prompts/"
+    checked_by: null
+    checked_on: null
+    short: "Not settled. Bots wrote about one fifth of one election's online talk, and the authors think this can harm discussion. Another large study found that people, not bots, spread false news faster."
+    full: |
+      Researchers have studied organised use of social media to manipulate public opinion in many countries. An Oxford team interviewed 65 experts and analysed tens of millions of posts from nine countries [C1].
+
+      A study of the 2016 US presidential election found that accounts that may not be human wrote about one fifth of the whole online conversation. The authors suggest that such bots can harm democratic discussion and may alter public opinion [C2].
+
+      That is not the same as showing that bots change what people talk about. A study of Twitter news found that robots spread true and false news at the same rate, so the faster spread of false news came from people [C3].
+
+      So the honest answer is that bots are part of political talk online, but how much they change it is still being studied. None of these claims has been rated for certainty.
+    claims:
+      - id: C1
+        statement: "The Oxford Internet Institute's Computational Propaganda Research Project studied the use of social media for public opinion manipulation, with 12 researchers in nine countries who interviewed 65 experts and analysed tens of millions of posts."
+        source_url: "https://demtech.oii.ox.ac.uk/research/posts/computational-propaganda-worldwide-executive-summary/"
+        source_title: "Computational Propaganda Worldwide: Executive Summary, Woolley and Howard, 2017"
+        quote: "interviewed 65 experts, analyzed tens of millions posts on seven different social media platforms"
+      - id: C2
+        statement: "A study of the 2016 US presidential election found that accounts that may not be human produced about one fifth of the entire conversation, and concluded that social media bots can negatively affect democratic political discussion."
+        source_url: "https://firstmonday.org/ojs/index.php/fm/article/view/7090"
+        source_title: "Social bots distort the 2016 U.S. Presidential election online discussion, Bessi and Ferrara, First Monday, 2016"
+        quote: "about one-fifth of the entire conversation"
+        counter_claims:
+          - id: X1
+            statement: "In a large study of news on Twitter, robots accelerated the spread of true and false news at the same rate, which implies that false news spreads more than the truth because humans, not robots, are more likely to spread it."
+            source_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/science.aap9559&resultType=core&format=json"
+            source_title: "Europe PMC record (data file) of Vosoughi, Roy and Aral, The spread of true and false news online, Science, 2018"
+            raised_by: "AI draft (found while drafting)"
+            raised_on: 2026-12-10
+            status: addressed
+            reply: "The full answer says that the election study does not show that bots change what people talk about, and cites this finding as C3."
+      - id: C3
+        statement: "A study of the spread of news on Twitter found that robots accelerated the spread of true and false news at the same rate."
+        source_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/science.aap9559&resultType=core&format=json"
+        source_title: "Europe PMC record (data file) of Vosoughi, Roy and Aral, The spread of true and false news online, Science, 2018"
+        quote: "robots accelerated the spread of true and false news at the same rate"
+history:
+  - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}

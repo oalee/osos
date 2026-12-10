@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import QaBits from '../../../components/QaBits.astro';
+import { questions, LANGS, hrefOf, QTYPE_LABEL } from '../../../lib/data.mjs';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang }, props: { lang } })); }
+const { lang } = Astro.props;
+const L = (p) => `/${lang}/${p}/`;
+const qs = [...questions].sort((a, b) => (a.id.startsWith('qa/') ? 0 : 1) - (b.id.startsWith('qa/') ? 0 : 1) || a.title.localeCompare(b.title));
+---
+<Base title="Questions" lang={lang} desc="Questions asked in OSOS, with answers built from sourced claims." place="records" slug="questions" path="/questions/">
+  <main id="main" data-pagefind-body>
+    <span hidden data-pagefind-filter="kind:page"></span>
+    <div lang="en" dir="ltr" style={lang === 'fa' ? 'text-align:left' : ''}>
+    <h1>Questions</h1>
+    <p>Each question has a short answer, a full answer, and the claims and sources behind it. Every answer here is an AI draft that no person has checked yet, and each says so. <a href={L('faq')}>Common questions about OSOS</a> · <a href={L('ask')}>Ask a question (not open yet)</a></p>
+    <ul class="qlist">
+      {qs.map((q) => <li>
+        <a href={hrefOf(q.id, lang)}><b>{q.title}</b></a> <QaBits q={q} /> <span class="more">· {QTYPE_LABEL[q.type]}</span>
+        <small class="more">{q.short}</small>
+      </li>)}
+    </ul>
+    </div>
+  </main>
+</Base>

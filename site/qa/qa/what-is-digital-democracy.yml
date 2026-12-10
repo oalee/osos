@@ -1,0 +1,45 @@
+# Question qa/what-is-digital-democracy. AI draft written 2026-12-10; no person has checked it.
+id: what-is-digital-democracy
+scope: qa
+kind: question
+type: explanation
+status: drafted
+audience: general
+title: "What is digital democracy?"
+asked: 2026-12-10
+asked_by: "seed question written with the first slice (no reader asked it yet)"
+asks_about: [topic/digital-democracy, topic/civic-tech, bug/manipulation]
+answers:
+  - id: A1
+    status: ai-draft
+    made_by: "AI: claude-sonnet-5-5"
+    prompt: "pending: the brief of this seed run is not yet saved in provenance/prompts/"
+    checked_by: null
+    checked_on: null
+    short: "Digital democracy means using digital tools so that citizens can take part in politics and government. It reaches beyond online voting to discussion between the public and officials. Taiwan's vTaiwan is one example."
+    full: |
+      Digital democracy, also called e-democracy or Internet democracy, uses information and communication technology in political and governance processes [C1].
+
+      It is often linked to online voting, but it also reaches other kinds of political discussion, such as exchanges between the public and government [C1].
+
+      One example is vTaiwan, an open consultation process in Taiwan that mixes online and face-to-face discussion between citizens, experts and officials [C2].
+
+      OSOS lists digital democracy as a topic and as one of the ways to address the manipulation problem. That is OSOS's own framing, not a finding [C3].
+    claims:
+      - id: C1
+        statement: "E-democracy, also known as digital democracy or Internet democracy, uses information and communication technology in political and governance processes, and reaches beyond e-voting to other levels of political discussion."
+        source_url: "https://en.wikipedia.org/wiki/E-democracy"
+        source_title: "E-democracy, Wikipedia"
+        quote: "also known as digital democracy or Internet democracy, uses information and communication technology (ICT) in political and governance processes."
+      - id: C2
+        statement: "vTaiwan is an open consultation process in Taiwan that combines online and face-to-face discussion between citizens, experts, stakeholders and government officials."
+        source_url: "https://en.wikipedia.org/wiki/VTaiwan"
+        source_title: "vTaiwan, Wikipedia"
+        quote: "vTaiwan is an open consultation process in Taiwan that combines online and face-to-face discussion to bring together citizens, experts, stakeholders and government officials"
+      - id: C3
+        statement: "The OSOS topic page defines digital democracy as using digital tools for citizens to take part in political discussion and decisions."
+        source_url: "https://ososcience.duckdns.org/en/wiki-digital-democracy/"
+        source_title: "Digital democracy, OSOS topic page"
+        quote: "Using digital tools for citizens to take part in political discussion and decisions."
+history:
+  - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}

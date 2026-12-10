@@ -1,0 +1,42 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LANGS, SITE } from '../../../lib/data.mjs';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang }, props: { lang } })); }
+const { lang } = Astro.props;
+const L = (p) => `/${lang}/${p}/`;
+---
+<Base title="Asking is not open yet: here is how it will work" lang={lang} desc="Asking questions in OSOS is not open yet. This page explains, in plain words, how it will work." place="take" slug="ask" path="/ask/">
+  <main id="main" data-pagefind-body>
+    <span hidden data-pagefind-filter="kind:page"></span>
+    <div lang="en" dir="ltr" style={lang === 'fa' ? 'text-align:left' : ''}>
+    {lang === 'fa' && <p class="notice">This page is not translated yet. The English text is shown.</p>}
+    <h1 data-pagefind-weight="10">Asking is not open yet: here is how it will work</h1>
+    <p class="notice" role="status"><b>You cannot send a question through this site yet.</b> The search box only searches pages in your browser; nothing you type is sent anywhere. This page describes the plan, so you know what to expect.</p>
+
+    <h2>What you can do now</h2>
+    <ul>
+      <li>Search the site for an answer that already exists. Start from the search box on the <a href={L('')}>front page</a>.</li>
+      <li>Read the <a href={L('faq')}>common questions about OSOS</a> and the <a href={L('questions')}>questions that already have an answer</a>.</li>
+      <li>Tell the author an idea or a mistake. Ideas reach the author directly and are recorded with credit to you. See <a href={L('contribute')}>how to contribute</a>.</li>
+    </ul>
+
+    <h2>How asking will work</h2>
+    <ol class="steps">
+      <li><b>You write one question.</b> You do not need an account. You may add a name to show (or stay "a reader") and a way to reach you. Both are optional.</li>
+      <li><b>You see what already exists.</b> Before anything is sent, the site shows up to five similar questions and answers. If one answers yours, you open it and that is counted as "asked again". If yours is different, you send it.</li>
+      <li><b>A person reads every question.</b> Nothing you send is public until a person approves it. Questions about private people, personal data, spam or abuse are not published. If yours is not, you can see why from a short fixed list.</li>
+      <li><b>Your question is sorted.</b> A question about a fact or an explanation gets an answer made of claims, each with a source. A question about why OSOS chose something points to the decision. A question about values ("should we...?") goes to an open discussion, where many people vote on short statements and everyone can see what most people agree on. That discussion tool is not set up yet. A question nobody can answer yet can become a research question.</li>
+      <li><b>An answer is drafted and checked.</b> An AI may draft the answer. It is labelled "AI draft" until a named person has checked every claim against its source. Only then is it shown as an answer.</li>
+      <li><b>You can follow it.</b> You get a private link, with no email needed, that shows what happened: received, waiting, published, merged with an older question, or not published and why.</li>
+      <li><b>Anyone can challenge a claim.</b> A challenge also goes to a person first. Once approved, it appears next to the claim as a counter-claim, and the answer says "Contested" until it is addressed.</li>
+    </ol>
+
+    <h2>Your privacy</h2>
+    <p>No account and no cookies are needed. A pseudonym is fine. Contact details are optional, kept only in a private inbox, never in the public record, and deleted 30 days after your question is closed. Published questions are shared under the licence CC BY 4.0, under the name you chose.</p>
+
+    <h2>Why it is not open yet</h2>
+    <p>Letting anyone write to a public site needs moderation, and one person runs OSOS. Opening it needs the author's explicit approval. Until then, the common questions and the questions page show how answers will look. The full design is in the <a href={`${SITE}/git/osos/osos/src/branch/main/docs/QA.md`}>Q&amp;A design document</a>.</p>
+    <p><a class="btn" href={L('faq')}>Common questions</a> <a class="btn" href={L('questions')}>Questions</a> <a class="btn" href={L('contribute')}>How to contribute</a></p>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,43 @@
+# Question qa/who-pays-for-osos. AI draft written 2026-12-10 only from existing OSOS pages; no person has checked it.
+id: who-pays-for-osos
+scope: qa
+kind: question
+type: explanation
+status: drafted
+audience: general
+title: "Who pays for OSOS?"
+asked: 2026-12-10
+asked_by: "seed question for the OSOS FAQ (no reader asked it yet)"
+asks_about: [osos]
+answers:
+  - id: A1
+    status: ai-draft
+    made_by: "AI: claude-sonnet-5-5"
+    prompt: "pending: the brief of this seed run is not yet saved in provenance/prompts/"
+    checked_by: null
+    checked_on: null
+    short: "For now the author pays. Costs are meant to be public, per project, with the author's time shown as unpaid work. A public ledger is planned but not published yet."
+    full: |
+      The design says all costs are public, per project and in total, and that the author funds the projects for now [C1].
+
+      The author's time is counted as hours multiplied by a stated hourly rate. It is shown openly and labelled as in-kind, which means not paid [C2].
+
+      The About page says costs, donations and spending are meant to appear in a public ledger from the first euro [C3]. That ledger is not published yet.
+    claims:
+      - id: C1
+        statement: "All costs are meant to be public, per project and in total, and the author funds the projects for now."
+        source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"
+        source_title: "OSOS design document, section 10, Finances (public Git record)"
+        quote: "All costs are public, per project and in total. The author funds the projects for now."
+      - id: C2
+        statement: "The author's time is shown openly as hours times a stated hourly rate and labelled in-kind (not paid)."
+        source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"
+        source_title: "OSOS design document, section 10, Finances (public Git record)"
+        quote: "shown openly and labelled in-kind (not paid)"
+      - id: C3
+        statement: "OSOS plans for costs, donations and spending to appear in a public ledger from the first euro."
+        source_url: "https://ososcience.duckdns.org/en/about/"
+        source_title: "About, governance and transparency, OSOS page"
+        quote: "Costs, donations and spending are meant to appear in a public ledger from the first euro."
+history:
+  - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}

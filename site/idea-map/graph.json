@@ -18,7 +18,11 @@
   "case-of",
   "implements",
   "tested",
-  "led-to"
+  "led-to",
+  "asks-about",
+  "duplicate-of",
+  "became",
+  "discusses"
  ],
  "node_kinds": [
   "project",
@@ -32,7 +36,9 @@
   "problem",
   "idea",
   "decision",
-  "exploration"
+  "exploration",
+  "answer",
+  "discussion"
  ],
  "audiences": [
   "general",
@@ -129,6 +135,21 @@
    "page": "projects/video-explanations/video-explanations.md",
    "level": 2,
    "url": "https://ososcience.duckdns.org/en/video-explanations/"
+  },
+  {
+   "id": "qa",
+   "type": "project",
+   "kind": "project",
+   "scope": "qa",
+   "audience": "general",
+   "status": "active",
+   "title": "Questions and answers",
+   "repo": null,
+   "goal": "Questions anyone can ask, answered from sourced claims and checked by a person; a first read-only slice (docs/QA.md). Question ids here are slugs (qa/<slug>), an open author decision.",
+   "topics": [],
+   "page": null,
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/projects/"
   },
   {
    "id": "osos/Q-001",
@@ -3997,9 +4018,158 @@
    "anchor": "e-017",
    "level": 3,
    "url": "https://ososcience.duckdns.org/en/explorations/#e-017"
+  },
+  {
+   "id": "qa/do-bots-change-what-people-talk-about",
+   "type": "question",
+   "kind": "question",
+   "scope": "qa",
+   "audience": "general",
+   "status": "drafted",
+   "title": "Do bots really change what people talk about?",
+   "summary": "Not settled. Bots wrote about one fifth of one election's online talk, and the authors think this can harm discussion. Another large study found that people, not bots, spread false news faster.",
+   "qa_slug": "do-bots-change-what-people-talk-about",
+   "qa_type": "fact",
+   "answer_status": "ai-draft",
+   "reviewed": false,
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/questions/do-bots-change-what-people-talk-about/"
+  },
+  {
+   "id": "qa/how-can-i-take-part",
+   "type": "question",
+   "kind": "question",
+   "scope": "qa",
+   "audience": "general",
+   "status": "drafted",
+   "title": "How can I take part?",
+   "summary": "Reading needs no account. Sending questions, ideas and fixes is not open yet. For now, ideas reach the author, who records them with credit to you.",
+   "qa_slug": "how-can-i-take-part",
+   "qa_type": "explanation",
+   "answer_status": "ai-draft",
+   "reviewed": false,
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/questions/how-can-i-take-part/"
+  },
+  {
+   "id": "qa/how-did-vtaiwan-work",
+   "type": "question",
+   "kind": "question",
+   "scope": "qa",
+   "audience": "general",
+   "status": "drafted",
+   "title": "How does vTaiwan work?",
+   "summary": "vTaiwan is an open consultation process in Taiwan. Citizens, experts and officials talk online and in person, in four stages. It uses the Pol.is tool to map opinions. Critics say its results are not binding.",
+   "qa_slug": "how-did-vtaiwan-work",
+   "qa_type": "fact",
+   "answer_status": "ai-draft",
+   "reviewed": false,
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/questions/how-did-vtaiwan-work/"
+  },
+  {
+   "id": "qa/how-is-ai-used",
+   "type": "question",
+   "kind": "question",
+   "scope": "qa",
+   "audience": "general",
+   "status": "drafted",
+   "title": "How does OSOS use AI?",
+   "summary": "AI models plan and build OSOS. Each AI-made item names the model and links the exact instructions it was given. AI drafts are unreliable, so nothing counts as reviewed until a person has reviewed it.",
+   "qa_slug": "how-is-ai-used",
+   "qa_type": "explanation",
+   "answer_status": "ai-draft",
+   "reviewed": false,
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/questions/how-is-ai-used/"
+  },
+  {
+   "id": "qa/how-is-osos-reviewed",
+   "type": "question",
+   "kind": "question",
+   "scope": "qa",
+   "audience": "general",
+   "status": "drafted",
+   "title": "Has a person checked what I read here?",
+   "summary": "Usually not yet. While OSOS is being tested, nothing counts as reviewed unless a person has reviewed it and the page says so. How checking will work is still an open question.",
+   "qa_slug": "how-is-osos-reviewed",
+   "qa_type": "explanation",
+   "answer_status": "ai-draft",
+   "reviewed": false,
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/questions/how-is-osos-reviewed/"
+  },
+  {
+   "id": "qa/what-is-digital-democracy",
+   "type": "question",
+   "kind": "question",
+   "scope": "qa",
+   "audience": "general",
+   "status": "drafted",
+   "title": "What is digital democracy?",
+   "summary": "Digital democracy means using digital tools so that citizens can take part in politics and government. It reaches beyond online voting to discussion between the public and officials. Taiwan's vTaiwan is one example.",
+   "qa_slug": "what-is-digital-democracy",
+   "qa_type": "explanation",
+   "answer_status": "ai-draft",
+   "reviewed": false,
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/questions/what-is-digital-democracy/"
+  },
+  {
+   "id": "qa/what-is-osos",
+   "type": "question",
+   "kind": "question",
+   "scope": "qa",
+   "audience": "general",
+   "status": "drafted",
+   "title": "What is OSOS?",
+   "summary": "OSOS is open science put into practice. It is open itself: every page, paper, decision and line of code has a public history. If you find an error, it can be corrected, and the correction is recorded for everyone to see.",
+   "qa_slug": "what-is-osos",
+   "qa_type": "explanation",
+   "answer_status": "ai-draft",
+   "reviewed": false,
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/questions/what-is-osos/"
+  },
+  {
+   "id": "qa/what-is-propaganda",
+   "type": "question",
+   "kind": "question",
+   "scope": "qa",
+   "audience": "general",
+   "status": "drafted",
+   "title": "What is propaganda, in simple words?",
+   "summary": "Propaganda is communication meant to push an audience towards an agenda. It may leave out facts or use loaded words. Its aim is to persuade, not to inform fairly.",
+   "qa_slug": "what-is-propaganda",
+   "qa_type": "explanation",
+   "answer_status": "ai-draft",
+   "reviewed": false,
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/questions/what-is-propaganda/"
+  },
+  {
+   "id": "qa/who-pays-for-osos",
+   "type": "question",
+   "kind": "question",
+   "scope": "qa",
+   "audience": "general",
+   "status": "drafted",
+   "title": "Who pays for OSOS?",
+   "summary": "For now the author pays. Costs are meant to be public, per project, with the author's time shown as unpaid work. A public ledger is planned but not published yet.",
+   "qa_slug": "who-pays-for-osos",
+   "qa_type": "explanation",
+   "answer_status": "ai-draft",
+   "reviewed": false,
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/questions/who-pays-for-osos/"
   }
  ],
  "links": [
+  {
+   "from": "qa",
+   "type": "supports",
+   "to": "osos"
+  },
   {
    "from": "wlf-propaganda",
    "type": "depends-on",
@@ -6434,6 +6604,91 @@
    "from": "osos/E-017",
    "type": "tested",
    "to": "osos/D-024"
+  },
+  {
+   "from": "qa/do-bots-change-what-people-talk-about",
+   "type": "asks-about",
+   "to": "topic/computational-propaganda"
+  },
+  {
+   "from": "qa/do-bots-change-what-people-talk-about",
+   "type": "asks-about",
+   "to": "topic/social-bots"
+  },
+  {
+   "from": "qa/do-bots-change-what-people-talk-about",
+   "type": "asks-about",
+   "to": "bug/manipulation"
+  },
+  {
+   "from": "qa/do-bots-change-what-people-talk-about",
+   "type": "asks-about",
+   "to": "claim/computational-propaganda-rising"
+  },
+  {
+   "from": "qa/how-can-i-take-part",
+   "type": "asks-about",
+   "to": "osos/Q-013"
+  },
+  {
+   "from": "qa/how-did-vtaiwan-work",
+   "type": "asks-about",
+   "to": "case/vtaiwan"
+  },
+  {
+   "from": "qa/how-did-vtaiwan-work",
+   "type": "asks-about",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "qa/how-is-ai-used",
+   "type": "asks-about",
+   "to": "osos"
+  },
+  {
+   "from": "qa/how-is-ai-used",
+   "type": "asks-about",
+   "to": "osos/Q-011"
+  },
+  {
+   "from": "qa/how-is-osos-reviewed",
+   "type": "asks-about",
+   "to": "osos/Q-011"
+  },
+  {
+   "from": "qa/what-is-digital-democracy",
+   "type": "asks-about",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "qa/what-is-digital-democracy",
+   "type": "asks-about",
+   "to": "topic/civic-tech"
+  },
+  {
+   "from": "qa/what-is-digital-democracy",
+   "type": "asks-about",
+   "to": "bug/manipulation"
+  },
+  {
+   "from": "qa/what-is-osos",
+   "type": "asks-about",
+   "to": "osos"
+  },
+  {
+   "from": "qa/what-is-propaganda",
+   "type": "asks-about",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "qa/what-is-propaganda",
+   "type": "asks-about",
+   "to": "topic/computational-propaganda"
+  },
+  {
+   "from": "qa/who-pays-for-osos",
+   "type": "asks-about",
+   "to": "osos"
   }
  ],
  "views": [
@@ -6453,12 +6708,13 @@
     "osos/D-013",
     "osos/I-003",
     "osos/I-007",
+    "osos/Q-011",
+    "osos/Q-013",
     "osos/I-006",
     "osos/I-010",
     "osos/I-015",
     "osos/P-005",
     "osos/Q-012",
-    "osos/Q-013",
     "osos/D-014",
     "osos/D-018",
     "osos/I-002",
@@ -6466,7 +6722,6 @@
     "osos/I-012",
     "osos/P-006",
     "osos/Q-001",
-    "osos/Q-011",
     "osos/Q-016",
     "osos/D-003",
     "osos/D-012",
@@ -6482,10 +6737,10 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
-    "osos/Q-012",
-    "osos/Q-013",
-    "osos/Q-001",
     "osos/Q-011",
+    "osos/Q-013",
+    "osos/Q-012",
+    "osos/Q-001",
     "osos/Q-016",
     "osos/Q-009",
     "osos/Q-005",
@@ -6564,10 +6819,10 @@
     "osos/D-023",
     "osos/D-024",
     "osos/D-013",
-    "osos/Q-012",
-    "osos/Q-013",
-    "osos/D-018",
     "osos/Q-011",
+    "osos/Q-013",
+    "osos/Q-012",
+    "osos/D-018",
     "osos/D-017",
     "osos/Q-009",
     "osos/D-020"
@@ -6600,8 +6855,8 @@
     "osos/D-002",
     "osos/D-016",
     "osos/I-016",
-    "osos/I-010",
     "osos/Q-013",
+    "osos/I-010",
     "osos/I-002",
     "osos/I-012",
     "osos/P-006",
@@ -6621,6 +6876,7 @@
    "nodes": [
     "osos",
     "collaborative-editor",
+    "qa",
     "video-explanations",
     "osos/D-011",
     "osos/D-023",
@@ -6631,13 +6887,14 @@
     "osos/D-013",
     "osos/I-003",
     "osos/I-007",
+    "osos/Q-011",
+    "osos/Q-013",
     "osos/I-006",
     "osos/I-010",
     "osos/I-015",
     "osos/P-005",
     "osos/Q-002",
     "osos/Q-012",
-    "osos/Q-013",
     "osos/D-014",
     "osos/D-018",
     "osos/I-002",
@@ -6645,12 +6902,10 @@
     "osos/I-012",
     "osos/P-006",
     "osos/Q-001",
-    "osos/Q-011",
     "osos/Q-016",
-    "osos/D-003",
-    "osos/D-005"
+    "osos/D-003"
    ],
-   "total": 68
+   "total": 69
   },
   {
    "key": "project-wlf-propaganda",
@@ -6708,6 +6963,17 @@
    "total": 6
   },
   {
+   "key": "project-qa",
+   "title": "Questions and answers",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "qa",
+    "osos"
+   ],
+   "total": 2
+  },
+  {
    "key": "topics",
    "title": "Topics",
    "page": "https://ososcience.duckdns.org/explore/#/map",
@@ -6719,8 +6985,8 @@
     "topic/open-science",
     "topic/social-sciences",
     "topic/deliberative-democracy",
-    "topic/social-media",
     "topic/digital-democracy",
+    "topic/social-media",
     "topic/computer-science",
     "topic/natural-language-processing",
     "topic/communication-studies",
@@ -6757,12 +7023,12 @@
     "proposal/wlf-research-methodology",
     "proposal/wlf-labelling",
     "wlf-propaganda",
+    "osos",
     "topic/open-science",
     "topic/deliberative-democracy",
-    "osos",
     "topic/digital-democracy",
-    "topic/science-communication",
     "topic/computational-propaganda",
+    "topic/science-communication",
     "topic/data-annotation",
     "osos/I-016",
     "topic/large-language-models",

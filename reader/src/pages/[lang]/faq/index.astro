@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import QaBits from '../../../components/QaBits.astro';
+import { faqs, LANGS } from '../../../lib/data.mjs';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang }, props: { lang } })); }
+const { lang } = Astro.props;
+const L = (p) => `/${lang}/${p}/`;
+const f = faqs.find((x) => x.scope === 'osos') || { entries: [], title: 'Common questions about OSOS' };
+const pending = f.entries.filter((e) => !e.approved_by).length;
+---
+<Base title="Common questions about OSOS" lang={lang} desc="Common questions about OSOS, each with a short answer, its sources and a link to the full answer." place="take" slug="faq" path="/faq/">
+  <main id="main" data-pagefind-body>
+    <span hidden data-pagefind-filter="kind:faq"></span>
+    <div lang="en" dir="ltr" style={lang === 'fa' ? 'text-align:left' : ''}>
+    {lang === 'fa' && <p class="notice">This page is not translated yet. The English text is shown.</p>}
+    <h1 data-pagefind-weight="10">{f.title}</h1>
+    <p>Quick answers to the questions people ask most about OSOS. Each answer is short, links to the pages it was drafted from, and links to the full answer with its claims and sources.</p>
+    {pending > 0 && <p class="notice" role="status"><b>{pending} of {f.entries.length} entries are AI drafts awaiting the author.</b> They were drafted only from pages that already exist on this site. No person has checked them or approved them yet; each entry says so.</p>}
+    <div class="faq">
+      {f.entries.map((e) => <article class="faqitem" id={e.question_id.replace('qa/', '')}>
+        <h2><a href={`/${lang}/questions/${e.question_id.replace('qa/', '')}/`}>{e.question}</a></h2>
+        <p class="lead">{e.short}</p>
+        <p><QaBits q={e} /></p>
+        <p><a class="btn" href={`/${lang}/questions/${e.question_id.replace('qa/', '')}/`}>Read the full answer ›</a></p>
+        <p class="more"><b>Drafted from:</b> {e.source_pages.map((s, i) => <>{i > 0 ? ' · ' : ''}<a href={s.url}>{s.title}</a></>)}</p>
+        <p class="more"><b>Why it is listed:</b> {e.reason === 'picked' ? 'picked' : e.reason} by {e.picked_by}. <b>Approved by:</b> {e.approved_by ? `${e.approved_by} on ${e.approved_on}` : 'nobody yet'}.</p>
+      </article>)}
+    </div>
+    <p class="more" data-pagefind-ignore>Last change: {f.last_change ? f.last_change.slice(0, 10) : 'not yet committed'} · <a href={f.history_url}>history of this list in Git</a> · <a href={L('questions')}>All questions</a> · <a href={L('ask')}>Ask a question (not open yet)</a></p>
+    </div>
+  </main>
+</Base>

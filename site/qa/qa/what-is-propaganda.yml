@@ -1,0 +1,59 @@
+# Question qa/what-is-propaganda. AI draft written 2026-12-10; no person has checked it (docs/QA.md 1.2).
+id: what-is-propaganda
+scope: qa
+kind: question
+type: explanation
+status: drafted
+audience: general
+title: "What is propaganda, in simple words?"
+asked: 2026-12-10
+asked_by: "seed question written with the first slice (no reader asked it yet)"
+asks_about: [topic/propaganda, topic/computational-propaganda]
+answers:
+  - id: A1
+    status: ai-draft
+    made_by: "AI: claude-sonnet-5-5"
+    prompt: "pending: the brief of this seed run is not yet saved in provenance/prompts/"
+    checked_by: null
+    checked_on: null
+    short: "Propaganda is communication meant to push an audience towards an agenda. It may leave out facts or use loaded words. Its aim is to persuade, not to inform fairly."
+    full: |
+      Propaganda is a form of mass communication that is mainly used to influence an audience and persuade them to support an agenda [C1].
+
+      It may not be objective. It often shows only some of the facts, or uses loaded words to get an emotional reaction instead of careful thought [C2].
+
+      The word has not always sounded bad. Long ago it was a neutral word for any material that promotes certain opinions. Since the twentieth century it has usually meant manipulation [C3].
+
+      OSOS gives a one-sentence definition on its topic page: deliberate, systematic attempts to shape what people perceive and think, to serve the propagandist's aims [C4].
+    claims:
+      - id: C1
+        statement: "Propaganda is a form of mass communication that is primarily used to influence an audience and persuade them to further an agenda."
+        source_url: "https://en.wikipedia.org/wiki/Propaganda"
+        source_title: "Propaganda, Wikipedia"
+        quote: "Propaganda is a form of mass communication that is primarily used to influence an audience and persuade them to further an agenda."
+      - id: C2
+        statement: "Propaganda may not be objective: it often presents facts selectively, or uses loaded language to get an emotional rather than a rational response."
+        source_url: "https://en.wikipedia.org/wiki/Propaganda"
+        source_title: "Propaganda, Wikipedia"
+        quote: "Propaganda may not be objective and often selectively presents facts to encourage a particular perception, or uses loaded language to produce an emotional rather than a rational response to the information presented."
+      - id: C3
+        statement: "Since the twentieth century the English word has been tied to manipulation, although historically it was a neutral term for any material that promotes certain opinions or ideologies."
+        source_url: "https://en.wikipedia.org/wiki/Propaganda"
+        source_title: "Propaganda, Wikipedia"
+        quote: "Beginning in the twentieth century, the English term propaganda became associated with a manipulative approach, but historically, propaganda had been a neutral descriptive term of any material that promotes certain opinions, ideologies, or concepts."
+        counter_claims:
+          - id: X1
+            statement: "Not every language or culture treats the word as negative; for example, the Chinese term xuanchuan is, in official party discourse, treated as a more neutral or positive term."
+            source_url: "https://en.wikipedia.org/wiki/Propaganda"
+            source_title: "Propaganda, Wikipedia"
+            raised_by: "AI draft (found while drafting)"
+            raised_on: 2026-12-10
+            status: addressed
+            reply: "The short answer says what propaganda does and does not call it bad; the full answer notes that the word has not always sounded negative."
+      - id: C4
+        statement: "OSOS defines propaganda as deliberate, systematic attempts to shape what people perceive and think in order to serve the propagandist's aims."
+        source_url: "https://ososcience.duckdns.org/en/wiki-propaganda/"
+        source_title: "Propaganda, OSOS topic page"
+        quote: "Deliberate, systematic attempts to shape what people perceive and think in order to serve the propagandist's aims."
+history:
+  - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}

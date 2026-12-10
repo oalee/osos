@@ -1,0 +1,53 @@
+# Question qa/how-is-ai-used. AI draft written 2026-12-10 only from existing OSOS pages; no person has checked it.
+id: how-is-ai-used
+scope: qa
+kind: question
+type: explanation
+status: drafted
+audience: general
+title: "How does OSOS use AI?"
+asked: 2026-12-10
+asked_by: "seed question for the OSOS FAQ (no reader asked it yet)"
+asks_about: [osos, osos/Q-011]
+answers:
+  - id: A1
+    status: ai-draft
+    made_by: "AI: claude-sonnet-5-5"
+    prompt: "pending: the brief of this seed run is not yet saved in provenance/prompts/"
+    checked_by: null
+    checked_on: null
+    short: "AI models plan and build OSOS. Each AI-made item names the model and links the exact instructions it was given. AI drafts are unreliable, so nothing counts as reviewed until a person has reviewed it."
+    full: |
+      An AI planner designs and reviews, and AI workers build [C1].
+
+      Every AI-made item names the model and links the exact instructions it was given [C2]. The AI provenance page lists every instruction given to an AI worker [C3].
+
+      AI drafts are useful but unreliable, so a verification process must exist before OSOS is used for real [C4]. In moderation, AI assists and people decide [C5].
+    claims:
+      - id: C1
+        statement: "An AI planner (claude-opus-5-5) designs and reviews; AI workers (claude-sonnet-5-5) build."
+        source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"
+        source_title: "OSOS design document, section 13, Process (public Git record)"
+        quote: "An AI planner (claude-opus-5-5) designs and reviews; AI workers (claude-sonnet-5-5) build"
+      - id: C2
+        statement: "Every AI-made item names the model and links the verbatim prompt."
+        source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"
+        source_title: "OSOS design document, section 2, principle 2 (public Git record)"
+        quote: "Every AI-made item names the model and links the verbatim prompt."
+      - id: C3
+        statement: "The AI provenance page lists every instruction given to an AI worker while building OSOS, verbatim except for redactions."
+        source_url: "https://ososcience.duckdns.org/en/provenance/"
+        source_title: "AI provenance, OSOS page"
+        quote: "Every instruction given to an AI worker while building OSOS, verbatim except for redactions"
+      - id: C4
+        statement: "AI drafts are useful but unreliable, so a verification process must exist before OSOS is used for real."
+        source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"
+        source_title: "OSOS design document, section 2, principle 7 (public Git record)"
+        quote: "AI drafts are useful but unreliable."
+      - id: C5
+        statement: "In moderation, AI assists and people decide; every removal or penalty needs a human."
+        source_url: "https://ososcience.duckdns.org/en/about/"
+        source_title: "About, governance and transparency, OSOS page"
+        quote: "AI assists, people decide. Every removal or penalty needs a human."
+history:
+  - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}

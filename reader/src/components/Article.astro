@@ -4,7 +4,8 @@
 // connections, timeline, arguments; every page gets breadcrumb, language switch, versions, records about this page, provenance footer.
 import Base from '../layouts/Base.astro';
 import Search from './Search.astro';
-import { KIND_LABEL, groups, argumentsOf, timelineOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, projectOf } from '../lib/data.mjs';
+import QaBits from './QaBits.astro';
+import { questionsAbout, KIND_LABEL, groups, argumentsOf, timelineOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, projectOf } from '../lib/data.mjs';
 import { ui, isFallback } from '../lib/ui.mjs';
 const { p, it = null, lang = 'en', path, slug = null } = Astro.props;
 const T = ui(lang);
@@ -40,6 +41,7 @@ let leadHtml = p.lead || '', mainHtml = p.main || '';
 let injected = false;
 if (hasLead) { leadHtml = withTest(leadHtml); injected = true; } else if (!DIFFS.length && mainHtml) { mainHtml = withTest(mainHtml); injected = true; }
 const verHtml = (d, l) => { const h = fixL(versions[d][l]); return injected ? h : withTest(h); };
+const qs = it ? questionsAbout(it.id) : [];
 const gr = it ? groups(it) : []; const args = it ? argumentsOf(it) : { pro: [], con: [] }; const tl = it ? timelineOf(it) : [];
 const nx = it && !p.next ? nextStep(it) : null;
 const nextHref = p.next ? `/${lang}${p.next.url}/`.replace(/\/+$/, '/') : null;
@@ -114,6 +116,14 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
         <a href={histHref}>{T.history}</a>
         <a href="#discuss">{T.discuss}</a>
       </nav>
+      {qs.length > 0 && <section class="cq" id="common-questions" lang="en" dir="ltr" style={lang === 'fa' ? 'text-align:left' : ''}>
+        <h2>Common questions</h2>
+        <ul class="qlist">{qs.slice(0, 5).map((q) => <li>
+          <a href={`/${lang}/questions/${q.slug}/`}><b>{q.title}</b></a> <QaBits q={q} />
+          <small class="more">{q.short}</small>
+        </li>)}</ul>
+        <p class="more">{qs.length > 5 ? `and ${qs.length - 5} more · ` : ''}<a href={`/${lang}/questions/`}>All questions</a> · <a href={`/${lang}/ask/`}>Ask about this (not open yet)</a></p>
+      </section>}
       <section class="conn" id="connections">
         <h2>{T.connections}</h2>
         <div lang="en" dir="ltr" style={lang === 'fa' ? 'text-align:left' : ''}>

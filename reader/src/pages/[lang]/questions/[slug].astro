@@ -1,0 +1,11 @@
+---
+import QuestionPage from '../../../components/QuestionPage.astro';
+import { questions, LANGS } from '../../../lib/data.mjs';
+export function getStaticPaths() {
+  const out = [];
+  for (const lang of LANGS) for (const q of questions) out.push({ params: { lang, slug: q.slug }, props: { lang, q } });
+  return out;
+}
+const { lang, q } = Astro.props;
+---
+<QuestionPage q={q} lang={lang} />

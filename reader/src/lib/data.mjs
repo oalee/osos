@@ -18,6 +18,8 @@ const graph = readJson('api/graph.json');
 const records = readJson('api/records.json');
 const projects = readJson('api/projects.json');
 const status = readJson('api/status.json');
+const qaJson = readJson('api/qa.json', { questions: [] });
+const faqJson = readJson('api/faq.json', { faqs: [] });
 export const navJson = readJson('nav.json', {});
 export const versionsJson = readJson('versions.json', {});
 
@@ -31,14 +33,16 @@ const OUT = {
   broader: 'Broader topics', about: 'About', cites: 'Cites', addresses: 'Addresses', supports: 'Supports',
   contradicts: 'Contradicts', 'relates-to': 'Related', 'depends-on': 'Depends on', 'part-of': 'Part of',
   'case-of': 'Case of', affects: 'Affects', implements: 'Implements', answers: 'Answers', supersedes: 'Supersedes',
+  'asks-about': 'Asks about', 'duplicate-of': 'Duplicate of', became: 'Became', discusses: 'Discusses',
 };
 const IN = {
   broader: 'Narrower topics', about: 'Items about this', cites: 'Cited by', addresses: 'Addressed by',
   supports: 'Supported by', contradicts: 'Contradicted by', 'relates-to': 'Related', 'depends-on': 'Needed by',
   'part-of': 'Has parts', 'case-of': 'Case studies', affects: 'Affected by', implements: 'Implemented by',
   answers: 'Answered by', supersedes: 'Superseded by',
+  'asks-about': 'Questions about this', 'duplicate-of': 'Asked again as', became: 'Came from', discusses: 'Discussed in',
 };
-const GROUP_ORDER = ['Broader topics', 'Narrower topics', 'Addresses', 'Addressed by', 'Supports', 'Supported by', 'Contradicts', 'Contradicted by', 'Case of', 'Case studies', 'About', 'Items about this', 'Part of', 'Has parts', 'Depends on', 'Needed by', 'Affects', 'Affected by', 'Implements', 'Implemented by', 'Answers', 'Answered by', 'Supersedes', 'Superseded by', 'Related', 'Cites', 'Cited by'];
+const GROUP_ORDER = ['Broader topics', 'Narrower topics', 'Addresses', 'Addressed by', 'Supports', 'Supported by', 'Contradicts', 'Contradicted by', 'Case of', 'Case studies', 'About', 'Items about this', 'Part of', 'Has parts', 'Depends on', 'Needed by', 'Affects', 'Affected by', 'Implements', 'Implemented by', 'Answers', 'Answered by', 'Questions about this', 'Asks about', 'Supersedes', 'Superseded by', 'Related', 'Cites', 'Cited by'];
 
 // ---------- content pages (MyST JSON)
 export const pages = { en: new Map(), fa: new Map() };
@@ -74,8 +78,18 @@ for (const n of graph.nodes) {
   if (it.slug) slugToId.set(it.slug, it.id);
   items.push(it); byId.set(it.id, it);
 }
-export const hrefOf = (id, lang = 'en') => { const it = byId.get(id); if (!it) return `/${lang}/`; return it.slug ? `/${lang}/${it.slug}/` : `/${lang}/item/${id}/`; };
-export const itemPages = items.filter((i) => !i.slug);
+export const hrefOf = (id, lang = 'en') => { const it = byId.get(id); if (!it) return `/${lang}/`; if (it.qa_slug) return `/${lang}/questions/${it.qa_slug}/`; return it.slug ? `/${lang}/${it.slug}/` : `/${lang}/item/${id}/`; };
+export const itemPages = items.filter((i) => !i.slug && !i.qa_slug);   // a question with a Q&A page gets /questions/<slug>/ instead
+
+// ---------- questions and answers (api/qa.json, api/faq.json; docs/QA.md)
+export const questions = qaJson.questions;
+export const qaBySlug = new Map(questions.map((q) => [q.slug, q]));
+export const faqs = faqJson.faqs;
+export const qaAbout = new Map();      // node id -> questions that ask about it
+for (const q of questions) for (const t of q.asks_about || []) (qaAbout.get(t) || qaAbout.set(t, []).get(t)).push(q);
+export const questionsAbout = (id) => qaAbout.get(id) || [];
+export const ANSWER_LABEL = { 'ai-draft': 'AI draft, not checked by a person', checked: 'Checked by a person', accepted: 'Accepted', contested: 'Contested', superseded: 'Replaced by a newer answer' };
+export const QTYPE_LABEL = { fact: 'Fact question', explanation: 'Explanation', 'how-we-chose': 'How we chose', values: 'Values question', research: 'Research question', error: 'Error report' };
 
 export const out = new Map(); export const inn = new Map();
 for (const l of graph.links) {
@@ -166,8 +180,8 @@ export const PLACES = [
   { key: 'start', main: 'what-is-science', subs: ['what-is-science', 'what-is-open-science', 'what-is-open-source', 'open-source-open-science', 'vision', 'wiki'] },
   { key: 'explore', main: null, href: EXPLORE, subs: ['projects', 'idea-map'] },
   { key: 'progress', main: 'roadmap', subs: ['roadmap'] },
-  { key: 'records', main: 'decisions', subs: ['decisions', 'explorations', 'how-it-works', 'provenance', 'translations'] },
-  { key: 'take', main: 'contribute', subs: ['contribute', 'start-a-project', 'code-of-conduct'] },
+  { key: 'records', main: 'decisions', subs: ['decisions', 'questions', 'explorations', 'how-it-works', 'provenance', 'translations'] },
+  { key: 'take', main: 'contribute', subs: ['contribute', 'faq', 'ask', 'start-a-project', 'code-of-conduct'] },
 ];
 export function placeOf(slug, it) {
   if (!slug) return it ? 'explore' : null;
@@ -176,7 +190,9 @@ export function placeOf(slug, it) {
   if (slug.startsWith('wiki')) return 'start';
   return 'explore'; // projects, proposals, paper chapters
 }
+const READER_PAGES = { questions: 'Questions', faq: 'Common questions (FAQ)', ask: 'Ask a question' };
 export const pageTitle = (slug, lang) => {
+  if (READER_PAGES[slug]) return READER_PAGES[slug];
   const p = pages[lang].get(slug) || pages.en.get(slug);
   return p?.fm?.title || slug;
 };

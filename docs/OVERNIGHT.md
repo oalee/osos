@@ -4,10 +4,10 @@ The author is asleep. The coordinator (claude-opus-5-5) keeps working, publishes
 
 ## Running
 - MediaWiki trial — DONE: adopt for the wiki layer only, conditionally (docs/trials/mediawiki-report.md)
-- Author chose the new reader as the site (2026-12-10) — replacement running; MediaWiki would sit behind it for editing
+- New reader is the public site — DONE (cc269fa): all old URLs 200, 0 broken, Pagefind search, light/dark, mobile menu; MediaWiki would sit behind it for editing
 - Custom reader trial — DONE: Astro static reader at http://127.0.0.1:8102 (local). 240 real pages build in ~1 s; 100k synthetic pages in 63 s (1.6 GB); search index must move to Pagefind at scale. Reading only (no browser editing). Report: trial/reader/REPORT.md
 - Explorations log — DONE, live at https://ososcience.duckdns.org/en/explorations/ (17 explorations)
-- M1 clean-up (stale numbering, levels grid, garbled costs) — running
+- M1 clean-up + light/dark audit — DONE (ac7c76d, 942c98d)
 
 ## Principle
 Reuse first, then fork and extend, then build new (author, 2026-12-09). If there is nothing else to do, translate.
@@ -21,7 +21,7 @@ Reuse first, then fork and extend, then build new (author, 2026-12-09). If there
 6. Fable check of the night's work against the author's direction before the author wakes; summary at the top of this file.
 
 ## Added by the author (2026-12-10)
-- Q&A and FAQ design — DONE (docs/QA.md); next: build its first slice (local) after the new site is live. Pol.is trial with an OSOS connector (trial/polis/) — running.
+- Q&A and FAQ design — DONE (docs/QA.md); next: build its first slice (local) after the new site is live. Pol.is trial — DONE (trial/polis/REPORT.md): self-hosted 2.53.2, simulated conversation with 3 opinion groups, connector export/embed prototype; local until the author approves a public write path.
 - Light and dark themes, always both (DESIGN rule 13): audit every surface (wiki, Explorer, reader trial, SVGs) and fix after M1.
 
 ## For the author

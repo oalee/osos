@@ -100,6 +100,13 @@ See also: [the initial plan](/provenance/initial-plan.md) and [the author's inst
 | 2026-12-09T22:43:31 | task | MediaWiki trial for wiki layer | sonnet | [41-mediawiki-trial-for-wiki-layer.md](/provenance/prompts/41-mediawiki-trial-for-wiki-layer.md) |
 | 2026-12-09T22:44:25 | task | Custom reader trial | sonnet | [42-custom-reader-trial.md](/provenance/prompts/42-custom-reader-trial.md) |
 | 2026-12-09T22:44:36 | task | Explorations log records | opus | [43-explorations-log-records.md](/provenance/prompts/43-explorations-log-records.md) |
+| 2026-12-09T22:57:22 | task | M1: clean up stale content | sonnet | [44-m1-clean-up-stale-content.md](/provenance/prompts/44-m1-clean-up-stale-content.md) |
+| 2026-12-09T23:01:14 | task | Pol.is local trial + connector | sonnet | [45-pol-is-local-trial-connector.md](/provenance/prompts/45-pol-is-local-trial-connector.md) |
+| 2026-12-09T23:01:25 | task | Opus: Q&A design and prototype plan | opus | [46-opus-q-a-design-and-prototype-plan.md](/provenance/prompts/46-opus-q-a-design-and-prototype-plan.md) |
+| 2026-12-09T23:01:41 | follow-up | Include FAQ in Q&A design | (same worker) | [46-followup-1.md](/provenance/prompts/46-followup-1.md) |
+| 2026-12-09T23:02:54 | task | M1 finish + light/dark audit | sonnet | [47-m1-finish-light-dark-audit.md](/provenance/prompts/47-m1-finish-light-dark-audit.md) |
+| 2026-12-09T23:03:33 | task | Replace site with new reader | sonnet | [48-replace-site-with-new-reader.md](/provenance/prompts/48-replace-site-with-new-reader.md) |
+| 2026-12-09T23:20:51 | follow-up | Keep credentials out of tracked files | (same worker) | [45-followup-1.md](/provenance/prompts/45-followup-1.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 

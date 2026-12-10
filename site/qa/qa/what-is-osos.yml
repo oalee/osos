@@ -1,0 +1,38 @@
+# Question qa/what-is-osos. AI draft written 2026-12-10 only from existing OSOS pages; no person has checked it.
+id: what-is-osos
+scope: qa
+kind: question
+type: explanation
+status: drafted
+audience: general
+title: "What is OSOS?"
+asked: 2026-12-10
+asked_by: "seed question for the OSOS FAQ (no reader asked it yet)"
+asks_about: [osos]
+answers:
+  - id: A1
+    status: ai-draft
+    made_by: "AI: claude-sonnet-5-5"
+    prompt: "pending: the brief of this seed run is not yet saved in provenance/prompts/"
+    checked_by: null
+    checked_on: null
+    short: "OSOS is open science put into practice. It is open itself: every page, paper, decision and line of code has a public history. If you find an error, it can be corrected, and the correction is recorded for everyone to see."
+    full: |
+      OSOS is open science put into practice. It is open itself: every page, paper, decision and line of code has a public history. If you find an error, it can be corrected, and the correction is recorded for everyone to see [C1].
+
+      The goal behind it is accessible knowledge: knowledge that anyone can reach, understand, check and improve [C2].
+
+      OSOS is still being tested. Its pages are written with AI and are not reviewed by a person unless a page says so (see the question about review).
+    claims:
+      - id: C1
+        statement: "OSOS describes itself as open science put into practice, open itself: every page, paper, decision and line of code has a public history, and corrections are recorded for everyone to see."
+        source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site/index.md"
+        source_title: "OSOS front page text (site/index.md, in the public Git record)"
+        quote: "OSOS is open science, put into practice. It is open itself: every page, paper, decision and line of code has a public history."
+      - id: C2
+        statement: "Everything in OSOS serves one goal: knowledge that anyone can reach, understand, check and improve."
+        source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"
+        source_title: "OSOS design document, section 0 (public Git record)"
+        quote: "Everything in OSOS serves one goal: knowledge that anyone can reach, understand, check and improve."
+history:
+  - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}

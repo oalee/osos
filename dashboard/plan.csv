@@ -45,6 +45,12 @@ y2,5 Next cycle,"Related project: AI video explanations with audio (proposal, co
 y3,5 Next cycle,Replace level tabs and Learn view with better UX; images only when they help learning,Done,Level tabs and Learn view retired; basics path science → open science → open source → why both
 y4,5 Next cycle,Vision rewrite: everyone can learn; deliberative democracy R&D; plain-language constitution; democratic social media idea,Done,"Vision rewritten, no images"
 y5,5 Next cycle,"Three views of the same content: wiki (public), git (coders), academic (papers)",In progress,"Wiki (read), Git (source), Explorer app (explore)"
-y6,5 Next cycle,"Projects as related peers: platform, collaborative editor, video, explaining propaganda, WLF paper",In progress,"Projects found via topics and search, not listed (Explorer update building)"
+y6,5 Next cycle,"Projects as related peers: platform, collaborative editor, video, explaining propaganda, WLF paper",Done,Projects page short; find in Explore by topic and search
 y7,5 Next cycle,"Financial transparency: public cost ledger per project (subscription, server, hours × rate), author as funder",To do,Finance ledger: needs your hourly rate and currency
-y8,5 Next cycle,"Explorer: high-level map with click-to-expand, version timeline with play, find projects by topic and search",In progress,Fixing a crash caused by the new data first
+y8,5 Next cycle,"Explorer: high-level map with click-to-expand, version timeline with play, find projects by topic and search",Done,"Semantic zoom, timeline play, find projects; light/dark toggle"
+z1,6 Overnight,New reader is the public site (Astro over MyST content),Done,"All old URLs work, 0 broken links"
+z2,6 Overnight,Clean-up M1 and light/dark for every surface,Done,Contrast passes in both themes
+z3,6 Overnight,"Trials: MediaWiki, custom reader, Pol.is",Done,Reports in docs/trials and trial/; public editing awaits author
+z4,6 Overnight,Explorations log,Done,17 explorations live
+z5,6 Overnight,"Questions and answers, and FAQ: first slice",In progress,Static Q&A and FAQ pages from records; no public sending yet
+z6,6 Overnight,"Translations: reuse Wikipedia language versions, then AI pipeline",To do,English first

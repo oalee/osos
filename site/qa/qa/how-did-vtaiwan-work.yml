@@ -1,0 +1,59 @@
+# Question qa/how-did-vtaiwan-work. AI draft written 2026-12-10; no person has checked it.
+id: how-did-vtaiwan-work
+scope: qa
+kind: question
+type: fact
+status: drafted
+audience: general
+title: "How does vTaiwan work?"
+asked: 2026-12-10
+asked_by: "seed question written with the first slice (no reader asked it yet)"
+asks_about: [case/vtaiwan, topic/digital-democracy]
+answers:
+  - id: A1
+    status: ai-draft
+    made_by: "AI: claude-sonnet-5-5"
+    prompt: "pending: the brief of this seed run is not yet saved in provenance/prompts/"
+    checked_by: null
+    checked_on: null
+    short: "vTaiwan is an open consultation process in Taiwan. Citizens, experts and officials talk online and in person, in four stages. It uses the Pol.is tool to map opinions. Critics say its results are not binding."
+    full: |
+      vTaiwan is an open consultation process in Taiwan. It combines online and face-to-face discussion between citizens, experts, stakeholders and government officials, to reach rough consensus and help draft legislation [C1].
+
+      In its established form a consultation passes through four stages, starting with a proposal [C2].
+
+      It is best known for using Pol.is, software that maps groups of opinion and shows where people agree and where they divide [C3].
+
+      The main criticism is that vTaiwan has no binding power [C4]. Other observers called it a step in the right direction [C4].
+    claims:
+      - id: C1
+        statement: "vTaiwan is an open consultation process in Taiwan that combines online and face-to-face discussion to bring together citizens, experts, stakeholders and government officials to deliberate, reach rough consensus and help draft legislation."
+        source_url: "https://en.wikipedia.org/wiki/VTaiwan"
+        source_title: "vTaiwan, Wikipedia"
+        quote: "reach rough consensus and help draft legislation"
+      - id: C2
+        statement: "In its established form, vTaiwan consultations pass through four stages."
+        source_url: "https://en.wikipedia.org/wiki/VTaiwan"
+        source_title: "vTaiwan, Wikipedia"
+        quote: "vTaiwan consultations pass through four stages"
+      - id: C3
+        statement: "vTaiwan uses the opinion-mapping software Pol.is, which maps the resulting groups of opinion and shows areas of consensus and division."
+        source_url: "https://en.wikipedia.org/wiki/VTaiwan"
+        source_title: "vTaiwan, Wikipedia"
+        quote: "Pol.is maps the resulting groups of opinion, showing areas of consensus and division."
+      - id: C4
+        statement: "The main criticism of vTaiwan has been its lack of binding power."
+        source_url: "https://en.wikipedia.org/wiki/VTaiwan"
+        source_title: "vTaiwan, Wikipedia"
+        quote: "The main criticism of vTaiwan has been its lack of binding power."
+        counter_claims:
+          - id: X1
+            statement: "Beth Noveck of the GovLab described vTaiwan as a step in the right direction and more institutionalized than comparable projects elsewhere."
+            source_url: "https://en.wikipedia.org/wiki/VTaiwan"
+            source_title: "vTaiwan, Wikipedia (reporting the GovLab)"
+            raised_by: "AI draft (found while drafting)"
+            raised_on: 2026-12-10
+            status: open
+            reply: null
+history:
+  - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}

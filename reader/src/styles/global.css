@@ -144,3 +144,28 @@ dl.fields dt { font-weight:700; margin-top:.7rem; } dl.fields dd { margin:0; }
 @media (min-width:761px) { .mobsub { display:none !important; } }
 @media (max-width:480px) { .tiles { grid-template-columns:1fr; } .hsearch { order:3; flex-basis:100%; max-width:none; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } }
+/* questions and answers (docs/QA.md) */
+.qbadge { display:inline-block; font-size:.78rem; font-weight:700; padding:.12rem .6rem; border-radius:99px; border:1px solid currentColor; vertical-align:middle; }
+.qbadge.draft { background:var(--warnbg); color:var(--warn); } .qbadge.ok { background:var(--okbg); color:var(--ok); }
+.qline { margin:.3rem 0 .6rem; }
+.seg { display:inline-flex; align-items:center; gap:.3rem; } .seg .seglab { font-size:.8rem; color:var(--mute); margin-inline-end:.2rem; }
+.seg button[aria-pressed="true"] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+.shortans { background:var(--surface); border:1px solid var(--line); border-inline-start:5px solid var(--accent); border-radius:var(--r); padding:.2rem 1.1rem .6rem; margin:.8rem 0; }
+.shortans h2 { margin-top:.8rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--mute); }
+.lead { font-size:1.15rem; line-height:1.5; margin:.2rem 0; }
+.draftnote { font-size:.9rem; background:var(--warnbg); color:var(--warn); border-radius:6px; padding:.4rem .7rem; margin:.6rem 0 .2rem; }
+#full-answer[hidden] { display:none; }
+sup .cref { text-decoration:none; font-weight:700; padding:0 .1rem; }
+.claim { border:1px solid var(--line); background:var(--surface); border-radius:var(--r); padding:.1rem 1rem .6rem; margin:.9rem 0; }
+.claim h3 { font-size:1rem; margin:.8rem 0 .3rem; text-transform:none; letter-spacing:0; color:var(--ink); line-height:1.4; }
+.claim .cid { display:inline-block; background:var(--soft); border-radius:6px; padding:0 .45rem; margin-inline-end:.3rem; font-size:.85rem; }
+.claim .src { margin:.2rem 0; font-size:.92rem; overflow-wrap:anywhere; }
+.claim blockquote.qt { margin:.4rem 0; padding:.2rem .8rem; border-inline-start:4px solid var(--line); font-size:.9rem; }
+.claim .cc .con { font-size:.9rem; margin:.3rem 0; } .claim .cc .cc-open { border-color:var(--bad); } .claim .cc .cc-addressed { border-color:var(--warn); } .claim .cc .cc-accepted { border-color:var(--ok); }
+.qlist { list-style:none; padding:0; } .qlist li { padding:.55rem 0; border-top:1px solid var(--line); } .qlist small { display:block; margin-top:.15rem; }
+.faqitem { border:1px solid var(--line); background:var(--surface); border-radius:var(--r); padding:.1rem 1.1rem .7rem; margin:1rem 0; }
+.faqitem h2 { margin:.8rem 0 .3rem; font-size:1.2rem; } .faqitem h2 a { color:var(--ink); }
+ol.steps li { margin:.7rem 0; }
+.askrow { padding:.6rem .9rem; border-top:1px solid var(--line); font-size:.9rem; }
+.cq .qlist { margin:.3rem 0; }
+@media (max-width:760px) { .lead { font-size:1.08rem; } }
