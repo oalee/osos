@@ -169,9 +169,10 @@
  {
   "time": "2026-12-10T19:20:55+01:00",
   "who": "builder-editor",
-  "status": "running",
+  "status": "closed",
   "ticket": "j4",
-  "what": "writing editor service"
+  "what": "writing editor service",
+  "ended": "2026-12-10T19:40:00+01:00"
  },
  {
   "time": "2026-12-10T19:28:30+01:00",
@@ -179,5 +180,20 @@
   "status": "done",
   "ticket": "O-011",
   "what": "P4 best (animated diagrams + Kokoro + Whisper captions) built; added to O-011"
+ },
+ {
+  "time": "2026-12-10T19:40:00+01:00",
+  "who": "builder-editor",
+  "status": "done",
+  "ticket": "j4",
+  "what": "Writing editor built: editor/ service on 127.0.0.1:8130 (Source + Rich text, CriticMarkup comments and suggestions, commits with names, history, merge), tools/strip_critic.py"
+ },
+ {
+  "time": "2026-12-10T19:40:29+01:00",
+  "who": "builder-editor",
+  "status": "done",
+  "ticket": "j4",
+  "what": "Writing editor: Source + Rich text, comments and suggestions in Git, history, merge",
+  "link": "http://127.0.0.1:8130/"
  }
 ]

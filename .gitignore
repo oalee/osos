@@ -56,3 +56,4 @@ video/out/*.mp4
 video/out/*.wav
 video/out/*.webm
 video/out/work/
+/editor/static/app.js

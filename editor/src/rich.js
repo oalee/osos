@@ -83,51 +83,69 @@ function markDeleted(tr, from, to, schema) {
   remove.reverse().forEach(([s, e]) => tr.delete(s, e));
   return tr;
 }
+function suggestInsert(view, text) {
+  const { schema } = view.state;
+  const { from, to } = view.state.selection;
+  const tr = view.state.tr;
+  let at = from;
+  if (from !== to) { markDeleted(tr, from, to, schema); at = to; }
+  tr.insert(at, schema.text(text, [schema.marks.suggestAdd.create()]));
+  tr.setSelection(TextSelection.create(tr.doc, at + text.length));
+  view.dispatch(tr.scrollIntoView());
+  return true;
+}
+function suggestDelete(view, back) {
+  const { state } = view; const { schema } = state; const sel = state.selection;
+  const tr = state.tr;
+  if (!sel.empty) {
+    markDeleted(tr, sel.from, sel.to, schema);
+    tr.setSelection(TextSelection.create(tr.doc, Math.min(sel.from, tr.doc.content.size)));
+    view.dispatch(tr); return true;
+  }
+  let pos = sel.from;
+  const ok = (p) => p >= 0 && p <= state.doc.content.size;
+  const isDel = (a, b) => state.doc.rangeHasMark(a, b, schema.marks.suggestDel);
+  for (let guard = 0; guard < 5000; guard++) {
+    const a = back ? pos - 1 : pos, b = back ? pos : pos + 1;
+    if (!ok(a) || !ok(b)) return false;
+    const $a = state.doc.resolve(a), $b = state.doc.resolve(b);
+    if (!$a.parent.isTextblock || $a.parent !== $b.parent) return false; // joining blocks is not tracked
+    if (isDel(a, b)) { pos = back ? a : b; continue; }
+    const before = tr.doc.content.size;
+    markDeleted(tr, a, b, schema);
+    const removed = before - tr.doc.content.size; // an own suggestion is really removed
+    const np = back ? a : (removed ? a : b);
+    tr.setSelection(TextSelection.create(tr.doc, Math.max(0, Math.min(np, tr.doc.content.size))));
+    view.dispatch(tr); return true;
+  }
+  return false;
+}
 function suggestPlugin(getMode) {
   return new Plugin({
     props: {
-      handleTextInput(view, from, to, text) {
-        if (!getMode()) return false;
-        const { schema } = view.state;
-        const tr = view.state.tr;
-        let at = from;
-        if (from !== to) { markDeleted(tr, from, to, schema); at = to; }
-        tr.insert(at, schema.text(text, [schema.marks.suggestAdd.create()]));
-        tr.setSelection(TextSelection.create(tr.doc, at + text.length));
-        view.dispatch(tr);
-        return true;
+      handleDOMEvents: {
+        beforeinput(view, ev) {
+          if (!getMode() || ev.isComposing) return false;
+          let done = false;
+          if ((ev.inputType === 'insertText' || ev.inputType === 'insertReplacementText') && ev.data) done = suggestInsert(view, ev.data);
+          else if (ev.inputType === 'insertParagraph' || ev.inputType === 'insertLineBreak') return false;
+          else if (ev.inputType === 'deleteContentBackward') done = suggestDelete(view, true);
+          else if (ev.inputType === 'deleteContentForward') done = suggestDelete(view, false);
+          else if (ev.inputType === 'deleteByCut') done = suggestDelete(view, true);
+          if (done) ev.preventDefault();
+          return done;
+        },
+      },
+      handleKeyDown(view, ev) {
+        if (!getMode() || ev.ctrlKey || ev.metaKey || ev.altKey || ev.isComposing) return false;
+        if (ev.key === 'Backspace') return suggestDelete(view, true);
+        if (ev.key === 'Delete') return suggestDelete(view, false);
+        return false;
       },
       handlePaste(view, ev) {
         if (!getMode()) return false;
         const text = ev.clipboardData && ev.clipboardData.getData('text/plain');
-        if (!text) return false;
-        return this.handleTextInput(view, view.state.selection.from, view.state.selection.to, text);
-      },
-      handleKeyDown(view, ev) {
-        if (!getMode() || (ev.key !== 'Backspace' && ev.key !== 'Delete') || ev.ctrlKey || ev.metaKey) return false;
-        const { state } = view; const { schema } = state; const sel = state.selection;
-        const tr = state.tr;
-        if (!sel.empty) {
-          markDeleted(tr, sel.from, sel.to, schema);
-          tr.setSelection(TextSelection.create(tr.doc, Math.min(sel.from, tr.doc.content.size)));
-          view.dispatch(tr); return true;
-        }
-        const back = ev.key === 'Backspace';
-        let pos = sel.from;
-        const ok = (p) => p >= 0 && p <= state.doc.content.size;
-        const isDel = (a, b) => state.doc.rangeHasMark(a, b, schema.marks.suggestDel);
-        for (let guard = 0; guard < 5000; guard++) {
-          const a = back ? pos - 1 : pos, b = back ? pos : pos + 1;
-          if (!ok(a) || !ok(b)) return false;
-          const $a = state.doc.resolve(a), $b = state.doc.resolve(b);
-          if (!$a.parent.isTextblock || $a.parent !== $b.parent) return false; // joining blocks is not tracked
-          if (isDel(a, b)) { pos = back ? a : b; continue; }
-          markDeleted(tr, a, b, schema);
-          const np = back ? a : (tr.doc.nodeSize === state.doc.nodeSize ? b : a);
-          tr.setSelection(TextSelection.create(tr.doc, Math.max(0, Math.min(np, tr.doc.content.size))));
-          view.dispatch(tr); return true;
-        }
-        return false;
+        return text ? suggestInsert(view, text) : false;
       },
     },
   });

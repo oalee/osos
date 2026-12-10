@@ -22,7 +22,7 @@ export function protect(body) {
   const pushBoth = (s, m) => { S.push(s); M.push(m); };
   const pushRaw = (block) => {
     const id = raws.length; raws.push({ kind: 'b', text: block });
-    if (S.length && S[S.length - 1].trim() !== '') pushBoth('', '');
+    if (S.length && S[S.length - 1].trim() !== '') pushBoth('⟦-⟧', '');
     pushBoth(`⟦b:${id}⟧`, `<div data-rawb="${id}" data-text="${encAttr(block)}"></div>`);
     needBlank = true;
   };
@@ -47,6 +47,10 @@ export function protect(body) {
       }
       if (!stack.length) { pushRaw(lines.slice(i, j).join('\n')); i = j; continue; }
     }
+    if (/^<!--/.test(l)) {
+      let j = i; while (j < lines.length && !/-->/.test(lines[j])) j++;
+      if (j < lines.length) { pushRaw(lines.slice(i, j + 1).join('\n')); i = j + 1; continue; }
+    }
     if (/^\s*\$\$/.test(l)) {
       let j = i;
       if (!/^\s*\$\$[\s\S]*\$\$\s*$/.test(l)) { j = i + 1; while (j < lines.length && !/\$\$/.test(lines[j])) j++; }
@@ -62,7 +66,7 @@ export function protect(body) {
       s += `⟦i:${id}⟧`; mm += `<span data-rawi="${id}" data-text="${encAttr(r[0])}"></span>`;
     }
     s += l.slice(pos); mm += l.slice(pos);
-    if (needBlank && l.trim() !== '') pushBoth('', '');
+    if (needBlank && l.trim() !== '') pushBoth('⟦-⟧', '');
     needBlank = false;
     pushBoth(s, mm); i++;
   }
@@ -71,7 +75,7 @@ export function protect(body) {
 }
 
 export function expand(text, raws) {
-  return text.replace(/⟦[bi]:(\d+)⟧/g, (_, n) => (raws[+n] ? raws[+n].text : ''));
+  return text.replace(/⟦-⟧\n/g, '').replace(/⟦[bi]:(\d+)⟧/g, (_, n) => (raws[+n] ? raws[+n].text : ''));
 }
 
 /** Top-level blocks of `pre` (with the placeholder lines) using markdown-it line maps. */
@@ -85,7 +89,7 @@ export function splitBlocks(preS, htmlForMap) {
   starts.forEach((s, k) => {
     const e = k + 1 < starts.length ? starts[k + 1] : lines.length;
     const t = chunk(s, e);
-    const body = t.replace(/\s+$/, '');
+    const body = t.replace(/(?:\s|⟦-⟧)+$/, '');
     blocks.push({ body, trail: t.slice(body.length) });
   });
   return { prefix, blocks };
@@ -114,12 +118,14 @@ export function patchBlock(S, nOld, nNew) {
   let p = 0; while (p < nOld.length && p < nNew.length && nOld[p] === nNew[p]) p++;
   let s = 0; while (s < nOld.length - p && s < nNew.length - p && nOld[nOld.length - 1 - s] === nNew[nNew.length - 1 - s]) s++;
   const oldMid = nOld.slice(p, nOld.length - s), newMid = nNew.slice(p, nNew.length - s);
-  const A = nOld.slice(Math.max(0, p - 40), p), B = nOld.slice(nOld.length - s, nOld.length - s + 40);
-  const ia = A ? S.indexOf(A) : 0;
-  if (ia < 0) return nNew;
-  const from = ia + A.length;
+  // anchors: text right before / after the change that is free of escapes, so it can be found in S
+  const pick = (get, find) => { for (const n of [40, 24, 12, 6]) { const x = get(n); if (!x.includes('\\') && find(x) >= 0) return x; } return null; };
+  const A = p === 0 ? '' : pick((n) => nOld.slice(Math.max(0, p - n), p), (x) => S.indexOf(x));
+  if (A === null) return nNew;
+  const from = A ? S.indexOf(A) + A.length : 0;
+  const B = s === 0 ? '' : pick((n) => nOld.slice(nOld.length - s, nOld.length - s + n), (x) => S.indexOf(x, from));
+  if (B === null) return nNew;
   const ib = B ? S.indexOf(B, from) : S.length;
-  if (ib < 0) return nNew;
   const strip = (x) => x.replace(/[\\\s]/g, '');
   if (strip(S.slice(from, ib)) !== strip(oldMid)) return nNew;
   return S.slice(0, from) + newMid + S.slice(ib);

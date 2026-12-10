@@ -76,9 +76,9 @@
     - No live typing together at first
     - Rich text must leave special blocks untouched
     - Own code to maintain
-    state: idea
-    url: null
-    screenshot: null
+    state: ready
+    url: http://127.0.0.1:8130/
+    screenshot: editor-rich-light.png
   - id: overleaf-docmost
     name: Overleaf plus Docmost with Git sync
     summary: The two installed tools, each with a sync script into the project folder.

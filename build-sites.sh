@@ -40,6 +40,8 @@ i18n i18n/i18n.py lint              # English -> PO -> English must be lossless
 # 2. work trees: English as is, Farsi = English + PO (fallback to English where untranslated or fuzzy)
 rm -rf "$WORK"
 i18n i18n/i18n.py build
+# 2b. review markup (CriticMarkup comments and suggestions from the editor) never reaches public pages: comments removed, pending suggestions rejected
+python3 "$ROOT/tools/strip_critic.py" "$WORK/en" "$WORK/fa"
 
 # 3. builds
 myst "$WORK/en" /en

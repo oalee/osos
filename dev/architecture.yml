@@ -100,6 +100,9 @@ nodes:
   url: http://127.0.0.1:8099
   url_label: Editor comparison (local)
   links:
+  - label: Edit
+    url: http://127.0.0.1:8130/
+    kind: trial
   - label: Editor comparison (bake-off)
     url: http://127.0.0.1:8099
     kind: trial
