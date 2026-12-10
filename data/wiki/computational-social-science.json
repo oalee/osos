@@ -41,5 +41,52 @@
   },
   "extract": "Computational social science is an interdisciplinary academic sub-field concerned with computational approaches to the social sciences.\nThis means that computers are used to model, simulate, and analyze social phenomena. \nIt has been applied in areas such as computational economics, computational sociology, computational media analysis, cliodynamics, culturomics, nonprofit studies.\nIt focuses on investigating social and behavioral relationships and interactions using data science approaches, network analysis, social simulation and studies using interactive systems.",
   "extract_html": "<p><b>Computational social science</b> is an interdisciplinary academic sub-field concerned with computational approaches to the social sciences.\nThis means that computers are used to model, simulate, and analyze social phenomena. \nIt has been applied in areas such as computational economics, computational sociology, computational media analysis, cliodynamics, culturomics, nonprofit studies.\nIt focuses on investigating social and behavioral relationships and interactions using data science approaches, network analysis, social simulation and studies using interactive systems.</p>"
+ },
+ "langs": {
+  "fetched": "2026-12-10T00:06:21Z",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=langlinks&revids=1385851826",
+  "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+  "codes": [
+   "ar",
+   "az",
+   "de",
+   "fa",
+   "hu",
+   "ja",
+   "ko",
+   "nl",
+   "pt",
+   "ru",
+   "tr",
+   "yue",
+   "zh"
+  ],
+  "count": 13,
+  "links": {
+   "ar": "حوسبة العلوم الاجتماعية",
+   "az": "Hesablama sosial elmləri",
+   "de": "Computational Social Science",
+   "fa": "علوم اجتماعی محاسباتی",
+   "hu": "Számítógépes társadalomtudomány",
+   "ja": "計算社会科学",
+   "ko": "계산사회과학",
+   "nl": "Computational social science",
+   "pt": "Ciência social computacional",
+   "ru": "Вычислительные социальные науки",
+   "tr": "Hesaplamalı sosyal bilimler",
+   "yue": "運算社會科學",
+   "zh": "計算社會科學"
+  },
+  "fa": {
+   "title": "علوم اجتماعی محاسباتی",
+   "url": "https://fa.wikipedia.org/wiki/%D8%B9%D9%84%D9%88%D9%85_%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C_%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%DB%8C",
+   "revision": "44274356",
+   "timestamp": "2026-08-26T18:11:55Z",
+   "extract": "علوم اجتماعی محاسباتی به زیرشاخه‌های دانشگاهی مربوط به رویکردهای محاسباتی علوم اجتماعی اشاره دارد. این بدان معنی است که از کامپیوترها برای مدلسازی، شبیه‌سازی و تحلیل پدیده‌های اجتماعی استفاده می‌شود. زمینه‌ها شامل اقتصاد محاسباتی، جامعه‌شناسی محاسباتی، کلیودینامیک، فرهنگ‌شناسی و تحلیل خودکار مطالب در رسانه‌های اجتماعی و سنتی است. در این تحقیق به بررسی روابط و تعاملات اجتماعی و رفتاری از طریق شبیه‌سازی اجتماعی، مدلسازی، تحلیل شبکه و تحلیل رسانه تمرکز می‌شود.",
+   "lang": "fa",
+   "dir": "rtl",
+   "history": "https://fa.wikipedia.org/w/index.php?title=%D8%B9%D9%84%D9%88%D9%85_%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C_%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%DB%8C&action=history",
+   "fetched": "2026-12-10T00:06:21Z"
+  }
  }
 }

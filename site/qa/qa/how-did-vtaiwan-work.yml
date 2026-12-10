@@ -13,7 +13,7 @@ answers:
   - id: A1
     status: ai-draft
     made_by: "AI: claude-sonnet-5-5"
-    prompt: "pending: the brief of this seed run is not yet saved in provenance/prompts/"
+    prompt: "provenance/prompts/49-q-a-and-faq-first-slice.md"
     checked_by: null
     checked_on: null
     short: "vTaiwan is an open consultation process in Taiwan. Citizens, experts and officials talk online and in person, in four stages. It uses the Pol.is tool to map opinions. Critics say its results are not binding."

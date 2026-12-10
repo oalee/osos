@@ -41,5 +41,54 @@
   },
   "extract": "\nCivic technology, or civic tech, is the idea of using technology to enhance the relationship between people and government through software for communication, decision-making, service delivery, and political processes. It includes information and communications technology supporting government with software built by community-led teams of volunteers, nonprofits, consultants, and private companies as well as embedded tech teams working within government.",
   "extract_html": "<p>\n<b>Civic technology</b>, or <b>civic tech</b>, is the idea of using technology to enhance the relationship between people and government through software for communication, decision-making, service delivery, and political processes. It includes information and communications technology supporting government with software built by community-led teams of volunteers, nonprofits, consultants, and private companies as well as embedded tech teams working within government.</p>"
+ },
+ "langs": {
+  "fetched": "2026-12-10T00:06:04Z",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=langlinks&revids=1390297646",
+  "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+  "codes": [
+   "ar",
+   "az",
+   "de",
+   "es",
+   "fa",
+   "fi",
+   "fr",
+   "ja",
+   "ko",
+   "pl",
+   "sq",
+   "tg",
+   "tr",
+   "zh"
+  ],
+  "count": 14,
+  "links": {
+   "ar": "تكنولوجيا مدنية",
+   "az": "Vətəndaş texnologiyası",
+   "de": "Civic Technology",
+   "es": "Tecnología cívica",
+   "fa": "فناوری شهروندی",
+   "fi": "Kansalaisteknologia",
+   "fr": "Technologie civique",
+   "ja": "シビックテック",
+   "ko": "시민 기술",
+   "pl": "Civic technology",
+   "sq": "Teknologjia civile",
+   "tg": "Фанноварии шаҳрвандӣ",
+   "tr": "Sivil teknoloji",
+   "zh": "公民科技"
+  },
+  "fa": {
+   "title": "فناوری شهروندی",
+   "url": "https://fa.wikipedia.org/wiki/%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C_%D8%B4%D9%87%D8%B1%D9%88%D9%86%D8%AF%DB%8C",
+   "revision": "44987225",
+   "timestamp": "2026-11-16T12:33:43Z",
+   "extract": "فناوری شهروندی نوعی فناوری است که مداخله یا مشارکت مردم در توسعه قوی‌تر را ممکن می‌سازد، ارتباطات شهروندان را تقویت می‌کند، زیرساخت دولت را بهبود می‌بخشد و معمولاً صلاح عمومی را در نظر می‌گیرد. این فناوری شامل نرم‌افزارهای کاربردی شهروندی و پلتفرم‌هایی می‌شود که از نهادها و موسسات دولتی پشتیبانی می‌کنند و دیگر نرم‌افزارهایی که دستیابی به این اهداف را ممکن می‌سازند.",
+   "lang": "fa",
+   "dir": "rtl",
+   "history": "https://fa.wikipedia.org/w/index.php?title=%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C_%D8%B4%D9%87%D8%B1%D9%88%D9%86%D8%AF%DB%8C&action=history",
+   "fetched": "2026-12-10T00:06:04Z"
+  }
  }
 }

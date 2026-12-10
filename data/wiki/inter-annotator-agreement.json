@@ -41,5 +41,50 @@
   },
   "extract": "In statistics, inter-rater reliability is the degree of agreement among independent observers who rate, code, or assess the same phenomenon.",
   "extract_html": "<p>In statistics, <b>inter-rater reliability</b> is the degree of agreement among independent observers who rate, code, or assess the same phenomenon.</p>"
+ },
+ "langs": {
+  "fetched": "2026-12-10T00:07:33Z",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=langlinks&revids=1390318076",
+  "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+  "codes": [
+   "ar",
+   "de",
+   "eu",
+   "fa",
+   "fr",
+   "hu",
+   "nb",
+   "pt",
+   "tr",
+   "uz",
+   "yue",
+   "zh"
+  ],
+  "count": 12,
+  "links": {
+   "ar": "موثوقية المقيمين",
+   "de": "Interrater-Reliabilität",
+   "eu": "Adostasun neurri",
+   "fa": "پایایی بین‌ارزیاب",
+   "fr": "Concordance inter-juges",
+   "hu": "Megítélők közötti megbízhatóság",
+   "nb": "Interobservatørsamsvar",
+   "pt": "Concordância entre avaliadores",
+   "tr": "Değerleyici güvenebilirliği",
+   "uz": "Baholovchilar orasidagi ishonchlilik",
+   "yue": "評分者間信度",
+   "zh": "評分者間信度"
+  },
+  "fa": {
+   "title": "پایایی بین‌ارزیاب",
+   "url": "https://fa.wikipedia.org/wiki/%D9%BE%D8%A7%DB%8C%D8%A7%DB%8C%DB%8C_%D8%A8%DB%8C%D9%86%E2%80%8C%D8%A7%D8%B1%D8%B2%DB%8C%D8%A7%D8%A8",
+   "revision": "40824975",
+   "timestamp": "2024-12-23T16:39:50Z",
+   "extract": "در آمار، پایایی بین ارزیاب میزان توافق بین ناظران مستقل برای نرخ، کد، یا ارزیابی همان پدیده است.",
+   "lang": "fa",
+   "dir": "rtl",
+   "history": "https://fa.wikipedia.org/w/index.php?title=%D9%BE%D8%A7%DB%8C%D8%A7%DB%8C%DB%8C_%D8%A8%DB%8C%D9%86%E2%80%8C%D8%A7%D8%B1%D8%B2%DB%8C%D8%A7%D8%A8&action=history",
+   "fetched": "2026-12-10T00:07:33Z"
+  }
  }
 }

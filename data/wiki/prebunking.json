@@ -41,5 +41,50 @@
   },
   "extract": "Inoculation theory is a social psychological/communication theory that explains how an attitude or belief can be made resistant to persuasion or influence, in analogy to how a body gains resistance to disease. The theory uses medical inoculation as its explanatory analogy but instead of applying it to disease, it is used to discuss attitudes and other positions, like opinions, values, and beliefs. It has applicability to public campaigns targeting misinformation and fake news, but it is not limited to misinformation and fake news.",
   "extract_html": "<p><b>Inoculation theory</b> is a social psychological/communication theory that explains how an attitude or belief can be made resistant to persuasion or influence, in analogy to how a body gains resistance to disease. The theory uses medical inoculation as its explanatory analogy but instead of applying it to disease, it is used to discuss attitudes and other positions, like opinions, values, and beliefs. It has applicability to public campaigns targeting misinformation and fake news, but it is not limited to misinformation and fake news.</p>"
+ },
+ "langs": {
+  "fetched": "2026-12-10T00:08:54Z",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=langlinks&revids=1386467661",
+  "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+  "codes": [
+   "ar",
+   "de",
+   "el",
+   "eo",
+   "fa",
+   "fr",
+   "he",
+   "id",
+   "ko",
+   "nl",
+   "sr",
+   "zh"
+  ],
+  "count": 12,
+  "links": {
+   "ar": "نظرية التحصين",
+   "de": "Inokulationstheorie",
+   "el": "Θεωρία του Εμβολιασμού (πολιτική)",
+   "eo": "Psikologia inokula teorio",
+   "fa": "نظریه مایه‌کوبی",
+   "fr": "Inoculation psychologique",
+   "he": "חיסון עמדות",
+   "id": "Intervensi inokulasi",
+   "ko": "접종 이론",
+   "nl": "Inentingstheorie",
+   "sr": "Теорија инокулације",
+   "zh": "免疫理論"
+  },
+  "fa": {
+   "title": "نظریه مایه‌کوبی",
+   "url": "https://fa.wikipedia.org/wiki/%D9%86%D8%B8%D8%B1%DB%8C%D9%87_%D9%85%D8%A7%DB%8C%D9%87%E2%80%8C%DA%A9%D9%88%D8%A8%DB%8C",
+   "revision": "45101109",
+   "timestamp": "2026-12-01T12:03:03Z",
+   "extract": "نظریه مایه‌کوبی، یک نظریه روان‌شناسی اجتماعی / ارتباطی است که بیان می‌کند چگونه می‌توان یک نگرش یا باور را در برابر اقناع یا نفوذ مقاوم کرد، شبیه با چگونگی مقاومت بدن در برابر بیماری. این نظریه از مایه‌کوبی پزشکی به عنوان قیاس توضیحی خود استفاده می‌کند، اما به جای اعمال آن بر بیماری، از آن برای گفتگو در مورد رویکردها و سایر مواضع، مانند نظرها، ارزش‌ها و باورها، استفاده می‌کند. این نظریه در مورد کمپین‌های عمومی که داده‌ها نادرست و اخبار جعلی را هدف قرار می‌دهند، کاربرد دارد، اما محدود به داده‌ها نادرست و اخبار جعلی نیست.",
+   "lang": "fa",
+   "dir": "rtl",
+   "history": "https://fa.wikipedia.org/w/index.php?title=%D9%86%D8%B8%D8%B1%DB%8C%D9%87_%D9%85%D8%A7%DB%8C%D9%87%E2%80%8C%DA%A9%D9%88%D8%A8%DB%8C&action=history",
+   "fetched": "2026-12-10T00:08:54Z"
+  }
  }
 }

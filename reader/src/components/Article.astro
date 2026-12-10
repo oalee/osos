@@ -5,7 +5,7 @@
 import Base from '../layouts/Base.astro';
 import Search from './Search.astro';
 import QaBits from './QaBits.astro';
-import { questionsAbout, KIND_LABEL, groups, argumentsOf, timelineOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, projectOf } from '../lib/data.mjs';
+import { questionsAbout, KIND_LABEL, groups, argumentsOf, timelineOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, projectOf, wikiLangs, wikiLangList } from '../lib/data.mjs';
 import { ui, isFallback } from '../lib/ui.mjs';
 const { p, it = null, lang = 'en', path, slug = null } = Astro.props;
 const T = ui(lang);
@@ -51,6 +51,10 @@ const kindLabel = it ? KIND_LABEL[it.kind] : null;
 const proj = it ? projectOf(it) : null;
 const mapHref = it ? mapUrl(it) : null;
 const title = p.title;
+// Wikipedia's own language versions of a wiki topic (reuse first, DESIGN section 11): Farsi lead on /fa/, languages line on /en/
+const wl = it?.kind === 'topic' && slug && slug.startsWith('wiki-') ? wikiLangs(slug.slice(5)) : null;
+const wfa = lang === 'fa' && wl ? wl.fa : null;
+const wlist = lang === 'en' && wl ? wikiLangList(wl) : [];
 const labels = { plain: T.plain, standard: T.standard, expert: T.expert, short: T.short, full: T.full, reading: T.reading };
 const pfKind = it ? it.kind : 'page';
 const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}, hist:${histHref}`;
@@ -90,7 +94,15 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
     {p.fallback && lang === 'fa' && <p class="notice" lang="en" dir="ltr">{T.fallbackNote}</p>}
     {p.headings && p.headings.length >= 6 && <details class="toc" data-pagefind-ignore><summary>{T.onThisPage}</summary><ol>{p.headings.map((h) => <li><a href={'#' + h.id}>{h.text}</a></li>)}</ol></details>}
 
-    <article id="reading" data-have={DIFFS.join(',')} data-hasshort={hasShort ? '1' : '0'}>
+    {lang === 'fa' && wl && wfa && <section class="wpfa" lang="fa" dir="rtl" aria-label="ویکی‌پدیای فارسی">
+      <p class="wphead"><b>از ویکی‌پدیای فارسی</b> <br /><span lang="en" dir="ltr" style="display:block;text-align:left">From Farsi Wikipedia</span></p>
+      <blockquote lang="fa" dir="rtl">{wfa.extract}</blockquote>
+      <p class="wpsrc">متن از <a href={wfa.url} lang="fa" dir="rtl">«{wfa.title}»</a> در ویکی‌پدیای فارسی، <a href={`https://fa.wikipedia.org/w/index.php?title=${encodeURIComponent(wfa.title.replace(/ /g, '_'))}&oldid=${wfa.revision}`}>نسخهٔ {wfa.revision}</a> (<span dir="ltr">{(wfa.timestamp || '').slice(0, 10)}</span>)، نوشتهٔ <a href={wfa.history}>مشارکت‌کنندگان ویکی‌پدیا</a>؛ بدون تغییر و نه نوشتهٔ OSOS. مجوز: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fa">CC BY-SA 4.0</a>.
+        <span class="wpen" lang="en" dir="ltr">Text from "{wfa.title}", Farsi Wikipedia, <a href={`https://fa.wikipedia.org/w/index.php?title=${encodeURIComponent(wfa.title.replace(/ /g, '_'))}&oldid=${wfa.revision}`}>revision {wfa.revision}</a> ({(wfa.timestamp || '').slice(0, 10)}), by <a href={wfa.history}>Wikipedia contributors</a>; unchanged and not written by OSOS. Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span></p>
+    </section>}
+    {lang === 'fa' && wl && !wfa && <p class="notice wpnone"><span lang="fa" dir="rtl" style="display:block">برای این موضوع مقالهٔ فارسی در ویکی‌پدیا پیدا نشد.</span><span lang="en" dir="ltr" style="display:block;text-align:left">No Farsi Wikipedia article exists for this topic{wl.count ? `; it exists in ${wl.count} other languages` : ''}.</span></p>}
+    {lang === 'fa' && wl && <p class="notice"><span lang="fa" dir="rtl" style="display:block">این بخش هنوز ترجمه نشده است. متن انگلیسی OSOS در زیر به انگلیسی می‌ماند.</span><span lang="en" dir="ltr" style="display:block;text-align:left">This part is not translated yet. The English OSOS text below stays in English.</span></p>}
+    <article id="reading" lang={lang === 'fa' && wl ? 'en' : undefined} dir={lang === 'fa' && wl ? 'ltr' : undefined} data-have={DIFFS.join(',')} data-hasshort={hasShort ? '1' : '0'}>
       {hasLead && <div set:html={leadHtml} />}
       {DIFFS.map((d) => ['full', 'short'].map((l) => (l === 'short' && versions[d].short === versions[d].full) ? null : (
         <div class="ver" data-diff={d} data-len={l} hidden={!(d === 'plain' && l === 'full')}>
@@ -103,6 +115,8 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
       {p.refsHtml && <section><h2>{T.references}</h2><Fragment set:html={p.refsHtml} /></section>}
       {p.footnotes && <section><h2>{T.footnotes}</h2><Fragment set:html={p.footnotes} /></section>}
     </article>
+    {wlist.length > 0 && <details class="wplangs" data-pagefind-ignore><summary>In other languages on Wikipedia: {wlist.length}</summary>
+      <ul>{wlist.map((x) => <li><a href={x.url} hreflang={x.code} lang={x.code}>{x.title}</a> <small>{x.name}</small></li>)}</ul></details>}
     {showReading && <noscript><style>.ver[hidden]{display:block!important}</style></noscript>}
 
     {it && <>

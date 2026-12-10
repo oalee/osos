@@ -212,3 +212,15 @@ export function projectOf(it) {
   }
   return null;
 }
+
+// ---------- Wikipedia language versions (tools/wiki_langs.py writes `langs` into data/wiki/<topic>.json)
+const WIKI_DATA = process.env.OSOS_WIKI_DATA || path.resolve(process.cwd(), '../data/wiki');
+export function wikiLangs(topic) {
+  try { return JSON.parse(fs.readFileSync(path.join(WIKI_DATA, topic + '.json'), 'utf8')).langs || null; } catch { return null; }
+}
+const langName = new Intl.DisplayNames(['en'], { type: 'language', fallback: 'code' });
+export function wikiLangList(l) {
+  const wp = (code, title) => `https://${code}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
+  return Object.entries(l?.links || {}).map(([code, title]) => { let n = code; try { n = langName.of(code) || code; } catch {} return { code, name: n, title, url: wp(code, title) }; })
+    .sort((a, b) => a.name.localeCompare(b.name));
+}

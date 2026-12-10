@@ -41,5 +41,19 @@
   },
   "extract": "Computational propaganda is the use of computational tools to distribute misleading information using social media networks. The advances in digital technologies and social media resulted in enhancement in methods of propaganda. It is characterized by automation, scalability, and anonymity.",
   "extract_html": "<p><i><b>Computational propaganda</b></i> is the use of computational tools to distribute misleading information using social media networks. The advances in digital technologies and social media resulted in enhancement in methods of propaganda. It is characterized by automation, scalability, and anonymity.</p>"
+ },
+ "langs": {
+  "fetched": "2026-12-10T00:06:20Z",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=langlinks&revids=1383453530",
+  "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+  "codes": [
+   "es",
+   "pt"
+  ],
+  "count": 2,
+  "links": {
+   "es": "Propaganda computacional",
+   "pt": "Propaganda computacional"
+  }
  }
 }

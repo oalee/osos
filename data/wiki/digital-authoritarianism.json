@@ -41,5 +41,17 @@
   },
   "extract": "Digital authoritarianism, also known as digital dictatorship, is the use of digital technologies by authoritarian regimes to monitor, control, and suppress political opposition and social dissent in both foreign and domestic populations to maintain political power and limit civil liberties. The tactics employed in the context of digital authoritarianism may include mass surveillance, including through biometric identification such as facial recognition, the implementation of internet firewalls and censorship, internet blackouts, the dissemination of disinformation campaigns, and the establishment of digital social credit systems. Although some institutions assert that this term should only be used to refer to authoritarian governments, others argue that the tools of digital authoritarianism are being adopted and implemented by governments with \"authoritarian tendencies\", including democracies.",
   "extract_html": "<p><b>Digital authoritarianism</b>, also known as <b>digital dictatorship</b>, is the use of digital technologies by authoritarian regimes to monitor, control, and suppress political opposition and social dissent in both foreign and domestic populations to maintain political power and limit civil liberties. The tactics employed in the context of digital authoritarianism may include mass surveillance, including through biometric identification such as facial recognition, the implementation of internet firewalls and censorship, internet blackouts, the dissemination of disinformation campaigns, and the establishment of digital social credit systems. Although some institutions assert that this term should only be used to refer to authoritarian governments, others argue that the tools of digital authoritarianism are being adopted and implemented by governments with \"authoritarian tendencies\", including democracies.</p>"
+ },
+ "langs": {
+  "fetched": "2026-12-10T00:06:36Z",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=langlinks&revids=1382698921",
+  "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+  "codes": [
+   "ro"
+  ],
+  "count": 1,
+  "links": {
+   "ro": "Techno-autoritarism"
+  }
  }
 }

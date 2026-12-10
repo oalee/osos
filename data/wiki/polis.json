@@ -41,5 +41,21 @@
   },
   "extract": "Polis is wiki survey software designed for large group collaborations. As a civic technology, Polis allows people to share their opinions and ideas, and its algorithm is intended to elevate ideas that can facilitate better decision-making, especially when there are lots of participants.",
   "extract_html": "<p><b>Polis</b> is wiki survey software designed for large group collaborations. As a civic technology, Polis allows people to share their opinions and ideas, and its algorithm is intended to elevate ideas that can facilitate better decision-making, especially when there are lots of participants.</p>"
+ },
+ "langs": {
+  "fetched": "2026-12-10T00:08:50Z",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=langlinks&revids=1388596658",
+  "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+  "codes": [
+   "es",
+   "fr",
+   "ja"
+  ],
+  "count": 3,
+  "links": {
+   "es": "Pol.is",
+   "fr": "Pol.is",
+   "ja": "Pol.is"
+  }
  }
 }

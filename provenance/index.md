@@ -97,3 +97,4 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T23:02:54 | task | M1 finish + light/dark audit | sonnet | [47-m1-finish-light-dark-audit.md](prompts/47-m1-finish-light-dark-audit.md) |
 | 2026-12-09T23:03:33 | task | Replace site with new reader | sonnet | [48-replace-site-with-new-reader.md](prompts/48-replace-site-with-new-reader.md) |
 | 2026-12-09T23:20:51 | follow-up | Keep credentials out of tracked files | (same worker) | [45-followup-1.md](prompts/45-followup-1.md) |
+| 2026-12-09T23:50:49 | task | Q&A and FAQ first slice | sonnet | [49-q-a-and-faq-first-slice.md](prompts/49-q-a-and-faq-first-slice.md) |

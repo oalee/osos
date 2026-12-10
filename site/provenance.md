@@ -107,6 +107,7 @@ See also: [the initial plan](/provenance/initial-plan.md) and [the author's inst
 | 2026-12-09T23:02:54 | task | M1 finish + light/dark audit | sonnet | [47-m1-finish-light-dark-audit.md](/provenance/prompts/47-m1-finish-light-dark-audit.md) |
 | 2026-12-09T23:03:33 | task | Replace site with new reader | sonnet | [48-replace-site-with-new-reader.md](/provenance/prompts/48-replace-site-with-new-reader.md) |
 | 2026-12-09T23:20:51 | follow-up | Keep credentials out of tracked files | (same worker) | [45-followup-1.md](/provenance/prompts/45-followup-1.md) |
+| 2026-12-09T23:50:49 | task | Q&A and FAQ first slice | sonnet | [49-q-a-and-faq-first-slice.md](/provenance/prompts/49-q-a-and-faq-first-slice.md) |
 
 Each prompt file starts with a header giving its time, the worker model and the coordinator model. Every page on this site carries a footer naming the model and linking to the prompt that produced it. Pages and media also record this in their frontmatter or in `manifest.yml` (`made_by`, `prompt`, `human_reviewed`). See [translation status](translations.md) for the per-item list.
 

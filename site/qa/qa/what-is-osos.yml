@@ -13,7 +13,7 @@ answers:
   - id: A1
     status: ai-draft
     made_by: "AI: claude-sonnet-5-5"
-    prompt: "pending: the brief of this seed run is not yet saved in provenance/prompts/"
+    prompt: "provenance/prompts/49-q-a-and-faq-first-slice.md"
     checked_by: null
     checked_on: null
     short: "OSOS is open science put into practice. It is open itself: every page, paper, decision and line of code has a public history. If you find an error, it can be corrected, and the correction is recorded for everyone to see."

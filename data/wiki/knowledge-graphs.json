@@ -51,5 +51,54 @@
   },
   "extract": "In knowledge representation and reasoning, a knowledge graph is a knowledge base that uses a graph-structured data model or topology to represent and operate on data. Knowledge graphs are often used to store interlinked descriptions of entities – objects, events, situations or abstract concepts – while also encoding the free-form semantics or relationships underlying these entities.",
   "extract_html": "<p>In knowledge representation and reasoning, a <b>knowledge graph</b> is a knowledge base that uses a graph-structured data model or topology to represent and operate on data. Knowledge graphs are often used to store interlinked descriptions of entities – objects, events, situations or abstract concepts – while also encoding the free-form semantics or relationships underlying these entities.</p>"
+ },
+ "langs": {
+  "fetched": "2026-12-10T00:07:43Z",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=langlinks&revids=1382603053",
+  "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+  "codes": [
+   "ar",
+   "ca",
+   "de",
+   "es",
+   "fa",
+   "fr",
+   "he",
+   "hy",
+   "it",
+   "ko",
+   "pl",
+   "simple",
+   "vi",
+   "zh"
+  ],
+  "count": 14,
+  "links": {
+   "ar": "رسم معرفي",
+   "ca": "Graf de coneixement",
+   "de": "Knowledge Graph",
+   "es": "Grafo de conocimiento",
+   "fa": "گراف دانش",
+   "fr": "Graphe de connaissances",
+   "he": "גרף ידע",
+   "hy": "Գիտելիքների գրաֆ",
+   "it": "Knowledge graph",
+   "ko": "지식 그래프",
+   "pl": "Graf wiedzy",
+   "simple": "Knowledge graph",
+   "vi": "Sơ đồ tri thức",
+   "zh": "知識圖譜"
+  },
+  "fa": {
+   "title": "گراف دانش",
+   "url": "https://fa.wikipedia.org/wiki/%DA%AF%D8%B1%D8%A7%D9%81_%D8%AF%D8%A7%D9%86%D8%B4",
+   "revision": "44495710",
+   "timestamp": "2026-09-25T13:07:47Z",
+   "extract": "در نمایش دانش و استدلال، گراف دانش نوعی پایگاه دانش است که از یک مدل داده یا توپولوژی با ساختار گراف برای نمایش و پردازش داده استفاده می‌کند. گراف‌های دانش اغلب برای ذخیره توصیف‌های پیوندخورده از موجودیت‌ها – اشیاء، رویدادها، موقعیت‌ها یا مفاهیم انتزاعی – و همزمان کدگذاری معناشناسی یا روابط زیربنایی این موجودیت‌ها به کار می‌روند.",
+   "lang": "fa",
+   "dir": "rtl",
+   "history": "https://fa.wikipedia.org/w/index.php?title=%DA%AF%D8%B1%D8%A7%D9%81_%D8%AF%D8%A7%D9%86%D8%B4&action=history",
+   "fetched": "2026-12-10T00:07:43Z"
+  }
  }
 }

@@ -41,5 +41,31 @@
   },
   "extract": "E-learning theory describes the cognitive science principles of effective multimedia learning using electronic educational technology.",
   "extract_html": "<p><b>E-learning theory</b> describes the cognitive science principles of effective multimedia learning using electronic educational technology.</p>"
+ },
+ "langs": {
+  "fetched": "2026-12-10T00:08:11Z",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=langlinks&revids=1374793894",
+  "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+  "codes": [
+   "ar",
+   "ca",
+   "es",
+   "hy",
+   "id",
+   "ja",
+   "ru",
+   "tg"
+  ],
+  "count": 8,
+  "links": {
+   "ar": "نظرية التعلم الإلكتروني",
+   "ca": "Educació en línia",
+   "es": "Educación en línea",
+   "hy": "Ուսուցում մուլտիմեդիայով",
+   "id": "Pembelajaran multimedia",
+   "ja": "オンライン教室",
+   "ru": "Мультимедийное обучение",
+   "tg": "Таълими чандрасонаӣ"
+  }
  }
 }

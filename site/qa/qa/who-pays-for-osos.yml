@@ -13,7 +13,7 @@ answers:
   - id: A1
     status: ai-draft
     made_by: "AI: claude-sonnet-5-5"
-    prompt: "pending: the brief of this seed run is not yet saved in provenance/prompts/"
+    prompt: "provenance/prompts/49-q-a-and-faq-first-slice.md"
     checked_by: null
     checked_on: null
     short: "For now the author pays. Costs are meant to be public, per project, with the author's time shown as unpaid work. A public ledger is planned but not published yet."

@@ -13,7 +13,7 @@ answers:
   - id: A1
     status: ai-draft
     made_by: "AI: claude-sonnet-5-5"
-    prompt: "pending: the brief of this seed run is not yet saved in provenance/prompts/"
+    prompt: "provenance/prompts/49-q-a-and-faq-first-slice.md"
     checked_by: null
     checked_on: null
     short: "Not settled. Bots wrote about one fifth of one election's online talk, and the authors think this can harm discussion. Another large study found that people, not bots, spread false news faster."

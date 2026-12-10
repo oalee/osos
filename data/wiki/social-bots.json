@@ -41,5 +41,48 @@
   },
   "extract": "A social bot, refers to fully or partially automated social media accounts designed to perform most regular users’ actions, such as liking, posting content, and chatting with other users.",
   "extract_html": "<p>A <b>social bot</b>, refers to fully or partially automated social media accounts designed to perform most regular users’ actions, such as liking, posting content, and chatting with other users.</p>"
+ },
+ "langs": {
+  "fetched": "2026-12-10T00:09:22Z",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=langlinks&revids=1389862480",
+  "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+  "codes": [
+   "arz",
+   "es",
+   "fa",
+   "fr",
+   "he",
+   "id",
+   "ja",
+   "ky",
+   "pl",
+   "ro",
+   "uk"
+  ],
+  "count": 11,
+  "links": {
+   "arz": "اللجان الالكترونيه",
+   "es": "Bot social",
+   "fa": "ربات شبکه اجتماعی",
+   "fr": "Social bot",
+   "he": "בוט חברתי",
+   "id": "Bot sosial",
+   "ja": "ソーシャルボット",
+   "ky": "Коомдук бот",
+   "pl": "Bot społecznościowy",
+   "ro": "Bot social",
+   "uk": "Соціальний бот"
+  },
+  "fa": {
+   "title": "ربات شبکه اجتماعی",
+   "url": "https://fa.wikipedia.org/wiki/%D8%B1%D8%A8%D8%A7%D8%AA_%D8%B4%D8%A8%DA%A9%D9%87_%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C",
+   "revision": "40422861",
+   "timestamp": "2024-10-05T21:34:12Z",
+   "extract": "ربات شبکهُ اجتماعی که با نام‌های مختلفی مانند socbot یا ترول‌بات نیز شناخته می‌شوند، عامل‌هایی کم و بیش خودکار هستند که با اهداف مختلفی ساخته شده و در شبکه‌های اجتماعی فعالیت می‌کنند. از جمله مهم‌ترین اهدافی که برای ربات‌های شبکهُ اجتماعی تعریف می‌شوند عبارتند از: حمایت از ایده‌ها، کمپین‌ها و اشخاص، تأثیرگذاری بر افکار عمومی، برندسازی، فعالیت به عنوان فالوور یک حساب یا جمع‌آوری فالوور برای آن‌ها، خودکارسازی انتشار محتوا و تبلیغات.",
+   "lang": "fa",
+   "dir": "rtl",
+   "history": "https://fa.wikipedia.org/w/index.php?title=%D8%B1%D8%A8%D8%A7%D8%AA_%D8%B4%D8%A8%DA%A9%D9%87_%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C&action=history",
+   "fetched": "2026-12-10T00:09:22Z"
+  }
  }
 }

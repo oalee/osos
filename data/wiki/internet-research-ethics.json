@@ -39,5 +39,32 @@
   },
   "extract": "Internet research ethics involves the research ethics of social science, humanities, and scientific research carried out via the Internet.",
   "extract_html": "<p><b>Internet research ethics</b> involves the research ethics of social science, humanities, and scientific research carried out via the Internet.</p>"
+ },
+ "langs": {
+  "fetched": "2026-12-10T00:07:36Z",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=langlinks&revids=1269962758",
+  "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+  "codes": [
+   "fa",
+   "ko",
+   "tr"
+  ],
+  "count": 3,
+  "links": {
+   "fa": "اخلاق تحقیقات اینترنتی",
+   "ko": "인터넷 연구 윤리",
+   "tr": "İnternet araştırma etiği"
+  },
+  "fa": {
+   "title": "اخلاق تحقیقات اینترنتی",
+   "url": "https://fa.wikipedia.org/wiki/%D8%A7%D8%AE%D9%84%D8%A7%D9%82_%D8%AA%D8%AD%D9%82%DB%8C%D9%82%D8%A7%D8%AA_%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA%DB%8C",
+   "revision": "44140320",
+   "timestamp": "2026-08-07T07:53:50Z",
+   "extract": "اخلاق‌مداری پژوهش اینترنتی یا اخلاق تحقیقات اینترنتی شامل اخلاق پژوهشی علوم اجتماعی، علوم انسانی و تحقیقات علمی می‌باشد که به وسیله اینترنت انجام می‌شود. به عنوان مثال ویکی‌پدیای انگلیسی و اخلاق پژوهشی مورد توجه ویژه است. این موضع‌گیری‌ها ایرادات متفاوتی دارد که همه آن‌ها مربوط به تحقیقات ویکی‌پدیای انگلیسی هستند. به‌طور ویژه، اطمینان از ناشناس بودن شرکت کنندگان برای محققان سخت است. یک مطالعه بر روی ۱۱۲ مقاله تحقیقاتی منتشر شده در زمینه فناوری تحصیلی توانست هویت شرکت کنندگان در ۱۰ مقاله را بشناسد. بیشتر این مطالعات بر روی این داده‌ها را تحت شرایط ناشناس بودن، جمع‌آوری کرده بودند.",
+   "lang": "fa",
+   "dir": "rtl",
+   "history": "https://fa.wikipedia.org/w/index.php?title=%D8%A7%D8%AE%D9%84%D8%A7%D9%82_%D8%AA%D8%AD%D9%82%DB%8C%D9%82%D8%A7%D8%AA_%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA%DB%8C&action=history",
+   "fetched": "2026-12-10T00:07:36Z"
+  }
  }
 }
