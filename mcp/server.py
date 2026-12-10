@@ -423,7 +423,8 @@ def _parse_records_text(txt):
         r["text"] = _md_links("\n".join(rest))
         r["fields"] = fields
         r["anchor"] = r.pop("_anchor", None) or r["id"].lower()
-        r["url"] = page_url("decisions", "en", r["anchor"])
+        rid = r["id"] if "/" in r["id"] else "osos/" + r["id"]
+        r["url"] = SITE + "/en/records/" + rid + "/"
     return recs
 
 

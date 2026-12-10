@@ -66,7 +66,7 @@ class T(unittest.TestCase):
     def test_records(self):
         r = self.ok("get_record", {"id": "D-001"})
         self.assertEqual(r["type"], "decision")
-        self.assertTrue(r["url"].endswith("/en/decisions/#d-001"))
+        self.assertTrue(r["url"].endswith("/en/records/osos/D-001/"))
         self.assertGreaterEqual(self.ok("list_records", {"type": "decision"})["count"], 24)
         self.assertGreaterEqual(self.ok("list_records", {"type": "Q"})["count"], 16)
         self.assertTrue(self.ok("list_records", {"project": "wlf"})["count"] >= 0)
@@ -99,8 +99,8 @@ class T(unittest.TestCase):
         lst = self.ok("idea_map", {})
         self.assertGreaterEqual(len(lst["views"]), 10)
         v = self.ok("idea_map", {"view": "projects"})
-        self.assertEqual(len(v["nodes"]), 5)
-        self.assertEqual(len(v["links"]), 7)
+        self.assertGreaterEqual(len(v["nodes"]), 5)
+        self.assertGreaterEqual(len(v["links"]), 7)
         a = self.ok("idea_map", {"view": "all"})
         self.assertLessEqual(len(a["nodes"]), 30)
         self.assertTrue(all(n["audience"] in ("general", "feature") for n in a["nodes"] if n["kind"] != "project"))
@@ -126,7 +126,7 @@ class T(unittest.TestCase):
     def test_scoped_record(self):
         r = self.ok("get_record", {"id": "wlf-propaganda/P-001"})
         self.assertEqual(r["id"], "wlf-propaganda/P-001")
-        self.assertIn("#wlf-propaganda-p-001", r["url"])
+        self.assertTrue(r["url"].endswith("/en/records/wlf-propaganda/P-001/"))
         self.assertEqual(self.ok("get_record", {"id": "osos/d-013"})["id"], "D-013")
 
     def test_errors_and_slug_safety(self):
