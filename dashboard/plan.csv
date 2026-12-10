@@ -54,4 +54,7 @@ z3,6 Overnight,"Trials: MediaWiki, custom reader, Pol.is",Done,Reports in docs/t
 z4,6 Overnight,Explorations log,Done,17 explorations live
 z5,6 Overnight,"Questions and answers, and FAQ: first slice",Done,"9 questions, FAQ of 5, Common questions on topics"
 z6,6 Overnight,"Translations: reuse Wikipedia language versions, then AI pipeline",In progress,Farsi Wikipedia leads on 89 of 96 topics; AI pipeline next
-z7,6 Overnight,"Proposals as overview, explanation, details with claims",In progress,"video, collaborative editor, propaganda, WLF and Iran proposals"
+z7,6 Overnight,"Proposals as overview, explanation, details with claims",Done,"Six proposals: overview, explanation, details; 23 new claims"
+z8,6 Overnight,Night review by Fable,Done,docs/NIGHT-REVIEW.md
+z9,6 Overnight,"Bug pass: no indexing, Farsi frame, visible bugs",Done,"No indexing, Farsi frame translated (AI draft), visible bugs fixed"
+z10,6 Overnight,A page for every record; decisions page becomes an index (M2),In progress,Decisions page is 134 phone screens long
