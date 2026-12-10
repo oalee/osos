@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:39+0000\n"
+"POT-Creation-Date: 2026-12-10 01:32+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,18 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: projects/collaborative-editor/collaborative-editor.md
 #, no-wrap
 msgid "Collaborative writing and review editor: research proposal"
-msgstr ""
+msgstr "ویرایشگر مشارکتی نوشتن و بازبینی: طرح پیشنهادی پژوهش"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: projects/collaborative-editor/collaborative-editor.md
 #, no-wrap
 msgid "Collaborative writing and review editor"
-msgstr ""
+msgstr "ویرایشگر مشارکتی نوشتن و بازبینی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
@@ -32,7 +38,13 @@ msgid ""
 "with no technical background should manage it. Four editors were tested side"
 " by side. None does everything yet, so the choice is open."
 msgstr ""
+"می‌خواهیم ویرایشگری منبع‌باز داشته باشیم که نویسندگان و بازبینان در آن با هم"
+" بنویسند، نظر بگذارند و تغییر پیشنهاد کنند و هر نسخه در Git نگه داشته شود. "
+"یک سرپرست بدون پیشینه‌ی فنی باید بتواند آن را اداره کند. چهار ویرایشگر کنار "
+"هم آزمایش شدند. هنوز هیچ‌کدام همه‌ی کارها را نمی‌کند، پس انتخاب باز است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor.md
 #, no-wrap
@@ -41,7 +53,12 @@ msgid ""
 "([Q-002](../../decisions.md#q-002)) · **Cost:** no new purchase; about 9.7 "
 "GB of disk on the existing home server, the author's time unpaid\n"
 msgstr ""
+"**وضعیت:** پژوهش فعال، مقایسه در جریان، تصمیم در انتظار "
+"([Q-002](../../decisions.md#q-002)) · **هزینه:** خرید تازه‌ای نیست؛ حدود ۹٫۷"
+" گیگابایت فضای دیسک روی سرور خانگیِ موجود، وقت نویسنده بدون دستمزد\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor.md
 #, no-wrap
@@ -50,116 +67,177 @@ msgid ""
 "in map](https://ososcience.duckdns.org/explore/#/map?focus=collaborative-"
 "editor) · Funding: the author, for now\n"
 msgstr ""
+"**شناسه:** `collaborative-editor` · **مخزن:** هنوز ساخته نشده · [نمایش روی "
+"نقشه](https://ososcience.duckdns.org/explore/#/map?focus=collaborative-"
+"editor) · تأمین مالی: فعلاً نویسنده\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
 "This is an open research proposal (CC-BY 4.0), drafted by AI. Nothing here "
 "is final; corrections are welcome."
 msgstr ""
+"این یک طرح پیشنهادی پژوهشی باز است (CC-BY 4.0) که هوش مصنوعی پیش‌نویس کرده "
+"است. هیچ‌چیز اینجا نهایی نیست؛ اصلاح‌ها خوش‌آمدند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor.md
 #, no-wrap
 msgid "Deliverables at a glance"
-msgstr ""
+msgstr "خروجی‌ها در یک نگاه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
 "**D1 Comparison report:** every criterion tested or marked \"not tested\", "
 "with screenshots (final at month 1)"
 msgstr ""
+"**D1 گزارش مقایسه:** هر معیار آزمایش‌شده یا با برچسب «آزمایش نشده»، همراه با"
+" تصویر صفحه (نسخه‌ی نهایی در ماه ۱)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
 "**D2 Completed tests:** two-person typing, comments, suggestions, version "
 "restore and Farsi on each remaining candidate (month 1)"
 msgstr ""
+"**D2 آزمایش‌های تکمیل‌شده:** تایپ دونفره، نظرها، پیشنهادها، بازگردانی نسخه و"
+" فارسی روی هر نامزد باقی‌مانده (ماه ۱)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
 "**D3 User test:** at least 3 people without technical background do the "
 "review flow (month 2)"
 msgstr ""
+"**D3 آزمون کاربر:** دست‌کم ۳ نفر بدون پیشینه‌ی فنی جریان بازبینی را انجام "
+"می‌دهند (ماه ۲)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
 "**D4 Decision record:** an answer to Q-002 with options, claims and counter-"
 "claims (month 2)"
 msgstr ""
+"**D4 سند تصمیم:** پاسخی به Q-002 با گزینه‌ها، ادعاها و ادعاهای مخالف (ماه ۲)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
 "**D5 Git bridge prototype:** the chosen editor's document saved into a "
 "project repository (month 3)"
 msgstr ""
+"**D5 نمونه‌ی اولیه‌ی پل به Git:** سند ویرایشگر برگزیده در مخزن یک پروژه "
+"ذخیره می‌شود (ماه ۳)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor.md
 #, no-wrap
 msgid "Read on"
-msgstr ""
+msgstr "ادامه بدهید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
 "**Explanation:** [the problem, the idea and how it would "
 "work](collaborative-editor-explanation.md)"
 msgstr ""
+"**توضیح:** [مسئله، ایده و شیوه‌ی کار](collaborative-editor-explanation.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
 "**Details:** [deliverables with measures, cost, risks, open questions and "
 "claims](collaborative-editor-details.md)"
 msgstr ""
+"**جزئیات:** [خروجی‌ها با معیارها، هزینه، خطرها، پرسش‌های باز و "
+"ادعاها](collaborative-editor-details.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor.md
 #, no-wrap
 msgid "What this rests on"
-msgstr ""
+msgstr "این طرح بر چه چیزی تکیه دارد"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
 "Key claims (AI drafts, each with a source and counter-claims in the "
 "[details](collaborative-editor-details.md#collaborative-editor-claims)):"
 msgstr ""
+"ادعاهای کلیدی (پیش‌نویس هوش مصنوعی، هر یک با منبع و ادعاهای مخالف در "
+"[جزئیات](collaborative-editor-details.md#collaborative-editor-claims)):"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
 "**C1** Fidus Writer is an open-source collaborative editor made for "
 "academics who need citations and formulas."
 msgstr ""
+"**C1** Fidus Writer ویرایشگر مشارکتیِ منبع‌بازی است که برای دانشگاهیانی "
+"ساخته شده که به ارجاع و فرمول نیاز دارند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
 "**C2** Overleaf's free edition lacks tracked changes; they are in the paid "
 "Server Pro."
 msgstr ""
+"**C2** نسخه‌ی رایگان Overleaf تغییرهای ردیابی‌شده ندارد؛ این قابلیت در "
+"Server Pro پولی هست."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
 "**C3** Docmost offers comments with resolvable threads and is AGPL-licensed,"
 " with paid enterprise parts."
 msgstr ""
+"**C3** Docmost نظرهایی با رشته‌های قابل‌حل‌شدن دارد، پروانه‌اش AGPL است و "
+"بخش‌های سازمانیِ پولی دارد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor.md
 msgid ""
 "**C4** Nextcloud Collectives is a Markdown page editor for groups, built on "
 "the Text app."
 msgstr ""
+"**C4** Nextcloud Collectives ویرایشگر صفحه‌های Markdown برای گروه‌هاست که "
+"روی برنامه‌ی Text ساخته شده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor.md
 #, no-wrap
@@ -167,13 +245,19 @@ msgid ""
 "**Related projects:** supports [OSOS](../osos/osos-overview.md) and [Woman "
 "Life Freedom propaganda](../wlf-propaganda/wlf-overview.md).\n"
 msgstr ""
+"**پروژه‌های مرتبط:** پشتیبان [اوسوس](../osos/osos-overview.md) و "
+"[پروپاگاندای زن، زندگی، آزادی](../wlf-propaganda/wlf-overview.md) است.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor.md
 #, no-wrap
 msgid "**Next:** [Propose an idea or a project](../../start-a-project.md)\n"
-msgstr ""
+msgstr "**بعدی:** [یک ایده یا پروژه پیشنهاد دهید](../../start-a-project.md)\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor.md
 #, no-wrap
@@ -184,3 +268,8 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/collaborative-"
 "editor/collaborative-editor.md) · [AI provenance](../../provenance.md)*\n"
 msgstr ""
+"*ساخته‌شده با هوش مصنوعی (مدل claude-opus-5-5) از [دستور "
+"۳۵](https://ososcience.duckdns.org/provenance-files/prompts/35-opus-write-"
+"real-project-proposals.md) · هنوز توسط انسان بازبینی نشده · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/collaborative-"
+"editor/collaborative-editor.md) · [منشأ هوش مصنوعی](../../provenance.md)*\n"

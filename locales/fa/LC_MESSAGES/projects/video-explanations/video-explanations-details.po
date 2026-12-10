@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:39+0000\n"
+"POT-Creation-Date: 2026-12-10 01:32+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,18 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "Video explanations with AI: details"
-msgstr ""
+msgstr "توضیح ویدیویی با هوش مصنوعی: جزئیات"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "Video explanations with AI: deliverables, cost, risks and claims"
-msgstr ""
+msgstr "توضیح ویدیویی با هوش مصنوعی: خروجی‌ها، هزینه، خطرها و ادعاها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -33,19 +39,28 @@ msgid ""
 "explanations.md).** The reasoning is in the [explanation](video-"
 "explanations-explanation.md).\n"
 msgstr ""
+"**این صفحه خروجی‌های قابل‌اندازه‌گیری، هزینه، خطرها، پرسش‌های باز و ادعاهای "
+"دارای منبعِ پشت [طرح پیشنهادی](video-explanations.md) را می‌دهد.** استدلال "
+"در [توضیح](video-explanations-explanation.md) آمده است.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "Evaluation"
-msgstr ""
+msgstr "ارزیابی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "| Criterion | Measure | How |\n"
-msgstr ""
+msgstr "| معیار | سنجه | چگونه |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -54,7 +69,12 @@ msgid ""
 "transfer question | Participants randomly assigned to one pipeline or to "
 "reading the text; plan published in Git before data collection |\n"
 msgstr ""
+"| اثر یادگیری (RQ1) | سود حاصل از یک آزمون ۵ پرسشی پیش و پس؛ یک پرسش انتقال "
+"| شرکت‌کنندگان به‌طور تصادفی به یک خط‌لوله یا به خواندن متن اختصاص می‌یابند؛"
+" طرح پیش از گردآوری داده در Git منتشر می‌شود |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -63,7 +83,12 @@ msgid ""
 "of wrong or invented claims | Two people label each sentence; disagreements "
 "recorded |\n"
 msgstr ""
+"| دقت (RQ2) | سهم جمله‌های متن گفتار که منبع پشتیبانی‌شان می‌کند؛ شمار "
+"ادعاهای نادرست یا ساختگی | دو نفر هر جمله را برچسب می‌زنند؛ اختلاف‌ها ثبت "
+"می‌شوند |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -71,7 +96,11 @@ msgid ""
 "| Cost (RQ3) | Money per finished minute, from the cost log | Sum of API "
 "charges or electricity per run, including failed attempts |\n"
 msgstr ""
+"| هزینه (RQ3) | پول برای هر دقیقه‌ی تمام‌شده، از گزارش هزینه | مجموع بهای "
+"API یا برق در هر اجرا، از جمله تلاش‌های ناموفق |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -79,7 +108,11 @@ msgid ""
 "| Time (RQ3) | Human minutes per finished minute | Logged by whoever runs "
 "the pipeline |\n"
 msgstr ""
+"| زمان (RQ3) | دقیقه‌ی انسانی برای هر دقیقه‌ی تمام‌شده | توسط کسی که خط‌لوله"
+" را اجرا می‌کند ثبت می‌شود |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -87,7 +120,11 @@ msgid ""
 "| Openness (RQ5) | Licences of code, models, voices and outputs | Checklist;"
 " flag any non-commercial or unclear licence |\n"
 msgstr ""
+"| بازبودن (RQ5) | پروانه‌ی کد، مدل‌ها، صداها و خروجی‌ها | فهرست بررسی؛ هر "
+"پروانه‌ی غیرتجاری یا نامشخص نشانه‌گذاری شود |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -96,7 +133,11 @@ msgid ""
 " from 1 to 5; pronunciation errors per minute | At least three native "
 "speakers per voice |\n"
 msgstr ""
+"| کیفیت فارسی (RQ4) | فارسی‌زبانان بومی وضوح و طبیعی‌بودن را از ۱ تا ۵ نمره "
+"می‌دهند؛ خطای تلفظ در هر دقیقه | دست‌کم سه فارسی‌زبان بومی برای هر صدا |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -104,7 +145,11 @@ msgid ""
 "| Accessibility (RQ6) | Captions, transcript, chapters, length at most six "
 "minutes, contrast | Checklist from the design document, section 9 |\n"
 msgstr ""
+"| دسترس‌پذیری (RQ6) | زیرنویس، رونوشت، فصل‌ها، طول حداکثر شش دقیقه، تباین | "
+"فهرست بررسی از سند طراحی، بخش ۹ |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -112,30 +157,42 @@ msgid ""
 "| Provenance (RQ6) | Models, prompts, sources, costs and reviewer recorded |"
 " Provenance file must validate |\n"
 msgstr ""
+"| منشأ (RQ6) | مدل‌ها، دستورها، منبع‌ها، هزینه‌ها و بازبین ثبت شده باشد | "
+"پرونده‌ی منشأ باید معتبر باشد |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 msgid "Negative and null results are published."
-msgstr ""
+msgstr "نتیجه‌های منفی و تهی منتشر می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "Deliverables"
-msgstr ""
+msgstr "خروجی‌ها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
 "Months are counted from the project start (M0). The start date is not set."
-msgstr ""
+msgstr "ماه‌ها از آغاز پروژه (M0) شمرده می‌شوند. تاریخ آغاز تعیین نشده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "| ID | Deliverable | Acceptance criterion | Due |\n"
-msgstr ""
+msgstr "| شناسه | خروجی | معیار پذیرش | موعد |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -144,7 +201,12 @@ msgid ""
 " lists; rubric with the 8 criteria above and a scoring scale; published in "
 "Git | M1 |\n"
 msgstr ""
+"| D1 | مجموعه‌ی آزمون و معیار نمره‌دهی | ۳ منبع به ۲ زبان با فهرست‌های "
+"بررسی‌شده‌ی ادعاهای کلیدی؛ معیار نمره‌دهی با ۸ معیار بالا و یک مقیاس نمره؛ "
+"منتشرشده در Git | M1 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -153,7 +215,12 @@ msgid ""
 "explanations` under an OSI licence; a person other than the author makes a "
 "video from the README in under 30 minutes | M2 |\n"
 msgstr ""
+"| D2 | کد باز خط‌لوله | دست‌کم ۳ خط‌لوله (هدف ۵) در `osos/video-"
+"explanations` با یک پروانه‌ی OSI؛ کسی غیر از نویسنده در کمتر از ۳۰ دقیقه از "
+"روی README ویدیویی می‌سازد | M2 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -162,7 +229,12 @@ msgid ""
 "pipeline or a hand-made video and how it is credited "
 "([Q-014](../../decisions.md#q-014)) | M2 |\n"
 msgstr ""
+"| D3 | راهنمای مشارکت برای خط‌لوله‌های بیرونی | توضیح می‌دهد چگونه یک "
+"خط‌لوله یا یک ویدیوی دست‌ساز ارسال و چگونه از آن قدردانی می‌شود "
+"([Q-014](../../decisions.md#q-014)) | M2 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -170,7 +242,11 @@ msgid ""
 "| D4 | Video set | Each pipeline × 3 sources × 2 languages; every video 60 "
 "to 90 s with captions, transcript and a provenance file | M3 |\n"
 msgstr ""
+"| D4 | مجموعه‌ی ویدیوها | هر خط‌لوله × ۳ منبع × ۲ زبان؛ هر ویدیو ۶۰ تا ۹۰ "
+"ثانیه با زیرنویس، رونوشت و پرونده‌ی منشأ | M3 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -179,7 +255,11 @@ msgid ""
 "and time per finished minute for every pipeline, compared with this estimate"
 " | M3 |\n"
 msgstr ""
+"| D5 | گزارش دقت و هزینه | دقت در سطح جمله و هزینه و زمان اندازه‌گیری‌شده "
+"برای هر دقیقه‌ی تمام‌شده در هر خط‌لوله، در مقایسه با این برآورد | M3 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -188,7 +268,12 @@ msgid ""
 " for English and, if recruitable, 15 for Farsi; results published including "
 "null results | M5 |\n"
 msgstr ""
+"| D6 | آزمایش یادگیری | طرح پیش از داده منتشر شود؛ دست‌کم ۳۰ شرکت‌کننده برای"
+" انگلیسی و، اگر جذب‌شدنی باشد، ۱۵ برای فارسی؛ انتشار نتیجه‌ها از جمله "
+"نتیجه‌های تهی | M5 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -197,13 +282,19 @@ msgid ""
 "default, with its claims and counter-claims; full report under CC-BY 4.0 | "
 "M6 |\n"
 msgstr ""
+"| D7 | توصیه | یک سند تصمیم که خط‌لوله‌ی پیش‌فرض اوسوس را نام می‌برد، با "
+"ادعاها و ادعاهای مخالفش؛ گزارش کامل با CC-BY 4.0 | M6 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "Cost estimate"
-msgstr ""
+msgstr "برآورد هزینه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -214,19 +305,30 @@ msgid ""
 "and few retries; high uses the stronger model and more retries. These are "
 "estimates, not quotes.\n"
 msgstr ""
+"**فرض‌ها.** یک دقیقه‌ی تمام‌شده حدود ۱۵۰ واژه‌ی گفتاری است، حدود ۹۰۰ نویسه "
+"متن. قیمت‌ها قیمت‌های فهرست عمومی به دلار آمریکا هستند که در ۲۰۲۶-۱۲-۰۹ "
+"بررسی شده‌اند؛ برق به یورو است. «کم» از مدل یا سطح ارزان‌تر و تلاش‌های کم "
+"استفاده می‌کند؛ «زیاد» از مدل قوی‌تر و تلاش‌های بیشتر. این‌ها برآورد هستند، "
+"نه پیشنهاد قیمت.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "**Unit prices used**\n"
-msgstr ""
+msgstr "**قیمت‌های واحدِ به‌کاررفته**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "| Item | Price | Source (checked 2026-12-09) |\n"
-msgstr ""
+msgstr "| مورد | قیمت | منبع (بررسی‌شده در ۲۰۲۶-۱۲-۰۹) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -235,7 +337,12 @@ msgid ""
 "[Anthropic pricing](https://platform.claude.com/docs/en/about-"
 "claude/pricing) |\n"
 msgstr ""
+"| مدل زبانی، Claude Sonnet 5.5 | \\$2 ورودی / \\$10 خروجی در هر میلیون توکن "
+"| [قیمت‌گذاری Anthropic](https://platform.claude.com/docs/en/about-"
+"claude/pricing) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -243,7 +350,11 @@ msgid ""
 "| LLM, Claude Opus 5.5 | \\$4 input / \\$20 output per million tokens | same"
 " |\n"
 msgstr ""
+"| مدل زبانی، Claude Opus 5.5 | \\$4 ورودی / \\$20 خروجی در هر میلیون توکن | "
+"همان |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -251,7 +362,11 @@ msgid ""
 "| TTS, OpenAI tts-1 / tts-1-hd | \\$15 / \\$30 per million characters | "
 "[OpenAI pricing](https://developers.openai.com/api/docs/pricing) |\n"
 msgstr ""
+"| TTS، OpenAI tts-1 / tts-1-hd | \\$15 / \\$30 در هر میلیون نویسه | "
+"[قیمت‌گذاری OpenAI](https://developers.openai.com/api/docs/pricing) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -260,7 +375,12 @@ msgid ""
 "second); doubles on 2027-01-01 | [Gemini API "
 "pricing](https://aistudio.google.com/docs/pricing) |\n"
 msgstr ""
+"| TTS، Gemini 3.8 Flash TTS | \\$9 در هر میلیون توکن صوتی (۲۵ توکن در "
+"ثانیه)؛ در 2027-01-01 دو برابر می‌شود | [قیمت‌گذاری API "
+"Gemini](https://aistudio.google.com/docs/pricing) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -269,7 +389,12 @@ msgid ""
 "\\$0.04 (Flash/Turbo) | [ElevenLabs API "
 "pricing](https://elevenlabs.io/pricing/api) |\n"
 msgstr ""
+"| TTS، ElevenLabs | \\$0.08 در هر ۱٬۰۰۰ نویسه (v4، v3، Multilingual v2)؛ "
+"\\$0.04 (Flash/Turbo) | [قیمت‌گذاری API "
+"ElevenLabs](https://elevenlabs.io/pricing/api) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -277,7 +402,11 @@ msgid ""
 "| Image, Gemini image models | \\$0.0336 to \\$0.134 per 1K image | [Gemini "
 "API pricing](https://aistudio.google.com/docs/pricing) |\n"
 msgstr ""
+"| تصویر، مدل‌های تصویر Gemini | \\$0.0336 تا \\$0.134 برای هر تصویر 1K | "
+"[قیمت‌گذاری API Gemini](https://aistudio.google.com/docs/pricing) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -286,7 +415,12 @@ msgid ""
 "at 1080p | [Gemini API pricing](https://aistudio.google.com/docs/pricing) "
 "|\n"
 msgstr ""
+"| ویدیو، Gemini Omni 1.2 Flash | حدود \\$0.07 در ثانیه با 720p، \\$0.104 با "
+"1080p | [قیمت‌گذاری API Gemini](https://aistudio.google.com/docs/pricing) "
+"|\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -294,7 +428,11 @@ msgid ""
 "| GPU rental, RTX 4090 | \\$0.34 to \\$0.89 per hour | [RunPod "
 "pricing](https://www.runpod.io/pricing) |\n"
 msgstr ""
+"| اجاره‌ی GPU، RTX 4090 | \\$0.34 تا \\$0.89 در ساعت | [قیمت‌گذاری "
+"RunPod](https://www.runpod.io/pricing) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -304,7 +442,13 @@ msgid ""
 "Eurostat](https://www.euronews.com/2026/11/12/eu-household-electricity-and-"
 "gas-prices-fell-in-the-first-half-of-2026-who-pays-the-most) |\n"
 msgstr ""
+"| برق، خانوارهای اروپایی | به‌طور میانگین €0.28 به ازای هر کیلووات‌ساعت "
+"(€0.11 تا €0.39 بسته به کشور)، نیمه‌ی نخست ۲۰۲۶ | [Euronews، از "
+"Eurostat](https://www.euronews.com/2026/11/12/eu-household-electricity-and-"
+"gas-prices-fell-in-the-first-half-of-2026-who-pays-the-most) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -313,13 +457,20 @@ msgid ""
 " \\$12 per hour | [Prolific researcher help](https://researcher-"
 "help.prolific.com/en/article/2273bd) |\n"
 msgstr ""
+"| شرکت‌کنندگان مطالعه (اگر پولی باشند) | حداقل Prolific \\$8 در ساعت، "
+"توصیه‌شده \\$12 در ساعت | [راهنمای پژوهشگر Prolific](https://researcher-"
+"help.prolific.com/en/article/2273bd) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "**Per finished minute**\n"
-msgstr ""
+msgstr "**برای هر دقیقه‌ی تمام‌شده**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -327,7 +478,11 @@ msgid ""
 "| Pipeline | LLM tokens | TTS | Images | Video generation | Total, low to "
 "high |\n"
 msgstr ""
+"| خط‌لوله | توکن‌های مدل زبانی | TTS | تصاویر | تولید ویدیو | مجموع، کم تا "
+"زیاد |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -336,7 +491,12 @@ msgid ""
 "300k in / 60k out on Opus) | \\$0.01 to \\$0.07 | \\$0 to \\$0.27 (0 to 2 "
 "images) | none | **\\$0.21 to \\$2.74** |\n"
 msgstr ""
+"| الف. نمودار و اسلاید | \\$0.20 تا \\$2.40 (50k ورودی / 10k خروجی روی "
+"Sonnet؛ 300k ورودی / 60k خروجی روی Opus) | \\$0.01 تا \\$0.07 | \\$0 تا "
+"\\$0.27 (۰ تا ۲ تصویر) | ندارد | **\\$0.21 تا \\$2.74** |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -344,7 +504,11 @@ msgid ""
 "| B. Code-drawn animation | \\$0.50 to \\$5.00 (more code iterations) | "
 "\\$0.01 to \\$0.07 | none | none | **\\$0.51 to \\$5.07** |\n"
 msgstr ""
+"| ب. انیمیشن با کد | \\$0.50 تا \\$5.00 (تکرارهای بیشتر کد) | \\$0.01 تا "
+"\\$0.07 | ندارد | ندارد | **\\$0.51 تا \\$5.07** |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -352,7 +516,11 @@ msgid ""
 "| C. Generated stills | \\$0.20 to \\$2.40 | \\$0.01 to \\$0.07 | \\$0.20 to"
 " \\$1.61 (6 to 12 images) | none | **\\$0.42 to \\$4.08** |\n"
 msgstr ""
+"| ج. تصاویر ثابتِ تولیدشده | \\$0.20 تا \\$2.40 | \\$0.01 تا \\$0.07 | "
+"\\$0.20 تا \\$1.61 (۶ تا ۱۲ تصویر) | ندارد | **\\$0.42 تا \\$4.08** |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -361,7 +529,12 @@ msgid ""
 "none | \\$6.30 to \\$18.72 (60 s × 1.5 to 3 takes) | **\\$6.51 to \\$21.19**"
 " |\n"
 msgstr ""
+"| د. تولید مستقیم ویدیو | \\$0.20 تا \\$2.40 | \\$0.01 تا \\$0.07 | ندارد | "
+"\\$6.30 تا \\$18.72 (۶۰ ثانیه × ۱٫۵ تا ۳ بار گرفتن) | **\\$6.51 تا "
+"\\$21.19** |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -370,7 +543,12 @@ msgid ""
 "**€0.03 to €0.67 electricity** (0.5 to 3.8 GPU hours at an assumed 0.45 kW),"
 " or \\$0.17 to \\$3.38 rented GPU time |\n"
 msgstr ""
+"| ه. کاملاً محلی | \\$0 (وزن‌باز) | \\$0 | \\$0 | اختیاری، محلی | **€0.03 تا"
+" €0.67 برق** (۰٫۵ تا ۳٫۸ ساعت GPU با فرض 0.45 کیلووات)، یا \\$0.17 تا "
+"\\$3.38 زمان GPU اجاره‌ای |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -378,37 +556,51 @@ msgid ""
 "**Whole R&D phase.** 3 sources × 2 languages × 1.5 minutes × 4 iterations = "
 "36 generated minutes per pipeline.\n"
 msgstr ""
+"**کل مرحله‌ی پژوهش و توسعه.** ۳ منبع × ۲ زبان × ۱٫۵ دقیقه × ۴ تکرار = ۳۶ "
+"دقیقه‌ی تولیدشده برای هر خط‌لوله.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "| Item | Low | High |\n"
-msgstr ""
+msgstr "| مورد | کم | زیاد |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "| Pipeline A (36 min) | \\$8 | \\$99 |\n"
-msgstr ""
+msgstr "| خط‌لوله‌ی الف (۳۶ دقیقه) | \\$8 | \\$99 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "| Pipeline B (36 min) | \\$18 | \\$183 |\n"
-msgstr ""
+msgstr "| خط‌لوله‌ی ب (۳۶ دقیقه) | \\$18 | \\$183 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "| Pipeline C (36 min) | \\$15 | \\$147 |\n"
-msgstr ""
+msgstr "| خط‌لوله‌ی ج (۳۶ دقیقه) | \\$15 | \\$147 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "| Pipeline D (36 min) | \\$234 | \\$763 |\n"
-msgstr ""
+msgstr "| خط‌لوله‌ی د (۳۶ دقیقه) | \\$234 | \\$763 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -416,7 +608,11 @@ msgid ""
 "| Pipeline E (36 min): electricity, or GPU rental if no local GPU | €1 | "
 "\\$122 |\n"
 msgstr ""
+"| خط‌لوله‌ی ه (۳۶ دقیقه): برق، یا اجاره‌ی GPU اگر GPU محلی نباشد | €1 | "
+"\\$122 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -424,19 +620,27 @@ msgid ""
 "| Learning pilot: volunteers (low) or 60 paid participants × 20 min at \\$12"
 " per hour plus platform fee (high; fee not verified) | \\$0 | \\$350 |\n"
 msgstr ""
+"| آزمایش یادگیری: داوطلبان (کم) یا ۶۰ شرکت‌کننده‌ی پولی × ۲۰ دقیقه با \\$12 "
+"در ساعت به‌علاوه‌ی کارمزد بستر (زیاد؛ کارمزد تأییدنشده) | \\$0 | \\$350 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "| Contingency, 20 % of the high cash total | \\$0 | \\$333 |\n"
-msgstr ""
+msgstr "| ذخیره‌ی احتیاطی، ۲۰ ٪ از مجموع نقدی زیاد | \\$0 | \\$333 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "| **Cash total (estimate)** | **about \\$280** | **about \\$2,000** |\n"
-msgstr ""
+msgstr "| **مجموع نقدی (برآورد)** | **حدود \\$280** | **حدود \\$2,000** |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -444,20 +648,30 @@ msgid ""
 "| Author's time (in-kind, not paid) | hours logged | rate not recorded yet "
 "|\n"
 msgstr ""
+"| وقت نویسنده (غیرنقدی، بدون دستمزد) | ساعت‌ها ثبت می‌شود | نرخ هنوز ثبت "
+"نشده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
 "Pipeline D dominates the cost. If the money is short, D is tested on one "
 "source only, which lowers the high total to about \\$1,400."
 msgstr ""
+"خط‌لوله‌ی د بر هزینه غالب است. اگر پول کم باشد، د فقط روی یک منبع آزموده "
+"می‌شود که مجموع زیاد را به حدود \\$1,400 می‌رساند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "Budget and funding"
-msgstr ""
+msgstr "بودجه و تأمین مالی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
@@ -470,13 +684,25 @@ msgid ""
 "and could not influence results. An outside fiscal host is an idea for later"
 " ([I-011](../../decisions.md#i-011))."
 msgstr ""
+"فعلاً نویسنده می‌پردازد. هر هزینه با پروژه، دسته و ارجاع مدرکش در دفتر باز "
+"ثبت می‌شود، طبق قواعد مالی اوسوس ([D-018](../../decisions.md#d-018)). "
+"هزینه‌های مشترک مانند یک اشتراک هوش مصنوعی موجود در بالا شمرده نشده‌اند؛ طبق"
+" قاعده‌ی هزینه‌ی مشترک تقسیم می‌شوند ([Q-015](../../decisions.md#q-015)). "
+"اوسوس پذیرای کمک‌هزینه و اهدای غیرنقدی اعتبار API یا زمان GPU است؛ یک "
+"اهداکننده در دفتر نام برده می‌شود و نمی‌تواند بر نتیجه‌ها اثر بگذارد. یک "
+"میزبان مالی بیرونی ایده‌ای برای بعداً است "
+"([I-011](../../decisions.md#i-011))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "Risks and ethics"
-msgstr ""
+msgstr "خطرها و اخلاق"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
@@ -484,7 +710,12 @@ msgid ""
 " and no talking heads of real people. Paper2Video's voice cloning and "
 "talking head are not used."
 msgstr ""
+"**همسان‌سازی صدا یا چهره‌ی افراد واقعی نمی‌شود.** فقط صداهای مصنوعیِ آماده و"
+" بدون سخنگوی تصویریِ افراد واقعی. همسان‌سازی صدا و سخنگوی تصویری Paper2Video"
+" استفاده نمی‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
@@ -492,7 +723,11 @@ msgid ""
 "file that it was made with AI, names the models and links its provenance "
 "file."
 msgstr ""
+"**افشا.** هر ویدیو در ثانیه‌های نخست و در پرونده‌ی زیرنویسش می‌گوید با هوش "
+"مصنوعی ساخته شده، مدل‌ها را نام می‌برد و به پرونده‌ی منشأش پیوند می‌دهد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
@@ -501,7 +736,13 @@ msgid ""
 "verification process that is still open ([Q-011](../../decisions.md#q-011))."
 " Until then, videos are marked \"not yet reviewed by a person\"."
 msgstr ""
+"**توهم.** متن‌های هوش مصنوعی می‌توانند چیزهایی بگویند که منبع نمی‌گوید. هیچ "
+"ویدیویی بدون بررسی در سطح جمله در گام ۳ و فرایند راستی‌آزمایی که هنوز باز "
+"است ([Q-011](../../decisions.md#q-011)) منتشر نمی‌شود. تا آن زمان ویدیوها با"
+" «هنوز توسط انسان بازبینی نشده» نشانه‌گذاری می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
@@ -509,7 +750,13 @@ msgid ""
 "terms; each output records the licences of everything used in it. API terms "
 "of service may restrict use of outputs; they are checked per provider."
 msgstr ""
+"**پروانه‌ها.** برخی مدل‌های باز غیرتجاری‌اند (MMS-TTS) یا شرایط نامشخصی "
+"دارند؛ هر خروجی پروانه‌ی هر چیزی که در آن به کار رفته را ثبت می‌کند. شرایط "
+"خدمت API ممکن است استفاده از خروجی‌ها را محدود کند؛ این‌ها برای هر "
+"ارائه‌دهنده بررسی می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
@@ -517,73 +764,114 @@ msgid ""
 "one-sidedly, which matters for the propaganda work. Scripts on contested "
 "topics get a second human reviewer."
 msgstr ""
+"**سوگیری و لحن.** روایتی بی‌طرف باز هم می‌تواند یک موضوع سیاسی را یک‌جانبه "
+"قاب‌بندی کند، که برای کار پروپاگاندا مهم است. متن‌های موضوع‌های "
+"مناقشه‌برانگیز یک بازبین انسانی دوم می‌گیرند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
 "**Cost overrun.** Prices change monthly. Each run stops at a spending cap "
 "set by the user, and costs are reported as measured."
 msgstr ""
+"**فراتر رفتن از هزینه.** قیمت‌ها ماهانه تغییر می‌کنند. هر اجرا در سقف "
+"هزینه‌ای که کاربر تعیین کرده متوقف می‌شود و هزینه‌ها همان‌طور که اندازه‌گیری"
+" شده‌اند گزارش می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
 "**Participants.** The learning pilot collects no names or contact data, uses"
 " informed consent, and publishes only aggregated results."
 msgstr ""
+"**شرکت‌کنندگان.** آزمایش یادگیری نام یا داده‌ی تماس گردآوری نمی‌کند، رضایت "
+"آگاهانه می‌گیرد و فقط نتیجه‌های تجمیعی را منتشر می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "Open questions"
-msgstr ""
+msgstr "پرسش‌های باز"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
 "These are recorded as records in [Ideas, questions and "
 "decisions](../../decisions.md):"
 msgstr ""
+"این‌ها به‌صورت سابقه در [ایده‌ها، پرسش‌ها و تصمیم‌ها](../../decisions.md) "
+"ثبت شده‌اند:"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
 "[Q-016](../../decisions.md#q-016) Which text-to-speech gives acceptable "
 "Farsi narration?"
 msgstr ""
+"[Q-016](../../decisions.md#q-016) کدام تبدیل متن به گفتار گفتار فارسی "
+"قابل‌قبولی می‌دهد؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
 "[Q-014](../../decisions.md#q-014) How are outside pipelines and hand-made "
 "videos evaluated and credited?"
 msgstr ""
+"[Q-014](../../decisions.md#q-014) خط‌لوله‌های بیرونی و ویدیوهای دست‌ساز "
+"چگونه ارزیابی و قدردانی می‌شوند؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
 "[Q-011](../../decisions.md#q-011) How is content verified before it counts "
 "as reviewed?"
 msgstr ""
+"[Q-011](../../decisions.md#q-011) محتوا پیش از آنکه بازبینی‌شده به حساب آید "
+"چگونه راستی‌آزمایی می‌شود؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
 "Not yet recorded: which open-weight LLM to use for pipeline E, and whether "
 "paid study participants are worth the money."
 msgstr ""
+"هنوز ثبت نشده: برای خط‌لوله‌ی ه از کدام مدل زبانیِ وزن‌باز استفاده شود، و "
+"آیا شرکت‌کنندگان پولی در مطالعه ارزش پولش را دارند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "How to contribute"
-msgstr ""
+msgstr "چگونه مشارکت کنیم"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid "Run a pipeline with your own key and share the cost log."
 msgstr ""
+"با کلید خودتان یک خط‌لوله را اجرا کنید و گزارش هزینه را به اشتراک بگذارید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
@@ -591,19 +879,30 @@ msgid ""
 "sources; it is judged with the same rubric and credited "
 "([Q-014](../../decisions.md#q-014))."
 msgstr ""
+"خط‌لوله‌ی خودتان یا یک ویدیوی دست‌ساز از یکی از سه منبع آزمون را ارسال کنید؛"
+" با همان معیار نمره‌دهی داوری می‌شود و از آن قدردانی می‌شود "
+"([Q-014](../../decisions.md#q-014))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid "Rate Farsi narration as a native speaker."
-msgstr ""
+msgstr "به‌عنوان فارسی‌زبان بومی گفتار فارسی را نمره بدهید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
 "Challenge this proposal: a wrong price, a missing tool or a weak method is a"
 " welcome correction."
 msgstr ""
+"این طرح پیشنهادی را به چالش بکشید: قیمت نادرست، ابزار جاافتاده یا روش ضعیف "
+"اصلاحی خوشایند است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
@@ -611,18 +910,25 @@ msgid ""
 "credit ([Q-013](../../decisions.md#q-013)). See [Propose an idea or a "
 "project](../../start-a-project.md)."
 msgstr ""
+"ارسال هنوز باز نیست؛ ایده‌ها به نویسنده می‌رسند که با ذکر نام صاحب ایده آن "
+"را ثبت می‌کند ([Q-013](../../decisions.md#q-013)). [یک ایده یا پروژه پیشنهاد"
+" دهید](../../start-a-project.md) را ببینید."
 
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 msgid "(video-explanations-claims)="
-msgstr ""
+msgstr "(video-explanations-claims)="
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "Claims"
-msgstr ""
+msgstr "ادعاها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 msgid ""
@@ -630,13 +936,21 @@ msgid ""
 "is a node on the map that supports this proposal. All claims are AI drafts: "
 "no person has checked them yet. Source links were fetched on 2026-12-10."
 msgstr ""
+"هر ادعا یک جمله است با منبعش و آنچه علیه آن می‌گوید، و گرهی روی نقشه است که "
+"از این طرح پیشنهادی پشتیبانی می‌کند. همه‌ی ادعاها پیش‌نویس هوش مصنوعی‌اند: "
+"هنوز انسانی آن‌ها را بررسی نکرده است. پیوندهای منبع در ۲۰۲۶-۱۲-۱۰ دریافت "
+"شدند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "| ID | Claim | Source | Counter-claims and limits | Map |\n"
-msgstr ""
+msgstr "| شناسه | ادعا | منبع | ادعاهای مخالف و محدودیت‌ها | نقشه |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -650,7 +964,17 @@ msgid ""
 "gain](https://ososcience.duckdns.org/explore/#/map?focus=claim/video-"
 "learning-gain) |\n"
 msgstr ""
+"| C1 | یک مرور نظام‌مند از آزمایش‌های تصادفی در آموزش عالی وقتی ویدیو جای "
+"تدریس موجود را گرفت سود یادگیریِ اندکی (g = 0.28) و وقتی به آن افزوده شد سود"
+" بیشتری (g = 0.80) یافت. | [Noetel و همکاران 2021، "
+"سابقه](https://doi.org/10.3102/0034654321990713) | نویسندگان درباره‌ی احتمال"
+" سوگیری آزمایشی و سوگیری انتشار هشدار می‌دهند. فقط آموزش عالی؛ ویدیوهای "
+"ساخته‌ی هوش مصنوعی و فارسی بررسی نشده‌اند. | [claim/video-learning-"
+"gain](https://ososcience.duckdns.org/explore/#/map?focus=claim/video-"
+"learning-gain) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -664,7 +988,17 @@ msgid ""
 "principles](https://ososcience.duckdns.org/explore/#/map?focus=claim/mayer-"
 "multimedia-principles) |\n"
 msgstr ""
+"| C2 | پژوهش مایر درباره‌ی یادگیری چندرسانه‌ای اصول طراحی‌ای با پشتوانه‌ی "
+"آزمایشی می‌دهد: انسجام، علامت‌دهی، افزونگی، بخش‌بندی، پیش‌آموزش و شیوه‌ی "
+"ارائه. | [Mayer, Multimedia Learning "
+"(2020)](https://doi.org/10.1017/9781316941355) | روی گفتار فارسی یا ویدیوهای"
+" ساخته‌ی هوش مصنوعی آزموده نشده، که همان شکافی است که این پروژه به آن "
+"می‌پردازد (توضیح را ببینید). | [claim/mayer-multimedia-"
+"principles](https://ososcience.duckdns.org/explore/#/map?focus=claim/mayer-"
+"multimedia-principles) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -677,7 +1011,16 @@ msgid ""
 "video-length](https://ososcience.duckdns.org/explore/#/map?focus=claim/mooc-"
 "video-length) |\n"
 msgstr ""
+"| C3 | در ۶٫۹ میلیون نشست تماشا در edX، درگیری مخاطب برای ویدیوهای بلندتر از"
+" حدود شش دقیقه به‌شدت کاهش یافت و سبک‌های غیررسمی و دست‌کشیده توجه را بهتر "
+"نگه داشتند. | [Guo و همکاران 2014، "
+"سابقه](https://doi.org/10.1145/2556325.2566239) | درگیری یعنی زمان تماشا، نه"
+" یادگیری؛ تماشاگران MOOC عموم مردم نیستند. | [claim/mooc-video-"
+"length](https://ososcience.duckdns.org/explore/#/map?focus=claim/mooc-video-"
+"length) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -692,7 +1035,19 @@ msgid ""
 "systems](https://ososcience.duckdns.org/explore/#/map?focus=claim/open-"
 "video-generation-systems) |\n"
 msgstr ""
+"| C4 | سامانه‌های پژوهشیِ منبع‌باز همین حالا ویدیوهای توضیحی تولید می‌کنند: "
+"Paper2Video (مقاله به اسلاید، گفتار و سخنگوی تصویری) و Code2Video (عامل‌ها "
+"کد انیمیشن Manim می‌نویسند). | [Paper2Video، arXiv "
+"2510.05096](https://arxiv.org/abs/2510.05096)؛ [Code2Video، arXiv "
+"2510.01174](https://arxiv.org/abs/2510.01174) | هیچ‌کدام در منبع‌های "
+"بررسی‌شده نتیجه‌ی فارسی یا هزینه‌ی پولی هر دقیقه را گزارش نمی‌کند؛ "
+"Paper2Video طبق README به یک GPU با ۴۸ گیگابایت نیاز دارد. | [claim/open-"
+"video-generation-"
+"systems](https://ososcience.duckdns.org/explore/#/map?focus=claim/open-"
+"video-generation-systems) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -705,7 +1060,17 @@ msgid ""
 "prices-2026-12](https://ososcience.duckdns.org/explore/#/map?focus=claim/claude-"
 "prices-2026-12) |\n"
 msgstr ""
+"| C5 | Claude Sonnet 5.5 برای هر میلیون توکن ورودی / خروجی \\$2 / \\$10 و "
+"Opus 5.5 \\$4 / \\$20 هزینه دارد؛ قیمت‌های دیگر به‌کاررفته در جدول هزینه "
+"آمده‌اند. | [قیمت‌گذاری "
+"Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) | "
+"قیمت‌ها ماهانه تغییر می‌کنند (TTS جمینای در 2027-01-01 دو برابر می‌شود)؛ "
+"هزینه‌ها همان‌طور که اندازه‌گیری شده‌اند گزارش می‌شوند. | [claim/claude-"
+"prices-2026-12](https://ososcience.duckdns.org/explore/#/map?focus=claim/claude-"
+"prices-2026-12) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -714,13 +1079,20 @@ msgid ""
 " Freedom propaganda](../wlf-propaganda/wlf-overview.md) and [Explaining "
 "propaganda](../explaining-propaganda/explaining-propaganda.md).\n"
 msgstr ""
+"**پروژه‌های مرتبط:** پشتیبان [اوسوس](../osos/osos-overview.md)، [پروپاگاندای"
+" زن، زندگی، آزادی](../wlf-propaganda/wlf-overview.md) و [توضیح "
+"پروپاگاندا](../explaining-propaganda/explaining-propaganda.md) است.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid "**Next:** [Propose an idea or a project](../../start-a-project.md)\n"
-msgstr ""
+msgstr "**بعدی:** [یک ایده یا پروژه پیشنهاد دهید](../../start-a-project.md)\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
@@ -728,3 +1100,5 @@ msgid ""
 "**Next:** back to the [overview](video-explanations.md) or the "
 "[explanation](video-explanations-explanation.md).\n"
 msgstr ""
+"**بعدی:** برگردید به [نمای کلی](video-explanations.md) یا [توضیح](video-"
+"explanations-explanation.md).\n"

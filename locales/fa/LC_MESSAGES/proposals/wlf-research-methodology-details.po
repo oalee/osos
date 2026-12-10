@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:39+0000\n"
+"POT-Creation-Date: 2026-12-10 01:32+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
 msgid "Research methodology for the WLF dataset: details"
-msgstr ""
+msgstr "روش‌شناسی پژوهش برای مجموعه‌داده‌ی WLF: جزئیات"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -25,7 +29,10 @@ msgid ""
 "Research methodology for the WLF dataset: deliverables, cost, risks and "
 "claims"
 msgstr ""
+"روش‌شناسی پژوهش برای مجموعه‌داده‌ی WLF: خروجی‌ها، هزینه، خطرها و ادعاها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -35,18 +42,27 @@ msgid ""
 "methodology.md).** The reasoning is in the [explanation](wlf-research-"
 "methodology-explanation.md).\n"
 msgstr ""
+"**این صفحه خروجی‌های قابل‌اندازه‌گیری، هزینه، خطرها، پرسش‌های باز و ادعاهای "
+"دارای منبعِ پشت [طرح پیشنهادی](wlf-research-methodology.md) را می‌دهد.** "
+"استدلال در [توضیح](wlf-research-methodology-explanation.md) آمده است.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
 msgid "Ethics and safety"
-msgstr ""
+msgstr "اخلاق و ایمنی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 msgid "This comes before any analysis."
-msgstr ""
+msgstr "این بخش پیش از هر تحلیلی می‌آید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
@@ -56,35 +72,59 @@ msgid ""
 "tightens the project's [release policy](../projects/wlf-propaganda/wlf-"
 "data.md)."
 msgstr ""
+"**هیچ خروجی شناسایی‌کننده‌ای.** در هیچ انتشار، شکل یا پیوستی نام کاربری، "
+"شناسه‌ی کاربر، جزئیات نمایه یا توییت کلمه‌به‌کلمه نمی‌آید. نمونه‌ها بازنویسی"
+" می‌شوند و بررسی می‌شوند که با جستجو پیدا نشوند. این از [سیاست "
+"انتشار](../projects/wlf-propaganda/wlf-data.md) پروژه پیروی می‌کند و آن را "
+"سخت‌تر می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
 "**Groups, not people.** Results are reported for groups. Groups or clusters "
 "below a minimum size are suppressed."
 msgstr ""
+"**گروه‌ها، نه افراد.** نتیجه‌ها برای گروه‌ها گزارش می‌شوند. گروه‌ها یا "
+"خوشه‌های کوچک‌تر از اندازه‌ی حداقل حذف می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
 "**Pseudonymised working data.** Annotators and analysts see tweets with user"
 " IDs replaced by random codes and with mentions of private accounts masked."
 msgstr ""
+"**داده‌ی کاری با نام مستعار.** برچسب‌زنان و تحلیلگران توییت‌ها را با "
+"شناسه‌های کاربری جایگزین‌شده با کدهای تصادفی و با پوشانده شدن اشاره به "
+"حساب‌های خصوصی می‌بینند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
 "**Code-to-data.** Outside researchers send code and get aggregated results "
 "back. They never get the data."
 msgstr ""
+"**کد به سمت داده.** پژوهشگران بیرونی کد می‌فرستند و نتیجه‌های تجمیعی پس "
+"می‌گیرند. هرگز داده را دریافت نمی‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
 "**Ethics review.** An institutional ethics board reviews the plan before "
 "labelling starts. Not done yet; who reviews it is open."
 msgstr ""
+"**بازبینی اخلاقی.** یک هیئت اخلاق نهادی پیش از شروع برچسب‌زنی طرح را بازبینی"
+" می‌کند. هنوز انجام نشده؛ اینکه چه کسی بازبینی می‌کند باز است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
@@ -94,7 +134,13 @@ msgid ""
 "protection law (GDPR) is needed before the data are processed further. Not "
 "done yet."
 msgstr ""
+"**شرایط بستر و قانون.** داده‌ها پس از پایان دسترسی API با یک خزنده گردآوری "
+"شدند ([فصل ۴](../projects/wlf-propaganda/wlf-paper-4-dataset.md)). پیش از "
+"پردازش بیشتر داده‌ها، بررسی حقوقی شرایط استفاده و قانون حفاظت از داده (GDPR)"
+" لازم است. هنوز انجام نشده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
@@ -102,7 +148,12 @@ msgid ""
 "have family in Iran. They work under pseudonyms, are never named without "
 "consent, and can stop at any time."
 msgstr ""
+"**برچسب‌زنان.** برچسب‌زنان محتوای خصمانه و خشونت‌آمیز می‌خوانند و برخی ممکن "
+"است خانواده‌ای در ایران داشته باشند. آن‌ها با نام مستعار کار می‌کنند، بدون "
+"رضایت هرگز نامشان برده نمی‌شود و هر زمان می‌توانند کار را متوقف کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
@@ -110,19 +161,28 @@ msgid ""
 "personal data to another company. This needs the ethics and legal checks "
 "above; an open-weight model run locally avoids it."
 msgstr ""
+"**پردازشگران سوم‌شخص.** فرستادن توییت‌ها به یک سرویس تجاری هوش مصنوعی داده‌ی"
+" شخصی را به شرکت دیگری منتقل می‌کند. این به بازبینی‌های اخلاقی و حقوقی بالا "
+"نیاز دارد؛ مدل وزن‌بازی که محلی اجرا شود از آن پرهیز می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
 msgid "Deliverables"
-msgstr ""
+msgstr "خروجی‌ها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
 msgid "| # | Deliverable | Measure | Due | Status |\n"
-msgstr ""
+msgstr "| # | خروجی | معیار | موعد | وضعیت |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -130,7 +190,11 @@ msgid ""
 "| 1 | Pre-registered analysis plan in Git | file committed with date, before"
 " analysis | month 1 | not started |\n"
 msgstr ""
+"| 1 | طرح تحلیل پیش‌ثبت‌شده در Git | پرونده‌ای که پیش از تحلیل با تاریخ "
+"کامیت شده است | ماه ۱ | شروع نشده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -138,7 +202,11 @@ msgid ""
 "| 2 | Ethics approval and legal check | written approval; check memo | month"
 " 2 | not started |\n"
 msgstr ""
+"| 2 | تأیید اخلاقی و بررسی حقوقی | تأییدیه‌ی کتبی؛ یادداشت بررسی | ماه ۲ | "
+"شروع نشده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -146,7 +214,11 @@ msgid ""
 "| 3 | Sensitivity report (M1) | group proportions over the full grid, with "
 "contamination scores | month 4 | not started |\n"
 msgstr ""
+"| 3 | گزارش حساسیت (M1) | نسبت گروه‌ها روی کل شبکه‌ی تنظیم‌ها، با نمره‌های "
+"آلودگی | ماه ۴ | شروع نشده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -154,7 +226,11 @@ msgid ""
 "| 4 | Labelled tweet set (from [the labelling proposal](wlf-labelling.md)) |"
 " 3,000 tweets, 3 labels each, agreement reported | month 5 | not started |\n"
 msgstr ""
+"| 4 | مجموعه‌ی توییت‌های برچسب‌خورده (از [طرح برچسب‌زنی](wlf-labelling.md)) "
+"| ۳٬۰۰۰ توییت، هر کدام با ۳ برچسب، با گزارش توافق | ماه ۵ | شروع نشده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -162,7 +238,11 @@ msgid ""
 "| 5 | Validity and technique report (M2, M3) | agreement of hashtag labels "
 "with human labels; techniques per group | month 6 | not started |\n"
 msgstr ""
+"| 5 | گزارش اعتبار و شگردها (M2، M3) | توافق برچسب‌های هشتگ با برچسب‌های "
+"انسانی؛ شگردها در هر گروه | ماه ۶ | شروع نشده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -170,7 +250,11 @@ msgid ""
 "| 6 | Burst analysis (M4) | bursts per slogan with the first group | month 6"
 " | not started |\n"
 msgstr ""
+"| 6 | تحلیل اوج‌ها (M4) | اوج‌ها برای هر شعار همراه با گروه نخست | ماه ۶ | "
+"شروع نشده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -178,7 +262,11 @@ msgid ""
 "| 7 | Model comparison (M5) | F1 per technique against the human test set | "
 "month 7 | not started |\n"
 msgstr ""
+"| 7 | مقایسه‌ی مدل‌ها (M5) | F1 برای هر شگرد در برابر مجموعه‌ی آزمون انسانی "
+"| ماه ۷ | شروع نشده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -186,24 +274,34 @@ msgid ""
 "| 8 | Revised paper and released code | paper revision in Git; code passes "
 "the privacy check | month 8 | not started |\n"
 msgstr ""
+"| 8 | مقاله‌ی بازنگری‌شده و کد منتشرشده | بازنگری مقاله در Git؛ کد بررسی "
+"حریم خصوصی را می‌گذراند | ماه ۸ | شروع نشده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 msgid "Months count from the start of funding. There is no start date yet."
-msgstr ""
+msgstr "ماه‌ها از آغاز تأمین مالی شمرده می‌شوند. هنوز تاریخ آغازی نیست."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
 msgid "Cost estimate"
-msgstr ""
+msgstr "برآورد هزینه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
 msgid "| Item | Low | High | Source and date |\n"
-msgstr ""
+msgstr "| مورد | کم | زیاد | منبع و تاریخ |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -213,7 +311,12 @@ msgid ""
 "details.md); German state guideline for student assistant pay, checked "
 "2026-12-09 |\n"
 msgstr ""
+"| برچسب‌زنی (گزینه‌ی توصیه‌شده: برچسب‌زنان دانشجوی آموزش‌دیده به‌علاوه‌ی "
+"داور متخصص) | €3,504 | €7,287 | [طرح برچسب‌زنی](wlf-labelling-details.md)؛ "
+"رهنمود ایالت آلمان برای دستمزد دستیار دانشجو، بررسی‌شده در ۲۰۲۶-۱۲-۰۹ |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -221,7 +324,11 @@ msgid ""
 "| LLM pre-labelling of the 3,000-tweet sample (optional) | \\$4 | \\$17 | "
 "Claude API price list, checked 2026-12-09 (see the labelling proposal) |\n"
 msgstr ""
+"| پیش‌برچسب‌زنی نمونه‌ی ۳٬۰۰۰ توییتی با مدل زبانی (اختیاری) | \\$4 | \\$17 |"
+" فهرست قیمت API کلود، بررسی‌شده در ۲۰۲۶-۱۲-۰۹ (طرح برچسب‌زنی را ببینید) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -231,7 +338,13 @@ msgid ""
 " checked 2026-12-09; the page showed these plans as \"currently "
 "unavailable\" |\n"
 msgstr ""
+"| سرور امن برای کد به سمت داده، ۱۲ ماه (اختیاری) | €108 | €198 | فهرست قیمت "
+"ابر Hetzner (CX33 €8.99، CX43 €16.49 در ماه، بدون مالیات بر ارزش افزوده)، "
+"بررسی‌شده در ۲۰۲۶-۱۲-۰۹؛ صفحه این طرح‌ها را «در حال حاضر در دسترس نیست» نشان"
+" می‌داد |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -239,7 +352,11 @@ msgid ""
 "| Researcher time (analysis and writing) | not estimated | not estimated | "
 "The author's time is unpaid so far |\n"
 msgstr ""
+"| وقت پژوهشگر (تحلیل و نوشتن) | برآورد نشده | برآورد نشده | وقت نویسنده "
+"تاکنون بدون دستمزد است |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -248,7 +365,11 @@ msgid ""
 "estimated | The thesis ran it with Spark NLP; its compute cost was not "
 "recorded |\n"
 msgstr ""
+"| اجرای دوباره‌ی خط‌لوله روی ۱ میلیارد توییت | برآورد نشده | برآورد نشده | "
+"پایان‌نامه آن را با Spark NLP اجرا کرد؛ هزینه‌ی محاسباتی‌اش ثبت نشد |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -256,7 +377,11 @@ msgid ""
 "| Ethics review and legal check | not estimated | not estimated | Depends on"
 " the institution |\n"
 msgstr ""
+"| بازبینی اخلاقی و بررسی حقوقی | برآورد نشده | برآورد نشده | بسته به نهاد "
+"|\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -264,86 +389,129 @@ msgid ""
 "| **Total of estimated items** | **about €3,600 + \\$4** | **about €7,500 + "
 "\\$17** | Excludes all \"not estimated\" items and employer costs |\n"
 msgstr ""
+"| **مجموع موردهای برآوردشده** | **حدود €3,600 + \\$4** | **حدود €7,500 + "
+"\\$17** | همه‌ی موردهای «برآورد نشده» و هزینه‌های کارفرما را شامل نمی‌شود "
+"|\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
 msgid "Risks"
-msgstr ""
+msgstr "خطرها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
 "**The groups may not hold up.** That is a result, not a failure: M1 is "
 "designed to find it out."
 msgstr ""
+"**ممکن است گروه‌ها پایدار نباشند.** این یک نتیجه است، نه شکست: M1 برای کشف "
+"همین طراحی شده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
 "**Labels may disagree.** Low agreement on some techniques means they cannot "
 "be measured reliably in tweets. The report says so per technique."
 msgstr ""
+"**ممکن است برچسب‌ها با هم نخوانند.** توافق کم درباره‌ی برخی شگردها یعنی "
+"نمی‌توان آن‌ها را در توییت‌ها به‌طور قابل‌اعتماد اندازه گرفت. گزارش این را "
+"برای هر شگرد می‌گوید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
 "**Legal limits** may stop further processing of scraped data. Then only "
 "aggregated results already produced can be used."
 msgstr ""
+"**محدودیت‌های حقوقی** ممکن است پردازش بیشتر داده‌ی خزیده‌شده را متوقف کنند. "
+"آن‌گاه فقط نتیجه‌های تجمیعی که از پیش تولید شده‌اند قابل استفاده‌اند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
 "**Harm to people.** If any output could identify a person, it is withdrawn, "
 "and the incident is recorded in the open without the identifying detail."
 msgstr ""
+"**آسیب به افراد.** اگر هر خروجی بتواند کسی را شناسایی کند، پس گرفته می‌شود و"
+" رخداد بدون جزئیات شناسایی‌کننده در برابر چشم همه ثبت می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
 msgid "Open questions"
-msgstr ""
+msgstr "پرسش‌های باز"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
 "Which ethics board can review this, given that the author's thesis "
 "institution may not be the host?"
 msgstr ""
+"کدام هیئت اخلاق می‌تواند این را بازبینی کند، با توجه به اینکه نهاد "
+"پایان‌نامه‌ی نویسنده شاید میزبان نباشد؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
 "Should the thesis's group names (Islamic Republic, Monarchy, MEK) be kept, "
 "or described by their hashtags only, to avoid labelling people?"
 msgstr ""
+"آیا نام گروه‌های پایان‌نامه (جمهوری اسلامی، سلطنت، مجاهدین خلق) باید حفظ شود"
+" یا فقط با هشتگ‌هایشان توصیف شوند تا از برچسب‌زدن به افراد پرهیز شود؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/wlf-research-methodology-details.md
 msgid ""
 "Is a code-to-data server worth it before anyone outside has asked for "
 "access?"
 msgstr ""
+"آیا پیش از آنکه کسی از بیرون دسترسی بخواهد، یک سرور کد به سمت داده می‌ارزد؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 msgid ""
 "These are not yet recorded as records. The labelling questions are in [the "
 "labelling proposal](wlf-labelling.md)."
 msgstr ""
+"این‌ها هنوز به‌صورت سابقه ثبت نشده‌اند. پرسش‌های برچسب‌زنی در [طرح "
+"برچسب‌زنی](wlf-labelling.md) هستند."
 
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 msgid "(wlf-research-methodology-claims)="
-msgstr ""
+msgstr "(wlf-research-methodology-claims)="
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
 msgid "Claims"
-msgstr ""
+msgstr "ادعاها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 msgid ""
@@ -351,13 +519,21 @@ msgid ""
 "is a node on the map that supports this proposal. All claims are AI drafts: "
 "no person has checked them yet. Source links were fetched on 2026-12-10."
 msgstr ""
+"هر ادعا یک جمله است با منبعش و آنچه علیه آن می‌گوید، و گرهی روی نقشه است که "
+"از این طرح پیشنهادی پشتیبانی می‌کند. همه‌ی ادعاها پیش‌نویس هوش مصنوعی‌اند: "
+"هنوز انسانی آن‌ها را بررسی نکرده است. پیوندهای منبع در ۲۰۲۶-۱۲-۱۰ دریافت "
+"شدند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
 msgid "| ID | Claim | Source | Counter-claims and limits | Map |\n"
-msgstr ""
+msgstr "| شناسه | ادعا | منبع | ادعاهای مخالف و محدودیت‌ها | نقشه |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -371,7 +547,16 @@ msgid ""
 "definition](https://ososcience.duckdns.org/explore/#/map?focus=claim/computational-"
 "propaganda-definition) |\n"
 msgstr ""
+"| C1 | پروپاگاندای محاسباتی استفاده از الگوریتم‌ها، خودکارسازی و گزینش "
+"انسانی برای پخش اطلاعات گمراه‌کننده در رسانه‌های اجتماعی است. | [Woolley و "
+"Howard 2017](https://demtech.oii.ox.ac.uk/research/posts/computational-"
+"propaganda-worldwide-executive-summary/) | خلاصه‌ی اجرایی یک مطالعه‌ی "
+"کشور‌به‌کشور، نه تعریفی قطعی. | [claim/computational-propaganda-"
+"definition](https://ososcience.duckdns.org/explore/#/map?focus=claim/computational-"
+"propaganda-definition) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -385,7 +570,17 @@ msgid ""
 "labels](https://ososcience.duckdns.org/explore/#/map?focus=claim/propaganda-"
 "detection-needs-labels) |\n"
 msgstr ""
+"| C2 | تشخیص خودکار پروپاگاندا به داده‌ی برچسب‌خورده وابسته است و برچسب‌زنی "
+"دشوار است، چون برچسب‌زنان باید قصد را داوری کنند و شگردها تغییر می‌کنند. | "
+"[Da San Martino و همکاران 2020، مرور "
+"IJCAI](https://doi.org/10.24963/ijcai.2020/672) | مروری بر کارهای بیشتر "
+"انگلیسی‌زبان؛ فارسی کم پوشش داده شده است. | [claim/propaganda-detection-"
+"needs-"
+"labels](https://ososcience.duckdns.org/explore/#/map?focus=claim/propaganda-"
+"detection-needs-labels) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -397,7 +592,15 @@ msgid ""
 "twitter](https://ososcience.duckdns.org/explore/#/map?focus=claim/kermani-"
 "mahsaamini-twitter) |\n"
 msgstr ""
+"| C3 | جنبش #MahsaAmini در توییتر به‌عنوان کنشگری در زمان پروپاگاندای "
+"محاسباتی توصیف شده است. | [Kermani 2023، "
+"سابقه](https://doi.org/10.1080/14742837.2023.2180354) | یک روایت پژوهشی؛ "
+"اندازه‌ی گروه‌ها را نمی‌سنجد. | [claim/kermani-mahsaamini-"
+"twitter](https://ososcience.duckdns.org/explore/#/map?focus=claim/kermani-"
+"mahsaamini-twitter) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -410,7 +613,16 @@ msgid ""
 "spread](https://ososcience.duckdns.org/explore/#/map?focus=claim/wlf-slogan-"
 "spread) |\n"
 msgstr ""
+"| C4 | در توییت‌های WLF، شعار «مرد، میهن، آبادی» عمدتاً توسط گروه سلطنت‌طلب "
+"پخش شد (۷۵٪ از ۲۰ توییت نخست که از آن استفاده می‌کردند). | [مقاله‌ی WLF، فصل"
+" بحث](https://ososcience.duckdns.org/en/wlf-paper-7-discussion/) | از "
+"پایان‌نامه‌ی کارشناسی ارشد ۲۰۲۳ که پشت پروژه است؛ داوری همتا نشده است. | "
+"[claim/wlf-slogan-"
+"spread](https://ososcience.duckdns.org/explore/#/map?focus=claim/wlf-slogan-"
+"spread) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -423,7 +635,16 @@ msgid ""
 "techniques](https://ososcience.duckdns.org/explore/#/map?focus=claim/semeval-2023-persuasion-"
 "techniques) |\n"
 msgstr ""
+"| C5 | SemEval-2023 Task 3 شگردهای اقناع را در اخبار برخط با طبقه‌بندی‌ای از"
+" ۲۳ شگرد در شش گروه برچسب می‌زند. | [Piskorski و همکاران "
+"2023](https://doi.org/10.18653/v1/2023.semeval-1.317) | روی اخبار شش زبان "
+"اروپایی ساخته و آزموده شده، نه روی توییت‌های فارسی. | "
+"[claim/semeval-2023-persuasion-"
+"techniques](https://ososcience.duckdns.org/explore/#/map?focus=claim/semeval-2023-persuasion-"
+"techniques) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -433,7 +654,13 @@ msgid ""
 "propaganda/wlf-overview.md) · contains [Label the WLF tweet dataset](wlf-"
 "labelling.md)\n"
 msgstr ""
+"**مرتبط:** به [wlf-propaganda/P-001](../decisions.md#wlf-propaganda-p-001) "
+"می‌پردازد · بخشی از [پروپاگاندای زن، زندگی، آزادی](../projects/wlf-"
+"propaganda/wlf-overview.md) · شامل [برچسب‌زدن مجموعه‌داده‌ی توییت‌های "
+"WLF](wlf-labelling.md) است\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
@@ -441,3 +668,5 @@ msgid ""
 "**Next:** back to the [overview](wlf-research-methodology.md) or the "
 "[explanation](wlf-research-methodology-explanation.md).\n"
 msgstr ""
+"**بعدی:** برگردید به [نمای کلی](wlf-research-methodology.md) یا [توضیح](wlf-"
+"research-methodology-explanation.md).\n"

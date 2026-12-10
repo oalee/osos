@@ -12,20 +12,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, no-wrap
 msgid "Collaborative writing and review editor: explanation"
-msgstr ""
+msgstr "ویرایشگر مشارکتی نوشتن و بازبینی: توضیح"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text, no-wrap
 msgid ""
 "Collaborative writing and review editor: the problem, the idea and how it "
 "would work"
-msgstr ""
+msgstr "ویرایشگر مشارکتی نوشتن و بازبینی: مسئله، ایده و شیوه‌ی کار"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text, no-wrap
@@ -34,13 +40,20 @@ msgid ""
 "would work.** Numbers in brackets like (C1) point to the claims in the "
 "[details](collaborative-editor-details.md).\n"
 msgstr ""
+"**این صفحه به زبان ساده توضیح می‌دهد چرا این طرح پیشنهادی وجود دارد و چگونه "
+"کار می‌کند.** شماره‌های داخل پرانتز مانند (C1) به ادعاهای "
+"[جزئیات](collaborative-editor-details.md) اشاره می‌کنند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text, no-wrap
 msgid "Summary"
-msgstr ""
+msgstr "خلاصه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
@@ -52,13 +65,23 @@ msgid ""
 "with the same sample chapter. No editor does everything; the choice is still"
 " open."
 msgstr ""
+"مقاله‌های اوسوس آشکارا نوشته و بازبینی می‌شوند، پس اوسوس به ابزار نوشتنی "
+"نیاز دارد که حس «GitHub به‌اضافه‌ی Overleaf» بدهد: آن‌قدر آسان که یک سرپرست "
+"بدون پیشینه‌ی فنی بتواند از آن استفاده کند، اما در زیرِ آن تاریخچه‌ی کامل "
+"نسخه‌ها باشد. چهار ویرایشگر منبع‌بازِ خودمیزبان کنار هم نصب و با یک فصل "
+"نمونه‌ی یکسان آزمایش شدند. هیچ ویرایشگری همه‌ی کارها را نمی‌کند؛ انتخاب هنوز"
+" باز است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text, no-wrap
 msgid "Problem"
-msgstr ""
+msgstr "مسئله"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
@@ -66,14 +89,20 @@ msgid ""
 "Social and computer scientists write together with co-authors, supervisors "
 "and reviewers. They need to:"
 msgstr ""
+"دانشمندان علوم اجتماعی و رایانه با هم‌نویسندگان، سرپرستان و بازبینان با هم "
+"می‌نویسند. آن‌ها باید بتوانند:"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
 msgid ""
 "write at the same time, with citations, equations, figures and footnotes;"
-msgstr ""
+msgstr "هم‌زمان بنویسند، با ارجاع، معادله، شکل و پانویس؛"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
@@ -82,26 +111,37 @@ msgid ""
 "rejects (OSOS decided that comments live inside the editor, "
 "[D-002](../../decisions.md#d-002));"
 msgstr ""
+"روی یک جمله نظر بگذارند و تغییری پیشنهاد کنند که نویسنده می‌پذیرد یا رد "
+"می‌کند (اوسوس تصمیم گرفت نظرها درون ویرایشگر باشند، "
+"[D-002](../../decisions.md#d-002))؛"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
 msgid "keep every version, and export to Git and to journal formats;"
-msgstr ""
+msgstr "هر نسخه را نگه دارند و به Git و قالب‌های مجله صادر کنند؛"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
 msgid "write in Farsi and English, including mixed paragraphs;"
-msgstr ""
+msgstr "به فارسی و انگلیسی بنویسند، از جمله بندهای ترکیبی؛"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
 msgid ""
 "take part without a GitHub account ([D-003](../../decisions.md#d-003))."
-msgstr ""
+msgstr "بدون حساب GitHub مشارکت کنند ([D-003](../../decisions.md#d-003))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
@@ -111,13 +151,21 @@ msgid ""
 "([Q-002](../../decisions.md#q-002)). Fidus Writer was the first candidate "
 "([D-010](../../decisions.md#d-010)), but the author was not convinced."
 msgstr ""
+"نویسنده «یک رابط کاربری شبیه Overleaf، به‌قدری آسان برای نوشتن و همکاری، اما"
+" در زیر آن با کنترل نسخه‌ی Git» و مقایسه‌ای بی‌طرفانه خواست "
+"([Q-002](../../decisions.md#q-002)). Fidus Writer نخستین نامزد بود "
+"([D-010](../../decisions.md#d-010))، اما نویسنده قانع نشد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text, no-wrap
 msgid "What was compared"
-msgstr ""
+msgstr "چه چیزی مقایسه شد"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
@@ -126,37 +174,51 @@ msgid ""
 "author's paper: a title, two headings, citations, a labelled equation, a "
 "footnote and a chart."
 msgstr ""
+"هر چهار روی یک سرور خانگی اجرا شدند، با بخشی یکسان از فصل ۱ مقاله‌ی نویسنده:"
+" یک عنوان، دو سرفصل، ارجاع‌ها، یک معادله‌ی برچسب‌دار، یک پانویس و یک نمودار."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
 msgid "**Fidus Writer 4.1** (already running before the test)"
-msgstr ""
+msgstr "**Fidus Writer 4.1** (پیش از آزمایش از قبل در حال اجرا بود)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
 msgid "**Nextcloud 35 with Collectives 4.8 and Text 9.0**"
-msgstr ""
+msgstr "**Nextcloud 35 با Collectives 4.8 و Text 9.0**"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
 msgid "**Docmost** (AGPL community edition)"
-msgstr ""
+msgstr "**Docmost** (نسخه‌ی جامعه‌ی AGPL)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
 msgid "**Overleaf Community Edition 6.3.4**"
-msgstr ""
+msgstr "**نسخه‌ی جامعه‌ی Overleaf 6.3.4**"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text, no-wrap
 msgid "Criteria"
-msgstr ""
+msgstr "معیارها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text
@@ -168,7 +230,14 @@ msgid ""
 "to learn. How well each tool imported the sample was reported separately, "
 "because each tool got a different input format."
 msgstr ""
+"ویرایش هم‌زمان؛ نظرها؛ پیشنهادها (ردیابی تغییر با پذیرش و رد)؛ ارجاع‌ها "
+"(BibTeX یا Zotero)؛ ریاضی؛ تاریخچه‌ی نسخه و بازگردانی؛ رفت‌وبرگشت با Word "
+"(DOCX)؛ صدور به قالب‌های مجله؛ مسیری به Git؛ فارسی راست‌به‌چپ و متن ترکیبی؛ "
+"دشواریِ یادگیری برای یک سرپرست غیرفنی. اینکه هر ابزار نمونه را چقدر خوب وارد"
+" کرد جداگانه گزارش شد، چون هر ابزار قالب ورودی متفاوتی گرفت."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
 #, markdown-text, no-wrap
@@ -177,3 +246,6 @@ msgid ""
 "measures, cost, risks, open questions and claims. Or go back to the "
 "[overview](collaborative-editor.md).\n"
 msgstr ""
+"**بعدی:** [جزئیات](collaborative-editor-details.md): خروجی‌ها با معیارها، "
+"هزینه، خطرها، پرسش‌های باز و ادعاها. یا به [نمای کلی](collaborative-"
+"editor.md) برگردید.\n"

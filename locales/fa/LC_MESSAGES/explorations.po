@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 01:32+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: explorations.md
 #, no-wrap
 msgid "Explorations: what we tried"
-msgstr ""
+msgstr "کاوش‌ها: آنچه آزمودیم"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
@@ -26,7 +30,12 @@ msgid ""
 "This page lists what was tried, what came of it, and what was dropped. A "
 "failed attempt is knowledge too.**\n"
 msgstr ""
+"**اوسوس پژوهش و توسعه است، پس آزمودن بخشی از سابقه است. این صفحه فهرست "
+"می‌کند چه چیزی آزموده شد، چه نتیجه‌ای داد و چه چیزی کنار گذاشته شد. تلاش "
+"ناکام هم دانش است.**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
@@ -38,7 +47,16 @@ msgid ""
 "document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md),"
 " section 4a."
 msgstr ""
+"نویسنده این گزارش را خواست: «تا ایده‌ها را کاوش کنیم و بخواهیم ثبت هم بکنیم "
+"چه ایده‌هایی کاویده شد، چه حاصل شد و چه کنار گذاشته شد» (دستورهای نویسنده در"
+" ۲۰۲۶-۱۲-۰۹؛ زمان این پیام هنوز در [گزارش "
+"دستورها](https://ososcience.duckdns.org/provenance-files/direction.md) "
+"نیست). قالب آن در [سند "
+"طراحی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md)،"
+" بخش ۴الف، آمده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
@@ -49,27 +67,42 @@ msgid ""
 "prompts given to AI workers), the result, the outcome, the reason and who "
 "decided. There are four outcomes:\n"
 msgstr ""
+"**چگونه یک مورد را بخوانیم.** هر کاوش شناسه‌ای دارد که هرگز عوض نمی‌شود، "
+"مانند `osos/E-001` (کاوش ۱ از پروژه‌ی `osos`). این مورد ایده یا فرضیه، آنچه "
+"آزموده شد (با پیوند به کامیت‌های Git و دستورهایی که به کارگران هوش مصنوعی "
+"داده شد)، نتیجه، پیامد، دلیل و تصمیم‌گیرنده را نشان می‌دهد. چهار پیامد وجود "
+"دارد:\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**kept**: it worked and is in use;"
-msgstr ""
+msgstr "**حفظ‌شده**: کار کرد و در حال استفاده است؛"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**changed**: it worked in part and was turned into something else;"
-msgstr ""
+msgstr "**تغییریافته**: تا حدی کار کرد و به چیز دیگری تبدیل شد؛"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**dropped**: it was removed from the site, but stays here and in Git;"
-msgstr ""
+msgstr "**کنارگذاشته‌شده**: از سایت برداشته شد، اما اینجا و در Git می‌ماند؛"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**in-progress**: still being tried."
-msgstr ""
+msgstr "**در جریان**: هنوز در حال آزمودن است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
@@ -81,30 +114,47 @@ msgid ""
 "does not say something, the entry says \"Not recorded\". Times are in UTC. "
 "Commit times in Git are shown in the author's local time, one hour ahead."
 msgstr ""
+"ویژگی‌های کنارگذاشته‌شده دیگر در سایت نیستند، اما هنوز می‌توانید آن‌ها را "
+"ببینید: هر مورد به کامیت‌هایی پیوند دارد که در آن‌ها ساخته و برداشته "
+"شده‌اند. پرسش‌ها، مشکل‌ها، ایده‌ها و تصمیم‌ها در [ایده‌ها و "
+"تصمیم‌ها](decisions.md) هستند. کاوش‌ها در [نقشه‌ی کاوشگر "
+"اوسوس](https://ososcience.duckdns.org/explore/#/map) هم دیده می‌شوند. جایی "
+"که سابقه چیزی نمی‌گوید، مورد می‌نویسد «ثبت نشده». زمان‌ها به وقت UTC هستند. "
+"زمان کامیت‌ها در Git به وقت محلی نویسنده، یک ساعت جلوتر، نشان داده می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid "Newest first, by when the exploration started."
-msgstr ""
+msgstr "تازه‌ترین نخست، بر پایه‌ی زمان آغاز کاوش."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
 msgid "| ID | What was tried | Outcome |\n"
-msgstr ""
+msgstr "| شناسه | چه آزموده شد | پیامد |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
 msgid "| [E-017](#e-017) | A custom reader for the wiki layer | in-progress |\n"
-msgstr ""
+msgstr "| [E-017](#e-017) | یک خواننده‌ی سفارشی برای لایه‌ی ویکی | در جریان |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
 msgid "| [E-016](#e-016) | MediaWiki for the wiki layer | in-progress |\n"
-msgstr ""
+msgstr "| [E-016](#e-016) | MediaWiki برای لایه‌ی ویکی | در جریان |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
@@ -112,7 +162,10 @@ msgid ""
 "| [E-015](#e-015) | A wiki seed of main scientific topics from Wikipedia | "
 "kept |\n"
 msgstr ""
+"| [E-015](#e-015) | بذر ویکی از موضوع‌های علمی اصلی ویکی‌پدیا | حفظ‌شده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
@@ -120,19 +173,30 @@ msgid ""
 "| [E-014](#e-014) | Explorer map layout: force layout, project hubs, "
 "semantic zoom | changed |\n"
 msgstr ""
+"| [E-014](#e-014) | چیدمان نقشه‌ی کاوشگر: چیدمان نیرویی، مرکزهای پروژه، "
+"بزرگ‌نمایی معنایی | تغییریافته |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
 msgid "| [E-013](#e-013) | Static idea maps drawn with Graphviz | dropped |\n"
 msgstr ""
+"| [E-013](#e-013) | نقشه‌های ایده‌ی ایستا با Graphviz | کنارگذاشته‌شده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
 msgid "| [E-012](#e-012) | A read-only MCP server for AI assistants | kept |\n"
 msgstr ""
+"| [E-012](#e-012) | یک سرور MCP فقط‌خواندنی برای دستیارهای هوش مصنوعی | "
+"حفظ‌شده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
@@ -140,7 +204,11 @@ msgid ""
 "| [E-011](#e-011) | Audience levels from a method (PIAAC and plain language)"
 " | kept |\n"
 msgstr ""
+"| [E-011](#e-011) | سطح‌های مخاطب از یک روش (PIAAC و زبان ساده) | حفظ‌شده "
+"|\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
@@ -148,25 +216,36 @@ msgid ""
 "| [E-010](#e-010) | Overleaf Community Edition as the editor | in-progress "
 "|\n"
 msgstr ""
+"| [E-010](#e-010) | Overleaf Community Edition به‌عنوان ویرایشگر | در جریان "
+"|\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
 msgid "| [E-009](#e-009) | Projects listed in the wiki sidebar | dropped |\n"
 msgstr ""
+"| [E-009](#e-009) | فهرست پروژه‌ها در نوار کناری ویکی | کنارگذاشته‌شده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
 msgid "| [E-008](#e-008) | Project cards in a grid | dropped |\n"
-msgstr ""
+msgstr "| [E-008](#e-008) | کارت‌های پروژه در یک شبکه | کنارگذاشته‌شده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
 msgid "| [E-007](#e-007) | A separate Learn view | dropped |\n"
-msgstr ""
+msgstr "| [E-007](#e-007) | یک نمای جداگانه‌ی یادگیری | کنارگذاشته‌شده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
@@ -174,26 +253,38 @@ msgid ""
 "| [E-006](#e-006) | Decorative images, share cards and a silent video | "
 "dropped |\n"
 msgstr ""
+"| [E-006](#e-006) | تصویرهای تزئینی، کارت‌های اشتراک و یک ویدیوی بی‌صدا | "
+"کنارگذاشته‌شده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
 msgid "| [E-005](#e-005) | A hand-copied Farsi site | dropped |\n"
-msgstr ""
+msgstr "| [E-005](#e-005) | یک سایت فارسی که با دست کپی شد | کنارگذاشته‌شده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
 msgid ""
 "| [E-004](#e-004) | Explainers with one tab per audience level | dropped |\n"
 msgstr ""
+"| [E-004](#e-004) | توضیح‌دهنده‌ها با یک زبانه برای هر سطح مخاطب | "
+"کنارگذاشته‌شده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
 msgid "| [E-003](#e-003) | Numbered projects | dropped |\n"
-msgstr ""
+msgstr "| [E-003](#e-003) | پروژه‌های شماره‌دار | کنارگذاشته‌شده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
@@ -201,7 +292,11 @@ msgid ""
 "| [E-002](#e-002) | Six layers of an idea, then a levels × artifacts grid | "
 "dropped |\n"
 msgstr ""
+"| [E-002](#e-002) | شش لایه‌ی یک ایده، سپس شبکه‌ی سطح × خروجی | "
+"کنارگذاشته‌شده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
@@ -209,13 +304,19 @@ msgid ""
 "| [E-001](#e-001) | Fidus Writer as the writing and review editor | changed "
 "|\n"
 msgstr ""
+"| [E-001](#e-001) | Fidus Writer به‌عنوان ویرایشگر نوشتن و بازبینی | "
+"تغییریافته |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-017 · A custom reader for the wiki layer"
-msgstr ""
+msgstr "E-017 · یک خواننده‌ی سفارشی برای لایه‌ی ویکی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
@@ -223,7 +324,12 @@ msgid ""
 "for OSOS fit the wiki layer better than MyST or MediaWiki? A first trial "
 "reads well and scales; it has no browser editing."
 msgstr ""
+"`osos/E-017` · پیامد: **در جریان** · آیا یک سایت خوانش کوچک که برای اوسوس "
+"ساخته شود از MyST یا MediaWiki برای لایه‌ی ویکی مناسب‌تر است؟ یک آزمایش نخست"
+" خوب خوانده می‌شود و مقیاس‌پذیر است؛ ویرایش در مرورگر ندارد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -235,7 +341,16 @@ msgid ""
 "options](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/platform-"
 "options.md), recommendation 3)."
 msgstr ""
+"**فرضیه:** یک خواننده‌ی ایستای ساخته‌شده برای همین کار، روی API موجود JSON و"
+" Git، می‌تواند آنچه لایه‌ی ویکی نیاز دارد را انجام دهد: تنظیم خواننده برای "
+"طول و دشواری، راست‌به‌چپ به‌عنوان یک تنظیم عادی، یک سرصفحه با یک جستجو، "
+"نماهای تعبیه‌شده و تعداد بسیار زیادی صفحه‌ی تولیدشده. MyST از همه بدتر با "
+"این نیازها می‌خواند ([گزینه‌های "
+"بستر](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/platform-"
+"options.md)، توصیه‌ی ۳)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -254,7 +369,23 @@ msgid ""
 " commit "
 "[866b193](https://ososcience.duckdns.org/git/osos/osos/commit/866b193))."
 msgstr ""
+"**چه آزموده شد:** یک ارزیابی از پایه‌های بستر، MyST، Quarto، MediaWiki، "
+"Wiki.js، پایگاه‌های دانش، چارچوب‌های مستندسازی، یک خواننده‌ی سفارشی و "
+"ترکیب‌ها را مقایسه کرد ([دستور "
+"39-followup-4](https://ososcience.duckdns.org/provenance-"
+"files/prompts/39-followup-4.md)؛ `docs/platform-options.md` در کامیت "
+"[e8b1c9e](https://ososcience.duckdns.org/git/osos/osos/commit/e8b1c9e)). آن "
+"ارزیابی یک آزمایش کوتاه از همین برش را در گزینه‌های جدی توصیه کرد که یکی از "
+"آن‌ها «یک خواننده‌ی ایستای سفارشی» بود. سپس یک کارگر هوش مصنوعی یک آزمایش "
+"محلی با Astro ساخت: یک صفحه‌ی فرود، یک قالب صفحه برای هر نوع مورد (۲۳۸ مورد "
+"واقعی)، تنظیم خواننده برای دشواری و طول، جستجو و یک صفحه‌ی فارسی راست‌به‌چپ "
+"([گزارش "
+"آزمایش](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/trial/reader/REPORT.md)،"
+" کامیت "
+"[866b193](https://ososcience.duckdns.org/git/osos/osos/commit/866b193))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -268,14 +399,28 @@ msgid ""
 "custom reader for the reading side only, paired with whichever editing tool "
 "wins. Not yet reviewed by the coordinator or the author."
 msgstr ""
+"**نتیجه:** از گزارش آزمایش (نوشته‌ی هوش مصنوعی، بازبینی‌نشده توسط انسان): "
+"۲۴۰ صفحه‌ی واقعی در حدود ۱ ثانیه ساخته می‌شوند؛ ۱۰۰٬۰۰۰ صفحه‌ی آزمایشی "
+"تولیدشده در ۶۲٫۶ ثانیه (اندازه‌گیری‌شده) و با ۱٫۶ گیگابایت ساخته شد. حدود "
+"۷۳۰ خط کد. نمایه‌ی جستجو در این مقیاس کار نمی‌کند (۳۸ مگابایت) و به نمایه‌ای"
+" تکه‌تکه مانند Pagefind نیاز دارد. ویرایش در مرورگر اصلاً وجود ندارد: هر "
+"تغییر یک کامیت Git است. کاستی‌هایی که فهرست می‌کند: منوی تلفن همراه ندارد، "
+"کنترل «جزئیات بیشتر» درون متن ندارد، تنظیم خواننده با آدم‌ها آزموده نشده "
+"است. گزارش یک خواننده‌ی سفارشی را فقط برای سمت خواندن توصیه می‌کند، در کنار "
+"هر ابزار ویرایشی که برنده شود. هنوز هماهنگ‌کننده یا نویسنده آن را بازبینی "
+"نکرده‌اند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Outcome:** in-progress. Waiting for the review of both trials and the "
 "author's decision."
-msgstr ""
+msgstr "**پیامد:** در جریان. منتظر بازبینی هر دو آزمایش و تصمیم نویسنده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -284,21 +429,34 @@ msgid ""
 "evaluation's own caution: the cost is owning the code, \"a real risk for one"
 " maintainer\"."
 msgstr ""
+"**دلیل:** نویسنده: «و بله خواننده‌ی سفارشی را هم می‌شود کاوید» (دستورهای "
+"نویسنده در ۲۰۲۶-۱۲-۰۹؛ زمان هنوز در گزارش نیست). احتیاط خودِ ارزیابی: هزینه،"
+" صاحب‌بودن کد است، «خطری واقعی برای یک نگه‌دارنده»."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Decided by:** The author asked for the trial. The AI coordinator (claude-"
 "opus-5-5) runs it. No adoption without the author."
 msgstr ""
+"**تصمیم‌گیرنده:** نویسنده آزمایش را خواست. هماهنگ‌کننده‌ی هوش مصنوعی "
+"(claude-opus-5-5) آن را اجرا می‌کند. بدون نویسنده چیزی پذیرفته نمی‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Dates:** started 2026-12-09 (evaluation prompt at 22:01:48); trial report "
 "committed 2026-12-09 (commit at 22:52 UTC); not decided."
 msgstr ""
+"**تاریخ‌ها:** آغاز ۲۰۲۶-۱۲-۰۹ (دستور ارزیابی در 22:01:48)؛ گزارش آزمایش در "
+"۲۰۲۶-۱۲-۰۹ کامیت شد (کامیت در 22:52 UTC)؛ تصمیم گرفته نشده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -308,7 +466,14 @@ msgid ""
 "[866b193](https://ososcience.duckdns.org/git/osos/osos/commit/866b193) (the "
 "trial code and report)."
 msgstr ""
+"**کامیت‌ها:** "
+"[e8b1c9e](https://ososcience.duckdns.org/git/osos/osos/commit/e8b1c9e) "
+"(ارزیابی)، "
+"[866b193](https://ososcience.duckdns.org/git/osos/osos/commit/866b193) (کد و"
+" گزارش آزمایش)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -316,7 +481,11 @@ msgid ""
 "files/prompts/39-followup-4.md). The trial's prompt: not yet in the "
 "provenance log."
 msgstr ""
+"**دستورها:** [39-followup-4](https://ososcience.duckdns.org/provenance-"
+"files/prompts/39-followup-4.md). دستور آزمایش: هنوز در گزارش منشأ نیست."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -324,20 +493,31 @@ msgid ""
 "[D-024](decisions.md#d-024) (connected layers), [E-016](#e-016) (the "
 "MediaWiki trial)."
 msgstr ""
+"**مرتبط:** [D-005](decisions.md#d-005) (MyST برای سایت عمومی)، "
+"[D-024](decisions.md#d-024) (لایه‌های متصل)، [E-016](#e-016) (آزمایش "
+"MediaWiki)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-016 · MediaWiki for the wiki layer"
-msgstr ""
+msgstr "E-016 · MediaWiki برای لایه‌ی ویکی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
 "`osos/E-016` · outcome: **in-progress** · Should the wiki layer run on "
 "MediaWiki, the software of Wikipedia, so the public can edit in the browser?"
 msgstr ""
+"`osos/E-016` · پیامد: **در جریان** · آیا لایه‌ی ویکی باید روی MediaWiki، "
+"نرم‌افزار ویکی‌پدیا، اجرا شود تا مردم بتوانند در مرورگر ویرایش کنند؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -348,7 +528,15 @@ msgid ""
 "options](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/platform-"
 "options.md), section on MediaWiki)."
 msgstr ""
+"**فرضیه:** اگر قرار است مردم در مرورگر ویرایش کنند، MediaWiki آنچه لازم است "
+"را می‌آورد (فهرست پیگیری، صفحه‌های بحث، واگردانی، ابزارهای مقابله با "
+"خرابکاری) و در بزرگ‌ترین مقیاس ثابت شده است، با پشتیبانی از راست‌به‌چپ و "
+"ترجمه ([گزینه‌های "
+"بستر](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/platform-"
+"options.md)، بخش MediaWiki)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -363,7 +551,19 @@ msgid ""
 " Translate, UniversalLanguageSelector and MobileFrontend extensions. The "
 "trial's files are not in Git yet."
 msgstr ""
+"**چه آزموده شد:** همان ارزیابی بسترِ [E-017](#e-017) ([دستور "
+"39-followup-4](https://ososcience.duckdns.org/provenance-"
+"files/prompts/39-followup-4.md)، کامیت "
+"[e8b1c9e](https://ososcience.duckdns.org/git/osos/osos/commit/e8b1c9e)). سند"
+" طراحی سپس «تصمیم در انتظار آزمایش: ویرایش عمومی در مرورگر» را ثبت کرد "
+"(کامیت "
+"[0d65442](https://ososcience.duckdns.org/git/osos/osos/commit/0d65442)). یک "
+"آزمایش محلی در شب ۲۰۲۶-۱۲-۰۹ برپا شد: MediaWiki 1.47.0 با افزونه‌های "
+"Translate، UniversalLanguageSelector و MobileFrontend. پرونده‌های آزمایش "
+"هنوز در Git نیستند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -372,12 +572,20 @@ msgid ""
 "MediaWiki keeps revision history in a database, not in Git, which conflicts "
 "with principle 1 (\"Everything is in Git\")."
 msgstr ""
+"**نتیجه:** هنوز نه. گزارش آزمایش در انتظار است. ارزیابی که پیش از آزمایش "
+"نوشته شده بود گفت: «اکنون به MediaWiki مهاجرت نکنید»، چون MediaWiki "
+"تاریخچه‌ی نسخه‌ها را در یک پایگاه داده نگه می‌دارد، نه در Git، و این با اصل "
+"۱ («همه‌چیز در Git است») تضاد دارد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**Outcome:** in-progress."
-msgstr ""
+msgstr "**پیامد:** در جریان."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -388,20 +596,35 @@ msgid ""
 "trial confirms it, principle 1 is amended for the wiki layer: the wiki's "
 "history is the record for articles, mirrored to Git."
 msgstr ""
+"**دلیل:** نویسنده تا یک سال دیگر ویرایش عمومی در مرورگر را می‌خواهد (سند "
+"طراحی، بخش ۱الف، «نویسنده، ۲۰۲۶-۱۲-۰۹»؛ واژه‌های دقیق نویسنده در [گزارش "
+"دستورها](https://ososcience.duckdns.org/provenance-files/direction.md) "
+"نیستند). اگر آزمایش آن را تأیید کند، اصل ۱ برای لایه‌ی ویکی اصلاح می‌شود: "
+"تاریخچه‌ی ویکی سابقه‌ی مقاله‌هاست و در Git بازتاب داده می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Decided by:** Running the trial: the AI coordinator (claude-opus-5-5) "
 "after the author's request. The decision itself waits for the author."
 msgstr ""
+"**تصمیم‌گیرنده:** اجرای آزمایش: هماهنگ‌کننده‌ی هوش مصنوعی (claude-opus-5-5) "
+"پس از درخواست نویسنده. خودِ تصمیم منتظر نویسنده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Dates:** started 2026-12-09 (evaluation prompt at 22:01:48); not decided."
 msgstr ""
+"**تاریخ‌ها:** آغاز ۲۰۲۶-۱۲-۰۹ (دستور ارزیابی در 22:01:48)؛ تصمیم گرفته نشده "
+"است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -412,20 +635,33 @@ msgid ""
 "(design document: decision pending trial). The trial itself: not committed "
 "yet."
 msgstr ""
+"**کامیت‌ها:** "
+"[e8b1c9e](https://ososcience.duckdns.org/git/osos/osos/commit/e8b1c9e) "
+"(ارزیابی)، "
+"[0d65442](https://ososcience.duckdns.org/git/osos/osos/commit/0d65442) (سند "
+"طراحی: تصمیم در انتظار آزمایش). خودِ آزمایش: هنوز کامیت نشده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Related:** [D-005](decisions.md#d-005), [D-024](decisions.md#d-024), "
 "[E-017](#e-017)."
 msgstr ""
+"**مرتبط:** [D-005](decisions.md#d-005)، [D-024](decisions.md#d-024)، "
+"[E-017](#e-017)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-015 · A wiki seed of main scientific topics from Wikipedia"
-msgstr ""
+msgstr "E-015 · بذر ویکی از موضوع‌های علمی اصلی ویکی‌پدیا"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
@@ -433,14 +669,23 @@ msgid ""
 "Wikipedia with a plain version, as a showcase of what a wiki page can look "
 "like."
 msgstr ""
+"`osos/E-015` · پیامد: **حفظ‌شده** · مجموعه‌ی کوچکی از موضوع‌های اصلی، "
+"نقل‌شده از ویکی‌پدیا همراه با نسخه‌ای ساده، به‌عنوان نمونه‌ی نمایشی از شکل "
+"یک صفحه‌ی ویکی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Hypothesis:** Filling the wiki with scientific knowledge would populate "
 "the map and give learners something to read ([I-016](decisions.md#i-016))."
 msgstr ""
+"**فرضیه:** پر کردن ویکی با دانش علمی نقشه را پر می‌کند و به یادگیرندگان چیزی"
+" برای خواندن می‌دهد ([I-016](decisions.md#i-016))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -458,7 +703,22 @@ msgid ""
 "[40-followup-3](https://ososcience.duckdns.org/provenance-"
 "files/prompts/40-followup-3.md))."
 msgstr ""
+"**چه آزموده شد:** یک کارگر هوش مصنوعی (claude-opus-5-5) طرحی برای درون‌ریزی "
+"کامل از ویکی‌پدیا، با سه دامنه و هزینه‌هایشان، نوشت و [ویکی](wiki.md) را با "
+"موضوع‌های علمی اصلی بذرپاشی کرد: هر صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند (CC"
+" BY-SA، با ذکر منبع)، نسخه‌ای ساده با پیش‌نویس هوش مصنوعی می‌افزاید و نشان "
+"می‌دهد موضوع چگونه به اوسوس وصل می‌شود ([دستور "
+"40](https://ososcience.duckdns.org/provenance-files/prompts/40-opus-wiki-"
+"import-proposal-seed.md) و پی‌گیری‌هایش "
+"[40-followup-1](https://ososcience.duckdns.org/provenance-"
+"files/prompts/40-followup-1.md)، "
+"[40-followup-2](https://ososcience.duckdns.org/provenance-"
+"files/prompts/40-followup-2.md)، "
+"[40-followup-3](https://ososcience.duckdns.org/provenance-"
+"files/prompts/40-followup-3.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -468,7 +728,14 @@ msgid ""
 "plain versions are AI drafts, not yet reviewed by a person. How readers use "
 "the pages: Not recorded."
 msgstr ""
+"**نتیجه:** ۹۶ موضوع در ویکی (کامیت "
+"[e8b1c9e](https://ososcience.duckdns.org/git/osos/osos/commit/e8b1c9e)). "
+"نویسنده «۱۰۰ موضوع برتر» خواسته بود؛ چرا تعداد ۹۶ شد: ثبت نشده. نسخه‌های "
+"ساده پیش‌نویس هوش مصنوعی‌اند و هنوز انسانی آن‌ها را بازبینی نکرده است. اینکه"
+" خوانندگان چگونه از صفحه‌ها استفاده می‌کنند: ثبت نشده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -476,7 +743,12 @@ msgid ""
 "see the proposal [Import scientific knowledge from "
 "Wikipedia](proposals/wiki-import/wiki-import.md)."
 msgstr ""
+"**پیامد:** حفظ‌شده، به‌عنوان نمونه‌ی نمایشی. درون‌ریزی کامل در صف است و شروع"
+" نشده: طرح پیشنهادی [درون‌ریزی دانش علمی از ویکی‌پدیا](proposals/wiki-"
+"import/wiki-import.md) را ببینید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -487,28 +759,48 @@ msgid ""
 " \"import like top 100 topics and categoreis (scientifcially)\" ([author, "
 "21:53:28](https://ososcience.duckdns.org/provenance-files/direction.md))."
 msgstr ""
+"**دلیل:** نویسنده: «همه‌چیز علمی را از ویکی آنجا پر کن تا نقشه پر شود و "
+"ایده‌ها/آموزش‌ها هم (ولی آن‌ها را با تحلیل هزینه در صف بگذار، فقط چند موضوع "
+"اصلی را انجام بده، همان‌طور که قبلاً گفتیم)» ([نویسنده، "
+"21:51:35](https://ososcience.duckdns.org/provenance-files/direction.md)) و "
+"«چیزی مثل ۱۰۰ موضوع و دسته‌ی برتر (از نظر علمی) را درون‌ریزی کن» ([نویسنده، "
+"21:53:28](https://ososcience.duckdns.org/provenance-files/direction.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Decided by:** The author (seed now, full import queued with a cost "
 "analysis)."
 msgstr ""
+"**تصمیم‌گیرنده:** نویسنده (بذر همین حالا، درون‌ریزی کامل با تحلیل هزینه در "
+"صف)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Dates:** started 2026-12-09T21:52:00; seed published 2026-12-09 (commit at"
 " 22:11 UTC)."
 msgstr ""
+"**تاریخ‌ها:** آغاز 2026-12-09T21:52:00؛ بذر در ۲۰۲۶-۱۲-۰۹ منتشر شد (کامیت در"
+" 22:11 UTC)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Commits:** "
 "[e8b1c9e](https://ososcience.duckdns.org/git/osos/osos/commit/e8b1c9e)."
 msgstr ""
+"**کامیت‌ها:** "
+"[e8b1c9e](https://ososcience.duckdns.org/git/osos/osos/commit/e8b1c9e)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -521,7 +813,17 @@ msgid ""
 "[40-followup-3](https://ososcience.duckdns.org/provenance-"
 "files/prompts/40-followup-3.md)."
 msgstr ""
+"**دستورها:** [40](https://ososcience.duckdns.org/provenance-"
+"files/prompts/40-opus-wiki-import-proposal-seed.md)، "
+"[40-followup-1](https://ososcience.duckdns.org/provenance-"
+"files/prompts/40-followup-1.md)، "
+"[40-followup-2](https://ososcience.duckdns.org/provenance-"
+"files/prompts/40-followup-2.md)، "
+"[40-followup-3](https://ososcience.duckdns.org/provenance-"
+"files/prompts/40-followup-3.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -529,7 +831,12 @@ msgid ""
 "(verification of AI drafts), the [wiki-import proposal](proposals/wiki-"
 "import/wiki-import.md)."
 msgstr ""
+"**مرتبط:** [I-016](decisions.md#i-016)، [Q-011](decisions.md#q-011) "
+"(راستی‌آزمایی پیش‌نویس‌های هوش مصنوعی)، [طرح درون‌ریزی ویکی](proposals/wiki-"
+"import/wiki-import.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
@@ -537,14 +844,22 @@ msgid ""
 "E-014 · Explorer map layout: force layout, then project hubs, then semantic "
 "zoom"
 msgstr ""
+"E-014 · چیدمان نقشه‌ی کاوشگر: چیدمان نیرویی، سپس مرکزهای پروژه، سپس "
+"بزرگ‌نمایی معنایی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
 "`osos/E-014` · outcome: **changed** · The interactive map was laid out three"
 " ways in one evening; it now shows one level at a time."
 msgstr ""
+"`osos/E-014` · پیامد: **تغییریافته** · نقشه‌ی تعاملی در یک شب سه‌گونه چیده "
+"شد؛ اکنون هر بار یک سطح را نشان می‌دهد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -552,12 +867,19 @@ msgid ""
 "and topics connect ([I-010](decisions.md#i-010), "
 "[D-023](decisions.md#d-023))."
 msgstr ""
+"**فرضیه:** یک نقشه‌ی تعاملی به خوانندگان نشان می‌دهد پروژه‌ها، سوابق و "
+"موضوع‌ها چگونه به هم وصل‌اند ([I-010](decisions.md#i-010)، "
+"[D-023](decisions.md#d-023))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**What was tried:**"
-msgstr ""
+msgstr "**چه آزموده شد:**"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '  1. '
 #: explorations.md
 msgid ""
@@ -567,7 +889,14 @@ msgid ""
 "app-dashboard-map.md), commit "
 "[0347ea8](https://ososcience.duckdns.org/git/osos/osos/commit/0347ea8))."
 msgstr ""
+"یک چیدمان نیرویی برای هر گروه متصل از موردها، گروه‌ها ردیف‌به‌ردیف چیده‌شده "
+"و موردهای بدون پیوند در یک شبکه در پایان (کاوشگر اوسوس، [دستور "
+"33](https://ososcience.duckdns.org/provenance-files/prompts/33-w7-explorer-"
+"app-dashboard-map.md)، کامیت "
+"[0347ea8](https://ososcience.duckdns.org/git/osos/osos/commit/0347ea8))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '  2. '
 #: explorations.md
 msgid ""
@@ -577,7 +906,14 @@ msgid ""
 "layout-and-ux-polish.md), commit "
 "[cc8ebfb](https://ososcience.duckdns.org/git/osos/osos/commit/cc8ebfb))."
 msgstr ""
+"پروژه‌ها به‌صورت مرکزهای بزرگ، هر کدام با سوابقش در اطراف و یک خط کم‌رنگ "
+"«متعلق به» از هر سابقه به پروژه‌اش ([دستور "
+"34](https://ososcience.duckdns.org/provenance-files/prompts/34-w7b-map-"
+"layout-and-ux-polish.md)، کامیت "
+"[cc8ebfb](https://ososcience.duckdns.org/git/osos/osos/commit/cc8ebfb))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '  3. '
 #: explorations.md
 msgid ""
@@ -588,7 +924,15 @@ msgid ""
 "files/prompts/37-followup-2.md), commit "
 "[8159130](https://ososcience.duckdns.org/git/osos/osos/commit/8159130))."
 msgstr ""
+"بزرگ‌نمایی معنایی، مانند یک نقشه‌ی جغرافیایی: نمای نخست فقط کلی‌ترین "
+"موضوع‌ها را نشان می‌دهد؛ بزرگ‌نمایی یا کلیک یک سطح پایین‌تر می‌رود؛ یک مسیر "
+"ناوبری و دکمه‌ی «بالا» به عقب برمی‌گردانند ([دستور "
+"37-followup-2](https://ososcience.duckdns.org/provenance-"
+"files/prompts/37-followup-2.md)، کامیت "
+"[8159130](https://ososcience.duckdns.org/git/osos/osos/commit/8159130))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -603,12 +947,27 @@ msgid ""
 "author found the graph too detailed. Layout 3 is live. Tests with readers: "
 "Not recorded."
 msgstr ""
+"**نتیجه:** چیدمان ۱، به بازبینی هماهنگ‌کننده‌ی هوش مصنوعی: «پروژه‌ها در وسط "
+"انبوه شده‌اند و برچسب‌هایشان روی هم افتاده؛ سوابق در خوشه‌های بی‌ارتباط "
+"شناورند؛ حدود ۲۰ سابقه به‌صورت نقطه‌های جدا در یک شبکه‌ی بی‌معنا نشسته‌اند» "
+"و «به این پاسخ نمی‌دهد که \"چه چیزی به چه چیزی تعلق دارد\"» ([دستور "
+"34](https://ososcience.duckdns.org/provenance-files/prompts/34-w7b-map-"
+"layout-and-ux-polish.md)). چیدمان ۲ به آن پاسخ داد، اما وقتی موضوع‌ها، اثرها"
+" و ادعاها اضافه شدند (کامیت "
+"[546ca02](https://ososcience.duckdns.org/git/osos/osos/commit/546ca02)) "
+"نویسنده نمودار را بیش‌ازحد پرجزئیات یافت. چیدمان ۳ زنده است. آزمون با "
+"خوانندگان: ثبت نشده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**Outcome:** changed. The map stays; its layout is now semantic zoom."
 msgstr ""
+"**پیامد:** تغییریافته. نقشه می‌ماند؛ چیدمانش اکنون بزرگ‌نمایی معنایی است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -617,7 +976,13 @@ msgid ""
 "through up and down idk\" ([author, "
 "21:57:46](https://ososcience.duckdns.org/provenance-files/direction.md))."
 msgstr ""
+"**دلیل:** برای چیدمان ۲: بازبینی هماهنگ‌کننده در بالا. برای چیدمان ۳، "
+"نویسنده: «نمودار جزئیات زیادی دارد و فعلاً زیادی است، شاید بشود با بالا و "
+"پایین رفتن بزرگ‌نمایی کرد، نمی‌دانم» ([نویسنده، "
+"21:57:46](https://ososcience.duckdns.org/provenance-files/direction.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -626,14 +991,24 @@ msgid ""
 "coordinator (claude-opus-5-5) after reviewing the live map. Layout 3: the "
 "author."
 msgstr ""
+"**تصمیم‌گیرنده:** چیدمان ۱: دستور هماهنگ‌کننده‌ی هوش مصنوعی (claude-"
+"opus-5-5) و کارگر هوش مصنوعی (claude-sonnet-5-5) که کاوشگر را ساخت. چیدمان "
+"۲: هماهنگ‌کننده‌ی هوش مصنوعی (claude-opus-5-5) پس از بازبینی نقشه‌ی زنده. "
+"چیدمان ۳: نویسنده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Dates:** started 2026-12-09T20:18:50; layout 3 asked for "
 "2026-12-09T21:57:46."
 msgstr ""
+"**تاریخ‌ها:** آغاز 2026-12-09T20:18:50؛ چیدمان ۳ در 2026-12-09T21:57:46 "
+"خواسته شد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -642,7 +1017,13 @@ msgid ""
 "[cc8ebfb](https://ososcience.duckdns.org/git/osos/osos/commit/cc8ebfb), "
 "[8159130](https://ososcience.duckdns.org/git/osos/osos/commit/8159130)."
 msgstr ""
+"**کامیت‌ها:** "
+"[0347ea8](https://ososcience.duckdns.org/git/osos/osos/commit/0347ea8)، "
+"[cc8ebfb](https://ososcience.duckdns.org/git/osos/osos/commit/cc8ebfb)، "
+"[8159130](https://ososcience.duckdns.org/git/osos/osos/commit/8159130)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -654,27 +1035,46 @@ msgid ""
 "[37-followup-2](https://ososcience.duckdns.org/provenance-"
 "files/prompts/37-followup-2.md)."
 msgstr ""
+"**دستورها:** [33](https://ososcience.duckdns.org/provenance-"
+"files/prompts/33-w7-explorer-app-dashboard-map.md)، "
+"[34](https://ososcience.duckdns.org/provenance-files/prompts/34-w7b-map-"
+"layout-and-ux-polish.md)، [37](https://ososcience.duckdns.org/provenance-"
+"files/prompts/37-w8-explorer-for-knowledge-graph.md)، "
+"[37-followup-2](https://ososcience.duckdns.org/provenance-"
+"files/prompts/37-followup-2.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Related:** [D-023](decisions.md#d-023), [I-010](decisions.md#i-010), "
 "[E-013](#e-013)."
 msgstr ""
+"**مرتبط:** [D-023](decisions.md#d-023)، [I-010](decisions.md#i-010)، "
+"[E-013](#e-013)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-013 · Static idea maps drawn with Graphviz"
-msgstr ""
+msgstr "E-013 · نقشه‌های ایده‌ی ایستا با Graphviz"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
 "`osos/E-013` · outcome: **dropped** · The first idea maps were pictures. The"
 " author rejected them; the interactive Explorer replaced them."
 msgstr ""
+"`osos/E-013` · پیامد: **کنارگذاشته‌شده** · نخستین نقشه‌های ایده تصویر بودند."
+" نویسنده آن‌ها را رد کرد؛ کاوشگر تعاملی جایشان را گرفت."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -682,7 +1082,12 @@ msgid ""
 "static SVG pictures and checked at every build, shows how ideas and projects"
 " connect ([D-013](decisions.md#d-013))."
 msgstr ""
+"**فرضیه:** یک پرونده‌ی نمودار در Git با پیوندهای نوع‌دار، که به‌صورت "
+"تصویرهای SVG ایستای قابل‌کلیک کشیده و در هر ساخت بررسی شود، نشان می‌دهد "
+"ایده‌ها و پروژه‌ها چگونه به هم وصل‌اند ([D-013](decisions.md#d-013))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -697,7 +1102,18 @@ msgid ""
 "[32-followup-1](https://ososcience.duckdns.org/provenance-"
 "files/prompts/32-followup-1.md))."
 msgstr ""
+"**چه آزموده شد:** `site/map/graph.yml`، اسکریپت بررسی `tools/idea_map.py`، "
+"چند نمای SVG که Graphviz کشید، یک نمودار در صفحه‌ی فرود و ابزارهای نقشه برای"
+" سرور MCP ([دستور 32](https://ososcience.duckdns.org/provenance-"
+"files/prompts/32-w6-idea-map-and-project-graph.md)، کامیت "
+"[73dcb6a](https://ososcience.duckdns.org/git/osos/osos/commit/73dcb6a))؛ "
+"صفحه‌ی فرود سپس به نقشه پیوند داد (کامیت "
+"[8565f1a](https://ososcience.duckdns.org/git/osos/osos/commit/8565f1a)، "
+"[32-followup-1](https://ososcience.duckdns.org/provenance-"
+"files/prompts/32-followup-1.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -707,14 +1123,25 @@ msgid ""
 "[0347ea8](https://ososcience.duckdns.org/git/osos/osos/commit/0347ea8). The "
 "graph file and its check were kept: OSOS Explorer reads the same data."
 msgstr ""
+"**نتیجه:** خوانندگان نمی‌توانستند جستجو، پالایش یا بزرگ‌نمایی کنند "
+"([P-007](decisions.md#p-007)). تصویرها و صفحه‌هایشان در کامیت "
+"[0347ea8](https://ososcience.duckdns.org/git/osos/osos/commit/0347ea8) "
+"برداشته شدند. پرونده‌ی نمودار و بررسی آن ماندند: کاوشگر اوسوس همان داده را "
+"می‌خواند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Outcome:** dropped (the static pictures). Replaced by OSOS Explorer "
 "([D-023](decisions.md#d-023))."
 msgstr ""
+"**پیامد:** کنارگذاشته‌شده (تصویرهای ایستا). کاوشگر اوسوس جایگزین شد "
+"([D-023](decisions.md#d-023))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -722,19 +1149,31 @@ msgid ""
 "screnshot wtf thats just stupid\" ([author, "
 "20:18:05](https://ososcience.duckdns.org/provenance-files/direction.md))."
 msgstr ""
+"**دلیل:** نویسنده: «نقشه‌های ایده باید تعاملی باشند، نه فقط عکس صفحه، این "
+"واقعاً احمقانه است» ([نویسنده، "
+"20:18:05](https://ososcience.duckdns.org/provenance-files/direction.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Decided by:** The author. The AI coordinator (claude-opus-5-5) chose the "
 "new stack (Sigma.js with graphology)."
 msgstr ""
+"**تصمیم‌گیرنده:** نویسنده. هماهنگ‌کننده‌ی هوش مصنوعی (claude-opus-5-5) "
+"پشته‌ی تازه را برگزید (Sigma.js با graphology)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**Dates:** started 2026-12-09T19:58:09; dropped 2026-12-09T20:18:05."
 msgstr ""
+"**تاریخ‌ها:** آغاز 2026-12-09T19:58:09؛ کنارگذاشته‌شده 2026-12-09T20:18:05."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -744,7 +1183,14 @@ msgid ""
 "[0347ea8](https://ososcience.duckdns.org/git/osos/osos/commit/0347ea8) "
 "(removed)."
 msgstr ""
+"**کامیت‌ها:** "
+"[73dcb6a](https://ososcience.duckdns.org/git/osos/osos/commit/73dcb6a)، "
+"[8565f1a](https://ososcience.duckdns.org/git/osos/osos/commit/8565f1a)، "
+"[0347ea8](https://ososcience.duckdns.org/git/osos/osos/commit/0347ea8) "
+"(حذف‌شده)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -755,27 +1201,46 @@ msgid ""
 "[33](https://ososcience.duckdns.org/provenance-files/prompts/33-w7-explorer-"
 "app-dashboard-map.md)."
 msgstr ""
+"**دستورها:** [32](https://ososcience.duckdns.org/provenance-"
+"files/prompts/32-w6-idea-map-and-project-graph.md)، "
+"[32-followup-1](https://ososcience.duckdns.org/provenance-"
+"files/prompts/32-followup-1.md)، "
+"[33](https://ososcience.duckdns.org/provenance-files/prompts/33-w7-explorer-"
+"app-dashboard-map.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Related:** [D-013](decisions.md#d-013), [I-010](decisions.md#i-010), "
 "[P-007](decisions.md#p-007), [D-023](decisions.md#d-023), [E-014](#e-014)."
 msgstr ""
+"**مرتبط:** [D-013](decisions.md#d-013)، [I-010](decisions.md#i-010)، "
+"[P-007](decisions.md#p-007)، [D-023](decisions.md#d-023)، [E-014](#e-014)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-012 · A read-only MCP server for AI assistants"
-msgstr ""
+msgstr "E-012 · یک سرور MCP فقط‌خواندنی برای دستیارهای هوش مصنوعی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
 "`osos/E-012` · outcome: **kept** · People's AI assistants can connect to "
 "OSOS and search it. Built and tested; not yet reachable from the internet."
 msgstr ""
+"`osos/E-012` · پیامد: **حفظ‌شده** · دستیارهای هوش مصنوعیِ مردم می‌توانند به "
+"اوسوس وصل شوند و در آن جستجو کنند. ساخته و آزمایش شده؛ هنوز از اینترنت در "
+"دسترس نیست."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -783,7 +1248,12 @@ msgid ""
 "people's AI assistants help them navigate OSOS and find related things "
 "([I-001](decisions.md#i-001))."
 msgstr ""
+"**فرضیه:** یک سرور فقط‌خواندنی MCP (پروتکل بافتار مدل) به دستیارهای هوش "
+"مصنوعیِ مردم کمک می‌کند در اوسوس بگردند و چیزهای مرتبط را پیدا کنند "
+"([I-001](decisions.md#i-001))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -799,7 +1269,20 @@ msgid ""
 " tools were added later (commit "
 "[73dcb6a](https://ososcience.duckdns.org/git/osos/osos/commit/73dcb6a))."
 msgstr ""
+"**چه آزموده شد:** برنامه‌ریز هوش مصنوعی (claude-opus-5-5) آن را طراحی کرد "
+"([دستور 24](https://ososcience.duckdns.org/provenance-files/prompts/24-opus-"
+"plan-audience-levels-q-p-i-d-mcp.md)) و یک کارگر هوش مصنوعی (claude-"
+"sonnet-5-5) آن را ساخت ([دستور "
+"27](https://ososcience.duckdns.org/provenance-files/prompts/27-w3-read-only-"
+"mcp-server.md)): ابزارهایی برای جستجوی صفحه‌ها، خواندن یک صفحه به یک زبان، "
+"فهرست‌کردن پروژه‌ها و سوابق، و خواندن تاریخچه و منشأ (کامیت‌های "
+"[baf5c6b](https://ososcience.duckdns.org/git/osos/osos/commit/baf5c6b)، "
+"[5282c17](https://ososcience.duckdns.org/git/osos/osos/commit/5282c17)). "
+"ابزارهای نقشه بعداً افزوده شدند (کامیت "
+"[73dcb6a](https://ososcience.duckdns.org/git/osos/osos/commit/73dcb6a))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -808,12 +1291,20 @@ msgid ""
 "route with a script that needs administrator rights. Use by real assistants:"
 " Not recorded."
 msgstr ""
+"**نتیجه:** روی سرور خانگی با ۹ ابزار فقط‌خواندنی ساخته و آزمایش شد (تابلوی "
+"وضعیت پروژه). به‌صورت عمومی مسیردهی نشده است: نویسنده باید مسیر را با "
+"اسکریپتی بیفزاید که دسترسی مدیر لازم دارد. استفاده‌ی دستیارهای واقعی: ثبت "
+"نشده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**Outcome:** kept; waiting for the public route."
-msgstr ""
+msgstr "**پیامد:** حفظ‌شده؛ منتظر مسیر عمومی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -822,19 +1313,33 @@ msgid ""
 "related theyre looking for)\" ([author, "
 "16:59:17](https://ososcience.duckdns.org/provenance-files/direction.md))."
 msgstr ""
+"**دلیل:** نویسنده: «فکر می‌کنم منطقی است که بستر یک MCP هم داشته باشد (تا "
+"هوش مصنوعیِ مردم بتواند به آن وصل شود و کمک کند چیزهای مرتبط با آنچه دنبالش "
+"هستند را پیدا و ناوبری کنند)» ([نویسنده، "
+"16:59:17](https://ososcience.duckdns.org/provenance-files/direction.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**Decided by:** The author asked for it; the AI planner designed it."
 msgstr ""
+"**تصمیم‌گیرنده:** نویسنده آن را خواست؛ برنامه‌ریز هوش مصنوعی آن را طراحی "
+"کرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Dates:** started 2026-12-09T17:00:15; built 2026-12-09 (commit at 17:33 "
 "UTC). A separate decision moment: Not recorded."
 msgstr ""
+"**تاریخ‌ها:** آغاز 2026-12-09T17:00:15؛ ساخته‌شده در ۲۰۲۶-۱۲-۰۹ (کامیت در "
+"17:33 UTC). لحظه‌ی تصمیم جداگانه: ثبت نشده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -843,7 +1348,13 @@ msgid ""
 "[5282c17](https://ososcience.duckdns.org/git/osos/osos/commit/5282c17), "
 "[73dcb6a](https://ososcience.duckdns.org/git/osos/osos/commit/73dcb6a)."
 msgstr ""
+"**کامیت‌ها:** "
+"[baf5c6b](https://ososcience.duckdns.org/git/osos/osos/commit/baf5c6b)، "
+"[5282c17](https://ososcience.duckdns.org/git/osos/osos/commit/5282c17)، "
+"[73dcb6a](https://ososcience.duckdns.org/git/osos/osos/commit/73dcb6a)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -852,25 +1363,39 @@ msgid ""
 "[27](https://ososcience.duckdns.org/provenance-files/prompts/27-w3-read-"
 "only-mcp-server.md)."
 msgstr ""
+"**دستورها:** [24](https://ososcience.duckdns.org/provenance-"
+"files/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)، "
+"[27](https://ososcience.duckdns.org/provenance-files/prompts/27-w3-read-"
+"only-mcp-server.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**Related:** [I-001](decisions.md#i-001)."
-msgstr ""
+msgstr "**مرتبط:** [I-001](decisions.md#i-001)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-011 · Audience levels from a method (PIAAC and plain language)"
-msgstr ""
+msgstr "E-011 · سطح‌های مخاطب از یک روش (PIAAC و زبان ساده)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
 "`osos/E-011` · outcome: **kept** · The levels now come from published "
 "frameworks. They stayed as rules for writing, not as tabs for readers."
 msgstr ""
+"`osos/E-011` · پیامد: **حفظ‌شده** · سطح‌ها اکنون از چارچوب‌های منتشرشده "
+"می‌آیند. آن‌ها به‌صورت قاعده‌های نوشتن ماندند، نه زبانه برای خوانندگان."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -878,7 +1403,12 @@ msgid ""
 "levels and the ISO 24495-1 plain-language standard are better than levels "
 "chosen by feel ([D-001](decisions.md#d-001))."
 msgstr ""
+"**فرضیه:** سطح‌های مخاطبی که به سطح‌های سواد بزرگسالان OECD PIAAC و "
+"استاندارد زبان ساده‌ی ISO 24495-1 لنگر انداخته باشند از سطح‌هایی که با حس "
+"انتخاب می‌شوند بهترند ([D-001](decisions.md#d-001))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -891,7 +1421,18 @@ msgid ""
 "files/prompts/25-w1-navigation-decisions-levels.md), commit "
 "[0654231](https://ososcience.duckdns.org/git/osos/osos/commit/0654231))."
 msgstr ""
+"**چه آزموده شد:** برنامه‌ریز هوش مصنوعی (claude-opus-5-5) یک مقیاس دشواری "
+"(آسان، استاندارد، آگاه، متخصص، پژوهشی) را با نمایه‌های خوانندگان آزمایشی "
+"برای وارسی آن پیشنهاد کرد ([دستور "
+"24](https://ososcience.duckdns.org/provenance-files/prompts/24-opus-plan-"
+"audience-levels-q-p-i-d-mcp.md)). یک کارگر هوش مصنوعی آن را با `levels.yml` "
+"و یک اسکریپت بررسی روی سایت نوشت ([دستور "
+"25](https://ososcience.duckdns.org/provenance-"
+"files/prompts/25-w1-navigation-decisions-levels.md)، کامیت "
+"[0654231](https://ososcience.duckdns.org/git/osos/osos/commit/0654231))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -902,12 +1443,22 @@ msgid ""
 "level, per language) has not been done. Farsi calibration is deferred, "
 "because Iran did not take part in PIAAC."
 msgstr ""
+"**نتیجه:** سطح‌ها نخست به‌صورت زبانه به کار رفتند ([E-004](#e-004)). وقتی "
+"زبانه‌ها کنار گذاشته شدند، سطح‌ها به‌عنوان قاعده‌های نوشتن ماندند (کامیت "
+"[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)، "
+"[D-011](decisions.md#d-011)). اعتبارسنجی با خوانندگان واقعی (پنج نفر برای هر"
+" سطح، برای هر زبان) انجام نشده است. واسنجی فارسی به تعویق افتاده، چون ایران "
+"در PIAAC شرکت نکرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**Outcome:** kept, as writing rules."
-msgstr ""
+msgstr "**پیامد:** حفظ‌شده، به‌عنوان قاعده‌های نوشتن."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -917,21 +1468,35 @@ msgid ""
 "researcher in the field\" ([author, "
 "16:58:50](https://ososcience.duckdns.org/provenance-files/direction.md))."
 msgstr ""
+"**دلیل:** نویسنده: «فکر می‌کنم به‌جای اینکه دسته‌بندی خروجی‌های مخصوص (کودک "
+"و غیره) داشته باشیم، روش‌شناسی‌اش چیست؟ این دلبخواه ساخته شده بود» و «یا "
+"نباید یک چیز ساده باشد، آسان، متوسط، -؟، متخصص، پژوهشگر آن حوزه» ([نویسنده، "
+"16:58:50](https://ososcience.duckdns.org/provenance-files/direction.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Decided by:** The AI planner proposed it as an interim decision. Whether "
 "the author approved the scheme: Not recorded."
 msgstr ""
+"**تصمیم‌گیرنده:** برنامه‌ریز هوش مصنوعی آن را به‌عنوان تصمیم موقت پیشنهاد "
+"کرد. اینکه نویسنده طرح را تأیید کرد یا نه: ثبت نشده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Dates:** started 2026-12-09T17:00:15; accepted as interim 2026-12-09 "
 "(exact time not recorded)."
 msgstr ""
+"**تاریخ‌ها:** آغاز 2026-12-09T17:00:15؛ به‌عنوان موقت پذیرفته شد 2026-12-09 "
+"(زمان دقیق ثبت نشده)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -939,7 +1504,12 @@ msgid ""
 "[0654231](https://ososcience.duckdns.org/git/osos/osos/commit/0654231), "
 "[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)."
 msgstr ""
+"**کامیت‌ها:** "
+"[0654231](https://ososcience.duckdns.org/git/osos/osos/commit/0654231)، "
+"[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -950,27 +1520,45 @@ msgid ""
 "[31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
 "path-retire-tabs-learn-vision.md)."
 msgstr ""
+"**دستورها:** [24](https://ososcience.duckdns.org/provenance-"
+"files/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md)، "
+"[25](https://ososcience.duckdns.org/provenance-"
+"files/prompts/25-w1-navigation-decisions-levels.md)، "
+"[31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
+"path-retire-tabs-learn-vision.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Related:** [Q-001](decisions.md#q-001), [D-001](decisions.md#d-001), "
 "[D-011](decisions.md#d-011), [E-002](#e-002), [E-004](#e-004)."
 msgstr ""
+"**مرتبط:** [Q-001](decisions.md#q-001)، [D-001](decisions.md#d-001)، "
+"[D-011](decisions.md#d-011)، [E-002](#e-002)، [E-004](#e-004)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-010 · Overleaf Community Edition as the editor"
-msgstr ""
+msgstr "E-010 · Overleaf Community Edition به‌عنوان ویرایشگر"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
 "`osos/E-010` · outcome: **in-progress** · Overleaf's free edition handles "
 "LaTeX perfectly, but it has no comments and no track changes."
 msgstr ""
+"`osos/E-010` · پیامد: **در جریان** · نسخه‌ی رایگان Overleaf لاتک را بی‌نقص "
+"اداره می‌کند، اما نظر و ردیابی تغییر ندارد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -979,7 +1567,13 @@ msgid ""
 "14:13:14](https://ososcience.duckdns.org/provenance-files/direction.md)), "
 "and a self-hosted free edition could save into Git."
 msgstr ""
+"**فرضیه:** Overleaf همان «رابط شبیه Overleaf»ی را که نویسنده خواست به "
+"نویسنده و سرپرست می‌دهد ([نویسنده، "
+"14:13:14](https://ososcience.duckdns.org/provenance-files/direction.md)) و "
+"یک نسخه‌ی رایگانِ خودمیزبان می‌تواند در Git ذخیره کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -997,7 +1591,21 @@ msgid ""
 "[18-followup-1](https://ososcience.duckdns.org/provenance-"
 "files/prompts/18-followup-1.md))."
 msgstr ""
+"**چه آزموده شد:** پژوهش وب برای مقایسه‌ی Overleaf Community Edition با Fidus"
+" Writer ([دستور 13](https://ososcience.duckdns.org/provenance-"
+"files/prompts/13-research-overleaf-ce-vs-fidus-with-git.md)). تلاشی برای "
+"برپا کردن ویرایشگری شبیه Overleaf با همگام‌سازی Git، که نخست انشعاب "
+"Ayakaleaf Pro و سپس Overleaf CE به‌عنوان جایگزین آزموده شد ([دستور "
+"16](https://ososcience.duckdns.org/provenance-files/prompts/16-set-up-"
+"overleaf-like-editor-with-git-sync.md))؛ نتیجه‌ی آن: ثبت نشده. سپس Overleaf "
+"CE 6.3.4 در مقایسه‌ی کنار‌هم چهار ویرایشگر، با همان فصل نمونه، نصب شد "
+"([دستور 18](https://ososcience.duckdns.org/provenance-"
+"files/prompts/18-install-editor-bake-off-side-by-side.md)، "
+"[18-followup-1](https://ososcience.duckdns.org/provenance-"
+"files/prompts/18-followup-1.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1010,31 +1618,53 @@ msgid ""
 "editor.md), commit "
 "[f5329fd](https://ososcience.duckdns.org/git/osos/osos/commit/f5329fd)."
 msgstr ""
+"**نتیجه:** روی نمونه‌ی در حال اجرا بررسی شد: در نسخه‌ی رایگان نه نظر هست و "
+"نه ردیابی تغییر (پنل بازبینی در نسخه‌ی پولی است). نمونه‌ی لاتک بی‌نقص "
+"درون‌ریزی شد. مسیر ورود به Git فقط در نسخه‌ی پولی است. فارسی فقط پس از "
+"برپایی اضافه‌ی TeX (XeLaTeX، xepersian) کار می‌کند. منحنی یادگیری برای افراد"
+" غیرفنی، به برآورد (نه اندازه‌گیری): تند. منبع: [صفحه‌ی پژوهش "
+"ویرایشگر](projects/collaborative-editor/collaborative-editor.md)، کامیت "
+"[f5329fd](https://ososcience.duckdns.org/git/osos/osos/commit/f5329fd)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Outcome:** in-progress. Overleaf CE is still one of the four editors in "
 "the open comparison ([Q-002](decisions.md#q-002))."
 msgstr ""
+"**پیامد:** در جریان. Overleaf CE هنوز یکی از چهار ویرایشگر در مقایسه‌ی باز "
+"است ([Q-002](decisions.md#q-002))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Reason:** Comments in the writing editor are a requirement "
 "([D-002](decisions.md#d-002)); OSOS uses only open-source editions."
 msgstr ""
+"**دلیل:** نظر در ویرایشگر نوشتن یک الزام است ([D-002](decisions.md#d-002))؛ "
+"اوسوس فقط از نسخه‌های منبع‌باز استفاده می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**Decided by:** The author picks the editor. Not decided yet."
 msgstr ""
+"**تصمیم‌گیرنده:** نویسنده ویرایشگر را برمی‌گزیند. هنوز تصمیم گرفته نشده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**Dates:** started 2026-12-09T14:22:18; not decided."
-msgstr ""
+msgstr "**تاریخ‌ها:** آغاز 2026-12-09T14:22:18؛ تصمیم گرفته نشده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1042,7 +1672,12 @@ msgid ""
 "[f5329fd](https://ososcience.duckdns.org/git/osos/osos/commit/f5329fd) "
 "(findings published). The test installation is local and not in Git."
 msgstr ""
+"**کامیت‌ها:** "
+"[f5329fd](https://ososcience.duckdns.org/git/osos/osos/commit/f5329fd) "
+"(یافته‌ها منتشر شد). نصب آزمایشی محلی است و در Git نیست."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1055,34 +1690,58 @@ msgid ""
 "[18-followup-1](https://ososcience.duckdns.org/provenance-"
 "files/prompts/18-followup-1.md)."
 msgstr ""
+"**دستورها:** [13](https://ososcience.duckdns.org/provenance-"
+"files/prompts/13-research-overleaf-ce-vs-fidus-with-git.md)، "
+"[16](https://ososcience.duckdns.org/provenance-files/prompts/16-set-up-"
+"overleaf-like-editor-with-git-sync.md)، "
+"[18](https://ososcience.duckdns.org/provenance-files/prompts/18-install-"
+"editor-bake-off-side-by-side.md)، "
+"[18-followup-1](https://ososcience.duckdns.org/provenance-"
+"files/prompts/18-followup-1.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Related:** [Q-002](decisions.md#q-002), [D-002](decisions.md#d-002), "
 "[D-010](decisions.md#d-010), [E-001](#e-001)."
 msgstr ""
+"**مرتبط:** [Q-002](decisions.md#q-002)، [D-002](decisions.md#d-002)، "
+"[D-010](decisions.md#d-010)، [E-001](#e-001)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-009 · Projects listed in the wiki sidebar"
-msgstr ""
+msgstr "E-009 · فهرست پروژه‌ها در نوار کناری ویکی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
 "`osos/E-009` · outcome: **dropped** · Each project and its pages sat in the "
 "left sidebar. It did not make sense to the author and was hidden."
 msgstr ""
+"`osos/E-009` · پیامد: **کنارگذاشته‌شده** · هر پروژه و صفحه‌هایش در نوار "
+"کناری چپ بود. برای نویسنده معنا نداشت و پنهان شد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Hypothesis:** Listing each project's pages in the sidebar of the site lets"
 " readers move between them. The hypothesis was not written down at the time."
 msgstr ""
+"**فرضیه:** فهرست‌کردن صفحه‌های هر پروژه در نوار کناری سایت به خوانندگان "
+"اجازه می‌دهد میان آن‌ها جابه‌جا شوند. فرضیه در آن زمان نوشته نشده بود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1093,7 +1752,14 @@ msgid ""
 "site-language-as-setting.md), commit "
 "[3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5))."
 msgstr ""
+"**چه آزموده شد:** وقتی سایت حول بستر بازسازی شد، صفحه‌های پروژه در فهرست "
+"مطالب فرزندِ «پروژه‌ها» شدند و در نوار کناری نمایش یافتند ([دستور "
+"09](https://ososcience.duckdns.org/provenance-files/prompts/09-restructure-"
+"site-language-as-setting.md)، کامیت "
+"[3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1103,12 +1769,21 @@ msgid ""
 "[546ca02](https://ososcience.duckdns.org/git/osos/osos/commit/546ca02). "
 "Projects are now found through search, topics and OSOS Explorer."
 msgstr ""
+"**نتیجه:** نوار کناری نام‌های شماره‌دار پروژه‌ها را با فهرست صفحه‌ها درآمیخت"
+" ([P-006](decisions.md#p-006)). صفحه‌های پروژه در کامیت "
+"[546ca02](https://ososcience.duckdns.org/git/osos/osos/commit/546ca02) از "
+"نوار کناری پنهان شدند. اکنون پروژه‌ها از راه جستجو، موضوع‌ها و کاوشگر اوسوس "
+"پیدا می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**Outcome:** dropped."
-msgstr ""
+msgstr "**پیامد:** کنارگذاشته‌شده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1121,7 +1796,16 @@ msgid ""
 "sidebar...........\" ([author, "
 "21:14:55](https://ososcience.duckdns.org/provenance-files/direction.md))."
 msgstr ""
+"**دلیل:** نویسنده: «پروژه‌ها در فهرست کناری معنا ندارند» ([نویسنده، "
+"19:11:14](https://ososcience.duckdns.org/provenance-files/direction.md))، "
+"«پس پروژه‌ها باید در یک داشبورد از نوعی باشند، نه نوار کناری» ([نویسنده، "
+"19:43:02](https://ososcience.duckdns.org/provenance-files/direction.md)) و "
+"وقتی هنوز آنجا بود: «ویکی هنوز نوار کناری پروژه‌ها را دارد...........» "
+"([نویسنده، 21:14:55](https://ososcience.duckdns.org/provenance-"
+"files/direction.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1129,14 +1813,24 @@ msgid ""
 "pages ([36-followup-5](https://ososcience.duckdns.org/provenance-"
 "files/prompts/36-followup-5.md))."
 msgstr ""
+"**تصمیم‌گیرنده:** نویسنده. هماهنگ‌کننده‌ی هوش مصنوعی (claude-opus-5-5) "
+"صفحه‌ها را پنهان کرد "
+"([36-followup-5](https://ososcience.duckdns.org/provenance-"
+"files/prompts/36-followup-5.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Dates:** started 2026-12-09T13:19:31; dropped 2026-12-09T19:43:02; removed"
 " from the sidebar 2026-12-09 (commit at 21:16 UTC)."
 msgstr ""
+"**تاریخ‌ها:** آغاز 2026-12-09T13:19:31؛ کنارگذاشته‌شده 2026-12-09T19:43:02؛ "
+"از نوار کناری برداشته شد ۲۰۲۶-۱۲-۰۹ (کامیت در 21:16 UTC)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1145,7 +1839,13 @@ msgid ""
 "[546ca02](https://ososcience.duckdns.org/git/osos/osos/commit/546ca02) "
 "(removed)."
 msgstr ""
+"**کامیت‌ها:** "
+"[3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5)، "
+"[546ca02](https://ososcience.duckdns.org/git/osos/osos/commit/546ca02) "
+"(حذف‌شده)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1154,20 +1854,32 @@ msgid ""
 "[36-followup-5](https://ososcience.duckdns.org/provenance-"
 "files/prompts/36-followup-5.md)."
 msgstr ""
+"**دستورها:** [09](https://ososcience.duckdns.org/provenance-"
+"files/prompts/09-restructure-site-language-as-setting.md)، "
+"[36-followup-5](https://ososcience.duckdns.org/provenance-"
+"files/prompts/36-followup-5.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Related:** [P-006](decisions.md#p-006), [D-014](decisions.md#d-014), "
 "[D-015](decisions.md#d-015), [E-008](#e-008)."
 msgstr ""
+"**مرتبط:** [P-006](decisions.md#p-006)، [D-014](decisions.md#d-014)، "
+"[D-015](decisions.md#d-015)، [E-008](#e-008)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-008 · Project cards in a grid"
-msgstr ""
+msgstr "E-008 · کارت‌های پروژه در یک شبکه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
@@ -1175,14 +1887,23 @@ msgid ""
 " author said it would not work with 10,000 projects; projects are now found "
 "by search and topic."
 msgstr ""
+"`osos/E-008` · پیامد: **کنارگذاشته‌شده** · پروژه‌ها به‌صورت شبکه‌ای از "
+"کارت‌ها نشان داده می‌شدند. نویسنده گفت با ۱۰٬۰۰۰ پروژه کار نمی‌کند؛ اکنون "
+"پروژه‌ها با جستجو و موضوع پیدا می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Hypothesis:** A grid of cards, one per project, is an easy way to see and "
 "open all projects. The hypothesis was not written down at the time."
 msgstr ""
+"**فرضیه:** شبکه‌ای از کارت‌ها، یکی برای هر پروژه، راه آسانی برای دیدن و باز "
+"کردن همه‌ی پروژه‌هاست. فرضیه در آن زمان نوشته نشده بود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1196,7 +1917,18 @@ msgid ""
 "files/prompts/33-w7-explorer-app-dashboard-map.md), commit "
 "[0347ea8](https://ososcience.duckdns.org/git/osos/osos/commit/0347ea8))."
 msgstr ""
+"**چه آزموده شد:** یک شبکه از کارت‌های پروژه در [صفحه‌ی "
+"پروژه‌ها](projects.md)ی ویکی ([دستور "
+"09](https://ososcience.duckdns.org/provenance-files/prompts/09-restructure-"
+"site-language-as-setting.md)، کامیت "
+"[3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5)). سپس"
+" همین ایده در کاوشگر اوسوس: «کارت‌های واکنش‌گرا» با جستجو، پالایه و "
+"مرتب‌سازی ([دستور 33](https://ososcience.duckdns.org/provenance-"
+"files/prompts/33-w7-explorer-app-dashboard-map.md)، کامیت "
+"[0347ea8](https://ososcience.duckdns.org/git/osos/osos/commit/0347ea8))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1208,14 +1940,27 @@ msgid ""
 " wiki's projects page still shows the old card grid at the time of writing; "
 "its clean-up is queued."
 msgstr ""
+"**نتیجه:** در کاوشگر، شبکه‌ی کارت‌ها با «یافتن پروژه‌ها و طرح‌ها» جایگزین "
+"شد: یک کادر جستجو، پالایه‌ها، ردیف‌های فشرده‌ی نتیجه و یک درخت «مرور بر "
+"پایه‌ی موضوع» ([دستور 37](https://ososcience.duckdns.org/provenance-"
+"files/prompts/37-w8-explorer-for-knowledge-graph.md)، کامیت "
+"[8159130](https://ososcience.duckdns.org/git/osos/osos/commit/8159130)). "
+"صفحه‌ی پروژه‌های ویکی هنوز در زمان نگارش شبکه‌ی کارت قدیمی را نشان می‌دهد؛ "
+"پاکسازی آن در صف است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Outcome:** dropped (replaced by finding projects through search and "
 "topics)."
 msgstr ""
+"**پیامد:** کنارگذاشته‌شده (با یافتن پروژه‌ها از راه جستجو و موضوع‌ها جایگزین"
+" شد)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1225,17 +1970,28 @@ msgid ""
 "files/direction.md)). The design document's principle 5: \"no lists that "
 "only work when short\"."
 msgstr ""
+"**دلیل:** نویسنده: «من هنوز فکر نمی‌کنم نمای طرح پروژه درست باشد. یا نمای "
+"پروژه به معنای اصلی، ۱۰۰۰۰ پروژه را تصور کن، جواب نمی‌دهد.» ([نویسنده، "
+"21:11:32](https://ososcience.duckdns.org/provenance-files/direction.md)). "
+"اصل ۵ سند طراحی: «فهرست‌هایی که فقط وقتی کوتاه‌اند کار می‌کنند، نه»."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**Decided by:** The author."
-msgstr ""
+msgstr "**تصمیم‌گیرنده:** نویسنده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**Dates:** started 2026-12-09T13:19:31; dropped 2026-12-09T21:11:32."
 msgstr ""
+"**تاریخ‌ها:** آغاز 2026-12-09T13:19:31؛ کنارگذاشته‌شده 2026-12-09T21:11:32."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1245,7 +2001,14 @@ msgid ""
 "[8159130](https://ososcience.duckdns.org/git/osos/osos/commit/8159130) "
 "(replaced in the Explorer)."
 msgstr ""
+"**کامیت‌ها:** "
+"[3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5)، "
+"[0347ea8](https://ososcience.duckdns.org/git/osos/osos/commit/0347ea8)، "
+"[8159130](https://ososcience.duckdns.org/git/osos/osos/commit/8159130) (در "
+"کاوشگر جایگزین شد)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1255,20 +2018,33 @@ msgid ""
 "app-dashboard-map.md), [37](https://ososcience.duckdns.org/provenance-"
 "files/prompts/37-w8-explorer-for-knowledge-graph.md)."
 msgstr ""
+"**دستورها:** [09](https://ososcience.duckdns.org/provenance-"
+"files/prompts/09-restructure-site-language-as-setting.md)، "
+"[33](https://ososcience.duckdns.org/provenance-files/prompts/33-w7-explorer-"
+"app-dashboard-map.md)، [37](https://ososcience.duckdns.org/provenance-"
+"files/prompts/37-w8-explorer-for-knowledge-graph.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Related:** [D-023](decisions.md#d-023), [D-014](decisions.md#d-014), "
 "[E-003](#e-003), [E-009](#e-009)."
 msgstr ""
+"**مرتبط:** [D-023](decisions.md#d-023)، [D-014](decisions.md#d-014)، "
+"[E-003](#e-003)، [E-009](#e-009)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-007 · A separate Learn view"
-msgstr ""
+msgstr "E-007 · یک نمای جداگانه‌ی یادگیری"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
@@ -1276,7 +2052,12 @@ msgid ""
 "readers with no technical background. The author called it terrible; it was "
 "removed."
 msgstr ""
+"`osos/E-007` · پیامد: **کنارگذاشته‌شده** · یک برنامه‌ی «حالت داستان» با "
+"اولویت تلفن همراه برای خوانندگان بدون پیشینه‌ی فنی. نویسنده آن را افتضاح "
+"خواند؛ برداشته شد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1286,7 +2067,14 @@ msgid ""
 "documentation\" ([prompt 07](https://ososcience.duckdns.org/provenance-"
 "files/prompts/07-build-public-learn-view-prototype.md))."
 msgstr ""
+"**فرضیه:** یک درگاه ورودی جداگانه و بسیار ساده‌تر به همان محتوا، ساخته‌شده "
+"برای یک فرد مسن که با تلفن کار می‌کند اما دانش فنی ندارد، از سایت اصلی که "
+"«شبیه مستندات نرم‌افزار حس می‌شود» آسان‌تر خواهد بود ([دستور "
+"07](https://ososcience.duckdns.org/provenance-files/prompts/07-build-public-"
+"learn-view-prototype.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1303,7 +2091,21 @@ msgid ""
 "explainers-and-learn-to-new-model.md), commit "
 "[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e))."
 msgstr ""
+"**چه آزموده شد:** یک برنامه‌ی ایستا در `/learn/`: هر بار یک صفحه‌ی کوتاه با "
+"تصویر بزرگ، دکمه‌ی «بعدی» و دکمه‌های «ساده‌تر، لطفاً» و «بیشتر بگو» برای "
+"جابه‌جایی میان سطح‌ها، به انگلیسی و فارسی ([دستور "
+"07](https://ososcience.duckdns.org/provenance-files/prompts/07-build-public-"
+"learn-view-prototype.md)، کامیت "
+"[0ef4bcf](https://ososcience.duckdns.org/git/osos/osos/commit/0ef4bcf)). با "
+"الگوی سطح × خروجی به‌روز شد ([دستور "
+"11](https://ososcience.duckdns.org/provenance-files/prompts/11-update-"
+"explainers-learn-video-to-new-model.md)، [دستور "
+"15](https://ososcience.duckdns.org/provenance-files/prompts/15-update-"
+"explainers-and-learn-to-new-model.md)، کامیت "
+"[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1314,14 +2116,25 @@ msgid ""
 "[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88); "
 "`/learn/` now sends readers to the basics path."
 msgstr ""
+"**نتیجه:** هرگز با یک خواننده‌ی غیرفنی آزموده نشد: آن گام در تابلوی وضعیت "
+"پروژه هنوز «انجام‌نشده» است. این نظام ناوبری دومی در کنار سایت بود "
+"([P-004](decisions.md#p-004)). در کامیت "
+"[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88) "
+"برداشته شد؛ `/learn/` اکنون خوانندگان را به مسیر مقدماتی می‌فرستد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Outcome:** dropped. Replaced by the basics path (science, open science, "
 "open source, then both) ([D-022](decisions.md#d-022))."
 msgstr ""
+"**پیامد:** کنارگذاشته‌شده. مسیر مقدماتی (علم، علم باز، منبع باز، سپس هر دو) "
+"جایگزین شد ([D-022](decisions.md#d-022))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1330,21 +2143,34 @@ msgid ""
 "([author, 19:14:50](https://ososcience.duckdns.org/provenance-"
 "files/direction.md))."
 msgstr ""
+"**دلیل:** نویسنده: «راستی ماژول یادگیری افتضاح است، راه بهتری بیاور! و از "
+"این اشتباه‌ها درس بگیر، UX افتضاح نساز!!!!!!!!» ([نویسنده، "
+"19:14:50](https://ososcience.duckdns.org/provenance-files/direction.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Decided by:** The author. The AI planner (claude-opus-5-5) wrote the "
 "retirement into the design document ([D-011](decisions.md#d-011))."
 msgstr ""
+"**تصمیم‌گیرنده:** نویسنده. برنامه‌ریز هوش مصنوعی (claude-opus-5-5) برداشتن "
+"آن را در سند طراحی نوشت ([D-011](decisions.md#d-011))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Dates:** started 2026-12-09T13:13:29; dropped 2026-12-09T19:14:50; removed"
 " 2026-12-09 (commit at 19:52 UTC)."
 msgstr ""
+"**تاریخ‌ها:** آغاز 2026-12-09T13:13:29؛ کنارگذاشته‌شده 2026-12-09T19:14:50؛ "
+"برداشته‌شده ۲۰۲۶-۱۲-۰۹ (کامیت در 19:52 UTC)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1354,7 +2180,14 @@ msgid ""
 "[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88) "
 "(removed)."
 msgstr ""
+"**کامیت‌ها:** "
+"[0ef4bcf](https://ososcience.duckdns.org/git/osos/osos/commit/0ef4bcf)، "
+"[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e)، "
+"[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88) "
+"(حذف‌شده)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1367,20 +2200,36 @@ msgid ""
 "[31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
 "path-retire-tabs-learn-vision.md)."
 msgstr ""
+"**دستورها:** [07](https://ososcience.duckdns.org/provenance-"
+"files/prompts/07-build-public-learn-view-prototype.md)، "
+"[11](https://ososcience.duckdns.org/provenance-files/prompts/11-update-"
+"explainers-learn-video-to-new-model.md)، "
+"[15](https://ososcience.duckdns.org/provenance-files/prompts/15-update-"
+"explainers-and-learn-to-new-model.md)، "
+"[31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
+"path-retire-tabs-learn-vision.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Related:** [P-004](decisions.md#p-004), [D-011](decisions.md#d-011), "
 "[D-022](decisions.md#d-022), [E-004](#e-004)."
 msgstr ""
+"**مرتبط:** [P-004](decisions.md#p-004)، [D-011](decisions.md#d-011)، "
+"[D-022](decisions.md#d-022)، [E-004](#e-004)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-006 · Decorative images, share cards and a silent video"
-msgstr ""
+msgstr "E-006 · تصویرهای تزئینی، کارت‌های اشتراک و یک ویدیوی بی‌صدا"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
@@ -1388,7 +2237,12 @@ msgid ""
 "slideshow video with no sound. Images now appear only when they teach; video"
 " is a research project of its own."
 msgstr ""
+"`osos/E-006` · پیامد: **کنارگذاشته‌شده** · نمودارها، کارت‌های اشتراک و یک "
+"ویدیوی اسلایدشوی زیرنویس‌دار بدون صدا. اکنون تصویر فقط وقتی می‌آید که آموزش "
+"بدهد؛ ویدیو خودش یک پروژه‌ی پژوهشی است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1396,7 +2250,11 @@ msgid ""
 "easier to understand and to share. The hypothesis was not written down at "
 "the time."
 msgstr ""
+"**فرضیه:** نمودارها، کارت‌های اشتراک و یک ویدیوی کوتاه درک و اشتراک‌گذاری "
+"بستر را آسان‌تر می‌کنند. فرضیه در آن زمان نوشته نشده بود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1410,7 +2268,17 @@ msgid ""
 " grid and pillars images followed (commit "
 "[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e))."
 msgstr ""
+"**چه آزموده شد:** نمودارهای SVG دست‌نوشته (شش لایه، چگونه کار می‌کند، چرخه‌ی"
+" تصمیم)، کارت‌های اشتراک در دو اندازه و یک ویدیوی اسلایدشوی زیرنویس‌دار ۶۰ "
+"تا ۹۰ ثانیه‌ای به انگلیسی و فارسی، ساخته «بدون هیچ مسیر صدا (روایت بعداً "
+"افزوده می‌شود)» ([دستور 06](https://ososcience.duckdns.org/provenance-"
+"files/prompts/06-osos-images-share-cards-video.md)، کامیت "
+"[0ef4bcf](https://ososcience.duckdns.org/git/osos/osos/commit/0ef4bcf)). "
+"تصویرهای تازه‌ی شبکه و ستون‌ها در پی آمدند (کامیت "
+"[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1422,7 +2290,15 @@ msgid ""
 " image rule is only partly applied so far ([D-012](decisions.md#d-012)). How"
 " readers responded: Not recorded."
 msgstr ""
+"**نتیجه:** وقتی شش لایه جایگزین شد، ویدیو قدیمی علامت خورد (کامیت "
+"[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e)). "
+"تصویرها و ویدیوهای نمای یادگیری هم با آن برداشته شدند (کامیت "
+"[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)). "
+"قاعده‌ی تصویر تاکنون فقط تا حدی اعمال شده است ([D-012](decisions.md#d-012))."
+" واکنش خوانندگان: ثبت نشده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1431,7 +2307,13 @@ msgid ""
 "researched in the [video explanations](projects/video-explanations/video-"
 "explanations.md) project ([P-005](decisions.md#p-005))."
 msgstr ""
+"**پیامد:** کنارگذاشته‌شده. تصویر فقط وقتی که یادگیری را بهتر کند "
+"([D-012](decisions.md#d-012))؛ ویدیوی گفتاردار قالب هدف است و در پروژه‌ی "
+"[توضیح ویدیویی](projects/video-explanations/video-explanations.md) پژوهش "
+"می‌شود ([P-005](decisions.md#p-005))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1441,19 +2323,33 @@ msgid ""
 "should say something when enhances learning not just a grid\" ([author, "
 "19:11:14](https://ososcience.duckdns.org/provenance-files/direction.md))."
 msgstr ""
+"**دلیل:** نویسنده: «ما به ویدیوهای صدادار نیاز داریم، این خودش یک پروژه است»"
+" ([نویسنده، 18:37:46](https://ososcience.duckdns.org/provenance-"
+"files/direction.md)) و «تصویرهای شبکه معنا ندارند، تصویر فقط وقتی باید چیزی "
+"بگوید که یادگیری را بهتر کند، نه فقط یک شبکه» ([نویسنده، "
+"19:11:14](https://ososcience.duckdns.org/provenance-files/direction.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Decided by:** The author. The AI planner (claude-opus-5-5) wrote the image"
 " rule into the design document."
 msgstr ""
+"**تصمیم‌گیرنده:** نویسنده. برنامه‌ریز هوش مصنوعی (claude-opus-5-5) قاعده‌ی "
+"تصویر را در سند طراحی نوشت."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid "**Dates:** started 2026-12-09T13:09:20; dropped 2026-12-09T19:11:14."
 msgstr ""
+"**تاریخ‌ها:** آغاز 2026-12-09T13:09:20؛ کنارگذاشته‌شده 2026-12-09T19:11:14."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1462,7 +2358,13 @@ msgid ""
 "[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e), "
 "[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)."
 msgstr ""
+"**کامیت‌ها:** "
+"[0ef4bcf](https://ososcience.duckdns.org/git/osos/osos/commit/0ef4bcf)، "
+"[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e)، "
+"[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1471,27 +2373,43 @@ msgid ""
 "[11](https://ososcience.duckdns.org/provenance-files/prompts/11-update-"
 "explainers-learn-video-to-new-model.md)."
 msgstr ""
+"**دستورها:** [06](https://ososcience.duckdns.org/provenance-"
+"files/prompts/06-osos-images-share-cards-video.md)، "
+"[11](https://ososcience.duckdns.org/provenance-files/prompts/11-update-"
+"explainers-learn-video-to-new-model.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Related:** [D-012](decisions.md#d-012), [P-005](decisions.md#p-005), "
 "[Q-014](decisions.md#q-014), [E-002](#e-002)."
 msgstr ""
+"**مرتبط:** [D-012](decisions.md#d-012)، [P-005](decisions.md#p-005)، "
+"[Q-014](decisions.md#q-014)، [E-002](#e-002)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-005 · A hand-copied Farsi site"
-msgstr ""
+msgstr "E-005 · یک سایت فارسی که با دست کپی شد"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
 "`osos/E-005` · outcome: **dropped** · Farsi was first a second, hand-copied "
 "site. It was replaced by proper translation files (gettext with po4a)."
 msgstr ""
+"`osos/E-005` · پیامد: **کنارگذاشته‌شده** · فارسی نخست یک سایت دوم و دست‌کپی "
+"بود. فایل‌های ترجمه‌ی درست (gettext با po4a) جایگزین آن شدند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1499,7 +2417,12 @@ msgid ""
 "and then as a separate site built at `/fa`, makes the platform readable in "
 "Farsi with language as a setting."
 msgstr ""
+"**فرضیه:** یک نسخه‌ی فارسی از صفحه‌ها، نخست به‌صورت بخشی از سایت و سپس "
+"به‌صورت یک سایت جداگانه در `/fa`، بستر را به فارسی خواندنی می‌کند و زبان را "
+"به یک تنظیم تبدیل می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1514,7 +2437,19 @@ msgid ""
 "site-language-as-setting.md), commit "
 "[3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5))."
 msgstr ""
+"**چه آزموده شد:** صفحه‌های فارسی در بخش `fa/` با سبک راست‌به‌چپ ([دستور "
+"05](https://ososcience.duckdns.org/provenance-files/prompts/05-osos-"
+"explainer-levels-and-farsi.md)، کامیت "
+"[0ef4bcf](https://ososcience.duckdns.org/git/osos/osos/commit/0ef4bcf)). پس "
+"از اینکه نویسنده گفت «فارسی یک موضوع نیست، یک تنظیم است» ([نویسنده، "
+"13:18:44](https://ososcience.duckdns.org/provenance-files/direction.md))، یک"
+" سایت جداگانه‌ی MyST به نام `site-fa` با پیوند زبان در سرصفحه ([دستور "
+"09](https://ososcience.duckdns.org/provenance-files/prompts/09-restructure-"
+"site-language-as-setting.md)، کامیت "
+"[3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1525,14 +2460,26 @@ msgid ""
 "site was removed and replaced by translation files in commit "
 "[f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd)."
 msgstr ""
+"**نتیجه:** پیوند زبان صفحه را از کار انداخت ([P-001](decisions.md#p-001)). "
+"ویژگی‌های زبان و جهت نادرست بودند و تعویض همیشه به صفحه‌ی خانه می‌رفت "
+"([D-008](decisions.md#d-008)). نویسنده همچنین دید که تعویض به یک نشانی محلی "
+"می‌رود. سایت دست‌کپی برداشته شد و در کامیت "
+"[f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd) "
+"فایل‌های ترجمه جایش آمد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Outcome:** dropped. Replaced by gettext PO files with po4a, served at "
 "`/en` and `/fa`, with English as the source ([D-008](decisions.md#d-008))."
 msgstr ""
+"**پیامد:** کنارگذاشته‌شده. فایل‌های gettext PO با po4a جایگزین شد، در `/en` "
+"و `/fa` ارائه می‌شود و انگلیسی منبع است ([D-008](decisions.md#d-008))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1542,7 +2489,14 @@ msgid ""
 " \"but like eng to fa goes to localhost dude proper\" ([author, "
 "16:45:16](https://ososcience.duckdns.org/provenance-files/direction.md))."
 msgstr ""
+"**دلیل:** نویسنده: «بومی‌سازی بد پیاده‌سازی شده، از روش‌های درست بومی‌سازی "
+"استفاده کن» ([نویسنده، 16:37:07](https://ososcience.duckdns.org/provenance-"
+"files/direction.md)) و «ولی انگلیسی به فارسی به localhost می‌رود رفیق، درستش"
+" کن» ([نویسنده، 16:45:16](https://ososcience.duckdns.org/provenance-"
+"files/direction.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1550,14 +2504,23 @@ msgid ""
 "(claude-sonnet-5-5) tested mdpo, po4a and translate-toolkit and chose po4a; "
 "why po4a won: Not recorded."
 msgstr ""
+"**تصمیم‌گیرنده:** نویسنده بومی‌سازی درست را خواست. یک کارگر هوش مصنوعی "
+"(claude-sonnet-5-5) mdpo، po4a و translate-toolkit را آزمود و po4a را "
+"برگزید؛ چرا po4a برد: ثبت نشده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Dates:** started 2026-12-09T13:09:07; dropped 2026-12-09T16:37:07; "
 "replaced 2026-12-09 (commit at 16:59 UTC)."
 msgstr ""
+"**تاریخ‌ها:** آغاز 2026-12-09T13:09:07؛ کنارگذاشته‌شده 2026-12-09T16:37:07؛ "
+"جایگزین‌شده ۲۰۲۶-۱۲-۰۹ (کامیت در 16:59 UTC)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1567,7 +2530,14 @@ msgid ""
 "[f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd) "
 "(removed and replaced)."
 msgstr ""
+"**کامیت‌ها:** "
+"[0ef4bcf](https://ososcience.duckdns.org/git/osos/osos/commit/0ef4bcf)، "
+"[3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5)، "
+"[f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd) (حذف "
+"و جایگزین‌شده)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1580,20 +2550,36 @@ msgid ""
 "[20](https://ososcience.duckdns.org/provenance-"
 "files/prompts/20-proper-i18n-for-site-gettext-po.md)."
 msgstr ""
+"**دستورها:** [05](https://ososcience.duckdns.org/provenance-"
+"files/prompts/05-osos-explainer-levels-and-farsi.md)، "
+"[09](https://ososcience.duckdns.org/provenance-files/prompts/09-restructure-"
+"site-language-as-setting.md)، "
+"[09-followup-5](https://ososcience.duckdns.org/provenance-"
+"files/prompts/09-followup-5.md)، "
+"[20](https://ososcience.duckdns.org/provenance-"
+"files/prompts/20-proper-i18n-for-site-gettext-po.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Related:** [P-001](decisions.md#p-001), [D-008](decisions.md#d-008), "
 "[D-021](decisions.md#d-021), the [translation status](translations.md)."
 msgstr ""
+"**مرتبط:** [P-001](decisions.md#p-001)، [D-008](decisions.md#d-008)، "
+"[D-021](decisions.md#d-021)، [وضعیت ترجمه](translations.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-004 · Explainers with one tab per audience level"
-msgstr ""
+msgstr "E-004 · توضیح‌دهنده‌ها با یک زبانه برای هر سطح مخاطب"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
@@ -1601,7 +2587,12 @@ msgid ""
 "audience level. The author found it boring; each page now has one plain "
 "version first, with links to go deeper."
 msgstr ""
+"`osos/E-004` · پیامد: **کنارگذاشته‌شده** · همان توضیح در زبانه‌هایی برای هر "
+"سطح مخاطب. نویسنده آن را کسل‌کننده یافت؛ اکنون هر صفحه ابتدا یک نسخه‌ی ساده "
+"دارد، با پیوند برای رفتن به عمق."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1609,7 +2600,12 @@ msgid ""
 "10, teenager, adult, expert, then a no-tech-background level) and letting "
 "readers switch between tabs makes the idea understandable to everyone."
 msgstr ""
+"**فرضیه:** نوشتن یک توضیح در چند سطح (نخست: ۱۰ ساله، نوجوان، بزرگسال، متخصص،"
+" سپس سطح بدون پیشینه‌ی فنی) و اجازه دادن به خوانندگان برای جابه‌جایی میان "
+"زبانه‌ها، ایده را برای همه قابل‌فهم می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1625,7 +2621,20 @@ msgid ""
 "[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e)) and "
 "to the levels method of [E-011](#e-011)."
 msgstr ""
+"**چه آزموده شد:** یک مجموعه‌ی زبانه روی توضیح‌دهنده‌ی اوسوس، به انگلیسی و "
+"فارسی ([دستور 05](https://ososcience.duckdns.org/provenance-"
+"files/prompts/05-osos-explainer-levels-and-farsi.md)، "
+"[05-followup-1](https://ososcience.duckdns.org/provenance-"
+"files/prompts/05-followup-1.md)، کامیت "
+"[0ef4bcf](https://ososcience.duckdns.org/git/osos/osos/commit/0ef4bcf))، که "
+"بعداً به الگوی سطح × خروجی منتقل شد ([دستور "
+"15](https://ososcience.duckdns.org/provenance-files/prompts/15-update-"
+"explainers-and-learn-to-new-model.md)، کامیت "
+"[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e)) و به"
+" روش سطح‌های [E-011](#e-011)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1637,14 +2646,27 @@ msgid ""
 "[4a4f0ac](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commit/4a4f0ac))."
 msgstr ""
+"**نتیجه:** خوانندگان باید پیش از دریافت هر چیزی سطحی را انتخاب می‌کردند "
+"([P-004](decisions.md#p-004)). زبانه‌ها برداشته شدند: هر توضیح‌دهنده به یک "
+"نسخه‌ی ساده با پیوندهای «رفتن به عمق» تبدیل شد (کامیت "
+"[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)؛ "
+"توضیح‌دهنده‌ی پروژه‌ی پروپاگاندا در مخزن خودش، کامیت "
+"[4a4f0ac](https://ososcience.duckdns.org/git/osos/wlf-"
+"propaganda/commit/4a4f0ac))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Outcome:** dropped. Levels stay as writing rules "
 "([D-011](decisions.md#d-011))."
 msgstr ""
+"**پیامد:** کنارگذاشته‌شده. سطح‌ها به‌عنوان قاعده‌های نوشتن می‌مانند "
+"([D-011](decisions.md#d-011))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1653,21 +2675,35 @@ msgid ""
 " we need videos with sounds\" ([author, "
 "18:37:46](https://ososcience.duckdns.org/provenance-files/direction.md))."
 msgstr ""
+"**دلیل:** نویسنده: «پس برای چرخه‌ی بعد، فکر نمی‌کنم ساختن آن فهرست توضیح‌های"
+" ساده با یک کلیک خوب باشد، کسل‌کننده است، UX بد است. ما به ویدیوهای صدادار "
+"نیاز داریم» ([نویسنده، 18:37:46](https://ososcience.duckdns.org/provenance-"
+"files/direction.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Decided by:** The author. The AI planner (claude-opus-5-5) wrote it into "
 "the design document ([D-011](decisions.md#d-011))."
 msgstr ""
+"**تصمیم‌گیرنده:** نویسنده. برنامه‌ریز هوش مصنوعی (claude-opus-5-5) آن را در "
+"سند طراحی نوشت ([D-011](decisions.md#d-011))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Dates:** started 2026-12-09T13:09:07; dropped 2026-12-09T18:37:46; removed"
 " 2026-12-09 (commit at 19:52 UTC)."
 msgstr ""
+"**تاریخ‌ها:** آغاز 2026-12-09T13:09:07؛ کنارگذاشته‌شده 2026-12-09T18:37:46؛ "
+"برداشته‌شده ۲۰۲۶-۱۲-۰۹ (کامیت در 19:52 UTC)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1679,7 +2715,16 @@ msgid ""
 "[4a4f0ac](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commit/4a4f0ac)."
 msgstr ""
+"**کامیت‌ها:** "
+"[0ef4bcf](https://ososcience.duckdns.org/git/osos/osos/commit/0ef4bcf)، "
+"[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e)، "
+"[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88) "
+"(حذف‌شده)؛ wlf-propaganda "
+"[4a4f0ac](https://ososcience.duckdns.org/git/osos/wlf-"
+"propaganda/commit/4a4f0ac)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1692,7 +2737,17 @@ msgid ""
 "[31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
 "path-retire-tabs-learn-vision.md)."
 msgstr ""
+"**دستورها:** [05](https://ososcience.duckdns.org/provenance-"
+"files/prompts/05-osos-explainer-levels-and-farsi.md)، "
+"[05-followup-1](https://ososcience.duckdns.org/provenance-"
+"files/prompts/05-followup-1.md)، "
+"[15](https://ososcience.duckdns.org/provenance-files/prompts/15-update-"
+"explainers-and-learn-to-new-model.md)، "
+"[31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
+"path-retire-tabs-learn-vision.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1700,13 +2755,20 @@ msgid ""
 "[D-001](decisions.md#d-001), [D-007](decisions.md#d-007), [E-007](#e-007), "
 "[E-011](#e-011)."
 msgstr ""
+"**مرتبط:** [P-004](decisions.md#p-004)، [D-011](decisions.md#d-011)، "
+"[D-001](decisions.md#d-001)، [D-007](decisions.md#d-007)، [E-007](#e-007)، "
+"[E-011](#e-011)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-003 · Numbered projects"
-msgstr ""
+msgstr "E-003 · پروژه‌های شماره‌دار"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
@@ -1714,14 +2776,23 @@ msgid ""
 "and \"project #1\". Numbers do not scale; projects now have stable names "
 "(slugs)."
 msgstr ""
+"`osos/E-003` · پیامد: **کنارگذاشته‌شده** · پروژه‌ها «پروژه‌ی ۰» و «پروژه‌ی "
+"۱» خوانده می‌شدند. شماره‌ها مقیاس‌پذیر نیستند؛ اکنون پروژه‌ها نام پایدار "
+"(شناسه) دارند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Hypothesis:** Numbering projects in order (the platform itself as project "
 "#0, the propaganda paper as project #1) is a simple way to name them."
 msgstr ""
+"**فرضیه:** شماره‌گذاری پروژه‌ها به‌ترتیب (خودِ بستر به‌عنوان پروژه‌ی ۰، "
+"مقاله‌ی پروپاگاندا به‌عنوان پروژه‌ی ۱) راهی ساده برای نام‌گذاری آن‌هاست."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1732,7 +2803,15 @@ msgid ""
 "[3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5)); it "
 "came with [D-004](decisions.md#d-004)."
 msgstr ""
+"**چه آزموده شد:** شماره‌گذاری در نخستین سند طراحی و سایت ([طرح "
+"اولیه](https://ososcience.duckdns.org/provenance-files/initial-plan.md)؛ "
+"کامیت‌های "
+"[0ef4bcf](https://ososcience.duckdns.org/git/osos/osos/commit/0ef4bcf)، "
+"[3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5))؛ با "
+"[D-004](decisions.md#d-004) همراه بود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1745,14 +2824,28 @@ msgid ""
 "project overviews still show the old numbers at the time of writing; their "
 "clean-up is queued."
 msgstr ""
+"**نتیجه:** شماره‌گذاری سراسری در مقیاس بزرگ کار نمی‌کند و یک درخت نشان "
+"نمی‌دهد پروژه‌ها چگونه به هم مربوط‌اند ([D-014](decisions.md#d-014)). اکنون "
+"پروژه‌ها در داده‌ی نقشه شناسه دارند (`osos`، `wlf-propaganda`، `explaining-"
+"propaganda`، `collaborative-editor`، `video-explanations`) (کامیت "
+"[73dcb6a](https://ososcience.duckdns.org/git/osos/osos/commit/73dcb6a)) و "
+"شناسه‌ی سوابق به یک پروژه تعلق دارد (`osos/D-014`). صفحه‌ی پروژه‌ها و نمای "
+"کلی پروژه‌ها هنوز در زمان نگارش شماره‌های قدیمی را نشان می‌دهند؛ پاکسازی "
+"آن‌ها در صف است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Outcome:** dropped. Replaced by stable slugs "
 "([D-014](decisions.md#d-014))."
 msgstr ""
+"**پیامد:** کنارگذاشته‌شده. شناسه‌های پایدار جایگزین شد "
+"([D-014](decisions.md#d-014))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1761,7 +2854,13 @@ msgid ""
 " sense.\" ([author, 19:28:26](https://ososcience.duckdns.org/provenance-"
 "files/direction.md))."
 msgstr ""
+"**دلیل:** نویسنده: «فکر نمی‌کنم شماره‌گذاری پروژه‌ها ایده‌ی خوبی باشد، راه "
+"بهتری هست، تصور کن یک میلیون ایده باشد، از این نظر باید مقیاس‌پذیر باشد.» "
+"([نویسنده، 19:28:26](https://ososcience.duckdns.org/provenance-"
+"files/direction.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1769,14 +2868,23 @@ msgid ""
 "into the design document (commit "
 "[dcdadfc](https://ososcience.duckdns.org/git/osos/osos/commit/dcdadfc))."
 msgstr ""
+"**تصمیم‌گیرنده:** نویسنده. برنامه‌ریز هوش مصنوعی (claude-opus-5-5) قاعده را "
+"در سند طراحی نوشت (کامیت "
+"[dcdadfc](https://ososcience.duckdns.org/git/osos/osos/commit/dcdadfc))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Dates:** started 2026-12-09 (in the first plan, 12:49:59); dropped "
 "2026-12-09T19:28:26."
 msgstr ""
+"**تاریخ‌ها:** آغاز ۲۰۲۶-۱۲-۰۹ (در طرح نخست، 12:49:59)؛ کنارگذاشته‌شده "
+"2026-12-09T19:28:26."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1786,7 +2894,14 @@ msgid ""
 "[dcdadfc](https://ososcience.duckdns.org/git/osos/osos/commit/dcdadfc), "
 "[73dcb6a](https://ososcience.duckdns.org/git/osos/osos/commit/73dcb6a)."
 msgstr ""
+"**کامیت‌ها:** "
+"[0ef4bcf](https://ososcience.duckdns.org/git/osos/osos/commit/0ef4bcf)، "
+"[3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5)، "
+"[dcdadfc](https://ososcience.duckdns.org/git/osos/osos/commit/dcdadfc)، "
+"[73dcb6a](https://ososcience.duckdns.org/git/osos/osos/commit/73dcb6a)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1797,20 +2912,34 @@ msgid ""
 "files/prompts/32-w6-idea-map-and-project-graph.md) (\"no global numbering "
 "for projects; slugs\")."
 msgstr ""
+"**دستورها:** [03](https://ososcience.duckdns.org/provenance-"
+"files/prompts/03-fill-osos-project-0-site-pages.md)، "
+"[30](https://ososcience.duckdns.org/provenance-files/prompts/30-w4-records-"
+"with-full-reasoning.md)، [32](https://ososcience.duckdns.org/provenance-"
+"files/prompts/32-w6-idea-map-and-project-graph.md) («بدون شماره‌گذاری سراسری"
+" برای پروژه‌ها؛ شناسه»)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Related:** [D-004](decisions.md#d-004), [D-014](decisions.md#d-014), "
 "[P-006](decisions.md#p-006), [E-008](#e-008)."
 msgstr ""
+"**مرتبط:** [D-004](decisions.md#d-004)، [D-014](decisions.md#d-014)، "
+"[P-006](decisions.md#p-006)، [E-008](#e-008)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-002 · Six layers of an idea, then a levels × artifacts grid"
-msgstr ""
+msgstr "E-002 · شش لایه‌ی یک ایده، سپس شبکه‌ی سطح × خروجی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
@@ -1818,7 +2947,12 @@ msgid ""
 "starting with a one-liner. Then a grid of levels and artifacts. Neither is "
 "how readers meet the content now."
 msgstr ""
+"`osos/E-002` · پیامد: **کنارگذاشته‌شده** · نخست هر ایده شش لایه داشت که با "
+"یک جمله‌ی یک‌خطی آغاز می‌شد. سپس یک شبکه از سطح‌ها و خروجی‌ها. هیچ‌کدام "
+"اکنون شیوه‌ی آشنا شدن خوانندگان با محتوا نیست."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1830,7 +2964,16 @@ msgid ""
 "image, video, paper, method, data, code, reviews), and a missing cell shows "
 "where help is needed ([D-007](decisions.md#d-007))."
 msgstr ""
+"**فرضیه:** هر پروژه را می‌شود به‌صورت همان شش لایه منتشر کرد (یک‌خطی، "
+"توضیح‌دهنده، مقاله‌ی کامل، روش و آزمایش‌ها، داده و کد، گزارش فرایند)، از "
+"آنچه مردم می‌خوانند تا آنچه پژوهشگران رویش کار می‌کنند (نخستین سند طراحی، "
+"`osos-project-0.md`). سپس: یک ایده شبکه‌ای از دو محور مستقل است، سطح دانش و "
+"نوع خروجی (خلاصه، توضیح‌دهنده، تصویر، ویدیو، مقاله، روش، داده، کد، "
+"بازبینی‌ها)، و یک خانه‌ی خالی نشان می‌دهد کجا به کمک نیاز است "
+"([D-007](decisions.md#d-007))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1846,7 +2989,19 @@ msgid ""
 "explainers-and-learn-to-new-model.md), commit "
 "[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e))."
 msgstr ""
+"**چه آزموده شد:** شش لایه در سند طراحی، نمودارها و توضیح‌دهنده‌ها (کامیت "
+"[0ef4bcf](https://ososcience.duckdns.org/git/osos/osos/commit/0ef4bcf)). سپس"
+" شبکه در نمای کلی هر پروژه و در صفحه‌ی پروژه‌ها "
+"([09-followup-7](https://ososcience.duckdns.org/provenance-"
+"files/prompts/09-followup-7.md)، کامیت "
+"[3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5)) و در"
+" توضیح‌دهنده‌ها و نمای یادگیری ([دستور "
+"15](https://ososcience.duckdns.org/provenance-files/prompts/15-update-"
+"explainers-and-learn-to-new-model.md)، کامیت "
+"[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1859,14 +3014,28 @@ msgid ""
 "propaganda/commit/4a4f0ac)). The projects page still describes the grid at "
 "the time of writing; its clean-up is queued."
 msgstr ""
+"**نتیجه:** شش لایه سطح‌های دانش را با انواع خروجی درآمیخت، پس یک مقیاس "
+"نبودند ([D-007](decisions.md#d-007)). شبکه نیز به‌عنوان چیزی که خوانندگان "
+"می‌بینند کنار گذاشته شد: زبانه‌های سطح رفتند ([E-004](#e-004)) و نمای کلی "
+"پروژه‌ها به‌جای جدول سطح‌ها صفحه‌هایشان را فهرست می‌کنند (کامیت "
+"[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)؛ "
+"کامیت wlf-propaganda [4a4f0ac](https://ososcience.duckdns.org/git/osos/wlf-"
+"propaganda/commit/4a4f0ac)). صفحه‌ی پروژه‌ها هنوز در زمان نگارش شبکه را "
+"توصیف می‌کند؛ پاکسازی آن در صف است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Outcome:** dropped. The levels survive as writing rules ([E-011](#e-011), "
 "[D-011](decisions.md#d-011))."
 msgstr ""
+"**پیامد:** کنارگذاشته‌شده. سطح‌ها به‌عنوان قاعده‌های نوشتن باقی می‌مانند "
+"([E-011](#e-011)، [D-011](decisions.md#d-011))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1883,7 +3052,19 @@ msgid ""
 "files/direction.md)). A separate decision record retiring the grid: Not "
 "recorded."
 msgstr ""
+"**دلیل:** درباره‌ی شش لایه، نویسنده: «نمی‌دانم، شروع با ۶ سطح برای هر ایده؟ "
+"نه، با علم باز و منبع باز، شفافیت و دسترس‌پذیری شروع کن، خودِ ایده، نه "
+"جزئیات پیاده‌سازی» ([نویسنده، "
+"13:25:18](https://ososcience.duckdns.org/provenance-files/direction.md)) و "
+"«ایده‌ی یک‌خطی؟ معنا ندارد، خروجی‌های متفاوت و سطح‌های دانش» ([نویسنده، "
+"13:28:44](https://ososcience.duckdns.org/provenance-files/direction.md)). "
+"درباره‌ی شبکه: «تصویرهای شبکه معنا ندارند، تصویر فقط وقتی باید چیزی بگوید که"
+" یادگیری را بهتر کند، نه فقط یک شبکه، مثل اینکه یک ایده یک تصویر شبکه است» "
+"([نویسنده، 19:11:14](https://ososcience.duckdns.org/provenance-"
+"files/direction.md)). سند تصمیم جداگانه‌ای که شبکه را برمی‌دارد: ثبت نشده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1892,7 +3073,13 @@ msgid ""
 "[D-011](decisions.md#d-011), written by the AI planner (claude-opus-5-5) "
 "from the author's instructions."
 msgstr ""
+"**تصمیم‌گیرنده:** نویسنده شبکه را بر شش لایه ترجیح داد "
+"([D-007](decisions.md#d-007)). برداشتن شبکه از [D-011](decisions.md#d-011) "
+"پیروی کرد که برنامه‌ریز هوش مصنوعی (claude-opus-5-5) از روی دستورهای نویسنده"
+" نوشت."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1900,7 +3087,12 @@ msgid ""
 "12:49:59); six layers replaced 2026-12-09T13:29:01; grid dropped 2026-12-09 "
 "(exact time not recorded)."
 msgstr ""
+"**تاریخ‌ها:** آغاز ۲۰۲۶-۱۲-۰۹ (در نخستین سند طراحی، پیش از 12:49:59)؛ شش "
+"لایه جایگزین شد 2026-12-09T13:29:01؛ شبکه کنار گذاشته شد ۲۰۲۶-۱۲-۰۹ (زمان "
+"دقیق ثبت نشده)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1912,7 +3104,16 @@ msgid ""
 "propaganda [4a4f0ac](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commit/4a4f0ac)."
 msgstr ""
+"**کامیت‌ها:** "
+"[0ef4bcf](https://ososcience.duckdns.org/git/osos/osos/commit/0ef4bcf)، "
+"[3cb9fc5](https://ososcience.duckdns.org/git/osos/osos/commit/3cb9fc5)، "
+"[3ac331e](https://ososcience.duckdns.org/git/osos/osos/commit/3ac331e)، "
+"[b4cac88](https://ososcience.duckdns.org/git/osos/osos/commit/b4cac88)؛ wlf-"
+"propaganda [4a4f0ac](https://ososcience.duckdns.org/git/osos/wlf-"
+"propaganda/commit/4a4f0ac)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1927,7 +3128,19 @@ msgid ""
 "[31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
 "path-retire-tabs-learn-vision.md)."
 msgstr ""
+"**دستورها:** [06](https://ososcience.duckdns.org/provenance-"
+"files/prompts/06-osos-images-share-cards-video.md)، "
+"[09-followup-5](https://ososcience.duckdns.org/provenance-"
+"files/prompts/09-followup-5.md)، "
+"[09-followup-7](https://ososcience.duckdns.org/provenance-"
+"files/prompts/09-followup-7.md)، "
+"[15](https://ososcience.duckdns.org/provenance-files/prompts/15-update-"
+"explainers-and-learn-to-new-model.md)، "
+"[31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
+"path-retire-tabs-learn-vision.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1935,13 +3148,20 @@ msgid ""
 "[D-011](decisions.md#d-011), [Q-001](decisions.md#q-001), [E-004](#e-004), "
 "[E-011](#e-011)."
 msgstr ""
+"**مرتبط:** [D-007](decisions.md#d-007)، [D-001](decisions.md#d-001)، "
+"[D-011](decisions.md#d-011)، [Q-001](decisions.md#q-001)، [E-004](#e-004)، "
+"[E-011](#e-011)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: explorations.md
 #, no-wrap
 msgid "E-001 · Fidus Writer as the writing and review editor"
-msgstr ""
+msgstr "E-001 · Fidus Writer به‌عنوان ویرایشگر نوشتن و بازبینی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
@@ -1949,7 +3169,12 @@ msgid ""
 "the writing editor. The author was not convinced, so it became one of four "
 "editors in a side-by-side comparison. The choice is open."
 msgstr ""
+"`osos/E-001` · پیامد: **تغییریافته** · Fidus Writer انتخاب نخست برای "
+"ویرایشگر نوشتن بود. نویسنده قانع نشد، پس یکی از چهار ویرایشگر در یک مقایسه‌ی"
+" کنار‌هم شد. انتخاب باز است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1957,7 +3182,12 @@ msgid ""
 "track changes and citations, can be the \"GitHub plus Overleaf\" place where"
 " papers are written and reviewed ([D-010](decisions.md#d-010))."
 msgstr ""
+"**فرضیه:** Fidus Writer، یک ویرایشگر دانشگاهیِ خودمیزبان با نظر، ردیابی "
+"تغییر و ارجاع، می‌تواند جای «GitHub به‌اضافه‌ی Overleaf» باشد که مقاله‌ها در"
+" آن نوشته و بازبینی می‌شوند ([D-010](decisions.md#d-010))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1983,7 +3213,29 @@ msgid ""
 "review, [18-followup-1](https://ososcience.duckdns.org/provenance-"
 "files/prompts/18-followup-1.md))."
 msgstr ""
+"**چه آزموده شد:** پژوهش ابزار پیش از ساخت («Fidus Writer پیشتاز است؛ PubPub "
+"کنار گذاشته شد»، [طرح اولیه](https://ososcience.duckdns.org/provenance-"
+"files/initial-plan.md)). نصب محلی Fidus Writer 4.1.23 با یک حساب نویسنده و "
+"یک حساب بازبین. آزمون‌های مرورگر بدون سر برای نوشتن، بازبینی و صدور ([دستور "
+"12](https://ososcience.duckdns.org/provenance-files/prompts/12-run-editor-"
+"tests-e4-e7-headlessly.md)، [دستور "
+"14](https://ososcience.duckdns.org/provenance-files/prompts/14-run-fidus-"
+"editor-tests-headlessly.md))؛ نتیجه‌ی آن‌ها: ثبت نشده؛ آن گام‌های آزمون در "
+"تابلوی وضعیت «متوقف» هستند. سپس پژوهش درباره‌ی ویرایشگرهای بصری روی Git و "
+"Markdown با Fidus Writer در شرایط برابر ([دستور "
+"17](https://ososcience.duckdns.org/provenance-files/prompts/17-research-"
+"visual-editors-over-git-markdown.md)، "
+"[17-followup-1](https://ososcience.duckdns.org/provenance-"
+"files/prompts/17-followup-1.md))، و یک مقایسه‌ی عملی چهار ویرایشگر با همان "
+"فصل نمونه: Fidus Writer، Nextcloud Collectives، Docmost و Overleaf Community"
+" Edition ([دستور 18](https://ososcience.duckdns.org/provenance-"
+"files/prompts/18-install-editor-bake-off-side-by-side.md)، با فهرست بررسی "
+"منصفانه‌تر پس از بازبینی Opus، "
+"[18-followup-1](https://ososcience.duckdns.org/provenance-"
+"files/prompts/18-followup-1.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -1997,14 +3249,28 @@ msgid ""
 "page](projects/collaborative-editor/collaborative-editor.md), commit "
 "[f5329fd](https://ososcience.duckdns.org/git/osos/osos/commit/f5329fd)."
 msgstr ""
+"**نتیجه:** فقط Fidus Writer نظر، قابلیت ردیابی تغییر و ارجاع را یک‌جا دارد. "
+"اما نمونه‌ی آزمایشی‌اش بارِ بیش‌ازحد داشت و آزمون بازبین کامل نشد. Docmost و"
+" Nextcloud استفاده‌ی آسان‌تری دارند اما پیشنهاد و ارجاع ندارند. Overleaf CE "
+"در نسخه‌ی رایگان نظر و ردیابی تغییر ندارد ([E-010](#e-010)). هیچ‌جا آزموده "
+"نشد: تایپ هم‌زمان دو نفر، رفت‌وبرگشت با Word همراه تغییرهای ردیابی‌شده، "
+"بازگردانی نسخه، Zotero، صدور واقعی به مجله. منبع: [صفحه‌ی پژوهش "
+"ویرایشگر](projects/collaborative-editor/collaborative-editor.md)، کامیت "
+"[f5329fd](https://ososcience.duckdns.org/git/osos/osos/commit/f5329fd)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Outcome:** changed. From \"the candidate\" to one of four in an open "
 "comparison ([Q-002](decisions.md#q-002))."
 msgstr ""
+"**پیامد:** تغییریافته. از «نامزد» به یکی از چهار گزینه در یک مقایسه‌ی باز "
+"([Q-002](decisions.md#q-002))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -2014,7 +3280,14 @@ msgid ""
 "([author, 14:37:32](https://ososcience.duckdns.org/provenance-"
 "files/direction.md))."
 msgstr ""
+"**دلیل:** نویسنده: «نمی‌دانم، Fidus Writer را دوست ندارم، حس آنچه می‌خواهم "
+"را نمی‌دهد» ([نویسنده، 14:34:12](https://ososcience.duckdns.org/provenance-"
+"files/direction.md)) و سپس «شاید Fidus خوب باشد، نمی‌دانم، بی‌طرف باش» "
+"([نویسنده، 14:37:32](https://ososcience.duckdns.org/provenance-"
+"files/direction.md))."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -2022,14 +3295,23 @@ msgid ""
 "the first candidate after research. The author reopened the choice. The "
 "final pick is the author's and is still open."
 msgstr ""
+"**تصمیم‌گیرنده:** هماهنگ‌کننده‌ی هوش مصنوعی (claude-opus-5-5) پس از پژوهش "
+"Fidus Writer را نامزد نخست برگزید. نویسنده انتخاب را دوباره باز کرد. گزینش "
+"نهایی با نویسنده است و هنوز باز است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
 "**Dates:** started 2026-12-09 (in the first plan, 12:49:59); changed "
 "2026-12-09T14:37:32."
 msgstr ""
+"**تاریخ‌ها:** آغاز ۲۰۲۶-۱۲-۰۹ (در طرح نخست، 12:49:59)؛ تغییریافته "
+"2026-12-09T14:37:32."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -2037,7 +3319,12 @@ msgid ""
 "[f5329fd](https://ososcience.duckdns.org/git/osos/osos/commit/f5329fd) "
 "(comparison published). The test installations are local and not in Git."
 msgstr ""
+"**کامیت‌ها:** "
+"[f5329fd](https://ososcience.duckdns.org/git/osos/osos/commit/f5329fd) "
+"(مقایسه منتشر شد). نصب‌های آزمایشی محلی‌اند و در Git نیستند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -2053,7 +3340,20 @@ msgid ""
 "[18-followup-1](https://ososcience.duckdns.org/provenance-"
 "files/prompts/18-followup-1.md)."
 msgstr ""
+"**دستورها:** [12](https://ososcience.duckdns.org/provenance-"
+"files/prompts/12-run-editor-tests-e4-e7-headlessly.md)، "
+"[14](https://ososcience.duckdns.org/provenance-files/prompts/14-run-fidus-"
+"editor-tests-headlessly.md)، [17](https://ososcience.duckdns.org/provenance-"
+"files/prompts/17-research-visual-editors-over-git-markdown.md)، "
+"[17-followup-1](https://ososcience.duckdns.org/provenance-"
+"files/prompts/17-followup-1.md)، "
+"[18](https://ososcience.duckdns.org/provenance-files/prompts/18-install-"
+"editor-bake-off-side-by-side.md)، "
+"[18-followup-1](https://ososcience.duckdns.org/provenance-"
+"files/prompts/18-followup-1.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: explorations.md
 msgid ""
@@ -2062,7 +3362,13 @@ msgid ""
 "project](projects/collaborative-editor/collaborative-editor.md), "
 "[E-010](#e-010)."
 msgstr ""
+"**مرتبط:** [D-010](decisions.md#d-010)، [Q-002](decisions.md#q-002)، "
+"[D-002](decisions.md#d-002)، [پروژه‌ی ویرایشگر "
+"مشارکتی](projects/collaborative-editor/collaborative-editor.md)، "
+"[E-010](#e-010)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 msgid ""
@@ -2070,7 +3376,12 @@ msgid ""
 "decisions](decisions.md), or see how the explorations connect in the "
 "[map](https://ososcience.duckdns.org/explore/#/map)."
 msgstr ""
+"بعدی: دلایل پشت هر تصمیم را در [ایده‌ها و تصمیم‌ها](decisions.md) بخوانید، "
+"یا ببینید کاوش‌ها در [نقشه](https://ososcience.duckdns.org/explore/#/map) "
+"چگونه به هم وصل‌اند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: explorations.md
 #, no-wrap
@@ -2082,3 +3393,9 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/explorations.md)"
 " · [AI provenance](provenance.md)*\n"
 msgstr ""
+"*ساخته‌شده با هوش مصنوعی (مدل claude-opus-5-5) از تاریخچه‌ی Git، دستورها و "
+"دستورهای نویسنده · از [دستور 43](https://ososcience.duckdns.org/provenance-"
+"files/prompts/43-explorations-log-records.md) · هنوز توسط انسان بازبینی نشده"
+" · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/explorations.md)"
+" · [منشأ هوش مصنوعی](provenance.md)*\n"

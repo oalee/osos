@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 01:32+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -21,6 +21,8 @@ msgstr ""
 msgid "Projects"
 msgstr "پروژه‌ها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects.md
 msgid ""
@@ -28,7 +30,12 @@ msgid ""
 "data, code, paper and plain-language explanation are all public, and each "
 "page shows who or what made it and whether a person has reviewed it."
 msgstr ""
+"پروژه، پژوهشی است که در برابر چشم همه انجام می‌شود: پرسش، روش، داده، کد، "
+"مقاله و توضیح ساده‌ی آن همه عمومی‌اند و هر صفحه نشان می‌دهد چه کسی یا چه "
+"چیزی آن را ساخته و آیا انسانی آن را بازبینی کرده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects.md
 #, no-wrap
@@ -37,29 +44,33 @@ msgid ""
 "Explore](https://ososcience.duckdns.org/explore/#/projects)** to search, "
 "filter and sort them, and to see how they connect to ideas and decisions.\n"
 msgstr ""
+"**[پروژه‌ها را در کاوشگر پیدا "
+"کنید](https://ososcience.duckdns.org/explore/#/projects)** تا جستجو، پالایش "
+"و مرتب‌شان کنید و ببینید چگونه به ایده‌ها و تصمیم‌ها وصل می‌شوند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects.md
 #, no-wrap
 msgid "Current projects"
-msgstr ""
+msgstr "پروژه‌های کنونی"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
-#, fuzzy
-#| msgid ""
-#| "The platform studies itself. Its design, decisions and code follow the same "
-#| "open process as any other project."
 msgid ""
 "[OSOS, the platform](projects/osos/osos-overview.md): the platform studies "
 "itself. Its design, decisions and code follow the same open process as any "
 "other project."
 msgstr ""
-"بستر خودش را مطالعه می‌کند. طراحی، تصمیم‌ها و کد آن همان روند باز را دنبال "
-"می‌کنند که هر پروژه‌ی دیگر."
+"[اوسوس، خودِ بستر](projects/osos/osos-overview.md): بستر خودش را مطالعه "
+"می‌کند. طراحی، تصمیم‌ها و کد آن همان روند باز را دنبال می‌کنند که هر پروژه‌ی"
+" دیگر."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
 msgid ""
@@ -67,64 +78,94 @@ msgid ""
 "propaganda/wlf-overview.md): an analysis of propaganda on Persian Twitter, "
 "being revised from a 2023 master's thesis into a paper in the open."
 msgstr ""
+"[پروپاگاندا در توییتر پیرامون زن، زندگی، آزادی](projects/wlf-propaganda/wlf-"
+"overview.md): تحلیلی از پروپاگاندا در توییتر فارسی که از یک پایان‌نامه‌ی "
+"کارشناسی ارشد سال ۲۰۲۳ در برابر چشم همه به مقاله بازنگری می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects.md
 #, no-wrap
 msgid "Proposals and ideas"
-msgstr ""
+msgstr "طرح‌های پیشنهادی و ایده‌ها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
 msgid ""
 "[Video explanations with AI](projects/video-explanations/video-"
 "explanations.md)"
 msgstr ""
+"[توضیح ویدیویی با هوش مصنوعی](projects/video-explanations/video-"
+"explanations.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
 msgid ""
 "[Collaborative writing and review editor](projects/collaborative-"
 "editor/collaborative-editor.md)"
 msgstr ""
+"[ویرایشگر مشارکتی نوشتن و بازبینی](projects/collaborative-"
+"editor/collaborative-editor.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
 msgid ""
 "[Explaining propaganda](projects/explaining-propaganda/explaining-"
 "propaganda.md)"
 msgstr ""
+"[توضیح پروپاگاندا](projects/explaining-propaganda/explaining-propaganda.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
 msgid ""
 "[Research methodology for the WLF dataset](proposals/wlf-research-"
 "methodology.md)"
 msgstr ""
+"[روش‌شناسی پژوهش برای مجموعه‌داده‌ی WLF](proposals/wlf-research-"
+"methodology.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
 msgid "[Label the WLF tweet dataset](proposals/wlf-labelling.md)"
-msgstr ""
+msgstr "[برچسب‌زدن مجموعه‌داده‌ی توییت‌های WLF](proposals/wlf-labelling.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
 msgid ""
 "[Import scientific knowledge from Wikipedia](proposals/wiki-import/wiki-"
 "import.md)"
 msgstr ""
+"[درون‌ریزی دانش علمی از ویکی‌پدیا](proposals/wiki-import/wiki-import.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
 msgid ""
 "[Digital democracy under dictatorship: Iran](proposals/digital-democracy-"
 "iran.md)"
 msgstr ""
+"[دموکراسی دیجیتال زیر دیکتاتوری: ایران](proposals/digital-democracy-iran.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects.md
 msgid "Have an idea? [Start a project](start-a-project.md)."
-msgstr ""
+msgstr "ایده‌ای دارید؟ [یک پروژه را آغاز کنید](start-a-project.md)."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text

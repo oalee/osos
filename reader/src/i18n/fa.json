@@ -254,5 +254,23 @@
    "noteTesting": "هیچ‌چیز اینجا بررسی انسانی نشده مگر اینکه سابقه بگوید.",
    "filters": "جستجو و فیلترها"
   }
+ },
+ "crumbs": {
+  "Basics": "مقدمه‌ها",
+  "Projects": "پروژه‌ها",
+  "Proposals": "طرح‌های پیشنهادی",
+  "Translation status": "وضعیت ترجمه",
+  "OSOS platform": "بستر اوسوس",
+  "OSOS, the platform": "اوسوس، خودِ بستر",
+  "Woman Life Freedom propaganda": "پروپاگاندای زن، زندگی، آزادی",
+  "Research methods": "روش‌های پژوهش",
+  "Overview": "نمای کلی",
+  "Explainer": "توضیح ساده",
+  "Paper": "مقاله",
+  "Method": "روش",
+  "Data & code": "داده و کد",
+  "Process log": "گزارش فرایند",
+  "Questions": "پرسش‌ها",
+  "Home": "خانه"
  }
 }

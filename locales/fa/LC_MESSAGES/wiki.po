@@ -12,18 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: wiki.md
 #, no-wrap
 msgid "Wiki: main scientific topics"
-msgstr ""
+msgstr "ویکی: موضوع‌های علمی اصلی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki.md
 #, markdown-text, no-wrap
 msgid "Wiki"
-msgstr ""
+msgstr "ویکی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki.md
 #, markdown-text, no-wrap
@@ -32,7 +38,12 @@ msgid ""
 "summary, adds a plain version and shows how the topic connects to OSOS "
 "projects, ideas, claims and proposals.**\n"
 msgstr ""
+"**درباره‌ی موضوع‌های علمی اصلی بخوانید: هر صفحه خلاصه‌ی ویکی‌پدیا را نقل "
+"می‌کند، نسخه‌ای ساده می‌افزاید و نشان می‌دهد موضوع چگونه به پروژه‌ها، "
+"ایده‌ها، ادعاها و طرح‌های پیشنهادی اوسوس وصل می‌شود.**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki.md
 #, markdown-text
@@ -44,19 +55,32 @@ msgid ""
 "drafts that no person has checked yet. The same topics are on the [map in "
 "OSOS Explorer](https://ososcience.duckdns.org/explore/#/map)."
 msgstr ""
+"این نخستین بذر شامل ۹۶ موضوع است (دامنه‌ی الف از [طرح درون‌ریزی "
+"ویکی‌پدیا](proposals/wiki-import/wiki-import.md)). خلاصه‌های نقل‌شده از "
+"ویکی‌پدیا و با پروانه‌ی [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/) هستند؛ هر صفحه به "
+"نسخه‌ی دقیق پیوند می‌دهد. نسخه‌های ساده پیش‌نویس هوش مصنوعی‌اند و هنوز "
+"انسانی آن‌ها را بررسی نکرده است. همین موضوع‌ها روی [نقشه‌ی کاوشگر "
+"اوسوس](https://ososcience.duckdns.org/explore/#/map) هم هستند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki.md
 #, markdown-text, no-wrap
 msgid "By discipline"
-msgstr ""
+msgstr "بر پایه‌ی رشته"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: wiki.md
 #, markdown-text, no-wrap
 msgid "Formal sciences and computing"
-msgstr ""
+msgstr "علوم صوری و رایانه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki.md
 #, markdown-text
@@ -76,13 +100,29 @@ msgid ""
 "[Statistics](wiki/wiki-statistics.md) · [Version control](wiki/wiki-version-"
 "control.md)"
 msgstr ""
+"[هوش مصنوعی](wiki/wiki-artificial-intelligence.md) · [فناوری "
+"مدنی](wiki/wiki-civic-tech.md) · [علوم شناختی](wiki/wiki-cognitive-"
+"science.md) · [علوم رایانه](wiki/wiki-computer-science.md) · [هوش مصنوعی "
+"توضیح‌پذیر](wiki/wiki-explainable-ai.md) · [علوم صوری](wiki/wiki-formal-"
+"sciences.md) · [بازیابی اطلاعات](wiki/wiki-information-retrieval.md) · "
+"[توافق میان برچسب‌زنان](wiki/wiki-inter-annotator-agreement.md) · [گراف‌های "
+"دانش](wiki/wiki-knowledge-graphs.md) · [مدل‌های زبانی بزرگ](wiki/wiki-large-"
+"language-models.md) · [منطق](wiki/wiki-logic.md) · [یادگیری "
+"ماشین](wiki/wiki-machine-learning.md) · [ریاضیات](wiki/wiki-mathematics.md) "
+"· [پردازش زبان طبیعی](wiki/wiki-natural-language-processing.md) · [منبع "
+"باز](wiki/wiki-open-source.md) · [Pol.is](wiki/wiki-polis.md) · "
+"[آمار](wiki/wiki-statistics.md) · [کنترل نسخه](wiki/wiki-version-control.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: wiki.md
 #, markdown-text, no-wrap
 msgid "Natural sciences"
-msgstr ""
+msgstr "علوم طبیعی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki.md
 #, markdown-text
@@ -96,13 +136,24 @@ msgid ""
 "[Physics](wiki/wiki-physics.md) · [Quantum mechanics](wiki/wiki-quantum-"
 "mechanics.md)"
 msgstr ""
+"[ستاره‌شناسی](wiki/wiki-astronomy.md) · [زیست‌شناسی](wiki/wiki-biology.md) ·"
+" [شیمی](wiki/wiki-chemistry.md) · [اقلیم‌شناسی](wiki/wiki-climatology.md) · "
+"[علوم زمین](wiki/wiki-earth-sciences.md) · [بوم‌شناسی](wiki/wiki-ecology.md)"
+" · [تکامل](wiki/wiki-evolution.md) · [ژنتیک](wiki/wiki-genetics.md) · [علوم "
+"طبیعی](wiki/wiki-natural-sciences.md) · [علوم اعصاب](wiki/wiki-"
+"neuroscience.md) · [فیزیک](wiki/wiki-physics.md) · [مکانیک "
+"کوانتومی](wiki/wiki-quantum-mechanics.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: wiki.md
 #, markdown-text, no-wrap
 msgid "Applied sciences"
-msgstr ""
+msgstr "علوم کاربردی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki.md
 #, markdown-text
@@ -111,13 +162,20 @@ msgid ""
 "engineering.md) · [Medicine](wiki/wiki-medicine.md) · [Public "
 "health](wiki/wiki-public-health.md)"
 msgstr ""
+"[علوم کاربردی](wiki/wiki-applied-sciences.md) · [مهندسی](wiki/wiki-"
+"engineering.md) · [پزشکی](wiki/wiki-medicine.md) · [سلامت عمومی](wiki/wiki-"
+"public-health.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: wiki.md
 #, markdown-text, no-wrap
 msgid "Education"
-msgstr ""
+msgstr "آموزش"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki.md
 #, markdown-text
@@ -129,13 +187,23 @@ msgid ""
 "fallacies](wiki/wiki-logical-fallacies.md) · [Media literacy](wiki/wiki-"
 "media-literacy.md) · [Multimedia learning](wiki/wiki-multimedia-learning.md)"
 msgstr ""
+"[آموزش مدنی](wiki/wiki-civic-education.md) · [بار شناختی](wiki/wiki-"
+"cognitive-load.md) · [تفکر انتقادی](wiki/wiki-critical-thinking.md) · [آموزش"
+" و پرورش](wiki/wiki-education.md) · [علوم تربیتی](wiki/wiki-educational-"
+"sciences.md) · [مغالطه‌های منطقی](wiki/wiki-logical-fallacies.md) · [سواد "
+"رسانه‌ای](wiki/wiki-media-literacy.md) · [یادگیری چندرسانه‌ای](wiki/wiki-"
+"multimedia-learning.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: wiki.md
 #, markdown-text, no-wrap
 msgid "Social sciences"
-msgstr ""
+msgstr "علوم اجتماعی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki.md
 #, markdown-text
@@ -165,13 +233,39 @@ msgid ""
 "sociology.md) · [Woman Life Freedom movement](wiki/wiki-woman-life-"
 "freedom.md)"
 msgstr ""
+"[مردم‌شناسی](wiki/wiki-anthropology.md) · [اقتدارگرایی](wiki/wiki-"
+"authoritarianism.md) · [سوگیری‌های شناختی](wiki/wiki-cognitive-biases.md) · "
+"[مطالعات ارتباطات](wiki/wiki-communication-studies.md) · [پروپاگاندای "
+"محاسباتی](wiki/wiki-computational-propaganda.md) · [علوم اجتماعی "
+"محاسباتی](wiki/wiki-computational-social-science.md) · [دموکراسی "
+"مشورتی](wiki/wiki-deliberative-democracy.md) · [نظرسنجی مشورتی](wiki/wiki-"
+"deliberative-polling.md) · [دموکراسی](wiki/wiki-democracy.md) · [اقتدارگرایی"
+" دیجیتال](wiki/wiki-digital-authoritarianism.md) · [دموکراسی "
+"دیجیتال](wiki/wiki-digital-democracy.md) · [اطلاعات نادرست عمدی](wiki/wiki-"
+"disinformation.md) · [اقتصاد](wiki/wiki-economics.md) · [فمینیسم](wiki/wiki-"
+"feminism.md) · [جغرافیا](wiki/wiki-geography.md) · [اخلاق پژوهش در "
+"اینترنت](wiki/wiki-internet-research-ethics.md) · [ایران‌شناسی](wiki/wiki-"
+"iranian-studies.md) · [حقوق](wiki/wiki-law.md) · [زبان‌شناسی](wiki/wiki-"
+"linguistics.md) · [اقناع](wiki/wiki-persuasion.md) · [زبان ساده](wiki/wiki-"
+"plain-language.md) · [علوم سیاسی](wiki/wiki-political-science.md) · "
+"[پیش‌افشاگری](wiki/wiki-prebunking.md) · [پروپاگاندا](wiki/wiki-"
+"propaganda.md) · [روان‌شناسی](wiki/wiki-psychology.md) · [بات‌های "
+"اجتماعی](wiki/wiki-social-bots.md) · [رسانه‌های اجتماعی](wiki/wiki-social-"
+"media.md) · [جنبش‌های اجتماعی](wiki/wiki-social-movements.md) · [تحلیل "
+"شبکه‌های اجتماعی](wiki/wiki-social-network-analysis.md) · [علوم "
+"اجتماعی](wiki/wiki-social-sciences.md) · [جامعه‌شناسی](wiki/wiki-"
+"sociology.md) · [جنبش زن، زندگی، آزادی](wiki/wiki-woman-life-freedom.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: wiki.md
 #, markdown-text, no-wrap
 msgid "Humanities and philosophy"
-msgstr ""
+msgstr "علوم انسانی و فلسفه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki.md
 #, markdown-text
@@ -181,13 +275,21 @@ msgid ""
 "history.md) · [Humanities](wiki/wiki-humanities.md) · "
 "[Philosophy](wiki/wiki-philosophy.md)"
 msgstr ""
+"[استدلال‌ورزی](wiki/wiki-argumentation.md) · [معرفت‌شناسی](wiki/wiki-"
+"epistemology.md) · [اخلاق](wiki/wiki-ethics.md) · [تاریخ](wiki/wiki-"
+"history.md) · [علوم انسانی](wiki/wiki-humanities.md) · [فلسفه](wiki/wiki-"
+"philosophy.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ###
 #: wiki.md
 #, markdown-text, no-wrap
 msgid "Science and how it works"
-msgstr ""
+msgstr "علم و شیوه‌ی کار آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki.md
 #, markdown-text
@@ -204,13 +306,27 @@ msgid ""
 "[Scientific method](wiki/wiki-scientific-method.md) · [Theory](wiki/wiki-"
 "theory.md)"
 msgstr ""
+"[علم شهروندی](wiki/wiki-citizen-science.md) · [حاشیه‌نویسی داده](wiki/wiki-"
+"data-annotation.md) · [شواهد](wiki/wiki-evidence.md) · [فرضیه](wiki/wiki-"
+"hypothesis.md) · [دسترسی آزاد](wiki/wiki-open-access.md) · [داده‌ی "
+"باز](wiki/wiki-open-data.md) · [علم باز](wiki/wiki-open-science.md) · [داوری"
+" همتا](wiki/wiki-peer-review.md) · [فلسفه‌ی علم](wiki/wiki-philosophy-of-"
+"science.md) · [حریم خصوصی](wiki/wiki-privacy.md) · [تکرار](wiki/wiki-"
+"replication.md) · [اخلاق پژوهش](wiki/wiki-research-ethics.md) · "
+"[علم](wiki/wiki-science.md) · [ارتباطات علم](wiki/wiki-science-"
+"communication.md) · [روش علمی](wiki/wiki-scientific-method.md) · "
+"[نظریه](wiki/wiki-theory.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki.md
 #, markdown-text, no-wrap
 msgid "A to Z"
-msgstr ""
+msgstr "الف تا ی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -218,7 +334,11 @@ msgid ""
 "[Anthropology](wiki/wiki-anthropology.md): The study of humans, their "
 "cultures and their societies, past and present."
 msgstr ""
+"[مردم‌شناسی](wiki/wiki-anthropology.md): مطالعه‌ی انسان‌ها، فرهنگ‌ها و "
+"جامعه‌هایشان، در گذشته و اکنون."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -227,7 +347,11 @@ msgid ""
 "scientific knowledge to solve practical problems, as in engineering and "
 "medicine."
 msgstr ""
+"[علوم کاربردی](wiki/wiki-applied-sciences.md): علومی که از دانش علمی برای حل"
+" مسئله‌های عملی بهره می‌برند، مانند مهندسی و پزشکی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -235,7 +359,11 @@ msgid ""
 "[Argumentation](wiki/wiki-argumentation.md): The study and practice of "
 "giving reasons for and against claims."
 msgstr ""
+"[استدلال‌ورزی](wiki/wiki-argumentation.md): مطالعه و عمل آوردن دلیل له و "
+"علیه ادعاها."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -243,7 +371,11 @@ msgid ""
 "[Artificial intelligence](wiki/wiki-artificial-intelligence.md): Building "
 "computer systems that do tasks that normally need human intelligence."
 msgstr ""
+"[هوش مصنوعی](wiki/wiki-artificial-intelligence.md): ساختن سامانه‌های "
+"رایانه‌ای که کارهایی را انجام می‌دهند که معمولاً به هوش انسان نیاز دارند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -251,7 +383,11 @@ msgid ""
 "[Astronomy](wiki/wiki-astronomy.md): The study of stars, planets, galaxies "
 "and everything else beyond the Earth's atmosphere."
 msgstr ""
+"[ستاره‌شناسی](wiki/wiki-astronomy.md): مطالعه‌ی ستاره‌ها، سیاره‌ها، "
+"کهکشان‌ها و هر چیز دیگر فراتر از جو زمین."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -259,7 +395,11 @@ msgid ""
 "[Authoritarianism](wiki/wiki-authoritarianism.md): Rule by a leader or small"
 " group that is not accountable to the people and limits political freedom."
 msgstr ""
+"[اقتدارگرایی](wiki/wiki-authoritarianism.md): حکومت یک رهبر یا گروهی کوچک که"
+" در برابر مردم پاسخ‌گو نیست و آزادی سیاسی را محدود می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -267,7 +407,11 @@ msgid ""
 "[Biology](wiki/wiki-biology.md): The study of living things: their "
 "structure, function, growth, origin and evolution."
 msgstr ""
+"[زیست‌شناسی](wiki/wiki-biology.md): مطالعه‌ی موجودات زنده: ساختار، کارکرد، "
+"رشد، خاستگاه و تکامل آن‌ها."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -275,7 +419,11 @@ msgid ""
 "[Chemistry](wiki/wiki-chemistry.md): The study of substances, what they are "
 "made of, and how they react and change."
 msgstr ""
+"[شیمی](wiki/wiki-chemistry.md): مطالعه‌ی مواد، اینکه از چه ساخته شده‌اند و "
+"چگونه واکنش نشان می‌دهند و تغییر می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -283,7 +431,11 @@ msgid ""
 "[Citizen science](wiki/wiki-citizen-science.md): Research in which members "
 "of the public take part, for example by collecting or analysing data."
 msgstr ""
+"[علم شهروندی](wiki/wiki-citizen-science.md): پژوهشی که اعضای عموم در آن شرکت"
+" می‌کنند، مثلاً با گردآوری یا تحلیل داده."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -292,7 +444,11 @@ msgid ""
 "knowledge and skills they need to take part in democracy, including critical"
 " thinking."
 msgstr ""
+"[آموزش مدنی](wiki/wiki-civic-education.md): آموزش دانش و مهارت‌هایی که مردم "
+"برای مشارکت در دموکراسی نیاز دارند، از جمله تفکر انتقادی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -300,7 +456,11 @@ msgid ""
 "[Civic tech](wiki/wiki-civic-tech.md): Technology built to help citizens "
 "take part in public life and work with governments."
 msgstr ""
+"[فناوری مدنی](wiki/wiki-civic-tech.md): فناوری‌ای که ساخته می‌شود تا "
+"شهروندان را در مشارکت در زندگی عمومی و همکاری با دولت‌ها یاری کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -308,7 +468,11 @@ msgid ""
 "[Climatology](wiki/wiki-climatology.md): The study of climate, the long-term"
 " patterns of weather, and of how and why it changes."
 msgstr ""
+"[اقلیم‌شناسی](wiki/wiki-climatology.md): مطالعه‌ی اقلیم، الگوهای بلندمدت "
+"آب‌وهوا، و اینکه چگونه و چرا تغییر می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -317,7 +481,11 @@ msgid ""
 "people judge and decide, for example trusting what comes to mind most "
 "easily."
 msgstr ""
+"[سوگیری‌های شناختی](wiki/wiki-cognitive-biases.md): خطاهای نظام‌مند در "
+"شیوه‌ی قضاوت و تصمیم‌گیری مردم، مثلاً اعتماد به آنچه آسان‌تر به ذهن می‌آید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -325,7 +493,11 @@ msgid ""
 "[Cognitive load](wiki/wiki-cognitive-load.md): The amount of mental effort "
 "that learning or a task demands from working memory."
 msgstr ""
+"[بار شناختی](wiki/wiki-cognitive-load.md): مقدار تلاش ذهنی که یادگیری یا یک "
+"کار از حافظه‌ی کاری می‌طلبد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -334,7 +506,11 @@ msgid ""
 "and thinking, combining psychology, neuroscience, linguistics, philosophy "
 "and computer science."
 msgstr ""
+"[علوم شناختی](wiki/wiki-cognitive-science.md): مطالعه‌ی ذهن و تفکر، با ترکیب"
+" روان‌شناسی، علوم اعصاب، زبان‌شناسی، فلسفه و علوم رایانه."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -342,7 +518,11 @@ msgid ""
 "[Communication studies](wiki/wiki-communication-studies.md): The study of "
 "how people and media create, send and receive messages."
 msgstr ""
+"[مطالعات ارتباطات](wiki/wiki-communication-studies.md): مطالعه‌ی اینکه مردم "
+"و رسانه‌ها چگونه پیام می‌سازند، می‌فرستند و دریافت می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -351,7 +531,12 @@ msgid ""
 "Propaganda that uses algorithms, automation and coordinated accounts on "
 "social media."
 msgstr ""
+"[پروپاگاندای محاسباتی](wiki/wiki-computational-propaganda.md): پروپاگاندایی "
+"که از الگوریتم‌ها، خودکارسازی و حساب‌های هماهنگ در رسانه‌های اجتماعی استفاده"
+" می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -359,7 +544,11 @@ msgid ""
 "[Computational social science](wiki/wiki-computational-social-science.md): "
 "Studying society with large digital data and computational methods."
 msgstr ""
+"[علوم اجتماعی محاسباتی](wiki/wiki-computational-social-science.md): مطالعه‌ی"
+" جامعه با داده‌ی دیجیتال بزرگ و روش‌های محاسباتی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -367,7 +556,11 @@ msgid ""
 "[Computer science](wiki/wiki-computer-science.md): The study of computation,"
 " algorithms, software and information systems."
 msgstr ""
+"[علوم رایانه](wiki/wiki-computer-science.md): مطالعه‌ی محاسبه، الگوریتم‌ها، "
+"نرم‌افزار و سامانه‌های اطلاعاتی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -375,7 +568,12 @@ msgid ""
 "[Critical thinking](wiki/wiki-critical-thinking.md): Careful, reasoned "
 "judgment about what to believe or do, based on evidence and good arguments."
 msgstr ""
+"[تفکر انتقادی](wiki/wiki-critical-thinking.md): داوری دقیق و مستدل درباره‌ی "
+"اینکه به چه چیزی باور داشته باشیم یا چه کنیم، بر پایه‌ی شواهد و استدلال‌های "
+"خوب."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -384,7 +582,12 @@ msgid ""
 "data, such as marking which technique a text uses, so it can be studied or "
 "used to train models."
 msgstr ""
+"[حاشیه‌نویسی داده](wiki/wiki-data-annotation.md): افزودن برچسب به داده توسط "
+"آدم‌ها، مثلاً علامت‌زدن اینکه یک متن از چه شگردی استفاده می‌کند، تا بتوان آن"
+" را مطالعه کرد یا برای آموزش مدل‌ها به کار برد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -392,7 +595,11 @@ msgid ""
 "[Deliberative democracy](wiki/wiki-deliberative-democracy.md): Democracy in "
 "which decisions come from reasoned discussion among those affected."
 msgstr ""
+"[دموکراسی مشورتی](wiki/wiki-deliberative-democracy.md): دموکراسی‌ای که "
+"تصمیم‌ها در آن از گفتگوی مستدل میان کسانی که تحت تأثیرند حاصل می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -401,7 +608,12 @@ msgid ""
 " a random sample of citizens is polled, discusses an issue with balanced "
 "information and experts, and is polled again."
 msgstr ""
+"[نظرسنجی مشورتی](wiki/wiki-deliberative-polling.md): روشی که در آن از یک "
+"نمونه‌ی تصادفی از شهروندان نظرسنجی می‌شود، آن‌ها با اطلاعات متوازن و "
+"کارشناسان درباره‌ی یک موضوع گفتگو می‌کنند و دوباره نظرسنجی می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -409,7 +621,11 @@ msgid ""
 "[Democracy](wiki/wiki-democracy.md): Government in which the people rule, "
 "directly or through representatives they choose."
 msgstr ""
+"[دموکراسی](wiki/wiki-democracy.md): حکومتی که در آن مردم، مستقیم یا از راه "
+"نمایندگانی که برمی‌گزینند، حکم می‌رانند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -418,7 +634,12 @@ msgid ""
 "of digital technology by authoritarian governments to watch, censor, "
 "manipulate and repress people."
 msgstr ""
+"[اقتدارگرایی دیجیتال](wiki/wiki-digital-authoritarianism.md): استفاده‌ی "
+"دولت‌های اقتدارگرا از فناوری دیجیتال برای زیرنظر گرفتن، سانسور، دستکاری و "
+"سرکوب مردم."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -426,7 +647,11 @@ msgid ""
 "[Digital democracy](wiki/wiki-digital-democracy.md): Using digital tools for"
 " citizens to take part in political discussion and decisions."
 msgstr ""
+"[دموکراسی دیجیتال](wiki/wiki-digital-democracy.md): استفاده از ابزارهای "
+"دیجیتال برای مشارکت شهروندان در گفتگو و تصمیم‌های سیاسی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -434,7 +659,11 @@ msgid ""
 "[Disinformation](wiki/wiki-disinformation.md): False information spread on "
 "purpose to deceive."
 msgstr ""
+"[اطلاعات نادرست عمدی](wiki/wiki-disinformation.md): اطلاعات نادرستی که برای "
+"فریب‌دادن عمداً پخش می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -442,7 +671,11 @@ msgid ""
 "[Earth sciences](wiki/wiki-earth-sciences.md): The study of the Earth: its "
 "rocks, oceans and atmosphere and the processes that shape them."
 msgstr ""
+"[علوم زمین](wiki/wiki-earth-sciences.md): مطالعه‌ی زمین: سنگ‌ها، اقیانوس‌ها "
+"و جو آن و فرایندهایی که آن‌ها را شکل می‌دهند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -450,7 +683,11 @@ msgid ""
 "[Ecology](wiki/wiki-ecology.md): The study of how living things interact "
 "with each other and with their environment."
 msgstr ""
+"[بوم‌شناسی](wiki/wiki-ecology.md): مطالعه‌ی اینکه موجودات زنده چگونه با "
+"یکدیگر و با محیط خود کنش دارند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -458,7 +695,11 @@ msgid ""
 "[Economics](wiki/wiki-economics.md): The study of how people and societies "
 "produce, share and use scarce resources."
 msgstr ""
+"[اقتصاد](wiki/wiki-economics.md): مطالعه‌ی اینکه مردم و جامعه‌ها چگونه منابع"
+" کمیاب را تولید، تقسیم و مصرف می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -466,7 +707,11 @@ msgid ""
 "[Education](wiki/wiki-education.md): Teaching and learning of knowledge, "
 "skills and values, in schools and throughout life."
 msgstr ""
+"[آموزش و پرورش](wiki/wiki-education.md): آموزش و یادگیری دانش، مهارت‌ها و "
+"ارزش‌ها، در مدرسه و در سراسر زندگی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -474,7 +719,11 @@ msgid ""
 "[Educational sciences](wiki/wiki-educational-sciences.md): The study of "
 "teaching and learning and how to improve them."
 msgstr ""
+"[علوم تربیتی](wiki/wiki-educational-sciences.md): مطالعه‌ی آموزش و یادگیری و"
+" اینکه چگونه می‌توان آن‌ها را بهبود داد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -482,7 +731,11 @@ msgid ""
 "[Engineering](wiki/wiki-engineering.md): Using science and mathematics to "
 "design and build machines, structures and systems."
 msgstr ""
+"[مهندسی](wiki/wiki-engineering.md): استفاده از علم و ریاضیات برای طراحی و "
+"ساخت ماشین‌ها، سازه‌ها و سامانه‌ها."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -490,7 +743,11 @@ msgid ""
 "[Epistemology](wiki/wiki-epistemology.md): The part of philosophy that "
 "studies knowledge: what it is and how a belief can be justified."
 msgstr ""
+"[معرفت‌شناسی](wiki/wiki-epistemology.md): بخشی از فلسفه که دانش را مطالعه "
+"می‌کند: اینکه چیست و چگونه می‌توان یک باور را موجه کرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -498,7 +755,11 @@ msgid ""
 "[Ethics](wiki/wiki-ethics.md): The part of philosophy that studies right and"
 " wrong and how people ought to act."
 msgstr ""
+"[اخلاق](wiki/wiki-ethics.md): بخشی از فلسفه که درست و نادرست را مطالعه "
+"می‌کند و اینکه مردم چگونه باید رفتار کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -506,7 +767,11 @@ msgid ""
 "[Evidence](wiki/wiki-evidence.md): Information that makes a claim more or "
 "less believable."
 msgstr ""
+"[شواهد](wiki/wiki-evidence.md): اطلاعاتی که یک ادعا را بیشتر یا کمتر "
+"باورپذیر می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -514,7 +779,11 @@ msgid ""
 "[Evolution](wiki/wiki-evolution.md): Change in the inherited traits of "
 "populations of living things over generations."
 msgstr ""
+"[تکامل](wiki/wiki-evolution.md): تغییر در ویژگی‌های ارثی جمعیت‌های موجودات "
+"زنده در طول نسل‌ها."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -522,7 +791,11 @@ msgid ""
 "[Explainable AI](wiki/wiki-explainable-ai.md): Methods that make the outputs"
 " of AI systems understandable to people."
 msgstr ""
+"[هوش مصنوعی توضیح‌پذیر](wiki/wiki-explainable-ai.md): روش‌هایی که خروجی "
+"سامانه‌های هوش مصنوعی را برای مردم قابل‌فهم می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -530,7 +803,11 @@ msgid ""
 "[Feminism](wiki/wiki-feminism.md): Movements and ideas that seek equal "
 "rights and an end to the oppression of women."
 msgstr ""
+"[فمینیسم](wiki/wiki-feminism.md): جنبش‌ها و اندیشه‌هایی که برابری حقوق و "
+"پایان‌دادن به ستم بر زنان را می‌جویند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -539,7 +816,12 @@ msgid ""
 "abstract structures and formal systems, such as mathematics, logic and "
 "statistics, rather than the physical world."
 msgstr ""
+"[علوم صوری](wiki/wiki-formal-sciences.md): علومی که به‌جای جهان فیزیکی، "
+"ساختارهای انتزاعی و نظام‌های صوری را مطالعه می‌کنند، مانند ریاضیات، منطق و "
+"آمار."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -547,7 +829,11 @@ msgid ""
 "[Genetics](wiki/wiki-genetics.md): The study of genes, heredity and how "
 "traits pass from parents to offspring."
 msgstr ""
+"[ژنتیک](wiki/wiki-genetics.md): مطالعه‌ی ژن‌ها، وراثت و اینکه ویژگی‌ها چگونه"
+" از والدین به فرزندان می‌رسند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -555,7 +841,11 @@ msgid ""
 "[Geography](wiki/wiki-geography.md): The study of places, of the Earth's "
 "surface, and of how people and their environments affect each other."
 msgstr ""
+"[جغرافیا](wiki/wiki-geography.md): مطالعه‌ی مکان‌ها، سطح زمین، و اینکه مردم "
+"و محیطشان چگونه بر هم اثر می‌گذارند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -563,7 +853,11 @@ msgid ""
 "[History](wiki/wiki-history.md): The study of the human past, based on "
 "written records and other evidence."
 msgstr ""
+"[تاریخ](wiki/wiki-history.md): مطالعه‌ی گذشته‌ی انسان، بر پایه‌ی اسناد مکتوب"
+" و شواهد دیگر."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -572,7 +866,11 @@ msgid ""
 "history, languages, philosophy and the arts, mostly by interpretation and "
 "critical analysis."
 msgstr ""
+"[علوم انسانی](wiki/wiki-humanities.md): مطالعه‌ی فرهنگ انسانی، مانند تاریخ، "
+"زبان‌ها، فلسفه و هنرها، بیشتر با تفسیر و تحلیل انتقادی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -580,7 +878,11 @@ msgid ""
 "[Hypothesis](wiki/wiki-hypothesis.md): A proposed explanation or prediction "
 "that can be tested."
 msgstr ""
+"[فرضیه](wiki/wiki-hypothesis.md): توضیح یا پیش‌بینی پیشنهادی که بتوان آن را "
+"آزمود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -589,7 +891,11 @@ msgid ""
 "relevant documents or information in large collections, as search engines "
 "do."
 msgstr ""
+"[بازیابی اطلاعات](wiki/wiki-information-retrieval.md): پیدا کردن اسناد یا "
+"اطلاعات مرتبط در مجموعه‌های بزرگ، همان‌طور که موتورهای جستجو می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -598,7 +904,11 @@ msgid ""
 "often independent labellers give the same label, beyond what chance would "
 "give."
 msgstr ""
+"[توافق میان برچسب‌زنان](wiki/wiki-inter-annotator-agreement.md): اینکه "
+"برچسب‌زنان مستقل چند بار، فراتر از آنچه شانس می‌دهد، یک برچسب یکسان می‌دهند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -607,7 +917,12 @@ msgid ""
 "ethics for studies that use online data or online participants, such as "
 "social media posts."
 msgstr ""
+"[اخلاق پژوهش در اینترنت](wiki/wiki-internet-research-ethics.md): اخلاق پژوهش"
+" برای مطالعه‌هایی که از داده‌ی برخط یا شرکت‌کنندگان برخط استفاده می‌کنند، "
+"مانند پست‌های رسانه‌های اجتماعی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -615,7 +930,11 @@ msgid ""
 "[Iranian studies](wiki/wiki-iranian-studies.md): Research on Iran's society,"
 " politics, history and culture."
 msgstr ""
+"[ایران‌شناسی](wiki/wiki-iranian-studies.md): پژوهش درباره‌ی جامعه، سیاست، "
+"تاریخ و فرهنگ ایران."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -623,7 +942,11 @@ msgid ""
 "[Knowledge graphs](wiki/wiki-knowledge-graphs.md): Networks of things and "
 "typed links between them, used to store and explore knowledge."
 msgstr ""
+"[گراف‌های دانش](wiki/wiki-knowledge-graphs.md): شبکه‌ای از چیزها و پیوندهای "
+"نوع‌دار میان آن‌ها، برای ذخیره و کاوش دانش."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -632,7 +955,12 @@ msgid ""
 "machine learning models trained on text that can write and answer in natural"
 " language."
 msgstr ""
+"[مدل‌های زبانی بزرگ](wiki/wiki-large-language-models.md): مدل‌های یادگیری "
+"ماشین بسیار بزرگی که روی متن آموزش دیده‌اند و می‌توانند به زبان طبیعی "
+"بنویسند و پاسخ دهند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -640,7 +968,11 @@ msgid ""
 "[Law](wiki/wiki-law.md): The rules a society enforces through its "
 "institutions, and the study of those rules."
 msgstr ""
+"[حقوق](wiki/wiki-law.md): قواعدی که جامعه از راه نهادهایش اجرا می‌کند، و "
+"مطالعه‌ی آن قواعد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -648,7 +980,11 @@ msgid ""
 "[Linguistics](wiki/wiki-linguistics.md): The scientific study of language: "
 "its sounds, words, grammar, meaning and use."
 msgstr ""
+"[زبان‌شناسی](wiki/wiki-linguistics.md): مطالعه‌ی علمی زبان: آواها، واژه‌ها، "
+"دستور، معنا و کاربرد آن."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -656,7 +992,11 @@ msgid ""
 "[Logic](wiki/wiki-logic.md): The study of correct reasoning: which "
 "conclusions follow from which premises."
 msgstr ""
+"[منطق](wiki/wiki-logic.md): مطالعه‌ی استدلال درست: کدام نتیجه‌ها از کدام "
+"مقدمه‌ها برمی‌آیند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -664,7 +1004,11 @@ msgid ""
 "[Logical fallacies](wiki/wiki-logical-fallacies.md): Common errors in "
 "reasoning that make a bad argument look good."
 msgstr ""
+"[مغالطه‌های منطقی](wiki/wiki-logical-fallacies.md): خطاهای رایج در استدلال "
+"که یک استدلال بد را خوب نشان می‌دهند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -672,7 +1016,12 @@ msgid ""
 "[Machine learning](wiki/wiki-machine-learning.md): Methods that let "
 "computers learn patterns from data instead of following hand-written rules."
 msgstr ""
+"[یادگیری ماشین](wiki/wiki-machine-learning.md): روش‌هایی که به رایانه‌ها "
+"اجازه می‌دهند به‌جای پیروی از قاعده‌های دست‌نوشته، الگوها را از داده "
+"بیاموزند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -680,7 +1029,11 @@ msgid ""
 "[Mathematics](wiki/wiki-mathematics.md): The study of numbers, quantities, "
 "shapes and patterns, and of what can be proved about them."
 msgstr ""
+"[ریاضیات](wiki/wiki-mathematics.md): مطالعه‌ی عددها، کمیت‌ها، شکل‌ها و "
+"الگوها، و آنچه درباره‌ی آن‌ها می‌توان اثبات کرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -688,7 +1041,11 @@ msgid ""
 "[Media literacy](wiki/wiki-media-literacy.md): The ability to understand, "
 "question and create media messages."
 msgstr ""
+"[سواد رسانه‌ای](wiki/wiki-media-literacy.md): توانایی فهمیدن، پرسش‌گری از و "
+"ساختن پیام‌های رسانه‌ای."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -696,7 +1053,10 @@ msgid ""
 "[Medicine](wiki/wiki-medicine.md): The science and practice of preventing, "
 "diagnosing and treating disease."
 msgstr ""
+"[پزشکی](wiki/wiki-medicine.md): علم و عمل پیشگیری، تشخیص و درمان بیماری."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -704,7 +1064,11 @@ msgid ""
 "[Multimedia learning](wiki/wiki-multimedia-learning.md): Learning from words"
 " and pictures together, and how to design such material well."
 msgstr ""
+"[یادگیری چندرسانه‌ای](wiki/wiki-multimedia-learning.md): یادگیری از واژه‌ها "
+"و تصویرها با هم، و اینکه چنین مطالبی را چگونه خوب طراحی کنیم."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -712,7 +1076,11 @@ msgid ""
 "[Natural language processing](wiki/wiki-natural-language-processing.md): "
 "Computer methods for analysing and producing human language."
 msgstr ""
+"[پردازش زبان طبیعی](wiki/wiki-natural-language-processing.md): روش‌های "
+"رایانه‌ای برای تحلیل و تولید زبان انسان."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -721,7 +1089,12 @@ msgid ""
 "and explain the physical world through observation and experiment, such as "
 "physics, chemistry, biology and earth science."
 msgstr ""
+"[علوم طبیعی](wiki/wiki-natural-sciences.md): علومی که جهان فیزیکی را با "
+"مشاهده و آزمایش توصیف و تبیین می‌کنند، مانند فیزیک، شیمی، زیست‌شناسی و علوم "
+"زمین."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -729,7 +1102,11 @@ msgid ""
 "[Neuroscience](wiki/wiki-neuroscience.md): The study of the nervous system, "
 "including the brain, and of how it produces behaviour and thought."
 msgstr ""
+"[علوم اعصاب](wiki/wiki-neuroscience.md): مطالعه‌ی دستگاه عصبی، از جمله مغز، "
+"و اینکه چگونه رفتار و اندیشه را پدید می‌آورد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -737,7 +1114,11 @@ msgid ""
 "[Open access](wiki/wiki-open-access.md): Free online access to research "
 "publications for anyone."
 msgstr ""
+"[دسترسی آزاد](wiki/wiki-open-access.md): دسترسی آزاد و برخط به انتشارات "
+"پژوهشی برای همه."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -745,7 +1126,11 @@ msgid ""
 "[Open data](wiki/wiki-open-data.md): Research data that anyone can find, "
 "access and reuse."
 msgstr ""
+"[داده‌ی باز](wiki/wiki-open-data.md): داده‌ی پژوهشی که هر کس بتواند آن را "
+"پیدا کند، به آن دسترسی یابد و دوباره به کار ببرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -754,7 +1139,11 @@ msgid ""
 "knowledge, data, methods and tools are open for everyone to use, check and "
 "join."
 msgstr ""
+"[علم باز](wiki/wiki-open-science.md): انجام پژوهش به‌گونه‌ای که دانش، داده، "
+"روش‌ها و ابزارهایش برای استفاده، وارسی و پیوستن همه باز باشد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -762,7 +1151,11 @@ msgid ""
 "[Open source](wiki/wiki-open-source.md): Software whose source code anyone "
 "may read, use, change and share."
 msgstr ""
+"[منبع باز](wiki/wiki-open-source.md): نرم‌افزاری که هر کس می‌تواند کد منبعش "
+"را بخواند، به کار ببرد، تغییر دهد و به اشتراک بگذارد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -770,7 +1163,11 @@ msgid ""
 "[Peer review](wiki/wiki-peer-review.md): Checking of research by other "
 "experts before or after it is published."
 msgstr ""
+"[داوری همتا](wiki/wiki-peer-review.md): بررسی پژوهش توسط متخصصان دیگر، پیش "
+"از انتشار یا پس از آن."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -778,7 +1175,11 @@ msgid ""
 "[Persuasion](wiki/wiki-persuasion.md): Attempts to change what people "
 "believe, feel or do."
 msgstr ""
+"[اقناع](wiki/wiki-persuasion.md): تلاش برای تغییر آنچه مردم باور دارند، "
+"احساس می‌کنند یا انجام می‌دهند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -786,7 +1187,11 @@ msgid ""
 "[Philosophy](wiki/wiki-philosophy.md): The study of basic questions about "
 "knowledge, reality, reasoning and how to live."
 msgstr ""
+"[فلسفه](wiki/wiki-philosophy.md): مطالعه‌ی پرسش‌های بنیادین درباره‌ی دانش، "
+"واقعیت، استدلال و چگونه زیستن."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -794,7 +1199,11 @@ msgid ""
 "[Philosophy of science](wiki/wiki-philosophy-of-science.md): The study of "
 "what science is, how it works and why its results can be trusted."
 msgstr ""
+"[فلسفه‌ی علم](wiki/wiki-philosophy-of-science.md): مطالعه‌ی اینکه علم چیست، "
+"چگونه کار می‌کند و چرا می‌توان به نتیجه‌هایش اعتماد کرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -802,7 +1211,11 @@ msgid ""
 "[Physics](wiki/wiki-physics.md): The study of matter, energy, motion and "
 "forces, from the smallest particles to the whole universe."
 msgstr ""
+"[فیزیک](wiki/wiki-physics.md): مطالعه‌ی ماده، انرژی، حرکت و نیروها، از "
+"کوچک‌ترین ذره‌ها تا کل جهان."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -810,7 +1223,11 @@ msgid ""
 "[Plain language](wiki/wiki-plain-language.md): Writing that the intended "
 "readers can find, understand and use the first time they read it."
 msgstr ""
+"[زبان ساده](wiki/wiki-plain-language.md): نوشتاری که خوانندگان مورد نظر "
+"بتوانند همان بار نخست آن را پیدا کنند، بفهمند و به کار ببرند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -819,7 +1236,12 @@ msgid ""
 "write short statements and vote on each other's, and the votes are mapped "
 "into opinion groups and points of agreement."
 msgstr ""
+"[Pol.is](wiki/wiki-polis.md): نرم‌افزار منبع‌بازی که در آن شرکت‌کنندگان "
+"بیانیه‌های کوتاه می‌نویسند و به بیانیه‌های یکدیگر رأی می‌دهند و رأی‌ها به "
+"گروه‌های نظری و نقطه‌های توافق نگاشت می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -827,7 +1249,11 @@ msgid ""
 "[Political science](wiki/wiki-political-science.md): The study of power, "
 "government, political behaviour and public policy."
 msgstr ""
+"[علوم سیاسی](wiki/wiki-political-science.md): مطالعه‌ی قدرت، حکومت، رفتار "
+"سیاسی و سیاست‌گذاری عمومی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -836,7 +1262,11 @@ msgid ""
 "manipulation techniques so that they recognise them later, also called "
 "psychological inoculation."
 msgstr ""
+"[پیش‌افشاگری](wiki/wiki-prebunking.md): هشدار دادن از پیش به مردم درباره‌ی "
+"شگردهای فریب تا بعداً آن‌ها را بشناسند؛ ایمن‌سازی روانی هم خوانده می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -844,7 +1274,11 @@ msgid ""
 "[Privacy](wiki/wiki-privacy.md): People's control over information about "
 "themselves and over who can observe them."
 msgstr ""
+"[حریم خصوصی](wiki/wiki-privacy.md): کنترل مردم بر اطلاعات مربوط به خودشان و "
+"بر اینکه چه کسی می‌تواند آن‌ها را زیر نظر بگیرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -853,14 +1287,20 @@ msgid ""
 "shape what people perceive and think in order to serve the propagandist's "
 "aims."
 msgstr ""
+"[پروپاگاندا](wiki/wiki-propaganda.md): تلاش عمدی و نظام‌مند برای شکل‌دادن به"
+" آنچه مردم درک می‌کنند و می‌اندیشند، در خدمت هدف‌های پروپاگاندیست."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
 msgid ""
 "[Psychology](wiki/wiki-psychology.md): The study of mind and behaviour."
-msgstr ""
+msgstr "[روان‌شناسی](wiki/wiki-psychology.md): مطالعه‌ی ذهن و رفتار."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -868,7 +1308,11 @@ msgid ""
 "[Public health](wiki/wiki-public-health.md): The science and practice of "
 "protecting and improving the health of whole populations."
 msgstr ""
+"[سلامت عمومی](wiki/wiki-public-health.md): علم و عمل حفاظت و بهبود سلامت کل "
+"جمعیت‌ها."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -876,7 +1320,11 @@ msgid ""
 "[Quantum mechanics](wiki/wiki-quantum-mechanics.md): The physical theory "
 "that describes nature at the scale of atoms and smaller particles."
 msgstr ""
+"[مکانیک کوانتومی](wiki/wiki-quantum-mechanics.md): نظریه‌ی فیزیکی‌ای که "
+"طبیعت را در مقیاس اتم‌ها و ذره‌های کوچک‌تر توصیف می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -884,7 +1332,11 @@ msgid ""
 "[Replication](wiki/wiki-replication.md): Doing a study again to see whether "
 "its results hold."
 msgstr ""
+"[تکرار](wiki/wiki-replication.md): دوباره انجام دادن یک مطالعه تا ببینیم "
+"نتیجه‌هایش پایدارند یا نه."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -892,7 +1344,11 @@ msgid ""
 "[Research ethics](wiki/wiki-research-ethics.md): The rules and values that "
 "protect people and honesty in research."
 msgstr ""
+"[اخلاق پژوهش](wiki/wiki-research-ethics.md): قواعد و ارزش‌هایی که از مردم و "
+"صداقت در پژوهش محافظت می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -900,7 +1356,11 @@ msgid ""
 "[Science](wiki/wiki-science.md): A systematic way of building knowledge "
 "about the world through observation, testing and open criticism."
 msgstr ""
+"[علم](wiki/wiki-science.md): شیوه‌ای نظام‌مند برای ساختن دانش درباره‌ی جهان "
+"از راه مشاهده، آزمون و نقد باز."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -908,7 +1368,11 @@ msgid ""
 "[Science communication](wiki/wiki-science-communication.md): Explaining "
 "science to people outside the field so they can understand and use it."
 msgstr ""
+"[ارتباطات علم](wiki/wiki-science-communication.md): توضیح‌دادن علم برای مردم"
+" بیرون از آن رشته تا بتوانند آن را بفهمند و به کار ببرند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -916,7 +1380,11 @@ msgid ""
 "[Scientific method](wiki/wiki-scientific-method.md): The ways scientists "
 "form ideas, test them against evidence and revise them."
 msgstr ""
+"[روش علمی](wiki/wiki-scientific-method.md): شیوه‌هایی که دانشمندان با آن‌ها "
+"ایده می‌سازند، با شواهد می‌آزمایند و بازنگری می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -924,7 +1392,11 @@ msgid ""
 "[Social bots](wiki/wiki-social-bots.md): Automated social media accounts "
 "that act like people."
 msgstr ""
+"[بات‌های اجتماعی](wiki/wiki-social-bots.md): حساب‌های خودکار رسانه‌های "
+"اجتماعی که مانند آدم‌ها رفتار می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -932,7 +1404,11 @@ msgid ""
 "[Social media](wiki/wiki-social-media.md): Online platforms where people "
 "publish, share and react to content."
 msgstr ""
+"[رسانه‌های اجتماعی](wiki/wiki-social-media.md): بسترهای برخطی که مردم در "
+"آن‌ها محتوا منتشر می‌کنند، به اشتراک می‌گذارند و به آن واکنش نشان می‌دهند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -940,7 +1416,11 @@ msgid ""
 "[Social movements](wiki/wiki-social-movements.md): Networks of people and "
 "groups who act together over time to change society."
 msgstr ""
+"[جنبش‌های اجتماعی](wiki/wiki-social-movements.md): شبکه‌هایی از افراد و "
+"گروه‌ها که در طول زمان با هم برای تغییر جامعه کنش می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -948,7 +1428,11 @@ msgid ""
 "[Social network analysis](wiki/wiki-social-network-analysis.md): Studying "
 "the patterns of ties between people or groups as networks."
 msgstr ""
+"[تحلیل شبکه‌های اجتماعی](wiki/wiki-social-network-analysis.md): مطالعه‌ی "
+"الگوهای پیوند میان افراد یا گروه‌ها به‌صورت شبکه."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -956,7 +1440,11 @@ msgid ""
 "[Social sciences](wiki/wiki-social-sciences.md): The sciences that study "
 "people, societies and how they interact."
 msgstr ""
+"[علوم اجتماعی](wiki/wiki-social-sciences.md): علومی که مردم، جامعه‌ها و کنش "
+"متقابل آن‌ها را مطالعه می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -964,7 +1452,11 @@ msgid ""
 "[Sociology](wiki/wiki-sociology.md): The study of social life, groups and "
 "institutions."
 msgstr ""
+"[جامعه‌شناسی](wiki/wiki-sociology.md): مطالعه‌ی زندگی اجتماعی، گروه‌ها و "
+"نهادها."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -972,7 +1464,11 @@ msgid ""
 "[Statistics](wiki/wiki-statistics.md): The science of collecting, "
 "summarising and drawing conclusions from data, and of measuring uncertainty."
 msgstr ""
+"[آمار](wiki/wiki-statistics.md): علم گردآوری، خلاصه‌کردن و نتیجه‌گیری از "
+"داده، و سنجش عدم قطعیت."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -980,7 +1476,11 @@ msgid ""
 "[Theory](wiki/wiki-theory.md): A tested, well-supported explanation that "
 "connects many observations."
 msgstr ""
+"[نظریه](wiki/wiki-theory.md): توضیحی آزموده‌شده و مستحکم که مشاهده‌های بسیار"
+" را به هم وصل می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -989,7 +1489,11 @@ msgid ""
 "set of files, so that any earlier version can be seen, compared and "
 "restored."
 msgstr ""
+"[کنترل نسخه](wiki/wiki-version-control.md): نگه‌داشتن هر تغییر در مجموعه‌ای "
+"از پرونده‌ها، تا هر نسخه‌ی پیشین دیده، مقایسه و بازگردانده شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki.md
 #, markdown-text
@@ -998,7 +1502,12 @@ msgid ""
 "movement in Iran that began in September 2022 after the death of Mahsa "
 "(Jina) Amini in morality police custody."
 msgstr ""
+"[جنبش زن، زندگی، آزادی](wiki/wiki-woman-life-freedom.md): جنبش اعتراضی ایران"
+" که در شهریور ۱۴۰۱ (سپتامبر ۲۰۲۲) پس از مرگ مهسا (ژینا) امینی در بازداشت گشت"
+" ارشاد آغاز شد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki.md
 #, markdown-text
@@ -1006,3 +1515,5 @@ msgid ""
 "Next: open a topic above, or see [how this wiki will grow](proposals/wiki-"
 "import/wiki-import.md)."
 msgstr ""
+"بعدی: یکی از موضوع‌های بالا را باز کنید، یا ببینید [این ویکی چگونه رشد خواهد"
+" کرد](proposals/wiki-import/wiki-import.md)."

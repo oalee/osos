@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:39+0000\n"
+"POT-Creation-Date: 2026-12-10 01:32+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,18 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: projects/explaining-propaganda/explaining-propaganda.md
 #, no-wrap
 msgid "Explaining propaganda: idea-stage proposal"
-msgstr ""
+msgstr "توضیح پروپاگاندا: طرح پیشنهادی مرحله‌ی ایده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: projects/explaining-propaganda/explaining-propaganda.md
 #, no-wrap
 msgid "Explaining propaganda"
-msgstr ""
+msgstr "توضیح پروپاگاندا"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
@@ -32,7 +38,14 @@ msgid ""
 "Woman Life Freedom study cannot be understood without them, and most readers"
 " use the word loosely. Nothing has been started yet."
 msgstr ""
+"می‌خواهیم توضیح‌های ساده‌ای از اینکه پروپاگاندا چیست و چگونه کار می‌کند "
+"فراهم کنیم تا هر کس بتواند پژوهش درباره‌ی پروپاگاندا را دنبال کند و خودش "
+"شگردها را تشخیص دهد. پژوهش زن، زندگی، آزادی بدون آن‌ها فهمیده نمی‌شود و "
+"بیشتر خوانندگان این واژه را شل و آزاد به کار می‌برند. هنوز کاری شروع نشده "
+"است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda.md
 #, no-wrap
@@ -40,7 +53,11 @@ msgid ""
 "**Status:** idea, not started · **Cost:** not estimated; mainly the author's"
 " time, a video would cost about \\$0.21 to \\$21 per finished minute\n"
 msgstr ""
+"**وضعیت:** ایده، شروع نشده · **هزینه:** برآورد نشده؛ عمدتاً وقت نویسنده، یک "
+"ویدیو برای هر دقیقه‌ی تمام‌شده حدود \\$0.21 تا \\$21 هزینه دارد\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda.md
 #, no-wrap
@@ -49,80 +66,119 @@ msgid ""
 "in map](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
 "propaganda) · Funding: none yet\n"
 msgstr ""
+"**شناسه:** `explaining-propaganda` · **مخزن:** هنوز ساخته نشده · [نمایش روی "
+"نقشه](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
+"propaganda) · تأمین مالی: هنوز ندارد\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
 "This is an idea-stage proposal (CC-BY 4.0), drafted by AI. It says what the "
 "project would do and what is still unknown."
 msgstr ""
+"این یک طرح پیشنهادی مرحله‌ی ایده است (CC-BY 4.0) که هوش مصنوعی پیش‌نویس کرده"
+" است. می‌گوید پروژه چه خواهد کرد و چه چیزهایی هنوز نامعلوم است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/explaining-propaganda/explaining-propaganda.md
 #, no-wrap
 msgid "Deliverables at a glance"
-msgstr ""
+msgstr "خروجی‌ها در یک نگاه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
 "**Plain-language explainer:** a wiki article; readers without background "
 "answer 4 of 5 recognition questions"
 msgstr ""
+"**توضیح‌دهنده‌ی زبان ساده:** یک مقاله‌ی ویکی؛ خوانندگان بدون پیشینه به ۴ از "
+"۵ پرسش بازشناسی پاسخ می‌دهند"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
 "**Technique cards:** one short card per technique, in English and Farsi"
-msgstr ""
+msgstr "**کارت‌های شگرد:** یک کارت کوتاه برای هر شگرد، به انگلیسی و فارسی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
 "**Narrated video:** 60 to 90 seconds, made with the video project's "
 "pipelines"
 msgstr ""
+"**ویدیوی گفتاردار:** ۶۰ تا ۹۰ ثانیه، ساخته‌شده با خط‌لوله‌های پروژه‌ی ویدیو"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
 "**Link into the paper:** every technique named in the WLF paper links to its"
 " card"
 msgstr ""
+"**پیوند به مقاله:** هر شگردی که در مقاله‌ی WLF نام برده شده به کارتش پیوند "
+"دارد"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/explaining-propaganda/explaining-propaganda.md
 #, no-wrap
 msgid "Read on"
-msgstr ""
+msgstr "ادامه بدهید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
 "**Explanation:** [the problem, the idea and how it would work](explaining-"
 "propaganda-explanation.md)"
 msgstr ""
+"**توضیح:** [مسئله، ایده و شیوه‌ی کار](explaining-propaganda-explanation.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
 "**Details:** [deliverables with measures, cost, risks, open questions and "
 "claims](explaining-propaganda-details.md)"
 msgstr ""
+"**جزئیات:** [خروجی‌ها با معیارها، هزینه، خطرها، پرسش‌های باز و "
+"ادعاها](explaining-propaganda-details.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/explaining-propaganda/explaining-propaganda.md
 #, no-wrap
 msgid "What this rests on"
-msgstr ""
+msgstr "این طرح بر چه چیزی تکیه دارد"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
 "Key claims (AI drafts, each with a source and counter-claims in the "
 "[details](explaining-propaganda-details.md#explaining-propaganda-claims)):"
 msgstr ""
+"ادعاهای کلیدی (پیش‌نویس هوش مصنوعی، هر یک با منبع و ادعاهای مخالف در "
+"[جزئیات](explaining-propaganda-details.md#explaining-propaganda-claims)):"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
@@ -130,28 +186,44 @@ msgid ""
 "attempt to shape perceptions and direct behaviour for the propagandist's "
 "intent."
 msgstr ""
+"**C1** تعریفی پرکاربرد: پروپاگاندا کوشش عمدی و نظام‌مند برای شکل‌دادن به "
+"برداشت‌ها و هدایت رفتار در جهت قصد پروپاگاندیست است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
 "**C2** Teaching people to recognise propaganda has a long history, from the "
 "1930s Institute for Propaganda Analysis."
 msgstr ""
+"**C2** آموزش تشخیص پروپاگاندا به مردم سابقه‌ی درازی دارد، از مؤسسه‌ی تحلیل "
+"پروپاگاندا در دهه‌ی ۱۹۳۰."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
 "**C3** Research uses named techniques; one widely used scheme labels text "
 "with eighteen of them."
 msgstr ""
+"**C3** پژوهش از شگردهای نام‌دار استفاده می‌کند؛ یک طرح پرکاربرد متن را با "
+"هجده شگرد برچسب می‌زند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
 "**C4** Short videos that explain manipulation techniques improved people's "
 "recognition of them."
 msgstr ""
+"**C4** ویدیوهای کوتاهی که شگردهای فریب را توضیح می‌دادند بازشناسی آن‌ها را "
+"در مردم بهتر کردند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda.md
 #, no-wrap
@@ -160,13 +232,20 @@ msgid ""
 "propaganda/wlf-overview.md); supported by [Video explanations](../video-"
 "explanations/video-explanations.md).\n"
 msgstr ""
+"**پروژه‌های مرتبط:** پشتیبان [پروپاگاندای زن، زندگی، آزادی](../wlf-"
+"propaganda/wlf-overview.md)؛ پشتیبانی‌شده توسط [توضیح ویدیویی](../video-"
+"explanations/video-explanations.md).\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda.md
 #, no-wrap
 msgid "**Next:** [Propose an idea or a project](../../start-a-project.md)\n"
-msgstr ""
+msgstr "**بعدی:** [یک ایده یا پروژه پیشنهاد دهید](../../start-a-project.md)\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda.md
 #, no-wrap
@@ -178,3 +257,9 @@ msgid ""
 "propaganda/explaining-propaganda.md) · [AI "
 "provenance](../../provenance.md)*\n"
 msgstr ""
+"*ساخته‌شده با هوش مصنوعی (مدل claude-opus-5-5) از [دستور "
+"۳۵](https://ososcience.duckdns.org/provenance-files/prompts/35-opus-write-"
+"real-project-proposals.md) · هنوز توسط انسان بازبینی نشده · "
+"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/explaining-"
+"propaganda/explaining-propaganda.md) · [منشأ هوش "
+"مصنوعی](../../provenance.md)*\n"

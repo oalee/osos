@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:27+0000\n"
+"POT-Creation-Date: 2026-12-10 01:32+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -158,10 +158,12 @@ msgstr "توضیح‌های ساده در چند سطح، از کودک تا م�
 msgid "Farsi versions, waiting for review of terms."
 msgstr "نسخه‌های فارسی، در انتظار بازبینی اصطلاح‌ها."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: roadmap.md
 msgid "Plain-language basics pages and one simple explainer per project."
-msgstr ""
+msgstr "صفحه‌های مقدماتی به زبان ساده و یک توضیح‌دهنده‌ی ساده برای هر پروژه."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -265,17 +267,10 @@ msgstr "سپس: نخستین پروژه‌ها در برابر چشم همه"
 msgid "**Status: Next**\n"
 msgstr "**وضعیت: گام بعد**\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: roadmap.md
-#, fuzzy
-#| msgid ""
-#| "**Project #1, revised in the open.** The propaganda study is a 2023 master's"
-#| " thesis being turned into a paper in public. The planned revisions include "
-#| "using neutral event terms to collect data, a more careful way of assigning "
-#| "users to groups, checks that the results hold when settings change, and "
-#| "hand-labelling a few hundred tweets to check the labels. See [the method "
-#| "page](projects/wlf-propaganda/wlf-method.md)."
 msgid ""
 "**The propaganda study, revised in the open.** The propaganda study is a "
 "2023 master's thesis being turned into a paper in public. The planned "
@@ -284,27 +279,23 @@ msgid ""
 " change, and hand-labelling a few hundred tweets to check the labels. See "
 "[the method page](projects/wlf-propaganda/wlf-method.md)."
 msgstr ""
-"**پروژه‌ی شماره‌ی ۱، با بازنگری در برابر چشم همه.** پژوهش درباره‌ی "
-"پروپاگاندا پایان‌نامه‌ی کارشناسی ارشدی در سال ۲۰۲۳ است که به‌صورت عمومی به "
-"یک مقاله تبدیل می‌شود. بازنگری‌های برنامه‌ریزی‌شده شامل استفاده از واژه‌های "
-"خنثی برای رویدادها در گردآوری داده، روشی دقیق‌تر برای اختصاص کاربران به "
-"گروه‌ها، بررسی پایداری نتایج با تغییر تنظیم‌ها، و برچسب‌گذاری دستی چند صد "
-"توییت برای وارسی برچسب‌هاست. [صفحه‌ی روش](projects/wlf-propaganda/wlf-"
-"method.md) را ببینید."
+"**پژوهش پروپاگاندا، با بازنگری در برابر چشم همه.** پژوهش پروپاگاندا "
+"پایان‌نامه‌ی کارشناسی ارشدی در سال ۲۰۲۳ است که به‌صورت عمومی به یک مقاله "
+"تبدیل می‌شود. بازنگری‌های برنامه‌ریزی‌شده شامل استفاده از واژه‌های خنثی برای"
+" رویدادها در گردآوری داده، روشی دقیق‌تر برای اختصاص کاربران به گروه‌ها، "
+"بررسی پایداری نتایج با تغییر تنظیم‌ها، و برچسب‌گذاری دستی چند صد توییت برای "
+"وارسی برچسب‌هاست. [صفحه‌ی روش](projects/wlf-propaganda/wlf-method.md) را "
+"ببینید."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: roadmap.md
-#, fuzzy
-#| msgid ""
-#| "**First real readers.** People try the Learn view and tell us where they get"
-#| " stuck, including a reader with no technical background."
 msgid ""
 "**First real readers.** People try the basics pages and tell us where they "
 "get stuck, including a reader with no technical background."
 msgstr ""
-"**نخستین خوانندگان واقعی.** افراد نمای «یادگیری» را امتحان می‌کنند و "
+"**نخستین خوانندگان واقعی.** افراد صفحه‌های مقدماتی را امتحان می‌کنند و "
 "می‌گویند کجا گیر کرده‌اند، از جمله خواننده‌ای بدون پیشینه‌ی فنی."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;

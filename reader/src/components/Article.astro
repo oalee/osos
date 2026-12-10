@@ -7,11 +7,13 @@ import Search from './Search.astro';
 import QaBits from './QaBits.astro';
 import { questionsAbout, KIND_LABEL, groups, argumentsOf, timelineOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, projectOf, wikiLangs, wikiLangList } from '../lib/data.mjs';
 import { ui, isFallback, hasFa } from '../lib/ui.mjs';
+import faStrings from '../i18n/fa.json';
 const { p, it = null, lang = 'en', path, slug = null } = Astro.props;
 const T = ui(lang);
 const L = (k) => (isFallback(lang, k) ? 'en' : undefined);
 const other = lang === 'fa' ? 'en' : 'fa';
 const nav = slug ? navJson[slug] : null;
+const navT = (t) => (lang === 'fa' && faStrings.crumbs?.[t]) || t;   // menu-section names and page titles from the page tree, Farsi where i18n/fa.json has them
 const forgeBase = SITE + '/git/osos/osos/commits/branch/main/';
 // versions of the item/page source
 const vkey = nav?.path || (it?.historyPath ? it.historyPath.replace(/^site\//, '') : null);
@@ -21,7 +23,7 @@ const histHref = it ? historyUrl(it) : (nav?.path ? forgeBase + 'site/' + nav.pa
 // breadcrumbs
 let crumbs = [];
 if (it) { const wikiTitle = lang === 'fa' ? pageTitle('wiki', 'fa') : 'Wiki'; crumbs = [...(it.kind === 'topic' ? [{ title: wikiTitle, href: `/${lang}/wiki/` }] : []), ...breadcrumb(it).map((c) => ({ title: c.title, href: hrefOf(c.id, lang), en: true }))]; }
-else if (nav) crumbs = (nav.crumbs?.[lang] || []).filter((c) => c.title && c.slug !== slug).map((c) => ({ title: c.title, href: c.slug ? `/${lang}/${c.slug}/` : null }));
+else if (nav) crumbs = (nav.crumbs?.[lang] || []).filter((c) => c.title && c.slug !== slug).map((c) => ({ title: navT(c.title), href: c.slug ? `/${lang}/${c.slug}/` : null }));
 const tabs = nav?.project ? nav.tabs?.[lang] || [] : [];
 const records = nav?.records || [];
 const placeKey = placeOf(slug, it);
@@ -178,8 +180,8 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
     </footer>}
 
     <div class="pager" data-pagefind-ignore>
-      {prevHref && <a href={prevHref}><small>{T.prev}</small>{p.prev.title}</a>}
-      {nextHref && <a class="next" href={nextHref}><small>{T.next}</small>{p.next.title} ›</a>}
+      {prevHref && <a href={prevHref}><small>{T.prev}</small>{navT(p.prev.title)}</a>}
+      {nextHref && <a class="next" href={nextHref}><small>{T.next}</small>{navT(p.next.title)} ›</a>}
       {nx && <a class="next" href={hrefOf(nx.id, lang)}><small>{T.next}</small><span lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{nx.title}</span> ›</a>}
     </div>
   </main>

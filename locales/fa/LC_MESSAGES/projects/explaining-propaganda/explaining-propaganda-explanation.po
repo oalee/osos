@@ -12,18 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, no-wrap
 msgid "Explaining propaganda: explanation"
-msgstr ""
+msgstr "توضیح پروپاگاندا: توضیح"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text, no-wrap
 msgid "Explaining propaganda: the problem, the idea and how it would work"
-msgstr ""
+msgstr "توضیح پروپاگاندا: مسئله، ایده و شیوه‌ی کار"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text, no-wrap
@@ -32,13 +38,20 @@ msgid ""
 "would work.** Numbers in brackets like (C1) point to the claims in the "
 "[details](explaining-propaganda-details.md).\n"
 msgstr ""
+"**این صفحه به زبان ساده توضیح می‌دهد چرا این طرح پیشنهادی وجود دارد و چگونه "
+"کار می‌کند.** شماره‌های داخل پرانتز مانند (C1) به ادعاهای "
+"[جزئیات](explaining-propaganda-details.md) اشاره می‌کنند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text, no-wrap
 msgid "Why this project"
-msgstr ""
+msgstr "چرا این پروژه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text
@@ -55,7 +68,19 @@ msgid ""
 "understood by everyone without it, which is the OSOS requirement (design "
 "document, section 2, principle 3)."
 msgstr ""
+"پروژه‌ی پژوهشی [پروپاگاندا در توییتر پیرامون زن، زندگی، آزادی](../wlf-"
+"propaganda/wlf-overview.md) گروه‌های سیاسی در توییتر فارسی را پیدا می‌کند و "
+"بررسی می‌کند چگونه از شگردهای پروپاگاندا استفاده کرده‌اند. نتیجه‌هایش فقط "
+"برای خواننده‌ای معنا دارد که از پیش بداند «پروپاگاندا» و «شگرد پروپاگاندا» "
+"یعنی چه. بیشتر خوانندگان نمی‌دانند و این واژه در گفتگوی روزمره شل و آزاد به "
+"کار می‌رود. به همین دلیل `wlf-propaganda` در "
+"[نقشه](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
+"propaganda) به این پروژه **وابسته** است: مقاله را می‌شود بدون آن نوشت، اما "
+"بدون آن برای همه قابل‌فهم نیست، و این الزام اوسوس است (سند طراحی، بخش ۲، اصل"
+" ۳)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text
@@ -67,19 +92,31 @@ msgid ""
 "10.23860/jmle-6-2-5](https://doi.org/10.23860/jmle-6-2-5)). People who live "
 "under heavy state and online propaganda, as in Iran, may benefit most."
 msgstr ""
+"دلیلی عمومی هم هست. آموزش تشخیص پروپاگاندا سابقه‌ی درازی دارد: در دهه‌ی ۱۹۳۰"
+" مؤسسه‌ی تحلیل پروپاگاندا مواد کلاسی تولید کرد که شکل نخستین آموزش سواد "
+"رسانه‌ای شمرده می‌شود [@hobbs2014teaching] ([DOI "
+"10.23860/jmle-6-2-5](https://doi.org/10.23860/jmle-6-2-5)). کسانی که زیر "
+"پروپاگاندای سنگین دولتی و برخط زندگی می‌کنند، مانند ایران، شاید بیش از همه "
+"سود ببرند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text, no-wrap
 msgid "What \"explaining propaganda well\" means"
-msgstr ""
+msgstr "«توضیح خوب پروپاگاندا» یعنی چه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text
 msgid "A good explanation would:"
-msgstr ""
+msgstr "یک توضیح خوب:"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '1. '
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text
@@ -92,7 +129,15 @@ msgid ""
 "differ, and that critics find this one close to some definitions of public "
 "relations."
 msgstr ""
+"**یک تعریف روشن بدهد و بگوید از کجا آمده است.** یک تعریف پرکاربرد: "
+"پروپاگاندا «کوشش عمدی و نظام‌مند برای شکل‌دادن به برداشت‌ها، دستکاری "
+"شناخت‌ها و هدایت رفتار برای دستیابی به واکنشی است که قصد مطلوب پروپاگاندیست "
+"را پیش می‌برد» [@jowett2018propaganda]. توضیح باید بگوید که تعریف‌ها "
+"متفاوت‌اند و منتقدان این تعریف را به برخی تعریف‌های روابط عمومی نزدیک "
+"می‌دانند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '2. '
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text
@@ -100,7 +145,11 @@ msgid ""
 "**Separate propaganda from persuasion, advertising and plain error.** Not "
 "every one-sided message is propaganda; intent and method matter."
 msgstr ""
+"**پروپاگاندا را از اقناع، تبلیغات و اشتباه ساده جدا کند.** هر پیام یک‌جانبه "
+"پروپاگاندا نیست؛ قصد و روش مهم است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '3. '
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text
@@ -112,7 +161,14 @@ msgid ""
 "10.18653/v1/D19-1565](https://doi.org/10.18653/v1/D19-1565)). Examples "
 "should come from several sides, not only from opponents of one view."
 msgstr ""
+"**شگردها را با نمونه‌های واقعی و بی‌طرف نشان دهد.** پژوهش از شگردهای نام‌دار"
+" استفاده می‌کند؛ یک طرح پرکاربرد قطعه‌های متن را با هجده شگرد برچسب می‌زند، "
+"مانند زبان بارگذاری‌شده، انگ‌زنی و پرچم‌تکان‌دادن [@EMNLP19DaSanMartino] "
+"([DOI 10.18653/v1/D19-1565](https://doi.org/10.18653/v1/D19-1565)). نمونه‌ها"
+" باید از چند طرف بیایند، نه فقط از مخالفان یک دیدگاه."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '4. '
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text
@@ -120,7 +176,11 @@ msgid ""
 "**Be understandable without background.** Plain language first, deeper on "
 "request (design document, section 8), in English and Farsi."
 msgstr ""
+"**بدون پیشینه قابل‌فهم باشد.** نخست زبان ساده، سپس عمیق‌تر در صورت درخواست "
+"(سند طراحی، بخش ۸)، به انگلیسی و فارسی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '5. '
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text
@@ -129,7 +189,11 @@ msgid ""
 "prove that the author is a propagandist, and automatic detection makes "
 "mistakes."
 msgstr ""
+"**درباره‌ی محدودیت‌ها صادق باشد.** دیدن یک شگرد در یک جمله ثابت نمی‌کند "
+"نویسنده‌اش پروپاگاندیست است، و تشخیص خودکار اشتباه می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '6. '
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text
@@ -137,7 +201,11 @@ msgid ""
 "**Be tested.** Readers should be able to recognise a technique in a new "
 "example afterwards, not only remember the definition."
 msgstr ""
+"**آزمون شود.** خوانندگان باید بعداً بتوانند شگردی را در نمونه‌ی تازه تشخیص "
+"دهند، نه اینکه فقط تعریف را به یاد بیاورند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
 #, markdown-text, no-wrap
@@ -146,3 +214,6 @@ msgid ""
 " measures, cost, risks, open questions and claims. Or go back to the "
 "[overview](explaining-propaganda.md).\n"
 msgstr ""
+"**بعدی:** [جزئیات](explaining-propaganda-details.md): خروجی‌ها با معیارها، "
+"هزینه، خطرها، پرسش‌های باز و ادعاها. یا به [نمای کلی](explaining-"
+"propaganda.md) برگردید.\n"

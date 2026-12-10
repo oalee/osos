@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:39+0000\n"
+"POT-Creation-Date: 2026-12-10 01:32+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,20 +12,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid "Collaborative writing and review editor: details"
-msgstr ""
+msgstr "ویرایشگر مشارکتی نوشتن و بازبینی: جزئیات"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid ""
 "Collaborative writing and review editor: deliverables, cost, risks and "
 "claims"
-msgstr ""
+msgstr "ویرایشگر مشارکتی نوشتن و بازبینی: خروجی‌ها، هزینه، خطرها و ادعاها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -35,19 +41,29 @@ msgid ""
 "editor.md).** The reasoning is in the [explanation](collaborative-editor-"
 "explanation.md).\n"
 msgstr ""
+"**این صفحه خروجی‌های قابل‌اندازه‌گیری، هزینه، خطرها، پرسش‌های باز و ادعاهای "
+"دارای منبعِ پشت [طرح پیشنهادی](collaborative-editor.md) را می‌دهد.** استدلال"
+" در [توضیح](collaborative-editor-explanation.md) آمده است.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid "Findings so far"
-msgstr ""
+msgstr "یافته‌های تاکنونی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid "| | Fidus Writer | Nextcloud Collectives | Docmost | Overleaf CE |\n"
 msgstr ""
+"| معیار | Fidus Writer | Nextcloud Collectives | Docmost | Overleaf CE |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -55,7 +71,11 @@ msgid ""
 "| Comments | Yes (documented, not tested) | Yes (tested) | Yes (tested, with"
 " reply and resolve) | No (verified absent) |\n"
 msgstr ""
+"| نظرها | بله (مستند، آزموده‌نشده) | بله (آزموده‌شده) | بله (آزموده‌شده، با "
+"پاسخ و حل) | خیر (نبودنش تأیید شد) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -63,7 +83,11 @@ msgid ""
 "| Suggestions / track changes | Menu present, not exercised | No | No | No "
 "(paid edition only) |\n"
 msgstr ""
+"| پیشنهادها / ردیابی تغییر | منو هست، به کار گرفته نشد | خیر | خیر | خیر "
+"(فقط نسخه‌ی پولی) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -71,7 +95,11 @@ msgid ""
 "| Citations | Yes (BibTeX, citation styles) | No | No | Yes (BibTeX); Zotero"
 " sync paid only |\n"
 msgstr ""
+"| ارجاع‌ها | بله (BibTeX، سبک‌های ارجاع) | خیر | خیر | بله (BibTeX)؛ "
+"همگام‌سازی Zotero فقط پولی |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -79,7 +107,11 @@ msgid ""
 "| Version history | Saved revisions | Versions tab | None found | History "
 "with labels |\n"
 msgstr ""
+"| تاریخچه‌ی نسخه | نسخه‌های ذخیره‌شده | زبانه‌ی نسخه‌ها | چیزی پیدا نشد | "
+"تاریخچه با برچسب |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -87,7 +119,11 @@ msgid ""
 "| Export | HTML, LaTeX, JATS, DOCX, ODT, PDF and more | Markdown only | "
 "Markdown, HTML, DOCX | PDF, source ZIP |\n"
 msgstr ""
+"| صدور | HTML، LaTeX، JATS، DOCX، ODT، PDF و بیشتر | فقط Markdown | "
+"Markdown، HTML، DOCX | PDF، ZIP منبع |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -95,7 +131,11 @@ msgid ""
 "| Git path | Export module present, not tested | None (files reachable over "
 "WebDAV) | None | Paid edition only |\n"
 msgstr ""
+"| مسیر Git | ماژول صدور هست، آزموده‌نشده | ندارد (پرونده‌ها از راه WebDAV در"
+" دسترس‌اند) | ندارد | فقط نسخه‌ی پولی |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -103,7 +143,11 @@ msgid ""
 "| Farsi | Right-to-left runs work | Yes, per paragraph | Yes, automatic per "
 "paragraph | Only after extra TeX setup (XeLaTeX, xepersian) |\n"
 msgstr ""
+"| فارسی | بخش‌های راست‌به‌چپ کار می‌کنند | بله، برای هر بند | بله، خودکار "
+"برای هر بند | فقط پس از برپایی اضافه‌ی TeX (XeLaTeX، xepersian) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -111,7 +155,11 @@ msgid ""
 "| Learning curve (estimate, not measured) | Moderate | Easy editor, complex "
 "platform | Easiest | Steep for non-technical people |\n"
 msgstr ""
+"| منحنی یادگیری (برآورد، نه اندازه‌گیری) | متوسط | ویرایشگر آسان، بستر "
+"پیچیده | آسان‌ترین | تند برای افراد غیرفنی |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -122,7 +170,14 @@ msgid ""
 "suggestions and no citations. Overleaf CE imports LaTeX perfectly but has no"
 " comments and no track changes in the free edition.\n"
 msgstr ""
+"**خلاصه:** فقط Fidus Writer نظر، قابلیت ردیابی تغییر و ارجاع را یک‌جا دارد، "
+"اما نمونه‌ی آزمایشی‌اش بارِ بیش‌ازحد داشت و آزمون بازبین کامل نشد. Docmost و"
+" Nextcloud آسان‌ترین در استفاده‌اند اما پیشنهاد و ارجاع ندارند. Overleaf CE "
+"لاتک را بی‌نقص درون‌ریزی می‌کند اما در نسخه‌ی رایگان نظر و ردیابی تغییر "
+"ندارد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -131,13 +186,20 @@ msgid ""
 "trip with tracked changes, restoring a version, Zotero, and a real journal "
 "export. These are reported as \"not tested\", not assumed.\n"
 msgstr ""
+"**هیچ‌جا آزموده نشد:** تایپ هم‌زمان دو نفر، رفت‌وبرگشت DOCX با تغییرهای "
+"ردیابی‌شده، بازگردانی نسخه، Zotero و صدور واقعی به مجله. این‌ها «آزموده "
+"نشده» گزارش می‌شوند، نه اینکه فرض شوند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid "Decision pending"
-msgstr ""
+msgstr "تصمیم در انتظار"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 msgid ""
@@ -146,24 +208,36 @@ msgid ""
 " candidate, and at least one non-technical person must try the review flow. "
 "The decision will be recorded with its options, claims and counter-claims."
 msgstr ""
+"پرسش باز می‌ماند ([Q-002](../../decisions.md#q-002)). پیش از تصمیم باید "
+"آزمون‌های باقی‌مانده روی یک نمونه‌ی سالم از هر نامزد جدی اجرا شود و دست‌کم "
+"یک فرد غیرفنی جریان بازبینی را امتحان کند. تصمیم با گزینه‌ها، ادعاها و "
+"ادعاهای مخالف ثبت می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid "Deliverables"
-msgstr ""
+msgstr "خروجی‌ها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 msgid "Months are counted from the restart of the comparison (M0, not set)."
-msgstr ""
+msgstr "ماه‌ها از آغاز دوباره‌ی مقایسه شمرده می‌شوند (M0، تعیین نشده)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid "| ID | Deliverable | Acceptance criterion | Due |\n"
-msgstr ""
+msgstr "| شناسه | خروجی | معیار پذیرش | موعد |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -172,7 +246,12 @@ msgid ""
 "tested\" with a reason, for all four editors; published in Git with "
 "screenshots | done in draft; final at M1 |\n"
 msgstr ""
+"| D1 | گزارش مقایسه | هر معیار بالا آزموده شده یا با دلیل «آزموده نشده» "
+"علامت خورده، برای هر چهار ویرایشگر؛ در Git با تصویر صفحه منتشر شده | "
+"پیش‌نویس تمام است؛ نهایی در M1 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -181,7 +260,11 @@ msgid ""
 "accept/reject, version restore and Farsi paragraph tested on each remaining "
 "candidate | M1 |\n"
 msgstr ""
+"| D2 | آزمون‌های تکمیل‌شده | تایپ دونفره، نظر بازبین، پذیرش/رد پیشنهاد، "
+"بازگردانی نسخه و بند فارسی روی هر نامزد باقی‌مانده آزموده شود | M1 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -189,7 +272,11 @@ msgid ""
 "| D3 | User test | At least 3 people without technical background do the "
 "review flow; time and problems recorded | M2 |\n"
 msgstr ""
+"| D3 | آزمون کاربر | دست‌کم ۳ نفر بدون پیشینه‌ی فنی جریان بازبینی را انجام "
+"می‌دهند؛ زمان و مشکل‌ها ثبت می‌شود | M2 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -197,7 +284,11 @@ msgid ""
 "| D4 | Decision record | A decision answering Q-002 with options, claims, "
 "counter-claims and who decided | M2 |\n"
 msgstr ""
+"| D4 | سند تصمیم | تصمیمی که به Q-002 پاسخ می‌دهد، با گزینه‌ها، ادعاها، "
+"ادعاهای مخالف و اینکه چه کسی تصمیم گرفت | M2 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -205,26 +296,37 @@ msgid ""
 "| D5 | Git bridge prototype | The chosen editor's document saved into a "
 "project repository with history | M3 |\n"
 msgstr ""
+"| D5 | نمونه‌ی اولیه‌ی پل به Git | سند ویرایشگر برگزیده با تاریخچه در مخزن "
+"یک پروژه ذخیره شود | M3 |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid "Cost estimate"
-msgstr ""
+msgstr "برآورد هزینه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 msgid ""
 "Self-hosting has no licence fees; the costs are hardware, disk, electricity "
 "and time."
 msgstr ""
+"خودمیزبانی هزینه‌ی پروانه ندارد؛ هزینه‌ها سخت‌افزار، دیسک، برق و وقت‌اند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid "| Item | Estimate | Basis |\n"
-msgstr ""
+msgstr "| مورد | برآورد | مبنا |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -233,7 +335,12 @@ msgid ""
 " OSOS rule ([D-018](../../decisions.md#d-018), "
 "[Q-015](../../decisions.md#q-015)) |\n"
 msgstr ""
+"| سرور | سرور خانگیِ موجود، بدون خرید تازه | هزینه‌ی مشترک، تقسیم‌شده طبق "
+"قاعده‌ی اوسوس ([D-018](../../decisions.md#d-018)، "
+"[Q-015](../../decisions.md#q-015)) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -242,7 +349,12 @@ msgid ""
 "plus 2.5 GB for an automated browser used for checks | Measured in the "
 "comparison |\n"
 msgstr ""
+"| دیسک برای آزمایش | حدود ۹٫۷ گیگابایت (۸٫۴ گیگابایت تصویر کانتینر، ۱٫۳ "
+"گیگابایت داده)، به‌علاوه‌ی ۲٫۵ گیگابایت برای یک مرورگر خودکار که برای "
+"وارسی‌ها به کار می‌رود | در مقایسه اندازه‌گیری شد |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -250,13 +362,20 @@ msgid ""
 "| Disk for one chosen editor in use | A few GB plus documents | Overleaf "
 "about 4.5 GB, Nextcloud about 1.5 GB, Docmost about 0.5 GB of images |\n"
 msgstr ""
+"| دیسک برای یک ویرایشگر برگزیده در حال استفاده | چند گیگابایت به‌علاوه‌ی "
+"اسناد | Overleaf حدود ۴٫۵ گیگابایت، Nextcloud حدود ۱٫۵ گیگابایت، Docmost "
+"حدود ۰٫۵ گیگابایت تصویر |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid "| Electricity | Not measured | To be logged |\n"
-msgstr ""
+msgstr "| برق | اندازه‌گیری نشده | باید ثبت شود |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -264,66 +383,98 @@ msgid ""
 "| Public hosting later | Not decided ([Q-008](../../decisions.md#q-008)) | "
 "|\n"
 msgstr ""
+"| میزبانی عمومی در آینده | تصمیم‌گیری نشده "
+"([Q-008](../../decisions.md#q-008)) | |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid ""
 "| Author's time | Hours logged, in-kind | Hourly rate not recorded yet |\n"
 msgstr ""
+"| وقت نویسنده | ساعت‌ها ثبت می‌شود، غیرنقدی | نرخ ساعتی هنوز ثبت نشده |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid "Risks"
-msgstr ""
+msgstr "خطرها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-details.md
 msgid ""
 "**No tool fits.** Then OSOS may combine tools (for example writing in one, "
 "reviewing in Git) or contribute the missing feature upstream."
 msgstr ""
+"**هیچ ابزاری نمی‌خواند.** آن‌گاه اوسوس ممکن است ابزارها را ترکیب کند (مثلاً "
+"نوشتن در یکی، بازبینی در Git) یا قابلیت جاافتاده را به بالادست کمک کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-details.md
 msgid ""
 "**Paid-only features.** Comments and track changes in Overleaf, and Zotero "
 "sync, are in the paid edition only; OSOS uses only open-source editions."
 msgstr ""
+"**قابلیت‌های فقط پولی.** نظر و ردیابی تغییر در Overleaf، و همگام‌سازی "
+"Zotero، فقط در نسخه‌ی پولی هستند؛ اوسوس فقط از نسخه‌های منبع‌باز استفاده "
+"می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-details.md
 msgid ""
 "**Maintenance.** Each editor brings databases and updates to look after; a "
 "small team can run one, not four."
 msgstr ""
+"**نگهداری.** هر ویرایشگر پایگاه داده و به‌روزرسانی می‌آورد که باید مراقبشان "
+"بود؛ یک گروه کوچک می‌تواند یکی را اداره کند، نه چهار تا را."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-details.md
 msgid ""
 "**Privacy.** Editors stay private while testing "
 "([D-009](../../decisions.md#d-009)); account details are never published."
 msgstr ""
+"**حریم خصوصی.** ویرایشگرها در زمان آزمایش خصوصی می‌مانند "
+"([D-009](../../decisions.md#d-009))؛ جزئیات حساب‌ها هرگز منتشر نمی‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-details.md
 msgid ""
 "**Bias.** The first candidate was chosen before the comparison; the report "
 "keeps failures first and marks estimates as estimates."
 msgstr ""
+"**سوگیری.** نامزد نخست پیش از مقایسه برگزیده شد؛ گزارش شکست‌ها را نخست "
+"می‌آورد و برآوردها را برآورد علامت می‌زند."
 
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 msgid "(collaborative-editor-claims)="
-msgstr ""
+msgstr "(collaborative-editor-claims)="
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid "Claims"
-msgstr ""
+msgstr "ادعاها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 msgid ""
@@ -331,13 +482,21 @@ msgid ""
 "is a node on the map that supports this proposal. All claims are AI drafts: "
 "no person has checked them yet. Source links were fetched on 2026-12-10."
 msgstr ""
+"هر ادعا یک جمله است با منبعش و آنچه علیه آن می‌گوید، و گرهی روی نقشه است که "
+"از این طرح پیشنهادی پشتیبانی می‌کند. همه‌ی ادعاها پیش‌نویس هوش مصنوعی‌اند: "
+"هنوز انسانی آن‌ها را بررسی نکرده است. پیوندهای منبع در ۲۰۲۶-۱۲-۱۰ دریافت "
+"شدند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid "| ID | Claim | Source | Counter-claims and limits | Map |\n"
-msgstr ""
+msgstr "| شناسه | ادعا | منبع | ادعاهای مخالف و محدودیت‌ها | نقشه |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -351,7 +510,16 @@ msgid ""
 "academics](https://ososcience.duckdns.org/explore/#/map?focus=claim/fidus-"
 "writer-for-academics) |\n"
 msgstr ""
+"| C1 | Fidus Writer ویرایشگر مشارکتی برخطی است که ویژه‌ی دانشگاهیانی ساخته "
+"شده که به ارجاع و فرمول نیاز دارند، با جدایی محتوا از چیدمان. | [README "
+"Fidus Writer](https://github.com/fiduswriter/fiduswriter) | نمونه‌ی آزمایشی "
+"ما بار بیش‌ازحد داشت و آزمون بازبین کامل نشد، پس نظرها و پیشنهادهایش "
+"مستندند، نه تأییدشده. | [claim/fidus-writer-for-"
+"academics](https://ososcience.duckdns.org/explore/#/map?focus=claim/fidus-"
+"writer-for-academics) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -364,7 +532,16 @@ msgid ""
 "changes](https://ososcience.duckdns.org/explore/#/map?focus=claim/overleaf-"
 "ce-no-track-changes) |\n"
 msgstr ""
+"| C2 | Overleaf Community Edition برای کاربران مورد اعتماد در نظر گرفته شده؛"
+" تغییرهای ردیابی‌شده به‌عنوان قابلیت Overleaf Server Pro پولی فهرست شده‌اند."
+" | [README Overleaf](https://github.com/overleaf/overleaf) | README فقط "
+"تغییرهای ردیابی‌شده را نام می‌برد؛ اینکه نظر هم در نسخه‌ی رایگان نیست آزمون "
+"خودِ ماست، نه بیانیه‌ی فروشنده. | [claim/overleaf-ce-no-track-"
+"changes](https://ososcience.duckdns.org/explore/#/map?focus=claim/overleaf-"
+"ce-no-track-changes) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -377,7 +554,15 @@ msgid ""
 "agpl](https://ososcience.duckdns.org/explore/#/map?focus=claim/docmost-"
 "comments-agpl) |\n"
 msgstr ""
+"| C3 | Docmost نظرهایی با رشته‌های قابل‌حل‌شدن و تاریخچه‌ی صفحه را فهرست "
+"می‌کند؛ هسته‌اش با AGPL 3.0 پروانه شده و قابلیت‌های سازمانی تحت پروانه‌ی "
+"جداگانه‌اند. | [README Docmost](https://github.com/docmost/docmost) | آزمون "
+"ما نظر یافت اما تاریخچه‌ی نسخه و پیشنهاد نیافت. | [claim/docmost-comments-"
+"agpl](https://ososcience.duckdns.org/explore/#/map?focus=claim/docmost-"
+"comments-agpl) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -390,7 +575,15 @@ msgid ""
 "markdown](https://ososcience.duckdns.org/explore/#/map?focus=claim/nextcloud-"
 "collectives-markdown) |\n"
 msgstr ""
+"| C4 | Nextcloud Collectives ویرایش مشارکتی صفحه‌ها را از راه برنامه‌ی Text،"
+" با قالب‌بندی Markdown و جستجوی تمام‌متن فراهم می‌کند. | [README "
+"Collectives](https://github.com/nextcloud/collectives) | آزمون ما پیشنهاد و "
+"ارجاع نیافت و صدور فقط Markdown بود. | [claim/nextcloud-collectives-"
+"markdown](https://ososcience.duckdns.org/explore/#/map?focus=claim/nextcloud-"
+"collectives-markdown) |\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -398,13 +591,19 @@ msgid ""
 "**Related projects:** supports [OSOS](../osos/osos-overview.md) and [Woman "
 "Life Freedom propaganda](../wlf-propaganda/wlf-overview.md).\n"
 msgstr ""
+"**پروژه‌های مرتبط:** پشتیبان [اوسوس](../osos/osos-overview.md) و "
+"[پروپاگاندای زن، زندگی، آزادی](../wlf-propaganda/wlf-overview.md) است.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
 msgid "**Next:** [Propose an idea or a project](../../start-a-project.md)\n"
-msgstr ""
+msgstr "**بعدی:** [یک ایده یا پروژه پیشنهاد دهید](../../start-a-project.md)\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
@@ -412,3 +611,5 @@ msgid ""
 "**Next:** back to the [overview](collaborative-editor.md) or the "
 "[explanation](collaborative-editor-explanation.md).\n"
 msgstr ""
+"**بعدی:** برگردید به [نمای کلی](collaborative-editor.md) یا "
+"[توضیح](collaborative-editor-explanation.md).\n"
