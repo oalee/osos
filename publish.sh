@@ -50,5 +50,5 @@ fi
 PW=$(grep '^Password: ' test-accounts.txt | tail -1 | cut -d' ' -f2)
 git -c credential.helper= push "http://osos-admin:${PW}@127.0.0.1:3001/osos/osos.git" main
 # One public repository per project (projects/repos.yml); same privacy check; failure is not fatal.
-python3 tools/mirror_projects.py || echo "project mirrors: some failed (see above); main push succeeded" >&2
+python3 tools/mirror_projects.py --run || echo "project mirrors: some failed (see above); main push succeeded" >&2
 /home/al/claude/osos/build-sites.sh

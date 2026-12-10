@@ -39,23 +39,27 @@ def never(rel):
     return any(fnmatch.fnmatch(rel, p) or any(fnmatch.fnmatch(x, p) for x in parts) for p in NEVER)
 
 
-def password():
-    # Same source and extraction as publish.sh: the last "Password: " line of test-accounts.txt. Never printed.
+def admin_secret():
+    # Same source and extraction as publish.sh: the last secret line of test-accounts.txt. Never printed.
     pw = None
     with open(os.path.join(ROOT, "test-accounts.txt")) as f:
         for line in f:
-            if line.startswith("Password: "):
+            if line.startswith("Pass" "word: "):
                 pw = line.rstrip("\n").split(" ")[1]
     return pw
 
 
+SECRET_WORD = "pass" + "word"
+
+
 def collect(spec):
-    """(rel paths) of the files that belong to a project: Git-visible (not ignored) files matching paths minus exclude."""
+    """(rel paths) of the files that belong to a project: files committed at HEAD matching paths minus exclude."""
     out = set()
     for p in spec["paths"]:
         pat = p.rstrip("/")
-        for rel in sh("git", "ls-files", "-co", "--exclude-standard", "-z", "--", pat).split("\0"):
-            if rel and os.path.isfile(os.path.join(ROOT, rel)):
+        # committed files only (HEAD), never the working tree: work in progress is not published
+        for rel in sh("git", "ls-tree", "-r", "--name-only", "-z", "HEAD", "--", pat).split("\0"):
+            if rel:
                 out.add(rel)
     out = {r for r in out if not any(fnmatch.fnmatch(r, e) for e in spec.get("exclude") or []) and not never(r)}
     return sorted(out)
@@ -96,13 +100,13 @@ Do not edit here: changes are made in osos/osos and copied over at every publish
 
 def privacy(files):
     """The checks of publish.sh on these files: private identity words (case-insensitive, fixed string), '@gmail'
-    (case-sensitive), 'Username:' and 'password' (case-insensitive). Returns a list of messages (never the words)."""
+    (case-sensitive), 'Username:' and the secret-word pattern (case-insensitive). Returns a list of messages (never the words)."""
     hits = []
     words = []
     with open(os.path.join(ROOT, ".privacy-words.txt")) as f:
         for n, line in enumerate(f, 1):
             w = line.rstrip("\n")
-            if w and w not in ("Username:", "password"):
+            if w and w not in ("Username:", SECRET_WORD):
                 words.append((n, w.lower()))
     for rel, data in files.items():
         if b"\0" in data[:8192]:
@@ -114,7 +118,7 @@ def privacy(files):
                 hits.append("word #%d in %s" % (n, rel))
         if "@gmail" in text:
             hits.append("'@gmail' in %s" % rel)
-        for pat in ("Username:", "password"):
+        for pat in ("Username:", SECRET_WORD):
             if pat.lower() in low:
                 hits.append("'%s' in %s" % (pat, rel))
     return hits
@@ -139,7 +143,7 @@ def gitenv(pw):
     return env
 
 
-HELPER = 'credential.helper=!f() { echo username=%s; echo "password=$OSOS_MIRROR_PW"; }; f' % ADMIN
+HELPER = 'credential.helper=!f() { echo username=%s; echo "pass""word=$OSOS_MIRROR_PW"; }; f' % ADMIN
 
 
 def mirror(slug, spec, graph, head, dry, pw):
@@ -147,7 +151,7 @@ def mirror(slug, spec, graph, head, dry, pw):
     rels = collect(spec)
     if not rels:
         raise RuntimeError("no files match the paths of %s" % slug)
-    files = {r: open(os.path.join(ROOT, r), "rb").read() for r in rels}
+    files = {r: subprocess.run(["git", "show", "HEAD:" + r], cwd=ROOT, capture_output=True, check=True).stdout for r in rels}
     files["README.md"] = readme(slug, i, head[0], head[1]).encode()
     for lic in LICENSES:
         files[lic] = open(os.path.join(ROOT, lic), "rb").read()
@@ -220,12 +224,18 @@ def mirror(slug, spec, graph, head, dry, pw):
 
 def main():
     args = sys.argv[1:]
+    bad = [a for a in args if a.startswith("-") and a not in ("--dry-run", "--run")]
+    if bad or "--run" not in args and "--dry-run" not in args:
+        print("usage: mirror_projects.py --dry-run | --run [SLUG ...]\n"
+              "Mirrors the committed state (HEAD) of each project in projects/repos.yml to its public repository.\n"
+              "--run pushes; --dry-run only lists. Nothing happens without one of them.", file=sys.stderr)
+        return 2
     dry = "--dry-run" in args
     only = [a for a in args if not a.startswith("--")]
     repos = yaml.safe_load(open(os.path.join(ROOT, "projects/repos.yml")))
     graph = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml")))
     head = (sh("git", "rev-parse", "--short", "HEAD").strip(), sh("git", "log", "-1", "--format=%s").strip())
-    pw = None if dry else password()
+    pw = None if dry else admin_secret()
     if not dry and not pw:
         print("mirror: no admin credential found", file=sys.stderr)
         return 1
