@@ -464,6 +464,18 @@
     if (!data) return;
     cols.textContent = '';
     var vis = visibleCount(), from = Math.max(0, trail.length - vis);
+    var lk = trail[trail.length - 1].split('~'), reading = vis > 1 && trail.length > 1 && !lk[1] && lk[0] !== 'list' && !!items[lk[0]].doc;
+    cols.classList.toggle('reading', reading);
+    if (reading) {
+      from = trail.length - 1;
+      var rail = el('nav', { 'class': 'rail', 'aria-label': 'Earlier columns' });
+      trail.slice(0, -1).forEach(function (k, n) {
+        var rb = el('button', { type: 'button', text: title(k), title: 'Bring back: ' + title(k) });
+        rb.onclick = function () { go(trail.slice(0, n + 1)); };
+        rail.appendChild(rb);
+      });
+      cols.appendChild(rail);
+    }
     trail.forEach(function (key, i) {
       var p = key.split('~'), c;
       if (p[0] === 'list') c = listCol(i, p[1]);

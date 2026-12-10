@@ -291,5 +291,12 @@
   "status": "done",
   "ticket": "m4",
   "what": "paper chapters render math, tables, figures, citations in the shell"
+ },
+ {
+  "time": "2026-12-10T20:54:05+01:00",
+  "who": "builder-site",
+  "status": "done",
+  "ticket": "m4",
+  "what": "reading mode for chapter columns"
  }
 ]
