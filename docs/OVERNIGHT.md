@@ -16,6 +16,19 @@ The author is asleep. The coordinator (claude-opus-5-5) keeps working, publishes
 - Explorations log — DONE, live at https://ososcience.duckdns.org/en/explorations/ (17 explorations)
 - M1 clean-up + light/dark audit — DONE (ac7c76d, 942c98d)
 
+## Morning summary (for the author)
+
+Live at https://ososcience.duckdns.org (not indexed by search engines; 0 broken links):
+- **New site** (the reader you liked) replaced the old one; all old links work. Light/dark everywhere.
+- **Questions and answers + FAQ**: /en/questions/, /en/faq/, /en/ask/ (asking itself not open yet).
+- **Records**: one page per record; /en/decisions/ is a short index. **Explorations log**: /en/explorations/.
+- **Proposals**: six restructured into overview → explanation → details, with sourced claims.
+- **Propaganda topic**: idea timeline 1922–2023, argument trees, comparison of three models.
+- **Goal view**: /en/goal/ — accessible knowledge → 10 ways → proposals → 24 deliverables.
+- **Farsi**: frame translated; 4,484 strings (AI draft) incl. all 96 wiki topics (+ Farsi Wikipedia leads); the WLF paper kept English until your supervisor review.
+- **Trials (local)**: MediaWiki (docs/trials/mediawiki-report.md), Pol.is (trial/polis/REPORT.md), reader (trial/reader/REPORT.md).
+- **Review**: docs/NIGHT-REVIEW.md (Fable) — read first.
+
 ## Principle
 Reuse first, then fork and extend, then build new (author, 2026-12-09). If there is nothing else to do, translate.
 
