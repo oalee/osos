@@ -1,0 +1,148 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-10 00:23+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Yaml Front Matter Hash Value: title
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, no-wrap
+msgid "Explaining propaganda: explanation"
+msgstr ""
+
+#. type: Title #
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text, no-wrap
+msgid "Explaining propaganda: the problem, the idea and how it would work"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"**This page explains in plain language why the proposal exists and how it "
+"would work.** Numbers in brackets like (C1) point to the claims in the "
+"[details](explaining-propaganda-details.md).\n"
+msgstr ""
+
+#. type: Title ##
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text, no-wrap
+msgid "Why this project"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text
+msgid ""
+"The research project [Propaganda on Twitter around Woman Life "
+"Freedom](../wlf-propaganda/wlf-overview.md) finds political groups on "
+"Persian Twitter and studies how they used propaganda techniques. Its results"
+" only make sense to a reader who already knows what \"propaganda\" and a "
+"\"propaganda technique\" mean. Most readers do not, and the word is used "
+"loosely in everyday talk. That is why `wlf-propaganda` **depends on** this "
+"project in the "
+"[map](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
+"propaganda): the paper can be written without it, but it cannot be "
+"understood by everyone without it, which is the OSOS requirement (design "
+"document, section 2, principle 3)."
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text
+msgid ""
+"There is also a public reason. Teaching people to recognise propaganda has a"
+" long history: in the 1930s the Institute for Propaganda Analysis produced "
+"classroom materials that are seen as an early form of media literacy "
+"education [@hobbs2014teaching] ([DOI "
+"10.23860/jmle-6-2-5](https://doi.org/10.23860/jmle-6-2-5)). People who live "
+"under heavy state and online propaganda, as in Iran, may benefit most."
+msgstr ""
+
+#. type: Title ##
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text, no-wrap
+msgid "What \"explaining propaganda well\" means"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text
+msgid "A good explanation would:"
+msgstr ""
+
+#. type: Bullet: '1. '
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text
+msgid ""
+"**Give one clear definition and say where it comes from.** A widely used "
+"one: propaganda is \"the deliberate, systematic attempt to shape "
+"perceptions, manipulate cognitions, and direct behavior to achieve a "
+"response that furthers the desired intent of the propagandist\" "
+"[@jowett2018propaganda]. The explanation should also say that definitions "
+"differ, and that critics find this one close to some definitions of public "
+"relations."
+msgstr ""
+
+#. type: Bullet: '2. '
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text
+msgid ""
+"**Separate propaganda from persuasion, advertising and plain error.** Not "
+"every one-sided message is propaganda; intent and method matter."
+msgstr ""
+
+#. type: Bullet: '3. '
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text
+msgid ""
+"**Show techniques with real, neutral examples.** Research uses named "
+"techniques; one widely used scheme labels text fragments with eighteen of "
+"them, such as loaded language, name calling and flag-waving "
+"[@EMNLP19DaSanMartino] ([DOI "
+"10.18653/v1/D19-1565](https://doi.org/10.18653/v1/D19-1565)). Examples "
+"should come from several sides, not only from opponents of one view."
+msgstr ""
+
+#. type: Bullet: '4. '
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text
+msgid ""
+"**Be understandable without background.** Plain language first, deeper on "
+"request (design document, section 8), in English and Farsi."
+msgstr ""
+
+#. type: Bullet: '5. '
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text
+msgid ""
+"**Be honest about limits.** Spotting a technique in a sentence does not "
+"prove that the author is a propagandist, and automatic detection makes "
+"mistakes."
+msgstr ""
+
+#. type: Bullet: '6. '
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text
+msgid ""
+"**Be tested.** Readers should be able to recognise a technique in a new "
+"example afterwards, not only remember the definition."
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/explaining-propaganda-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"**Next:** the [details](explaining-propaganda-details.md): deliverables with"
+" measures, cost, risks, open questions and claims. Or go back to the "
+"[overview](explaining-propaganda.md).\n"
+msgstr ""

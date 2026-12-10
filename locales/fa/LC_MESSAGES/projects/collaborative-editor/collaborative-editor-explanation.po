@@ -1,0 +1,179 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-10 00:23+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Yaml Front Matter Hash Value: title
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, no-wrap
+msgid "Collaborative writing and review editor: explanation"
+msgstr ""
+
+#. type: Title #
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"Collaborative writing and review editor: the problem, the idea and how it "
+"would work"
+msgstr ""
+
+#. type: Plain text
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"**This page explains in plain language why the proposal exists and how it "
+"would work.** Numbers in brackets like (C1) point to the claims in the "
+"[details](collaborative-editor-details.md).\n"
+msgstr ""
+
+#. type: Title ##
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text, no-wrap
+msgid "Summary"
+msgstr ""
+
+#. type: Plain text
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid ""
+"Papers on OSOS are written and reviewed in the open, so OSOS needs a writing"
+" tool that feels like \"GitHub plus Overleaf\": easy enough for a supervisor"
+" with no technical background, but with full version history underneath. "
+"Four self-hosted open-source editors were installed side by side and tested "
+"with the same sample chapter. No editor does everything; the choice is still"
+" open."
+msgstr ""
+
+#. type: Title ##
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text, no-wrap
+msgid "Problem"
+msgstr ""
+
+#. type: Plain text
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid ""
+"Social and computer scientists write together with co-authors, supervisors "
+"and reviewers. They need to:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid ""
+"write at the same time, with citations, equations, figures and footnotes;"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid ""
+"comment on a sentence and suggest a change that the author accepts or "
+"rejects (OSOS decided that comments live inside the editor, "
+"[D-002](../../decisions.md#d-002));"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid "keep every version, and export to Git and to journal formats;"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid "write in Farsi and English, including mixed paragraphs;"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid ""
+"take part without a GitHub account ([D-003](../../decisions.md#d-003))."
+msgstr ""
+
+#. type: Plain text
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid ""
+"The author asked for an \"overleaf like ui so easy to write and collaborate,"
+" but under the hood git version controlled\" and for an unbiased comparison "
+"([Q-002](../../decisions.md#q-002)). Fidus Writer was the first candidate "
+"([D-010](../../decisions.md#d-010)), but the author was not convinced."
+msgstr ""
+
+#. type: Title ##
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text, no-wrap
+msgid "What was compared"
+msgstr ""
+
+#. type: Plain text
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid ""
+"All four ran on one home server, with the same part of Chapter 1 of the "
+"author's paper: a title, two headings, citations, a labelled equation, a "
+"footnote and a chart."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid "**Fidus Writer 4.1** (already running before the test)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid "**Nextcloud 35 with Collectives 4.8 and Text 9.0**"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid "**Docmost** (AGPL community edition)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid "**Overleaf Community Edition 6.3.4**"
+msgstr ""
+
+#. type: Title ##
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text, no-wrap
+msgid "Criteria"
+msgstr ""
+
+#. type: Plain text
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text
+msgid ""
+"Real-time editing; comments; suggestions (track changes with accept and "
+"reject); citations (BibTeX or Zotero); math; version history and restore; "
+"Word (DOCX) round trip; export to journal formats; a path into Git; Farsi "
+"right-to-left and mixed text; how hard it is for a non-technical supervisor "
+"to learn. How well each tool imported the sample was reported separately, "
+"because each tool got a different input format."
+msgstr ""
+
+#. type: Plain text
+#: projects/collaborative-editor/collaborative-editor-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"**Next:** the [details](collaborative-editor-details.md): deliverables with "
+"measures, cost, risks, open questions and claims. Or go back to the "
+"[overview](collaborative-editor.md).\n"
+msgstr ""

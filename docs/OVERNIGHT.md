@@ -2,6 +2,10 @@
 
 The author is asleep. The coordinator (claude-opus-5-5) keeps working, publishes verified steps, and records anything that needs the author below. Process: Opus plans and reviews, Sonnet builds, Fable only for the highest-level checks. English first.
 
+## Done since
+- Q&A and FAQ first slice live (/en/faq/, /en/questions/, /en/ask/) — 794693e
+- Farsi wiki leads reused from Farsi Wikipedia: 89 of 96 topics; language lists for all 96
+
 ## Running
 - MediaWiki trial — DONE: adopt for the wiki layer only, conditionally (docs/trials/mediawiki-report.md)
 - New reader is the public site — DONE (cc269fa): all old URLs 200, 0 broken, Pagefind search, light/dark, mobile menu; MediaWiki would sit behind it for editing

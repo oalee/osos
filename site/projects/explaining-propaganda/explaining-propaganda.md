@@ -9,56 +9,34 @@ options:
 
 # Explaining propaganda
 
-**Plain explanations of what propaganda is and how it works, so that anyone can follow the propaganda research and recognise the techniques themselves.**
+We want plain explanations of what propaganda is and how it works, so anyone can follow the propaganda research and spot the techniques themselves. The Woman Life Freedom study cannot be understood without them, and most readers use the word loosely. Nothing has been started yet.
 
-**Status:** idea (not started) · **Slug:** `explaining-propaganda` · **Repository:** not created yet · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=explaining-propaganda) · Funding: none yet
+**Status:** idea, not started · **Cost:** not estimated; mainly the author's time, a video would cost about \$0.21 to \$21 per finished minute
 
-This is an idea-stage proposal, open under CC-BY 4.0. It says what the project would do and what is still unknown. Nothing here has been started.
+**Slug:** `explaining-propaganda` · **Repository:** not created yet · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=explaining-propaganda) · Funding: none yet
 
-## 1. Why this project
+This is an idea-stage proposal (CC-BY 4.0), drafted by AI. It says what the project would do and what is still unknown.
 
-The research project [Propaganda on Twitter around Woman Life Freedom](../wlf-propaganda/wlf-overview.md) finds political groups on Persian Twitter and studies how they used propaganda techniques. Its results only make sense to a reader who already knows what "propaganda" and a "propaganda technique" mean. Most readers do not, and the word is used loosely in everyday talk. That is why `wlf-propaganda` **depends on** this project in the [map](https://ososcience.duckdns.org/explore/#/map?focus=explaining-propaganda): the paper can be written without it, but it cannot be understood by everyone without it, which is the OSOS requirement (design document, section 2, principle 3).
+## Deliverables at a glance
 
-There is also a public reason. Teaching people to recognise propaganda has a long history: in the 1930s the Institute for Propaganda Analysis produced classroom materials that are seen as an early form of media literacy education [@hobbs2014teaching] ([DOI 10.23860/jmle-6-2-5](https://doi.org/10.23860/jmle-6-2-5)). People who live under heavy state and online propaganda, as in Iran, may benefit most.
+- **Plain-language explainer:** a wiki article; readers without background answer 4 of 5 recognition questions
+- **Technique cards:** one short card per technique, in English and Farsi
+- **Narrated video:** 60 to 90 seconds, made with the video project's pipelines
+- **Link into the paper:** every technique named in the WLF paper links to its card
 
-## 2. What "explaining propaganda well" means
+## Read on
 
-A good explanation would:
+- **Explanation:** [the problem, the idea and how it would work](explaining-propaganda-explanation.md)
+- **Details:** [deliverables with measures, cost, risks, open questions and claims](explaining-propaganda-details.md)
 
-1. **Give one clear definition and say where it comes from.** A widely used one: propaganda is "the deliberate, systematic attempt to shape perceptions, manipulate cognitions, and direct behavior to achieve a response that furthers the desired intent of the propagandist" [@jowett2018propaganda]. The explanation should also say that definitions differ, and that critics find this one close to some definitions of public relations.
-2. **Separate propaganda from persuasion, advertising and plain error.** Not every one-sided message is propaganda; intent and method matter.
-3. **Show techniques with real, neutral examples.** Research uses named techniques; one widely used scheme labels text fragments with eighteen of them, such as loaded language, name calling and flag-waving [@EMNLP19DaSanMartino] ([DOI 10.18653/v1/D19-1565](https://doi.org/10.18653/v1/D19-1565)). Examples should come from several sides, not only from opponents of one view.
-4. **Be understandable without background.** Plain language first, deeper on request (design document, section 8), in English and Farsi.
-5. **Be honest about limits.** Spotting a technique in a sentence does not prove that the author is a propagandist, and automatic detection makes mistakes.
-6. **Be tested.** Readers should be able to recognise a technique in a new example afterwards, not only remember the definition.
+## What this rests on
 
-## 3. Possible deliverables
+Key claims (AI drafts, each with a source and counter-claims in the [details](explaining-propaganda-details.md#claims)):
 
-These are candidates; each needs a measure and a due date once the project becomes a proposal ([D-017](../../decisions.md#d-017)).
-
-| Candidate | What it is | Possible measure |
-|---|---|---|
-| Plain-language explainer | A wiki article: what propaganda is, how it differs from persuasion, the main techniques, with examples | Readers without background answer 4 of 5 recognition questions correctly |
-| Technique cards | One short card per technique, with a neutral example and a counter-example | All eighteen techniques covered, in English and Farsi |
-| Narrated video | A 60 to 90 second video made with the [Video explanations](../video-explanations/video-explanations.md) pipelines | Same learning test as the explainer |
-| Link into the paper | Every technique named in the WLF paper links to its card | No technique in the paper without a link |
-
-## 4. Cost
-
-Not estimated yet. Writing the explainer is mainly the author's time (in-kind). A video would use the costs measured by the video project, which estimates between about \$0.21 and \$21 per finished minute depending on the pipeline.
-
-## 5. Risks
-
-- **Political misuse or bias.** Examples taken only from one side would turn an explainer into propaganda itself. Examples need a balance check by a second person.
-- **Harm to people.** Real posts can identify people. Examples are paraphrased or taken from public institutional accounts, never from private individuals.
-- **Over-simplification.** A short explanation can make people see propaganda everywhere. The explainer says what the techniques do not prove.
-
-## 6. Open questions
-
-- Which definition, or which combination of definitions, should OSOS use? Not recorded.
-- Which examples are fair and safe to use, especially for Farsi readers? Not recorded.
-- Who reviews the explainer: a propaganda researcher, a media-literacy teacher, or both? Not recorded.
-- How is "understood" measured without collecting personal data? Related to the learning pilot of the video project.
+- **C1** A widely used definition: propaganda is the deliberate, systematic attempt to shape perceptions and direct behaviour for the propagandist's intent.
+- **C2** Teaching people to recognise propaganda has a long history, from the 1930s Institute for Propaganda Analysis.
+- **C3** Research uses named techniques; one widely used scheme labels text with eighteen of them.
+- **C4** Short videos that explain manipulation techniques improved people's recognition of them.
 
 **Related projects:** supports [Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md); supported by [Video explanations](../video-explanations/video-explanations.md).
 

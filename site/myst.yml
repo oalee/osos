@@ -63,20 +63,34 @@ project:
         - title: "Video explanations with AI (proposal)"
           hidden: true
           file: projects/video-explanations/video-explanations.md
+          children:
+            - file: projects/video-explanations/video-explanations-explanation.md
+            - file: projects/video-explanations/video-explanations-details.md
         - title: "Collaborative writing and review editor"
           hidden: true
           file: projects/collaborative-editor/collaborative-editor.md
+          children:
+            - file: projects/collaborative-editor/collaborative-editor-explanation.md
+            - file: projects/collaborative-editor/collaborative-editor-details.md
         - title: "Explaining propaganda (idea)"
           hidden: true
           file: projects/explaining-propaganda/explaining-propaganda.md
+          children:
+            - file: projects/explaining-propaganda/explaining-propaganda-explanation.md
+            - file: projects/explaining-propaganda/explaining-propaganda-details.md
         - title: "Proposals"
           hidden: true
           children:
             - title: "Research methodology for the WLF dataset"
               file: proposals/wlf-research-methodology.md
               children:
+                - file: proposals/wlf-research-methodology-explanation.md
+                - file: proposals/wlf-research-methodology-details.md
                 - title: "Label the WLF tweet dataset"
                   file: proposals/wlf-labelling.md
+                  children:
+                    - file: proposals/wlf-labelling-explanation.md
+                    - file: proposals/wlf-labelling-details.md
             - title: "Import scientific knowledge from Wikipedia"
               file: proposals/wiki-import/wiki-import.md
               children:
@@ -84,6 +98,9 @@ project:
                 - file: proposals/wiki-import/wiki-import-details.md
             - title: "Digital democracy under dictatorship: Iran"
               file: proposals/digital-democracy-iran.md
+              children:
+                - file: proposals/digital-democracy-iran-explanation.md
+                - file: proposals/digital-democracy-iran-details.md
     - title: "Wiki"
       file: wiki.md
       children:

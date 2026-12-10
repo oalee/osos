@@ -1,0 +1,343 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-10 00:23+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Yaml Front Matter Hash Value: title
+#: proposals/wlf-labelling-explanation.md
+#, no-wrap
+msgid "Label the WLF tweet dataset: explanation"
+msgstr ""
+
+#. type: Title #
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"Label the WLF tweet dataset: the problem, the idea and how it would work"
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"**This page explains in plain language why the proposal exists and how it "
+"would work.** Numbers in brackets like (C1) point to the claims in the "
+"[details](wlf-labelling-details.md).\n"
+msgstr ""
+
+#. type: Title ##
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid "Summary"
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"No tweet in the Woman Life Freedom dataset has a human label ([wlf-"
+"propaganda/P-001](../decisions.md#wlf-propaganda-p-001)). The author wrote: "
+"\"I could then have a proposal to label data, cost x, as part of a "
+"methodology proposal to conduct research on dataset\". This proposal labels "
+"a stratified sample of 3,000 tweets, three times each, after a 300-tweet "
+"pilot. It compares four ways to get the labels and gives their costs."
+msgstr ""
+
+#. type: Title ##
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid "Why labels are needed"
+msgstr ""
+
+#. type: Bullet: '- '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"To check the thesis's hashtag-based group labels against the tweets "
+"themselves (research question M2 of the [methodology](wlf-research-"
+"methodology.md))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid "To measure persuasion techniques in tweets, not only in hashtags (M3)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"To test models on real Persian tweets (M5). The thesis tested models only on"
+" news paragraphs in six European languages ([Method](../projects/wlf-"
+"propaganda/wlf-method.md))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"An earlier attempt labelled about 350 tweets in three weeks with a ChatGPT-"
+"assisted tool and was dropped, because several labellers must agree and "
+"there were not enough resources ([Method](../projects/wlf-propaganda/wlf-"
+"method.md))."
+msgstr ""
+
+#. type: Title ##
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid "Annotation scheme"
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"Each tweet gets three layers. Layer 2 uses the taxonomy the thesis already "
+"uses, so results can be compared with its Chapter 6."
+msgstr ""
+
+#. type: Bullet: '1. '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"**Stance and group.** Which group the tweet supports, if any: Islamic "
+"Republic, Monarchy, MEK, other, none, or unclear. These are the groups found"
+" in the thesis ([Chapter 7](../projects/wlf-propaganda/wlf-"
+"paper-7-discussion.md))."
+msgstr ""
+
+#. type: Bullet: '2. '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"**Persuasion techniques.** Any of the 23 techniques of SemEval-2023 Task 3, "
+"in six groups: attack on reputation, justification, simplification, "
+"distraction, call, and manipulative wording [@piskorski-etal-2023-semeval]. "
+"The detailed definitions are the published guidelines [@JRC132862]. A tweet "
+"can have several techniques or none. The thesis also found \"Appeal to "
+"Time\" and \"Repetition\" in hashtags; both are in the taxonomy."
+msgstr ""
+
+#. type: Bullet: '3. '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"**Targets (optional).** Who is shown positively, who negatively, and the aim"
+" of the message, as in the thesis's proposed annotation for explanations "
+"([Chapter 6](../projects/wlf-propaganda/wlf-paper-6-explaining-"
+"persuasion.md))."
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"A short guideline in Persian and English, with examples, is written in the "
+"pilot and versioned in Git."
+msgstr ""
+
+#. type: Title ##
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid "Sample"
+msgstr ""
+
+#. type: Bullet: '- '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"**Pilot:** 300 tweets, to test the guideline and measure the time per tweet."
+msgstr ""
+
+#. type: Bullet: '- '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"**Main set:** 3,000 tweets, stratified by group (from the thesis's "
+"assignment, plus unaffiliated users) and by period (before and after 14 "
+"September 2022). Rare techniques will still be rare; 3,000 is a budget "
+"choice, not a statistical target. Agreement is measured per technique, so "
+"the report shows which techniques have enough examples."
+msgstr ""
+
+#. type: Bullet: '- '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid "**Three annotators per tweet.** Disagreements go to an adjudicator."
+msgstr ""
+
+#. type: Title ##
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid "Who labels: options"
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"Annotators must read Persian fluently, including slang, sarcasm and "
+"political references. The thesis notes, for example, a sarcastic slogan that"
+" calls for executing protesters ([Chapter 5](../projects/wlf-propaganda/wlf-"
+"paper-5-propaganda-analysis.md))."
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid "| Option | Strengths | Risks |\n"
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"| **A. Trained students** (Persian native speakers, social science or "
+"linguistics), paid as university student assistants, with an expert "
+"adjudicator | Can be trained and kept for the whole project; good for "
+"agreement | Recruiting enough Persian speakers at one university |\n"
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"| **B. Freelance experts** (translators or Iran specialists) | Strong "
+"language and context knowledge | Hard to verify skills; rates vary widely; "
+"less control over safety |\n"
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"| **C. Crowd platform** (Prolific; Amazon Mechanical Turk closed on 30 "
+"September 2026 according to its own [pricing "
+"page](https://www.mturk.com/pricing), checked 2026-12-09) | Fast | Unknown "
+"number of Persian speakers; little training; tweets leave the project's "
+"control; workers' locations and safety unknown |\n"
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"| **D. AI pre-labelling** with human review | Cheap per tweet; consistent | "
+"Errors in Persian; may anchor annotators to its answer; sends data to a "
+"company unless run locally |\n"
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"**Safety for annotators.** Annotators work under pseudonyms and see "
+"pseudonymised tweets. Nobody inside Iran is recruited for this work, because"
+" handling opposition and state content could put them at risk. Annotators "
+"are told about violent and abusive content before they start and can stop at"
+" any time.\n"
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"**Recommendation:** A for the gold-standard labels, with D tested against "
+"them. C only for a non-sensitive pilot of the guideline, if at all.\n"
+msgstr ""
+
+#. type: Title ##
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid "Agreement"
+msgstr ""
+
+#. type: Bullet: '- '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"Krippendorff's alpha per layer and per technique, with each technique "
+"treated as a yes/no decision. A review of agreement measures in "
+"computational linguistics recommends reporting chance-corrected coefficients"
+" and discusses thresholds [@artstein2008inter]."
+msgstr ""
+
+#. type: Bullet: '- '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"Planned thresholds, to be fixed in the pre-registration: alpha of at least "
+"0.8 counts as reliable; 0.67 to 0.8 is reported as tentative; below 0.67 the"
+" technique is not used for conclusions."
+msgstr ""
+
+#. type: Bullet: '- '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"After the pilot, the guideline is revised once and the pilot tweets are re-"
+"labelled."
+msgstr ""
+
+#. type: Title ##
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid "AI pre-labelling (option D)"
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"A large language model gets the guideline and a tweet and proposes labels "
+"with a one-line reason. Annotators then see either the proposal or nothing."
+msgstr ""
+
+#. type: Bullet: '- '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"**Validation:** 1,000 of the 3,000 tweets are labelled without the AI "
+"proposal (blind). The AI's labels are compared with these human labels (F1 "
+"per technique, and alpha as if the AI were a fourth annotator)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"**Anchoring check:** compare agreement with the AI on blind and AI-assisted "
+"tweets. If annotators agree with the AI much more when they see its "
+"proposal, the AI is steering them. The thesis discusses research that found "
+"this kind of influence in AI-assisted annotation ([Chapter "
+"6](../projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text
+msgid ""
+"**Data protection:** a commercial API is used only after the ethics and "
+"legal checks in the [methodology](wlf-research-methodology.md). The "
+"alternative is an open-weight model run locally; its cost is GPU time, not "
+"estimated here."
+msgstr ""
+
+#. type: Plain text
+#: proposals/wlf-labelling-explanation.md
+#, markdown-text, no-wrap
+msgid ""
+"**Next:** the [details](wlf-labelling-details.md): deliverables with "
+"measures, cost, risks, open questions and claims. Or go back to the "
+"[overview](wlf-labelling.md).\n"
+msgstr ""

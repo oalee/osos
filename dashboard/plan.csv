@@ -52,5 +52,6 @@ z1,6 Overnight,New reader is the public site (Astro over MyST content),Done,"All
 z2,6 Overnight,Clean-up M1 and light/dark for every surface,Done,Contrast passes in both themes
 z3,6 Overnight,"Trials: MediaWiki, custom reader, Pol.is",Done,Reports in docs/trials and trial/; public editing awaits author
 z4,6 Overnight,Explorations log,Done,17 explorations live
-z5,6 Overnight,"Questions and answers, and FAQ: first slice",In progress,Static Q&A and FAQ pages from records; no public sending yet
-z6,6 Overnight,"Translations: reuse Wikipedia language versions, then AI pipeline",To do,English first
+z5,6 Overnight,"Questions and answers, and FAQ: first slice",Done,"9 questions, FAQ of 5, Common questions on topics"
+z6,6 Overnight,"Translations: reuse Wikipedia language versions, then AI pipeline",In progress,Farsi Wikipedia leads on 89 of 96 topics; AI pipeline next
+z7,6 Overnight,"Proposals as overview, explanation, details with claims",In progress,"video, collaborative editor, propaganda, WLF and Iran proposals"
