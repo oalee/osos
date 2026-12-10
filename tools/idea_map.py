@@ -814,7 +814,7 @@ def node_url(n):
     if n["type"] == "question":
         return "/en/questions/%s/" % n["qa_slug"]
     if n["type"] == "record":
-        return "/en/decisions/#" + n["anchor"]
+        return "/en/records/%s/" % n["id"]          # one page per record (docs/UX.md M2); /en/decisions/ is the index
     if n["type"] == "exploration":
         return "/en/explorations/#" + n["anchor"]
     if n["type"] == "topic":

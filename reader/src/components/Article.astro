@@ -82,7 +82,7 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
       </details> : <a class="btn" href={histHref}>{T.history}</a>}
       {records.length > 0 && <details class="menu">
         <summary class="btn" title={T.qd}>{T.recordsAbout} ({records.length}) ▾</summary>
-        <ul>{records.map((r) => <li><a href={`/${lang}/decisions/#${r.anchor}`}><strong dir="ltr">{r.id}</strong><span dir="auto">{(r.title && (r.title[lang] || r.title.en)) || ''}</span></a></li>)}
+        <ul>{records.map((r) => <li><a href={`/${lang}/records/osos/${r.id}/`}><strong dir="ltr">{r.id}</strong><span dir="auto">{(r.title && (r.title[lang] || r.title.en)) || ''}</span></a></li>)}
           <li><a href={`/${lang}/decisions/`}>{T.qd}</a></li></ul>
       </details>}
       <a class="btn langsw" href={`/${other}${path}`} hreflang={other} lang={other} rel="alternate" data-lang-switch title={T.langSwitchLabel}>文A {T.langSwitch}</a>

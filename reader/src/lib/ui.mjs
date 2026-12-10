@@ -28,6 +28,18 @@ const en = {
   readingNoVersion: 'This item has no {d} version yet. Showing {s}.', readingFromLink: 'Shown at {s}{l} because the link asked for it. ', useMine: 'use my setting ({d})', shortLabel: ', short',
   moreHistory: 'Full history',
   kinds: null, groups: null, titles: {},
+  rec: {
+    kind: { Q: 'Question', P: 'Problem', I: 'Idea', D: 'Decision' },
+    aud: { general: 'General', feature: 'Feature', technical: 'Technical' },
+    history: 'History', map: 'Map', index: 'All records', qaPage: 'Read as a question page', date: 'Date',
+    answers: 'Answers', answeredBy: 'Answered by', pairHead: 'Question and answer', related: 'Related records', otherRelated: 'Also connected to',
+    record: 'The record', prov: 'Where this record comes from', claimLink: 'Link to this claim',
+    provText: 'Written with AI ({m}). Not reviewed by a person.', source: 'The record is one entry of site/decisions.md in Git:', sourceLink: 'history of the file',
+    idPrefix: 'Record ID', scopeLabel: 'Project', technical: 'Technical record: how the platform is built.', crumb: 'Decisions and questions',
+    ix: { h1: 'Ideas, questions and decisions', intro: 'The public record of what OSOS has asked, decided and tried. Each record has its own page with its claim, options, reasons with sources, how it was decided and its history. Kinds: Q question, P problem, I idea, D decision.',
+      search: 'Search records (try D-023)', kind: 'Kind', status: 'Status', scope: 'Project', all: 'All', tech: 'Show technical records (how it is built)', shown: '{n} of {m} records shown', none: 'No record matches. Clear a filter or try a shorter word.',
+      expl: 'Explorations: what we tried', explDesc: 'What was tried, what came of it and what was dropped.', explAll: 'All explorations', sup: 'Records that were replaced or retired stay on record and in Git.', noteTesting: 'Nothing here has been checked by a person unless a record says so.', filters: 'Search and filters' },
+  },
 };
 import faJson from '../i18n/fa.json';
 const { _meta, ...fa } = faJson;   // Farsi UI strings: reader/src/i18n/fa.json (AI draft, claude-sonnet-5-5)

@@ -1,0 +1,11 @@
+---
+import RecordPage from '../../../components/RecordPage.astro';
+import { recordList, LANGS } from '../../../lib/data.mjs';
+export function getStaticPaths() {
+  const out = [];
+  for (const lang of LANGS) for (const r of recordList) out.push({ params: { lang, id: r.id }, props: { lang, r } });
+  return out;
+}
+const { lang, r } = Astro.props;
+---
+<RecordPage r={r} lang={lang} />

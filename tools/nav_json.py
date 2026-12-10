@@ -113,7 +113,7 @@ def main(dist):
         ents = []
         for rid in by_page.get(slug, []):
             r = en_recs[rid]
-            ents.append({"id": rid, "anchor": r["anchor"],
+            ents.append({"id": rid, "anchor": r["anchor"], "url": "/en/records/osos/%s/" % rid,
                          "title": {"en": r["title"], "fa": fa_recs.get(rid, r)["title"]}})
         nav[slug] = {"path": path, "project": project,
                      "crumbs": {"en": en[slug][1], "fa": fa.get(slug, en[slug])[1]},

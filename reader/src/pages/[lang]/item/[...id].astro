@@ -1,13 +1,17 @@
 ---
 import Article from '../../../components/Article.astro';
-import { itemPages, LANGS, byId } from '../../../lib/data.mjs';
+import { itemPages, items, recHref, LANGS, byId } from '../../../lib/data.mjs';
 export function getStaticPaths() {
   const out = [];
   for (const lang of LANGS) for (const it of itemPages) out.push({ params: { lang, id: it.id }, props: { lang, id: it.id } });
+  for (const lang of LANGS) for (const it of items) if (it.type === 'record') out.push({ params: { lang, id: it.id }, props: { lang, id: it.id } });   // old URL of a record: forwards to its page
   return out;
 }
 const { lang, id } = Astro.props;
 const it = byId.get(id);
-const p = { title: it.title, desc: it.summary || it.definition || '', versions: it.versions, caps: it.kind === 'topic' ? { plain: 'Definition', expert: 'Source' } : { plain: 'Summary', standard: 'More detail', expert: 'Sources and detail' }, lead: '', main: '', testing: '', provHtml: '', refsHtml: '', footnotes: '', fm: {}, headings: [] };
+const isRec = it.type === 'record';
+const p = isRec ? null : { title: it.title, desc: it.summary || it.definition || '', versions: it.versions, caps: it.kind === 'topic' ? { plain: 'Definition', expert: 'Source' } : { plain: 'Summary', standard: 'More detail', expert: 'Sources and detail' }, lead: '', main: '', testing: '', provHtml: '', refsHtml: '', footnotes: '', fm: {}, headings: [] };
 ---
-<Article p={p} it={it} lang={lang} slug={null} path={`/item/${id}/`} />
+{isRec
+  ? <html lang={lang}><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0; url=${recHref(id, lang)}`} /><link rel="canonical" href={recHref(id, lang)} /><meta name="robots" content="noindex" /><title>{it.title}</title></head><body><p><a href={recHref(id, lang)}>{it.title}</a></p></body></html>
+  : <Article p={p} it={it} lang={lang} slug={null} path={`/item/${id}/`} />}

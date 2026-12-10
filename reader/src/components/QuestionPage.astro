@@ -3,7 +3,7 @@
 // "Challenge this claim", related items. Same template for site/qa questions and for decision-answered questions (osos/Q-001).
 import Base from '../layouts/Base.astro';
 import QaBits from './QaBits.astro';
-import { byId, hrefOf, KIND_LABEL, QTYPE_LABEL, EXPLORE, stats, SITE } from '../lib/data.mjs';
+import { byId, hrefOf, recHref, KIND_LABEL, QTYPE_LABEL, EXPLORE, stats, SITE } from '../lib/data.mjs';
 const { q, lang = 'en' } = Astro.props;
 const fa = lang === 'fa';
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -13,7 +13,7 @@ const about = (q.asks_about || []).map((id) => byId.get(id)).filter(Boolean);
 const self = byId.get(q.id);
 const answeredBy = q.answered_by ? byId.get(q.answered_by) : null;
 const L = (p) => (p ? `/${lang}/${p}/` : `/${lang}/`);
-const decisionHref = answeredBy ? `/${lang}/decisions/#${(answeredBy.anchor || '').toLowerCase()}` : null;
+const decisionHref = answeredBy ? recHref(answeredBy.id, lang) : null;
 ---
 <Base title={q.title} lang={lang} desc={(q.short || '').slice(0, 160)} place="records" slug="questions" path={`/questions/${q.slug}/`}>
   <main id="main" data-pagefind-body data-item={q.id}>

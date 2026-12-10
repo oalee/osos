@@ -1,0 +1,90 @@
+---
+// /decisions/ is the index of records (docs/UX.md M2): short intro, search and filters, one compact row per record linking its own page.
+// Works without scripts (every record is listed with a link). Old anchors (#d-012) are sent to the record page by a small script.
+import Base from '../../../layouts/Base.astro';
+import { recordList, recHref, byId, LANGS, pageTitle } from '../../../lib/data.mjs';
+import { ui } from '../../../lib/ui.mjs';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang }, props: { lang } })); }
+const { lang } = Astro.props;
+const T = ui(lang), R = T.rec, X = R.ix;
+const fa = lang === 'fa';
+const L = (p) => `/${lang}/${p}/`;
+const scopes = [...new Set(recordList.map((r) => r.scope))].sort((a, b) => (a === 'osos' ? -1 : b === 'osos' ? 1 : a.localeCompare(b)));
+const scopeTitle = (s) => (s === 'osos' ? 'OSOS' : byId.get(s)?.title || s);
+const norm = (t) => t.toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, '');
+const kinds = ['Q', 'P', 'I', 'D'];
+const statuses = [...new Set(recordList.map((r) => r.status))].sort();
+const anchorMap = Object.fromEntries(recordList.map((r) => [r.anchor, recHref(r.id, lang)]));
+const nTech = recordList.filter((r) => r.audience === 'technical').length;
+const title = pageTitle('decisions', lang);
+---
+<Base title={title} lang={lang} desc={X.intro.slice(0, 160)} place="records" slug="decisions" path="/decisions/">
+  <main id="main" data-pagefind-body>
+    <span hidden data-pagefind-filter="kind:page"></span><span hidden data-pagefind-meta={`title:${title}`}></span>
+    <div lang={fa ? 'en' : undefined} dir={fa ? 'ltr' : undefined} style={fa ? 'text-align:left' : ''}>
+    {fa && <p class="notice" role="status"><span lang="fa" dir="rtl">این بخش هنوز ترجمه نشده است</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
+    <h1>{fa ? X.h1 : 'Ideas, questions and decisions'}</h1>
+    <p class="ixintro">{X.intro} <a href="#expl">{X.expl}</a></p>
+    <p class="testnote">{X.noteTesting}</p>
+
+    <form class="ixfilter" id="ixf" role="search" aria-label={X.filters} onsubmit="return false" data-pagefind-ignore>
+      <label class="sr" for="ixq">{X.search}</label>
+      <input id="ixq" type="search" placeholder={X.search} autocomplete="off" />
+      <div class="ixsel">
+        <label>{X.kind}<select id="ixk"><option value="">{X.all}</option>{kinds.map((k) => <option value={k}>{k} {R.kind[k]}</option>)}</select></label>
+        <label>{X.status}<select id="ixs"><option value="">{X.all}</option>{statuses.map((s) => <option value={s}>{s}</option>)}</select></label>
+        <label>{X.scope}<select id="ixp"><option value="">{X.all}</option>{scopes.map((s) => <option value={s}>{scopeTitle(s)}</option>)}</select></label>
+      </div>
+      <label class="ixtech"><input type="checkbox" id="ixt" /> {X.tech} ({nTech})</label>
+      <p class="more" id="ixn" role="status" aria-live="polite">{recordList.length} {fa ? '' : 'records'}</p>
+    </form>
+
+    {scopes.map((s) => <section class="ixgrp" id={`project-${s}`} data-scope-sec={s}>
+      <h2>{scopeTitle(s)}</h2>
+      <ul class="ixlist">
+        {recordList.filter((r) => r.scope === s).map((r) => <li class="ixrow" data-aud={r.audience} data-kind={r.letter} data-status={r.status} data-scope={r.scope} data-q={norm(`${r.id} ${r.display_id} ${r.title} ${r.summary}`)}>
+          <a href={recHref(r.id, lang)}><span class="rid" dir="ltr">{r.id.split('/')[1]}</span> <b>{r.title}</b></a>
+          <span class="ixm"><span class={`rbadge ${/^(accepted|answered|done|decided)/.test(r.status) ? 'ok' : /^(open|proposed|drafted)/.test(r.status) ? 'open' : 'other'}`}>{r.status}</span> <span class="more"><time datetime={r.date}>{r.date}</time></span>{r.audience === 'technical' && <span class="abadge technical">{R.aud.technical}</span>}</span>
+          <span class="ixs more">{r.summary}</span>
+        </li>)}
+      </ul>
+    </section>)}
+    <p class="more" id="ixnone" hidden>{X.none}</p>
+
+    <section id="expl" class="ixexpl" data-pagefind-ignore>
+      <h2>{X.expl}</h2>
+      <p>{X.explDesc} <a href={L('explorations')}>{X.explAll}</a></p>
+      <p class="more">{X.sup}</p>
+    </section>
+    <span id="explorations-log"></span>
+    </div>
+  </main>
+  <script is:inline define:vars={{ anchorMap, nTotal: recordList.length, shownTpl: X.shown, fa }}>
+    (function () {
+      var h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase();
+      if (h && anchorMap[h]) { location.replace(anchorMap[h]); return; }
+      var $ = function (i) { return document.getElementById(i); };
+      var rows = [].slice.call(document.querySelectorAll('.ixrow')), secs = [].slice.call(document.querySelectorAll('.ixgrp'));
+      var q = $('ixq'), k = $('ixk'), s = $('ixs'), p = $('ixp'), t = $('ixt'), n = $('ixn'), none = $('ixnone');
+      var norm = function (x) { return x.toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, ''); };
+      var apply = function () {
+        var qq = norm(q.value), shown = 0;
+        rows.forEach(function (r) {
+          var d = r.dataset, ok = (!qq || d.q.indexOf(qq) >= 0) && (!k.value || d.kind === k.value) && (!s.value || d.status === s.value) && (!p.value || d.scope === p.value) && (t.checked || d.aud !== 'technical' || (qq && d.q.indexOf(qq) >= 0 && /^[a-z]\d/.test(qq)));
+          r.hidden = !ok; if (ok) shown++;
+        });
+        secs.forEach(function (c) { c.hidden = !c.querySelector('.ixrow:not([hidden])'); });
+        none.hidden = shown > 0;
+        n.textContent = shownTpl.replace('{n}', shown).replace('{m}', nTotal);
+        try { var u = new URL(location.href); u.hash = ''; var sp = new URLSearchParams(); if (q.value) sp.set('q', q.value); if (k.value) sp.set('kind', k.value); if (s.value) sp.set('status', s.value); if (p.value) sp.set('scope', p.value); if (t.checked) sp.set('tech', '1'); history.replaceState(null, '', location.pathname + (sp.toString() ? '?' + sp : '') + location.hash); } catch (e) {}
+      };
+      var sp = new URLSearchParams(location.search);
+      q.value = sp.get('q') || ''; k.value = sp.get('kind') || ''; s.value = sp.get('status') || ''; p.value = sp.get('scope') || ''; t.checked = sp.get('tech') === '1';
+      if (h === 'project-osos-engineering') { t.checked = true; }
+      [q, k, s, p, t].forEach(function (e) { e.addEventListener('input', apply); e.addEventListener('change', apply); });
+      apply();
+      if (h === 'project-osos-engineering') { var el = $('project-osos'); if (el) el.scrollIntoView(); }
+    })();
+    window.addEventListener('hashchange', function () { var h = decodeURIComponent(location.hash.slice(1)).toLowerCase(); if (anchorMap[h]) location.replace(anchorMap[h]); });
+  </script>
+</Base>

@@ -161,7 +161,7 @@
    "title": "Which method defines audience levels?",
    "anchor": "q-001",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-001"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-001/"
   },
   {
    "id": "osos/Q-003",
@@ -173,7 +173,7 @@
    "title": "Citations",
    "anchor": "q-003",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-003"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-003/"
   },
   {
    "id": "osos/Q-004",
@@ -185,7 +185,7 @@
    "title": "Authorship rule",
    "anchor": "q-004",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-004"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-004/"
   },
   {
    "id": "osos/Q-005",
@@ -197,7 +197,7 @@
    "title": "Journal policy",
    "anchor": "q-005",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-005"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-005/"
   },
   {
    "id": "osos/Q-007",
@@ -209,7 +209,7 @@
    "title": "Identity",
    "anchor": "q-007",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-007"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-007/"
   },
   {
    "id": "osos/Q-009",
@@ -221,7 +221,7 @@
    "title": "Certainty ratings",
    "anchor": "q-009",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-009"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-009/"
   },
   {
    "id": "osos/Q-010",
@@ -233,7 +233,7 @@
    "title": "Name",
    "anchor": "q-010",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-010"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-010/"
   },
   {
    "id": "osos/Q-011",
@@ -245,7 +245,7 @@
    "title": "How is content verified before it counts as reviewed?",
    "anchor": "q-011",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-011"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-011/"
   },
   {
    "id": "osos/Q-012",
@@ -257,7 +257,7 @@
    "title": "How is OSOS governed democratically?",
    "anchor": "q-012",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-012"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-012/"
   },
   {
    "id": "osos/Q-013",
@@ -269,7 +269,7 @@
    "title": "How can anyone be heard or propose an idea while sign-up is closed?",
    "anchor": "q-013",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-013"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-013/"
   },
   {
    "id": "osos/Q-014",
@@ -281,7 +281,7 @@
    "title": "How are outside video pipelines and hand-made videos evaluated and credited?",
    "anchor": "q-014",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-014"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-014/"
   },
   {
    "id": "osos/Q-015",
@@ -293,7 +293,7 @@
    "title": "Is the shared-cost rule fair?",
    "anchor": "q-015",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-015"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-015/"
   },
   {
    "id": "osos/Q-016",
@@ -305,7 +305,7 @@
    "title": "Which text-to-speech gives acceptable Farsi narration?",
    "anchor": "q-016",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-016"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-016/"
   },
   {
    "id": "osos/P-004",
@@ -317,7 +317,7 @@
    "title": "Level-tab explainers and the Learn view are bad UX",
    "anchor": "p-004",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#p-004"
+   "url": "https://ososcience.duckdns.org/en/records/osos/P-004/"
   },
   {
    "id": "osos/P-005",
@@ -329,7 +329,7 @@
    "title": "Explanations need narrated video",
    "anchor": "p-005",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#p-005"
+   "url": "https://ososcience.duckdns.org/en/records/osos/P-005/"
   },
   {
    "id": "osos/P-006",
@@ -341,7 +341,7 @@
    "title": "The sidebar project list does not make sense",
    "anchor": "p-006",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#p-006"
+   "url": "https://ososcience.duckdns.org/en/records/osos/P-006/"
   },
   {
    "id": "osos/P-007",
@@ -353,7 +353,7 @@
    "title": "Static SVG idea maps are not interactive",
    "anchor": "p-007",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#p-007"
+   "url": "https://ososcience.duckdns.org/en/records/osos/P-007/"
   },
   {
    "id": "osos/I-002",
@@ -365,7 +365,7 @@
    "title": "Questions, ideas and decisions with version history for everything",
    "anchor": "i-002",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-002"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-002/"
   },
   {
    "id": "osos/I-003",
@@ -377,7 +377,7 @@
    "title": "Pol.is-style deliberation",
    "anchor": "i-003",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-003"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-003/"
   },
   {
    "id": "osos/I-004",
@@ -389,7 +389,7 @@
    "title": "A history of what we know, with certainty levels",
    "anchor": "i-004",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-004"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-004/"
   },
   {
    "id": "osos/I-005",
@@ -401,7 +401,7 @@
    "title": "Verification process",
    "anchor": "i-005",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-005"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-005/"
   },
   {
    "id": "osos/I-006",
@@ -413,7 +413,7 @@
    "title": "Living knowledge",
    "anchor": "i-006",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-006"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-006/"
   },
   {
    "id": "osos/I-007",
@@ -425,7 +425,7 @@
    "title": "Deliberative digital democracy: research and development",
    "anchor": "i-007",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-007"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-007/"
   },
   {
    "id": "osos/I-008",
@@ -437,7 +437,7 @@
    "title": "A constitution: professional legal text plus a plain version",
    "anchor": "i-008",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-008"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-008/"
   },
   {
    "id": "osos/I-009",
@@ -449,7 +449,7 @@
    "title": "Democratic social media, ranked for civic solutions and common ground",
    "anchor": "i-009",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-009"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-009/"
   },
   {
    "id": "osos/I-010",
@@ -461,7 +461,7 @@
    "title": "Idea map",
    "anchor": "i-010",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-010"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-010/"
   },
   {
    "id": "osos/I-011",
@@ -473,7 +473,7 @@
    "title": "Funding through an outside fiscal host with a public ledger",
    "anchor": "i-011",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-011"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-011/"
   },
   {
    "id": "osos/I-012",
@@ -485,7 +485,7 @@
    "title": "Pol.is-style discussion attached to each problem, idea or question",
    "anchor": "i-012",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-012"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-012/"
   },
   {
    "id": "osos/I-013",
@@ -497,7 +497,7 @@
    "title": "Anyone can write a proposal with an easy guided form (no expertise needed)",
    "anchor": "i-013",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-013"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-013/"
   },
   {
    "id": "osos/D-001",
@@ -509,7 +509,7 @@
    "title": "Interim audience levels",
    "anchor": "d-001",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-001"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-001/"
   },
   {
    "id": "osos/D-002",
@@ -521,7 +521,7 @@
    "title": "Comments live inside the writing editor",
    "anchor": "d-002",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-002"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-002/"
   },
   {
    "id": "osos/D-003",
@@ -533,7 +533,7 @@
    "title": "No GitHub account needed to take part (email or ORCID planned)",
    "anchor": "d-003",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-003"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-003/"
   },
   {
    "id": "osos/D-004",
@@ -545,7 +545,7 @@
    "title": "Platform first; project #0 is OSOS itself",
    "anchor": "d-004",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-004"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-004/"
   },
   {
    "id": "osos/D-007",
@@ -557,7 +557,7 @@
    "title": "Levels × artifacts grid replaces the six layers",
    "anchor": "d-007",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-007"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-007/"
   },
   {
    "id": "osos/D-011",
@@ -569,7 +569,7 @@
    "title": "Retire the level-tab explainers and the Learn view",
    "anchor": "d-011",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-011"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-011/"
   },
   {
    "id": "osos/D-012",
@@ -581,7 +581,7 @@
    "title": "Images only when they enhance learning",
    "anchor": "d-012",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-012"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-012/"
   },
   {
    "id": "osos/D-013",
@@ -593,7 +593,7 @@
    "title": "Idea map from a graph file in Git",
    "anchor": "d-013",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-013"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-013/"
   },
   {
    "id": "osos/D-014",
@@ -605,7 +605,7 @@
    "title": "Projects are peers with typed relations and stable slugs",
    "anchor": "d-014",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-014"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-014/"
   },
   {
    "id": "osos/D-015",
@@ -617,7 +617,7 @@
    "title": "Navigation and three views: read, source and history, paper",
    "anchor": "d-015",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-015"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-015/"
   },
   {
    "id": "osos/D-016",
@@ -629,7 +629,7 @@
    "title": "Technical records are scoped to their project",
    "anchor": "d-016",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-016"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-016/"
   },
   {
    "id": "osos/D-017",
@@ -641,7 +641,7 @@
    "title": "Every project has its own Git repository, proposal and measurable deliverables",
    "anchor": "d-017",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-017"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-017/"
   },
   {
    "id": "osos/D-018",
@@ -653,7 +653,7 @@
    "title": "Open finances per project",
    "anchor": "d-018",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-018"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-018/"
   },
   {
    "id": "osos/D-019",
@@ -665,7 +665,7 @@
    "title": "Public visual views built from Git at publish",
    "anchor": "d-019",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-019"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-019/"
   },
   {
    "id": "osos/D-020",
@@ -677,7 +677,7 @@
    "title": "A living design document in Git",
    "anchor": "d-020",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-020"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-020/"
   },
   {
    "id": "osos/D-021",
@@ -689,7 +689,7 @@
    "title": "English first, Farsi when the author asks",
    "anchor": "d-021",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-021"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-021/"
   },
   {
    "id": "osos/D-022",
@@ -701,7 +701,7 @@
    "title": "Explain from the basics: science, open science, open source, then both",
    "anchor": "d-022",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-022"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-022/"
   },
   {
    "id": "osos/D-023",
@@ -713,7 +713,7 @@
    "title": "Exploring happens in a separate interactive app, OSOS Explorer",
    "anchor": "d-023",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-023"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-023/"
   },
   {
    "id": "osos/D-024",
@@ -725,7 +725,7 @@
    "title": "System architecture as connected layers",
    "anchor": "d-024",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-024"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-024/"
   },
   {
    "id": "osos/I-014",
@@ -737,7 +737,7 @@
    "title": "Watch ideas progress: a timeline over versions in the map",
    "anchor": "i-014",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-014"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-014/"
   },
   {
    "id": "osos/I-015",
@@ -749,7 +749,7 @@
    "title": "Digital democracy research under dictatorships, with Iran as a case study",
    "anchor": "i-015",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-015"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-015/"
   },
   {
    "id": "osos/I-016",
@@ -761,7 +761,7 @@
    "title": "Fill the wiki with scientific knowledge from Wikipedia, so the map and education are populated",
    "anchor": "i-016",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-016"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-016/"
   },
   {
    "id": "wlf-propaganda/P-001",
@@ -773,7 +773,7 @@
    "title": "The WLF tweet data are not labelled",
    "anchor": "wlf-propaganda-p-001",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#wlf-propaganda-p-001"
+   "url": "https://ososcience.duckdns.org/en/records/wlf-propaganda/P-001/"
   },
   {
    "id": "osos/Q-002",
@@ -785,7 +785,7 @@
    "title": "Which writing and review editor?",
    "anchor": "q-002",
    "level": 4,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-002"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-002/"
   },
   {
    "id": "osos/Q-006",
@@ -797,7 +797,7 @@
    "title": "ORCID login",
    "anchor": "q-006",
    "level": 4,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-006"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-006/"
   },
   {
    "id": "osos/Q-008",
@@ -809,7 +809,7 @@
    "title": "Hosting",
    "anchor": "q-008",
    "level": 4,
-   "url": "https://ososcience.duckdns.org/en/decisions/#q-008"
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-008/"
   },
   {
    "id": "osos/P-001",
@@ -821,7 +821,7 @@
    "title": "Language switch crashed",
    "anchor": "p-001",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#p-001"
+   "url": "https://ososcience.duckdns.org/en/records/osos/P-001/"
   },
   {
    "id": "osos/P-002",
@@ -833,7 +833,7 @@
    "title": "Public pages linked to local addresses",
    "anchor": "p-002",
    "level": 4,
-   "url": "https://ososcience.duckdns.org/en/decisions/#p-002"
+   "url": "https://ososcience.duckdns.org/en/records/osos/P-002/"
   },
   {
    "id": "osos/P-003",
@@ -845,7 +845,7 @@
    "title": "The Git record failed to load its files under /git/",
    "anchor": "p-003",
    "level": 4,
-   "url": "https://ososcience.duckdns.org/en/decisions/#p-003"
+   "url": "https://ososcience.duckdns.org/en/records/osos/P-003/"
   },
   {
    "id": "osos/I-001",
@@ -857,7 +857,7 @@
    "title": "MCP server so AI assistants can navigate OSOS (read-only)",
    "anchor": "i-001",
    "level": 3,
-   "url": "https://ososcience.duckdns.org/en/decisions/#i-001"
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-001/"
   },
   {
    "id": "osos/D-005",
@@ -869,7 +869,7 @@
    "title": "MyST for the public site (PubPub ruled out)",
    "anchor": "d-005",
    "level": 4,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-005"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-005/"
   },
   {
    "id": "osos/D-006",
@@ -881,7 +881,7 @@
    "title": "One public Git repository per project",
    "anchor": "d-006",
    "level": 4,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-006"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-006/"
   },
   {
    "id": "osos/D-008",
@@ -893,7 +893,7 @@
    "title": "Localization with gettext and po4a, served at /en and /fa",
    "anchor": "d-008",
    "level": 4,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-008"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-008/"
   },
   {
    "id": "osos/D-009",
@@ -905,7 +905,7 @@
    "title": "Public hosting: static site and read-only Git record; editors stay private while testing",
    "anchor": "d-009",
    "level": 4,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-009"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-009/"
   },
   {
    "id": "osos/D-010",
@@ -917,7 +917,7 @@
    "title": "Fidus Writer chosen as first editor candidate",
    "anchor": "d-010",
    "level": 4,
-   "url": "https://ososcience.duckdns.org/en/decisions/#d-010"
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-010/"
   },
   {
    "id": "topic/science",

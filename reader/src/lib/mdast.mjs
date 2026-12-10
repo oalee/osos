@@ -3,11 +3,14 @@
 // their children and are reported at build time.
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const unknownTypes = new Map();
+// data.mjs sets hooks.rec(anchor, lang) -> URL of the record page for a decisions.md anchor (one page per record), or null
+export const hooks = { rec: null };
 
 // internal URL from the MyST JSON ("/wlf-method", "/decisions#i-005") to the language-prefixed public URL
 function internal(url, lang) {
   const m = /^\/([^/#?]*)([#?].*)?$/.exec(url);
   if (!m) return url;
+  if (m[1] === 'decisions' && m[2]?.startsWith('#') && hooks.rec) { const r = hooks.rec(m[2].slice(1), lang); if (r) return r; }
   if (m[1] === 'en' || m[1] === 'fa' || m[1] === 'explore' || m[1] === 'api' || m[1] === 'git') return url;
   return `/${lang}/${m[1]}${m[1] ? '/' : ''}${m[2] || ''}`;
 }
@@ -85,7 +88,9 @@ export function renderNode(n, ctx) {
     case 'crossReference': {
       const id = n.html_id || n.identifier;
       let href;
-      if (n.url) href = internal(n.url, ctx.lang).replace(/#.*$/, '') + (id ? '#' + id : '');
+      const rr = n.url === '/decisions' && id && hooks.rec ? hooks.rec(id, ctx.lang) : null;
+      if (rr) href = rr;
+      else if (n.url) href = internal(n.url, ctx.lang).replace(/#.*$/, '') + (id ? '#' + id : '');
       else href = '#' + id;
       return `<a class="xref" href="${esc(href)}">${kids() || esc(n.label || '')}</a>`;
     }

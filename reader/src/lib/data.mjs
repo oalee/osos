@@ -5,7 +5,7 @@
 // Runs once per build. MyST remains the content compiler; this module only reads its output.
 import fs from 'node:fs';
 import path from 'node:path';
-import { flatten, textOf } from './mdast.mjs';
+import { flatten, textOf, hooks } from './mdast.mjs';
 
 const DIST = process.env.OSOS_DIST || path.resolve(process.cwd(), '../site/_build/html');
 export const SITE = process.env.SITE_URL || 'https://ososcience.duckdns.org';
@@ -78,8 +78,25 @@ for (const n of graph.nodes) {
   if (it.slug) slugToId.set(it.slug, it.id);
   items.push(it); byId.set(it.id, it);
 }
-export const hrefOf = (id, lang = 'en') => { const it = byId.get(id); if (!it) return `/${lang}/`; if (it.qa_slug) return `/${lang}/questions/${it.qa_slug}/`; return it.slug ? `/${lang}/${it.slug}/` : `/${lang}/item/${id}/`; };
-export const itemPages = items.filter((i) => !i.slug && !i.qa_slug);   // a question with a Q&A page gets /questions/<slug>/ instead
+export const hrefOf = (id, lang = 'en') => { const it = byId.get(id); if (!it) return `/${lang}/`; if (it.type === 'record') return recHref(id, lang); if (it.qa_slug) return `/${lang}/questions/${it.qa_slug}/`; return it.slug ? `/${lang}/${it.slug}/` : `/${lang}/item/${id}/`; };
+export const itemPages = items.filter((i) => !i.slug && !i.qa_slug && i.type !== 'record');   // records have their own pages: /records/<scope>/<ID>/   // a question with a Q&A page gets /questions/<slug>/ instead
+
+// ---------- records: one page per record (docs/UX.md M2, US-25). Source stays site/decisions.md (MyST); the reader splits its
+// rendered tree at the record headings (anchor = the MyST target, e.g. d-001, wlf-propaganda-p-001).
+export const recHref = (id, lang = 'en') => `/${lang}/records/${id}/`;
+export const recAnchor = (r) => (r.scope === 'osos' ? '' : r.scope + '-') + r.id.split('/')[1].toLowerCase();
+export const recordList = (records.records || []).map((r) => ({ ...r, anchor: recAnchor(r), letter: r.id.split('/')[1][0] }));
+const anchorToId = new Map(recordList.map((r) => [r.anchor, r.id]));
+hooks.rec = (anchor, lang) => (anchorToId.has(anchor) ? recHref(anchorToId.get(anchor), lang) : null);
+export const recBlocks = new Map();
+{
+  let cur = null;
+  for (const b of pages.en.has('decisions') ? flatten(pages.en.get('decisions').mdast) : []) {
+    if (b.type === 'heading' && b.depth <= 3) { cur = b.depth === 3 && anchorToId.has(b.html_id) ? [] : null; if (cur) recBlocks.set(b.html_id, cur); }
+    else if (cur) cur.push(b);
+  }
+}
+export const decisionsFm = pages.en.get('decisions')?.fm || {};
 
 // ---------- questions and answers (api/qa.json, api/faq.json; docs/QA.md)
 export const questions = qaJson.questions;
