@@ -41,3 +41,8 @@ to give the voices a pronunciation dictionary. **The author must listen to all v
 P1 is the cheapest to run and to change (30 s); P2 looks best for 10 times the time; P3 is the most accurate on captions and gives a free
 pronunciation check. Best now: **P2 visuals with Kokoro voice, captions timed as in P3** (a merge not yet built). Next: listen and fix the names,
 add the speech check to P1/P2, try Kokoro voices `af_bella` and `bm_lewis`, then Persian with Piper `fa_IR` when the author resumes Farsi.
+
+## P4 Best (added later the same day)
+`video/p4-best/run.sh`: P2-style animation with diagram visuals (`common/visuals4.py`), Kokoro `af_heart`, names respelled for speech only
+(`common/pronounce.json`), captions timed from Whisper word times, speech check in the run. 2:19, about 235 s to render on CPU, word error rate 1.9%.
+Whisper hears Lippmann, Bernays, Mahsa Amini and MEK correctly (it spells "Lippmann" as "Lipman" or "Lippman", which sound the same). Still needs a human listen.

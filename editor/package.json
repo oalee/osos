@@ -1,0 +1,32 @@
+{
+  "name": "osos-editor",
+  "private": true,
+  "version": "0.1.0",
+  "description": "OSOS writing editor: Source + Rich text views on Markdown files, CriticMarkup comments and suggestions, every save a Git commit",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=static/app.js --loader:.css=css --log-level=warning"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.7.1",
+    "@codemirror/lang-markdown": "^6.3.1",
+    "@codemirror/language": "^6.10.6",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.35.0",
+    "@lezer/highlight": "^1.2.1",
+    "@tiptap/core": "^2.10.3",
+    "@tiptap/extension-image": "^2.10.3",
+    "@tiptap/extension-link": "^2.10.3",
+    "@tiptap/extension-table": "^2.10.3",
+    "@tiptap/extension-table-cell": "^2.10.3",
+    "@tiptap/extension-table-header": "^2.10.3",
+    "@tiptap/extension-table-row": "^2.10.3",
+    "@tiptap/pm": "^2.10.3",
+    "@tiptap/starter-kit": "^2.10.3",
+    "diff": "^7.0.0",
+    "markdown-it": "^14.1.0",
+    "tiptap-markdown": "^0.8.10"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

@@ -165,5 +165,19 @@
   "status": "done",
   "ticket": "O-011",
   "what": "3 English pipelines (slides, animated, karaoke) built and compared; see video/RESULTS.md"
+ },
+ {
+  "time": "2026-12-10T19:20:55+01:00",
+  "who": "builder-editor",
+  "status": "running",
+  "ticket": "j4",
+  "what": "writing editor service"
+ },
+ {
+  "time": "2026-12-10T19:28:30+01:00",
+  "who": "builder-video",
+  "status": "done",
+  "ticket": "O-011",
+  "what": "P4 best (animated diagrams + Kokoro + Whisper captions) built; added to O-011"
  }
 ]

@@ -4,6 +4,11 @@ Usage: tts.py <scenes.json> <outdir> <engine:piper|kokoro> <voice>
 Models are read from /cache/models (mount osos-video-cache)."""
 import json, sys, time, wave, os
 sc, outdir, engine, voice = sys.argv[1:5]
+# optional 5th arg: JSON {written: spoken} respellings, applied to the TTS input only (script and captions stay correct)
+PR = json.load(open(sys.argv[5], encoding='utf-8')) if len(sys.argv) > 5 else {}
+def speak(t):
+    for a, b in PR.items(): t = t.replace(a, b)
+    return t
 data = json.load(open(sc, encoding="utf-8"))
 os.makedirs(outdir, exist_ok=True)
 M = "/cache/models"
@@ -24,7 +29,7 @@ else:
         sf.write(path, s, sr)
 for s in data["scenes"]:
     p = f"{outdir}/scene{s['n']}.wav"
-    synth(s["narration"], p)
+    synth(speak(s["narration"]), p)
     with wave.open(p) as w:
         durs[s["n"]] = w.getnframes() / w.getframerate()
 json.dump({"engine": engine, "voice": voice, "durations": durs, "synth_seconds": round(time.time() - t0, 1)},

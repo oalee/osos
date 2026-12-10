@@ -1,0 +1,7 @@
+{
+  "port": 8130,
+  "roots": [
+    {"label": "Site", "path": "/home/al/claude/osos/site"},
+    {"label": "WLF paper", "path": "/home/al/claude/osos-projects/wlf-propaganda/paper"}
+  ]
+}

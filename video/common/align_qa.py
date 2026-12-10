@@ -30,6 +30,12 @@ for s in data["scenes"]:
     hyp = norm(" ".join(w["w"] for w in words)); ref = norm(s["narration"])
     w_ = wer(ref, hyp); tot_e += w_ * len(ref); tot_n += len(ref)
     out[s["n"]] = {"words": words, "wer": round(w_, 3), "heard": " ".join(w["w"] for w in words)}
-json.dump({"scenes": out, "wer_total": round(tot_e / tot_n, 3), "seconds": round(time.time() - t0, 1)},
+names = {}
+# Whisper spells names its own way: accept the usual spellings of the same sound
+ACCEPT = {"Lippmann": ["lippmann", "lippman", "lipman"], "Bernays": ["bernays"], "Mahsa Amini": ["mahsa amini", "masa amini"], "MEK": ["mek", "m.e.k", "m e k"]}
+heard = " ".join(o["heard"] for o in out.values()).lower().replace(",", " ")
+for nm, alts in ACCEPT.items():
+    names[nm] = "ok" if any(a in heard for a in alts) else "NOT heard as spelled"
+json.dump({"names": names, "scenes": out, "wer_total": round(tot_e / tot_n, 3), "seconds": round(time.time() - t0, 1)},
           open(f"{d}/words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(d, "WER %.1f%%" % (100 * tot_e / tot_n), "%.0fs" % (time.time() - t0))

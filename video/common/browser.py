@@ -4,7 +4,8 @@
   browser.py record <scenes.json> <durations.json> <outdir>   -> clip{n}.webm (1280x720, real-time capture)"""
 import json, sys, time, os, glob, shutil
 sys.path.insert(0, os.path.dirname(__file__))
-from visuals import scene_html
+import importlib
+scene_html = importlib.import_module(os.environ.get('VISUALS', 'visuals')).scene_html
 from playwright.sync_api import sync_playwright
 mode, sc, dj, out = sys.argv[1:5]
 scenes = json.load(open(sc, encoding="utf-8"))["scenes"]

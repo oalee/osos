@@ -472,8 +472,8 @@
     the WLF study found), made by an open pipeline anyone can run locally.'
   status: exploring
   current:
-    option: animated
-    by: builder-video
+    option: p4
+    by: coordinator
   options:
   - id: slides
     name: P1 Slides + voice
@@ -521,3 +521,20 @@
     state: ready
     url: https://ososcience.duckdns.org/variants/video/p3-karaoke-en.mp4
     screenshot: video-p3-2.png
+  - id: p4
+    name: 'P4 Best: animated diagrams + Kokoro + Whisper captions'
+    summary: P2 look with diagrams that carry the point (timeline, grouping with shares, tricks table), Kokoro voice with
+      names respelled for speech only, captions timed from Whisper word times, speech check built in.
+    pros:
+    - Captions follow the voice (no drift)
+    - 'Names checked by speech recognition: Lippmann, Bernays, Mahsa Amini, MEK all recognised'
+    - Visuals show the study's facts, not decoration
+    - Safe margins, nothing clipped
+    cons:
+    - About 4 minutes to render
+    - Needs Playwright image (2.7 GB) and Whisper model (464 MB)
+    - Voice still synthetic; a person must listen
+    - No Farsi yet
+    state: ready
+    url: https://ososcience.duckdns.org/variants/video/p4-best-en.mp4
+    screenshot: video-p4-2.png
