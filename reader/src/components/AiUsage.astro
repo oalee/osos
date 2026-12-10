@@ -14,7 +14,6 @@ const eur = (x) => new Intl.NumberFormat('en', { style: 'currency', currency: 'E
 const both = (u, e) => `${usd(u)} (${eur(e)})`;
 const plain = A.plain.replace('{x}', both(T.cost_usd, T.cost_eur)).replace('{y}', subscription != null ? eur(subscription) : '–');
 const est = A.estimate.replace('{d}', px.read_on).replace('{s}', px.source).replace('{fd}', px.fx.date).replace('{fx}', px.fx.usd_per_eur);
-const pct = subscription != null && T.cost_eur > 0 ? Math.round((subscription / T.cost_eur) * 100) : null;
 const maxC = Math.max(1, ...ai.by_day.map((d) => d.cost_usd));
 const maxT = Math.max(1, ...ai.by_day.map((d) => d.tokens));
 const cols = [['input', A.tokensIn], ['cache_write_5m', A.cw5], ['cache_write_1h', A.cw1], ['cache_read', A.cr], ['output', A.out]];
@@ -30,8 +29,6 @@ const ltr = lang === 'fa' ? { lang: 'en', dir: 'ltr' } : {};
     <div><dt>{A.tokens}</dt><dd dir="ltr">{mt(T.tokens)} · {nf(T.requests)} {A.requests.toLowerCase()}</dd></div>
   </dl>
   <p class="more">{est}</p>
-  {pct != null && <p class="more">{A.ratio.replace('{p}', pct)}</p>}
-  {ai.attribution && <p class="more">{A.attrib.replace('{a}', ai.attribution)}</p>}
 
   <div class="fin-wrap"><table class="fin-t">
     <caption>{A.byRole}</caption>

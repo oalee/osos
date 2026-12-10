@@ -92,9 +92,10 @@
  {
   "time": "2026-12-10T18:39:13+01:00",
   "who": "builder-tokens",
-  "status": "running",
+  "status": "closed",
   "ticket": "j8",
-  "what": "AI token usage in finances"
+  "what": "AI token usage in finances",
+  "ended": "2026-12-10T18:43:24+01:00"
  },
  {
   "time": "2026-12-10T18:39:42+01:00",
@@ -118,5 +119,20 @@
   "ticket": "O-010",
   "what": "River and tree decluttered; paper dated 2023 thesis, revised 2026",
   "link": "https://ososcience.duckdns.org/variants/history/river/"
+ },
+ {
+  "time": "2026-12-10T18:43:24+01:00",
+  "who": "builder-tokens",
+  "status": "done",
+  "ticket": "j8",
+  "what": "AI token usage + API-equivalent cost added to finances (tokens subcommand, page section)"
+ },
+ {
+  "time": "2026-12-10T18:45:33+01:00",
+  "who": "builder-tokens",
+  "status": "done",
+  "ticket": "j8",
+  "what": "AI token usage and API-equivalent cost on the finances page",
+  "link": "https://ososcience.duckdns.org/en/finances/"
  }
 ]
