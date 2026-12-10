@@ -1,175 +1,524 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OSOS MVP: plan and progress</title>
+<title>Dev dashboard</title>
 <style>
-  :root {
-    --bg: #faf9f7; --panel: #ffffff; --fg: #1f1e1c; --muted: #6b6862; --line: #e4e1db;
-    --done: #2f8a4c; --doing: #2f6fd6; --blocked: #c0392b; --todo: #a8a49c; --bar-bg: #eeebe5;
+:root{
+  color-scheme: light;
+  --bg:#f4f5f8; --card:#fff; --text:#171a21; --muted:#4d5666; --border:#d6dbe3; --accent:#2150c8; --accent-text:#fff;
+  --done:#146c2e; --prog:#2150c8; --todo:#586172; --paused:#8a5200; --blocked:#b42318;
+  --live:#146c2e; --trial:#8a5200; --planned:#4d5aa0;
+  --shadow:0 1px 2px rgba(20,25,40,.06),0 4px 14px rgba(20,25,40,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=light]){
+    color-scheme: dark;
+    --bg:#0e1116; --card:#171b22; --text:#e9ecf1; --muted:#a6afbd; --border:#2c3440; --accent:#8db0ff; --accent-text:#0e1116;
+    --done:#5fd68a; --prog:#8db0ff; --todo:#9aa4b2; --paused:#f0b45a; --blocked:#ff8f85;
+    --live:#5fd68a; --trial:#f0b45a; --planned:#aab4f0;
+    --shadow:none;
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #1b1a19; --panel: #242321; --fg: #ece9e4; --muted: #a29e97; --line: #3a3835;
-      --done: #5cbf7a; --doing: #6ea2ff; --blocked: #ff7a6b; --todo: #77736c; --bar-bg: #34322f; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg);
-    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 48px; }
-  h1 { font: 400 30px/1.2 Georgia, "Times New Roman", serif; margin: 0 0 6px; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 32px 0 12px; font-weight: 600; }
-  .lead { font-size: 17px; margin: 0 0 4px; }
-  .meta { color: var(--muted); font-size: 13px; }
-  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-  .card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
-  .big { font: 400 28px/1.1 Georgia, serif; font-variant-numeric: tabular-nums; }
-  .bar { height: 8px; background: var(--bar-bg); border-radius: 4px; overflow: hidden; margin: 10px 0 6px; display: flex; }
-  .bar span { display: block; height: 100%; transition: width .4s ease; }
-  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
-  .s-Done { --c: var(--done); } .s-In-progress { --c: var(--doing); } .s-Blocked { --c: var(--blocked); } .s-To-do { --c: var(--todo); } .s-Paused { --c: #9a8f7a; }
-  .pill { display: inline-flex; align-items: center; font-size: 12.5px; padding: 2px 9px; border-radius: 999px;
-    border: 1px solid var(--c); color: var(--c); white-space: nowrap; }
-  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); margin-right: 6px; }
-  .s-In-progress.pill::before { animation: pulse 1.4s infinite; }
-  @media (prefers-reduced-motion: reduce) { .s-In-progress.pill::before { animation: none; } }
-  @keyframes pulse { 50% { opacity: .25; } }
-  .now { border-left: 3px solid var(--doing); }
-  .now ul { margin: 6px 0 0; padding-left: 18px; }
-  .checks { display: grid; gap: 8px; }
-  .check { display: flex; justify-content: space-between; gap: 12px; }
-  .check b { font-weight: 600; }
-  .ok { color: var(--done); } .bad { color: var(--blocked); } .wait { color: var(--doing); }
-  pre { margin: 10px 0 0; padding: 10px; background: var(--bar-bg); border-radius: 8px; font-size: 12px;
-    line-height: 1.45; overflow-x: auto; white-space: pre; max-height: 220px; overflow-y: auto; }
-  .tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
-  tr.phase td { background: var(--bar-bg); font-weight: 600; font-size: 13px; }
-  tr:last-child td { border-bottom: 0; }
-  td.note { color: var(--muted); }
-  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 8px; }
-  .legend span { display: inline-flex; align-items: center; }
-  .legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 6px; display: inline-block; }
+}
+:root[data-theme=dark]{
+  color-scheme: dark;
+  --bg:#0e1116; --card:#171b22; --text:#e9ecf1; --muted:#a6afbd; --border:#2c3440; --accent:#8db0ff; --accent-text:#0e1116;
+  --done:#5fd68a; --prog:#8db0ff; --todo:#9aa4b2; --paused:#f0b45a; --blocked:#ff8f85;
+  --live:#5fd68a; --trial:#f0b45a; --planned:#aab4f0;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,h4{line-height:1.25;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;left:-9999px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 28px;background:var(--card);border-bottom:1px solid var(--border)}
+header.top h1{font-size:1.35rem;letter-spacing:-.01em}
+header.top .sp{flex:1}
+.meta{color:var(--muted);font-size:.875rem}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:.8125rem;font-weight:600;border:1px solid var(--c,var(--border));color:var(--c,var(--text));background:color-mix(in srgb,var(--c,var(--muted)) 12%,var(--card));white-space:nowrap}
+.badge{display:inline-block;min-width:1.5em;text-align:center;border-radius:999px;padding:0 7px;font-size:.8125rem;font-weight:700;background:var(--accent);color:var(--accent-text)}
+.badge.zero{background:var(--border);color:var(--text)}
+.btn{border:1px solid var(--border);background:var(--card);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.btn.small{padding:3px 10px;font-size:.875rem}
+nav.tabs{display:flex;gap:4px;padding:0 28px;background:var(--card);border-bottom:1px solid var(--border);overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap;display:flex;gap:8px;align-items:center}
+nav.tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}
+main{max-width:1400px;margin:0 auto;padding:28px}
+section.view{display:none}
+section.view.on{display:block}
+.view>h2{font-size:1.5rem;margin-bottom:6px}
+.lead{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:1rem;margin-bottom:12px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.grid{display:grid;gap:20px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.stat .num{font-size:2.25rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.stat .lbl{color:var(--muted);font-size:.875rem}
+.ov2{grid-template-columns:minmax(0,2fr) minmax(280px,1fr);margin-top:20px;align-items:start}
+.ov3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:20px}
+@media (max-width:900px){.ov2,.ov3{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat .num{font-size:1.75rem}main{padding:16px}header.top,nav.tabs{padding-left:16px;padding-right:16px}}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{padding:8px 0;border-top:1px solid var(--border)}
+ul.plain li:first-child{border-top:0}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.s-done{--c:var(--done)}.s-prog{--c:var(--prog)}.s-todo{--c:var(--todo)}.s-paused{--c:var(--paused)}.s-blocked{--c:var(--blocked)}
+.s-live{--c:var(--live)}.s-trial{--c:var(--trial)}.s-planned{--c:var(--planned)}
+.s-running{--c:var(--prog)}.s-failed{--c:var(--blocked)}
+.bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:color-mix(in srgb,var(--todo) 22%,var(--card))}
+.bar i{display:block;background:var(--c)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8125rem;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+/* ask */
+.q{margin-bottom:16px}
+.q .area{--c:var(--planned)}
+.q h3{display:block;font-size:1.125rem;margin:8px 0}
+.opts{border:0;padding:0;margin:14px 0;display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.opt input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.opt b{display:block}
+.rec{--c:var(--done);margin-left:8px}
+textarea,input[type=text],input[type=search],select{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+textarea{min-height:84px;resize:vertical}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.msg{font-size:.875rem;color:var(--muted)}
+.msg.err{color:var(--blocked);font-weight:600}
+details.ans{border-top:1px solid var(--border);padding:10px 0}
+details.ans summary{cursor:pointer;font-weight:600}
+/* tickets */
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;align-items:end}
+.filters>div{flex:1;min-width:180px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:14px;overflow-x:auto;align-items:start}
+.col{background:color-mix(in srgb,var(--c) 7%,var(--bg));border:1px solid var(--border);border-top:4px solid var(--c);border-radius:12px;padding:12px;min-height:120px;max-height:75vh;overflow:auto}
+.col h3{font-size:.9375rem;margin-bottom:10px;display:flex;justify-content:space-between}
+.tk{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.tk .id{font-size:.75rem;color:var(--muted);font-weight:700}
+.tk .step{display:block;background:none;border:0;padding:0;text-align:left;cursor:pointer;font-weight:600;margin:2px 0 4px}
+.tk .step:hover{text-decoration:underline}
+.tk select{padding:3px 6px;font-size:.8125rem;margin-top:8px}
+.tk .note{font-size:.8125rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+dialog{border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);max-width:560px;width:calc(100% - 32px);padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+/* roadmap */
+.road{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 12px;align-items:stretch}
+.ph{flex:1 0 220px;max-width:340px;position:relative}
+.ph .mark{display:flex;align-items:center;gap:0;margin-bottom:10px}
+.ph .mark i{width:18px;height:18px;border-radius:50%;border:3px solid var(--border);background:var(--card);flex:none}
+.ph.complete .mark i{background:var(--done);border-color:var(--done)}
+.ph.current .mark i{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}
+.ph .mark u{flex:1;height:3px;background:var(--border);margin-left:6px}
+.ph .box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;height:calc(100% - 28px)}
+.ph.current .box{border:2px solid var(--accent)}
+.ph h3{font-size:1rem;margin-bottom:4px}
+.ph ul{margin:12px 0 0}
+.ph li{display:flex;gap:8px;align-items:flex-start;font-size:.875rem;padding:4px 0;border-top:0}
+.ph li .dot{margin-top:6px}
+.road.mini .ph{flex:1 1 125px}
+.road.mini .box{padding:10px}
+.road.mini h3{font-size:.875rem}
+@media (max-width:700px){.road{flex-direction:column;overflow:visible}.ph{max-width:none;flex-basis:auto}.ph .mark u{display:none}}
+/* arch */
+.archwrap{overflow-x:auto}
+svg.arch{width:100%;height:auto;display:block;min-width:560px}
+svg.arch text{fill:var(--text);font-family:system-ui,sans-serif}
+svg.arch .node rect{fill:color-mix(in srgb,var(--c) 14%,var(--card));stroke:var(--c);stroke-width:2.5}
+svg.arch .node.center rect{fill:color-mix(in srgb,var(--c) 26%,var(--card));stroke-width:4}
+svg.arch .node{cursor:pointer}
+svg.arch .node:hover rect,svg.arch .node:focus-visible rect,svg.arch .node.sel rect{stroke:var(--accent);stroke-width:5}
+svg.arch .node:focus-visible{outline:none}
+svg.arch .nm{font-size:22px;font-weight:700}
+svg.arch .st{font-size:16px;font-weight:700;fill:var(--c)}
+svg.arch .el{font-size:15px;fill:var(--muted);paint-order:stroke;stroke:var(--card);stroke-width:5px}
+svg.arch .edge{stroke:var(--muted);stroke-width:2;fill:none}
+svg.arch marker path{fill:var(--muted)}
+.archlist li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.legend-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.hint{color:var(--muted);font-size:.875rem}
 </style>
 </head>
 <body>
+<header class="top">
+  <h1 id="title">Dev dashboard</h1>
+  <span class="pill" id="hdrq" style="--c:var(--prog)">0 open questions</span>
+  <span class="sp"></span>
+  <span class="meta" id="refreshed" aria-live="off">Loading...</span>
+  <button class="btn small" id="themebtn" type="button"></button>
+</header>
+<nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
 <main>
-  <h1>OSOS MVP: plan and progress</h1>
-  <p class="lead" id="lead">Loading…</p>
-  <p class="meta" id="meta"></p>
-
-  <h2>Now</h2>
-  <div class="grid">
-    <div class="card now" id="now"><h3>In progress</h3><ul id="now-list"></ul></div>
-    <div class="card">
-      <h3>Live checks</h3>
-      <div class="checks">
-        <div class="check"><span>Fidus Writer container</span><b id="c-container">…</b></div>
-        <div class="check"><span>Editor at localhost:8000</span><b id="c-web">…</b></div>
-        <div class="check"><span>Build log updated</span><b id="c-build">…</b></div>
-      </div>
+  <section class="view" id="v-overview" role="tabpanel" aria-labelledby="t-overview"></section>
+  <section class="view" id="v-ask" role="tabpanel" aria-labelledby="t-ask"></section>
+  <section class="view" id="v-instructions" role="tabpanel" aria-labelledby="t-instructions">
+    <h2>Instructions</h2>
+    <p class="lead">Standing instructions. The coordinator reads every active entry each cycle.</p>
+    <div class="card" style="margin-bottom:20px">
+      <label class="f" for="ins-text" style="margin-top:0">New instruction</label>
+      <textarea id="ins-text" maxlength="5000" placeholder="Write what the coordinator should always do or keep in mind"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="ins-save" type="button">Save instruction</button><span class="msg" id="ins-msg" role="status"></span></div>
     </div>
-  </div>
-
-  <h2>Progress by phase</h2>
-  <div class="grid" id="phases"></div>
-  <div class="legend">
-    <span class="s-Done"><i></i>Done</span>
-    <span class="s-In-progress"><i></i>In progress</span>
-    <span class="s-Blocked"><i></i>Blocked</span> <span class="s-Paused"><i></i>Paused</span>
-    <span class="s-To-do"><i></i>To do</span>
-  </div>
-
-  <h2>Build log (last lines)</h2>
-  <div class="card"><pre id="log">…</pre></div>
-
-  <h2>All steps</h2>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>Step</th><th>Status</th><th>Note</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
+    <div id="ins-list"></div>
+  </section>
+  <section class="view" id="v-tickets" role="tabpanel" aria-labelledby="t-tickets">
+    <h2>Tickets</h2>
+    <div class="filters">
+      <div><label class="f" for="f-phase" style="margin-top:0">Phase</label><select id="f-phase"></select></div>
+      <div><label class="f" for="f-q" style="margin-top:0">Search</label><input type="search" id="f-q" placeholder="Search id, step, note"></div>
+    </div>
+    <details class="card" style="margin-bottom:16px" id="newtk">
+      <summary style="cursor:pointer;font-weight:600">Add a ticket</summary>
+      <label class="f" for="n-phase">Phase</label><input type="text" id="n-phase" list="phases" maxlength="100">
+      <datalist id="phases"></datalist>
+      <label class="f" for="n-step">Step</label><input type="text" id="n-step" maxlength="300">
+      <label class="f" for="n-note">Note</label><textarea id="n-note" maxlength="5000" style="min-height:60px"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="n-save" type="button">Add ticket</button><span class="msg" id="n-msg" role="status"></span></div>
+    </details>
+    <div class="board" id="board"></div>
+  </section>
+  <section class="view" id="v-roadmap" role="tabpanel" aria-labelledby="t-roadmap"></section>
+  <section class="view" id="v-architecture" role="tabpanel" aria-labelledby="t-architecture"></section>
+  <section class="view" id="v-activity" role="tabpanel" aria-labelledby="t-activity"></section>
 </main>
+<dialog id="pdlg" aria-labelledby="pdlg-title">
+  <h3 id="pdlg-title">Open a project</h3>
+  <label class="f" for="p-title">Title</label><input type="text" id="p-title" maxlength="120">
+  <label class="f" for="p-summary">What is wanted and why (plain words)</label><textarea id="p-summary" maxlength="1200"></textarea>
+  <label class="f" for="p-topics">Topics, separated by commas</label><input type="text" id="p-topics" maxlength="300">
+  <label class="f" for="p-status">Status</label><select id="p-status"></select>
+  <div class="row" style="margin-top:14px"><button class="btn primary" id="p-save" type="button">Open project</button><button class="btn" id="p-cancel" type="button">Close</button></div>
+  <p class="msg" id="p-msg" role="status" style="margin-bottom:0"></p>
+</dialog>
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
 <script>
-const $ = (id) => document.getElementById(id);
-const cls = (s) => "s-" + s.replace(/\s+/g, "-");
-const ago = (iso) => {
-  if (!iso) return "never";
-  const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
-  if (s < 60) return Math.round(s) + " s ago";
-  if (s < 3600) return Math.round(s / 60) + " min ago";
-  return Math.round(s / 3600) + " h ago";
-};
-const el = (tag, attrs = {}, ...kids) => {
-  const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) k === "class" ? (e.className = v) : e.setAttribute(k, v);
-  for (const k of kids) e.append(k);
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const SVGNS = "http://www.w3.org/2000/svg";
+function h(tag, attrs, ...kids) {
+  const e = tag.startsWith("svg:") ? document.createElementNS(SVGNS, tag.slice(4)) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.setAttribute("class", v);
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "checked" || k === "value") e[k] = v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
   return e;
-};
-const ORDER = ["Done", "In progress", "Blocked", "Paused", "To do"];
-
-function render(d) {
-  const plan = d.plan;
-  const done = plan.filter((r) => r.status === "Done").length;
-  const doing = plan.filter((r) => r.status === "In progress");
-  $("lead").textContent = `${done} of ${plan.length} steps done. ` +
-    (doing.length ? `Now: ${doing.map((r) => r.step.toLowerCase()).join("; ")}.` : "Nothing in progress.");
-  $("meta").textContent = `Plan updated ${ago(d.plan_modified)} · page refreshed ${new Date(d.now).toLocaleTimeString()}`;
-
-  $("now-list").replaceChildren(...(doing.length ? doing : [{ step: "Nothing right now", note: "" }])
-    .map((r) => el("li", {}, r.step, r.note ? el("div", { class: "meta" }, r.note) : "")));
-
-  const c = d.container.state;
-  $("c-container").textContent = c;
-  $("c-container").className = c === "running" ? "ok" : c === "not created" ? "wait" : "bad";
-  $("c-web").textContent = d.web.ok ? `up (${d.web.code})` : "not reachable";
-  $("c-web").className = d.web.ok ? "ok" : "wait";
-  $("c-build").textContent = d.build.exists ? ago(d.build.modified) : "no log";
-  $("log").textContent = d.build.lines.join("\n") || "No build log.";
-
-  const phases = [];
-  for (const r of plan) {
-    let p = phases.find((x) => x.name === r.phase);
-    if (!p) phases.push((p = { name: r.phase, rows: [] }));
-    p.rows.push(r);
-  }
-  $("phases").replaceChildren(...phases.map((p) => {
-    const n = p.rows.length, k = p.rows.filter((r) => r.status === "Done").length;
-    const bar = el("div", { class: "bar", role: "img", "aria-label": `${k} of ${n} done` },
-      ...ORDER.map((s) => {
-        const w = (p.rows.filter((r) => r.status === s).length / n) * 100;
-        const span = el("span", { class: cls(s) });
-        span.style.width = w + "%"; span.style.background = "var(--c)";
-        return span;
-      }));
-    return el("div", { class: "card" }, el("h3", {}, p.name.replace(/^\d+\s*/, "")),
-      el("div", { class: "big" }, `${k} / ${n}`), bar, el("div", { class: "meta" }, "steps done"));
-  }));
-
-  const rows = [];
-  for (const p of phases) {
-    rows.push(el("tr", { class: "phase" }, el("td", { colspan: "3" }, p.name)));
-    for (const r of p.rows) rows.push(el("tr", {}, el("td", {}, r.step),
-      el("td", {}, el("span", { class: "pill " + cls(r.status) }, r.status)),
-      el("td", { class: "note" }, r.note || "")));
-  }
-  $("rows").replaceChildren(...rows);
 }
+const clear = e => { while (e.firstChild) e.removeChild(e.firstChild); return e; };
 
-async function tick() {
+let D = null, lastKey = "";
+const state = { tab: "overview", archSel: null, editing: new Set(), drafts: {}, phase: "", q: "" };
+const TABS = [["overview","Overview"],["ask","Ask me"],["instructions","Instructions"],["tickets","Tickets"],["roadmap","Roadmap"],["architecture","Architecture"],["activity","Activity"]];
+const SK = { "To do":"todo", "In progress":"prog", "Paused":"paused", "Blocked":"blocked", "Done":"done" };
+const COLS = ["To do","In progress","Paused","Blocked","Done"];
+
+/* ---- theme ---- */
+function applyTheme() {
+  const t = localStorage.getItem("osos.theme") || "system";
+  if (t === "system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
+  $("#themebtn").textContent = "Theme: " + t;
+}
+$("#themebtn").addEventListener("click", () => {
+  const order = ["system","light","dark"], cur = localStorage.getItem("osos.theme") || "system";
+  localStorage.setItem("osos.theme", order[(order.indexOf(cur) + 1) % 3]); applyTheme();
+});
+applyTheme();
+
+/* ---- api ---- */
+async function api(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || "Request failed");
+  return j;
+}
+async function load(force) {
   try {
     const r = await fetch("/api/status", { cache: "no-store" });
-    render(await r.json());
-  } catch (e) {
-    $("meta").textContent = "Dashboard server not reachable. Start it with: python3 server.py";
+    const d = await r.json();
+    const key = JSON.stringify({ ...d, now: 0 });
+    D = d;
+    $("#refreshed").textContent = "Refreshed " + new Date().toLocaleTimeString();
+    if (key !== lastKey || force) { lastKey = key; renderAll(force); }
+  } catch (e) { $("#refreshed").textContent = "Refresh failed: server not reachable"; }
+}
+
+/* ---- helpers ---- */
+const openQs = () => D.questions.filter(q => q.status === "open");
+function phaseOrder() {
+  const first = [];
+  D.plan.forEach(r => { if (!first.includes(r.phase)) first.push(r.phase); });
+  let last = -1;
+  const keyed = first.map((p, i) => { const m = /^(\d+)/.exec(p); if (m) last = +m[1]; return [m ? +m[1] : last + 0.5, i, p]; });
+  keyed.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  return keyed.map(k => k[2]);
+}
+function phaseStats(p) {
+  const rows = D.plan.filter(r => r.phase === p), c = {};
+  COLS.forEach(s => c[s] = rows.filter(r => r.status === s).length);
+  return { rows, c, total: rows.length };
+}
+function currentPhase(order) {
+  const now = order.find(p => /\bnow\b/i.test(p)); if (now) return now;
+  const prog = order.filter(p => phaseStats(p).c["In progress"] > 0); if (prog.length) return prog[prog.length - 1];
+  return order.find(p => phaseStats(p).c.Done < phaseStats(p).total) || order[order.length - 1];
+}
+function bar(c, total) {
+  return h("div", { class: "bar", role: "img", "aria-label": COLS.map(s => c[s] + " " + s).join(", ") },
+    ["Done","In progress","Blocked","Paused"].map(s => c[s] ? h("i", { class: "s-" + SK[s], style: `width:${100 * c[s] / total}%` }) : null));
+}
+const legend = () => h("div", { class: "legend" }, COLS.map(s => h("span", { class: "s-" + SK[s] }, h("span", { class: "dot" }), s)));
+const statusPill = s => h("span", { class: "pill s-" + SK[s] }, s);
+function show(label, id) { return h("button", { class: "btn small", type: "button", onclick: () => go(id) }, label); }
+function go(tab) { location.hash = "#" + tab; }
+
+/* ---- architecture svg ---- */
+const BW = 210, BH = 72;
+function archSvg(compact) {
+  const A = D.architecture || { nodes: [], edges: [] }, N = A.nodes || [];
+  if (!N.length) return h("p", { class: "muted" }, "No architecture data.");
+  const pos = {}; N.forEach(n => pos[n.id] = { x: n.x ?? 0, y: n.y ?? 0 });
+  const W = Math.max(...N.map(n => pos[n.id].x + BW)) + 20, H = Math.max(...N.map(n => pos[n.id].y + BH)) + 20;
+  const svg = h("svg:svg", { class: "arch", viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": "Architecture diagram. The same content is listed below the diagram." },
+    h("svg:defs", {}, h("svg:marker", { id: "ah" + (compact ? "c" : ""), viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: "auto-start-reverse" }, h("svg:path", { d: "M0 0L10 5L0 10z" }))));
+  const ctr = id => ({ x: pos[id].x + BW / 2, y: pos[id].y + BH / 2 });
+  const clip = (c, d, m) => { const t = Math.min(BW / 2 / Math.abs(d.x || 1e-9), BH / 2 / Math.abs(d.y || 1e-9)); return { x: c.x + d.x * t + d.x * m, y: c.y + d.y * t + d.y * m }; };
+  (A.edges || []).forEach(([a, b, label]) => {
+    if (!pos[a] || !pos[b]) return;
+    const ca = ctr(a), cb = ctr(b), d = { x: cb.x - ca.x, y: cb.y - ca.y }, len = Math.hypot(d.x, d.y) || 1, u = { x: d.x / len, y: d.y / len };
+    const p1 = clip(ca, u, 0), p2 = clip(cb, { x: -u.x, y: -u.y }, 0.012);
+    svg.append(h("svg:line", { class: "edge", x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, "marker-end": `url(#ah${compact ? "c" : ""})` }));
+    if (!compact && label) svg.append(h("svg:text", { class: "el", x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 - 4, "text-anchor": "middle" }, label));
+  });
+  N.forEach(n => {
+    const p = pos[n.id];
+    const g = h("svg:g", { class: `node s-${n.status}${n.center ? " center" : ""}${state.archSel === n.id ? " sel" : ""}`, tabindex: 0, role: "button",
+      "aria-label": `${n.name}, ${n.status}. ${n.desc || ""}`, transform: `translate(${p.x} ${p.y})`,
+      onclick: () => selectNode(n.id, compact), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectNode(n.id, compact); } } },
+      h("svg:rect", { width: BW, height: BH, rx: 12 }),
+      h("svg:text", { class: "nm", x: 14, y: 31 }, n.name),
+      h("svg:text", { class: "st", x: 14, y: 55 }, n.status.toUpperCase()));
+    svg.append(g);
+  });
+  return h("div", { class: "archwrap" }, svg);
+}
+function selectNode(id, fromOverview) { state.archSel = id; if (fromOverview) go("architecture"); else renderArch(); }
+function related(n) {
+  const kws = [n.name, ...(n.keywords || [])].map(k => String(k).toLowerCase());
+  return D.plan.filter(r => { const t = (r.step + " " + r.note).toLowerCase(); return kws.some(k => new RegExp("(^|[^a-z0-9])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)").test(t)); });
+}
+
+/* ---- views ---- */
+function renderHeader() {
+  $("#title").textContent = D.config.title; document.title = D.config.title;
+  const n = openQs().length;
+  const p = $("#hdrq"); p.textContent = n + (n === 1 ? " open question" : " open questions");
+  p.style.setProperty("--c", n ? "var(--prog)" : "var(--done)");
+  const tabs = $("#tabs"); clear(tabs);
+  TABS.forEach(([id, label]) => tabs.append(h("button", { role: "tab", id: "t-" + id, "aria-selected": String(state.tab === id), "aria-controls": "v-" + id, tabindex: state.tab === id ? 0 : -1, onclick: () => go(id), onkeydown: tabKey },
+    label, id === "ask" ? h("span", { class: "badge" + (n ? "" : " zero"), "aria-label": n + " open" }, n) : null)));
+}
+function tabKey(e) {
+  const i = TABS.findIndex(t => t[0] === state.tab); let j = i;
+  if (e.key === "ArrowRight") j = (i + 1) % TABS.length; else if (e.key === "ArrowLeft") j = (i + TABS.length - 1) % TABS.length;
+  else if (e.key === "Home") j = 0; else if (e.key === "End") j = TABS.length - 1; else return;
+  e.preventDefault(); go(TABS[j][0]); setTimeout(() => $("#t-" + TABS[j][0]).focus(), 0);
+}
+
+function renderOverview() {
+  const v = clear($("#v-overview")), qs = openQs(), P = D.plan;
+  const cnt = s => P.filter(r => r.status === s).length, total = P.length;
+  const order = phaseOrder(), cur = currentPhase(order);
+  v.append(h("div", { class: "row", style: "justify-content:space-between;align-items:flex-start" }, h("div", {}, h("h2", {}, "Overview"), h("p", { class: "lead", style: "margin-bottom:12px" }, `${cnt("Done")} of ${total} tickets done. Current phase: ${cur || "none"}.`)),
+    D.config.new_project ? h("button", { class: "btn primary", type: "button", onclick: openProject }, "+ Open a project") : null));
+  const stat = (num, lbl, c) => h("div", { class: "card stat " + (c || "") }, h("div", { class: "num", style: c ? "color:var(--c)" : "" }, num), h("div", { class: "lbl" }, lbl));
+  v.append(h("div", { class: "grid stats" },
+    h("div", { class: "card stat" }, h("div", { class: "num" }, qs.length), h("div", { class: "lbl" }, qs.length === 1 ? "question needs you" : "questions need you"),
+      h("div", { style: "margin-top:10px" }, h("button", { class: "btn primary small", type: "button", onclick: () => go("ask") }, qs.length ? "Answer questions" : "Open Ask me"))),
+    stat(cnt("In progress"), "in progress", "s-prog"), stat(cnt("Blocked"), "blocked", "s-blocked"), stat(cnt("To do"), "to do", "s-todo"), stat(cnt("Done"), "done", "s-done")));
+  // architecture + tickets
+  const prog = P.filter(r => r.status === "In progress"), blocked = P.filter(r => r.status === "Blocked");
+  const tk = h("div", { class: "card" }, h("h3", {}, "Tickets", show("Open board", "tickets")), bar(Object.fromEntries(COLS.map(s => [s, cnt(s)])), total || 1), legend(),
+    h("h4", { style: "margin:16px 0 4px" }, "In progress"),
+    prog.length ? h("ul", { class: "plain" }, prog.slice(0, 5).map(r => h("li", {}, h("span", { class: "muted small" }, r.id + " "), r.step)), prog.length > 5 ? h("li", { class: "muted small" }, `+ ${prog.length - 5} more on the board`) : null) : h("p", { class: "muted small" }, "Nothing in progress."),
+    blocked.length ? [h("h4", { style: "margin:12px 0 4px" }, "Blocked"), h("ul", { class: "plain" }, blocked.slice(0, 3).map(r => h("li", {}, h("span", { class: "muted small" }, r.id + " "), r.step)), blocked.length > 3 ? h("li", { class: "muted small" }, `+ ${blocked.length - 3} more on the board`) : null)] : null);
+  v.append(h("div", { class: "grid ov2" },
+    h("div", { class: "card" }, h("h3", {}, "Architecture", show("Details", "architecture")), archSvg(true), h("p", { class: "hint", style: "margin:8px 0 0" }, "Colour and label show status: live, trial or planned. Click a box for details.")), tk));
+  // roadmap strip
+  v.append(h("div", { class: "card", style: "margin-top:20px" }, h("h3", {}, "Roadmap", show("Details", "roadmap")), roadmap(order, cur, true)));
+  // needs you + activity
+  const act = [...D.activity].sort((a, b) => String(b.time).localeCompare(String(a.time))).slice(0, 4);
+  v.append(h("div", { class: "grid ov3" },
+    h("div", { class: "card" }, h("h3", {}, "Needs your answer", show("Ask me", "ask")),
+      qs.length ? h("ul", { class: "plain" }, qs.slice(0, 4).map(q => h("li", {}, h("span", { class: "muted small" }, q.id + " " + (q.area || "") + ": "), q.question))) : h("p", { class: "muted" }, "No open questions.")),
+    h("div", { class: "card" }, h("h3", {}, "Latest activity", show("All activity", "activity")),
+      act.length ? h("ul", { class: "plain" }, act.map(actItem)) : h("p", { class: "muted" }, "No agent activity recorded yet."),
+      h("h4", { style: "margin:14px 0 4px" }, "Latest commits"), h("ul", { class: "plain small" }, D.commits.slice(0, 3).map(c => h("li", {}, c))))));
+}
+function actItem(a) {
+  return h("li", {}, h("span", { class: "pill s-" + a.status, style: "margin-right:8px" }, a.status), h("span", { class: "muted small" }, `${a.time} ${a.who}: `),
+    a.link ? h("a", { href: a.link }, a.what) : a.what);
+}
+
+function roadmap(order, cur, mini) {
+  return h("div", { class: "road" + (mini ? " mini" : ""), role: "list" }, order.map(p => {
+    const s = phaseStats(p), complete = s.c.Done === s.total;
+    return h("div", { class: "ph" + (p === cur ? " current" : "") + (complete ? " complete" : ""), role: "listitem" },
+      h("div", { class: "mark", "aria-hidden": "true" }, h("i"), h("u")),
+      h("div", { class: "box" }, h("h3", {}, p), h("div", { class: "small muted", style: "margin-bottom:8px" }, `${s.c.Done}/${s.total} done` + (p === cur ? " · current" : "")), bar(s.c, s.total),
+        mini ? null : [h("div", { class: "legend" }, COLS.filter(c => s.c[c]).map(c => h("span", { class: "s-" + SK[c] }, h("span", { class: "dot" }), `${s.c[c]} ${c}`))),
+          h("ul", { class: "plain" }, s.rows.map(r => h("li", {}, h("span", { class: "dot s-" + SK[r.status], title: r.status }), h("span", {}, h("span", { class: "sr" }, r.status + ": "), r.step))))]));
+  }));
+}
+function renderRoadmap() {
+  const v = clear($("#v-roadmap")), order = phaseOrder();
+  v.append(h("h2", {}, "Roadmap"), h("p", { class: "lead" }, "Phases from the plan, in order. The current phase is outlined."), legend(), h("div", { style: "height:14px" }), roadmap(order, currentPhase(order), false));
+}
+
+function renderArch() {
+  const v = clear($("#v-architecture")), A = D.architecture || { nodes: [], edges: [] }, N = A.nodes || [];
+  const sel = N.find(n => n.id === state.archSel);
+  v.append(h("h2", {}, "Architecture"), h("p", { class: "lead" }, "Everything is saved into one Git record; the public site and tools are built from it."),
+    h("div", { class: "legend-row" }, ["live","trial","planned"].map(s => h("span", { class: "pill s-" + s }, s))), h("div", { class: "card" }, archSvg(false)));
+  const nm = id => (N.find(n => n.id === id) || {}).name || id;
+  if (sel) {
+    const rel = related(sel);
+    v.append(h("div", { class: "card", style: "margin-top:20px" }, h("h3", {}, sel.name, h("span", { class: "pill s-" + sel.status }, sel.status)), h("p", {}, sel.desc),
+      h("h4", {}, "Related tickets"), rel.length ? h("ul", { class: "plain" }, rel.map(r => h("li", {}, statusPill(r.status), " ", h("span", { class: "muted small" }, r.id + " "), r.step))) : h("p", { class: "muted small" }, "No ticket mentions this yet.")));
+  } else v.append(h("p", { class: "hint", style: "margin-top:12px" }, "Select a box to see details and related tickets."));
+  v.append(h("div", { class: "card", style: "margin-top:20px" }, h("h3", {}, "As a list"), h("ul", { class: "plain archlist" }, N.map(n => {
+    const out = (A.edges || []).filter(e => e[0] === n.id).map(e => nm(e[1])), inn = (A.edges || []).filter(e => e[1] === n.id).map(e => nm(e[0]));
+    return h("li", {}, h("b", {}, n.name), h("span", { class: "pill s-" + n.status }, n.status), h("span", {}, n.desc),
+      (out.length || inn.length) ? h("span", { class: "muted small" }, [inn.length ? "Receives from: " + inn.join(", ") + ". " : "", out.length ? "Sends to: " + out.join(", ") + "." : ""]) : null);
+  }))));
+}
+
+function renderAsk() {
+  const v = clear($("#v-ask")), qs = D.questions, open = qs.filter(q => q.status === "open"), ans = qs.filter(q => q.status === "answered");
+  v.append(h("h2", {}, "Ask me"), h("p", { class: "lead" }, open.length ? `${open.length} open. Pick an option, add a note if you want, then Save.` : "Nothing is waiting for you."));
+  open.forEach(q => v.append(qCard(q)));
+  if (ans.length) {
+    v.append(h("h3", { style: "margin:28px 0 8px" }, `Answered (${ans.length})`));
+    const box = h("div", { class: "card" });
+    ans.forEach(q => {
+      if (state.editing.has(q.id)) { box.append(qCard(q, true)); return; }
+      const a = q.answer || {};
+      box.append(h("details", { class: "ans" }, h("summary", {}, `${q.id}: ${q.question}`),
+        h("p", { style: "margin:8px 0 2px" }, h("b", {}, "Answer: "), (a.choice || []).join("; ") || "(note only)"), a.note ? h("p", { style: "margin:2px 0" }, h("b", {}, "Note: "), a.note) : null,
+        h("p", { class: "muted small", style: "margin:2px 0 8px" }, a.date || ""),
+        h("button", { class: "btn small", type: "button", onclick: () => { const dr = state.drafts[q.id] = { choice: [...(a.choice || [])], note: a.note || "" }; state.editing.add(q.id); renderAsk(); } }, "Edit answer")));
+    });
+    v.append(box);
   }
 }
-tick();
-setInterval(tick, 3000);
+function qCard(q, editing) {
+  const dr = state.drafts[q.id] || (state.drafts[q.id] = { choice: [], note: "" });
+  const msg = h("span", { class: "msg", role: "status" });
+  const type = q.multi ? "checkbox" : "radio";
+  const opts = h("fieldset", { class: "opts" }, h("legend", { class: "sr" }, q.question + (q.multi ? " (choose one or more)" : " (choose one)")),
+    (q.options || []).map(o => h("label", { class: "opt" }, h("input", { type, name: "q-" + q.id, value: o.label, checked: dr.choice.includes(o.label),
+      onchange: e => { if (q.multi) { dr.choice = [...document.querySelectorAll(`#v-ask input[name="q-${q.id}"]:checked`)].map(i => i.value); } else dr.choice = [o.label]; } }),
+      h("span", {}, h("b", {}, o.label, o.recommended ? h("span", { class: "pill rec" }, "Recommended") : null), o.detail ? h("span", { class: "muted small" }, o.detail) : null))));
+  const note = h("textarea", { id: "note-" + q.id, maxlength: 5000, value: dr.note, oninput: e => dr.note = e.target.value });
+  return h("div", { class: "card q" }, h("div", { class: "row" }, h("span", { class: "pill area" }, q.area || "General"), h("span", { class: "muted small" }, q.id + (q.asked ? " · asked " + q.asked : "") + (q.multi ? " · choose any" : ""))),
+    h("h3", {}, q.question), q.context ? h("p", { class: "muted", style: "margin:0" }, q.context) : null, opts,
+    h("label", { class: "f", for: "note-" + q.id, style: "margin-top:0" }, "Note (optional)"), note,
+    h("div", { class: "row", style: "margin-top:12px" },
+      h("button", { class: "btn primary", type: "button", onclick: async () => {
+        try { msg.className = "msg"; msg.textContent = "Saving..."; await api("/api/answer", { id: q.id, choice: dr.choice, note: dr.note });
+          delete state.drafts[q.id]; state.editing.delete(q.id); document.activeElement.blur(); await load(true); } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } } }, "Save"),
+      editing ? h("button", { class: "btn", type: "button", onclick: () => { state.editing.delete(q.id); delete state.drafts[q.id]; renderAsk(); } }, "Cancel") : null, msg));
+}
+
+function renderInstructions() {
+  const l = clear($("#ins-list")), ins = D.instructions || [];
+  if (!ins.length) { l.append(h("p", { class: "muted" }, "No instructions yet.")); return; }
+  [...ins.keys()].reverse().forEach(i => {
+    const e = ins[i], done = e.status === "done";
+    l.append(h("div", { class: "card", style: "margin-bottom:12px;" + (done ? "opacity:.85" : "") }, h("div", { class: "row" }, h("h3", { style: "font-size:1rem" }, e.time),
+      h("span", { class: "pill " + (done ? "s-done" : "s-prog") }, done ? "done" : "active"), h("span", { style: "flex:1" }),
+      h("button", { class: "btn small", type: "button", onclick: async () => { try { await api("/api/instruction/status", { index: i, time: e.time, status: done ? "active" : "done" }); load(true); } catch (x) { alert(x.message); } } }, done ? "Reopen" : "Mark done")),
+      h("p", { style: "white-space:pre-wrap;margin:8px 0 0" }, e.text)));
+  });
+}
+$("#ins-save").addEventListener("click", async () => {
+  const t = $("#ins-text"), m = $("#ins-msg");
+  try { m.className = "msg"; await api("/api/instruction", { text: t.value }); t.value = ""; m.textContent = "Saved."; load(true); } catch (e) { m.className = "msg err"; m.textContent = e.message; }
+});
+
+function renderTickets() {
+  const phases = phaseOrder(), sel = $("#f-phase");
+  const cur = state.phase; clear(sel).append(h("option", { value: "" }, "All phases"), phases.map(p => h("option", { value: p, selected: p === cur }, p)));
+  const dl = clear($("#phases")); phases.forEach(p => dl.append(h("option", { value: p })));
+  const q = state.q.toLowerCase(), b = clear($("#board"));
+  const rows = D.plan.filter(r => (!state.phase || r.phase === state.phase) && (!q || (r.id + " " + r.step + " " + r.note + " " + r.phase).toLowerCase().includes(q)));
+  COLS.forEach(c => {
+    const items = rows.filter(r => r.status === c);
+    b.append(h("section", { class: "col s-" + SK[c], "aria-label": c }, h("h3", {}, c, h("span", { class: "badge zero" }, items.length)),
+      items.map(r => h("div", { class: "tk" }, h("div", { class: "id" }, r.id + " · " + r.phase),
+        h("button", { class: "step", type: "button", onclick: () => openTicket(r) }, r.step), r.note ? h("div", { class: "note" }, r.note) : null,
+        h("label", { class: "sr", for: "st-" + r.id }, "Status of " + r.id),
+        h("select", { id: "st-" + r.id, onchange: async e => { try { await api("/api/ticket", { id: r.id, status: e.target.value }); document.activeElement.blur(); load(true); } catch (x) { alert(x.message); } } },
+          COLS.map(s => h("option", { value: s, selected: s === r.status }, s)))))));
+  });
+}
+function openTicket(r) {
+  const d = clear($("#dlg"));
+  d.append(h("div", { class: "row" }, h("h3", { id: "dlg-title", style: "flex:1" }, r.id + ": " + r.step), h("button", { class: "btn small", type: "button", onclick: () => d.close() }, "Close")),
+    h("p", { class: "muted" }, "Phase: " + r.phase), h("p", {}, statusPill(r.status)), h("p", { style: "white-space:pre-wrap" }, r.note || "No note."),
+    h("p", { class: "hint" }, "Change the status with the select on the card."));
+  d.showModal();
+}
+function openProject() {
+  const s = clear($("#p-status")); (D.config.new_project_statuses || []).forEach(x => s.append(h("option", { value: x }, x)));
+  $("#p-msg").textContent = ""; $("#p-msg").className = "msg"; $("#pdlg").showModal(); $("#p-title").focus();
+}
+$("#p-cancel").addEventListener("click", () => $("#pdlg").close());
+$("#p-save").addEventListener("click", async () => {
+  const m = $("#p-msg");
+  try { m.className = "msg"; m.textContent = "Opening..."; const r = await api("/api/project/new", { title: $("#p-title").value, summary: $("#p-summary").value, topics: $("#p-topics").value, status: $("#p-status").value });
+    m.textContent = `Opened "${r.slug}". ${r.note}`; ["#p-title","#p-summary","#p-topics"].forEach(i => $(i).value = ""); load(true); } catch (e) { m.className = "msg err"; m.textContent = e.message; }
+});
+$("#f-phase").addEventListener("change", e => { state.phase = e.target.value; renderTickets(); });
+$("#f-q").addEventListener("input", e => { state.q = e.target.value; renderTickets(); });
+$("#n-save").addEventListener("click", async () => {
+  const m = $("#n-msg");
+  try { m.className = "msg"; const r = await api("/api/ticket/new", { phase: $("#n-phase").value, step: $("#n-step").value, note: $("#n-note").value });
+    $("#n-step").value = ""; $("#n-note").value = ""; m.textContent = "Added " + r.id; load(true); } catch (e) { m.className = "msg err"; m.textContent = e.message; }
+});
+
+function renderActivity() {
+  const v = clear($("#v-activity")), act = [...D.activity].sort((a, b) => String(b.time).localeCompare(String(a.time)));
+  v.append(h("h2", {}, "Activity"), h("p", { class: "lead" }, D.config.site_link ? ["Live: ", h("a", { href: D.config.site_link }, D.config.site_label + " (" + D.config.site_link + ")")] : ""),
+    h("div", { class: "grid ov3", style: "margin-top:0" },
+      h("div", { class: "card" }, h("h3", {}, "Agent activity"), act.length ? h("ul", { class: "plain" }, act.map(actItem)) : h("p", { class: "muted" }, "Nothing recorded yet. The coordinator writes entries to the activity file.")),
+      h("div", { class: "card" }, h("h3", {}, "Last commits"), D.commits.length ? h("ul", { class: "plain small" }, D.commits.map(c => h("li", {}, h("code", {}, c.slice(0, 7)), " " + c.slice(7)))) : h("p", { class: "muted" }, "No Git history found."))));
+}
+
+/* ---- orchestration ---- */
+const renderers = { overview: renderOverview, ask: renderAsk, tickets: renderTickets, roadmap: renderRoadmap, architecture: renderArch, activity: renderActivity, instructions: renderInstructions };
+const busy = id => { const a = document.activeElement; return a && a !== document.body && $("#v-" + id).contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName); };
+function renderAll(force) {
+  renderHeader();
+  for (const id of Object.keys(renderers)) if (force || !busy(id)) renderers[id]();
+  if (D.config) { }
+}
+function route() {
+  const t = location.hash.slice(1); state.tab = TABS.some(x => x[0] === t) ? t : "overview";
+  document.querySelectorAll("section.view").forEach(s => s.classList.toggle("on", s.id === "v-" + state.tab));
+  if (D) renderHeader();
+}
+window.addEventListener("hashchange", route);
+route(); load(true); setInterval(() => load(false), 30000);
 </script>
 </body>
 </html>

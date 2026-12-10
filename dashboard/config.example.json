@@ -1,0 +1,33 @@
+{
+  "title": "My project dev dashboard",
+  "port": 8090,
+  "repo_root": "..",
+  "plan": "dev/plan.csv",
+  "questions": "dev/questions.yml",
+  "instructions": "dev/instructions.md",
+  "activity": "dev/activity.json",
+  "architecture": "dev/architecture.yml",
+  "site_link": "https://example.org/",
+  "site_label": "Live site",
+  "git_log_count": 15,
+  "new_project": {
+    "command": [
+      "python3",
+      "tools/new_project.py",
+      "--title",
+      "{title}",
+      "--summary",
+      "{summary}",
+      "--topics",
+      "{topics}",
+      "--status",
+      "{status}"
+    ],
+    "statuses": [
+      "idea",
+      "proposal",
+      "active"
+    ],
+    "note": "Saved in Git working copy; goes live with the next publish."
+  }
+}

@@ -1,0 +1,28 @@
+# Architecture shown by the dev dashboard.
+# nodes: id, x, y (pixel position in a 1200x560 canvas), name, status (live|trial|planned), desc, keywords (to find related tickets), center (bool)
+# edges: [from, to, label]  (data flow)
+nodes:
+  - {id: git, x: 330, y: 190, name: "Git (Forgejo)", status: live, center: true, desc: "One source of truth: every project is a repository, read-only for the public.", keywords: [git, forgejo, repo, record]}
+  - {id: editors_src, x: 20, y: 40, name: "Editors: source", status: trial, desc: "Overleaf-like editor for LaTeX and source writers; syncs to Git.", keywords: [overleaf, latex, editor]}
+  - {id: editors_rich, x: 20, y: 140, name: "Editors: rich text", status: trial, desc: "Google-Docs-like editor for rich-text writers; syncs to the same Git.", keywords: [docmost, nextcloud, fidus, editor]}
+  - {id: myst, x: 640, y: 190, name: "MyST", status: live, desc: "Content compiler: turns the Git content into documents and pages.", keywords: [myst]}
+  - {id: reader, x: 960, y: 60, name: "Reader site", status: live, desc: "Public pages built with Astro, light and dark, searchable.", keywords: [reader, astro, public, site]}
+  - {id: explorer, x: 960, y: 190, name: "Explorer", status: live, desc: "Interactive map of projects, ideas and status.", keywords: [explorer, map]}
+  - {id: api, x: 960, y: 320, name: "API + MCP", status: trial, desc: "Read-only API and MCP server so AI assistants can navigate OSOS.", keywords: [api, mcp]}
+  - {id: qa, x: 330, y: 460, name: "Q&A", status: trial, desc: "Questions and FAQ; first slice built, answers can be checked.", keywords: [q&a, faq, questions]}
+  - {id: polis, x: 20, y: 460, name: "Pol.is", status: trial, desc: "Deliberation: find common ground on a problem or idea.", keywords: [pol.is, polis, deliberation]}
+  - {id: wiki, x: 20, y: 240, name: "MediaWiki", status: trial, desc: "Public browser editing for the wiki layer only, if adopted.", keywords: [mediawiki, wiki]}
+  - {id: i18n, x: 20, y: 340, name: "Translation", status: live, desc: "Gettext PO files; AI makes drafts, people review them.", keywords: [translation, gettext, farsi, localization]}
+  - {id: dash, x: 640, y: 460, name: "Dev dashboard", status: live, desc: "This tool: plan, tickets, questions, instructions, activity.", keywords: [dashboard]}
+edges:
+  - [editors_src, git, "saves"]
+  - [editors_rich, git, "saves"]
+  - [wiki, git, "mirrored"]
+  - [i18n, git, "PO files"]
+  - [git, myst, "content"]
+  - [myst, reader, "pages"]
+  - [myst, explorer, "data"]
+  - [myst, api, "data"]
+  - [qa, git, "records"]
+  - [polis, qa, "link"]
+  - [dash, git, "reads"]

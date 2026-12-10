@@ -60,3 +60,9 @@ z9,6 Overnight,"Bug pass: no indexing, Farsi frame, visible bugs",Done,"No index
 z10,6 Overnight,A page for every record; decisions page becomes an index (M2),Done,64 record pages; decisions index 92% shorter; old links redirect
 z11,6 Overnight,Idea progression timeline and argument view for a topic (author asked),Done,"Timeline, argument trees and comparison on the propaganda topic"
 z12,6 Overnight,"Goal view: accessible knowledge, ways, proposals, deliverables",Done,"/en/goal/: 10 ways, 33 links, 24 deliverables"
+p1,7 Projects,Open a project: tools/new_project.py + dashboard button (folder in main Git repo),In progress,no Forgejo token needed
+p2,7 Projects,Open a project: site discovers project repositories by topic (way 2),To do,read-only Forgejo API; plan docs/PROJECTS-FLOW.md
+p3,7 Projects,Open a project: no-account form with approval in the dashboard (way 3),To do,public form later; dashboard approval
+p4,7 Projects,Open in editor: Overleaf-like and Google-Docs-like editors on the same Git,Blocked,needs editor pick (A-002)
+p5,7 Projects,AI dev workbench as its own open-source project,In progress,dashboard overview/architecture/roadmap/tickets/questions being built
+u1,6 UX,Map overview shows what the site has; more detail inside each idea,In progress,author feedback 2026-12-10
