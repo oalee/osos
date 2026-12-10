@@ -279,3 +279,15 @@
   - date: '2026-12-10'
     by: author
     change: 'in chat, later: wants Overleaf-like online collaboration with the supervisor; design from use cases first. Build waits for the UX design.'
+- id: A-017
+  asked: '2026-12-10'
+  area: Writing
+  question: 'Your supervisor''s comments and suggestions: public in the paper''s Git history (with her name), or kept private?'
+  context: The paper repository is public. Until you answer, comments and threads stay private (not pushed); only text you accept goes public. Work is not blocked.
+  multi: false
+  options:
+  - label: Private until she agrees on her invite page
+    recommended: true
+  - label: Always private
+  - label: Public, she agrees on the invite page
+  status: open
