@@ -56,14 +56,24 @@ MAIL_PAT = "@" + "gm" + "ail"
 USER_PAT = "User" + "name:"
 
 
+_ALL = []
+
+
+def ALL_FILES():
+    """Every file committed at HEAD (cached)."""
+    if not _ALL:
+        _ALL.extend(r for r in sh("git", "ls-tree", "-r", "--name-only", "-z", "HEAD").split("\0") if r)
+    return _ALL
+
+
 def collect(spec):
     """(rel paths) of the files that belong to a project: files committed at HEAD matching paths minus exclude."""
     out = set()
     for p in spec["paths"]:
         pat = p.rstrip("/")
         # committed files only (HEAD), never the working tree: work in progress is not published
-        for rel in sh("git", "ls-tree", "-r", "--name-only", "-z", "HEAD", "--", pat).split("\0"):
-            if rel:
+        for rel in ALL_FILES():
+            if rel == pat or rel.startswith(pat + "/") or fnmatch.fnmatch(rel, pat):
                 out.add(rel)
     out = {r for r in out if not any(fnmatch.fnmatch(r, e) for e in spec.get("exclude") or []) and not never(r)}
     return sorted(out)
