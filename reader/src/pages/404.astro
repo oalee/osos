@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Search from '../components/Search.astro';
+---
+<Base title="Page not found" lang="en" desc="This address does not lead to a page.">
+  <main id="main">
+    <h1>This page is not here</h1>
+    <p>The address may have a typo, or the page may have moved. Search for what you were looking for, or start from one of the places below.</p>
+    <Search big={true} lang="en" placeholder="Search topics, papers, projects, decisions" />
+    <p style="margin-top:1.5rem">
+      <a class="btn" href="/en/">Go to the front page</a>
+      <a class="btn" href="/explore/">Open the map</a>
+      <a class="btn" href="/en/projects/">See the projects</a>
+      <a class="btn" href="/versions/">Older versions</a>
+    </p>
+  </main>
+</Base>

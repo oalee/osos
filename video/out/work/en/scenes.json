@@ -1,0 +1,54 @@
+{
+ "lang": "en",
+ "title": "What is propaganda, and what did we find on Persian Twitter?",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "A word you hear often",
+   "narration": "You hear the word propaganda all the time. But what does it mean? Propaganda is an attempt to shape what people think, on purpose, to reach a goal chosen in advance. It is not just sharing an opinion. It often shows only the facts that help its side. It uses loaded words, to make you feel first and think later.",
+   "onscreen": "What is propaganda?",
+   "visual": "A megaphone icon. Three words appear one by one: on purpose, one-sided, emotional.",
+   "source": "wiki-propaganda.md (\"Wikipedia\" summary and \"In plain words\"); wlf-explainer.md."
+  },
+  {
+   "n": 2,
+   "name": "An old idea",
+   "narration": "This is not new. In 1922, Walter Lippmann wrote that we know the world through pictures in our heads, and that others can shape those pictures. In 1928, Edward Bernays argued that experts do shape public opinion. Today the tools are computers: fake accounts and automation that spread a message to many people, fast.",
+   "onscreen": "Pictures in our heads",
+   "visual": "A timeline with two dots, 1922 Lippmann and 1928 Bernays, then a third dot \"today: computers\".",
+   "source": "propaganda.yml (events lippmann1922, bernays1928, woolley2016); wlf-explainer.md (\"What is computational propaganda?\")."
+  },
+  {
+   "n": 3,
+   "name": "What happened in Iran",
+   "narration": "In September 2022, a young woman, Mahsa Amini, died in Iran after the morality police arrested her. Her death set off protests. The movement became known as Woman, Life, Freedom. Much of the talk happened on Twitter, because in Iran the media is tightly controlled.",
+   "onscreen": "Woman, Life, Freedom",
+   "visual": "Plain text card with the date, September 2022, and the three Persian words with their English meaning. No photos of people.",
+   "source": "wlf-explainer.md (\"What happened online?\")."
+  },
+  {
+   "n": 4,
+   "name": "What we did",
+   "narration": "We looked at tweets that used three Persian phrases from the movement. Then we collected everything those users had tweeted. In the end: about 465 thousand people and about one billion tweets. A computer grouped people by the hashtags they used. We sorted the hashtags by the side they point to: the Islamic Republic, the Monarchy, or the MEK, an opposition group.",
+   "onscreen": "465 thousand users, one billion tweets",
+   "visual": "Numbers count up. Then dots split into three coloured clusters, labelled with the three sides.",
+   "source": "wlf-explainer.md (\"What did the study look at, and how?\")."
+  },
+  {
+   "n": 5,
+   "name": "What we found",
+   "narration": "After Mahsa Amini's death, all three groups became more active, and used harsher hashtags, like ones that begin with death to. Everyone used the Mahsa Amini hashtag, but each group added its own message. The Islamic Republic group used many look-alike spellings of it, which can water down the real movement. And all three groups used the same tricks: slogans, flag-waving, loaded words and name-calling.",
+   "onscreen": "Three groups, same tricks",
+   "visual": "Three columns, one per group, with the same four technique labels appearing in each: slogans, flag-waving, loaded words, name-calling.",
+   "source": "wlf-explainer.md (\"What did it find?\")."
+  },
+  {
+   "n": 6,
+   "name": "Be careful, and what you can do",
+   "narration": "Be careful with these results. They come from one platform, one method, and data that stops in April 2023. Other studies of foreign trolls on Twitter found that few people saw them, and that views did not change. Experts still argue about how much propaganda changes minds. But short videos that explain the tricks have helped people spot them. So now you know a few: slogans, repetition, and us against them. Next time, ask: who wants me to feel this?",
+   "onscreen": "Ask: who wants me to feel this?",
+   "visual": "The question large and centred. Below it a small line: Read the full study at the link.",
+   "source": "wlf-explainer.md (\"What are the limits?\"); propaganda.yml (events bail2020, eady2023, roozenbeek2022; now.text)."
+  }
+ ]
+}

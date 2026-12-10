@@ -26,7 +26,7 @@
     - Columns need care on a phone
     - Small map only
     state: ready
-    url: http://127.0.0.1:8121/a/
+    url: https://ososcience.duckdns.org/variants/a/
     screenshot: variant-a-desktop-light-paper.png
   - id: map-of-what-is-here
     name: B. The map of what is here
@@ -40,7 +40,7 @@
     - Weak for long reading
     - Map is harder on a phone and with a screen reader
     state: ready
-    url: http://127.0.0.1:8121/b/
+    url: https://ososcience.duckdns.org/variants/b/
     screenshot: variant-b-desktop.png
   - id: workbench
     name: C. The workbench
@@ -53,7 +53,7 @@
     - No map
     - Less inviting for a first-time reader
     state: ready
-    url: http://127.0.0.1:8121/c/
+    url: https://ososcience.duckdns.org/variants/c/
     screenshot: variant-c-desktop.png
 - id: O-002
   area: Editors
@@ -433,7 +433,9 @@
     - Works as a video script
     cons:
     - Linear; hides parallel schools
-    state: building
+    state: ready
+    url: http://127.0.0.1:8122/history/story/
+    screenshot: history-story-desktop.png
   - id: river
     name: River of schools
     summary: Time left to right; each school of thought is a lane; events sit on lanes; arrows show builds-on and challenges.
@@ -441,7 +443,9 @@
     - Shows parallel schools and conflicts
     cons:
     - Needs care on phones
-    state: building
+    state: ready
+    url: http://127.0.0.1:8122/history/river/
+    screenshot: history-river-desktop.png
   - id: family-tree
     name: Family tree of works
     summary: 'Key works as a tree by citations: each work shows what it built on and who built on it.'
@@ -449,7 +453,9 @@
     - Grounded in sources
     cons:
     - Feels academic
-    state: building
+    state: ready
+    url: http://127.0.0.1:8122/history/tree/
+    screenshot: history-tree-desktop.png
   - id: lanes-now
     name: Current timeline (lanes)
     summary: The existing propaganda timeline on the topic page.

@@ -1,0 +1,29 @@
+.stage{max-width:760px;margin:0 auto}
+.stage .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.dots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--card);padding:0;font-size:13px;font-weight:600}
+.dots button[aria-current=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.dots button.done{border-color:var(--accent)}
+.chap{padding:0;overflow:hidden}
+.chap .art{background:var(--soft);padding:12px 16px 4px;border-bottom:1px solid var(--line)}
+.chap .art svg{display:block;width:100%;max-height:220px}
+.chap .body{padding:16px 20px 20px}
+.chap .when{color:var(--muted);font-weight:600;font-size:15px}
+.chap h2{font-size:1.55rem;margin:.1em 0 .4em;line-height:1.25}
+.chap .say{font-size:1.15rem;line-height:1.6;margin:0 0 12px}
+.people{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.people li{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:15px}
+.deeper{margin-top:12px}
+.deeper .evs{display:grid;gap:10px;margin-top:12px}
+.deeper .card{box-shadow:none;background:var(--bg)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.hint{text-align:center;color:var(--muted);font-size:14px}
+.script{white-space:pre-wrap;font:16px/1.65 Georgia,serif;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:760px;margin:0 auto}
+.script h3{font:700 17px system-ui,sans-serif;margin:1.2em 0 .2em}
+.script .meta{color:var(--muted);font:14px system-ui,sans-serif}
+.sline{stroke:var(--fg);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sfill{fill:var(--card);stroke:var(--fg);stroke-width:3}
+.sacc{fill:var(--accent);stroke:none}
+.sred{stroke:var(--l-strong);fill:none;stroke-width:4;stroke-linecap:round}
+.sgrn{stroke:var(--l-defence);fill:none;stroke-width:4;stroke-linecap:round}
+.st{fill:var(--fg);font:600 13px system-ui,sans-serif}

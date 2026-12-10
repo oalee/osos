@@ -8,9 +8,12 @@ import QaBits from './QaBits.astro';
 import IdeaViews from './IdeaViews.astro';
 import { questionsAbout, KIND_LABEL, groups, argumentsOf, timelineOf, ideaViewsOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, projectOf, wikiLangs, wikiLangList } from '../lib/data.mjs';
 import { ui, isFallback, hasFa } from '../lib/ui.mjs';
-import { pages, out, inn } from '../lib/data.mjs';
+import { pages, out, inn, finances, people } from '../lib/data.mjs';
+import Finances from './Finances.astro';
 import faStrings from '../i18n/fa.json';
 const { p, it = null, lang = 'en', path, slug = null } = Astro.props;
+const finProject = slug ? finances.projects.find((x) => x.page === slug) : null;
+
 const T = ui(lang);
 const L = (k) => (isFallback(lang, k) ? 'en' : undefined);
 const other = lang === 'fa' ? 'en' : 'fa';
@@ -146,6 +149,7 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
       <ul>{wlist.map((x) => <li><a href={x.url} hreflang={x.code} lang={x.code}>{x.title}</a> <small>{x.name}</small></li>)}</ul></details>}
     {showReading && <noscript><style>.ver[hidden]{display:block!important}</style></noscript>}
 
+    {finProject && <div data-pagefind-ignore><Finances project={finProject} lang={lang} settings={finances.settings} compact={true} />{people.length > 0 && <p class="more">{T.ppl.team}: {people.map((x, i) => <>{i > 0 && ', '}<a href={`/${lang}/people/${x.id}/`} lang={lang === 'fa' ? 'en' : undefined}>{x.display_name}</a></>)}</p>}</div>}
     {it && <>
       {it.cost && <p class="more" lang={lang === 'fa' ? 'en' : undefined}>{T.estCost}: {it.cost}</p>}
       <nav class="waysin" data-pagefind-ignore aria-label={lang === 'fa' ? 'راه‌های ورود' : 'Ways in'}>

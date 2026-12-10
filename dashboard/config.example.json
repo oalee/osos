@@ -31,5 +31,16 @@
     "note": "Saved in Git working copy; goes live with the next publish."
   },
   "options": "dev/options.yml",
-  "shots_dir": "dev/shots"
+  "shots_dir": "dev/shots",
+  "results": "dev/results.yml",
+  "docs_allow": [
+    "docs/**",
+    "dev/**/*.md",
+    "dev/*.md",
+    "trial/*/REPORT.md",
+    "bakeoff/README.md",
+    "site/*.md",
+    "dashboard/README.md"
+  ],
+  "reviews": "dev/reviews.yml"
 }

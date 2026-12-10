@@ -62,6 +62,8 @@ cp "$ROOT/site/decisions.md" "$ROOT/site/levels.yml" "$ROOT/site/idea-map/graph.
 
 # 4c. OSOS Explorer (docs/DESIGN.md section 6a): read-only JSON API from Git, then the Vite + Preact app at /explore/
 python3 "$ROOT/tools/api.py" "$DIST"          # api/{graph,projects,records,status}.json; stops the build if a plan step fails the privacy filter
+python3 "$ROOT/tools/finances.py" "$DIST"
+python3 "$ROOT/tools/people.py" "$DIST"          # after api.py and finances.py
 mkdir -p /tmp/osos-npm-cache
 sg docker -c "docker run --rm --sysctl net.ipv6.conf.all.disable_ipv6=1 --user 1000:1000 -e HOME=/tmp -e npm_config_cache=/tmp/.npm -v /tmp/osos-npm-cache:/tmp/.npm -v $ROOT/explorer:/app -w /app node:22-slim sh -c 'npm ci --no-audit --no-fund && npm run build'"
 rm -rf "$DIST/explore"
@@ -73,6 +75,8 @@ cp -r "$ROOT/explorer/dist" "$DIST/explore"
 "$ROOT/reader/build.sh" "$DIST" "$ROOT/site/_build/reader-out"
 cp -r "$ROOT/site/_build/reader-out/en/." "$DIST/en/"
 cp -r "$ROOT/site/_build/reader-out/fa/." "$DIST/fa/"
+cp "$ROOT/site/_build/reader-out/404.html" "$DIST/404.html"       # the "not found" page, served by the site server for unknown addresses
+python3 "$ROOT/tools/project_pages.py" "$DIST"                   # /en/<project-slug>/ -> that project's page
 rm -rf "$DIST/_reader" "$DIST/pagefind"
 cp -r "$ROOT/site/_build/reader-out/_reader" "$DIST/_reader"
 cp -r "$ROOT/site/_build/reader-out/pagefind" "$DIST/pagefind"
@@ -85,6 +89,13 @@ cp -r "$ROOT/assets" "$DIST/assets"
 cp -r "$ROOT/provenance/." "$DIST/provenance-files/"
 cp -r "$ROOT/learn/." "$DIST/learn/"
 
-# 6. restart preview (serves site/_build/html)
-sg docker -c "docker restart osos-site"
+# 5b. UX variants for side-by-side comparison (/variants/a|b|c/ and /variants/history/...)
+"$ROOT/variants/build.sh" "$ROOT/site/_build/variants" || echo "variants build failed (non-fatal)"
+[ -x "$ROOT/variants/history/build.sh" ] && { "$ROOT/variants/history/build.sh" || echo "history variants failed (non-fatal)"; }
+
+# 6. snapshot: keep this build as a frozen version of the whole platform (hard-linked, capped, prints disk use); /versions/
+"$ROOT/tools/snapshot.sh" "$DIST"
+
+# 7. (re)start the site server only if it is not running; it reads the build folder live (deploy/run-site.sh to replace it)
+sg docker -c "docker start osos-site" >/dev/null 2>&1 || "$ROOT/deploy/run-site.sh"
 sg docker -c "docker restart osos-mcp" >/dev/null 2>&1 || true   # MCP server (deploy/run-mcp.sh); tolerant of absence

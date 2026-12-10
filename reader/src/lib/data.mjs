@@ -19,6 +19,8 @@ const graph = readJson('api/graph.json');
 const records = readJson('api/records.json');
 const projects = readJson('api/projects.json');
 const status = readJson('api/status.json');
+export const finances = readJson('api/finances.json', { projects: [], settings: {}, method: '' });
+export const people = readJson('api/people.json', { people: [] }).people;
 const qaJson = readJson('api/qa.json', { questions: [] });
 const faqJson = readJson('api/faq.json', { faqs: [] });
 export const navJson = readJson('nav.json', {});
@@ -213,7 +215,7 @@ export const stats = { nodes: graph.nodes.length, links: graph.links.length, sta
 export const PLACES = [
   { key: 'start', main: 'wiki-propaganda', subs: ['what-is-science', 'what-is-open-science', 'what-is-open-source', 'open-source-open-science', 'vision', 'wiki'] },
   { key: 'explore', main: null, href: EXPLORE, subs: ['projects', 'idea-map'] },
-  { key: 'progress', main: 'goal', subs: ['goal', 'roadmap'] },
+  { key: 'progress', main: 'goal', subs: ['goal', 'roadmap', 'finances'] },
   { key: 'records', main: 'decisions', subs: ['decisions', 'questions', 'explorations', 'how-it-works', 'provenance', 'translations'] },
   { key: 'take', main: 'contribute', subs: ['contribute', 'faq', 'ask', 'start-a-project', 'code-of-conduct'] },
 ];
@@ -226,7 +228,7 @@ export function placeOf(slug, it) {
 }
 import faStrings from '../i18n/fa.json';
 const hasFaChars = (t) => /[\u0600-\u06FF]/.test(t || '');
-const READER_PAGES = { goal: 'Goal and progress', questions: 'Questions', faq: 'Common questions (FAQ)', ask: 'Asking: how it will work' };
+const READER_PAGES = { goal: 'Goal and progress', questions: 'Questions', faq: 'Common questions (FAQ)', ask: 'Asking: how it will work', finances: 'Finances' };
 // Title of a content page. Farsi: the PO translation when there is one; otherwise the menu-page title from i18n/fa.json (AI draft); else English.
 export const pageTitle = (slug, lang) => {
   const p = pages[lang].get(slug) || pages.en.get(slug);

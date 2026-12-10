@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import urllib.parse
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -170,8 +171,13 @@ def answer_question(d):
     note = clean_text(d.get("note"), "note")
     if not choice and not note:
         raise BadRequest("pick an option or write a note")
+    prev = q.get("answer") or q.get("decision")
+    if prev:
+        hist = q.setdefault("history", [])
+        hist.append({"choice": prev.get("choice", []), "by": prev.get("by", "author" if q.get("answer") else "ai"),
+                     "note": prev.get("note") or prev.get("reason") or "", "date": str(prev.get("date", "")), "replaced": now_str()})
     q["status"] = "answered"
-    q["answer"] = {"choice": choice, "note": note, "date": now_str()}
+    q["answer"] = {"choice": choice, "note": note, "by": "author", "date": now_str()}
     write_questions(header, data)
     return {"ok": True}
 
@@ -220,7 +226,65 @@ def read_options():
     return read_questions("options")[1]
 
 
+# ---- reviews (accept / send back) ----
+REVIEW_HEADER = ("# Author reviews of finished work. Written by the dev dashboard; the coordinator reads them each cycle.\n"
+                 "# Fields: ticket, verdict (accept | sendback), comment, date. Send back also sets the ticket to To do with the comment in its note.\n\n")
+
+
+def review(d):
+    if "reviews" not in CFG:
+        raise BadRequest("reviews not configured")
+    tid = clean_text(d.get("ticket"), "ticket", True)
+    verdict = d.get("verdict")
+    if verdict not in ("accept", "sendback"):
+        raise BadRequest("verdict must be accept or sendback")
+    comment = clean_text(d.get("comment"), "comment", verdict == "sendback")
+    rows, fields = read_plan()
+    tk = next((r for r in rows if r["id"] == tid), None)
+    items = read_options()
+    if tk is None and not any(i.get("id") == tid for i in items):
+        raise BadRequest("unknown ticket id")
+    if tk is not None:
+        if verdict == "accept":
+            tk["status"] = "Done"
+        else:
+            tk["status"] = "To do"
+            tk["note"] = ("Author: " + comment + (" | " + tk["note"] if tk.get("note") else ""))[:5000]
+        write_plan(rows, fields)
+    header, data = (REVIEW_HEADER, []) if not P("reviews").exists() else read_questions("reviews")
+    if not data:
+        header = REVIEW_HEADER
+    entry = {"ticket": tid, "verdict": verdict, "comment": comment, "date": now_str()}
+    data.append(entry)
+    write_questions(header, data, "reviews")
+    acts = read_activity()
+    what = (f"accepted {tid}" if verdict == "accept" else f"sent back {tid}: {comment}")[:300]
+    acts.append({"time": datetime.now().astimezone().isoformat(timespec="seconds"), "who": "author", "status": "done", "ticket": tid, "what": what})
+    atomic_write(P("activity"), json.dumps(acts, indent=1, ensure_ascii=False) + "\n")
+    return {"ok": True}
+
+
+def read_reviews():
+    if "reviews" not in CFG or not P("reviews").exists():
+        return []
+    return read_questions("reviews")[1]
+
+
+def trace(tid):
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,20}", tid or ""):
+        raise BadRequest("bad id")
+    try:
+        r = subprocess.run(["git", "log", "-E", "-i", "--grep=(^|[^A-Za-z0-9_-])" + re.escape(tid) + "([^A-Za-z0-9_-]|$)", "--format=%h %ad %s", "--date=short", "-30"],
+                           cwd=ROOT, capture_output=True, text=True, timeout=10)
+        return {"commits": r.stdout.splitlines()}
+    except Exception:  # noqa: BLE001
+        return {"commits": []}
+
+
 # ---- instructions ----
+META = re.compile(r"(Status|Target|Read):[ \t]*(.*?)[ \t]*")
+
+
 def parse_instructions():
     p = P("instructions")
     if not p.exists():
@@ -231,18 +295,18 @@ def parse_instructions():
     entries = []
     for l in lines[first:]:
         if l.startswith("## "):
-            entries.append({"time": l[3:].strip(), "status": "active", "body": [], "seen": False})
+            entries.append({"time": l[3:].strip(), "status": "active", "target": "", "read": "", "body": []})
         else:
             e = entries[-1]
-            m = re.fullmatch(r"Status:\s*(active|done)\s*", l)
-            if m and not e["seen"] and not any(b.strip() for b in e["body"]):
-                e["status"], e["seen"] = m.group(1), True
+            m = META.fullmatch(l)
+            if m and not any(b.strip() for b in e["body"]):
+                k, v = m.group(1).lower(), m.group(2)
+                e[k] = v if k != "status" or v in ("active", "done") else "active"
             else:
                 e["body"].append(l)
     for e in entries:
         body = "\n".join(e.pop("body")).strip()
         e["text"] = re.sub(r"(?m)^\\(\\*## )", r"\1", body)
-        e.pop("seen")
     return pre, entries
 
 
@@ -250,14 +314,18 @@ def write_instructions(pre, entries):
     out = pre.rstrip() + "\n\n" if pre.strip() else ""
     for e in entries:
         body = re.sub(r"(?m)^(\\*## )", r"\\\1", e["text"])
-        out += f"## {e['time']}\nStatus: {e['status']}\n\n{body}\n\n"
+        meta = f"Status: {e['status']}\n" + (f"Target: {e['target']}\n" if e.get("target") else "") + (f"Read: {e['read']}\n" if e.get("read") else "")
+        out += f"## {e['time']}\n{meta}\n{body}\n\n"
     atomic_write(P("instructions"), out.rstrip() + "\n")
 
 
 def add_instruction(d):
     text = clean_text(d.get("text"), "text", True)
+    target = clean_text(d.get("target"), "target")
+    if len(target) > 120 or "\n" in target:
+        raise BadRequest("target is invalid")
     pre, entries = parse_instructions()
-    entries.append({"time": now_str(), "status": "active", "text": text})
+    entries.append({"time": now_str(), "status": "active", "target": target, "read": "", "text": text})
     write_instructions(pre, entries)
     return {"ok": True}
 
@@ -272,6 +340,133 @@ def set_instruction(d):
     entries[idx]["status"] = status
     write_instructions(pre, entries)
     return {"ok": True}
+
+
+# ---- documents (read-only, allowlisted) ----
+DEFAULT_DOCS = ["docs/**", "dev/**/*.md", "dev/*.md", "trial/*/REPORT.md", "bakeoff/README.md", "site/*.md", "dashboard/README.md"]
+DENY = re.compile(r"(\.env|secret|passw[o]rd|token|\.privacy|\.bake-secrets|(^|/)share/)", re.I)
+SKIP_DIRS = {"node_modules", "__pycache__", "dist", "build", ".git"}
+
+
+def _glob_re(pat):
+    out = ""
+    i = 0
+    while i < len(pat):
+        if pat.startswith("**/", i):
+            out += "(?:.*/)?"
+            i += 3
+        elif pat.startswith("**", i):
+            out += ".*"
+            i += 2
+        elif pat[i] == "*":
+            out += "[^/]*"
+            i += 1
+        else:
+            out += re.escape(pat[i])
+            i += 1
+    return re.compile(out + r"\Z")
+
+
+DOC_RES = [_glob_re(p) for p in CFG.get("docs_allow", DEFAULT_DOCS)]
+
+
+def doc_ok(rel):
+    return rel.endswith(".md") and not DENY.search(rel) and any(r.match(rel) for r in DOC_RES)
+
+
+def resolve_doc(rel):
+    if not isinstance(rel, str) or not rel or "\0" in rel or rel.startswith("/") or not doc_ok(rel):
+        raise BadRequest("document not allowed")
+    f = (ROOT / rel).resolve()
+    try:
+        real = f.relative_to(ROOT).as_posix()
+    except ValueError:
+        raise BadRequest("document not allowed")
+    if not f.is_file() or not doc_ok(real):
+        raise BadRequest("document not found")
+    return f, real
+
+
+def doc_title(f):
+    try:
+        with f.open(encoding="utf-8", errors="replace") as fh:
+            for line in fh.read(6000).splitlines():
+                m = re.match(r"#{1,6}\s+(.*)", line)
+                if m:
+                    return m.group(1).strip()
+    except OSError:
+        pass
+    return f.stem
+
+
+_DOCS_CACHE = {"t": 0.0, "v": []}
+
+
+def list_docs():
+    import time
+    if time.time() - _DOCS_CACHE["t"] < 20:
+        return _DOCS_CACHE["v"]
+    pats = CFG.get("docs_allow", DEFAULT_DOCS)
+    depth = {}
+    for p in pats:
+        top, n = p.split("/")[0], (None if "**" in p else p.count("/"))
+        depth[top] = None if depth.get(top, 0) is None or n is None else max(depth.get(top, 0), n)
+    out = []
+    for top, maxd in sorted(depth.items()):
+        base = ROOT / top
+        if base.suffix == ".md":
+            walk = [(str(ROOT), [], [top])]
+        else:
+            walk = os.walk(base)
+        for dp, dns, fns in walk:
+            lvl = len(Path(dp).relative_to(ROOT).parts) if dp != str(ROOT) else 0
+            dns[:] = [d for d in dns if d not in SKIP_DIRS and not d.startswith(".") and (maxd is None or lvl <= maxd - 1)]
+            for fn in fns:
+                f = Path(dp) / fn
+                if not fn.endswith(".md"):
+                    continue
+                try:
+                    real = f.resolve().relative_to(ROOT).as_posix()
+                except ValueError:
+                    continue
+                if doc_ok(real) and f.is_file():
+                    out.append({"path": real, "title": doc_title(f), "modified": datetime.fromtimestamp(f.stat().st_mtime).strftime("%Y-%m-%d %H:%M")})
+    out.sort(key=lambda d: d["modified"], reverse=True)
+    _DOCS_CACHE.update(t=time.time(), v=out)
+    return out
+
+
+def read_doc(rel):
+    f, real = resolve_doc(rel)
+    if f.stat().st_size > 1_000_000:
+        raise BadRequest("document too large")
+    return {"path": real, "title": doc_title(f), "text": f.read_text(encoding="utf-8", errors="replace"),
+            "modified": datetime.fromtimestamp(f.stat().st_mtime).strftime("%Y-%m-%d %H:%M")}
+
+
+def list_shots():
+    if "shots_dir" not in CFG:
+        return []
+    d = P("shots_dir")
+    if not d.is_dir():
+        return []
+    ok = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
+    return sorted(({"name": f.name, "modified": datetime.fromtimestamp(f.stat().st_mtime).isoformat(timespec="seconds")}
+                   for f in d.iterdir() if f.is_file() and f.suffix.lower() in ok and re.fullmatch(r"[A-Za-z0-9._-]+", f.name)),
+                  key=lambda x: x["modified"], reverse=True)
+
+
+def mtime(key):
+    try:
+        return datetime.fromtimestamp(P(key).stat().st_mtime).isoformat(timespec="seconds")
+    except (OSError, KeyError):
+        return ""
+
+
+def read_results():
+    if "results" not in CFG or not P("results").exists():
+        return {}
+    return read_yaml("results")
 
 
 # ---- read-only data ----
@@ -311,6 +506,11 @@ def status():
         "statuses": STATUSES,
         "questions": qs,
         "options": read_options(),
+        "results": read_results(),
+        "reviews": read_reviews(),
+        "shots": list_shots(),
+        "mtimes": {"plan": mtime("plan"), "options": mtime("options") if "options" in CFG else ""},
+        "docs": list_docs(),
         "instructions": ins,
         "plan": plan,
         "architecture": read_yaml("architecture"),
@@ -355,6 +555,7 @@ def new_project(d):
 ROUTES = {
     "/api/project/new": new_project,
     "/api/option": option_action,
+    "/api/review": review,
     "/api/answer": answer_question,
     "/api/instruction": add_instruction,
     "/api/instruction/status": set_instruction,
@@ -365,18 +566,34 @@ ROUTES = {
 
 class Handler(BaseHTTPRequestHandler):
     def _send(self, code, body, ctype):
-        self.send_response(code)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.send_response(code)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass  # the browser went away; nothing to do
 
     def _json(self, code, obj):
         self._send(code, json.dumps(obj, default=str).encode(), "application/json")
 
     def do_GET(self):
-        path = self.path.split("?")[0]
+        u = urllib.parse.urlsplit(self.path)
+        path = u.path
+        if path == "/api/trace":
+            try:
+                self._json(200, trace(urllib.parse.parse_qs(u.query).get("ticket", [""])[0]))
+            except BadRequest as e:
+                self._json(400, {"error": str(e)})
+            return
+        if path == "/api/doc":
+            try:
+                self._json(200, read_doc(urllib.parse.parse_qs(u.query).get("path", [""])[0]))
+            except BadRequest as e:
+                self._json(404, {"error": str(e)})
+            return
         if path in ("/api/status", "/api/questions"):
             with LOCK:
                 s = status()
@@ -421,7 +638,17 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+    def handle_error(self, request, client_address):
+        if isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError, ConnectionAbortedError)):
+            return
+        super().handle_error(request, client_address)
+
+
 if __name__ == "__main__":
     port = int(CFG.get("port", 8090))
     print(f"{CFG.get('title', 'Dev dashboard')} on http://127.0.0.1:{port}")
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    Server(("127.0.0.1", port), Handler).serve_forever()

@@ -42,6 +42,14 @@ Read these files at the start of every cycle, and write to them as described.
 - `architecture.yml`: `layers: [{id: platform|tech|infra, name, desc}]`; `nodes: [{id, layer, name, status: live|trial|planned|idea, desc, keywords, uses: [ids one layer down], for (platforms only), url?, url_label?}]`; `crosscutting: [{name, desc}]` (rules for every layer); `flows: [[from, to, label]]` (between platforms, shown with "Show data flow"). Layout is automatic. Keywords find related tickets; `url` adds an "Open" button.
 - `options.yml`: items `{id, area, title, goal, status: exploring|picked|dropped, current: {option, by: agent|fable|author}, options: [{id, name, summary, pros, cons, state: idea|building|ready|picked|dropped, url?, screenshot? (file in shots_dir)}], feedback: []}`. The dashboard appends to `feedback` (`{date, action: use|more|drop|other, option?, note?}`); "use" also sets `current` (by author) and `status: picked`. Never wait for the human: keep working on `current`; read `feedback` each cycle ("more" = make variations, "drop" = retire, "other" = a free idea).
 
+- `activity.json`: written by the logging helper (`time` ISO, `who`, `status: running|done|failed|review|closed`, `ticket`, `what`, `link`, `ended`). Open `running` entries without `ended` show as "Working now".
+- `reviews.yml` (config `reviews`): `{ticket, verdict: accept|sendback, comment, date}`, written by Accept / Send back. Send back sets the ticket to To do with `Author: <comment>` in its note.
+- `instructions.md` entries may have `Target: area:<name>|ticket:<id>` and a `Read: <time>` line (added by the agent to acknowledge) under the heading.
+- `questions.yml` items may have `decision {choice, by, reason, sources, date}`; answering from the Decisions tab sets `answer {..., by: author}` and moves the earlier decision into `history`.
+- `results.yml`: `{ticket_id: [{label, url}]}`; the Results tab also lists screenshots in `shots_dir`, built options, docs and activity links.
+
+The page keeps the last data (also in localStorage) and shows a "Reconnecting" bar while the server is away; it retries every 2 s.
+
 ## HTTP API
 
-GET `/api/status`, GET `/api/questions`; POST `/api/answer`, `/api/instruction`, `/api/instruction/status`, `/api/ticket`, `/api/ticket/new`, `/api/project/new`, `/api/option` (`{item, option, action, note}`). Input is validated (ids must exist, choices must be listed options, text up to 5000 characters). Files are written atomically (temp file and rename).
+GET `/api/status`, GET `/api/questions`; POST `/api/answer`, `/api/instruction`, `/api/instruction/status`, `/api/ticket`, `/api/ticket/new`, `/api/project/new`, `/api/option` (`{item, option, action, note}`), `/api/review` (`{ticket, verdict, comment}`); GET `/api/doc?path=`, `/api/trace?ticket=`, `/shots/<name>`. Input is validated (ids must exist, choices must be listed options, text up to 5000 characters). Files are written atomically (temp file and rename).

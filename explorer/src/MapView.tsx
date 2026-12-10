@@ -18,6 +18,7 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
   const [verG, setVerG] = useState<{ sha: string; g: KG } | null>(null);
   const [entries, setEntries] = useState<VersionEntry[]>([]);
   const [loading, setLoading] = useState(false);
+  const [histOpen, setHistOpen] = useState(false);
   const [stats, setStats] = useState<Record<string, unknown>>({});
   const [diff, setDiff] = useState<{ added: string[]; key: number }>({ added: [], key: 0 });
   const prevG = useRef<KG>(data.g);
@@ -116,14 +117,19 @@ export function MapView({ data, params }: { data: Data; params: URLSearchParams 
   return (
     <div class={"map-page" + (view.at ? "" : " overview")}>
       <div class="map-bar">
-        <label class="check"><input type="checkbox" checked={tech} onChange={(e) => set({ tech: (e.target as HTMLInputElement).checked ? "1" : "", grp: "", pg: "" }, true)} />Show technical</label>
-        <label class="check"><input type="checkbox" checked={works} onChange={(e) => set({ works: (e.target as HTMLInputElement).checked ? "" : "0", grp: "", pg: "" }, true)} />Show works</label>
+        <button class="btn ghost hist-btn" aria-expanded={histOpen || !!sha} aria-controls="history-box" onClick={() => setHistOpen(!histOpen)}>History{sha ? " (older version)" : ""}</button>
+        <details class="filters"><summary>Filters{tech || !works ? " (on)" : ""}</summary>
+          <div class="filters-pop">
+            <label class="check"><input type="checkbox" checked={tech} onChange={(e) => set({ tech: (e.target as HTMLInputElement).checked ? "1" : "", grp: "", pg: "" }, true)} />Show technical</label>
+            <label class="check"><input type="checkbox" checked={works} onChange={(e) => set({ works: (e.target as HTMLInputElement).checked ? "" : "0", grp: "", pg: "" }, true)} />Show works</label>
+          </div>
+        </details>
         <span class="count" role="status" aria-live="polite">
           {view.at ? <>{view.childCount} inside {atNode?.title}{grp ? ", showing " + (KIND_PLURAL[grp] ?? grp).toLowerCase() : ""}</> : <>{view.nodes.filter((n) => n.kind === "project" || n.area).length} places to start</>}
           {" · "}{available} items in all{sha ? " (this version)" : ""}
         </span>
       </div>
-      <Timeline version={sha} busy={loading} onEntries={setEntries} onPick={(s) => set({ v: s || null, sel: null, at: null, grp: "", pg: "" })} />
+      <div id="history-box" hidden={!(histOpen || sha)}><Timeline version={sha} busy={loading} onEntries={setEntries} onPick={(s) => set({ v: s || null, sel: null, at: null, grp: "", pg: "" })} /></div>
       <nav class="crumbs" aria-label="Where you are">
         <button class="ghost up" onClick={ascend} disabled={!view.at} aria-label="Up one level">↑ Up</button>
         <button class="crumb" onClick={() => crumbTo(null)} aria-current={!view.at ? "true" : undefined}>Overview: what the site has</button>

@@ -65,10 +65,12 @@ p2,7 Projects,Open a project: site discovers project repositories by topic (way 
 p3,7 Projects,Open a project: no-account form with approval in the dashboard (way 3),To do,public form later; dashboard approval
 p4,7 Projects,Open in editor: Overleaf-like and Google-Docs-like editors on the same Git,Blocked,needs editor pick (A-002)
 p5,7 Projects,AI dev workbench as its own open-source project,In progress,dashboard overview/architecture/roadmap/tickets/questions being built
-u1,6 UX,Map overview shows what the site has; more detail inside each idea,In progress,author feedback 2026-12-10
+u9,6 UX,Map overview shows what the site has; more detail inside each idea,In progress,author feedback 2026-12-10
 j1,8 WLF thread,Public finances per project: ledger + page + dashboard,In progress,needs author numbers (A-014); hours from work log as estimates
 j2,8 WLF thread,"Thread page: problem → proposal → video → prerequisites → paper → next proposal",To do,docs/JOURNEY-WLF.md
 j3,8 WLF thread,"Problems page: raise a problem, me too, discussion, proposals",To do,public writes through moderated queue
 j4,8 WLF thread,"Supervisor editing: comments + suggested changes saved to Git (3 options)",To do,"Fidus Writer, Overleaf CE + sync, built-in + CriticMarkup"
 j5,8 WLF thread,Video for the WLF thread: script and storyboard; pipeline options,To do,video-explanations proposal
 j6,8 WLF thread,"Build on this / Suggest a change on every idea and proposal",To do,
+cv1,8 WLF thread,"Public profile (CV) of the author: role R&D, projects, contributions, hours; pseudonymous display name; anonymised variant for Iranian contributors later",To do,author 2026-12-10
+j7,8 WLF thread,"Better hours: count the author's active time from session timestamps (aggregate only, nothing private published), separate from AI-agent time",To do,Git history starts 2026-12-09 so Git-based hours (14.6 h) are far too low

@@ -1,0 +1,57 @@
+# OSOS site server (container osos-site, 127.0.0.1:8091). Read-only mounts:
+#   /srv/_build     <- site/_build   (current build: /srv/_build/html)
+#   (frozen builds live in site/_build/snapshots, which is git-ignored and outside the content folders)
+# With the cookie osos_version=<snapshot name> the whole site (reader, Explorer, API data, search) is served from
+# that snapshot; otherwise from the current build. /versions/ and the version bar script always come from the current build.
+{
+	auto_https off
+	admin off
+	servers {
+		trusted_proxies static 127.0.0.1/32 ::1/128
+	}
+}
+http://:{$SITE_PORT:8091} {
+	bind 127.0.0.1
+	encode gzip
+	header -Server
+
+	@ver header_regexp ver Cookie osos_version=([0-9][0-9A-Za-z_-]*)
+	@mcp path /mcp /mcp/*
+	@variants path /variants /variants/*
+	@always path /versions /versions/* /osos-version-bar.js /osos-versions.json
+
+	# read-only MCP server (osos-mcp, 127.0.0.1:8093); it applies its own rate limit per client address
+	handle @mcp {
+		reverse_proxy 127.0.0.1:8093 {
+			flush_interval -1
+		}
+	}
+	# side-by-side UX variants (site/_build/variants, built by variants/build.sh); noindex pages, always from the current build
+	handle @variants {
+		root * /srv/_build
+		file_server
+	}
+	handle @always {
+		root * /srv/_build/html
+		file_server
+	}
+	handle @ver {
+		root * /srv/_build/snapshots/{http.regexp.ver.1}
+		file_server
+	}
+	handle {
+		root * /srv/_build/html
+		file_server
+	}
+
+	handle_errors {
+		@nf expression {http.error.status_code} == 404
+		handle @nf {
+			rewrite * /404.html
+			root * /srv/_build/html
+			file_server {
+				status 404
+			}
+		}
+	}
+}

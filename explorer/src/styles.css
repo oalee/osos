@@ -296,3 +296,29 @@ progress { width: 6rem; vertical-align: middle; accent-color: var(--accent); }
 .ovc-pills a:hover { border-color: var(--accent); }
 .ovc-pills b { color: var(--muted); font-variant-numeric: tabular-nums; }
 .dotc { width: 0.8rem; height: 0.8rem; border-radius: 50%; display: inline-block; }
+
+/* History button and Filters control keep the top of the map free */
+.map-bar { position: relative; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; }
+.map-bar .hist-btn { min-height: 34px; padding: 0.15rem 0.8rem; }
+.filters { position: relative; }
+.filters > summary { cursor: pointer; font-size: 0.9rem; padding: 0.3rem 0.6rem; border: 1px solid var(--border); border-radius: 999px; list-style: none; white-space: nowrap; }
+.filters > summary::-webkit-details-marker { display: none; }
+.filters[open] > summary { background: var(--surface); }
+.filters-pop { position: absolute; z-index: 5; top: 110%; left: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.5rem 0.8rem 0.1rem; box-shadow: 0 4px 14px rgba(0,0,0,.15); white-space: nowrap; }
+#history-box[hidden] { display: none; }
+
+details.filters { border: 0; background: none; padding: 0; margin: 0; }
+@media (max-width: 600px) {
+  :root { --header-h: 40px; }
+  .top { padding: 0 0.75rem; }
+  .top .theme { font-size: 0.8rem; }
+  .top .theme select { min-height: 30px; padding-top: 0; padding-bottom: 0; }
+  .tabs a { padding: 0.2rem 0.7rem; }
+  .tabs { padding-bottom: 0.25rem; }
+  .gsearch input { min-height: 34px; }
+  .map-page.overview .crumbs, .map-page.overview .vswitch { display: none; }
+  .map-bar { gap: 0.3rem 0.6rem; }
+  .map-bar .hist-btn, .filters > summary { min-height: 30px; font-size: 0.85rem; }
+  .map-bar .count { font-size: 0.78rem; flex: 1 1 100%; line-height: 1.2; }
+  .ov-list h2:first-child, .ov-list > h2 { margin-top: 0.3rem; }
+}

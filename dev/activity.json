@@ -10,7 +10,7 @@
   "time": "2026-12-10T18:31:39+01:00",
   "who": "builder-map",
   "status": "done",
-  "ticket": "u1",
+  "ticket": "u9",
   "what": "Map first screen: what the site has (A hubs, B cards, C islands); more-detail links inside ideas",
   "link": "https://ososcience.duckdns.org/explore/#/map"
  },
@@ -80,5 +80,26 @@
   "ticket": "O-001",
   "what": "Variants B (map of what is here) and C (workbench) built; A fixed",
   "link": "http://127.0.0.1:8121/b/"
+ },
+ {
+  "time": "2026-12-10T18:35:46+01:00",
+  "who": "builder-video",
+  "status": "running",
+  "ticket": "O-011",
+  "what": "starting video pipelines"
+ },
+ {
+  "time": "2026-12-10T18:39:13+01:00",
+  "who": "builder-tokens",
+  "status": "running",
+  "ticket": "j8",
+  "what": "AI token usage in finances"
+ },
+ {
+  "time": "2026-12-10T18:39:42+01:00",
+  "who": "coordinator",
+  "status": "done",
+  "what": "Variants A, B, C live at /variants/; whole-platform versions at /versions/; /mcp public; 404 page; finances + profile live",
+  "link": "https://ososcience.duckdns.org/variants/a/"
  }
 ]
