@@ -18,20 +18,20 @@ author:
   cost_eur: 219.28
 total:
   author_eur: 219.28
-  ai_cost_usd: 221.14
-  ai_cost_eur: 203.72
-  tokens: 646060991
-  requests: 4677
+  ai_cost_usd: 221.35
+  ai_cost_eur: 203.92
+  tokens: 646873448
+  requests: 4683
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 4676
-    tokens: 645979617
-    cost_usd: 221.13
+    requests: 4683
+    tokens: 646873450
+    cost_usd: 221.35
   tasks_yml:
-    requests: 4677
-    tokens: 646060991
-    cost_usd: 221.14
+    requests: 4683
+    tokens: 646873448
+    cost_usd: 221.35
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 407.2
@@ -63,16 +63,16 @@ projects:
 - tickets: 49
   author_minutes: 339.8
   author_eur: 183.03
-  tokens_total: 546579014
-  requests: 4009.3
-  cost_usd: 188.84
-  cost_eur: 173.97
+  tokens_total: 547391471
+  requests: 4015.4
+  cost_usd: 189.05
+  cost_eur: 174.16
   server_eur: null
-  total_eur_excl_server: 357.0
+  total_eur_excl_server: 357.19
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 173.97
+    ai_eur: 174.16
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 183.03
@@ -203,16 +203,16 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 1606
-    cache_write_5m: 2743293
+    input: 1614
+    cache_write_5m: 2748904
     cache_write_1h: 0
-    cache_read: 92915432
-    output: 879470
-  tokens_total: 96539801
-  requests: 795
-  cost_usd: 35.3609
-  cost_eur: 32.5757
-  cost_usd_direct: 35.3609
+    cache_read: 93244573
+    output: 882611
+  tokens_total: 96877702
+  requests: 799
+  cost_usd: 35.4393
+  cost_eur: 32.6479
+  cost_usd_direct: 35.4393
   cost_usd_coordinator_estimate: 0.0
   server_eur: null
   agents: 21
@@ -226,7 +226,7 @@ tasks:
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 32.5757
+    ai_eur: 32.6479
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 0.0
@@ -802,17 +802,17 @@ tasks:
   author_minutes: 8.9
   author_eur: 4.81
   tokens:
-    input: 114
+    input: 115
     cache_write_5m: 28864
-    cache_write_1h: 56645
-    cache_read: 6464740
-    output: 30320
-  tokens_total: 6580683
-  requests: 49.1
-  cost_usd: 2.2641
-  cost_eur: 2.0857
+    cache_write_1h: 57126
+    cache_read: 6532003
+    output: 30369
+  tokens_total: 6648477
+  requests: 49.4
+  cost_usd: 2.2823
+  cost_eur: 2.1026
   cost_usd_direct: 0.2332
-  cost_usd_coordinator_estimate: 2.0308
+  cost_usd_coordinator_estimate: 2.0491
   server_eur: null
   agents: 1
   models:
@@ -823,7 +823,7 @@ tasks:
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 2.0857
+    ai_eur: 2.1026
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 4.807
@@ -1361,17 +1361,17 @@ tasks:
   author_minutes: 4.9
   author_eur: 2.65
   tokens:
-    input: 46
+    input: 47
     cache_write_5m: 0
-    cache_write_1h: 36492
-    cache_read: 3289980
-    output: 11591
-  tokens_total: 3338110
-  requests: 19.1
-  cost_usd: 1.1819
-  cost_eur: 1.0888
+    cache_write_1h: 36972
+    cache_read: 3357243
+    output: 11641
+  tokens_total: 3405903
+  requests: 19.4
+  cost_usd: 1.2002
+  cost_eur: 1.1057
   cost_usd_direct: 0.0
-  cost_usd_coordinator_estimate: 1.1819
+  cost_usd_coordinator_estimate: 1.2002
   server_eur: null
   agents: 0
   models:
@@ -1381,7 +1381,7 @@ tasks:
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 1.0888
+    ai_eur: 1.1057
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 2.6465
@@ -1395,17 +1395,17 @@ tasks:
   author_minutes: 4.9
   author_eur: 2.65
   tokens:
-    input: 46
+    input: 47
     cache_write_5m: 0
-    cache_write_1h: 36492
-    cache_read: 3289980
-    output: 11591
-  tokens_total: 3338110
-  requests: 19.1
-  cost_usd: 1.1819
-  cost_eur: 1.0888
+    cache_write_1h: 36972
+    cache_read: 3357243
+    output: 11641
+  tokens_total: 3405903
+  requests: 19.4
+  cost_usd: 1.2002
+  cost_eur: 1.1057
   cost_usd_direct: 0.0
-  cost_usd_coordinator_estimate: 1.1819
+  cost_usd_coordinator_estimate: 1.2002
   server_eur: null
   agents: 0
   models:
@@ -1415,7 +1415,7 @@ tasks:
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 1.0888
+    ai_eur: 1.1057
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 2.6465
@@ -1429,17 +1429,17 @@ tasks:
   author_minutes: 4.0
   author_eur: 2.16
   tokens:
-    input: 61
+    input: 62
     cache_write_5m: 47430
-    cache_write_1h: 29877
-    cache_read: 4301352
-    output: 32093
-  tokens_total: 4410814
-  requests: 25.4
-  cost_usd: 1.6372
-  cost_eur: 1.5083
+    cache_write_1h: 30358
+    cache_read: 4368615
+    output: 32143
+  tokens_total: 4478608
+  requests: 25.7
+  cost_usd: 1.6555
+  cost_eur: 1.5251
   cost_usd_direct: 0.3413
-  cost_usd_coordinator_estimate: 1.2959
+  cost_usd_coordinator_estimate: 1.3142
   server_eur: null
   agents: 1
   models:
@@ -1450,7 +1450,7 @@ tasks:
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 1.5083
+    ai_eur: 1.5251
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 2.1605
@@ -2053,17 +2053,17 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 18
+    input: 19
     cache_write_5m: 0
-    cache_write_1h: 9724
-    cache_read: 1491339
-    output: 3546
-  tokens_total: 1504626
-  requests: 7.4
-  cost_usd: 0.447
-  cost_eur: 0.4118
+    cache_write_1h: 10204
+    cache_read: 1558602
+    output: 3595
+  tokens_total: 1572420
+  requests: 7.7
+  cost_usd: 0.4653
+  cost_eur: 0.4287
   cost_usd_direct: 0.0
-  cost_usd_coordinator_estimate: 0.447
+  cost_usd_coordinator_estimate: 0.4653
   server_eur: null
   agents: 0
   models:
@@ -2073,7 +2073,7 @@ tasks:
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 0.4118
+    ai_eur: 0.4287
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 0.0
@@ -2087,17 +2087,17 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 18
+    input: 19
     cache_write_5m: 0
-    cache_write_1h: 9724
-    cache_read: 1491339
-    output: 3546
-  tokens_total: 1504626
-  requests: 7.4
-  cost_usd: 0.447
-  cost_eur: 0.4118
+    cache_write_1h: 10204
+    cache_read: 1558602
+    output: 3595
+  tokens_total: 1572420
+  requests: 7.7
+  cost_usd: 0.4653
+  cost_eur: 0.4287
   cost_usd_direct: 0.0
-  cost_usd_coordinator_estimate: 0.447
+  cost_usd_coordinator_estimate: 0.4653
   server_eur: null
   agents: 0
   models:
@@ -2107,7 +2107,7 @@ tasks:
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 0.4118
+    ai_eur: 0.4287
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 0.0
@@ -2115,23 +2115,23 @@ tasks:
     server_eur: null
   estimate: true
 - ticket: t6fix
-  title: code edited, building
+  title: defects 2-5 done
   project: osos
   proposal: null
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 18
+    input: 19
     cache_write_5m: 0
-    cache_write_1h: 9724
-    cache_read: 1491339
-    output: 3546
-  tokens_total: 1504626
-  requests: 7.4
-  cost_usd: 0.447
-  cost_eur: 0.4118
+    cache_write_1h: 10204
+    cache_read: 1558602
+    output: 3595
+  tokens_total: 1572420
+  requests: 7.7
+  cost_usd: 0.4653
+  cost_eur: 0.4287
   cost_usd_direct: 0.0
-  cost_usd_coordinator_estimate: 0.447
+  cost_usd_coordinator_estimate: 0.4653
   server_eur: null
   agents: 0
   models:
@@ -2141,7 +2141,7 @@ tasks:
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 0.4118
+    ai_eur: 0.4287
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 0.0

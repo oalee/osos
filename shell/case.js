@@ -300,7 +300,7 @@
     var marked = num && markSentence(p, num);
     revealAnchor(box, anchorId, false);
     if (!marked) p.classList.add('hit');
-    var line = el('p', { 'class': 'pfrom' }, [el('span', { text: 'From the paper, ' + (ch === 'A' ? 'appendices' : 'chapter ' + ch) + ', paragraph ' + pn }), ' · ', editorLink(it, blocks[pn])]);
+    var line = el('p', { 'class': 'pfrom' }, [el('span', { text: 'From the paper, ' + (ch === 'A' ? 'appendices' : 'chapter ' + ch) + ', paragraph ' + pn }), ' · ', editorLink(it, blocks[pn], p.textContent)]);
     p.parentNode.insertBefore(line, p);
     pbody.scrollTop = Math.max(0, line.getBoundingClientRect().top - pbody.getBoundingClientRect().top + pbody.scrollTop - 12);
     return true;
@@ -326,9 +326,11 @@
   /* the editor opens a file by "#<file id>&p=<block>"; the block number of each paragraph is in paper-blocks.json (tools/paper_blocks.py) */
   var blocks = {};
   fetch(APP + 'paper-blocks.json').then(function (r) { return r.json(); }).then(function (j) { blocks = j; }).catch(function () {});
-  function editorLink(it, idx) {
+  function editorLink(it, idx, text) {
     var f = it.file ? it.file.split('/').pop() : '';
-    return el('a', { href: SITE + '/edit/#' + encodeURIComponent('WLF paper/' + f) + (idx != null ? '&p=' + idx : ''), target: '_blank', rel: 'noopener', 'class': 'edlink', title: 'For the author and reviewers: you need a personal invite', text: 'Comment in the editor' });
+    /* q = the paragraph's opening words: the editor finds the paragraph by its text (block numbers can differ) */
+    var q = text ? text.replace(/\s+/g, ' ').trim().split(' ').slice(0, 10).join(' ') : '';
+    return el('a', { href: SITE + '/edit/#' + encodeURIComponent('WLF paper/' + f) + (idx != null ? '&p=' + idx : '') + (q ? '&q=' + encodeURIComponent(q) : ''), target: '_blank', rel: 'noopener', 'class': 'edlink', title: 'For the author and reviewers: you need a personal invite', text: 'Comment in the editor' });
   }
   function wireDoc(box, id) {
     box.addEventListener('click', function (e) {

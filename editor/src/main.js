@@ -678,10 +678,27 @@ async function openFile(id) {
     S.dirty = false; status(status.last);
     if (f.uncommitted && !S.reviewer) toast('This file already had changes in Git that are not committed. They are included in the next save.', 'warn');
     renderFiles(); renderRevbar();
+    const h = location.hash.match(/p=(\d+)/);   // read the paragraph before the address is rewritten
+    const qm = location.hash.match(/[&]q=([^&]*)/);
+    const norm = (t) => t.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
+    const q = qm ? norm(decodeURIComponent(qm[1])).split(' ').slice(0, 10).join(' ') : '';
     if (history.replaceState) history.replaceState(null, '', '#' + encodeURIComponent(id));
     pollOnce();
-    const h = location.hash.match(/p=(\d+)/);
-    if (h) setTimeout(() => { const b = rich.editor.view.dom.children[+h[1]]; if (b && S.view === 'rich') b.scrollIntoView({ block: 'center' }); }, 300);
+    if (h || q) {
+      let tries = 0;
+      const go = () => {
+        const kids = S.view === 'rich' ? [...rich.editor.view.dom.children] : [];
+        // the site renders references ("Figure 5.2") differently from the source, so also try the quote without its first words
+        const qw = q ? q.split(' ') : [];
+        const tries2 = []; for (let d = 0; d <= 4 && qw.length - d >= 3; d++) tries2.push(qw.slice(d).join(' '));
+        let b = null;
+        for (const t of tries2) { b = kids.find((k) => norm(k.textContent).includes(t)); if (b) break; }
+        if (!b && h) b = kids[+h[1]];
+        if (b) { b.scrollIntoView({ block: 'center' }); b.classList.add('pulse'); setTimeout(() => b.classList.remove('pulse'), 1600); }
+        else if (++tries < 10) setTimeout(go, 200);
+      };
+      setTimeout(go, 200);
+    }
   } catch (e) { toast(e.message, 'err'); }
 }
 function leave() {
@@ -807,7 +824,7 @@ async function start() {
   document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === S.view));
   await loadFiles();
   if (S.reviewer && S.files.length <= 1) document.body.classList.add('nofiles');
-  const h = decodeURIComponent(location.hash.slice(1)).replace(/&?p=\d+$/, '');
+  const h = decodeURIComponent(location.hash.slice(1).split('&')[0]);   // the file id; &p= and &q= follow it
   const target = S.files.some((f) => f.id === h) ? h : (S.me.start && S.files.some((f) => f.id === S.me.start) ? S.me.start : null);
   if (target) openFile(target);
   else if (S.reviewer && S.files.length === 1) openFile(S.files[0].id);
