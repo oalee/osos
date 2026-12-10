@@ -24,26 +24,28 @@ const faqJson = readJson('api/faq.json', { faqs: [] });
 export const navJson = readJson('nav.json', {});
 export const versionsJson = readJson('versions.json', {});
 
+const WORD = { 'not-started': 'not started', 'in-progress': 'in progress', drafted: 'drafted, not reviewed', 'not-supported': 'not supported' };
+export const statusWord = (st) => WORD[st] || st || 'not set';
 export const KIND_LABEL = {
   topic: 'Topic', bug: 'Bug', claim: 'Claim', 'case-study': 'Case study', proposal: 'Proposal', exploration: 'Exploration',
-  project: 'Project', work: 'Work', question: 'Question', problem: 'Problem', idea: 'Idea', decision: 'Decision',
+  project: 'Project', goal: 'Goal', way: 'Way', work: 'Work', question: 'Question', problem: 'Problem', idea: 'Idea', decision: 'Decision',
 };
-export const KIND_ORDER = ['topic', 'bug', 'claim', 'case-study', 'proposal', 'project', 'question', 'problem', 'idea', 'decision', 'exploration', 'work'];
+export const KIND_ORDER = ['goal', 'way', 'topic', 'bug', 'claim', 'case-study', 'proposal', 'project', 'question', 'problem', 'idea', 'decision', 'exploration', 'work'];
 
 const OUT = {
   broader: 'Broader topics', about: 'About', cites: 'Cites', addresses: 'Addresses', supports: 'Supports',
   contradicts: 'Contradicts', 'relates-to': 'Related', 'depends-on': 'Depends on', 'part-of': 'Part of',
   'case-of': 'Case of', affects: 'Affects', implements: 'Implements', answers: 'Answers', supersedes: 'Supersedes',
-  'asks-about': 'Asks about', 'duplicate-of': 'Duplicate of', became: 'Became', discusses: 'Discusses',
+  'asks-about': 'Asks about', 'duplicate-of': 'Duplicate of', became: 'Became', discusses: 'Discusses', serves: 'Serves',
 };
 const IN = {
   broader: 'Narrower topics', about: 'Items about this', cites: 'Cited by', addresses: 'Addressed by',
   supports: 'Supported by', contradicts: 'Contradicted by', 'relates-to': 'Related', 'depends-on': 'Needed by',
   'part-of': 'Has parts', 'case-of': 'Case studies', affects: 'Affected by', implements: 'Implemented by',
   answers: 'Answered by', supersedes: 'Superseded by',
-  'asks-about': 'Questions about this', 'duplicate-of': 'Asked again as', became: 'Came from', discusses: 'Discussed in',
+  'asks-about': 'Questions about this', 'duplicate-of': 'Asked again as', became: 'Came from', discusses: 'Discussed in', serves: 'Served by',
 };
-const GROUP_ORDER = ['Broader topics', 'Narrower topics', 'Addresses', 'Addressed by', 'Supports', 'Supported by', 'Contradicts', 'Contradicted by', 'Case of', 'Case studies', 'About', 'Items about this', 'Part of', 'Has parts', 'Depends on', 'Needed by', 'Affects', 'Affected by', 'Implements', 'Implemented by', 'Answers', 'Answered by', 'Questions about this', 'Asks about', 'Supersedes', 'Superseded by', 'Related', 'Cites', 'Cited by'];
+const GROUP_ORDER = ['Broader topics', 'Narrower topics', 'Addresses', 'Addressed by', 'Supports', 'Supported by', 'Contradicts', 'Contradicted by', 'Case of', 'Case studies', 'About', 'Items about this', 'Part of', 'Has parts', 'Depends on', 'Needed by', 'Affects', 'Affected by', 'Implements', 'Implemented by', 'Answers', 'Answered by', 'Questions about this', 'Asks about', 'Supersedes', 'Superseded by', 'Related', 'Serves', 'Served by', 'Cites', 'Cited by'];
 
 // ---------- content pages (MyST JSON)
 export const pages = { en: new Map(), fa: new Map() };
@@ -79,7 +81,7 @@ for (const n of graph.nodes) {
   if (it.slug) slugToId.set(it.slug, it.id);
   items.push(it); byId.set(it.id, it);
 }
-export const hrefOf = (id, lang = 'en') => { const it = byId.get(id); if (!it) return `/${lang}/`; if (it.type === 'record') return recHref(id, lang); if (it.qa_slug) return `/${lang}/questions/${it.qa_slug}/`; return it.slug ? `/${lang}/${it.slug}/` : `/${lang}/item/${id}/`; };
+export const hrefOf = (id, lang = 'en') => { const it = byId.get(id); if (!it) return `/${lang}/`; if (it.type === 'record') return recHref(id, lang); if (it.kind === 'goal') return `/${lang}/goal/`; if (it.qa_slug) return `/${lang}/questions/${it.qa_slug}/`; return it.slug ? `/${lang}/${it.slug}/` : `/${lang}/item/${id}/`; };
 export const itemPages = items.filter((i) => !i.slug && !i.qa_slug && i.type !== 'record');   // records have their own pages: /records/<scope>/<ID>/   // a question with a Q&A page gets /questions/<slug>/ instead
 
 // ---------- records: one page per record (docs/UX.md M2, US-25). Source stays site/decisions.md (MyST); the reader splits its
@@ -143,6 +145,10 @@ for (const it of items) {
     const claims = (it.claims || []).map((c) => `<li>${escH(c.text)}</li>`).join('');
     V.plain = { short: `<p>${escH(it.summary || '')}</p>`, full: `<p>${escH(it.summary || '')}</p>${fields ? `<dl class="fields">${fields}</dl>` : ''}${claims ? `<h4>Claims in this record</h4><ul>${claims}</ul>` : ''}` };
     it.historyPath = it.kind === 'exploration' ? 'site/explorations.md' : 'site/decisions.md';
+  } else if (it.kind === 'goal' || it.kind === 'way') {
+    const body = `<p>${escH(it.hypothesis || it.summary || '')}</p><p><b>How it is measured:</b> ${escH(it.measure || 'not set')}</p>${it.kind === 'way' ? `<p><b>Status:</b> ${escH(statusWord(it.status))}. ${escH(it.note || '')} A way counts as supported only when a test with people is linked.</p>` : '<p>Nothing is measured yet.</p>'}`;
+    V.plain = { short: `<p>${escH(it.hypothesis || it.summary || '')}</p>`, full: body };
+    it.historyPath = 'site/map/graph.yml';
   } else if (['bug', 'claim', 'case-study'].includes(it.kind)) {
     const srcs = (it.sources || []).map((s) => byId.get(s)).filter(Boolean);
     V.plain = text(it.summary || '');
@@ -207,7 +213,7 @@ export const stats = { nodes: graph.nodes.length, links: graph.links.length, sta
 export const PLACES = [
   { key: 'start', main: 'what-is-science', subs: ['what-is-science', 'what-is-open-science', 'what-is-open-source', 'open-source-open-science', 'vision', 'wiki'] },
   { key: 'explore', main: null, href: EXPLORE, subs: ['projects', 'idea-map'] },
-  { key: 'progress', main: 'roadmap', subs: ['roadmap'] },
+  { key: 'progress', main: 'goal', subs: ['goal', 'roadmap'] },
   { key: 'records', main: 'decisions', subs: ['decisions', 'questions', 'explorations', 'how-it-works', 'provenance', 'translations'] },
   { key: 'take', main: 'contribute', subs: ['contribute', 'faq', 'ask', 'start-a-project', 'code-of-conduct'] },
 ];
@@ -220,7 +226,7 @@ export function placeOf(slug, it) {
 }
 import faStrings from '../i18n/fa.json';
 const hasFaChars = (t) => /[\u0600-\u06FF]/.test(t || '');
-const READER_PAGES = { questions: 'Questions', faq: 'Common questions (FAQ)', ask: 'Asking: how it will work' };
+const READER_PAGES = { goal: 'Goal and progress', questions: 'Questions', faq: 'Common questions (FAQ)', ask: 'Asking: how it will work' };
 // Title of a content page. Farsi: the PO translation when there is one; otherwise the menu-page title from i18n/fa.json (AI draft); else English.
 export const pageTitle = (slug, lang) => {
   const p = pages[lang].get(slug) || pages.en.get(slug);
@@ -296,4 +302,33 @@ export function ideaViewsOf(it) {
     arguments: (d.arguments || []).map((a) => ({ ...tree(a), node: node(a.claim) })),
     models: (d.models || []).map((m) => ({ ...m, name: d.lanes[m.lane], evidence: refs(m.evidence), challenges: refs(m.challenges), sources: (m.sources || []).map((i) => ({ ...evRef(i), work: workOf(byEv.get(i).work) })) })),
   };
+}
+
+// ---------- goal view (docs/UX.md 8.3, US-102): goal -> ways -> proposals, projects, explorations -> deliverables.
+// Built from the `serves` links (way -> goal; project, proposal, exploration, idea -> way) and `part_of`; deliverables come from
+// the proposals' details pages (tools/api.py). Nothing is measured yet: `current` stays null and the page says "not measured".
+const sources = (id) => (inn.get(id) || []).filter((l) => l.type === 'serves').map((l) => byId.get(l.from)).filter(Boolean);
+const propById = new Map((projects.proposals || []).map((p) => [p.id, p]));
+function rowOf(it, lang) {
+  const kids = [];
+  const dels = (propById.get(it.id)?.deliverables || []);
+  // proposals that are part of this item and do not serve a way themselves
+  for (const k of items) if (k.kind === 'proposal' && k.part_of === it.id && !(out.get(k.id) || []).some((l) => l.type === 'serves')) kids.push(rowOf(k, lang));
+  for (const d of dels) kids.push({ id: d.id, kind: 'deliverable', title: d.title, status: d.status, measure: d.measure, due: d.due, current: d.current, statusText: d.status_text, href: null, children: [] });
+  let measure = it.measure || null, note = null;
+  if (it.kind === 'proposal') { measure = dels.length ? null : 'none'; note = { n: dels.length }; }
+  if (it.kind === 'project') measure = 'none';
+  if (it.kind === 'exploration') { measure = 'none'; note = { outcome: it.outcome }; }
+  if (it.kind === 'idea') { measure = 'none'; }
+  const status = it.kind === 'exploration' ? (it.outcome || it.status) : it.kind === 'idea' ? 'idea: ' + (it.status || 'proposed') : it.status;
+  return { id: it.id, kind: it.kind, title: it.title, status, measure, note, href: hrefOf(it.id, lang), children: kids };
+}
+export function goalTree(lang = 'en') {
+  return items.filter((i) => i.kind === 'goal').map((g) => ({
+    id: g.id, kind: 'goal', title: g.title, status: 'not measured', measure: g.measure, statement: g.summary, href: hrefOf(g.id, lang),
+    children: sources(g.id).filter((w) => w.kind === 'way').sort((a, b) => (parseInt(a.id.split('-').pop()) || 0) - (parseInt(b.id.split('-').pop()) || 0)).map((w) => ({
+      id: w.id, kind: 'way', label: w.label, title: w.title, status: w.status, measure: w.measure, hypothesis: w.hypothesis, note: w.note, href: hrefOf(w.id, lang),
+      children: sources(w.id).filter((x) => x.kind !== 'way').map((x) => rowOf(x, lang)),
+    })),
+  }));
 }

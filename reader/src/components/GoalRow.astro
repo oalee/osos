@@ -1,0 +1,43 @@
+---
+// One row of the goal tree (docs/UX.md 8.3): kind, title (opens the item), status as a word, measure. Rows with children are
+// <details>, so the tree opens and closes by mouse, touch and keyboard, and is a plain nested list without scripts.
+import GoalRow from './GoalRow.astro';
+import { statusWord } from '../lib/data.mjs';
+const { r, G, lang = 'en', depth = 0 } = Astro.props;
+const fa = lang === 'fa';
+const word = statusWord(r.status);
+const sw = (fa && G.status[word]) || word;
+const tone = /^(supported|done|kept)$/.test(word) ? 'ok' : /^(not supported|dropped)$/.test(word) ? 'bad' : /^(untested|not started|not measured|drafted)/.test(word) ? 'warn' : 'plain';
+const E = fa ? { lang: 'en', dir: 'ltr' } : {};     // English titles and measures on a Farsi page are marked, never silent
+const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
+let measure = r.measure;
+let mClass = '';
+if (r.kind === 'deliverable') { /* measure is the plan; nothing is measured */ }
+else if (r.measure === 'none') {
+  measure = r.kind === 'proposal' ? null : G.noMeasure;
+  if (r.kind === 'proposal') measure = r.note?.n ? fmt(G.perDeliverable, { n: r.note.n }) : G.noMeasure;
+  mClass = 'none';
+}
+const open = depth < 2;
+const kindWord = G.kindsRow[r.kind] || r.kind;
+const hasKids = r.children.length > 0;
+---
+<li class={`g-row g-${r.kind}`} data-status={word} data-id={r.id}>
+  {hasKids ? <details open={open}>
+    <summary>
+      <span class="g-kind">{r.label ? r.label + ' · ' : ''}{kindWord}</span>
+      {r.href ? <a class="g-t" href={r.href} {...E}>{r.title}</a> : <span class="g-t" {...E}>{r.title}</span>}
+      <span class={`g-st g-${tone}`}>{sw}</span>
+      {measure && <span class={`g-m ${mClass}`}><b>{G.measure}:</b> <span {...(mClass ? {} : E)}>{measure}</span>{r.kind === 'way' || r.kind === 'goal' ? '' : ''}</span>}
+    </summary>
+    {r.hypothesis && <p class="g-h" {...E}>{r.hypothesis}</p>}
+    <ul>{r.children.map((c) => <GoalRow r={c} G={G} lang={lang} depth={depth + 1} />)}</ul>
+  </details> : <div class="g-head">
+    <span class="g-kind">{kindWord}</span>
+    {r.href ? <a class="g-t" href={r.href} {...E}>{r.title}</a> : <span class="g-t" {...E}>{r.title}</span>}
+    <span class={`g-st g-${tone}`}>{sw}</span>
+    {measure && <span class={`g-m ${mClass}`}><b>{G.measure}:</b> <span {...(mClass ? {} : E)}>{measure}</span></span>}
+    {r.kind === 'deliverable' && <span class="g-m"><b>{G.result}:</b> {r.current ?? G.notMeasured}{r.due ? ` · ${G.due}: ${r.due}` : ''}</span>}
+    {r.kind === 'exploration' && r.note?.outcome && null}
+  </div>}
+</li>

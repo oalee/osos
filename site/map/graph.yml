@@ -229,6 +229,57 @@ links:
   - {from: osos/D-008, type: implements, to: osos/D-021}
   - {from: osos/Q-006, type: implements, to: osos/D-003}
 # topics: level 1 discipline, 2 field or main topic, 3 concept. broader lists at most two broader topic ids.
+  # serves (docs/UX.md section 8.3): way -> goal; project, proposal, exploration or idea -> way
+  - {from: way/w-1, type: serves, to: goal/accessible-knowledge}
+  - {from: way/w-2, type: serves, to: goal/accessible-knowledge}
+  - {from: way/w-3, type: serves, to: goal/accessible-knowledge}
+  - {from: way/w-4, type: serves, to: goal/accessible-knowledge}
+  - {from: way/w-5, type: serves, to: goal/accessible-knowledge}
+  - {from: way/w-6, type: serves, to: goal/accessible-knowledge}
+  - {from: way/w-7, type: serves, to: goal/accessible-knowledge}
+  - {from: way/w-8, type: serves, to: goal/accessible-knowledge}
+  - {from: way/w-9, type: serves, to: goal/accessible-knowledge}
+  - {from: way/w-10, type: serves, to: goal/accessible-knowledge}
+  - {from: explaining-propaganda, type: serves, to: way/w-1}
+  - {from: proposal/wiki-import, type: serves, to: way/w-1}
+  - {from: osos/E-015, type: serves, to: way/w-1}
+  - {from: osos/E-017, type: serves, to: way/w-1}
+  - {from: osos/E-011, type: serves, to: way/w-1}
+  - {from: osos/E-004, type: serves, to: way/w-1}
+  - {from: video-explanations, type: serves, to: way/w-2}
+  - {from: osos/E-006, type: serves, to: way/w-2}
+  - {from: osos/E-007, type: serves, to: way/w-3}
+  - {from: osos/E-013, type: serves, to: way/w-4}
+  - {from: osos/E-014, type: serves, to: way/w-4}
+  - {from: osos/E-008, type: serves, to: way/w-4}
+  - {from: qa, type: serves, to: way/w-5}
+  - {from: proposal/wlf-research-methodology, type: serves, to: way/w-5}
+  - {from: osos/I-003, type: serves, to: way/w-6}
+  - {from: osos/I-012, type: serves, to: way/w-6}
+  - {from: proposal/digital-democracy-iran, type: serves, to: way/w-6}
+  - {from: osos/E-005, type: serves, to: way/w-7}
+  - {from: osos/E-012, type: serves, to: way/w-8}
+  - {from: collaborative-editor, type: serves, to: way/w-9}
+  - {from: osos/E-001, type: serves, to: way/w-9}
+  - {from: osos/E-010, type: serves, to: way/w-9}
+  - {from: osos/I-013, type: serves, to: way/w-10}
+# goal and ways (docs/UX.md sections 0 and 8.3): the goal is what we want; each way is a hypothesis about how to reach it,
+# with a measure. status: untested, testing, supported, not-supported. "supported" needs `evidence` (a test result with
+# people); nothing is supported yet. Every way serves the goal through a `serves` link in links: below; proposals,
+# projects, explorations and ideas serve a way the same way. Links to a goal or way are the only place that says what serves what.
+goals:
+  - {id: accessible-knowledge, title: "Accessible knowledge", statement: "Anyone, whatever their background, can find knowledge, understand it, check it and add to it.", measure: "People understand: the D-001 comprehension tasks (docs/UX.md section 6.1); not measured yet"}
+ways:
+  - {id: w-1, label: "W-1", title: "Plain wiki with a reader setting", hypothesis: "If a reader gets a plain article first and can change length and difficulty on the same page, she understands the topic.", measure: "At least 80% of readers get 3 of 4 tasks right (D-001); changing the setting and back takes 20 seconds", status: untested, note: "Built as a trial; not tested with people."}
+  - {id: w-2, label: "W-2", title: "Narrated video", hypothesis: "If an explanation is also a short narrated video, people who do not read long text learn as much or more.", measure: "Quiz before and after, compared with reading the same text (the video-explanations proposal, RQ1)", status: untested, note: "A proposal; nothing is built."}
+  - {id: w-3, label: "W-3", title: "Linear learning paths", hypothesis: "If knowledge is offered in order, from what you know to what you want to know, newcomers do not get lost.", measure: "Task T18: at least 4 of 5 finish the path unaided and can retell the last step", status: untested, note: "The Basics path exists."}
+  - {id: w-4, label: "W-4", title: "Maps, goal trees and timelines", hypothesis: "If people can see how ideas connect, what they serve and how they developed, they understand that knowledge is built and changes.", measure: "Tasks T7, T8, T15 and T16: at least 4 of 5", status: untested, note: "The map (Explorer) exists; timelines are not built."}
+  - {id: w-5, label: "W-5", title: "Argument views and open records", hypothesis: "If every claim shows its evidence, its objections and how it was decided, people can check instead of believe.", measure: "Tasks T5 and T17: name the evidence, the main objection and whether it was addressed, in 2 minutes", status: untested, note: "Records and sourced claims exist."}
+  - {id: w-6, label: "W-6", title: "Deliberation", hypothesis: "If people can react to short statements instead of arguing in threads, more of them take part and they find common ground.", measure: "Takes part within 3 minutes; afterwards says \"I was heard\" and can say where to see the result", status: untested, note: "An idea; not built."}
+  - {id: w-7, label: "W-7", title: "Translation (Farsi first)", hypothesis: "If the same article exists in the reader's language at the same level, access does not depend on English.", measure: "The W-1 measure, repeated in Farsi", status: untested, note: "Paused by the author; Farsi strings are an AI draft."}
+  - {id: w-8, label: "W-8", title: "AI assistants (MCP, API)", hypothesis: "If assistants can search and cite OSOS with version and review status, people reach it by asking in their own words.", measure: "Task T14: correct item, URL, version and status in 2 calls", status: untested, note: "The MCP server exists but is not public."}
+  - {id: w-9, label: "W-9", title: "Open writing and review", hypothesis: "If reviewing is as easy as commenting in Word and every change is kept, knowledge gets corrected in the open.", measure: "Task T11; the second visit shows changes only", status: untested, note: "The editor is being compared."}
+  - {id: w-10, label: "W-10", title: "Proposals anyone can write", hypothesis: "If proposing takes three plain questions, people outside science add problems and ideas that researchers miss.", measure: "Task T10: sent in 10 minutes by someone with no research background", status: untested, note: "A template only."}
 topics:
   - {id: science, level: 1, title: "Science", definition: "A systematic way of building knowledge about the world through observation, testing and open criticism.", url: "https://plato.stanford.edu/entries/pseudo-science/", broader: [], page: "https://ososcience.duckdns.org/en/wiki-science/", wikipedia: "https://en.wikipedia.org/wiki/Science"}
   - {id: philosophy, level: 1, title: "Philosophy", definition: "The study of basic questions about knowledge, reality, reasoning and how to live.", url: null, broader: [humanities], page: "https://ososcience.duckdns.org/en/wiki-philosophy/", wikipedia: "https://en.wikipedia.org/wiki/Philosophy"}

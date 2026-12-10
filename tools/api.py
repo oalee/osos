@@ -351,6 +351,13 @@ def build(dist):
 
     # ---- projects.json
     updated = git("log", "-1", "--format=%cI", "--", "site/map/graph.yml") or None
+    pdeliv = {}          # proposal node id -> its deliverables
+    for p in g.get("proposals") or []:
+        pdeliv[im.node_id("proposal", p["slug"])] = parse_deliverables(p.get("page"), p["slug"])
+    pdel = {}            # project slug -> deliverables of its proposals (through part_of)
+    for k, d in pdeliv.items():
+        if nodes[k]["scope"]:
+            pdel.setdefault(nodes[k]["scope"], []).extend(d)
     plist = []
     for p in g["projects"]:
         slug = p["slug"]
@@ -366,11 +373,12 @@ def build(dist):
                       "topics": p.get("topics") or [], "repo": p.get("repo"),
                       "repo_url": "%s/%s" % (FORGE_BASE, p["repo"]) if p.get("repo") else None,
                       "wiki_url": n["url"] if p.get("page") else None, "related": rel,
-                      "deliverables": p.get("deliverables") or [], "finance": None, "records": nrec, "updated": updated})
+                      "deliverables": pdel.get(slug, []), "finance": None, "records": nrec, "updated": updated})
     prop = [{"id": k, "title": n["title"], "status": n["status"], "part_of": n.get("part_of"), "scope": n["scope"],
-             "cost": n.get("cost"), "summary": n.get("summary") or "", "url": n["url"]}
+             "cost": n.get("cost"), "summary": n.get("summary") or "", "url": n["url"], "deliverables": pdeliv.get(k, [])}
             for k, n in nodes.items() if n["type"] == "proposal"]
-    write("projects.json", {"projects": plist, "proposals": prop})
+    write("projects.json", {"projects": plist, "proposals": prop,
+                            "deliverables": [dict(d, proposal=k) for k, ds in pdeliv.items() for d in ds]})
 
     # ---- status.json from the plan (read-only, privacy filtered)
     items = []
@@ -388,6 +396,62 @@ def build(dist):
 
     # ---- versions: the graph at each commit that changed the map or the records (osos/I-014)
     write_versions(api, st)
+
+
+def md_plain(t):
+    """Table cell text without Markdown links, emphasis and code ticks."""
+    t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+    return re.sub(r"[*`]", "", t).strip()
+
+
+def deliverable_status(text):
+    t = text.strip().lower()
+    if t.startswith("not started"):
+        return "not-started"
+    if t.startswith("done"):
+        return "drafted" if "draft" in t or "not reviewed" in t else "done"
+    return "in-progress"
+
+
+def parse_deliverables(page, slug):
+    """Deliverables of a proposal: the table under "## Deliverables" in its details page (page-details.md), or in the page itself.
+    Each: id, title, measure, due, status (not-started, in-progress, drafted, done), status_text, current (null: not measured).
+    The measure is the plan; nothing here has been measured yet, so current stays null."""
+    if not page:
+        return []
+    base = os.path.join(ROOT, "site", page)
+    for f in (base[:-3] + "-details.md", base):
+        if not os.path.exists(f):
+            continue
+        lines = open(f, encoding="utf-8").read().split("\n")
+        for i, ln in enumerate(lines):
+            if not re.match(r"^##\s+Deliverables\s*$", ln):
+                continue
+            rows = []
+            for r in lines[i + 1:]:
+                if r.startswith("## "):
+                    break
+                if r.startswith("|"):
+                    rows.append([c.strip() for c in r.strip().strip("|").split("|")])
+            if len(rows) < 3:
+                continue
+            head = [c.lower() for c in rows[0]]
+            col = lambda *names: next((j for j, h in enumerate(head) if h in names), None)
+            ci, ct, cm, cd, cs = col("#", "id"), col("deliverable"), col("measure", "acceptance criterion"), col("due"), col("status")
+            if ct is None or cm is None or cs is None:
+                continue
+            out = []
+            for r in rows[2:]:
+                if len(r) < len(head):
+                    continue
+                n = md_plain(r[ci]) if ci is not None else str(len(out) + 1)
+                st = md_plain(r[cs])
+                out.append({"id": "%s/%s" % (slug, n if not n.isdigit() else "D" + n), "title": md_plain(r[ct]), "measure": md_plain(r[cm]),
+                            "due": md_plain(r[cd]) if cd is not None else None, "status": deliverable_status(st), "status_text": st,
+                            "current": None})
+            if out:
+                return out
+    return []
 
 
 def graph_nodes(nodes, recs, expl=None, qamap=None):
@@ -413,6 +477,9 @@ def graph_nodes(nodes, recs, expl=None, qamap=None):
         elif n["type"] == "proposal":
             item.update(summary=n.get("summary") or "", cost=n.get("cost"), part_of=n.get("part_of"),
                         page_url=im.abs_url(n["url"]))
+        elif n["type"] in ("goal", "way"):
+            item.update(summary=n.get("summary") or "", measure=n.get("measure"), hypothesis=n.get("hypothesis"),
+                        note=n.get("note"), label=n.get("label"), evidence=n.get("evidence"))
         elif n["type"] in ("bug", "claim", "case-study"):
             item.update(summary=n.get("summary") or "", note=n.get("note"), source_url=n.get("source_url"),
                         sources=n.get("sources") or [])

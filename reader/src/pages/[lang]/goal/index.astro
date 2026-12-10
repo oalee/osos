@@ -1,0 +1,55 @@
+---
+import Base from '../../../layouts/Base.astro';
+import GoalRow from '../../../components/GoalRow.astro';
+import { goalTree, LANGS } from '../../../lib/data.mjs';
+import { ui } from '../../../lib/ui.mjs';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang }, props: { lang } })); }
+const { lang } = Astro.props;
+const G = ui(lang).goal;
+const tree = goalTree(lang);
+const count = (r) => 1 + r.children.reduce((a, c) => a + count(c), 0);
+const total = tree.reduce((a, g) => a + count(g), 0);
+const E = lang === 'fa' ? { lang: 'en', dir: 'ltr' } : {};
+---
+<Base title={G.title} lang={lang} desc={G.desc} place="progress" slug="goal" path="/goal/">
+  <main id="main" class="goalpage" data-pagefind-body>
+    <span hidden data-pagefind-filter="kind:goal"></span>
+    <h1 data-pagefind-weight="10">{G.title}</h1>
+    <p class="lead">{G.intro}</p>
+    {lang === 'fa' && <p class="more">{G.note}</p>}
+    <div class="g-tools" id="g-tools" hidden>
+      <label for="g-filter">{G.filter}</label>
+      <select id="g-filter" data-all={G.all}><option value="">{G.all}</option></select>
+      <button type="button" class="btn" id="g-open">{G.expand}</button>
+      <button type="button" class="btn" id="g-close">{G.collapse}</button>
+      <span class="more" id="g-count" role="status" aria-live="polite" data-fmt={G.shown} data-total={total}></span>
+    </div>
+    {tree.map((g) => <>
+      <ul class="g-tree" aria-label={g.title}><GoalRow r={g} G={G} lang={lang} /></ul>
+    </>)}
+  </main>
+  <script is:inline define:vars={{ faStatus: lang === 'fa' ? ui(lang).goal.status : {} }}>
+    (function () {
+      var tools = document.getElementById('g-tools'); if (!tools) return; tools.hidden = false;
+      var sel = document.getElementById('g-filter'), rows = [].slice.call(document.querySelectorAll('.g-tree li.g-row')), cnt = document.getElementById('g-count');
+      var seen = {}; rows.forEach(function (li) { var s = li.getAttribute('data-status'); if (s && !seen[s]) { seen[s] = 1; var o = document.createElement('option'); o.value = s; o.textContent = faStatus[s] || s; sel.appendChild(o); } });
+      function apply() {
+        var v = sel.value, shown = 0;
+        rows.forEach(function (li) { li.hidden = false; });
+        if (v) {
+          rows.slice().reverse().forEach(function (li) {
+            var own = li.getAttribute('data-status') === v, kid = li.querySelector('li.g-row:not([hidden])');
+            li.hidden = !(own || kid);
+            if (kid && li.firstElementChild.tagName === 'DETAILS') li.firstElementChild.open = true;
+          });
+        }
+        rows.forEach(function (li) { if (!li.hidden) shown++; });
+        cnt.textContent = v ? cnt.getAttribute('data-fmt').replace('{n}', shown).replace('{m}', cnt.getAttribute('data-total')) : '';
+      }
+      sel.addEventListener('change', apply);
+      function all(o) { [].slice.call(document.querySelectorAll('.g-tree details')).forEach(function (d) { d.open = o; }); }
+      document.getElementById('g-open').addEventListener('click', function () { all(true); });
+      document.getElementById('g-close').addEventListener('click', function () { all(false); });
+    })();
+  </script>
+</Base>

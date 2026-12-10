@@ -58,4 +58,5 @@ z7,6 Overnight,"Proposals as overview, explanation, details with claims",Done,"S
 z8,6 Overnight,Night review by Fable,Done,docs/NIGHT-REVIEW.md
 z9,6 Overnight,"Bug pass: no indexing, Farsi frame, visible bugs",Done,"No indexing, Farsi frame translated (AI draft), visible bugs fixed"
 z10,6 Overnight,A page for every record; decisions page becomes an index (M2),Done,64 record pages; decisions index 92% shorter; old links redirect
-z11,6 Overnight,Idea progression timeline and argument view for a topic (author asked),In progress,Propaganda topic first
+z11,6 Overnight,Idea progression timeline and argument view for a topic (author asked),Done,"Timeline, argument trees and comparison on the propaganda topic"
+z12,6 Overnight,"Goal view: accessible knowledge, ways, proposals, deliverables",In progress,At /en/goal/ under Progress

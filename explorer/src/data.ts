@@ -99,26 +99,27 @@ export async function loadVersionGraph(e: VersionEntry): Promise<KG> {
 }
 
 // ---- kinds, colours ----
-export const KIND_ORDER = ["topic", "project", "proposal", "bug", "claim", "case-study", "question", "problem", "idea", "decision", "work"];
+export const KIND_ORDER = ["goal", "way", "topic", "project", "proposal", "bug", "claim", "case-study", "question", "problem", "idea", "decision", "work"];
 export const KIND_LABEL: Record<string, string> = {
   topic: "Topic", project: "Project", proposal: "Proposal", bug: "Bug", claim: "Claim", "case-study": "Case study", work: "Work",
-  question: "Question", problem: "Problem", idea: "Idea", decision: "Decision",
+  question: "Question", problem: "Problem", idea: "Idea", decision: "Decision", goal: "Goal", way: "Way",
 };
 export const KIND_PLURAL: Record<string, string> = {
   topic: "Topics", project: "Projects", proposal: "Proposals", bug: "Bugs", claim: "Claims", "case-study": "Case studies", work: "Works",
-  question: "Questions", problem: "Problems", idea: "Ideas", decision: "Decisions",
+  question: "Questions", problem: "Problems", idea: "Ideas", decision: "Decisions", goal: "Goals", way: "Ways",
 };
 export const KIND_HINT: Record<string, string> = {
   topic: "A discipline or concept", project: "Work with its own repository", proposal: "A costed plan someone can take up",
   bug: "A flaw found in a theory, claim or institution", claim: "A statement backed by sources", "case-study": "A real example",
   work: "A paper or book that is cited", question: "Something open", problem: "Something that went wrong",
-  idea: "A direction to explore", decision: "Something settled",
+  idea: "A direction to explore", decision: "Something settled", goal: "Something we want, stated so it can be measured", way: "A hypothesis about how to reach a goal",
 };
 // Okabe-Ito based, readable in light and dark; the kind is always also written as text.
 export const KIND_COLOR: Record<string, [string, string]> = {
   topic: ["#0b6e6e", "#5cc8c8"], project: ["#3d4455", "#cfd6e4"], proposal: ["#7a4fb0", "#b79cf0"], bug: ["#c0392b", "#ff7b6b"],
   claim: ["#0072b2", "#56b4e9"], "case-study": ["#8a5a2b", "#d9a66b"], work: ["#8590a2", "#8b95a8"],
   question: ["#1e88c8", "#7cc4f0"], problem: ["#d55e00", "#f08a4b"], idea: ["#b8860b", "#f0c040"], decision: ["#00805f", "#3ccf9f"],
+  goal: ["#9c1f6b", "#f08cc8"], way: ["#4a5bc4", "#9fb0ff"],
 };
 export const kindColor = (kind: string, dark = false) => (KIND_COLOR[kind] ?? ["#666b78", "#aab0bd"])[dark ? 1 : 0];
 export const kindLabel = (k: string) => KIND_LABEL[k] ?? cap(k.replace(/-/g, " "));

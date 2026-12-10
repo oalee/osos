@@ -261,3 +261,28 @@ ol.steps li { margin:.7rem 0; }
   #timeline.iv, #compare.iv { width:min(76rem, calc(100vw - 5rem)); margin-inline-start:calc(50% - min(38rem, 50vw - 2.5rem)); }
   [dir=rtl] #timeline.iv, [dir=rtl] #compare.iv { margin-inline-start:0; margin-inline-end:calc(50% - min(38rem, 50vw - 2.5rem)); }
 }
+
+/* goal view (/goal/): an indented tree of <details>; status is always a word, colour only supports it */
+.goalpage .g-tools { display:flex; flex-wrap:wrap; gap:.5rem .8rem; align-items:center; margin:1rem 0; }
+.goalpage .g-tools select { font:inherit; background:var(--surface); color:var(--ink); border:1px solid var(--ink); border-radius:var(--r); padding:.4rem .6rem; min-height:2.4rem; }
+.g-tree, .g-tree ul { list-style:none; margin:0; padding:0; }
+.g-tree ul { margin-inline-start:.9rem; padding-inline-start:.9rem; border-inline-start:2px solid var(--line); }
+.g-tree li { margin:.35rem 0; }
+.g-tree li[hidden] { display:none; }
+.g-tree summary, .g-tree .g-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.15rem .6rem; padding:.55rem .7rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); }
+.g-tree summary { cursor:pointer; list-style:none; position:relative; padding-inline-start:1.8rem; min-height:2.75rem; }
+.g-tree summary::-webkit-details-marker { display:none; }
+.g-tree summary::before { content:"▸"; position:absolute; inset-inline-start:.6rem; top:.55rem; color:var(--mute); }
+.g-tree details[open] > summary::before { content:"▾"; }
+[dir="rtl"] .g-tree summary::before { content:"◂"; } [dir="rtl"] .g-tree details[open] > summary::before { content:"▾"; }
+.g-tree summary:hover { border-color:var(--accent); }
+.g-kind { font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); font-weight:700; }
+.g-t { font-weight:700; color:var(--ink); } a.g-t { color:var(--accent); }
+.g-st { font-size:.8rem; border-radius:99px; padding:.05rem .6rem; border:1px solid var(--line); background:var(--soft); color:var(--ink); }
+.g-st.g-warn { background:var(--warnbg); color:var(--warn); border-color:transparent; }
+.g-st.g-ok { background:var(--okbg); color:var(--ok); border-color:transparent; }
+.g-st.g-bad { border-color:var(--bad); color:var(--bad); background:transparent; }
+.g-m { flex-basis:100%; font-size:.88rem; color:var(--mute); } .g-m b { color:var(--ink); font-weight:700; } .g-m.none { font-style:italic; }
+.g-h { margin:.3rem .2rem .3rem 2rem; font-size:.92rem; color:var(--mute); }
+.g-tree .g-way > details > summary, .g-tree .g-goal > details > summary { background:var(--soft); }
+@media (max-width:600px) { .g-tree ul { margin-inline-start:.3rem; padding-inline-start:.55rem; } .g-tree summary, .g-tree .g-head { padding:.5rem .55rem; } .g-tree summary { padding-inline-start:1.6rem; } }

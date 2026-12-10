@@ -22,7 +22,8 @@
   "asks-about",
   "duplicate-of",
   "became",
-  "discusses"
+  "discusses",
+  "serves"
  ],
  "node_kinds": [
   "project",
@@ -38,7 +39,9 @@
   "decision",
   "exploration",
   "answer",
-  "discussion"
+  "discussion",
+  "goal",
+  "way"
  ],
  "audiences": [
   "general",
@@ -3557,6 +3560,193 @@
    "url": "https://ososcience.duckdns.org/en/wiki-import/"
   },
   {
+   "id": "goal/accessible-knowledge",
+   "type": "goal",
+   "kind": "goal",
+   "scope": null,
+   "audience": "general",
+   "status": "not-measured",
+   "title": "Accessible knowledge",
+   "summary": "Anyone, whatever their background, can find knowledge, understand it, check it and add to it.",
+   "hypothesis": null,
+   "measure": "People understand: the D-001 comprehension tasks (docs/UX.md section 6.1); not measured yet",
+   "note": null,
+   "label": null,
+   "evidence": null,
+   "level": 1,
+   "url": "https://ososcience.duckdns.org/en/goal/"
+  },
+  {
+   "id": "way/w-1",
+   "type": "way",
+   "kind": "way",
+   "scope": null,
+   "audience": "general",
+   "status": "untested",
+   "title": "Plain wiki with a reader setting",
+   "summary": "If a reader gets a plain article first and can change length and difficulty on the same page, she understands the topic.",
+   "hypothesis": "If a reader gets a plain article first and can change length and difficulty on the same page, she understands the topic.",
+   "measure": "At least 80% of readers get 3 of 4 tasks right (D-001); changing the setting and back takes 20 seconds",
+   "note": "Built as a trial; not tested with people.",
+   "label": "W-1",
+   "evidence": null,
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/goal/"
+  },
+  {
+   "id": "way/w-2",
+   "type": "way",
+   "kind": "way",
+   "scope": null,
+   "audience": "general",
+   "status": "untested",
+   "title": "Narrated video",
+   "summary": "If an explanation is also a short narrated video, people who do not read long text learn as much or more.",
+   "hypothesis": "If an explanation is also a short narrated video, people who do not read long text learn as much or more.",
+   "measure": "Quiz before and after, compared with reading the same text (the video-explanations proposal, RQ1)",
+   "note": "A proposal; nothing is built.",
+   "label": "W-2",
+   "evidence": null,
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/goal/"
+  },
+  {
+   "id": "way/w-3",
+   "type": "way",
+   "kind": "way",
+   "scope": null,
+   "audience": "general",
+   "status": "untested",
+   "title": "Linear learning paths",
+   "summary": "If knowledge is offered in order, from what you know to what you want to know, newcomers do not get lost.",
+   "hypothesis": "If knowledge is offered in order, from what you know to what you want to know, newcomers do not get lost.",
+   "measure": "Task T18: at least 4 of 5 finish the path unaided and can retell the last step",
+   "note": "The Basics path exists.",
+   "label": "W-3",
+   "evidence": null,
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/goal/"
+  },
+  {
+   "id": "way/w-4",
+   "type": "way",
+   "kind": "way",
+   "scope": null,
+   "audience": "general",
+   "status": "untested",
+   "title": "Maps, goal trees and timelines",
+   "summary": "If people can see how ideas connect, what they serve and how they developed, they understand that knowledge is built and changes.",
+   "hypothesis": "If people can see how ideas connect, what they serve and how they developed, they understand that knowledge is built and changes.",
+   "measure": "Tasks T7, T8, T15 and T16: at least 4 of 5",
+   "note": "The map (Explorer) exists; timelines are not built.",
+   "label": "W-4",
+   "evidence": null,
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/goal/"
+  },
+  {
+   "id": "way/w-5",
+   "type": "way",
+   "kind": "way",
+   "scope": null,
+   "audience": "general",
+   "status": "untested",
+   "title": "Argument views and open records",
+   "summary": "If every claim shows its evidence, its objections and how it was decided, people can check instead of believe.",
+   "hypothesis": "If every claim shows its evidence, its objections and how it was decided, people can check instead of believe.",
+   "measure": "Tasks T5 and T17: name the evidence, the main objection and whether it was addressed, in 2 minutes",
+   "note": "Records and sourced claims exist.",
+   "label": "W-5",
+   "evidence": null,
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/goal/"
+  },
+  {
+   "id": "way/w-6",
+   "type": "way",
+   "kind": "way",
+   "scope": null,
+   "audience": "general",
+   "status": "untested",
+   "title": "Deliberation",
+   "summary": "If people can react to short statements instead of arguing in threads, more of them take part and they find common ground.",
+   "hypothesis": "If people can react to short statements instead of arguing in threads, more of them take part and they find common ground.",
+   "measure": "Takes part within 3 minutes; afterwards says \"I was heard\" and can say where to see the result",
+   "note": "An idea; not built.",
+   "label": "W-6",
+   "evidence": null,
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/goal/"
+  },
+  {
+   "id": "way/w-7",
+   "type": "way",
+   "kind": "way",
+   "scope": null,
+   "audience": "general",
+   "status": "untested",
+   "title": "Translation (Farsi first)",
+   "summary": "If the same article exists in the reader's language at the same level, access does not depend on English.",
+   "hypothesis": "If the same article exists in the reader's language at the same level, access does not depend on English.",
+   "measure": "The W-1 measure, repeated in Farsi",
+   "note": "Paused by the author; Farsi strings are an AI draft.",
+   "label": "W-7",
+   "evidence": null,
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/goal/"
+  },
+  {
+   "id": "way/w-8",
+   "type": "way",
+   "kind": "way",
+   "scope": null,
+   "audience": "general",
+   "status": "untested",
+   "title": "AI assistants (MCP, API)",
+   "summary": "If assistants can search and cite OSOS with version and review status, people reach it by asking in their own words.",
+   "hypothesis": "If assistants can search and cite OSOS with version and review status, people reach it by asking in their own words.",
+   "measure": "Task T14: correct item, URL, version and status in 2 calls",
+   "note": "The MCP server exists but is not public.",
+   "label": "W-8",
+   "evidence": null,
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/goal/"
+  },
+  {
+   "id": "way/w-9",
+   "type": "way",
+   "kind": "way",
+   "scope": null,
+   "audience": "general",
+   "status": "untested",
+   "title": "Open writing and review",
+   "summary": "If reviewing is as easy as commenting in Word and every change is kept, knowledge gets corrected in the open.",
+   "hypothesis": "If reviewing is as easy as commenting in Word and every change is kept, knowledge gets corrected in the open.",
+   "measure": "Task T11; the second visit shows changes only",
+   "note": "The editor is being compared.",
+   "label": "W-9",
+   "evidence": null,
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/goal/"
+  },
+  {
+   "id": "way/w-10",
+   "type": "way",
+   "kind": "way",
+   "scope": null,
+   "audience": "general",
+   "status": "untested",
+   "title": "Proposals anyone can write",
+   "summary": "If proposing takes three plain questions, people outside science add problems and ideas that researchers miss.",
+   "hypothesis": "If proposing takes three plain questions, people outside science add problems and ideas that researchers miss.",
+   "measure": "Task T10: sent in 10 minutes by someone with no research background",
+   "note": "A template only.",
+   "label": "W-10",
+   "evidence": null,
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/goal/"
+  },
+  {
    "id": "bug/manipulation",
    "type": "bug",
    "kind": "bug",
@@ -5438,6 +5628,171 @@
    "from": "osos/Q-006",
    "type": "implements",
    "to": "osos/D-003"
+  },
+  {
+   "from": "way/w-1",
+   "type": "serves",
+   "to": "goal/accessible-knowledge"
+  },
+  {
+   "from": "way/w-2",
+   "type": "serves",
+   "to": "goal/accessible-knowledge"
+  },
+  {
+   "from": "way/w-3",
+   "type": "serves",
+   "to": "goal/accessible-knowledge"
+  },
+  {
+   "from": "way/w-4",
+   "type": "serves",
+   "to": "goal/accessible-knowledge"
+  },
+  {
+   "from": "way/w-5",
+   "type": "serves",
+   "to": "goal/accessible-knowledge"
+  },
+  {
+   "from": "way/w-6",
+   "type": "serves",
+   "to": "goal/accessible-knowledge"
+  },
+  {
+   "from": "way/w-7",
+   "type": "serves",
+   "to": "goal/accessible-knowledge"
+  },
+  {
+   "from": "way/w-8",
+   "type": "serves",
+   "to": "goal/accessible-knowledge"
+  },
+  {
+   "from": "way/w-9",
+   "type": "serves",
+   "to": "goal/accessible-knowledge"
+  },
+  {
+   "from": "way/w-10",
+   "type": "serves",
+   "to": "goal/accessible-knowledge"
+  },
+  {
+   "from": "explaining-propaganda",
+   "type": "serves",
+   "to": "way/w-1"
+  },
+  {
+   "from": "proposal/wiki-import",
+   "type": "serves",
+   "to": "way/w-1"
+  },
+  {
+   "from": "osos/E-015",
+   "type": "serves",
+   "to": "way/w-1"
+  },
+  {
+   "from": "osos/E-017",
+   "type": "serves",
+   "to": "way/w-1"
+  },
+  {
+   "from": "osos/E-011",
+   "type": "serves",
+   "to": "way/w-1"
+  },
+  {
+   "from": "osos/E-004",
+   "type": "serves",
+   "to": "way/w-1"
+  },
+  {
+   "from": "video-explanations",
+   "type": "serves",
+   "to": "way/w-2"
+  },
+  {
+   "from": "osos/E-006",
+   "type": "serves",
+   "to": "way/w-2"
+  },
+  {
+   "from": "osos/E-007",
+   "type": "serves",
+   "to": "way/w-3"
+  },
+  {
+   "from": "osos/E-013",
+   "type": "serves",
+   "to": "way/w-4"
+  },
+  {
+   "from": "osos/E-014",
+   "type": "serves",
+   "to": "way/w-4"
+  },
+  {
+   "from": "osos/E-008",
+   "type": "serves",
+   "to": "way/w-4"
+  },
+  {
+   "from": "qa",
+   "type": "serves",
+   "to": "way/w-5"
+  },
+  {
+   "from": "proposal/wlf-research-methodology",
+   "type": "serves",
+   "to": "way/w-5"
+  },
+  {
+   "from": "osos/I-003",
+   "type": "serves",
+   "to": "way/w-6"
+  },
+  {
+   "from": "osos/I-012",
+   "type": "serves",
+   "to": "way/w-6"
+  },
+  {
+   "from": "proposal/digital-democracy-iran",
+   "type": "serves",
+   "to": "way/w-6"
+  },
+  {
+   "from": "osos/E-005",
+   "type": "serves",
+   "to": "way/w-7"
+  },
+  {
+   "from": "osos/E-012",
+   "type": "serves",
+   "to": "way/w-8"
+  },
+  {
+   "from": "collaborative-editor",
+   "type": "serves",
+   "to": "way/w-9"
+  },
+  {
+   "from": "osos/E-001",
+   "type": "serves",
+   "to": "way/w-9"
+  },
+  {
+   "from": "osos/E-010",
+   "type": "serves",
+   "to": "way/w-9"
+  },
+  {
+   "from": "osos/I-013",
+   "type": "serves",
+   "to": "way/w-10"
   },
   {
    "from": "topic/philosophy",
@@ -7572,15 +7927,16 @@
     "osos/D-023",
     "osos/I-016",
     "osos/D-024",
+    "osos/I-003",
     "osos/D-001",
     "osos/D-007",
     "osos/D-013",
-    "osos/I-003",
     "osos/I-007",
     "osos/Q-011",
     "osos/Q-013",
     "osos/I-006",
     "osos/I-010",
+    "osos/I-012",
     "osos/I-015",
     "osos/P-005",
     "osos/Q-012",
@@ -7588,15 +7944,14 @@
     "osos/D-018",
     "osos/I-002",
     "osos/I-008",
-    "osos/I-012",
+    "osos/I-013",
     "osos/P-006",
     "osos/Q-001",
     "osos/Q-016",
     "osos/D-003",
     "osos/D-012",
     "osos/D-017",
-    "osos/I-004",
-    "osos/I-009"
+    "osos/I-004"
    ],
    "total": 55
   },
@@ -7621,18 +7976,18 @@
     "osos/Q-010",
     "video-explanations",
     "osos/I-016",
+    "osos/I-003",
     "osos/D-001",
     "osos/D-007",
-    "osos/I-003",
     "osos/I-007",
     "osos/I-006",
+    "osos/I-012",
     "osos/P-005",
     "osos/D-018",
     "osos/I-008",
-    "osos/I-012",
+    "osos/I-013",
     "osos/D-003",
     "osos/I-004",
-    "osos/I-013",
     "osos/I-005"
    ],
    "total": 28
@@ -7672,13 +8027,13 @@
     "osos/I-007",
     "osos/I-006",
     "osos/I-010",
+    "osos/I-012",
     "osos/I-015",
     "osos/I-002",
     "osos/I-008",
-    "osos/I-012",
+    "osos/I-013",
     "osos/I-004",
     "osos/I-009",
-    "osos/I-013",
     "osos/I-014",
     "osos/I-001",
     "osos/I-005",
@@ -7726,11 +8081,11 @@
     "osos/I-016",
     "osos/Q-013",
     "osos/I-010",
-    "osos/I-002",
     "osos/I-012",
+    "osos/I-002",
+    "osos/I-013",
     "osos/P-006",
     "osos/Q-001",
-    "osos/I-013",
     "osos/I-014",
     "osos/P-004",
     "osos/P-007"
@@ -7751,15 +8106,16 @@
     "osos/D-023",
     "osos/I-016",
     "osos/D-024",
+    "osos/I-003",
     "osos/D-001",
     "osos/D-007",
     "osos/D-013",
-    "osos/I-003",
     "osos/I-007",
     "osos/Q-011",
     "osos/Q-013",
     "osos/I-006",
     "osos/I-010",
+    "osos/I-012",
     "osos/I-015",
     "osos/P-005",
     "osos/Q-002",
@@ -7768,11 +8124,10 @@
     "osos/D-018",
     "osos/I-002",
     "osos/I-008",
-    "osos/I-012",
+    "osos/I-013",
     "osos/P-006",
     "osos/Q-001",
-    "osos/Q-016",
-    "osos/D-003"
+    "osos/Q-016"
    ],
    "total": 69
   },
@@ -7902,6 +8257,7 @@
     "topic/data-annotation",
     "osos/I-016",
     "topic/large-language-models",
+    "way/w-1",
     "case/iran",
     "topic/iranian-studies",
     "osos/I-015",
@@ -7910,15 +8266,14 @@
     "topic/plain-language",
     "topic/inter-annotator-agreement",
     "topic/social-network-analysis",
+    "way/w-6",
     "claim/claude-prices-2026-12",
+    "osos/E-015",
     "topic/internet-research-ethics",
     "topic/research-methods",
-    "wlf-propaganda/P-001",
-    "claim/kermani-mahsaamini-twitter",
-    "claim/llm-hallucination",
-    "claim/semeval-2023-persuasion-techniques"
+    "way/w-5"
    ],
-   "total": 53
+   "total": 56
   },
   {
    "key": "works",

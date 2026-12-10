@@ -48,25 +48,25 @@ OUT = os.path.join(SITE, "idea-map")
 SITE_URL = os.environ.get("SITE_URL", "https://ososcience.duckdns.org").rstrip("/")
 LINK_TYPES = ("depends-on", "supports", "part-of", "addresses", "answers", "supersedes", "relates-to",
               "broader", "about", "cites", "affects", "contradicts", "case-of", "implements", "tested", "led-to",
-              "asks-about", "duplicate-of", "became", "discusses")
+              "asks-about", "duplicate-of", "became", "discusses", "serves")
 INVERSE = {"depends-on": "needed by", "supports": "supported by", "part-of": "contains", "addresses": "addressed by",
            "answers": "answered by", "supersedes": "superseded by", "relates-to": "related to",
            "broader": "narrower", "about": "topic of", "cites": "cited by", "affects": "affected by",
            "contradicts": "contradicted by", "case-of": "has case study", "implements": "implemented by",
            "tested": "tried out by", "led-to": "came out of",
-           "asks-about": "asked about by", "duplicate-of": "asked again as", "became": "came from", "discusses": "discussed in"}
+           "asks-about": "asked about by", "duplicate-of": "asked again as", "became": "came from", "discusses": "discussed in", "serves": "served by"}
 OUTWORD = {"depends-on": "depends on", "supports": "supports", "part-of": "is part of", "addresses": "addresses",
            "answers": "answers", "supersedes": "supersedes", "relates-to": "relates to",
            "broader": "is part of the broader topic", "about": "is about", "cites": "cites", "affects": "affects",
            "contradicts": "contradicts", "case-of": "is a case of", "implements": "implements",
            "tested": "tried out", "led-to": "led to",
-           "asks-about": "asks about", "duplicate-of": "is a duplicate of", "became": "became", "discusses": "discusses"}
+           "asks-about": "asks about", "duplicate-of": "is a duplicate of", "became": "became", "discusses": "discusses", "serves": "serves"}
 KINDS = {"Q": "question", "P": "problem", "I": "idea", "D": "decision"}
 KIND_PLURAL = {"question": "Questions", "problem": "Problems", "idea": "Ideas", "decision": "Decisions",
                "topic": "Topics", "work": "Works", "proposal": "Proposals", "bug": "Bugs", "claim": "Claims",
-               "case-study": "Case studies", "exploration": "Explorations"}
+               "case-study": "Case studies", "exploration": "Explorations", "goal": "Goals", "way": "Ways"}
 NODE_KINDS = ("project", "proposal", "topic", "bug", "claim", "case-study", "work", "question", "problem", "idea", "decision",
-              "exploration", "answer", "discussion")
+              "exploration", "answer", "discussion", "goal", "way")
 AUDIENCES = ("general", "feature", "technical")
 RECORD_STATUS = ("open", "answered", "proposed", "accepted", "planned", "resolved", "drafted", "contested", "duplicate", "moved")
 # questions and answers (docs/QA.md): files in site/qa/. Question ids are slugs in the `qa` scope (qa/<slug>), not running numbers
@@ -81,11 +81,12 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 PHONE = re.compile(r"(?:\+|00)?\d(?:[\s().-]?\d){8,}")
 HISTORY_STATUS = ("retired", "superseded")          # records with these statuses are not in the current graph
 PROJECT_STATUS = ("idea", "proposal", "active", "paused", "done")
+WAY_STATUS = ("untested", "testing", "supported", "not-supported")   # a way is "supported" only with a linked test result with people (docs/UX.md 8.3)
 OUTCOMES = ("kept", "changed", "dropped", "in-progress")   # exploration outcomes (docs/DESIGN.md section 4a)
 TESTED_KINDS = ("question", "problem", "idea", "decision", "project", "proposal")
-PREFIX = {"topic": "topic/", "work": "work/", "proposal": "proposal/", "bug": "bug/", "claim": "claim/", "case-study": "case/"}
-RESERVED = ("topic", "work", "proposal", "bug", "claim", "case", "api", "explore")   # may not be project slugs
-DEFAULT_LEVEL = {"project": 2, "proposal": 3, "bug": 3, "claim": 3, "case-study": 3, "work": 4, "exploration": 3}
+PREFIX = {"goal": "goal/", "way": "way/", "topic": "topic/", "work": "work/", "proposal": "proposal/", "bug": "bug/", "claim": "claim/", "case-study": "case/"}
+RESERVED = ("goal", "way", "topic", "work", "proposal", "bug", "claim", "case", "api", "explore")   # may not be project slugs
+DEFAULT_LEVEL = {"goal": 1, "way": 2, "project": 2, "proposal": 3, "bug": 3, "claim": 3, "case-study": 3, "work": 4, "exploration": 3}
 SOLUTION_KINDS = ("idea", "decision", "project", "proposal", "topic", "case-study")
 CAP = 30
 # fill colours (dark text on all of them) -- status is ALSO written as text in every node
@@ -604,6 +605,25 @@ def check(g, decs, qa=None):
         for a in p.get("addresses") or []:
             if a not in recs and a not in pids:
                 errs.append("proposal %s: addresses %r is not a record or proposal" % (s, a))
+    # ---- goals and ways (docs/UX.md sections 0 and 8.3)
+    gids, wayids = {}, {}
+    for sect, kind, store in (("goals", "goal", gids), ("ways", "way", wayids)):
+        for x in g.get(sect) or []:
+            s_ = str(x.get("id"))
+            if not re.fullmatch(r"[a-z][a-z0-9-]*", s_):
+                errs.append("%s id %r is not a lowercase slug" % (kind, s_))
+            if node_id(kind, s_) in store:
+                errs.append("duplicate %s %s" % (kind, s_))
+            store[node_id(kind, s_)] = x
+            if not x.get("title") or not x.get("measure"):
+                errs.append("%s %s: needs a title and a measure (a way without a measure is not a way)" % (kind, s_))
+            if kind == "way":
+                if not x.get("hypothesis"):
+                    errs.append("way %s: needs a hypothesis" % s_)
+                if x.get("status") not in WAY_STATUS:
+                    errs.append("way %s: status must be one of %s, not %r" % (s_, ", ".join(WAY_STATUS), x.get("status")))
+                if x.get("status") == "supported" and not x.get("evidence"):
+                    errs.append("way %s: supported needs evidence (a test result with people)" % s_)
     # ---- bugs, claims, case studies
     extra = {}
     for sect, kind, need in (("bugs", "bug", "statement"), ("claims", "claim", "statement"), ("case_studies", "case-study", "summary")):
@@ -674,12 +694,16 @@ def check(g, decs, qa=None):
     for full in page:
         if full not in expl:
             errs.append("site/explorations.md has %s but graph.yml has no node for it" % full)
+    served = {l.get("from") for l in g.get("links") or [] if l.get("type") == "serves"}
+    for w in wayids:
+        if w not in served:
+            errs.append("way %s: must serve a goal (add a serves link to it)" % w)
     qs, faqs = qa if qa is not None else load_qa()
     qids = {"qa/%s" % s for s in qs}
     for x in qids:
         if x in ids:
             errs.append("question %s clashes with another id" % x)
-    ids |= tids | wids | pids | set(extra) | set(expl) | qids
+    ids |= tids | wids | pids | set(extra) | set(expl) | qids | set(gids) | set(wayids)
     allk = {}
     for x in projects:
         allk[x] = "project"
@@ -688,6 +712,7 @@ def check(g, decs, qa=None):
     allk.update({x: "topic" for x in tids}); allk.update({x: "work" for x in wids}); allk.update({x: "proposal" for x in pids})
     allk.update({x: v[0] for x, v in extra.items()})
     allk.update({x: "exploration" for x in expl})
+    allk.update({x: "goal" for x in gids}); allk.update({x: "way" for x in wayids})
     allk.update({x: "question" for x in qids})
     for full, x in expl.items():
         for t in x.get("tested") or []:
@@ -767,6 +792,8 @@ def check(g, decs, qa=None):
                 errs.append("%s: tested goes from an exploration to a record, project or proposal (%s -> %s)" % (kind, a, b))
             if t == "led-to" and (ka != "exploration" or kb != "decision"):
                 errs.append("%s: led-to goes from an exploration to a decision (%s -> %s)" % (kind, a, b))
+            if t == "serves" and not ((ka == "way" and kb == "goal") or (ka in ("project", "proposal", "exploration", "idea", "decision") and kb in ("way", "goal"))):
+                errs.append("%s: serves goes from a way to a goal, or from a project, proposal, exploration or idea to a way (%s -> %s)" % (kind, a, b))
             if t == "asks-about" and ka != "question":
                 errs.append("%s: asks-about goes from a question (%s -> %s)" % (kind, a, b))
             if t == "duplicate-of" and (ka != "question" or kb != "question"):
@@ -835,6 +862,13 @@ def build_model(g, qa=None):
             links.append({"from": k, "type": "part-of", "to": p["part_of"]})
         links += [{"from": k, "type": "addresses", "to": a} for a in p.get("addresses") or []]
         links += [{"from": k, "type": "about", "to": node_id("topic", a)} for a in p.get("about") or []]
+    for sect, kind in (("goals", "goal"), ("ways", "way")):
+        for x in g.get(sect) or []:
+            k = node_id(kind, x["id"])
+            nodes[k] = {"id": k, "type": kind, "kind": kind, "scope": None, "audience": "general",
+                        "status": x.get("status") or "not-measured", "title": x["title"],
+                        "summary": x.get("statement") or x.get("hypothesis"), "hypothesis": x.get("hypothesis"),
+                        "measure": x["measure"], "note": x.get("note"), "label": x.get("label"), "evidence": x.get("evidence")}
     for sect, kind in (("bugs", "bug"), ("claims", "claim"), ("case_studies", "case-study")):
         for x in g.get(sect) or []:
             k = node_id(kind, x["id"])
@@ -895,6 +929,8 @@ def node_url(n):
         return "/explore/#/map?focus=" + n["id"]
     if n["type"] == "work":
         return n.get("source_url") or "/explore/#/map?focus=" + n["id"]
+    if n["type"] in ("goal", "way"):
+        return "/en/goal/"
     if n["type"] in ("bug", "claim", "case-study"):
         return "/explore/#/map?focus=" + n["id"]
     page = n.get("page")
