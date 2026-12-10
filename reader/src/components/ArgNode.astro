@@ -1,0 +1,16 @@
+---
+// One node of the argument tree: because (evidence), but (objection), however (reply). Recursive nested list.
+import ArgNode from './ArgNode.astro';
+import { ui } from '../lib/ui.mjs';
+import { hrefOf } from '../lib/data.mjs';
+const { role, c, lang = 'en' } = Astro.props;
+const T = ui(lang).iv; const fa = lang === 'fa';
+const kids = [...c.however.map((x) => ({ role: 'however', c: x })), ...c.because.map((x) => ({ role: 'because', c: x })), ...c.but.map((x) => ({ role: 'but', c: x }))];
+const tr = fa ? { lang: 'fa', dir: 'rtl' } : {};
+---
+<li class={`at-${role}`} id={`arg-${c.id}`}>
+  <span class="atrole" {...tr}>{T[role]}</span>{role === 'but' && c.status && <span class={`atstat st-${c.status}`} {...tr}> · {T[c.status]}</span>}
+  <p class="attext">{c.text}</p>
+  <p class="atsrc">{c.node && <><a href={hrefOf(c.node.id, lang)}>{c.node.title}</a> · </>}{c.sources.map((w, i) => <>{i ? '; ' : ''}{w.href ? <a href={w.href} rel="noopener">{`${w.authors || w.key} ${w.year || ''}`.trim()}</a> : w.key}</>)}</p>
+  {kids.length > 0 && <ul class="at">{kids.map((k) => <ArgNode role={k.role} c={k.c} lang={lang} />)}</ul>}
+</li>

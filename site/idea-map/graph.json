@@ -3276,6 +3276,210 @@
    "url": "https://doi.org/10.1126/sciadv.abo6254"
   },
   {
+   "id": "work/lippmann1922public",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Public Opinion",
+   "key": "lippmann1922public",
+   "authors": "Lippmann",
+   "year": 1922,
+   "doi": null,
+   "source_url": "https://www.gutenberg.org/ebooks/6456",
+   "venue": null,
+   "level": 4,
+   "url": "https://www.gutenberg.org/ebooks/6456"
+  },
+  {
+   "id": "work/lasswell1927propaganda",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Propaganda Technique in the World War",
+   "key": "lasswell1927propaganda",
+   "authors": "Lasswell",
+   "year": 1927,
+   "doi": null,
+   "source_url": "https://openlibrary.org/works/OL3167204W",
+   "venue": null,
+   "level": 4,
+   "url": "https://openlibrary.org/works/OL3167204W"
+  },
+  {
+   "id": "work/bernays1928propaganda",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Propaganda",
+   "key": "bernays1928propaganda",
+   "authors": "Bernays",
+   "year": 1928,
+   "doi": null,
+   "source_url": "https://openlibrary.org/works/OL2781905W",
+   "venue": null,
+   "level": 4,
+   "url": "https://openlibrary.org/works/OL2781905W"
+  },
+  {
+   "id": "work/lazarsfeld1944peoples",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "The People's Choice: How the Voter Makes Up His Mind in a Presidential Campaign",
+   "key": "lazarsfeld1944peoples",
+   "authors": "Lazarsfeld, Berelson and Gaudet",
+   "year": 1944,
+   "doi": null,
+   "source_url": "https://openlibrary.org/works/OL3915963W",
+   "venue": null,
+   "level": 4,
+   "url": "https://openlibrary.org/works/OL3915963W"
+  },
+  {
+   "id": "work/katz1955personal",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Personal Influence: The Part Played by People in the Flow of Mass Communications",
+   "key": "katz1955personal",
+   "authors": "Katz and Lazarsfeld",
+   "year": 1955,
+   "doi": null,
+   "source_url": "https://openlibrary.org/works/OL6318019W",
+   "venue": null,
+   "level": 4,
+   "url": "https://openlibrary.org/works/OL6318019W"
+  },
+  {
+   "id": "work/mcguire1961resistance",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Resistance to persuasion conferred by active and passive prior refutation of the same and alternative counterarguments",
+   "key": "mcguire1961resistance",
+   "authors": "McGuire",
+   "year": 1961,
+   "doi": "10.1037/h0048344",
+   "source_url": "https://doi.org/10.1037/h0048344",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1037/h0048344"
+  },
+  {
+   "id": "work/herman1988manufacturing",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Manufacturing Consent: The Political Economy of the Mass Media",
+   "key": "herman1988manufacturing",
+   "authors": "Herman and Chomsky",
+   "year": 1988,
+   "doi": null,
+   "source_url": "https://openlibrary.org/works/OL31013W",
+   "venue": null,
+   "level": 4,
+   "url": "https://openlibrary.org/works/OL31013W"
+  },
+  {
+   "id": "work/bineham1988hypodermic",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "A historical account of the hypodermic model in mass communication",
+   "key": "bineham1988hypodermic",
+   "authors": "Bineham",
+   "year": 1988,
+   "doi": "10.1080/03637758809376169",
+   "source_url": "https://doi.org/10.1080/03637758809376169",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1080/03637758809376169"
+  },
+  {
+   "id": "work/woolley2016political",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Political Communication, Computational Propaganda, and Autonomous Agents: Introduction",
+   "key": "woolley2016political",
+   "authors": "Woolley and Howard",
+   "year": 2016,
+   "doi": null,
+   "source_url": "https://ijoc.org/index.php/ijoc/article/view/6298",
+   "venue": null,
+   "level": 4,
+   "url": "https://ijoc.org/index.php/ijoc/article/view/6298"
+  },
+  {
+   "id": "work/vosoughi2018spread",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "The spread of true and false news online",
+   "key": "vosoughi2018spread",
+   "authors": "Vosoughi, Roy and Aral",
+   "year": 2018,
+   "doi": "10.1126/science.aap9559",
+   "source_url": "https://doi.org/10.1126/science.aap9559",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1126/science.aap9559"
+  },
+  {
+   "id": "work/bail2020assessing",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Assessing the Russian Internet Research Agency's impact on the political attitudes and behaviors of American Twitter users in late 2017",
+   "key": "bail2020assessing",
+   "authors": "Bail et al.",
+   "year": 2020,
+   "doi": "10.1073/pnas.1906420116",
+   "source_url": "https://doi.org/10.1073/pnas.1906420116",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1073/pnas.1906420116"
+  },
+  {
+   "id": "work/eady2023exposure",
+   "type": "work",
+   "kind": "work",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Exposure to the Russian Internet Research Agency foreign influence campaign on Twitter in the 2016 US election and its relationship to attitudes and voting behavior",
+   "key": "eady2023exposure",
+   "authors": "Eady et al.",
+   "year": 2023,
+   "doi": "10.1038/s41467-022-35576-9",
+   "source_url": "https://doi.org/10.1038/s41467-022-35576-9",
+   "venue": null,
+   "level": 4,
+   "url": "https://doi.org/10.1038/s41467-022-35576-9"
+  },
+  {
    "id": "work/tversky1974judgment",
    "type": "work",
    "kind": "work",
@@ -3452,6 +3656,41 @@
    ],
    "level": 3,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/prebunking-works"
+  },
+  {
+   "id": "claim/false-news-spreads-faster",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "False news spreads further and faster than true news on Twitter",
+   "summary": "In about 126,000 news cascades on Twitter between 2006 and 2017, false stories reached more people and spread faster than true ones, and people rather than bots drove the difference.",
+   "note": "Covers Twitter and stories checked by fact-checkers; it measures spread, not what people came to believe.",
+   "source_url": null,
+   "sources": [
+    "work/vosoughi2018spread"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/false-news-spreads-faster"
+  },
+  {
+   "id": "claim/foreign-trolls-small-effect",
+   "type": "claim",
+   "kind": "claim",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Exposure to Russian troll accounts on Twitter was narrow and not linked to changed views",
+   "summary": "Two studies of American Twitter users found that exposure to Russian Internet Research Agency accounts was concentrated in a small, highly partisan group and found no detectable change in attitudes or voting behaviour.",
+   "note": "Twitter only, one campaign, and effects below the studies' power to detect cannot be ruled out.",
+   "source_url": null,
+   "sources": [
+    "work/bail2020assessing",
+    "work/eady2023exposure"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/foreign-trolls-small-effect"
   },
   {
    "id": "claim/heuristics-cause-biases",
@@ -6471,6 +6710,121 @@
    "to": "topic/disinformation"
   },
   {
+   "from": "work/lippmann1922public",
+   "type": "about",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "work/lippmann1922public",
+   "type": "about",
+   "to": "topic/persuasion"
+  },
+  {
+   "from": "work/lasswell1927propaganda",
+   "type": "about",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "work/bernays1928propaganda",
+   "type": "about",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "work/bernays1928propaganda",
+   "type": "about",
+   "to": "topic/persuasion"
+  },
+  {
+   "from": "work/lazarsfeld1944peoples",
+   "type": "about",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "work/lazarsfeld1944peoples",
+   "type": "about",
+   "to": "topic/communication-studies"
+  },
+  {
+   "from": "work/katz1955personal",
+   "type": "about",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "work/katz1955personal",
+   "type": "about",
+   "to": "topic/communication-studies"
+  },
+  {
+   "from": "work/mcguire1961resistance",
+   "type": "about",
+   "to": "topic/persuasion"
+  },
+  {
+   "from": "work/mcguire1961resistance",
+   "type": "about",
+   "to": "topic/prebunking"
+  },
+  {
+   "from": "work/herman1988manufacturing",
+   "type": "about",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "work/herman1988manufacturing",
+   "type": "about",
+   "to": "topic/communication-studies"
+  },
+  {
+   "from": "work/bineham1988hypodermic",
+   "type": "about",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "work/bineham1988hypodermic",
+   "type": "about",
+   "to": "topic/communication-studies"
+  },
+  {
+   "from": "work/woolley2016political",
+   "type": "about",
+   "to": "topic/computational-propaganda"
+  },
+  {
+   "from": "work/woolley2016political",
+   "type": "about",
+   "to": "topic/social-bots"
+  },
+  {
+   "from": "work/vosoughi2018spread",
+   "type": "about",
+   "to": "topic/disinformation"
+  },
+  {
+   "from": "work/vosoughi2018spread",
+   "type": "about",
+   "to": "topic/social-media"
+  },
+  {
+   "from": "work/bail2020assessing",
+   "type": "about",
+   "to": "topic/computational-propaganda"
+  },
+  {
+   "from": "work/bail2020assessing",
+   "type": "about",
+   "to": "topic/social-media"
+  },
+  {
+   "from": "work/eady2023exposure",
+   "type": "about",
+   "to": "topic/computational-propaganda"
+  },
+  {
+   "from": "work/eady2023exposure",
+   "type": "about",
+   "to": "topic/social-media"
+  },
+  {
    "from": "work/tversky1974judgment",
    "type": "about",
    "to": "topic/cognitive-biases"
@@ -6669,6 +7023,31 @@
    "from": "claim/prebunking-works",
    "type": "supports",
    "to": "explaining-propaganda"
+  },
+  {
+   "from": "claim/false-news-spreads-faster",
+   "type": "cites",
+   "to": "work/vosoughi2018spread"
+  },
+  {
+   "from": "claim/false-news-spreads-faster",
+   "type": "supports",
+   "to": "topic/disinformation"
+  },
+  {
+   "from": "claim/foreign-trolls-small-effect",
+   "type": "cites",
+   "to": "work/bail2020assessing"
+  },
+  {
+   "from": "claim/foreign-trolls-small-effect",
+   "type": "cites",
+   "to": "work/eady2023exposure"
+  },
+  {
+   "from": "claim/foreign-trolls-small-effect",
+   "type": "contradicts",
+   "to": "bug/manipulation"
   },
   {
    "from": "claim/heuristics-cause-biases",
@@ -7473,16 +7852,17 @@
     "topic/humanities",
     "topic/education",
     "topic/open-science",
+    "topic/social-media",
     "topic/social-sciences",
+    "topic/communication-studies",
     "topic/deliberative-democracy",
     "topic/digital-democracy",
-    "topic/social-media",
     "topic/computer-science",
     "topic/natural-language-processing",
-    "topic/communication-studies",
     "topic/psychology",
     "topic/scientific-method",
     "topic/biology",
+    "topic/disinformation",
     "topic/iranian-studies",
     "topic/natural-sciences",
     "topic/philosophy",
@@ -7494,11 +7874,10 @@
     "topic/argumentation",
     "topic/artificial-intelligence",
     "topic/deliberative-polling",
-    "topic/disinformation",
     "topic/peer-review",
     "topic/political-science",
-    "topic/applied-sciences",
-    "topic/authoritarianism"
+    "topic/social-bots",
+    "topic/applied-sciences"
    ],
    "total": 103
   },
@@ -7514,15 +7893,15 @@
     "proposal/wlf-labelling",
     "wlf-propaganda",
     "osos",
+    "topic/computational-propaganda",
     "topic/open-science",
     "topic/deliberative-democracy",
     "topic/digital-democracy",
-    "topic/computational-propaganda",
+    "topic/persuasion",
     "topic/science-communication",
     "topic/data-annotation",
     "osos/I-016",
     "topic/large-language-models",
-    "topic/persuasion",
     "case/iran",
     "topic/iranian-studies",
     "osos/I-015",
@@ -7562,10 +7941,12 @@
     "work/abrami2015strategies",
     "work/allcott2017social",
     "work/artstein2008inter",
+    "work/bail2020assessing",
     "work/bennett2012logic",
     "work/castells2015networks",
     "work/chen2025code2video",
     "work/deibert2019road",
+    "work/eady2023exposure",
     "work/ku2025theoremexplainagent",
     "work/manning2008",
     "work/mayer2003nine",
@@ -7573,12 +7954,10 @@
     "work/reiter2019nlg",
     "work/roozenbeek2022psychological",
     "work/tufekci2017twitter",
-    "work/woolley2017computational",
-    "work/woolley2018computational",
-    "work/yang2022botometer",
-    "work/zhu2025paper2video"
+    "work/vosoughi2018spread",
+    "work/woolley2017computational"
    ],
-   "total": 48
+   "total": 60
   }
  ]
 }

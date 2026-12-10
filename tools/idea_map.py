@@ -393,6 +393,79 @@ def check_qa(qs, faqs, ids, kind_of):
 
 
 # ---------------------------------------------------------------------------------------------- check
+def check_timelines(g, works, topics, extra):
+    """site/timelines/*.yml: dated idea events, argument tree and model comparison for one topic (docs/UX.md 8.4-8.6)."""
+    errs = []
+    for f in sorted(glob.glob(os.path.join(SITE, "timelines", "*.yml"))):
+        name = os.path.basename(f)
+        try:
+            import yaml
+            t = yaml.safe_load(open(f, encoding="utf-8")) or {}
+        except Exception as e:
+            errs.append("%s: cannot parse (%s)" % (name, e)); continue
+        if t.get("topic") not in topics:
+            errs.append("%s: topic %r is not a topic" % (name, t.get("topic")))
+        lanes = t.get("lanes") or {}
+        ev = {}
+        for e in t.get("events") or []:
+            i = e.get("id")
+            if i in ev:
+                errs.append("%s: duplicate event %s" % (name, i))
+            ev[i] = e
+            if not isinstance(e.get("year"), int):
+                errs.append("%s: event %s: year must be a number" % (name, i))
+            if e.get("kind") not in ("theory", "finding", "challenge", "method"):
+                errs.append("%s: event %s: bad kind %r" % (name, i, e.get("kind")))
+            if e.get("lane") not in lanes:
+                errs.append("%s: event %s: bad lane %r" % (name, i, e.get("lane")))
+            if not e.get("title") or not e.get("text"):
+                errs.append("%s: event %s: needs title and text" % (name, i))
+            if str(e.get("work")).lower() not in works:
+                errs.append("%s: event %s: work %r is not a work key (every event names its source)" % (name, i, e.get("work")))
+            elif isinstance(e.get("year"), int) and works[str(e["work"]).lower()].get("year") < e["year"]:
+                errs.append("%s: event %s: year is after its work (%s)" % (name, i, works[str(e["work"]).lower()].get("year")))
+        for e in ev.values():
+            for l in e.get("links") or []:
+                if l.get("type") not in ("builds-on", "challenges", "supersedes") or l.get("to") not in ev or l.get("to") == e["id"]:
+                    errs.append("%s: event %s: bad link %r" % (name, e["id"], l))
+                elif ev[l["to"]]["year"] > e["year"]:
+                    errs.append("%s: event %s: links to a later event %s" % (name, e["id"], l["to"]))
+        for m in t.get("models") or []:
+            if m.get("lane") not in lanes:
+                errs.append("%s: model with bad lane %r" % (name, m.get("lane")))
+            for k in ("evidence", "challenges"):
+                for x in m.get(k) or []:
+                    for i in x.get("events") or []:
+                        if i not in ev:
+                            errs.append("%s: model %s: %s names unknown event %r" % (name, m.get("lane"), k, i))
+            for i in m.get("sources") or []:
+                if i not in ev:
+                    errs.append("%s: model %s: unknown source event %r" % (name, m.get("lane"), i))
+        n = t.get("now") or {}
+        if not n.get("text") or n.get("certainty") != "not rated":
+            errs.append("%s: `now` needs text and certainty 'not rated' (no certainty method is decided, Q-009)" % name)
+        def walk(node, depth=0):
+            for k in ("because", "but", "however"):
+                for c in node.get(k) or []:
+                    if not c.get("text"):
+                        errs.append("%s: argument %s: node without text" % (name, c.get("id")))
+                    if not (c.get("works") or c.get("node")):
+                        errs.append("%s: argument %s: every node needs a source (works) or a graph node" % (name, c.get("id")))
+                    for w in c.get("works") or []:
+                        if str(w).lower() not in works:
+                            errs.append("%s: argument %s: %r is not a work key" % (name, c.get("id"), w))
+                    if c.get("node") and c["node"] not in {x for x in extra} and not str(c["node"]).startswith(("bug/", "claim/")):
+                        errs.append("%s: argument %s: unknown node %r" % (name, c.get("id"), c["node"]))
+                    if k == "but" and c.get("status") not in ("open", "addressed"):
+                        errs.append("%s: argument %s: an objection needs status open or addressed" % (name, c.get("id")))
+                    walk(c, depth + 1)
+        for a in t.get("arguments") or []:
+            if a.get("claim") and a["claim"] not in extra:
+                errs.append("%s: argument %s: claim %r not in graph.yml" % (name, a.get("id"), a["claim"]))
+            walk(a)
+    return errs
+
+
 def check(g, decs, qa=None):
     errs = []
     projects = {p["slug"]: p for p in g.get("projects") or []}
@@ -708,6 +781,7 @@ def check(g, decs, qa=None):
         if p.get("nested_in") and p["nested_in"] not in projects:
             errs.append("project %s: nested_in %r is not a project" % (p["slug"], p["nested_in"]))
     errs += check_qa(qs, faqs, ids, kind_of)
+    errs += check_timelines(g, works, topics, extra)
     return errs
 
 

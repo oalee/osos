@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { flatten, textOf, hooks } from './mdast.mjs';
+import yaml from 'js-yaml';
 
 const DIST = process.env.OSOS_DIST || path.resolve(process.cwd(), '../site/_build/html');
 export const SITE = process.env.SITE_URL || 'https://ososcience.duckdns.org';
@@ -254,4 +255,45 @@ export function wikiLangList(l) {
   const wp = (code, title) => `https://${code}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
   return Object.entries(l?.links || {}).map(([code, title]) => { let n = code; try { n = langName.of(code) || code; } catch {} return { code, name: n, title, url: wp(code, title) }; })
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// ---------- idea views (docs/UX.md 8.4-8.6): site/timelines/<topic>.yml holds dated events, an argument tree and a model comparison.
+// Validated by tools/idea_map.py --check. Every event names a work of the graph; works give the source link.
+const TL_DIR = process.env.OSOS_TIMELINES || path.resolve(process.cwd(), '../site/timelines');
+const ideaFiles = new Map();
+try {
+  for (const f of fs.readdirSync(TL_DIR)) if (f.endsWith('.yml')) { const d = yaml.load(fs.readFileSync(path.join(TL_DIR, f), 'utf8')); if (d?.topic) ideaFiles.set('topic/' + d.topic, d); }
+} catch { /* no timelines folder: no idea views */ }
+const workOf = (key) => { const w = byId.get('work/' + String(key).toLowerCase()); return w ? { key, id: w.id, title: w.title, authors: w.authors, year: w.year, href: w.source_url || w.url, doi: !!w.doi } : { key, title: key, href: null }; };
+const REL_BACK = { 'builds-on': 'builtOnBy', challenges: 'challengedBy', supersedes: 'supersededBy' };
+export function ideaViewsOf(it) {
+  const d = ideaFiles.get(it.id); if (!d) return null;
+  const evs = [...d.events].sort((a, b) => a.year - b.year);
+  const byEv = new Map(evs.map((e) => [e.id, e]));
+  const short = (e) => `${workOf(e.work).authors || e.id} ${e.year}`;
+  const laneKeys = Object.keys(d.lanes);
+  // grid rows: time never runs backwards down the page; an event sits below what it builds on or challenges and below the previous one in its lane
+  const row = new Map(), laneLast = {};
+  for (const e of evs) {
+    const earlier = Math.max(1, ...evs.filter((x) => row.has(x.id) && x.year < e.year).map((x) => row.get(x.id)));
+    const tgt = Math.max(0, ...(e.links || []).map((l) => row.get(l.to) || 0));
+    const r = Math.max((laneLast[e.lane] || 0) + 1, tgt + 1, earlier);
+    row.set(e.id, r); laneLast[e.lane] = r;
+  }
+  const events = evs.map((e) => ({
+    ...e, work: workOf(e.work), laneName: d.lanes[e.lane], laneNo: laneKeys.indexOf(e.lane) + 1, row: row.get(e.id),
+    rel: [...(e.links || []).map((l) => ({ type: l.type, to: l.to, label: short(byEv.get(l.to)) })),
+      ...evs.flatMap((x) => (x.links || []).filter((l) => l.to === e.id).map((l) => ({ type: REL_BACK[l.type], to: x.id, label: short(x) })))],
+  }));
+  const wk = (a) => (a.works || []).map(workOf);
+  const node = (id) => (id && byId.get(id) ? { id, title: byId.get(id).title } : null);
+  const tree = (n) => ({ ...n, node: node(n.node), sources: wk(n), because: (n.because || []).map(tree), but: (n.but || []).map(tree), however: (n.however || []).map(tree) });
+  const evRef = (id) => ({ id, label: short(byEv.get(id)) });
+  const refs = (a) => (a || []).map((x) => ({ text: x.text, events: x.events.map(evRef) }));
+  return {
+    topic: d.topic, curator: d.curator, reviewed: !!d.reviewed, lanes: d.lanes, laneKeys, events, kinds: ['theory', 'finding', 'challenge', 'method'],
+    now: { ...d.now, events: (d.now.events || []).map(evRef) },
+    arguments: (d.arguments || []).map((a) => ({ ...tree(a), node: node(a.claim) })),
+    models: (d.models || []).map((m) => ({ ...m, name: d.lanes[m.lane], evidence: refs(m.evidence), challenges: refs(m.challenges), sources: (m.sources || []).map((i) => ({ ...evRef(i), work: workOf(byEv.get(i).work) })) })),
+  };
 }

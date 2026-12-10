@@ -201,3 +201,63 @@ ol.steps li { margin:.7rem 0; }
 .ixrow > a { text-decoration:none; color:var(--ink); } .ixrow > a:hover b { text-decoration:underline; }
 .ixm { display:block; margin:.1rem 0; } .ixs { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .ixexpl { margin-top:1.6rem; border-top:1px solid var(--line); }
+
+/* ---- idea views: timeline, argument tree, comparison table (docs/UX.md 8.4-8.6). Lists first; the lane grid is a wide-screen enhancement. */
+.iv { margin-top:2rem; } .iv h3 { margin:.2rem 0; }
+.ivfilter fieldset { border:0; padding:0; margin:.6rem 0 1rem; display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; min-width:0; }
+.ivfilter legend { float:left; margin-inline-end:.5rem; padding:0; font-size:.85rem; color:var(--mute); }
+.ivfilter input[type=radio] { position:absolute; opacity:0; width:1px; height:1px; }
+.ivfilter fieldset > label { padding:.35rem .8rem; border:1px solid var(--line); border-radius:99px; background:var(--surface); cursor:pointer; font-size:.9rem; }
+.ivfilter input:checked + label { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+.ivfilter input:focus-visible + label { outline:3px solid var(--focus); outline-offset:2px; }
+.ivgrid { min-width:0; } .ivlanes { display:none; }
+.itl { list-style:none; margin:0; padding:0; border-inline-start:2px solid var(--line); margin-inline-start:.4rem; }
+.itl > li { position:relative; margin:0 0 .9rem; padding:.7rem .9rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); margin-inline-start:.9rem; min-width:0; scroll-margin-top:1rem; }
+.itl > li::before { content:""; position:absolute; inset-inline-start:-1.45rem; top:1.1rem; width:.65rem; height:.65rem; border-radius:50%; background:var(--accent); border:2px solid var(--bg); }
+.itl > li:target { outline:3px solid var(--focus); }
+.itl h3 { font-size:1rem; line-height:1.35; } .itl p { margin:.3rem 0; font-size:.92rem; }
+.ivhead { display:flex; flex-wrap:wrap; gap:.3rem .6rem; align-items:baseline; font-size:.82rem; }
+.ivyear { font-size:1.25rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.ivlane { color:var(--mute); }
+.badge { font-size:.75rem; padding:.05rem .5rem; border-radius:99px; border:1px solid currentColor; white-space:nowrap; }
+.k-theory { color:var(--accent); } .k-finding { color:var(--ok); } .k-challenge { color:var(--bad); } .k-method { color:var(--warn); }
+.ivsrc { font-size:.85rem !important; color:var(--mute); } .ivsrc a { overflow-wrap:anywhere; }
+.ivrel { list-style:none; margin:.3rem 0 0; padding:0; font-size:.85rem; } .ivrel li { padding:.05rem 0 .05rem 1rem; position:relative; }
+.ivrel li::before { content:"\21B3"; position:absolute; inset-inline-start:0; color:var(--mute); } [dir=rtl] .ivrel li { padding:.05rem 1rem .05rem 0; }
+.rel-challenges, .rel-challengedBy { border-inline-start:3px solid var(--bad); } .rel-builds-on, .rel-builtOnBy { border-inline-start:3px solid var(--accent); }
+.ivfilter:has(#tlk-theory:checked) .itl > li:not([data-kind=theory]),
+.ivfilter:has(#tlk-finding:checked) .itl > li:not([data-kind=finding]),
+.ivfilter:has(#tlk-challenge:checked) .itl > li:not([data-kind=challenge]),
+.ivfilter:has(#tlk-method:checked) .itl > li:not([data-kind=method]) { display:none; }
+.ivnow { margin:1.2rem 0; padding:.8rem 1rem; background:var(--soft); border-inline-start:4px solid var(--accent); border-radius:var(--r); } .ivnow p { margin:.3rem 0; }
+@media (min-width:960px) {
+  .ivgrid { overflow-x:visible; }
+  .ivlanes, .itl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem; }
+  .ivlanes { padding-bottom:.4rem; border-bottom:2px solid var(--line); margin-bottom:.8rem; font-size:.82rem; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); }
+  .itl { border:0; margin:0; align-items:start; }
+  .itl > li { margin:0; grid-column:var(--lane); grid-row:var(--row); }
+  .itl > li::before { display:none; }
+}
+/* argument tree: indented list, never sideways */
+.at { list-style:none; padding:0; margin:.3rem 0 0; margin-inline-start:0; } .at .at { margin-inline-start:.9rem; padding-inline-start:.9rem; border-inline-start:2px solid var(--line); }
+.at > li { margin:.5rem 0; padding:.55rem .8rem; background:var(--surface); border:1px solid var(--line); border-inline-start-width:5px; border-radius:var(--r); }
+.at .attext { margin:.15rem 0; } .at .atsrc { margin:.15rem 0; font-size:.85rem; color:var(--mute); overflow-wrap:anywhere; }
+.atrole { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.07em; } .atstat { font-size:.78rem; color:var(--mute); }
+.at-claim { border-inline-start-color:var(--accent) !important; } .at-because { border-inline-start-color:var(--ok) !important; } .at-but { border-inline-start-color:var(--bad) !important; } .at-however { border-inline-start-color:var(--warn) !important; }
+.at-claim > .atrole { color:var(--accent); } .at-because > .atrole { color:var(--ok); } .at-but > .atrole { color:var(--bad); } .at-however > .atrole { color:var(--warn); }
+/* comparison table: a table on wide screens, one block per model on a phone */
+.cmp { border-collapse:collapse; width:100%; font-size:.9rem; } .cmp th, .cmp td { border:1px solid var(--line); padding:.6rem .7rem; vertical-align:top; text-align:start; } .cmp thead th { background:var(--soft); }
+.cmp tbody th { background:var(--surface); width:11%; } .cmp ul { margin:0; padding-inline-start:1.1rem; } .cmp li { margin:.2rem 0; }
+.evref { display:inline-block; margin-inline-end:.4rem; font-size:.82rem; white-space:nowrap; }
+@media (max-width:759px) {
+  .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display:block; width:auto !important; }
+  .cmp thead { position:absolute; left:-9999px; }
+  .cmp tr { margin:0 0 1rem; border:1px solid var(--line); border-radius:var(--r); overflow:hidden; background:var(--surface); }
+  .cmp th, .cmp td { border:0; border-bottom:1px solid var(--line); }
+  .cmp tbody th { background:var(--soft); font-size:1rem; }
+  .cmp td::before { content:attr(data-label); display:block; font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); font-weight:700; }
+}
+@media (min-width:1000px) {
+  #timeline.iv, #compare.iv { width:min(76rem, calc(100vw - 5rem)); margin-inline-start:calc(50% - min(38rem, 50vw - 2.5rem)); }
+  [dir=rtl] #timeline.iv, [dir=rtl] #compare.iv { margin-inline-start:0; margin-inline-end:calc(50% - min(38rem, 50vw - 2.5rem)); }
+}

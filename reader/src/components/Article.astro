@@ -5,7 +5,8 @@
 import Base from '../layouts/Base.astro';
 import Search from './Search.astro';
 import QaBits from './QaBits.astro';
-import { questionsAbout, KIND_LABEL, groups, argumentsOf, timelineOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, projectOf, wikiLangs, wikiLangList } from '../lib/data.mjs';
+import IdeaViews from './IdeaViews.astro';
+import { questionsAbout, KIND_LABEL, groups, argumentsOf, timelineOf, ideaViewsOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, projectOf, wikiLangs, wikiLangList } from '../lib/data.mjs';
 import { ui, isFallback, hasFa } from '../lib/ui.mjs';
 import faStrings from '../i18n/fa.json';
 const { p, it = null, lang = 'en', path, slug = null } = Astro.props;
@@ -47,6 +48,7 @@ if (hasLead) { leadHtml = withTest(leadHtml); injected = true; } else if (!DIFFS
 const verHtml = (d, l) => { const h = fixL(versions[d][l]); return injected ? h : withTest(h); };
 const qs = it ? questionsAbout(it.id) : [];
 const gr = it ? groups(it) : []; const args = it ? argumentsOf(it) : { pro: [], con: [] }; const tl = it ? timelineOf(it, lang) : [];
+const iv = it ? ideaViewsOf(it) : null;
 const nx = it && !p.next ? nextStep(it) : null;
 const nextHref = p.next ? `/${lang}${p.next.url}/`.replace(/\/+$/, '/') : null;
 const prevHref = p.prev ? `/${lang}${p.prev.url}/`.replace(/\/+$/, '/') : null;
@@ -133,7 +135,8 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
         <a class="cur" href="#reading" aria-current="true">{T.read}</a>
         <a href={mapHref}>{T.map}</a>
         <a href="#timeline">{T.timeline}</a>
-        {(args.pro.length + args.con.length) > 0 && <a href="#arguments">{T.arguments} ({args.pro.length + args.con.length})</a>}
+        {iv && <a href="#compare">{T.iv.compare}</a>}
+        {((args.pro.length + args.con.length) > 0 || iv) && <a href="#arguments">{T.arguments} ({iv ? iv.arguments.length : args.pro.length + args.con.length})</a>}
         <a href={histHref}>{T.history}</a>
         <a href="#discuss">{T.discuss}</a>
       </nav>
@@ -156,12 +159,13 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
           </>)}
         </div>
       </section>
-      <section id="timeline">
+      {iv && <IdeaViews iv={iv} lang={lang} />}
+      {!iv && <section id="timeline">
         <h2>{T.timeline}</h2>
         {tl.length ? <ul class="tl" lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{tl.map((r) => <li><b>{r.when}</b>{r.id ? <a href={hrefOf(r.id, lang)}>{r.what}</a> : r.what}{r.by ? <span class="more"> · {r.by}</span> : ''}</li>)}</ul>
           : <p class="placeholder">{T.noTl}</p>}
-      </section>
-      {(args.pro.length + args.con.length) > 0 && <section id="arguments">
+      </section>}
+      {!iv && (args.pro.length + args.con.length) > 0 && <section id="arguments">
         <h2>{T.arguments}</h2>
         <div lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>
           {args.pro.length > 0 && <><h3 class="kind">{ui(lang).supporting}</h3>{args.pro.map((c) => <div class="pro"><a href={hrefOf(c.id, lang)}>{c.title}</a>{c._note ? <span class="more"> ({c._note})</span> : ''}<br /><small class="more">{(c.summary || '').slice(0, 160)}</small></div>)}</>}

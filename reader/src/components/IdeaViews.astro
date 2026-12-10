@@ -1,0 +1,87 @@
+---
+// Idea-progression timeline, argument tree and model comparison for one topic (docs/UX.md 8.4-8.6, US-104/106/107).
+// Every view is an ordered or nested list or a table that works without JavaScript; the kind filter is CSS only (radio buttons).
+import { ui } from '../lib/ui.mjs';
+import { hrefOf } from '../lib/data.mjs';
+import ArgNode from './ArgNode.astro';
+const { iv, lang = 'en' } = Astro.props;
+const T = ui(lang).iv;
+const fa = lang === 'fa';
+const enAttr = fa ? { lang: 'en', dir: 'ltr' } : {};
+const laneName = (k, en) => (fa && T.lanes?.[k]) || en;
+const GLYPH = { theory: '◆', finding: '●', challenge: '▲', method: '■' };
+const srcLabel = (w) => `${w.authors || w.key} ${w.year || ''}`.trim();
+const caption = T.tlCaption.replace('{c}', iv.curator);
+---
+<section id="timeline" class="iv" data-pagefind-ignore>
+  <h2>{T.tlTitle}</h2>
+  <p class="more">{caption}</p>
+  <p class="more">{T.tlHow}</p>
+  <form class="ivfilter" onsubmit="return false" aria-label={T.show}>
+    <fieldset>
+      <legend>{T.show}</legend>
+      <input type="radio" name="tlkind" id="tlk-all" value="all" checked /><label for="tlk-all">{T.all}</label>
+      {iv.kinds.map((k) => <><input type="radio" name="tlkind" id={`tlk-${k}`} value={k} /><label for={`tlk-${k}`}><span aria-hidden="true">{GLYPH[k]}</span> {T.kinds[k]}</label></>)}
+    </fieldset>
+    <div class="ivgrid" {...enAttr}>
+      <div class="ivlanes" aria-hidden="true">{iv.laneKeys.map((k) => <b>{laneName(k, iv.lanes[k])}</b>)}</div>
+      <ol class="itl">
+        {iv.events.map((e) => (
+          <li id={`ev-${e.id}`} data-kind={e.kind} data-lane={e.lane} style={`--lane:${e.laneNo};--row:${e.row}`}>
+            <div class="ivhead"><span class="ivyear">{e.year}</span> <span class={`badge k-${e.kind}`}><span aria-hidden="true">{GLYPH[e.kind]}</span> <span lang={fa ? 'fa' : undefined} dir={fa ? 'rtl' : undefined}>{T.kinds[e.kind]}</span></span> <span class="ivlane" lang={fa ? 'fa' : undefined} dir={fa ? 'rtl' : undefined}>{laneName(e.lane, e.laneName)}</span></div>
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+            <p class="ivsrc"><span lang={fa ? 'fa' : undefined} dir={fa ? 'rtl' : undefined}>{T.source}:</span> {e.work.href ? <a href={e.work.href} rel="noopener">{srcLabel(e.work)}</a> : srcLabel(e.work)}{e.work.doi ? ' (DOI)' : ''}</p>
+            {e.rel.length > 0 && <ul class="ivrel">{e.rel.map((r) => <li class={`rel-${r.type}`}><span lang={fa ? 'fa' : undefined} dir={fa ? 'rtl' : undefined}>{T.rel[r.type]}</span> <a href={`#ev-${r.to}`}>{r.label}</a></li>)}</ul>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </form>
+  <div class="ivnow" id="now" {...enAttr}>
+    <h3><span lang={fa ? 'fa' : undefined} dir={fa ? 'rtl' : undefined}>{T.now}:</span> <span class="more" lang={fa ? 'fa' : undefined} dir={fa ? 'rtl' : undefined}>{T.certainty}: {T.notRated}</span></h3>
+    <p>{iv.now.text}</p>
+    <p class="more">{iv.now.events.map((e, i) => <>{i ? ' · ' : ''}<a href={`#ev-${e.id}`}>{e.label}</a></>)}</p>
+  </div>
+</section>
+
+<section id="arguments" class="iv" data-pagefind-ignore>
+  <h2>{T.argTitle}</h2>
+  <p class="more">{T.argIntro}</p>
+  <p class="more">{caption}</p>
+  <div {...enAttr}>
+    {iv.arguments.map((a) => (
+      <ul class="at at-root">
+        <li class="at-claim">
+          <span class="atrole"><span lang={fa ? 'fa' : undefined} dir={fa ? 'rtl' : undefined}>{T.claim}</span></span>
+          <p class="attext">{a.text}</p>
+          {a.node && <p class="atsrc"><a href={hrefOf(a.node.id, lang)}>{T.openClaim}: {a.node.title}</a></p>}
+          {(a.because.length + a.but.length) > 0 && <ul class="at">
+            {[...a.because.map((c) => ({ role: 'because', c })), ...a.but.map((c) => ({ role: 'but', c }))].map(({ role, c }) => <ArgNode role={role} c={c} lang={lang} />)}
+          </ul>}
+        </li>
+      </ul>
+    ))}
+  </div>
+</section>
+
+<section id="compare" class="iv" data-pagefind-ignore>
+  <h2>{T.cmpTitle}</h2>
+  <p class="more">{T.cmpIntro}</p>
+  <div {...enAttr}>
+    <table class="cmp">
+      <thead><tr><th scope="col">{T.model}</th><th scope="col">{T.claims}</th><th scope="col">{T.evidence}</th><th scope="col">{T.challenges}</th><th scope="col">{T.sources}</th></tr></thead>
+      <tbody>
+        {iv.models.map((m) => (
+          <tr>
+            <th scope="row">{laneName(m.lane, m.name)}</th>
+            <td data-label={T.claims}>{m.claims}</td>
+            <td data-label={T.evidence}><ul>{m.evidence.map((x) => <li>{x.text} {x.events.map((e) => <a class="evref" href={`#ev-${e.id}`}>{e.label}</a>)}</li>)}</ul></td>
+            <td data-label={T.challenges}><ul>{m.challenges.map((x) => <li>{x.text} {x.events.map((e) => <a class="evref" href={`#ev-${e.id}`}>{e.label}</a>)}</li>)}</ul></td>
+            <td data-label={T.sources}><ul>{m.sources.map((s) => <li>{s.work.href ? <a href={s.work.href} rel="noopener">{s.label}</a> : s.label}</li>)}</ul></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

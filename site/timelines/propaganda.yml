@@ -1,0 +1,86 @@
+# How ideas about propaganda developed: events, argument tree and model comparison for topic "propaganda".
+# Read by tools/idea_map.py --check (validation) and by the reader (reader/src/lib/data.mjs, Timeline / Arguments / Compare sections).
+# Every event cites a work in site/map/graph.yml (works:). Curated by an AI (Claude); NOT reviewed by a person (docs/UX.md section 8.4).
+# kind: theory | finding | challenge | method.  lane: strong | limited | networked | defence (the school of thought).
+# links: builds-on | challenges | supersedes, each pointing at another event id.
+topic: propaganda
+curator: "Claude (AI draft)"
+reviewed: false
+lanes:
+  strong: "Strong effects"
+  limited: "Limited effects"
+  networked: "Networked and computational"
+  defence: "Defence: literacy and inoculation"
+events:
+  - {id: lippmann1922, year: 1922, kind: theory, lane: strong, title: "Public Opinion: people act on 'pictures in their heads'", text: "Walter Lippmann argues that citizens know the world through second-hand images that the press and others can shape, so opinion can be manufactured.", work: lippmann1922public}
+  - {id: lasswell1927, year: 1927, kind: method, lane: strong, title: "Wartime propaganda is studied as a technique", text: "Harold Lasswell analyses First World War propaganda as a deliberate technique for managing opinion, one of the first systematic studies.", work: lasswell1927propaganda}
+  - {id: bernays1928, year: 1928, kind: theory, lane: strong, title: "Bernays: propaganda as organised persuasion by experts", text: "Edward Bernays argues that a small group of experts must and does shape public opinion, and presents this as an ordinary part of democratic life.", work: bernays1928propaganda, links: [{type: builds-on, to: lippmann1922}]}
+  - {id: ipa1937, year: 1937, kind: method, lane: defence, title: "Teaching people to recognise propaganda", text: "The Institute for Propaganda Analysis publishes classroom materials on propaganda devices, an early form of media-literacy education.", work: hobbs2014teaching}
+  - {id: peopleschoice1944, year: 1944, kind: finding, lane: limited, title: "The People's Choice: campaigns mostly reinforce", text: "A panel survey of voters in one US county in 1940 finds that media campaigns changed few minds and mostly strengthened existing preferences.", work: lazarsfeld1944peoples, links: [{type: challenges, to: lasswell1927}]}
+  - {id: katz1955, year: 1955, kind: theory, lane: limited, title: "Two-step flow: opinion leaders pass messages on", text: "Katz and Lazarsfeld propose that media messages reach most people through opinion leaders in their own circles rather than directly.", work: katz1955personal, links: [{type: builds-on, to: peopleschoice1944}]}
+  - {id: mcguire1961, year: 1961, kind: theory, lane: defence, title: "Inoculation theory: a weak dose builds resistance", text: "William McGuire shows that exposing people to weakened counter-arguments beforehand makes them more resistant to later persuasion.", work: mcguire1961resistance}
+  - {id: hermanchomsky1988, year: 1988, kind: theory, lane: strong, title: "Propaganda model: news is filtered by ownership and sources", text: "Herman and Chomsky argue that ownership, advertising, official sources and other filters make commercial news media carry elite-friendly messages.", work: herman1988manufacturing, links: [{type: builds-on, to: lippmann1922}]}
+  - {id: bineham1988, year: 1988, kind: challenge, lane: limited, title: "The 'hypodermic needle' model is questioned as a history", text: "Bineham argues that the 'hypodermic model' of all-powerful media was a label applied later and not a theory its supposed authors clearly held.", work: bineham1988hypodermic}
+  - {id: woolley2016, year: 2016, kind: theory, lane: networked, title: "Computational propaganda gets a name", text: "Woolley and Howard introduce 'computational propaganda': algorithms, automation and fake accounts used to shape opinion on social media.", work: woolley2016political}
+  - {id: allcott2017, year: 2017, kind: finding, lane: networked, title: "Fake news in 2016: widely shared, little seen per person", text: "Allcott and Gentzkow estimate that the average US adult remembered about one fake news story in 2016 and conclude that it would have needed very large persuasive power to change the result.", work: allcott2017social}
+  - {id: woolley2018, year: 2018, kind: finding, lane: networked, title: "Country studies show organised social media manipulation", text: "A book of country case studies documents parties, governments and private groups using automation and coordinated accounts to manipulate opinion online.", work: woolley2018computational, links: [{type: builds-on, to: woolley2016}]}
+  - {id: vosoughi2018, year: 2018, kind: finding, lane: networked, title: "False news spreads further and faster than true news", text: "An analysis of about 126,000 Twitter cascades finds that false stories travel faster and reach more people, and that people, not bots, explain the difference.", work: vosoughi2018spread}
+  - {id: bail2020, year: 2020, kind: challenge, lane: limited, title: "Russian troll exposure did not change views in a panel study", text: "A panel of American Twitter users finds no substantial effect of Russian Internet Research Agency exposure on political attitudes or behaviour in late 2017.", work: bail2020assessing, links: [{type: challenges, to: woolley2018}]}
+  - {id: sanmartino2020, year: 2020, kind: method, lane: networked, title: "Propaganda techniques can be detected automatically", text: "A survey of computational propaganda detection reviews how language models and annotated corpora identify propaganda techniques in text.", work: martino2020survey}
+  - {id: roozenbeek2022, year: 2022, kind: finding, lane: defence, title: "Prebunking videos help people spot manipulation", text: "Six randomised studies and a YouTube field study find that short inoculation videos improve recognition of manipulation techniques.", work: roozenbeek2022psychological, links: [{type: builds-on, to: mcguire1961}]}
+  - {id: eady2023, year: 2023, kind: challenge, lane: limited, title: "Russian troll exposure on Twitter in 2016 was narrow", text: "Linking survey and Twitter data, Eady and colleagues find that exposure was concentrated in a small, highly partisan group and was not related to changes in attitudes or voting.", work: eady2023exposure, links: [{type: builds-on, to: bail2020}, {type: challenges, to: woolley2018}]}
+now:
+  text: "Large recent studies of specific foreign campaigns on Twitter find narrow exposure and no detectable change in attitudes (Bail 2020, Eady 2023), while experiments find that inoculation raises people's recognition of manipulation techniques (Roozenbeek 2022). Researchers agree that organised online campaigns exist; how much they change beliefs and behaviour at scale is still debated, and the studies cover one platform and short periods."
+  certainty: "not rated"
+  events: [bail2020, eady2023, roozenbeek2022]
+models:
+  - lane: strong
+    claims: "Mass messages, shaped by skilled communicators or by the structure of the media, can steer what large audiences think; opinion can be manufactured."
+    evidence: [{text: "Case studies of First World War propaganda and of news coverage; mostly descriptive, not tests of effect on individuals.", events: [lasswell1927, hermanchomsky1988]}]
+    challenges: [{text: "A 1940 panel survey found few changed minds; the 'powerful media' picture is questioned as a later label.", events: [peopleschoice1944, bineham1988]}]
+    sources: [lippmann1922, lasswell1927, bernays1928, hermanchomsky1988]
+  - lane: limited
+    claims: "Media mostly reinforce what people already think, and messages reach most people through opinion leaders and their own social circles."
+    evidence: [{text: "Panel surveys of voters and a study of personal influence, from the era of radio and print.", events: [peopleschoice1944, katz1955]}, {text: "Panel and survey-linked Twitter studies find little attitude change from troll exposure.", events: [bail2020, eady2023]}]
+    challenges: [{text: "Early studies are from before the internet; whether the same holds for targeted, automated and algorithmic messaging is the question the networked view asks.", events: [woolley2016]}]
+    sources: [peopleschoice1944, katz1955, bineham1988, bail2020, eady2023]
+  - lane: networked
+    claims: "Automation, fake accounts and platform algorithms let small groups amplify messages cheaply and at scale, and false content spreads faster than true content."
+    evidence: [{text: "Country case studies of organised manipulation, and an analysis of about 126,000 Twitter cascades.", events: [woolley2018, vosoughi2018]}]
+    challenges: [{text: "Studies of the best-known campaign find narrow exposure and no detectable attitude change; fake news was seen little per person.", events: [bail2020, eady2023, allcott2017]}]
+    sources: [woolley2016, woolley2018, vosoughi2018, sanmartino2020]
+# Argument tree. Node kinds: claim (root), because (evidence), but (objection), however (reply).
+# `claim:` points at a claim in graph.yml; `status` on a "but" is open or addressed. Sources are work keys.
+arguments:
+  - id: a-works
+    claim: "bug/manipulation"
+    text: "People can be manipulated: organised propaganda changes what people think."
+    because:
+      - {id: a-rising, node: "claim/computational-propaganda-rising", text: "Organised social media manipulation is documented in many countries.", works: [woolley2018computational]}
+      - {id: a-faster, node: "claim/false-news-spreads-faster", text: "False news spreads further and faster than true news on Twitter (this shows spread, not changed views).", works: [vosoughi2018spread]}
+    but:
+      - id: a-narrow
+        node: "claim/foreign-trolls-small-effect"
+        text: "Exposure to Russian troll accounts was narrow and not linked to changed views."
+        works: [bail2020assessing, eady2023exposure]
+        status: open
+        however:
+          - {id: a-scope, text: "Both studies cover Twitter only, one campaign and a short period, so effects elsewhere are not ruled out.", works: [bail2020assessing, eady2023exposure]}
+      - id: a-limited
+        text: "Early voter studies found that campaigns mostly reinforce existing views."
+        works: [lazarsfeld1944peoples]
+        status: open
+        however:
+          - {id: a-era, text: "Those studies predate social media and targeted, automated messaging.", works: [lazarsfeld1944peoples]}
+  - id: a-prebunk
+    claim: "claim/prebunking-works"
+    text: "Short prebunking videos help people spot manipulation."
+    because:
+      - {id: a-six, text: "Six randomised studies and a YouTube field study improved recognition of manipulation techniques.", works: [roozenbeek2022psychological]}
+      - {id: a-mcguire, text: "The idea goes back to inoculation experiments in 1961.", works: [mcguire1961resistance]}
+    but:
+      - id: a-recognition
+        text: "The measured outcome is recognising techniques, not what people later believe or do."
+        works: [roozenbeek2022psychological]
+        status: open
+        however: []
