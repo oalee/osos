@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "OSOS writing editor: Source + Rich text views on Markdown files, CriticMarkup comments and suggestions, every save a Git commit",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=static/app.js --loader:.css=css --log-level=warning"
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=static/app.js --loader:.css=css --loader:.woff2=file --loader:.woff=file --loader:.ttf=file --asset-names=fonts/[name] --public-path=/ --log-level=warning"
   },
   "dependencies": {
     "@codemirror/commands": "^6.7.1",
@@ -23,6 +23,7 @@
     "@tiptap/pm": "^2.10.3",
     "@tiptap/starter-kit": "^2.10.3",
     "diff": "^7.0.0",
+    "katex": "^0.16.11",
     "markdown-it": "^14.1.0",
     "tiptap-markdown": "^0.8.10"
   },

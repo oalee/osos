@@ -5,9 +5,9 @@ import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirro
 import { markdown } from '@codemirror/lang-markdown';
 import { syntaxHighlighting, HighlightStyle, bracketMatching } from '@codemirror/language';
 import { tags as t } from '@lezer/highlight';
-import MarkdownIt from 'markdown-it';
 import { findCritic, criticToHtml } from './critic.js';
 import { splitFront } from './docmodel.js';
+import { renderMd, refsSection, ctx } from './render.js';
 
 const hl = HighlightStyle.define([
   { tag: t.heading, class: 'tk-heading' }, { tag: t.strong, class: 'tk-strong' }, { tag: t.emphasis, class: 'tk-em' },
@@ -52,45 +52,16 @@ export function createSource(parent, { onChange, onSelect }) {
 }
 
 // ---- preview ----------------------------------------------------------------------------------------------
-const md = new MarkdownIt({ html: true, linkify: true });
-
-/** MyST ::: directives become simple admonition boxes in the preview. */
-function admonitions(body) {
-  const lines = body.split('\n'), out = [], stack = [];
-  let fence = null;
-  for (const l of lines) {
-    const f = l.match(/^\s{0,3}(`{3,}|~{3,})/);
-    if (fence) { if (f && f[1][0] === fence[0] && f[1].length >= fence.length) fence = null; out.push(l); continue; }
-    if (f) { fence = f[1]; out.push(l); continue; }
-    const o = l.match(/^(:{3,})\s*\{?([\w-]+)\}?\s*(.*)$/);
-    const c = l.match(/^(:{3,})\s*$/);
-    if (o && !c) { stack.push(o[1].length); out.push('', `<div class="adm adm-${o[2].toLowerCase()}"><div class="adm-title">${o[2]}${o[3] ? ': ' + o[3].replace(/</g, '&lt;') : ''}</div>`, ''); continue; }
-    if (c && stack.length && c[1].length >= stack[stack.length - 1]) { stack.pop(); out.push('', '</div>', ''); continue; }
-    out.push(l);
-  }
-  return out.join('\n');
-}
-
-const BAD_TAGS = ['script', 'iframe', 'object', 'embed', 'style', 'link', 'meta', 'base', 'form'];
-export function sanitize(html) {
-  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
-  doc.querySelectorAll(BAD_TAGS.join(',')).forEach((n) => n.remove());
-  doc.querySelectorAll('*').forEach((n) => {
-    [...n.attributes].forEach((a) => {
-      if (/^on/i.test(a.name) || (/^(href|src|xlink:href)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) n.removeAttribute(a.name);
-    });
-  });
-  return doc.body.firstChild.innerHTML;
-}
-
 export function renderPreview(text) {
+  ctx.cited = new Set();
   const crit = criticToHtml(text, 'preview');
-  const f2 = splitFront(crit);
-  let html = md.render(admonitions(f2.body));
+  const f = splitFront(crit);
+  const props = f.front ? '<div class="props">Document properties (front matter) are kept as written. Edit them in the left pane.</div>' : '';
+  const note = !ctx.bibFiles.length && /\{cite/.test(text) ? '<div class="props">No bibliography file was found for this document, so citations show their keys.</div>' : '';
+  let html = renderMd(f.body);
   html = html.replace(/<(ins|del|mark|span)( data-c="[^"]*"[^>]*)>/g, (m, tag, rest) => {
     const cls = rest.includes('"add"') ? 'sg-add' : rest.includes('"del"') ? 'sg-del' : rest.includes('"cmt"') ? 'cm-hl' : 'cm-point';
     return `<${tag} class="${cls}"${rest}>`;
   });
-  const props = f2.front ? '<div class="props">Document properties (front matter) are kept as written. Edit them in the left pane.</div>' : '';
-  return sanitize(props + html);
+  return props + note + html + refsSection();
 }

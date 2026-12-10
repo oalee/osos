@@ -230,5 +230,27 @@
   "status": "done",
   "ticket": "O-011",
   "what": "P4 scene 4 fixed: true 0-100% scale with 'Not in any group 92.2%'; timeline gap marked"
+ },
+ {
+  "time": "2026-12-10T20:21:15+01:00",
+  "who": "builder-editor",
+  "status": "closed",
+  "ticket": "j4",
+  "what": "editor: KaTeX math, cite rendering, admonitions in preview",
+  "ended": "2026-12-10T20:23:56+01:00"
+ },
+ {
+  "time": "2026-12-10T20:21:17+01:00",
+  "who": "builder-site",
+  "status": "running",
+  "ticket": "m1",
+  "what": "start"
+ },
+ {
+  "time": "2026-12-10T20:23:56+01:00",
+  "who": "builder-editor",
+  "status": "done",
+  "ticket": "j4",
+  "what": "editor: KaTeX math, cite from bibliography, MyST admonitions and figures in preview and Rich boxes"
  }
 ]

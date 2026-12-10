@@ -2,6 +2,7 @@ import './style.css';
 import { createRich, collectItems, resolveSuggestion, setCommentText, removeComment, addComment } from './rich.js';
 import { createSource, renderPreview } from './source.js';
 import { findCritic, resolveItem, replyTo, markupFor, splitComment, parseComment, COMMENT_SEP, cleanComment } from './critic.js';
+import { ctx as renderCtx } from './render.js';
 import { diffWordsWithSpace as diffWords, diffLines } from 'diff';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -115,6 +116,7 @@ function renderRichMargin() {
   layoutMargin($('#rich-margin'), $('#rich-wrap'), entries);
 }
 window.addEventListener('resize', () => { queueRichMargin(); queuePreviewMargin(); });
+document.addEventListener('load', () => { queueRichMargin(); queuePreviewMargin(); }, true);
 
 function queuePreviewMargin() { requestAnimationFrame(renderPreviewMargin); }
 function refreshPreview() {
@@ -294,6 +296,8 @@ async function openFile(id) {
   if (S.dirty && !confirm('You have unsaved changes. Open another file anyway?')) return;
   try {
     const f = await api('/api/file?id=' + encodeURIComponent(id));
+    renderCtx.fileId = id;
+    try { const b = await api('/api/bib?id=' + encodeURIComponent(id)); renderCtx.bib = b.entries; renderCtx.bibFiles = b.files; } catch { renderCtx.bib = {}; renderCtx.bibFiles = []; }
     S.id = id; S.version = f.version; S.saved = f.text; S.baseText = f.text; S.uncommitted = f.uncommitted;
     const parts = id.split('/');
     $('#title-name').textContent = parts[parts.length - 1];

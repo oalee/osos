@@ -37,6 +37,55 @@ def load_config(path):
     return cfg
 
 
+def _balanced(text, i):
+    """text[i] is '{': return the index after the matching '}'."""
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == "{": depth += 1
+        elif text[j] == "}":
+            depth -= 1
+            if depth == 0: return j + 1
+    return len(text)
+
+
+def _tex(s):
+    s = re.sub(r"\\[`'^\"~=.]\s*\{?\\?(\w)\}?", r"\1", s)
+    s = re.sub(r"\\[a-zA-Z]+\s*", "", s)
+    return re.sub(r"[{}]", "", s).replace("\\", "").strip()
+
+
+def parse_bib(text):
+    out = {}
+    for m in re.finditer(r"@(\w+)\s*([{(])\s*([^,\s]+)\s*,", text):
+        if m.group(1).lower() in ("comment", "string", "preamble"):
+            continue
+        end = _balanced(text, text.index("{", m.start())) if m.group(2) == "{" else text.find(")", m.end())
+        body, fields, i = text[m.end():end], {}, 0
+        for f in re.finditer(r"(\w+)\s*=\s*", body):
+            if f.start() < i: continue
+            j = f.end()
+            if j < len(body) and body[j] == "{":
+                k = _balanced(body, j); val = body[j + 1:k - 1]
+            elif j < len(body) and body[j] == '"':
+                k = body.find('"', j + 1); k = len(body) if k < 0 else k; val = body[j + 1:k]; k += 1
+            else:
+                k = j
+                while k < len(body) and body[k] not in ",}\n": k += 1
+                val = body[j:k]
+            fields[f.group(1).lower()] = re.sub(r"\s+", " ", val)
+            i = k
+        authors = [a.strip() for a in re.split(r"\s+and\s+", fields.get("author", fields.get("editor", ""))) if a.strip()]
+        sur = []
+        for a in authors:
+            a = _tex(a) if "{" not in a or "," in a else a
+            raw = fields.get("author", "")
+            sur.append(_tex(a.split(",")[0]) if "," in a else _tex(a.split()[-1]) if a.split() else a)
+        y = re.search(r"\d{4}", fields.get("year", fields.get("date", "")))
+        out[m.group(3)] = {"authors": sur, "year": y.group(0) if y else "", "title": _tex(fields.get("title", "")),
+                           "venue": _tex(fields.get("journal", fields.get("booktitle", fields.get("publisher", ""))))}
+    return out
+
+
 def git(cwd, *args, check=True, input=None, env=None):
     r = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, input=input,
                        env={**os.environ, "GIT_TERMINAL_PROMPT": "0", **(env or {})})
@@ -48,6 +97,31 @@ def git(cwd, *args, check=True, input=None, env=None):
 class Store:
     def __init__(self, cfg):
         self.roots = {r["label"]: Path(r["path"]).resolve() for r in cfg["roots"]}
+        self.extra_bib = {r["label"]: [Path(b) for b in r.get("bib", [])] for r in cfg["roots"]}
+
+    def bib(self, fid):
+        """Bibliography entries for a file: *.bib next to it, in the root, and the root's configured extras."""
+        label, root, p = self.resolve(fid)
+        files = sorted(p.parent.glob("*.bib")) + sorted(root.glob("*.bib")) + self.extra_bib.get(label, [])
+        out, seen = {}, set()
+        for f in files:
+            if f in seen or not f.is_file():
+                continue
+            seen.add(f)
+            for k, v in parse_bib(f.read_text("utf-8", "replace")).items():
+                out.setdefault(k, v)
+        return {"entries": out, "files": [str(f.name) for f in seen]}
+
+    IMG = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
+
+    def asset(self, fid, rel):
+        label, root, p = self.resolve(fid)
+        rel = (rel or "").split("#")[0].split("?")[0]
+        for base in (p.parent, root):
+            f = (base / rel.lstrip("/")).resolve()
+            if root in f.parents and f.suffix.lower() in self.IMG and f.is_file() and not any(x.startswith(".") for x in f.relative_to(root).parts):
+                return f
+        raise Api(404, "No such image")
 
     def resolve(self, fid):
         label, _, rel = (fid or "").partition("/")
@@ -208,6 +282,11 @@ def make_handler(store, port):
                     return self.send(200, {"files": store.list(), "roots": list(store.roots)})
                 if u.path == "/api/file":
                     return self.send(200, store.read(q.get("id"), q.get("rev")))
+                if u.path == "/api/bib":
+                    return self.send(200, store.bib(q.get("id")))
+                if u.path == "/api/asset":
+                    f = store.asset(q.get("id"), q.get("p"))
+                    return self.send(200, f.read_bytes(), mimetypes.guess_type(f.name)[0] or "application/octet-stream")
                 if u.path == "/api/history":
                     return self.send(200, store.history(q.get("id")))
                 if u.path == "/api/diff":

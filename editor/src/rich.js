@@ -11,6 +11,7 @@ import { Markdown } from 'tiptap-markdown';
 import { Plugin, TextSelection } from '@tiptap/pm/state';
 import { splitFront, protect, expand, splitBlocks, reconcile, joinPieces } from './docmodel.js';
 import { COMMENT_SEP, cleanComment } from './critic.js';
+import { renderRaw, sanitize } from './render.js';
 
 const decode = (s) => { try { return decodeURIComponent(s || ''); } catch { return s || ''; } };
 
@@ -52,7 +53,7 @@ const RawInline = Node.create({
   name: 'rawInline', group: 'inline', inline: true, atom: true,
   addAttributes: () => ({ id: { default: '0' }, text: { default: '' } }),
   parseHTML: () => [{ tag: 'span[data-rawi]', getAttrs: (el) => ({ id: el.getAttribute('data-rawi'), text: decode(el.getAttribute('data-text')) }) }],
-  renderHTML: ({ node }) => ['span', { class: 'raw-i', title: 'Kept exactly as written. Edit it in Source view.' }, node.attrs.text],
+  renderHTML: ({ node }) => { const e = document.createElement('span'); e.className = 'raw-i'; e.title = node.attrs.text + '  (kept as written; edit it in Source view)'; e.innerHTML = sanitize(renderRaw('i', node.attrs.text)); return e; },
   addStorage: () => ({ markdown: { serialize: (state, node) => state.write(`⟦i:${node.attrs.id}⟧`) } }),
 });
 const RawBlock = Node.create({
@@ -60,11 +61,9 @@ const RawBlock = Node.create({
   addAttributes: () => ({ id: { default: '0' }, text: { default: '' } }),
   parseHTML: () => [{ tag: 'div[data-rawb]', getAttrs: (el) => ({ id: el.getAttribute('data-rawb'), text: decode(el.getAttribute('data-text')) }) }],
   renderHTML: ({ node }) => {
-    const t = node.attrs.text;
-    const first = t.split('\n')[0];
-    const m = first.match(/^(?::{3,}|`{3,}|~{3,})\s*\{?([\w:-]+)/);
-    const label = t.startsWith('$$') ? 'Equation' : m ? m[1].replace(/^\{|\}$/g, '') : 'Block';
-    return ['div', { class: 'raw-b', title: 'Kept exactly as written. Edit it in Source view.' }, ['div', { class: 'raw-label' }, label + ' (edit in Source view)'], ['pre', {}, t]];
+    const e = document.createElement('div'); e.className = 'raw-b rendered'; e.title = 'Kept exactly as written. Edit it in Source view.';
+    e.innerHTML = sanitize(renderRaw('b', node.attrs.text));
+    return e;
   },
   addStorage: () => ({ markdown: { serialize: (state, node) => { state.write(`⟦b:${node.attrs.id}⟧`); state.closeBlock(node); } } }),
 });
