@@ -25,9 +25,10 @@
  {
   "time": "2026-12-10T18:31:39+01:00",
   "who": "builder-variants",
-  "status": "running",
+  "status": "closed",
   "ticket": "O-001",
-  "what": "Building Variant B (map of what is here), then C (workbench)"
+  "what": "Building Variant B (map of what is here), then C (workbench)",
+  "ended": "2026-12-10T18:35:19+01:00"
  },
  {
   "time": "2026-12-10T18:31:39+01:00",
@@ -71,5 +72,13 @@
   "ticket": "j1",
   "what": "Finances page (32.31 EUR/h, hours estimated from Git) and maintainer profile page built; not yet live",
   "link": "doc:dev/shots/finances-dark.png"
+ },
+ {
+  "time": "2026-12-10T18:35:19+01:00",
+  "who": "builder-variants",
+  "status": "done",
+  "ticket": "O-001",
+  "what": "Variants B (map of what is here) and C (workbench) built; A fixed",
+  "link": "http://127.0.0.1:8121/b/"
  }
 ]

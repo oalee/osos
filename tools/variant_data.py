@@ -52,14 +52,14 @@ THREAD = [
     dict(step="Prerequisite: how is it studied on Twitter?", item="computational-propaganda", side=True),
     dict(step="The paper, at the depth you choose", item="wlf-propaganda"),
     dict(step="This research continues", item="wlf-labelling"),
-    dict(step="What it costs", url="/en/finances/", note="The public ledger is being built."),
+    dict(step="What it costs", url=SITE + "/en/finances/", note="The public ledger is being built."),
 ]
 DEPTH = [
     dict(label="Overview", item="wlf-propaganda"),
     dict(label="Plain explanation", item="wlf-explainer"),
-    dict(label="Full paper", url="/en/wlf-paper/"),
-    dict(label="Method", url="/en/wlf-method/"),
-    dict(label="Data and code", url="/en/wlf-data/"),
+    dict(label="Full paper", url=SITE + "/en/wlf-paper/"),
+    dict(label="Method", url=SITE + "/en/wlf-method/"),
+    dict(label="Data and code", url=SITE + "/en/wlf-data/"),
 ]
 VIDEO_PLACEHOLDER = "Video coming: script and storyboard"
 SKIP_HEADINGS = {"read on", "what you will find", "go deeper", "connections in osos", "in plain words", "summary"}

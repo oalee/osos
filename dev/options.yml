@@ -39,9 +39,9 @@
     cons:
     - Weak for long reading
     - Map is harder on a phone and with a screen reader
-    state: idea
-    url: https://ososcience.duckdns.org/variants/b/
-    screenshot: null
+    state: ready
+    url: http://127.0.0.1:8121/b/
+    screenshot: variant-b-desktop.png
   - id: workbench
     name: C. The workbench
     summary: A list of what is being worked on now. Every idea and project part is a document with three tabs, Read, Edit
@@ -52,9 +52,9 @@
     cons:
     - No map
     - Less inviting for a first-time reader
-    state: idea
-    url: https://ososcience.duckdns.org/variants/c/
-    screenshot: null
+    state: ready
+    url: http://127.0.0.1:8121/c/
+    screenshot: variant-c-desktop.png
 - id: O-002
   area: Editors
   title: Writing in your preferred editor on the same Git data

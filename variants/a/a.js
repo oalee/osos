@@ -2,7 +2,7 @@
    State is the trail of columns, kept in the address: #/osos/propaganda/propaganda~map */
 (function () {
   'use strict';
-  var GIT = 'https://ososcience.duckdns.org/git/osos/osos';
+  var SITE = 'https://ososcience.duckdns.org', GIT = SITE + '/git/osos/osos';
   var data, items = {}, byGraph = {}, cols = document.getElementById('cols');
   var trail = ['osos'];
 
@@ -129,7 +129,7 @@
     c.appendChild(el('h2', { text: it.title }));
     if (!home) c.appendChild(el('p', { 'class': 'sentence', text: it.sentence }));
     c.appendChild(linkWords(it.paragraph, it.id, i));
-    c.appendChild(el('p', { 'class': 'ainote', text: it.ai_note }));
+    c.appendChild(el('details', { 'class': 'aichip' }, [el('summary', { text: 'AI draft', title: it.ai_note }), el('span', { text: it.ai_note })]));
     if (it.video) {
       var v = el('div', { 'class': 'video' }, [el('strong', { text: it.video.placeholder }),
         el('details', {}, [el('summary', { text: 'Read the transcript text' }), renderText(it.video.transcript)])]);
@@ -297,7 +297,7 @@
       ul.appendChild(el('li', {}, [b]));
     });
     c.appendChild(ul);
-    c.appendChild(el('p', { 'class': 'ainote' }, ['Other projects (editor, dashboard, Q&A) are on the ', el('a', { href: '/en/projects/', text: 'current site' }), '.']));
+    c.appendChild(el('p', { 'class': 'ainote' }, ['Other projects (editor, dashboard, Q&A) are on the ', el('a', { href: SITE + '/en/projects/', text: 'current site' }), '.']));
     return c;
   }
 
@@ -354,7 +354,7 @@
       b.onclick = function () { res.hidden = true; q.value = ''; go(o.id === 'osos' ? ['osos'] : ['osos', o.id]); };
       res.appendChild(el('li', {}, [b]));
     });
-    res.appendChild(el('li', {}, [el('a', { href: '/en/', text: 'Search all of the current site' })]));
+    res.appendChild(el('li', {}, [el('a', { href: SITE + '/en/', text: 'Search all of the current site' })]));
     res.hidden = false;
   });
   document.addEventListener('click', function (e) { if (!e.target.closest('.search')) res.hidden = true; });
@@ -368,6 +368,6 @@
     trail = readHash();
     render();
   }).catch(function () {
-    cols.textContent = 'The content file could not be loaded. Try the current site: /en/.';
+    cols.textContent = 'The content file could not be loaded. Try the current site: https://ososcience.duckdns.org/en/.';
   });
 })();

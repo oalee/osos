@@ -101,3 +101,7 @@ details[open] summary{color:var(--accent)}
 .next-btn small{color:var(--muted);font-size:12px}
 .trail[hidden]{display:none}
 .hero .thread-btn{max-width:520px;margin:14px 0 4px}
+.aichip{display:inline-block;border:0;padding:0;margin:0 0 10px;font-size:13px;color:var(--muted)}
+.aichip summary{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 10px;cursor:pointer;min-height:0;font-weight:400;color:var(--muted)}
+.aichip[open] summary{color:var(--muted)}
+.aichip span{display:block;margin-top:4px}
