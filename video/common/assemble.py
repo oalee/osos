@@ -49,8 +49,8 @@ with open(f"{tmp}/c.srt", "w", encoding="utf-8") as f:
 run("-f", "concat", "-safe", "0", "-i", f"{tmp}/list.txt", "-c", "copy", f"{tmp}/all.mp4")
 if burn:
     style = "FontName=DejaVu Sans,FontSize=17,Outline=1,BorderStyle=3,BackColour=&H99000000,PrimaryColour=&HFFFFFF,MarginV=40"
-    run("-i", f"{tmp}/all.mp4", "-vf", f"subtitles={tmp}/c.srt:force_style='{style}'", "-c:v", "libx264", "-preset", "fast", "-c:a", "copy", out)
+    run("-i", f"{tmp}/all.mp4", "-vf", f"subtitles={tmp}/c.srt:force_style='{style}'", "-c:v", "libx264", "-preset", "fast", "-c:a", "copy", "-movflags", "+faststart", out)
 else:
-    os.replace(f"{tmp}/all.mp4", out)
+    run("-i", f"{tmp}/all.mp4", "-c", "copy", "-movflags", "+faststart", out)
 subprocess.run(["rm", "-rf", tmp])
 print("wrote", out)
