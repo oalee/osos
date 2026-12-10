@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-cognitive-load.md
 #, markdown-text, no-wrap
 msgid "Cognitive load"
-msgstr ""
+msgstr "بار شناختی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-load.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "memory.** This page quotes Wikipedia's summary, gives a plain version and "
 "shows where the topic connects to OSOS.\n"
 msgstr ""
+"**مقدار تلاش ذهنی‌ای که یادگیری یا یک کار از حافظه‌ی کاری می‌طلبد.** این "
+"صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این "
+"موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-load.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-cognitive-load.md
@@ -45,7 +54,16 @@ msgid ""
 "permanent store of knowledge. Extraneous cognitive load refers to the way "
 "information or tasks are presented to a learner.\n"
 msgstr ""
+"> In cognitive psychology, cognitive load is the effort being used in the "
+"working memory. According to work conducted in the field of instructional "
+"design and pedagogy, broadly, there are three types of cognitive "
+"load:Intrinsic cognitive load is the effort associated with a specific "
+"topic. Germane cognitive load refers to the work put into creating a "
+"permanent store of knowledge. Extraneous cognitive load refers to the way "
+"information or tasks are presented to a learner.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-load.md
 #, markdown-text, no-wrap
@@ -59,13 +77,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Cognitive load»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390487780](https://en.wikipedia.org/w/index.php?title=Cognitive_load&oldid=1390487780)"
+" (2026-12-09)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Cognitive_load&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-load.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-load.md
 #, markdown-text, no-wrap
@@ -73,7 +103,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-load.md
 #, markdown-text
@@ -82,13 +116,20 @@ msgid ""
 "demands from working memory, which can hold only a few things at once. Good "
 "teaching material avoids overloading it with unnecessary detail."
 msgstr ""
+"بار شناختی مقدار تلاش ذهنی‌ای است که یادگیری یا یک کار از حافظه‌ی کاری "
+"می‌طلبد؛ حافظه‌ای که هم‌زمان فقط چند چیز را نگه می‌دارد. مطالب آموزشی خوب آن"
+" را با جزئیات غیرضروری بیش از حد پر نمی‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-load.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-load.md
 #, markdown-text
@@ -96,7 +137,11 @@ msgid ""
 "**Broader topics:** [Educational sciences](wiki-educational-sciences.md) · "
 "[Psychology](wiki-psychology.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [علوم تربیتی](wiki-educational-sciences.md) · "
+"[روان‌شناسی](wiki-psychology.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-load.md
 #, markdown-text
@@ -105,7 +150,11 @@ msgid ""
 "enhance "
 "learning](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-012)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/D-012 تصویر فقط وقتی که یادگیری را "
+"بهتر کند](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-012)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-load.md
 #, markdown-text
@@ -114,13 +163,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/cognitive-"
 "load)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/cognitive-"
+"load)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-load.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-load.md
 #, markdown-text
@@ -128,14 +184,21 @@ msgid ""
 "[Cognitive load on Wikipedia](https://en.wikipedia.org/wiki/Cognitive_load):"
 " the full article, its sources and its talk page"
 msgstr ""
+"[«Cognitive load» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Cognitive_load): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-load.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS definition](https://doi.org/10.1207/s15516709cog1202_4)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://doi.org/10.1207/s15516709cog1202_4)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-load.md
 #, markdown-text
@@ -143,7 +206,11 @@ msgid ""
 "Mayer and Moreno (2003): [Nine Ways to Reduce Cognitive Load in Multimedia "
 "Learning](https://doi.org/10.1207/S15326985EP3801_6)"
 msgstr ""
+"مایر و مورنو (2003): [Nine Ways to Reduce Cognitive Load in Multimedia "
+"Learning](https://doi.org/10.1207/S15326985EP3801_6)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-load.md
 #, markdown-text
@@ -151,3 +218,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

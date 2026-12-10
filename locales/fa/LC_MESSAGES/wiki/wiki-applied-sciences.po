@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-applied-sciences.md
 #, markdown-text, no-wrap
 msgid "Applied sciences"
-msgstr ""
+msgstr "علوم کاربردی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-applied-sciences.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "engineering and medicine.** This page quotes Wikipedia's summary, gives a "
 "plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**علومی که دانش علمی را برای حل مسئله‌های عملی به کار می‌برند، مانند مهندسی "
+"و پزشکی.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و "
+"نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-applied-sciences.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-applied-sciences.md
@@ -43,7 +52,14 @@ msgid ""
 "contrasted with basic science, which is focused on advancing scientific "
 "theories and laws that explain and predict natural or other phenomena.\n"
 msgstr ""
+"> Applied science is the application of the scientific method and scientific"
+" knowledge to attain practical goals. It includes a broad range of "
+"disciplines, such as engineering and medicine. Applied science is often "
+"contrasted with basic science, which is focused on advancing scientific "
+"theories and laws that explain and predict natural or other phenomena.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-applied-sciences.md
 #, markdown-text, no-wrap
@@ -57,13 +73,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Applied science»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1387088394](https://en.wikipedia.org/w/index.php?title=Applied_science&oldid=1387088394)"
+" (2026-11-22)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Applied_science&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-applied-sciences.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-applied-sciences.md
 #, markdown-text, no-wrap
@@ -71,7 +99,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-applied-sciences.md
 #, markdown-text
@@ -81,19 +113,29 @@ msgid ""
 "best-known examples. It is often contrasted with basic science, which tries "
 "to explain how the world works without a practical goal."
 msgstr ""
+"علوم کاربردی از دانش علمی برای حل مسئله‌های عملی بهره می‌گیرند، مثلاً ساختن "
+"یک پل یا درمان یک بیماری. مهندسی و پزشکی شناخته‌شده‌ترین نمونه‌ها هستند. این"
+" علوم را اغلب با علم پایه مقایسه می‌کنند که می‌کوشد بدون هدف عملی توضیح دهد "
+"جهان چگونه کار می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-applied-sciences.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-applied-sciences.md
 #, markdown-text
 msgid "**Broader topics:** [Science](wiki-science.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-applied-sciences.md
 #, markdown-text
@@ -101,7 +143,11 @@ msgid ""
 "**Narrower topics:** [Engineering](wiki-engineering.md) · [Medicine](wiki-"
 "medicine.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [مهندسی](wiki-engineering.md) · [پزشکی](wiki-"
+"medicine.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-applied-sciences.md
 #, markdown-text
@@ -110,13 +156,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/applied-"
 "sciences)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/applied-"
+"sciences)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-applied-sciences.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-applied-sciences.md
 #, markdown-text
@@ -125,7 +178,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Applied_science): the full article,"
 " its sources and its talk page"
 msgstr ""
+"[«Applied science» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Applied_science): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-applied-sciences.md
 #, markdown-text
@@ -133,3 +191,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

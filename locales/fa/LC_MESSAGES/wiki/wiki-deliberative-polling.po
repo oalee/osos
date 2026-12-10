@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text, no-wrap
 msgid "Deliberative polling"
-msgstr ""
+msgstr "نظرسنجی مشورتی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text, no-wrap
@@ -27,12 +31,18 @@ msgid ""
 "page quotes Wikipedia's summary, gives a plain version and shows where the "
 "topic connects to OSOS.\n"
 msgstr ""
+"**روشی که در آن از نمونه‌ای تصادفی از شهروندان نظرسنجی می‌شود، آن‌ها با "
+"اطلاعات متوازن و کارشناسان درباره‌ی یک موضوع گفت‌وگو می‌کنند و دوباره "
+"نظرسنجی می‌شوند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده "
+"می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-deliberative-polling.md
@@ -49,7 +59,19 @@ msgid ""
 "world, including recent experiments to conduct discussions virtually in the "
 "United States, Hong Kong, Chile, Canada and Japan.\n"
 msgstr ""
+"> A deliberative opinion poll, sometimes called a deliberative poll, is a "
+"form of opinion poll taken before and after significant deliberation. "
+"Political scientist James S. Fishkin of Stanford University first described "
+"the concept in 1988. The typical deliberative opinion poll takes a random, "
+"representative sample of citizens and engages them in deliberation on "
+"current issues or proposed policy changes through small-group discussions "
+"and conversations with competing experts to create more informed and "
+"reflective public opinion. Deliberative polls have been run around the "
+"world, including recent experiments to conduct discussions virtually in the "
+"United States, Hong Kong, Chile, Canada and Japan.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text, no-wrap
@@ -63,13 +85,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Deliberative opinion poll»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1360647147](https://en.wikipedia.org/w/index.php?title=Deliberative_opinion_poll&oldid=1360647147)"
+" (2026-06-22)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Deliberative_opinion_poll&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text, no-wrap
@@ -77,7 +111,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text
@@ -86,20 +124,31 @@ msgid ""
 "lets them learn about an issue with balanced materials, discuss it in small "
 "groups and question experts, and then asks them again. Views often change."
 msgstr ""
+"در نظرسنجی مشورتی از نمونه‌ای تصادفی از شهروندان نظرشان پرسیده می‌شود، سپس "
+"فرصت می‌یابند با مطالب متوازن درباره‌ی موضوع بیاموزند، در گروه‌های کوچک "
+"گفت‌وگو کنند و از کارشناسان بپرسند، و بعد دوباره نظرشان پرسیده می‌شود. نظرها"
+" اغلب تغییر می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text
 msgid ""
 "**Broader topics:** [Deliberative democracy](wiki-deliberative-democracy.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [مردم‌سالاری مشورتی](wiki-deliberative-democracy.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text
@@ -107,7 +156,11 @@ msgid ""
 "**Bugs:** [People can be manipulated: propaganda "
 "works](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation)"
 msgstr ""
+"**باگ‌ها:** [مردم را می‌توان دست‌کاری کرد: پروپاگاندا اثر "
+"می‌کند](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text
@@ -116,7 +169,12 @@ msgid ""
 "opinions](https://ososcience.duckdns.org/explore/#/map?focus=claim/deliberative-"
 "polls-change-views)"
 msgstr ""
+"**ادعاها:** [گفت‌وگوی مشورتی نظرهای سنجیده را تغییر "
+"می‌دهد](https://ososcience.duckdns.org/explore/#/map?focus=claim/deliberative-"
+"polls-change-views)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text
@@ -125,13 +183,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/deliberative-"
 "polling)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/deliberative-"
+"polling)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text
@@ -140,7 +205,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Deliberative_opinion_poll): the "
 "full article, its sources and its talk page"
 msgstr ""
+"[«Deliberative opinion poll» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Deliberative_opinion_poll): مقاله‌ی "
+"کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text
@@ -148,7 +218,11 @@ msgid ""
 "[Source for the OSOS definition](https://deliberation.stanford.edu/what-"
 "deliberative-pollingr)"
 msgstr ""
+"[منبع تعریف اوسوس](https://deliberation.stanford.edu/what-deliberative-"
+"pollingr)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text
@@ -156,7 +230,11 @@ msgid ""
 "Luskin, Fishkin and Jowell (2002): [Considered Opinions: Deliberative "
 "Polling in Britain](https://doi.org/10.1017/S0007123402000194)"
 msgstr ""
+"لاسکین، فیشکین و جاول (2002): [Considered Opinions: Deliberative Polling in "
+"Britain](https://doi.org/10.1017/S0007123402000194)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-polling.md
 #, markdown-text
@@ -164,3 +242,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

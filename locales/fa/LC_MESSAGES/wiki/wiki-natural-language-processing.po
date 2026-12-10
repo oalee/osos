@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text, no-wrap
 msgid "Natural language processing"
-msgstr ""
+msgstr "پردازش زبان‌های طبیعی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "quotes Wikipedia's summary, gives a plain version and shows where the topic "
 "connects to OSOS.\n"
 msgstr ""
+"**روش‌های رایانه‌ای برای تحلیل و تولید زبان انسان.** این صفحه خلاصه‌ی "
+"ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به "
+"اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-natural-language-processing.md
@@ -43,7 +52,14 @@ msgid ""
 "with artificial intelligence. NLP is also related to information retrieval, "
 "knowledge representation, and linguistics more broadly.\n"
 msgstr ""
+"> Natural language processing (NLP) is the processing of natural language "
+"information by a computer. NLP is an intersectional subfield of "
+"computational linguistics and computer science, and is closely associated "
+"with artificial intelligence. NLP is also related to information retrieval, "
+"knowledge representation, and linguistics more broadly.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text, no-wrap
@@ -57,13 +73,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Natural language processing»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389021188](https://en.wikipedia.org/w/index.php?title=Natural_language_processing&oldid=1389021188)"
+" (2026-12-01)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Natural_language_processing&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text, no-wrap
@@ -71,7 +99,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text
@@ -80,28 +112,40 @@ msgid ""
 "computers work with human language: translating, summarising, answering "
 "questions, or finding patterns in large amounts of text."
 msgstr ""
+"پردازش زبان طبیعی بخشی از علوم رایانه است که به رایانه‌ها امکان می‌دهد با "
+"زبان انسان کار کنند: ترجمه، خلاصه‌سازی، پاسخ به پرسش‌ها، یا پیدا کردن الگوها"
+" در حجم زیادی از متن."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text
 msgid ""
 "**Broader topics:** [Artificial intelligence](wiki-artificial-"
 "intelligence.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [هوش مصنوعی](wiki-artificial-intelligence.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text
 msgid ""
 "**Narrower topics:** [Large language models](wiki-large-language-models.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [مدل زبانی بزرگ](wiki-large-language-models.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text
@@ -109,7 +153,11 @@ msgid ""
 "**Projects:** [Propaganda on Twitter around Woman Life "
 "Freedom](https://ososcience.duckdns.org/explore/#/map?focus=wlf-propaganda)"
 msgstr ""
+"**پروژه‌ها:** [پروپاگاندا در توییتر پیرامون «زن زندگی "
+"آزادی»](https://ososcience.duckdns.org/explore/#/map?focus=wlf-propaganda)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text
@@ -118,7 +166,12 @@ msgid ""
 "acceptable Farsi "
 "narration?](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-016)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/Q-016 کدام تبدیل متن به گفتار روایت "
+"فارسی قابل‌قبولی "
+"می‌دهد؟](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-016)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text
@@ -127,13 +180,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/natural-"
 "language-processing)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/natural-"
+"language-processing)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text
@@ -142,14 +202,21 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Natural_language_processing): the "
 "full article, its sources and its talk page"
 msgstr ""
+"[«Natural language processing» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Natural_language_processing): مقاله‌ی"
+" کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS definition](https://web.stanford.edu/~jurafsky/slp3/)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://web.stanford.edu/~jurafsky/slp3/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text
@@ -157,7 +224,11 @@ msgid ""
 "Da San Martino et al. (2020): [A Survey on Computational Propaganda "
 "Detection](https://doi.org/10.24963/ijcai.2020/672)"
 msgstr ""
+"دا سان مارتینو و همکاران (2020): [A Survey on Computational Propaganda "
+"Detection](https://doi.org/10.24963/ijcai.2020/672)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text
@@ -165,7 +236,11 @@ msgid ""
 "Manning et al. (2008): [Introduction to Information "
 "Retrieval](https://doi.org/10.1017/cbo9780511809071)"
 msgstr ""
+"منینگ و همکاران (2008): [Introduction to Information "
+"Retrieval](https://doi.org/10.1017/cbo9780511809071)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-language-processing.md
 #, markdown-text
@@ -173,3 +248,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

@@ -15,24 +15,24 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 2803 sentences translated (2793 of them AI drafts not yet reviewed by a person, 10 reviewed), 43 fuzzy, 2406 untranslated.
+Whole language: 4402 sentences translated (4296 of them AI drafts not yet reviewed by a person, 106 reviewed), 12 fuzzy, 838 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
 | [index.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/index.po) | 16 / 0 / 0 | 16 | 0 |
 | [what-is-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-science.po) | 24 / 0 / 0 | 24 | 0 |
-| [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-science.po) | 21 / 6 / 0 | 21 | 0 |
+| [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-science.po) | 27 / 0 / 0 | 27 | 0 |
 | [what-is-open-source.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-source.po) | 20 / 0 / 0 | 20 | 0 |
 | [open-source-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/open-source-open-science.po) | 23 / 0 / 0 | 23 | 0 |
 | [projects.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects.po) | 16 / 0 / 0 | 16 | 0 |
-| [projects/osos/osos-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-overview.po) | 2 / 3 / 8 | 2 | 0 |
-| [projects/osos/osos-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-explainer.po) | 2 / 7 / 12 | 2 | 0 |
+| [projects/osos/osos-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-overview.po) | 13 / 0 / 0 | 13 | 0 |
+| [projects/osos/osos-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-explainer.po) | 21 / 0 / 0 | 21 | 0 |
 | [projects/osos/osos-paper.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-paper.po) | 225 / 8 / 0 | 225 | 0 |
-| [projects/osos/osos-method.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-method.po) | 33 / 1 / 0 | 33 | 0 |
-| [projects/osos/osos-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-data.po) | 18 / 2 / 0 | 18 | 0 |
+| [projects/osos/osos-method.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-method.po) | 34 / 0 / 0 | 34 | 0 |
+| [projects/osos/osos-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-data.po) | 20 / 0 / 0 | 20 | 0 |
 | [projects/osos/osos-process-log.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-process-log.po) | 13 / 4 / 0 | 13 | 0 |
-| [projects/wlf-propaganda/wlf-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-overview.po) | 2 / 3 / 8 | 2 | 0 |
-| [projects/wlf-propaganda/wlf-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-explainer.po) | 29 / 1 / 6 | 29 | 0 |
+| [projects/wlf-propaganda/wlf-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-overview.po) | 13 / 0 / 0 | 13 | 0 |
+| [projects/wlf-propaganda/wlf-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-explainer.po) | 36 / 0 / 0 | 36 | 0 |
 | [projects/wlf-propaganda/wlf-paper.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-paper.po) | 18 / 0 / 0 | 18 | 0 |
 | [projects/wlf-propaganda/wlf-paper-1-introduction.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-paper-1-introduction.po) | 33 / 0 / 0 | 33 | 0 |
 | [projects/wlf-propaganda/wlf-paper-7-discussion.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-paper-7-discussion.po) | 15 / 0 / 0 | 15 | 0 |
@@ -61,17 +61,113 @@ Whole language: 2803 sentences translated (2793 of them AI drafts not yet review
 | [proposals/digital-democracy-iran-explanation.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/proposals/digital-democracy-iran-explanation.po) | 20 / 0 / 0 | 20 | 0 |
 | [proposals/digital-democracy-iran-details.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/proposals/digital-democracy-iran-details.po) | 51 / 0 / 0 | 50 | 1 |
 | [wiki.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki.po) | 117 / 0 / 0 | 117 | 0 |
+| [wiki/wiki-anthropology.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-anthropology.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-applied-sciences.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-applied-sciences.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-argumentation.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-argumentation.po) | 17 / 0 / 0 | 16 | 1 |
+| [wiki/wiki-artificial-intelligence.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-artificial-intelligence.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-astronomy.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-astronomy.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-authoritarianism.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-authoritarianism.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-biology.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-biology.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-chemistry.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-chemistry.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-citizen-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-citizen-science.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-civic-education.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-civic-education.po) | 17 / 0 / 0 | 16 | 1 |
+| [wiki/wiki-civic-tech.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-civic-tech.po) | 18 / 0 / 0 | 17 | 1 |
+| [wiki/wiki-climatology.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-climatology.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-cognitive-biases.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-cognitive-biases.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-cognitive-load.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-cognitive-load.po) | 17 / 0 / 0 | 16 | 1 |
+| [wiki/wiki-cognitive-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-cognitive-science.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-communication-studies.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-communication-studies.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-computational-propaganda.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-computational-propaganda.po) | 20 / 0 / 0 | 19 | 1 |
+| [wiki/wiki-computational-social-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-computational-social-science.po) | 17 / 0 / 0 | 16 | 1 |
+| [wiki/wiki-computer-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-computer-science.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-critical-thinking.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-critical-thinking.po) | 18 / 0 / 0 | 17 | 1 |
+| [wiki/wiki-data-annotation.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-data-annotation.po) | 19 / 0 / 0 | 18 | 1 |
+| [wiki/wiki-deliberative-democracy.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-deliberative-democracy.po) | 20 / 0 / 0 | 19 | 1 |
+| [wiki/wiki-deliberative-polling.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-deliberative-polling.po) | 18 / 0 / 0 | 17 | 1 |
+| [wiki/wiki-democracy.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-democracy.po) | 18 / 0 / 0 | 17 | 1 |
+| [wiki/wiki-digital-authoritarianism.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-digital-authoritarianism.po) | 18 / 0 / 0 | 17 | 1 |
+| [wiki/wiki-digital-democracy.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-digital-democracy.po) | 20 / 0 / 0 | 19 | 1 |
+| [wiki/wiki-disinformation.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-disinformation.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-earth-sciences.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-earth-sciences.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-ecology.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-ecology.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-economics.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-economics.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-education.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-education.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-educational-sciences.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-educational-sciences.po) | 18 / 0 / 0 | 17 | 1 |
+| [wiki/wiki-engineering.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-engineering.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-epistemology.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-epistemology.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-ethics.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-ethics.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-evidence.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-evidence.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-evolution.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-evolution.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-explainable-ai.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-explainable-ai.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-feminism.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-feminism.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-formal-sciences.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-formal-sciences.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-genetics.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-genetics.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-geography.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-geography.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-history.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-history.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-humanities.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-humanities.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-hypothesis.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-hypothesis.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-information-retrieval.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-information-retrieval.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-inter-annotator-agreement.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-inter-annotator-agreement.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-internet-research-ethics.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-internet-research-ethics.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-iranian-studies.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-iranian-studies.po) | 19 / 0 / 0 | 18 | 1 |
+| [wiki/wiki-knowledge-graphs.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-knowledge-graphs.po) | 17 / 0 / 0 | 16 | 1 |
+| [wiki/wiki-large-language-models.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-large-language-models.po) | 17 / 0 / 0 | 16 | 1 |
+| [wiki/wiki-law.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-law.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-linguistics.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-linguistics.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-logic.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-logic.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-logical-fallacies.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-logical-fallacies.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-machine-learning.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-machine-learning.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-mathematics.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-mathematics.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-media-literacy.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-media-literacy.po) | 17 / 0 / 0 | 16 | 1 |
+| [wiki/wiki-medicine.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-medicine.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-multimedia-learning.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-multimedia-learning.po) | 19 / 0 / 0 | 18 | 1 |
+| [wiki/wiki-natural-language-processing.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-natural-language-processing.po) | 20 / 0 / 0 | 19 | 1 |
+| [wiki/wiki-natural-sciences.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-natural-sciences.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-neuroscience.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-neuroscience.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-open-access.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-open-access.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-open-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-open-data.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-open-science.po) | 21 / 0 / 0 | 20 | 1 |
+| [wiki/wiki-open-source.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-open-source.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-peer-review.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-peer-review.po) | 17 / 0 / 0 | 16 | 1 |
+| [wiki/wiki-persuasion.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-persuasion.po) | 18 / 0 / 0 | 17 | 1 |
+| [wiki/wiki-philosophy-of-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-philosophy-of-science.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-philosophy.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-philosophy.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-physics.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-physics.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-plain-language.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-plain-language.po) | 17 / 0 / 0 | 16 | 1 |
+| [wiki/wiki-polis.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-polis.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-political-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-political-science.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-prebunking.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-prebunking.po) | 17 / 0 / 0 | 16 | 1 |
+| [wiki/wiki-privacy.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-privacy.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-propaganda.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-propaganda.po) | 18 / 0 / 0 | 17 | 1 |
+| [wiki/wiki-psychology.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-psychology.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-public-health.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-public-health.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-quantum-mechanics.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-quantum-mechanics.po) | 14 / 0 / 0 | 13 | 1 |
+| [wiki/wiki-replication.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-replication.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-research-ethics.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-research-ethics.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-science-communication.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-science-communication.po) | 20 / 0 / 0 | 19 | 1 |
+| [wiki/wiki-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-science.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-scientific-method.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-scientific-method.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-social-bots.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-social-bots.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-social-media.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-social-media.po) | 18 / 0 / 0 | 17 | 1 |
+| [wiki/wiki-social-movements.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-social-movements.po) | 18 / 0 / 0 | 17 | 1 |
+| [wiki/wiki-social-network-analysis.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-social-network-analysis.po) | 17 / 0 / 0 | 16 | 1 |
+| [wiki/wiki-social-sciences.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-social-sciences.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-sociology.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-sociology.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-statistics.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-statistics.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-theory.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-theory.po) | 15 / 0 / 0 | 14 | 1 |
+| [wiki/wiki-version-control.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-version-control.po) | 16 / 0 / 0 | 15 | 1 |
+| [wiki/wiki-woman-life-freedom.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-woman-life-freedom.po) | 17 / 0 / 0 | 16 | 1 |
 | [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 788 / 0 / 0 | 785 | 3 |
 | [explorations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/explorations.po) | 236 / 0 / 0 | 236 | 0 |
 | [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/vision.po) | 48 / 0 / 0 | 47 | 1 |
 | [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 50 / 0 / 0 | 50 | 0 |
-| [start-a-project.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/start-a-project.po) | 31 / 5 / 0 | 31 | 0 |
+| [start-a-project.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/start-a-project.po) | 36 / 0 / 0 | 36 | 0 |
 | [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 61 / 0 / 0 | 61 | 0 |
 | [code-of-conduct.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/code-of-conduct.po) | 39 / 0 / 0 | 39 | 0 |
 | [about.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/about.po) | 28 / 0 / 0 | 28 | 0 |
-| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 49 / 3 / 0 | 49 | 0 |
+| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 52 / 0 / 0 | 52 | 0 |
 
-Not translated yet (shown in English, with a notice): 105 pages, 2372 sentences. Pages: `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `wiki/wiki-anthropology.md`, `wiki/wiki-applied-sciences.md`, `wiki/wiki-argumentation.md`, `wiki/wiki-artificial-intelligence.md`, `wiki/wiki-astronomy.md`, `wiki/wiki-authoritarianism.md`, `wiki/wiki-biology.md`, `wiki/wiki-chemistry.md`, `wiki/wiki-citizen-science.md`, `wiki/wiki-civic-education.md`, `wiki/wiki-civic-tech.md`, `wiki/wiki-climatology.md`, `wiki/wiki-cognitive-biases.md`, `wiki/wiki-cognitive-load.md`, `wiki/wiki-cognitive-science.md`, `wiki/wiki-communication-studies.md`, `wiki/wiki-computational-propaganda.md`, `wiki/wiki-computational-social-science.md`, `wiki/wiki-computer-science.md`, `wiki/wiki-critical-thinking.md`, `wiki/wiki-data-annotation.md`, `wiki/wiki-deliberative-democracy.md`, `wiki/wiki-deliberative-polling.md`, `wiki/wiki-democracy.md`, `wiki/wiki-digital-authoritarianism.md`, `wiki/wiki-digital-democracy.md`, `wiki/wiki-disinformation.md`, `wiki/wiki-earth-sciences.md`, `wiki/wiki-ecology.md`, `wiki/wiki-economics.md`, `wiki/wiki-education.md`, `wiki/wiki-educational-sciences.md`, `wiki/wiki-engineering.md`, `wiki/wiki-epistemology.md`, `wiki/wiki-ethics.md`, `wiki/wiki-evidence.md`, `wiki/wiki-evolution.md`, `wiki/wiki-explainable-ai.md`, `wiki/wiki-feminism.md`, `wiki/wiki-formal-sciences.md`, `wiki/wiki-genetics.md`, `wiki/wiki-geography.md`, `wiki/wiki-history.md`, `wiki/wiki-humanities.md`, `wiki/wiki-hypothesis.md`, `wiki/wiki-information-retrieval.md`, `wiki/wiki-inter-annotator-agreement.md`, `wiki/wiki-internet-research-ethics.md`, `wiki/wiki-iranian-studies.md`, `wiki/wiki-knowledge-graphs.md`, `wiki/wiki-large-language-models.md`, `wiki/wiki-law.md`, `wiki/wiki-linguistics.md`, `wiki/wiki-logic.md`, `wiki/wiki-logical-fallacies.md`, `wiki/wiki-machine-learning.md`, `wiki/wiki-mathematics.md`, `wiki/wiki-media-literacy.md`, `wiki/wiki-medicine.md`, `wiki/wiki-multimedia-learning.md`, `wiki/wiki-natural-language-processing.md`, `wiki/wiki-natural-sciences.md`, `wiki/wiki-neuroscience.md`, `wiki/wiki-open-access.md`, `wiki/wiki-open-data.md`, `wiki/wiki-open-science.md`, `wiki/wiki-open-source.md`, `wiki/wiki-peer-review.md`, `wiki/wiki-persuasion.md`, `wiki/wiki-philosophy-of-science.md`, `wiki/wiki-philosophy.md`, `wiki/wiki-physics.md`, `wiki/wiki-plain-language.md`, `wiki/wiki-polis.md`, `wiki/wiki-political-science.md`, `wiki/wiki-prebunking.md`, `wiki/wiki-privacy.md`, `wiki/wiki-propaganda.md`, `wiki/wiki-psychology.md`, `wiki/wiki-public-health.md`, `wiki/wiki-quantum-mechanics.md`, `wiki/wiki-replication.md`, `wiki/wiki-research-ethics.md`, `wiki/wiki-science-communication.md`, `wiki/wiki-science.md`, `wiki/wiki-scientific-method.md`, `wiki/wiki-social-bots.md`, `wiki/wiki-social-media.md`, `wiki/wiki-social-movements.md`, `wiki/wiki-social-network-analysis.md`, `wiki/wiki-social-sciences.md`, `wiki/wiki-sociology.md`, `wiki/wiki-statistics.md`, `wiki/wiki-theory.md`, `wiki/wiki-version-control.md`, `wiki/wiki-woman-life-freedom.md`, `idea-map.md`, `translations.md`, `provenance.md`.
+Not translated yet (shown in English, with a notice): 9 pages, 838 sentences. Pages: `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `idea-map.md`, `translations.md`, `provenance.md`.
 
 
 The interface words of the site theme (search, menu, buttons, table-of-contents labels) are produced by the theme and stay in English on every page; only the page content is translated.

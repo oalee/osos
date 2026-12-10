@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-sociology.md
 #, markdown-text, no-wrap
 msgid "Sociology"
-msgstr ""
+msgstr "جامعه‌شناسی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-sociology.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "Wikipedia's summary, gives a plain version and shows where the topic "
 "connects to OSOS.\n"
 msgstr ""
+"**مطالعه‌ی زندگی اجتماعی، گروه‌ها و نهادها.** این صفحه خلاصه‌ی ویکی‌پدیا را "
+"نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند "
+"می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-sociology.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-sociology.md
@@ -50,7 +59,21 @@ msgid ""
 "theoretical approaches may focus on understanding social processes and the "
 "phenomenological method.\n"
 msgstr ""
+"> Sociology is the scientific study of human society that focuses on human "
+"social behaviour, patterns of social relationships, social interaction, and "
+"aspects of culture associated with everyday life. The term sociology was "
+"coined in the late 18th century to describe the scientific study of society."
+" As a social science, sociology uses various methods of empirical "
+"investigation and critical analysis to develop a body of knowledge about "
+"social order and social change. Sociological subject matter ranges from "
+"micro-level analyses of individual interaction and agency to macro-level "
+"analyses of social systems and social structure. Applied sociological "
+"research may be directed toward social policy and welfare, whereas "
+"theoretical approaches may focus on understanding social processes and the "
+"phenomenological method.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-sociology.md
 #, markdown-text, no-wrap
@@ -64,13 +87,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Sociology»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389239905](https://en.wikipedia.org/w/index.php?title=Sociology&oldid=1389239905)"
+" (2026-12-02)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Sociology&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-sociology.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-sociology.md
 #, markdown-text, no-wrap
@@ -78,7 +113,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-sociology.md
 #, markdown-text
@@ -87,19 +126,28 @@ msgid ""
 "societies. It asks how people's lives are shaped by things like class, "
 "gender, religion and family, and how societies change over time."
 msgstr ""
+"جامعه‌شناسی زندگی اجتماعی را مطالعه می‌کند: گروه‌ها، نهادها، اجتماع‌ها و "
+"جامعه‌های کامل. می‌پرسد زندگی مردم چگونه با چیزهایی مانند طبقه، جنسیت، دین و"
+" خانواده شکل می‌گیرد و جامعه‌ها در طول زمان چگونه تغییر می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-sociology.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-sociology.md
 #, markdown-text
 msgid "**Broader topics:** [Social sciences](wiki-social-sciences.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علوم اجتماعی](wiki-social-sciences.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-sociology.md
 #, markdown-text
@@ -107,7 +155,11 @@ msgid ""
 "**Narrower topics:** [Social movements](wiki-social-movements.md) · [Social "
 "network analysis](wiki-social-network-analysis.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [جنبش اجتماعی](wiki-social-movements.md) · [تحلیل "
+"شبکه اجتماعی](wiki-social-network-analysis.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-sociology.md
 #, markdown-text
@@ -115,13 +167,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/sociology)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/sociology)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-sociology.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-sociology.md
 #, markdown-text
@@ -129,7 +187,12 @@ msgid ""
 "[Sociology on Wikipedia](https://en.wikipedia.org/wiki/Sociology): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Sociology» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Sociology): مقاله‌ی کامل، منبع‌ها و "
+"صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-sociology.md
 #, markdown-text
@@ -137,3 +200,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

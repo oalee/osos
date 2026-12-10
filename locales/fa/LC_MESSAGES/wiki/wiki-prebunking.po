@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-prebunking.md
 #, markdown-text, no-wrap
 msgid "Prebunking"
-msgstr ""
+msgstr "نظریه مایه‌کوبی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-prebunking.md
 #, markdown-text, no-wrap
@@ -27,12 +31,18 @@ msgid ""
 "quotes Wikipedia's summary, gives a plain version and shows where the topic "
 "connects to OSOS.\n"
 msgstr ""
+"**هشدار دادن از پیش به مردم درباره‌ی شگردهای دست‌کاری تا بعداً آن‌ها را "
+"بشناسند، که مایه‌کوبی روان‌شناختی هم نامیده می‌شود.** این صفحه خلاصه‌ی "
+"ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به "
+"اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-prebunking.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-prebunking.md
@@ -47,7 +57,17 @@ msgid ""
 "targeting misinformation and fake news, but it is not limited to "
 "misinformation and fake news.\n"
 msgstr ""
+"> Inoculation theory is a social psychological/communication theory that "
+"explains how an attitude or belief can be made resistant to persuasion or "
+"influence, in analogy to how a body gains resistance to disease. The theory "
+"uses medical inoculation as its explanatory analogy but instead of applying "
+"it to disease, it is used to discuss attitudes and other positions, like "
+"opinions, values, and beliefs. It has applicability to public campaigns "
+"targeting misinformation and fake news, but it is not limited to "
+"misinformation and fake news.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-prebunking.md
 #, markdown-text, no-wrap
@@ -61,13 +81,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Inoculation theory»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1386467661](https://en.wikipedia.org/w/index.php?title=Inoculation_theory&oldid=1386467661)"
+" (2026-11-18)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Inoculation_theory&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-prebunking.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-prebunking.md
 #, markdown-text, no-wrap
@@ -75,7 +107,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-prebunking.md
 #, markdown-text
@@ -85,13 +121,21 @@ msgid ""
 "weakened example of a misleading argument and how it works, before they meet"
 " the real thing. This is also called prebunking."
 msgstr ""
+"نظریه‌ی مایه‌کوبی می‌گوید می‌توان مردم را در برابر دست‌کاری مقاوم‌تر کرد، "
+"همان‌طور که واکسن از بیماری محافظت می‌کند: پیش از آنکه با نمونه‌ی واقعی "
+"روبه‌رو شوند، نمونه‌ی ضعیف‌شده‌ای از یک استدلال گمراه‌کننده و چگونگی کارکردش"
+" را به آن‌ها نشان می‌دهیم. این را پیش‌ابطال (prebunking) هم می‌نامند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-prebunking.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-prebunking.md
 #, markdown-text
@@ -99,7 +143,11 @@ msgid ""
 "**Broader topics:** [Media literacy](wiki-media-literacy.md) · "
 "[Psychology](wiki-psychology.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [سواد رسانه‌ای](wiki-media-literacy.md) · "
+"[روان‌شناسی](wiki-psychology.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-prebunking.md
 #, markdown-text
@@ -107,7 +155,11 @@ msgid ""
 "**Bugs:** [People can be manipulated: propaganda "
 "works](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation)"
 msgstr ""
+"**باگ‌ها:** [مردم را می‌توان دست‌کاری کرد: پروپاگاندا اثر "
+"می‌کند](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-prebunking.md
 #, markdown-text
@@ -116,7 +168,12 @@ msgid ""
 "manipulation](https://ososcience.duckdns.org/explore/#/map?focus=claim/prebunking-"
 "works)"
 msgstr ""
+"**ادعاها:** [ویدیوهای کوتاه پیش‌ابطال به مردم کمک می‌کنند دست‌کاری را تشخیص "
+"دهند](https://ososcience.duckdns.org/explore/#/map?focus=claim/prebunking-"
+"works)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-prebunking.md
 #, markdown-text
@@ -124,13 +181,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/prebunking)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/prebunking)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-prebunking.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-prebunking.md
 #, markdown-text
@@ -139,7 +202,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Inoculation_theory): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Inoculation theory» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Inoculation_theory): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-prebunking.md
 #, markdown-text
@@ -148,7 +216,12 @@ msgid ""
 "against misinformation on social "
 "media](https://doi.org/10.1126/sciadv.abo6254)"
 msgstr ""
+"روزنبیک و همکاران (2022): [Psychological inoculation improves resilience "
+"against misinformation on social "
+"media](https://doi.org/10.1126/sciadv.abo6254)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-prebunking.md
 #, markdown-text
@@ -156,3 +229,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

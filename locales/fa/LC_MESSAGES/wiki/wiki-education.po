@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-education.md
 #, markdown-text, no-wrap
 msgid "Education"
-msgstr ""
+msgstr "آموزش"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-education.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "throughout life.** This page quotes Wikipedia's summary, gives a plain "
 "version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**آموزش و یادگیری دانش، مهارت‌ها و ارزش‌ها، در مدرسه و در سراسر زندگی.** این"
+" صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این"
+" موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-education.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-education.md
@@ -50,7 +59,21 @@ msgid ""
 "refer to the mental states and qualities of educated people and the academic"
 " field studying educational phenomena.\n"
 msgstr ""
+"> Education is the transmission of knowledge and skills and the development "
+"of character traits. Formal education happens in a complex institutional "
+"framework, like public schools. Non-formal education is also structured but "
+"occurs outside the formal schooling system, while informal education is "
+"unstructured learning through daily experiences. Formal and non-formal "
+"education are divided into levels that include early childhood education, "
+"primary education, secondary education, and tertiary education. Other "
+"classifications focus on the teaching method, like teacher-centered and "
+"student-centered education, and on the subject, like science education, "
+"language education, and physical education. The term \"education\" can also "
+"refer to the mental states and qualities of educated people and the academic"
+" field studying educational phenomena.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-education.md
 #, markdown-text, no-wrap
@@ -64,13 +87,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Education»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1388007360](https://en.wikipedia.org/w/index.php?title=Education&oldid=1388007360)"
+" (2026-11-26)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Education&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-education.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-education.md
 #, markdown-text, no-wrap
@@ -78,7 +113,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-education.md
 #, markdown-text
@@ -92,20 +131,34 @@ msgid ""
 " or by the student, and by subject, like science or languages. The word also"
 " names the academic field that studies teaching and learning."
 msgstr ""
+"آموزش راهی است که مردم دانش و مهارت را منتقل می‌کنند و به یکدیگر در رشد، از "
+"جمله در منش و ارزش‌ها، کمک می‌کنند. آموزش رسمی در مدرسه و دانشگاه رخ می‌دهد "
+"و در سطح‌هایی از کودکی تا آموزش عالی سازمان یافته است. آموزش نارسمی هم "
+"سازمان‌یافته است اما بیرون از مدرسه، مانند یک دوره‌ی آموزشی. آموزش غیررسمی "
+"آن چیزی است که از زندگی روزمره می‌آموزیم. آموزش را می‌توان بر اساس شیوه‌ی "
+"تدریس دسته‌بندی کرد، مثلاً معلم‌محور یا دانش‌آموزمحور، و بر اساس موضوع، "
+"مانند علم یا زبان‌ها. این واژه نام رشته‌ای دانشگاهی را هم دارد که تدریس و "
+"یادگیری را مطالعه می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-education.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-education.md
 #, markdown-text
 msgid ""
 "**Narrower topics:** [Educational sciences](wiki-educational-sciences.md)"
-msgstr ""
+msgstr "**موضوع‌های جزئی‌تر:** [علوم تربیتی](wiki-educational-sciences.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-education.md
 #, markdown-text
@@ -113,13 +166,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/education)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/education)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-education.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-education.md
 #, markdown-text
@@ -127,7 +186,12 @@ msgid ""
 "[Education on Wikipedia](https://en.wikipedia.org/wiki/Education): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Education» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Education): مقاله‌ی کامل، منبع‌ها و "
+"صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-education.md
 #, markdown-text
@@ -135,3 +199,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

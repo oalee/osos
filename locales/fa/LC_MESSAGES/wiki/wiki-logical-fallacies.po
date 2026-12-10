@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text, no-wrap
 msgid "Logical fallacies"
-msgstr ""
+msgstr "مغالطه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 " quotes Wikipedia's summary, gives a plain version and shows where the topic"
 " connects to OSOS.\n"
 msgstr ""
+"**خطاهای رایج در استدلال که یک استدلال بد را خوب جلوه می‌دهند.** این صفحه "
+"خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع"
+" کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-logical-fallacies.md
@@ -42,7 +51,13 @@ msgid ""
 "unnoticed. The term was introduced in the Western intellectual tradition by "
 "the Aristotelian De Sophisticis Elenchis.\n"
 msgstr ""
+"> A fallacy is the use of invalid or otherwise faulty reasoning in the "
+"construction of an argument that may appear to be well-reasoned if "
+"unnoticed. The term was introduced in the Western intellectual tradition by "
+"the Aristotelian De Sophisticis Elenchis.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text, no-wrap
@@ -56,13 +71,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Fallacy»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1386301164](https://en.wikipedia.org/w/index.php?title=Fallacy&oldid=1386301164)"
+" (2026-11-17)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Fallacy&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text, no-wrap
@@ -70,7 +97,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text
@@ -84,13 +115,24 @@ msgid ""
 " Aristotle. Learning to name them helps people notice weak arguments, "
 "including in advertising and propaganda."
 msgstr ""
+"مغالطه اشتباهی در استدلال است که می‌تواند یک استدلال بد را خوب جلوه دهد. اگر"
+" حواستان نباشد استدلال قانع‌کننده به نظر می‌رسد، اما نتیجه‌اش واقعاً از "
+"دلیل‌هایش برنمی‌آید. نمونه‌های رایج: حمله به شخص به‌جای استدلال او؛ ادعای "
+"اینکه چیزی درست است چون بسیاری آن را باور دارند؛ یا ارائه‌ی فقط دو گزینه "
+"وقتی گزینه‌های بیشتری هست. مطالعه‌ی مغالطه‌ها به ارسطو، فیلسوف یونان باستان،"
+" برمی‌گردد. یاد گرفتن نام‌گذاری آن‌ها به مردم کمک می‌کند استدلال‌های سست را،"
+" از جمله در تبلیغات و پروپاگاندا، تشخیص دهند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text
@@ -98,7 +140,11 @@ msgid ""
 "**Broader topics:** [Argumentation](wiki-argumentation.md) · [Critical "
 "thinking](wiki-critical-thinking.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [نظریه استدلال](wiki-argumentation.md) · [تفکر "
+"نقادانه](wiki-critical-thinking.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text
@@ -107,13 +153,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/logical-"
 "fallacies)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/logical-"
+"fallacies)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text
@@ -121,15 +174,21 @@ msgid ""
 "[Fallacy on Wikipedia](https://en.wikipedia.org/wiki/Fallacy): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Fallacy» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Fallacy): "
+"مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/fallacies/)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://plato.stanford.edu/entries/fallacies/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-logical-fallacies.md
 #, markdown-text
@@ -137,3 +196,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

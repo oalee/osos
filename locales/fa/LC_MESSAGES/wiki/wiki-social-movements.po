@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-social-movements.md
 #, markdown-text, no-wrap
 msgid "Social movements"
-msgstr ""
+msgstr "جنبش اجتماعی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-movements.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "society.** This page quotes Wikipedia's summary, gives a plain version and "
 "shows where the topic connects to OSOS.\n"
 msgstr ""
+"**شبکه‌هایی از مردم و گروه‌ها که در طول زمان با هم برای تغییر جامعه عمل "
+"می‌کنند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و "
+"نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-movements.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-social-movements.md
@@ -50,7 +59,21 @@ msgid ""
 "relationships. For example, scholars have described fascism as a social "
 "movement.\n"
 msgstr ""
+"> A social movement or popular movement is a loosely organized effort by a "
+"large number of people to achieve a particular goal, typically a social or "
+"political one. This may be to carry out a social change, or to resist or "
+"undo one. It is a type of group action and may involve individuals, "
+"organisations, or both. Social movements have been described as "
+"\"organizational structures and strategies that may empower oppressed "
+"populations to mount effective challenges and resist the more powerful and "
+"advantaged elites\". They represent a method of social change from the "
+"bottom within nations. On the other hand, some social movements do not aim "
+"to make society more egalitarian, but to maintain or amplify existing power "
+"relationships. For example, scholars have described fascism as a social "
+"movement.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-movements.md
 #, markdown-text, no-wrap
@@ -64,13 +87,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Social movement»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389935474](https://en.wikipedia.org/w/index.php?title=Social_movement&oldid=1389935474)"
+" (2026-12-06)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Social_movement&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-movements.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-movements.md
 #, markdown-text, no-wrap
@@ -78,7 +113,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-movements.md
 #, markdown-text
@@ -87,13 +126,20 @@ msgid ""
 "together over a long time to change society, for example for civil rights, "
 "women's rights or the environment, through protests, campaigns and networks."
 msgstr ""
+"جنبش اجتماعی گروه بزرگی از مردم و سازمان‌هاست که در طول زمانی دراز با هم "
+"برای تغییر جامعه عمل می‌کنند، مثلاً برای حقوق مدنی، حقوق زنان یا محیط زیست، "
+"از راه اعتراض، کارزار و شبکه‌ها."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-movements.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
 #, markdown-text
@@ -101,7 +147,11 @@ msgid ""
 "**Broader topics:** [Political science](wiki-political-science.md) · "
 "[Sociology](wiki-sociology.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [علوم سیاسی](wiki-political-science.md) · "
+"[جامعه‌شناسی](wiki-sociology.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
 #, markdown-text
@@ -109,7 +159,11 @@ msgid ""
 "**Narrower topics:** [Feminism](wiki-feminism.md) · [Woman Life Freedom "
 "movement](wiki-woman-life-freedom.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [فمینیسم](wiki-feminism.md) · [خیزش ۱۴۰۱ ایران](wiki-"
+"woman-life-freedom.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
 #, markdown-text
@@ -118,13 +172,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/social-"
 "movements)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/social-"
+"movements)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-movements.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
 #, markdown-text
@@ -133,7 +194,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Social_movement): the full article,"
 " its sources and its talk page"
 msgstr ""
+"[«Social movement» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Social_movement): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
 #, markdown-text
@@ -141,7 +207,10 @@ msgid ""
 "[Source for the OSOS "
 "definition](https://doi.org/10.1111/j.1467-954X.1992.tb02943.x)"
 msgstr ""
+"[منبع تعریف اوسوس](https://doi.org/10.1111/j.1467-954X.1992.tb02943.x)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
 #, markdown-text
@@ -149,7 +218,11 @@ msgid ""
 "Castells (2015): [Networks of Outrage and Hope: Social Movements in the "
 "Internet Age](https://openlibrary.org/works/OL17576932W)"
 msgstr ""
+"کاستلز (2015): [Networks of Outrage and Hope: Social Movements in the "
+"Internet Age](https://openlibrary.org/works/OL17576932W)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
 #, markdown-text
@@ -157,7 +230,11 @@ msgid ""
 "Tufekci (2017): [Twitter and Tear Gas: The Power and Fragility of Networked "
 "Protest](https://doi.org/10.12987/9780300228175)"
 msgstr ""
+"توفکچی (2017): [Twitter and Tear Gas: The Power and Fragility of Networked "
+"Protest](https://doi.org/10.12987/9780300228175)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-movements.md
 #, markdown-text
@@ -165,3 +242,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

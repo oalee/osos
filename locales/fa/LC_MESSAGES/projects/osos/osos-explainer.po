@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 02:10+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,6 +20,8 @@ msgstr ""
 msgid "OSOS explained"
 msgstr "توضیح اوسوس (OSOS)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
@@ -27,46 +29,50 @@ msgid ""
 "**This page explains in plain words what OSOS is and what you can do with "
 "it.**\n"
 msgstr ""
+"**این صفحه به زبان ساده توضیح می‌دهد اوسوس چیست و شما با آن چه کارهایی "
+"می‌توانید بکنید.**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 msgid ""
 "New to this? The [basics](../../what-is-science.md) come first. They take a "
 "few minutes."
 msgstr ""
+"تازه‌وارد هستید؟ ابتدا [مبانی](../../what-is-science.md) را ببینید؛ چند "
+"دقیقه بیشتر طول نمی‌کشد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/osos/osos-explainer.md
 #, no-wrap
 msgid "Four simple ideas"
-msgstr ""
+msgstr "چهار فکر ساده"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
-#| msgid ""
-#| "OSOS is built on four simple ideas about knowledge. It is **transparent**: "
-#| "you can see how it was made. It is **accessible**: free to read, in plain "
-#| "words. It is **shared**: anyone can use it again. And it is "
-#| "**collaborative**: people build it together."
 msgid ""
 "OSOS is built on four ideas about knowledge. It is **transparent**: you can "
 "see how it was made. It is **accessible**: free to read, in plain words. It "
 "is **shared**: anyone can use it again. And it is **collaborative**: people "
 "build it together."
 msgstr ""
-"اوسوس بر چهار فکر ساده درباره‌ی دانش ساخته شده است. **شفاف** است: می‌بینید "
-"چگونه ساخته شده. **در دسترس** است: خواندنش رایگان است و با کلمه‌های ساده. "
+"اوسوس بر چهار فکر درباره‌ی دانش ساخته شده است. **شفاف** است: می‌بینید چگونه "
+"ساخته شده. **در دسترس** است: خواندنش رایگان است و با کلمه‌های ساده. "
 "**اشتراکی** است: هر کس می‌تواند دوباره از آن استفاده کند. و **همکارانه** "
 "است: آدم‌ها آن را با هم می‌سازند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/osos/osos-explainer.md
 #, no-wrap
 msgid "A recipe notebook for research"
-msgstr ""
+msgstr "یک دفتر دستور پخت برای پژوهش"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -82,16 +88,10 @@ msgstr ""
 "بپز». چیزی پاک نمی‌شود. می‌توانید ببینید چه کسی چه پیشنهادی داده و چرا دستور"
 " تغییر کرده است."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
-#| msgid ""
-#| "OSOS works in a similar way, but for research. Researchers are people who "
-#| "study a question carefully, such as why prices rise or how the climate is "
-#| "changing. Normally they work in private and show only the final result. Most"
-#| " of us never see the doubts, the mistakes or the corrections along the way."
 msgid ""
 "OSOS works like this, but for research. Researchers are people who study a "
 "question carefully, such as why prices rise or how the climate is changing. "
@@ -104,131 +104,124 @@ msgstr ""
 "می‌دهند. بیشتر ما هرگز تردیدها، اشتباه‌ها و اصلاح‌های میانه‌ی راه را "
 "نمی‌بینیم."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
-#| msgid ""
-#| "OSOS puts all of that on a public noticeboard. Researchers write together. "
-#| "Other experts read their work and point out problems. The writers answer and"
-#| " fix things, and every step is written down for anyone to see."
 msgid ""
 "OSOS puts all of that in public. Researchers write together. Other experts "
 "read their work and point out problems. The writers answer and fix things. "
 "Every step is written down for anyone to see."
 msgstr ""
-"اوسوس همه‌ی این‌ها را روی یک تابلوی اعلانات عمومی می‌گذارد. پژوهشگران با هم "
-"می‌نویسند. متخصصان دیگر کار آن‌ها را می‌خوانند و ایرادها را نشان می‌دهند. "
-"نویسندگان پاسخ می‌دهند و اصلاح می‌کنند، و هر مرحله نوشته می‌شود تا هر کسی "
-"بتواند ببیند."
+"اوسوس همه‌ی این‌ها را در برابر چشم همه می‌گذارد. پژوهشگران با هم می‌نویسند. "
+"متخصصان دیگر کار آن‌ها را می‌خوانند و ایرادها را نشان می‌دهند. نویسندگان "
+"پاسخ می‌دهند و اصلاح می‌کنند. هر مرحله نوشته می‌شود تا هر کسی بتواند ببیند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/osos/osos-explainer.md
 #, no-wrap
 msgid "What you can do"
-msgstr ""
+msgstr "چه کارهایی می‌توانید بکنید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 msgid ""
 "You can read for free, and you do not need to sign up. Every piece shows how"
 " it was made: who or which AI wrote it, and its history."
 msgstr ""
+"می‌توانید رایگان بخوانید و لازم نیست ثبت‌نام کنید. هر نوشته نشان می‌دهد "
+"چگونه ساخته شده است: چه کسی یا کدام هوش مصنوعی آن را نوشته و تاریخچه‌اش "
+"چیست."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
-#| msgid ""
-#| "If something is unclear, you can ask a question. If you think something is "
-#| "wrong, you can say so. The researchers answer where everyone can see, like a"
-#| " family conversation where every voice is heard. A good question can even "
-#| "change the work, and your name can be thanked for it."
 msgid ""
 "If something is unclear, you can ask a question. If you think something is "
 "wrong, you can say so. The researchers answer where everyone can see. A good"
 " question can even change the work, and you can be thanked for it."
 msgstr ""
-"اگر چیزی روشن نبود، می‌توانید سؤال بپرسید. اگر فکر می‌کنید جایی اشتباه است، "
-"می‌توانید بگویید. پژوهشگران جلوی چشم همه جواب می‌دهند، مثل یک گفت‌وگوی "
-"خانوادگی که در آن صدای همه شنیده می‌شود. یک سؤال خوب حتی می‌تواند کار را "
-"تغییر دهد، و از شما هم تشکر می‌شود."
+"اگر چیزی روشن نبود، می‌توانید پرسشی بپرسید. اگر فکر می‌کنید جایی اشتباه است،"
+" می‌توانید بگویید. پژوهشگران جلوی چشم همه پاسخ می‌دهند. یک پرسش خوب حتی "
+"می‌تواند کار را تغییر دهد، و از شما هم تشکر می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/osos/osos-explainer.md
 #, no-wrap
 msgid "Why it matters"
-msgstr ""
+msgstr "چرا مهم است"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy
-#| msgid ""
-#| "Why does it matter? Because you should not have to take anyone's word for "
-#| "it. You can see how the answer was reached, who checked it, and how sure "
-#| "people are today."
 msgid ""
 "You should not have to take anyone's word for it. On OSOS you can see how an"
 " answer was reached, who checked it, and how sure people are today."
 msgstr ""
-"چرا مهم است؟ چون لازم نیست حرف کسی را بی‌دلیل باور کنید. می‌توانید ببینید "
-"جواب چگونه به دست آمده، چه کسانی آن را بررسی کرده‌اند، و امروز چقدر مطمئن "
-"هستیم."
+"لازم نیست حرف کسی را بی‌دلیل باور کنید. در اوسوس می‌توانید ببینید پاسخ چگونه"
+" به دست آمده، چه کسانی آن را بررسی کرده‌اند و امروز چقدر مطمئن هستیم."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/osos/osos-explainer.md
 #, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
 msgid "How OSOS is designed and tested: [method](osos-method.md)."
-msgstr ""
+msgstr "اوسوس چگونه طراحی و آزموده می‌شود: [روش](osos-method.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
 msgid "The full write-up, with sources: [paper](osos-paper.md)."
-msgstr ""
+msgstr "نوشته‌ی کامل، با منبع‌ها: [مقاله](osos-paper.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
 msgid ""
 "Why open science and open source belong together: [Why both](../../open-"
 "source-open-science.md)."
 msgstr ""
+"چرا علم باز و منبع باز به هم تعلق دارند: [چرا هر دو](../../open-source-open-"
+"science.md)."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
-#, fuzzy
-#| msgid ""
-#| "Learn how to help in [How to contribute](../../contribute.md)."
 msgid "Help out: [how to contribute](../../contribute.md)."
-msgstr ""
-"برای یادگیری راه‌های کمک، [چگونه مشارکت کنیم](../../contribute.md) را "
-"ببینید."
+msgstr "کمک کنید: [چگونه مشارکت کنیم](../../contribute.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
 #, no-wrap
 msgid "**Next:** [Method](osos-method.md)\n"
-msgstr ""
+msgstr "**بعدی:** [روش](osos-method.md)\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*Made with AI (model claude-sonnet-5-5) from "
-#| "[prompt](/provenance/prompts/15-update-explainers-and-learn-to-new-model.md)"
-#| " · not yet reviewed by a person · "
-#| "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
-#| "explainer.md) · [AI provenance](provenance.md)*\n"
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-sonnet-5-5) from from [prompt "
 "31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
@@ -236,9 +229,9 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
 "explainer.md) · [AI provenance](provenance.md)*\n"
 msgstr ""
-"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از "
-"[دستور](/provenance/prompts/15-update-explainers-and-learn-to-new-model.md) "
-"· هنوز توسط انسان بازبینی نشده · "
+"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور "
+"۳۱](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
+"path-retire-tabs-learn-vision.md) · هنوز توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
 "explainer.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
 

@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-feminism.md
 #, markdown-text, no-wrap
 msgid "Feminism"
-msgstr ""
+msgstr "فمینیسم"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-feminism.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 " women.** This page quotes Wikipedia's summary, gives a plain version and "
 "shows where the topic connects to OSOS.\n"
 msgstr ""
+"**جنبش‌ها و ایده‌هایی که برابری حقوق و پایان سرکوب زنان را می‌جویند.** این "
+"صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این "
+"موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-feminism.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-feminism.md
@@ -47,7 +56,18 @@ msgid ""
 "outcomes for women. A person who advocates for feminism is known as a "
 "feminist.\n"
 msgstr ""
+"> Feminism is a range of socio-political movements and ideologies that aim "
+"to define and establish the political, economic, personal, and social "
+"equality of the sexes. Feminism holds the position that modern societies are"
+" patriarchal—they prioritize the male point of view—and that women are "
+"treated unjustly in these societies. Efforts to change this include fighting"
+" against gender stereotypes, breaking down traditional gender roles, and "
+"improving educational, professional, and interpersonal opportunities and "
+"outcomes for women. A person who advocates for feminism is known as a "
+"feminist.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-feminism.md
 #, markdown-text, no-wrap
@@ -61,13 +81,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Feminism»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1386098753](https://en.wikipedia.org/w/index.php?title=Feminism&oldid=1386098753)"
+" (2026-11-16)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Feminism&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-feminism.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-feminism.md
 #, markdown-text, no-wrap
@@ -75,7 +107,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-feminism.md
 #, markdown-text
@@ -84,19 +120,27 @@ msgid ""
 "economic and social rights for women, and an end to discrimination and "
 "oppression based on sex and gender."
 msgstr ""
+"فمینیسم مجموعه‌ای از جنبش‌ها و ایده‌هاست که هدفشان برابری حقوق سیاسی، "
+"اقتصادی و اجتماعی زنان و پایان تبعیض و سرکوب بر پایه‌ی جنس و جنسیت است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-feminism.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-feminism.md
 #, markdown-text
 msgid "**Broader topics:** [Social movements](wiki-social-movements.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [جنبش اجتماعی](wiki-social-movements.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-feminism.md
 #, markdown-text
@@ -104,13 +148,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/feminism)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/feminism)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-feminism.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-feminism.md
 #, markdown-text
@@ -118,7 +168,11 @@ msgid ""
 "[Feminism on Wikipedia](https://en.wikipedia.org/wiki/Feminism): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Feminism» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Feminism): "
+"مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-feminism.md
 #, markdown-text
@@ -126,7 +180,10 @@ msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/feminism-political/)"
 msgstr ""
+"[منبع تعریف اوسوس](https://plato.stanford.edu/entries/feminism-political/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-feminism.md
 #, markdown-text
@@ -135,7 +192,12 @@ msgid ""
 "mechanisms of unfolding and disrupting #rape on Persian "
 "Twitter](https://doi.org/10.1177/14614448221128827)"
 msgstr ""
+"کرمانی و هومن (2022): [Hashtag feminism in a blocked context: the mechanisms"
+" of unfolding and disrupting #rape on Persian "
+"Twitter](https://doi.org/10.1177/14614448221128827)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-feminism.md
 #, markdown-text
@@ -143,3 +205,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-open-source.md
 #, markdown-text, no-wrap
 msgid "Open source"
-msgstr ""
+msgstr "متن‌باز"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-source.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "page quotes Wikipedia's summary, gives a plain version and shows where the "
 "topic connects to OSOS.\n"
 msgstr ""
+"**نرم‌افزاری که هر کس می‌تواند کد منبع آن را بخواند، به کار ببرد، تغییر دهد "
+"و به اشتراک بگذارد.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده"
+" می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-source.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-open-source.md
@@ -49,7 +58,20 @@ msgid ""
 "open source resources can be based on open collaboration, a decentralized "
 "and peer-to-peer model of production.\n"
 msgstr ""
+"> Open source is the practice of publishing digital resources publicly "
+"alongside their source code or source files, enabling use, study, "
+"modification, and redistribution. It is historically and commonly associated"
+" with open-source software. The concept has also been applied beyond "
+"software to other digital resources made available alongside their source "
+"files or design documents, such as open-source hardware, open-source "
+"educational resources or open-source fonts. The rights to reuse this type of"
+" digital resources are guaranteed through a specific legal framework, "
+"whether with open licenses or public domain dedication. The development of "
+"open source resources can be based on open collaboration, a decentralized "
+"and peer-to-peer model of production.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-source.md
 #, markdown-text, no-wrap
@@ -63,13 +85,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Open source»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389292880](https://en.wikipedia.org/w/index.php?title=Open_source&oldid=1389292880)"
+" (2026-12-02)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Open_source&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-source.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-source.md
 #, markdown-text, no-wrap
@@ -77,7 +111,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-source.md
 #, markdown-text
@@ -86,19 +124,29 @@ msgid ""
 "share. People around the world can improve it together. Much of the "
 "internet, and the tools OSOS uses, run on open source software."
 msgstr ""
+"نرم‌افزار منبع‌باز کد منبعی دارد که هر کس می‌تواند آن را بخواند، به کار "
+"ببرد، تغییر دهد و به اشتراک بگذارد. مردم در سراسر جهان می‌توانند با هم آن را"
+" بهتر کنند. بخش بزرگی از اینترنت و ابزارهایی که اوسوس از آن‌ها استفاده "
+"می‌کند روی نرم‌افزار منبع‌باز کار می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-source.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-source.md
 #, markdown-text
 msgid "**Broader topics:** [Computer science](wiki-computer-science.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علوم رایانه](wiki-computer-science.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-source.md
 #, markdown-text
@@ -106,7 +154,11 @@ msgid ""
 "**Projects:** [OSOS "
 "platform](https://ososcience.duckdns.org/explore/#/map?focus=osos)"
 msgstr ""
+"**پروژه‌ها:** [بستر "
+"اوسوس](https://ososcience.duckdns.org/explore/#/map?focus=osos)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-source.md
 #, markdown-text
@@ -115,13 +167,19 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/open-"
 "source)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/open-source)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-source.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-source.md
 #, markdown-text
@@ -129,13 +187,20 @@ msgid ""
 "[Open source on Wikipedia](https://en.wikipedia.org/wiki/Open_source): the "
 "full article, its sources and its talk page"
 msgstr ""
+"[«Open source» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Open_source): مقاله‌ی کامل، منبع‌ها و"
+" صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-source.md
 #, markdown-text
 msgid "[Source for the OSOS definition](https://opensource.org/osd)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://opensource.org/osd)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-source.md
 #, markdown-text
@@ -143,3 +208,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

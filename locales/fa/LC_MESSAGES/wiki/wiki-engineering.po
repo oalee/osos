@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-engineering.md
 #, markdown-text, no-wrap
 msgid "Engineering"
-msgstr ""
+msgstr "مهندسی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-engineering.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 " systems.** This page quotes Wikipedia's summary, gives a plain version and "
 "shows where the topic connects to OSOS.\n"
 msgstr ""
+"**استفاده از علم و ریاضی برای طراحی و ساخت ماشین‌ها، سازه‌ها و سامانه‌ها.** "
+"این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد "
+"این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-engineering.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-engineering.md
@@ -46,7 +55,17 @@ msgid ""
 "aesthetics, cost, and time, while operating within fundamental limits such "
 "as the laws of physics.\n"
 msgstr ""
+"> Engineering is the practice of systematically applying natural science and"
+" mathematics to design and improve systems, devices, or processes that solve"
+" problems under constraints. It is typically motivated by satisfying human "
+"needs, resulting in creations such as bridges, engines, smartphones, "
+"pacemakers, the internet, spacecraft, and washing machines. Engineering "
+"involves balancing competing demands such as safety, performance, "
+"aesthetics, cost, and time, while operating within fundamental limits such "
+"as the laws of physics.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-engineering.md
 #, markdown-text, no-wrap
@@ -60,13 +79,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Engineering»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390053550](https://en.wikipedia.org/w/index.php?title=Engineering&oldid=1390053550)"
+" (2026-12-07)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Engineering&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-engineering.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-engineering.md
 #, markdown-text, no-wrap
@@ -74,7 +105,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-engineering.md
 #, markdown-text
@@ -83,19 +118,29 @@ msgid ""
 "machines, buildings, bridges, electronics, software and more. Engineers "
 "balance what works, what is safe and what it costs."
 msgstr ""
+"مهندسی از علم و ریاضی برای طراحی و ساخت چیزهای مفید استفاده می‌کند: "
+"ماشین‌ها، ساختمان‌ها، پل‌ها، دستگاه‌های الکترونیکی، نرم‌افزار و بیشتر. "
+"مهندسان میان آنچه کار می‌کند، آنچه ایمن است و آنچه هزینه دارد تعادل برقرار "
+"می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-engineering.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-engineering.md
 #, markdown-text
 msgid "**Broader topics:** [Applied sciences](wiki-applied-sciences.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علوم کاربردی](wiki-applied-sciences.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-engineering.md
 #, markdown-text
@@ -103,13 +148,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/engineering)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/engineering)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-engineering.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-engineering.md
 #, markdown-text
@@ -117,7 +168,12 @@ msgid ""
 "[Engineering on Wikipedia](https://en.wikipedia.org/wiki/Engineering): the "
 "full article, its sources and its talk page"
 msgstr ""
+"[«Engineering» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Engineering): مقاله‌ی کامل، منبع‌ها و"
+" صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-engineering.md
 #, markdown-text
@@ -125,3 +181,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-plain-language.md
 #, markdown-text, no-wrap
 msgid "Plain language"
-msgstr ""
+msgstr "زبان واضح"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-plain-language.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "time they read it.** This page quotes Wikipedia's summary, gives a plain "
 "version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**نوشته‌ای که خوانندگان مورد نظر بتوانند همان بار اول آن را پیدا کنند، "
+"بفهمند و به کار ببرند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای "
+"ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-plain-language.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-plain-language.md
@@ -45,7 +54,16 @@ msgid ""
 "Convention on the Rights of Persons with Disabilities includes plain "
 "language in its definition of communication.\n"
 msgstr ""
+"> Plain language is writing designed to ensure the reader understands as "
+"quickly, easily, and completely as possible. Plain language strives to be "
+"easy to read, understand, and use. It avoids verbose, convoluted language "
+"and jargon. In many countries, laws mandate that public agencies use plain "
+"language to increase access to programs and services. The United Nations "
+"Convention on the Rights of Persons with Disabilities includes plain "
+"language in its definition of communication.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-plain-language.md
 #, markdown-text, no-wrap
@@ -59,13 +77,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Plain language»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389626242](https://en.wikipedia.org/w/index.php?title=Plain_language&oldid=1389626242)"
+" (2026-12-04)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Plain_language&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-plain-language.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-plain-language.md
 #, markdown-text, no-wrap
@@ -73,7 +103,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-plain-language.md
 #, markdown-text
@@ -82,20 +116,30 @@ msgid ""
 "first time they read it. It uses common words, short sentences and a clear "
 "structure. OSOS writes its explanations this way."
 msgstr ""
+"زبان واضح (زبان ساده) نوشته‌ای است که خوانندگانش بتوانند همان بار اول آن را "
+"پیدا کنند، بفهمند و به کار ببرند. از واژه‌های رایج، جمله‌های کوتاه و ساختاری"
+" روشن استفاده می‌کند. اوسوس توضیح‌هایش را این‌گونه می‌نویسد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-plain-language.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-plain-language.md
 #, markdown-text
 msgid ""
 "**Broader topics:** [Communication studies](wiki-communication-studies.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [مطالعات ارتباطی](wiki-communication-studies.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-plain-language.md
 #, markdown-text
@@ -104,7 +148,12 @@ msgid ""
 "Wikipedia](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wiki-"
 "import)"
 msgstr ""
+"**طرح‌های پیشنهادی:** [وارد کردن دانش علمی از "
+"ویکی‌پدیا](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wiki-"
+"import)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-plain-language.md
 #, markdown-text
@@ -117,7 +166,16 @@ msgid ""
 "[osos/Q-001 Which method defines audience "
 "levels?](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-001)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/I-008 یک قانون اساسی: متن حقوقیِ "
+"حرفه‌ای به‌همراه نسخه‌ی "
+"ساده](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-008) · "
+"[osos/D-001 سطح‌های موقت "
+"مخاطب](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-001) · "
+"[osos/Q-001 کدام روش سطح‌های مخاطب را تعریف "
+"می‌کند؟](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-001)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-plain-language.md
 #, markdown-text
@@ -126,13 +184,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/plain-"
 "language)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/plain-"
+"language)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-plain-language.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-plain-language.md
 #, markdown-text
@@ -140,13 +205,20 @@ msgid ""
 "[Plain language on Wikipedia](https://en.wikipedia.org/wiki/Plain_language):"
 " the full article, its sources and its talk page"
 msgstr ""
+"[«Plain language» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Plain_language): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-plain-language.md
 #, markdown-text
 msgid "[Source for the OSOS definition](https://www.plainlanguage.gov/)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://www.plainlanguage.gov/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-plain-language.md
 #, markdown-text
@@ -154,3 +226,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

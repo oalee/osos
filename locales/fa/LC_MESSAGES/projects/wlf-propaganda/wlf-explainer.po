@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 02:10+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -29,6 +29,8 @@ msgstr ""
 "پیش‌نویسی بر پایه‌ی یک پایان‌نامه‌ی کارشناسی ارشد در سال ۲۰۲۳. این متن در "
 "برابر چشم همه به یک مقاله بازنگری می‌شود و تغییر خواهد کرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-explainer.md
 #, no-wrap
@@ -37,6 +39,9 @@ msgid ""
 "and what it found.** It only reports what the thesis states. New to the "
 "topic? Start with the [basics](../../what-is-science.md).\n"
 msgstr ""
+"**این صفحه پژوهش را به زبان ساده توضیح می‌دهد تا بدانید چه پرسیده و به چه "
+"رسیده است.** فقط آنچه را پایان‌نامه می‌گوید گزارش می‌کند. با موضوع آشنا "
+"نیستید؟ از [مبانی](../../what-is-science.md) شروع کنید.\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -349,44 +354,48 @@ msgstr ""
 " محدودیت‌ها بازنویسی می‌شود. برای تغییرهای برنامه‌ریزی‌شده [صفحه‌ی روش](wlf-"
 "method.md) را ببینید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/wlf-propaganda/wlf-explainer.md
 #, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-explainer.md
 msgid "How the study was done: [method](wlf-method.md)."
-msgstr ""
+msgstr "پژوهش چگونه انجام شد: [روش](wlf-method.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-explainer.md
 msgid "The full text, with sources: [paper](wlf-paper.md)."
-msgstr ""
+msgstr "متن کامل، با منبع‌ها: [مقاله](wlf-paper.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-explainer.md
 msgid "The data and code: [data & code](wlf-data.md)."
-msgstr ""
+msgstr "داده و کد: [داده و کد](wlf-data.md)."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-explainer.md
 #, no-wrap
 msgid "**Next:** [Method](wlf-method.md)\n"
-msgstr ""
+msgstr "**بعدی:** [روش](wlf-method.md)\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-explainer.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*Made with AI (model claude-sonnet-5-5) from [prompt "
-#| "04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet"
-#| " reviewed by a person · "
-#| "[history](https://ososcience.duckdns.org/git/osos/wlf-"
-#| "propaganda/commits/branch/main/paper/wlf-explainer.md) · [AI "
-#| "provenance](provenance.md)*\n"
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-sonnet-5-5) from from [prompt "
 "31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
@@ -396,8 +405,8 @@ msgid ""
 "provenance](provenance.md)*\n"
 msgstr ""
 "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور "
-"۰۴](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · هنوز "
-"توسط انسان بازبینی نشده · "
+"۳۱](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
+"path-retire-tabs-learn-vision.md) · هنوز توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-explainer.md) · [منشأ هوش "
 "مصنوعی](provenance.md)*\n"

@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-cognitive-science.md
 #, markdown-text, no-wrap
 msgid "Cognitive science"
-msgstr ""
+msgstr "علوم شناختی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-science.md
 #, markdown-text, no-wrap
@@ -27,12 +31,17 @@ msgid ""
 " summary, gives a plain version and shows where the topic connects to "
 "OSOS.\n"
 msgstr ""
+"**مطالعه‌ی ذهن و تفکر، با ترکیب روان‌شناسی، علوم اعصاب، زبان‌شناسی، فلسفه و "
+"علوم رایانه.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد"
+" و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-science.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-cognitive-science.md
@@ -51,7 +60,21 @@ msgid ""
 "understood in terms of representational structures in the mind and "
 "computational procedures that operate on those structures.\"\n"
 msgstr ""
+"> Cognitive science is the interdisciplinary, scientific study of the mind "
+"and its processes. It examines the nature, the tasks, and the functions of "
+"cognition. Mental faculties of concern to cognitive scientists include "
+"perception, memory, attention, reasoning, language, and emotion. To "
+"understand these faculties, cognitive scientists borrow from fields such as "
+"psychology, philosophy, artificial intelligence, neuroscience, linguistics, "
+"and anthropology. The typical analysis of cognitive science spans many "
+"levels of organization, from learning and decision-making to logic and "
+"planning; from neural circuitry to modular brain organization. One of the "
+"fundamental concepts of cognitive science is that \"thinking can best be "
+"understood in terms of representational structures in the mind and "
+"computational procedures that operate on those structures.\"\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-science.md
 #, markdown-text, no-wrap
@@ -65,13 +88,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Cognitive science»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389253187](https://en.wikipedia.org/w/index.php?title=Cognitive_science&oldid=1389253187)"
+" (2026-12-02)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Cognitive_science&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-science.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-science.md
 #, markdown-text, no-wrap
@@ -79,7 +114,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-science.md
 #, markdown-text
@@ -88,13 +127,21 @@ msgid ""
 "and use language. It brings together psychology, neuroscience, linguistics, "
 "philosophy, anthropology and computer science."
 msgstr ""
+"علوم شناختی ذهن را مطالعه می‌کنند: اینکه چگونه ادراک می‌کنیم، فکر می‌کنیم، "
+"به یاد می‌آوریم، یاد می‌گیریم و از زبان استفاده می‌کنیم. این علوم "
+"روان‌شناسی، علوم اعصاب، زبان‌شناسی، فلسفه، انسان‌شناسی و علوم رایانه را کنار"
+" هم می‌آورند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-science.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-science.md
 #, markdown-text
@@ -102,7 +149,11 @@ msgid ""
 "**Broader topics:** [Computer science](wiki-computer-science.md) · "
 "[Psychology](wiki-psychology.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [علوم رایانه](wiki-computer-science.md) · "
+"[روان‌شناسی](wiki-psychology.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-science.md
 #, markdown-text
@@ -111,13 +162,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/cognitive-"
 "science)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/cognitive-"
+"science)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-science.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-science.md
 #, markdown-text
@@ -126,7 +184,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Cognitive_science): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Cognitive science» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Cognitive_science): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-science.md
 #, markdown-text
@@ -134,3 +197,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

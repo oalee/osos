@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-medicine.md
 #, markdown-text, no-wrap
 msgid "Medicine"
-msgstr ""
+msgstr "پزشکی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-medicine.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 " This page quotes Wikipedia's summary, gives a plain version and shows where"
 " the topic connects to OSOS.\n"
 msgstr ""
+"**علم و کار پیشگیری، تشخیص و درمان بیماری.** این صفحه خلاصه‌ی ویکی‌پدیا را "
+"نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند "
+"می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-medicine.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-medicine.md
@@ -48,7 +57,19 @@ msgid ""
 "as psychotherapy, external splints and traction, medical devices, biologics,"
 " and ionizing radiation, amongst others.\n"
 msgstr ""
+"> Medicine is the science and practice of caring for patients, managing the "
+"diagnosis, prognosis, prevention, treatment and palliation of their injury "
+"or disease, while promoting their health. Medicine encompasses a variety of "
+"health care practices which evolved to maintain and restore health through "
+"the prevention and treatment of illness and infection. Contemporary medicine"
+" applies biomedical sciences, biomedical research, genetics, and medical "
+"technology to diagnose, treat, and prevent injury and disease, typically "
+"through various pharmaceuticals or surgery, but also through therapies such "
+"as psychotherapy, external splints and traction, medical devices, biologics,"
+" and ionizing radiation, amongst others.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-medicine.md
 #, markdown-text, no-wrap
@@ -62,13 +83,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Medicine»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1383979992](https://en.wikipedia.org/w/index.php?title=Medicine&oldid=1383979992)"
+" (2026-11-05)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Medicine&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-medicine.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-medicine.md
 #, markdown-text, no-wrap
@@ -76,7 +109,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-medicine.md
 #, markdown-text
@@ -85,13 +122,20 @@ msgid ""
 "diagnosing and treating illness and injury. It draws on biology, chemistry "
 "and other sciences, and tests treatments with clinical studies."
 msgstr ""
+"پزشکی علم و کار سالم نگه داشتن مردم است: پیشگیری، تشخیص و درمان بیماری و "
+"آسیب. از زیست‌شناسی، شیمی و دیگر علوم بهره می‌گیرد و درمان‌ها را با "
+"مطالعه‌های بالینی می‌آزماید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-medicine.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-medicine.md
 #, markdown-text
@@ -99,13 +143,19 @@ msgid ""
 "**Broader topics:** [Applied sciences](wiki-applied-sciences.md) · "
 "[Biology](wiki-biology.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [علوم کاربردی](wiki-applied-sciences.md) · "
+"[زیست‌شناسی](wiki-biology.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-medicine.md
 #, markdown-text
 msgid "**Narrower topics:** [Public health](wiki-public-health.md)"
-msgstr ""
+msgstr "**موضوع‌های جزئی‌تر:** [بهداشت عمومی](wiki-public-health.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-medicine.md
 #, markdown-text
@@ -113,13 +163,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/medicine)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/medicine)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-medicine.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-medicine.md
 #, markdown-text
@@ -127,7 +183,11 @@ msgid ""
 "[Medicine on Wikipedia](https://en.wikipedia.org/wiki/Medicine): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Medicine» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Medicine): "
+"مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-medicine.md
 #, markdown-text
@@ -135,3 +195,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

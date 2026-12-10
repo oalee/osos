@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-democracy.md
 #, markdown-text, no-wrap
 msgid "Democracy"
-msgstr ""
+msgstr "دموکراسی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-democracy.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "they choose.** This page quotes Wikipedia's summary, gives a plain version "
 "and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**حکومتی که در آن مردم، مستقیم یا از راه نمایندگانی که برمی‌گزینند، حکومت "
+"می‌کنند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و "
+"نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-democracy.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-democracy.md
@@ -42,7 +51,13 @@ msgid ""
 "rulers are elected through competitive elections, while broader definitions "
 "also link democracy to guarantees of civil liberties and human rights.\n"
 msgstr ""
+"> Democracy is a form of government in which political power is vested in "
+"the people of a certain state. Under a narrow definition of democracy, "
+"rulers are elected through competitive elections, while broader definitions "
+"also link democracy to guarantees of civil liberties and human rights.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-democracy.md
 #, markdown-text, no-wrap
@@ -56,13 +71,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Democracy»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390071068](https://en.wikipedia.org/w/index.php?title=Democracy&oldid=1390071068)"
+" (2026-12-07)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Democracy&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-democracy.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-democracy.md
 #, markdown-text, no-wrap
@@ -70,7 +97,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-democracy.md
 #, markdown-text
@@ -84,19 +115,34 @@ msgid ""
 "weakness is that citizens can be misled, for example by propaganda. OSOS "
 "records this as a 'bug' in democracy and links it to ideas that may help."
 msgstr ""
+"دموکراسی یا مردم‌سالاری یعنی حکومت مردم. در یک مردم‌سالاری قدرت از آنِ "
+"شهروندان است. در معنای محدود یعنی رهبران در انتخاباتی آزاد برگزیده می‌شوند "
+"که در آن حزب‌های مختلف رقابت می‌کنند. در معنای گسترده‌تر یعنی حقوق و "
+"آزادی‌های مردم نیز پاس داشته می‌شود، مانند حق آزادانه سخن گفتن، گردهم آمدن و"
+" دسترسی به اطلاعات. مردم‌سالاری‌ها با هم فرق دارند: در بعضی مردم مستقیم "
+"درباره‌ی قانون‌ها رأی می‌دهند و در بیشتر آن‌ها نماینده برمی‌گزینند. ضعفی "
+"شناخته‌شده این است که شهروندان را می‌توان گمراه کرد، مثلاً با پروپاگاندا. "
+"اوسوس این را به‌عنوان یک «باگ» در مردم‌سالاری ثبت می‌کند و به ایده‌هایی که "
+"ممکن است کمک کنند پیوند می‌دهد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-democracy.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-democracy.md
 #, markdown-text
 msgid "**Broader topics:** [Political science](wiki-political-science.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علوم سیاسی](wiki-political-science.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-democracy.md
 #, markdown-text
@@ -104,7 +150,11 @@ msgid ""
 "**Narrower topics:** [Civic education](wiki-civic-education.md) · "
 "[Deliberative democracy](wiki-deliberative-democracy.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [آموزش مدنی](wiki-civic-education.md) · [مردم‌سالاری "
+"مشورتی](wiki-deliberative-democracy.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-democracy.md
 #, markdown-text
@@ -112,7 +162,11 @@ msgid ""
 "**Bugs:** [People can be manipulated: propaganda "
 "works](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation)"
 msgstr ""
+"**باگ‌ها:** [مردم را می‌توان دست‌کاری کرد: پروپاگاندا اثر "
+"می‌کند](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-democracy.md
 #, markdown-text
@@ -121,7 +175,12 @@ msgid ""
 " legal text plus a plain "
 "version](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-008)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/I-008 یک قانون اساسی: متن حقوقیِ "
+"حرفه‌ای به‌همراه نسخه‌ی "
+"ساده](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-008)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-democracy.md
 #, markdown-text
@@ -129,13 +188,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/democracy)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/democracy)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-democracy.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-democracy.md
 #, markdown-text
@@ -143,15 +208,22 @@ msgid ""
 "[Democracy on Wikipedia](https://en.wikipedia.org/wiki/Democracy): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Democracy» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Democracy): مقاله‌ی کامل، منبع‌ها و "
+"صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-democracy.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/democracy/)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://plato.stanford.edu/entries/democracy/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-democracy.md
 #, markdown-text
@@ -159,3 +231,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

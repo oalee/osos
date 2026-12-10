@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-science-communication.md
 #, markdown-text, no-wrap
 msgid "Science communication"
-msgstr ""
+msgstr "ارتباط علمی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science-communication.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "use it.** This page quotes Wikipedia's summary, gives a plain version and "
 "shows where the topic connects to OSOS.\n"
 msgstr ""
+"**توضیح علم برای کسانی بیرون از آن رشته تا بتوانند آن را بفهمند و به کار "
+"ببرند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و "
+"نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science-communication.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-science-communication.md
@@ -51,7 +60,22 @@ msgid ""
 "different stakeholders in public policy, industry, and civil society with "
 "trust-building playing a central role in this process.\n"
 msgstr ""
+"> Science communication encompasses a wide range of activities that connect "
+"science and society. Common goals of science communication include informing"
+" non-experts about scientific findings, raising the public awareness of and "
+"interest in science, influencing people's attitudes and behaviors, informing"
+" public policy, and engaging with diverse communities to address societal "
+"problems. The term \"science communication\" generally refers to settings in"
+" which audiences are not experts on the scientific topic being discussed "
+"(outreach), though some authors categorize expert-to-expert communication as"
+" a type of science communication. Examples of outreach include science "
+"journalism and health communication. Since science has political, moral, and"
+" legal implications, science communication can help bridge gaps between "
+"different stakeholders in public policy, industry, and civil society with "
+"trust-building playing a central role in this process.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science-communication.md
 #, markdown-text, no-wrap
@@ -65,13 +89,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Science communication»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1388631013](https://en.wikipedia.org/w/index.php?title=Science_communication&oldid=1388631013)"
+" (2026-11-29)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Science_communication&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science-communication.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science-communication.md
 #, markdown-text, no-wrap
@@ -79,7 +115,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science-communication.md
 #, markdown-text
@@ -88,13 +128,20 @@ msgid ""
 "through articles, talks, videos, museums and more, so that they can "
 "understand it, use it and take part in discussions about it."
 msgstr ""
+"ارتباط علمی توضیح دادن علم برای کسانی بیرون از آن رشته است، با مقاله، "
+"سخنرانی، ویدیو، موزه و جز آن، تا بتوانند آن را بفهمند، به کار ببرند و در "
+"گفت‌وگوها درباره‌اش شرکت کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science-communication.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
 #, markdown-text
@@ -102,7 +149,11 @@ msgid ""
 "**Broader topics:** [Communication studies](wiki-communication-studies.md) ·"
 " [Science](wiki-science.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [مطالعات ارتباطی](wiki-communication-studies.md) · "
+"[علم](wiki-science.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
 #, markdown-text
@@ -114,7 +165,16 @@ msgid ""
 "explanations with "
 "AI](https://ososcience.duckdns.org/explore/#/map?focus=video-explanations)"
 msgstr ""
+"**پروژه‌ها:** [توضیح "
+"پروپاگاندا](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
+"propaganda) · [بستر "
+"اوسوس](https://ososcience.duckdns.org/explore/#/map?focus=osos) · [ویدیوهای "
+"توضیحی با هوش "
+"مصنوعی](https://ososcience.duckdns.org/explore/#/map?focus=video-"
+"explanations)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
 #, markdown-text
@@ -123,7 +183,12 @@ msgid ""
 "Wikipedia](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wiki-"
 "import)"
 msgstr ""
+"**طرح‌های پیشنهادی:** [وارد کردن دانش علمی از "
+"ویکی‌پدیا](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wiki-"
+"import)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
 #, markdown-text
@@ -135,7 +200,14 @@ msgid ""
 "map and education are "
 "populated](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-016)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/D-022 از مبانی توضیح بده: علم، علم "
+"باز، منبع باز، سپس هر "
+"دو](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-022) · "
+"[osos/I-016 ویکی را با دانش علمی ویکی‌پدیا پر کنیم، تا نقشه و آموزش پر "
+"شوند](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-016)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
 #, markdown-text
@@ -144,13 +216,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/science-"
 "communication)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/science-"
+"communication)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science-communication.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
 #, markdown-text
@@ -159,14 +238,21 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Science_communication): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Science communication» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Science_communication): مقاله‌ی کامل،"
+" منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS definition](https://doi.org/10.1177/09636625030122004)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://doi.org/10.1177/09636625030122004)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
 #, markdown-text
@@ -174,7 +260,11 @@ msgid ""
 "Zhu et al. (2025): [Paper2Video: Automatic Video Generation from Scientific "
 "Papers](https://arxiv.org/abs/2510.05096)"
 msgstr ""
+"ژو و همکاران (2025): [Paper2Video: Automatic Video Generation from "
+"Scientific Papers](https://arxiv.org/abs/2510.05096)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
 #, markdown-text
@@ -183,7 +273,12 @@ msgid ""
 "Explanations for LLM Theorem "
 "Understanding](https://aclanthology.org/2025.acl-long.332)"
 msgstr ""
+"کو و همکاران (2025): [TheoremExplainAgent: Towards Video-based Multimodal "
+"Explanations for LLM Theorem "
+"Understanding](https://aclanthology.org/2025.acl-long.332)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science-communication.md
 #, markdown-text
@@ -191,3 +286,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

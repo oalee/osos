@@ -2,7 +2,8 @@
 // /decisions/ is the index of records (docs/UX.md M2): short intro, search and filters, one compact row per record linking its own page.
 // Works without scripts (every record is listed with a link). Old anchors (#d-012) are sent to the record page by a small script.
 import Base from '../../../layouts/Base.astro';
-import { recordList, recHref, byId, LANGS, pageTitle } from '../../../lib/data.mjs';
+import { recordList, recHref, byId, LANGS, pageTitle, recBlocksFa } from '../../../lib/data.mjs';
+import { textOf } from '../../../lib/mdast.mjs';
 import { ui } from '../../../lib/ui.mjs';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props;
@@ -17,6 +18,18 @@ const statuses = [...new Set(recordList.map((r) => r.status))].sort();
 const anchorMap = Object.fromEntries(recordList.map((r) => [r.anchor, recHref(r.id, lang)]));
 const nTech = recordList.filter((r) => r.audience === 'technical').length;
 const title = pageTitle('decisions', lang);
+// Farsi record title and one-line summary come from the Farsi decisions tree (site/decisions.md + locales/fa PO); English stays where untranslated.
+const hasFa = (t) => /[\u0600-\u06FF]/.test(t || '');
+const faRow = (r) => {
+  const bl = fa ? recBlocksFa.get(r.anchor) : null;
+  if (!bl) return { title: r.title, summary: r.summary, rtl: false };
+  const paras = bl.filter((b) => b.type === 'paragraph');
+  const tp = paras.find((p) => p.children?.length === 1 && p.children[0].type === 'strong');
+  const ip = paras.find((p) => p.children?.[0]?.type === 'inlineCode');
+  const t = tp ? textOf(tp).trim() : '';
+  const sm = ip ? textOf({ children: ip.children.slice(1) }).replace(/^\s*·\s*(?:audience|مخاطب):\s*[^\s·]+\s*·?\s*/, '').trim() : '';
+  return { title: hasFa(t) ? t : r.title, summary: hasFa(sm) ? sm : r.summary, rtl: hasFa(t) || hasFa(sm), tfa: hasFa(t), sfa: hasFa(sm) };
+};
 ---
 <Base title={title} lang={lang} desc={X.intro.slice(0, 160)} place="records" slug="decisions" path="/decisions/">
   <main id="main" data-pagefind-body>
@@ -42,11 +55,11 @@ const title = pageTitle('decisions', lang);
     {scopes.map((s) => <section class="ixgrp" id={`project-${s}`} data-scope-sec={s}>
       <h2>{scopeTitle(s)}</h2>
       <ul class="ixlist">
-        {recordList.filter((r) => r.scope === s).map((r) => <li class="ixrow" data-aud={r.audience} data-kind={r.letter} data-status={r.status} data-scope={r.scope} data-q={norm(`${r.id} ${r.display_id} ${r.title} ${r.summary}`)}>
-          <a href={recHref(r.id, lang)}><span class="rid" dir="ltr">{r.id.split('/')[1]}</span> <b>{r.title}</b></a>
+        {recordList.filter((r) => r.scope === s).map((r0) => { const r = { ...r0, ...faRow(r0) }; return <li class="ixrow" data-aud={r.audience} data-kind={r.letter} data-status={r.status} data-scope={r.scope} data-q={norm(`${r.id} ${r.display_id} ${r0.title} ${r0.summary} ${r.title} ${r.summary}`)}>
+          <a href={recHref(r.id, lang)}><span class="rid" dir="ltr">{r.id.split('/')[1]}</span> <b lang={r.tfa ? 'fa' : undefined} dir={r.tfa ? 'rtl' : undefined}>{r.title}</b></a>
           <span class="ixm"><span class={`rbadge ${/^(accepted|answered|done|decided)/.test(r.status) ? 'ok' : /^(open|proposed|drafted)/.test(r.status) ? 'open' : 'other'}`}>{r.status}</span> <span class="more"><time datetime={r.date}>{r.date}</time></span>{r.audience === 'technical' && <span class="abadge technical">{R.aud.technical}</span>}</span>
-          <span class="ixs more">{r.summary}</span>
-        </li>)}
+          <span class="ixs more" lang={r.sfa ? 'fa' : undefined} dir={r.sfa ? 'rtl' : undefined} style={r.sfa ? 'display:block;text-align:right' : ''}>{r.summary}</span>
+        </li>; })}
       </ul>
     </section>)}
     <p class="more" id="ixnone" hidden>{X.none}</p>

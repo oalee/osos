@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-epistemology.md
 #, markdown-text, no-wrap
 msgid "Epistemology"
-msgstr ""
+msgstr "معرفت‌شناسی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-epistemology.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 " can be justified.** This page quotes Wikipedia's summary, gives a plain "
 "version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**بخشی از فلسفه که دانش را مطالعه می‌کند: اینکه چیست و یک باور چگونه "
+"می‌تواند موجه شود.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده "
+"می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-epistemology.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-epistemology.md
@@ -46,7 +55,17 @@ msgid ""
 "discover how knowledge arises, they investigate sources of justification, "
 "such as perception, introspection, memory, reason, and testimony.\n"
 msgstr ""
+"> Epistemology is the branch of philosophy that examines the nature, origin,"
+" and limits of knowledge. Also called the theory of knowledge, it explores "
+"different types of knowledge, such as propositional knowledge about facts, "
+"practical knowledge in the form of skills, and knowledge by acquaintance as "
+"a familiarity through experience. Epistemologists study the concepts of "
+"belief, truth, and justification to understand the nature of knowledge. To "
+"discover how knowledge arises, they investigate sources of justification, "
+"such as perception, introspection, memory, reason, and testimony.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-epistemology.md
 #, markdown-text, no-wrap
@@ -60,13 +79,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Epistemology»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1386559227](https://en.wikipedia.org/w/index.php?title=Epistemology&oldid=1386559227)"
+" (2026-11-19)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Epistemology&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-epistemology.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-epistemology.md
 #, markdown-text, no-wrap
@@ -74,7 +105,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-epistemology.md
 #, markdown-text
@@ -83,19 +118,28 @@ msgid ""
 "means to know something, how we can justify our beliefs, and where knowledge"
 " comes from, such as experience, reasoning or other people's testimony."
 msgstr ""
+"معرفت‌شناسی بخشی از فلسفه است که درباره‌ی دانش می‌پرسد: دانستن چیزی یعنی چه،"
+" چگونه می‌توانیم باورهایمان را موجه کنیم و دانش از کجا می‌آید، مثلاً از "
+"تجربه، استدلال یا گواهیِ دیگران."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-epistemology.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-epistemology.md
 #, markdown-text
 msgid "**Broader topics:** [Philosophy](wiki-philosophy.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [فلسفه](wiki-philosophy.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-epistemology.md
 #, markdown-text
@@ -103,13 +147,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/epistemology)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/epistemology)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-epistemology.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-epistemology.md
 #, markdown-text
@@ -117,7 +167,12 @@ msgid ""
 "[Epistemology on Wikipedia](https://en.wikipedia.org/wiki/Epistemology): the"
 " full article, its sources and its talk page"
 msgstr ""
+"[«Epistemology» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Epistemology): مقاله‌ی کامل، منبع‌ها "
+"و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-epistemology.md
 #, markdown-text
@@ -125,3 +180,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text, no-wrap
 msgid "Social network analysis"
-msgstr ""
+msgstr "تحلیل شبکه اجتماعی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 " page quotes Wikipedia's summary, gives a plain version and shows where the "
 "topic connects to OSOS.\n"
 msgstr ""
+"**مطالعه‌ی الگوی پیوندهای میان مردم یا گروه‌ها به‌صورت شبکه.** این صفحه "
+"خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع"
+" کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-social-network-analysis.md
@@ -51,7 +60,22 @@ msgid ""
 "varying the visual representation of their nodes and edges to reflect "
 "attributes of interest.\n"
 msgstr ""
+"> Social network analysis (SNA) is the process of investigating social "
+"structures through the use of networks and graph theory. It characterizes "
+"networked structures in terms of nodes and the ties, edges, or links that "
+"connect them. Examples of social structures commonly visualized through "
+"social network analysis include social media networks, meme proliferation, "
+"information circulation, friendship and acquaintance networks, business "
+"networks, knowledge networks, difficult working relationships, collaboration"
+" graphs, kinship, disease transmission, and sexual relationships. These "
+"networks are often visualized through sociograms in which nodes are "
+"represented as points and ties are represented as lines. These "
+"visualizations provide a means of qualitatively assessing networks by "
+"varying the visual representation of their nodes and edges to reflect "
+"attributes of interest.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text, no-wrap
@@ -65,13 +89,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Social network analysis»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390526187](https://en.wikipedia.org/w/index.php?title=Social_network_analysis&oldid=1390526187)"
+" (2026-12-09)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Social_network_analysis&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text, no-wrap
@@ -79,7 +115,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text
@@ -88,13 +128,20 @@ msgid ""
 "or groups, drawn as networks of points and links. It shows who is central, "
 "which groups form, and how information spreads."
 msgstr ""
+"تحلیل شبکه‌ی اجتماعی الگوی پیوندهای میان مردم یا گروه‌ها را مطالعه می‌کند که"
+" به‌صورت شبکه‌ای از نقطه‌ها و پیوندها کشیده می‌شود. نشان می‌دهد چه کسی مرکزی"
+" است، چه گروه‌هایی شکل می‌گیرند و اطلاعات چگونه پخش می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text
@@ -102,7 +149,11 @@ msgid ""
 "**Broader topics:** [Computational social science](wiki-computational-"
 "social-science.md) · [Sociology](wiki-sociology.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [علوم اجتماعی محاسباتی](wiki-computational-social-"
+"science.md) · [جامعه‌شناسی](wiki-sociology.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text
@@ -111,7 +162,12 @@ msgid ""
 "dataset](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
 "research-methodology)"
 msgstr ""
+"**طرح‌های پیشنهادی:** [روش‌شناسی پژوهش برای مجموعه‌داده‌ی «زن زندگی "
+"آزادی»](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
+"research-methodology)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text
@@ -120,13 +176,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/social-"
 "network-analysis)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/social-"
+"network-analysis)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text
@@ -135,14 +198,21 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Social_network_analysis): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Social network analysis» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Social_network_analysis): مقاله‌ی "
+"کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS definition](https://doi.org/10.1017/CBO9780511815478)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://doi.org/10.1017/CBO9780511815478)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text
@@ -151,7 +221,11 @@ msgid ""
 "case of 2013 presidential "
 "election](https://doi.org/10.1177/2053951719835232)"
 msgstr ""
+"خضرایی (2019): [Mapping the political landscape of Persian Twitter: The case"
+" of 2013 presidential election](https://doi.org/10.1177/2053951719835232)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-network-analysis.md
 #, markdown-text
@@ -159,3 +233,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

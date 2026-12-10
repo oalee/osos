@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-evidence.md
 #, markdown-text, no-wrap
 msgid "Evidence"
-msgstr ""
+msgstr "گواه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-evidence.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 " Wikipedia's summary, gives a plain version and shows where the topic "
 "connects to OSOS.\n"
 msgstr ""
+"**اطلاعاتی که باور کردن یک ادعا را کم‌وبیش موجه می‌کند.** این صفحه خلاصه‌ی "
+"ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به "
+"اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-evidence.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-evidence.md
@@ -41,7 +50,12 @@ msgid ""
 " understood as an indication that the proposition is true. The exact "
 "definition and role of evidence vary across different fields.\n"
 msgstr ""
+"> Evidence for a proposition is what supports the proposition. It is usually"
+" understood as an indication that the proposition is true. The exact "
+"definition and role of evidence vary across different fields.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-evidence.md
 #, markdown-text, no-wrap
@@ -55,13 +69,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Evidence»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1386588677](https://en.wikipedia.org/w/index.php?title=Evidence&oldid=1386588677)"
+" (2026-11-19)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Evidence&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-evidence.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-evidence.md
 #, markdown-text, no-wrap
@@ -69,7 +95,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-evidence.md
 #, markdown-text
@@ -78,19 +108,28 @@ msgid ""
 "observations, measurements, documents or testimony. Good reasoning means "
 "believing claims in proportion to the evidence for them."
 msgstr ""
+"گواه (شواهد) هر چیزی است که باورپذیری یک ادعا را کم یا زیاد می‌کند، مانند "
+"مشاهده‌ها، اندازه‌گیری‌ها، سند‌ها یا شهادت. استدلال خوب یعنی ادعاها را "
+"به‌اندازه‌ی گواهی که برایشان هست باور کنیم."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-evidence.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-evidence.md
 #, markdown-text
 msgid "**Broader topics:** [Scientific method](wiki-scientific-method.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [روش علمی](wiki-scientific-method.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-evidence.md
 #, markdown-text
@@ -98,13 +137,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/evidence)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/evidence)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-evidence.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-evidence.md
 #, markdown-text
@@ -112,15 +157,21 @@ msgid ""
 "[Evidence on Wikipedia](https://en.wikipedia.org/wiki/Evidence): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Evidence» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Evidence): "
+"مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-evidence.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/evidence/)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://plato.stanford.edu/entries/evidence/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-evidence.md
 #, markdown-text
@@ -128,3 +179,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

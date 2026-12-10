@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-humanities.md
 #, markdown-text, no-wrap
 msgid "Humanities"
-msgstr ""
+msgstr "علوم انسانی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-humanities.md
 #, markdown-text, no-wrap
@@ -27,12 +31,17 @@ msgid ""
 "Wikipedia's summary, gives a plain version and shows where the topic "
 "connects to OSOS.\n"
 msgstr ""
+"**مطالعه‌ی فرهنگ انسانی، مانند تاریخ، زبان‌ها، فلسفه و هنرها، بیشتر با تفسیر"
+" و تحلیل انتقادی.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده "
+"می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-humanities.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-humanities.md
@@ -50,7 +59,20 @@ msgid ""
 "significant historical element—as distinguished from the mainly empirical "
 "approaches of science.\n"
 msgstr ""
+"> Humanities are academic disciplines that study aspects of human society "
+"and culture, including certain fundamental questions asked by humans. During"
+" the Renaissance, the term \"humanities\" referred to the study of classical"
+" literature and language, as opposed to the study of religion or the concept"
+" of \"divinity\". The study of the humanities was a key part of the secular "
+"curriculum in universities at the time. Today, the humanities are more "
+"frequently defined as any fields of study outside of natural sciences, "
+"social sciences, formal sciences, and applied sciences. They use methods "
+"that are primarily critical, speculative, or interpretative and have a "
+"significant historical element—as distinguished from the mainly empirical "
+"approaches of science.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-humanities.md
 #, markdown-text, no-wrap
@@ -64,13 +86,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Humanities»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1385403767](https://en.wikipedia.org/w/index.php?title=Humanities&oldid=1385403767)"
+" (2026-11-13)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Humanities&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-humanities.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-humanities.md
 #, markdown-text, no-wrap
@@ -78,7 +112,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-humanities.md
 #, markdown-text
@@ -88,13 +126,21 @@ msgid ""
 " and arguing about sources, rather than by experiments. They ask what people"
 " have thought and made, and what it means."
 msgstr ""
+"علوم انسانی فرهنگ انسانی را مطالعه می‌کنند: تاریخ، زبان‌ها، ادبیات، فلسفه، "
+"دین و هنرها. بیشتر با خواندن، تفسیر کردن و بحث درباره‌ی منبع‌ها کار می‌کنند،"
+" نه با آزمایش. می‌پرسند مردم چه اندیشیده‌اند و چه ساخته‌اند و این چه معنایی "
+"دارد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-humanities.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-humanities.md
 #, markdown-text
@@ -102,7 +148,11 @@ msgid ""
 "**Narrower topics:** [History](wiki-history.md) · [Law](wiki-law.md) · "
 "[Linguistics](wiki-linguistics.md) · [Philosophy](wiki-philosophy.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [تاریخ](wiki-history.md) · [قانون](wiki-law.md) · "
+"[زبان‌شناسی](wiki-linguistics.md) · [فلسفه](wiki-philosophy.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-humanities.md
 #, markdown-text
@@ -110,13 +160,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/humanities)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/humanities)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-humanities.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-humanities.md
 #, markdown-text
@@ -124,7 +180,12 @@ msgid ""
 "[Humanities on Wikipedia](https://en.wikipedia.org/wiki/Humanities): the "
 "full article, its sources and its talk page"
 msgstr ""
+"[«Humanities» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Humanities): مقاله‌ی کامل، منبع‌ها و "
+"صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-humanities.md
 #, markdown-text
@@ -132,3 +193,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

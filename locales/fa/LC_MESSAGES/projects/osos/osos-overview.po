@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 02:10+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -13,14 +13,13 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: projects/osos/osos-overview.md
-#, fuzzy, no-wrap
-#| msgid "Project #0: OSOS, the platform"
+#, no-wrap
 msgid "OSOS, the platform"
-msgstr "پروژه‌ی شماره‌ی ۰: اوسوس، خود بستر"
+msgstr "اوسوس، بستر"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -35,23 +34,18 @@ msgstr ""
 "data.md) · [پرسش‌ها و تصمیم‌ها](../../decisions.md#project-osos) · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-overview.md
-#, fuzzy
-#| msgid ""
-#| "**One-liner.** OSOS is a platform where research is written, reviewed, "
-#| "explained and reproduced in the open, assembled from existing open-source "
-#| "tools rather than built from scratch.\n"
 msgid ""
 "OSOS is a platform where research is written, reviewed, explained and "
 "reproduced in the open, assembled from existing open-source tools rather "
 "than built from scratch."
 msgstr ""
-"**خلاصه‌ی یک‌خطی.** اوسوس (OSOS) بستری است که در آن پژوهش در برابر چشم همه "
-"نوشته، بازبینی، توضیح داده و بازتولید می‌شود، و از ابزارهای متن‌باز (open-"
-"source) موجود سر هم شده است، نه اینکه از صفر ساخته شود.\n"
+"اوسوس بستری است که در آن پژوهش در برابر چشم همه نوشته، بازبینی، توضیح داده و"
+" بازتولید می‌شود. این بستر از ابزارهای متن‌باز موجود سر هم شده است، نه اینکه"
+" از صفر ساخته شود."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -66,61 +60,75 @@ msgstr ""
 " ثبت پژوهش به‌صورت باز، کیفیت آن را بهتر می‌کند و آن را برای مردم "
 "قابل‌فهم‌تر می‌سازد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/osos/osos-overview.md
 #, no-wrap
 msgid "What you will find"
-msgstr ""
+msgstr "چه چیزهایی پیدا می‌کنید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/osos/osos-overview.md
 msgid ""
 "[Explainer](osos-explainer.md): the plain-language version. Start here."
 msgstr ""
+"[توضیح ساده](osos-explainer.md): نسخه‌ی زبان ساده. از اینجا شروع کنید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/osos/osos-overview.md
 msgid "[Paper](osos-paper.md): the full write-up, with sources."
-msgstr ""
+msgstr "[مقاله](osos-paper.md): نوشته‌ی کامل، با منبع‌ها."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/osos/osos-overview.md
 msgid "[Method](osos-method.md): how the work is designed and tested."
-msgstr ""
+msgstr "[روش](osos-method.md): کار چگونه طراحی و آزموده می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/osos/osos-overview.md
 msgid "[Data & code](osos-data.md): what is published, and where."
-msgstr ""
+msgstr "[داده و کد](osos-data.md): چه چیزی و کجا منتشر شده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/osos/osos-overview.md
 msgid "[Process log](osos-process-log.md): what was done, step by step."
-msgstr ""
+msgstr "[گزارش فرایند](osos-process-log.md): چه کاری انجام شد، گام‌به‌گام."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-overview.md
 msgid ""
 "Every page carries its own history, which AI or person made it, the prompt "
 "and its review status."
 msgstr ""
+"هر صفحه تاریخچه‌ی خودش را دارد: کدام هوش مصنوعی یا چه کسی آن را ساخته، دستور"
+" داده‌شده و وضعیت بازبینی‌اش."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-overview.md
 #, no-wrap
 msgid "**Next:** [Explainer](osos-explainer.md)\n"
-msgstr ""
+msgstr "**بعدی:** [توضیح ساده](osos-explainer.md)\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-overview.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*Made with AI (model claude-sonnet-5-5) from [prompt "
-#| "03](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · not yet "
-#| "reviewed by a person · "
-#| "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
-#| "overview.md) · [AI provenance](provenance.md)*\n"
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-sonnet-5-5) from from [prompt "
 "31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
@@ -129,8 +137,8 @@ msgid ""
 "overview.md) · [AI provenance](provenance.md)*\n"
 msgstr ""
 "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور "
-"۰۳](/provenance/prompts/03-fill-osos-project-0-site-pages.md) · هنوز توسط "
-"انسان بازبینی نشده · "
+"۳۱](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
+"path-retire-tabs-learn-vision.md) · هنوز توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
 "overview.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
 

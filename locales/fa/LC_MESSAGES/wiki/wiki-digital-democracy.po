@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-digital-democracy.md
 #, markdown-text, no-wrap
 msgid "Digital democracy"
-msgstr ""
+msgstr "دموکراسی الکترونیکی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-digital-democracy.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "decisions.** This page quotes Wikipedia's summary, gives a plain version and"
 " shows where the topic connects to OSOS.\n"
 msgstr ""
+"**استفاده از ابزارهای دیجیتال برای مشارکت شهروندان در بحث‌ها و تصمیم‌های "
+"سیاسی.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و "
+"نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-digital-democracy.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-digital-democracy.md
@@ -47,7 +56,18 @@ msgid ""
 "e-government and applies ICT to help enhance the quality of voting services,"
 " public opinion polling and provide access to the broader populace.\n"
 msgstr ""
+"> E-democracy, also known as digital democracy or Internet democracy, uses "
+"information and communication technology (ICT) in political and governance "
+"processes. While associated with e-voting, e-democracy also expands to other"
+" levels of political discussion which include engagement between public "
+"organizations and people, offering information online to a wider audience "
+"and also facilitating political agendas online. The term is commonly "
+"attributed to digital activist Steven Clift. E-democracy closely follows "
+"e-government and applies ICT to help enhance the quality of voting services,"
+" public opinion polling and provide access to the broader populace.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-digital-democracy.md
 #, markdown-text, no-wrap
@@ -61,13 +81,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «E-democracy»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1388595290](https://en.wikipedia.org/w/index.php?title=E-democracy&oldid=1388595290)"
+" (2026-11-28)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=E-democracy&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-digital-democracy.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-digital-democracy.md
 #, markdown-text, no-wrap
@@ -75,7 +107,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-digital-democracy.md
 #, markdown-text
@@ -90,26 +126,45 @@ msgid ""
 " such as manipulation, unequal access to the internet, and surveillance in "
 "countries without free elections."
 msgstr ""
+"مردم‌سالاری دیجیتال، که مردم‌سالاری الکترونیکی هم نامیده می‌شود، از اینترنت "
+"و دیگر ابزارهای دیجیتال استفاده می‌کند تا مردم در سیاست مشارکت کنند. این "
+"چیزی بیش از رأی دادن برخط است. شامل این است که حکومت‌ها اطلاعات را آنلاین "
+"بگذارند، شهروندان در وب‌سایت‌ها درباره‌ی موضوع‌ها گفت‌وگو کنند و ایده "
+"پیشنهاد دهند، و نظرخواهی‌های برخطی که در آن‌ها مسئولان هم‌زمان نظر شمار "
+"زیادی از مردم را می‌شنوند. ابزارهایی مانند Pol.is به گروه‌های بزرگ کمک "
+"می‌کنند ببینند کجا توافق دارند. فرایند vTaiwan در تایوان نمونه‌ای شناخته‌شده"
+" است. مردم‌سالاری دیجیتال می‌تواند مشارکت را گسترده‌تر کند، اما با خطرهایی "
+"هم روبه‌روست، مانند دست‌کاری، دسترسی نابرابر به اینترنت و نظارت در کشورهایی "
+"که انتخابات آزاد ندارند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-digital-democracy.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-democracy.md
 #, markdown-text
 msgid ""
 "**Broader topics:** [Deliberative democracy](wiki-deliberative-democracy.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [مردم‌سالاری مشورتی](wiki-deliberative-democracy.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-democracy.md
 #, markdown-text
 msgid "**Narrower topics:** [Civic tech](wiki-civic-tech.md)"
-msgstr ""
+msgstr "**موضوع‌های جزئی‌تر:** [فناوری شهروندی](wiki-civic-tech.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-democracy.md
 #, markdown-text
@@ -118,7 +173,13 @@ msgid ""
 "study](https://ososcience.duckdns.org/explore/#/map?focus=proposal/digital-"
 "democracy-iran)"
 msgstr ""
+"**طرح‌های پیشنهادی:** [مردم‌سالاری دیجیتال زیر دیکتاتوری: ایران به‌عنوان "
+"مطالعه‌ی "
+"موردی](https://ososcience.duckdns.org/explore/#/map?focus=proposal/digital-"
+"democracy-iran)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-democracy.md
 #, markdown-text
@@ -126,7 +187,11 @@ msgid ""
 "**Bugs:** [People can be manipulated: propaganda "
 "works](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation)"
 msgstr ""
+"**باگ‌ها:** [مردم را می‌توان دست‌کاری کرد: پروپاگاندا اثر "
+"می‌کند](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-democracy.md
 #, markdown-text
@@ -136,7 +201,13 @@ msgid ""
 "· [vTaiwan "
 "(Taiwan)](https://ososcience.duckdns.org/explore/#/map?focus=case/vtaiwan)"
 msgstr ""
+"**مطالعه‌های موردی:** [ایران: مردم‌سالاری دیجیتال زیر "
+"دیکتاتوری](https://ososcience.duckdns.org/explore/#/map?focus=case/iran) · "
+"[vTaiwan "
+"(تایوان)](https://ososcience.duckdns.org/explore/#/map?focus=case/vtaiwan)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-democracy.md
 #, markdown-text
@@ -149,7 +220,16 @@ msgid ""
 "[osos/I-015 Digital democracy research under dictatorships, with Iran as a "
 "case study](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-015)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/I-007 دموکراسی دیجیتال مشورتی: پژوهش "
+"و توسعه](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-007) · "
+"[osos/I-009 رسانه‌ی اجتماعی دموکراتیک، رتبه‌بندی‌شده برای راه‌حل‌های مدنی و "
+"نقطه‌های "
+"مشترک](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-009) · "
+"[osos/I-015 پژوهش دموکراسی دیجیتال زیر دیکتاتوری، با ایران به‌عنوان مطالعه‌ی"
+" موردی](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-015)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-democracy.md
 #, markdown-text
@@ -158,13 +238,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/digital-"
 "democracy)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/digital-"
+"democracy)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-digital-democracy.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-democracy.md
 #, markdown-text
@@ -172,7 +259,12 @@ msgid ""
 "[E-democracy on Wikipedia](https://en.wikipedia.org/wiki/E-democracy): the "
 "full article, its sources and its talk page"
 msgstr ""
+"[«E-democracy» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/E-democracy): مقاله‌ی کامل، منبع‌ها و"
+" صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-democracy.md
 #, markdown-text
@@ -180,7 +272,11 @@ msgid ""
 "Hsiao et al. (2018): [vTaiwan: An Empirical Study of Open Consultation "
 "Process in Taiwan](https://doi.org/10.31235/osf.io/xyhft)"
 msgstr ""
+"هسیائو و همکاران (2018): [vTaiwan: An Empirical Study of Open Consultation "
+"Process in Taiwan](https://doi.org/10.31235/osf.io/xyhft)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-digital-democracy.md
 #, markdown-text
@@ -188,3 +284,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

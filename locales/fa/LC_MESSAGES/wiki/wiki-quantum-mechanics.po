@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-quantum-mechanics.md
 #, markdown-text, no-wrap
 msgid "Quantum mechanics"
-msgstr ""
+msgstr "مکانیک کوانتومی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-quantum-mechanics.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "smaller particles.** This page quotes Wikipedia's summary, gives a plain "
 "version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**نظریه‌ی فیزیکی‌ای که طبیعت را در مقیاس اتم‌ها و ذره‌های کوچک‌تر توصیف "
+"می‌کند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و "
+"نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-quantum-mechanics.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-quantum-mechanics.md
@@ -45,7 +54,16 @@ msgid ""
 "biology, quantum field theory, quantum technology, and quantum information "
 "science.\n"
 msgstr ""
+"> Quantum mechanics, also known as quantum physics, is the fundamental "
+"physical theory that describes the behavior of matter and of light; the "
+"behaviors it models typically occur at and below the scale of atoms, and "
+"have often been described as counterintuitive. Its concepts and methods have"
+" been applied across many disciplines, including quantum chemistry, quantum "
+"biology, quantum field theory, quantum technology, and quantum information "
+"science.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-quantum-mechanics.md
 #, markdown-text, no-wrap
@@ -59,13 +77,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Quantum mechanics»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390502194](https://en.wikipedia.org/w/index.php?title=Quantum_mechanics&oldid=1390502194)"
+" (2026-12-09)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Quantum_mechanics&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-quantum-mechanics.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-quantum-mechanics.md
 #, markdown-text, no-wrap
@@ -73,7 +103,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-quantum-mechanics.md
 #, markdown-text
@@ -83,19 +117,29 @@ msgid ""
 "energy comes in small packets and results can only be predicted as "
 "probabilities. It underlies modern electronics and lasers."
 msgstr ""
+"مکانیک کوانتومی فیزیک چیزهای بسیار کوچک مانند اتم‌ها، الکترون‌ها و نور است. "
+"در آن مقیاس طبیعت به شیوه‌های شگفت‌آوری رفتار می‌کند: انرژی به بسته‌های کوچک"
+" می‌آید و نتیجه‌ها را فقط به‌صورت احتمال می‌توان پیش‌بینی کرد. زیربنای "
+"الکترونیک مدرن و لیزرهاست."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-quantum-mechanics.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-quantum-mechanics.md
 #, markdown-text
 msgid "**Broader topics:** [Physics](wiki-physics.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [فیزیک](wiki-physics.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-quantum-mechanics.md
 #, markdown-text
@@ -104,13 +148,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/quantum-"
 "mechanics)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/quantum-"
+"mechanics)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-quantum-mechanics.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-quantum-mechanics.md
 #, markdown-text
@@ -119,7 +170,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Quantum_mechanics): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Quantum mechanics» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Quantum_mechanics): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-quantum-mechanics.md
 #, markdown-text
@@ -127,3 +183,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

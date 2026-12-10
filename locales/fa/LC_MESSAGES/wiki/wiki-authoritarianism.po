@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-authoritarianism.md
 #, markdown-text, no-wrap
 msgid "Authoritarianism"
-msgstr ""
+msgstr "اقتدارگرایی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-authoritarianism.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "limits political freedom.** This page quotes Wikipedia's summary, gives a "
 "plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**حکومت یک رهبر یا گروهی کوچک که در برابر مردم پاسخگو نیست و آزادی سیاسی را "
+"محدود می‌کند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده "
+"می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-authoritarianism.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-authoritarianism.md
@@ -47,7 +56,18 @@ msgid ""
 "been characterized as \"hybrid democracies\", \"hybrid regimes\" or "
 "\"competitive authoritarian\" states.\n"
 msgstr ""
+"> Authoritarianism is a political system characterized by the rejection of "
+"political plurality, the use of strong central power to preserve the "
+"political status quo, and reductions in democracy, separation of powers, "
+"civil liberties, and the rule of law. Authoritarian regimes may be either "
+"autocratic or oligarchic and may be based upon the rule of a party, the "
+"military, or the concentration of power in a single person. States that have"
+" a blurred boundary between democracy and authoritarianism have sometimes "
+"been characterized as \"hybrid democracies\", \"hybrid regimes\" or "
+"\"competitive authoritarian\" states.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-authoritarianism.md
 #, markdown-text, no-wrap
@@ -61,13 +81,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Authoritarianism»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390063678](https://en.wikipedia.org/w/index.php?title=Authoritarianism&oldid=1390063678)"
+" (2026-12-07)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Authoritarianism&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-authoritarianism.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-authoritarianism.md
 #, markdown-text, no-wrap
@@ -75,7 +107,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-authoritarianism.md
 #, markdown-text
@@ -85,19 +121,28 @@ msgid ""
 "limited, elections, if held, are not free, and opponents are often "
 "repressed."
 msgstr ""
+"اقتدارگرایی شکلی از حکومت است که در آن یک رهبر یا گروهی کوچک بدون پاسخگویی "
+"در برابر مردم قدرت را در دست دارد. آزادی‌های سیاسی محدود است، انتخابات اگر "
+"برگزار شود آزاد نیست و مخالفان اغلب سرکوب می‌شوند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-authoritarianism.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-authoritarianism.md
 #, markdown-text
 msgid "**Broader topics:** [Political science](wiki-political-science.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علوم سیاسی](wiki-political-science.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-authoritarianism.md
 #, markdown-text
@@ -105,7 +150,11 @@ msgid ""
 "**Narrower topics:** [Digital authoritarianism](wiki-digital-"
 "authoritarianism.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [اقتدارگرایی دیجیتال](wiki-digital-"
+"authoritarianism.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-authoritarianism.md
 #, markdown-text
@@ -114,7 +163,12 @@ msgid ""
 "under dictatorships, with Iran as a case "
 "study](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-015)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/I-015 پژوهش دموکراسی دیجیتال زیر "
+"دیکتاتوری، با ایران به‌عنوان مطالعه‌ی "
+"موردی](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-015)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-authoritarianism.md
 #, markdown-text
@@ -122,13 +176,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/authoritarianism)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/authoritarianism)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-authoritarianism.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-authoritarianism.md
 #, markdown-text
@@ -137,7 +197,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Authoritarianism): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Authoritarianism» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Authoritarianism): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-authoritarianism.md
 #, markdown-text
@@ -145,3 +210,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

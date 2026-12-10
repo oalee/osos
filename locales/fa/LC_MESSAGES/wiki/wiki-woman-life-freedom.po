@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text, no-wrap
 msgid "Woman Life Freedom movement"
-msgstr ""
+msgstr "خیزش ۱۴۰۱ ایران"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text, no-wrap
@@ -27,12 +31,18 @@ msgid ""
 "Wikipedia's summary, gives a plain version and shows where the topic "
 "connects to OSOS.\n"
 msgstr ""
+"**جنبش اعتراضی در ایران که در شهریور ۱۴۰۱ (سپتامبر ۲۰۲۲) پس از مرگ مهسا "
+"(ژینا) امینی در بازداشت گشت ارشاد آغاز شد.** این صفحه خلاصه‌ی ویکی‌پدیا را "
+"نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند "
+"می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-woman-life-freedom.md
@@ -46,7 +56,16 @@ msgid ""
 " the country had seen before\", the \"biggest challenge\" to the government,"
 " and \"most widespread revolt\" since the Islamic Revolution in 1979.\n"
 msgstr ""
+"> Civil unrest and protests against the government of the Islamic Republic "
+"of Iran associated with the death in police custody of Mahsa Amini began on "
+"16 September 2022 and carried on into 2023, but by spring 2023, the protests"
+" had largely subsided, ultimately leaving the political leadership unchanged"
+" and firmly entrenched in power. The protests were described as \"unlike any"
+" the country had seen before\", the \"biggest challenge\" to the government,"
+" and \"most widespread revolt\" since the Islamic Revolution in 1979.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text, no-wrap
@@ -60,13 +79,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Mahsa Amini protests»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1387323048](https://en.wikipedia.org/w/index.php?title=Mahsa_Amini_protests&oldid=1387323048)"
+" (2026-11-23)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Mahsa_Amini_protests&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text, no-wrap
@@ -74,7 +105,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text
@@ -84,13 +119,21 @@ msgid ""
 "Mahsa (Jina) Amini died in police custody. They continued into 2023, then "
 "largely died down; the government stayed in power."
 msgstr ""
+"اعتراض‌های مهسا امینی، که با شعار «زن، زندگی، آزادی» شناخته می‌شوند، اعتراض "
+"به حکومت ایران بودند که در شهریور ۱۴۰۱ (سپتامبر ۲۰۲۲) پس از مرگ مهسا (ژینا) "
+"امینی در بازداشت پلیس آغاز شدند. تا سال ۲۰۲۳ ادامه یافتند و سپس بیشتر فروکش "
+"کردند؛ حکومت بر سر قدرت ماند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text
@@ -98,7 +141,11 @@ msgid ""
 "**Broader topics:** [Iranian studies](wiki-iranian-studies.md) · [Social "
 "movements](wiki-social-movements.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [ایران‌شناسی](wiki-iranian-studies.md) · [جنبش "
+"اجتماعی](wiki-social-movements.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text
@@ -106,7 +153,11 @@ msgid ""
 "**Projects:** [Propaganda on Twitter around Woman Life "
 "Freedom](https://ososcience.duckdns.org/explore/#/map?focus=wlf-propaganda)"
 msgstr ""
+"**پروژه‌ها:** [پروپاگاندا در توییتر پیرامون «زن زندگی "
+"آزادی»](https://ososcience.duckdns.org/explore/#/map?focus=wlf-propaganda)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text
@@ -114,7 +165,11 @@ msgid ""
 "**Case studies:** [Iran: digital democracy under "
 "dictatorship](https://ososcience.duckdns.org/explore/#/map?focus=case/iran)"
 msgstr ""
+"**مطالعه‌های موردی:** [ایران: مردم‌سالاری دیجیتال زیر "
+"دیکتاتوری](https://ososcience.duckdns.org/explore/#/map?focus=case/iran)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text
@@ -123,13 +178,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/woman-"
 "life-freedom)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/woman-life-"
+"freedom)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text
@@ -138,7 +200,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Mahsa_Amini_protests): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Mahsa Amini protests» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Mahsa_Amini_protests): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text
@@ -146,7 +213,11 @@ msgid ""
 "Kermani (2023): [#MahsaAmini: Iranian Twitter Activism in Times of "
 "Computational Propaganda](https://doi.org/10.1080/14742837.2023.2180354)"
 msgstr ""
+"کرمانی (2023): [#MahsaAmini: Iranian Twitter Activism in Times of "
+"Computational Propaganda](https://doi.org/10.1080/14742837.2023.2180354)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-woman-life-freedom.md
 #, markdown-text
@@ -154,3 +225,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

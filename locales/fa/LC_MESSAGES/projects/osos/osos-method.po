@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 02:10+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -146,19 +146,16 @@ msgstr ""
 "[ ] ویرایشگر را با ورود ایمیلی میزبانی کنید، و ORCID را هم اگر گام ۱ تأیید "
 "کند کار می‌کند."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/osos/osos-method.md
-#, fuzzy
-#| msgid ""
-#| "[ ] Put project #0 (the design) and project #1 (the Woman Life Freedom "
-#| "propaganda paper) in it."
 msgid ""
 "[ ] Put the platform project (the design) and the propaganda study (the "
 "Woman Life Freedom paper) in it."
 msgstr ""
-"[ ] پروژه‌ی شماره‌ی ۰ (طراحی) و پروژه‌ی شماره‌ی ۱ (مقاله‌ی پروپاگاندای زن "
-"زندگی آزادی) را در آن بگذارید."
+"[ ] پروژه‌ی بستر (طراحی) و پژوهش پروپاگاندا (مقاله‌ی «زن زندگی آزادی») را در"
+" آن بگذارید."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '

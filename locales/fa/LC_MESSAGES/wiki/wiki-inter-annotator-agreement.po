@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text, no-wrap
 msgid "Inter-annotator agreement"
-msgstr ""
+msgstr "پایایی بین‌ارزیاب"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "would give.** This page quotes Wikipedia's summary, gives a plain version "
 "and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**اینکه برچسب‌زنان مستقل چند وقت یک برچسب یکسان می‌دهند، فراتر از آنچه تصادف"
+" می‌دهد.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و "
+"نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-inter-annotator-agreement.md
@@ -40,7 +49,11 @@ msgid ""
 "> In statistics, inter-rater reliability is the degree of agreement among "
 "independent observers who rate, code, or assess the same phenomenon.\n"
 msgstr ""
+"> In statistics, inter-rater reliability is the degree of agreement among "
+"independent observers who rate, code, or assess the same phenomenon.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text, no-wrap
@@ -54,13 +67,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Inter-rater reliability»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390318076](https://en.wikipedia.org/w/index.php?title=Inter-"
+"rater_reliability&oldid=1390318076) (2026-12-08)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Inter-"
+"rater_reliability&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ "
+"بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text, no-wrap
@@ -68,7 +93,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text
@@ -78,13 +107,20 @@ msgid ""
 "labels are consistent; low agreement suggests the task or the instructions "
 "are unclear."
 msgstr ""
+"پایایی بین‌ارزیاب اندازه می‌گیرد کسانی که چیزهای یکسان را برچسب می‌زنند یا "
+"نمره می‌دهند چند وقت با هم هم‌نظرند. توافق بالا نشان می‌دهد برچسب‌ها "
+"سازگارند. توافق پایین نشان می‌دهد کار یا دستورالعمل‌ها روشن نیستند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text
@@ -92,7 +128,11 @@ msgid ""
 "**Broader topics:** [Data annotation](wiki-data-annotation.md) · "
 "[Statistics](wiki-statistics.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [برچسب‌گذاری داده](wiki-data-annotation.md) · "
+"[آمار](wiki-statistics.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text
@@ -101,7 +141,12 @@ msgid ""
 "dataset](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
 "labelling)"
 msgstr ""
+"**طرح‌های پیشنهادی:** [برچسب‌گذاری مجموعه‌داده‌ی توییت‌های «زن زندگی "
+"آزادی»](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
+"labelling)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text
@@ -110,13 +155,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/inter-"
 "annotator-agreement)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/inter-"
+"annotator-agreement)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text
@@ -124,7 +176,12 @@ msgid ""
 "[Inter-rater reliability on Wikipedia](https://en.wikipedia.org/wiki/Inter-"
 "rater_reliability): the full article, its sources and its talk page"
 msgstr ""
+"[«Inter-rater reliability» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Inter-rater_reliability): مقاله‌ی "
+"کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text
@@ -132,7 +189,11 @@ msgid ""
 "Artstein and Poesio (2008): [Inter-Coder Agreement for Computational "
 "Linguistics](https://doi.org/10.1162/coli.07-034-R2)"
 msgstr ""
+"آرتشتاین و پوئزیو (2008): [Inter-Coder Agreement for Computational "
+"Linguistics](https://doi.org/10.1162/coli.07-034-R2)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-inter-annotator-agreement.md
 #, markdown-text
@@ -140,3 +201,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

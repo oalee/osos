@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:27+0000\n"
+"POT-Creation-Date: 2026-12-10 02:10+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -27,20 +27,17 @@ msgstr "چگونه کار می‌کند"
 msgid "The principles"
 msgstr "اصول"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: how-it-works.md
-#, fuzzy
-#| msgid ""
-#| "OSOS is built on open science, open source, radical transparency and "
-#| "accessibility. The [home page](index.md) explains these values. In short:"
 msgid ""
 "OSOS is built on open science, open source, radical transparency and "
 "accessibility. The [basics](what-is-science.md) explain these values. In "
 "short:"
 msgstr ""
 "اوسوس بر علم باز، منبع باز، شفافیت کامل و دسترس‌پذیری بنا شده است. این "
-"ارزش‌ها در [صفحه‌ی اصلی](index.md) توضیح داده شده‌اند. به‌اختصار:"
+"ارزش‌ها در [مبانی](what-is-science.md) توضیح داده شده‌اند. به‌اختصار:"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -154,16 +151,10 @@ msgstr ""
 msgid "| Language | A site setting: Farsi, English, more later |\n"
 msgstr "| زبان | یک تنظیم سایت: فارسی، انگلیسی، و بعداً زبان‌های بیشتر |\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: how-it-works.md
-#, fuzzy
-#| msgid ""
-#| "The levels come from a method, described on [how we choose "
-#| "levels](levels.md) (interim decision D-001, validation not yet done). A "
-#| "short summary exists for each level, rather than as a layer of its own. Each"
-#| " project page shows which cells exist and which are missing. Missing cells "
-#| "are where help is needed."
 msgid ""
 "The levels come from a method, described on [how audience levels are "
 "chosen](decisions.md#d-001) (interim decision D-001, validation not yet "
@@ -171,11 +162,11 @@ msgid ""
 "own. Each project page shows which cells exist and which are missing. "
 "Missing cells are where help is needed."
 msgstr ""
-"سطح‌ها از یک روش می‌آیند که در [چگونه سطح‌ها را برمی‌گزینیم](levels.md) شرح "
-"داده شده است (تصمیم موقت D-001، اعتبارسنجی هنوز انجام نشده). برای هر سطح یک "
-"خلاصه‌ی کوتاه هست، نه به‌عنوان یک لایه‌ی جدا. صفحه‌ی هر پروژه نشان می‌دهد "
-"کدام خانه‌ها وجود دارند و کدام ندارند. خانه‌های خالی جاهایی هستند که کمک "
-"لازم است."
+"سطح‌ها از یک روش می‌آیند که در [چگونه سطح‌های مخاطب انتخاب "
+"می‌شوند](decisions.md#d-001) شرح داده شده است (تصمیم موقت D-001؛ اعتبارسنجی "
+"هنوز انجام نشده). برای هر سطح یک خلاصه‌ی کوتاه هست، نه به‌عنوان یک لایه‌ی "
+"جدا. صفحه‌ی هر پروژه نشان می‌دهد کدام خانه‌ها وجود دارند و کدام ندارند. "
+"خانه‌های خالی جاهایی هستند که کمک لازم است."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -474,16 +465,10 @@ msgstr "بیشتر در [صفحه‌ی درباره‌ی اوسوس](about.md)."
 msgid "Connect your AI assistant"
 msgstr "اتصال دستیار هوش مصنوعی شما"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: how-it-works.md
-#, fuzzy
-#| msgid ""
-#| "OSOS has a read-only [Model Context "
-#| "Protocol](https://modelcontextprotocol.io) (MCP) server, so an AI assistant "
-#| "can search and read OSOS for you and give you links to the sources. It is "
-#| "available once switched on at **https://ososcience.duckdns.org/mcp**; until "
-#| "the address is routed, it does not answer yet."
 msgid ""
 "OSOS has a read-only [Model Context "
 "Protocol](https://modelcontextprotocol.io) (MCP) server, so an AI assistant "
@@ -494,8 +479,8 @@ msgstr ""
 "اوسوس یک سرور فقط‌خواندنی [Model Context "
 "Protocol](https://modelcontextprotocol.io) (MCP) دارد، تا یک دستیار هوش "
 "مصنوعی بتواند اوسوس را برای شما جست‌وجو و بخواند و پیوند منبع‌ها را به شما "
-"بدهد. پس از روشن شدن در نشانی **https://ososcience.duckdns.org/mcp** در "
-"دسترس است؛ تا زمانی که این نشانی مسیردهی نشده، هنوز پاسخ نمی‌دهد."
+"بدهد. پس از روشن شدن، در نشانی `https://ososcience.duckdns.org/mcp` در دسترس"
+" خواهد بود. تا آن زمان پاسخ نمی‌دهد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text

@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-citizen-science.md
 #, markdown-text, no-wrap
 msgid "Citizen science"
-msgstr ""
+msgstr "دانش شهروندی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-citizen-science.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "collecting or analysing data.** This page quotes Wikipedia's summary, gives "
 "a plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**پژوهشی که اعضای عامه‌ی مردم در آن شرکت می‌کنند، مثلاً با گردآوری یا تحلیل "
+"داده‌ها.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و "
+"نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-citizen-science.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-citizen-science.md
@@ -46,7 +55,17 @@ msgid ""
 "ecology, biology, conservation, health and medical research, astronomy, "
 "media and communications, and information science.\n"
 msgstr ""
+"> Citizen science is research conducted with the participation of the "
+"general public, amateur or nonprofessional researchers, or participants from"
+" the fields of science, social science, and many other disciplines. The "
+"exact definition of \"citizen science\" varies, with different individuals "
+"and organizations having their own specific interpretations of its scope. "
+"Citizen science is employed in a wide range of areas of study, including "
+"ecology, biology, conservation, health and medical research, astronomy, "
+"media and communications, and information science.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-citizen-science.md
 #, markdown-text, no-wrap
@@ -60,13 +79,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Citizen science»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390388423](https://en.wikipedia.org/w/index.php?title=Citizen_science&oldid=1390388423)"
+" (2026-12-09)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Citizen_science&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-citizen-science.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-citizen-science.md
 #, markdown-text, no-wrap
@@ -74,7 +105,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-citizen-science.md
 #, markdown-text
@@ -84,13 +119,20 @@ msgid ""
 "quality. It lets science collect more data and brings people closer to "
 "research."
 msgstr ""
+"دانش شهروندی پژوهشی است که اعضای عامه‌ی مردم در آن شرکت می‌کنند، مثلاً با "
+"شمردن پرندگان، دسته‌بندی تصویرها در اینترنت یا اندازه‌گیری کیفیت هوا. به علم"
+" کمک می‌کند داده‌ی بیشتری گردآوری کند و مردم را به پژوهش نزدیک‌تر می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-citizen-science.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-citizen-science.md
 #, markdown-text
@@ -99,7 +141,12 @@ msgid ""
 "science](https://ososcience.duckdns.org/explore/#/map?focus=topic/public-"
 "school)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [Public school of open "
+"science](https://ososcience.duckdns.org/explore/#/map?focus=topic/public-"
+"school)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-citizen-science.md
 #, markdown-text
@@ -108,7 +155,12 @@ msgid ""
 "with an easy guided form (no expertise "
 "needed)](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-013)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/I-013 هر کس می‌تواند با یک فرم "
+"راهنمای ساده طرح پیشنهادی بنویسد (بدون نیاز به "
+"تخصص)](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-013)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-citizen-science.md
 #, markdown-text
@@ -117,13 +169,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/citizen-"
 "science)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/citizen-"
+"science)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-citizen-science.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-citizen-science.md
 #, markdown-text
@@ -132,14 +191,21 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Citizen_science): the full article,"
 " its sources and its talk page"
 msgstr ""
+"[«Citizen science» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Citizen_science): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-citizen-science.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS definition](https://doi.org/10.1525/bio.2009.59.11.9)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://doi.org/10.1525/bio.2009.59.11.9)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-citizen-science.md
 #, markdown-text
@@ -147,3 +213,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

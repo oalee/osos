@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-mathematics.md
 #, markdown-text, no-wrap
 msgid "Mathematics"
-msgstr ""
+msgstr "ریاضیات"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-mathematics.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "proved about them.** This page quotes Wikipedia's summary, gives a plain "
 "version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**مطالعه‌ی عددها، کمیت‌ها، شکل‌ها و الگوها، و اینکه درباره‌شان چه چیزی را "
+"می‌توان اثبات کرد.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده "
+"می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-mathematics.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-mathematics.md
@@ -44,7 +53,15 @@ msgid ""
 "to model and solve problems in science, engineering, technology, economics, "
 "and everyday life.\n"
 msgstr ""
+"> Mathematics is a field of knowledge concerned with abstract concepts such "
+"as numbers, geometric shapes, sets, functions, and probabilities. It uses "
+"logical reasoning and proof to study and establish their properties, often "
+"expressed as theorems, formulas, and equations. Mathematics is widely used "
+"to model and solve problems in science, engineering, technology, economics, "
+"and everyday life.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-mathematics.md
 #, markdown-text, no-wrap
@@ -58,13 +75,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Mathematics»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389728617](https://en.wikipedia.org/w/index.php?title=Mathematics&oldid=1389728617)"
+" (2026-12-05)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Mathematics&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-mathematics.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-mathematics.md
 #, markdown-text, no-wrap
@@ -72,7 +101,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-mathematics.md
 #, markdown-text
@@ -82,25 +115,37 @@ msgid ""
 "rules and prove results step by step. Almost every science uses mathematics "
 "as its language."
 msgstr ""
+"ریاضیات مطالعه‌ی عددها، شکل‌ها، کمیت‌ها و الگوها و آنچه درباره‌شان می‌توان "
+"اثبات کرد است. ریاضی‌دانان از تعریف‌ها و قاعده‌ها شروع می‌کنند و نتیجه‌ها را"
+" گام‌به‌گام اثبات می‌کنند. تقریباً هر علمی از ریاضیات به‌عنوان زبانش استفاده"
+" می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-mathematics.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-mathematics.md
 #, markdown-text
 msgid "**Broader topics:** [Formal sciences](wiki-formal-sciences.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علوم صوری](wiki-formal-sciences.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-mathematics.md
 #, markdown-text
 msgid "**Narrower topics:** [Statistics](wiki-statistics.md)"
-msgstr ""
+msgstr "**موضوع‌های جزئی‌تر:** [آمار](wiki-statistics.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-mathematics.md
 #, markdown-text
@@ -108,13 +153,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/mathematics)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/mathematics)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-mathematics.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-mathematics.md
 #, markdown-text
@@ -122,7 +173,12 @@ msgid ""
 "[Mathematics on Wikipedia](https://en.wikipedia.org/wiki/Mathematics): the "
 "full article, its sources and its talk page"
 msgstr ""
+"[«Mathematics» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Mathematics): مقاله‌ی کامل، منبع‌ها و"
+" صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-mathematics.md
 #, markdown-text
@@ -130,3 +186,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

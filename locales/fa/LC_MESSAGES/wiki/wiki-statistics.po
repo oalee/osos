@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-statistics.md
 #, markdown-text, no-wrap
 msgid "Statistics"
-msgstr ""
+msgstr "آمار"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-statistics.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "and of measuring uncertainty.** This page quotes Wikipedia's summary, gives "
 "a plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**علم گردآوری، خلاصه کردن و نتیجه گرفتن از داده، و اندازه‌گیری عدم قطعیت.** "
+"این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد "
+"این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-statistics.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-statistics.md
@@ -48,7 +57,19 @@ msgid ""
 "related to subjects like physics, chemistry, geography, geopolitics, and "
 "especially mathematics.\n"
 msgstr ""
+"> Statistics is the discipline that concerns the collection, organization, "
+"analysis, interpretation, and presentation of data. In applying statistics "
+"to a scientific, industrial, or social problem, it is conventional to begin "
+"with a statistical population or a statistical model to be studied. "
+"Populations can be diverse groups of people or objects such as \"all people "
+"living in a country\" or \"every atom composing a crystal\". Statistics "
+"deals with every aspect of data, including the planning of data collection "
+"in terms of the design of surveys and experiments. Statistics is deeply "
+"related to subjects like physics, chemistry, geography, geopolitics, and "
+"especially mathematics.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-statistics.md
 #, markdown-text, no-wrap
@@ -62,13 +83,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Statistics»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1387485424](https://en.wikipedia.org/w/index.php?title=Statistics&oldid=1387485424)"
+" (2026-11-24)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Statistics&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-statistics.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-statistics.md
 #, markdown-text, no-wrap
@@ -76,7 +109,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-statistics.md
 #, markdown-text
@@ -86,13 +123,21 @@ msgid ""
 "uncertainty. Scientists use it to tell real effects from chance, for example"
 " in medical trials or opinion polls."
 msgstr ""
+"آمار علم یاد گرفتن از داده است. نشان می‌دهد چگونه داده گردآوری کنیم، "
+"خلاصه‌اش کنیم و در عین صادق ماندن درباره‌ی عدم قطعیت نتیجه بگیریم. دانشمندان"
+" از آن برای تشخیص اثرهای واقعی از تصادف استفاده می‌کنند، مثلاً در آزمایش‌های"
+" پزشکی یا نظرسنجی‌ها."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-statistics.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-statistics.md
 #, markdown-text
@@ -100,7 +145,11 @@ msgid ""
 "**Broader topics:** [Formal sciences](wiki-formal-sciences.md) · "
 "[Mathematics](wiki-mathematics.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [علوم صوری](wiki-formal-sciences.md) · [ریاضیات](wiki-"
+"mathematics.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-statistics.md
 #, markdown-text
@@ -108,7 +157,11 @@ msgid ""
 "**Narrower topics:** [Inter-annotator agreement](wiki-inter-annotator-"
 "agreement.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [پایایی بین‌ارزیاب](wiki-inter-annotator-"
+"agreement.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-statistics.md
 #, markdown-text
@@ -116,13 +169,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/statistics)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/statistics)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-statistics.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-statistics.md
 #, markdown-text
@@ -130,15 +189,22 @@ msgid ""
 "[Statistics on Wikipedia](https://en.wikipedia.org/wiki/Statistics): the "
 "full article, its sources and its talk page"
 msgstr ""
+"[«Statistics» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Statistics): مقاله‌ی کامل، منبع‌ها و "
+"صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-statistics.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/statistics/)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://plato.stanford.edu/entries/statistics/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-statistics.md
 #, markdown-text
@@ -146,3 +212,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

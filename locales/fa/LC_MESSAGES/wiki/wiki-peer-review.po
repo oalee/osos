@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-peer-review.md
 #, markdown-text, no-wrap
 msgid "Peer review"
-msgstr ""
+msgstr "داوری همتا"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-peer-review.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "This page quotes Wikipedia's summary, gives a plain version and shows where "
 "the topic connects to OSOS.\n"
 msgstr ""
+"**وارسی پژوهش توسط متخصصان دیگر پیش از انتشار یا پس از آن.** این صفحه "
+"خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع"
+" کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-peer-review.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-peer-review.md
@@ -47,7 +56,18 @@ msgid ""
 "by the field or profession in which the activity occurs can categorize peer "
 "review, e.g., medical peer review. It can also be used as a teaching tool.\n"
 msgstr ""
+"> Peer review is the evaluation of work by one or more people with similar "
+"competencies as the producers of the work. It functions as a form of self-"
+"regulation by qualified members of a profession within the relevant field. "
+"Peer review methods are used to maintain quality standards, improve "
+"performance, and provide credibility. In academia, scholarly peer review is "
+"typically used to determine an academic paper's suitability for publication."
+" The reviewers are experts in the topic at hand and anonymous. The type and "
+"by the field or profession in which the activity occurs can categorize peer "
+"review, e.g., medical peer review. It can also be used as a teaching tool.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-peer-review.md
 #, markdown-text, no-wrap
@@ -61,13 +81,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Peer review»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389971403](https://en.wikipedia.org/w/index.php?title=Peer_review&oldid=1389971403)"
+" (2026-12-06)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Peer_review&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-peer-review.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-peer-review.md
 #, markdown-text, no-wrap
@@ -75,7 +107,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-peer-review.md
 #, markdown-text
@@ -84,19 +120,28 @@ msgid ""
 "after it is published. They look for mistakes, weak methods and unsupported "
 "claims. It helps quality but does not catch every error."
 msgstr ""
+"داوری همتا یعنی متخصصان دیگر یک پژوهش را پیش از انتشار یا پس از آن وارسی "
+"می‌کنند. دنبال اشتباه‌ها، روش‌های سست و ادعاهای بی‌پشتوانه می‌گردند. به "
+"کیفیت کمک می‌کند، اما هر خطایی را نمی‌گیرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-peer-review.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-peer-review.md
 #, markdown-text
 msgid "**Broader topics:** [Scientific method](wiki-scientific-method.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [روش علمی](wiki-scientific-method.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-peer-review.md
 #, markdown-text
@@ -105,7 +150,12 @@ msgid ""
 "editor](https://ososcience.duckdns.org/explore/#/map?focus=collaborative-"
 "editor)"
 msgstr ""
+"**پروژه‌ها:** [ویرایشگر همکاری برای نوشتن و "
+"بازبینی](https://ososcience.duckdns.org/explore/#/map?focus=collaborative-"
+"editor)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-peer-review.md
 #, markdown-text
@@ -116,7 +166,14 @@ msgid ""
 "[osos/Q-005 Journal "
 "policy](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-005)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/Q-011 محتوا پیش از اینکه بازبینی‌شده "
+"به حساب بیاید چگونه راستی‌آزمایی "
+"می‌شود؟](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-011) · "
+"[osos/Q-005 سیاست "
+"مجله‌ها](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-005)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-peer-review.md
 #, markdown-text
@@ -125,13 +182,19 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/peer-"
 "review)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/peer-review)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-peer-review.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-peer-review.md
 #, markdown-text
@@ -139,15 +202,22 @@ msgid ""
 "[Peer review on Wikipedia](https://en.wikipedia.org/wiki/Peer_review): the "
 "full article, its sources and its talk page"
 msgstr ""
+"[«Peer review» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Peer_review): مقاله‌ی کامل، منبع‌ها و"
+" صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-peer-review.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://doi.org/10.12688/f1000research.12037.3)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://doi.org/10.12688/f1000research.12037.3)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-peer-review.md
 #, markdown-text
@@ -155,3 +225,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

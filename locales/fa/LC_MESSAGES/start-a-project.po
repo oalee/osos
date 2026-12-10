@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:15+0000\n"
+"POT-Creation-Date: 2026-12-10 02:10+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -157,14 +157,13 @@ msgstr ""
 "پیشنهادی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/proposal-"
 "template.md)."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
-#, fuzzy, no-wrap
-#| msgid "| Question | Now (MVP) |\n"
+#, no-wrap
 msgid "| Question | Example answer |\n"
-msgstr "| پرسش | اکنون (MVP) |\n"
+msgstr "| پرسش | نمونه‌ی پاسخ |\n"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -330,14 +329,13 @@ msgstr ""
 msgid "Who decides"
 msgstr "چه کسی تصمیم می‌گیرد"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
-#, fuzzy, no-wrap
-#| msgid "| Question | Now (MVP) |\n"
+#, no-wrap
 msgid "| Question | Now |\n"
-msgstr "| پرسش | اکنون (MVP) |\n"
+msgstr "| پرسش | اکنون |\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -363,18 +361,17 @@ msgstr ""
 " با ثبت دلیل. چگونگی اداره‌ی دموکراتیک اوسوس باز است "
 "([Q-012](decisions.md#q-012)). |\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "| Who moderates? | The founder, under a public code of conduct. |\n"
+#, no-wrap
 msgid ""
 "| Who moderates? | The author, under the [code of conduct](code-of-"
 "conduct.md). |\n"
 msgstr ""
-"| چه کسی نظارت می‌کند؟ | بنیان‌گذار، تحت یک آیین‌نامه‌ی رفتاری عمومی. |\n"
+"| چه کسی نظارت می‌کند؟ | بنیان‌گذار، بر پایه‌ی [آیین‌نامه‌ی رفتاری](code-of-"
+"conduct.md). |\n"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -384,24 +381,19 @@ msgstr ""
 msgid "Credit"
 msgstr "اعتبار"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
-#, fuzzy
-#| msgid ""
-#| "Every contribution is credited. Resolving a problem counts for more than "
-#| "finding it, and a substantial contribution can lead to co-authorship. The "
-#| "authorship rule is a draft and is open for discussion: see [how to "
-#| "contribute](contribute.md)."
 msgid ""
 "Every contribution is credited with the name or pseudonym you choose. "
 "Resolving a problem counts for more than finding it. The authorship rule is "
 "still a draft ([Q-004](decisions.md#q-004)); see [how to "
 "contribute](contribute.md)."
 msgstr ""
-"هر مشارکتی به نام صاحبش ثبت می‌شود. حل یک مشکل بیش از پیدا کردن آن ارزش دارد"
-" و یک مشارکت اساسی می‌تواند به هم‌نویسندگی برسد. قاعده‌ی نویسندگی پیش‌نویس "
-"است و برای بحث باز است: [چگونه مشارکت کنیم](contribute.md) را ببینید."
+"هر مشارکتی با نام یا نام مستعاری که خودتان برمی‌گزینید ثبت می‌شود. حل یک "
+"مشکل بیش از پیدا کردن آن ارزش دارد. قاعده‌ی نویسندگی هنوز پیش‌نویس است "
+"([Q-004](decisions.md#q-004)). [چگونه مشارکت کنیم](contribute.md) را ببینید."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -411,16 +403,11 @@ msgstr ""
 msgid "**Next:** [Ideas, questions and decisions](decisions.md)\n"
 msgstr "**بعدی:** [ایده‌ها، پرسش‌ها و تصمیم‌ها](decisions.md)\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*Made with AI (model claude-sonnet-5-5) from [prompt "
-#| "09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not "
-#| "yet reviewed by a person · "
-#| "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/start-"
-#| "a-project.md) · [AI provenance](provenance.md)*\n"
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-opus-5-5) from from [prompt "
 "35](https://ososcience.duckdns.org/provenance-files/prompts/35-opus-write-"
@@ -428,9 +415,9 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/start-"
 "a-project.md) · [AI provenance](provenance.md)*\n"
 msgstr ""
-"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور "
-"۰۹](/provenance/prompts/09-restructure-site-language-as-setting.md) · هنوز "
-"توسط انسان بازبینی نشده · "
+"*ساخته‌شده با هوش مصنوعی (مدل claude-opus-5-5) از [دستور "
+"۳۵](https://ososcience.duckdns.org/provenance-files/prompts/35-opus-write-"
+"real-project-proposals.md) · هنوز توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/start-"
 "a-project.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
 

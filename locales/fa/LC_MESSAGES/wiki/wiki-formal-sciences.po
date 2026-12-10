@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-formal-sciences.md
 #, markdown-text, no-wrap
 msgid "Formal sciences"
-msgstr ""
+msgstr "علوم صوری"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-formal-sciences.md
 #, markdown-text, no-wrap
@@ -27,12 +31,18 @@ msgid ""
 "page quotes Wikipedia's summary, gives a plain version and shows where the "
 "topic connects to OSOS.\n"
 msgstr ""
+"**علومی که ساختارهای انتزاعی و نظام‌های صوری را مطالعه می‌کنند، مانند "
+"ریاضیات، منطق و آمار، نه جهان فیزیکی را.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل"
+" می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند "
+"می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-formal-sciences.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-formal-sciences.md
@@ -41,7 +51,11 @@ msgid ""
 "> Formal science is a branch of science studying disciplines concerned with "
 "abstract structures described by formal systems.\n"
 msgstr ""
+"> Formal science is a branch of science studying disciplines concerned with "
+"abstract structures described by formal systems.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-formal-sciences.md
 #, markdown-text, no-wrap
@@ -55,13 +69,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Formal science»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1383414777](https://en.wikipedia.org/w/index.php?title=Formal_science&oldid=1383414777)"
+" (2026-11-02)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Formal_science&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-formal-sciences.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-formal-sciences.md
 #, markdown-text, no-wrap
@@ -69,7 +95,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-formal-sciences.md
 #, markdown-text
@@ -80,19 +110,29 @@ msgid ""
 "definitions and rules, not tested by experiment, and they give the other "
 "sciences their tools."
 msgstr ""
+"علوم صوری ساختارهای انتزاعی و قاعده‌های استدلال درباره‌ی آن‌ها را مطالعه "
+"می‌کنند، نه جهان فیزیکی را. ریاضیات، منطق، آمار و علوم رایانه‌ی نظری در "
+"آن‌اند. نتیجه‌هایشان از تعریف‌ها و قاعده‌ها اثبات می‌شود، نه با آزمایش، و "
+"ابزار کار را به دیگر علوم می‌دهند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-formal-sciences.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-formal-sciences.md
 #, markdown-text
 msgid "**Broader topics:** [Science](wiki-science.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-formal-sciences.md
 #, markdown-text
@@ -101,7 +141,12 @@ msgid ""
 "[Logic](wiki-logic.md) · [Mathematics](wiki-mathematics.md) · "
 "[Statistics](wiki-statistics.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [علوم رایانه](wiki-computer-science.md) · "
+"[منطق](wiki-logic.md) · [ریاضیات](wiki-mathematics.md) · [آمار](wiki-"
+"statistics.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-formal-sciences.md
 #, markdown-text
@@ -110,13 +155,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/formal-"
 "sciences)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/formal-"
+"sciences)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-formal-sciences.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-formal-sciences.md
 #, markdown-text
@@ -124,7 +176,12 @@ msgid ""
 "[Formal science on Wikipedia](https://en.wikipedia.org/wiki/Formal_science):"
 " the full article, its sources and its talk page"
 msgstr ""
+"[«Formal science» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Formal_science): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-formal-sciences.md
 #, markdown-text
@@ -132,3 +189,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

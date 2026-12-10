@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text, no-wrap
 msgid "Digital authoritarianism"
-msgstr ""
+msgstr "اقتدارگرایی دیجیتال"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "censor, manipulate and repress people.** This page quotes Wikipedia's "
 "summary, gives a plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**استفاده‌ی حکومت‌های اقتدارگرا از فناوری دیجیتال برای نظارت، سانسور، "
+"دست‌کاری و سرکوب مردم.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای "
+"ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-digital-authoritarianism.md
@@ -51,7 +60,22 @@ msgid ""
 "being adopted and implemented by governments with \"authoritarian "
 "tendencies\", including democracies.\n"
 msgstr ""
+"> Digital authoritarianism, also known as digital dictatorship, is the use "
+"of digital technologies by authoritarian regimes to monitor, control, and "
+"suppress political opposition and social dissent in both foreign and "
+"domestic populations to maintain political power and limit civil liberties. "
+"The tactics employed in the context of digital authoritarianism may include "
+"mass surveillance, including through biometric identification such as facial"
+" recognition, the implementation of internet firewalls and censorship, "
+"internet blackouts, the dissemination of disinformation campaigns, and the "
+"establishment of digital social credit systems. Although some institutions "
+"assert that this term should only be used to refer to authoritarian "
+"governments, others argue that the tools of digital authoritarianism are "
+"being adopted and implemented by governments with \"authoritarian "
+"tendencies\", including democracies.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text, no-wrap
@@ -65,13 +89,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Digital authoritarianism»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1382698921](https://en.wikipedia.org/w/index.php?title=Digital_authoritarianism&oldid=1382698921)"
+" (2026-10-29)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Digital_authoritarianism&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text, no-wrap
@@ -79,7 +115,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text
@@ -89,19 +129,28 @@ msgid ""
 "example through internet shutdowns, online surveillance and state-run "
 "propaganda accounts."
 msgstr ""
+"اقتدارگرایی دیجیتال یعنی استفاده‌ی حکومت‌های اقتدارگرا از فناوری دیجیتال "
+"برای نظارت بر مردم، سانسور، دست‌کاری و کنترل آن‌ها، مثلاً با قطع اینترنت، "
+"نظارت برخط و حساب‌های پروپاگاندای دولتی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text
 msgid "**Broader topics:** [Authoritarianism](wiki-authoritarianism.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [اقتدارگرایی](wiki-authoritarianism.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text
@@ -110,7 +159,13 @@ msgid ""
 "study](https://ososcience.duckdns.org/explore/#/map?focus=proposal/digital-"
 "democracy-iran)"
 msgstr ""
+"**طرح‌های پیشنهادی:** [مردم‌سالاری دیجیتال زیر دیکتاتوری: ایران به‌عنوان "
+"مطالعه‌ی "
+"موردی](https://ososcience.duckdns.org/explore/#/map?focus=proposal/digital-"
+"democracy-iran)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text
@@ -118,7 +173,11 @@ msgid ""
 "**Case studies:** [Iran: digital democracy under "
 "dictatorship](https://ososcience.duckdns.org/explore/#/map?focus=case/iran)"
 msgstr ""
+"**مطالعه‌های موردی:** [ایران: مردم‌سالاری دیجیتال زیر "
+"دیکتاتوری](https://ososcience.duckdns.org/explore/#/map?focus=case/iran)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text
@@ -127,13 +186,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/digital-"
 "authoritarianism)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/digital-"
+"authoritarianism)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text
@@ -142,7 +208,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Digital_authoritarianism): the full"
 " article, its sources and its talk page"
 msgstr ""
+"[«Digital authoritarianism» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Digital_authoritarianism): مقاله‌ی "
+"کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text
@@ -150,7 +221,11 @@ msgid ""
 "Feldstein (2021): [The Rise of Digital "
 "Repression](https://doi.org/10.1093/oso/9780190057497.001.0001)"
 msgstr ""
+"فلدستین (2021): [The Rise of Digital "
+"Repression](https://doi.org/10.1093/oso/9780190057497.001.0001)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text
@@ -158,7 +233,11 @@ msgid ""
 "Deibert (2019): [The Road to Digital Unfreedom: Three Painful Truths About "
 "Social Media](https://doi.org/10.1353/jod.2019.0002)"
 msgstr ""
+"دیبرت (2019): [The Road to Digital Unfreedom: Three Painful Truths About "
+"Social Media](https://doi.org/10.1353/jod.2019.0002)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-digital-authoritarianism.md
 #, markdown-text
@@ -166,3 +245,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

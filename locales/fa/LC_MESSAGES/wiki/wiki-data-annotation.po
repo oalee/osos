@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-data-annotation.md
 #, markdown-text, no-wrap
 msgid "Data annotation"
-msgstr ""
+msgstr "برچسب‌گذاری داده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-data-annotation.md
 #, markdown-text, no-wrap
@@ -27,12 +31,18 @@ msgid ""
 "Wikipedia's summary, gives a plain version and shows where the topic "
 "connects to OSOS.\n"
 msgstr ""
+"**افرادی که به داده برچسب می‌زنند، مثلاً مشخص می‌کنند یک متن از چه شگردی "
+"استفاده می‌کند، تا بتوان آن را مطالعه کرد یا برای آموزش مدل‌ها به کار برد.**"
+" این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد"
+" این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-data-annotation.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-data-annotation.md
@@ -49,7 +59,19 @@ msgid ""
 "of annotated data. Annotation choices determine how machine learning "
 "algorithms recognize patterns and also drive the predictions they make.\n"
 msgstr ""
+"> Data annotation is the process within a dataset of adding relevant "
+"metadata labels or tags to enable machines to interpret the data in line "
+"with its intended use. Data is a fundamental component in the development of"
+" artificial intelligence (AI). Data annotation allows AI models to interpret"
+" data. For example, it may inform the model that a particular set of pixels "
+"is a picture of a bicycle, or that a particular structure of sentence should"
+" be interpreted as a mathematical formula. Training AI models, particularly "
+"in computer vision and natural language processing, requires large volumes "
+"of annotated data. Annotation choices determine how machine learning "
+"algorithms recognize patterns and also drive the predictions they make.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-data-annotation.md
 #, markdown-text, no-wrap
@@ -63,13 +85,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Data annotation»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389244513](https://en.wikipedia.org/w/index.php?title=Data_annotation&oldid=1389244513)"
+" (2026-12-02)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Data_annotation&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-data-annotation.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-data-annotation.md
 #, markdown-text, no-wrap
@@ -77,7 +111,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-data-annotation.md
 #, markdown-text
@@ -86,13 +124,21 @@ msgid ""
 " an image shows or which technique a text uses. Labelled data is used to "
 "train and test AI models and to study the data itself."
 msgstr ""
+"برچسب‌گذاری داده یعنی افرادی به داده برچسب بزنند، مثلاً مشخص کنند یک تصویر "
+"چه چیزی را نشان می‌دهد یا یک متن از چه شگردی استفاده می‌کند. داده‌ی "
+"برچسب‌خورده برای آموزش و آزمودن مدل‌های هوش مصنوعی و برای مطالعه‌ی خود داده "
+"به کار می‌رود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-data-annotation.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
 #, markdown-text
@@ -101,7 +147,12 @@ msgid ""
 " methods](https://ososcience.duckdns.org/explore/#/map?focus=topic/research-"
 "methods)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [یادگیری ماشین](wiki-machine-learning.md) · [Research "
+"methods](https://ososcience.duckdns.org/explore/#/map?focus=topic/research-"
+"methods)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
 #, markdown-text
@@ -109,7 +160,11 @@ msgid ""
 "**Narrower topics:** [Inter-annotator agreement](wiki-inter-annotator-"
 "agreement.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [پایایی بین‌ارزیاب](wiki-inter-annotator-"
+"agreement.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
 #, markdown-text
@@ -118,7 +173,12 @@ msgid ""
 "dataset](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
 "labelling)"
 msgstr ""
+"**طرح‌های پیشنهادی:** [برچسب‌گذاری مجموعه‌داده‌ی توییت‌های «زن زندگی "
+"آزادی»](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
+"labelling)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
 #, markdown-text
@@ -127,7 +187,12 @@ msgid ""
 " are not labelled](https://ososcience.duckdns.org/explore/#/map?focus=wlf-"
 "propaganda/P-001)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [wlf-propaganda/P-001 داده‌های توییتِ WLF "
+"برچسب ندارند](https://ososcience.duckdns.org/explore/#/map?focus=wlf-"
+"propaganda/P-001)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
 #, markdown-text
@@ -136,13 +201,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/data-"
 "annotation)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/data-"
+"annotation)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-data-annotation.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
 #, markdown-text
@@ -151,7 +223,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Data_annotation): the full article,"
 " its sources and its talk page"
 msgstr ""
+"[«Data annotation» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Data_annotation): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
 #, markdown-text
@@ -160,7 +237,12 @@ msgid ""
 " Techniques in News "
 "Articles](https://doi.org/10.18653/v1/2020.semeval-1.186)"
 msgstr ""
+"دا سان مارتینو و همکاران (2020): [SemEval-2020 Task 11: Detection of "
+"Propaganda Techniques in News "
+"Articles](https://doi.org/10.18653/v1/2020.semeval-1.186)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
 #, markdown-text
@@ -169,7 +251,12 @@ msgid ""
 "Framing, and the Persuasion Techniques in Online News in a Multi-lingual "
 "Setup](https://doi.org/10.18653/v1/2023.semeval-1.317)"
 msgstr ""
+"پیسکورسکی و همکاران (2023): [SemEval-2023 Task 3: Detecting the Category, "
+"the Framing, and the Persuasion Techniques in Online News in a Multi-lingual"
+" Setup](https://doi.org/10.18653/v1/2023.semeval-1.317)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-data-annotation.md
 #, markdown-text
@@ -177,3 +264,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

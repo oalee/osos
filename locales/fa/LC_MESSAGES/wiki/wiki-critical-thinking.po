@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-critical-thinking.md
 #, markdown-text, no-wrap
 msgid "Critical thinking"
-msgstr ""
+msgstr "تفکر نقادانه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-critical-thinking.md
 #, markdown-text, no-wrap
@@ -26,12 +30,18 @@ msgid ""
 "and good arguments.** This page quotes Wikipedia's summary, gives a plain "
 "version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**قضاوت دقیق و مستدل درباره‌ی اینکه چه چیزی را باور کنیم یا چه کاری بکنیم، "
+"بر پایه‌ی شواهد و استدلال‌های خوب.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل "
+"می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند "
+"می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-critical-thinking.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-critical-thinking.md
@@ -57,7 +67,28 @@ msgid ""
 " egocentrism and sociocentrism, which leads to a mindful command of "
 "effective communication and problem solving.\n"
 msgstr ""
+"> Critical thinking is the process of analyzing available facts, evidence, "
+"observations, and arguments to reach sound conclusions or informed choices. "
+"It involves recognizing underlying assumptions, providing justifications for"
+" ideas and actions, evaluating these justifications through comparisons with"
+" varying perspectives, and assessing their rationality and potential "
+"consequences. The goal of critical thinking is to form a judgment through "
+"the application of rational, skeptical, and unbiased analyses and "
+"evaluations. The use of the phrase critical thinking can be traced to John "
+"Dewey, who used the phrase reflective thinking, and the excellence of "
+"critical thinking in which a person can engage varies according to the "
+"individual's knowledge base on which both depend. According to philosopher "
+"Richard W. Paul, critical thinking and analysis are competencies that can be"
+" learned or trained. The application of critical thinking includes self-"
+"directed, self-disciplined, self-monitored, and self-corrective habits of "
+"the mind. Critical thinking is not a natural process; it must be induced, "
+"and ownership of the process must be taken for successful questioning and "
+"reasoning. Critical thinking presupposes a rigorous commitment to overcoming"
+" egocentrism and sociocentrism, which leads to a mindful command of "
+"effective communication and problem solving.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-critical-thinking.md
 #, markdown-text, no-wrap
@@ -71,13 +102,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Critical thinking»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390340576](https://en.wikipedia.org/w/index.php?title=Critical_thinking&oldid=1390340576)"
+" (2026-12-08)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Critical_thinking&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-critical-thinking.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-critical-thinking.md
 #, markdown-text, no-wrap
@@ -85,7 +128,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-critical-thinking.md
 #, markdown-text
@@ -99,13 +146,25 @@ msgid ""
 "example through discussion and real problems. It matters for democracy, "
 "because citizens who think critically are harder to manipulate."
 msgstr ""
+"تفکر نقادانه یعنی پیش از تصمیم درباره‌ی اینکه چه چیزی را باور کنیم یا چه "
+"کاری بکنیم، با دقت فکر کنیم. به واقعیت‌ها و شواهد نگاه می‌کنید، می‌پرسید چه "
+"چیزی مسلم گرفته شده و بررسی می‌کنید دلیل‌ها واقعاً از نتیجه پشتیبانی می‌کنند"
+" یا نه. دیدگاه‌های مختلف را با هم مقایسه می‌کنید و فکر می‌کنید اگر ادعایی "
+"درست بود چه پیامدی می‌داشت. هدف قضاوتی منصفانه است، نه بردن در بحث. تفکر "
+"نقادانه یک مهارت است و پژوهش‌ها نشان می‌دهند می‌توان آن را آموخت و تمرین "
+"کرد، مثلاً از راه گفت‌وگو و مسئله‌های واقعی. برای مردم‌سالاری اهمیت دارد، "
+"چون فریب دادن شهروندانی که نقادانه فکر می‌کنند دشوارتر است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-critical-thinking.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
 #, markdown-text
@@ -113,7 +172,11 @@ msgid ""
 "**Broader topics:** [Argumentation](wiki-argumentation.md) · [Educational "
 "sciences](wiki-educational-sciences.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [نظریه استدلال](wiki-argumentation.md) · [علوم "
+"تربیتی](wiki-educational-sciences.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
 #, markdown-text
@@ -121,7 +184,11 @@ msgid ""
 "**Narrower topics:** [Cognitive biases](wiki-cognitive-biases.md) · [Logical"
 " fallacies](wiki-logical-fallacies.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [سوگیری شناختی](wiki-cognitive-biases.md) · "
+"[مغالطه](wiki-logical-fallacies.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
 #, markdown-text
@@ -130,7 +197,12 @@ msgid ""
 "taught](https://ososcience.duckdns.org/explore/#/map?focus=claim/critical-"
 "thinking-teachable)"
 msgstr ""
+"**ادعاها:** [تفکر نقادانه را می‌توان "
+"آموخت](https://ososcience.duckdns.org/explore/#/map?focus=claim/critical-"
+"thinking-teachable)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
 #, markdown-text
@@ -139,13 +211,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/critical-"
 "thinking)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/critical-"
+"thinking)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-critical-thinking.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
 #, markdown-text
@@ -154,7 +233,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Critical_thinking): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Critical thinking» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Critical_thinking): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
 #, markdown-text
@@ -162,7 +246,10 @@ msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/critical-thinking/)"
 msgstr ""
+"[منبع تعریف اوسوس](https://plato.stanford.edu/entries/critical-thinking/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
 #, markdown-text
@@ -170,7 +257,11 @@ msgid ""
 "Abrami et al. (2015): [Strategies for Teaching Students to Think Critically:"
 " A Meta-Analysis](https://doi.org/10.3102/0034654314551063)"
 msgstr ""
+"ابرامی و همکاران (2015): [Strategies for Teaching Students to Think "
+"Critically: A Meta-Analysis](https://doi.org/10.3102/0034654314551063)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-critical-thinking.md
 #, markdown-text
@@ -178,3 +269,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

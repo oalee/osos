@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-version-control.md
 #, markdown-text, no-wrap
 msgid "Version control"
-msgstr ""
+msgstr "کنترل نسخه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-version-control.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 " seen, compared and restored.** This page quotes Wikipedia's summary, gives "
 "a plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**نگه داشتن هر تغییر در مجموعه‌ای از پرونده‌ها تا هر نسخه‌ی قبلی را بتوان "
+"دید، مقایسه کرد و بازگرداند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، "
+"نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-version-control.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-version-control.md
@@ -41,7 +50,12 @@ msgid ""
 "organizing, and tracking different versions in history of computer files – "
 "primarily source code text files, but generally any type of file.\n"
 msgstr ""
+"> Version control is the software engineering practice of controlling, "
+"organizing, and tracking different versions in history of computer files – "
+"primarily source code text files, but generally any type of file.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-version-control.md
 #, markdown-text, no-wrap
@@ -55,13 +69,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Version control»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390247309](https://en.wikipedia.org/w/index.php?title=Version_control&oldid=1390247309)"
+" (2026-12-08)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Version_control&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-version-control.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-version-control.md
 #, markdown-text, no-wrap
@@ -69,7 +95,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-version-control.md
 #, markdown-text
@@ -78,19 +108,29 @@ msgid ""
 "who changed what and when, compare versions, and go back to an earlier one. "
 "Git is the best-known tool. OSOS keeps all its pages this way."
 msgstr ""
+"کنترل نسخه هر تغییر در مجموعه‌ای از پرونده‌ها را نگه می‌دارد تا بتوانید "
+"ببینید چه کسی چه چیزی را و کی تغییر داده، نسخه‌ها را مقایسه کنید و به نسخه‌ی"
+" قبلی برگردید. Git شناخته‌شده‌ترین ابزار آن است. اوسوس همه‌ی صفحه‌هایش را به"
+" همین شیوه نگه می‌دارد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-version-control.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-version-control.md
 #, markdown-text
 msgid "**Broader topics:** [Computer science](wiki-computer-science.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علوم رایانه](wiki-computer-science.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-version-control.md
 #, markdown-text
@@ -101,7 +141,14 @@ msgid ""
 " [osos/I-014 Watch ideas progress: a timeline over versions in the "
 "map](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-014)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/I-002 پرسش‌ها، ایده‌ها و تصمیم‌ها با "
+"تاریخچه‌ی نسخه برای "
+"همه‌چیز](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-002) · "
+"[osos/I-014 دیدن پیشرفت ایده‌ها: خط زمانی روی نسخه‌ها در "
+"نقشه](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-014)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-version-control.md
 #, markdown-text
@@ -110,13 +157,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/version-"
 "control)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/version-"
+"control)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-version-control.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-version-control.md
 #, markdown-text
@@ -125,7 +179,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Version_control): the full article,"
 " its sources and its talk page"
 msgstr ""
+"[«Version control» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Version_control): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-version-control.md
 #, markdown-text
@@ -133,7 +192,11 @@ msgid ""
 "[Source for the OSOS definition](https://git-scm.com/book/en/v2/Getting-"
 "Started-About-Version-Control)"
 msgstr ""
+"[منبع تعریف اوسوس](https://git-scm.com/book/en/v2/Getting-Started-About-"
+"Version-Control)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-version-control.md
 #, markdown-text
@@ -141,3 +204,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

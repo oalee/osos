@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-open-access.md
 #, markdown-text, no-wrap
 msgid "Open access"
-msgstr ""
+msgstr "دسترسی آزاد"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-access.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 " Wikipedia's summary, gives a plain version and shows where the topic "
 "connects to OSOS.\n"
 msgstr ""
+"**دسترسی رایگان برخط هر کس به انتشارات پژوهشی.** این صفحه خلاصه‌ی ویکی‌پدیا "
+"را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس "
+"پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-access.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-open-access.md
@@ -44,7 +53,15 @@ msgid ""
 "by applying an open license for copyright, which regulates post-publication "
 "uses of the work.\n"
 msgstr ""
+"> Open access (OA) is a set of principles and a range of practices through "
+"which nominally copyrightable publications are delivered to readers free of "
+"access charges or other barriers. With open access strictly defined, or "
+"libre open access, barriers to copying or reuse are also reduced or removed "
+"by applying an open license for copyright, which regulates post-publication "
+"uses of the work.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-access.md
 #, markdown-text, no-wrap
@@ -58,13 +75,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Open access»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390441040](https://en.wikipedia.org/w/index.php?title=Open_access&oldid=1390441040)"
+" (2026-12-09)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Open_access&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-access.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-access.md
 #, markdown-text, no-wrap
@@ -72,7 +101,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-access.md
 #, markdown-text
@@ -81,13 +114,21 @@ msgid ""
 "without paying or logging in. Authors or funders often pay to publish "
 "instead, or authors share a free copy themselves."
 msgstr ""
+"دسترسی آزاد یعنی مقاله‌های پژوهشی برای هر کس بدون پرداخت پول یا ورود به حساب"
+" برخط و رایگان قابل‌خواندن‌اند. معمولاً به‌جای خواننده، نویسندگان یا "
+"تأمین‌کنندگان مالی برای انتشار هزینه می‌پردازند، یا نویسندگان خودشان نسخه‌ای"
+" رایگان به اشتراک می‌گذارند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-access.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-access.md
 #, markdown-text
@@ -96,7 +137,12 @@ msgid ""
 "science](https://ososcience.duckdns.org/explore/#/map?focus=topic/democratic-"
 "school)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [Democratic school of open "
+"science](https://ososcience.duckdns.org/explore/#/map?focus=topic/democratic-"
+"school)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-access.md
 #, markdown-text
@@ -104,7 +150,11 @@ msgid ""
 "**Ideas, questions and decisions:** [osos/Q-005 Journal "
 "policy](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-005)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/Q-005 سیاست "
+"مجله‌ها](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-005)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-access.md
 #, markdown-text
@@ -113,13 +163,19 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/open-"
 "access)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/open-access)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-access.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-access.md
 #, markdown-text
@@ -127,15 +183,22 @@ msgid ""
 "[Open access on Wikipedia](https://en.wikipedia.org/wiki/Open_access): the "
 "full article, its sources and its talk page"
 msgstr ""
+"[«Open access» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Open_access): مقاله‌ی کامل، منبع‌ها و"
+" صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-access.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://www.budapestopenaccessinitiative.org/)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://www.budapestopenaccessinitiative.org/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-access.md
 #, markdown-text
@@ -143,3 +206,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

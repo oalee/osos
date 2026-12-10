@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 02:10+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -19,18 +19,11 @@ msgstr ""
 msgid "Data and code"
 msgstr "داده و کد"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-data.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "**All of the platform's code and content is public:** "
-#| "[ososcience.duckdns.org/git/osos/osos](https://ososcience.duckdns.org/git/osos/osos),"
-#| " with its [full history of "
-#| "changes](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main). "
-#| "Project #1 has its own repository: [osos/wlf-"
-#| "propaganda](https://ososcience.duckdns.org/git/osos/wlf-propaganda). Metrics"
-#| " and Zenodo DOIs are not published yet.\n"
+#, no-wrap
 msgid ""
 "**All of the platform's code and content is public:** "
 "[ososcience.duckdns.org/git/osos/osos](https://ososcience.duckdns.org/git/osos/osos),"
@@ -44,7 +37,7 @@ msgstr ""
 "[ososcience.duckdns.org/git/osos/osos](https://ososcience.duckdns.org/git/osos/osos)،"
 " با [تاریخچه‌ی کامل "
 "تغییرها](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main). "
-"پروژه‌ی شماره‌ی ۱ مخزن خودش را دارد: [osos/wlf-"
+"پژوهش پروپاگاندا مخزن خودش را دارد: [osos/wlf-"
 "propaganda](https://ososcience.duckdns.org/git/osos/wlf-propaganda). معیارها"
 " و DOIهای Zenodo هنوز منتشر نشده‌اند.\n"
 
@@ -135,19 +128,16 @@ msgstr ""
 " | پیگیر زنده‌ی طرح و اسکریپتی که گزارش منشأ هوش مصنوعی را استخراج می‌کند "
 "|\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-data.md
-#, fuzzy
-#| msgid ""
-#| "OSOS follows the open-science rule that data and code are open where "
-#| "possible. This page lists what project #0 will publish and where."
 msgid ""
 "OSOS follows the open-science rule that data and code are open where "
 "possible. This page lists what the platform project will publish and where."
 msgstr ""
 "اوسوس از قاعده‌ی علم باز پیروی می‌کند که داده و کد هر جا ممکن است باز باشند."
-" این صفحه فهرست می‌کند پروژه‌ی شماره‌ی ۰ چه چیزی و کجا منتشر خواهد کرد."
+" این صفحه فهرست می‌کند پروژه‌ی بستر چه چیزی و کجا منتشر خواهد کرد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##

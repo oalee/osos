@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-propaganda.md
 #, markdown-text, no-wrap
 msgid "Propaganda"
-msgstr ""
+msgstr "پروپاگاندا"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-propaganda.md
 #, markdown-text, no-wrap
@@ -26,12 +30,18 @@ msgid ""
 " order to serve the propagandist's aims.** This page quotes Wikipedia's "
 "summary, gives a plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**تلاش‌های عمدی و نظام‌مند برای شکل دادن به آنچه مردم درک می‌کنند و "
+"می‌اندیشند، در خدمت هدف‌های پروپاگاندیست.** این صفحه خلاصه‌ی ویکی‌پدیا را "
+"نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند "
+"می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-propaganda.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-propaganda.md
@@ -44,7 +54,15 @@ msgid ""
 "rather than a rational response to the information presented. Propaganda can"
 " be found in a wide variety of different contexts.\n"
 msgstr ""
+"> Propaganda is a form of mass communication that is primarily used to "
+"influence an audience and persuade them to further an agenda. Propaganda may"
+" not be objective and often selectively presents facts to encourage a "
+"particular perception, or uses loaded language to produce an emotional "
+"rather than a rational response to the information presented. Propaganda can"
+" be found in a wide variety of different contexts.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-propaganda.md
 #, markdown-text, no-wrap
@@ -58,13 +76,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Propaganda»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389742928](https://en.wikipedia.org/w/index.php?title=Propaganda&oldid=1389742928)"
+" (2026-12-05)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Propaganda&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-propaganda.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-propaganda.md
 #, markdown-text, no-wrap
@@ -72,7 +102,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-propaganda.md
 #, markdown-text
@@ -86,13 +120,25 @@ msgid ""
 "techniques, such as fear, repetition or 'us against them', helps people "
 "judge messages for themselves."
 msgstr ""
+"پروپاگاندا ارتباطی است که برای سوق دادن مردم به سمت هدفی که پشت‌صحنه‌اش "
+"تعیین کرده طراحی شده است. مخاطبانش گروه‌های بزرگ‌اند. اغلب فقط واقعیت‌هایی "
+"را نشان می‌دهد که به سود طرفش است، از واژه‌های احساسی یا بارگذاری‌شده "
+"استفاده می‌کند و می‌کوشد مردم را به‌جای تفکر دقیق به واکنش احساسی وادارد. "
+"حکومت‌ها، حزب‌ها، شرکت‌ها و جنبش‌ها همه از آن استفاده می‌کنند، در جنگ و در "
+"صلح. پروپاگاندا همیشه دروغ نیست، اما عمداً یک‌جانبه است. یاد گرفتن شناخت "
+"شگردهایش، مانند ترس، تکرار یا «ما در برابر آن‌ها»، به مردم کمک می‌کند خودشان"
+" پیام‌ها را بسنجند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-propaganda.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
 #, markdown-text
@@ -100,7 +146,11 @@ msgid ""
 "**Broader topics:** [Communication studies](wiki-communication-studies.md) ·"
 " [Persuasion](wiki-persuasion.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [مطالعات ارتباطی](wiki-communication-studies.md) · "
+"[اقناع](wiki-persuasion.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
 #, markdown-text
@@ -108,7 +158,11 @@ msgid ""
 "**Narrower topics:** [Computational propaganda](wiki-computational-"
 "propaganda.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [پروپاگاندای محاسباتی](wiki-computational-"
+"propaganda.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
 #, markdown-text
@@ -117,7 +171,12 @@ msgid ""
 "propaganda](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
 "propaganda)"
 msgstr ""
+"**پروژه‌ها:** [توضیح "
+"پروپاگاندا](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
+"propaganda)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
 #, markdown-text
@@ -125,13 +184,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/propaganda)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/propaganda)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-propaganda.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
 #, markdown-text
@@ -139,7 +204,12 @@ msgid ""
 "[Propaganda on Wikipedia](https://en.wikipedia.org/wiki/Propaganda): the "
 "full article, its sources and its talk page"
 msgstr ""
+"[«Propaganda» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Propaganda): مقاله‌ی کامل، منبع‌ها و "
+"صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
 #, markdown-text
@@ -148,7 +218,12 @@ msgid ""
 " Techniques in News "
 "Articles](https://doi.org/10.18653/v1/2020.semeval-1.186)"
 msgstr ""
+"دا سان مارتینو و همکاران (2020): [SemEval-2020 Task 11: Detection of "
+"Propaganda Techniques in News "
+"Articles](https://doi.org/10.18653/v1/2020.semeval-1.186)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
 #, markdown-text
@@ -156,7 +231,11 @@ msgid ""
 "Jowett and O'Donnell (2018): [Propaganda & "
 "Persuasion](https://openlibrary.org/works/OL21068850W)"
 msgstr ""
+"جوت و اودانل (2018): [Propaganda & "
+"Persuasion](https://openlibrary.org/works/OL21068850W)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-propaganda.md
 #, markdown-text
@@ -164,3 +243,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

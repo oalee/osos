@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text, no-wrap
 msgid "Computational propaganda"
-msgstr ""
+msgstr "پروپاگاندای محاسباتی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "social media.** This page quotes Wikipedia's summary, gives a plain version "
 "and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**پروپاگاندایی که از الگوریتم‌ها، خودکارسازی و حساب‌های هماهنگ در رسانه‌های "
+"اجتماعی استفاده می‌کند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای "
+"ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-computational-propaganda.md
@@ -42,7 +51,13 @@ msgid ""
 "technologies and social media resulted in enhancement in methods of "
 "propaganda. It is characterized by automation, scalability, and anonymity.\n"
 msgstr ""
+"> Computational propaganda is the use of computational tools to distribute "
+"misleading information using social media networks. The advances in digital "
+"technologies and social media resulted in enhancement in methods of "
+"propaganda. It is characterized by automation, scalability, and anonymity.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text, no-wrap
@@ -56,13 +71,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Computational propaganda»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1383453530](https://en.wikipedia.org/w/index.php?title=Computational_propaganda&oldid=1383453530)"
+" (2026-11-02)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Computational_propaganda&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text, no-wrap
@@ -70,7 +97,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text
@@ -85,13 +116,26 @@ msgid ""
 "the same moment or repeat the same words. The OSOS project on Woman Life "
 "Freedom studies it on Persian Twitter."
 msgstr ""
+"پروپاگاندای محاسباتی پروپاگاندایی است که با رایانه، بیشتر در رسانه‌های "
+"اجتماعی، پخش می‌شود. به‌جای چند روزنامه یا ایستگاه رادیویی، از حساب‌های "
+"خودکار (ربات‌ها)، الگوریتم‌ها و شبکه‌هایی از حساب‌های هماهنگ استفاده می‌کند "
+"تا پیام‌های گمراه‌کننده را سریع میان افراد بسیار پخش کند. سه چیز آن را از "
+"پروپاگاندای قدیمی‌تر متمایز می‌کند: می‌تواند خودکار باشد، با هزینه‌ی کم به "
+"شمار عظیمی از مردم می‌رسد و می‌تواند پنهان کند چه کسی واقعاً پشت آن است. "
+"پژوهشگران با جست‌وجوی الگوهایی مانند حساب‌هایی که در یک لحظه پست می‌گذارند "
+"یا همان واژه‌ها را تکرار می‌کنند آن را مطالعه می‌کنند. پروژه‌ی اوسوس "
+"درباره‌ی «زن زندگی آزادی» آن را در توییتر فارسی بررسی می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text
@@ -99,13 +143,19 @@ msgid ""
 "**Broader topics:** [Computational social science](wiki-computational-"
 "social-science.md) · [Propaganda](wiki-propaganda.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [علوم اجتماعی محاسباتی](wiki-computational-social-"
+"science.md) · [پروپاگاندا](wiki-propaganda.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text
 msgid "**Narrower topics:** [Social bots](wiki-social-bots.md)"
-msgstr ""
+msgstr "**موضوع‌های جزئی‌تر:** [ربات شبکه اجتماعی](wiki-social-bots.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text
@@ -113,7 +163,11 @@ msgid ""
 "**Projects:** [Propaganda on Twitter around Woman Life "
 "Freedom](https://ososcience.duckdns.org/explore/#/map?focus=wlf-propaganda)"
 msgstr ""
+"**پروژه‌ها:** [پروپاگاندا در توییتر پیرامون «زن زندگی "
+"آزادی»](https://ososcience.duckdns.org/explore/#/map?focus=wlf-propaganda)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text
@@ -122,7 +176,12 @@ msgid ""
 "dataset](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
 "research-methodology)"
 msgstr ""
+"**طرح‌های پیشنهادی:** [روش‌شناسی پژوهش برای مجموعه‌داده‌ی «زن زندگی "
+"آزادی»](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
+"research-methodology)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text
@@ -131,13 +190,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/computational-"
 "propaganda)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/computational-"
+"propaganda)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text
@@ -146,7 +212,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Computational_propaganda): the full"
 " article, its sources and its talk page"
 msgstr ""
+"[«Computational propaganda» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Computational_propaganda): مقاله‌ی "
+"کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text
@@ -154,7 +225,10 @@ msgid ""
 "[Source for the OSOS "
 "definition](https://doi.org/10.1093/oso/9780190931407.001.0001)"
 msgstr ""
+"[منبع تعریف اوسوس](https://doi.org/10.1093/oso/9780190931407.001.0001)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text
@@ -162,7 +236,11 @@ msgid ""
 "Da San Martino et al. (2020): [A Survey on Computational Propaganda "
 "Detection](https://doi.org/10.24963/ijcai.2020/672)"
 msgstr ""
+"دا سان مارتینو و همکاران (2020): [A Survey on Computational Propaganda "
+"Detection](https://doi.org/10.24963/ijcai.2020/672)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text
@@ -170,7 +248,11 @@ msgid ""
 "Kermani (2023): [#MahsaAmini: Iranian Twitter Activism in Times of "
 "Computational Propaganda](https://doi.org/10.1080/14742837.2023.2180354)"
 msgstr ""
+"کرمانی (2023): [#MahsaAmini: Iranian Twitter Activism in Times of "
+"Computational Propaganda](https://doi.org/10.1080/14742837.2023.2180354)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-computational-propaganda.md
 #, markdown-text
@@ -178,3 +260,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

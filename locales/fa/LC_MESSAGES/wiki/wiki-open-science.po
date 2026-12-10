@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-open-science.md
 #, markdown-text, no-wrap
 msgid "Open science"
-msgstr ""
+msgstr "علم باز"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-science.md
 #, markdown-text, no-wrap
@@ -26,12 +30,18 @@ msgid ""
 " everyone to use, check and join.** This page quotes Wikipedia's summary, "
 "gives a plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**پژوهش کردن به‌گونه‌ای که دانش، داده، روش‌ها و ابزارهایش برای همه باز باشد "
+"تا بتوانند از آن استفاده کنند، آن را وارسی کنند و به آن بپیوندند.** این صفحه"
+" خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این "
+"موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-science.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-open-science.md
@@ -45,7 +55,16 @@ msgid ""
 "dissemination and public engagement in science, and generally making it "
 "easier to publish, access, and communicate scientific knowledge.\n"
 msgstr ""
+"> Open science is the movement to make scientific research, including "
+"publications, data, physical samples, software, and models, transparent and "
+"accessible to all levels of society through collaborative networks. This "
+"encompasses practices such as publishing open research, campaigning for open"
+" access, encouraging scientists to practice open-notebook science, broader "
+"dissemination and public engagement in science, and generally making it "
+"easier to publish, access, and communicate scientific knowledge.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-science.md
 #, markdown-text, no-wrap
@@ -59,13 +78,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Open science»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1388543279](https://en.wikipedia.org/w/index.php?title=Open_science&oldid=1388543279)"
+" (2026-11-28)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Open_science&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-science.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-science.md
 #, markdown-text, no-wrap
@@ -73,7 +104,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-science.md
 #, markdown-text
@@ -87,19 +122,34 @@ msgid ""
 "open to the public. OSOS itself is an open science platform: its pages, "
 "data, decisions and costs are public, with their full history."
 msgstr ""
+"علم باز یعنی پژوهش را در برابر چشم همه انجام دادن، تا همه بتوانند آن را "
+"ببینند، به کار ببرند و وارسی کنند. مقاله‌ها رایگان خوانده می‌شوند، داده و کد"
+" به اشتراک گذاشته می‌شوند و روش‌ها چنان شرح داده می‌شوند که دیگران بتوانند "
+"کار را تکرار کنند. همچنین یعنی کسانی بیرون از دانشگاه‌ها هم می‌توانند پژوهش "
+"را دنبال کنند و در آن مشارکت کنند، مثلاً به‌عنوان دانشمند شهروندی. هدف "
+"پژوهشی است که وارسی‌اش آسان‌تر، ساختن بر آن سریع‌تر و عادلانه‌تر است، چون "
+"دانشی که مردم هزینه‌اش را داده‌اند برای مردم باز است. خود اوسوس هم بستری "
+"برای علم باز است: صفحه‌ها، داده‌ها، تصمیم‌ها و هزینه‌هایش با تاریخچه‌ی "
+"کاملشان عمومی‌اند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-science.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
 #, markdown-text
 msgid "**Broader topics:** [Science](wiki-science.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
 #, markdown-text
@@ -116,7 +166,20 @@ msgid ""
 "science](https://ososcience.duckdns.org/explore/#/map?focus=topic/public-"
 "school)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [Democratic school of open "
+"science](https://ososcience.duckdns.org/explore/#/map?focus=topic/democratic-"
+"school) · [Infrastructure school of open "
+"science](https://ososcience.duckdns.org/explore/#/map?focus=topic/infrastructure-"
+"school) · [Measurement school of open "
+"science](https://ososcience.duckdns.org/explore/#/map?focus=topic/measurement-"
+"school) · [داده آزاد](wiki-open-data.md) · [Pragmatic school of open "
+"science](https://ososcience.duckdns.org/explore/#/map?focus=topic/pragmatic-"
+"school) · [Public school of open "
+"science](https://ososcience.duckdns.org/explore/#/map?focus=topic/public-"
+"school)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
 #, markdown-text
@@ -124,7 +187,11 @@ msgid ""
 "**Projects:** [OSOS "
 "platform](https://ososcience.duckdns.org/explore/#/map?focus=osos)"
 msgstr ""
+"**پروژه‌ها:** [بستر "
+"اوسوس](https://ososcience.duckdns.org/explore/#/map?focus=osos)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
 #, markdown-text
@@ -133,7 +200,12 @@ msgid ""
 "Wikipedia](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wiki-"
 "import)"
 msgstr ""
+"**طرح‌های پیشنهادی:** [وارد کردن دانش علمی از "
+"ویکی‌پدیا](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wiki-"
+"import)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
 #, markdown-text
@@ -143,7 +215,13 @@ msgid ""
 "[osos/I-006 Living "
 "knowledge](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-006)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/Q-003 "
+"ارجاع‌دهی](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-003) · "
+"[osos/I-006 دانش "
+"زنده](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-006)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
 #, markdown-text
@@ -152,13 +230,19 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/open-"
 "science)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/open-science)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-science.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
 #, markdown-text
@@ -166,7 +250,12 @@ msgid ""
 "[Open science on Wikipedia](https://en.wikipedia.org/wiki/Open_science): the"
 " full article, its sources and its talk page"
 msgstr ""
+"[«Open science» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Open_science): مقاله‌ی کامل، منبع‌ها "
+"و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
 #, markdown-text
@@ -174,7 +263,10 @@ msgid ""
 "[Source for the OSOS "
 "definition](https://unesdoc.unesco.org/ark:/48223/pf0000379949)"
 msgstr ""
+"[منبع تعریف اوسوس](https://unesdoc.unesco.org/ark:/48223/pf0000379949)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
 #, markdown-text
@@ -182,7 +274,11 @@ msgid ""
 "Fecher and Friesike (2014): [Open Science: One Term, Five Schools of "
 "Thought](https://doi.org/10.1007/978-3-319-00026-8_2)"
 msgstr ""
+"فکر و فریسیکه (2014): [Open Science: One Term, Five Schools of "
+"Thought](https://doi.org/10.1007/978-3-319-00026-8_2)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
 #, markdown-text
@@ -191,7 +287,12 @@ msgid ""
 "literature review for an integrated "
 "definition](https://doi.org/10.1016/j.jbusres.2017.12.043)"
 msgstr ""
+"ویسنته‌سائز و مارتینز-فوئنتس (2018): [Open Science now: A systematic "
+"literature review for an integrated "
+"definition](https://doi.org/10.1016/j.jbusres.2017.12.043)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-science.md
 #, markdown-text
@@ -199,3 +300,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

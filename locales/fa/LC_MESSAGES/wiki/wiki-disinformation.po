@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-disinformation.md
 #, markdown-text, no-wrap
 msgid "Disinformation"
-msgstr ""
+msgstr "دروغ‌رسانی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-disinformation.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "Wikipedia's summary, gives a plain version and shows where the topic "
 "connects to OSOS.\n"
 msgstr ""
+"**اطلاعات نادرستی که عمداً برای فریب دادن پخش می‌شود.** این صفحه خلاصه‌ی "
+"ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به "
+"اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-disinformation.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-disinformation.md
@@ -47,7 +56,18 @@ msgid ""
 " also truths, half-truths, and value judgements—to exploit and amplify "
 "culture wars and other identity-driven controversies.\"\n"
 msgstr ""
+"> Disinformation is false or misleading information deliberately spread to "
+"deceive people, or to secure economic or political gain and which may cause "
+"public harm. Disinformation is an orchestrated adversarial activity in which"
+" actors employ strategic deceptions and media manipulation tactics to "
+"advance political, military, or commercial goals. Disinformation is "
+"implemented through coordinated campaigns that \"weaponize multiple "
+"rhetorical strategies and forms of knowing—including not only falsehoods but"
+" also truths, half-truths, and value judgements—to exploit and amplify "
+"culture wars and other identity-driven controversies.\"\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-disinformation.md
 #, markdown-text, no-wrap
@@ -61,13 +81,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Disinformation»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390080700](https://en.wikipedia.org/w/index.php?title=Disinformation&oldid=1390080700)"
+" (2026-12-07)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Disinformation&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-disinformation.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-disinformation.md
 #, markdown-text, no-wrap
@@ -75,7 +107,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-disinformation.md
 #, markdown-text
@@ -84,20 +120,31 @@ msgid ""
 "deceive people. It differs from misinformation, which is false but spread by"
 " mistake. It is used in politics, war and fraud."
 msgstr ""
+"دروغ‌رسانی (disinformation) اطلاعات نادرست یا گمراه‌کننده‌ای است که عمداً "
+"برای فریب مردم پخش می‌شود. با اطلاعات غلط (misinformation) فرق دارد، که "
+"نادرست است اما از روی اشتباه پخش می‌شود. در سیاست، جنگ و کلاهبرداری به کار "
+"می‌رود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-disinformation.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-disinformation.md
 #, markdown-text
 msgid ""
 "**Broader topics:** [Communication studies](wiki-communication-studies.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [مطالعات ارتباطی](wiki-communication-studies.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-disinformation.md
 #, markdown-text
@@ -105,13 +152,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/disinformation)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/disinformation)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-disinformation.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-disinformation.md
 #, markdown-text
@@ -119,7 +172,12 @@ msgid ""
 "[Disinformation on Wikipedia](https://en.wikipedia.org/wiki/Disinformation):"
 " the full article, its sources and its talk page"
 msgstr ""
+"[«Disinformation» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Disinformation): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-disinformation.md
 #, markdown-text
@@ -127,7 +185,11 @@ msgid ""
 "Allcott and Gentzkow (2017): [Social Media and Fake News in the 2016 "
 "Election](https://doi.org/10.1257/jep.31.2.211)"
 msgstr ""
+"السوت و گنتسکو (2017): [Social Media and Fake News in the 2016 "
+"Election](https://doi.org/10.1257/jep.31.2.211)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-disinformation.md
 #, markdown-text
@@ -137,7 +199,12 @@ msgid ""
 "policymaking](https://rm.coe.int/information-disorder-toward-an-"
 "interdisciplinary-framework-for-researc/168076277c)"
 msgstr ""
+"واردل و درخشان (2017): [Information Disorder: Toward an interdisciplinary "
+"framework for research and policymaking](https://rm.coe.int/information-"
+"disorder-toward-an-interdisciplinary-framework-for-researc/168076277c)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-disinformation.md
 #, markdown-text
@@ -145,3 +212,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

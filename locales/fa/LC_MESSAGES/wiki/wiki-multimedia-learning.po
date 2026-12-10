@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text, no-wrap
 msgid "Multimedia learning"
-msgstr ""
+msgstr "یادگیری چندرسانه‌ای"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 " well.** This page quotes Wikipedia's summary, gives a plain version and "
 "shows where the topic connects to OSOS.\n"
 msgstr ""
+"**یادگیری از واژه‌ها و تصویرها با هم، و اینکه چنین مطلبی را چگونه خوب طراحی "
+"کنیم.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان"
+" می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-multimedia-learning.md
@@ -40,7 +49,11 @@ msgid ""
 "> E-learning theory describes the cognitive science principles of effective "
 "multimedia learning using electronic educational technology.\n"
 msgstr ""
+"> E-learning theory describes the cognitive science principles of effective "
+"multimedia learning using electronic educational technology.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text, no-wrap
@@ -54,13 +67,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «E-learning (theory)»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1374793894](https://en.wikipedia.org/w/index.php?title=E-learning_%28theory%29&oldid=1374793894)"
+" (2026-09-14)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=E-learning_%28theory%29&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text, no-wrap
@@ -68,7 +93,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text
@@ -82,13 +111,26 @@ msgid ""
 "handle a little at a time. Wikipedia covers this topic in its article on "
 "e-learning theory. OSOS uses these rules for its explainer videos."
 msgstr ""
+"یادگیری چندرسانه‌ای یادگیری از واژه‌ها و تصویرها با هم است، مانند یک "
+"پویانمایی روایت‌شده یا نموداری با برچسب‌ها. پژوهش ریچارد مایر و دیگران "
+"قاعده‌های طراحی‌ای یافته است که به مردم کمک می‌کند از چنین مطلبی یاد بگیرند:"
+" تزیین اضافی را کنار بگذارید، آنچه مهم است را برجسته کنید، به‌جای متن فراوان"
+" روی صفحه از واژه‌های گفتاری همراه تصویر استفاده کنید، درس را به بخش‌های "
+"کوتاه تقسیم کنید و ابتدا اصطلاح‌های کلیدی را آموزش دهید. این قاعده‌ها کار "
+"می‌کنند چون حافظه‌ی کاری ما هم‌زمان فقط اندکی را تاب می‌آورد. ویکی‌پدیا این "
+"موضوع را در مقاله‌ی خود درباره‌ی نظریه‌ی یادگیری الکترونیکی پوشش می‌دهد. "
+"اوسوس از این قاعده‌ها برای ویدیوهای توضیحی‌اش استفاده می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text
@@ -96,7 +138,11 @@ msgid ""
 "**Broader topics:** [Educational sciences](wiki-educational-sciences.md) · "
 "[Psychology](wiki-psychology.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [علوم تربیتی](wiki-educational-sciences.md) · "
+"[روان‌شناسی](wiki-psychology.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text
@@ -104,7 +150,12 @@ msgid ""
 "**Projects:** [Video explanations with "
 "AI](https://ososcience.duckdns.org/explore/#/map?focus=video-explanations)"
 msgstr ""
+"**پروژه‌ها:** [ویدیوهای توضیحی با هوش "
+"مصنوعی](https://ososcience.duckdns.org/explore/#/map?focus=video-"
+"explanations)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text
@@ -114,7 +165,13 @@ msgid ""
 "[osos/D-012 Images only when they enhance "
 "learning](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-012)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/P-005 توضیح‌ها به ویدیوی گویادار نیاز"
+" دارند](https://ososcience.duckdns.org/explore/#/map?focus=osos/P-005) · "
+"[osos/D-012 تصویر فقط وقتی که یادگیری را بهتر "
+"کند](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-012)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text
@@ -123,13 +180,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/multimedia-"
 "learning)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/multimedia-"
+"learning)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text
@@ -138,14 +202,21 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/E-learning_%28theory%29): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«E-learning (theory)» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/E-learning_%28theory%29): مقاله‌ی "
+"کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS definition](https://doi.org/10.1017/9781316941355)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://doi.org/10.1017/9781316941355)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text
@@ -153,7 +224,11 @@ msgid ""
 "Guo et al. (2014): [How Video Production Affects Student Engagement: An "
 "Empirical Study of MOOC Videos](https://doi.org/10.1145/2556325.2566239)"
 msgstr ""
+"گو و همکاران (2014): [How Video Production Affects Student Engagement: An "
+"Empirical Study of MOOC Videos](https://doi.org/10.1145/2556325.2566239)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text
@@ -161,7 +236,11 @@ msgid ""
 "Mayer and Moreno (2003): [Nine Ways to Reduce Cognitive Load in Multimedia "
 "Learning](https://doi.org/10.1207/S15326985EP3801_6)"
 msgstr ""
+"مایر و مورنو (2003): [Nine Ways to Reduce Cognitive Load in Multimedia "
+"Learning](https://doi.org/10.1207/S15326985EP3801_6)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-multimedia-learning.md
 #, markdown-text
@@ -169,3 +248,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

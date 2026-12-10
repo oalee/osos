@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-privacy.md
 #, markdown-text, no-wrap
 msgid "Privacy"
-msgstr ""
+msgstr "حریم شخصی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-privacy.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "observe them.** This page quotes Wikipedia's summary, gives a plain version "
 "and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**کنترل مردم بر اطلاعات درباره‌ی خودشان و بر اینکه چه کسانی می‌توانند آن‌ها "
+"را زیر نظر بگیرند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده "
+"می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-privacy.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-privacy.md
@@ -49,7 +58,20 @@ msgid ""
 " and feminist and communitarian critics have questioned the weight it is "
 "given.\n"
 msgstr ""
+"> Privacy is generally regarded as the condition or claim of an individual "
+"or group to be free from unwanted access, observation or disclosure, and to "
+"determine for themselves how far they, and information about them, are "
+"exposed to others. Yet, the concept has no single accepted definition. "
+"Lawyers, philosophers and social scientists have variously understood it as "
+"a right to be let alone, as limited access to the self, as secrecy, as "
+"control over personal information, as a precondition of personhood and "
+"intimate relationships, and as the appropriate flow of information within "
+"social contexts. Some philosophers doubt that it is a distinct value at all,"
+" and feminist and communitarian critics have questioned the weight it is "
+"given.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-privacy.md
 #, markdown-text, no-wrap
@@ -63,13 +85,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Privacy»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389100151](https://en.wikipedia.org/w/index.php?title=Privacy&oldid=1389100151)"
+" (2026-12-01)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Privacy&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-privacy.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-privacy.md
 #, markdown-text, no-wrap
@@ -77,7 +111,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-privacy.md
 #, markdown-text
@@ -86,19 +124,29 @@ msgid ""
 "can watch them. It protects people from harm and lets them think and speak "
 "freely. In research, it means not exposing who participants are."
 msgstr ""
+"حریم شخصی کنترل مردم بر اطلاعات درباره‌ی خودشان و بر اینکه چه کسانی "
+"می‌توانند آن‌ها را تماشا کنند است. مردم را از آسیب محافظت می‌کند و به آن‌ها "
+"امکان می‌دهد آزادانه فکر و صحبت کنند. در پژوهش یعنی افشا نکردن هویت "
+"شرکت‌کنندگان."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-privacy.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-privacy.md
 #, markdown-text
 msgid "**Broader topics:** [Research ethics](wiki-research-ethics.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [اخلاق پژوهش](wiki-research-ethics.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-privacy.md
 #, markdown-text
@@ -107,7 +155,13 @@ msgid ""
 "study](https://ososcience.duckdns.org/explore/#/map?focus=proposal/digital-"
 "democracy-iran)"
 msgstr ""
+"**طرح‌های پیشنهادی:** [مردم‌سالاری دیجیتال زیر دیکتاتوری: ایران به‌عنوان "
+"مطالعه‌ی "
+"موردی](https://ososcience.duckdns.org/explore/#/map?focus=proposal/digital-"
+"democracy-iran)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-privacy.md
 #, markdown-text
@@ -115,13 +169,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/privacy)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/privacy)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-privacy.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-privacy.md
 #, markdown-text
@@ -129,15 +189,21 @@ msgid ""
 "[Privacy on Wikipedia](https://en.wikipedia.org/wiki/Privacy): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Privacy» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Privacy): "
+"مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-privacy.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/privacy/)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://plato.stanford.edu/entries/privacy/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-privacy.md
 #, markdown-text
@@ -145,3 +211,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

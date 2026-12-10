@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-natural-sciences.md
 #, markdown-text, no-wrap
 msgid "Natural sciences"
-msgstr ""
+msgstr "علوم طبیعی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-sciences.md
 #, markdown-text, no-wrap
@@ -27,12 +31,18 @@ msgid ""
 "This page quotes Wikipedia's summary, gives a plain version and shows where "
 "the topic connects to OSOS.\n"
 msgstr ""
+"**علومی که جهان فیزیکی را با مشاهده و آزمایش توصیف و توضیح می‌دهند، مانند "
+"فیزیک، شیمی، زیست‌شناسی و علوم زمین.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل "
+"می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند "
+"می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-natural-sciences.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-natural-sciences.md
@@ -44,7 +54,14 @@ msgid ""
 "as peer review and reproducibility of findings are used to try to ensure the"
 " validity of scientific advances.\n"
 msgstr ""
+"> Natural science or empirical science is a branch of science concerned with"
+" the description, understanding, and prediction of natural phenomena, based "
+"on empirical evidence from observation and experimentation. Mechanisms such "
+"as peer review and reproducibility of findings are used to try to ensure the"
+" validity of scientific advances.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-sciences.md
 #, markdown-text, no-wrap
@@ -58,13 +75,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Natural science»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1388338787](https://en.wikipedia.org/w/index.php?title=Natural_science&oldid=1388338787)"
+" (2026-11-27)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Natural_science&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-natural-sciences.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-sciences.md
 #, markdown-text, no-wrap
@@ -72,7 +101,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-sciences.md
 #, markdown-text
@@ -82,19 +115,28 @@ msgid ""
 "main branches. They learn by observation and experiment, and they check each"
 " other's results."
 msgstr ""
+"علوم طبیعی طبیعت را مطالعه می‌کنند: ماده، انرژی، موجودات زنده، زمین و فضا. "
+"فیزیک، شیمی، زیست‌شناسی، علوم زمین و اخترشناسی شاخه‌های اصلی آن‌اند. از راه "
+"مشاهده و آزمایش می‌آموزند و نتیجه‌های یکدیگر را وارسی می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-natural-sciences.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-sciences.md
 #, markdown-text
 msgid "**Broader topics:** [Science](wiki-science.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-sciences.md
 #, markdown-text
@@ -103,7 +145,12 @@ msgid ""
 "biology.md) · [Chemistry](wiki-chemistry.md) · [Earth sciences](wiki-earth-"
 "sciences.md) · [Physics](wiki-physics.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [اخترشناسی](wiki-astronomy.md) · [زیست‌شناسی](wiki-"
+"biology.md) · [شیمی](wiki-chemistry.md) · [علوم زمین](wiki-earth-"
+"sciences.md) · [فیزیک](wiki-physics.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-sciences.md
 #, markdown-text
@@ -112,13 +159,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/natural-"
 "sciences)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/natural-"
+"sciences)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-natural-sciences.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-sciences.md
 #, markdown-text
@@ -127,7 +181,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Natural_science): the full article,"
 " its sources and its talk page"
 msgstr ""
+"[«Natural science» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Natural_science): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-sciences.md
 #, markdown-text
@@ -135,3 +194,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

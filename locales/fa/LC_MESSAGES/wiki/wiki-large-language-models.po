@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-large-language-models.md
 #, markdown-text, no-wrap
 msgid "Large language models"
-msgstr ""
+msgstr "مدل زبانی بزرگ"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-large-language-models.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "answer in natural language.** This page quotes Wikipedia's summary, gives a "
 "plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**مدل‌های یادگیری ماشین بسیار بزرگی که روی متن آموزش دیده‌اند و می‌توانند به"
+" زبان طبیعی بنویسند و پاسخ دهند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند،"
+" نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-large-language-models.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-large-language-models.md
@@ -47,7 +56,18 @@ msgid ""
 "downloaded, inspected, audited, configured, and run locally. Some open-"
 "weight models include Qwen, DeepSeek, Muse, Vibe, Llama, and Amazon Ergo.\n"
 msgstr ""
+"> A large language model (LLM) is a machine learning model trained on a vast"
+" amount of text for natural language processing tasks, especially language "
+"generation. LLMs can typically generate, summarize, translate, and analyze "
+"text in many contexts. They are the basis for many modern chatbots. Some, "
+"including ChatGPT, Claude, Gemini, and Grok are built on closed, corporate "
+"models that are generally available only through hosted APIs. Others draw on"
+" open-weight models which are publicly released weights that can be "
+"downloaded, inspected, audited, configured, and run locally. Some open-"
+"weight models include Qwen, DeepSeek, Muse, Vibe, Llama, and Amazon Ergo.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-large-language-models.md
 #, markdown-text, no-wrap
@@ -61,13 +81,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Large language model»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390322868](https://en.wikipedia.org/w/index.php?title=Large_language_model&oldid=1390322868)"
+" (2026-12-08)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Large_language_model&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-large-language-models.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-large-language-models.md
 #, markdown-text, no-wrap
@@ -75,7 +107,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-large-language-models.md
 #, markdown-text
@@ -85,13 +121,21 @@ msgid ""
 "questions. It can also make confident mistakes, so its output needs "
 "checking."
 msgstr ""
+"مدل زبانی بزرگ سامانه‌ای هوش مصنوعی است که روی حجم عظیمی از متن آموزش دیده "
+"تا واژه‌ی بعدی را پیش‌بینی کند. همین به آن امکان می‌دهد بنویسد، خلاصه کند، "
+"ترجمه کند و به پرسش‌ها پاسخ دهد. می‌تواند با اطمینان اشتباه هم بکند، پس "
+"خروجی‌اش را باید وارسی کرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-large-language-models.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-large-language-models.md
 #, markdown-text
@@ -99,7 +143,11 @@ msgid ""
 "**Broader topics:** [Machine learning](wiki-machine-learning.md) · [Natural "
 "language processing](wiki-natural-language-processing.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [یادگیری ماشین](wiki-machine-learning.md) · [پردازش "
+"زبان‌های طبیعی](wiki-natural-language-processing.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-large-language-models.md
 #, markdown-text
@@ -108,7 +156,12 @@ msgid ""
 "dataset](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
 "labelling)"
 msgstr ""
+"**طرح‌های پیشنهادی:** [برچسب‌گذاری مجموعه‌داده‌ی توییت‌های «زن زندگی "
+"آزادی»](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
+"labelling)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-large-language-models.md
 #, markdown-text
@@ -117,13 +170,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/large-"
 "language-models)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/large-"
+"language-models)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-large-language-models.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-large-language-models.md
 #, markdown-text
@@ -132,7 +192,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Large_language_model): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Large language model» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Large_language_model): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-large-language-models.md
 #, markdown-text
@@ -140,7 +205,11 @@ msgid ""
 "Touvron et al. (2023): [LLaMA: Open and Efficient Foundation Language "
 "Models](https://arxiv.org/abs/2302.13971)"
 msgstr ""
+"توورون و همکاران (2023): [LLaMA: Open and Efficient Foundation Language "
+"Models](https://arxiv.org/abs/2302.13971)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-large-language-models.md
 #, markdown-text
@@ -148,7 +217,11 @@ msgid ""
 "Brown et al. (2020): [Language Models are Few-Shot "
 "Learners](https://arxiv.org/abs/2005.14165)"
 msgstr ""
+"براون و همکاران (2020): [Language Models are Few-Shot "
+"Learners](https://arxiv.org/abs/2005.14165)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-large-language-models.md
 #, markdown-text
@@ -156,3 +229,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

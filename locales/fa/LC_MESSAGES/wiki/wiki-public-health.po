@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-public-health.md
 #, markdown-text, no-wrap
 msgid "Public health"
-msgstr ""
+msgstr "بهداشت عمومی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-public-health.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "populations.** This page quotes Wikipedia's summary, gives a plain version "
 "and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**علم و کار حفاظت و بهبود سلامت کل جمعیت‌ها.** این صفحه خلاصه‌ی ویکی‌پدیا را"
+" نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند "
+"می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-public-health.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-public-health.md
@@ -47,7 +56,18 @@ msgid ""
 " into account physical, psychological, and social well-being, among other "
 "factors.\n"
 msgstr ""
+"> Public health is \"the science of preventing disease, prolonging life and "
+"promoting health through the organized efforts and informed choices of "
+"society, organizations, public and private, communities and individuals\". "
+"Analyzing the determinants of health of a population and the threats it "
+"faces is the basis for public health. The public can be as small as a "
+"handful of people or as large as a village or an entire city; in the case of"
+" a pandemic it may encompass several continents. The concept of health takes"
+" into account physical, psychological, and social well-being, among other "
+"factors.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-public-health.md
 #, markdown-text, no-wrap
@@ -61,13 +81,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Public health»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390338786](https://en.wikipedia.org/w/index.php?title=Public_health&oldid=1390338786)"
+" (2026-12-08)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Public_health&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-public-health.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-public-health.md
 #, markdown-text, no-wrap
@@ -75,7 +107,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-public-health.md
 #, markdown-text
@@ -84,19 +120,28 @@ msgid ""
 "patients. It prevents disease and promotes health through things like "
 "vaccination, clean water, health education and tracking epidemics."
 msgstr ""
+"بهداشت عمومی درباره‌ی سلامت کل جمعیت‌هاست، نه تک‌تک بیماران. با چیزهایی "
+"مانند واکسیناسیون، آب پاک، آموزش بهداشت و پایش اپیدمی‌ها از بیماری پیشگیری "
+"می‌کند و سلامت را ارتقا می‌دهد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-public-health.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-public-health.md
 #, markdown-text
 msgid "**Broader topics:** [Medicine](wiki-medicine.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [پزشکی](wiki-medicine.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-public-health.md
 #, markdown-text
@@ -105,13 +150,19 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/public-"
 "health)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/public-health)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-public-health.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-public-health.md
 #, markdown-text
@@ -119,7 +170,12 @@ msgid ""
 "[Public health on Wikipedia](https://en.wikipedia.org/wiki/Public_health): "
 "the full article, its sources and its talk page"
 msgstr ""
+"[«Public health» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Public_health): مقاله‌ی کامل، منبع‌ها"
+" و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-public-health.md
 #, markdown-text
@@ -127,3 +183,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

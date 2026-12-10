@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-computer-science.md
 #, markdown-text, no-wrap
 msgid "Computer science"
-msgstr ""
+msgstr "علوم رایانه"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-computer-science.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "This page quotes Wikipedia's summary, gives a plain version and shows where "
 "the topic connects to OSOS.\n"
 msgstr ""
+"**مطالعه‌ی محاسبه، الگوریتم‌ها، نرم‌افزار و سامانه‌های اطلاعاتی.** این صفحه "
+"خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع"
+" کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-computer-science.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-computer-science.md
@@ -42,7 +51,13 @@ msgid ""
 " computer science spans theoretical disciplines to applied disciplines. An "
 "expert in the field is known as a computer scientist.\n"
 msgstr ""
+"> Computer science is the study of computation, information, and automation,"
+" together with their associated phenomena. Included broadly in the sciences,"
+" computer science spans theoretical disciplines to applied disciplines. An "
+"expert in the field is known as a computer scientist.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-computer-science.md
 #, markdown-text, no-wrap
@@ -56,13 +71,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Computer science»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1388332971](https://en.wikipedia.org/w/index.php?title=Computer_science&oldid=1388332971)"
+" (2026-11-27)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Computer_science&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-computer-science.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-computer-science.md
 #, markdown-text, no-wrap
@@ -70,7 +97,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-computer-science.md
 #, markdown-text
@@ -80,19 +111,29 @@ msgid ""
 "from abstract theory to practical areas like programming, networks, "
 "databases and artificial intelligence."
 msgstr ""
+"علوم رایانه محاسبه را مطالعه می‌کند: چه چیزی را می‌توان محاسبه کرد، چگونه آن"
+" را کارآمد انجام داد و چگونه نرم‌افزار و سامانه‌های اطلاعاتی ساخت. دامنه‌اش "
+"از نظریه‌ی انتزاعی تا حوزه‌های عملی مانند برنامه‌نویسی، شبکه‌ها، پایگاه‌های "
+"داده و هوش مصنوعی است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-computer-science.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computer-science.md
 #, markdown-text
 msgid "**Broader topics:** [Formal sciences](wiki-formal-sciences.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علوم صوری](wiki-formal-sciences.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computer-science.md
 #, markdown-text
@@ -104,7 +145,15 @@ msgid ""
 "retrieval.md) · [Knowledge graphs](wiki-knowledge-graphs.md) · [Open "
 "source](wiki-open-source.md) · [Version control](wiki-version-control.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [هوش مصنوعی](wiki-artificial-intelligence.md) · "
+"[فناوری شهروندی](wiki-civic-tech.md) · [علوم شناختی](wiki-cognitive-"
+"science.md) · [علوم اجتماعی محاسباتی](wiki-computational-social-science.md) "
+"· [بازیابی اطلاعات](wiki-information-retrieval.md) · [گراف دانش](wiki-"
+"knowledge-graphs.md) · [متن‌باز](wiki-open-source.md) · [کنترل نسخه](wiki-"
+"version-control.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computer-science.md
 #, markdown-text
@@ -113,13 +162,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/computer-"
 "science)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/computer-"
+"science)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-computer-science.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computer-science.md
 #, markdown-text
@@ -128,7 +184,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Computer_science): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Computer science» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Computer_science): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-computer-science.md
 #, markdown-text
@@ -136,7 +197,10 @@ msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/computer-science/)"
 msgstr ""
+"[منبع تعریف اوسوس](https://plato.stanford.edu/entries/computer-science/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-computer-science.md
 #, markdown-text
@@ -144,3 +208,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

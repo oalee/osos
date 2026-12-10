@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-communication-studies.md
 #, markdown-text, no-wrap
 msgid "Communication studies"
-msgstr ""
+msgstr "مطالعات ارتباطی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-communication-studies.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "This page quotes Wikipedia's summary, gives a plain version and shows where "
 "the topic connects to OSOS.\n"
 msgstr ""
+"**مطالعه‌ی اینکه مردم و رسانه‌ها چگونه پیام می‌سازند، می‌فرستند و دریافت "
+"می‌کنند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و "
+"نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-communication-studies.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-communication-studies.md
@@ -50,7 +59,21 @@ msgid ""
 "and interaction to social and cultural communication systems at a macro "
 "level.\n"
 msgstr ""
+"> Communication studies is an academic discipline that deals with processes "
+"of human communication and behavior, patterns of communication in "
+"interpersonal relationships, social interactions and communication in "
+"different cultures. Communication is commonly defined as giving, receiving "
+"or exchanging ideas, information, signals or messages through appropriate "
+"media, enabling individuals or groups to persuade, to seek information, to "
+"give information or to express emotions effectively. Communication studies "
+"is a social science that uses various methods of empirical investigation and"
+" critical analysis to develop a body of knowledge that encompasses a range "
+"of topics, from face-to-face conversation at a level of individual agency "
+"and interaction to social and cultural communication systems at a macro "
+"level.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-communication-studies.md
 #, markdown-text, no-wrap
@@ -64,13 +87,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Communication studies»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1382712391](https://en.wikipedia.org/w/index.php?title=Communication_studies&oldid=1382712391)"
+" (2026-10-29)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Communication_studies&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-communication-studies.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-communication-studies.md
 #, markdown-text, no-wrap
@@ -78,7 +113,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-communication-studies.md
 #, markdown-text
@@ -87,19 +126,28 @@ msgid ""
 "messages, face to face and through media such as newspapers, television and "
 "social media, and how those messages affect people and society."
 msgstr ""
+"مطالعات ارتباطی بررسی می‌کند مردم چگونه پیام می‌سازند، به اشتراک می‌گذارند و"
+" می‌فهمند، چه رودررو و چه از راه رسانه‌هایی مانند روزنامه، تلویزیون و "
+"رسانه‌های اجتماعی، و این پیام‌ها چه تأثیری بر مردم و جامعه دارند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-communication-studies.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-communication-studies.md
 #, markdown-text
 msgid "**Broader topics:** [Social sciences](wiki-social-sciences.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علوم اجتماعی](wiki-social-sciences.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-communication-studies.md
 #, markdown-text
@@ -110,7 +158,14 @@ msgid ""
 "· [Science communication](wiki-science-communication.md) · [Social "
 "media](wiki-social-media.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [دروغ‌رسانی](wiki-disinformation.md) · [سواد "
+"رسانه‌ای](wiki-media-literacy.md) · [اقناع](wiki-persuasion.md) · [زبان "
+"واضح](wiki-plain-language.md) · [پروپاگاندا](wiki-propaganda.md) · [ارتباط "
+"علمی](wiki-science-communication.md) · [رسانه‌های اجتماعی](wiki-social-"
+"media.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-communication-studies.md
 #, markdown-text
@@ -119,13 +174,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/communication-"
 "studies)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/communication-"
+"studies)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-communication-studies.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-communication-studies.md
 #, markdown-text
@@ -134,7 +196,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Communication_studies): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Communication studies» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Communication_studies): مقاله‌ی کامل،"
+" منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-communication-studies.md
 #, markdown-text
@@ -142,3 +209,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

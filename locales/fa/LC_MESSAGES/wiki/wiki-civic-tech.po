@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-civic-tech.md
 #, markdown-text, no-wrap
 msgid "Civic tech"
-msgstr ""
+msgstr "فناوری شهروندی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-civic-tech.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "governments.** This page quotes Wikipedia's summary, gives a plain version "
 "and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**فناوری‌ای که برای کمک به مشارکت شهروندان در زندگی عمومی و همکاری با "
+"حکومت‌ها ساخته می‌شود.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای "
+"ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-civic-tech.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-civic-tech.md
@@ -45,7 +54,16 @@ msgid ""
 "consultants, and private companies as well as embedded tech teams working "
 "within government.\n"
 msgstr ""
+"> Civic technology, or civic tech, is the idea of using technology to "
+"enhance the relationship between people and government through software for "
+"communication, decision-making, service delivery, and political processes. "
+"It includes information and communications technology supporting government "
+"with software built by community-led teams of volunteers, nonprofits, "
+"consultants, and private companies as well as embedded tech teams working "
+"within government.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-civic-tech.md
 #, markdown-text, no-wrap
@@ -59,13 +77,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Civic technology»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390297646](https://en.wikipedia.org/w/index.php?title=Civic_technology&oldid=1390297646)"
+" (2026-12-08)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Civic_technology&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-civic-tech.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-civic-tech.md
 #, markdown-text, no-wrap
@@ -73,7 +103,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-civic-tech.md
 #, markdown-text
@@ -82,13 +116,20 @@ msgid ""
 "life and work with their governments, such as platforms for petitions, "
 "consultations, reporting problems or open government data."
 msgstr ""
+"فناوری شهروندی یعنی ابزارهای دیجیتالی که به شهروندان کمک می‌کنند در زندگی "
+"عمومی مشارکت کنند و با حکومت‌هایشان همکاری کنند، مانند بسترهای طومار، "
+"نظرخواهی، گزارش مشکلات یا داده‌های باز دولتی."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-civic-tech.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
 #, markdown-text
@@ -96,13 +137,19 @@ msgid ""
 "**Broader topics:** [Computer science](wiki-computer-science.md) · [Digital "
 "democracy](wiki-digital-democracy.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [علوم رایانه](wiki-computer-science.md) · [دموکراسی "
+"الکترونیکی](wiki-digital-democracy.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
 #, markdown-text
 msgid "**Narrower topics:** [Pol.is](wiki-polis.md)"
-msgstr ""
+msgstr "**موضوع‌های جزئی‌تر:** [پول‌آیس (Pol.is)](wiki-polis.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
 #, markdown-text
@@ -110,7 +157,11 @@ msgid ""
 "**Case studies:** [vTaiwan "
 "(Taiwan)](https://ososcience.duckdns.org/explore/#/map?focus=case/vtaiwan)"
 msgstr ""
+"**مطالعه‌های موردی:** [vTaiwan "
+"(تایوان)](https://ososcience.duckdns.org/explore/#/map?focus=case/vtaiwan)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
 #, markdown-text
@@ -119,13 +170,19 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/civic-"
 "tech)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/civic-tech)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-civic-tech.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
 #, markdown-text
@@ -134,7 +191,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Civic_technology): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Civic technology» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Civic_technology): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
 #, markdown-text
@@ -142,7 +204,11 @@ msgid ""
 "Small et al. (2021): [Polis: Scaling Deliberation by Mapping High "
 "Dimensional Opinion Spaces](https://doi.org/10.6035/recerca.5516)"
 msgstr ""
+"اسمال و همکاران (2021): [Polis: Scaling Deliberation by Mapping High "
+"Dimensional Opinion Spaces](https://doi.org/10.6035/recerca.5516)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
 #, markdown-text
@@ -150,7 +216,11 @@ msgid ""
 "Hsiao et al. (2018): [vTaiwan: An Empirical Study of Open Consultation "
 "Process in Taiwan](https://doi.org/10.31235/osf.io/xyhft)"
 msgstr ""
+"هسیائو و همکاران (2018): [vTaiwan: An Empirical Study of Open Consultation "
+"Process in Taiwan](https://doi.org/10.31235/osf.io/xyhft)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-civic-tech.md
 #, markdown-text
@@ -158,3 +228,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

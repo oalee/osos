@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-media-literacy.md
 #, markdown-text, no-wrap
 msgid "Media literacy"
-msgstr ""
+msgstr "سواد رسانه‌ای"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-media-literacy.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 " quotes Wikipedia's summary, gives a plain version and shows where the topic"
 " connects to OSOS.\n"
 msgstr ""
+"**توانایی فهمیدن، پرسش کردن و ساختن پیام‌های رسانه‌ای.** این صفحه خلاصه‌ی "
+"ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به "
+"اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-media-literacy.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-media-literacy.md
@@ -45,7 +54,16 @@ msgid ""
 " types of media, and is seen as an important skill for various contexts, "
 "including work, life, and citizenship.\n"
 msgstr ""
+"> Media Literacy is a broadened understanding of literacy that encompasses "
+"the ability to access, analyze, evaluate, and create media in various forms."
+" It also includes the capacity to reflect critically and act ethically, "
+"leveraging the power of information and communication to engage with the "
+"world and contribute to positive change. Media literacy applies to different"
+" types of media, and is seen as an important skill for various contexts, "
+"including work, life, and citizenship.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-media-literacy.md
 #, markdown-text, no-wrap
@@ -59,13 +77,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Media literacy»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389885847](https://en.wikipedia.org/w/index.php?title=Media_literacy&oldid=1389885847)"
+" (2026-12-06)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Media_literacy&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-media-literacy.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-media-literacy.md
 #, markdown-text, no-wrap
@@ -73,7 +103,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-media-literacy.md
 #, markdown-text
@@ -82,13 +116,20 @@ msgid ""
 "media messages: knowing who made a message, why, and how it tries to "
 "influence you. It helps people resist misleading content."
 msgstr ""
+"سواد رسانه‌ای توانایی دسترسی به پیام‌های رسانه‌ای، فهمیدن، پرسش کردن و ساختن"
+" آن‌هاست: دانستن اینکه چه کسی پیام را ساخته، چرا، و چگونه می‌کوشد بر شما اثر"
+" بگذارد. به مردم کمک می‌کند در برابر محتوای گمراه‌کننده مقاومت کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-media-literacy.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-media-literacy.md
 #, markdown-text
@@ -96,13 +137,19 @@ msgid ""
 "**Broader topics:** [Communication studies](wiki-communication-studies.md) ·"
 " [Educational sciences](wiki-educational-sciences.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [مطالعات ارتباطی](wiki-communication-studies.md) · "
+"[علوم تربیتی](wiki-educational-sciences.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-media-literacy.md
 #, markdown-text
 msgid "**Narrower topics:** [Prebunking](wiki-prebunking.md)"
-msgstr ""
+msgstr "**موضوع‌های جزئی‌تر:** [نظریه مایه‌کوبی](wiki-prebunking.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-media-literacy.md
 #, markdown-text
@@ -111,7 +158,12 @@ msgid ""
 "propaganda](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
 "propaganda)"
 msgstr ""
+"**پروژه‌ها:** [توضیح "
+"پروپاگاندا](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
+"propaganda)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-media-literacy.md
 #, markdown-text
@@ -120,13 +172,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/media-"
 "literacy)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/media-"
+"literacy)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-media-literacy.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-media-literacy.md
 #, markdown-text
@@ -134,7 +193,12 @@ msgid ""
 "[Media literacy on Wikipedia](https://en.wikipedia.org/wiki/Media_literacy):"
 " the full article, its sources and its talk page"
 msgstr ""
+"[«Media literacy» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Media_literacy): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-media-literacy.md
 #, markdown-text
@@ -142,7 +206,11 @@ msgid ""
 "Hobbs and McGee (2014): [Teaching about Propaganda: An Examination of the "
 "Historical Roots of Media Literacy](https://doi.org/10.23860/jmle-6-2-5)"
 msgstr ""
+"هابز و مک‌گی (2014): [Teaching about Propaganda: An Examination of the "
+"Historical Roots of Media Literacy](https://doi.org/10.23860/jmle-6-2-5)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-media-literacy.md
 #, markdown-text
@@ -150,3 +218,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

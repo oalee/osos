@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-ethics.md
 #, markdown-text, no-wrap
 msgid "Ethics"
-msgstr ""
+msgstr "فلسفه اخلاق"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-ethics.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "to act.** This page quotes Wikipedia's summary, gives a plain version and "
 "shows where the topic connects to OSOS.\n"
 msgstr ""
+"**بخشی از فلسفه که درست و نادرست و چگونگی رفتار شایسته‌ی مردم را مطالعه "
+"می‌کند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و "
+"نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-ethics.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-ethics.md
@@ -42,7 +51,13 @@ msgid ""
 "do or which behavior is morally right. Its main branches include normative "
 "ethics, applied ethics, and metaethics.\n"
 msgstr ""
+"> Ethics is the philosophical study of moral phenomena. Also called moral "
+"philosophy, it investigates normative questions about what people ought to "
+"do or which behavior is morally right. Its main branches include normative "
+"ethics, applied ethics, and metaethics.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-ethics.md
 #, markdown-text, no-wrap
@@ -56,13 +71,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Ethics»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390255126](https://en.wikipedia.org/w/index.php?title=Ethics&oldid=1390255126)"
+" (2026-12-08)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Ethics&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-ethics.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-ethics.md
 #, markdown-text, no-wrap
@@ -70,7 +97,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-ethics.md
 #, markdown-text
@@ -79,19 +110,28 @@ msgid ""
 " bad, and how we ought to act. It studies moral rules, duties, consequences "
 "and character, and applies them to real questions, like research ethics."
 msgstr ""
+"فلسفه‌ی اخلاق بخشی از فلسفه است که می‌پرسد چه چیزی درست و نادرست، خوب و بد "
+"است و چگونه باید رفتار کنیم. قاعده‌ها، وظیفه‌ها، پیامدها و منش را مطالعه "
+"می‌کند و آن‌ها را بر پرسش‌های واقعی، مانند اخلاق پژوهش، به کار می‌بندد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-ethics.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-ethics.md
 #, markdown-text
 msgid "**Broader topics:** [Philosophy](wiki-philosophy.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [فلسفه](wiki-philosophy.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-ethics.md
 #, markdown-text
@@ -99,13 +139,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/ethics)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/ethics)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-ethics.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-ethics.md
 #, markdown-text
@@ -113,7 +159,11 @@ msgid ""
 "[Ethics on Wikipedia](https://en.wikipedia.org/wiki/Ethics): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Ethics» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Ethics): "
+"مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-ethics.md
 #, markdown-text
@@ -121,3 +171,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

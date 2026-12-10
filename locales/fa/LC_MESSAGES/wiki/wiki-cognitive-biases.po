@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text, no-wrap
 msgid "Cognitive biases"
-msgstr ""
+msgstr "سوگیری شناختی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "what comes to mind most easily.** This page quotes Wikipedia's summary, "
 "gives a plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**خطاهای نظام‌مند در قضاوت و تصمیم‌گیری مردم، مثلاً اعتماد به چیزی که "
+"راحت‌تر به ذهن می‌آید.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای "
+"ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-cognitive-biases.md
@@ -44,7 +53,15 @@ msgid ""
 "Thus, cognitive biases may sometimes lead to perceptual distortion, "
 "inaccurate judgment, illogical interpretation, and irrationality.\n"
 msgstr ""
+"> A cognitive bias is a systematic pattern of deviation from the norm or "
+"rationality in judgment. Individuals create their own \"subjective reality\""
+" from their perception of the input. An individual's construction of "
+"reality, not the objective input, may dictate their behavior in the world. "
+"Thus, cognitive biases may sometimes lead to perceptual distortion, "
+"inaccurate judgment, illogical interpretation, and irrationality.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text, no-wrap
@@ -58,13 +75,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Cognitive bias»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389435802](https://en.wikipedia.org/w/index.php?title=Cognitive_bias&oldid=1389435802)"
+" (2026-12-03)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Cognitive_bias&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text, no-wrap
@@ -72,7 +101,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text
@@ -86,13 +119,25 @@ msgid ""
 "can lead to wrong judgments and poor decisions. Knowing about them does not "
 "make us immune, but it helps us slow down and check our thinking."
 msgstr ""
+"سوگیری شناختی اشتباهی در تفکر است که مردم بارها و به شیوه‌ای قابل‌پیش‌بینی "
+"مرتکب می‌شوند. ذهن ما برای تصمیم‌گیری سریع از میان‌بُرها استفاده می‌کند. این"
+" میان‌بُرها معمولاً کمک می‌کنند، اما ما را به بیراهه هم می‌برند. مثلاً تمایل"
+" داریم اطلاعاتی را که با باورهای کنونی‌مان می‌خواند بیشتر ببینیم و چیزی را "
+"فقط چون به‌راحتی نمونه‌ای از آن را به یاد می‌آوریم رایج بدانیم. چون هر کس "
+"تصویر خودش از واقعیت را از آنچه متوجه می‌شود می‌سازد، سوگیری‌ها می‌توانند به"
+" قضاوت‌های نادرست و تصمیم‌های ضعیف بینجامند. دانستن آن‌ها ما را در برابرشان "
+"مصون نمی‌کند، اما کمک می‌کند آهسته‌تر شویم و تفکرمان را وارسی کنیم."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text
@@ -100,7 +145,11 @@ msgid ""
 "**Broader topics:** [Critical thinking](wiki-critical-thinking.md) · "
 "[Psychology](wiki-psychology.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [تفکر نقادانه](wiki-critical-thinking.md) · "
+"[روان‌شناسی](wiki-psychology.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text
@@ -109,7 +158,12 @@ msgid ""
 "errors](https://ososcience.duckdns.org/explore/#/map?focus=claim/heuristics-"
 "cause-biases)"
 msgstr ""
+"**ادعاها:** [میان‌بُرهای ذهنی خطاهای نظام‌مند پدید "
+"می‌آورند](https://ososcience.duckdns.org/explore/#/map?focus=claim/heuristics-"
+"cause-biases)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text
@@ -118,13 +172,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/cognitive-"
 "biases)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/cognitive-"
+"biases)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text
@@ -132,7 +193,12 @@ msgid ""
 "[Cognitive bias on Wikipedia](https://en.wikipedia.org/wiki/Cognitive_bias):"
 " the full article, its sources and its talk page"
 msgstr ""
+"[«Cognitive bias» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Cognitive_bias): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text
@@ -140,7 +206,11 @@ msgid ""
 "Tversky and Kahneman (1974): [Judgment under Uncertainty: Heuristics and "
 "Biases](https://doi.org/10.1126/science.185.4157.1124)"
 msgstr ""
+"تورسکی و کانمن (1974): [Judgment under Uncertainty: Heuristics and "
+"Biases](https://doi.org/10.1126/science.185.4157.1124)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-biases.md
 #, markdown-text
@@ -148,3 +218,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

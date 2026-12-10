@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-science.md
 #, markdown-text, no-wrap
 msgid "Science"
-msgstr ""
+msgstr "علم"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "observation, testing and open criticism.** This page quotes Wikipedia's "
 "summary, gives a plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**شیوه‌ای نظام‌مند برای ساختن دانش درباره‌ی جهان از راه مشاهده، آزمودن و نقد"
+" باز.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان"
+" می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-science.md
@@ -45,7 +54,16 @@ msgid ""
 "produces, which the scientific community continuously challenges, validates,"
 " and organises.\n"
 msgstr ""
+"> Science is the systematic discipline that builds and organises knowledge "
+"in the form of testable explanations about nature and society. It is driven "
+"by the scientific method: an empirical cycle that typically involves making "
+"observations, producing hypotheses, testing them with evidence, and drawing "
+"conclusions. Science encompasses this process and the body of knowledge it "
+"produces, which the scientific community continuously challenges, validates,"
+" and organises.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science.md
 #, markdown-text, no-wrap
@@ -59,13 +77,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Science»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390066958](https://en.wikipedia.org/w/index.php?title=Science&oldid=1390066958)"
+" (2026-12-07)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Science&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science.md
 #, markdown-text, no-wrap
@@ -73,7 +103,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science.md
 #, markdown-text
@@ -88,13 +122,25 @@ msgid ""
 "best explanation we have right now, and it says how that explanation could "
 "be shown wrong."
 msgstr ""
+"علم شیوه‌ای دقیق برای پی بردن به این است که جهان چگونه کار می‌کند. مردم چیزی"
+" را می‌بینند، توضیحی حدس می‌زنند و بعد حدس را با شواهد می‌آزمایند. اگر شواهد"
+" نخواند، حدس تغییر می‌کند یا کنار می‌رود. علم هم این شیوه‌ی کار است و هم هر "
+"آنچه تا امروز یافته است. چیزی که آن را نیرومند می‌کند این است که هر کس "
+"می‌تواند کار را وارسی کند. دانشمندان همواره نتیجه‌های یکدیگر را به پرسش "
+"می‌گیرند و ایده‌های پذیرفته‌شده وقتی شواهد بهتری می‌رسد می‌توانند تغییر "
+"کنند. پس علم ادعای قطعیت ندارد. ادعا می‌کند بهترین توضیحی است که اکنون داریم"
+" و می‌گوید آن توضیح چگونه می‌تواند نادرست از آب درآید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science.md
 #, markdown-text
@@ -107,7 +153,15 @@ msgid ""
 "[Scientific method](wiki-scientific-method.md) · [Social sciences](wiki-"
 "social-sciences.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [علوم کاربردی](wiki-applied-sciences.md) · [علوم "
+"صوری](wiki-formal-sciences.md) · [علوم طبیعی](wiki-natural-sciences.md) · "
+"[علم باز](wiki-open-science.md) · [فلسفه علم](wiki-philosophy-of-science.md)"
+" · [اخلاق پژوهش](wiki-research-ethics.md) · [ارتباط علمی](wiki-science-"
+"communication.md) · [روش علمی](wiki-scientific-method.md) · [علوم "
+"اجتماعی](wiki-social-sciences.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science.md
 #, markdown-text
@@ -116,7 +170,12 @@ msgid ""
 "scientific knowledge from Wikipedia, so the map and education are "
 "populated](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-016)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/I-016 ویکی را با دانش علمی ویکی‌پدیا "
+"پر کنیم، تا نقشه و آموزش پر "
+"شوند](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-016)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science.md
 #, markdown-text
@@ -124,13 +183,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/science)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/science)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science.md
 #, markdown-text
@@ -138,7 +203,11 @@ msgid ""
 "[Science on Wikipedia](https://en.wikipedia.org/wiki/Science): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Science» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Science): "
+"مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science.md
 #, markdown-text
@@ -146,7 +215,10 @@ msgid ""
 "[Source for the OSOS definition](https://plato.stanford.edu/entries/pseudo-"
 "science/)"
 msgstr ""
+"[منبع تعریف اوسوس](https://plato.stanford.edu/entries/pseudo-science/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science.md
 #, markdown-text
@@ -154,3 +226,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

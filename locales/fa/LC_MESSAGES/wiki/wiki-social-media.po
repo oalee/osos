@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-social-media.md
 #, markdown-text, no-wrap
 msgid "Social media"
-msgstr ""
+msgstr "رسانه‌های اجتماعی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-media.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "page quotes Wikipedia's summary, gives a plain version and shows where the "
 "topic connects to OSOS.\n"
 msgstr ""
+"**بسترهای برخطی که مردم در آن‌ها محتوا منتشر می‌کنند، به اشتراک می‌گذارند و "
+"به آن واکنش نشان می‌دهند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، "
+"نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-media.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-social-media.md
@@ -48,7 +57,19 @@ msgid ""
 "social networks by connecting a user's profile with those of other "
 "individuals or groups.\n"
 msgstr ""
+"> Social media are new media technologies that facilitate the creation and "
+"sharing of content for virtual communities. They also provide the "
+"infrastructure including networks and news aggregators. Common features "
+"include:Online platforms enable users to create and share content and "
+"participate in social networking. User-generated content such as text posts "
+"or comments, digital photos or videos, and data generated through online "
+"interactions. Service specific profiles that are designed and maintained by "
+"the social media organization. Social media helps the development of online "
+"social networks by connecting a user's profile with those of other "
+"individuals or groups.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-media.md
 #, markdown-text, no-wrap
@@ -62,13 +83,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Social media»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389983073](https://en.wikipedia.org/w/index.php?title=Social_media&oldid=1389983073)"
+" (2026-12-06)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Social_media&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-media.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-media.md
 #, markdown-text, no-wrap
@@ -76,7 +109,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-media.md
 #, markdown-text
@@ -85,20 +122,31 @@ msgid ""
 "content and connect with others, such as Facebook, X (Twitter), Instagram "
 "and TikTok. They shape how news and opinions spread."
 msgstr ""
+"رسانه‌های اجتماعی بسترهای برخطی هستند که مردم در آن‌ها محتوا می‌سازند، به "
+"اشتراک می‌گذارند، به آن واکنش نشان می‌دهند و با دیگران ارتباط می‌گیرند، "
+"مانند فیسبوک، ایکس (توییتر)، اینستاگرام و تیک‌تاک. شکل می‌دهند که خبر و نظر "
+"چگونه پخش می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-media.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
 #, markdown-text
 msgid ""
 "**Broader topics:** [Communication studies](wiki-communication-studies.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [مطالعات ارتباطی](wiki-communication-studies.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
 #, markdown-text
@@ -106,7 +154,11 @@ msgid ""
 "**Projects:** [Propaganda on Twitter around Woman Life "
 "Freedom](https://ososcience.duckdns.org/explore/#/map?focus=wlf-propaganda)"
 msgstr ""
+"**پروژه‌ها:** [پروپاگاندا در توییتر پیرامون «زن زندگی "
+"آزادی»](https://ososcience.duckdns.org/explore/#/map?focus=wlf-propaganda)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
 #, markdown-text
@@ -115,7 +167,12 @@ msgid ""
 "ranked for civic solutions and common "
 "ground](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-009)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/I-009 رسانه‌ی اجتماعی دموکراتیک، "
+"رتبه‌بندی‌شده برای راه‌حل‌های مدنی و نقطه‌های "
+"مشترک](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-009)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
 #, markdown-text
@@ -124,13 +181,19 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/social-"
 "media)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/social-media)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-media.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
 #, markdown-text
@@ -138,7 +201,12 @@ msgid ""
 "[Social media on Wikipedia](https://en.wikipedia.org/wiki/Social_media): the"
 " full article, its sources and its talk page"
 msgstr ""
+"[«Social media» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Social_media): مقاله‌ی کامل، منبع‌ها "
+"و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
 #, markdown-text
@@ -146,7 +214,11 @@ msgid ""
 "Kermani (2023): [#MahsaAmini: Iranian Twitter Activism in Times of "
 "Computational Propaganda](https://doi.org/10.1080/14742837.2023.2180354)"
 msgstr ""
+"کرمانی (2023): [#MahsaAmini: Iranian Twitter Activism in Times of "
+"Computational Propaganda](https://doi.org/10.1080/14742837.2023.2180354)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
 #, markdown-text
@@ -155,7 +227,12 @@ msgid ""
 "mechanisms of unfolding and disrupting #rape on Persian "
 "Twitter](https://doi.org/10.1177/14614448221128827)"
 msgstr ""
+"کرمانی و هومن (2022): [Hashtag feminism in a blocked context: the mechanisms"
+" of unfolding and disrupting #rape on Persian "
+"Twitter](https://doi.org/10.1177/14614448221128827)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-media.md
 #, markdown-text
@@ -163,3 +240,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

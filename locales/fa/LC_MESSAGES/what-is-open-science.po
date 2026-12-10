@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:15+0000\n"
+"POT-Creation-Date: 2026-12-10 02:10+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -52,28 +52,20 @@ msgstr ""
 "علم باز یعنی پژوهش را طوری انجام دهیم که همه بتوانند آن را ببینند، بخوانند، "
 "به کار ببرند و در آن شریک شوند."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
-#, fuzzy
-#| msgid ""
-#| "A systematic literature review proposed an integrated definition: open "
-#| "science is \"transparent and accessible knowledge that is shared and "
-#| "developed through collaborative networks\" [@vicentesaez2018open]. That "
-#| "gives four characteristics, which OSOS uses as its four pillars: "
-#| "transparent, accessible, shared and collaborative. How OSOS puts each into "
-#| "practice is on the [home page](index.md)."
 msgid ""
 "There is no single official definition. One review of the research "
 "literature proposed this one: open science is \"transparent and accessible "
 "knowledge that is shared and developed through collaborative networks\" "
 "[@vicentesaez2018open]. OSOS uses it. It has four parts:"
 msgstr ""
-"یک مرور نظام‌مند ادبیات تعریفی یکپارچه پیشنهاد کرد: علم باز «دانشی شفاف و در"
-" دسترس است که از راه شبکه‌های همکاری به اشتراک گذاشته و توسعه داده می‌شود» "
-"[@vicentesaez2018open]. این چهار ویژگی می‌دهد که اوسوس آن‌ها را چهار رکن خود"
-" می‌گیرد: شفاف، در دسترس، به‌اشتراک‌گذاشته‌شده و مشارکتی. اینکه اوسوس هر "
-"کدام را چگونه به عمل درمی‌آورد در [صفحه‌ی اصلی](index.md) آمده است."
+"تعریف رسمی واحدی وجود ندارد. یک مرور از ادبیات پژوهشی این تعریف را پیشنهاد "
+"کرد: علم باز «دانشی شفاف و در دسترس است که از راه شبکه‌های همکاری به اشتراک "
+"گذاشته و توسعه داده می‌شود» [@vicentesaez2018open]. اوسوس از همین تعریف "
+"استفاده می‌کند. این تعریف چهار بخش دارد:"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -130,13 +122,12 @@ msgstr ""
 "ادعا را وارسی کند. اگر مقاله پشت دیوار پرداخت باشد، بیشتر مردم نمی‌توانند آن"
 " را بخوانند."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
-#, fuzzy
-#| msgid "Open science infrastructures."
 msgid "Open science tries to remove those barriers."
-msgstr "زیرساخت‌های علم باز."
+msgstr "علم باز می‌کوشد این مانع‌ها را بردارد."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -173,21 +164,16 @@ msgstr ""
 msgid "Different people mean different things"
 msgstr "آدم‌های مختلف معناهای مختلفی از آن اراده می‌کنند"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
-#, fuzzy
-#| msgid ""
-#| "Fecher and Friesike found that \"open science\" is used for several "
-#| "different ideas, and grouped them into five schools of thought "
-#| "[@fecher2014open]. The table shows how OSOS relates to each."
 msgid ""
 "Fecher and Friesike found that people use \"open science\" for five "
 "different ideas, which they call schools [@fecher2014open]. In plain words:"
 msgstr ""
-"فِکر و فریسیکه دریافتند «علم باز» برای چند ایده‌ی متفاوت به کار می‌رود و "
-"آن‌ها را در پنج مکتب فکری دسته‌بندی کردند [@fecher2014open]. جدول نشان "
-"می‌دهد اوسوس با هر کدام چه نسبتی دارد."
+"فِکر و فریسیکه دریافتند مردم واژه‌ی «علم باز» را برای پنج ایده‌ی متفاوت به "
+"کار می‌برند و آن‌ها را مکتب نامیدند [@fecher2014open]. به زبان ساده:"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -244,43 +230,35 @@ msgstr ""
 msgid "Go deeper"
 msgstr "عمیق‌تر بروید"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
-#, fuzzy
-#| msgid ""
-#| "In November 2021 the 41st General Conference of UNESCO adopted the "
-#| "Recommendation on Open Science [@unesco2021recommendation]. It names four "
-#| "pillars:"
 msgid ""
 "In 2021 the 41st General Conference of UNESCO adopted a Recommendation on "
 "Open Science [@unesco2021recommendation]. It names four pillars: open "
 "scientific knowledge, open infrastructures, engagement of societal actors, "
 "and open dialogue with other knowledge systems. OSOS puts it into practice."
 msgstr ""
-"در نوامبر ۲۰۲۱ چهل‌ویکمین کنفرانس عمومی یونسکو توصیه‌نامه‌ی علم باز را "
-"پذیرفت [@unesco2021recommendation]. این توصیه‌نامه چهار رکن را نام می‌برد:"
+"در سال ۲۰۲۱ چهل‌ویکمین کنفرانس عمومی یونسکو توصیه‌نامه‌ی علم باز را پذیرفت "
+"[@unesco2021recommendation]. این توصیه‌نامه چهار رکن را نام می‌برد: دانش "
+"علمی باز، زیرساخت‌های باز، مشارکت کنشگران اجتماعی، و گفت‌وگوی باز با دیگر "
+"نظام‌های دانش. اوسوس این‌ها را به عمل درمی‌آورد."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
-#, fuzzy
-#| msgid ""
-#| "These are not the only definitions, and they do not all agree. Some authors "
-#| "criticise a definition that covers only knowledge, because open science also"
-#| " concerns the process, the people and the tools. OSOS takes the integrated "
-#| "definition as a starting point, and the way it applies it is itself open to "
-#| "discussion."
 msgid ""
 "Definitions do not all agree. Some authors say a definition about knowledge "
 "alone is too narrow, because open science also concerns the process, the "
 "people and the tools. How OSOS applies the definition is open to discussion "
 "too."
 msgstr ""
-"این‌ها تنها تعریف‌ها نیستند و همه با هم موافق نیستند. بعضی نویسندگان از "
-"تعریفی که فقط دانش را در بر می‌گیرد انتقاد می‌کنند، چون علم باز به فرایند، "
-"آدم‌ها و ابزارها هم مربوط است. اوسوس تعریف یکپارچه را نقطه‌ی شروع می‌گیرد و "
-"شیوه‌ی به‌کارگیری آن خودش برای بحث باز است."
+"همه‌ی تعریف‌ها با هم موافق نیستند. بعضی نویسندگان می‌گویند تعریفی که فقط "
+"درباره‌ی دانش باشد بیش از حد محدود است، چون علم باز به فرایند، آدم‌ها و "
+"ابزارها هم مربوط است. اینکه اوسوس تعریف را چگونه به کار می‌گیرد نیز برای بحث"
+" باز است."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -289,15 +267,11 @@ msgstr ""
 msgid "References"
 msgstr "منبع‌ها"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*Made with AI (model claude-sonnet-5-5) from [prompt 09, follow-up "
-#| "6](/provenance/prompts/09-followup-6.md) · not yet reviewed by a person · "
-#| "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-"
-#| "is-open-science.md) · [AI provenance](provenance.md)*\n"
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-sonnet-5-5), coordinated by claude-opus-5-5 · "
 "from [prompt 31](https://ososcience.duckdns.org/provenance-"
@@ -306,8 +280,10 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-"
 "is-open-science.md) · [AI provenance](provenance.md)*\n"
 msgstr ""
-"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور ۰۹، پیگیری "
-"۶](/provenance/prompts/09-followup-6.md) · هنوز توسط انسان بازبینی نشده · "
+"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5)، هماهنگ‌شده توسط claude-"
+"opus-5-5 · از [دستور ۳۱](https://ososcience.duckdns.org/provenance-"
+"files/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) · هنوز توسط "
+"انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-"
 "is-open-science.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
 

@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-information-retrieval.md
 #, markdown-text, no-wrap
 msgid "Information retrieval"
-msgstr ""
+msgstr "بازیابی اطلاعات"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-information-retrieval.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "engines do.** This page quotes Wikipedia's summary, gives a plain version "
 "and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**پیدا کردن سند‌ها یا اطلاعات مرتبط در مجموعه‌های بزرگ، همان کاری که "
+"موتورهای جست‌وجو می‌کنند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، "
+"نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-information-retrieval.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-information-retrieval.md
@@ -47,7 +56,18 @@ msgid ""
 "data, and for databases of texts, images, or sounds. Cross-modal retrieval "
 "implies retrieval across modalities.\n"
 msgstr ""
+"> In computing and information science, information retrieval (IR) is the "
+"task of identifying and retrieving information system resources that are "
+"relevant to an information need. The information need can be specified in "
+"the form of a search query. In the case of document retrieval, queries can "
+"be based on full-text or other content-based indexing. Information retrieval"
+" is the science of searching for information in a document, searching for "
+"documents themselves, and also searching for the metadata that describes "
+"data, and for databases of texts, images, or sounds. Cross-modal retrieval "
+"implies retrieval across modalities.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-information-retrieval.md
 #, markdown-text, no-wrap
@@ -61,13 +81,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Information retrieval»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1387555692](https://en.wikipedia.org/w/index.php?title=Information_retrieval&oldid=1387555692)"
+" (2026-11-24)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Information_retrieval&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-information-retrieval.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-information-retrieval.md
 #, markdown-text, no-wrap
@@ -75,7 +107,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-information-retrieval.md
 #, markdown-text
@@ -84,19 +120,28 @@ msgid ""
 " in a large collection, as search engines do. It studies how to match "
 "questions to documents and rank the most relevant results first."
 msgstr ""
+"بازیابی اطلاعات درباره‌ی پیدا کردن سند‌ها یا اطلاعاتی است که در یک مجموعه‌ی "
+"بزرگ لازم دارید، همان کاری که موتورهای جست‌وجو می‌کنند. بررسی می‌کند چگونه "
+"پرسش‌ها را با سند‌ها تطبیق دهیم و مرتبط‌ترین نتیجه‌ها را در صدر قرار دهیم."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-information-retrieval.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-information-retrieval.md
 #, markdown-text
 msgid "**Broader topics:** [Computer science](wiki-computer-science.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علوم رایانه](wiki-computer-science.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-information-retrieval.md
 #, markdown-text
@@ -105,13 +150,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/information-"
 "retrieval)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/information-"
+"retrieval)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-information-retrieval.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-information-retrieval.md
 #, markdown-text
@@ -120,7 +172,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Information_retrieval): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Information retrieval» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Information_retrieval): مقاله‌ی کامل،"
+" منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-information-retrieval.md
 #, markdown-text
@@ -128,7 +185,11 @@ msgid ""
 "Manning et al. (2008): [Introduction to Information "
 "Retrieval](https://doi.org/10.1017/cbo9780511809071)"
 msgstr ""
+"منینگ و همکاران (2008): [Introduction to Information "
+"Retrieval](https://doi.org/10.1017/cbo9780511809071)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-information-retrieval.md
 #, markdown-text
@@ -136,3 +197,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

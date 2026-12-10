@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-astronomy.md
 #, markdown-text, no-wrap
 msgid "Astronomy"
-msgstr ""
+msgstr "اخترشناسی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-astronomy.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "Earth's atmosphere.** This page quotes Wikipedia's summary, gives a plain "
 "version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**مطالعه‌ی ستاره‌ها، سیاره‌ها، کهکشان‌ها و هر چیز دیگر فراتر از جو زمین.** "
+"این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد "
+"این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-astronomy.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-astronomy.md
@@ -47,7 +56,18 @@ msgid ""
 "beyond Earth's atmosphere. Cosmology is the branch of astronomy that studies"
 " the universe as a whole.\n"
 msgstr ""
+"> Astronomy is a natural science that studies celestial objects and the "
+"phenomena that occur in the cosmos. It uses mathematics, physics, and "
+"chemistry to explain their origin and their overall evolution. Objects of "
+"interest include planets, moons, stars, nebulae, galaxies, meteoroids, "
+"asteroids, and comets. Relevant phenomena include supernova explosions, "
+"gamma ray bursts, quasars, blazars, pulsars, and cosmic microwave background"
+" radiation. More generally, astronomy studies everything that originates "
+"beyond Earth's atmosphere. Cosmology is the branch of astronomy that studies"
+" the universe as a whole.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-astronomy.md
 #, markdown-text, no-wrap
@@ -61,13 +81,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Astronomy»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389340176](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1389340176)"
+" (2026-12-03)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Astronomy&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-astronomy.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-astronomy.md
 #, markdown-text, no-wrap
@@ -75,7 +107,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-astronomy.md
 #, markdown-text
@@ -85,19 +121,28 @@ msgid ""
 "light and other signals from space and use physics and mathematics to "
 "explain them."
 msgstr ""
+"اخترشناسی هر چیزی را که فراتر از جو زمین است مطالعه می‌کند: سیاره‌ها، قمرها،"
+" ستاره‌ها، کهکشان‌ها و کل جهان. اخترشناسان بیشتر نور و دیگر نشانه‌های رسیده "
+"از فضا را رصد می‌کنند و با فیزیک و ریاضی آن‌ها را توضیح می‌دهند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-astronomy.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-astronomy.md
 #, markdown-text
 msgid "**Broader topics:** [Natural sciences](wiki-natural-sciences.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علوم طبیعی](wiki-natural-sciences.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-astronomy.md
 #, markdown-text
@@ -105,13 +150,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/astronomy)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/astronomy)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-astronomy.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-astronomy.md
 #, markdown-text
@@ -119,7 +170,12 @@ msgid ""
 "[Astronomy on Wikipedia](https://en.wikipedia.org/wiki/Astronomy): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Astronomy» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Astronomy): مقاله‌ی کامل، منبع‌ها و "
+"صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-astronomy.md
 #, markdown-text
@@ -127,3 +183,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

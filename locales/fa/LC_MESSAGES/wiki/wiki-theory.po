@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-theory.md
 #, markdown-text, no-wrap
 msgid "Theory"
-msgstr ""
+msgstr "نظریه علمی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-theory.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "This page quotes Wikipedia's summary, gives a plain version and shows where "
 "the topic connects to OSOS.\n"
 msgstr ""
+"**توضیحی آزموده‌شده و مستدل که مشاهده‌های بسیاری را به هم پیوند می‌دهد.** "
+"این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد "
+"این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-theory.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-theory.md
@@ -46,7 +55,17 @@ msgid ""
 "through principles of abductive reasoning. Established scientific theories "
 "have withstood rigorous scrutiny and embody scientific knowledge.\n"
 msgstr ""
+"> A scientific theory is an explanation of an aspect of the natural world "
+"that can be or that has been repeatedly tested and has corroborating "
+"evidence in accordance with the scientific method, using accepted protocols "
+"of observation, measurement, and evaluation of results. Where possible, "
+"theories are tested under controlled conditions in an experiment. In "
+"circumstances not amenable to experimental testing, theories are evaluated "
+"through principles of abductive reasoning. Established scientific theories "
+"have withstood rigorous scrutiny and embody scientific knowledge.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-theory.md
 #, markdown-text, no-wrap
@@ -60,13 +79,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Scientific theory»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1370788980](https://en.wikipedia.org/w/index.php?title=Scientific_theory&oldid=1370788980)"
+" (2026-08-23)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Scientific_theory&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-theory.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-theory.md
 #, markdown-text, no-wrap
@@ -74,7 +105,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-theory.md
 #, markdown-text
@@ -88,13 +123,24 @@ msgid ""
 " like the theory of evolution or the theory of gravity. Even then it can "
 "still be improved or replaced if new evidence does not fit."
 msgstr ""
+"در گفت‌وگوی روزمره نظریه یعنی حدس. در علم درست برعکس است: نظریه‌ی علمی "
+"توضیحی است که بارها آزموده شده و شواهد فراوانی پشتیبان آن است. دانشمندان تا "
+"جایی که بتوانند نظریه‌ها را با آزمایش می‌آزمایند. وقتی آزمایش ممکن نیست، "
+"مثلاً برای رویدادهای گذشته‌ی دور، می‌پرسند کدام توضیح با همه‌ی شواهد بهتر "
+"می‌خواند. نظریه‌ای که از آزمون‌های سخت بسیاری سالم گذشته به بخشی از "
+"دانسته‌های علم تبدیل می‌شود، مانند نظریه‌ی فرگشت یا نظریه‌ی گرانش. حتی "
+"آن‌گاه هم اگر شواهد تازه نخواند می‌توان آن را بهبود داد یا جایگزین کرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-theory.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-theory.md
 #, markdown-text
@@ -102,7 +148,11 @@ msgid ""
 "**Broader topics:** [Philosophy of science](wiki-philosophy-of-science.md) ·"
 " [Scientific method](wiki-scientific-method.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [فلسفه علم](wiki-philosophy-of-science.md) · [روش "
+"علمی](wiki-scientific-method.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-theory.md
 #, markdown-text
@@ -110,13 +160,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/theory)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/theory)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-theory.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-theory.md
 #, markdown-text
@@ -125,7 +181,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Scientific_theory): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Scientific theory» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Scientific_theory): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-theory.md
 #, markdown-text
@@ -134,7 +195,11 @@ msgid ""
 "definition](https://plato.stanford.edu/entries/structure-scientific-"
 "theories/)"
 msgstr ""
+"[منبع تعریف اوسوس](https://plato.stanford.edu/entries/structure-scientific-"
+"theories/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-theory.md
 #, markdown-text
@@ -142,3 +207,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

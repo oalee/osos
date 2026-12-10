@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text, no-wrap
 msgid "Deliberative democracy"
-msgstr ""
+msgstr "مردم‌سالاری مشورتی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "affected.** This page quotes Wikipedia's summary, gives a plain version and "
 "shows where the topic connects to OSOS.\n"
 msgstr ""
+"**مردم‌سالاری‌ای که در آن تصمیم‌ها از گفت‌وگوی مستدل میان کسانی که تحت تأثیر"
+" آن‌اند حاصل می‌شود.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای "
+"ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-deliberative-democracy.md
@@ -46,7 +55,17 @@ msgid ""
 "consultative democracy, in which public consultation with citizens is "
 "central to democratic processes.\n"
 msgstr ""
+"> Deliberative democracy or discursive democracy is a form of democracy in "
+"which deliberation is central to decision-making. It often shows "
+"characteristics of both consensus decision-making and majority rule. "
+"Deliberative democracy differs from traditional democratic theory in that "
+"authentic deliberation, not mere voting, is the primary source of legitimacy"
+" for the law that is produced. Deliberative democracy is related to "
+"consultative democracy, in which public consultation with citizens is "
+"central to democratic processes.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text, no-wrap
@@ -60,13 +79,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Deliberative democracy»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1386545228](https://en.wikipedia.org/w/index.php?title=Deliberative_democracy&oldid=1386545228)"
+" (2026-11-19)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Deliberative_democracy&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text, no-wrap
@@ -74,7 +105,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text
@@ -89,19 +124,34 @@ msgid ""
 " group of citizens learns about an issue, discusses it with experts, and "
 "often changes its mind."
 msgstr ""
+"مردم‌سالاری مشورتی نوعی مردم‌سالاری است که بر گفت‌وگو بنا شده است. به‌جای "
+"اینکه فقط رأی‌ها شمرده شود، کسانی که تصمیم بر آن‌ها اثر می‌گذارد با هم "
+"درباره‌اش گفت‌وگو می‌کنند: دلیل‌هایشان را مطرح می‌کنند، به هم گوش می‌دهند، "
+"شواهد را می‌سنجند و می‌کوشند زمینه‌ی مشترک پیدا کنند. قانون مشروعیتش را از "
+"همین گفت‌وگوی صادقانه می‌گیرد، نه فقط از بردن در رأی‌گیری. در عمل، جست‌وجوی "
+"توافق را با رأی اکثریت، وقتی توافق حاصل نشود، ترکیب می‌کند. نمونه‌ها شامل "
+"مجمع‌های شهروندی و نظرسنجی‌های مشورتی است که در آن‌ها گروهی تصادفی از "
+"شهروندان درباره‌ی یک موضوع می‌آموزند، با کارشناسان گفت‌وگو می‌کنند و اغلب "
+"نظرشان را عوض می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text
 msgid "**Broader topics:** [Democracy](wiki-democracy.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [دموکراسی](wiki-democracy.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text
@@ -111,7 +161,13 @@ msgid ""
 "measurement) · [Deliberative polling](wiki-deliberative-polling.md) · "
 "[Digital democracy](wiki-digital-democracy.md) · [Pol.is](wiki-polis.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [Consensus "
+"measurement](https://ososcience.duckdns.org/explore/#/map?focus=topic/consensus-"
+"measurement) · [نظرسنجی مشورتی](wiki-deliberative-polling.md) · [دموکراسی "
+"الکترونیکی](wiki-digital-democracy.md) · [پول‌آیس (Pol.is)](wiki-polis.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text
@@ -120,7 +176,13 @@ msgid ""
 "study](https://ososcience.duckdns.org/explore/#/map?focus=proposal/digital-"
 "democracy-iran)"
 msgstr ""
+"**طرح‌های پیشنهادی:** [مردم‌سالاری دیجیتال زیر دیکتاتوری: ایران به‌عنوان "
+"مطالعه‌ی "
+"موردی](https://ososcience.duckdns.org/explore/#/map?focus=proposal/digital-"
+"democracy-iran)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text
@@ -128,7 +190,11 @@ msgid ""
 "**Case studies:** [vTaiwan "
 "(Taiwan)](https://ososcience.duckdns.org/explore/#/map?focus=case/vtaiwan)"
 msgstr ""
+"**مطالعه‌های موردی:** [vTaiwan "
+"(تایوان)](https://ososcience.duckdns.org/explore/#/map?focus=case/vtaiwan)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text
@@ -140,7 +206,16 @@ msgid ""
 " · [osos/I-012 Pol.is-style discussion attached to each problem, idea or "
 "question](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-012)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/Q-012 اوسوس چگونه به‌شکل دموکراتیک "
+"اداره "
+"می‌شود؟](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-012) · "
+"[osos/I-003 گفت‌وگوی مشورتی به سبک "
+"Pol.is](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-003) · "
+"[osos/I-012 گفت‌وگوی به سبک Pol.is پیوست‌شده به هر مسئله، ایده یا "
+"پرسش](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-012)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text
@@ -149,13 +224,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/deliberative-"
 "democracy)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/deliberative-"
+"democracy)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text
@@ -164,7 +246,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Deliberative_democracy): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Deliberative democracy» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Deliberative_democracy): مقاله‌ی "
+"کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text
@@ -172,7 +259,11 @@ msgid ""
 "Small et al. (2021): [Polis: Scaling Deliberation by Mapping High "
 "Dimensional Opinion Spaces](https://doi.org/10.6035/recerca.5516)"
 msgstr ""
+"اسمال و همکاران (2021): [Polis: Scaling Deliberation by Mapping High "
+"Dimensional Opinion Spaces](https://doi.org/10.6035/recerca.5516)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text
@@ -180,7 +271,11 @@ msgid ""
 "Bächtiger et al. (eds.) (2018): [The Oxford Handbook of Deliberative "
 "Democracy](https://doi.org/10.1093/oxfordhb/9780198747369.001.0001)"
 msgstr ""
+"باختیگر و همکاران (ویراستاران) (2018): [The Oxford Handbook of Deliberative "
+"Democracy](https://doi.org/10.1093/oxfordhb/9780198747369.001.0001)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-democracy.md
 #, markdown-text
@@ -188,3 +283,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

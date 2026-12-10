@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-logic.md
 #, markdown-text, no-wrap
 msgid "Logic"
-msgstr ""
+msgstr "منطق"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-logic.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "premises.** This page quotes Wikipedia's summary, gives a plain version and "
 "shows where the topic connects to OSOS.\n"
 msgstr ""
+"**مطالعه‌ی استدلال درست: کدام نتیجه‌ها از کدام مقدمه‌ها برمی‌آید.** این صفحه"
+" خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این "
+"موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-logic.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-logic.md
@@ -49,7 +58,20 @@ msgid ""
 "fields, such as philosophy, mathematics, computer science, and "
 "linguistics.\n"
 msgstr ""
+"> Logic is the study of correct reasoning. It includes both formal and "
+"informal logic. Formal logic is the study of deductively valid inferences or"
+" logical truths. It examines how conclusions follow from premises based on "
+"the structure of arguments alone, independent of their topic and content. "
+"Informal logic is associated with informal fallacies, critical thinking, and"
+" argumentation theory. Informal logic examines arguments expressed in "
+"natural language whereas formal logic uses formal language. When used as a "
+"countable noun, the term \"a logic\" refers to a specific logical formal "
+"system that articulates a proof system. Logic plays a central role in many "
+"fields, such as philosophy, mathematics, computer science, and "
+"linguistics.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-logic.md
 #, markdown-text, no-wrap
@@ -63,13 +85,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Logic»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390312111](https://en.wikipedia.org/w/index.php?title=Logic&oldid=1390312111)"
+" (2026-12-08)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Logic&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-logic.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-logic.md
 #, markdown-text, no-wrap
@@ -77,7 +111,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-logic.md
 #, markdown-text
@@ -87,13 +125,21 @@ msgid ""
 "argument with true premises always has a true conclusion. Logic is part of "
 "both philosophy and mathematics, and it underlies computers."
 msgstr ""
+"منطق مطالعه‌ی استدلال خوب است: کدام نتیجه‌ها واقعاً از کدام نقطه‌های آغاز "
+"برمی‌آید. قاعده‌های دقیقی برای استدلال می‌دهد، به‌گونه‌ای که یک استدلال "
+"معتبر با مقدمه‌های درست همیشه نتیجه‌ای درست دارد. منطق هم بخشی از فلسفه است "
+"و هم از ریاضیات، و زیربنای رایانه‌هاست."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-logic.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-logic.md
 #, markdown-text
@@ -101,7 +147,11 @@ msgid ""
 "**Broader topics:** [Formal sciences](wiki-formal-sciences.md) · "
 "[Philosophy](wiki-philosophy.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [علوم صوری](wiki-formal-sciences.md) · [فلسفه](wiki-"
+"philosophy.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-logic.md
 #, markdown-text
@@ -109,13 +159,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/logic)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/logic)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-logic.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-logic.md
 #, markdown-text
@@ -123,7 +179,11 @@ msgid ""
 "[Logic on Wikipedia](https://en.wikipedia.org/wiki/Logic): the full article,"
 " its sources and its talk page"
 msgstr ""
+"[«Logic» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Logic): "
+"مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-logic.md
 #, markdown-text
@@ -131,3 +191,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

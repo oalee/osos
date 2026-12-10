@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-geography.md
 #, markdown-text, no-wrap
 msgid "Geography"
-msgstr ""
+msgstr "جغرافیا"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-geography.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "environments affect each other.** This page quotes Wikipedia's summary, "
 "gives a plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**مطالعه‌ی مکان‌ها، سطح زمین و اینکه مردم و محیط‌شان چگونه بر هم اثر "
+"می‌گذارند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و"
+" نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-geography.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-geography.md
@@ -46,7 +55,17 @@ msgid ""
 "been called \"a bridge between natural science and social science "
 "disciplines.\"\n"
 msgstr ""
+"> Geography is the study of the lands, features, inhabitants, and phenomena "
+"of planet Earth. Geography is an all-encompassing discipline that seeks an "
+"understanding of Earth and its human and natural complexities—not merely "
+"where objects are, but also how they have changed and come to be. While "
+"geography is specific to Earth, many concepts can be applied more broadly to"
+" other celestial bodies in the field of planetary science. Geography has "
+"been called \"a bridge between natural science and social science "
+"disciplines.\"\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-geography.md
 #, markdown-text, no-wrap
@@ -60,13 +79,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Geography»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390054605](https://en.wikipedia.org/w/index.php?title=Geography&oldid=1390054605)"
+" (2026-12-07)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Geography&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-geography.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-geography.md
 #, markdown-text, no-wrap
@@ -74,7 +105,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-geography.md
 #, markdown-text
@@ -83,13 +118,20 @@ msgid ""
 "cities and countries, and how people and their environments affect each "
 "other. It links the natural sciences with the social sciences."
 msgstr ""
+"جغرافیا مکان‌ها و سطح زمین را مطالعه می‌کند: چشم‌اندازها، اقلیم‌ها، شهرها و "
+"کشورها، و اینکه مردم و محیط‌شان چگونه بر هم اثر می‌گذارند. علوم طبیعی را به "
+"علوم اجتماعی پیوند می‌زند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-geography.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-geography.md
 #, markdown-text
@@ -97,7 +139,11 @@ msgid ""
 "**Broader topics:** [Earth sciences](wiki-earth-sciences.md) · [Social "
 "sciences](wiki-social-sciences.md)"
 msgstr ""
+"**موضوع‌های کلی‌تر:** [علوم زمین](wiki-earth-sciences.md) · [علوم "
+"اجتماعی](wiki-social-sciences.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-geography.md
 #, markdown-text
@@ -105,13 +151,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/geography)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/geography)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-geography.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-geography.md
 #, markdown-text
@@ -119,7 +171,12 @@ msgid ""
 "[Geography on Wikipedia](https://en.wikipedia.org/wiki/Geography): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Geography» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Geography): مقاله‌ی کامل، منبع‌ها و "
+"صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-geography.md
 #, markdown-text
@@ -127,3 +184,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

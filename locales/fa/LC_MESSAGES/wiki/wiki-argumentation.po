@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-argumentation.md
 #, markdown-text, no-wrap
 msgid "Argumentation"
-msgstr ""
+msgstr "نظریه استدلال"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-argumentation.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "page quotes Wikipedia's summary, gives a plain version and shows where the "
 "topic connects to OSOS.\n"
 msgstr ""
+"**مطالعه و کاربرد دلیل‌آوردن به‌نفع و به‌ضرر ادعاها.** این صفحه خلاصه‌ی "
+"ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به "
+"اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-argumentation.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-argumentation.md
@@ -44,7 +53,15 @@ msgid ""
 "persuasion. It studies rules of inference, logic and procedural rules in "
 "both Artificial intelligence and real-world settings.\n"
 msgstr ""
+"> Argumentation theory is the interdisciplinary study of how conclusions can"
+" be supported or undermined by premises through logical reasoning. With "
+"historical origins in logic, dialectic and rhetoric, argumentation theory "
+"includes the arts and sciences of civil debate, dialogue, conversation and "
+"persuasion. It studies rules of inference, logic and procedural rules in "
+"both Artificial intelligence and real-world settings.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-argumentation.md
 #, markdown-text, no-wrap
@@ -58,13 +75,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Argumentation theory»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1377241507](https://en.wikipedia.org/w/index.php?title=Argumentation_theory&oldid=1377241507)"
+" (2026-09-28)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Argumentation_theory&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-argumentation.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-argumentation.md
 #, markdown-text, no-wrap
@@ -72,7 +101,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-argumentation.md
 #, markdown-text
@@ -81,19 +114,28 @@ msgid ""
 " and how to tell good arguments from bad ones. It covers debate, negotiation"
 " and everyday discussion, not only formal logic."
 msgstr ""
+"نظریه‌ی استدلال بررسی می‌کند مردم چگونه برای ادعاها دلیل می‌آورند و چگونه "
+"می‌توان استدلال خوب را از بد تشخیص داد. این نظریه بحث، مذاکره و گفت‌وگوی "
+"روزمره را در بر می‌گیرد، نه فقط منطق صوری را."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-argumentation.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-argumentation.md
 #, markdown-text
 msgid "**Broader topics:** [Philosophy](wiki-philosophy.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [فلسفه](wiki-philosophy.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-argumentation.md
 #, markdown-text
@@ -101,7 +143,11 @@ msgid ""
 "**Narrower topics:** [Critical thinking](wiki-critical-thinking.md) · "
 "[Logical fallacies](wiki-logical-fallacies.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [تفکر نقادانه](wiki-critical-thinking.md) · "
+"[مغالطه](wiki-logical-fallacies.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-argumentation.md
 #, markdown-text
@@ -109,7 +155,11 @@ msgid ""
 "**Ideas, questions and decisions:** [osos/I-006 Living "
 "knowledge](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-006)"
 msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/I-006 دانش "
+"زنده](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-006)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-argumentation.md
 #, markdown-text
@@ -117,13 +167,19 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/argumentation)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/argumentation)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-argumentation.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-argumentation.md
 #, markdown-text
@@ -132,15 +188,22 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Argumentation_theory): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Argumentation theory» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Argumentation_theory): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-argumentation.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/argument/)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://plato.stanford.edu/entries/argument/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-argumentation.md
 #, markdown-text
@@ -148,3 +211,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

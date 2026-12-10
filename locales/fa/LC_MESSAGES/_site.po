@@ -85,77 +85,113 @@ msgstr "گزارش فرایند"
 msgid "About OSOS"
 msgstr "درباره‌ی اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Basics"
-msgstr ""
+msgstr "مبانی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Explore"
-msgstr ""
+msgstr "کاوش"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Video explanations with AI (proposal)"
-msgstr ""
+msgstr "ویدیوهای توضیحی با هوش مصنوعی (طرح پیشنهادی)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Collaborative writing and review editor"
-msgstr ""
+msgstr "ویرایشگر همکاری برای نوشتن و بازبینی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Explaining propaganda (idea)"
-msgstr ""
+msgstr "توضیح پروپاگاندا (ایده)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Proposals"
-msgstr ""
+msgstr "طرح‌های پیشنهادی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Research methodology for the WLF dataset"
-msgstr ""
+msgstr "روش‌شناسی پژوهش برای مجموعه‌داده‌ی «زن زندگی آزادی»"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Label the WLF tweet dataset"
-msgstr ""
+msgstr "برچسب‌گذاری مجموعه‌داده‌ی توییت‌های «زن زندگی آزادی»"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Digital democracy under dictatorship: Iran"
-msgstr ""
+msgstr "مردم‌سالاری دیجیتال زیر دیکتاتوری: ایران"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Import scientific knowledge from Wikipedia"
-msgstr ""
+msgstr "وارد کردن دانش علمی از ویکی‌پدیا"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Wiki"
-msgstr ""
+msgstr "ویکی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Explorations"
-msgstr ""
+msgstr "کاوش‌ها"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "OSOS, the platform"
-msgstr ""
+msgstr "اوسوس، بستر"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Woman Life Freedom propaganda"
-msgstr ""
+msgstr "پروپاگاندای «زن زندگی آزادی»"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Start here"
-msgstr ""
+msgstr "از اینجا شروع کنید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Progress"
-msgstr ""
+msgstr "پیشرفت"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Records"
-msgstr ""
+msgstr "سوابق"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. myst.yml
 msgid "Take part"
-msgstr ""
+msgstr "مشارکت"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid "Ideas & decisions"

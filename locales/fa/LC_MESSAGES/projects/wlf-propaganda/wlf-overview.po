@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 02:10+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,13 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: projects/wlf-propaganda/wlf-overview.md
-#, fuzzy, no-wrap
-#| msgid "Project #1: Propaganda on Twitter around Woman Life Freedom"
+#, no-wrap
 msgid "Propaganda on Twitter around Woman Life Freedom"
-msgstr "پروژه‌ی شماره‌ی ۱: پروپاگاندا در توییتر پیرامون زن زندگی آزادی"
+msgstr "پروپاگاندا در توییتر پیرامون «زن زندگی آزادی»"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -34,24 +34,18 @@ msgstr ""
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main)"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-overview.md
-#, fuzzy
-#| msgid ""
-#| "**One-liner.** This study uses hashtags and word patterns to find the "
-#| "political groups active on Persian Twitter around the Woman Life Freedom "
-#| "movement, and to see how they used propaganda techniques and shaped the "
-#| "conversation over time.\n"
 msgid ""
 "This study uses hashtags and word patterns to find the political groups "
 "active on Persian Twitter around the Woman Life Freedom movement, and to see"
 " how they used propaganda techniques and shaped the conversation over time."
 msgstr ""
-"**خلاصه‌ی یک‌خطی.** این پژوهش با هشتگ‌ها و الگوهای واژگانی گروه‌های سیاسی "
-"فعال در توییتر فارسی پیرامون جنبش زن زندگی آزادی را پیدا می‌کند و می‌بیند "
-"آن‌ها چگونه از شگردهای پروپاگاندا استفاده کردند و گفت‌وگو را در طول زمان شکل"
-" دادند.\n"
+"این پژوهش با هشتگ‌ها و الگوهای واژگانی گروه‌های سیاسی فعال در توییتر فارسی "
+"پیرامون جنبش «زن زندگی آزادی» را پیدا می‌کند و می‌بیند آن‌ها چگونه از "
+"شگردهای پروپاگاندا استفاده کردند و گفت‌وگو را در طول زمان شکل دادند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -63,64 +57,80 @@ msgstr ""
 "پیش‌نویسی بر پایه‌ی یک پایان‌نامه‌ی کارشناسی ارشد در سال ۲۰۲۳. این متن در "
 "برابر چشم همه به یک مقاله بازنگری می‌شود و تغییر خواهد کرد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: projects/wlf-propaganda/wlf-overview.md
 #, no-wrap
 msgid "What you will find"
-msgstr ""
+msgstr "چه چیزهایی پیدا می‌کنید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-overview.md
 msgid ""
 "[Explainer](wlf-explainer.md): the plain-language version. Start here. It is"
 " written in plain language for readers new to the topic."
 msgstr ""
+"[توضیح ساده](wlf-explainer.md): نسخه‌ی زبان ساده. از اینجا شروع کنید. برای "
+"خوانندگانی نوشته شده که با موضوع آشنا نیستند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-overview.md
 msgid ""
 "[Paper](wlf-paper.md): a starting draft converted from the thesis text."
 msgstr ""
+"[مقاله](wlf-paper.md): پیش‌نویسی اولیه که از متن پایان‌نامه تبدیل شده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-overview.md
 msgid "[Method](wlf-method.md): how the study was done."
-msgstr ""
+msgstr "[روش](wlf-method.md): پژوهش چگونه انجام شد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-overview.md
 msgid "[Data & code](wlf-data.md): what data was used, and what is published."
 msgstr ""
+"[داده و کد](wlf-data.md): چه داده‌ای به کار رفت و چه چیزی منتشر شده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-overview.md
 msgid "[Process log](wlf-process-log.md): what was done, step by step."
-msgstr ""
+msgstr "[گزارش فرایند](wlf-process-log.md): چه کاری انجام شد، گام‌به‌گام."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-overview.md
 msgid ""
 "New to science or open science? Read the [basics](../../what-is-science.md) "
 "first."
 msgstr ""
+"با علم یا علم باز آشنا نیستید؟ ابتدا [مبانی](../../what-is-science.md) را "
+"بخوانید."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-overview.md
 #, no-wrap
 msgid "**Next:** [Explainer](wlf-explainer.md)\n"
-msgstr ""
+msgstr "**بعدی:** [توضیح ساده](wlf-explainer.md)\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-overview.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*Made with AI (model claude-sonnet-5-5) from [prompt "
-#| "04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet"
-#| " reviewed by a person · "
-#| "[history](https://ososcience.duckdns.org/git/osos/wlf-"
-#| "propaganda/commits/branch/main/paper/wlf-overview.md) · [AI "
-#| "provenance](provenance.md)*\n"
+#, no-wrap
 msgid ""
 "*Made with AI (model claude-sonnet-5-5) from from [prompt "
 "31](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
@@ -130,8 +140,8 @@ msgid ""
 "provenance](provenance.md)*\n"
 msgstr ""
 "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور "
-"۰۴](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · هنوز "
-"توسط انسان بازبینی نشده · "
+"۳۱](https://ososcience.duckdns.org/provenance-files/prompts/31-w5-basics-"
+"path-retire-tabs-learn-vision.md) · هنوز توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-overview.md) · [منشأ هوش "
 "مصنوعی](provenance.md)*\n"

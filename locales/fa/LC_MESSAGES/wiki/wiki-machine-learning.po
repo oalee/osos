@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-machine-learning.md
 #, markdown-text, no-wrap
 msgid "Machine learning"
-msgstr ""
+msgstr "یادگیری ماشین"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-machine-learning.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "hand-written rules.** This page quotes Wikipedia's summary, gives a plain "
 "version and shows where the topic connects to OSOS.\n"
 msgstr ""
+"**روش‌هایی که به رایانه‌ها امکان می‌دهد به‌جای پیروی از قاعده‌های دست‌نویس، "
+"الگوها را از داده یاد بگیرند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، "
+"نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-machine-learning.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-machine-learning.md
@@ -43,7 +52,14 @@ msgid ""
 "unseen data, thus able to perform tasks without explicit programming or "
 "instructions.\n"
 msgstr ""
+"> Machine learning (ML) is a process in the field of artificial intelligence"
+" where a computer system uses statistical algorithms, often neural networks,"
+" to encode underlying patterns from data and becomes able to generalize to "
+"unseen data, thus able to perform tasks without explicit programming or "
+"instructions.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-machine-learning.md
 #, markdown-text, no-wrap
@@ -57,13 +73,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Machine learning»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389478872](https://en.wikipedia.org/w/index.php?title=Machine_learning&oldid=1389478872)"
+" (2026-12-03)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Machine_learning&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-machine-learning.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-machine-learning.md
 #, markdown-text, no-wrap
@@ -71,7 +99,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-machine-learning.md
 #, markdown-text
@@ -80,21 +112,30 @@ msgid ""
 "examples instead of following rules written by hand. The program finds "
 "patterns in data and uses them to make predictions about new data."
 msgstr ""
+"یادگیری ماشین راهی برای ساختن برنامه‌های رایانه‌ای است که به‌جای پیروی از "
+"قاعده‌های دست‌نویس از نمونه‌ها یاد می‌گیرند. برنامه الگوها را در داده پیدا "
+"می‌کند و از آن‌ها برای پیش‌بینی درباره‌ی داده‌ی تازه استفاده می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-machine-learning.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-machine-learning.md
 #, markdown-text
 msgid ""
 "**Broader topics:** [Artificial intelligence](wiki-artificial-"
 "intelligence.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [هوش مصنوعی](wiki-artificial-intelligence.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-machine-learning.md
 #, markdown-text
@@ -102,7 +143,11 @@ msgid ""
 "**Narrower topics:** [Data annotation](wiki-data-annotation.md) · [Large "
 "language models](wiki-large-language-models.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [برچسب‌گذاری داده](wiki-data-annotation.md) · [مدل "
+"زبانی بزرگ](wiki-large-language-models.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-machine-learning.md
 #, markdown-text
@@ -111,13 +156,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/machine-"
 "learning)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/machine-"
+"learning)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-machine-learning.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-machine-learning.md
 #, markdown-text
@@ -126,14 +178,21 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Machine_learning): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Machine learning» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Machine_learning): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-machine-learning.md
 #, markdown-text
 msgid ""
 "[Source for the OSOS definition](https://doi.org/10.1126/science.aaa8415)"
-msgstr ""
+msgstr "[منبع تعریف اوسوس](https://doi.org/10.1126/science.aaa8415)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-machine-learning.md
 #, markdown-text
@@ -141,3 +200,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

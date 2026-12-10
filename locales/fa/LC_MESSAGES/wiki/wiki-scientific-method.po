@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-scientific-method.md
 #, markdown-text, no-wrap
 msgid "Scientific method"
-msgstr ""
+msgstr "روش علمی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-scientific-method.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "them.** This page quotes Wikipedia's summary, gives a plain version and "
 "shows where the topic connects to OSOS.\n"
 msgstr ""
+"**شیوه‌هایی که دانشمندان با آن‌ها ایده می‌سازند، با شواهد می‌آزمایند و "
+"بازبینی می‌کنند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده "
+"می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-scientific-method.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-scientific-method.md
@@ -47,7 +56,18 @@ msgid ""
 "statistical analysis, and adjusting or discarding the hypothesis based on "
 "the results.\n"
 msgstr ""
+"> The scientific method is an empirical method for acquiring knowledge "
+"through careful observation, rigorous skepticism, hypothesis testing, and "
+"experimental validation. Developed from ancient and medieval practices, it "
+"acknowledges that cognitive assumptions can distort the interpretation of "
+"the observation. The scientific method has characterized science since at "
+"least the 17th century. Scientific inquiry includes creating a testable "
+"hypothesis through inductive reasoning, testing it through experiments and "
+"statistical analysis, and adjusting or discarding the hypothesis based on "
+"the results.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-scientific-method.md
 #, markdown-text, no-wrap
@@ -61,13 +81,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Scientific method»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389369760](https://en.wikipedia.org/w/index.php?title=Scientific_method&oldid=1389369760)"
+" (2026-12-03)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Scientific_method&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-scientific-method.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-scientific-method.md
 #, markdown-text, no-wrap
@@ -75,7 +107,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-scientific-method.md
 #, markdown-text
@@ -90,19 +126,33 @@ msgid ""
 "not one fixed recipe: different fields test ideas in different ways, but all"
 " of them check ideas against evidence."
 msgstr ""
+"روش علمی شیوه‌ی آزمودن ایده‌های دانشمندان است. نخست چیزی را با دقت مشاهده "
+"می‌کنند. سپس توضیحی آزمودنی پیشنهاد می‌دهند که فرضیه نام دارد. آزمایشی طراحی"
+" می‌کنند یا داده گرد می‌آورند تا ببینند فرضیه پابرجاست یا نه، اغلب با کمک "
+"آمار. اگر نتیجه‌ها نخواند، ایده را تغییر می‌دهند یا از آن دست می‌کشند. این "
+"روش از دانشمندان انتظار دارد به خودشان هم شک کنند، چون آنچه از پیش باور "
+"داریم می‌تواند آنچه فکر می‌کنیم می‌بینیم را شکل دهد. این شیوه‌ی کار حدود "
+"چهار قرن راهنمای علم بوده است. دستور پخت ثابتی نیست: رشته‌های مختلف ایده‌ها "
+"را به شیوه‌های مختلف می‌آزمایند، اما همه ایده‌ها را با شواهد وارسی می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-scientific-method.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-scientific-method.md
 #, markdown-text
 msgid "**Broader topics:** [Science](wiki-science.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-scientific-method.md
 #, markdown-text
@@ -115,7 +165,16 @@ msgid ""
 "methods](https://ososcience.duckdns.org/explore/#/map?focus=topic/research-"
 "methods) · [Theory](wiki-theory.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [Consensus "
+"measurement](https://ososcience.duckdns.org/explore/#/map?focus=topic/consensus-"
+"measurement) · [گواه](wiki-evidence.md) · [پنداره (فرضیه)](wiki-"
+"hypothesis.md) · [داوری همتا](wiki-peer-review.md) · [بازتولیدپذیری](wiki-"
+"replication.md) · [Research "
+"methods](https://ososcience.duckdns.org/explore/#/map?focus=topic/research-"
+"methods) · [نظریه علمی](wiki-theory.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-scientific-method.md
 #, markdown-text
@@ -124,13 +183,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/scientific-"
 "method)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/scientific-"
+"method)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-scientific-method.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-scientific-method.md
 #, markdown-text
@@ -139,7 +205,12 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Scientific_method): the full "
 "article, its sources and its talk page"
 msgstr ""
+"[«Scientific method» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Scientific_method): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-scientific-method.md
 #, markdown-text
@@ -147,7 +218,10 @@ msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/scientific-method/)"
 msgstr ""
+"[منبع تعریف اوسوس](https://plato.stanford.edu/entries/scientific-method/)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-scientific-method.md
 #, markdown-text
@@ -155,3 +229,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

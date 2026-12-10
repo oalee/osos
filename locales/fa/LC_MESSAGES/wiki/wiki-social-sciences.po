@@ -12,12 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title #
 #: wiki/wiki-social-sciences.md
 #, markdown-text, no-wrap
 msgid "Social sciences"
-msgstr ""
+msgstr "علوم اجتماعی"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-sciences.md
 #, markdown-text, no-wrap
@@ -26,12 +30,17 @@ msgid ""
 "page quotes Wikipedia's summary, gives a plain version and shows where the "
 "topic connects to OSOS.\n"
 msgstr ""
+"**علومی که مردم، جامعه‌ها و کنش و واکنش آن‌ها را مطالعه می‌کنند.** این صفحه "
+"خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع"
+" کجا به اوسوس پیوند می‌خورد.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-sciences.md
 #, markdown-text, no-wrap
 msgid "From Wikipedia"
-msgstr ""
+msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-social-sciences.md
@@ -46,7 +55,17 @@ msgid ""
 "communication studies, psychology, sociology, culturology and political "
 "science.\n"
 msgstr ""
+"> Social science is one of the branches of science, devoted to the study of "
+"societies and the relationships among members within those societies. The "
+"term was formerly used to refer to the field of sociology, the original "
+"\"science of society\", established in the 19th century. It now encompasses "
+"a wide array of additional academic disciplines, including anthropology, "
+"archaeology, economics, geography, history, linguistics, management, "
+"communication studies, psychology, sociology, culturology and political "
+"science.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-sciences.md
 #, markdown-text, no-wrap
@@ -60,13 +79,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
+"*منبع:* «Social science»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390244306](https://en.wikipedia.org/w/index.php?title=Social_science&oldid=1390244306)"
+" (2026-12-08)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Social_science&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-sciences.md
 #, markdown-text, no-wrap
 msgid "In plain words"
-msgstr ""
+msgstr "به زبان ساده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-sciences.md
 #, markdown-text, no-wrap
@@ -74,7 +105,11 @@ msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-opus-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-sciences.md
 #, markdown-text
@@ -84,19 +119,29 @@ msgid ""
 "economics, political science and anthropology. They use surveys, "
 "experiments, interviews, statistics and, more and more, large digital data."
 msgstr ""
+"علوم اجتماعی مردم و جامعه‌ها را مطالعه می‌کنند: چگونه رفتار می‌کنیم، با هم "
+"زندگی می‌کنیم، خودمان را اداره می‌کنیم و داد و ستد می‌کنیم. جامعه‌شناسی، "
+"روان‌شناسی، اقتصاد، علوم سیاسی و انسان‌شناسی در آن‌اند. از نظرسنجی، آزمایش، "
+"مصاحبه، آمار و، روزبه‌روز بیشتر، داده‌های دیجیتال بزرگ استفاده می‌کنند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-sciences.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
-msgstr ""
+msgstr "پیوندها در اوسوس"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-sciences.md
 #, markdown-text
 msgid "**Broader topics:** [Science](wiki-science.md)"
-msgstr ""
+msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-sciences.md
 #, markdown-text
@@ -110,7 +155,16 @@ msgid ""
 "science](wiki-political-science.md) · [Psychology](wiki-psychology.md) · "
 "[Sociology](wiki-sociology.md)"
 msgstr ""
+"**موضوع‌های جزئی‌تر:** [انسان‌شناسی](wiki-anthropology.md) · [مطالعات "
+"ارتباطی](wiki-communication-studies.md) · [علوم اجتماعی محاسباتی](wiki-"
+"computational-social-science.md) · [علم اقتصاد](wiki-economics.md) · [علوم "
+"تربیتی](wiki-educational-sciences.md) · [جغرافیا](wiki-geography.md) · "
+"[ایران‌شناسی](wiki-iranian-studies.md) · [قانون](wiki-law.md) · "
+"[زبان‌شناسی](wiki-linguistics.md) · [علوم سیاسی](wiki-political-science.md) "
+"· [روان‌شناسی](wiki-psychology.md) · [جامعه‌شناسی](wiki-sociology.md)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-sciences.md
 #, markdown-text
@@ -119,13 +173,20 @@ msgid ""
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/social-"
 "sciences)"
 msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/social-"
+"sciences)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-sciences.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
-msgstr ""
+msgstr "ژرف‌تر بروید"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-sciences.md
 #, markdown-text
@@ -133,7 +194,12 @@ msgid ""
 "[Social science on Wikipedia](https://en.wikipedia.org/wiki/Social_science):"
 " the full article, its sources and its talk page"
 msgstr ""
+"[«Social science» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Social_science): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-sciences.md
 #, markdown-text
@@ -141,3 +207,5 @@ msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
 msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"
