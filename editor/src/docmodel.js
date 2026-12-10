@@ -11,7 +11,7 @@ export function splitFront(text) {
 }
 
 const encAttr = (s) => encodeURIComponent(s);
-const INLINE = /(`+)[^`]*?\1(?!`)|\{[A-Za-z0-9:_.-]+\}`[^`\n]+`|(?<![\\$])\$(?!\$)[^$\n]*[^$\s\\\n]\$(?!\d)|\[\^[^\]\s]+\]|\\\([^\n]*?\\\)/g;
+const INLINE = /(`+)[^`]*?\1(?!`)|\{[A-Za-z0-9:_.-]+\}(`+)[^`\n]+?\2(?!`)|\[\]\((?:<[^>\n]*>|[^)\s]*)\)|(?<![\\$])\$(?!\$)[^$\n]*[^$\s\\\n]\$(?!\d)|\[\^[^\]\s]+\]|\\\([^\n]*?\\\)/g;
 
 /** Replace MyST directives, fences, display math and inline math/roles by placeholders. */
 export function protect(body) {

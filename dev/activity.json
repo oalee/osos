@@ -538,5 +538,20 @@
   "status": "done",
   "ticket": "t6fix",
   "what": "defects 2-5 done"
+ },
+ {
+  "time": "2026-12-10T23:20:37+01:00",
+  "who": "builder-editor",
+  "status": "closed",
+  "ticket": "c2",
+  "what": "inline roles chips in Rich view",
+  "ended": "2026-12-10T23:25:56+01:00"
+ },
+ {
+  "time": "2026-12-10T23:25:56+01:00",
+  "who": "builder-editor",
+  "status": "done",
+  "ticket": "c2",
+  "what": "Rich view: roles and [](#label) refs as read-only chips, tests/roles.js"
  }
 ]

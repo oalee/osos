@@ -7,7 +7,7 @@ import { syntaxHighlighting, HighlightStyle, bracketMatching } from '@codemirror
 import { tags as t } from '@lezer/highlight';
 import { findCritic, criticToHtml } from './critic.js';
 import { splitFront } from './docmodel.js';
-import { renderMd, refsSection, ctx } from './render.js';
+import { renderMd, refsSection, ctx, setLabels } from './render.js';
 
 const hl = HighlightStyle.define([
   { tag: t.heading, class: 'tk-heading' }, { tag: t.strong, class: 'tk-strong' }, { tag: t.emphasis, class: 'tk-em' },
@@ -54,6 +54,7 @@ export function createSource(parent, { onChange, onSelect }) {
 // ---- preview ----------------------------------------------------------------------------------------------
 export function renderPreview(text) {
   ctx.cited = new Set();
+  setLabels(text);
   const crit = criticToHtml(text, 'preview');
   const f = splitFront(crit);
   const props = f.front ? '<div class="props">Document properties (front matter) are kept as written. Edit them in the left pane.</div>' : '';

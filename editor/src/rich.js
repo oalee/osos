@@ -12,7 +12,7 @@ import { Plugin, TextSelection } from '@tiptap/pm/state';
 import { splitFront, protect, expand, splitBlocks, reconcile, joinPieces } from './docmodel.js';
 import { COMMENT_SEP, cleanComment, ID_RE, newId } from './critic.js';
 const idsOf = (t) => (t || '').split(COMMENT_SEP).filter((x) => ID_RE.test(x));
-import { renderRaw, sanitize } from './render.js';
+import { renderRaw, sanitize, setLabels } from './render.js';
 
 const decode = (s) => { try { return decodeURIComponent(s || ''); } catch { return s || ''; } };
 
@@ -182,6 +182,7 @@ export function createRich(el, { onChange, onSelect, reviewer = () => false }) {
   };
   function load(text) {
     const { front, body } = splitFront(text);
+    setLabels(text);
     const p = protect(body);
     editor.commands.setContent(p.html, false);
     const sb = splitBlocks(p.pre, p.html);
@@ -224,7 +225,7 @@ export function collectItems(editor) {
       if (ID_RE.test(t) && t[0] === 's' && curS && curS.to === pos) { curS.id = t; curS.idPos = pos; curS = null; curC = null; return; }
       items.push({ kind: 'comment', from: pos, to: pos + 1, text: t, point: true, id: ID_RE.test(t) ? t : null }); curC = null; return;
     }
-    if (!node.isText) { if (node.isTextblock) { curC = null; curS = null; } return; }
+    if (!node.isText && node.type.name !== 'rawInline') { if (node.isTextblock) { curC = null; curS = null; } return; }
     const c = node.marks.find((m) => m.type === cm);
     if (c) {
       if (curC && curC.text === c.attrs.text && curC.to === pos) curC.to = pos + node.nodeSize;
@@ -234,7 +235,7 @@ export function collectItems(editor) {
     if (a || d) {
       if (!curS || curS.to !== pos) { curS = { kind: 'suggest', from: pos, to: pos, add: '', del: '' }; items.push(curS); }
       curS.to = pos + node.nodeSize;
-      if (a) curS.add += node.text; else curS.del += node.text;
+      if (a) curS.add += node.text || ''; else curS.del += node.text || '';
     } else curS = null;
   });
   return items;
@@ -289,7 +290,7 @@ export function commentTarget(editor) {
 export function markComment(editor, range, id) {
   const { state } = editor, tr = state.tr, cm = state.schema.marks.comment;
   state.doc.nodesBetween(range.from, range.to, (node, pos) => {
-    if (!node.isText) return;
+    if (!node.isText && node.type.name !== 'rawInline') return;
     const s = Math.max(pos, range.from), e = Math.min(pos + node.nodeSize, range.to);
     const old = node.marks.find((m) => m.type === cm);
     tr.addMark(s, e, cm.create({ text: old ? old.attrs.text + COMMENT_SEP + id : id }));
@@ -318,7 +319,7 @@ export function resolveSuggestion(editor, item, action) {
   const del = [];
   if (item.idPos != null) tr.delete(item.idPos, item.idPos + 1);
   tr.doc.nodesBetween(item.from, item.to, (node, pos) => {
-    if (!node.isText) return;
+    if (!node.isText && node.type.name !== 'rawInline') return;
     const s = Math.max(pos, item.from), e = Math.min(pos + node.nodeSize, item.to);
     if (node.marks.some((m) => m.type === dropMark)) del.push([s, e]);
   });

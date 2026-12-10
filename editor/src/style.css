@@ -266,3 +266,12 @@ span.raw-i code.raw-i { font: .85em ui-monospace, Menlo, Consolas, monospace; ba
   .card { font-size: 14.5px; }
   .btn.small { padding: 6px 12px; font-size: 14px; }
 }
+
+/* cross-reference chips (MyST roles, [](#label)) */
+.xref { display: inline-block; padding: 0 6px; margin: 0 1px; border-radius: 9px; background: var(--code-bg); color: var(--accent); font-size: .9em; line-height: 1.5; white-space: nowrap; cursor: default; user-select: all; }
+.xref.unresolved { color: var(--warn); font-style: italic; }
+.xref-term { color: inherit; border-bottom: 1px dotted var(--accent); border-radius: 3px; background: none; padding: 0 2px; }
+span.raw-i:has(.xref) { white-space: normal; }
+.cm-hl .raw-i .xref, mark .xref { background: rgba(255, 213, 0, .35); }
+.sg-add .xref, ins .xref { background: rgba(0, 160, 60, .2); }
+.sg-del .xref, del .xref { background: rgba(220, 40, 40, .15); text-decoration: line-through; }

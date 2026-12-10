@@ -6,7 +6,7 @@ import 'katex/dist/katex.min.css';
 import { protect } from './docmodel.js';
 
 const md = new MarkdownIt({ html: true, linkify: true });
-export const ctx = { fileId: null, bib: {}, bibFiles: [], cited: new Set() };
+export const ctx = { fileId: null, bib: {}, bibFiles: [], cited: new Set(), labels: {} };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const BAD_TAGS = ['script', 'iframe', 'object', 'embed', 'style', 'link', 'meta', 'base', 'form'];
@@ -41,6 +41,63 @@ export function cite(raw) {
   const parts = m[2].split(/\s*[;,]\s*/).filter(Boolean).map((k) => citeOne(k, textual));
   const html = parts.map((p) => `<span class="cite${p.missing ? ' missing' : ''}" tabindex="0" title="${esc(p.title)}">${esc(p.label)}</span>`);
   return textual ? html.join(', ') : '(' + html.join('; ') + ')';
+}
+
+// ---- cross-references (MyST roles and [](#label) links) ------------------------------------------------------
+/** Numbers for figures, tables, equations and sections of the open file, from the order of its directives. */
+export function setLabels(text) {
+  const labels = {};
+  const body = String(text || '').replace(/^---\n[\s\S]*?\n---[ \t]*(?:\n|$)/, '');
+  const ch = (body.match(/^#\s+(?:Chapter|Appendix)\s+([\w.]+)/m) || [])[1] || (String(ctx.fileId || '').match(/(?:^|\/)[^/]*?-(?:paper|chapter|ch)-(\d+)-[^/]*\.md$/) || [])[1];
+  const n = { figure: 0, table: 0, equation: 0 };
+  const num = (k) => (ch ? `${ch}.${n[k]}` : String(n[k]));
+  const lines = body.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/^\s{0,3}(?::{3,}|`{3,}|~{3,})\s*\{(figure|image|table|math|code-block|code)\}/);
+    if (m) {
+      const kind = { figure: 'figure', image: 'figure', table: 'table', math: 'equation' }[m[1]];
+      if (kind) n[kind]++;
+      for (let j = i + 1; j < Math.min(lines.length, i + 8); j++) {
+        const l = lines[j].match(/^\s*:label:\s*(\S+)/) || lines[j].match(/^\s*label:\s*(\S+)/);
+        if (l && kind) { labels[l[1]] = { kind, text: ({ figure: 'Figure ', table: 'Table ', equation: 'Eq. ' }[kind]) + num(kind), plain: num(kind) }; break; }
+        if (/^\s*$/.test(lines[j])) break;
+      }
+      continue;
+    }
+    const t = lines[i].match(/^\(([^)\s][^)]*)\)=\s*$/);
+    if (t) {
+      let h = null;
+      for (let j = i + 1; j < Math.min(lines.length, i + 4); j++) { const x = lines[j].match(/^(#{1,6})\s+(.*?)\s*$/); if (x) { h = x[2]; break; } }
+      labels[t[1]] = { kind: 'section', text: h ? h.replace(/^(Chapter|Appendix)\s+[\w.]+:\s*/, '') : t[1], plain: h || t[1] };
+    }
+    const e = lines[i].match(/\$\$\s*\(([^)\s]+)\)\s*$/);
+    if (e) { n.equation++; labels[e[1]] = { kind: 'equation', text: 'Eq. ' + num('equation'), plain: num('equation') }; }
+  }
+  ctx.labels = labels;
+}
+const chip = (kind, label, title) => `<span class="xref xref-${kind}" title="${esc(title)}">${esc(label)}</span>`;
+function xref(target, title, kind) {
+  const l = ctx.labels[target];
+  if (l) {
+    const fmt = title && title.includes('%s') ? title.replace('%s', l.plain) : title && /\{number\}/.test(title) ? title.replace('{number}', l.plain) : null;
+    return chip(kind, fmt || (kind === 'ref' && title ? title : l.text), `${target}  (cross-reference, kept as written; edit it in Source view)`);
+  }
+  return chip(kind + ' unresolved', title && !/%s|\{number\}/.test(title) ? title : target, `${target}  (cross-reference to another file or an unknown label; kept as written)`);
+}
+function role(name, content) {
+  const m = content.match(/^([\s\S]*?)\s*<([^<>]+)>$/);
+  const title = m ? m[1].trim() : '', target = (m ? m[2] : content).trim();
+  const base = name.replace(/^\w+:/, '');
+  switch (base) {
+    case 'numref': case 'ref': case 'eq': case 'doc': case 'prf': return xref(target, title, base === 'eq' ? 'eq' : 'ref');
+    case 'math': return math(content, false);
+    case 'sub': return `<sub>${esc(content)}</sub>`;
+    case 'sup': return `<sup>${esc(content)}</sup>`;
+    case 'abbr': { const a = content.match(/^([\s\S]*?)\s*\(([^()]+)\)$/); return a ? `<abbr title="${esc(a[2])}">${esc(a[1])}</abbr>` : esc(content); }
+    case 'term': return chip('term', title || target, `Glossary term "${target}"`);
+    case 'download': return chip('term', title || target, `Download ${target}`);
+    default: return chip('term', title || target, `{${name}} role, kept as written; edit it in Source view`);
+  }
 }
 
 // ---- raw pieces ---------------------------------------------------------------------------------------------
@@ -81,9 +138,11 @@ export function renderRaw(kind, text) {
   if (kind === 'i') {
     const c = cite(text); if (c) return c;
     let m;
+    if ((m = text.match(/^\{([A-Za-z0-9:_.-]+)\}(`+)([\s\S]+?)\2$/))) return role(m[1], m[3]);
+    if ((m = text.match(/^\[\]\((?:<([^>]*)>|([^)\s]*))\)$/))) { const t = m[1] ?? m[2]; return t[0] === '#' ? xref(t.slice(1), '', 'ref') : chip('ref', t.replace(/^https?:\/\//, ''), t); }
     if ((m = text.match(/^\$([\s\S]+)\$$/))) return math(m[1], false);
     if ((m = text.match(/^\\\(([\s\S]+)\\\)$/))) return math(m[1], false);
-    if (/^\[\^/.test(text)) return `<sup class="fnref">${esc(text.slice(2, -1))}</sup>`;
+    if (/^\[\^/.test(text)) return `<sup class="fnref" title="Footnote ${esc(text.slice(2, -1))}">${esc(text.slice(2, -1))}</sup>`;
     return `<code class="raw-i">${esc(text)}</code>`;
   }
   const t = text.trim();
