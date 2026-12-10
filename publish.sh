@@ -5,6 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 MSG="${1:-}"; DRY="${2:-}"
+# A message that looks like a flag is a mistake (e.g. ./publish.sh --dry-run "msg"): refuse.
+case "$MSG" in -*) echo "usage: ./publish.sh \"message\" [--dry-run]" >&2; exit 2;; esac
 [ -n "$MSG" ] || { echo "usage: $0 \"message\" [--dry-run]" >&2; exit 2; }
 
 # Stage everything (provenance/ included); .gitignore keeps private files out.
