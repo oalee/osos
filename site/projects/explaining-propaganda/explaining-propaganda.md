@@ -31,7 +31,7 @@ This is an idea-stage proposal (CC-BY 4.0), drafted by AI. It says what the proj
 
 ## What this rests on
 
-Key claims (AI drafts, each with a source and counter-claims in the [details](explaining-propaganda-details.md#claims)):
+Key claims (AI drafts, each with a source and counter-claims in the [details](explaining-propaganda-details.md#explaining-propaganda-claims)):
 
 - **C1** A widely used definition: propaganda is the deliberate, systematic attempt to shape perceptions and direct behaviour for the propagandist's intent.
 - **C2** Teaching people to recognise propaganda has a long history, from the 1930s Institute for Propaganda Analysis.

@@ -12,14 +12,14 @@ const STATUS = { open: 'Open: nobody has answered it yet', drafted: 'Drafted: on
 const about = (q.asks_about || []).map((id) => byId.get(id)).filter(Boolean);
 const self = byId.get(q.id);
 const answeredBy = q.answered_by ? byId.get(q.answered_by) : null;
-const L = (p) => `/${lang}/${p}/`;
+const L = (p) => (p ? `/${lang}/${p}/` : `/${lang}/`);
 const decisionHref = answeredBy ? `/${lang}/decisions/#${(answeredBy.anchor || '').toLowerCase()}` : null;
 ---
 <Base title={q.title} lang={lang} desc={(q.short || '').slice(0, 160)} place="records" slug="questions" path={`/questions/${q.slug}/`}>
   <main id="main" data-pagefind-body data-item={q.id}>
     <span hidden data-pagefind-filter="kind:question"></span><span hidden data-pagefind-meta={`id:${q.id}`}></span><span hidden data-pagefind-meta={`hist:${q.history_url}`}></span>
     <div lang="en" dir="ltr" style={fa ? 'text-align:left' : ''}>
-    {fa && <p class="notice">This page is not translated yet. The English text is shown.</p>}
+    {fa && <p class="notice" role="status"><span lang="fa" dir="rtl">این بخش هنوز ترجمه نشده است</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
     <p class="kind">Question · {QTYPE_LABEL[q.type] || q.type} · {q.status}</p>
     <nav class="crumbs" data-pagefind-ignore aria-label="Path"><a href={L('')}>Home</a>{' › '}<a href={L('questions')}>Questions</a>{' › '}<span aria-current="page">{q.title}</span></nav>
     <h1 data-pagefind-weight="10">{q.title}</h1>
@@ -32,7 +32,7 @@ const decisionHref = answeredBy ? `/${lang}/decisions/#${(answeredBy.anchor || '
       </div>
       <a class="btn" href={q.history_url}>History</a>
       <a class="btn" href={`${EXPLORE}#/map?focus=${q.id}`}>Map</a>
-      <a class="btn" href={L('ask')}>Ask a question</a>
+      <a class="btn" href={L('ask')}>How asking will work</a>
     </div>
 
     <section class="shortans" aria-labelledby="short-h">

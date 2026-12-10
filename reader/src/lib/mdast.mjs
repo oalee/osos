@@ -23,7 +23,7 @@ export function textOf(n) {
 export function renderNodes(nodes, ctx) { return (nodes || []).map((n) => renderNode(n, ctx)).join(''); }
 
 // Farsi pages fall back to English where a sentence is untranslated: mark those blocks lang=en dir=ltr (never mixed silently)
-export const enAttr = (n, ctx) => (ctx.lang === 'fa' && !/[\u0600-\u06FF]/.test(textOf(n)) && textOf(n).trim() ? ' lang="en" dir="ltr"' : '');
+export const enAttr = (n, ctx) => { if (ctx.lang === 'fa' && !/[\u0600-\u06FF]/.test(textOf(n)) && textOf(n).trim()) { ctx.enBlocks = (ctx.enBlocks || 0) + 1; return ' lang="en" dir="ltr"'; } return ''; };
 export function renderNode(n, ctx) {
   const kids = () => renderNodes(n.children, ctx);
   switch (n.type) {

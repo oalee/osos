@@ -3660,7 +3660,7 @@
    "title": "Replacing teaching with video gave a small learning gain (g = 0.28), adding video a larger one (g = 0.80)",
    "summary": "A systematic review of randomised trials in higher education found a small learning gain when video replaced existing teaching (g = 0.28) and a larger one when video was added to it (g = 0.80).",
    "note": "The authors warn of possible experimental and publication bias. Higher education only; AI-made videos and Farsi were not studied.",
-   "source_url": "https://api.crossref.org/works/10.3102/0034654321990713",
+   "source_url": "https://doi.org/10.3102/0034654321990713",
    "sources": [],
    "level": 3,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/video-learning-gain"
@@ -3690,7 +3690,7 @@
    "title": "Engagement dropped sharply for videos longer than about six minutes",
    "summary": "In 6.9 million viewing sessions on edX, engagement dropped sharply for videos longer than about six minutes, and informal, hand-drawn styles held attention well.",
    "note": "Engagement is watching time, not learning; MOOC viewers are not the general public.",
-   "source_url": "https://api.crossref.org/works/10.1145/2556325.2566239",
+   "source_url": "https://doi.org/10.1145/2556325.2566239",
    "sources": [],
    "level": 3,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/mooc-video-length"
@@ -3840,7 +3840,7 @@
    "title": "Annotation agreement should be reported with chance-corrected coefficients such as Krippendorff's alpha",
    "summary": "A review of agreement measures in computational linguistics recommends reporting chance-corrected coefficients and discusses thresholds.",
    "note": "Thresholds are conventions; the 0.8 and 0.67 limits here are this proposal's plan, to be fixed in pre-registration.",
-   "source_url": "https://api.crossref.org/works/10.1162/coli.07-034-R2",
+   "source_url": "https://doi.org/10.1162/coli.07-034-R2",
    "sources": [],
    "level": 3,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/chance-corrected-agreement"
@@ -3930,7 +3930,7 @@
    "title": "Iranian Twitter activism around #MahsaAmini took place in times of computational propaganda",
    "summary": "The #MahsaAmini movement on Twitter has been described as activism in times of computational propaganda.",
    "note": "One scholarly account; it does not measure the groups' sizes.",
-   "source_url": "https://api.crossref.org/works/10.1080/14742837.2023.2180354",
+   "source_url": "https://doi.org/10.1080/14742837.2023.2180354",
    "sources": [],
    "level": 3,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/kermani-mahsaamini-twitter"
@@ -3975,7 +3975,7 @@
    "title": "Under dictatorship the same tools meet surveillance, censorship and organised manipulation",
    "summary": "Authoritarian states use digital technology for surveillance, censorship and manipulation of social media.",
    "note": "General accounts; neither is about Iran alone.",
-   "source_url": "https://api.crossref.org/works/10.1093/oso/9780190057497.001.0001",
+   "source_url": "https://doi.org/10.1093/oso/9780190057497.001.0001",
    "sources": [],
    "level": 3,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=claim/digital-repression-and-unfreedom"

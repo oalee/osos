@@ -142,16 +142,17 @@ export function argumentsOf(it) {
   for (const l of out.get(it.id) || []) { const o = byId.get(l.to); if (it.kind === 'claim' && l.type === 'supports') pro.push({ ...o, _note: 'this claim supports' }); if (it.kind === 'claim' && l.type === 'contradicts') con.push({ ...o, _note: 'this claim contradicts' }); }
   return { pro, con };
 }
-export function timelineOf(it) {
+export function timelineOf(it, lang = 'en') {
+  const fa = lang === 'fa';
   const rows = [];
-  if (it.date) rows.push({ when: it.date, what: `${KIND_LABEL[it.kind]} recorded`, status: it.status });
+  if (it.date) rows.push({ when: it.date, what: fa ? `${faStrings.kinds[it.kind]}: ${faStrings.tlRecorded}` : `${KIND_LABEL[it.kind]} recorded`, status: it.status });
   const ws = new Set();
   for (const l of [...(inn.get(it.id) || []), ...(out.get(it.id) || [])]) {
     const o = byId.get(l.from === it.id ? l.to : l.from);
     if (o?.kind === 'work' && o.year) ws.add(o);
   }
   for (const w of ws) rows.push({ when: String(w.year), what: w.title, id: w.id, by: w.authors });
-  if (it.kind === 'project' && it.updated) rows.push({ when: it.updated.slice(0, 10), what: 'Last change to the project' });
+  if (it.kind === 'project' && it.updated) rows.push({ when: it.updated.slice(0, 10), what: fa ? faStrings.tlLast : 'Last change to the project' });
   return rows.sort((a, b) => a.when.localeCompare(b.when));
 }
 export function breadcrumb(it) {
@@ -190,11 +191,15 @@ export function placeOf(slug, it) {
   if (slug.startsWith('wiki')) return 'start';
   return 'explore'; // projects, proposals, paper chapters
 }
-const READER_PAGES = { questions: 'Questions', faq: 'Common questions (FAQ)', ask: 'Ask a question' };
+import faStrings from '../i18n/fa.json';
+const hasFaChars = (t) => /[\u0600-\u06FF]/.test(t || '');
+const READER_PAGES = { questions: 'Questions', faq: 'Common questions (FAQ)', ask: 'Asking: how it will work' };
+// Title of a content page. Farsi: the PO translation when there is one; otherwise the menu-page title from i18n/fa.json (AI draft); else English.
 export const pageTitle = (slug, lang) => {
-  if (READER_PAGES[slug]) return READER_PAGES[slug];
   const p = pages[lang].get(slug) || pages.en.get(slug);
-  return p?.fm?.title || slug;
+  const t = READER_PAGES[slug] && !p ? READER_PAGES[slug] : (p?.fm?.title || slug);
+  if (lang === 'fa' && !hasFaChars(t) && faStrings.titles[slug]) return faStrings.titles[slug];
+  return t;
 };
 
 // the project an item belongs to (part-of / addresses chain, or the project scope of a record id), for the "Project:" line

@@ -63,7 +63,8 @@ No data are collected until this section is done, reviewed by people with securi
 - Should the first question be chosen by diaspora groups, and how are those groups chosen fairly?
 - How can deliberation be protected against the coordinated campaigns the WLF project studies, without excluding real participants?
 
-## Claims {#claims}
+(digital-democracy-iran-claims)=
+## Claims
 
 Each claim is one sentence with its source and what speaks against it, and is a node on the map that supports this proposal. All claims are AI drafts: no person has checked them yet. Source links were fetched on 2026-12-10.
 

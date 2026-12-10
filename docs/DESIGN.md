@@ -46,7 +46,7 @@ OSOS is one system. The same knowledge is reached in different ways by different
 
 ### Decision pending trial: public browser editing (author, 2026-12-09)
 
-The author wants **public editing in the browser** within a year. Per docs/platform-options.md this moves the wiki layer towards **MediaWiki** (watchlists, talk pages, reverts, anti-vandal tools come with it). If the trial confirms it, principle 1 is amended for the wiki layer: the wiki's own revision history is the record for articles, **mirrored to Git** so the Git record stays complete. Papers stay in MyST and Git; structured data (graph, records, claims) stays in Git with the API.
+The author wants **public editing in the browser** ("yes i want public editing in browser", 2026-12-09). Per docs/platform-options.md this moves the wiki layer towards **MediaWiki** (watchlists, talk pages, reverts, anti-vandal tools come with it). If the trial confirms it, principle 1 is amended for the wiki layer: the wiki's own revision history is the record for articles, **mirrored to Git** so the Git record stays complete. Papers stay in MyST and Git; structured data (graph, records, claims) stays in Git with the API.
 
 ## 2. Principles
 

@@ -32,7 +32,7 @@ This is an open research proposal (CC-BY 4.0), drafted by AI from the author's d
 
 ## What this rests on
 
-Key claims (AI drafts, each with a source and counter-claims in the [details](wlf-research-methodology-details.md#claims)):
+Key claims (AI drafts, each with a source and counter-claims in the [details](wlf-research-methodology-details.md#wlf-research-methodology-claims)):
 
 - **C1** Computational propaganda is the use of algorithms, automation and human curation to spread misleading information.
 - **C2** Detecting propaganda automatically depends on labelled data, and labelling is hard.

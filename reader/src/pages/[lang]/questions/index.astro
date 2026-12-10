@@ -11,6 +11,7 @@ const qs = [...questions].sort((a, b) => (a.id.startsWith('qa/') ? 0 : 1) - (b.i
   <main id="main" data-pagefind-body>
     <span hidden data-pagefind-filter="kind:page"></span>
     <div lang="en" dir="ltr" style={lang === 'fa' ? 'text-align:left' : ''}>
+    {lang === 'fa' && <p class="notice" role="status"><span lang="fa" dir="rtl">این بخش هنوز ترجمه نشده است</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
     <h1>Questions</h1>
     <p>Each question has a short answer, a full answer, and the claims and sources behind it. Every answer here is an AI draft that no person has checked yet, and each says so. <a href={L('faq')}>Common questions about OSOS</a> · <a href={L('ask')}>Ask a question (not open yet)</a></p>
     <ul class="qlist">

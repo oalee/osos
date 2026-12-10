@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 00:39+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -311,10 +311,15 @@ msgid ""
 "project studies, without excluding real participants?"
 msgstr ""
 
+#. type: Plain text
+#: proposals/digital-democracy-iran-details.md
+msgid "(digital-democracy-iran-claims)="
+msgstr ""
+
 #. type: Title ##
 #: proposals/digital-democracy-iran-details.md
 #, no-wrap
-msgid "Claims {#claims}"
+msgid "Claims"
 msgstr ""
 
 #. type: Plain text
@@ -363,9 +368,9 @@ msgstr ""
 msgid ""
 "| C3 | Authoritarian states use digital technology for surveillance, "
 "censorship and manipulation of social media. | [Feldstein 2021, "
-"record](https://api.crossref.org/works/10.1093/oso/9780190057497.001.0001); "
-"[Deibert 2019](https://doi.org/10.1353/jod.2019.0002) | General accounts; "
-"neither is about Iran alone. | [claim/digital-repression-and-"
+"record](https://doi.org/10.1093/oso/9780190057497.001.0001); [Deibert "
+"2019](https://doi.org/10.1353/jod.2019.0002) | General accounts; neither is "
+"about Iran alone. | [claim/digital-repression-and-"
 "unfreedom](https://ososcience.duckdns.org/explore/#/map?focus=claim/digital-"
 "repression-and-unfreedom) |\n"
 msgstr ""
@@ -388,8 +393,8 @@ msgstr ""
 msgid ""
 "| C5 | The #MahsaAmini movement on Twitter has been described as activism in"
 " times of computational propaganda. | [Kermani 2023, "
-"record](https://api.crossref.org/works/10.1080/14742837.2023.2180354) | One "
-"scholarly account. | [claim/kermani-mahsaamini-"
+"record](https://doi.org/10.1080/14742837.2023.2180354) | One scholarly "
+"account. | [claim/kermani-mahsaamini-"
 "twitter](https://ososcience.duckdns.org/explore/#/map?focus=claim/kermani-"
 "mahsaamini-twitter) |\n"
 msgstr ""

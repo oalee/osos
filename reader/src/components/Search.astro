@@ -11,6 +11,7 @@ const id = big ? 'q-big' : 'q-head';
 <script>
   const ORDER = ['question','faq','topic','bug','claim','case-study','proposal','project','problem','idea','decision','exploration','work','page'];
   const LABEL: Record<string,string> = { topic:'Topics','case-study':'Case studies', bug:'Bugs', claim:'Claims', proposal:'Proposals', project:'Projects', question:'Questions', faq:'Common questions (FAQ)', problem:'Problems', idea:'Ideas', decision:'Decisions', exploration:'Explorations', work:'Works', page:'Pages' };
+  const LABEL_FA: Record<string,string> = { topic:'موضوع‌ها','case-study':'مطالعه‌های موردی', bug:'مشکل‌ها', claim:'ادعاها', proposal:'پیشنهادها', project:'پروژه‌ها', question:'پرسش‌ها', faq:'پرسش‌های پرتکرار', problem:'مسئله‌ها', idea:'ایده‌ها', decision:'تصمیم‌ها', exploration:'کاوش‌ها', work:'اثرها', page:'صفحه‌ها' };
   let pf: any = null, loading: Promise<void> | null = null;
   const load = () => loading ??= (async () => {
     const url = '/pagefind/pagefind.js';
@@ -27,7 +28,7 @@ const id = big ? 'q-big' : 'q-head';
       const q = input.value.trim(); const my = ++seq;
       if (!q) { res.hidden = true; input.setAttribute('aria-expanded','false'); return; }
       await load();
-      if (!pf) { res.innerHTML = '<div class="empty">Search is not available.</div>'; res.hidden = false; return; }
+      if (!pf) { res.innerHTML = `<div class="empty">${lang === 'fa' ? 'جستجو در دسترس نیست.' : 'Search is not available.'}</div>`; res.hidden = false; return; }
       const s = await pf.search(q);
       const hits = await Promise.all(s.results.slice(0, 120).map((r: any) => r.data()));
       if (my !== seq) return;
@@ -35,14 +36,14 @@ const id = big ? 'q-big' : 'q-head';
       for (const h of hits) { const k = (h.filters?.kind?.[0]) || 'page'; (by[k] ??= []).push(h); }
       let html = '';
       for (const k of ORDER) if (by[k]) {
-        html += `<h3>${LABEL[k] || k}</h3>`;
+        html += `<h3>${(lang === 'fa' ? LABEL_FA[k] : LABEL[k]) || k}</h3>`;
         for (const h of by[k].slice(0, 6)) {
           const id = h.meta?.id; const hist = h.meta?.hist;
           html += `<div class="row"><a class="t" href="${h.url}">${esc(h.meta?.title || h.url)}</a><span class="s">${h.excerpt}</span><span class="w"><a href="${h.url}">${lang === 'fa' ? 'خواندن' : 'Read'}</a>${id ? `<a href="/explore/#/map?focus=${encodeURIComponent(id).replace(/%2F/g,'/')}">${lang === 'fa' ? 'نقشه' : 'Map'}</a>` : ''}${hist ? `<a href="${hist}">${lang === 'fa' ? 'تاریخچه' : 'History'}</a>` : ''}</span></div>`;
         }
       }
-      const ask = `<div class="askrow">Did not find it? <a href="/${lang}/ask/">${lang === 'fa' ? 'Ask a question' : 'Ask a question'}</a> <span class="more">(not open yet: see how it will work)</span></div>`;
-      res.innerHTML = (html || `<div class="empty">Nothing found for “${esc(q)}”. Try a shorter word.</div>`) + ask;
+      const ask = lang === 'fa' ? `<div class="askrow">پیدا نکردید؟ <a href="/fa/ask/">پرسیدن: چگونه کار می‌کند</a></div>` : `<div class="askrow">Did not find it? <a href="/${lang}/ask/">How asking will work</a></div>`;
+      res.innerHTML = (html || `<div class="empty">${lang === 'fa' ? `چیزی برای «${esc(q)}» پیدا نشد. کلمهٔ کوتاه‌تری امتحان کنید.` : `Nothing found for “${esc(q)}”. Try a shorter word.`}</div>`) + ask;
       res.hidden = false; input.setAttribute('aria-expanded','true');
     };
     input.addEventListener('focus', () => load());

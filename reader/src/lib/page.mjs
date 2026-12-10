@@ -1,7 +1,7 @@
 // Turns one MyST page (JSON) into what the page templates need: title, versions for the reader setting, body, references,
 // provenance footer, previous/next. One page = one identity: if the page is an item (wiki topic, proposal, project)
 // the item model (data.mjs) supplies connections and ways-in.
-import { pages, byId, slugToId, firstSentences } from './data.mjs';
+import { pages, byId, slugToId, firstSentences, pageTitle } from './data.mjs';
 import { renderNodes, renderReferences, renderFootnotes, flatten, textOf, unknownTypes } from './mdast.mjs';
 
 const SITE0 = process.env.SITE_URL || 'https://ososcience.duckdns.org';
@@ -27,6 +27,8 @@ export function buildPage(lang, slug) {
   // testing notice -> one muted line (the first admonition with class osos-testing)
   let testing = '';
   blocks = blocks.filter((b) => { if (b.type === 'admonition' && (b.class || '').includes('osos-testing')) { testing ||= textOf(b.children.filter((c) => c.type !== 'admonitionTitle')).trim(); return false; } return true; });
+  // the build's own translation-status box is replaced by the single "not translated yet" notice of the template
+  blocks = blocks.filter((b) => !(b.type === 'admonition' && b.kind === 'note' && textOf((b.children || []).find((c) => c.type === 'admonitionTitle')).trim() === 'وضعیت ترجمه'));
   // title: MyST drops the H1 when it equals the frontmatter title; otherwise the H1 stays as the first heading (depth 2)
   let title = src.fm.title || slug;
   const heads = blocks.filter((b) => b.type === 'heading');
@@ -59,7 +61,7 @@ export function buildPage(lang, slug) {
     lead = R(head);
     const quote = R(wp.blocks.filter((b) => b.type === 'blockquote'));
     versions = {
-      plain: { short: shortOf(R(plainBody)), full: (aiNote ? `<p class="aibadge">${R(aiNote.children)}</p>` : '') + R(plainBody) },
+      plain: { short: shortOf(R(plainBody)), full: R(plainBody) },
       standard: { short: shortOf(quote), full: R(wp.blocks) },
       expert: { short: shortOf(quote), full: R(wp.blocks) + (deeper ? `<h3>${R(deeper.node.children)}</h3>` + R(deeper.blocks) : '') },
     };
@@ -81,7 +83,9 @@ export function buildPage(lang, slug) {
   const nav = src.footer?.navigation || {};
   const t = textOf(head.find((b) => b.type === 'paragraph') || blocks.find((b) => b.type === 'paragraph') || {});
   const headings = versions ? [] : blocks.filter((b) => b.type === 'heading' && b.depth === 2).map((b) => ({ id: b.html_id || b.identifier, text: h2text(b) }));
-  const res = { slug, lang, fallback, title, desc: t.slice(0, 200), testing, versions, caps, lead, main, refsHtml, footnotes, provHtml, prev: nav.prev, next: nav.next, fm: src.fm, headings, id };
+  if (lang === 'fa' && !/[\u0600-\u06FF]/.test(title)) title = pageTitle(slug, 'fa');
+  const untranslated = lang === 'fa' && (fallback || (ctx.enBlocks || 0) > 0);
+  const res = { slug, lang, fallback, untranslated, title, desc: t.slice(0, 200), testing, versions, caps, lead, main, refsHtml, footnotes, provHtml, prev: nav.prev, next: nav.next, fm: src.fm, headings, id };
   cache.set(key, res);
   return res;
 }

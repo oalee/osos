@@ -66,7 +66,8 @@ Months count from the start of funding. There is no start date yet.
 
 These are not yet recorded as records. The labelling questions are in [the labelling proposal](wlf-labelling.md).
 
-## Claims {#claims}
+(wlf-research-methodology-claims)=
+## Claims
 
 Each claim is one sentence with its source and what speaks against it, and is a node on the map that supports this proposal. All claims are AI drafts: no person has checked them yet. Source links were fetched on 2026-12-10.
 

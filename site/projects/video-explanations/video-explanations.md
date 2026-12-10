@@ -32,7 +32,7 @@ This is an open research proposal (CC-BY 4.0), drafted by AI. Anyone may read it
 
 ## What this rests on
 
-Key claims (AI drafts, each with a source and counter-claims in the [details](video-explanations-details.md#claims)):
+Key claims (AI drafts, each with a source and counter-claims in the [details](video-explanations-details.md#video-explanations-claims)):
 
 - **C1** Replacing teaching with video gave a small learning gain (g = 0.28), adding video a larger one (g = 0.80).
 - **C2** Multimedia learning research gives design principles with experimental support (coherence, signalling, redundancy, segmenting, pre-training, modality).

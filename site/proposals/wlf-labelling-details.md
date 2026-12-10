@@ -84,7 +84,8 @@ The labels are published only as aggregates and as code. The labelled tweets the
 - Should layer 3 (targets and aims) wait until layers 1 and 2 reach good agreement?
 - Which university or organisation employs the annotators?
 
-## Claims {#claims}
+(wlf-labelling-claims)=
+## Claims
 
 Each claim is one sentence with its source and what speaks against it, and is a node on the map that supports this proposal. All claims are AI drafts: no person has checked them yet. Source links were fetched on 2026-12-10.
 

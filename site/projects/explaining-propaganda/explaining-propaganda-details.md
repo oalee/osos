@@ -39,7 +39,8 @@ Not estimated yet. Writing the explainer is mainly the author's time (in-kind). 
 - Who reviews the explainer: a propaganda researcher, a media-literacy teacher, or both? Not recorded.
 - How is "understood" measured without collecting personal data? Related to the learning pilot of the video project.
 
-## Claims {#claims}
+(explaining-propaganda-claims)=
+## Claims
 
 Each claim is one sentence with its source and what speaks against it, and is a node on the map that supports this proposal. All claims are AI drafts: no person has checked them yet. Source links were fetched on 2026-12-10.
 

@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Search from '../../components/Search.astro';
 import { byId, hrefOf, out, stats, items, EXPLORE, snippet, LANGS, pages, SITE } from '../../lib/data.mjs';
-import { ui } from '../../lib/ui.mjs';
+import { ui, hasFa } from '../../lib/ui.mjs';
 import { flatten, textOf } from '../../lib/mdast.mjs';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props;
@@ -15,11 +15,20 @@ const idx = pages[lang].get('index');
 const blocks = idx ? flatten(idx.mdast) : [];
 const faLead = fa ? textOf(blocks.find((b) => b.type === 'paragraph' && b.children?.[0]?.type === 'strong')) : '';
 const faCards = fa ? (blocks.find((b) => b.type === 'grid')?.children || []).map((c) => ({ href: (c.url || c.link || '').replace(/^https?:\/\/[^/]+/, '').replace(/\.md$/, '').replace(/^(?!\/)/, '/'), title: textOf(c.children?.[0]), sub: textOf(c.children?.slice(1)) })) : [];
+const LT = fa ? T.landing : {
+  ask: 'How asking will work', faq: 'Common questions', questions: 'Questions', try: 'Try:', t1: 'propaganda', t2: 'democracy', t3: 'the Woman Life Freedom paper',
+  follow: 'Follow one idea · curated by AI, not yet by a person', l_topic: 'The idea', l_problem: 'A problem', l_help: 'What could help', l_case: 'A case',
+  order: 'Read in order ›', all: 'Browse all topics ›', map: 'Open the full map ›', svg: 'Small map of the ideas in this path',
+  ro: 'Research in the open', draft: '(draft)', overview: 'Overview', paper: 'Read the paper', proposal: 'Proposal: research method', hist: 'History', more: 'More projects ›',
+  goal: 'The goal and where we are', steps: '{total} planned steps: {done} done, {ip} in progress, {todo} to do, {paused} paused, {blocked} blocked.', bar: 'Progress of planned steps',
+  seg: ['Done', 'In progress', 'To do', 'Paused', 'Blocked'], progress: 'Progress ›', records: 'Records ›', explorations: 'Explorations ›',
+};
+const E = fa ? { lang: 'en', dir: 'ltr' } : {};   // English content (titles, summaries) on a Farsi page is marked, never silent
 const chain = [
-  { id: 'topic/democracy', label: 'Democracy' },
-  { id: 'bug/manipulation', label: 'Its bug: people can be manipulated' },
-  { id: 'topic/digital-democracy', label: 'What addresses it', also: ['topic/civic-education', 'topic/prebunking'] },
-  { id: 'case/vtaiwan', label: 'A case: Taiwan' },
+  { id: 'topic/democracy', label: LT.l_topic },
+  { id: 'bug/manipulation', label: LT.l_problem },
+  { id: 'topic/digital-democracy', label: LT.l_help, also: ['topic/civic-education', 'topic/prebunking'] },
+  { id: 'case/vtaiwan', label: LT.l_case },
 ];
 const core = new Set(['topic/democracy', 'bug/manipulation', 'topic/digital-democracy', 'topic/civic-education', 'topic/prebunking', 'case/vtaiwan', 'topic/deliberative-democracy', 'claim/computational-propaganda-rising', 'claim/wlf-slogan-spread', 'wlf-propaganda', 'explaining-propaganda']);
 const nodes = [...core].filter((i) => byId.has(i)).map((id, i) => ({ id, x: 160 + 110 * Math.cos(i * 2.4), y: 120 + 80 * Math.sin(i * 2.4), vx: 0, vy: 0 }));
@@ -35,7 +44,8 @@ const KC = { topic: '#0b7a85', bug: '#d9534f', claim: '#c27a1a', 'case-study': '
 const short = (t) => (t.length > 24 ? t.slice(0, 22) + '…' : t);
 const wlf = g('wlf-propaganda');
 const st = stats.status; const count = (w) => st.filter((i) => i.status === w).length; const total = st.length;
-const seg = [['Done', '#2e9a4d'], ['In progress', '#0b7a85'], ['To do', '#9a9482'], ['Paused', '#c9a227'], ['Blocked', '#d9534f']];
+const segKeys = ['Done', 'In progress', 'To do', 'Paused', 'Blocked'];
+const seg = [['#2e9a4d'], ['#0b7a85'], ['#9a9482'], ['#c9a227'], ['#d9534f']].map(([c], i) => [segKeys[i], c, LT.seg[i]]);
 const kinds = {}; for (const it of items.filter((i) => i.real)) kinds[it.kind] = (kinds[it.kind] || 0) + 1;
 const title = fa ? idx.fm.title : 'Knowledge that anyone can find, understand, check and add to';
 const tiles = fa ? faCards.map((c) => ({ b: '', t: c.title, s: c.sub, href: c.href.startsWith('/explore') ? c.href : `/${lang}${c.href}/` }))
@@ -46,53 +56,54 @@ const tiles = fa ? faCards.map((c) => ({ b: '', t: c.title, s: c.sub, href: c.hr
     <section class="hero">
       <h1 data-pagefind-weight="10">{title}</h1>
       {fa && faLead && <p lang={/[\u0600-\u06FF]/.test(faLead) ? undefined : 'en'} dir={/[\u0600-\u06FF]/.test(faLead) ? undefined : 'ltr'} style="max-width:40rem;margin:0 auto 1rem">{faLead}</p>}
-      <Search big lang={lang} placeholder={fa ? T.searchPh : 'Search or ask'} />
-      <p class="try" lang="en" dir="ltr"><a href={L('ask')}>Ask a question</a> · <a href={L('faq')}>Common questions</a> · <a href={L('questions')}>Questions</a></p>
-      <p class="try" lang="en" dir="ltr">Try: <a href="#" data-q="propaganda">propaganda</a> · <a href="#" data-q="democracy">democracy</a> · <a href="#" data-q="woman life freedom">the Woman Life Freedom paper</a></p>
-      <p><span class="status" lang={fa ? 'en' : undefined} dir={fa ? 'ltr' : undefined}>Testing: written with AI, not yet reviewed by a person unless a page says so</span></p>
+      {fa && !hasFa(faLead) && <p class="notice" role="status"><span lang="fa" dir="rtl">این بخش هنوز ترجمه نشده است</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
+      <Search big lang={lang} placeholder={fa ? T.searchOrAsk : 'Search or ask'} />
+      <p class="try"><a href={L('ask')}>{LT.ask}</a> · <a href={L('faq')}>{LT.faq}</a> · <a href={L('questions')}>{LT.questions}</a></p>
+      <p class="try">{LT.try} <a href="#" data-q={fa ? 'پروپاگاندا' : 'propaganda'}>{LT.t1}</a> · <a href="#" data-q={fa ? 'دموکراسی' : 'democracy'}>{LT.t2}</a> · <a href="#" data-q="woman life freedom">{LT.t3}</a></p>
+      <p><span class="status">{T.testing} <a href={L('contribute')}>{T.errorLink}</a>.</span></p>
     </section>
 
     <section class="tiles" aria-label="Enter by need">
       {tiles.map((t) => <a class="tile" href={t.href}>{t.b && <b lang="en">{t.b}</b>}{t.t && <b lang={/[\u0600-\u06FF]/.test(t.t) ? undefined : 'en'} dir={/[\u0600-\u06FF]/.test(t.t) ? undefined : 'ltr'}>{t.t}</b>}<span lang={fa && !/[\u0600-\u06FF]/.test(t.s) ? 'en' : undefined} dir={fa && !/[\u0600-\u06FF]/.test(t.s) ? 'ltr' : undefined}>{t.s}</span></a>)}
     </section>
 
-    <div lang={fa ? 'en' : undefined} dir={fa ? 'ltr' : undefined}>
+    <div>
     <section class="follow" aria-labelledby="follow-h">
       <div>
-        <p class="kind" id="follow-h">Follow one idea · curated by AI, not yet by a person</p>
+        <p class="kind" id="follow-h">{LT.follow}</p>
         <ol>
           {chain.map((c) => {
             const it = g(c.id);
             const also = (c.also || []).map(g).filter(Boolean);
             return <li>
-              <b>{c.label}:</b> <a href={hrefOf(c.id, lang)}>{it.title}</a>{also.map((a) => <>{', '}<a href={hrefOf(a.id, lang)}>{a.title}</a></>)}
-              <small>{snippet(it.summary || it.definition || '', 150)}</small>
+              <b>{c.label}:</b> <a href={hrefOf(c.id, lang)} {...E}>{it.title}</a>{also.map((a) => <>{', '}<a href={hrefOf(a.id, lang)} {...E}>{a.title}</a></>)}
+              <small {...E}>{snippet(it.summary || it.definition || '', 150)}</small>
             </li>;
           })}
         </ol>
-        <a href={hrefOf('topic/democracy', lang)}>Read in order ›</a> · <a href={L('wiki')}>Browse all topics ›</a>
+        <a href={hrefOf('topic/democracy', lang)}>{LT.order}</a> · <a href={L('wiki')}>{LT.all}</a>
       </div>
       <div>
-        <svg class="minimap" viewBox="-40 0 400 240" role="img" aria-label="Small map of the ideas in this path">
+        <svg class="minimap" viewBox="-40 0 400 240" role="img" aria-label={LT.svg}>
           {edges.map((e) => { const a = nodes[idxOf.get(e.from)], b = nodes[idxOf.get(e.to)]; return <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke-width="1.2" />; })}
-          {nodes.map((n) => { const it = g(n.id); const main = chain.some((c) => c.id === n.id || (c.also || []).includes(n.id)); return <a href={`${EXPLORE}#/map?focus=${n.id}`}><circle cx={n.x} cy={n.y} r={main ? 9 : 6} fill={KC[it.kind] || '#777'} /><text x={n.x} y={n.y - 12} text-anchor="middle">{short(it.title)}</text></a>; })}
+          {nodes.map((n) => { const it = g(n.id); const main = chain.some((c) => c.id === n.id || (c.also || []).includes(n.id)); return <a href={`${EXPLORE}#/map?focus=${n.id}`}><circle cx={n.x} cy={n.y} r={main ? 9 : 6} fill={KC[it.kind] || '#777'} /><text x={n.x} y={n.y - 12} text-anchor="middle" {...E}>{short(it.title)}</text></a>; })}
         </svg>
-        <p><a href={EXPLORE}>Open the full map ›</a> <span class="more" style="font-size:.8rem">({stats.nodes} items, {stats.links} links)</span></p>
+        <p><a href={EXPLORE}>{LT.map}</a></p>
       </div>
     </section>
 
     <section class="band" aria-labelledby="ro">
-      <h2 id="ro">Research in the open</h2>
-      <p><b>{wlf.title}</b> (draft). {wlf.goal}</p>
-      <p><a href={L('wlf-overview')}>Overview</a> · <a href={L('wlf-paper')}>Read the paper</a> · <a href={hrefOf('proposal/wlf-research-methodology', lang)}>Proposal: research method</a> · <a href={`${SITE}/git/osos/wlf-propaganda`}>History</a> · <a href={L('projects')}>More projects ›</a></p>
+      <h2 id="ro">{LT.ro}</h2>
+      <p {...E}><b>{wlf.title}</b> {fa ? '' : LT.draft} {wlf.goal}</p>
+      <p><a href={L('wlf-overview')}>{LT.overview}</a> · <a href={L('wlf-paper')}>{LT.paper}</a> · <a href={hrefOf('proposal/wlf-research-methodology', lang)}>{LT.proposal}</a> · <a href={`${SITE}/git/osos/wlf-propaganda`}>{LT.hist}</a> · <a href={L('projects')}>{LT.more}</a></p>
     </section>
 
     <section class="band" aria-labelledby="gp">
-      <h2 id="gp">The goal and where we are</h2>
-      <p>{total} planned steps: <b>{count('Done')} done</b>, {count('In progress')} in progress, {count('To do')} to do, {count('Paused')} paused, {count('Blocked')} blocked.</p>
-      <div class="bar" role="img" aria-label="Progress of planned steps">{seg.map(([w, c]) => <i style={`width:${count(w) / total * 100}%;background:${c}`} title={`${w}: ${count(w)}`}></i>)}</div>
-      <div class="legend">{seg.map(([w, c]) => <span><span style={`display:inline-block;width:.7rem;height:.7rem;background:${c};border-radius:2px;margin-inline-end:.3rem`}></span>{w} <b>{count(w)}</b></span>)}</div>
-      <p style="margin-bottom:0"><span class="more">In the graph: {Object.entries(kinds).map(([k, n]) => `${n} ${k.replace('case-study', 'case-studie')}${n > 1 ? 's' : ''}`).join(' · ')}.</span> <a href={L('roadmap')}>Progress ›</a> · <a href={L('decisions')}>Records ›</a> · <a href={L('explorations')}>Explorations ›</a></p>
+      <h2 id="gp">{LT.goal}</h2>
+      <p set:html={LT.steps.replace('{total}', total).replace('{done}', `<b>${count('Done')}</b>`).replace('{ip}', count('In progress')).replace('{todo}', count('To do')).replace('{paused}', count('Paused')).replace('{blocked}', count('Blocked'))} />
+      <div class="bar" role="img" aria-label={LT.bar}>{seg.map(([w, c, l]) => <i style={`width:${count(w) / total * 100}%;background:${c}`} title={`${l}: ${count(w)}`}></i>)}</div>
+      <div class="legend">{seg.map(([w, c, l]) => <span><span style={`display:inline-block;width:.7rem;height:.7rem;background:${c};border-radius:2px;margin-inline-end:.3rem`}></span>{l} <b>{count(w)}</b></span>)}</div>
+      <p style="margin-bottom:0"><a href={L('roadmap')}>{LT.progress}</a> · <a href={L('decisions')}>{LT.records}</a> · <a href={L('explorations')}>{LT.explorations}</a></p>
     </section>
     </div>
   </main>

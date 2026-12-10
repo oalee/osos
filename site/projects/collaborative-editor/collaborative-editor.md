@@ -32,7 +32,7 @@ This is an open research proposal (CC-BY 4.0), drafted by AI. Nothing here is fi
 
 ## What this rests on
 
-Key claims (AI drafts, each with a source and counter-claims in the [details](collaborative-editor-details.md#claims)):
+Key claims (AI drafts, each with a source and counter-claims in the [details](collaborative-editor-details.md#collaborative-editor-claims)):
 
 - **C1** Fidus Writer is an open-source collaborative editor made for academics who need citations and formulas.
 - **C2** Overleaf's free edition lacks tracked changes; they are in the paid Server Pro.

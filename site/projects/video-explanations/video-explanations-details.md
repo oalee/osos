@@ -117,7 +117,8 @@ These are recorded as records in [Ideas, questions and decisions](../../decision
 
 Submission is not open yet; ideas reach the author, who records them with credit ([Q-013](../../decisions.md#q-013)). See [Propose an idea or a project](../../start-a-project.md).
 
-## Claims {#claims}
+(video-explanations-claims)=
+## Claims
 
 Each claim is one sentence with its source and what speaks against it, and is a node on the map that supports this proposal. All claims are AI drafts: no person has checked them yet. Source links were fetched on 2026-12-10.
 

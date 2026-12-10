@@ -25,14 +25,14 @@ RESERVED = {"en", "fa", "learn", "assets", "provenance-files"}
 
 
 def redirect_page(url, title="Redirect"):
-    return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>%s</title>'
+    return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>%s</title>'
             '<meta http-equiv="refresh" content="0;url=%s"><link rel="canonical" href="%s"></head>'
             '<body><a href="%s">%s</a></body></html>' % (title, url, url, url, url))
 
 
 def choose_page(rest):
     """Static redirect: remembered or browser language, default English."""
-    return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>OSOS</title>'
+    return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>OSOS</title>'
             '<link rel="canonical" href="%(u)s/en/%(r)s">'
             '<script>(function(){var l="en",s=null;try{s=localStorage.getItem("osos-lang")}catch(e){}'
             'var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";'
@@ -69,7 +69,7 @@ def sitemaps(dist):
     open(os.path.join(dist, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join("<sitemap><loc>%s/%s/sitemap.xml</loc></sitemap>\n" % (SITE_URL, l) for l in LANGS) + "</sitemapindex>\n")
-    open(os.path.join(dist, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % SITE_URL)
+    open(os.path.join(dist, "robots.txt"), "w").write("User-agent: *\nDisallow: /\nDisallow: /explore/\nDisallow: /api/\n")
 
 
 def main(dist):
@@ -90,7 +90,7 @@ def main(dist):
                         alts.append('<link rel="alternate" hreflang="%s" href="%s/%s%s">' % (l, SITE_URL, l, url_rest))
                         if l == DEFAULT:
                             alts.append('<link rel="alternate" hreflang="x-default" href="%s/%s%s">' % (SITE_URL, l, url_rest))
-                extra = "".join(alts) + ('<link rel="stylesheet" href="/assets/i18n.css">'
+                extra = '<meta name="robots" content="noindex, nofollow">' + "".join(alts) + ('<link rel="stylesheet" href="/assets/i18n.css">'
                                          '<script defer src="/assets/i18n.js"></script>')
                 html = html.replace("</head>", extra + "</head>", 1).replace("http://pre.render", SITE_URL + "/" + lang)
                 open(path, "w", encoding="utf-8").write(html)
@@ -104,6 +104,7 @@ def main(dist):
                         open(p, "w", encoding="utf-8").write(t.replace("http://pre.render", SITE_URL + "/" + lang))
     sitemaps(dist)
     root_html = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>OSOS</title>'
+                 '<meta name="robots" content="noindex, nofollow">'
                  '<meta name="viewport" content="width=device-width, initial-scale=1">'
                  '<link rel="alternate" hreflang="en" href="%(u)s/en/"><link rel="alternate" hreflang="fa" href="%(u)s/fa/">'
                  '<link rel="alternate" hreflang="x-default" href="%(u)s/en/">'

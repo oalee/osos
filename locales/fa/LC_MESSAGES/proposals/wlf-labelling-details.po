@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 00:39+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -356,10 +356,15 @@ msgstr ""
 msgid "Which university or organisation employs the annotators?"
 msgstr ""
 
+#. type: Plain text
+#: proposals/wlf-labelling-details.md
+msgid "(wlf-labelling-claims)="
+msgstr ""
+
 #. type: Title ##
 #: proposals/wlf-labelling-details.md
 #, no-wrap
-msgid "Claims {#claims}"
+msgid "Claims"
 msgstr ""
 
 #. type: Plain text
@@ -396,9 +401,9 @@ msgid ""
 "| C2 | A review of agreement measures in computational linguistics "
 "recommends reporting chance-corrected coefficients and discusses thresholds."
 " | [Artstein and Poesio 2008, "
-"record](https://api.crossref.org/works/10.1162/coli.07-034-R2) | Thresholds "
-"are conventions; the 0.8 and 0.67 limits here are this proposal's plan, to "
-"be fixed in pre-registration. | [claim/chance-corrected-"
+"record](https://doi.org/10.1162/coli.07-034-R2) | Thresholds are "
+"conventions; the 0.8 and 0.67 limits here are this proposal's plan, to be "
+"fixed in pre-registration. | [claim/chance-corrected-"
 "agreement](https://ososcience.duckdns.org/explore/#/map?focus=claim/chance-"
 "corrected-agreement) |\n"
 msgstr ""

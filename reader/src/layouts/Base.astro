@@ -9,8 +9,8 @@ const T = ui(lang);
 const rtl = lang === 'fa';
 const other = lang === 'fa' ? 'en' : 'fa';
 const placeHref = (p) => (p.href ? p.href : `/${lang}/${p.main}/`);
-const subLabel = (s) => (s === 'wiki' ? (lang === 'fa' ? pageTitle('wiki', 'fa') : 'All topics') : pageTitle(s, lang));
-const subItems = (p) => [...(p.key === 'explore' ? [{ href: EXPLORE, text: lang === 'fa' ? 'Explorer' : 'Explorer: map, projects, status' }] : []), ...p.subs.map((s) => ({ href: `/${lang}/${s}/`, text: subLabel(s), slug: s }))];
+const subLabel = (s) => (s === 'wiki' ? T.allTopics : pageTitle(s, lang));
+const subItems = (p) => [...(p.key === 'explore' ? [{ href: EXPLORE, text: T.explorerSub }] : []), ...p.subs.map((s) => ({ href: `/${lang}/${s}/`, text: subLabel(s), slug: s }))];
 const cur = PLACES.find((p) => p.key === place);
 ---
 <!doctype html>
@@ -24,6 +24,7 @@ const cur = PLACES.find((p) => p.key === place);
   <link rel="alternate" hreflang={lang} href={`${SITE}/${lang}${path}`} />
   <link rel="alternate" hreflang={other} href={`${SITE}/${other}${path}`} />
   <link rel="alternate" hreflang="x-default" href={`${SITE}/en${path}`} />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="color-scheme" content="light dark" />
   {rtl && <link rel="stylesheet" href="/assets/vazirmatn.css" />}
   <script is:inline>
@@ -37,9 +38,9 @@ const cur = PLACES.find((p) => p.key === place);
     <a class="brand" href={`/${lang}/`} aria-label={`OSOS, ${T.home}`}>OSOS</a>
     {!landing && <div class="hsearch"><Search lang={lang} placeholder={T.searchAll} /></div>}
     <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="sitenav">{T.menu}</button>
-    <nav aria-label="Main" id="sitenav">
+    <nav aria-label={lang === 'fa' ? 'منوی اصلی' : 'Main'} id="sitenav">
       {PLACES.map((p) => { const l = navLabel(p, lang); return <>
-        <a href={placeHref(p)} class={p.key === 'take' ? 'cta' : undefined} aria-current={place === p.key ? 'true' : undefined} lang={l.lang}>{l.text}</a>
+        <a href={placeHref(p)} class={p.key === 'take' ? 'cta' : undefined} aria-current={place === p.key ? 'true' : undefined}>{l.text}</a>
         {subItems(p).map((s) => <a class="mobsub" href={s.href}>{s.text}</a>)}
       </>; })}
       <label class="sr" for="themesel">{T.theme}</label>
@@ -48,13 +49,13 @@ const cur = PLACES.find((p) => p.key === place);
       </select>
     </nav>
   </header>
-  {cur && <nav class="subnav" aria-label={cur.key}>{subItems(cur).map((s) => <a href={s.href} aria-current={s.slug && s.slug === slug ? 'page' : undefined}>{s.text}</a>)}</nav>}
+  {cur && <nav class="subnav" aria-label={T.nav[cur.key]}>{subItems(cur).map((s) => <a href={s.href} aria-current={s.slug && s.slug === slug ? 'page' : undefined}>{s.text}</a>)}</nav>}
   <slot />
   <footer class="site">
-    <p>OSOS is open itself: every page has a public history. Written with AI, not reviewed by a person unless a page says so. ·
+    <p>{T.footerLead} ·
       <a href={`/${lang}/how-it-works/`}>{T.footer.how}</a> · <a href={`/${lang}/provenance/`}>{T.footer.prov}</a> · <a href={`/${lang}/about/`}>{T.footer.about}</a> ·
       <a href={`${SITE}/git/osos/osos`}>{T.footer.source}</a> · <a href={`${SITE}/git/osos/osos/src/branch/main/docs/DESIGN.md`}>{T.footer.design}</a> · <a href={`/${lang}/contribute/`}>{T.footer.error}</a>
-      <span class="more"> · build {stats.commit}</span></p>
+      <span class="more"> · {T.build} <bdi dir="ltr">{stats.commit}</bdi></span></p>
   </footer>
   <script>
     const sel = document.getElementById('themesel') as HTMLSelectElement;

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 00:39+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -333,10 +333,15 @@ msgid ""
 "labelling proposal](wlf-labelling.md)."
 msgstr ""
 
+#. type: Plain text
+#: proposals/wlf-research-methodology-details.md
+msgid "(wlf-research-methodology-claims)="
+msgstr ""
+
 #. type: Title ##
 #: proposals/wlf-research-methodology-details.md
 #, no-wrap
-msgid "Claims {#claims}"
+msgid "Claims"
 msgstr ""
 
 #. type: Plain text
@@ -387,9 +392,8 @@ msgstr ""
 msgid ""
 "| C3 | The #MahsaAmini movement on Twitter has been described as activism in"
 " times of computational propaganda. | [Kermani 2023, "
-"record](https://api.crossref.org/works/10.1080/14742837.2023.2180354) | One "
-"scholarly account; it does not measure the groups' sizes. | [claim/kermani-"
-"mahsaamini-"
+"record](https://doi.org/10.1080/14742837.2023.2180354) | One scholarly "
+"account; it does not measure the groups' sizes. | [claim/kermani-mahsaamini-"
 "twitter](https://ososcience.duckdns.org/explore/#/map?focus=claim/kermani-"
 "mahsaamini-twitter) |\n"
 msgstr ""

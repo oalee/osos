@@ -32,7 +32,7 @@ This is an open proposal (CC-BY 4.0), drafted by AI from one sentence of the aut
 
 ## What this rests on
 
-Key claims (AI drafts, each with a source and counter-claims in the [details](digital-democracy-iran-details.md#claims)):
+Key claims (AI drafts, each with a source and counter-claims in the [details](digital-democracy-iran-details.md#digital-democracy-iran-claims)):
 
 - **C1** Pol.is lets thousands of people state positions, vote on each other's statements and see where they agree.
 - **C2** Taiwan's vTaiwan used such tools in open consultations with the government.

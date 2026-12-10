@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 00:39+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -120,7 +120,7 @@ msgstr ""
 #: projects/explaining-propaganda/explaining-propaganda.md
 msgid ""
 "Key claims (AI drafts, each with a source and counter-claims in the "
-"[details](explaining-propaganda-details.md#claims)):"
+"[details](explaining-propaganda-details.md#explaining-propaganda-claims)):"
 msgstr ""
 
 #. type: Bullet: '- '

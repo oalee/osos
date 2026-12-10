@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 00:39+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -313,10 +313,15 @@ msgid ""
 "keeps failures first and marks estimates as estimates."
 msgstr ""
 
+#. type: Plain text
+#: projects/collaborative-editor/collaborative-editor-details.md
+msgid "(collaborative-editor-claims)="
+msgstr ""
+
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-details.md
 #, no-wrap
-msgid "Claims {#claims}"
+msgid "Claims"
 msgstr ""
 
 #. type: Plain text

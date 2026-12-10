@@ -32,7 +32,7 @@ This is an open proposal (CC-BY 4.0), drafted by AI from the author's direction 
 
 ## What this rests on
 
-Key claims (AI drafts, each with a source and counter-claims in the [details](wlf-labelling-details.md#claims)):
+Key claims (AI drafts, each with a source and counter-claims in the [details](wlf-labelling-details.md#wlf-labelling-claims)):
 
 - **C1** SemEval-2023 Task 3 defines 23 persuasion techniques in six groups, the scheme used here.
 - **C2** Annotation agreement should be reported with chance-corrected coefficients such as Krippendorff's alpha.

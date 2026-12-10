@@ -65,7 +65,8 @@ Self-hosting has no licence fees; the costs are hardware, disk, electricity and 
 - **Privacy.** Editors stay private while testing ([D-009](../../decisions.md#d-009)); account details are never published.
 - **Bias.** The first candidate was chosen before the comparison; the report keeps failures first and marks estimates as estimates.
 
-## Claims {#claims}
+(collaborative-editor-claims)=
+## Claims
 
 Each claim is one sentence with its source and what speaks against it, and is a node on the map that supports this proposal. All claims are AI drafts: no person has checked them yet. Source links were fetched on 2026-12-10.
 

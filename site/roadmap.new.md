@@ -73,6 +73,6 @@ Phone version.
 
 ## How to help
 
-OSOS is in its testing phase; ways to contribute will open soon.
+OSOS is in its testing phase; found an error? See how to take part on the Contribute page.
 
 <!-- provenance-footer -->

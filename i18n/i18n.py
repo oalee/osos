@@ -29,7 +29,7 @@ FORGE_DEFAULT = "https://ososcience.duckdns.org/git"   # default public record; 
 
 BANNER = {  # site-wide notice at the top of every page; Farsi comes from _site.po
     "title": "Testing phase",
-    "body": "OSOS is in its testing phase. We are trying out tools and building in the open; ways to contribute will open soon.",
+    "body": "OSOS is in its testing phase. We are trying out tools and building in the open. Found an error? See how to take part on the Contribute page.",
 }
 AI_SITE = "AI draft: claude-sonnet-5-5 (not yet reviewed by a person)"
 NOTICE = {
@@ -93,6 +93,7 @@ def extract(page, lang, tmp):
     open(mp, "w", encoding="utf-8").write(pretext)
     pp = po_path(lang, page)
     os.makedirs(os.path.dirname(pp), exist_ok=True)
+    old = open(pp, "rb").read() if os.path.exists(pp) else None
     run(["po4a-updatepo", *PO4A_OPTS, "-m", page, "-p", pp, "--porefs", "file", "--wrap-po", "newlines", "--previous"],
         cwd=tmp)
     po = polib.pofile(pp)
@@ -101,7 +102,18 @@ def extract(page, lang, tmp):
     for e in [e for e in po if is_trivial(e.msgid)]:
         po.remove(e)
     po.save(pp)
+    keep_if_only_dates_changed(pp, old)
     return pp
+
+
+def keep_if_only_dates_changed(pp, old):
+    """Tracked PO files must not change when only the POT-Creation-Date header moved: restore the old bytes."""
+    if old is None:
+        return
+    strip = lambda b: re.sub(rb'^"POT-Creation-Date:.*\n', b"", b, flags=re.M)
+    new = open(pp, "rb").read()
+    if new != old and strip(new) == strip(old):
+        open(pp, "wb").write(old)
 
 
 def update():
@@ -142,7 +154,9 @@ def update_site_po(lang):
     for e in po:
         e.obsolete = e.msgid not in want
     fix_header(po, lang)
+    old = open(pp, "rb").read() if os.path.exists(pp) else None
     po.save(pp)
+    keep_if_only_dates_changed(pp, old)
 
 
 def stats(po):

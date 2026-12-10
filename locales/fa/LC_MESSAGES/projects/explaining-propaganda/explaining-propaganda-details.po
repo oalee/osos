@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-10 00:39+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -166,10 +166,15 @@ msgid ""
 "the learning pilot of the video project."
 msgstr ""
 
+#. type: Plain text
+#: projects/explaining-propaganda/explaining-propaganda-details.md
+msgid "(explaining-propaganda-claims)="
+msgstr ""
+
 #. type: Title ##
 #: projects/explaining-propaganda/explaining-propaganda-details.md
 #, no-wrap
-msgid "Claims {#claims}"
+msgid "Claims"
 msgstr ""
 
 #. type: Plain text
@@ -234,8 +239,8 @@ msgid ""
 "| C4 | Short videos that explain manipulation techniques improved people's "
 "recognition of those techniques in six randomised studies and a field study "
 "on YouTube. | [Roozenbeek et al. 2022, "
-"record](https://api.crossref.org/works/10.1126/sciadv.abo6254) | Measured "
-"recognition of techniques, not later behaviour. | [claim/prebunking-"
+"record](https://doi.org/10.1126/sciadv.abo6254) | Measured recognition of "
+"techniques, not later behaviour. | [claim/prebunking-"
 "works](https://ososcience.duckdns.org/explore/#/map?focus=claim/prebunking-"
 "works) |\n"
 msgstr ""

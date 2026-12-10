@@ -29,6 +29,13 @@ Reuse first, then fork and extend, then build new (author, 2026-12-09). If there
 - Light and dark themes, always both (DESIGN rule 13): audit every surface (wiki, Explorer, reader trial, SVGs) and fix after M1.
 
 ## For the author
+**Start with docs/NIGHT-REVIEW.md** (Fable's review of the night). Decisions in priority order:
+1. Public verbatim instruction log (provenance/direction.md): keep as is, or publish a typo-corrected version? (Writing style can identify a person; relevant for Iran-related research.)
+2. A moderated message form (anyone can send a question/idea, a person approves) before any public wiki editing? Recommended: yes, first.
+3. MediaWiki public editing: defer until the message form works? Recommended: defer.
+4. Who checks AI drafts (osos/Q-011); please review the 5 FAQ answers and 5 showcase articles.
+5. Editor pick (http://127.0.0.1:8099).
+Already done without asking (reversible): search engines told not to index the site (robots.txt + noindex), since it is shared with a few people only.
 - Q&A open questions (docs/QA.md §10): question numbering scope, who may check AI drafts (osos/Q-011), hosted pol.is vs self-hosted only.
 - MediaWiki for public editing: accept wiki DB as the record for articles (mirrored to Git), open sign-up, who patrols spam.
 - Pick the editor (comparison at http://127.0.0.1:8099) — it unblocks the supervisor review of the WLF paper.
