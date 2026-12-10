@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "scripts": { "build": "astro build" },
-  "dependencies": { "astro": "^5.1.0", "katex": "^0.16.11", "pagefind": "^1.3.0" }
+  "dependencies": { "astro": "^5.1.0", "js-yaml": "^4.1.0", "katex": "^0.16.11", "pagefind": "^1.3.0" }
 }

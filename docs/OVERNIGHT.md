@@ -7,7 +7,7 @@ The author is asleep. The coordinator (claude-opus-5-5) keeps working, publishes
 - Farsi wiki leads reused from Farsi Wikipedia: 89 of 96 topics; language lists for all 96
 
 - Propaganda topic: idea timeline (17 events, 1922–2023), argument trees, comparison of three models — live on /en/wiki-propaganda/
-- To check: 5 Open Library book links in site/timelines/propaganda.yml could not be verified tonight (Open Library unreachable from this machine); reader/package.json should declare js-yaml.
+- (done) js-yaml now declared in `reader/package.json`.
 
 ## Running
 - MediaWiki trial — DONE: adopt for the wiki layer only, conditionally (docs/trials/mediawiki-report.md)
