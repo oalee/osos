@@ -5,5 +5,5 @@ project: osos
 title: OSOS platform
 page: osos-overview
 entries:
-  - {date: "2026-12-01", kind: subscription, item: "Claude subscription, Max plan (shared by all projects; counted once here)", amount: 140, currency: EUR, period: month, source: "Stated by the author, 2026-12-10: about 140 EUR per month, paid by the author", estimate: false}
-  - {date: "2026-12-01", kind: server, item: "Home server electricity and internet (shared)", amount: null, currency: null, period: month, source: "not given yet; the author states the real cost", estimate: false}
+  - {date: "2026-12-01", kind: subscription, item: "Claude subscription, Max plan (shared by all projects; counted once here)", amount: 140, currency: EUR, period: month, source: "Stated by the author, 2026-12-10: about 140 EUR per month, paid by the author", estimate: false, paid_by: [{payer: "the author", share: 1}]}
+  - {date: "2026-12-01", kind: server, item: "Home server electricity and internet (shared)", amount: null, currency: null, period: month, source: "not given yet; the author states the real cost", estimate: false, paid_by: [{payer: "the author", share: 1}]}

@@ -3,6 +3,7 @@
 
   finances.py hours       estimate the author's hours per project per day from Git history -> site/finances/<slug>.hours.yml
   finances.py tokens      count AI tokens per day x model x (main session | subagent) from Claude Code transcripts -> site/finances/ai-usage.yml
+  finances.py tasks       cost per task (ticket): author time, AI tokens, who paid -> site/finances/tasks.yml (run after tokens)
   finances.py check       validate settings.yml and every ledger (exit 1 on a problem)
   finances.py [DIST]      check, then write DIST/api/finances.json  (DIST default: site/_build/html)
   finances.py --self-test
@@ -22,7 +23,7 @@ belongs to the day it started (local time of the commit). Always `estimate: true
 author spent in the repository, not hours the author worked. Repos: this repository (project osos) and
 /home/al/claude/osos-projects/<slug> (other projects). Stdlib + PyYAML.
 """
-import datetime, glob, json, os, subprocess, sys
+import csv, datetime, glob, json, os, subprocess, sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -42,7 +43,7 @@ def load(path):
 
 
 def slugs():
-    return sorted(f[:-4] for f in os.listdir(DIR) if f.endswith(".yml") and f not in ("settings.yml", "ai-prices.yml", "ai-usage.yml") and not f.endswith(".hours.yml"))
+    return sorted(f[:-4] for f in os.listdir(DIR) if f.endswith(".yml") and f not in ("settings.yml", "ai-prices.yml", "ai-usage.yml", "task-map.yml", "tasks.yml") and not f.endswith(".hours.yml"))
 
 
 def repo_of(slug):
@@ -114,12 +115,23 @@ def role_of(source, model):
     return "reviewer" if "fable" in (model or "") else "builder"
 
 
+def agent_description(path):
+    """The short task label the coordinator gave a subagent (meta.json `description`): a public label, nothing else is read."""
+    try:
+        with open(path[:-len(".jsonl")] + ".meta.json", encoding="utf-8") as f:
+            d = json.load(f).get("description")
+        return d if isinstance(d, str) else None
+    except (OSError, ValueError):
+        return None
+
+
 def scan_transcripts(root=TRANSCRIPTS):
     """Reads ONLY timestamp, message.model, message.usage, requestId from each line; one count per requestId.
     Returns {requestId-or-None-key: (date, model, source, tokens)}. Never touches or keeps any text."""
     reqs, anon = {}, []
     for path in glob.glob(os.path.join(root, "**", "*.jsonl"), recursive=True):
         source = "subagent" if os.sep + "subagents" + os.sep in path else "main"
+        desc = agent_description(path) if source == "subagent" else None
         with open(path, encoding="utf-8", errors="replace") as f:
             for line in f:
                 try:
@@ -143,17 +155,18 @@ def scan_transcripts(root=TRANSCRIPTS):
                 t = {"input": u.get("input_tokens") or 0, "cache_write_5m": w5, "cache_write_1h": w1,
                      "cache_read": u.get("cache_read_input_tokens") or 0, "output": u.get("output_tokens") or 0}
                 try:
-                    day = datetime.datetime.fromisoformat(o["timestamp"].replace("Z", "+00:00")).astimezone().date().isoformat()
+                    ts = datetime.datetime.fromisoformat(o["timestamp"].replace("Z", "+00:00")).astimezone()
+                    day = ts.date().isoformat()
                 except ValueError:
                     continue
                 rid = o.get("requestId")
-                rec = (day, model, source, t)
+                rec = (day, model, source, t, ts, desc)
                 if not rid:
                     anon.append(rec); continue
                 old = reqs.get(rid)
                 if old:  # streamed duplicates of one request: keep the largest count of each type
                     t = {k: max(t[k], old[3][k]) for k in TKEYS}
-                    rec = (old[0], old[1], old[2], t)
+                    rec = (old[0], old[1], old[2], t, old[4], old[5])
                 reqs[rid] = rec
     return list(reqs.values()) + anon
 
@@ -161,7 +174,7 @@ def scan_transcripts(root=TRANSCRIPTS):
 def write_tokens():
     prices = load(os.path.join(DIR, "ai-prices.yml"))
     rows, unpriced = {}, set()
-    for day, model, source, t in scan_transcripts():
+    for day, model, source, t, *_ in scan_transcripts():
         r = rows.setdefault((day, model, source), {"requests": 0, **{k: 0 for k in TKEYS}, "cost_usd": 0.0})
         r["requests"] += 1
         for k in TKEYS: r[k] += t[k]
@@ -234,6 +247,10 @@ def check_entry(e, where, errs, hours_file=False):
         v = e.get(k)
         if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0):
             bad("%s must be a number >= 0 or null" % k)
+    pb = e.get("paid_by")
+    if pb is not None:
+        if not (isinstance(pb, list) and pb and all(isinstance(x, dict) and x.get("payer") and isinstance(x.get("share"), (int, float)) for x in pb)) or abs(sum(x["share"] for x in pb) - 1) > 1e-6:
+            bad("paid_by must be a list of {payer, share} with shares adding up to 1")
     if e.get("kind") == "hours" and e.get("hours") is None: bad("an hours entry needs hours")
     if e.get("amount") is not None and e.get("currency") is None and settings_currency is None:
         bad("amount given but no currency (set currency on the entry or in settings.yml)")
@@ -270,11 +287,22 @@ def collect():
         for e in ents + hents:
             if isinstance(e, dict) and e.get("project", slug) != slug: errs.append("%s: entry in the wrong project ledger" % slug)
         projects[slug] = (d, ents, hents)
-    return {"author_hourly_rate": rate, "currency": cur, "currency_note": st.get("currency_note"), "role": st.get("role"),
+    return {"author_hourly_rate": rate, "currency": cur, "currency_note": st.get("currency_note"), "role": st.get("role"), "payers": st.get("payers"),
             "calculation": calc}, projects, errs
 
 
 def r2(x): return round(x + 1e-9, 2)
+
+
+def pay_default(st, kind):
+    p = st.get("payers") or {}
+    key = {"hours": "time", "subscription": "ai", "server": "server"}.get(kind)
+    return p.get(key) or [{"payer": "the author", "share": 1}]
+
+
+def tasks_block():
+    path = os.path.join(DIR, "tasks.yml")
+    return load(path) if os.path.exists(path) else None
 
 
 def build_json():
@@ -287,7 +315,8 @@ def build_json():
         for e in ents:
             lines.append({"date": str(e["date"]), "month": str(e["date"])[:7], "kind": e["kind"], "item": e["item"], "amount": e.get("amount"),
                           "currency": e.get("currency") or st["currency"], "period": e["period"], "hours": e.get("hours"), "rate": e.get("rate"),
-                          "source": e["source"], "estimate": e["estimate"], "days": None})
+                          "source": e["source"], "estimate": e["estimate"], "days": None,
+                          "paid_by": e.get("paid_by") or pay_default(st, e["kind"])})
         months = {}
         for e in hents:
             m = months.setdefault(str(e["date"])[:7], {"hours": 0.0, "days": 0, "source": set()})
@@ -297,7 +326,8 @@ def build_json():
             lines.append({"date": m, "month": m, "kind": "hours", "item": "Author and AI-agent time in the repository (%d active days)" % v["days"],
                           "amount": r2(v["hours"] * rate) if rate is not None else None, "currency": st["currency"], "period": "month",
                           "hours": r2(v["hours"]), "rate": rate, "days": v["days"], "estimate": True,
-                          "source": "Git history of the project repository, method above (daily estimates in site/finances/%s.hours.yml)" % slug})
+                          "source": "Git history of the project repository, method above (daily estimates in site/finances/%s.hours.yml)" % slug,
+                          "paid_by": pay_default(st, "hours")})
         lines.sort(key=lambda l: (l["month"], l["kind"], l["item"]))
         ms = {}
         for l in lines:
@@ -321,11 +351,250 @@ def build_json():
             "settings": st, "method": METHOD, "kinds": list(KINDS), "projects": out}
 
 
+# ---- Cost per task (ticket) ---------------------------------------------------------------------------------------
+MIN_GAP = datetime.timedelta(minutes=20)
+LEAD = datetime.timedelta(minutes=3)
+HOUR = datetime.timedelta(hours=1)
+TASKS_METHOD = (
+    "Author time: only the timestamps of the author's own typed messages in the coordinator sessions are used (no text). Messages less than "
+    "20 minutes apart belong to one session and the whole gap counts as active time; a message that starts a session counts 3 minutes of "
+    "reading and writing before it. AI tokens: every API request of a subagent is counted for the ticket its task label maps to "
+    "(site/finances/task-map.yml, hand-editable; guess: true marks an uncertain match). Coordinator requests and the author's active time "
+    "cannot be tied to one ticket, so each hour is split equally among the tickets that had an agent or log entry running in that hour; "
+    "an hour with none goes to 'coordination (general)'. All such splits are estimates. AI cost is the API-equivalent at list prices "
+    "(not money spent: the flat subscription pays it). The server cost is not given yet and is never guessed.")
+GENERAL = "general"
+UNASSIGNED = "unassigned"
+
+
+def hour_floor(t):
+    return t.replace(minute=0, second=0, microsecond=0)
+
+
+def author_intervals(root=TRANSCRIPTS):
+    """Active intervals of the author. Reads ONLY type, origin.kind, isMeta, isCompactSummary and timestamp of main-session lines."""
+    ts = set()
+    for path in glob.glob(os.path.join(root, "*.jsonl")):
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                if '"user"' not in line:
+                    continue
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                if not isinstance(o, dict) or o.get("type") != "user" or o.get("isMeta") or o.get("isCompactSummary"):
+                    continue
+                org = o.get("origin")
+                if not (isinstance(org, dict) and org.get("kind") == "human"):
+                    continue
+                try:
+                    ts.add(datetime.datetime.fromisoformat(o["timestamp"].replace("Z", "+00:00")).astimezone())
+                except (KeyError, ValueError):
+                    continue
+    ts = sorted(ts)
+    iv = []
+    for i, t in enumerate(ts):
+        iv.append((ts[i - 1], t) if i and t - ts[i - 1] < MIN_GAP else (t - LEAD, t))
+    return ts, iv
+
+
+def minutes_per_hour(iv):
+    out = {}
+    for a, b in iv:
+        h = hour_floor(a)
+        while h < b:
+            lo, hi = max(a, h), min(b, h + HOUR)
+            if hi > lo:
+                out[h] = out.get(h, 0.0) + (hi - lo).total_seconds() / 60
+            h += HOUR
+    return out
+
+
+def ticket_titles():
+    t = {}
+    with open(os.path.join(ROOT, "dashboard", "plan.csv"), encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            t[r["id"]] = r["step"]
+    op = os.path.join(ROOT, "dev", "options.yml")
+    if os.path.exists(op):
+        for o in (load(op) if isinstance(load(op), list) else (load(op).get("options") or [])):
+            if isinstance(o, dict) and o.get("id") and o.get("title"):
+                t.setdefault(o["id"], o["title"])
+    ap = os.path.join(ROOT, "dev", "activity.json")
+    if os.path.exists(ap):
+        for e in sorted(json.load(open(ap, encoding="utf-8")), key=lambda e: e["time"], reverse=True):
+            if e.get("ticket") and e["ticket"] not in t:
+                t[e["ticket"]] = e["what"]
+    return t
+
+
+def split_payers(spec, default):
+    """spec: list of {payer, share} -> normalised list; default used when absent."""
+    spec = spec or default
+    tot = sum(x["share"] for x in spec) or 1
+    return [{"payer": x["payer"], "share": x["share"] / tot} for x in spec]
+
+
+def write_tasks():
+    st, _, errs = collect()
+    rate = st["author_hourly_rate"]
+    if rate is None:
+        sys.exit("finances tasks: no hourly rate in settings.yml")
+    prices = load(os.path.join(DIR, "ai-prices.yml"))
+    fx = prices["fx"]["usd_per_eur"]
+    tmap = load(os.path.join(DIR, "task-map.yml")).get("tasks") or []
+    bydesc = {m["description"]: m for m in tmap}
+    titles = ticket_titles()
+    projects = {p["slug"]: p for p in load(os.path.join(ROOT, "site", "map", "graph.yml")).get("projects", [])}
+    payers = st.get("payers") or {}
+    # 1. requests -> (ticket or None for coordinator, hour)
+    reqs = scan_transcripts()
+    tick = {}   # ticket -> accumulators
+    def T(tid):
+        return tick.setdefault(tid, {"tok": {k: 0 for k in TKEYS}, "requests": 0, "usd": 0.0, "usd_direct": 0.0, "usd_coord": 0.0, "agents": set(),
+                                     "models": set(), "days": set(), "minutes": 0.0, "hours_main": 0.0})
+    agent_hours, agent_win, unmapped = {}, {}, set()
+    coord = []
+    for day, model, source, t, ts, desc in reqs:
+        mp = prices["models"].get(model)
+        usd = request_cost(mp, t) if mp else 0.0
+        if source == "subagent":
+            m = bydesc.get(desc)
+            tid = m["ticket"] if m else UNASSIGNED
+            if not m: unmapped.add(desc)
+            a = T(tid)
+            a["agents"].add(desc); a["usd_direct"] += usd
+            agent_hours.setdefault(tid, set()).add(hour_floor(ts))
+            w = agent_win.setdefault(tid, [ts, ts]); w[0] = min(w[0], ts); w[1] = max(w[1], ts)
+            for k in TKEYS: a["tok"][k] += t[k]
+            a["requests"] += 1; a["usd"] += usd; a["models"].add(model); a["days"].add(day)
+        else:
+            coord.append((ts, model, t, usd))
+    # activity log entries also mark a ticket as active
+    act_hours = {}
+    ap = os.path.join(ROOT, "dev", "activity.json")
+    for e in json.load(open(ap, encoding="utf-8")) if os.path.exists(ap) else []:
+        if e.get("ticket"):
+            a = datetime.datetime.fromisoformat(e["time"]).astimezone()
+            b = datetime.datetime.fromisoformat(e["ended"]).astimezone() if e.get("ended") else a
+            h = hour_floor(a)
+            while h <= b:
+                act_hours.setdefault(e["ticket"], set()).add(h); h += HOUR
+            T(e["ticket"])["days"].add(a.date().isoformat())
+    active = {}
+    for tid, hs in list(agent_hours.items()) + list(act_hours.items()):
+        if tid == UNASSIGNED: continue
+        for h in hs: active.setdefault(h, set()).add(tid)
+    def share(h):
+        s = sorted(active.get(h) or [])
+        return s or [GENERAL]
+    # 2. coordinator requests, split per hour
+    for ts, model, t, usd in coord:
+        s = share(hour_floor(ts))
+        for tid in s:
+            a = T(tid); n = len(s)
+            for k in TKEYS: a["tok"][k] += t[k] / n
+            a["requests"] += 1 / n; a["usd"] += usd / n; a["usd_coord"] += usd / n; a["models"].add(model)
+            a["days"].add(ts.date().isoformat()); a["hours_main"] += 1 / n
+    # 3. author time
+    msgs, iv = author_intervals()
+    mph = minutes_per_hour(iv)
+    for h, mins in mph.items():
+        s = share(h)
+        for tid in s:
+            a = T(tid); a["minutes"] += mins / len(s); a["days"].add(h.date().isoformat())
+    # 4. rows
+    pmap = {}
+    for m in tmap:
+        pmap.setdefault(m["ticket"], m)
+    pay_time = payers.get("time") or [{"payer": "the author (own time, unpaid)", "share": 1}]
+    pay_ai = payers.get("ai") or [{"payer": "the author (Claude subscription)", "share": 1}]
+    pay_srv = payers.get("server") or [{"payer": "the author", "share": 1}]
+    rows = []
+    for tid, a in tick.items():
+        m = pmap.get(tid) or {}
+        project = m.get("project") or "osos"
+        if project not in projects: project = "osos"
+        title = {GENERAL: "Coordination (general): hours with no specific task", UNASSIGNED: "Unassigned agents (task label not in task-map.yml)"}.get(tid) or titles.get(tid) or tid
+        eur_t = a["minutes"] / 60 * rate
+        eur_ai = a["usd"] / fx
+        ov = m.get("paid_by")
+        paid = {}
+        for kind, eur, dflt in (("time", eur_t, pay_time), ("ai", eur_ai, pay_ai)):
+            for x in split_payers(ov, dflt):
+                paid.setdefault(x["payer"], {"time_eur": 0.0, "ai_eur": 0.0, "server_eur": None})
+                paid[x["payer"]][kind + "_eur"] += eur * x["share"]
+        days = sorted(a["days"])
+        rows.append({
+            "ticket": tid, "title": title, "project": project, "proposal": m.get("proposal"),
+            "author_minutes": round(a["minutes"], 1), "author_eur": round(eur_t, 2),
+            "tokens": {k: int(round(a["tok"][k])) for k in TKEYS}, "tokens_total": int(round(sum(a["tok"].values()))),
+            "requests": round(a["requests"], 1), "cost_usd": round(a["usd"], 4), "cost_eur": round(eur_ai, 4),
+            "cost_usd_direct": round(a["usd_direct"], 4), "cost_usd_coordinator_estimate": round(a["usd_coord"], 4),
+            "server_eur": None, "agents": len(a["agents"]), "models": sorted(a["models"]),
+            "first": days[0] if days else None, "last": days[-1] if days else None,
+            "paid_by": [{"payer": k, **{kk: (round(vv, 4) if vv is not None else None) for kk, vv in v.items()}} for k, v in sorted(paid.items())],
+            "estimate": True})
+    rows.sort(key=lambda r: -(r["author_eur"] + r["cost_eur"]))
+    # 5. rollups
+    def roll(keyf):
+        d = {}
+        for r in rows:
+            k = keyf(r)
+            if k is None: continue
+            x = d.setdefault(k, {"tickets": 0, "author_minutes": 0.0, "author_eur": 0.0, "tokens_total": 0, "requests": 0.0, "cost_usd": 0.0, "cost_eur": 0.0, "paid": {}})
+            x["tickets"] += 1; x["author_minutes"] += r["author_minutes"]; x["author_eur"] += r["author_eur"]
+            x["tokens_total"] += r["tokens_total"]; x["requests"] += r["requests"]; x["cost_usd"] += r["cost_usd"]; x["cost_eur"] += r["cost_eur"]
+            for p in r["paid_by"]:
+                q = x["paid"].setdefault(p["payer"], {"time_eur": 0.0, "ai_eur": 0.0, "server_eur": None})
+                q["time_eur"] += p["time_eur"]; q["ai_eur"] += p["ai_eur"]
+        out = []
+        for k, x in sorted(d.items(), key=lambda kv: -(kv[1]["author_eur"] + kv[1]["cost_eur"])):
+            out.append({"key": k, "tickets": x["tickets"], "author_minutes": round(x["author_minutes"], 1), "author_eur": round(x["author_eur"], 2),
+                        "tokens_total": x["tokens_total"], "requests": round(x["requests"], 1), "cost_usd": round(x["cost_usd"], 2), "cost_eur": round(x["cost_eur"], 2),
+                        "server_eur": None, "total_eur_excl_server": round(x["author_eur"] + x["cost_eur"], 2),
+                        "paid_by": [{"payer": p, "time_eur": round(v["time_eur"], 2), "ai_eur": round(v["ai_eur"], 2), "server_eur": None} for p, v in sorted(x["paid"].items())]})
+        return out
+    by_project = roll(lambda r: r["project"])
+    for x in by_project:
+        x["project"] = x.pop("key"); x["title"] = (projects.get(x["project"]) or {}).get("title", x["project"])
+    by_proposal = roll(lambda r: r["proposal"])
+    for x in by_proposal: x["proposal"] = x.pop("key")
+    # 6. reconciliation with ai-usage.yml
+    u = load(os.path.join(DIR, "ai-usage.yml")).get("rows") or []
+    ref = {"requests": sum(r["requests"] for r in u), "tokens": sum(sum(r[k] for k in TKEYS) for r in u), "cost_usd": round(sum(r["cost_usd"] or 0 for r in u), 2)}
+    got = {"requests": round(sum(r["requests"] for r in rows)), "tokens": sum(r["tokens_total"] for r in rows), "cost_usd": round(sum(r["cost_usd"] for r in rows), 2)}
+    tot_min = sum(r["author_minutes"] for r in rows)
+    ok = abs(ref["requests"] - got["requests"]) <= max(2, ref["requests"] * 0.002) and abs(ref["tokens"] - got["tokens"]) <= max(50, ref["tokens"] * 0.002) and abs(ref["cost_usd"] - got["cost_usd"]) <= max(0.05, ref["cost_usd"] * 0.002)
+    recon = {"ai_usage_yml": ref, "tasks_yml": got, "match": bool(ok),
+             "note": "ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.",
+             "author_minutes_total": round(tot_min, 1), "author_minutes_from_timestamps": round(sum((b - a).total_seconds() for a, b in iv) / 60, 1),
+             "project_sums_match_total": abs(sum(x["author_eur"] for x in by_project) - sum(r["author_eur"] for r in rows)) < 0.05 and abs(sum(x["cost_usd"] for x in by_project) - got["cost_usd"]) < 0.05}
+    if unmapped: recon["unmapped_task_labels"] = sorted(x for x in unmapped if x)
+    sessions_n = 1 + sum(1 for i in range(1, len(msgs)) if msgs[i] - msgs[i - 1] >= MIN_GAP) if msgs else 0
+    data = {"generated": datetime.date.today().isoformat(), "method": TASKS_METHOD, "estimate": True,
+            "rate_eur_per_hour": rate, "fx_usd_per_eur": fx,
+            "author": {"typed_messages": len(msgs), "sessions": sessions_n, "active_minutes": round(tot_min, 1), "active_hours": round(tot_min / 60, 1), "cost_eur": round(tot_min / 60 * rate, 2)},
+            "total": {"author_eur": round(tot_min / 60 * rate, 2), "ai_cost_usd": got["cost_usd"], "ai_cost_eur": round(got["cost_usd"] / fx, 2),
+                      "tokens": got["tokens"], "requests": got["requests"], "server_eur": None},
+            "reconciliation": recon, "projects": by_project, "proposals": by_proposal, "tasks": rows}
+    with open(os.path.join(DIR, "tasks.yml"), "w", encoding="utf-8") as f:
+        f.write("# Written by tools/finances.py tasks. Do not edit by hand (edit task-map.yml). Only numbers and public ticket titles. Every split is an estimate.\n")
+        yaml.safe_dump(data, f, sort_keys=False, allow_unicode=True, width=140)
+    print("finances: tasks.yml: %d tasks, author %.1f h = %.2f EUR (estimate), AI %.2f USD list-price equivalent" % (len(rows), tot_min / 60, tot_min / 60 * rate, got["cost_usd"]))
+    print("finances: reconcile ai-usage.yml: requests %s vs %s, tokens %s vs %s, USD %s vs %s -> %s" % (ref["requests"], got["requests"], ref["tokens"], got["tokens"], ref["cost_usd"], got["cost_usd"], "OK" if ok else "MISMATCH"))
+    print("finances: reconcile projects sum to total: %s; unmapped labels: %s" % (recon["project_sums_match_total"], len(unmapped)))
+    for r in rows[:5]: print("  top: %-8s %7.2f EUR time + %7.2f EUR AI  %s" % (r["ticket"], r["author_eur"], r["cost_eur"], r["title"][:50]))
+
+
 def main(argv):
     if argv and argv[0] == "hours":
         return write_hours()
     if argv and argv[0] == "tokens":
         return write_tokens()
+    if argv and argv[0] == "tasks":
+        return write_tasks()
     if argv and argv[0] == "check":
         _, _, errs = collect()
         print("\n".join(errs) or "finances: ledger ok"); sys.exit(1 if errs else 0)
@@ -338,6 +607,7 @@ def main(argv):
     dist = argv[0] if argv else os.path.join(ROOT, "site", "_build", "html")
     data = build_json()
     data["ai"] = ai_block()
+    data["tasks"] = tasks_block()
     try:
         commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip() or None
     except Exception:

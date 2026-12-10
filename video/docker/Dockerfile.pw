@@ -1,0 +1,4 @@
+# Playwright image v1.49.0-noble (browsers and fonts included) plus the Python client of the same version
+FROM mcr.microsoft.com/playwright:v1.49.0-noble
+RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends python3-pip >/dev/null && rm -rf /var/lib/apt/lists/* \
+ && pip install --no-cache-dir --break-system-packages playwright==1.49.0

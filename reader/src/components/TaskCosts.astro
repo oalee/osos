@@ -1,0 +1,78 @@
+---
+// Cost per task (ticket), per project, and who paid. Data: api/finances.json -> tasks (tools/finances.py tasks). English only.
+// Table first; sorting is a small progressive enhancement (the table is complete without script). Everything is an estimate.
+const { tasks, compact = false, project = null, proposal = null } = Astro.props;
+const eur = (x) => new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 }).format(x);
+const usd = (x) => new Intl.NumberFormat('en', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(x);
+const nf = (x, d = 0) => x.toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d });
+const mt = (x) => nf(x / 1e6, 1) + ' M';
+const dur = (m) => (m >= 60 ? Math.floor(m / 60) + ' h ' + String(Math.round(m % 60)).padStart(2, '0') + ' min' : Math.round(m) + ' min');
+const rows = tasks.tasks;
+const total = (r) => r.author_eur + r.cost_eur;
+const PL = (p) => (p.paid_by || []);
+---
+{compact ? (() => {
+  const P = proposal ? tasks.proposals.find((x) => x.proposal === proposal) : tasks.projects.find((x) => x.project === project);
+  const own = !!proposal;
+  const par = !own ? P : (project ? tasks.projects.find((x) => x.project === project) : null);
+  return (<>
+    {P ? <div class="fin-total" id={'cost-' + (proposal || project)}>
+      <p><b>Total cost so far: {eur(P.total_eur_excl_server)}</b> <span class="fin-est">estimate</span>{own ? ' for this proposal' : ''} <span class="more">· {P.tickets} tasks · server cost: <span class="fin-ng">not given yet</span></span></p>
+      <p class="more">Of which the author's time {eur(P.author_eur)} ({dur(P.author_minutes)}), AI at list prices {eur(P.cost_eur)} ({usd(P.cost_usd)}, {mt(P.tokens_total)} tokens; covered by the flat subscription, not extra money spent).</p>
+      <p class="more">Who paid: {P.paid_by.map((x, i) => <>{i > 0 && '; '}<b>{x.payer}</b> {eur(x.time_eur + x.ai_eur)}</>)}. <a href="/en/finances/#per-task">Per-task table</a></p>
+    </div> : own && par ? <p class="more fin-total">No cost is measured against this proposal separately yet. Its project's total so far: <b>{eur(par.total_eur_excl_server)}</b> <span class="fin-est">estimate</span> (author's time {eur(par.author_eur)}, AI at list prices {eur(par.cost_eur)}). Who paid: {par.paid_by.map((x, i) => <>{i > 0 && '; '}<b>{x.payer}</b> {eur(x.time_eur + x.ai_eur)}</>)}. <a href="/en/finances/#per-task">Per-task table</a></p> : null}
+  </>);
+})() : (
+<section class="fin tc" id="per-task" aria-labelledby="per-task-h" lang="en" dir="ltr">
+  <h2 id="per-task-h">Cost per task</h2>
+  <p>Every task (a ticket in the project plan) is measured: what it cost the author in time, how many AI tokens it used, and what those tokens would cost at the public API list prices. The AI is paid by one flat subscription, so the list-price figure is what the same work would cost without it, not extra money spent.</p>
+  <details class="more"><summary>How it is measured (all splits are <span class="fin-est">estimate</span>)</summary>
+    <p>{tasks.method}</p>
+    <p>The author's time is {nf(tasks.author.active_hours, 1)} hours in {tasks.author.sessions} sessions ({tasks.author.typed_messages} typed messages) at {tasks.rate_eur_per_hour} EUR/h = {eur(tasks.author.cost_eur)}. It is the author's own time, paid by no one else. The hours estimated from Git history above stay as a second, cruder figure (repository activity).</p>
+    <p>Check against the AI usage table: {nf(tasks.reconciliation.tasks_yml.requests)} requests, {mt(tasks.reconciliation.tasks_yml.tokens)} tokens and {usd(tasks.reconciliation.tasks_yml.cost_usd)} here, {nf(tasks.reconciliation.ai_usage_yml.requests)} requests, {mt(tasks.reconciliation.ai_usage_yml.tokens)} tokens and {usd(tasks.reconciliation.ai_usage_yml.cost_usd)} there: {tasks.reconciliation.match ? 'they match' : 'they differ (the sessions grew between two runs)'}.</p>
+  </details>
+  <h3>By project: who paid</h3>
+  <div class="fin-wrap"><table class="fin-t">
+    <caption>Cost so far per project (estimate). Server cost not given yet, so not included.</caption>
+    <thead><tr><th scope="col">Project</th><th scope="col" class="n">Tasks</th><th scope="col" class="n">Author's time</th><th scope="col" class="n">AI at list prices</th><th scope="col" class="n">Total</th><th scope="col">Who paid</th></tr></thead>
+    <tbody>{tasks.projects.map((p) => <tr><th scope="row">{p.title}</th><td class="n">{p.tickets}</td><td class="n">{eur(p.author_eur)}</td><td class="n">{eur(p.cost_eur)}</td><td class="n"><b>{eur(p.total_eur_excl_server)}</b></td>
+      <td>{PL(p).map((x, i) => <>{i > 0 && <br />}{x.payer}: {eur(x.time_eur + x.ai_eur)}</>)}</td></tr>)}</tbody>
+    <tfoot><tr><th scope="row">All projects</th><td class="n">{rows.length}</td><td class="n">{eur(tasks.total.author_eur)}</td><td class="n">{eur(tasks.total.ai_cost_eur)}</td><td class="n"><b>{eur(tasks.total.author_eur + tasks.total.ai_cost_eur)}</b></td><td>Server: <span class="fin-ng">not given yet</span></td></tr></tfoot>
+  </table></div>
+  <h3>By task</h3>
+  <p class="more">Click a column heading to sort. Default: most expensive first (author's time plus AI at list prices).</p>
+  <div class="fin-wrap"><table class="fin-t tc-t" id="tc-table">
+    <caption>Cost per task (estimate). {rows.length} rows; the project subtotals above add up from them.</caption>
+    <thead><tr>
+      <th scope="col" data-k="s">Task</th><th scope="col" data-k="s">Project</th><th scope="col" class="n" data-k="n">Your time <span class="fin-est">estimate</span></th><th scope="col" class="n" data-k="n">Your cost</th>
+      <th scope="col" class="n" data-k="n">AI tokens</th><th scope="col" class="n" data-k="n">AI cost at list prices (covered by subscription) <span class="fin-est">estimate</span></th><th scope="col" data-k="s">Date</th></tr></thead>
+    <tbody>{rows.map((r) => <tr data-total={total(r)}>
+      <th scope="row"><span class="tc-id" dir="ltr">{r.ticket}</span> {r.title} {r.agents > 0 && <span class="more">· {r.agents} agent{r.agents > 1 ? 's' : ''}</span>}</th>
+      <td>{(tasks.projects.find((p) => p.project === r.project) || {}).title || r.project}</td>
+      <td class="n" data-v={r.author_minutes}>{dur(r.author_minutes)}</td>
+      <td class="n" data-v={r.author_eur}>{eur(r.author_eur)}</td>
+      <td class="n" data-v={r.tokens_total}>{mt(r.tokens_total)}</td>
+      <td class="n" data-v={r.cost_eur}>{usd(r.cost_usd)} ({eur(r.cost_eur)})</td>
+      <td dir="ltr" style="white-space:nowrap" data-v={r.last}>{r.first === r.last ? r.first : r.first + ' – ' + r.last}</td></tr>)}</tbody>
+  </table></div>
+  <p class="more">The AI cost includes a share of the coordinator's work (estimate), split among the tasks running in the same hour. Tasks mapped by closeness (not certain) are marked <code>guess: true</code> in <code>site/finances/task-map.yml</code>.</p>
+</section>
+)}
+<script is:inline>
+(function () {
+  var t = document.getElementById('tc-table'); if (!t) return;
+  var body = t.tBodies[0], heads = t.tHead.rows[0].cells;
+  function val(tr, i) { var c = tr.cells[i]; return i === 0 ? tr.dataset.total * 1 : (c.dataset.v != null ? c.dataset.v : c.textContent); }
+  Array.prototype.forEach.call(heads, function (h, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'tc-sort'; b.innerHTML = h.innerHTML; h.innerHTML = ''; h.appendChild(b);
+    var dir = -1;
+    b.addEventListener('click', function () {
+      dir = -dir; var num = h.dataset.k === 'n' || i === 0;
+      var rs = Array.prototype.slice.call(body.rows).sort(function (a, c) { var x = val(a, i), y = val(c, i); if (num) { x = +x; y = +y; return (x - y) * dir; } return String(x).localeCompare(String(y)) * dir; });
+      rs.forEach(function (r) { body.appendChild(r); });
+      Array.prototype.forEach.call(heads, function (k) { k.removeAttribute('aria-sort'); }); h.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+    });
+  });
+  heads[0].querySelector('button').title = 'Sorts by total cost (time + AI)';
+})();
+</script>

@@ -134,5 +134,28 @@
   "ticket": "j8",
   "what": "AI token usage and API-equivalent cost on the finances page",
   "link": "https://ososcience.duckdns.org/en/finances/"
+ },
+ {
+  "time": "2026-12-10T18:49:46+01:00",
+  "who": "builder-costs",
+  "status": "closed",
+  "ticket": "j9",
+  "what": "Per-task cost measurement",
+  "ended": "2026-12-10T18:56:54+01:00"
+ },
+ {
+  "time": "2026-12-10T18:56:54+01:00",
+  "who": "builder-costs",
+  "status": "done",
+  "ticket": "j9",
+  "what": "Per-task cost measurement: tools/finances.py tasks, tasks.yml, finances page, dashboard Cost"
+ },
+ {
+  "time": "2026-12-10T18:57:28+01:00",
+  "who": "builder-costs",
+  "status": "done",
+  "ticket": "j9",
+  "what": "Per-task cost: author time, AI tokens, who paid; per project roll-up",
+  "link": "https://ososcience.duckdns.org/en/finances/"
  }
 ]

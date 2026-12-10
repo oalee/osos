@@ -1,0 +1,1751 @@
+# Written by tools/finances.py tasks. Do not edit by hand (edit task-map.yml). Only numbers and public ticket titles. Every split is an estimate.
+generated: '2026-12-10'
+method: 'Author time: only the timestamps of the author''s own typed messages in the coordinator sessions are used (no text). Messages less than
+  20 minutes apart belong to one session and the whole gap counts as active time; a message that starts a session counts 3 minutes of reading
+  and writing before it. AI tokens: every API request of a subagent is counted for the ticket its task label maps to (site/finances/task-map.yml,
+  hand-editable; guess: true marks an uncertain match). Coordinator requests and the author''s active time cannot be tied to one ticket, so each
+  hour is split equally among the tickets that had an agent or log entry running in that hour; an hour with none goes to ''coordination (general)''.
+  All such splits are estimates. AI cost is the API-equivalent at list prices (not money spent: the flat subscription pays it). The server cost
+  is not given yet and is never guessed.'
+estimate: true
+rate_eur_per_hour: 32.31
+fx_usd_per_eur: 1.0855
+author:
+  typed_messages: 121
+  sessions: 12
+  active_minutes: 377.8
+  active_hours: 6.3
+  cost_eur: 203.45
+total:
+  author_eur: 203.45
+  ai_cost_usd: 170.31
+  ai_cost_eur: 156.9
+  tokens: 496815950
+  requests: 3620
+  server_eur: null
+reconciliation:
+  ai_usage_yml:
+    requests: 3620
+    tokens: 496815946
+    cost_usd: 170.31
+  tasks_yml:
+    requests: 3620
+    tokens: 496815950
+    cost_usd: 170.31
+  match: true
+  note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
+  author_minutes_total: 377.8
+  author_minutes_from_timestamps: 377.8
+  project_sums_match_total: true
+projects:
+- tickets: 38
+  author_minutes: 310.4
+  author_eur: 167.13
+  tokens_total: 410709523
+  requests: 3028.0
+  cost_usd: 141.26
+  cost_eur: 130.14
+  server_eur: null
+  total_eur_excl_server: 297.27
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 130.14
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 167.15
+    ai_eur: 0.0
+    server_eur: null
+  project: osos
+  title: OSOS platform
+- tickets: 3
+  author_minutes: 38.2
+  author_eur: 20.58
+  tokens_total: 43224379
+  requests: 300.7
+  cost_usd: 11.22
+  cost_eur: 10.34
+  server_eur: null
+  total_eur_excl_server: 30.92
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 10.34
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 20.58
+    ai_eur: 0.0
+    server_eur: null
+  project: collaborative-editor
+  title: Collaborative writing and review editor
+- tickets: 2
+  author_minutes: 15.8
+  author_eur: 8.5
+  tokens_total: 24334095
+  requests: 146.1
+  cost_usd: 12.18
+  cost_eur: 11.22
+  server_eur: null
+  total_eur_excl_server: 19.72
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 11.22
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 8.5
+    ai_eur: 0.0
+    server_eur: null
+  project: dev-dashboard
+  title: AI dev workbench
+- tickets: 2
+  author_minutes: 8.0
+  author_eur: 4.32
+  tokens_total: 13902293
+  requests: 99.0
+  cost_usd: 3.93
+  cost_eur: 3.62
+  server_eur: null
+  total_eur_excl_server: 7.94
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 3.62
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 4.32
+    ai_eur: 0.0
+    server_eur: null
+  project: wlf-propaganda
+  title: Propaganda on Twitter around Woman Life Freedom
+- tickets: 1
+  author_minutes: 5.4
+  author_eur: 2.88
+  tokens_total: 4645660
+  requests: 46.1
+  cost_usd: 1.71
+  cost_eur: 1.57
+  server_eur: null
+  total_eur_excl_server: 4.45
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.57
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.88
+    ai_eur: 0.0
+    server_eur: null
+  project: video-explanations
+  title: Video explanations with AI
+proposals: []
+tasks:
+- ticket: general
+  title: 'Coordination (general): hours with no specific task'
+  project: osos
+  proposal: null
+  author_minutes: 82.4
+  author_eur: 44.37
+  tokens:
+    input: 400
+    cache_write_5m: 0
+    cache_write_1h: 419983
+    cache_read: 19398197
+    output: 111477
+  tokens_total: 19930057
+  requests: 155.0
+  cost_usd: 9.4706
+  cost_eur: 8.7247
+  cost_usd_direct: 0.0
+  cost_usd_coordinator_estimate: 9.4706
+  server_eur: null
+  agents: 0
+  models:
+  - claude-opus-5-5
+  first: '2026-12-06'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 8.7247
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 44.3694
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: y1
+  title: 'Idea map: ideas, problems, projects linked (prerequisites, addresses, subproject)'
+  project: osos
+  proposal: null
+  author_minutes: 24.8
+  author_eur: 13.38
+  tokens:
+    input: 467
+    cache_write_5m: 659708
+    cache_write_1h: 48121
+    cache_read: 38052053
+    output: 250819
+  tokens_total: 39011168
+  requests: 214.8
+  cost_usd: 14.755
+  cost_eur: 13.5928
+  cost_usd_direct: 12.3362
+  cost_usd_coordinator_estimate: 2.4187
+  server_eur: null
+  agents: 3
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 13.5928
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 13.376
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: x1
+  title: 'Editor comparison: Fidus, Nextcloud, Docmost, Overleaf CE'
+  project: collaborative-editor
+  proposal: null
+  author_minutes: 20.6
+  author_eur: 11.07
+  tokens:
+    input: 476
+    cache_write_5m: 578280
+    cache_write_1h: 102136
+    cache_read: 34213621
+    output: 141965
+  tokens_total: 35036478
+  requests: 228.1
+  cost_usd: 8.272
+  cost_eur: 7.6205
+  cost_usd_direct: 5.1204
+  cost_usd_coordinator_estimate: 3.1516
+  server_eur: null
+  agents: 2
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 7.6205
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 11.0736
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: y8
+  title: 'Explorer: high-level map with click-to-expand, version timeline with play, find projects by topic and search'
+  project: osos
+  proposal: null
+  author_minutes: 19.6
+  author_eur: 10.54
+  tokens:
+    input: 410
+    cache_write_5m: 598689
+    cache_write_1h: 37454
+    cache_read: 25900172
+    output: 256136
+  tokens_total: 26792862
+  requests: 192.3
+  cost_usd: 7.8862
+  cost_eur: 7.2651
+  cost_usd_direct: 5.7112
+  cost_usd_coordinator_estimate: 2.175
+  server_eur: null
+  agents: 3
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 7.2651
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 10.5414
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: c2
+  title: Farsi versions of explainers and key pages (right-to-left)
+  project: osos
+  proposal: null
+  author_minutes: 6.3
+  author_eur: 3.39
+  tokens:
+    input: 653
+    cache_write_5m: 1157179
+    cache_write_1h: 96871
+    cache_read: 50995255
+    output: 450691
+  tokens_total: 52700649
+  requests: 311.8
+  cost_usd: 14.3432
+  cost_eur: 13.2134
+  cost_usd_direct: 11.3026
+  cost_usd_coordinator_estimate: 3.0406
+  server_eur: null
+  agents: 5
+  models:
+  - claude-haiku-5-5
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 13.2134
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 3.3886
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: y3
+  title: Replace level tabs and Learn view with better UX; images only when they help learning
+  project: osos
+  proposal: null
+  author_minutes: 19.7
+  author_eur: 10.61
+  tokens:
+    input: 217
+    cache_write_5m: 266816
+    cache_write_1h: 51570
+    cache_read: 11060587
+    output: 81444
+  tokens_total: 11460634
+  requests: 97.3
+  cost_usd: 3.877
+  cost_eur: 3.5716
+  cost_usd_direct: 1.7115
+  cost_usd_coordinator_estimate: 2.1655
+  server_eur: null
+  agents: 3
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 3.5716
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 10.6103
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: x4
+  title: Questions, problems, ideas, decisions + selectable versions
+  project: osos
+  proposal: null
+  author_minutes: 15.7
+  author_eur: 8.48
+  tokens:
+    input: 326
+    cache_write_5m: 321839
+    cache_write_1h: 68928
+    cache_read: 15821119
+    output: 153348
+  tokens_total: 16365561
+  requests: 150.9
+  cost_usd: 5.4112
+  cost_eur: 4.985
+  cost_usd_direct: 2.9819
+  cost_usd_coordinator_estimate: 2.4293
+  server_eur: null
+  agents: 3
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 4.985
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 8.4812
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: w1
+  title: 'AI dev workbench: collaborative design and usage (roles, names on every action, per-person views, notifications)'
+  project: dev-dashboard
+  proposal: null
+  author_minutes: 10.4
+  author_eur: 5.62
+  tokens:
+    input: 121
+    cache_write_5m: 186475
+    cache_write_1h: 19892
+    cache_read: 8796533
+    output: 105700
+  tokens_total: 9108721
+  requests: 52.0
+  cost_usd: 7.8
+  cost_eur: 7.1856
+  cost_usd_direct: 6.4905
+  cost_usd_coordinator_estimate: 1.3095
+  server_eur: null
+  agents: 1
+  models:
+  - claude-fable-5-2
+  - claude-opus-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 7.1856
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 5.6198
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: z6
+  title: 'Translations: reuse Wikipedia language versions, then AI pipeline'
+  project: osos
+  proposal: null
+  author_minutes: 10.4
+  author_eur: 5.62
+  tokens:
+    input: 324
+    cache_write_5m: 408776
+    cache_write_1h: 29694
+    cache_read: 18796963
+    output: 161654
+  tokens_total: 19397411
+  requests: 150.6
+  cost_usd: 7.176
+  cost_eur: 6.6107
+  cost_usd_direct: 5.4811
+  cost_usd_coordinator_estimate: 1.6948
+  server_eur: null
+  agents: 3
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 6.6107
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 5.6198
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: x7
+  title: Review Farsi translations (72 uncertain, 0 reviewed)
+  project: osos
+  proposal: null
+  author_minutes: 16.3
+  author_eur: 8.79
+  tokens:
+    input: 100
+    cache_write_5m: 233983
+    cache_write_1h: 24294
+    cache_read: 4482956
+    output: 103431
+  tokens_total: 4844764
+  requests: 43.5
+  cost_usd: 2.6376
+  cost_eur: 2.4298
+  cost_usd_direct: 1.6923
+  cost_usd_coordinator_estimate: 0.9453
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 2.4298
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 8.7855
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: h2
+  title: Opus review of everything public before each release
+  project: osos
+  proposal: null
+  author_minutes: 11.6
+  author_eur: 6.25
+  tokens:
+    input: 118
+    cache_write_5m: 146070
+    cache_write_1h: 70932
+    cache_read: 8346488
+    output: 38808
+  tokens_total: 8602416
+  requests: 51.4
+  cost_usd: 4.2801
+  cost_eur: 3.943
+  cost_usd_direct: 1.9097
+  cost_usd_coordinator_estimate: 2.3704
+  server_eur: null
+  agents: 2
+  models:
+  - claude-fable-5-2
+  - claude-opus-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 3.943
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 6.2455
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: z7
+  title: Proposals as overview, explanation, details with claims
+  project: osos
+  proposal: null
+  author_minutes: 9.1
+  author_eur: 4.92
+  tokens:
+    input: 203
+    cache_write_5m: 293447
+    cache_write_1h: 22879
+    cache_read: 11787391
+    output: 94816
+  tokens_total: 12198736
+  requests: 96.3
+  cost_usd: 4.8814
+  cost_eur: 4.4969
+  cost_usd_direct: 3.8465
+  cost_usd_coordinator_estimate: 1.035
+  server_eur: null
+  agents: 2
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 4.4969
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 4.9216
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: z3
+  title: 'Trials: MediaWiki, custom reader, Pol.is'
+  project: osos
+  proposal: null
+  author_minutes: 5.9
+  author_eur: 3.18
+  tokens:
+    input: 511
+    cache_write_5m: 434292
+    cache_write_1h: 39291
+    cache_read: 25822195
+    output: 197541
+  tokens_total: 26493831
+  requests: 245.7
+  cost_usd: 6.3908
+  cost_eur: 5.8874
+  cost_usd_direct: 5.2123
+  cost_usd_coordinator_estimate: 1.1784
+  server_eur: null
+  agents: 3
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 5.8874
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 3.1807
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: O-001
+  title: The core experience, from landing to editing
+  project: osos
+  proposal: null
+  author_minutes: 5.4
+  author_eur: 2.88
+  tokens:
+    input: 184
+    cache_write_5m: 310030
+    cache_write_1h: 28095
+    cache_read: 9858372
+    output: 146401
+  tokens_total: 10343083
+  requests: 84.1
+  cost_usd: 5.8388
+  cost_eur: 5.3789
+  cost_usd_direct: 4.8412
+  cost_usd_coordinator_estimate: 0.9975
+  server_eur: null
+  agents: 2
+  models:
+  - claude-fable-5-2
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 5.3789
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.8837
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: e4
+  title: Write a paper section with citations and an equation
+  project: collaborative-editor
+  proposal: null
+  author_minutes: 10.8
+  author_eur: 5.84
+  tokens:
+    input: 120
+    cache_write_5m: 119782
+    cache_write_1h: 31937
+    cache_read: 6051808
+    output: 41288
+  tokens_total: 6244935
+  requests: 55.8
+  cost_usd: 2.1345
+  cost_eur: 1.9664
+  cost_usd_direct: 0.7565
+  cost_usd_coordinator_estimate: 1.3779
+  server_eur: null
+  agents: 2
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.9664
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 5.8351
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: p5
+  title: AI dev workbench as its own open-source project
+  project: dev-dashboard
+  proposal: null
+  author_minutes: 5.4
+  author_eur: 2.88
+  tokens:
+    input: 236
+    cache_write_5m: 274398
+    cache_write_1h: 28095
+    cache_read: 14761738
+    output: 160906
+  tokens_total: 15225374
+  requests: 94.1
+  cost_usd: 4.3828
+  cost_eur: 4.0376
+  cost_usd_direct: 3.3853
+  cost_usd_coordinator_estimate: 0.9975
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 4.0376
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.8837
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: z4
+  title: Explorations log
+  project: osos
+  proposal: null
+  author_minutes: 3.6
+  author_eur: 1.94
+  tokens:
+    input: 150
+    cache_write_5m: 236073
+    cache_write_1h: 8966
+    cache_read: 12167956
+    output: 76632
+  tokens_total: 12489777
+  requests: 73.0
+  cost_usd: 5.2189
+  cost_eur: 4.8079
+  cost_usd_direct: 4.6751
+  cost_usd_coordinator_estimate: 0.5438
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 4.8079
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 1.9405
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: z5
+  title: 'Questions and answers, and FAQ: first slice'
+  project: osos
+  proposal: null
+  author_minutes: 2.3
+  author_eur: 1.24
+  tokens:
+    input: 199
+    cache_write_5m: 391850
+    cache_write_1h: 35642
+    cache_read: 14050397
+    output: 125677
+  tokens_total: 14603765
+  requests: 91.8
+  cost_usd: 5.0661
+  cost_eur: 4.667
+  cost_usd_direct: 4.262
+  cost_usd_coordinator_estimate: 0.8041
+  server_eur: null
+  agents: 2
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 4.667
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 1.2402
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: z2
+  title: Clean-up M1 and light/dark for every surface
+  project: osos
+  proposal: null
+  author_minutes: 5.9
+  author_eur: 3.18
+  tokens:
+    input: 175
+    cache_write_5m: 160708
+    cache_write_1h: 39291
+    cache_read: 8151933
+    output: 45759
+  tokens_total: 8397867
+  requests: 82.8
+  cost_usd: 2.4213
+  cost_eur: 2.2306
+  cost_usd_direct: 1.2429
+  cost_usd_coordinator_estimate: 1.1784
+  server_eur: null
+  agents: 2
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 2.2306
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 3.1807
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: u9
+  title: Map overview shows what the site has; more detail inside each idea
+  project: osos
+  proposal: null
+  author_minutes: 5.4
+  author_eur: 2.88
+  tokens:
+    input: 152
+    cache_write_5m: 173333
+    cache_write_1h: 28095
+    cache_read: 8835980
+    output: 65152
+  tokens_total: 9102713
+  requests: 71.1
+  cost_usd: 2.5799
+  cost_eur: 2.3767
+  cost_usd_direct: 1.5824
+  cost_usd_coordinator_estimate: 0.9975
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 2.3767
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.8837
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: z1
+  title: New reader is the public site (Astro over MyST content)
+  project: osos
+  proposal: null
+  author_minutes: 2.3
+  author_eur: 1.24
+  tokens:
+    input: 215
+    cache_write_5m: 222715
+    cache_write_1h: 30325
+    cache_read: 18204188
+    output: 97606
+  tokens_total: 18555049
+  requests: 103.8
+  cost_usd: 3.7923
+  cost_eur: 3.4936
+  cost_usd_direct: 3.1577
+  cost_usd_coordinator_estimate: 0.6346
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 3.4936
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 1.2402
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: m2
+  title: 'Add project #0 (OSOS) and project #1 (Woman Life Freedom propaganda paper)'
+  project: wlf-propaganda
+  proposal: null
+  author_minutes: 4.0
+  author_eur: 2.16
+  tokens:
+    input: 152
+    cache_write_5m: 234734
+    cache_write_1h: 20154
+    cache_read: 10151990
+    output: 63458
+  tokens_total: 10470487
+  requests: 72.0
+  cost_usd: 2.742
+  cost_eur: 2.526
+  cost_usd_direct: 1.8931
+  cost_usd_coordinator_estimate: 0.8489
+  server_eur: null
+  agents: 2
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 2.526
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.1605
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: O-010
+  title: How ideas in a field developed over time
+  project: osos
+  proposal: null
+  author_minutes: 5.4
+  author_eur: 2.88
+  tokens:
+    input: 98
+    cache_write_5m: 102102
+    cache_write_1h: 28095
+    cache_read: 4679031
+    output: 62421
+  tokens_total: 4871748
+  requests: 42.1
+  cost_usd: 1.9587
+  cost_eur: 1.8044
+  cost_usd_direct: 0.9612
+  cost_usd_coordinator_estimate: 0.9975
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.8044
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.8837
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: j9
+  title: 'Per-task cost measurement: tools/finances.py tasks, tasks.yml, finances page, dashboard Cost'
+  project: osos
+  proposal: null
+  author_minutes: 5.4
+  author_eur: 2.88
+  tokens:
+    input: 124
+    cache_write_5m: 104714
+    cache_write_1h: 28095
+    cache_read: 6079944
+    output: 46818
+  tokens_total: 6259696
+  requests: 55.1
+  cost_usd: 1.9493
+  cost_eur: 1.7958
+  cost_usd_direct: 0.9518
+  cost_usd_coordinator_estimate: 0.9975
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.7958
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.8837
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: x6
+  title: Roadmap as data-driven tables + graphic
+  project: osos
+  proposal: null
+  author_minutes: 4.8
+  author_eur: 2.57
+  tokens:
+    input: 80
+    cache_write_5m: 126329
+    cache_write_1h: 60006
+    cache_read: 5181768
+    output: 40741
+  tokens_total: 5408924
+  requests: 33.4
+  cost_usd: 2.284
+  cost_eur: 2.1041
+  cost_usd_direct: 0.6792
+  cost_usd_coordinator_estimate: 1.6047
+  server_eur: null
+  agents: 2
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 2.1041
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.5663
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: j1
+  title: 'Public finances per project: ledger + page + dashboard'
+  project: osos
+  proposal: null
+  author_minutes: 5.4
+  author_eur: 2.88
+  tokens:
+    input: 108
+    cache_write_5m: 92973
+    cache_write_1h: 28095
+    cache_read: 4869620
+    output: 45698
+  tokens_total: 5036495
+  requests: 46.1
+  cost_usd: 1.7877
+  cost_eur: 1.6469
+  cost_usd_direct: 0.7902
+  cost_usd_coordinator_estimate: 0.9975
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.6469
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.8837
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: O-011
+  title: starting video pipelines
+  project: video-explanations
+  proposal: null
+  author_minutes: 5.4
+  author_eur: 2.88
+  tokens:
+    input: 102
+    cache_write_5m: 76710
+    cache_write_1h: 28095
+    cache_read: 4495366
+    output: 45386
+  tokens_total: 4645660
+  requests: 46.1
+  cost_usd: 1.7065
+  cost_eur: 1.5721
+  cost_usd_direct: 0.709
+  cost_usd_coordinator_estimate: 0.9975
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.5721
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.8837
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: d2
+  title: Research tools for the editor and public site
+  project: collaborative-editor
+  proposal: null
+  author_minutes: 6.8
+  author_eur: 3.67
+  tokens:
+    input: 36
+    cache_write_5m: 54144
+    cache_write_1h: 11784
+    cache_read: 1858618
+    output: 18384
+  tokens_total: 1942966
+  requests: 16.8
+  cost_usd: 0.8168
+  cost_eur: 0.7524
+  cost_usd_direct: 0.2877
+  cost_usd_coordinator_estimate: 0.529
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 0.7524
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 3.6746
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: t3
+  title: 'Site: platform-first home, projects list, language as a setting'
+  project: osos
+  proposal: null
+  author_minutes: 4.0
+  author_eur: 2.16
+  tokens:
+    input: 138
+    cache_write_5m: 134340
+    cache_write_1h: 20154
+    cache_read: 7081461
+    output: 77336
+  tokens_total: 7313428
+  requests: 60.0
+  cost_usd: 2.3227
+  cost_eur: 2.1397
+  cost_usd_direct: 1.4738
+  cost_usd_coordinator_estimate: 0.8489
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 2.1397
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.1605
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: j8
+  title: AI token usage and API-equivalent cost on the finances page
+  project: osos
+  proposal: null
+  author_minutes: 5.4
+  author_eur: 2.88
+  tokens:
+    input: 76
+    cache_write_5m: 79150
+    cache_write_1h: 28095
+    cache_read: 3867571
+    output: 31559
+  tokens_total: 4006452
+  requests: 33.1
+  cost_usd: 1.5115
+  cost_eur: 1.3925
+  cost_usd_direct: 0.514
+  cost_usd_coordinator_estimate: 0.9975
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.3925
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.8837
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: y4
+  title: 'Vision rewrite: everyone can learn; deliberative democracy R&D; plain-language constitution; democratic social media idea'
+  project: osos
+  proposal: null
+  author_minutes: 4.8
+  author_eur: 2.57
+  tokens:
+    input: 50
+    cache_write_5m: 29496
+    cache_write_1h: 60006
+    cache_read: 4561626
+    output: 16685
+  tokens_total: 4667863
+  requests: 21.4
+  cost_usd: 1.7392
+  cost_eur: 1.6022
+  cost_usd_direct: 0.1345
+  cost_usd_coordinator_estimate: 1.6047
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.6022
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.5663
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: c3
+  title: 'Images: diagrams, infographics and share cards (EN and FA)'
+  project: osos
+  proposal: null
+  author_minutes: 4.0
+  author_eur: 2.16
+  tokens:
+    input: 90
+    cache_write_5m: 142145
+    cache_write_1h: 20154
+    cache_read: 5452814
+    output: 69224
+  tokens_total: 5684426
+  requests: 42.0
+  cost_usd: 2.0981
+  cost_eur: 1.9329
+  cost_usd_direct: 1.2492
+  cost_usd_coordinator_estimate: 0.8489
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.9329
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.1605
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: u1
+  title: 'Learn view for the public: phone-first story mode, FA/EN'
+  project: osos
+  proposal: null
+  author_minutes: 4.0
+  author_eur: 2.16
+  tokens:
+    input: 68
+    cache_write_5m: 66960
+    cache_write_1h: 20154
+    cache_read: 3780904
+    output: 41106
+  tokens_total: 3909191
+  requests: 31.0
+  cost_usd: 1.4617
+  cost_eur: 1.3466
+  cost_usd_direct: 0.6128
+  cost_usd_coordinator_estimate: 0.8489
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.3466
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.1605
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: m3
+  title: Public repo per project, filled from the editor
+  project: wlf-propaganda
+  proposal: null
+  author_minutes: 4.0
+  author_eur: 2.16
+  tokens:
+    input: 60
+    cache_write_5m: 55095
+    cache_write_1h: 20154
+    cache_read: 3334863
+    output: 21635
+  tokens_total: 3431806
+  requests: 27.0
+  cost_usd: 1.1928
+  cost_eur: 1.0988
+  cost_usd_direct: 0.3439
+  cost_usd_coordinator_estimate: 0.8489
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.0988
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.1605
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: c1
+  title: Explainers at four levels (child, teen, adult, expert)
+  project: osos
+  proposal: null
+  author_minutes: 4.0
+  author_eur: 2.16
+  tokens:
+    input: 44
+    cache_write_5m: 47430
+    cache_write_1h: 20154
+    cache_read: 2810013
+    output: 28548
+  tokens_total: 2906188
+  requests: 18.0
+  cost_usd: 1.1902
+  cost_eur: 1.0965
+  cost_usd_direct: 0.3413
+  cost_usd_coordinator_estimate: 0.8489
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.0965
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.1605
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: m4
+  title: Public education site with MyST or Quarto
+  project: osos
+  proposal: null
+  author_minutes: 4.0
+  author_eur: 2.16
+  tokens:
+    input: 60
+    cache_write_5m: 33487
+    cache_write_1h: 20154
+    cache_read: 3132721
+    output: 18889
+  tokens_total: 3205310
+  requests: 27.0
+  cost_usd: 1.0911
+  cost_eur: 1.0051
+  cost_usd_direct: 0.2422
+  cost_usd_coordinator_estimate: 0.8489
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.0051
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.1605
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: t1
+  title: Public record in Git (Forgejo, read-only, no account to read)
+  project: osos
+  proposal: null
+  author_minutes: 4.0
+  author_eur: 2.16
+  tokens:
+    input: 68
+    cache_write_5m: 28864
+    cache_write_1h: 20154
+    cache_read: 3174760
+    output: 18729
+  tokens_total: 3242574
+  requests: 30.0
+  cost_usd: 1.0821
+  cost_eur: 0.9969
+  cost_usd_direct: 0.2332
+  cost_usd_coordinator_estimate: 0.8489
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 0.9969
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.1605
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: m6
+  title: Write the How to contribute page and authorship rule
+  project: osos
+  proposal: null
+  author_minutes: 4.0
+  author_eur: 2.16
+  tokens:
+    input: 36
+    cache_write_5m: 42703
+    cache_write_1h: 20154
+    cache_read: 2644833
+    output: 13820
+  tokens_total: 2721545
+  requests: 15.0
+  cost_usd: 1.0146
+  cost_eur: 0.9347
+  cost_usd_direct: 0.1657
+  cost_usd_coordinator_estimate: 0.8489
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 0.9347
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 2.1605
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: x3
+  title: Audience levels from a methodology (not arbitrary personas)
+  project: osos
+  proposal: null
+  author_minutes: 1.5
+  author_eur: 0.82
+  tokens:
+    input: 75
+    cache_write_5m: 90156
+    cache_write_1h: 21201
+    cache_read: 3575958
+    output: 33035
+  tokens_total: 3720424
+  requests: 35.3
+  cost_usd: 1.9966
+  cost_eur: 1.8393
+  cost_usd_direct: 1.3524
+  cost_usd_coordinator_estimate: 0.6442
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.8393
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 0.8223
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: x5
+  title: MCP server so AI assistants can navigate OSOS (read-only)
+  project: osos
+  proposal: null
+  author_minutes: 1.5
+  author_eur: 0.82
+  tokens:
+    input: 85
+    cache_write_5m: 92805
+    cache_write_1h: 21201
+    cache_read: 4417638
+    output: 50003
+  tokens_total: 4581731
+  requests: 41.3
+  cost_usd: 1.5809
+  cost_eur: 1.4564
+  cost_usd_direct: 0.9367
+  cost_usd_coordinator_estimate: 0.6442
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.4564
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 0.8223
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: x2
+  title: Navigation and findability (paper, ideas, decisions in 2 clicks)
+  project: osos
+  proposal: null
+  author_minutes: 1.5
+  author_eur: 0.82
+  tokens:
+    input: 97
+    cache_write_5m: 95577
+    cache_write_1h: 21201
+    cache_read: 5001963
+    output: 38786
+  tokens_total: 5157623
+  requests: 45.3
+  cost_usd: 1.5341
+  cost_eur: 1.4133
+  cost_usd_direct: 0.8899
+  cost_usd_coordinator_estimate: 0.6442
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-09'
+  last: '2026-12-09'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.4133
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 0.8223
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: z8
+  title: Night review by Fable
+  project: osos
+  proposal: null
+  author_minutes: 0.0
+  author_eur: 0.0
+  tokens:
+    input: 54
+    cache_write_5m: 105500
+    cache_write_1h: 5316
+    cache_read: 1954178
+    output: 21210
+  tokens_total: 2086259
+  requests: 24.0
+  cost_usd: 2.2974
+  cost_eur: 2.1164
+  cost_usd_direct: 2.1279
+  cost_usd_coordinator_estimate: 0.1695
+  server_eur: null
+  agents: 1
+  models:
+  - claude-fable-5-2
+  - claude-opus-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 2.1164
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 0.0
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: z9
+  title: 'Bug pass: no indexing, Farsi frame, visible bugs'
+  project: osos
+  proposal: null
+  author_minutes: 0.0
+  author_eur: 0.0
+  tokens:
+    input: 142
+    cache_write_5m: 164089
+    cache_write_1h: 5316
+    cache_read: 7735767
+    output: 48649
+  tokens_total: 7953964
+  requests: 67.0
+  cost_usd: 1.7766
+  cost_eur: 1.6366
+  cost_usd_direct: 1.6071
+  cost_usd_coordinator_estimate: 0.1695
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.6366
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 0.0
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: z10
+  title: A page for every record; decisions page becomes an index (M2)
+  project: osos
+  proposal: null
+  author_minutes: 0.0
+  author_eur: 0.0
+  tokens:
+    input: 99
+    cache_write_5m: 127871
+    cache_write_1h: 16496
+    cache_read: 5496514
+    output: 41224
+  tokens_total: 5682204
+  requests: 46.5
+  cost_usd: 1.7204
+  cost_eur: 1.5849
+  cost_usd_direct: 0.9751
+  cost_usd_coordinator_estimate: 0.7453
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.5849
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 0.0
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: z11
+  title: Idea progression timeline and argument view for a topic (author asked)
+  project: osos
+  proposal: null
+  author_minutes: 0.0
+  author_eur: 0.0
+  tokens:
+    input: 118
+    cache_write_5m: 130696
+    cache_write_1h: 4485
+    cache_read: 5757737
+    output: 51826
+  tokens_total: 5944862
+  requests: 54.6
+  cost_usd: 1.5469
+  cost_eur: 1.425
+  cost_usd_direct: 1.331
+  cost_usd_coordinator_estimate: 0.2159
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.425
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 0.0
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true
+- ticket: z12
+  title: 'Goal view: accessible knowledge, ways, proposals, deliverables'
+  project: osos
+  proposal: null
+  author_minutes: 0.0
+  author_eur: 0.0
+  tokens:
+    input: 94
+    cache_write_5m: 132170
+    cache_write_1h: 4485
+    cache_read: 4886789
+    output: 34735
+  tokens_total: 5058273
+  requests: 43.6
+  cost_usd: 1.2925
+  cost_eur: 1.1907
+  cost_usd_direct: 1.0767
+  cost_usd_coordinator_estimate: 0.2159
+  server_eur: null
+  agents: 1
+  models:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  first: '2026-12-10'
+  last: '2026-12-10'
+  paid_by:
+  - payer: the author (Claude subscription, 140 EUR/month)
+    time_eur: 0.0
+    ai_eur: 1.1907
+    server_eur: null
+  - payer: the author (own time, unpaid)
+    time_eur: 0.0
+    ai_eur: 0.0
+    server_eur: null
+  estimate: true

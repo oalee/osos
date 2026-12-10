@@ -1,0 +1,74 @@
+# Which ticket (dashboard/plan.csv id, or an O-/j- id from dev/activity.json) each AI subagent task label belongs to.
+# Hand-editable; tools/finances.py tasks reads it. guess: true = matched by closeness, please check. Labels not listed become ticket 'unassigned'.
+# Optional keys: proposal: <slug in site/proposals>, paid_by: [{payer, share}] to override who pays (default: settings.yml payers).
+tasks:
+  - {description: "Fable review of the night's work", ticket: z8, project: osos}
+  - {description: "Opus review of running tasks' plans", ticket: h2, project: osos}
+  - {description: "AI translation pipeline (Farsi)", ticket: c2, project: osos}
+  - {description: "AI video pipeline prototypes", ticket: O-011, project: video-explanations}
+  - {description: "Bug pass from night review", ticket: z9, project: osos}
+  - {description: "Build MyST public site skeleton", ticket: m4, project: osos}
+  - {description: "Build dev dashboard", ticket: p5, project: dev-dashboard}
+  - {description: "Build public Learn view prototype", ticket: u1, project: osos}
+  - {description: "Check mystmd i18n support", ticket: c2, project: osos, guess: true}
+  - {description: "Convert thesis into project #1 pages", ticket: m2, project: wlf-propaganda}
+  - {description: "Create project #1 Git repository", ticket: m3, project: wlf-propaganda}
+  - {description: "Custom reader trial", ticket: z3, project: osos}
+  - {description: "Design a visual roadmap graphic", ticket: x6, project: osos}
+  - {description: "Explorations log records", ticket: z4, project: osos}
+  - {description: "Fable: UX research, user stories", ticket: w1, project: dev-dashboard, guess: true}
+  - {description: "Fable: analysis of direction vs plans", ticket: h2, project: osos, guess: true}
+  - {description: "Fable: decisions and UX directions", ticket: O-001, project: osos, guess: true}
+  - {description: "Farsi translation batch 2", ticket: c2, project: osos, guess: true}
+  - {description: "Farsi translation batch 3", ticket: c2, project: osos, guess: true}
+  - {description: "Farsi translation batch 4 (wiki)", ticket: z6, project: osos, guess: true}
+  - {description: "Fill OSOS project #0 site pages", ticket: m2, project: osos, guess: true}
+  - {description: "Fill all Farsi PO translations", ticket: x7, project: osos, guess: true}
+  - {description: "Fix map overview and detail flow", ticket: u9, project: osos}
+  - {description: "Git repo and Forgejo for transparency", ticket: t1, project: osos}
+  - {description: "Idea timeline + argument view", ticket: z11, project: osos}
+  - {description: "Idea-history UX variants", ticket: O-010, project: osos}
+  - {description: "Install editor bake-off side by side", ticket: x1, project: collaborative-editor}
+  - {description: "M1 finish + light/dark audit", ticket: z2, project: osos}
+  - {description: "M1: clean up stale content", ticket: z2, project: osos}
+  - {description: "M2: page per record, decisions index", ticket: z10, project: osos}
+  - {description: "M6: goal and ways view", ticket: z12, project: osos}
+  - {description: "MediaWiki trial for wiki layer", ticket: z3, project: osos}
+  - {description: "OSOS explainer levels and Farsi", ticket: c1, project: osos}
+  - {description: "OSOS images, share cards, video", ticket: c3, project: osos}
+  - {description: "Opus plan: audience levels, Q/P/I/D, MCP", ticket: x3, project: osos, guess: true}
+  - {description: "Opus plan: idea map, video project", ticket: y1, project: osos, guess: true}
+  - {description: "Opus: Q&A design and prototype plan", ticket: z5, project: osos}
+  - {description: "Opus: knowledge graph content + schema", ticket: y1, project: osos}
+  - {description: "Opus: wiki import proposal + seed", ticket: z6, project: osos, guess: true}
+  - {description: "Opus: write real project proposals", ticket: z7, project: osos}
+  - {description: "Per-task cost measurement", ticket: j9, project: osos}
+  - {description: "Pol.is local trial + connector", ticket: z3, project: osos}
+  - {description: "Project URLs, 404, versions", ticket: x4, project: osos, guess: true}
+  - {description: "Proper i18n for site (gettext/PO)", ticket: c2, project: osos}
+  - {description: "Public project finances", ticket: j1, project: osos}
+  - {description: "Q&A and FAQ first slice", ticket: z5, project: osos}
+  - {description: "Replace site with new reader", ticket: z1, project: osos}
+  - {description: "Research Overleaf CE vs Fidus with Git", ticket: x1, project: collaborative-editor}
+  - {description: "Research visual editors over Git/Markdown", ticket: d2, project: collaborative-editor, guess: true}
+  - {description: "Restructure proposals with claims", ticket: z7, project: osos}
+  - {description: "Restructure site; language as setting", ticket: t3, project: osos}
+  - {description: "Roadmap page and shareable intro", ticket: x6, project: osos, guess: true}
+  - {description: "Run Fidus editor tests headlessly", ticket: e4, project: collaborative-editor}
+  - {description: "Run editor tests e4–e7 headlessly", ticket: e4, project: collaborative-editor}
+  - {description: "Token usage and cost estimate", ticket: j8, project: osos}
+  - {description: "Translations: reuse Wikipedia languages", ticket: z6, project: osos}
+  - {description: "Update explainers and Learn to new model", ticket: y3, project: osos, guess: true}
+  - {description: "Update explainers, Learn, video to new model", ticket: y3, project: osos, guess: true}
+  - {description: "Variant shared content data", ticket: O-001, project: osos}
+  - {description: "W1: navigation, decisions, levels", ticket: x2, project: osos}
+  - {description: "W2: page bar, versions, links", ticket: x4, project: osos, guess: true}
+  - {description: "W3: read-only MCP server", ticket: x5, project: osos}
+  - {description: "W4: records with full reasoning", ticket: x4, project: osos, guess: true}
+  - {description: "W5: basics path, retire tabs/Learn, vision", ticket: y3, project: osos}
+  - {description: "W6: idea map and project graph", ticket: y1, project: osos}
+  - {description: "W7: Explorer app (dashboard + map)", ticket: y8, project: osos}
+  - {description: "W7b: map layout and UX polish", ticket: y8, project: osos}
+  - {description: "W8: Explorer for knowledge graph", ticket: y8, project: osos, guess: true}
+  - {description: "Write contribute and explainer content", ticket: m6, project: osos}
+  - {description: "Write the Vision page", ticket: y4, project: osos}

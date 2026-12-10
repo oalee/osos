@@ -2,7 +2,8 @@
 // One project's finances: table first (accessible), bars as a visual extra. Data: api/finances.json (tools/finances.py).
 // compact: only the totals and a link, for project pages. Unknown amounts (null) are shown as "not given yet", never as 0.
 import { ui } from '../lib/ui.mjs';
-const { project: P, lang = 'en', compact = false, settings = {}, ai = null } = Astro.props;
+import TaskCosts from './TaskCosts.astro';
+const { project: P, lang = 'en', compact = false, settings = {}, ai = null, tasks = null } = Astro.props;
 const F = ui(lang).fin;
 const KIND = F.kinds;
 const AI = F.ai || ui('en').fin.ai;
@@ -26,6 +27,7 @@ const href = `/${lang}/finances/#${id}`;
     <span class="fin-chip">{F.money}: {hasMoney ? <b>{money(T.amount)}</b> : <span class="fin-ng">{F.notGiven}</span>}{T.unknown > 0 && hasMoney ? <span class="more"> · {nm(T.unknown)}</span> : null}</span>
     {compact && <a href={href}>{F.seeAll} ›</a>}
   </p>
+  {compact && tasks && <TaskCosts tasks={tasks} compact={true} project={P.slug} />}
   {!compact && <>
     <div class="fin-total">
       <p><b>{AI.totalCost}: {hasMoney ? money(T.amount) : F.notGiven}</b> <span class="more">{AI.totalCostHow}{T.unknown > 0 ? ' · ' + nm(T.unknown) : ''}</span></p>
@@ -51,12 +53,12 @@ const href = `/${lang}/finances/#${id}`;
     </figure>}
     <h3>{F.lines}</h3>
     <div class="fin-wrap"><table class="fin-t fin-lines">
-      <thead><tr><th scope="col">{F.date}</th><th scope="col">{F.kind}</th><th scope="col">{F.item}</th><th scope="col" class="n">{F.hours}</th><th scope="col" class="n">{F.amount}</th><th scope="col">{F.source}</th></tr></thead>
+      <thead><tr><th scope="col">{F.date}</th><th scope="col">{F.kind}</th><th scope="col">{F.item}</th><th scope="col" class="n">{F.hours}</th><th scope="col" class="n">{F.amount}</th><th scope="col">{F.source}</th><th scope="col">Paid by</th></tr></thead>
       <tbody>{P.lines.map((l) => <tr>
         <td dir="ltr" style="white-space:nowrap">{l.date}</td><td>{KIND[l.kind]}</td><td lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{l.item}{' '}{(l.estimate || given(l)) && <span class={l.estimate ? 'fin-est' : 'fin-ok'}>{l.estimate ? F.estimate : F.exact}</span>}</td>
         <td class="n">{l.hours != null ? h1(l.hours) : '–'}</td>
         <td class="n">{given(l) ? money(l.amount, l.currency) : <span class="fin-ng">{F.notGiven}</span>}</td>
-        <td class="src" lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{/^https?:/.test(l.source) ? <a href={l.source}>{l.source}</a> : l.source}</td></tr>)}</tbody>
+        <td class="src" lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{/^https?:/.test(l.source) ? <a href={l.source}>{l.source}</a> : l.source}</td><td lang="en" dir="ltr">{(l.paid_by || []).map((x, i) => <>{i > 0 && <br />}{x.payer}{l.paid_by.length > 1 ? ' ' + Math.round(x.share * 100) + '%' : ''}</>)}</td></tr>)}</tbody>
     </table></div>
   </>}
 </section>

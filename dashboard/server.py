@@ -483,6 +483,20 @@ def read_activity():
         return []
 
 
+def read_costs():
+    """Per-ticket cost measurement written by a finances tool: optional, path in config "costs" (a YAML file with `tasks`
+    [{ticket, author_minutes, author_eur, tokens_total, requests, cost_usd, cost_eur, agents, paid_by...}]). Generic: any file of that shape."""
+    if not CFG.get("costs"):
+        return None
+    try:
+        d = yaml.safe_load(P("costs").read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return None
+    keep = ("title", "project", "author_minutes", "author_eur", "tokens_total", "requests", "cost_usd", "cost_eur", "agents", "first", "last", "paid_by", "estimate")
+    return {"generated": d.get("generated"), "rate_eur_per_hour": d.get("rate_eur_per_hour"), "method": d.get("method"),
+            "tasks": {t["ticket"]: {k: t.get(k) for k in keep} for t in d.get("tasks") or [] if t.get("ticket")}}
+
+
 def git_log():
     try:
         n = str(int(CFG.get("git_log_count", 15)))
@@ -516,6 +530,7 @@ def status():
         "architecture": read_yaml("architecture"),
         "activity": read_activity(),
         "commits": git_log(),
+        "costs": read_costs(),
     }
 
 

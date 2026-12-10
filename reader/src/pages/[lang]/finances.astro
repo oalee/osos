@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Finances from '../../components/Finances.astro';
 import AiUsage from '../../components/AiUsage.astro';
+import TaskCosts from '../../components/TaskCosts.astro';
 import { finances, LANGS, SITE } from '../../lib/data.mjs';
 import { ui } from '../../lib/ui.mjs';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang }, props: { lang } })); }
@@ -30,6 +31,7 @@ const en = lang === 'fa' ? { lang: 'en', dir: 'ltr' } : {};
     <p {...en}>{finances.method}</p>
     <p class="more">{F.hoursNote} {F.ledger}: <code>site/finances/</code></p>
     {ai && <AiUsage ai={ai} subscription={sub} lang={lang} />}
+    {finances.tasks && <TaskCosts tasks={finances.tasks} />}
     {finances.projects.length === 0 && <p class="placeholder">{F.none}</p>}
     {finances.projects.length > 1 && <ul class="fin-toc">{finances.projects.map((p) => <li><a href={`#fin-${p.slug}`}>{p.title}</a></li>)}</ul>}
     {finances.projects.map((p) => <Finances project={p} lang={lang} settings={s} ai={ai && ai.project === p.slug ? ai.total : null} />)}

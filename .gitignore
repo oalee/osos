@@ -50,3 +50,9 @@ explorer/dist/
 /reader/shots/
 /trial/polis/pw/
 /.forgejo-token
+
+# video pipelines: generated media and work files stay out of Git (video/README.md)
+video/out/*.mp4
+video/out/*.wav
+video/out/*.webm
+video/out/work/

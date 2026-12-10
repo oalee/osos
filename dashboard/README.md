@@ -44,6 +44,7 @@ Read these files at the start of every cycle, and write to them as described.
 
 - `activity.json`: written by the logging helper (`time` ISO, `who`, `status: running|done|failed|review|closed`, `ticket`, `what`, `link`, `ended`). Open `running` entries without `ended` show as "Working now".
 - `reviews.yml` (config `reviews`): `{ticket, verdict: accept|sendback, comment, date}`, written by Accept / Send back. Send back sets the ticket to To do with `Author: <comment>` in its note.
+- `costs.yml` (config `costs`, optional): a file with `tasks: [{ticket, author_minutes, author_eur, tokens_total, requests, cost_usd, cost_eur, agents, paid_by}]`; shows a Cost badge on ticket cards and a Cost section in the ticket detail. OSOS writes it with `tools/finances.py tasks` (site/finances/tasks.yml).
 - `instructions.md` entries may have `Target: area:<name>|ticket:<id>` and a `Read: <time>` line (added by the agent to acknowledge) under the heading.
 - `questions.yml` items may have `decision {choice, by, reason, sources, date}`; answering from the Decisions tab sets `answer {..., by: author}` and moves the earlier decision into `history`.
 - `results.yml`: `{ticket_id: [{label, url}]}`; the Results tab also lists screenshots in `shots_dir`, built options, docs and activity links.

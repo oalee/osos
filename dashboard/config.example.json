@@ -42,5 +42,6 @@
     "site/*.md",
     "dashboard/README.md"
   ],
-  "reviews": "dev/reviews.yml"
+  "reviews": "dev/reviews.yml",
+  "costs": "dev/costs.yml"
 }

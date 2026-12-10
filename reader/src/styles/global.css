@@ -321,3 +321,7 @@ ol.steps li { margin:.7rem 0; }
 .fin-wrap { max-width:calc(100vw - 2rem); }
 .fin-total { border:1px solid var(--line); background:var(--surface); border-radius:var(--r); padding:.4rem .9rem; margin:.8rem 0; } .fin-total p { margin:.4rem 0; }
 .ai-key { font-size:1.15rem; font-weight:600; border-inline-start:4px solid var(--accent); padding:.3rem .9rem; background:var(--soft); }
+.tc-sort { all:unset; cursor:pointer; font-weight:600; text-decoration:underline dotted; text-underline-offset:3px; } .tc-sort:hover, .tc-sort:focus-visible { color:var(--accent, currentColor); outline:2px solid currentColor; outline-offset:2px; }
+.tc-t th[aria-sort]::after { content:" ▲"; font-size:.7em; } .tc-t th[aria-sort=descending]::after { content:" ▼"; }
+.tc-id { font-family:ui-monospace,monospace; font-size:.8rem; color:var(--mute); }
+.tc-t th[scope=row] { font-weight:500; }

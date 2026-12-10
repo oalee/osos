@@ -7,3 +7,9 @@ contract_hours_per_week: 40
 currency: EUR
 currency_note: "assumed EUR (to be confirmed)"   # the author did not state the currency; remove this line once confirmed
 author_hourly_rate: null     # leave null to derive from the contract; a number here overrides it
+# Who pays, by kind of cost. A list per kind so a cost can be split between payers later (shares add up to 1).
+# A ticket can override this with `paid_by` in task-map.yml; a ledger line can carry its own `paid_by`.
+payers:
+  time:   [{payer: "the author (own time, unpaid)", share: 1}]
+  ai:     [{payer: "the author (Claude subscription, 140 EUR/month)", share: 1}]
+  server: [{payer: "the author", share: 1}]
