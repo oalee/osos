@@ -20,8 +20,10 @@ projects:
   - {slug: explaining-propaganda, page: "projects/explaining-propaganda/explaining-propaganda.md", title: "Explaining propaganda", status: idea, repo: null, goal: "Plain explanations of how propaganda works, for the propaganda paper to build on.", topics: [explaining, propaganda]}
   - {slug: collaborative-editor, page: "projects/collaborative-editor/collaborative-editor.md", title: "Collaborative writing and review editor", status: active, repo: null, goal: "Research to find an editor where people write, review and comment together.", topics: [tools, research]}
   - {slug: video-explanations, page: "projects/video-explanations/video-explanations.md", title: "Video explanations with AI", status: proposal, repo: null, goal: "Find which pipeline makes narrated explainer videos that people learn from.", topics: [explaining, video]}
+  - {slug: dev-dashboard, page: "projects/dev-dashboard/dev-dashboard.md", title: "AI dev workbench", status: active, repo: null, goal: "Software that helps people use AI to build software: the agent keeps working while a person answers questions and sets direction from one dashboard.", topics: [tools, software]}
   - {slug: qa, title: "Questions and answers", status: active, repo: null, goal: "Questions anyone can ask, answered from sourced claims and checked by a person; a first read-only slice (docs/QA.md). Question ids here are slugs (qa/<slug>), an open author decision.", topics: []}
 project_links:
+  - {from: dev-dashboard, type: supports, to: osos}
   - {from: qa, type: supports, to: osos}
   - {from: wlf-propaganda, type: depends-on, to: explaining-propaganda}
   - {from: osos, type: depends-on, to: collaborative-editor}

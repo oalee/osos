@@ -66,6 +66,9 @@ project:
           children:
             - file: projects/video-explanations/video-explanations-explanation.md
             - file: projects/video-explanations/video-explanations-details.md
+        - title: "AI dev workbench"
+          hidden: true
+          file: projects/dev-dashboard/dev-dashboard.md
         - title: "Collaborative writing and review editor"
           hidden: true
           file: projects/collaborative-editor/collaborative-editor.md

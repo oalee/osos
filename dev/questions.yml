@@ -1,0 +1,152 @@
+# Questions for the author. The dev dashboard (dashboard/, http://127.0.0.1:8090) shows these and saves answers here.
+# Fields: id, asked (date), area, question, context, options [{label, detail, recommended}], multi (bool),
+#         status (open | answered | withdrawn), answer {choice: [labels], note, date}
+# The coordinator reads answered items at the start of each work cycle and acts on them.
+
+- id: A-001
+  asked: 2026-12-10
+  area: Projects
+  question: Who can start a new project, and does it need approval?
+  context: The author said "all should be possible". The proposed default is that all three ways exist and differ only in who must approve.
+  multi: true
+  options:
+    - {label: "Anyone, no account; author approves", detail: "Short form on the site; after approval the Git repository and page are created automatically", recommended: true}
+    - {label: "Anyone with a Git account, no approval", detail: "Sign up on the OSOS Forgejo and create a project; it appears on the site at once, marked unreviewed"}
+    - {label: "Author, directly", detail: "One button or command"}
+  status: open
+
+- id: A-002
+  asked: 2026-12-10
+  area: Editors
+  question: Which tools for the "Overleaf-like" and "Google-Docs-like" editors? Both save into the same Git repository.
+  context: Overleaf Community Edition, Docmost and Nextcloud are already installed in the editor trial (http://127.0.0.1:8099).
+  multi: false
+  options:
+    - {label: "Overleaf + Docmost", detail: "Overleaf for LaTeX and source-view writers; Docmost (rich text with comments) for everyone else; Git sync written for both", recommended: true}
+    - {label: "Overleaf + Nextcloud", detail: "Closer to Word and Google Docs, but heavier to run and harder to keep in Git"}
+    - {label: "Decide after trying both", detail: "Links to try both before anything goes public"}
+  status: open
+
+- id: A-003
+  asked: 2026-12-09
+  area: Privacy
+  question: Public log of the author's instructions (provenance/direction.md) — keep the exact words, or publish a typo-corrected version?
+  context: Writing style can identify a person; relevant for Iran-related research.
+  multi: false
+  options:
+    - {label: "Typo-corrected version", detail: "Same meaning, normalised spelling and style", recommended: true}
+    - {label: "Keep exact words"}
+    - {label: "Stop publishing it"}
+  status: open
+
+- id: A-004
+  asked: 2026-12-09
+  area: Public editing
+  question: Before public wiki editing, start with a moderated message form (anyone sends a question or idea, a person approves)?
+  multi: false
+  options:
+    - {label: "Yes, message form first", recommended: true}
+    - {label: "No, go straight to wiki editing"}
+  status: open
+
+- id: A-005
+  asked: 2026-12-09
+  area: Public editing
+  question: MediaWiki for public editing — conditions.
+  context: The trial recommends MediaWiki for the wiki layer only. If adopted, the wiki database is the record for articles (mirrored to Git), sign-up is open, and someone must patrol spam.
+  multi: false
+  options:
+    - {label: "Defer until the message form works", recommended: true}
+    - {label: "Adopt now with these conditions"}
+    - {label: "Do not use MediaWiki"}
+  status: open
+
+- id: A-006
+  asked: 2026-12-09
+  area: Review
+  question: Who checks AI drafts (osos/Q-011)? Five FAQ answers and five showcase articles are waiting.
+  multi: true
+  options:
+    - {label: "The author, for now"}
+    - {label: "Invited reviewers (named later)"}
+    - {label: "Anyone signed in; two approvals needed"}
+  status: open
+
+- id: A-007
+  asked: 2026-12-09
+  area: Q&A
+  question: How should questions be numbered?
+  context: Today general questions use one shared scope (qa/Q-17), which grows like a global number against the "find by topic, never by number" principle.
+  multi: false
+  options:
+    - {label: "Readable slugs only (no numbers shown)", recommended: true}
+    - {label: "Per topic scope (qa-science/Q-3)"}
+    - {label: "Keep qa/Q-n for now"}
+  status: open
+
+- id: A-008
+  asked: 2026-12-09
+  area: Q&A
+  question: Pol.is — use the hosted service or only self-hosted?
+  multi: false
+  options:
+    - {label: "Self-hosted only", detail: "Already running in the local trial", recommended: true}
+    - {label: "Hosted pol.is is fine"}
+  status: open
+
+- id: A-009
+  asked: 2026-12-09
+  area: Hosting
+  question: Add the public route for the MCP server? It needs one command with sudo.
+  context: "Run: sudo sh /home/al/claude/osos/deploy/add-mcp-route.sh"
+  multi: false
+  options:
+    - {label: "Done, I ran it"}
+    - {label: "Not now"}
+  status: open
+
+- id: A-010
+  asked: 2026-12-09
+  area: Finances
+  question: Hourly rate and currency for the finance ledger?
+  context: Write the answer in the note, for example "30 EUR".
+  multi: false
+  options:
+    - {label: "Leave blank for now"}
+  status: open
+
+- id: A-011
+  asked: 2026-12-10
+  area: Projects
+  question: May the agent create project repositories on Forgejo? This needs an API token.
+  context: "Plan: docs/PROJECTS-FLOW.md, way 1. On Forgejo, go to Settings > Applications and create a token with repository write access. Save it in the file /home/al/claude/osos/.forgejo-token (git-ignored; the agent never prints it)."
+  multi: false
+  options:
+    - {label: "Done, token saved", recommended: true}
+    - {label: "No, I create repositories myself"}
+  status: withdrawn
+  withdrawn_reason: "Author: not a blocker. Projects are folders in the main Git repository, opened from the dashboard (tools/new_project.py)."
+
+- id: A-012
+  asked: 2026-12-10
+  area: Projects
+  question: Open sign-up on the OSOS Forgejo, so people with an account can start projects themselves (way 2)?
+  context: This is an account setting, so the author changes it. New projects show as "unreviewed" until approved.
+  multi: false
+  options:
+    - {label: "Yes, open sign-up"}
+    - {label: "Invite-only for now", recommended: true}
+  status: withdrawn
+  withdrawn_reason: "Author: not a blocker. Projects are folders in the main Git repository, opened from the dashboard (tools/new_project.py)."
+
+- id: A-013
+  asked: 2026-12-10
+  area: Projects
+  question: Add a public route for the "open a project" form (way 3, no account needed)? This needs one sudo command, like the MCP route.
+  context: The agent writes the script (deploy/add-form-route.sh) and the author runs it. Requests are rate-limited and wait for the author's approval in this dashboard.
+  multi: false
+  options:
+    - {label: "Yes, write the script and I will run it", recommended: true}
+    - {label: "Not yet"}
+  status: withdrawn
+  withdrawn_reason: "Author: not a blocker. Projects are folders in the main Git repository, opened from the dashboard (tools/new_project.py)."

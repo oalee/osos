@@ -17,6 +17,7 @@ A project is a piece of research done in the open: its question, method, data, c
 
 - [OSOS, the platform](projects/osos/osos-overview.md): the platform studies itself. Its design, decisions and code follow the same open process as any other project.
 - [Propaganda on Twitter around Woman Life Freedom](projects/wlf-propaganda/wlf-overview.md): an analysis of propaganda on Persian Twitter, being revised from a 2023 master's thesis into a paper in the open.
+- [AI dev workbench](projects/dev-dashboard/dev-dashboard.md): open-source software that helps people use AI to build software; the agent keeps working while a person answers its questions from one dashboard.
 
 ## Proposals and ideas
 
