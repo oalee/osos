@@ -8,6 +8,7 @@
   'use strict';
   if (document.getElementById('osos-bar')) return;
   var APP = '/en/_app/';
+  var ROOT = document.documentElement.lang === 'fa' ? '/fa' : '/en';   /* the Farsi pages (H5) link to their own mirror */
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
     for (var k in (attrs || {})) { if (k === 'text') e.textContent = attrs[k]; else if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
@@ -20,9 +21,9 @@
   var input = el('input', { type: 'search', placeholder: 'Search ideas and projects', 'aria-label': 'Search ideas and projects', autocomplete: 'off', id: 'ob-q' });
   var results = el('ul', { 'class': 'ob-results', id: 'ob-results', hidden: 'hidden' });
   var themeBtn = el('button', { 'class': 'ob-btn', type: 'button', 'aria-label': 'Switch between light and dark', id: 'ob-theme', text: 'Theme' });
-  var brand = el('a', { 'class': 'ob-brand', href: '/en/', id: 'ob-brand', 'aria-label': 'OSOS, home', text: 'OSOS' });
-  var projects = el('a', { 'class': 'ob-btn', href: '/en/projects/', id: 'ob-projects', text: 'Projects' });
-  var problems = el('a', { 'class': 'ob-btn', href: '/en/problems/', id: 'ob-problems', text: 'Problems' });
+  var brand = el('a', { 'class': 'ob-brand', href: ROOT + '/', id: 'ob-brand', 'aria-label': 'OSOS, home', text: 'OSOS' });
+  var projects = el('a', { 'class': 'ob-btn', href: ROOT + '/projects/', id: 'ob-projects', text: 'Projects' });
+  var problems = el('a', { 'class': 'ob-btn', href: ROOT + '/problems/', id: 'ob-problems', text: 'Problems' });
   var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand,
     el('div', { 'class': 'ob-search', role: 'search' }, [input, results]),
     projects, problems, el('a', { 'class': 'ob-btn', href: '/explore/#/map', text: 'Map' }), themeBtn]);
@@ -64,7 +65,7 @@
   /* ---------- shell hooks: inside the shell, a hit or the logo does not reload the page ---------- */
   function openItem(id) {
     if (window.ososShell) { window.ososShell.open(id); return; }
-    location.href = '/en/#/' + (id === 'osos' ? '' : 'osos/' + id);
+    location.href = ROOT + '/#/' + (id === 'osos' ? '' : 'osos/' + id);
   }
   brand.addEventListener('click', function (e) { if (window.ososShell && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); window.ososShell.open('osos'); } });
 
@@ -175,7 +176,7 @@
         var o = h.o, body = [o.sentence || '', o.paragraph || ''].concat((o.sections || []).map(function (s) { return s.text; })).concat([o.doc || '']).join(' ');
         var sn = snippet(body, ts) || (o.sentence || '').slice(0, 140);
         shownIds[o.id] = 1;
-        results.appendChild(row('/en/#/' + (o.id === 'osos' ? '' : 'osos/' + o.id), markText(o.title, ts), markText(sn, ts), function () { close(); input.value = ''; openItem(o.id); }, KIND[o.kind] || ''));
+        results.appendChild(row(ROOT + '/#/' + (o.id === 'osos' ? '' : 'osos/' + o.id), markText(o.title, ts), markText(sn, ts), function () { close(); input.value = ''; openItem(o.id); }, KIND[o.kind] || ''));
       });
       markFirst();
     });
@@ -193,7 +194,7 @@
           if (seen[path]) return; seen[path] = 1; n++;
           var title = (d.meta && d.meta.title) || d.url;
           var ex = d.excerpt || '';
-          var href = id ? '/en/#/' + (id === 'osos' ? '' : 'osos/' + id) : d.url;
+          var href = id ? ROOT + '/#/' + (id === 'osos' ? '' : 'osos/' + id) : d.url;
           if (/<mark>/.test(ex) === false) { var s2 = snippet(d.content || '', ts); ex = s2 ? markText(s2, ts) : ex; }
           var dn = doorName(path);
           results.appendChild(row(href, markText(title, ts), ex, id ? function () { close(); input.value = ''; openItem(id); } : null, dn || (id ? 'opens in the reader' : '')));

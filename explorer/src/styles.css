@@ -334,3 +334,7 @@ details.filters { border: 0; background: none; padding: 0; margin: 0; }
 .rest-groups .btn { min-height: 40px; padding: 0.3rem 0.8rem; }
 /* narrow screens: the text list comes first, the map after it */
 @media (max-width: 599px) { .map-page:not(.overview) .map-main { display: flex; flex-direction: column; } .map-page:not(.overview) .side { order: -1; width: 100%; } }
+/* the seven doors of a project (doors.json): open ones are links, grey ones say why in their title */
+.doors { display: flex; flex-wrap: wrap; gap: 0.3rem; list-style: none; margin: 0.3rem 0; padding: 0; font-size: 0.85rem; }
+.doors a, .doors span { display: inline-block; padding: 0.05rem 0.55rem; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; color: var(--text); }
+.doors span { color: var(--muted); }

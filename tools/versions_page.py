@@ -23,10 +23,11 @@ for i, v in enumerate(vs):
              + '</li>\n')
 page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Versions of OSOS</title>
+<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>
+<link rel="stylesheet" href="/assets/osos-doors.css"><script src="/assets/osos-doors.js"></script>
 <style>
 body{{font:17px/1.55 system-ui,sans-serif;margin:0;color:#1d2330;background:#fff}}
 @media(prefers-color-scheme:dark){{body{{background:#14181f;color:#e6e9ef}}li{{border-color:#333b4a!important}}code{{background:#262d3a!important}}}}
-header{{padding:.8rem 1.2rem;border-bottom:1px solid #8884}}header a{{font-weight:700;text-decoration:none;color:inherit}}
 main{{max-width:46rem;margin:0 auto;padding:1rem 1.2rem 3rem}}ul{{list-style:none;padding:0}}
 li{{display:flex;gap:1rem;align-items:center;justify-content:space-between;border:1px solid #cfd5df;border-radius:10px;padding:.7rem 1rem;margin:.6rem 0}}
 code{{background:#eef1f5;padding:0 .3rem;border-radius:4px}}.note{{display:block;font-size:.85rem;opacity:.75}}
@@ -34,7 +35,7 @@ button,.btn{{font:inherit;padding:.5rem .9rem;border-radius:8px;border:1px solid
 a.btn{{text-decoration:none;display:inline-block}}
 .off{{font-size:.85rem;opacity:.8;max-width:16rem}}.local{{display:block;margin-top:.3rem;word-break:break-all}}
 @media(max-width:560px){{li{{flex-direction:column;align-items:stretch}}}}
-</style></head><body><header><a href="/en/">OSOS</a> &rsaquo; Versions</header><main>
+</style></head><body><main>
 <h1>Versions of the whole platform</h1>
 <p>Every build is listed. The newest few and the published ones are stored in full; older ones are not stored but can be rebuilt from Git by the author. For a stored version, pick it and the reader, the map (Explorer), the data behind it and the search all show OSOS as it was then. A bar on every page says which version you are in and takes you back to today.</p>
 <p><a class="btn" href="/en/" id="today">Stay with today's site</a></p>

@@ -2,6 +2,7 @@ import { useMemo, useState } from "preact/hooks";
 import { Data, GNode, cap, descendants } from "./data";
 import { go, href } from "./router";
 import { Badge } from "./Panel";
+import { DoorRow, useDoors } from "./doors";
 export { Badge };
 
 const ORDER = ["active", "proposal", "idea", "paused", "done"];
@@ -62,6 +63,7 @@ export function Projects({ data, params }: { data: Data; params: URLSearchParams
   const cost = params.get("cost") === "1", help = params.get("help") === "1";
   const [shown, setShown] = useState(PAGE);
   const items = useMemo(() => buildItems(data), [data]);
+  const doors = useDoors();
   const set = (patch: Record<string, string>) => { setShown(PAGE); go("/projects", { q, status, topic, kind, cost: cost ? "1" : "", help: help ? "1" : "", ...patch }, true); };
   const topicSet = useMemo(() => topic && g.nodes.has(topic) ? new Set([topic, ...descendants(g, topic, ["topic"])]) : null, [topic, g]);
   const statuses = ORDER.filter((s) => items.some((i) => i.status === s)).concat([...new Set(items.map((i) => i.status))].filter((s) => !ORDER.includes(s)));
@@ -131,9 +133,11 @@ export function Projects({ data, params }: { data: Data; params: URLSearchParams
                 <ul class="tags" aria-label="Topics">{i.chips.slice(0, 5).map((c) => <li><span>{c}</span></li>)}{i.chips.length > 5 && <li><span>+{i.chips.length - 5}</span></li>}</ul>
                 <p class="links">
                   {i.page ? <a href={i.page}>Open page</a> : <span class="muted">No page yet</span>}
+                  {doors?.projects[i.id] && <a href={doors.projects[i.id].home}>Project home</a>}
                   {i.repo && <a href={i.repo}>Git repository</a>}
                   <a href={href("/map", { focus: i.id })}>Show in map</a>
                 </p>
+                {doors?.projects[i.id] && <DoorRow p={doors.projects[i.id]} />}
               </li>
             ))}
           </ul>

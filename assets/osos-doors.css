@@ -23,6 +23,10 @@
   #osos-strip.os-open .os-sheet{display:block}
   #osos-strip .os-place{padding-left:16px}
 }
+/* Farsi pages (H5): right to left; the strip uses the Farsi face when there is one */
+html[dir=rtl] #osos-strip .os-name{margin-right:0;margin-left:6px}
+html[dir=rtl] #osos-strip .os-name:before{content:"\203a\00a0"}
+html[lang=fa] #osos-strip{font-family:Vazirmatn,system-ui,sans-serif}
 /* the strip replaces the rows "Start here / Explore / Progress ..." of the old reader on project pages */
 body.os-has-strip .osos-sub{display:none}
 @media print{#osos-strip{display:none!important}}

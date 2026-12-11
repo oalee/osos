@@ -2,6 +2,7 @@ import { useEffect, useRef } from "preact/hooks";
 import { Data, GNode, GLink, KG, KIND_PLURAL, LINK_IN, LINK_OUT, cap, descendants, kindColor, kindLabel, kindRank, shortId } from "./data";
 import { useDark } from "./theme";
 import { href } from "./router";
+import { DoorRow, useDoors } from "./doors";
 
 export function Dot({ kind }: { kind: string }) {
   return <span class="dot" style={{ background: kindColor(kind, useDark()) }} aria-hidden="true" />;
@@ -31,6 +32,8 @@ function Items({ g, ids, link, max = 40 }: { g: KG; ids: string[]; link: (id: st
 export function Panel({ data, g, node, link, isOpen, canOpen, onToggle, onClose }: Props) {
   const rec = data.records.get(node.id);
   const proj = data.projects.find((p) => p.slug === node.id);
+  const doors = useDoors();
+  const pd = node.kind === "project" ? doors?.projects[node.id] : undefined;
   const ref = useRef<HTMLElement>(null), drag = useRef<number | null>(null);
   useEffect(() => { const p = ref.current?.parentElement; if (p) p.scrollTop = 0; }, [node.id]);
   const outs = g.out.get(node.id) ?? [], inns = g.inn.get(node.id) ?? [];
@@ -116,6 +119,7 @@ export function Panel({ data, g, node, link, isOpen, canOpen, onToggle, onClose 
     body = <>
       {proj && <><h3>Goal</h3><p>{proj.goal}</p><p><Badge status={proj.status} /></p></>}
       {proj && <p class="muted small">{proj.repo_url ? <a href={proj.repo_url}>Git repository</a> : "Repository not created yet"}</p>}
+      {pd && <><h3>Doors</h3><DoorRow p={pd} /><p class="small"><a href={pd.home}>Project home</a></p></>}
       {section("Topics", pickOut("about"))}
       {section("Proposals", inns.filter((l) => l.type === "part-of").map((l) => l.from))}
       {section("Depends on", pickOut("depends-on"))}
