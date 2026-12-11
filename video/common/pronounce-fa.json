@@ -1,1 +1,117 @@
-{"MEK": "ام ای کی", "توییتر": "توئیتر"}
+{
+ "MEK": {
+  "spoken": "ام ای کی",
+  "why": "abbreviation spoken as letters",
+  "reviewed": false
+ },
+ "توییتر": {
+  "spoken": "توئیتر",
+  "why": "spelling the voice reads better",
+  "reviewed": false
+ },
+ "واژه": {
+  "spoken": "واژِه",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "فکر": {
+  "spoken": "فِکر",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "آگاهانه": {
+  "spoken": "آگاهانِه",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "لیپمن": {
+  "spoken": "لیپمَن",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "ارشاد": {
+  "spoken": "اِرشاد",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "هشتگ": {
+  "spoken": "هَشتَگ",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "شبیه": {
+  "spoken": "شَبیه",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "اشاره": {
+  "spoken": "اِشاره",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "عوض": {
+  "spoken": "عَوَض",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "کارشناسان": {
+  "spoken": "کارشِناسان",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "مهسا": {
+  "spoken": "مَهسا",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "پرچم‌تکانی": {
+  "spoken": "پَرچَم‌تَکانی",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "پرچم_تکانی": {
+  "spoken": "پَرچَم‌تَکانی",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "ادوارد": {
+  "spoken": "اِدوارد",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "کنترل": {
+  "spoken": "کُنترُل",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "پلتفرم": {
+  "spoken": "پِلَتفُرم",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "برانگیخت": {
+  "spoken": "بَرانگیخت",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "OSOS": {
+  "spoken": "او اس او اس",
+  "why": "the name is spoken as four letters",
+  "reviewed": false
+ },
+ "علم": {
+  "spoken": "عِلم",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "پژوهشگران": {
+  "spoken": "پَژوهِشگَران",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ },
+ "منبع": {
+  "spoken": "مَنبَع",
+  "why": "short vowel marks the voice otherwise guesses wrong",
+  "reviewed": false
+ }
+}

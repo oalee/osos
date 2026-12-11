@@ -373,3 +373,14 @@
     recommended: true
   - label: Not right, I need to read more (note)
   status: open
+
+- id: A-023
+  asked: '2026-12-11'
+  area: Farsi video
+  question: Listen to three Farsi voices read the same 30 seconds and pick one (2 minutes).
+  context: 'Open Try & compare, item O-017 (or the "Listen" row under Needs you on Now). Until you pick, videos use Piper ganji_adabi. Nobody has listened to these voices yet; the speech check is only a proxy.'
+  multi: false
+  options:
+    - {label: I picked one in O-017, recommended: true}
+    - {label: None is good enough (note what was wrong)}
+  status: open

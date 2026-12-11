@@ -1,0 +1,38 @@
+---
+title: "Video script (Farsi): What is OSOS?"
+lang: fa
+audience: "everyone, a child or a grandmother included"
+length: "about 30 seconds"
+status: ai-draft
+reviewed_by: none
+made_by: "AI: claude-sonnet-5-5, 2026-12-11, translated sentence by sentence from the English V0 text in docs/PLAN-2026-12-11-HOME.md section 2.7 (commit 47ca4d6; the English script file osos-0-idea-en.md was not yet committed)"
+source: docs/PLAN-2026-12-11-HOME.md
+source_commit: 47ca4d6
+questions:
+  - "«از کجا می‌دانی؟» for «how do you know?»: chose the everyday spoken form, not «چگونه می‌دانید؟»"
+  - "«پژوهشگران» for «researchers»: chose it over «محقق‌ها»"
+  - "«علم باز» and «منبع باز» for Open Science and Open Source: the usual Persian terms; the English name is spoken after it in letters"
+  - "OSOS is written in Latin letters and spoken as four letters (او اس او اس); a Persian spelling may be better"
+---
+
+# OSOS چیست؟
+
+**AI draft, not reviewed by any native speaker.** Machine translation; the status becomes `reviewed` only by a commit that names a native speaker's review and its date (docs/PLAN-2026-12-11-FARSI-VIDEO.md, F3). `_` stands for the zero-width non-joiner.
+
+## Scene 1: How do you know?
+- **Narration:** کسی به شما می_گوید: «این درست است.» شما می_پرسید: «از کجا می_دانی؟»
+- **On-screen:** از کجا می_دانی؟
+- **Visual idea:** same as the English script.
+- **Source:** docs/PLAN-2026-12-11-HOME.md
+
+## Scene 2: The work is hidden
+- **Narration:** اغلب نمی_توانید پاسخ را ببینید. نتیجه را می_بینید، اما کاری را که پشت آن است نه.
+- **On-screen:** کار پنهان است
+- **Visual idea:** same as the English script.
+- **Source:** docs/PLAN-2026-12-11-HOME.md
+
+## Scene 3: OSOS
+- **Narration:** OSOS جایی است که پژوهشگران همهٔ کار خود را نشان می_دهند. هر کس می_تواند آن را بخواند، بررسی کند و در درست کردن اشتباه_ها کمک کند. این یعنی منبع باز، علم باز.
+- **On-screen:** OSOS
+- **Visual idea:** same as the English script.
+- **Source:** docs/PLAN-2026-12-11-HOME.md

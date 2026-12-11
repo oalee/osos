@@ -29,7 +29,7 @@ def speech(text, pron=None):
     t = to_en_digits(text)
     t = re.sub(r"(\d+)(?:[.٫](\d+))?\s*[%٪]", lambda m: num_words(int(m[1])) + (" ممیز " + num_words(int(m[2])) if m[2] else "") + " درصد", t)
     t = re.sub(r"\d+", lambda m: num_words(int(m[0])), t)
-    for a, b in (pron or {}).items(): t = t.replace(a, b)
+    for a, b in (pron or {}).items(): t = t.replace(a, b["spoken"] if isinstance(b, dict) else b)   # entry: {spoken, why, reviewed} or a plain string
     return t
 def norm(s):
     s = speech(s).replace("ي", "ی").replace("ك", "ک").replace("ۀ", "ه").replace("ؤ", "و")

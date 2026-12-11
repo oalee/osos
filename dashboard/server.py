@@ -1319,6 +1319,30 @@ class Handler(BaseHTTPRequestHandler):
             if f is None:
                 return self.send_error(404)
             self._send(200, f.read_bytes(), types[f.suffix.lower()])
+        elif path.startswith("/audio/"):   # listening clips and their font (dashboard/audio/**), with Range so a player can seek
+            rel = urllib.parse.unquote(path[len("/audio/"):])
+            parts = rel.split("/")
+            f = (HERE / "audio" / rel).resolve()
+            types = {".mp3": "audio/mpeg", ".woff2": "font/woff2"}
+            if len(parts) > 3 or any(not SEG.fullmatch(x) or x in (".", "..") for x in parts) or f.suffix not in types or (HERE / "audio") not in f.parents or not f.is_file():
+                return self.send_error(404)
+            data, code, hdr = f.read_bytes(), 200, {}
+            m = re.match(r"bytes=(\d*)-(\d*)$", self.headers.get("Range") or "")
+            if m and (m[1] or m[2]):
+                n = len(data)
+                a0, b0 = (int(m[1]), min(int(m[2] or n - 1), n - 1)) if m[1] else (max(0, n - int(m[2])), n - 1)
+                if a0 > b0 or a0 >= n:
+                    return self.send_error(416)
+                data, code, hdr = data[a0:b0 + 1], 206, {"Content-Range": f"bytes {a0}-{b0}/{n}"}
+            hdr["Accept-Ranges"] = "bytes"
+            try:
+                self.send_response(code)
+                for k, v in {"Content-Type": types[f.suffix], "Cache-Control": "no-cache", "Content-Length": str(len(data)), **hdr}.items():
+                    self.send_header(k, v)
+                self.end_headers()
+                self.wfile.write(data)
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                pass
         elif path == "/sw.js":
             self.send_response(200)
             body = (HERE / "sw.js").read_bytes()

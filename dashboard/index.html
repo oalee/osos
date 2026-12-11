@@ -293,6 +293,10 @@ details.why summary{cursor:pointer;color:var(--accent);font-weight:600;font-size
 .tile.dropped{opacity:.6}
 .thumb{display:block;position:relative;aspect-ratio:16/10;background:color-mix(in srgb,var(--c,var(--todo)) 10%,var(--bg));border:0;padding:0;width:100%;cursor:zoom-in;overflow:hidden}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+@font-face{font-family:Vazirmatn;src:url(/audio/fa-voice/Vazirmatn-Regular.woff2) format("woff2");font-display:swap}
+.listen{padding:12px 14px;background:color-mix(in srgb,var(--c,var(--todo)) 10%,var(--bg))}
+.listen audio{width:100%;display:block}
+.listen .fa{direction:rtl;text-align:right;font-family:Vazirmatn,system-ui,sans-serif;font-size:1.0625rem;line-height:1.9;margin:10px 0 0}
 .thumb.none{aspect-ratio:16/6;cursor:default;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--muted);font-weight:600}
 .thumb .inuse{position:absolute;left:10px;top:10px;background:var(--done);color:var(--card);border-radius:999px;padding:3px 12px;font-size:.8125rem;font-weight:700}
 .tbody{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -834,7 +838,7 @@ function renderArch() {
   requestAnimationFrame(archLines);
 }
 
-const BY = { agent: "the agent", fable: "Fable", author: "you" };
+const BY = { agent: "the agent", fable: "Fable", author: "you", al: "you" };
 function optState(item, o) {
   const fb = (item.feedback || []).filter(f => f.option === o.id && !f.undone && f.action !== "undo");
   return fb.length ? fb[fb.length - 1].action : null;
@@ -850,7 +854,8 @@ function tile(item, o) {
   const inUse = item.current && item.current.option === o.id, st = optState(item, o), dropped = st === "drop" && !inUse;
   const shot = o.shot || o.screenshot, src = shot ? shotSrc(shot) : null;
   const badge = inUse ? h("span", { class: "inuse" }, "In use \u2014 picked by " + (BY[item.current.by] || item.current.by)) : null;
-  const thumb = src ? h("button", { type: "button", class: "thumb", "aria-label": "Enlarge screenshot of " + o.name, onclick: () => enlarge(src, o.name) }, h("img", { src, alt: "Screenshot of " + o.name, loading: "lazy" }), badge)
+  const thumb = o.noaudio ? h("div", { class: "thumb none s-todo" }, h("span", { style: "font-size:1.25rem" }, "No audio"), badge) : o.audio ? h("div", { class: "listen" }, h("div", { class: "muted small", style: "margin-bottom:6px" }, "Press play"), h("audio", { controls: true, preload: "none", src: "/" + o.audio, "aria-label": "Listen: " + o.name }), item.text_fa ? h("p", { class: "fa", dir: "rtl", lang: "fa" }, item.text_fa) : null, badge)
+    : src ? h("button", { type: "button", class: "thumb", "aria-label": "Enlarge screenshot of " + o.name, onclick: () => enlarge(src, o.name) }, h("img", { src, alt: "Screenshot of " + o.name, loading: "lazy" }), badge)
     : h("div", { class: "thumb none s-" + (o.state === "building" ? "prog" : "todo") }, h("span", { style: "font-size:1.5rem" }, o.state === "building" ? "Being built" : o.url ? "No screenshot yet" : "Not built yet"), badge);
   const btn = (label, action) => h("button", { type: "button", class: "btn small" + (st === action ? " on" : ""), "aria-pressed": String(st === action), onclick: () => sendOpt({ item: item.id, option: o.id, action: st === action ? "undo" : action }), title: st === action ? "Click again to take it back" : "" }, label);
   const fbTxt = { use: "You chose this", more: "You asked for more like this", drop: "You dropped this" }[st];
@@ -862,14 +867,14 @@ function tile(item, o) {
       (o.reason || o.why || o.sources) ? h("details", { class: "why" }, h("summary", {}, "Why?"), h("p", { style: "margin:6px 0;font-size:.8125rem" }, o.reason || o.why || ""), o.sources ? h("ul", { class: "plain small" }, [].concat(o.sources).map(x => h("li", {}, /^(https?:|doc:|docs\/)/.test(x) ? linkEl({ label: x, url: x }) : x))) : null) : null,
       fbTxt ? h("div", { class: "fb" }, fbTxt) : null,
       h("div", { class: "acts" }, o.url ? h("a", { class: "btn small", href: o.url, target: "_blank", rel: "noopener" }, "Try it \u2197") : null,
-        (inUse && item.current.by === "author" ? h("button", { type: "button", class: "btn small", title: "Go back to what was in use before", onclick: () => sendOpt({ item: item.id, option: o.id, action: "undo" }) }, "Undo pick")
-          : h("button", { type: "button", class: "btn small primary", disabled: inUse, onclick: () => sendOpt({ item: item.id, option: o.id, action: "use" }) }, inUse ? "In use" : "Use this")), btn("More like this", "more"), btn("Drop", "drop"))));
+        (inUse && (item.current.by === "author" || isMe(item.current.by)) ? h("button", { type: "button", class: "btn small", title: "Go back to what was in use before", onclick: () => sendOpt({ item: item.id, option: o.id, action: "undo" }) }, "Undo pick")
+          : h("button", { type: "button", class: "btn small primary", disabled: inUse && !(o.audio || o.noaudio), onclick: () => sendOpt({ item: item.id, option: o.id, action: "use" }) }, inUse && !(o.audio || o.noaudio) ? "In use" : "Use this")), o.audio || o.noaudio ? null : [btn("More like this", "more"), btn("Drop", "drop")])));
 }
 function tryItem(item) {
-  const ta = h("textarea", { id: "oth-" + item.id, maxlength: 5000, placeholder: "Another idea? Write it here.", "aria-label": "Other idea for " + item.title, value: state.drafts["o" + item.id] || "", oninput: e => state.drafts["o" + item.id] = e.target.value });
-  return h("section", { class: "card item", "aria-label": item.title }, h("div", { class: "row", style: "justify-content:space-between" }, h("div", {}, h("div", { class: "muted small" }, item.area || ""), h("h3", {}, item.title)), h("span", { class: "pill s-" + (item.status === "picked" ? "done" : item.status === "dropped" ? "todo" : "prog") }, item.status)),
+  const ta = h("textarea", { id: "oth-" + item.id, maxlength: 5000, placeholder: item.idea_hint ? "Note (optional): " + item.idea_hint : "Another idea? Write it here.", "aria-label": item.idea_hint ? "Note for " + item.title : "Other idea for " + item.title, value: state.drafts["o" + item.id] || "", oninput: e => state.drafts["o" + item.id] = e.target.value });
+  return h("section", { class: "card item", id: "item-" + item.id, "aria-label": item.title }, h("div", { class: "row", style: "justify-content:space-between" }, h("div", {}, h("div", { class: "muted small" }, item.area || ""), h("h3", {}, item.title)), h("span", { class: "pill s-" + (item.status === "picked" ? "done" : item.status === "dropped" ? "todo" : "prog") }, item.status)),
     h("p", { class: "goal" }, item.goal), h("p", { class: "small", style: "margin:-8px 0 12px" }, h("a", { href: "#decisions/" + item.id }, "Open as decision \u203a")), h("div", { class: "tiles" }, (item.options || []).map(o => tile(item, o))),
-    h("div", { class: "other" }, ta, h("button", { class: "btn", type: "button", onclick: () => { const note = ta.value; sendOpt({ item: item.id, action: "other", note }).then(() => { state.drafts["o" + item.id] = ""; }); } }, "Send idea")));
+    h("div", { class: "other" }, ta, h("button", { class: "btn", type: "button", onclick: () => { const note = ta.value; sendOpt({ item: item.id, action: "other", note }).then(() => { state.drafts["o" + item.id] = ""; }); } }, item.idea_hint ? "Send note" : "Send idea")));
 }
 function renderTry() {
   const v = clear($("#v-try")), items = D.options || [], nres = (D.results || []).filter(r => r.kind === "comparison").length;
@@ -1284,7 +1289,8 @@ function workingPanel() {
 function needsPanel() {
   const qs = decisionModels().filter(m => m.state === "needs" && !m.withdrawn);
   const opts = D.options || [], tryRow = h("p", { class: "small", style: "margin:8px 0 0" }, h("a", { href: "#try" }, "Try & compare: " + opts.filter(i => i.status === "exploring").length + " being explored, " + opts.length + " in all \u203a"));
-  return h("section", { class: "needs-p", "aria-label": "Needs you" }, h("h3", { class: "ph3" }, "Needs you", h("span", { class: "badge" + (qs.length ? "" : " zero") }, String(qs.length))), tryRow,
+  const listen = opts.filter(i => i.status === "exploring" && i.listen).map(i => h("p", { style: "margin:8px 0 0;font-weight:600" }, h("a", { href: "#try/" + i.id }, i.listen + " \u203a")));
+  return h("section", { class: "needs-p", "aria-label": "Needs you" }, h("h3", { class: "ph3" }, "Needs you", h("span", { class: "badge" + (qs.length ? "" : " zero") }, String(qs.length))), listen, tryRow,
     qs.length ? [decisionCard(qs[0]), qs.length > 1 ? h("div", { class: "card" }, h("ul", { class: "plain" }, qs.slice(1, 6).map(m => h("li", { class: "row", style: "justify-content:space-between" }, h("span", {}, h("span", { class: "muted small" }, m.id + " "), m.title), h("a", { class: "btn small", href: "#decisions/" + m.id }, "Open"))),
       qs.length > 6 ? h("li", { class: "muted" }, `+ ${qs.length - 6} more in Decisions`) : null)) : null] : h("p", { class: "muted" }, "No question is waiting for you."));
 }
