@@ -1199,5 +1199,285 @@
   "who": "claude-sonnet-5-5",
   "status": "done",
   "what": "Brief 1: case draws before content.json (4G 3.24->1.41 s, 3G 11.65->4.94 s)"
+ },
+ {
+  "time": "2026-12-11T15:55:05+01:00",
+  "who": "claude-opus-5-5",
+  "status": "running",
+  "what": "Editor phone branch: finish and test FIX 1 (refused save) and FIX 2 (whole-block comments)"
+ },
+ {
+  "time": "2026-12-11T16:00:06+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "what": "AI cost: subscription vs API split",
+  "ended": "2026-12-11T16:03:41+01:00"
+ },
+ {
+  "time": "2026-12-11T16:03:41+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "what": "AI cost: subscription vs API split",
+  "ended": "2026-12-11T16:04:45+01:00"
+ },
+ {
+  "time": "2026-12-11T16:04:45+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "AI cost split: subscription fee counted, token value info only; total 544.70 -> 385 EUR"
+ },
+ {
+  "time": "2026-12-11T16:05:04+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "what": "pm-editor-phone: debug whole-block quote comment 403",
+  "ended": "2026-12-11T16:07:53+01:00"
+ },
+ {
+  "time": "2026-12-11T16:05:05+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Spec: home page explanation path + dashboard Compare findability (docs/PLAN-2026-12-11-HOME.md)",
+  "ended": "2026-12-11T16:07:30+01:00"
+ },
+ {
+  "time": "2026-12-11T16:07:30+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Spec written: docs/PLAN-2026-12-11-HOME.md (home path, All parts menu, Try & compare tab)"
+ },
+ {
+  "time": "2026-12-11T16:07:53+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "what": "Home: basics path + All parts; dashboard Try & compare",
+  "ended": "2026-12-11T16:11:43+01:00"
+ },
+ {
+  "time": "2026-12-11T16:10:20+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Revise home spec: depth ladder by time budget + video series",
+  "ended": "2026-12-11T16:12:04+01:00"
+ },
+ {
+  "time": "2026-12-11T16:11:28+01:00",
+  "who": "al",
+  "status": "done",
+  "what": "chose Suggest a change in the editor for The first way for a visitor to send something"
+ },
+ {
+  "time": "2026-12-11T16:11:43+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "what": "video-explanations-farsi project",
+  "ended": "2026-12-11T16:11:44+01:00"
+ },
+ {
+  "time": "2026-12-11T16:11:44+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "All parts top-bar menu + dashboard Try & compare committed; home layout left uncommitted per new order"
+ },
+ {
+  "time": "2026-12-11T16:12:04+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Home spec revision 2: depth ladder + video series (docs/PLAN-2026-12-11-HOME.md)"
+ },
+ {
+  "time": "2026-12-11T16:12:30+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "what": "video-explanations-farsi project",
+  "ended": "2026-12-11T16:13:15+01:00"
+ },
+ {
+  "time": "2026-12-11T16:13:15+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "what": "Home depth ladder + V0",
+  "ended": "2026-12-11T16:14:17+01:00"
+ },
+ {
+  "time": "2026-12-11T16:14:17+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "video-explanations-farsi project"
+ },
+ {
+  "time": "2026-12-11T16:14:20+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "plan: Farsi video pipeline critical path",
+  "ended": "2026-12-11T16:15:13+01:00"
+ },
+ {
+  "time": "2026-12-11T16:15:13+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Spec: project deliverables test & approve (docs/PLAN-2026-12-11-DELIVERABLES.md)",
+  "ended": "2026-12-11T16:16:11+01:00"
+ },
+ {
+  "time": "2026-12-11T16:16:11+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "plan: docs/PLAN-2026-12-11-FARSI-VIDEO.md (Farsi video critical path F0-F6); found Farsi sample clips live under /variants/video/"
+ },
+ {
+  "time": "2026-12-11T16:17:36+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "what": "Farsi video F0-F2",
+  "ended": "2026-12-11T16:18:37+01:00"
+ },
+ {
+  "time": "2026-12-11T16:18:08+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Spec written: docs/PLAN-2026-12-11-DELIVERABLES.md (lifecycle, deliverables, Test & approve, project package)"
+ },
+ {
+  "time": "2026-12-11T16:18:37+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "what": "Deliverables lifecycle + Test & approve",
+  "ended": "2026-12-11T16:20:11+01:00"
+ },
+ {
+  "time": "2026-12-11T16:20:11+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "Home layout + plots committed (47ca4d6, 7d0d75c); V0-V4 stopped: write to site/projects/video-explanations/scripts/ was denied"
+ },
+ {
+  "time": "2026-12-11T16:20:59+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "spec PLAN-2026-12-11-PROJECTS.md",
+  "ended": "2026-12-11T16:23:09+01:00"
+ },
+ {
+  "time": "2026-12-11T16:22:58+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "what": "Farsi video: F0 F1 committed, F2 in progress",
+  "ended": "2026-12-11T16:25:07+01:00"
+ },
+ {
+  "time": "2026-12-11T16:23:09+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Revise home spec rev 3: landing = OSOS + five schools + how OSOS provides each",
+  "ended": "2026-12-11T16:24:05+01:00"
+ },
+ {
+  "time": "2026-12-11T16:24:05+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "spec PLAN-2026-12-11-PROJECTS.md committed"
+ },
+ {
+  "time": "2026-12-11T16:25:06+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Home spec revision 3: five schools landing, plots, video series (docs/PLAN-2026-12-11-HOME.md)"
+ },
+ {
+  "time": "2026-12-11T16:25:07+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "what": "P4: one cost number everywhere",
+  "ended": "2026-12-11T16:25:46+01:00"
+ },
+ {
+  "time": "2026-12-11T16:25:46+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "pm-editor-phone: whole-block comment fixed, all suites pass, committed"
+ },
+ {
+  "time": "2026-12-11T16:26:05+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "re-review pm-editor-phone after dbfdaea: serializer switch, sweeps, live tests",
+  "ended": "2026-12-11T16:30:36+01:00"
+ },
+ {
+  "time": "2026-12-11T16:28:27+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "Farsi video F0-F2 built (V0-fa trial CER 4.4%); F1 ready to test; listening needs workbench restart"
+ },
+ {
+  "time": "2026-12-11T16:29:23+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "P4: one cost number; finances page needs full reader build"
+ },
+ {
+  "time": "2026-12-11T16:30:36+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "audit hard-coding, write PLAN-2026-12-11-DYNAMIC.md",
+  "ended": "2026-12-11T16:31:44+01:00"
+ },
+ {
+  "time": "2026-12-11T16:30:42+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "Home rung 1 five schools, V0+V1 videos, plots tooltips committed"
+ },
+ {
+  "time": "2026-12-11T16:31:44+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "fast pre-publish review",
+  "ended": "2026-12-11T16:33:03+01:00"
+ },
+ {
+  "time": "2026-12-11T16:33:03+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Spec: full depth ladder section + decide the depth-levels project",
+  "ended": "2026-12-11T16:34:19+01:00"
+ },
+ {
+  "time": "2026-12-11T16:34:19+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "pre-publish review: PUBLISH; fixed local test link on Farsi project page (1cc9986); notes in dev/handoff/prepublish-2026-12-11.md"
+ },
+ {
+  "time": "2026-12-11T16:34:27+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "Farsi V0 and V1 rendered from English cards, both pass check; F4 ready (local)"
+ },
+ {
+  "time": "2026-12-11T16:34:31+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "PLAN-2026-12-11-DYNAMIC.md and DESIGN 2a committed (audit of hard-coding, id rule, migration M0-M7)"
+ },
+ {
+  "time": "2026-12-11T16:35:00+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "what": "M0 hard-coding ratchet",
+  "ended": "2026-12-11T16:35:25+01:00"
+ },
+ {
+  "time": "2026-12-11T16:35:08+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Spec section 7 (full ladder, project-page ladder) and project levels-of-depth created"
+ },
+ {
+  "time": "2026-12-11T16:35:25+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "M0 hard-coding ratchet"
  }
 ]

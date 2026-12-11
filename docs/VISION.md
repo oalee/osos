@@ -91,7 +91,7 @@ flowchart TB
 | 3 Consultation | open at every step; blocks only if the proposal says `consultation.blocking: true` |
 | 4 Funding | `funding:` list in the proposal; public pledges, no payment processing |
 | 5 Delivery | `deliverables.yml`, status `building`, then `ready` with evidence and test steps |
-| 6 Verification | a person tries it (dashboard: Results, Test & approve) |
+| 6 Verification | a person tries it (the project page, section Deliverables; on the local preview Approve / Request changes) |
 | 7 Approve or changes requested | `approved`, or `sent_back` with a note, back to step 5 |
 | 8 Done | every deliverable approved; a person may set the project to `done` |
 

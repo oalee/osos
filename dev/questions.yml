@@ -3,6 +3,7 @@
 #         status (open | decided | answered | withdrawn), answer {choice: [labels], note, date}
 #         decided = decided for the author by Fable (decision {choice, by, reason, date}); the author can still answer, and an answer overrides the decision.
 # The coordinator reads answered items at the start of each work cycle and acts on them.
+
 - id: A-001
   asked: '2026-12-10'
   area: Projects
@@ -10,21 +11,16 @@
   context: The author said "all should be possible". The proposed default is that all three ways exist and differ only in who must approve.
   multi: true
   options:
-  - label: Anyone, no account; author approves
-    detail: Short form on the site; after approval the Git repository and page are created automatically
-    recommended: true
-  - label: Anyone with a Git account, no approval
-    detail: Sign up on the OSOS Forgejo and create a project; it appears on the site at once, marked unreviewed
-  - label: Author, directly
-    detail: One button or command
+    - {label: 'Anyone, no account; author approves', detail: Short form on the site; after approval the Git repository and page are created automatically, recommended: true}
+    - {label: 'Anyone with a Git account, no approval', detail: 'Sign up on the OSOS Forgejo and create a project; it appears on the site at once, marked unreviewed'}
+    - {label: 'Author, directly', detail: One button or command}
   status: decided
   decision:
-    choice:
-    - Author, directly
-    - Anyone, no account; author approves
+    choice: ['Author, directly', 'Anyone, no account; author approves']
     by: fable
     reason: A project is a folder in the main Git repository (tools/new_project.py and the dashboard button), so the author can open one today with no account. The no-account request form follows as soon as the public message form exists (A-004); the Git-account way is dropped.
     date: '2026-12-10'
+
 - id: A-002
   asked: '2026-12-10'
   area: Editors
@@ -32,22 +28,17 @@
   context: Overleaf Community Edition, Docmost and Nextcloud are already installed in the editor trial (http://127.0.0.1:8099).
   multi: false
   options:
-  - label: Overleaf + Docmost
-    detail: Overleaf for LaTeX and source-view writers; Docmost (rich text with comments) for everyone else; Git sync written for both
-    recommended: true
-  - label: Overleaf + Nextcloud
-    detail: Closer to Word and Google Docs, but heavier to run and harder to keep in Git
-  - label: Decide after trying both
-    detail: Links to try both before anything goes public
-  - label: Two built-in editors on the Git files
-    detail: Source view with live preview and rich-text view on the same Markdown files; every save is a Git commit; no sync layer (added by Fable, 2026-12-10)
+    - {label: Overleaf + Docmost, detail: Overleaf for LaTeX and source-view writers; Docmost (rich text with comments) for everyone else; Git sync written for both, recommended: true}
+    - {label: Overleaf + Nextcloud, detail: 'Closer to Word and Google Docs, but heavier to run and harder to keep in Git'}
+    - {label: Decide after trying both, detail: Links to try both before anything goes public}
+    - {label: Two built-in editors on the Git files, detail: 'Source view with live preview and rich-text view on the same Markdown files; every save is a Git commit; no sync layer (added by Fable, 2026-12-10)'}
   status: decided
   decision:
-    choice:
-    - Two built-in editors on the Git files
+    choice: [Two built-in editors on the Git files]
     by: fable
     reason: 'The trial showed Overleaf CE has no comments, no track changes and no Git bridge, and Docmost has no Git path, so ''Overleaf + Docmost'' means writing two sync layers. Build two thin editors on the same Markdown files instead: a source view with live preview (Overleaf-like) and a rich-text view (Google-Docs-like), each save a Git commit; local first, Overleaf stays an option for LaTeX papers later.'
     date: '2026-12-10'
+
 - id: A-003
   asked: '2026-12-09'
   area: Privacy
@@ -55,34 +46,31 @@
   context: Writing style can identify a person; relevant for Iran-related research.
   multi: false
   options:
-  - label: Typo-corrected version
-    detail: Same meaning, normalised spelling and style
-    recommended: true
-  - label: Keep exact words
-  - label: Stop publishing it
+    - {label: Typo-corrected version, detail: 'Same meaning, normalised spelling and style', recommended: true}
+    - {label: Keep exact words}
+    - {label: Stop publishing it}
   status: decided
   decision:
-    choice:
-    - Typo-corrected version
+    choice: [Typo-corrected version]
     by: fable
     reason: Writing style can identify a person and the Iran-related work is public; the corrected log keeps the meaning. The exact words remain in old commits of the public Git record, and removing them from history stays an author action.
     date: '2026-12-10'
+
 - id: A-004
   asked: '2026-12-09'
   area: Public editing
   question: Before public wiki editing, start with a moderated message form (anyone sends a question or idea, a person approves)?
   multi: false
   options:
-  - label: Yes, message form first
-    recommended: true
-  - label: No, go straight to wiki editing
+    - {label: 'Yes, message form first', recommended: true}
+    - {label: 'No, go straight to wiki editing'}
   status: decided
   decision:
-    choice:
-    - Yes, message form first
+    choice: ['Yes, message form first']
     by: fable
     reason: It is the smallest working write path and ends the 'not open yet' pages. Messages go to a private, git-ignored queue shown in the dashboard and are never published without approval; rate-limited.
     date: '2026-12-10'
+
 - id: A-005
   asked: '2026-12-09'
   area: Public editing
@@ -90,33 +78,32 @@
   context: The trial recommends MediaWiki for the wiki layer only. If adopted, the wiki database is the record for articles (mirrored to Git), sign-up is open, and someone must patrol spam.
   multi: false
   options:
-  - label: Defer until the message form works
-    recommended: true
-  - label: Adopt now with these conditions
-  - label: Do not use MediaWiki
+    - {label: Defer until the message form works, recommended: true}
+    - {label: Adopt now with these conditions}
+    - {label: Do not use MediaWiki}
   status: decided
   decision:
-    choice:
-    - Defer until the message form works
+    choice: [Defer until the message form works]
     by: fable
     reason: A third system for one maintainer is not justified before any outside person has tried to write; articles stay as Markdown in Git, edited with the built-in editors (A-002).
     date: '2026-12-10'
+
 - id: A-006
   asked: '2026-12-09'
   area: Review
   question: Who checks AI drafts (osos/Q-011)? Five FAQ answers and five showcase articles are waiting.
   multi: true
   options:
-  - label: The author, for now
-  - label: Invited reviewers (named later)
-  - label: Anyone signed in; two approvals needed
+    - {label: 'The author, for now'}
+    - {label: Invited reviewers (named later)}
+    - {label: Anyone signed in; two approvals needed}
   status: decided
   decision:
-    choice:
-    - The author, for now
+    choice: ['The author, for now']
     by: fable
     reason: There are no accounts and no named reviewers yet. The dashboard gets a review queue with one 'checked' button per item so the ten waiting drafts can be cleared in one sitting.
     date: '2026-12-10'
+
 - id: A-007
   asked: '2026-12-09'
   area: Q&A
@@ -124,34 +111,31 @@
   context: Today general questions use one shared scope (qa/Q-17), which grows like a global number against the "find by topic, never by number" principle.
   multi: false
   options:
-  - label: Readable slugs only (no numbers shown)
-    recommended: true
-  - label: Per topic scope (qa-science/Q-3)
-  - label: Keep qa/Q-n for now
+    - {label: Readable slugs only (no numbers shown), recommended: true}
+    - {label: Per topic scope (qa-science/Q-3)}
+    - {label: Keep qa/Q-n for now}
   status: decided
   decision:
-    choice:
-    - Readable slugs only (no numbers shown)
+    choice: [Readable slugs only (no numbers shown)]
     by: fable
     reason: It follows 'find by topic, never by number'. Existing qa/Q-n addresses keep working as redirects.
     date: '2026-12-10'
+
 - id: A-008
   asked: '2026-12-09'
   area: Q&A
   question: Pol.is — use the hosted service or only self-hosted?
   multi: false
   options:
-  - label: Self-hosted only
-    detail: Already running in the local trial
-    recommended: true
-  - label: Hosted pol.is is fine
+    - {label: Self-hosted only, detail: Already running in the local trial, recommended: true}
+    - {label: Hosted pol.is is fine}
   status: decided
   decision:
-    choice:
-    - Self-hosted only
+    choice: [Self-hosted only]
     by: fable
     reason: Votes and opinions on Iran-related topics must not go to an outside service; the self-hosted trial already runs.
     date: '2026-12-10'
+
 - id: A-009
   asked: '2026-12-09'
   area: Hosting
@@ -159,17 +143,15 @@
   context: 'Run: sudo sh /home/al/claude/osos/deploy/add-mcp-route.sh'
   multi: false
   options:
-  - label: Public /mcp without sudo
-    detail: The new site server forwards /mcp to the MCP container; read-only, already-public data
-    recommended: true
-  - label: Keep MCP local only
+    - {label: Public /mcp without sudo, detail: 'The new site server forwards /mcp to the MCP container; read-only, already-public data', recommended: true}
+    - {label: Keep MCP local only}
   status: decided
   decision:
-    choice:
-    - Public /mcp without sudo
+    choice: [Public /mcp without sudo]
     by: 'coordinator (author: never block)'
     reason: Read-only access to data that is already public; no sudo or Caddy change needed.
     date: '2026-12-10'
+
 - id: A-010
   asked: '2026-12-09'
   area: Finances
@@ -177,15 +159,15 @@
   context: Write the answer in the note, for example "30 EUR".
   multi: false
   options:
-  - label: Leave blank for now
+    - {label: Leave blank for now}
   status: withdrawn
   decision:
-    choice:
-    - Leave blank for now
+    choice: [Leave blank for now]
     by: fable
     reason: 'Way around: the ledger shows hours only, with the rate marked ''not stated'', until the author writes a rate in the note.'
     date: '2026-12-10'
   withdrawn_reason: Merged into A-014 (all finance numbers).
+
 - id: A-011
   asked: '2026-12-10'
   area: Projects
@@ -193,11 +175,11 @@
   context: 'Plan: docs/PROJECTS-FLOW.md, way 1. On Forgejo, go to Settings > Applications and create a token with repository write access. Save it in the file /home/al/claude/osos/.forgejo-token (git-ignored; the agent never prints it).'
   multi: false
   options:
-  - label: Done, token saved
-    recommended: true
-  - label: No, I create repositories myself
+    - {label: 'Done, token saved', recommended: true}
+    - {label: 'No, I create repositories myself'}
   status: withdrawn
   withdrawn_reason: 'Author: not a blocker. Projects are folders in the main Git repository, opened from the dashboard (tools/new_project.py).'
+
 - id: A-012
   asked: '2026-12-10'
   area: Projects
@@ -205,11 +187,11 @@
   context: This is an account setting, so the author changes it. New projects show as "unreviewed" until approved.
   multi: false
   options:
-  - label: Yes, open sign-up
-  - label: Invite-only for now
-    recommended: true
+    - {label: 'Yes, open sign-up'}
+    - {label: Invite-only for now, recommended: true}
   status: withdrawn
   withdrawn_reason: 'Author: not a blocker. Projects are folders in the main Git repository, opened from the dashboard (tools/new_project.py).'
+
 - id: A-013
   asked: '2026-12-10'
   area: Projects
@@ -217,11 +199,11 @@
   context: The agent writes the script (deploy/add-form-route.sh) and the author runs it. Requests are rate-limited and wait for the author's approval in this dashboard.
   multi: false
   options:
-  - label: Yes, write the script and I will run it
-    recommended: true
-  - label: Not yet
+    - {label: 'Yes, write the script and I will run it', recommended: true}
+    - {label: Not yet}
   status: withdrawn
   withdrawn_reason: 'Author: not a blocker. Projects are folders in the main Git repository, opened from the dashboard (tools/new_project.py).'
+
 - id: A-014
   asked: '2026-12-10'
   area: Finances
@@ -229,31 +211,30 @@
   context: Shown publicly per project. Anything you leave out shows as "not given yet", never guessed. Hours are taken from the work log and marked as estimates until you confirm them.
   multi: false
   options:
-  - label: Numbers in the note
-  - label: Show hours only, no money yet
+    - {label: Numbers in the note}
+    - {label: 'Show hours only, no money yet'}
   status: answered
   answer:
-    choice:
-    - Numbers in the note
+    choice: [Numbers in the note]
     note: 5600 per month for a 40 h/week contract; role R&D (author, in chat 2026-12-10). Currency assumed EUR until confirmed. Subscription and server costs not given yet.
     date: '2026-12-10'
+
 - id: A-015
   asked: '2026-12-10'
   area: Finances
   question: Which currency is the 5600 per month contract in?
   multi: false
   options:
-  - label: EUR
-    recommended: true
-  - label: USD
-  - label: Other (write in the note)
+    - {label: EUR, recommended: true}
+    - {label: USD}
+    - {label: Other (write in the note)}
   status: decided
   decision:
-    choice:
-    - EUR
+    choice: [EUR]
     by: coordinator
     reason: Assumed; shown on the finances page as "currency assumed EUR (to be confirmed)".
     date: '2026-12-10'
+
 - id: A-016
   asked: '2026-12-10'
   area: Writing
@@ -261,29 +242,23 @@
   context: 'The safety check on the agent blocked this as a risky public write path, so it needs your explicit yes. Plan: invite-link login only; reviewers can only comment and suggest; every save is a local commit with the name; nothing is published without the privacy check; rate limits.'
   multi: false
   options:
-  - label: Yes, put it online with invite links
-    recommended: true
-  - label: Keep it local for now
+    - {label: 'Yes, put it online with invite links', recommended: true}
+    - {label: Keep it local for now}
   status: decided
   answer:
-    choice:
-    - Yes, put it online with invite links
+    choice: ['Yes, put it online with invite links']
     note: From chat, after the dashboard answer. The dashboard answer said keep it local; the newer chat message asks for online collaboration.
     by: author
     date: '2026-12-10'
   decision:
-    choice:
-    - Yes, put it online with invite links
+    choice: ['Yes, put it online with invite links']
     by: author
     reason: 'Yes (author, 2026-12-10): an Overleaf-like online editor for the author and supervisor: see who is editing, comments with replies and resolve, suggestions to accept or reject; several connected ways in; design from use cases first.'
     date: '2026-12-10'
   history:
-  - date: 2026-12-10 21:39
-    by: author
-    change: 'answered in the dashboard: Keep it local for now'
-  - date: '2026-12-10'
-    by: author
-    change: 'in chat, later: wants Overleaf-like online collaboration with the supervisor; design from use cases first. Build waits for the UX design.'
+    - {date: '2026-12-10 21:39', by: author, change: 'answered in the dashboard: Keep it local for now'}
+    - {date: '2026-12-10', by: author, change: 'in chat, later: wants Overleaf-like online collaboration with the supervisor; design from use cases first. Build waits for the UX design.'}
+
 - id: A-017
   asked: '2026-12-10'
   area: Writing
@@ -291,16 +266,16 @@
   context: The paper repository is public. Until you answer, comments and threads stay private (not pushed); only text you accept goes public. Work is not blocked.
   multi: false
   options:
-  - label: Private until she agrees on her invite page
-    recommended: true
-  - label: Always private
-  - label: Public, she agrees on the invite page
+    - {label: Private until she agrees on her invite page, recommended: true}
+    - {label: Always private}
+    - {label: 'Public, she agrees on the invite page'}
   status: answered
   answer:
     choice: []
     note: public but anaonymized username that is conencted securily to her account (no one can know), and becomes public when its published
     by: author
     date: 2026-12-11 09:05
+
 - id: A-018
   asked: '2026-12-11'
   area: Public site
@@ -308,15 +283,15 @@
   context: 'Built and tested locally: rate limit, no account, no stored addresses, approve/discard queue in this dashboard. Live it now says "Writing to the author opens soon." Fable: the case is not ready for the phone test (T7) without it.'
   multi: false
   options:
-  - label: Yes, switch it on
-    recommended: true
-  - label: Not yet
+    - {label: 'Yes, switch it on', recommended: true}
+    - {label: Not yet}
   status: answered
   answer:
     choice: []
     note: simulate user creation with guest users for now (Random name)
     by: author
     date: 2026-12-11 09:04
+
 - id: A-019
   asked: '2026-12-11'
   area: Writing
@@ -324,14 +299,12 @@
   context: Now "Author" and "Supervisor". New links are made and the old ones revoked when you answer. The links themselves are only in editor/invites.local.txt on this computer.
   multi: false
   options:
-  - label: Use the names in my note
-    recommended: true
-  - label: Keep "Author" and "Supervisor"
+    - {label: Use the names in my note, recommended: true}
+    - {label: Keep "Author" and "Supervisor"}
   status: withdrawn
   history:
-  - date: '2026-12-11'
-    by: author
-    change: 'replaced in chat: everyone in the writing platform gets a random pseudonym (double-blind) until the paper is published; guest users with random names for now'
+    - {date: '2026-12-11', by: author, change: 'replaced in chat: everyone in the writing platform gets a random pseudonym (double-blind) until the paper is published; guest users with random names for now'}
+
 - id: A-020
   asked: '2026-12-11'
   area: Paper
@@ -339,16 +312,16 @@
   context: The case page and the video say "of users"; the paper says "of the dataset". The paper should say which.
   multi: false
   options:
-  - label: Of users
-  - label: Of tweets
-  - label: Something else (note)
+    - {label: Of users}
+    - {label: Of tweets}
+    - {label: Something else (note)}
   status: answered
   answer:
-    choice:
-    - Something else (note)
+    choice: [Something else (note)]
     note: ''
     by: author
     date: 2026-12-11 09:05
+
 - id: A-021
   asked: '2026-12-11'
   area: Democratic layer
@@ -356,31 +329,48 @@
   context: 'Option C of the vTaiwan design: a problem enters the process only with a named owner and an answer date, and the answer is one of four outcomes (adopt, partly adopt, set aside, reject). The page now says the owner is not confirmed and the date is "not set yet"; nothing is promised in your name. Write the date (for example 2027-01-31) in the note.'
   multi: false
   options:
-  - label: Yes, I am the owner; the date is in my note
-    recommended: true
-  - label: Yes, I am the owner, but no date yet
-  - label: Someone else (name in the note)
-  status: open
+    - {label: 'Yes, I am the owner; the date is in my note', recommended: true}
+    - {label: 'Yes, I am the owner, but no date yet'}
+    - {label: Someone else (name in the note)}
+  status: answered
+  answer:
+    choice: []
+    note: problem online propaganda and public manipulation exits and people dont' undresand it? I think also connects with bugs of democracy (propaganda)
+    by: al
+    date: 2026-12-11 15:56
+    at: '2026-12-11T15:56:55+01:00'
+
 - id: A-022
   asked: '2026-12-11'
   area: Review
   question: I read the WLF case against the paper with the review sheet (python3 tools/review_sheet.py wlf-propaganda, then open dev/review/wlf-propaganda.html). Is it right?
-  context: 'The sheet puts each case sentence beside the paper paragraph it cites (19 rows, about 950 words; about ten minutes). 8 rows are marked "cannot be judged from the two sentences" and say what is missing (for example 4.1% "of users" vs "of the dataset", which is A-020). Your answer does not flip the page to "Checked by a person" for the whole case; rows you mark wrong get fixed or hedged first.'
+  context: The sheet puts each case sentence beside the paper paragraph it cites (19 rows, about 950 words; about ten minutes). 8 rows are marked "cannot be judged from the two sentences" and say what is missing (for example 4.1% "of users" vs "of the dataset", which is A-020). Your answer does not flip the page to "Checked by a person" for the whole case; rows you mark wrong get fixed or hedged first.
   multi: false
   options:
-  - label: All right as it stands
-  - label: All right except the rows in my note
-    recommended: true
-  - label: Not right, I need to read more (note)
-  status: open
+    - {label: All right as it stands}
+    - {label: All right except the rows in my note, recommended: true}
+    - {label: 'Not right, I need to read more (note)'}
+  status: answered
+  answer:
+    choice: [All right as it stands]
+    note: ''
+    by: al
+    date: 2026-12-11 15:57
+    at: '2026-12-11T15:57:17+01:00'
 
 - id: A-023
   asked: '2026-12-11'
   area: Farsi video
   question: Listen to three Farsi voices read the same 30 seconds and pick one (2 minutes).
-  context: 'Open Try & compare, item O-017 (or the "Listen" row under Needs you on Now). Until you pick, videos use Piper ganji_adabi. Nobody has listened to these voices yet; the speech check is only a proxy.'
+  context: Open Try & compare, item O-017 (or the "Listen" row under Needs you on Now). Until you pick, videos use Piper ganji_adabi. Nobody has listened to these voices yet; the speech check is only a proxy.
   multi: false
   options:
     - {label: I picked one in O-017, recommended: true}
     - {label: None is good enough (note what was wrong)}
-  status: open
+  status: answered
+  answer:
+    choice: []
+    note: do more reaserach to find more options, for now select one, but it should be changable later based on A/B testing or community descion
+    by: al
+    date: 2026-12-11 16:29
+    at: '2026-12-11T16:29:37+01:00'

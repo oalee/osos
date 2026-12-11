@@ -238,7 +238,7 @@ Spec: `docs/PLAN-2026-12-11-DELIVERABLES.md`. Added, nothing else changed.
 
 **The project package** (checked by `tools/check_project.py <slug>`): home `<slug>.md`; proposal `<slug>-proposal.md` (`answers`, `proposer`, `funding`, `consultation`); explanations `-idea`, `-1min`, `-explanation`, `-details`; records `-records.md`; `references.bib`; `deliverables.yml`; `site/finances/<slug>.yml`; `provenance.yml`. A missing part is a file with `placeholder: true` and the line "Not written yet."; nothing is invented to pass the check. Accepted `answers` refs: `problem/<id>`, `<scope>/P-nnn` of kind problem, `story/S-nn`, `goal/<n>`; a record of kind issue is not accepted.
 
-**Dashboard.** Results has a first segment "Test & approve" (`#results/test`), Now has a panel above "To review". Config key `project_deliverables`. `POST /api/deliverable {project, id, verdict: approve|sendback, note}`; approve only for a `ready` item.
+**Where Test & approve lives (author, 2026-12-11: "should be in the process").** On the platform, in the section Deliverables of `/en/projects/<slug>/` (static HTML built from `deliverables.yml` by `tools/deliverables.py build`): status, Meets, criterion, Test it with steps and minutes, evidence. Everyone reads it; the buttons (Approve, Request changes with a note, Undo) appear only on the local preview (127.0.0.1) and call the localhost endpoint of the dev workbench, `POST /api/deliverable {project, id, verdict: approve|sendback, note}` and `/api/deliverable/undo`, which checks the verifier role (`deliverable_verifier()`; config key `project_deliverables`) and allows CORS only from the preview origin. The live site never shows the buttons. The dev dashboard has no Test & approve tab, only one row on Now.
 
 ## 12. Infrastructure
 

@@ -65,7 +65,7 @@ p2,7 Projects,Open a project: site discovers project repositories by topic (way 
 p3,7 Projects,Open a project: no-account form with approval in the dashboard (way 3),Paused,public form later; dashboard approval
 p4,7 Projects,Open in editor: Overleaf-like and Google-Docs-like editors on the same Git,Paused,needs editor pick (A-002)
 p5,7 Projects,AI dev workbench as its own open-source project,Paused,dashboard overview/architecture/roadmap/tickets/questions being built
-u9,6 UX,Map overview shows what the site has; more detail inside each idea,Paused,author feedback 2026-12-10
+u9,6 UX,Map overview shows what the site has; more detail inside each idea,To do,author feedback 2026-12-10
 j1,8 WLF thread,Public finances per project: ledger + page + dashboard,In progress,needs author numbers (A-014); hours from work log as estimates
 j2,8 WLF thread,Thread page: problem → proposal → video → prerequisites → paper → next proposal,To do,docs/JOURNEY-WLF.md
 j3,8 WLF thread,"Problems page: raise a problem, me too, discussion, proposals",To do,"Plan 2026-12-11 stream C: one problem end to end, option C (written rounds), local queue until A-018"

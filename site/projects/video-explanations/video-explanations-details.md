@@ -33,13 +33,13 @@ Months are counted from the project start (M0). The start date is not set.
 <!-- deliverables:table -->
 | ID | Deliverable | Acceptance criterion | Due | Meets | Status |
 |---|---|---|---|---|---|
-| D1 | Test set and rubric | 3 sources in 2 languages with checked key-claim lists; rubric with the 8 criteria above and a scoring scale; published in Git | M1 | not linked yet | Planned |
-| D2 | Open pipeline code | At least 3 pipelines (target 5) in `osos/video-explanations` under an OSI licence; a person other than the author makes a video from the README in under 30 minutes | M2 | not linked yet | Planned |
-| D3 | Contribution guide for outside pipelines | Explains how to submit a pipeline or a hand-made video and how it is credited ([Q-014](../../decisions.md#q-014)) | M2 | not linked yet | Planned |
-| D4 | Video set | Each pipeline × 3 sources × 2 languages; every video 60 to 90 s with captions, transcript and a provenance file | M3 | not linked yet | Planned |
-| D5 | Accuracy and cost report | Sentence-level accuracy and measured cost and time per finished minute for every pipeline, compared with this estimate | M3 | not linked yet | Planned |
-| D6 | Learning pilot | Plan published before data; at least 30 participants for English and, if recruitable, 15 for Farsi; results published including null results | M5 | not linked yet | Planned |
-| D7 | Recommendation | A decision record naming the pipeline OSOS uses by default, with its claims and counter-claims; full report under CC-BY 4.0 | M6 | not linked yet | Planned |
+| D1 | Test set and rubric | 3 sources in 2 languages with checked key-claim lists; rubric with the 8 criteria above and a scoring scale; published in Git | M1 | Education (narrated video explanations) | Planned |
+| D2 | Open pipeline code | At least 3 pipelines (target 5) in `osos/video-explanations` under an OSI licence; a person other than the author makes a video from the README in under 30 minutes | M2 | Education (narrated video explanations) | Planned |
+| D3 | Contribution guide for outside pipelines | Explains how to submit a pipeline or a hand-made video and how it is credited ([Q-014](../../decisions.md#q-014)) | M2 | Education (narrated video explanations) | Planned |
+| D4 | Video set | Each pipeline × 3 sources × 2 languages; every video 60 to 90 s with captions, transcript and a provenance file | M3 | Education (narrated video explanations) | Planned |
+| D5 | Accuracy and cost report | Sentence-level accuracy and measured cost and time per finished minute for every pipeline, compared with this estimate | M3 | Education (narrated video explanations) | Planned |
+| D6 | Learning pilot | Plan published before data; at least 30 participants for English and, if recruitable, 15 for Farsi; results published including null results | M5 | Education (narrated video explanations) | Planned |
+| D7 | Recommendation | A decision record naming the pipeline OSOS uses by default, with its claims and counter-claims; full report under CC-BY 4.0 | M6 | Education (narrated video explanations) | Planned |
 
 0 of 7 approved by a person.
 <!-- /deliverables -->

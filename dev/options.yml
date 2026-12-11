@@ -9,681 +9,466 @@
   title: The core experience, from landing to editing
   goal: A visitor learns what OSOS is, understands one idea with more depth on request, sees what it connects to, opens a project and changes a sentence.
   status: dropped
-  current:
-    option: side-by-side
-    by: fable
-    reason: 'Mix. A is the base: it is the only one that reads well on a phone and keeps your place. Take from C the Read / Edit / History tabs and the file path on each column; take from B only the small map, as the picture inside ''Connected ideas''. B''s map is not a home page and C''s Edit and History are stubs.'
+  current: {option: side-by-side, by: fable, reason: 'Mix. A is the base: it is the only one that reads well on a phone and keeps your place. Take from C the Read / Edit / History tabs and the file path on each column; take from B only the small map, as the picture inside ''Connected ideas''. B''s map is not a home page and C''s Edit and History are stubs.'}
   options:
-  - id: side-by-side
-    name: A. Side by side
-    summary: A short article on the left; anything deeper (more detail, sources, connected ideas, projects) opens in a column beside it. The row of columns is your trail.
-    pros:
-    - Depth only on request
-    - Works from a shared link to one idea
-    - No hand-written steps
-    - Reuses existing texts
-    cons:
-    - Columns need care on a phone
-    - Small map only
-    state: ready
-    url: https://ososcience.duckdns.org/variants/a/
-    screenshot: variant-a-desktop-light-paper.png
-  - id: map-of-what-is-here
-    name: B. The map of what is here
-    summary: The home is a small map of the projects and the topics that have an article (15 to 25 nodes). A click opens a card that can grow into the article.
-    pros:
-    - Shows connections first
-    - Honest about what exists
-    - Mostly reuses the Explorer
-    cons:
-    - Weak for long reading
-    - Map is harder on a phone and with a screen reader
-    state: ready
-    url: https://ososcience.duckdns.org/variants/b/
-    screenshot: variant-b-desktop.png
-  - id: workbench
-    name: C. The workbench
-    summary: A list of what is being worked on now. Every idea and project part is a document with three tabs, Read, Edit and History, and a Source or Rich text switch.
-    pros:
-    - Opening and editing a project is the main thing
-    - Familiar to people who know GitHub or Google Docs
-    cons:
-    - No map
-    - Less inviting for a first-time reader
-    state: ready
-    url: https://ososcience.duckdns.org/variants/c/
-    screenshot: variant-c-desktop.png
+    - id: side-by-side
+      name: A. Side by side
+      summary: A short article on the left; anything deeper (more detail, sources, connected ideas, projects) opens in a column beside it. The row of columns is your trail.
+      pros: [Depth only on request, Works from a shared link to one idea, No hand-written steps, Reuses existing texts]
+      cons: [Columns need care on a phone, Small map only]
+      state: ready
+      url: https://ososcience.duckdns.org/variants/a/
+      screenshot: variant-a-desktop-light-paper.png
+    - id: map-of-what-is-here
+      name: B. The map of what is here
+      summary: The home is a small map of the projects and the topics that have an article (15 to 25 nodes). A click opens a card that can grow into the article.
+      pros: [Shows connections first, Honest about what exists, Mostly reuses the Explorer]
+      cons: [Weak for long reading, Map is harder on a phone and with a screen reader]
+      state: ready
+      url: https://ososcience.duckdns.org/variants/b/
+      screenshot: variant-b-desktop.png
+    - id: workbench
+      name: C. The workbench
+      summary: A list of what is being worked on now. Every idea and project part is a document with three tabs, Read, Edit and History, and a Source or Rich text switch.
+      pros: [Opening and editing a project is the main thing, Familiar to people who know GitHub or Google Docs]
+      cons: [No map, Less inviting for a first-time reader]
+      state: ready
+      url: https://ososcience.duckdns.org/variants/c/
+      screenshot: variant-c-desktop.png
   note: closed by docs/CORE-EXPERIENCE.md
+
 - id: O-002
   area: Editors
   title: Writing in your preferred editor on the same Git data
   goal: A technical writer and a social scientist edit the same file, each in a familiar editor, and every save is a Git commit.
   status: picked
-  current:
-    option: built-in-pair
-    by: author
+  current: {option: built-in-pair, by: author}
   options:
-  - id: built-in-pair
-    name: Two built-in editors on the Markdown files
-    summary: A source view with live preview (Overleaf-like) and a rich-text view (Google-Docs-like) in the dashboard, both on the same file.
-    pros:
-    - No sync layer
-    - Works today on project folders
-    - One switch between the two
-    cons:
-    - No live typing together at first
-    - Rich text must leave special blocks untouched
-    - Own code to maintain
-    state: ready
-    url: http://127.0.0.1:8130/
-    screenshot: editor-rich-light.png
-  - id: overleaf-docmost
-    name: Overleaf plus Docmost with Git sync
-    summary: The two installed tools, each with a sync script into the project folder.
-    pros:
-    - Mature editors
-    - Live typing together
-    - Real LaTeX
-    cons:
-    - Overleaf Community has no comments or track changes
-    - Neither has a Git path so two sync layers must be written
-    - Two more systems to run
-    state: idea
-    url: http://127.0.0.1:8099
-    screenshot: opt-O-002-overleaf-docmost.png
-  - id: one-collab-editor
-    name: One live editor with both views
-    summary: A single shared-typing editor (for example HedgeDoc or a Yjs-based editor) with a source mode and a rich mode, saving to Git on a timer.
-    pros:
-    - Live typing together
-    - One system
-    cons:
-    - Rich mode is weaker than Google Docs
-    - Sync to Git must be written
-    state: idea
-    url: null
-    screenshot: null
+    - id: built-in-pair
+      name: Two built-in editors on the Markdown files
+      summary: A source view with live preview (Overleaf-like) and a rich-text view (Google-Docs-like) in the dashboard, both on the same file.
+      pros: [No sync layer, Works today on project folders, One switch between the two]
+      cons: [No live typing together at first, Rich text must leave special blocks untouched, Own code to maintain]
+      state: ready
+      url: http://127.0.0.1:8130/
+      screenshot: editor-rich-light.png
+    - id: overleaf-docmost
+      name: Overleaf plus Docmost with Git sync
+      summary: The two installed tools, each with a sync script into the project folder.
+      pros: [Mature editors, Live typing together, Real LaTeX]
+      cons: [Overleaf Community has no comments or track changes, Neither has a Git path so two sync layers must be written, Two more systems to run]
+      state: idea
+      url: http://127.0.0.1:8099
+      screenshot: opt-O-002-overleaf-docmost.png
+    - id: one-collab-editor
+      name: One live editor with both views
+      summary: A single shared-typing editor (for example HedgeDoc or a Yjs-based editor) with a source mode and a rich mode, saving to Git on a timer.
+      pros: [Live typing together, One system]
+      cons: [Rich mode is weaker than Google Docs, Sync to Git must be written]
+      state: idea
+      url: null
+      screenshot: null
   feedback:
-  - date: 2026-12-10 21:29
-    action: use
-    option: one-collab-editor
-  - date: 2026-12-10 21:29
-    action: use
-    option: built-in-pair
+    - {date: '2026-12-10 21:29', action: use, option: one-collab-editor}
+    - {date: '2026-12-10 21:29', action: use, option: built-in-pair}
+
 - id: O-003
   area: Platform
   title: Switching the whole platform to an earlier version
   goal: The author views the interface and the algorithms as they were on any earlier date, not only earlier text.
   status: picked
-  current:
-    option: frozen-builds-cookie
-    by: author
+  current: {option: frozen-builds-cookie, by: author}
   options:
-  - id: frozen-builds-cookie
-    name: Frozen builds, switched by a cookie
-    summary: Every publish keeps a copy of the build (unchanged files shared, 5 to 30 MB each, 10 GB limit). A version page sets a cookie and the same addresses serve the old build.
-    pros:
-    - Old pages
-    - Explorer and data work together unchanged
-    - Instant switch
-    - Cheap
-    cons:
-    - A link cannot name a version
-    - Needs the new site server
-    state: idea
-    url: https://ososcience.duckdns.org/versions/
-    screenshot: opt-O-003-frozen-builds-cookie.png
-  - id: frozen-builds-path
-    name: Frozen builds under their own address
-    summary: Each build is also served at /v/<date>/ with its links rewritten.
-    pros:
-    - A link can name a version
-    - Two versions open in two tabs
-    cons:
-    - Every link and data address must be rewritten at snapshot time
-    - Old Explorer builds may break
-    state: idea
-    url: null
-    screenshot: null
-  - id: rebuild-on-demand
-    name: Rebuild any commit on demand
-    summary: Pick a commit; the server builds it in a Git worktree and shows it.
-    pros:
-    - No stored copies
-    - Any commit
-    - also re-runs algorithms
-    cons:
-    - About ten minutes per switch
-    - Old builds may no longer build
-    state: idea
-    url: null
-    screenshot: null
+    - id: frozen-builds-cookie
+      name: Frozen builds, switched by a cookie
+      summary: Every publish keeps a copy of the build (unchanged files shared, 5 to 30 MB each, 10 GB limit). A version page sets a cookie and the same addresses serve the old build.
+      pros: [Old pages, Explorer and data work together unchanged, Instant switch, Cheap]
+      cons: [A link cannot name a version, Needs the new site server]
+      state: idea
+      url: https://ososcience.duckdns.org/versions/
+      screenshot: opt-O-003-frozen-builds-cookie.png
+    - id: frozen-builds-path
+      name: Frozen builds under their own address
+      summary: Each build is also served at /v/<date>/ with its links rewritten.
+      pros: [A link can name a version, Two versions open in two tabs]
+      cons: [Every link and data address must be rewritten at snapshot time, Old Explorer builds may break]
+      state: idea
+      url: null
+      screenshot: null
+    - id: rebuild-on-demand
+      name: Rebuild any commit on demand
+      summary: Pick a commit; the server builds it in a Git worktree and shows it.
+      pros: [No stored copies, Any commit, also re-runs algorithms]
+      cons: [About ten minutes per switch, Old builds may no longer build]
+      state: idea
+      url: null
+      screenshot: null
   feedback:
-  - date: 2026-12-10 21:30
-    action: use
-    option: frozen-builds-path
-  - date: 2026-12-10 21:30
-    action: use
-    option: frozen-builds-cookie
+    - {date: '2026-12-10 21:30', action: use, option: frozen-builds-path}
+    - {date: '2026-12-10 21:30', action: use, option: frozen-builds-cookie}
+
 - id: O-004
   area: Explorer
   title: What the map shows first
   goal: The first screen of the map shows what OSOS actually has, and a newcomer can tell what to click.
   status: dropped
-  current:
-    option: site-content-only
-    by: fable
-    reason: 'A Hubs stays, but one level up (the ''Overview'' you reach with Up), not as the first screen: the author wants one item in the middle (O-009). Hubs is the only overview that shows links; drop B Cards and C Islands.'
+  current: {option: site-content-only, by: fable, reason: 'A Hubs stays, but one level up (the ''Overview'' you reach with Up), not as the first screen: the author wants one item in the middle (O-009). Hubs is the only overview that shows links; drop B Cards and C Islands.'}
   options:
-  - id: site-content-only
-    name: 'A. Hubs: what the site has'
-    summary: Projects on the left, kinds of content on the right, with counts and lines showing how they link.
-    pros:
-    - The author asked for this
-    - Nothing empty
-    - Readable on a phone
-    cons:
-    - Stops working as one screen beyond about 50 items
-    state: ready
-    url: https://ososcience.duckdns.org/explore/#/map
-    screenshot: map-a.png
-  - id: cards
-    name: B. Cards with tiny previews
-    summary: One card per project and per kind of content, each with a dot preview of what is inside.
-    pros:
-    - Readable on any screen
-    - No WebGL; keyboard friendly
-    cons:
-    - No links between areas
-    - Looks less like a map
-    state: ready
-    url: https://ososcience.duckdns.org/explore/#/map?variant=b
-    screenshot: map-b.png
-  - id: islands
-    name: C. Islands
-    summary: Each project as an island filled with one dot per item; kinds of content as chips.
-    pros:
-    - Shows size and mix at a glance
-    - Calm
-    cons:
-    - Project-to-kind links lost
-    - Dots have no labels
-    state: ready
-    url: https://ososcience.duckdns.org/explore/#/map?variant=c
-    screenshot: map-c.png
-  - id: around-one-item
-    name: Start around one item
-    summary: The map opens on the neighbourhood of the page you came from (or of OSOS itself), and grows as you click.
-    pros:
-    - Scales to any size
-    - Always relevant
-    cons:
-    - No overview
-    state: idea
-    url: null
-    screenshot: null
-  - id: disciplines-first
-    name: Disciplines first (as today)
-    summary: Nine fields of science; click to go inside.
-    pros:
-    - Scales
-    - Familiar classification
-    cons:
-    - Shows what the site does not have
-    - Projects are two clicks deep
-    - The author rejected it
-    state: ready
-    url: https://ososcience.duckdns.org/explore/
-    screenshot: opt-O-004-disciplines-first.png
+    - id: site-content-only
+      name: 'A. Hubs: what the site has'
+      summary: Projects on the left, kinds of content on the right, with counts and lines showing how they link.
+      pros: [The author asked for this, Nothing empty, Readable on a phone]
+      cons: [Stops working as one screen beyond about 50 items]
+      state: ready
+      url: https://ososcience.duckdns.org/explore/#/map
+      screenshot: map-a.png
+    - id: cards
+      name: B. Cards with tiny previews
+      summary: One card per project and per kind of content, each with a dot preview of what is inside.
+      pros: [Readable on any screen, No WebGL; keyboard friendly]
+      cons: [No links between areas, Looks less like a map]
+      state: ready
+      url: https://ososcience.duckdns.org/explore/#/map?variant=b
+      screenshot: map-b.png
+    - id: islands
+      name: C. Islands
+      summary: Each project as an island filled with one dot per item; kinds of content as chips.
+      pros: [Shows size and mix at a glance, Calm]
+      cons: [Project-to-kind links lost, Dots have no labels]
+      state: ready
+      url: https://ososcience.duckdns.org/explore/#/map?variant=c
+      screenshot: map-c.png
+    - id: around-one-item
+      name: Start around one item
+      summary: The map opens on the neighbourhood of the page you came from (or of OSOS itself), and grows as you click.
+      pros: [Scales to any size, Always relevant]
+      cons: [No overview]
+      state: idea
+      url: null
+      screenshot: null
+    - id: disciplines-first
+      name: Disciplines first (as today)
+      summary: Nine fields of science; click to go inside.
+      pros: [Scales, Familiar classification]
+      cons: [Shows what the site does not have, Projects are two clicks deep, The author rejected it]
+      state: ready
+      url: https://ososcience.duckdns.org/explore/
+      screenshot: opt-O-004-disciplines-first.png
   note: closed by docs/CORE-EXPERIENCE.md
+
 - id: O-005
   area: Taking part
   title: The first way for a visitor to send something
   goal: A visitor without an account can ask, correct or propose, and nothing is published without approval.
   status: exploring
-  current:
-    option: message-form
-    by: fable
+  current: {option: message-form, by: fable}
   options:
-  - id: message-form
-    name: A message form on every page
-    summary: Two fields; messages go to a private queue in the dashboard with Approve and Discard.
-    pros:
-    - Smallest working path
-    - Ends the "not open yet" pages
-    cons:
-    - The author must read every message
-    state: idea
-    url: null
-    screenshot: null
-  - id: suggest-a-change
-    name: Suggest a change in the editor
-    summary: The public Edit button opens the text; the visitor changes it and sends the difference to the same queue.
-    pros:
-    - The correction is exact and one click to accept
-    cons:
-    - Needs the editors first
-    - More to abuse
-    state: idea
-    url: null
-    screenshot: null
-  - id: statements
-    name: Statements to agree or disagree with (self-hosted Pol.is)
-    summary: Each topic has a short discussion where visitors vote on statements and add their own.
-    pros:
-    - Finds common ground
-    - Already running locally
-    cons:
-    - Ten containers
-    - Needs moderation of new statements
-    - Not a way to fix an error
-    state: idea
-    url: null
-    screenshot: null
+    - id: message-form
+      name: A message form on every page
+      summary: Two fields; messages go to a private queue in the dashboard with Approve and Discard.
+      pros: [Smallest working path, Ends the "not open yet" pages]
+      cons: [The author must read every message]
+      state: idea
+      url: null
+      screenshot: null
+    - id: suggest-a-change
+      name: Suggest a change in the editor
+      summary: The public Edit button opens the text; the visitor changes it and sends the difference to the same queue.
+      pros: [The correction is exact and one click to accept]
+      cons: [Needs the editors first, More to abuse]
+      state: idea
+      url: null
+      screenshot: null
+    - id: statements
+      name: Statements to agree or disagree with (self-hosted Pol.is)
+      summary: Each topic has a short discussion where visitors vote on statements and add their own.
+      pros: [Finds common ground, Already running locally]
+      cons: [Ten containers, Needs moderation of new statements, Not a way to fix an error]
+      state: idea
+      url: null
+      screenshot: null
+
 - id: O-006
   area: Wiki
   title: Where articles are edited by the public later
   goal: Many people can improve articles in the browser while Git stays the complete record.
   status: exploring
-  current:
-    option: markdown-in-git
-    by: fable
+  current: {option: markdown-in-git, by: fable}
   options:
-  - id: markdown-in-git
-    name: Markdown in Git with the built-in editors
-    summary: Articles stay files in project folders; the editors of O-002 and the queue of O-005 are the way in.
-    pros:
-    - One system
-    - Git is the only record
-    cons:
-    - No watchlists
-    - talk pages or anti-vandal tools
-    state: idea
-    url: null
-    screenshot: null
-  - id: mediawiki-mirror
-    name: MediaWiki, mirrored to Git
-    summary: The wiki database is the record for articles and is copied to Git.
-    pros:
-    - Proven tools for open editing at scale
-    - Translations and talk pages included
-    cons:
-    - A third system
-    - Two records to keep in step
-    - Spam patrol needed
-    state: idea
-    url: http://127.0.0.1:8101
-    screenshot: opt-O-006-mediawiki-mirror.png
+    - id: markdown-in-git
+      name: Markdown in Git with the built-in editors
+      summary: Articles stay files in project folders; the editors of O-002 and the queue of O-005 are the way in.
+      pros: [One system, Git is the only record]
+      cons: [No watchlists, talk pages or anti-vandal tools]
+      state: idea
+      url: null
+      screenshot: null
+    - id: mediawiki-mirror
+      name: MediaWiki, mirrored to Git
+      summary: The wiki database is the record for articles and is copied to Git.
+      pros: [Proven tools for open editing at scale, Translations and talk pages included]
+      cons: [A third system, Two records to keep in step, Spam patrol needed]
+      state: idea
+      url: http://127.0.0.1:8101
+      screenshot: opt-O-006-mediawiki-mirror.png
+
 - id: O-007
   area: Projects
   title: How a project gets opened
   goal: Opening a project takes under a minute and needs no outside account.
   status: exploring
-  current:
-    option: dashboard-button
-    by: fable
+  current: {option: dashboard-button, by: fable}
   options:
-  - id: dashboard-button
-    name: Dashboard button (author)
-    summary: Title and summary in the dashboard create the folder and page.
-    pros:
-    - Works now
-    - No account
-    cons:
-    - Only the author
-    state: building
-    url: http://127.0.0.1:8090
-    screenshot: opt-O-007-dashboard-button.png
-  - id: public-request
-    name: Public request, author approves
-    summary: Three questions on the site; Approve in the dashboard runs the same tool.
-    pros:
-    - Anyone can start
-    - Nothing appears unapproved
-    cons:
-    - Depends on the message queue (O-005)
-    state: idea
-    url: null
-    screenshot: null
-  - id: new-document
-    name: '"New document" inside the workbench'
-    summary: In variant C a project is just a folder; adding a document to an empty folder opens the project.
-    pros:
-    - No form at all
-    cons:
-    - Only exists if variant C is kept
-    state: idea
-    url: null
-    screenshot: null
+    - id: dashboard-button
+      name: Dashboard button (author)
+      summary: Title and summary in the dashboard create the folder and page.
+      pros: [Works now, No account]
+      cons: [Only the author]
+      state: building
+      url: http://127.0.0.1:8090
+      screenshot: opt-O-007-dashboard-button.png
+    - id: public-request
+      name: Public request, author approves
+      summary: Three questions on the site; Approve in the dashboard runs the same tool.
+      pros: [Anyone can start, Nothing appears unapproved]
+      cons: [Depends on the message queue (O-005)]
+      state: idea
+      url: null
+      screenshot: null
+    - id: new-document
+      name: '"New document" inside the workbench'
+      summary: In variant C a project is just a folder; adding a document to an empty folder opens the project.
+      pros: [No form at all]
+      cons: [Only exists if variant C is kept]
+      state: idea
+      url: null
+      screenshot: null
+
 - id: O-008
   area: Dashboard
   title: Architecture view
   goal: Show how the platforms, the technology and the infrastructure fit together at a glance.
   status: exploring
-  current:
-    option: layered
-    by: fable
-    reason: Layered bands show who uses what; the flat diagram mixes platforms and tools and is already replaced.
+  current: {option: layered, by: fable, reason: Layered bands show who uses what; the flat diagram mixes platforms and tools and is already replaced.}
   options:
-  - id: layered
-    name: Layered bands
-    summary: Three bands (platforms, technology, infrastructure) with lines from each platform to the technology it uses.
-    pros:
-    - Shows who uses what
-    - Click a box to highlight
-    - Works on a phone as a list
-    cons:
-    - Many cards in the technology band
-    state: ready
-    url: http://127.0.0.1:8090/#architecture
-    screenshot: arch-layered.png
-  - id: flat
-    name: Flat diagram
-    summary: One picture with Git in the middle and boxes around it (the first version, replaced).
-    pros:
-    - Simple
-    - Shows the main data flow
-    cons:
-    - Mixes platforms and tools
-    - Hand-placed boxes
-    state: ready
-    url: null
-    screenshot: null
+    - id: layered
+      name: Layered bands
+      summary: Three bands (platforms, technology, infrastructure) with lines from each platform to the technology it uses.
+      pros: [Shows who uses what, Click a box to highlight, Works on a phone as a list]
+      cons: [Many cards in the technology band]
+      state: ready
+      url: http://127.0.0.1:8090/#architecture
+      screenshot: arch-layered.png
+    - id: flat
+      name: Flat diagram
+      summary: One picture with Git in the middle and boxes around it (the first version, replaced).
+      pros: [Simple, Shows the main data flow]
+      cons: [Mixes platforms and tools, Hand-placed boxes]
+      state: ready
+      url: null
+      screenshot: null
+
 - id: O-009
   area: Explorer
   title: 'Map: one thing in the middle, its connections around'
   goal: Show how one project or idea connects (the platform itself by default), and go into detail by clicking. Not for the history of science.
   status: dropped
-  current:
-    option: centred
-    by: fable
-    reason: The author asked for it and it already works at /explore/#/map?focus=osos. Make it what /explore/#/map opens on; Hubs is reached with Up. No second ring until labels stop being cut.
+  current: {option: centred, by: fable, reason: 'The author asked for it and it already works at /explore/#/map?focus=osos. Make it what /explore/#/map opens on; Hubs is reached with Up. No second ring until labels stop being cut.'}
   options:
-  - id: centred
-    name: Centred on one item
-    summary: The chosen item (OSOS by default) in the middle; connected items in a ring by kind; click one to make it the centre.
-    pros:
-    - Shows connections of exactly what you look at
-    - Same view for project, idea, claim
-    cons:
-    - Only one step of connections at a time
-    state: building
-  - id: centred-two-rings
-    name: Two rings
-    summary: Like the centred map, with a faint second ring of what the neighbours connect to.
-    pros:
-    - More context
-    cons:
-    - Busier
-    state: idea
-  - id: hubs
-    name: 'Hubs: what the site has'
-    summary: 'Current first screen: projects and kinds of content with counts.'
-    pros:
-    - Overview of the site
-    cons:
-    - Not about one item
-    state: ready
-    url: https://ososcience.duckdns.org/explore/#/map
-    screenshot: map-a.png
+    - id: centred
+      name: Centred on one item
+      summary: The chosen item (OSOS by default) in the middle; connected items in a ring by kind; click one to make it the centre.
+      pros: [Shows connections of exactly what you look at, 'Same view for project, idea, claim']
+      cons: [Only one step of connections at a time]
+      state: building
+    - id: centred-two-rings
+      name: Two rings
+      summary: Like the centred map, with a faint second ring of what the neighbours connect to.
+      pros: [More context]
+      cons: [Busier]
+      state: idea
+    - id: hubs
+      name: 'Hubs: what the site has'
+      summary: 'Current first screen: projects and kinds of content with counts.'
+      pros: [Overview of the site]
+      cons: [Not about one item]
+      state: ready
+      url: https://ososcience.duckdns.org/explore/#/map
+      screenshot: map-a.png
   note: closed by docs/CORE-EXPERIENCE.md
+
 - id: O-010
   area: Education
   title: How ideas in a field developed over time
   goal: 'A regular person sees how thinking about a topic (first: propaganda) developed: who introduced what, who challenged it, what replaced what, and where today''s research (the WLF paper) fits.'
   status: dropped
-  current:
-    option: story
-    by: fable
-    reason: 'Mix. Story is the entry for everyone and doubles as the video script. Link River from the last chapter as ''see all schools at once'' (it is good on desktop and falls back to a clean list on a phone). Drop the family tree: 10 px text, academic, and its ''builds on'' links for our paper are not checked against the thesis.'
+  current: {option: story, by: fable, reason: 'Mix. Story is the entry for everyone and doubles as the video script. Link River from the last chapter as ''see all schools at once'' (it is good on desktop and falls back to a clean list on a phone). Drop the family tree: 10 px text, academic, and its ''builds on'' links for our paper are not checked against the thesis.'}
   options:
-  - id: story
-    name: Story in chapters
-    summary: A narrated sequence of short chapter cards (1920s mass media → wartime → the internet → bots and AI → our paper), each with a picture, two sentences and "go deeper".
-    pros:
-    - Easiest for anyone
-    - Works as a video script
-    cons:
-    - Linear; hides parallel schools
-    state: ready
-    url: https://ososcience.duckdns.org/variants/history/story/
-    screenshot: history-story-desktop.png
-  - id: river
-    name: River of schools
-    summary: Time left to right; each school of thought is a lane; events sit on lanes; arrows show builds-on and challenges.
-    pros:
-    - Shows parallel schools and conflicts
-    cons:
-    - Needs care on phones
-    state: ready
-    url: https://ososcience.duckdns.org/variants/history/river/
-    screenshot: history-river-desktop.png
-  - id: family-tree
-    name: Family tree of works
-    summary: 'Key works as a tree by citations: each work shows what it built on and who built on it.'
-    pros:
-    - Grounded in sources
-    cons:
-    - Feels academic
-    state: ready
-    url: https://ososcience.duckdns.org/variants/history/tree/
-    screenshot: history-tree-desktop.png
-  - id: lanes-now
-    name: Current timeline (lanes)
-    summary: The existing propaganda timeline on the topic page.
-    pros:
-    - Exists
-    cons:
-    - Dense; mixed with other views
-    state: ready
-    url: https://ososcience.duckdns.org/en/wiki-propaganda/
-    screenshot: opt-O-010-lanes-now.png
+    - id: story
+      name: Story in chapters
+      summary: A narrated sequence of short chapter cards (1920s mass media → wartime → the internet → bots and AI → our paper), each with a picture, two sentences and "go deeper".
+      pros: [Easiest for anyone, Works as a video script]
+      cons: [Linear; hides parallel schools]
+      state: ready
+      url: https://ososcience.duckdns.org/variants/history/story/
+      screenshot: history-story-desktop.png
+    - id: river
+      name: River of schools
+      summary: Time left to right; each school of thought is a lane; events sit on lanes; arrows show builds-on and challenges.
+      pros: [Shows parallel schools and conflicts]
+      cons: [Needs care on phones]
+      state: ready
+      url: https://ososcience.duckdns.org/variants/history/river/
+      screenshot: history-river-desktop.png
+    - id: family-tree
+      name: Family tree of works
+      summary: 'Key works as a tree by citations: each work shows what it built on and who built on it.'
+      pros: [Grounded in sources]
+      cons: [Feels academic]
+      state: ready
+      url: https://ososcience.duckdns.org/variants/history/tree/
+      screenshot: history-tree-desktop.png
+    - id: lanes-now
+      name: Current timeline (lanes)
+      summary: The existing propaganda timeline on the topic page.
+      pros: [Exists]
+      cons: [Dense; mixed with other views]
+      state: ready
+      url: https://ososcience.duckdns.org/en/wiki-propaganda/
+      screenshot: opt-O-010-lanes-now.png
   note: closed by docs/CORE-EXPERIENCE.md
+
 - id: O-011
   area: Education
   title: Video pipeline for explainers
   goal: 'A regular person watches a 2 to 3 minute narrated video that explains a page (first: what propaganda is and what the WLF study found), made by an open pipeline anyone can run locally.'
   status: exploring
-  current:
-    option: p4
-    by: fable
-    reason: P4 is the only one whose pictures carry the study's facts and whose captions follow the voice. Fix the scene 4 bars first (they hide the 92% unaffiliated). Keep P1 as the 30-second draft pipeline.
+  current: {option: p4, by: fable, reason: P4 is the only one whose pictures carry the study's facts and whose captions follow the voice. Fix the scene 4 bars first (they hide the 92% unaffiliated). Keep P1 as the 30-second draft pipeline.}
   options:
-  - id: slides
-    name: P1 Slides + voice
-    summary: Clean slides rendered from HTML, Piper voice, captions burned in plus a WebVTT file. Renders 2 minutes of video in 30 seconds on CPU.
-    pros:
-    - Fastest (30 s) and easiest to change
-    - Small model (63 MB)
-    - Clear, calm look
-    cons:
-    - Robotic Piper voice
-    - No motion
-    - Captions timed by text share, drift up to a second
-    - Names like Lippmann and Mahsa not reliable
-    state: ready
-    url: https://ososcience.duckdns.org/variants/video/p1-slides-en.mp4
-    screenshot: video-p1-2.png
-  - id: animated
-    name: P2 Animated scenes
-    summary: The same scene cards with CSS animation recorded by Playwright, Kokoro voice (Apache-2.0), captions burned in.
-    pros:
-    - Most natural voice
-    - Motion follows the narration
-    - Still only HTML and CSS
-    cons:
-    - About 5 minutes to render (real-time recording)
-    - Animation adds little meaning
-    - Captions timed like P1
-    - Needs the 2.7 GB Playwright image
-    state: ready
-    url: https://ososcience.duckdns.org/variants/video/p2-animated-en.mp4
-    screenshot: video-p2-2.png
-  - id: karaoke
-    name: P3 Karaoke captions + speech check
-    summary: 'No slides: a dark card with the on-screen text and the narration highlighted word by word, timed by speech recognition that also checks the voice against the script.'
-    pros:
-    - Accurate word timing
-    - Gives a free pronunciation check (word error rate 1.9%)
-    - No browser needed
-    cons:
-    - Visually plain
-    - Whisper model adds 464 MB
-    - One voice error still found (Mahsa Amini run together)
-    state: ready
-    url: https://ososcience.duckdns.org/variants/video/p3-karaoke-en.mp4
-    screenshot: video-p3-2.png
-  - id: p4
-    name: 'P4 Best: animated diagrams + Kokoro + Whisper captions'
-    summary: P2 look with diagrams that carry the point (timeline, grouping with shares, tricks table), Kokoro voice with names respelled for speech only, captions timed from Whisper word times, speech check built in.
-    pros:
-    - Captions follow the voice (no drift)
-    - 'Names checked by speech recognition: Lippmann, Bernays, Mahsa Amini, MEK all recognised'
-    - Visuals show the study's facts, not decoration
-    - Safe margins, nothing clipped
-    cons:
-    - About 4 minutes to render
-    - Needs Playwright image (2.7 GB) and Whisper model (464 MB)
-    - Voice still synthetic; a person must listen
-    - No Farsi yet
-    state: ready
-    url: https://ososcience.duckdns.org/variants/video/p4-best-en.mp4
-    screenshot: video-p4-2.png
+    - id: slides
+      name: P1 Slides + voice
+      summary: Clean slides rendered from HTML, Piper voice, captions burned in plus a WebVTT file. Renders 2 minutes of video in 30 seconds on CPU.
+      pros: [Fastest (30 s) and easiest to change, Small model (63 MB), 'Clear, calm look']
+      cons: [Robotic Piper voice, No motion, 'Captions timed by text share, drift up to a second', Names like Lippmann and Mahsa not reliable]
+      state: ready
+      url: https://ososcience.duckdns.org/variants/video/p1-slides-en.mp4
+      screenshot: video-p1-2.png
+    - id: animated
+      name: P2 Animated scenes
+      summary: The same scene cards with CSS animation recorded by Playwright, Kokoro voice (Apache-2.0), captions burned in.
+      pros: [Most natural voice, Motion follows the narration, Still only HTML and CSS]
+      cons: [About 5 minutes to render (real-time recording), Animation adds little meaning, Captions timed like P1, Needs the 2.7 GB Playwright image]
+      state: ready
+      url: https://ososcience.duckdns.org/variants/video/p2-animated-en.mp4
+      screenshot: video-p2-2.png
+    - id: karaoke
+      name: P3 Karaoke captions + speech check
+      summary: 'No slides: a dark card with the on-screen text and the narration highlighted word by word, timed by speech recognition that also checks the voice against the script.'
+      pros: [Accurate word timing, Gives a free pronunciation check (word error rate 1.9%), No browser needed]
+      cons: [Visually plain, Whisper model adds 464 MB, One voice error still found (Mahsa Amini run together)]
+      state: ready
+      url: https://ososcience.duckdns.org/variants/video/p3-karaoke-en.mp4
+      screenshot: video-p3-2.png
+    - id: p4
+      name: 'P4 Best: animated diagrams + Kokoro + Whisper captions'
+      summary: P2 look with diagrams that carry the point (timeline, grouping with shares, tricks table), Kokoro voice with names respelled for speech only, captions timed from Whisper word times, speech check built in.
+      pros: [Captions follow the voice (no drift), 'Names checked by speech recognition: Lippmann, Bernays, Mahsa Amini, MEK all recognised', 'Visuals show the study''s facts, not decoration', 'Safe margins, nothing clipped']
+      cons: [About 4 minutes to render, Needs Playwright image (2.7 GB) and Whisper model (464 MB), Voice still synthetic; a person must listen, No Farsi yet]
+      state: ready
+      url: https://ososcience.duckdns.org/variants/video/p4-best-en.mp4
+      screenshot: video-p4-2.png
+
 - id: O-012
   area: Public site
   title: Home first screen
   goal: A first-time visitor learns in five lines what OSOS is (open source, open science, for everyone), that it is an AI draft, and where to start, all visible on a phone (375 x 667) without scrolling; on a wide screen the 8 steps of the first case are listed beside it.
   status: dropped
-  current:
-    option: a-review-text
-    by: fable
-    reason: A is the wording the second review asked for; B is plainer and shorter. Both fit 375 x 667 and both explain open source and open science in the first screen. Pick by reading the two screenshots.
+  current: {option: a-review-text, by: fable, reason: A is the wording the second review asked for; B is plainer and shorter. Both fit 375 x 667 and both explain open source and open science in the first screen. Pick by reading the two screenshots.}
   options:
-  - id: a-review-text
-    name: A. The review text
-    summary: 'Title; one sentence ("A place where research is done in the open: ..."); three lines (Open science, Open source, For everyone); one honest line; the button "See it work: one real study, from problem to paper".'
-    pros:
-    - Exactly the text the review asked for
-    - Says "correct it" and "see every change"
-    - Costs link inside the honest line
-    cons:
-    - 'Longer: the sentence is 27 words'
-    - '"For everyone" is less concrete than B''s "Simple first"'
-    state: ready
-    url: https://ososcience.duckdns.org/en/?home=a
-    screenshot: r2-home-a-1366-light.png
-  - id: b-plainer
-    name: B. Plainer and shorter
-    summary: 'Same five lines, shorter words: "OSOS is a website where research is written, checked and explained in the open."; Open science / Open source / Simple first; "One researcher built this with AI."'
-    pros:
-    - Shorter sentence (14 words)
-    - No "correct it", so less promise to keep
-    - Reads well aloud
-    cons:
-    - Drops "see every change" and "see how we know it" from the first sentence (kept in the Open source line as "every change is recorded")
-    - Less distinctive
-    state: ready
-    url: https://ososcience.duckdns.org/en/?home=b
-    screenshot: r2-home-b-1366-light.png
+    - id: a-review-text
+      name: A. The review text
+      summary: 'Title; one sentence ("A place where research is done in the open: ..."); three lines (Open science, Open source, For everyone); one honest line; the button "See it work: one real study, from problem to paper".'
+      pros: [Exactly the text the review asked for, Says "correct it" and "see every change", Costs link inside the honest line]
+      cons: ['Longer: the sentence is 27 words', '"For everyone" is less concrete than B''s "Simple first"']
+      state: ready
+      url: https://ososcience.duckdns.org/en/?home=a
+      screenshot: r2-home-a-1366-light.png
+    - id: b-plainer
+      name: B. Plainer and shorter
+      summary: 'Same five lines, shorter words: "OSOS is a website where research is written, checked and explained in the open."; Open science / Open source / Simple first; "One researcher built this with AI."'
+      pros: [Shorter sentence (14 words), 'No "correct it", so less promise to keep', Reads well aloud]
+      cons: [Drops "see every change" and "see how we know it" from the first sentence (kept in the Open source line as "every change is recorded"), Less distinctive]
+      state: ready
+      url: https://ososcience.duckdns.org/en/?home=b
+      screenshot: r2-home-b-1366-light.png
   note: closed by docs/CORE-EXPERIENCE.md
+
 - id: O-013
   area: Public site
   title: Supervisor feedback without the online editor
   goal: 'A supervisor reading the paper can answer: comment on a section or a numbered paragraph without an account and without the online editor.'
   status: dropped
-  current:
-    option: email-and-print
-    by: fable
-    reason: A and C together need no account. B (Git issue) is built too and sits as a smaller button, for people who have an account on the OSOS Git site.
+  current: {option: email-and-print, by: fable, reason: 'A and C together need no account. B (Git issue) is built too and sits as a smaller button, for people who have an account on the OSOS Git site.'}
   options:
-  - id: email
-    name: A. Prefilled e-mail
-    summary: '"Comment on this section" opens the e-mail program with chapter, section, paragraph number, link and the visitor''s text filled in. The To line stays empty: no address is published on the site.'
-    pros:
-    - No account
-    - Familiar for a supervisor
-    - Works on a phone
-    cons:
-    - The visitor must know where to send it (To line is empty on purpose)
-    - Needs a mail program set up in the browser
-    - Long texts are cut at about 1500 characters in the link
-    state: ready
-    url: https://ososcience.duckdns.org/en/#/osos/wlf-paper-5
-    screenshot: r2-feedback-form-1366-light.png
-  - id: git-issue
-    name: B. Prefilled Git issue
-    summary: The same button opens a new public issue in the OSOS Git site (osos/wlf-propaganda for the paper) with title and body filled in.
-    pros:
-    - Comments are public and tracked with the text
-    - No mail program needed
-    - Author can reply in the thread
-    cons:
-    - Needs an account on the OSOS Git site
-    - Public by default
-    - A supervisor may find a Git site unfamiliar
-    state: ready
-    url: https://ososcience.duckdns.org/en/#/osos/wlf-paper-5
-    screenshot: r2-feedback-source-1366-light.png
-  - id: print
-    name: C. Printable paper with numbered paragraphs
-    summary: /en/print/ is the whole paper with every paragraph numbered (5.12 = chapter 5, paragraph 12), print CSS, a running header with the commit ids, and a comment sheet at the end.
-    pros:
-    - No account, no mail program
-    - Numbered paragraphs make every comment exact
-    - Works offline and on paper
-    cons:
-    - The author must copy comments into the editor by hand
-    - Numbers change if paragraphs are added
-    state: ready
-    url: https://ososcience.duckdns.org/en/print/
-    screenshot: r2-print-top-1366-light.png
-  - id: email-and-print
-    name: A + C together (default)
-    summary: The two buttons without an account sit side by side; the Git issue is a smaller button below.
-    pros:
-    - Covers a reader with a screen and a reader with a printer
-    - No account
-    cons:
-    - Two routes for the author to collect
-    state: ready
-    url: https://ososcience.duckdns.org/en/#/osos/wlf-paper-5
-    screenshot: r2-feedback-numbers-1366-light.png
+    - id: email
+      name: A. Prefilled e-mail
+      summary: '"Comment on this section" opens the e-mail program with chapter, section, paragraph number, link and the visitor''s text filled in. The To line stays empty: no address is published on the site.'
+      pros: [No account, Familiar for a supervisor, Works on a phone]
+      cons: [The visitor must know where to send it (To line is empty on purpose), Needs a mail program set up in the browser, Long texts are cut at about 1500 characters in the link]
+      state: ready
+      url: https://ososcience.duckdns.org/en/#/osos/wlf-paper-5
+      screenshot: r2-feedback-form-1366-light.png
+    - id: git-issue
+      name: B. Prefilled Git issue
+      summary: The same button opens a new public issue in the OSOS Git site (osos/wlf-propaganda for the paper) with title and body filled in.
+      pros: [Comments are public and tracked with the text, No mail program needed, Author can reply in the thread]
+      cons: [Needs an account on the OSOS Git site, Public by default, A supervisor may find a Git site unfamiliar]
+      state: ready
+      url: https://ososcience.duckdns.org/en/#/osos/wlf-paper-5
+      screenshot: r2-feedback-source-1366-light.png
+    - id: print
+      name: C. Printable paper with numbered paragraphs
+      summary: /en/print/ is the whole paper with every paragraph numbered (5.12 = chapter 5, paragraph 12), print CSS, a running header with the commit ids, and a comment sheet at the end.
+      pros: ['No account, no mail program', Numbered paragraphs make every comment exact, Works offline and on paper]
+      cons: [The author must copy comments into the editor by hand, Numbers change if paragraphs are added]
+      state: ready
+      url: https://ososcience.duckdns.org/en/print/
+      screenshot: r2-print-top-1366-light.png
+    - id: email-and-print
+      name: A + C together (default)
+      summary: The two buttons without an account sit side by side; the Git issue is a smaller button below.
+      pros: [Covers a reader with a screen and a reader with a printer, No account]
+      cons: [Two routes for the author to collect]
+      state: ready
+      url: https://ososcience.duckdns.org/en/#/osos/wlf-paper-5
+      screenshot: r2-feedback-numbers-1366-light.png
   note: closed by docs/CORE-EXPERIENCE.md
+
 - id: O-014
   area: Public site
   title: 'The map opened on OSOS: what to show first'
   goal: 'The map opened on OSOS shows what OSOS is for (the goal), what it has (the projects) and the first case, not bugs and grey "+N more" dots. Switch by address: /explore/#/map (A) or /explore/#/map?centre=b (B).'
   status: dropped
-  current:
-    option: groups-as-dots
-    by: claude-sonnet-5-5
-    reason: A keeps the grey group dots on the map itself so one picture shows everything; picked as default until the author chooses. B is built and one address away.
+  current: {option: groups-as-dots, by: claude-sonnet-5-5, reason: A keeps the grey group dots on the map itself so one picture shows everything; picked as default until the author chooses. B is built and one address away.}
   options:
-  - id: groups-as-dots
-    name: A. Named nodes plus grey group dots
-    summary: The goal, the 7 projects (the first case is one of them), the proposal and the first questions are named; everything else is folded into grey "+N more questions / ideas / decisions" dots that open that group. Bugs and technical issues are never named.
-    pros:
-    - One picture shows how much more there is
-    - A click on a dot opens the group on the map
-    cons:
-    - The grey dots are still a little noisy
-    - Eight dots and nine named nodes crowd a small screen
-    state: ready
-    url: https://ososcience.duckdns.org/explore/#/map
-    screenshot: r2b-y-1366-light-map-a.png
-  - id: groups-as-buttons
-    name: B. Named nodes only, groups as buttons below the map
-    summary: The same named nodes, no grey dots on the map. The other groups are buttons under the map ("16 ideas", "19 decisions") that open that group.
-    pros:
-    - The map holds only things with names
-    - Counts are plain text that a screen reader reads
-    cons:
-    - Groups are less visible than dots
-    - One more row under the map
-    state: ready
-    url: https://ososcience.duckdns.org/explore/#/map?centre=b
-    screenshot: r2b-y-1366-light-map-b.png
+    - id: groups-as-dots
+      name: A. Named nodes plus grey group dots
+      summary: The goal, the 7 projects (the first case is one of them), the proposal and the first questions are named; everything else is folded into grey "+N more questions / ideas / decisions" dots that open that group. Bugs and technical issues are never named.
+      pros: [One picture shows how much more there is, A click on a dot opens the group on the map]
+      cons: [The grey dots are still a little noisy, Eight dots and nine named nodes crowd a small screen]
+      state: ready
+      url: https://ososcience.duckdns.org/explore/#/map
+      screenshot: r2b-y-1366-light-map-a.png
+    - id: groups-as-buttons
+      name: B. Named nodes only, groups as buttons below the map
+      summary: The same named nodes, no grey dots on the map. The other groups are buttons under the map ("16 ideas", "19 decisions") that open that group.
+      pros: [The map holds only things with names, Counts are plain text that a screen reader reads]
+      cons: [Groups are less visible than dots, One more row under the map]
+      state: ready
+      url: https://ososcience.duckdns.org/explore/#/map?centre=b
+      screenshot: r2b-y-1366-light-map-b.png
   note: closed by docs/CORE-EXPERIENCE.md
+
 - id: O-015
   area: Democratic layer
   title: Problem → proposal process (from vTaiwan)
@@ -691,43 +476,25 @@
   status: exploring
   current: null
   options:
-  - id: four-stage-polis
-    name: A. Four-stage page per problem with a self-hosted Polis map
-    summary: Each problem page shows Raised (owner, due date), Opinions (embedded self-hosted Polis, 10-20 plain seed statements), Reflection (written synthesis, two weeks of comments) and Outcome. Polis exports are imported into Git as opinion claims.
-    pros:
-    - Opinion groups and common ground across groups, the part that made vTaiwan work for Uber
-    - Reuses an open-source tool (AGPL) already trialled locally
-    - Results land in Git as claims with sources
-    cons:
-    - A server to run and secure (about €9-17 a month)
-    - Polis must be checked to run with no login and resist ballot stuffing
-    - Maps say little under about 30 voters
-    state: idea
-  - id: git-statements
-    name: B. Agree/disagree statements stored in Git
-    summary: No Polis. Each problem has a statements.yml with agree / disagree / pass counts from a small no-account form; new statements are pre-moderated; a script computes shares and flags broad agreement.
-    pros:
-    - No new server
-    - Everything reviewable and versioned in Git
-    - Stores counts only, so little to leak
-    cons:
-    - No per-person votes, so no opinion groups
-    - Ballot stuffing harder to detect
-    - Home-made code to maintain
-    state: idea
-  - id: written-rounds
-    name: C. Facilitated written rounds (ORID), Polis later
-    summary: 'vTaiwan''s ORID method by hand: facts, written reactions and positions through the moderated queue for two weeks, a facilitator''s synthesis, and the owner''s outcome. A Polis step is added when a problem draws enough people. Recommended start in the design note.'
-    pros:
-    - Almost no build cost
-    - Works with tens of people
-    - Safe for pseudonymous participants over Tor
-    - Tests the accountable answer first
-    cons:
-    - Does not scale
-    - The synthesis can bias the result
-    - Less engaging than voting
-    state: idea
+    - id: four-stage-polis
+      name: A. Four-stage page per problem with a self-hosted Polis map
+      summary: Each problem page shows Raised (owner, due date), Opinions (embedded self-hosted Polis, 10-20 plain seed statements), Reflection (written synthesis, two weeks of comments) and Outcome. Polis exports are imported into Git as opinion claims.
+      pros: ['Opinion groups and common ground across groups, the part that made vTaiwan work for Uber', Reuses an open-source tool (AGPL) already trialled locally, Results land in Git as claims with sources]
+      cons: [A server to run and secure (about €9-17 a month), Polis must be checked to run with no login and resist ballot stuffing, Maps say little under about 30 voters]
+      state: idea
+    - id: git-statements
+      name: B. Agree/disagree statements stored in Git
+      summary: No Polis. Each problem has a statements.yml with agree / disagree / pass counts from a small no-account form; new statements are pre-moderated; a script computes shares and flags broad agreement.
+      pros: [No new server, Everything reviewable and versioned in Git, 'Stores counts only, so little to leak']
+      cons: ['No per-person votes, so no opinion groups', Ballot stuffing harder to detect, Home-made code to maintain]
+      state: idea
+    - id: written-rounds
+      name: C. Facilitated written rounds (ORID), Polis later
+      summary: 'vTaiwan''s ORID method by hand: facts, written reactions and positions through the moderated queue for two weeks, a facilitator''s synthesis, and the owner''s outcome. A Polis step is added when a problem draws enough people. Recommended start in the design note.'
+      pros: [Almost no build cost, Works with tens of people, Safe for pseudonymous participants over Tor, Tests the accountable answer first]
+      cons: [Does not scale, The synthesis can bias the result, Less engaging than voting]
+      state: idea
+
 - id: O-016
   area: Whole platform
   title: Where OSOS goes next (concepts)
@@ -735,77 +502,41 @@
   status: exploring
   current: null
   options:
-  - id: notebook
-    name: 'A. Notebook: one living notebook per research question'
-    summary: 'Every question has one page of dated entries (found, decided, tried and dropped, proposed, spent, said), written by people and AI agents; the case is its pinned "story so far". Answers: what brings anyone back, and where does the making show? Static prototype with real OSOS data, at most 3 hours of Sonnet; not built.'
-    pros:
-    - A reason to come back
-    - Honest about dropped attempts and cost per step
-    - Makes the AI workbench visible to the public
-    - 'Rich real data already: explorations, decisions, ledgers, commits'
-    cons:
-    - Weak for a first visit; can slide into a changelog
-    - Every entry needs a readable sentence that somebody writes
-    - Quiet weeks look dead
-    state: idea
-  - id: square
-    name: 'B. Square: problems first, research attached'
-    summary: 'The front is a square of problems in people''s own words, each with "me too", a stage, and who answers by when; cases and proposals hang under a problem as "what is being done". Answers: does OSOS start from people''s problems or from research? Static prototype with real OSOS data, at most 3 hours of Sonnet; not built.'
-    pros:
-    - A reason to come that is not "learn science"
-    - Connects people with the same problem
-    - Accountable answers in public (the vTaiwan gate)
-    - Builds on the problem page of 2026-12-11
-    cons:
-    - Only one real problem record today; an empty square looks dead
-    - Moderation and coordinated voting with one maintainer
-    - Research with no problem attached has no home
-    state: idea
-  - id: ask
-    name: 'C. Ask: start from your own question'
-    summary: 'One box. The answer is two or three sentences stitched from checked claims, each with its source; "simpler", "more detail" and "how do we know?" change it in place; an unanswered question becomes an open question others can join. Answers: how is research explained at your level without level tabs? Static prototype with real OSOS data, at most 3 hours of Sonnet; not built. The prototype looks answers up; it uses no AI.'
-    pros:
-    - Any level without level tabs
-    - Every sentence can be checked
-    - Shows what people actually want to know
-    - Works for Farsi later
-    cons:
-    - 'Needs an AI at request time: a cost per answer, and somebody pays'
-    - 53 claims is thin, few about the WLF findings
-    - No natural place for writing together; the video is one tap further away
-    state: idea
+    - id: notebook
+      name: 'A. Notebook: one living notebook per research question'
+      summary: 'Every question has one page of dated entries (found, decided, tried and dropped, proposed, spent, said), written by people and AI agents; the case is its pinned "story so far". Answers: what brings anyone back, and where does the making show? Static prototype with real OSOS data, at most 3 hours of Sonnet; not built.'
+      pros: [A reason to come back, Honest about dropped attempts and cost per step, Makes the AI workbench visible to the public, 'Rich real data already: explorations, decisions, ledgers, commits']
+      cons: [Weak for a first visit; can slide into a changelog, Every entry needs a readable sentence that somebody writes, Quiet weeks look dead]
+      state: idea
+    - id: square
+      name: 'B. Square: problems first, research attached'
+      summary: 'The front is a square of problems in people''s own words, each with "me too", a stage, and who answers by when; cases and proposals hang under a problem as "what is being done". Answers: does OSOS start from people''s problems or from research? Static prototype with real OSOS data, at most 3 hours of Sonnet; not built.'
+      pros: [A reason to come that is not "learn science", Connects people with the same problem, Accountable answers in public (the vTaiwan gate), Builds on the problem page of 2026-12-11]
+      cons: [Only one real problem record today; an empty square looks dead, Moderation and coordinated voting with one maintainer, Research with no problem attached has no home]
+      state: idea
+    - id: ask
+      name: 'C. Ask: start from your own question'
+      summary: 'One box. The answer is two or three sentences stitched from checked claims, each with its source; "simpler", "more detail" and "how do we know?" change it in place; an unanswered question becomes an open question others can join. Answers: how is research explained at your level without level tabs? Static prototype with real OSOS data, at most 3 hours of Sonnet; not built. The prototype looks answers up; it uses no AI.'
+      pros: [Any level without level tabs, Every sentence can be checked, Shows what people actually want to know, Works for Farsi later]
+      cons: ['Needs an AI at request time: a cost per answer, and somebody pays', '53 claims is thin, few about the WLF findings', No natural place for writing together; the video is one tap further away]
+      state: idea
   note: Added at the author's request for exploration on 2026-12-11 by claude-fable-5-2 (AI). Nothing is built; prototypes would go under variants/concepts/<notebook|square|ask>/ with a compare page at /variants/concepts/. Does not replace T7 of docs/CORE-EXPERIENCE.md.
+
 - id: O-017
   area: Farsi video
   title: Farsi voice for the videos
   goal: Three voices read the same 30 seconds (the Farsi text of the V0 video "What is OSOS?") at the default pace. Press play on each, then press "Use this" on the one you want. Only voices that may be published are offered. Until you pick, videos use Piper ganji_adabi.
   status: exploring
-  current:
-    option: ganji_adabi
-    by: fable
-    reason: Default so nothing waits (docs/PLAN-2026-12-11-FARSI-VIDEO.md, section 3).
+  current: {option: ganji_adabi, by: fable, reason: 'Default so nothing waits (docs/PLAN-2026-12-11-FARSI-VIDEO.md, section 3).'}
   listen: 'Listen: pick the Farsi voice · 2 minutes'
   text_fa: 'کسی به شما می‌گوید: «این درست است.» شما می‌پرسید: «از کجا می‌دانی؟» اغلب نمی‌توانید پاسخ را ببینید. نتیجه را می‌بینید، اما کاری را که پشت آن است نه. OSOS جایی است که پژوهشگران همهٔ کار خود را نشان می‌دهند. هر کس می‌تواند آن را بخواند، بررسی کند و در درست کردن اشتباه‌ها کمک کند. این یعنی منبع باز، علم باز.'
-  idea_hint: 'anything that sounded wrong (a name, a number, too fast, too slow)'
+  idea_hint: anything that sounded wrong (a name, a number, too fast, too slow)
   options:
-  - id: ganji_adabi
-    name: Piper ganji_adabi
-    summary: 'Licence CC0 (clean chain). Best speech check of the publishable voices (CER 6 to 7%). Machine voice, not yet heard by a person.'
-    audio: audio/fa-voice/ganji_adabi.mp3
-    state: ready
-  - id: alifthi-spk2
-    name: Alifthi speaker 2
-    summary: 'Licence CC-BY-4.0 (credit "Ali Fathi" would be shown). Slightly worse speech check (CER about 8%). Machine voice, not yet heard by a person.'
-    audio: audio/fa-voice/alifthi-spk2.mp3
-    state: ready
-  - id: ganji
-    name: Piper ganji
-    summary: 'Licence CC0 (clean chain). Second choice by the speech check (CER about 7 to 9%). Machine voice, not yet heard by a person.'
-    audio: audio/fa-voice/ganji.mp3
-    state: ready
-  - id: none
-    name: None is good enough
-    summary: 'Press "Use this" and write in the note what was wrong. Then we try other engines on this same text only (plan item F6), each as a new tile here.'
-    noaudio: true
-    state: ready
+    - {id: ganji_adabi, name: Piper ganji_adabi, summary: 'Licence CC0 (clean chain). Best speech check of the publishable voices (CER 6 to 7%). Machine voice, not yet heard by a person.', audio: audio/fa-voice/ganji_adabi.mp3, state: ready}
+    - {id: alifthi-spk2, name: Alifthi speaker 2, summary: 'Licence CC-BY-4.0 (credit "Ali Fathi" would be shown). Slightly worse speech check (CER about 8%). Machine voice, not yet heard by a person.', audio: audio/fa-voice/alifthi-spk2.mp3, state: ready}
+    - {id: ganji, name: Piper ganji, summary: 'Licence CC0 (clean chain). Second choice by the speech check (CER about 7 to 9%). Machine voice, not yet heard by a person.', audio: audio/fa-voice/ganji.mp3, state: ready}
+    - {id: none, name: None is good enough, summary: 'Press "Use this" and write in the note what was wrong. Then we try other engines on this same text only (plan item F6), each as a new tile here.', noaudio: true, state: ready}
   note: Added 2026-12-11 by claude-sonnet-5-5 (AI) for docs/PLAN-2026-12-11-FARSI-VIDEO.md F1. Nobody has listened to these clips; the speech check is only a proxy.
+  feedback:
+    - {date: '2026-12-11 16:29', at: '2026-12-11T16:29:26+01:00', by: al, action: other, note: 'do more reaserach to find more options, for now select one, but it should be changable later based on A/B testing or community descion'}
+    - {date: '2026-12-11 16:29', at: '2026-12-11T16:29:32+01:00', by: al, action: other, note: 'do more reaserach to find more options, for now select one, but it should be changable later based on A/B testing or community descion'}

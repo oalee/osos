@@ -37,6 +37,25 @@ We want to find out which open, AI-assisted way turns a paper or wiki page into 
 
 This is an open research proposal (CC-BY 4.0), drafted by AI. Anyone may read it, reuse it, criticise it or propose a better plan.
 
+<!-- package:chain -->
+## How this project is built
+
+**Problem or requirement:** Open science, everyone understands · Education → **Proposal** → 7 deliverables, 0 approved by a person.
+
+**Also helps against:** propaganda (an indirect link).
+
+- Proposal: [video-explanations](video-explanations.md)
+- Explanation, 30 seconds: not written yet
+- Explanation, 1 minute: not written yet
+- Explanation, 5 minutes: [video-explanations-explanation](video-explanations-explanation.md)
+- Details: [video-explanations-details](video-explanations-details.md)
+- Records: not written yet
+- Citations: `site/projects/video-explanations/references.bib`
+- Deliverables: `site/projects/video-explanations/deliverables.yml`
+- Finances: not written yet
+- Provenance: `site/projects/video-explanations/provenance.yml`
+<!-- /package -->
+
 ## Deliverables at a glance
 
 <!-- deliverables:glance -->

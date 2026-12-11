@@ -77,6 +77,10 @@ This project was just opened. Everything on this page can change; every change i
 - Name who it is for and what would help.
 - List first deliverables.
 """)
+    tpl = ROOT / "tools" / "project_template"   # the rest of the package: placeholders and empty lists (tools/check_project.py)
+    for f in sorted(tpl.iterdir()):
+        body = f.read_text().replace("{title}", title.replace(chr(34), chr(92) + chr(34))).replace("{by}", o.by)
+        (d / f.name.replace("SLUG", slug)).write_text(body)
     entry = (f"  - {{slug: {slug}, page: {q(f'projects/{slug}/{slug}.md')}, title: {q(title)}, "
              f"status: {o.status}, repo: null, goal: {q(summary[:300])}, topics: {json.dumps(topics)}}}\n")
     graph = graph.replace("project_links:\n", entry + "project_links:\n", 1)

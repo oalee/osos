@@ -11,3 +11,7 @@
 - K6/K7 verification: the reader was not built (no reader build run; build.lock was present and reader/build.sh uses docker and deletes its output dir). Needs one reader build by the lead to check: record and question pages' Home link (no `/en//`), proposal "Answers the problem" line, people page links, chapter 5 title. The history site build was run into a scratch folder and checked; the print page fix was checked on a scratch copy.
 - K7 "Part of" points to `/en/projects/wlf-propaganda/` for all history pages; if the history of ideas should belong to another project, change `variants/history/build-en.sh` only.
 - Print page: the "Online: https://…/en/#/osos/wlf-propaganda" line in the printed header still names the old shell address; only the "Read online" link was changed (tools/inject_topbar.py). The print page source is tools/shell_docs.mjs, not touched.
+
+## Deliverables (B4, from the deliverables builder, 2026-12-11)
+- Each cycle, before new work: `python3 tools/deliverables.py list --status sent_back` (same list in `/api/status` under `project_deliverables.sent_back`; the To do tickets are in plan.csv). After rework the agent runs `tools/deliverables.py ready ...` again with new evidence. Agents never approve; the verifier does on `http://127.0.0.1:8094/en/projects/<slug>/#deliverables`. Needs a `./build-sites.sh --only shell` to refresh the page.
+- Hand-off for the finance owner: `site/finances/video-explanations.yml` does not exist, so `tools/check_project.py video-explanations` reports Finances missing (I may not touch site/finances/**).
