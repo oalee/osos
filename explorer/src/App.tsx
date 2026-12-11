@@ -1,11 +1,10 @@
 import { useEffect, useState } from "preact/hooks";
 import { Data, loadData } from "./data";
-import { href, useRoute } from "./router";
-import { Projects } from "./Projects";
+import { href, redirectToProjects, useRoute } from "./router";
 import { MapView } from "./MapView";
 import { Status } from "./Status";
 
-const TABS: [string, string][] = [["/map", "Map"], ["/projects", "Find projects"], ["/status", "Status"]];
+const TABS: [string, string][] = [["/map", "Map"], ["/status", "Status"]];
 
 export function App() {
   const route = useRoute();
@@ -13,6 +12,7 @@ export function App() {
   const [err, setErr] = useState<string | null>(null);
   const load = () => { setErr(null); loadData().then(setData, (e) => setErr(String(e.message || e))); };
   useEffect(load, []);
+  useEffect(() => { if (route.path === "/projects") redirectToProjects(route.params); }, [route.path]);
   const path = TABS.some((t) => t[0] === route.path) ? route.path : "/map";
   useEffect(() => { document.title = (TABS.find((t) => t[0] === path)?.[1] ?? "Map") + " · OSOS Explorer"; }, [path]);
   return (
@@ -25,7 +25,6 @@ export function App() {
       <main id="main">
         {err && <div class="notice" role="alert"><p><strong>The data could not be loaded.</strong> {err}</p><button onClick={load}>Try again</button></div>}
         {!data && !err && <p class="muted pad" role="status">Loading…</p>}
-        {data && path === "/projects" && <Projects data={data} params={route.params} />}
         {data && path === "/map" && <MapView data={data} params={route.params} />}
         {data && path === "/status" && <Status data={data} />}
       </main>

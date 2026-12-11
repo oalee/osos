@@ -4,11 +4,13 @@
   project_pages.py DIST           /en/<slug>/ and /fa/<slug>/ for every project of site/map/graph.yml that has no page of its
                                   own at that address become redirects: /en/<slug>/ to the project home /en/projects/<slug>/,
                                   /fa/<slug>/ to the project's page (as before).
+  project_pages.py index DIST     write /en/projects/index.html (the finder: search, three ways in, ten rows, parts folded) and
+                                  DIST/api/projects-rows.json (one record per project and proposal; the page's script reads it).
   project_pages.py homes DIST     write /en/projects/<slug>/index.html for every project from DIST/api/doors.json
                                   (run after tools/doors.py; the hook tools/build_hooks/zz-doors.sh does both).
 The home is plain HTML (works without JavaScript): head, the seven doors, connected projects, more, the Say box.
 Stdlib + PyYAML."""
-import html, json, os, sys, yaml
+import glob, html, json, os, sys, yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ladder
 import deliverables
@@ -122,8 +124,227 @@ def homes(dist):
     print("project homes:", n)
 
 
+# ---- the finder: /en/projects/ (docs/PLAN-2026-12-11-PROJECTS.md). Rows are data; the page names kinds, never instances.
+PAGE = 10        # rows shown at once, then "Ten more"
+WAYS = 7         # problems and topics listed as ways in
+PARTS = 10       # parts shown under a parent row
+NEEDS = [("funding", "Proposals looking for funding"), ("view", "Open for your view"),
+         ("check", "Ready to be checked by a person"), ("approved", "Approved lately")]
+
+
+def state_of(graph_status, has_proposal, items, funded):
+    """derived, never guessed: Idea, Proposal, In delivery (k of n approved), Ready to check, Changes requested, Done, Paused"""
+    n = len(items)
+    k = sum(1 for i in items if i["status"] == "approved")
+    if graph_status == "paused":
+        return "Paused"
+    if n and k == n and graph_status == "done":
+        return "Done"
+    if any(i["status"] == "ready" for i in items):
+        return "Ready to check"
+    if any(i["status"] == "sent_back" for i in items):
+        return "Changes requested"
+    if n and (funded or k or any(i["status"] == "building" for i in items)):
+        return f"In delivery, {k} of {n} approved"
+    if has_proposal or graph_status == "proposal":
+        return "Proposal"
+    return "Idea"
+
+
+def needs_of(state, items, consultation_open):
+    out = []
+    ready = sum(1 for i in items if i["status"] == "ready")
+    back = sum(1 for i in items if i["status"] == "sent_back")
+    if ready:
+        out.append({"k": "check", "t": f"{ready} ready to test"})
+    if back:
+        out.append({"k": "check", "t": f"{back} " + ("change requested" if back == 1 else "changes requested")})
+    if state == "Proposal":
+        out.append({"k": "funding", "t": "funding"})
+    if consultation_open:
+        out.append({"k": "view", "t": "your view"})
+    return out
+
+
+def top_topics(topics):
+    """topic id -> its level-1 ancestors (through broader), from the graph's own topics"""
+    by = {t["id"]: t for t in topics}
+    def up(i, seen=()):
+        t = by.get(i)
+        if not t or i in seen:
+            return set()
+        if t.get("level") == 1 or not t.get("broader"):
+            return {i}
+        r = set()
+        for b in t["broader"]:
+            r |= up(b, seen + (i,))
+        return r
+    return {i: up(i) for i in by}
+
+
+def build_rows(dist=None):
+    g = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8"))
+    doors = {}
+    if dist and os.path.exists(os.path.join(dist, "api/doors.json")):
+        doors = json.load(open(os.path.join(dist, "api/doors.json"), encoding="utf-8"))["projects"]
+    tops = top_topics(g.get("topics") or [])
+    umbrella = {b for t in g.get("topics") or [] if t.get("level") == 1 for b in t.get("broader") or []
+                if any(x["id"] == b and x.get("level") == 1 for x in g["topics"])}   # a level-1 topic that holds other level-1 topics
+    ttitle = {t["id"]: t["title"] for t in g.get("topics") or []}
+    ptitle = {}
+    rows = []
+    def answer_refs(fm):
+        out = []
+        for key in ("answers", "answers_indirectly"):
+            for a in fm.get(key) or []:
+                out.append(a if isinstance(a, str) else a.get("ref"))
+        return [r for r in out if r]
+    def make(slug, title, status, fm, items, url, parent, topics, last, kind, has_proposal):
+        funded = any((f or {}).get("state") in ("committed", "paid") for f in fm.get("funding") or [])
+        st = state_of(status, has_proposal, items, funded)
+        ans = deliverables.answers(slug) if kind == "project" else [(a if isinstance(a, str) else a.get("ref"), None if isinstance(a, str) else a.get("label")) for a in fm.get("answers") or []]
+        first = ans[0][0] if ans else None
+        meets = answer_refs(fm)
+        for r in meets:
+            ptitle[r] = deliverables.record_title(r)
+        tp = sorted({a for t in topics for a in tops.get(t, ())})
+        tp = [t for t in tp if t not in umbrella] or tp
+        rows.append({"s": slug, "t": title, "u": url, "st": st, "p": parent, "d": last or "", "k": kind,
+                     "a": deliverables.record_title(first) if first else None, "ar": first, "m": meets, "tp": tp,
+                     "n": needs_of(st, items, bool((fm.get("consultation") or {}).get("open"))),
+                     "ok": any(i["status"] == "approved" for i in items) or st == "Done",
+                     "x": title.lower(), "y": " ".join([g_goal.get(slug, ""), " ".join(ttitle.get(t, t) for t in topics)]).lower()})
+    g_goal = {p["slug"]: p.get("goal") or "" for p in g["projects"]}
+    for p in g["projects"]:
+        slug = p["slug"]
+        pf = deliverables.proposal_file(slug)
+        fm = deliverables.front_matter(pf) if os.path.exists(pf) else {}
+        d = doors.get(slug) or {}
+        make(slug, p["title"], p.get("status"), fm, deliverables.load(slug), d.get("home") or f"/en/projects/{slug}/",
+             p.get("nested_in"), p.get("topics") or [], (d.get("last") or {}).get("date"), "project", os.path.exists(pf))
+    for p in g.get("proposals") or []:
+        slug = p["slug"]
+        pg = os.path.join(ROOT, "site", p.get("page") or "")
+        fm = deliverables.front_matter(pg)
+        g_goal[slug] = p.get("summary") or ""
+        make(slug, p["title"], p.get("status"), fm, [], "/" + os.path.splitext(os.path.basename(p["page"]))[0] + "/",
+             None, p.get("about") or [], None, "proposal", True)
+    for r in rows:
+        r["y"] += " " + " ".join((ptitle.get(m) or "").lower() for m in r["m"])
+    return rows, ptitle, ttitle
+
+
+def ways(rows, ptitle, ttitle):
+    """the three ways in as small lists of entries: problems (most recent activity), topics (most projects)"""
+    newest, count = {}, {}
+    for r in rows:
+        if r["p"]:
+            continue
+        for m in set(r["m"]):
+            count[m] = count.get(m, 0) + 1
+            newest[m] = max(newest.get(m, ""), r["d"])
+    pr = []
+    for kind, folder in (("problem", "problems"), ("requirement", "requirements")):
+        for f in sorted(glob.glob(os.path.join(ROOT, "site", folder, "*.yml"))):
+            ref = kind + "/" + os.path.splitext(os.path.basename(f))[0]
+            pr.append(ref)
+    goals = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8")).get("goals") or []
+    pr += ["goal/" + x["id"] for x in goals]
+    for ref in pr:
+        ptitle.setdefault(ref, deliverables.record_title(ref))
+    pr.sort(key=lambda r: (newest.get(r, ""), count.get(r, 0)), reverse=True)
+    tc = {}
+    for r in rows:
+        for t in r["tp"]:
+            tc[t] = tc.get(t, 0) + 1
+    tp = sorted(tc, key=lambda t: (-tc[t], ttitle.get(t, t)))[:WAYS]
+    return ([{"ref": r, "t": ptitle[r], "n": count.get(r, 0)} for r in pr[:WAYS]],
+            [{"id": t, "t": ttitle.get(t, t), "n": tc[t]} for t in tp])
+
+
+def row_html(r, parts=()):
+    ans = (f'answers <a class="pa" href="?meets={E(r["ar"])}" data-meets="{E(r["ar"])}">{E(r["a"])}</a>' if r["a"]
+           else '<span class="pnone">problem not written yet</span>')
+    bits = [ans, f'<span class="ps">{E(r["st"])}</span>']
+    if r["n"]:
+        bits.append("needs " + " and ".join(E(n["t"]) for n in dict((n["t"], n) for n in r["n"]).values()))
+    h = f'<li class="pr"><a class="pt" href="{E(r["u"])}">{E(r["t"])}</a><span class="pm">' + "".join(f"<span>{b}</span>" for b in bits) + "</span>"
+    if parts:
+        h += (f'<details class="pparts"><summary>{len(parts)} {"part" if len(parts) == 1 else "parts"} \u203a</summary><ul class="pl">'
+              + "".join(f'<li class="pr pp"><a class="pt" href="{E(x["u"])}">{E(x["t"])}</a><span class="pm"><span class="ps">{E(x["st"])}</span></span></li>' for x in parts[:PARTS])
+              + (f'<li class="pall"><a href="{E(r["u"])}">All parts on the project\u2019s page \u203a</a></li>' if len(parts) > PARTS else "")
+              + "</ul></details>")
+    return h + "</li>"
+
+
+def default_rows(rows):
+    kids = {}
+    for r in rows:
+        if r["p"]:
+            kids.setdefault(r["p"], []).append(r)
+    top = sorted((r for r in rows if not r["p"]), key=lambda r: (r["d"], r["t"]), reverse=True)
+    return top, kids
+
+
+def index_page(rows, pways, tways):
+    top, kids = default_rows(rows)
+    shown = top[:PAGE]
+    lis = "".join(row_html(r, sorted(kids.get(r["s"], []), key=lambda x: x["t"])) for r in shown)
+    more = (f'<p class="pmore"><button type="button" id="pj-more">Ten more</button></p>' if len(top) > PAGE else "")
+    prob = "".join(f'<li><a href="?meets={E(x["ref"])}" data-meets="{E(x["ref"])}">{E(x["t"])}</a> <span class="pc">{x["n"]} {"project" if x["n"] == 1 else "projects"}</span></li>' for x in pways)
+    needs = "".join(f'<li><a href="?needs={k}" data-needs="{k}">{E(t)}</a></li>' for k, t in NEEDS)
+    tops = "".join(f'<li><a href="?topic={E(x["id"])}" data-topic="{E(x["id"])}">{E(x["t"])}</a> <span class="pc">{x["n"]} {"project" if x["n"] == 1 else "projects"}</span></li>' for x in tways)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · OSOS</title>
+<meta name="description" content="Every project here answers a problem or a requirement with a proposal, delivers something you can try, and is checked by a person.">
+<link rel="stylesheet" href="/en/_app/shell.css">
+<link rel="stylesheet" href="/en/_app/projects.css">
+<script>(function(){{try{{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}}catch(e){{}}document.documentElement.className+=' js';}})();</script>
+</head>
+<body class="projhome pjfind">
+<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>
+<main class="ph pj" id="main" data-rows="/api/projects-rows.json">
+<h1>Projects</h1>
+<p class="lead">Every project here answers a problem or a requirement with a proposal, delivers something you can try, and is checked by a person.</p>
+<form class="needjs pfind" role="search" onsubmit="return false"><label for="pj-q">Find a project</label>
+<input id="pj-q" type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="A problem, a topic or a name"></form>
+<div class="needjs pways">
+<section><h2>By the problem it answers</h2><ul>{prob}</ul></section>
+<section><h2>By what is needed now</h2><ul>{needs}</ul></section>
+<section><h2>By topic</h2><ul>{tops}</ul></section>
+</div>
+<section aria-live="polite"><h2 id="pj-title">All projects</h2>
+<p class="pchip" id="pj-chip" hidden></p>
+<ul class="pl" id="pj-rows">{lis}</ul>
+<p class="pnone" id="pj-empty" hidden>Nothing matches yet. <a href="/en/start-a-project/">Start a project</a></p>
+{more}</section>
+<p class="pfoot">Made from the project records, which are AI drafts not yet reviewed by a person. Have an idea? <a href="/en/start-a-project/">Start a project</a></p>
+</main>
+<script src="/en/_app/projects.js"></script>
+</body>
+</html>
+"""
+
+
+def index(dist):
+    rows, ptitle, ttitle = build_rows(dist)
+    pways, tways = ways(rows, ptitle, ttitle)
+    os.makedirs(os.path.join(dist, "api"), exist_ok=True)
+    json.dump({"rows": rows, "problems": ptitle, "topics": ttitle, "page": PAGE, "parts": PARTS},
+              open(os.path.join(dist, "api/projects-rows.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    os.makedirs(os.path.join(dist, "en/projects"), exist_ok=True)
+    open(os.path.join(dist, "en/projects/index.html"), "w", encoding="utf-8").write(index_page(rows, pways, tways))
+    print("projects page:", len(rows), "rows,", sum(1 for r in rows if not r["p"]), "top level")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "homes":
         homes(sys.argv[2])
+    elif sys.argv[1] == "index":
+        index(sys.argv[2])
     else:
         redirects(sys.argv[1])

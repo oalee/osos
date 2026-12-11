@@ -34,3 +34,11 @@ export function useRoute(): Route {
   }, []);
   return r;
 }
+
+// The project finder is one page, /en/projects/ (docs/PLAN-2026-12-11-PROJECTS.md): the old Explorer address goes there with its filters.
+export function redirectToProjects(params: URLSearchParams) {
+  const q = new URLSearchParams();
+  for (const k of ["q", "topic", "status"]) { const v = params.get(k); if (v) q.set(k, v); }
+  const s = q.toString();
+  location.replace("/en/projects/" + (s ? "?" + s : ""));
+}

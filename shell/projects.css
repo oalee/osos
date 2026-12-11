@@ -1,0 +1,43 @@
+/* The projects finder (/en/projects/, tools/project_pages.py index). Phone first, on shell.css variables. */
+body.pjfind{padding-bottom:24px}
+.pj{max-width:760px;margin:0 auto;padding:10px 16px 28px}
+.pj h1{font-size:clamp(24px,6.5vw,32px);line-height:1.2;margin:4px 0 6px}
+.pj .lead{font-size:17px;line-height:1.45;margin:0 0 14px;color:var(--muted)}
+.pj h2{font-size:17px;margin:20px 0 6px;font-weight:600}
+.pj ul{list-style:none;margin:0;padding:0}
+.needjs{display:none}
+.js .needjs{display:block}
+.pfind label{display:block;font-weight:600;font-size:17px;margin:0 0 6px}
+.pfind input{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text)}
+.pways{gap:0 24px;grid-template-columns:1fr}
+.js .pways{display:grid}
+.pways ul li{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pways ul a{display:block;padding:11px 0;min-height:24px;text-decoration:none;line-height:1.3}
+.pways ul a:hover{text-decoration:underline}
+.pc{color:var(--muted);font-size:14px}
+.pways .pc{white-space:nowrap}
+.pl{margin:0}
+.pr{position:relative;padding:11px 0;border-bottom:1px solid var(--line)}
+.pt{display:block;font-weight:600;font-size:17px;line-height:1.3;color:var(--text);text-decoration:none;padding-right:6px}
+.pt::after{content:"";position:absolute;inset:0;z-index:0}
+.pr:hover>.pt{color:var(--accent);text-decoration:underline}
+.pm{display:block;font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:2px}
+.pm>span+span::before{content:"\00b7";margin:0 .45em}
+.pm a{position:relative;z-index:1;color:var(--accent)}
+.ps{color:var(--text)}
+.pnone{color:var(--muted);font-size:15px}
+.pparts{position:relative;z-index:1;margin:2px 0 -4px;border:0;padding:0}
+.pparts summary{cursor:pointer;color:var(--accent);min-height:40px;line-height:40px;padding:0;font-size:15px;font-weight:400}
+.pparts .pl{margin-left:14px;border-left:2px solid var(--line);padding-left:12px}
+.pparts .pr:last-child{border-bottom:0}
+.pp .pt{font-weight:500;font-size:16px}
+.pall{padding:8px 0;font-size:15px}
+.pchip{margin:0 0 4px;font-size:15px;color:var(--muted)}
+.pchip button{min-height:36px;margin-left:6px;border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:999px;padding:0 14px;font:inherit;font-size:14px}
+.pmore{margin:14px 0 0}
+.pmore button{min-height:44px;width:100%;border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:10px;font:inherit;font-weight:600}
+.pmore button:hover{background:var(--accent-bg)}
+.pfoot{margin:22px 0 0;font-size:14px;color:var(--muted)}
+@media (min-width:700px){.pways{grid-template-columns:repeat(3,1fr)}.pways ul{font-size:15px}.pj{padding-top:22px}}
+.filtering .pways{display:none!important}
+html:not(.js) .pmore{display:none}
