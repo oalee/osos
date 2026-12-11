@@ -263,6 +263,91 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Pages affected: [video explanations](projects/video-explanations/video-explanations.md)
   - Supersedes or revisits: related to [P-005](#p-005), [Q-014](#q-014)
 
+(q-017)=
+### Q-017 · Question · open (2026-12-11)
+
+**Moshkelat P1: how are users kept safe from surveillance?**
+
+`osos/Q-017` · audience: general · Who could be identified, by what, and what can reduce it?
+
+- **Raised by:** The author, on idea [I-021](#i-021) (Moshkelat), 2026-12-11: it "has problems, and perhaps solutions for those problems, that can be explored." Candidates below were written by the AI coordinator; each source was checked on 2026-12-11. Nothing is built or chosen.
+- **Why it matters:** Under a dictatorship, being identified as someone who named a problem can mean prison. Identification can come from the network address, the timing of activity, writing style, the device, or from seizing the server; hosting at home exposes the host. No design is safe without a written threat model.
+- **Candidate solutions to explore:** (1) Serve the site only as a Tor onion service: traffic stays inside Tor, hiding both visitor and server location; limit: Tor can be blocked, and traffic-correlation attacks by an observer of both ends exist (a 2024 flow-correlation paper reports them, [doi:10.1145/3663408.3665824](https://doi.org/10.1145/3663408.3665824)); [onion services](https://community.torproject.org/onion-services/), [Snowflake](https://snowflake.torproject.org/) for reaching Tor when blocked. (2) Follow SecureDrop's pattern (onion-only, no logs, separate hardened machines; [securedrop.org](https://securedrop.org/)); limit: built for a few sources, not mass use. (3) Defeat stylometry by rewriting or obfuscating text; Brennan, Afroz and Greenstadt show obfuscation works against current classifiers but is hard to do by hand ([doi:10.1145/2382448.2382450](https://doi.org/10.1145/2382448.2382450)); limit: effort, and attacks improve. (4) Peer-to-peer sync without a central server (Briar syncs by Bluetooth/Wi-Fi when the internet is down; [briarproject.org](https://briarproject.org/how-it-works/)); limit: small groups, phone seizure. Not verified: stylometry tools such as Anonymouth (page unreachable).
+- **Current answer:** Open. Needs a threat model first ([I-021](#i-021) says so).
+- **Status history:**
+  - 2026-12-11 raised as an open problem of [I-021](#i-021)
+- **Links:**
+  - Implemented by: not applicable, still open
+  - Supersedes or revisits: relates to [I-021](#i-021)
+
+(q-018)=
+### Q-018 · Question · open (2026-12-11)
+
+**Moshkelat P2: how are people who share a problem counted without identities and without fake accounts?**
+
+`osos/Q-018` · audience: general · A count is only worth showing if it cannot be inflated or used to unmask people.
+
+- **Raised by:** The author, on idea [I-021](#i-021) (Moshkelat), 2026-12-11: it "has problems, and perhaps solutions for those problems, that can be explored." Candidates below were written by the AI coordinator; each source was checked on 2026-12-11. Nothing is built or chosen.
+- **Why it matters:** The headline feature is "how many share this problem". With anonymous accounts, one person can make thousands (the Sybil attack, [doi:10.1007/3-540-45748-8_24](https://doi.org/10.1007/3-540-45748-8_24)); demanding identity defeats safety ([Q-017](#q-017)).
+- **Candidate solutions to explore:** (1) Proof of personhood: one human, one credential, e.g. at in-person "pseudonym parties" ([Borge et al., doi:10.1109/EuroSPW.2017.46](https://doi.org/10.1109/EuroSPW.2017.46)); limit: gatherings are unsafe under surveillance. BrightID builds a social-vouching graph ([brightid.org](https://www.brightid.org/); page loads, its claims were not read here, so unverified). (2) Social-graph Sybil defences such as SybilGuard use that attackers have few real trust links to honest users ([doi:10.1145/1159913.1159945](https://doi.org/10.1145/1159913.1159945)); limit: the vouching graph itself reveals who knows whom. (3) Publish counts with differential privacy, so no single person's presence changes them noticeably ([Dwork et al., doi:10.1007/11681878_14](https://doi.org/10.1007/11681878_14); book [doi:10.1561/0400000042](https://doi.org/10.1561/0400000042)); limit: protects privacy, not against fakes, and noise hides small groups. (4) Show confidence levels, not exact numbers, and label counts as unverified.
+- **Current answer:** Open. No scheme gives strong anonymity and strong Sybil resistance together; an honest design may report ranges.
+- **Status history:**
+  - 2026-12-11 raised as an open problem of [I-021](#i-021)
+- **Links:**
+  - Implemented by: not applicable, still open
+  - Supersedes or revisits: relates to [I-021](#i-021)
+
+(q-019)=
+### Q-019 · Question · open (2026-12-11)
+
+**Moshkelat P3: how is discussion kept from manipulation (state trolls, brigading) with no central moderator to trust?**
+
+`osos/Q-019` · audience: general · Who moderates, and how, when any moderator can be coerced or captured?
+
+- **Raised by:** The author, on idea [I-021](#i-021) (Moshkelat), 2026-12-11: it "has problems, and perhaps solutions for those problems, that can be explored." Candidates below were written by the AI coordinator; each source was checked on 2026-12-11. Nothing is built or chosen.
+- **Why it matters:** State-run accounts and coordinated groups can flood or derail discussion; yet a central moderation team is a single point of coercion and of distrust.
+- **Candidate solutions to explore:** (1) Opinion-mapping instead of replies: Pol.is has people vote on short statements and clusters opinions, so there is no thread to flood and bridging statements surface ([Computational Democracy Project](https://compdemocracy.org/); used in Taiwan's [vTaiwan](https://info.vtaiwan.tw/)); limit: still countable by fake accounts ([Q-018](#q-018)); the Polis paper's DOI could not be verified. (2) Bridging-based ranking, as in X's Community Notes: show what people who usually disagree both rate helpful (Wojcik et al., [arXiv:2210.15723](https://arxiv.org/abs/2210.15723)); limit: slow, and needs a diverse rater pool. (3) Decidim's rule-bound participation (public processes, traceability; free software one can self-host; [decidim.org](https://decidim.org/)); limit: assumes a trusted administrator. (4) Federated or user-chosen moderation, with blocklists people subscribe to; no source verified here.
+- **Current answer:** Open. Related: [I-003](#i-003), [I-009](#i-009), [I-012](#i-012).
+- **Status history:**
+  - 2026-12-11 raised as an open problem of [I-021](#i-021)
+- **Links:**
+  - Implemented by: not applicable, still open
+  - Supersedes or revisits: relates to [I-021](#i-021)
+
+(q-020)=
+### Q-020 · Question · open (2026-12-11)
+
+**Moshkelat P4: how can anonymous experts be trusted?**
+
+`osos/Q-020` · audience: general · How does a pseudonym earn reputation without revealing who it is?
+
+- **Raised by:** The author, on idea [I-021](#i-021) (Moshkelat), 2026-12-11: it "has problems, and perhaps solutions for those problems, that can be explored." Candidates below were written by the AI coordinator; each source was checked on 2026-12-11. Nothing is built or chosen.
+- **Why it matters:** Value comes from arguments and data, "names don't matter", but a reader must still judge whether an anonymous lawyer's draft constitution is competent. Verifying a diploma would identify the person.
+- **Candidate solutions to explore:** (1) Let work earn trust: a pseudonym's record of checked contributions (sources, reviews, accepted fixes) as in the OSOS verification process ([I-005](#i-005)); limit: slow start, and one person's several pseudonyms. (2) Anonymous credentials: a trusted body (a bar association abroad) issues a credential "holder is a lawyer" that is shown without revealing identity (Camenisch and Lysyanskaya, [doi:10.1007/3-540-44987-6_7](https://doi.org/10.1007/3-540-44987-6_7)); limit: needs an issuer people trust, and issuing needs contact. (3) Revocable pseudonyms: BLAC lets a service block a misbehaving anonymous user without learning who they are ([Tsang et al., doi:10.1145/1880022.1880033](https://doi.org/10.1145/1880022.1880033)); limit: research-grade, heavy. (4) Review by several independent pseudonymous experts and publish the agreement, rather than trusting one. Not verified: any deployed system of anonymous professional credentials.
+- **Current answer:** Open. Related: [I-008](#i-008), [I-005](#i-005).
+- **Status history:**
+  - 2026-12-11 raised as an open problem of [I-021](#i-021)
+- **Links:**
+  - Implemented by: not applicable, still open
+  - Supersedes or revisits: relates to [I-021](#i-021)
+
+(q-021)=
+### Q-021 · Question · open (2026-12-11)
+
+**Moshkelat P5: how can projects be funded from or into a sanctioned or censored country?**
+
+`osos/Q-021` · audience: general · Money, sanctions law, and the safety of donors and recipients.
+
+- **Raised by:** The author, on idea [I-021](#i-021) (Moshkelat), 2026-12-11: it "has problems, and perhaps solutions for those problems, that can be explored." Candidates below were written by the AI coordinator; each source was checked on 2026-12-11. Nothing is built or chosen.
+- **Why it matters:** Funding specific projects is part of the idea. Sanctions limit payments to or from Iran; banks may refuse; donors and recipients inside the country can be traced through payments. This is a legal and practical question, not a legal opinion here.
+- **Candidate solutions to explore:** (1) Fund projects abroad (deliverables made outside, such as research, software, legal drafts) through a fiscal sponsor or foundation with sanctions counsel, so no money crosses the border; limit: excludes local spending. (2) Use existing authorisations: OFAC's Iran general licences cover some personal-communications and related services (the ITSR section 560.540 and former GL D-2 are described at [OFAC FAQ topic 1551](https://ofac.treasury.gov/faqs/topic/1551)); limit: narrow, and OSOS would need counsel to confirm scope. (3) Humanitarian carve-outs: a UN Security Council resolution of 2022 (2664) is reported to exempt humanitarian aid from asset-freeze regimes; the UN page could not be fetched, so unverified. (4) Cryptocurrency or cash intermediaries; limit: traceable, may itself break rules, and puts recipients at risk; not recommended without legal advice. A donor-side risk: published donor lists should be optional.
+- **Current answer:** Open. Needs a lawyer, not a developer.
+- **Status history:**
+  - 2026-12-11 raised as an open problem of [I-021](#i-021)
+- **Links:**
+  - Implemented by: not applicable, still open
+  - Supersedes or revisits: relates to [I-021](#i-021)
+
 (i-002)=
 ### I-002 · Idea · proposed (2026-12-09)
 
@@ -613,6 +698,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Problem addressed:** People under a dictatorship cannot safely say what is wrong, see that others share it, or turn it into solutions.
 - **Coordinator's notes:** this is the platform's own lifecycle (problem, discussion, proposal, funding, delivery, verification) seen from a citizen's side. The author: it is one idea in the idea bank, not a direction. Open risks: the safety of users (anonymity against IP, timing and writing-style identification; home hosting), and counting people who share a problem without identities is open to fake accounts (an open research question, not a promise).
 - **Depends on:** a threat model and security design before any public use; [I-015](#i-015); [I-012](#i-012) discussion on each problem; the deliverables lifecycle.
+- **Problems to explore:** [Q-017](#q-017) safety under surveillance; [Q-018](#q-018) counting without identities or fake accounts; [Q-019](#q-019) manipulation and moderation; [Q-020](#q-020) trust in anonymous experts; [Q-021](#q-021) funding under sanctions. Also: reaching the site during internet shutdowns (candidates: Snowflake, Briar) is covered in Q-017.
 - **Status history:**
   - 2026-12-11 proposed by the author as an idea, not a build
 - **Links:**

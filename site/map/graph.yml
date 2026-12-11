@@ -74,6 +74,11 @@ records:
   - {id: Q-014, scope: osos, kind: question, audience: general, status: open, title: "How are outside video pipelines and hand-made videos evaluated and credited?"}
   - {id: Q-015, scope: osos, kind: question, audience: general, status: open, title: "Is the shared-cost rule fair?"}
   - {id: Q-016, scope: osos, kind: question, audience: general, status: open, title: "Which text-to-speech gives acceptable Farsi narration?"}
+  - {id: Q-017, scope: osos, kind: question, audience: general, status: open, title: "Moshkelat P1: how are users kept safe from surveillance?"}
+  - {id: Q-018, scope: osos, kind: question, audience: general, status: open, title: "Moshkelat P2: how are people who share a problem counted without identities and without fake accounts?"}
+  - {id: Q-019, scope: osos, kind: question, audience: general, status: open, title: "Moshkelat P3: how is discussion kept from manipulation with no central moderator to trust?"}
+  - {id: Q-020, scope: osos, kind: question, audience: general, status: open, title: "Moshkelat P4: how can anonymous experts be trusted?"}
+  - {id: Q-021, scope: osos, kind: question, audience: general, status: open, title: "Moshkelat P5: how can projects be funded from or into a sanctioned or censored country?"}
   - {id: P-004, scope: osos, kind: issue, audience: feature, status: open, title: "Level-tab explainers and the Learn view are bad UX"}
   - {id: P-005, scope: osos, kind: issue, audience: feature, status: open, title: "Explanations need narrated video"}
   - {id: P-006, scope: osos, kind: issue, audience: feature, status: open, title: "The sidebar project list does not make sense"}
@@ -185,6 +190,11 @@ links:
   - {from: osos/I-021, type: relates-to, to: osos/I-008}
   - {from: osos/I-021, type: relates-to, to: osos/I-012}
   - {from: osos/I-021, type: relates-to, to: osos/I-009}
+  - {from: osos/Q-017, type: relates-to, to: osos/I-021}
+  - {from: osos/Q-018, type: relates-to, to: osos/I-021}
+  - {from: osos/Q-019, type: relates-to, to: osos/I-021}
+  - {from: osos/Q-020, type: relates-to, to: osos/I-021}
+  - {from: osos/Q-021, type: relates-to, to: osos/I-021}
   - {from: osos/I-017, type: relates-to, to: osos/I-004}
   - {from: osos/I-020, type: depends-on, to: osos/I-010}
   - {from: osos/I-019, type: relates-to, to: osos/I-020}
