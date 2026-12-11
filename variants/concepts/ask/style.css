@@ -1,0 +1,60 @@
+:root{--ink:#1d2430;--mut:#59616e;--bg:#fbfaf7;--card:#fff;--line:#d9d6cc;--acc:#1f5f8b;--acc2:#e8f1f7;--warn:#fff3cd;--warnl:#d8b84a}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}
+.banner{background:var(--warn);color:#3d2e00;border-bottom:1px solid var(--warnl);padding:6px 14px;font-size:.85rem}
+.banner a{color:#1f4f7a}
+.top{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+.brand{font-weight:700;font-size:1.2rem;text-decoration:none;color:var(--ink)}
+.top nav a{margin-left:14px;display:inline-block;padding:8px 2px;text-decoration:none}
+.layout{display:block;max-width:1100px;margin:0 auto}
+main{padding:14px;max-width:720px;margin:0 auto;outline:none}
+h1{font-size:1.45rem;line-height:1.25;margin:.4em 0 .5em}
+h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.muted{color:var(--mut)}
+.small{font-size:.85rem}
+.askbox{display:flex;gap:8px;margin:10px 0}
+.askbox input{flex:1;min-width:0;font:inherit;padding:12px;border:2px solid var(--acc);border-radius:8px;background:#fff;color:var(--ink)}
+button,.btn{font:inherit;cursor:pointer}
+.askbox button,.btn.primary{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:12px 16px;min-height:44px}
+.btn{display:inline-block;border:1px solid var(--acc);color:var(--acc);background:#fff;border-radius:8px;padding:10px 14px;min-height:44px;text-decoration:none}
+.btn.primary{border:0}
+.btn[aria-pressed=true]{background:var(--acc2);font-weight:700}
+.chips{display:flex;flex-direction:column;gap:8px;padding:0;margin:8px 0;list-style:none}
+.chips button{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:44px;color:var(--ink)}
+.chips button:hover{border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
+.card h2{margin-top:0}
+.answer{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 14px 12px;margin:10px 0}
+.answer p{margin:.8em 0}
+.mark{font:inherit;font-size:.8rem;vertical-align:super;line-height:1;background:var(--acc2);color:var(--acc);border:1px solid #b9d3e5;border-radius:10px;padding:2px 6px;margin-left:3px;min-width:24px;min-height:24px}
+.kind{display:inline-block;font-size:.75rem;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px}
+.follow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.follow .btn{flex:1 1 calc(50% - 8px);text-align:center}
+.prov{font-size:.85rem;color:var(--mut);margin:8px 0}
+.warn{background:var(--warn);border:1px solid var(--warnl);border-radius:8px;padding:8px 12px;font-size:.9rem;color:#3d2e00}
+.src{border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:.6em 0}
+.stages{display:flex;gap:4px;list-style:none;padding:0;margin:8px 0;font-size:.85rem}
+.stages li{flex:1;border:1px solid var(--line);border-radius:6px;padding:6px;text-align:center;color:var(--mut)}
+.stages li.on{background:var(--acc2);color:var(--ink);border-color:var(--acc);font-weight:700}
+details{margin:.4em 0}
+summary{cursor:pointer;padding:6px 0;min-height:32px}
+.panel{background:#fff;border:1px solid var(--line);padding:14px;z-index:20}
+.panel[hidden]{display:none}
+.panel .close{float:right;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;min-height:44px}
+.foot{max-width:720px;margin:20px auto 30px;padding:0 14px;font-size:.85rem;color:var(--mut)}
+textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+ul.plain{padding-left:1.1em}
+:focus-visible{outline:3px solid #f0a000;outline-offset:2px}
+@media(max-width:899px){
+  .panel{position:fixed;left:0;right:0;bottom:0;max-height:62vh;overflow:auto;border-radius:14px 14px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+}
+@media(min-width:900px){
+  .layout{display:flex;align-items:flex-start;gap:20px;padding:0 14px}
+  main{flex:1;margin:0;padding:14px 0}
+  .panel{width:340px;position:sticky;top:12px;margin-top:14px;border-radius:10px;max-height:calc(100vh - 40px);overflow:auto}
+  .chips{display:grid;grid-template-columns:1fr 1fr}
+  .follow .btn{flex:0 1 auto}
+}
