@@ -331,10 +331,10 @@ body.panel-open{overflow:hidden}
 .home{padding:18px 0 0}
 .home .hero{padding:0;max-width:none}
 .home .hero h1{font-size:34px;line-height:1.15;margin:0 0 8px;max-width:760px}
-.idea{display:grid;grid-template-columns:minmax(0,560px) minmax(0,480px);gap:28px;align-items:center;margin:0 0 14px}
+.idea{display:grid;grid-template-columns:minmax(0,560px) minmax(0,420px);gap:28px;align-items:center;margin:0 0 14px}
 .idea-p{font-size:21px;line-height:1.45;margin:0 0 8px}
 .idea .fc-label{margin:0 0 4px}
-.idea .player{margin:0;max-width:480px}
+.idea .player{margin:0;max-width:420px}
 .idea.novideo{grid-template-columns:minmax(0,760px)}.idea.novideo .idea-video{display:none}
 .godeep{margin:0 0 6px;font-weight:600;font-size:16px}
 .rung1{margin:0 0 18px}
@@ -397,6 +397,27 @@ body.panel-open{overflow:hidden}
   .firstcase h2{font-size:20px;margin-bottom:8px}
   .casebtn{padding:9px 14px}
   .honest{font-size:14px}
+}
+
+
+/* rung 1: the five schools of open science */
+.schools{list-style:none;margin:0 0 10px;padding:0}
+.sc-cols,.schools li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.5fr);gap:6px 24px}
+.sc-cols{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:0 14px 4px}
+.schools li{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px;margin:0 0 8px;align-items:start}
+.sc-h h3{font-size:18px;line-height:1.25;margin:0}
+.sc-h small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.schools p{margin:0 0 6px;font-size:15.5px;line-height:1.45}
+.schools b{font-weight:700}
+@media (min-width:900px){.schools b{display:none}}
+.schools .seerow{margin:2px 0 0}
+.schools .see{padding:8px 0}
+.source{font-size:13px;line-height:1.4;color:var(--muted);margin:6px 0 8px;max-width:820px}
+@media (max-width:899px){
+  .sc-cols{display:none}
+  .schools li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .schools p{font-size:16px}
+  .schools .see{display:inline-flex;align-items:center;min-height:44px;margin-right:14px}
 }
 
 /* the one message box (shell/say.js) and approved messages under a part */

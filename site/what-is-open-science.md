@@ -9,7 +9,7 @@ options:
 
 # What is open science?
 
-Step 2 of 4 · [All steps](/en/#path)
+Where the ideas come from, step 2 of 4 · [OSOS on one page](/en/#schools)
 
 **This page explains open science in plain words: what it is, where the idea comes from, and what it asks for.**
 

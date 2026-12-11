@@ -9,7 +9,7 @@ options:
 
 # What is open source?
 
-Step 3 of 4 · [All steps](/en/#path)
+Where the ideas come from, step 3 of 4 · [OSOS on one page](/en/#schools)
 
 **This page explains open source: what it is, what a licence is, and how Git keeps the history of every change.**
 

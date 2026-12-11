@@ -9,7 +9,7 @@ options:
 
 # Why both: open science and open source
 
-Step 4 of 4 · [All steps](/en/#path)
+Where the ideas come from, step 4 of 4 · [OSOS on one page](/en/#schools)
 
 **This page explains why OSOS joins open science with open source, and what that means for you.**
 

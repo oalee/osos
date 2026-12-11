@@ -9,7 +9,7 @@ options:
 
 # What is science?
 
-Step 1 of 4 · [All steps](/en/#path)
+Where the ideas come from, step 1 of 4 · [OSOS on one page](/en/#schools)
 
 **This page shows how we come to know things, and why science can change its mind.**
 

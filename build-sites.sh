@@ -146,6 +146,7 @@ sed -i "s|rel=\"canonical\" href=\"$SITE_URL/en/\"|rel=\"canonical\" href=\"$SIT
 fi
 cp "$ROOT/shell/index.html" "$DIST/en/index.html"
 python3 "$ROOT/tools/home_plots.py" "$DIST/en/index.html" "$DIST/api/finances.json"   # three small plots on the home, from Git, the decisions log and finances.json
+python3 "$ROOT/tools/school_anchors.py" "$DIST"   # an id for each of the five schools on the Why-both page
 cp "$ROOT/shell/shell.js" "$ROOT/shell/shell.css" "$ROOT/shell/case.js" "$ROOT/shell/say.js" "$DIST/en/_app/"
 # the case page (docs/CORE-EXPERIENCE.md T2): story from site/projects/wlf-propaganda/case.yml via content.json
 cp "$ROOT/shell/topbar.js" "$DIST/assets/osos-topbar.js"; cp "$ROOT/shell/topbar.css" "$DIST/assets/osos-topbar.css"   # the one top bar of every page
