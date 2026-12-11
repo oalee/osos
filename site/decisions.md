@@ -1065,6 +1065,60 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: partly: a browser editor exists for invited people only (`editor/`); MediaWiki was tried for the wiki layer (exploration E-016). Public editing is closed
   - Supersedes or revisits: relates to [Q-002](#q-002), [Q-013](#q-013) and [D-003](#d-003)
 
+(i-042)=
+### I-042 · Idea · built (2026-12-10)
+
+**Every task is measured: time, AI tokens and who paid**
+
+`osos/I-042` · audience: general · Each task records the time spent, the AI tokens used and who paid, so every cost can be traced to work. AI use is shown twice: what the tokens would cost at list price, and what was really paid (a flat subscription).
+
+- **Idea:** The author: "the idea is task: everything is measured, so finances is transparent, it cost for me, the token cost (covered by subscription etc) … we need to separate token costs using API vs using subscription (so flat rate: this is token raw cost but covered by that, so only the subscription cost)" (The author, 2026-12-10; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** A total per project does not show what each piece of work cost.
+- **Depends on:** [D-018](#d-018) open finances per project.
+- **Status history:**
+  - 2026-12-10 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)
+- **Links:**
+  - Source: the author's instructions of 2026-12-10
+  - Implemented by: `site/finances/tasks.yml`, `ai-usage.yml` and `tools/finances.py`; the hours are entered by hand and not checked by a second person
+  - Supersedes or revisits: extends [D-018](#d-018)
+
+(i-043)=
+### I-043 · Idea · proposed (2026-12-11)
+
+**A budget of AI work, spent on the projects that matter most for the goal**
+
+`osos/I-043` · audience: general · The AI work available is a budget, spent first on the projects that matter most for the goal. Projects keep moving; none is left idle while budget remains.
+
+- **Idea:** The author: "always keep projects moving, invest in those that matter most for our goal and spend the resources; we have these many resources (tokens) that you can spend, spend wisely for the platform" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Agents work on what is next in a list, not on what matters most.
+- **Depends on:** Costs per task ([I-042](#i-042)); stated goals.
+- **Status history:**
+  - 2026-12-11 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: saved as an idea, not built
+- **Links:**
+  - Source: the author's instructions of 2026-12-11
+  - Implemented by: not implemented as a rule in software; the vision document sets token rules by hand
+  - Supersedes or revisits: relates to [I-042](#i-042) and [D-018](#d-018)
+
+(i-044)=
+### I-044 · Idea · built (2026-12-09)
+
+**A stronger AI model plans and checks before a cheaper model builds**
+
+`osos/I-044` · audience: general · A stronger AI model analyses and reviews the plan before cheaper models do the work, and checks the result. The strongest model is kept for the highest-level work.
+
+- **Idea:** The author: "do proper analysis with a proper good model to think and verify the small model decisions before small models do a task" (The author, 2026-12-09; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Cheap models make confident mistakes; the cost of the mistake is higher than the cost of a check.
+- **Depends on:** Not recorded.
+- **Status history:**
+  - 2026-12-09 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)
+- **Links:**
+  - Source: the author's instructions of 2026-12-09
+  - Implemented by: a working practice, not software: the roles are written in `docs/VISION.md`, section 8
+  - Supersedes or revisits: relates to [I-005](#i-005) and [I-022](#i-022)
+
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)
 
@@ -1614,6 +1668,24 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Links:**
   - Pages affected: [video explanations](projects/video-explanations/video-explanations.md), [levels of depth](projects/levels-of-depth/levels-of-depth.md), the landing page
   - Supersedes or revisits: refines [D-025](#d-025) (two video levels); replaces "about 75 s" in `docs/PLAN-2026-12-11-VIDEO-QUALITY.md` as a target with a hypothesis; the test is item 2 of the critique's next two weeks
+
+(d-027)=
+### D-027 · Decision · accepted (2026-12-11)
+
+**Decisions rest on research; the research becomes knowledge-tree topics**
+
+`osos/D-027` · audience: general · Before OSOS acts on something the author has only described, it looks up the research, acts on what the research supports, and writes what it found into the knowledge tree as topics. So the tree grows with every project.
+
+- **Claim:** The author: "now that I described only, maybe I didn't think of everything; do research, and do action based on research, and doing so, populate the knowledge database tree, so that as time goes it gets bigger and bigger given the projects there."
+- **Options:** act on the author's description alone; research first and keep the findings in plans and hand-off notes; research first and write the findings into the knowledge tree as topics with sources.
+- **Reasons:** one person's description can miss things; research that stays in a plan is lost to readers and is done again later; topics in the tree can be read, cited and corrected by anyone.
+- **Limits:** research by an AI from abstracts is not a review of the literature. A topic written this way is an AI draft until a person has checked it against its sources ([Q-011](#q-011)).
+- **How decided:** stated by the author, 2026-12-11. The first decision made this way was the video length ([D-026](#d-026)): its evidence check came first, and its sources belong in the tree's education-science part.
+- **Status history:**
+  - 2026-12-11 accepted (the author)
+- **Links:**
+  - Pages affected: [human knowledge tree](projects/human-knowledge-tree/human-knowledge-tree.md), [knowledge tree: education science and open science](projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md)
+  - Supersedes or revisits: relates to [I-017](#i-017) (a tree of science through time) and [D-026](#d-026) (video length, the first such decision)
 
 (project-osos-engineering)=
 ## OSOS engineering

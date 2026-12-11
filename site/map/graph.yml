@@ -124,6 +124,7 @@ records:
   - {id: I-020, scope: osos, kind: idea, audience: general, status: proposed, title: "Learn X: the prerequisites come with it"}
   - {id: D-025, scope: osos, kind: decision, audience: general, status: accepted, title: "Two video levels for now: one for everyone, one academic"}
   - {id: D-026, scope: osos, kind: decision, audience: general, status: accepted, title: "Video length follows content, in learner-controlled segments, judged by a real-people understanding test; 75 s is a hypothesis"}
+  - {id: D-027, scope: osos, kind: decision, audience: general, status: accepted, title: "Decisions rest on research; the research becomes knowledge-tree topics"}
   - {id: I-021, scope: osos, kind: idea, audience: general, status: proposed, title: "Moshkelat: raise a problem, see who shares it, and carry it to a funded project"}
   - {id: I-016, scope: osos, kind: idea, audience: general, status: proposed, title: "Fill the wiki with scientific knowledge from Wikipedia, so the map and education are populated"}
   - {id: I-022, scope: osos, kind: idea, audience: feature, status: resolved, title: "Every page says which AI made it, and from which prompt"}
@@ -146,6 +147,9 @@ records:
   - {id: I-039, scope: osos, kind: idea, audience: general, status: proposed, title: "Choose a default now; let tests or the community change it later"}
   - {id: I-040, scope: osos, kind: idea, audience: feature, status: resolved, title: "Light and dark theme, always both"}
   - {id: I-041, scope: osos, kind: idea, audience: feature, status: proposed, title: "Public editing in the browser"}
+  - {id: I-042, scope: osos, kind: idea, audience: general, status: resolved, title: "Every task is measured: time, AI tokens and who paid"}
+  - {id: I-043, scope: osos, kind: idea, audience: general, status: proposed, title: "A budget of AI work, spent on the projects that matter most for the goal"}
+  - {id: I-044, scope: osos, kind: idea, audience: general, status: resolved, title: "A stronger AI model plans and checks before a cheaper model builds"}
   - {id: P-001, scope: wlf-propaganda, kind: problem, audience: general, status: open, title: "The WLF tweet data are not labelled"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
   - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
@@ -558,6 +562,22 @@ links:
   - {from: osos/I-041, type: depends-on, to: osos/Q-013}
   - {from: osos/I-041, type: relates-to, to: osos/D-003}
   - {from: osos/I-041, type: about, to: topic/participation, by: ai}
+  - {from: osos/I-042, type: depends-on, to: osos/D-018}
+  - {from: osos/I-042, type: about, to: topic/platform, by: ai}
+  - {from: osos/I-043, type: relates-to, to: osos/I-042}
+  - {from: osos/I-043, type: relates-to, to: osos/D-018}
+  - {from: osos/I-043, type: relates-to, to: dev-dashboard}
+  - {from: osos/I-043, type: about, to: topic/platform, by: ai}
+  - {from: osos/I-043, type: about, to: topic/artificial-intelligence, by: ai}
+  - {from: osos/I-044, type: relates-to, to: osos/I-005}
+  - {from: osos/I-044, type: relates-to, to: osos/I-022}
+  - {from: osos/I-044, type: about, to: topic/artificial-intelligence, by: ai}
+  - {from: osos/I-044, type: about, to: topic/platform, by: ai}
+  - {from: osos/D-027, type: relates-to, to: osos/I-017}
+  - {from: osos/D-027, type: relates-to, to: osos/D-026}
+  - {from: human-knowledge-tree, type: relates-to, to: osos/D-027}
+  - {from: osos/D-027, type: about, to: topic/educational-sciences, by: ai}
+  - {from: osos/D-027, type: about, to: topic/knowledge-graphs, by: ai}
 # goal and ways (docs/UX.md sections 0 and 8.3): the goal is what we want; each way is a hypothesis about how to reach it,
 # with a measure. status: untested, testing, supported, not-supported. "supported" needs `evidence` (a test result with
 # people); nothing is supported yet. Every way serves the goal through a `serves` link in links: below; proposals,
