@@ -25,7 +25,7 @@ title: Scratch chapter (made up)
 
 This chapter elucidates the core ideas of the Tweetersphere and the socio-political setting; subsequent sections give statistical detail.
 
-The intricate interplay of propaganda and platform design is studied here. Computational propaganda is the use of automated accounts to shape opinion (Woolley, 2018). Earlier work focused on bots, but later studies show that coordinated human accounts matter just as much.
+The intricate interplay of propaganda and platform design is studied here. Computational propaganda is the use of automated accounts to shape opinion [@woolley2018]. Earlier work focused on bots, but later studies show that coordinated human accounts matter just as much.
 
 ## Method
 
