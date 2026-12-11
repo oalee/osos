@@ -46,6 +46,7 @@
     t = String(t || '').toLowerCase().replace(/[’']/g, '');
     if (isQuery) t = t.replace(/\b(this|here|platform|site|website)\b/g, 'osos');
     t = t.replace(/\bwlf\b/g, 'woman life freedom');
+    t = t.replace(/\bvtaiwan\b/g, 'vtaiwan taiwan');
     var out = {}, parts = t.split(/[^a-z0-9]+/);
     parts.forEach(function (w) {
       if (!w || STOPSET[w] || (w.length < 3 && w !== 'ai')) return;
@@ -140,7 +141,9 @@
     var sr = search(q), res = sr.res.filter(function (r) { return ANSWERABLE[r.u.kind]; });
     if (!res.length) return { ok: false, sr: sr };
     var top = res[0];
-    if (top.cov < 0.55 || top.hits.length < 1 || (Object.keys(sr.qt).length > 2 && top.hits.length < 2)) return { ok: false, sr: sr };
+    var titleHits = Object.keys(sr.qt).filter(function (w) { return top.u.tk[w]; }).length;
+    var titleOK = top.u.kind === 'claim' && titleHits >= 2 && top.cov >= 0.4;
+    if (!titleOK && (top.cov < 0.55 || top.hits.length < 1 || (Object.keys(sr.qt).length > 2 && top.hits.length < 2))) return { ok: false, sr: sr };
     var sentences = [];
     if (top.u.kind === 'qa' && top.cov >= 0.5) {
       top.u.paras.slice(0, 3).forEach(function (p) {
@@ -150,7 +153,7 @@
     }
     var used = {}, units = [];
     res.forEach(function (r) {
-      if (units.length >= 3 || r.s < top.s * 0.55 || r.cov < 0.45) return;
+      if (units.length >= 3 || r.s < top.s * 0.55 || (r.cov < 0.45 && r !== top)) return;
       var key = clean(r.u.text).slice(0, 60);
       if (used[key]) return;
       if (r.u.kind === 'qa') return;
@@ -250,7 +253,7 @@
       h('div', { class: 'warn', text: 'Exploration. Anyone can ask; the answer is put together from claims that have a source. No AI writes it.' }),
       h('h1', { text: 'What do you want to know?' }),
       askBox(''),
-      h('p', { class: 'muted small', text: 'Try: “What did the Woman Life Freedom study find?”' }),
+      h('p', { class: 'muted small' }, ['Try: ', h('a', { href: '#/a?q=' + encodeURIComponent('What did the Woman Life Freedom study find?'), text: '“What did the Woman Life Freedom study find?”' }), ' · ', h('a', { href: '#/new', text: "What's new since my last visit" })]),
       h('h2', { text: 'Questions that already have an answer' }),
       list,
       h('p', { class: 'muted small', text: 'These were written in advance as examples; no reader asked them yet. Answers are AI drafts, not yet checked by a person.' }),
@@ -263,7 +266,7 @@
     ]);
   }
 
-  var MODES = [['simpler', 'Simpler'], ['detail', 'More detail'], ['know', 'How do we know?']];
+  var MODES = [['simpler', 'Simpler'], ['detail', 'More detail'], ['know', 'How do we know?'], ['disagree', 'Who disagrees?']];
 
   function answer(q, mode) {
     if (/\b(what'?s|what is|anything) new\b|\b(changed|new) since\b|last visit/i.test(q)) return go('#/new');
@@ -290,7 +293,7 @@
       h('h1', { text: q }),
       body, follow,
       h('p', { class: 'prov' }, ['Put together by word matching from ' + (a.main.kind === 'qa' ? a.sentences.length + ' sentences of a drafted answer and its ' + qaCount + ' claims' : n + ' claim' + (n === 1 ? '' : 's') + ' and definition' + (n === 1 ? '' : 's')) + '. No AI wrote this. Cost: €0.00. Not yet checked by a person.']),
-      h('div', { class: 'warn', text: 'Prototype: answers come from checked claims, not an AI. If this is not what you meant, ask again with other words.' }),
+      h('div', { class: 'warn', text: 'Prototype: answers come from claims with a source, not an AI. If this is not what you meant, ask again with other words.' }),
       askBox('')
     ]);
     var f = document.getElementById('q'); if (f) f.placeholder = 'Ask something else';
@@ -316,6 +319,9 @@
   }
   function renderSimpler(a, units, body) {
     var defs = topicDefs(a, units);
+    if (units.every(function (u) { return u.kind === 'finding' || u.kind === 'problem'; })) {
+      body.appendChild(h('p', { text: 'Nothing simpler yet. This is already the plain version the study page uses. Try “More detail” for the fuller wording.' })); return;
+    }
     body.appendChild(h('p', { class: 'small muted', text: 'Simpler: what the main words mean, one sentence each.' }));
     if (!defs.length) { body.appendChild(h('p', { text: 'There is no plainer wording for this in the data yet. The first answer is the simplest we have.' })); return; }
     defs.forEach(function (d, i) {
@@ -326,6 +332,21 @@
     });
   }
   function renderDetail(a, units, body) {
+    var caseUnits = units.filter(function (u) { return u.kind === 'finding' || u.kind === 'problem'; });
+    if (caseUnits.length && caseUnits.length === units.length) {
+      var part = (S.case.parts || []).filter(function (p) { return p.id === (caseUnits[0].part || 'problem'); })[0];
+      body.appendChild(h('p', { class: 'small muted', text: 'More detail: the same part of the study page, in its standard and expert wording.' }));
+      [['standard', 'Standard wording'], ['expert', 'Expert wording']].forEach(function (lv) {
+        var v = part && part[lv[0]]; if (!v) return;
+        var d = h('details', lv[0] === 'standard' ? { open: '' } : null, [h('summary', { text: lv[1] })]);
+        if (v.text && part.id === 'problem') d.appendChild(h('p', { text: clean(v.text) }));
+        (v.findings || []).forEach(function (f) { d.appendChild(h('p', { text: clean(f) })); });
+        if (v.text && part.id !== 'problem' && !(v.findings || []).length) d.appendChild(h('p', { text: clean(v.text) }));
+        body.appendChild(d);
+      });
+      body.appendChild(h('p', null, [ext(CASE_URL, 'Open the study page')]));
+      return;
+    }
     var ids = relatedNodeIds(units), items = [], seen = {};
     var order = ids.slice();
     // topics asked about first, then other nodes
@@ -409,7 +430,7 @@
       h('p', { class: 'muted small' }, [h('a', { href: '#/', text: '← New question' })]),
       h('h1', { text: 'Nobody has answered this yet' }),
       h('p', { class: 'card' }, ['You asked: “', q, '”']),
-      h('p', { text: 'The checked claims and definitions here do not answer that. Rather than guess, this page stops.' }),
+      h('p', { text: 'The claims and definitions with a source here do not answer that. Rather than guess, this page stops.' }),
       h('div', { class: 'row' }, [meBtn, asked]), note, sendNote,
       h('h2', { text: 'The nearest things OSOS does know' }),
       near.length ? nearList : h('p', { class: 'muted', text: 'Nothing close. The data holds 53 claims, mostly about Taiwan, the platform and propaganda.' }),
