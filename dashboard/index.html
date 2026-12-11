@@ -1290,7 +1290,9 @@ function needsPanel() {
   const qs = decisionModels().filter(m => m.state === "needs" && !m.withdrawn);
   const opts = D.options || [], tryRow = h("p", { class: "small", style: "margin:8px 0 0" }, h("a", { href: "#try" }, "Try & compare: " + opts.filter(i => i.status === "exploring").length + " being explored, " + opts.length + " in all \u203a"));
   const listen = opts.filter(i => i.status === "exploring" && i.listen).map(i => h("p", { style: "margin:8px 0 0;font-weight:600" }, h("a", { href: "#try/" + i.id }, i.listen + " \u203a")));
-  return h("section", { class: "needs-p", "aria-label": "Needs you" }, h("h3", { class: "ph3" }, "Needs you", h("span", { class: "badge" + (qs.length ? "" : " zero") }, String(qs.length))), listen, tryRow,
+  const pd = D.project_deliverables, rdy = pd && pd.ready || [];
+  const dl = rdy.length ? h("p", { style: "margin:8px 0 0;font-weight:600" }, rdy.length + (rdy.length === 1 ? " deliverable is" : " deliverables are") + " ready to test: ", rdy.slice(0, 4).map((r, i) => [i ? ", " : "", h("a", { href: "http://127.0.0.1:8094/en/projects/" + r.split("/")[0] + "/#deliverable-" + r.split("/")[1], target: "_blank", rel: "noopener" }, r)])) : null;
+  return h("section", { class: "needs-p", "aria-label": "Needs you" }, h("h3", { class: "ph3" }, "Needs you", h("span", { class: "badge" + (qs.length ? "" : " zero") }, String(qs.length))), listen, dl, tryRow,
     qs.length ? [decisionCard(qs[0]), qs.length > 1 ? h("div", { class: "card" }, h("ul", { class: "plain" }, qs.slice(1, 6).map(m => h("li", { class: "row", style: "justify-content:space-between" }, h("span", {}, h("span", { class: "muted small" }, m.id + " "), m.title), h("a", { class: "btn small", href: "#decisions/" + m.id }, "Open"))),
       qs.length > 6 ? h("li", { class: "muted" }, `+ ${qs.length - 6} more in Decisions`) : null)) : null] : h("p", { class: "muted" }, "No question is waiting for you."));
 }
