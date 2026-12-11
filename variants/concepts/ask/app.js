@@ -83,6 +83,11 @@
         add({ id: n.id, kind: 'openq', title: n.title, text: n.summary, node: n });
       }
     });
+    // each problem's own sentence (case problem part, and the problem records)
+    (c.case.parts || []).forEach(function (p) {
+      if (p.id === 'problem') add({ id: 'problem/wlf', kind: 'problem', title: 'The problem behind the Woman Life Freedom study', text: clean(p.text),
+        extra: 'cannot tell true truth iran online twitter protest hashtags woman life freedom mahsa amini propaganda', topics: ['topic/woman-life-freedom', 'topic/propaganda'], url: CASE_URL });
+    });
     // checked sentences from the case (the first study)
     (c.case.parts || []).forEach(function (p) {
       (p.findings || []).forEach(function (f, i) {
@@ -130,12 +135,12 @@
     res.sort(function (a, b) { return b.s - a.s; });
     return { qt: qt, res: res };
   }
-  var ANSWERABLE = { claim: 1, topic: 1, finding: 1, qa: 1, qaclaim: 1 };
+  var ANSWERABLE = { problem: 1, claim: 1, topic: 1, finding: 1, qa: 1, qaclaim: 1 };
   function compose(q) {
     var sr = search(q), res = sr.res.filter(function (r) { return ANSWERABLE[r.u.kind]; });
     if (!res.length) return { ok: false, sr: sr };
     var top = res[0];
-    if (top.cov < 0.45 || top.hits.length < 1) return { ok: false, sr: sr };
+    if (top.cov < 0.55 || top.hits.length < 1 || (Object.keys(sr.qt).length > 2 && top.hits.length < 2)) return { ok: false, sr: sr };
     var sentences = [];
     if (top.u.kind === 'qa' && top.cov >= 0.5) {
       top.u.paras.slice(0, 3).forEach(function (p) {
@@ -145,7 +150,7 @@
     }
     var used = {}, units = [];
     res.forEach(function (r) {
-      if (units.length >= 3 || r.s < top.s * 0.55 || r.cov < 0.4) return;
+      if (units.length >= 3 || r.s < top.s * 0.55 || r.cov < 0.45) return;
       var key = clean(r.u.text).slice(0, 60);
       if (used[key]) return;
       if (r.u.kind === 'qa') return;
@@ -165,7 +170,7 @@
     units.forEach(function (u) {
       (u.topics || []).forEach(function (t) { ids[t] = 1; });
       if (u.qa) (u.qa.asks_about || []).forEach(function (t) { ids[t] = 1; });
-      if (u.kind === 'finding') ids['wlf-propaganda'] = 1;
+      if (u.kind === 'finding' || u.kind === 'problem') ids['wlf-propaganda'] = 1;
       if (u.kind === 'claim') S.links.forEach(function (l) { if (l.from === u.id && (l.type === 'supports' || l.type === 'about')) ids[l.to] = 1; });
       if (u.kind === 'topic') ids[u.id] = 1;
     });
@@ -174,7 +179,7 @@
 
   /* ---------- panel ---------- */
   function kindLabel(u) {
-    return { claim: 'Claim with a source', qaclaim: 'Claim from a drafted answer', topic: 'Topic definition', finding: 'Finding of the first study', qa: 'Drafted answer', openq: 'Open question', page: 'Page' }[u.kind] || u.kind;
+    return { claim: 'Claim with a source', qaclaim: 'Claim from a drafted answer', topic: 'Topic definition', problem: 'The problem, in a person\'s words', finding: 'Finding of the first study', qa: 'Drafted answer', openq: 'Open question', page: 'Page' }[u.kind] || u.kind;
   }
   function sourcesOf(u) {
     var out = [];
@@ -182,13 +187,13 @@
     if (u.kind === 'claim' && !out.length && u.node.source_url) out.push({ title: 'Source link', url: u.node.source_url });
     if (u.kind === 'qaclaim') (u.claim.sources || []).forEach(function (s) { out.push({ title: s.title, url: s.url }); });
     if (u.kind === 'topic' && u.node.source_url) out.push({ title: 'Where the definition comes from', url: u.node.source_url });
-    if (u.kind === 'finding') out.push({ title: 'The Woman Life Freedom study as told on OSOS (numbers point into the paper)', url: u.url });
+    if (u.kind === 'finding' || u.kind === 'problem') out.push({ title: 'The Woman Life Freedom case page on OSOS', url: u.url });
     if (u.kind === 'qa') (u.qa.claims || []).forEach(function (cl) { (cl.sources || []).forEach(function (s) { out.push({ title: s.title, url: s.url }); }); });
     return out;
   }
   function reviewLine(u) {
     if (u.kind === 'qaclaim' || u.kind === 'qa') return 'Written by AI (' + ((u.qa || u.claim).made_by || 'AI') + '); not yet checked by a person.';
-    if (u.kind === 'finding') return 'Taken from the case page. Made by AI; not yet checked by a person.';
+    if (u.kind === 'finding' || u.kind === 'problem') return 'Taken from the case page. Made by AI; not yet checked by a person.';
     if (u.kind === 'claim') return 'Kept with its source in the OSOS graph. Review by a person: not recorded in the data.';
     if (u.kind === 'topic') return 'Topic definition in the OSOS graph. Review by a person: not recorded in the data.';
     return '';
@@ -214,7 +219,7 @@
     panel.appendChild(h('p', { text: clean(u.text) }));
     panel.appendChild(evidence(u, true));
     if (u.kind === 'claim' || u.kind === 'qaclaim') panel.appendChild(h('p', null, [h('a', { href: '#/claim?id=' + encodeURIComponent(u.id), text: 'Open the claim page' })]));
-    if (u.kind === 'finding') panel.appendChild(h('p', null, [ext(u.url, 'Open the study')]));
+    if (u.url) panel.appendChild(h('p', null, [ext(u.url, 'Open the study')]));
     panel.setAttribute('tabindex', '-1'); panel.focus({ preventScroll: true });
     if (from) from.setAttribute('aria-expanded', 'true');
   }
@@ -258,7 +263,7 @@
     ]);
   }
 
-  var MODES = [['simpler', 'Simpler'], ['detail', 'More detail'], ['know', 'How do we know?'], ['disagree', 'Who disagrees?']];
+  var MODES = [['simpler', 'Simpler'], ['detail', 'More detail'], ['know', 'How do we know?']];
 
   function answer(q, mode) {
     if (/\b(what'?s|what is|anything) new\b|\b(changed|new) since\b|last visit/i.test(q)) return go('#/new');
@@ -276,7 +281,7 @@
     else if (mode === 'disagree') renderDisagree(a, units, body);
     var follow = h('div', { class: 'follow' });
     MODES.forEach(function (m) {
-      follow.appendChild(h('button', { class: 'btn', 'aria-pressed': mode === m[0] ? 'true' : 'false', onclick: function () { go('#/a?q=' + encodeURIComponent(q) + (mode === m[0] ? '' : '&m=' + m[0])); }, text: m[1] }));
+      follow.appendChild(h('button', { class: 'btn', 'aria-pressed': mode === m[0] ? 'true' : 'false', onclick: function () { lsSet('osos.explain', mode === m[0] ? 'base' : m[0]); go('#/a?q=' + encodeURIComponent(q) + (mode === m[0] ? '' : '&m=' + m[0])); }, text: m[1] }));
     });
     var n = units.length;
     var qaCount = a.main.kind === 'qa' ? a.main.claims && Object.keys(a.main.claims).length : n;
@@ -293,7 +298,7 @@
 
   function renderBase(a, body) {
     a.sentences.forEach(function (s) {
-      var p = h('p', null, [s.kind ? h('span', { class: 'kind', text: { claim: 'claim', topic: 'definition', finding: 'finding' }[s.kind] || '' }) : null, s.text]);
+      var p = h('p', null, [s.kind ? h('span', { class: 'kind', text: { claim: 'claim', topic: 'definition', finding: 'finding', problem: 'problem' }[s.kind] || '' }) : null, s.text]);
       s.refs.forEach(function (r, i) {
         var b = h('button', { class: 'mark', 'aria-label': 'Source of this sentence' + (s.refs.length > 1 ? ' ' + (i + 1) : ''), 'aria-expanded': 'false', text: '[' + (a.sentences.indexOf(s) + 1) + (s.refs.length > 1 ? String.fromCharCode(97 + i) : '') + ']' });
         b.addEventListener('click', function () { openPanel(r.unit, b); });
@@ -384,7 +389,7 @@
   /* ---------- screen 4: nobody has answered this yet ---------- */
   function addNone() { /* nothing stored for unanswered questions except the me-too count, set on tap */ }
   function none(q, sr) {
-    var near = sr.res.filter(function (r) { return r.u.kind !== 'page' && r.cov > 0.2; }).slice(0, 3);
+    var near = sr.res.filter(function (r) { return r.u.kind !== 'page' && r.cov > 0.34; }).slice(0, 3);
     var open = sr.res.filter(function (r) { return r.u.kind === 'openq' && r.cov > 0.34; }).slice(0, 2);
     var mt = ls('ask.metoo', {}), key = q.toLowerCase().trim();
     var count = mt[key] || 0;
