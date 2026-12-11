@@ -40,8 +40,9 @@ Months are counted from the project start (M0). The start date is not set.
 | D5 | Accuracy and cost report | Sentence-level accuracy and measured cost and time per finished minute for every pipeline, compared with this estimate | M3 | Education (narrated video explanations) | Planned |
 | D6 | Learning pilot | Plan published before data; at least 30 participants for English and, if recruitable, 15 for Farsi; results published including null results | M5 | Education (narrated video explanations) | Planned |
 | D7 | Recommendation | A decision record naming the pipeline OSOS uses by default, with its claims and counter-claims; full report under CC-BY 4.0 | M6 | Education (narrated video explanations) | Planned |
+| D8 | Every video is generated from a platform text | Each video is generated from a specific text on the platform (its script page under `scripts/`). The author can rewrite that text word by word and anyone can propose changes to it; a changed text gives a changed video (voice, captions and scene pictures) without hand-written code per video |  | Education (narrated video explanations) | In progress, AI draft: requirement from the author, 2026-12-11. Narration partly built: the voice and captions are generated from the Narration lines of the script page, and the editor already opens that page. Scene pictures are still hand-coded per video (`video/common/visuals4_*.py`), so a rewritten word changes the voice but not the picture |
 
-0 of 7 approved by a person.
+0 of 8 approved by a person.
 <!-- /deliverables -->
 
 ## Cost estimate

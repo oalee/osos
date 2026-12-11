@@ -127,3 +127,31 @@
   results: []
   approved: null
   history: []
+- id: D8
+  title: Every video is generated from a platform text
+  criterion: Each video is generated from a specific text on the platform (its script page under `scripts/`). The
+    author can rewrite that text word by word and anyone can propose changes to it; a changed text gives a changed
+    video (voice, captions and scene pictures) without hand-written code per video
+  due: null
+  glance: null
+  meets:
+  - ref: goal/accessible-knowledge
+    part: narrated video explanations
+  test: null
+  status: building
+  status_note: 'requirement from the author, 2026-12-11. Narration partly built: the voice and captions are generated
+    from the Narration lines of the script page, and the editor already opens that page. Scene pictures are still
+    hand-coded per video (`video/common/visuals4_*.py`), so a rewritten word changes the voice but not the picture'
+  delivered_by:
+  - claude-fable-5-2
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history:
+  - at: '2026-12-11T18:26:31+01:00'
+    by: claude-fable-5-2
+    from: planned
+    to: building
+    note: 'recorded on the author''s requirement; status as found: text to voice works, text to picture does not'
+    prev: null
