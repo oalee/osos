@@ -51,6 +51,7 @@ export function createSource(parent, { onChange, onSelect }) {
     get: () => view.state.doc.toString(),
     /** Bind to the shared text of live typing (live = {ytext, awareness}) or back to plain editing (null). */
     bind(live) {
+      if (this.live) view.dispatch({ effects: mode.reconfigure(plain) });   // let go of the old shared text first
       if (live) {
         const t = live.ytext.toString();
         if (view.state.doc.toString() !== t) view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: t } });

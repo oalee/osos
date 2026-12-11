@@ -43,10 +43,10 @@ const colorFor = (uid) => { const p = S.presence.find((x) => x.id === uid); if (
 const avatar = (name, uid, cls = '') => el('span', { class: 'av ' + cls, style: `background:${colorFor(uid)}`, title: name }, initials(name));
 
 // ---- editors ----------------------------------------------------------------------------------------------
-const rich = createRich($('#rich'), { reviewer: () => S.reviewer, onChange: () => { setDirty(true); queueMargin(); if (S.live && !S.richBusy) { clearTimeout(syncT); syncT = setTimeout(syncRich, 120); } }, onSelect: () => { updateToolbar(); queueMargin(true); updateChip(); } });
+const rich = createRich($('#rich'), { reviewer: () => S.reviewer, onChange: () => { setDirty(true); queueMargin(); }, onSelect: () => { updateToolbar(); queueMargin(true); updateChip(); } });
 let previewTimer = null;
 const source = createSource($('#cm'), {
-  onChange: () => { if (!source.silent) setDirty(source.get() !== S.saved); clearTimeout(previewTimer); previewTimer = setTimeout(refreshPreview, 160); },
+  onChange: () => { if (!source.silent) setDirty(source.get() !== S.saved); if (!previewTimer) previewTimer = setTimeout(() => { previewTimer = null; refreshPreview(); }, S.live ? 400 : 160); },
   onSelect: () => updateChip(),
 });
 
@@ -54,11 +54,9 @@ function setDirty(d) {
   S.dirty = d;
   if (d && !S.live) scheduleSave();
 }
-const getText = () => (S.live ? (syncRich(), S.live.ytext.toString()) : S.view === 'rich' ? rich.commit() : source.get());
+const getText = () => (S.live ? S.live.ytext.toString() : S.view === 'rich' ? rich.commit() : source.get());
 
-// ---- live typing (docs/COLLAB-UX.md stage 2): the shared text is the truth; Source binds to it, Rich syncs paragraph by paragraph ----
-const RICH = { rich: true };   // transaction origin of changes that come from the Rich view
-let syncT = null;
+// ---- live typing (docs/COLLAB-UX.md stage 2): in Source, the shared text is the truth. Rich text keeps the stage 1 autosave. ----
 async function startLive(id) {
   if (S.reviewer) return false;
   let info;
@@ -66,9 +64,11 @@ async function startLive(id) {
   const user = { name: S.me.name, color: S.me.color };
   const ok = await new Promise((resolve) => {
     const L = createLive({ id, url: wsUrl(id, info.port), user,
+      onDoc: (l) => l.ydoc.on('update', (u, origin) => { if (origin !== l && S.live === l) { S.liveTouch = Date.now(); status('Saving…'); } }),
       onState: (st) => {
-        if (st === 'synced') { if (S.live === L) { status(status.last || 'Ready'); markSaved(); } else resolve(L); }
-        else if (S.live === L && st === 'offline') status('Offline: your changes are kept and will be sent');
+        if (st === 'reset') { if (S.live === L && S.view === 'source') { source.silent = true; source.bind(L); source.silent = false; } }
+        else if (st === 'synced') { if (S.live === L) { markSaved(); } else resolve(L); liveIndicator(); }
+        else if (S.live === L && st === 'offline') { status('Offline: your changes are kept and will be sent'); liveIndicator(); }
         else if (st === 'failed' && S.live !== L) { clearTimeout(L.giveUp); L.destroy(); resolve(null); }
       },
       onMessage: (m) => {
@@ -80,51 +80,31 @@ async function startLive(id) {
   });
   if (!ok || S.id !== id) { if (ok) ok.destroy(); return false; }
   clearTimeout(ok.giveUp);
-  S.live = ok; S.richLog = [];
-  ok.ytext.observe((ev, tr) => {
-    if (S.live !== ok) return;
-    if (tr.origin === RICH || tr.local) return;
-    if (S.view === 'rich') { S.richLog.push(ev.delta); clearTimeout(syncT); syncT = setTimeout(syncRich, 60); }
-  });
-  ok.ydoc.on('update', (u, origin) => { if (origin !== ok) { S.liveTouch = Date.now(); status('Saving…'); } });
+  S.live = ok; liveIndicator();
   return true;
 }
+function liveIndicator() {
+  const i = $('#live-ind'); if (!i) return;
+  const showing = S.id && !S.reviewer && S.view === 'source';
+  i.hidden = !showing;
+  if (!showing) return;
+  const L = S.live;
+  i.className = L && L.connected ? 'on' : 'off';
+  i.textContent = L ? (L.connected ? 'Live' : 'Offline: kept, will be sent') : 'Not live: saving normally';
+  i.title = L ? (L.connected ? 'Changes are shared as you type' : 'Your changes are kept and sent when the connection is back') : 'Live typing could not start, changes are saved when you pause';
+}
+setInterval(liveIndicator, 2000);
 function markSaved() { status.last = 'All changes saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); status(status.last); S.dirty = false; }
-function stopLive() { if (!S.live) return; clearTimeout(syncT); syncT = null; try { source.bind(null); } catch {} S.live.destroy(); S.live = null; }
+function stopLive() { if (!S.live) return; try { source.bind(null); } catch {} S.live.destroy(); S.live = null; liveIndicator(); }
 function liveFlush() {
   const L = S.live; if (!L) return Promise.resolve();
   return new Promise((res) => { const t = setTimeout(res, 3000); L.flushed = () => { clearTimeout(t); res(); }; L.send({ type: 'flush' }); if (!L.connected) { clearTimeout(t); res(); } });
-}
-function setRichBase() { S.richBase = rich.commit(); S.richLog = []; }
-/** Rich view: push this person's change into the shared text (only the changed part), then show what others changed. */
-function syncRich() {
-  const L = S.live;
-  if (!L || S.view !== 'rich' || S.richBusy || !L.synced && !L.everSynced) return;
-  clearTimeout(syncT);
-  const N = rich.commit();
-  if (N !== S.richBase) {
-    const [p, sfx] = prefixSuffix(S.richBase, N);
-    let a = p, b = S.richBase.length - sfx; const ins = N.slice(p, N.length - sfx);
-    for (const d of S.richLog) { a = mapThrough(a, d, 1); b = mapThrough(b, d, -1); }
-    if (b < a) b = a;
-    L.ydoc.transact(() => { if (b > a) L.ytext.delete(a, b - a); if (ins) L.ytext.insert(a, ins); }, RICH);
-  }
-  S.richLog = [];
-  const T = L.ytext.toString();
-  if (T !== N) reloadRich(T);
-  S.richBase = T;
-}
-function reloadRich(text) {
-  const sc = $('#pane-rich .scroll'), top = sc ? sc.scrollTop : 0, cur = captureCursor();
-  S.richBusy = true; try { rich.load(text); } finally { S.richBusy = false; }
-  if (sc) sc.scrollTop = top;
-  restoreCursor(cur); queueMargin();
 }
 /** Put a whole new text (restore, accept all) into the shared text as one small change. */
 function liveSetText(text) {
   const L = S.live, cur = L.ytext.toString(); if (cur === text) return;
   const [p, sfx] = prefixSuffix(cur, text);
-  L.ydoc.transact(() => { L.ytext.delete(p, cur.length - p - sfx); L.ytext.insert(p, text.slice(p, text.length - sfx)); }, RICH);
+  L.ydoc.transact(() => { L.ytext.delete(p, cur.length - p - sfx); L.ytext.insert(p, text.slice(p, text.length - sfx)); }, 'set-text');
 }
 
 // ---- autosave: no Save button. Every change is sent 1.5 s after typing stops; the server merges with others' changes ----
@@ -139,7 +119,6 @@ function textForSave() {
 async function autosave(opts = {}) {
   if (!S.id) return;
   if (S.live) {
-    syncRich();
     if (opts.named) {
       await liveFlush();
       try { const r = await api('api/save', { id: S.id, text: S.live.ytext.toString(), base_version: null, base: null, named: true, message: opts.message, force: true }); if (r.commit) toast('Version saved: ' + r.commit.subject.replace(/^Version: /, ''), 'ok'); } catch (e) { toast(e.message, 'err'); }
@@ -171,7 +150,7 @@ async function autosave(opts = {}) {
   })();
   return S.saving;
 }
-async function flushSave() { if (S.live) { syncRich(); await liveFlush(); return; } clearTimeout(saveTimer); if (S.saving) await S.saving; await autosave(); if (S.saving) await S.saving; }
+async function flushSave() { if (S.live) { await liveFlush(); return; } clearTimeout(saveTimer); if (S.saving) await S.saving; await autosave(); if (S.saving) await S.saving; }
 
 /** Show text that came from the server (others' changes, or a merge) without losing the reader's place. */
 function adopt(text, version, note) {
@@ -700,7 +679,7 @@ function enterView(v, text) {
     showPane('rich');
     const ok = rich.load(text);
     if (!ok) toast('This file has unusual structure. Rich text may reformat parts you change; Source is safest.', 'warn');
-    $('#status-hint').textContent = S.reviewer ? '' : 'Rich text keeps front matter, equations and MyST blocks exactly as written.';
+    $('#status-hint').textContent = S.reviewer ? '' : 'Typing together works in Source. Rich text keeps front matter, equations and MyST blocks as written.';
   } else {
     showPane('source');
     source.silent = true; if (S.live) source.bind(S.live); else source.set(text); source.silent = false;
@@ -708,7 +687,7 @@ function enterView(v, text) {
     refreshPreview();
   }
   if (S.reviewer) setSuggesting(true);
-  buildToolbar(); renderMargin(); renderBars(); updateChip();
+  buildToolbar(); renderMargin(); renderBars(); updateChip(); liveIndicator();
 }
 async function switchView(v) {
   if (S.reviewer) return;
@@ -904,7 +883,8 @@ $('#btn-guest').addEventListener('click', () => {
   const out = el('div', { class: 'guest-out' });
   const make = el('button', { class: 'btn primary', onclick: async () => {
     try {
-      const r = await api('api/guest', { role: sel.value });
+      if (!S.id) return toast('Open a document first: a guest is invited to its project.', 'warn');
+      const r = await api('api/guest', { role: sel.value, root: S.id.split('/')[0] });
       const link = new URL('i/' + r.token, location.href).href.replace(/#.*/, '');
       const box = el('input', { type: 'text', readonly: true, value: link, 'aria-label': 'Invite link', onfocus: (e) => e.target.select() });
       out.replaceChildren(el('p', {}, 'Guest ', el('b', {}, r.pseudonym), ' (', r.role, '). Send this link by any messenger; it works once per person and is shown only now.'), box,
@@ -936,4 +916,4 @@ async function start() {
 }
 start().catch((e) => toast(e.message, 'err'));
 document.addEventListener('selectionchange', cursorTick);
-window.__osos = { S, rich, source, flushSave, pollOnce, syncRich };
+window.__osos = { S, rich, source, flushSave, pollOnce };

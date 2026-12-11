@@ -7,6 +7,7 @@
 import { WebSocketServer } from 'ws';
 import http from 'node:http';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import * as Y from 'yjs';
 import * as sync from 'y-protocols/sync';
 import * as awarenessProtocol from 'y-protocols/awareness';
@@ -39,7 +40,7 @@ async function getDoc(id) {
   let d = docs.get(id);
   if (d) return d.ready.then(() => d);
   const ydoc = new Y.Doc();
-  d = { id, ydoc, ytext: ydoc.getText('t'), awareness: new awarenessProtocol.Awareness(ydoc), conns: new Map(), base: null, dirty: new Set(), timer: null, writing: false, again: false, diskTimer: null, lastLocal: 0 };
+  d = { id, ydoc, ytext: ydoc.getText('t'), awareness: new awarenessProtocol.Awareness(ydoc), conns: new Map(), base: null, dirty: new Set(), timer: null, writing: false, again: false, diskTimer: null, fails: 0, epoch: crypto.randomUUID() };
   d.awareness.setLocalState(null);
   docs.set(id, d);
   d.ready = (async () => {
@@ -67,7 +68,12 @@ async function getDoc(id) {
 
 function send(ws, m) { if (ws.readyState === 1) ws.send(m); }
 function broadcastJson(d, o) { const s = JSON.stringify(o); for (const ws of d.conns.keys()) if (ws.readyState === 1) ws.send(s); }
-function schedule(d, ms = WRITE_MS) { clearTimeout(d.timer); d.timer = setTimeout(() => write(d).catch((e) => console.error('write', d.id, e.message)), ms); }
+function schedule(d, ms = WRITE_MS) { clearTimeout(d.timer); d.timer = setTimeout(() => write(d).catch(() => {}), ms); }
+/** A document with nobody in it is dropped only after its text has reached the file. */
+function dropIfIdle(d) {
+  if (d.conns.size || d.dirty.size || docs.get(d.id) !== d) return;
+  clearInterval(d.diskTimer); clearTimeout(d.timer); d.ydoc.destroy(); docs.delete(d.id);
+}
 
 async function watchDisk(d) {
   if (d.writing || d.dirty.size) return;
@@ -92,10 +98,16 @@ async function write(d, outside = false) {
         broadcastJson(d, { type: 'banner', text: r.conflict ? 'Your text and a change made outside the editor overlapped; both were kept. Please read it through.' : who });
       } else { d.again = true; }   // typing went on meanwhile: keep the old base, the next write merges again
     } else d.base = { text, version: r.version };
+    d.fails = 0;
     broadcastJson(d, { type: 'saved', t: Date.now(), version: r.version });
+  } catch (e) {
+    d.fails++; console.error('write failed', d.id, e.message, '(retry', d.fails + ')');
+    schedule(d, Math.min(30000, 1000 * 2 ** d.fails));   // the text stays in memory and in the browsers; try again with backoff
+    throw e;
   } finally {
     d.writing = false;
     if (d.again) { d.again = false; schedule(d, 100); }
+    else if (!d.fails) dropIfIdle(d);
   }
 }
 
@@ -128,10 +140,10 @@ function connect(ws, d, user) {
   d.conns.set(ws, new Set());
   perUser.set(user.uid, (perUser.get(user.uid) || 0) + 1);
   ws.uid = user.uid; ws.user = user;
+  ws.send(JSON.stringify({ type: 'hello', user, epoch: d.epoch }));   // first: a browser whose document is from an older epoch starts afresh before any sync
   const hello = encoding.createEncoder(); encoding.writeVarUint(hello, MSG_SYNC); sync.writeSyncStep1(hello, d.ydoc); send(ws, encoding.toUint8Array(hello));
   const aw = d.awareness.getStates();
   if (aw.size) { const e = encoding.createEncoder(); encoding.writeVarUint(e, MSG_AWARENESS); encoding.writeVarUint8Array(e, awarenessProtocol.encodeAwarenessUpdate(d.awareness, [...aw.keys()])); send(ws, encoding.toUint8Array(e)); }
-  ws.send(JSON.stringify({ type: 'hello', user }));
   ws.on('message', (data, isBinary) => {
     try {
       if (!isBinary) { const o = JSON.parse(data.toString()); if (o.type === 'flush') write(d).then(() => ws.send(JSON.stringify({ type: 'flushed' }))).catch(() => ws.send(JSON.stringify({ type: 'flushed', error: true }))); return; }
@@ -154,8 +166,16 @@ function connect(ws, d, user) {
     const ids = d.conns.get(ws); d.conns.delete(ws);
     perUser.set(user.uid, Math.max(0, (perUser.get(user.uid) || 1) - 1));
     if (ids && ids.size) awarenessProtocol.removeAwarenessStates(d.awareness, [...ids], null);
-    if (!d.conns.size) { clearTimeout(d.timer); write(d).catch(() => {}).finally(() => { if (!d.conns.size) { clearInterval(d.diskTimer); d.ydoc.destroy(); docs.delete(d.id); } }); }
+    if (!d.conns.size) { clearTimeout(d.timer); write(d).catch(() => {}); }   // dropped inside write() once saved; retried with backoff if it fails
   });
 }
 server.listen(PORT, '127.0.0.1', () => console.log(`collab on 127.0.0.1:${PORT} -> ${PY}`));
-process.on('SIGTERM', async () => { for (const d of docs.values()) await write(d).catch(() => {}); process.exit(0); });
+process.on('SIGTERM', async () => {
+  for (let i = 0; i < 5; i++) {   // the Python service keeps answering while it stops us; try a few times
+    let bad = false;
+    for (const d of docs.values()) { clearTimeout(d.timer); await write(d).catch(() => { bad = true; }); }
+    if (!bad) break;
+    await new Promise((r) => setTimeout(r, 800));
+  }
+  process.exit(0);
+});

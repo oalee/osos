@@ -174,7 +174,7 @@ class Store:
             return text
         for u in auth.load()["users"].values():
             p = pseudonym.peek(label, u["id"])
-            if p and u.get("name") and u["name"] != p:
+            if p and u.get("name") and u["name"] not in (p, "Guest"):
                 text = re.sub(r"(?<![\w])" + re.escape(u["name"]) + r"(?![\w])", p, text)
                 text = text.replace(slugify(u["name"]) + "@editor.osos.local", slugify(p) + "@editor.osos.local")
         return text
@@ -492,7 +492,7 @@ class Store:
             for i in gone:
                 if i in th and th[i]["status"] == "open":
                     th[i]["status"] = "withdrawn"; th[i]["closed"] = review.now()
-        self.threads.update(fid, fn, self.nm(user, fid), f"{user['name']}: suggestions in {fid}")
+        self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: suggestions in {fid}")
 
     def title_of(self, fid):
         """First heading of the document (what people call it), else the file name."""
@@ -663,7 +663,7 @@ class Store:
                 t["messages"].pop(i)
             else:
                 raise Api(400, "Unknown action")
-        self.threads.update(fid, fn, self.nm(user, fid), f"{user['name']}: {act} {tid} in {fid}")
+        self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: {act} {tid} in {fid}")
         with self.lock:
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             for k, n in counters.items(): e[k] += n
@@ -681,7 +681,7 @@ class Store:
                 t = th.get(tid)
                 if t and t["kind"] == "suggestion" and st in ("accepted", "rejected") and t["status"] == "open":
                     t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = review.now()
-        self.threads.update(fid, fn, self.nm(user, fid), f"{user['name']}: {len(items)} suggestion decisions in {fid}")
+        self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: {len(items)} suggestion decisions in {fid}")
         with self.lock:
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             e["decided"] = e.get("decided", 0) + len(items); e["last"] = time.time()
@@ -697,12 +697,14 @@ class Store:
             self.presence[user["id"]] = {"id": user["id"], "name": self.nm(user, fid), "color": user["color"], "file": fid, "para": para,
                                          "section": (section or "")[:120], "t": time.time()}
 
-    def online(self):
+    def online(self, user):
+        """Who is here now: only people in documents of roots the caller may open (a guest of a blind project sees nothing of other roots)."""
         now = time.time()
         with self.lock:
             for k in [k for k, v in self.presence.items() if now - v["t"] > 30]:
                 del self.presence[k]
-            return [dict(v, age=int(now - v["t"])) for v in self.presence.values()]
+            return [dict(v, age=int(now - v["t"])) for v in self.presence.values()
+                    if v.get("file") and self.can_open(user, v["file"].partition("/")[0])]
 
     def poll(self, user, fid):
         label, root, p = self.resolve(fid, user)
@@ -712,7 +714,7 @@ class Store:
         if not k or k["version"] != ver:
             self.known[fid] = k = {"version": ver, "by": None, "at": review.now(), "external": True}
         return {"version": ver, "writer": {"name": k["by"], "at": k["at"], "external": k["external"]},
-                "threads": self.thread_list(fid, data.decode("utf-8")), "presence": self.online()}
+                "threads": self.thread_list(fid, data.decode("utf-8")), "presence": self.online(user)}
 
     def seen_load(self):
         try:
@@ -941,12 +943,14 @@ def make_handler(store, port, public_host):
                     raise Api(413, "Too large")
                 d = json.loads(self.rfile.read(n) or b"{}")
                 if path == "/api/guest":
-                    if usr["role"] != "author":
+                    if usr["role"] != "author" or usr.get("guest"):
                         raise Api(403, "Only the author can invite guests")
                     if not limits.ok(("guest", usr["id"]), 20, 3600):
                         raise Api(429, "Too many invitations in an hour")
                     role = d.get("role") if d.get("role") in auth.ROLES else "reviewer"
-                    root = d.get("root") if d.get("root") in store.roots else (sorted(store.blind) or list(store.roots))[0]
+                    root = d.get("root")
+                    if root not in store.roots or not store.can_open(usr, root):
+                        raise Api(400, "Open a document first: a guest is invited to the project of the open document")
                     uid, token = auth.create_guest(role, roots=[root], start=d.get("start"))
                     return self.send(200, {"id": uid, "pseudonym": pseudonym.get(root, uid), "role": role, "root": root, "token": token})
                 if path != "/api/presence" and not limits.ok(("w", usr["id"]), 60):
@@ -975,17 +979,28 @@ def make_handler(store, port, public_host):
     return H
 
 
+stopping = threading.Event()
+
+
 def run_collab(store, port):
     """The live-typing service (Node, in a container because this computer has no Node) is started and watched by this process,
     so the editor's own systemd unit runs everything: no extra unit. Set "collab_start": false in config.json to run it yourself."""
     name = f"osos-collab-{store.collab_port}"
-    cmd = (f"docker rm -f {name} >/dev/null 2>&1; exec docker run --rm --name {name} --network host -v {HERE}:/app:ro "
-           f"-v {store.secret_file}:/secret:ro -e PORT={store.collab_port} -e PY=http://127.0.0.1:{port} -w /app node:22-slim node collab/server.mjs")
+    # third-party npm code with host networking: it sees only its own code, its modules and the secret, as an ordinary user, read-only
+    cmd = (f"docker rm -f {name} >/dev/null 2>&1; exec docker run --rm --name {name} --network host --user {os.getuid()}:{os.getgid()} "
+           f"--read-only --cap-drop ALL --security-opt no-new-privileges --memory 1g --pids-limit 200 "
+           f"-v {HERE}/collab:/app/collab:ro -v {HERE}/node_modules:/app/node_modules:ro -v {store.secret_file}:/secret:ro "
+           f"-e PORT={store.collab_port} -e PY=http://127.0.0.1:{port} -w /app node:22-slim node collab/server.mjs")
 
     def watch():
         while True:
+            if stopping.is_set():
+                return
             p = subprocess.Popen(["sg", "docker", "-c", cmd])
             p.wait()
+            if stopping.is_set():
+                return
+            sys.stderr.write(f"live typing service stopped (exit {p.returncode}); restarting in 3 s\n"); sys.stderr.flush()
             time.sleep(3)
     threading.Thread(target=watch, daemon=True).start()
     return name
@@ -993,7 +1008,7 @@ def run_collab(store, port):
 
 def stop_collab(name):
     if name:
-        subprocess.run(["sg", "docker", "-c", f"docker stop -t 5 {name}"], capture_output=True)
+        subprocess.run(["sg", "docker", "-c", f"docker stop -t 15 {name}"], capture_output=True)
 
 
 def main():
@@ -1009,17 +1024,20 @@ def main():
     collab = run_collab(store, port) if cfg.get("collab_start", True) and (HERE / "collab" / "server.mjs").exists() else None
 
     def bye(*_):
-        try:
-            store.flush()
-            stop_collab(collab)
-        finally:
-            os._exit(0)
+        def down():   # in a thread so this process keeps answering while the live service makes its last writes
+            try:
+                stopping.set()
+                stop_collab(collab)
+                store.flush()
+            finally:
+                os._exit(0)
+        threading.Thread(target=down, daemon=True).start()
     signal.signal(signal.SIGTERM, bye)
     print(f"OSOS editor on http://127.0.0.1:{port}/  roots: {', '.join(f'{k}={v}' for k, v in store.roots.items())}", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
-        bye()
+        bye(); time.sleep(40)
 
 
 if __name__ == "__main__":
