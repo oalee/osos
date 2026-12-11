@@ -15,10 +15,10 @@
   }
   function style() {
     var s = el('style'); s.textContent =
-      '.deliv-actions{margin:.8rem 0 0;padding-top:.6rem;border-top:1px solid currentColor;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}' +
-      '.deliv-actions button{font:inherit;min-height:44px;padding:0 1rem;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer}' +
-      '.deliv-actions button.go{font-weight:600}.deliv-actions textarea{width:100%;min-height:4.5rem;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:.4rem}' +
-      '.deliv-actions .msg{flex:1 1 100%}.deliv-preview{font-size:.85rem;opacity:.75}';
+      '.deliv-actions{position:sticky;bottom:0;margin:.8rem -1rem -.8rem;padding:.6rem 1rem;border-top:1px solid var(--line);background:var(--panel);border-radius:0 0 10px 10px;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}' +
+      '.deliv-actions button{font:inherit;min-height:44px;padding:0 1.1rem;border:1px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);cursor:pointer}' +
+      '.deliv-actions button.go{font-weight:600;background:var(--accent);color:var(--panel)}.deliv-actions textarea{width:100%;min-height:4.5rem;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:.4rem}' +
+      '.deliv-actions .msg{flex:1 1 100%;font-weight:600}.deliv .deliv-preview{font-size:.85rem;color:var(--muted);margin:.2rem 0}';
     document.head.appendChild(style.done = s);
   }
   fetch(API + '/api/project_deliverables?project=' + encodeURIComponent(slug))
@@ -26,30 +26,35 @@
     .then(function (d) {
       if (!d || !d.can_verify) return;
       style();
+      var dc = document.querySelector('.deliv .dcount'); if (dc) { var np = el('p', 'deliv-preview', 'Only you see the Approve buttons.'); dc.parentNode.insertBefore(np, dc.nextSibling); }
       var by = {}; (d.items || []).forEach(function (i) { by[i.id] = i; });
       document.querySelectorAll('.deliv-block').forEach(function (b) {
         var t = b.getAttribute('data-id'), it = by[t];
         if (!it) return;
-        var box = el('div', 'deliv-actions'), msg = el('div', 'msg');
-        box.appendChild(el('div', 'msg deliv-preview', 'Local preview: you are the verifier. Buttons appear only here, never on the public site.'));
-        function done(txt, undo) {
-          box.innerHTML = ''; var st = b.querySelector('.dst'); if (st) st.textContent = txt; msg = el('div', 'msg', txt); box.appendChild(msg);
-          if (undo) { var u = el('button', '', 'Undo'); u.onclick = function () { run('/api/deliverable/undo', {}, 'Undone. The page updates at the next build.'); }; box.appendChild(u); }
+        var slot = b.querySelector('.dtestslot');
+        if (slot && it.open && /^https?:/.test(it.open)) {
+          var tl = el('a', 'dtry', b.getAttribute('data-test-label') || 'Test it'); tl.href = it.open; slot.className = 'dtestslot'; slot.textContent = ''; slot.appendChild(tl);
         }
-        function run(path, extra, ok, undo) {
+        var box = el('div', 'deliv-actions'), msg = el('div', 'msg');
+        function chip(txt) { var c = b.querySelector('.dhead .dchip'); if (c) c.textContent = txt; }
+        function done(txt, undo, chipTxt) {
+          box.innerHTML = ''; if (chipTxt) chip(chipTxt); msg = el('div', 'msg', txt); box.appendChild(msg);
+          if (undo) { var u = el('button', '', 'Undo'); u.onclick = function () { run('/api/deliverable/undo', {}, 'Undone. Reload the page to see the buttons again.', false, 'Ready to test'); }; box.appendChild(u); }
+        }
+        function run(path, extra, ok, undo, chipTxt) {
           var body = Object.assign({ project: slug, id: it.id }, extra);
-          post(path, body).then(function () { done(ok, undo); }).catch(function (e) { msg.textContent = 'Not saved: ' + e.message; });
+          post(path, body).then(function () { done(ok, undo, chipTxt); }).catch(function (e) { msg.textContent = 'Not saved: ' + e.message; });
         }
         if (it.status === 'ready') {
           var a = el('button', 'go', 'Approve'), s = el('button', '', 'Request changes'), note = el('textarea'), send = el('button', 'go', 'Send back');
           note.placeholder = 'What must change (required)'; note.hidden = send.hidden = true;
-          a.onclick = function () { run('/api/deliverable', { verdict: 'approve' }, 'Approved. The page shows it after the next build.', true); };
+          a.onclick = function () { run('/api/deliverable', { verdict: 'approve' }, 'Approved', true, 'Approved'); };
           s.onclick = function () { note.hidden = send.hidden = false; note.focus(); };
-          send.onclick = function () { if (!note.value.trim()) { msg.textContent = 'A note is required.'; return; } run('/api/deliverable', { verdict: 'sendback', note: note.value }, 'Changes requested. The ticket is back on To do.', true); };
+          send.onclick = function () { if (!note.value.trim()) { msg.textContent = 'A note is required.'; return; } run('/api/deliverable', { verdict: 'sendback', note: note.value }, 'Changes requested', true, 'Changes requested'); };
           [a, s, note, send].forEach(function (x) { box.appendChild(x); });
         } else if (it.can_undo) {
           var u = el('button', '', 'Undo ' + (it.status === 'approved' ? 'approval' : 'request for changes'));
-          u.onclick = function () { run('/api/deliverable/undo', {}, 'Undone. The page updates at the next build.'); };
+          u.onclick = function () { run('/api/deliverable/undo', {}, 'Undone. Reload the page to see the buttons again.', false, 'Ready to test'); };
           box.appendChild(u);
         } else return;
         box.appendChild(msg);

@@ -56,7 +56,7 @@ Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then o
 1. Open the landing on a phone and tap only the Go deeper buttons from the top
 2. Check you reach The technical record with no dead end
 
-**Evidence:** screenshot `dev/shots/2026-12-11/pm/ladder/ladder-375-full.png`
+**Evidence:** Screenshot of the whole ladder on a phone
 
 **Delivered by:** claude-sonnet-5-5 (AI agent)
 
@@ -77,7 +77,7 @@ Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then o
 1. Play each of the five videos from the list under The five, one at a time
 2. Listen: do the words match the screen and the page text?
 
-**Evidence:** screenshot `video/out/school-3-infrastructure-en.mp4`
+**Evidence:** The five school videos
 
 **Delivered by:** claude-sonnet-5-5 (AI agent)
 
@@ -98,7 +98,7 @@ Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then o
 1. Open the OSOS project page and the Levels of depth project page on a phone
 2. Check each shows only the levels it has
 
-**Evidence:** screenshot `dev/shots/2026-12-11/pm/ladder/project-ladder-osos-375.png`
+**Evidence:** Screenshot of the ladder on a project page
 
 **Delivered by:** claude-sonnet-5-5 (AI agent)
 

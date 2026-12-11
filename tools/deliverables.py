@@ -6,7 +6,7 @@
   deliverables.py migrate [--dry-run]           old tables and bullet lists -> deliverables.yml + markers
   deliverables.py list [--status S] [slug]      items; --status sent_back shows note, who, when, tickets
   deliverables.py start <slug>/<id> --by AGENT  status building
-  deliverables.py ready <slug>/<id> --open URL --step TEXT ... --minutes N --evidence X ... --by AGENT [--ticket t] [--result R]
+  deliverables.py ready <slug>/<id> --open URL --step TEXT ... --minutes N --evidence X ... --by AGENT [--label "Listen to the three voices"] [--ticket t] [--result R]
   deliverables.py build DIST                    build hook: --check, dist/api/deliverables.json, the preview-only actions script
 
 There is no approve command: approval is written only by the dashboard server for a person (see dashboard/server.py).
@@ -230,9 +230,12 @@ def counts(items):
 
 
 def evidence_text(ev):
+    """labels only (a path, a commit or a command is not shown to a reader); an entry written by hand without a label keeps its old form"""
     out = []
     for e in ev:
-        if "shot" in e:
+        if e.get("label"):
+            out.append(f"[{e['label']}]({e['link']})" if str(e.get("link", "")).startswith("http") else e["label"])
+        elif "shot" in e:
             out.append(f"screenshot `{e['shot']}`")
         elif "link" in e:
             out.append(f"[{e['link']}]({e['link']})" if e["link"].startswith("http") else f"`{e['link']}`")
@@ -273,8 +276,24 @@ def render_glance(items):
 
 
 
+CHIP = {"planned": "Planned", "building": "In progress", "ready": "Ready to test", "approved": "Approved", "sent_back": "Changes requested"}
+RANK = {"sent_back": 0, "ready": 1, "building": 2, "approved": 3, "planned": 4}
+
+
+def evidence_labels(ev):
+    """what a reader may see of the evidence: a label or a public link, never a path, a commit or a command"""
+    out = []
+    for e in ev:
+        if e.get("label"):
+            out.append((e["label"], e["link"] if str(e.get("link", "")).startswith("http") else None))
+        elif str(e.get("link", "")).startswith("http"):
+            out.append(("Link", e["link"]))
+    return out
+
+
 def render_home_section(slug):
-    """plain HTML section for /en/projects/<slug>/ (the project home): all deliverables, test steps for the ones that can be tried"""
+    """plain HTML section for /en/projects/<slug>/ (the project home). A card shows title, status chip, "Done when", one test link
+    (added by the preview script when the thing to test is on the author's computer), the steps and the evidence folded."""
     import html as H
     e = H.escape
     items = load(slug)
@@ -282,39 +301,54 @@ def render_home_section(slug):
         return ""
     a, m = counts(items)
     direct, ind = answers(slug), answers(slug, "answers_indirectly")
+    by_status = {}
+    for i in items:
+        by_status[i["status"]] = by_status.get(i["status"], 0) + 1
     o = ['<section id="deliverables" class="deliv"><h2>Deliverables</h2>']
     if direct:
         o.append('<p class="dmeets"><b>Meets:</b> ' + e(" \u00b7 ".join(record_title(r, slug) for r, _ in direct))
                  + (". <b>Also helps against:</b> " + e(" \u00b7 ".join(record_title(r, slug) for r, _ in ind)) if ind else "") + ".</p>")
-    o.append(f'<p class="dcount">{a} of {m} approved by a person.</p>')
-    for i in items:
+    o.append(f'<p class="dcount"><b>{a} of {m} approved</b> ' + "".join(f'<span class="dchip" data-status="{k}">{by_status[k]} {CHIP[k].lower()}</span>' for k in sorted(by_status, key=RANK.get)) + "</p>")
+    for i in sorted(items, key=lambda x: RANK.get(x["status"], 9)):
         t = i["test"] or {}
-        o.append(f'<article class="deliv-block" id="deliverable-{e(i["id"])}" data-id="{e(i["id"])}" data-status="{i["status"]}">')
-        o.append(f'<h3><span class="did">{e(i["id"])}</span> {e(i["title"])}</h3>')
-        o.append(f'<p class="dst">{e(status_text(i))}</p>')
+        testable = i["status"] in ("ready", "sent_back", "approved") and t
+        label = t.get("label") or "Test it"
+        o.append(f'<article class="deliv-block" id="deliverable-{e(i["id"])}" data-id="{e(i["id"])}" data-status="{i["status"]}" data-test-label="{e(label)}">')
+        o.append(f'<div class="dhead"><h3>{e(i["title"])}</h3><span class="dchip" data-status="{i["status"]}">{CHIP[i["status"]]}</span></div>')
         if i["criterion"]:
-            o.append(f'<p><b>Criterion:</b> {e(i["criterion"])}</p>')
-        o.append(f'<p><b>Meets:</b> {e(meets_text(i))}' + (f' <span class="muted">Due: {e(i["due"])}</span>' if i["due"] else "") + "</p>")
-        if i["status"] in ("ready", "sent_back", "approved") and t:
-            link = f'<a class="dtry" href="{e(t["open"])}">Test it</a>' if t["open"].startswith(("http", "/")) else f'<code>{e(t["open"])}</code>'
-            if is_local(t["open"]): link = LOCAL_OPEN
-            o.append(f'<p><b>Test it</b> (about {t["minutes"]} minutes): {link}</p><ol>' + "".join(f"<li>{e(s)}</li>" for s in t["steps"]) + "</ol>")
+            o.append(f'<p class="ddone"><b>Done when:</b> {e(i["criterion"])}</p>')
+        if i["status"] == "approved":
+            o.append(f'<p class="dby">{e(status_text(i))}</p>')
+        elif i["status"] == "sent_back" and i["history"]:
+            o.append("<p class=\"dby\"><b>Changes requested:</b> " + e(i["history"][-1].get("note") or "") + "</p>")
+        elif i["delivered_by"] and i["status"] in ("ready", "building"):
+            o.append('<p class="dby">Made by an AI agent. Not checked by a person yet.</p>')
+        if testable:
+            if t["open"].startswith("http") and not is_local(t["open"]):
+                o.append(f'<p class="dtestslot"><a class="dtry" href="{e(t["open"])}">{e(label)}</a></p>')
+            else:
+                o.append('<p class="dtestslot muted">To test it, open this page on the author\'s computer.</p>')
+            o.append(f'<details class="dsteps"><summary>How to test ({len(t["steps"])} steps, about {t["minutes"]} minutes)</summary><ol>'
+                     + "".join(f"<li>{e(x)}</li>" for x in t["steps"]) + "</ol></details>")
+            ev = evidence_labels(i["evidence"])
             if i["evidence"]:
-                ev = evidence_text(i["evidence"]).replace("`", "")
-                o.append(f'<p><b>Evidence:</b> {e(ev)}</p>')
-        if i["delivered_by"]:
-            o.append("<p><b>Delivered by:</b> " + e(", ".join(x + (" (person)" if x in persons() else " (AI agent)") for x in i["delivered_by"])) + "</p>")
-        if i["status"] == "sent_back" and i["history"]:
-            o.append("<p><b>Changes requested:</b> " + e(i["history"][-1].get("note") or "") + "</p>")
+                o.append(f'<details class="dev"><summary>What was made ({len(i["evidence"])} items)</summary><ul>'
+                         + "".join(f'<li><a href="{e(u)}">{e(lb)}</a></li>' if u else f"<li>{e(lb)}</li>" for lb, u in ev) + "</ul></details>")
         o.append("</article>")
     o.append("</section>")
     return "\n".join(o)
 
 
-CSS = ("<style>.deliv{margin:1.5rem 0}.deliv-block{border:1px solid currentColor;border-radius:8px;padding:.2rem 1rem .6rem;margin:.8rem 0}"
-       ".deliv-block h3{margin:.6rem 0 .2rem;font-size:1.05rem}.deliv .did{font-weight:700;margin-right:.3rem}.deliv .dst{font-style:italic;margin:.1rem 0 .5rem}"
-       ".deliv-block[data-status=ready]{border-width:2px}.deliv .dtry{display:inline-block;min-height:44px;line-height:44px}.deliv ol{margin:.3rem 0 .5rem 1.2rem}"
-       ".deliv .muted{opacity:.7}</style>")
+CSS = ("<style>.deliv{margin:1.5rem 0}.deliv .dcount{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}"
+       ".deliv .dchip{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--bg);color:var(--muted);white-space:nowrap}"
+       ".deliv .dchip[data-status=ready],.deliv .dchip[data-status=approved]{border-color:var(--accent);color:var(--text);background:var(--accent-bg)}"
+       ".deliv-block{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:.2rem 1rem .8rem;margin:.8rem 0;scroll-margin-top:120px;overflow-wrap:anywhere}"
+       ".deliv-block:target{outline:3px solid var(--accent);outline-offset:2px;animation:dfade 2.5s forwards}@keyframes dfade{to{outline-color:transparent}}"
+       ".deliv-block .dhead{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.deliv-block h3{margin:.6rem 0 .2rem;font-size:1.05rem}"
+       ".deliv-block[data-status=ready]{border-color:var(--accent)}.deliv .ddone{margin:.3rem 0}.deliv .dby{margin:.2rem 0;color:var(--muted);font-size:.9rem}"
+       ".deliv .dtry{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.2rem;border-radius:8px;background:var(--accent);color:var(--panel);font-weight:600;text-decoration:none;margin:.6rem 0}"
+       ".deliv .dtestslot.muted{color:var(--muted);font-size:.9rem}.deliv details{margin:.3rem 0}.deliv summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent)}"
+       ".deliv ol,.deliv ul{margin:.3rem 0 .5rem 1.2rem}</style>")
 
 
 def page_files(slug):
@@ -547,7 +581,7 @@ def cmd_ready(a):
         if it["status"] == "approved":
             raise Fail("refused: approved items are not touched by agents")
         h = {"at": now(), "by": a.by, "from": it["status"], "to": "ready", "note": "", "prev": None}
-        it["test"] = {"open": a.open, "steps": a.step, "minutes": a.minutes}
+        it["test"] = {"open": a.open, "steps": a.step, "minutes": a.minutes, **({"label": a.label} if a.label else {})}
         it["evidence"] = it["evidence"] + [e for e in ev if e not in it["evidence"]]
         it["status"] = "ready"
         for k, v in (("tickets", a.ticket), ("results", a.result), ("delivered_by", [a.by])):
@@ -632,7 +666,7 @@ def main(argv):
     s = sp.add_parser("start"); s.add_argument("target"); s.add_argument("--by", required=True)
     y = sp.add_parser("ready"); y.add_argument("target"); y.add_argument("--open"); y.add_argument("--step", action="append", default=[])
     y.add_argument("--minutes", type=int); y.add_argument("--evidence", action="append", default=[]); y.add_argument("--by")
-    y.add_argument("--ticket", action="append", default=[]); y.add_argument("--result", action="append", default=[])
+    y.add_argument("--label"); y.add_argument("--ticket", action="append", default=[]); y.add_argument("--result", action="append", default=[])
     b = sp.add_parser("build"); b.add_argument("dist")
     a = ap.parse_args(argv)
     try:

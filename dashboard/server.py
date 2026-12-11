@@ -10,6 +10,7 @@ Binds to 127.0.0.1 only. Python standard library + PyYAML.
 import csv
 import fcntl
 import fnmatch
+import html
 import io
 import json
 import os
@@ -1297,7 +1298,8 @@ def project_deliverables(slug, loopback=True):
     who = deliverable_verifier(loopback)
     items = D.load(_project_arg(slug))
     return {"can_verify": bool(who), "user": {"id": USER["id"], "name": USER["name"]} if who else None,
-            "items": [{"id": i["id"], "title": i["title"], "status": i["status"], "can_undo": bool(who) and _can_undo(i, who)} for i in items]}
+            "items": [{"id": i["id"], "title": i["title"], "status": i["status"], "can_undo": bool(who) and _can_undo(i, who),
+                       "open": ((i["test"] or {}).get("open") if who else None)} for i in items]}
 
 
 def deliverables_summary():
@@ -1305,7 +1307,9 @@ def deliverables_summary():
         return None
     D, _ = _deliv()
     s = D.summary()
-    return {"ready": s["ready"], "sent_back": s["sent_back"]}
+    titled = {f"{sl}/{i['id']}": (i["title"], (i["test"] or {}).get("minutes")) for sl in D.slugs() for i in D.load(sl)}
+    return {"ready": s["ready"], "sent_back": s["sent_back"],
+            "ready_titled": [{"ref": r, "title": titled.get(r, ("", None))[0], "minutes": titled.get(r, ("", None))[1]} for r in s["ready"]]}
 
 
 def deliverable(d):
@@ -1481,6 +1485,36 @@ class Handler(BaseHTTPRequestHandler):
             if f is None:
                 return self.send_error(404)
             self._send(200, f.read_bytes(), types[f.suffix.lower()])
+        elif path == "/watch":   # a page that plays the Farsi videos (deliverable F4): linked from the project page, never file://
+            vids = sorted((ROOT / "video" / "out").glob("osos-*-fa.mp4"))
+            body = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Watch the Farsi videos</title>"
+                    "<style>body{font:16px system-ui;margin:0;padding:16px;max-width:720px;margin:auto}video{width:100%;background:#000;border-radius:8px}h1{font-size:1.25rem}h2{font-size:1rem;margin:20px 0 6px}"
+                    "p{color:#555}</style><h1>Farsi videos, made by AI, not yet checked by a person</h1><p>Captions are burned in, right to left.</p>"
+                    + "".join(f"<h2>{html.escape(v.stem.replace('-fa', '').replace('-', ' '))}</h2><video controls preload=metadata src='/video/{v.name}'></video>" for v in vids)).encode()
+            self._send(200, body, "text/html; charset=utf-8")
+        elif path.startswith("/video/"):   # the Farsi videos (video/out/osos-*-fa.mp4) with Range so a player can seek
+            name = urllib.parse.unquote(path[len("/video/"):])
+            f = (ROOT / "video" / "out" / name).resolve()
+            if not re.fullmatch(r"osos-[a-z0-9-]+-fa\.mp4", name) or not f.is_file():
+                return self.send_error(404)
+            size, code, hdr = f.stat().st_size, 200, {}
+            m = re.match(r"bytes=(\d*)-(\d*)$", self.headers.get("Range") or "")
+            a0, b0 = 0, size - 1
+            if m and (m[1] or m[2]):
+                a0, b0 = (int(m[1]), min(int(m[2] or size - 1), size - 1)) if m[1] else (max(0, size - int(m[2])), size - 1)
+                if a0 > b0 or a0 >= size:
+                    return self.send_error(416)
+                code, hdr = 206, {"Content-Range": f"bytes {a0}-{b0}/{size}"}
+            try:
+                with open(f, "rb") as fh:
+                    fh.seek(a0); data = fh.read(b0 - a0 + 1)
+                self.send_response(code)
+                for k, v in {"Content-Type": "video/mp4", "Cache-Control": "no-cache", "Content-Length": str(len(data)), "Accept-Ranges": "bytes", **hdr}.items():
+                    self.send_header(k, v)
+                self.end_headers()
+                self.wfile.write(data)
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                pass
         elif path.startswith("/audio/"):   # listening clips and their font (dashboard/audio/**), with Range so a player can seek
             rel = urllib.parse.unquote(path[len("/audio/"):])
             parts = rel.split("/")

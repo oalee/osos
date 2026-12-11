@@ -525,17 +525,18 @@
 - id: O-017
   area: Farsi video
   title: Farsi voice for the videos
-  goal: Three voices read the same 30 seconds (the Farsi text of the V0 video "What is OSOS?") at the default pace. Press play on each, then press "Use this" on the one you want. Only voices that may be published are offered. Until you pick, videos use Piper ganji_adabi.
+  goal: Play each voice, then pick one. Only voices that may be published are offered. Until you pick, the videos use Voice 1.
   status: exploring
   current: {option: ganji_adabi, by: fable, reason: 'Default so nothing waits (docs/PLAN-2026-12-11-FARSI-VIDEO.md, section 3).'}
-  listen: 'Listen: pick the Farsi voice · 2 minutes'
+  listen: 'Pick the Farsi voice · 2 minutes'
+  approve: video-explanations-farsi/F1
   text_fa: 'کسی به شما می‌گوید: «این درست است.» شما می‌پرسید: «از کجا می‌دانی؟» اغلب نمی‌توانید پاسخ را ببینید. نتیجه را می‌بینید، اما کاری را که پشت آن است نه. OSOS جایی است که پژوهشگران همهٔ کار خود را نشان می‌دهند. هر کس می‌تواند آن را بخواند، بررسی کند و در درست کردن اشتباه‌ها کمک کند. این یعنی منبع باز، علم باز.'
   idea_hint: anything that sounded wrong (a name, a number, too fast, too slow)
   options:
-    - {id: ganji_adabi, name: Piper ganji_adabi, summary: 'Licence CC0 (clean chain). Best speech check of the publishable voices (CER 6 to 7%). Machine voice, not yet heard by a person.', audio: audio/fa-voice/ganji_adabi.mp3, state: ready}
-    - {id: alifthi-spk2, name: Alifthi speaker 2, summary: 'Licence CC-BY-4.0 (credit "Ali Fathi" would be shown). Slightly worse speech check (CER about 8%). Machine voice, not yet heard by a person.', audio: audio/fa-voice/alifthi-spk2.mp3, state: ready}
-    - {id: ganji, name: Piper ganji, summary: 'Licence CC0 (clean chain). Second choice by the speech check (CER about 7 to 9%). Machine voice, not yet heard by a person.', audio: audio/fa-voice/ganji.mp3, state: ready}
-    - {id: none, name: None is good enough, summary: 'Press "Use this" and write in the note what was wrong. Then we try other engines on this same text only (plan item F6), each as a new tile here.', noaudio: true, state: ready}
+    - {id: ganji_adabi, name: Piper ganji_adabi, summary: 'Free to use, no credit needed', details: 'Fewest mistakes in the automatic check. Engine Piper, voice ganji_adabi. Licence CC0. Machine voice, not yet heard by a person.', audio: audio/fa-voice/ganji_adabi.mp3, state: ready}
+    - {id: alifthi-spk2, name: Alifthi speaker 2, summary: 'Free to use, must credit Ali Fathi', details: 'A few more mistakes in the automatic check. Engine Alifthi, speaker 2. Licence CC-BY-4.0. Machine voice, not yet heard by a person.', audio: audio/fa-voice/alifthi-spk2.mp3, state: ready}
+    - {id: ganji, name: Piper ganji, summary: 'Free to use, no credit needed', details: 'Second fewest mistakes in the automatic check. Engine Piper, voice ganji. Licence CC0. Machine voice, not yet heard by a person.', audio: audio/fa-voice/ganji.mp3, state: ready}
+    - {id: none, name: None is good enough, summary: 'Say what was wrong. Then other voices are tried on this same text.', noaudio: true, state: ready}
   note: Added 2026-12-11 by claude-sonnet-5-5 (AI) for docs/PLAN-2026-12-11-FARSI-VIDEO.md F1. Nobody has listened to these clips; the speech check is only a proxy.
   feedback:
     - {date: '2026-12-11 16:29', at: '2026-12-11T16:29:26+01:00', by: al, action: other, note: 'do more reaserach to find more options, for now select one, but it should be changable later based on A/B testing or community descion'}

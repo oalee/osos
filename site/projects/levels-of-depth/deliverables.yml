@@ -23,7 +23,7 @@
   delivered_by:
   - claude-sonnet-5-5
   evidence:
-  - shot: dev/shots/2026-12-11/pm/ladder/ladder-375-full.png
+  - label: Screenshot of the whole ladder on a phone
   tickets: []
   results: []
   approved: null
@@ -55,7 +55,7 @@
   delivered_by:
   - claude-sonnet-5-5
   evidence:
-  - shot: video/out/school-3-infrastructure-en.mp4
+  - label: The five school videos
   tickets: []
   results: []
   approved: null
@@ -87,7 +87,7 @@
   delivered_by:
   - claude-sonnet-5-5
   evidence:
-  - shot: dev/shots/2026-12-11/pm/ladder/project-ladder-osos-375.png
+  - label: Screenshot of the ladder on a project page
   tickets: []
   results: []
   approved: null

@@ -297,6 +297,23 @@ details.why summary{cursor:pointer;color:var(--accent);font-weight:600;font-size
 .listen{padding:12px 14px;background:color-mix(in srgb,var(--c,var(--todo)) 10%,var(--bg))}
 .listen audio{width:100%;display:block}
 .listen .fa{direction:rtl;text-align:right;font-family:Vazirmatn,system-ui,sans-serif;font-size:1.0625rem;line-height:1.9;margin:10px 0 0}
+.nrow{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px;margin:0 0 8px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);text-decoration:none;font-weight:600}
+.nrow .t{flex:1}.nrow .m{font-weight:400;color:var(--muted);font-size:.875rem;white-space:nowrap}.nrow .chev{color:var(--muted)}
+.nrow:hover{border-color:var(--accent)}
+.backlink{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;font-weight:600;text-decoration:none}
+.vtext{border:1px solid var(--border);border-radius:10px;padding:0 14px;background:var(--card);margin:0 0 12px}
+.vtext .fa{direction:rtl;text-align:right;font-family:Vazirmatn,system-ui,sans-serif;font-size:1rem;line-height:1.8;margin:6px 0 0}
+.vrow{display:grid;grid-template-columns:48px 1fr;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);margin:0 0 8px}
+.vrow.use{border:2px solid var(--done)}
+.vrow .play{width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-text);font-size:1.25rem;cursor:pointer;padding:0}
+.vrow .vt{min-width:0}.vrow .vt b{display:block}.vrow .vt span{display:block;font-size:.875rem;color:var(--muted)}
+.vrow .vact{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vrow .btn,.savedline .btn{min-height:44px;display:inline-flex;align-items:center}
+.vrow details summary{min-height:32px;cursor:pointer;font-size:.8125rem;color:var(--muted)}
+.vrow textarea{width:100%;min-height:64px}
+.savedline{border:2px solid var(--done);border-radius:10px;padding:10px 14px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.savedline .grow{flex:1 1 200px;font-weight:600}
+.item.focused{margin-top:0}
 .thumb.none{aspect-ratio:16/6;cursor:default;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--muted);font-weight:600}
 .thumb .inuse{position:absolute;left:10px;top:10px;background:var(--done);color:var(--card);border-radius:999px;padding:3px 12px;font-size:.8125rem;font-weight:700}
 .tbody{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -752,11 +769,11 @@ window.addEventListener("resize", () => archLines());
 /* ---- views ---- */
 /* what needs me: open questions plus results waiting for a verdict */
 const unreviewed = () => (D.results || []).filter(r => r.kind === "build" && !r.verdict);
-const needsCount = () => decisionModels().filter(m => m.state === "needs" && !m.withdrawn).length + unreviewed().length;
+const needsCount = () => needsRows().length;
 function renderHeader() {
   $("#title").textContent = D.config.title; document.title = D.config.title;
   const n = needsCount();
-  const p = $("#hdrq"); p.textContent = n ? `${n} need${n === 1 ? "s" : ""} you` : "Nothing needs you"; p.title = `${decisionModels().filter(m => m.state === "needs" && !m.withdrawn).length} questions, ${unreviewed().length} results to review`;
+  const p = $("#hdrq"); p.textContent = n ? `${n} need${n === 1 ? "s" : ""} you` : "Nothing needs you"; p.title = `${unreviewed().length} results to look at (Results)`;
   p.style.setProperty("--c", n ? "var(--prog)" : "var(--done)");
   for (const [box, id] of [[$("#tabs"), "t"], [$("#bottombar"), "b"]]) {
     clear(box);
@@ -847,7 +864,8 @@ const OPT_DONE = { use: "Now in use", more: "Asked for more like this", drop: "D
 async function sendOpt(body) {
   try {
     await api("/api/option", body); document.activeElement && document.activeElement.blur(); await load(true);
-    if (body.action !== "other") optToast(OPT_DONE[body.action] || "Saved", body.action === "undo" ? null : () => sendOpt({ item: body.item, option: body.option, action: "undo" }));
+    const it = (D.options || []).find(x => x.id === body.item);
+    if (body.action !== "other" && !(it && isVoiceItem(it))) optToast(OPT_DONE[body.action] || "Saved", body.action === "undo" ? null : () => sendOpt({ item: body.item, option: body.option, action: "undo" }));
   } catch (e) { alert(e.message); }
 }
 function tile(item, o) {
@@ -870,20 +888,58 @@ function tile(item, o) {
         (inUse && (item.current.by === "author" || isMe(item.current.by)) ? h("button", { type: "button", class: "btn small", title: "Go back to what was in use before", onclick: () => sendOpt({ item: item.id, option: o.id, action: "undo" }) }, "Undo pick")
           : h("button", { type: "button", class: "btn small primary", disabled: inUse && !(o.audio || o.noaudio), onclick: () => sendOpt({ item: item.id, option: o.id, action: "use" }) }, inUse && !(o.audio || o.noaudio) ? "In use" : "Use this")), o.audio || o.noaudio ? null : [btn("More like this", "more"), btn("Drop", "drop")])));
 }
-function tryItem(item) {
+const isVoiceItem = item => !!item.text_fa && (item.options || []).some(o => o.audio);
+/* a listening choice: the text once, then one compact row per voice (play, one line, Use this voice) */
+function voiceView(item, back) {
+  const cur = item.current && item.current.option, mine = picked(item);
+  const auds = [];
+  const stopAll = () => auds.forEach(a => { a.pause(); a.dataset.btn && (document.getElementById(a.dataset.btn).textContent = "▶"); });
+  const voices = (item.options || []).filter(o => o.audio), none = (item.options || []).find(o => o.noaudio);
+  const rows = voices.map((o, n) => {
+    const inUse = cur === o.id, bid = "pl-" + item.id + "-" + n, au = h("audio", { preload: "none", src: "/" + o.audio, "data-btn": bid });
+    auds.push(au);
+    const play = h("button", { type: "button", class: "play", id: bid, "aria-label": "Play voice " + (n + 1), onclick: e => { const was = au.paused; stopAll(); if (was) { au.play(); e.currentTarget.textContent = "❚❚"; } } }, "▶");
+    au.addEventListener("ended", () => { play.textContent = "▶"; });
+    return h("div", { class: "vrow" + (inUse ? " use" : ""), "data-voice": o.id }, play,
+      h("div", { class: "vt" }, h("b", {}, "Voice " + (n + 1) + (inUse ? " · in use now" : "")), h("span", {}, o.summary)), au,
+      h("div", { class: "vact" }, inUse ? null : h("button", { type: "button", class: "btn", onclick: () => sendOpt({ item: item.id, option: o.id, action: "use" }) }, "Use this voice"),
+        o.details ? h("details", {}, h("summary", {}, "Details"), h("p", { class: "small", style: "margin:4px 0" }, o.details)) : null));
+  });
+  const ta = h("textarea", { id: "oth-" + item.id, maxlength: 5000, placeholder: item.idea_hint ? "What was wrong? (" + item.idea_hint + ")" : "What was wrong?", "aria-label": "What was wrong with the voices", value: state.drafts["o" + item.id] || "", oninput: e => state.drafts["o" + item.id] = e.target.value });
+  const noneRow = none ? h("div", { class: "vrow", style: "grid-template-columns:1fr" }, h("details", {}, h("summary", { style: "min-height:44px;display:flex;align-items:center;font-weight:600;color:inherit;font-size:1rem" }, "None is good enough"),
+    h("p", { class: "small muted", style: "margin:4px 0 8px" }, "Say what was wrong. Other voices are tried on this same text."), ta,
+    h("div", { style: "margin-top:8px" }, h("button", { type: "button", class: "btn", onclick: () => { const note = ta.value; if (!note.trim()) { ta.focus(); return; } sendOpt({ item: item.id, option: none.id, action: "use" }).then(() => sendOpt({ item: item.id, action: "other", note })).then(() => { state.drafts["o" + item.id] = ""; }); } }, "Send")))) : null;
+  const vi = voices.findIndex(o => o.id === cur);
+  const saved = mine && cur ? h("div", { class: "savedline", role: "status" }, h("span", { class: "grow" }, "Saved · " + (vi >= 0 ? "Voice " + (vi + 1) : "None is good enough") + " is in use now"),
+    h("button", { type: "button", class: "btn", onclick: () => sendOpt({ item: item.id, option: cur, action: "undo" }) }, "Undo"),
+    item.approve ? h("a", { class: "btn primary", href: previewUrl(item.approve) }, "Back to approve ›") : null) : null;
+  return h("div", {}, saved, h("details", { class: "vtext" }, h("summary", { style: "min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600" }, "Show the Persian text all three read \u25be"), h("p", { class: "fa", dir: "rtl", lang: "fa" }, item.text_fa)), rows, noneRow);
+}
+function tryItem(item, focused) {
+  if (isVoiceItem(item)) {
+    return h("section", { class: "item" + (focused ? " focused" : ""), id: "item-" + item.id, "aria-label": item.title },
+      focused ? [h("a", { class: "backlink", href: "#now" }, "‹ Back to Now"), h("h2", { style: "margin:0 0 4px" }, item.title)] : h("h3", {}, item.title),
+      focused ? null : h("p", { class: "goal" }, item.goal), voiceView(item));
+  }
   const ta = h("textarea", { id: "oth-" + item.id, maxlength: 5000, placeholder: item.idea_hint ? "Note (optional): " + item.idea_hint : "Another idea? Write it here.", "aria-label": item.idea_hint ? "Note for " + item.title : "Other idea for " + item.title, value: state.drafts["o" + item.id] || "", oninput: e => state.drafts["o" + item.id] = e.target.value });
   return h("section", { class: "card item", id: "item-" + item.id, "aria-label": item.title }, h("div", { class: "row", style: "justify-content:space-between" }, h("div", {}, h("div", { class: "muted small" }, item.area || ""), h("h3", {}, item.title)), h("span", { class: "pill s-" + (item.status === "picked" ? "done" : item.status === "dropped" ? "todo" : "prog") }, item.status)),
-    h("p", { class: "goal" }, item.goal), h("p", { class: "small", style: "margin:-8px 0 12px" }, h("a", { href: "#decisions/" + item.id }, "Open as decision \u203a")), h("div", { class: "tiles" }, (item.options || []).map(o => tile(item, o))),
+    h("p", { class: "goal" }, item.goal), h("p", { class: "small", style: "margin:-8px 0 12px" }, h("a", { href: "#decisions/" + item.id }, "Open as decision ›")), h("div", { class: "tiles" }, (item.options || []).map(o => tile(item, o))),
     h("div", { class: "other" }, ta, h("button", { class: "btn", type: "button", onclick: () => { const note = ta.value; sendOpt({ item: item.id, action: "other", note }).then(() => { state.drafts["o" + item.id] = ""; }); } }, item.idea_hint ? "Send note" : "Send idea")));
 }
 function renderTry() {
   const v = clear($("#v-try")), items = D.options || [], nres = (D.results || []).filter(r => r.kind === "comparison").length;
+  const one = state.id && items.find(i => i.id === state.id);
+  if (one) {   /* a deep link opens that one choice alone, at the top */
+    v.append(tryItem(one, true), h("p", { class: "small" }, h("a", { href: "#try" }, "All comparisons ›")));
+    if (state.focused !== location.hash) { state.focused = location.hash; window.scrollTo(0, 0); }
+    return;
+  }
   const live = items.filter(i => i.status === "exploring"), picked = items.filter(i => i.status === "picked"), dropped = items.filter(i => i.status === "dropped"), rest = items.filter(i => !["exploring", "picked", "dropped"].includes(i.status));
-  v.append(h("h2", {}, "Try & compare"), h("p", { class: "lead" }, "Options to look at side by side, with screenshots. Open each with \u2018Try it\u2019 first. Every click can be taken back."),
-    h("p", { class: "small" }, h("a", { href: "#results/research" }, "Research and comparisons (" + (nres || (D.docs || []).length) + ") \u203a"), " \u00b7 ", h("a", { href: "https://ososcience.duckdns.org/en/explorations/", target: "_blank", rel: "noopener" }, "What we tried, public log \u2197")));
+  v.append(h("h2", {}, "Try & compare"), h("p", { class: "lead" }, "Options to look at side by side, with screenshots. Open each with ‘Try it’ first. Every click can be taken back."),
+    h("p", { class: "small" }, h("a", { href: "#results/research" }, "Research and comparisons (" + (nres || (D.docs || []).length) + ") ›"), " · ", h("a", { href: "https://ososcience.duckdns.org/en/explorations/", target: "_blank", rel: "noopener" }, "What we tried, public log ↗")));
   if (!items.length) v.append(h("p", { class: "muted" }, "No items yet."));
   [...live, ...rest, ...picked].forEach(i => v.append(tryItem(i)));
-  if (dropped.length) v.append(h("details", { class: "card" }, h("summary", {}, "Dropped (" + dropped.length + ")"), dropped.map(tryItem)));
+  if (dropped.length) v.append(h("details", { class: "card" }, h("summary", {}, "Dropped (" + dropped.length + ")"), dropped.map(i => tryItem(i))));
 }
 const byName = w => (isMe(w) ? "you" : whoName(w));
 function optToast(msg, undo) {
@@ -1286,23 +1342,31 @@ function workingPanel() {
       : h("p", { class: "muted", style: "margin:0 0 6px" }, "No agent is running." + (fin ? " Last finished: " + whoName(fin.who) + ", " + hm(T(fin.time)) + ", " + fin.what.slice(0, 60) + " " : ""), res ? h("a", { href: "#results/" + res.id }, "open the result") : null),
     group("w-quiet", "Quiet", quiet), group("w-stopped", "Probably stopped", stopped));
 }
+/* one list, one count: the Needs you panel and the header chip both use needsRows() */
+const previewUrl = ref => { const [sl, id] = ref.split("/"); return location.protocol + "//" + location.hostname + ":8094/en/projects/" + sl + "/#deliverable-" + id; };
+const picked = i => i.current && (i.current.by === "author" || isMe(i.current.by));
+const minsText = n => n ? n + " min" : "";
+function needsRows() {
+  const rows = [];
+  (D.options || []).filter(i => i.status === "exploring" && i.listen && !picked(i)).forEach(i => rows.push({ label: i.listen.replace(/^Listen:\s*/i, "").replace(/\s*\u00b7.*$/, ""), mins: i.minutes || (i.listen.match(/(\d+)\s*min/) || [])[1], href: "#try/" + i.id }));
+  const pd = D.project_deliverables;
+  ((pd && pd.ready_titled) || []).forEach(r => rows.push({ label: "Test: " + r.title, mins: r.minutes, href: previewUrl(r.ref) }));
+  decisionModels().filter(m => m.state === "needs" && !m.withdrawn).forEach(m => rows.push({ label: m.title, mins: null, href: "#decisions/" + m.id }));
+  return rows;
+}
 function needsPanel() {
-  const qs = decisionModels().filter(m => m.state === "needs" && !m.withdrawn);
-  const opts = D.options || [], tryRow = h("p", { class: "small", style: "margin:8px 0 0" }, h("a", { href: "#try" }, "Try & compare: " + opts.filter(i => i.status === "exploring").length + " being explored, " + opts.length + " in all \u203a"));
-  const listen = opts.filter(i => i.status === "exploring" && i.listen).map(i => h("p", { style: "margin:8px 0 0;font-weight:600" }, h("a", { href: "#try/" + i.id }, i.listen + " \u203a")));
-  const pd = D.project_deliverables, rdy = pd && pd.ready || [];
-  const dl = rdy.length ? h("p", { style: "margin:8px 0 0;font-weight:600" }, rdy.length + (rdy.length === 1 ? " deliverable is" : " deliverables are") + " ready to test: ", rdy.slice(0, 4).map((r, i) => [i ? ", " : "", h("a", { href: "http://127.0.0.1:8094/en/projects/" + r.split("/")[0] + "/#deliverable-" + r.split("/")[1], target: "_blank", rel: "noopener" }, r)])) : null;
-  return h("section", { class: "needs-p", "aria-label": "Needs you" }, h("h3", { class: "ph3" }, "Needs you", h("span", { class: "badge" + (qs.length ? "" : " zero") }, String(qs.length))), listen, dl, tryRow,
-    qs.length ? [decisionCard(qs[0]), qs.length > 1 ? h("div", { class: "card" }, h("ul", { class: "plain" }, qs.slice(1, 6).map(m => h("li", { class: "row", style: "justify-content:space-between" }, h("span", {}, h("span", { class: "muted small" }, m.id + " "), m.title), h("a", { class: "btn small", href: "#decisions/" + m.id }, "Open"))),
-      qs.length > 6 ? h("li", { class: "muted" }, `+ ${qs.length - 6} more in Decisions`) : null)) : null] : h("p", { class: "muted" }, "No question is waiting for you."));
+  const rows = needsRows();
+  return h("section", { class: "needs-p", "aria-label": "Needs you" }, h("h3", { class: "ph3" }, "Needs you", h("span", { class: "badge" + (rows.length ? "" : " zero") }, String(rows.length))),
+    rows.length ? rows.map(r => h("a", { class: "nrow", href: r.href }, h("span", { class: "t" }, r.label), r.mins ? h("span", { class: "m" }, minsText(r.mins)) : null, h("span", { class: "chev", "aria-hidden": "true" }, "\u203a")))
+      : h("p", { class: "muted" }, "Nothing needs you."));
 }
 const shotSrc = n => "/shots/" + n.split("/").map(encodeURIComponent).join("/");
 function thumbEl(r, big) { return r.shots && r.shots.length ? h("img", { class: "rthumb" + (big ? " big" : ""), src: shotSrc(r.shots[0]), alt: "", loading: "lazy" }) : h("span", { class: "rthumb none" + (big ? " big" : "") }, "No screenshot"); }
 function reviewPanel() {
   const list = unreviewed().sort((a, b) => T(b.at) - T(a.at));
-  return h("section", { class: "review-p", "aria-label": "To review" }, h("h3", { class: "ph3" }, "To review", h("span", { class: "badge" + (list.length ? "" : " zero") }, String(list.length))),
+  return h("section", { class: "review-p", "aria-label": "To review" }, h("h3", { class: "ph3" }, "Results to look at", h("span", { class: "badge" + (list.length ? "" : " zero") }, String(list.length))),
     list.length ? h("div", { class: "card rlist" }, list.slice(0, 6).map(r => h("a", { class: "rrow", href: "#results/" + r.id }, thumbEl(r), h("span", { class: "rmain" }, h("b", {}, r.title.slice(0, 90)), h("span", { class: "meta2" }, whoName(r.stream) + (r.ticket ? " · " + r.ticket : "") + " · " + fmtT(T(r.at)))), h("span", { class: "chev", "aria-hidden": "true" }, "›"))),
-      list.length > 6 ? h("a", { class: "rrow more", href: "#results" }, `All ${list.length} to review in Results ›`) : null)
+      list.length > 6 ? h("a", { class: "rrow more", href: "#results" }, `All ${list.length} results ›`) : null)
       : h("p", { class: "muted" }, "Nothing is waiting for a verdict."));
 }
 function sinceGroups() {
@@ -1572,7 +1636,7 @@ function route() {
 }
 /* an item address (#decisions/A-021, #plan/t42, #system/p_wiki, #results/R-0412) lands on that item */
 function focusItem() {
-  if (!state.id || state.focused === location.hash) return;
+  if (!state.id || state.focused === location.hash || (state.tab === "try" && (D.options || []).some(i => i.id === state.id))) return;
   const el = document.getElementById("item-" + state.id);
   if (el) { state.focused = location.hash; el.scrollIntoView({ block: "start" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2500); }
 }
