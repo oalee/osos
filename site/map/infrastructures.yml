@@ -1,0 +1,105 @@
+# The seven infrastructures OSOS sets out to provide (the author, 2026-12-11: "implement open science with open-source methodology, and
+# software infrastructure, AI infrastructure, social media infrastructure, forum infrastructure, collaborative problem-solving
+# infrastructure, educational infrastructure, mostly digital, democratic infrastructure").
+# Data for the Explorer's views; checked by tools/check_views_data.py. By claude-fable-5-2 (AI), 2026-12-11. AI draft, not reviewed by a person.
+# Fields: id; title; purpose (one plain line); schools (topic ids in site/map/graph.yml: the schools of open science in Fecher and
+#   Friesike 2014, work key fecher2014open) with schools_note; built_from (existing tools: name, path in this repository, where a
+#   person meets it; an empty list means "none yet"); status (built | partial | planned | idea) and status_note;
+#   research (topic files in site/projects/osos/research/). Which features belong to an infrastructure is stated in features.yml.
+# Status is the state of the whole infrastructure for a person who is not the author. No infrastructure has been used by anyone else.
+schools_source: {work: fecher2014open, doi: "10.1007/978-3-319-00026-8_2", note: "School definitions are the ones in site/map/graph.yml topics; the chapter itself was not re-read today (the publisher's page asked for a login)."}
+infrastructures:
+  - id: software
+    title: "Software infrastructure"
+    purpose: "Every project keeps its files, their full history and its machine-readable data in the open, so anyone can copy, check and reuse them."
+    schools: [infrastructure-school, pragmatic-school]
+    schools_note: "Open tools and platforms (infrastructure); working together on shared files (pragmatic)."
+    built_from:
+      - {tool: "Forgejo (Git host)", path: deploy, where: "/git/"}
+      - {tool: "MyST site build", path: build-sites.sh, where: "/en/"}
+      - {tool: "Project package and its checker", path: tools/check_project.py, where: "/en/start-a-project/"}
+      - {tool: "Deliverables tool", path: tools/deliverables.py, where: "/api/deliverables.json"}
+      - {tool: "Public data files and MCP server", path: mcp, where: "/api/graph.json"}
+      - {tool: "Site versions", path: tools/versions.py, where: "/versions/"}
+    status: partial
+    status_note: "Works for the author and for agents. The only Git remote is on the same machine; there is no backup outside it, no permanent identifier and no way to start a project without a terminal."
+    research: [software-forges, research-repositories]
+  - id: ai
+    title: "AI infrastructure"
+    purpose: "AI does drafting, translating, narrating and building, and every AI-made part says which model made it, from which instruction, and whether a person checked it."
+    schools: [infrastructure-school, public-school]
+    schools_note: "AI as a shared tool (infrastructure); plain explanations for citizens (public). The chapter predates today's language models; this mapping is ours."
+    built_from:
+      - {tool: "The author's workbench for AI agents", path: dashboard, where: "local only"}
+      - {tool: "Provenance records", path: provenance, where: "/en/provenance/"}
+      - {tool: "Video pipeline (text to narrated video)", path: video, where: "/en/"}
+      - {tool: "Translation tool", path: tools/translate.py, where: "/fa/"}
+      - {tool: "MCP server and llms.txt", path: mcp, where: "/mcp"}
+    status: partial
+    status_note: "Agents build the platform and every page is an AI draft. No page has been checked by a person, and how a page becomes checked is undecided (Q-011). Limits and tests of each model are not stated."
+    research: [ai-model-hubs-and-model-cards]
+  - id: social
+    title: "Social media infrastructure"
+    purpose: "People have a public page for what they do here and can follow people and projects, without ads and without a hidden ranking."
+    schools: [public-school, measurement-school]
+    schools_note: "Reaching citizens where they are (public); the chapter places impact measures drawn from social media in the measurement school. OSOS shows no such measures."
+    built_from:
+      - {tool: "People pages and profiles in the Explorer", path: site/people, where: "/explore/"}
+      - {tool: "Random names (pseudonyms)", path: editor/pseudonym.py, where: "/edit/"}
+    status: idea
+    status_note: "One profile exists (the author, under a pseudonym). No following, no feed, no posts. Ideas only: I-009, I-028."
+    research: [federated-social-media]
+  - id: forum
+    title: "Forum infrastructure"
+    purpose: "Anyone can ask, answer and criticise in public under a topic, and gets an answer."
+    schools: [pragmatic-school, public-school]
+    schools_note: "Open criticism between researchers (pragmatic) and with citizens (public)."
+    built_from:
+      - {tool: "Say (message to the author)", path: say, where: "every page; closed on the live site"}
+      - {tool: "Problem pages with me too", path: tools/problems.py, where: "/en/problems/"}
+      - {tool: "Chip in (invited replies on records)", path: tools/chipin.py, where: "preview only"}
+      - {tool: "Comments in the editor", path: editor, where: "/edit/"}
+    status: partial
+    status_note: "Four places to write exist; none is open to the public and none has a real message from another person. No threads, no moderation rules."
+    research: [forum-trust-and-moderation]
+  - id: collaborative-problem-solving
+    title: "Collaborative problem-solving infrastructure"
+    purpose: "A problem someone raises can become a proposal, get funded, be delivered and be checked by a person, with every step public."
+    schools: [pragmatic-school, public-school]
+    schools_note: "Research gets better when people work together openly (pragmatic); citizens take part in it (public)."
+    built_from:
+      - {tool: "Problems", path: site/problems, where: "/en/problems/"}
+      - {tool: "Proposal template and project package", path: tools/project_template, where: "/en/start-a-project/"}
+      - {tool: "Deliverables with approve and send back", path: tools/deliverables.py, where: "project pages"}
+      - {tool: "Collaborative editor", path: editor, where: "/edit/"}
+      - {tool: "Forgejo", path: deploy, where: "/git/"}
+    status: partial
+    status_note: "The chain from problem to checked deliverable is built, and has never carried one real item with a second person. Every role is the author."
+    research: [collaborative-problem-solving-platforms]
+  - id: educational
+    title: "Educational infrastructure"
+    purpose: "Anyone can learn a topic from the basics, in plain words or by narrated video, in her own language, and go as deep as she wants."
+    schools: [public-school, democratic-school]
+    schools_note: "Science made understandable for citizens (public); free access to knowledge (democratic)."
+    built_from:
+      - {tool: "Home with deeper steps (the ladder)", path: shell/ladder.js, where: "/en/"}
+      - {tool: "Case pages", path: tools/check_case.py, where: "/en/case/wlf-propaganda/"}
+      - {tool: "Wiki topic pages", path: site/wiki, where: "/en/wiki/"}
+      - {tool: "Paper reader", path: reader, where: "/en/wlf-overview/"}
+      - {tool: "Video pipeline", path: video, where: "/en/"}
+      - {tool: "Translation, English and Farsi", path: tools/translate.py, where: "/fa/"}
+    status: partial
+    status_note: "Pages and one draft video exist. No person has been asked what she understood, no Farsi speaker has checked any Farsi, and nothing tests understanding."
+    research: [learning-platforms-and-open-knowledge]
+  - id: democratic
+    title: "Democratic infrastructure"
+    purpose: "The people who use the platform decide about it and about shared problems, in the open, and can see what became of each decision."
+    schools: [public-school, democratic-school]
+    schools_note: "Careful: the chapter's democratic school is about equal access to knowledge, not about voting. Taking part in decisions is closest to its public school."
+    built_from:
+      - {tool: "Public records of decisions and of what was dropped", path: site/decisions.md, where: "/en/decisions/"}
+      - {tool: "Public costs", path: tools/finances.py, where: "/en/finances/"}
+      - {tool: "Problems with me too", path: tools/problems.py, where: "/en/problems/"}
+    status: idea
+    status_note: "Decisions are public, and all are made by one person. No vote, no deliberation, no accounts. How OSOS is governed is an open question (Q-012)."
+    research: [democratic-participation-platforms]

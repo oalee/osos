@@ -1,0 +1,731 @@
+# The features of OSOS as data. This file supersedes the table in docs/FEATURES.md section 1 (42 features, checked there on 2026-12-11)
+# and adds the features that research on similar platforms showed are missing (source: research).
+# Data for the Explorer's views; checked by tools/check_views_data.py (dangling links fail). By claude-fable-5-2 (AI), 2026-12-11.
+# AI draft, not reviewed by a person.
+#
+# Ids: F-001 to F-042 are F1 to F42 of docs/FEATURES.md, unchanged (`was`). An id is never reused or renumbered. A new id comes from
+#   `python3 tools/check_views_data.py --mint feature` (also: story, flow), not from counting by hand.
+# Fields: id; was; title; group (ids under `groups`); status (built | partial | planned | idea) with note; frozen (CRITIQUE-2026-12-11
+#   section 6); where (url = a path on the site, file = a path in this repository; live_only = exists only on the live server);
+#   infrastructures (ids in infrastructures.yml); roles (ids under `roles`); personas (ids in site/personas.yml);
+#   motivated_by (records in site/map/graph.yml, written scope/id); deliverables (project-slug/id in that project's deliverables.yml);
+#   source (features-md | research); research (topic or topic#claim in site/projects/osos/research/).
+# Status words: built = it works where stated; partial = part works, `note` names the missing part; planned = a plan or a planned
+#   deliverable, no code; idea = a record only. Built does not mean used: no person other than the author has used any feature.
+checked: "2026-12-11"
+status_values: [built, partial, planned, idea]
+groups:
+  - {id: learn, title: "Learn and understand"}
+  - {id: read, title: "Read research"}
+  - {id: take-part, title: "Take part and criticise"}
+  - {id: propose, title: "Propose and run a project"}
+  - {id: fund, title: "Fund"}
+  - {id: deliver, title: "Deliver and verify"}
+  - {id: author, title: "Author and edit"}
+  - {id: find, title: "Find and navigate"}
+  - {id: transparency, title: "Transparency: costs and provenance"}
+  - {id: decide, title: "Decide together"}
+  - {id: follow, title: "Follow"}
+roles:   # docs/FEATURES.md section 2. One person may hold several. Today the author holds all of them except deliverer.
+  - {id: visitor, title: "Visitor", who: "Anyone with the link, on a phone", needs: "Nothing", exists: "Yes, read only", personas: [layman]}
+  - {id: learner, title: "Learner", who: "A visitor who goes deeper on a topic", needs: "Nothing", exists: "Partly", personas: [layman]}
+  - {id: expert, title: "Expert or reviewer", who: "A known person, invited by the author, shown under a pseudonym", needs: "A personal link", exists: "Editor: yes. Chip in: preview only", personas: [contributor, academic]}
+  - {id: proposer, title: "Contributor or proposer", who: "Someone with a problem, idea or proposal", needs: "Planned: nothing, or an account", exists: "No way in", personas: [contributor]}
+  - {id: funder, title: "Funder", who: "Pays or gives time for a proposal; public", needs: "Not designed", exists: "Only the author, by hand", personas: []}
+  - {id: deliverer, title: "Deliverer", who: "A person or an AI agent, always named as such", needs: "Agents: repository access", exists: "Agents only", personas: []}
+  - {id: maintainer, title: "Author or maintainer", who: "Owns a project; approves, answers, publishes", needs: "The local machine", exists: "Yes", personas: []}
+features:
+  # Learn and understand
+  - id: F-001
+    was: F1
+    title: "Home: the idea in 30 seconds, then deeper steps"
+    group: learn
+    status: built
+    note: "A long page; the study is far down (critique section 5)."
+    frozen: true
+    where: [{url: "/en/"}, {file: shell/ladder.js}]
+    infrastructures: [educational]
+    roles: [visitor]
+    personas: [layman]
+    motivated_by: [osos/D-022, osos/I-030, osos/I-023]
+    deliverables: [levels-of-depth/D1]
+    source: features-md
+  - id: F-002
+    was: F2
+    title: "Case page: question, findings, how we know, cost"
+    group: learn
+    status: built
+    note: "Also in Farsi. The strongest page."
+    where: [{url: "/en/case/wlf-propaganda/"}, {url: "/fa/case/wlf-propaganda/"}, {file: tools/check_case.py}]
+    infrastructures: [educational]
+    roles: [visitor, learner]
+    personas: [layman]
+    motivated_by: [osos/D-022]
+    deliverables: []
+    source: features-md
+  - id: F-003
+    was: F3
+    title: "Basics pages: science, open science, open source"
+    group: learn
+    status: built
+    where: [{url: "/en/what-is-science/"}, {url: "/en/what-is-open-science/"}, {url: "/en/what-is-open-source/"}, {file: site/what-is-science.md}]
+    infrastructures: [educational]
+    roles: [visitor, learner]
+    personas: [layman]
+    motivated_by: [osos/D-022]
+    deliverables: []
+    source: features-md
+  - id: F-004
+    was: F4
+    title: "Narrated videos"
+    group: learn
+    status: partial
+    note: "One 30-second draft on the home; a 59-second pilot not published; six withdrawn. No person has listened."
+    frozen: true
+    where: [{url: "/en/"}, {file: video}]
+    infrastructures: [educational, ai]
+    roles: [visitor, learner]
+    personas: [layman]
+    motivated_by: [osos/P-005, osos/D-025, osos/D-026, osos/I-018]
+    deliverables: [levels-of-depth/D2, video-explanations/D8, video-explanations-farsi/F4]
+    source: features-md
+  - id: F-005
+    was: F5
+    title: "Wiki topic pages"
+    group: learn
+    status: partial
+    note: "96 topic pages. The length and difficulty setting (DESIGN 1a) is not built."
+    frozen: true
+    where: [{url: "/en/wiki/"}, {file: site/wiki}]
+    infrastructures: [educational]
+    roles: [learner]
+    personas: [layman]
+    motivated_by: [osos/I-016, osos/I-006]
+    deliverables: []
+    source: features-md
+  - id: F-006
+    was: F6
+    title: "Knowledge tree: learn a topic with what it builds on"
+    group: learn
+    status: planned
+    note: "docs/FEATURES.md said idea. Cross-check: two projects now exist with four planned deliverables and no content."
+    frozen: true
+    where: [{url: "/en/projects/knowledge-tree-education-open-science/"}, {file: site/projects/knowledge-tree-education-open-science}]
+    infrastructures: [educational]
+    roles: [learner]
+    personas: [layman, academic]
+    motivated_by: [osos/I-017, osos/I-018, osos/I-019, osos/I-020]
+    deliverables: [knowledge-tree-education-open-science/D1, knowledge-tree-education-open-science/D2, knowledge-tree-education-open-science/D3, knowledge-tree-education-open-science/D4]
+    source: features-md
+  # Read research
+  - id: F-007
+    was: F7
+    title: "Paper reader"
+    group: read
+    status: built
+    where: [{url: "/en/wlf-overview/"}, {file: reader}]
+    infrastructures: [educational, software]
+    roles: [learner, expert]
+    personas: [academic]
+    motivated_by: [osos/D-015]
+    deliverables: []
+    source: features-md
+  - id: F-008
+    was: F8
+    title: "Full history of a paper and a project in Git"
+    group: read
+    status: built
+    note: "The only remote is on the same machine."
+    where: [{url: "/git/osos/wlf-propaganda", live_only: true}, {file: deploy/forgejo}]
+    infrastructures: [software]
+    roles: [expert, deliverer]
+    personas: [academic]
+    motivated_by: [osos/D-006, osos/D-017, osos/I-002]
+    deliverables: []
+    source: features-md
+  - id: F-009
+    was: F9
+    title: "Project page with the seven doors"
+    group: read
+    status: built
+    where: [{url: "/en/projects/osos/"}, {file: shell/project.js}, {url: "/api/doors.json"}]
+    infrastructures: [software, collaborative-problem-solving]
+    roles: [visitor, expert, funder]
+    personas: [contributor, academic]
+    motivated_by: [osos/D-014, osos/D-017, osos/I-030]
+    deliverables: [levels-of-depth/D3, osos-ideas/D4]
+    source: features-md
+  # Take part and criticise
+  - id: F-010
+    was: F10
+    title: "Message to the author (Say something)"
+    group: take-part
+    status: partial
+    note: "The live site shows \"opens soon\"; open on the preview only."
+    where: [{file: say/server.py}, {file: shell/say.js}]
+    infrastructures: [forum]
+    roles: [visitor]
+    personas: [layman, contributor]
+    motivated_by: [osos/Q-013]
+    deliverables: []
+    source: features-md
+  - id: F-011
+    was: F11
+    title: "Problems: raise, me too, synthesis, answer in four words"
+    group: take-part
+    status: partial
+    note: "One problem, zero real reactions, no owner date; sending is closed on the live site."
+    where: [{url: "/en/problems/truth-about-iran-online/"}, {file: site/problems}, {file: tools/problems.py}]
+    infrastructures: [forum, collaborative-problem-solving, democratic]
+    roles: [visitor, proposer]
+    personas: [layman, contributor]
+    motivated_by: [osos/I-021]
+    deliverables: []
+    source: features-md
+  - id: F-012
+    was: F12
+    title: "Chip in: an invited expert replies on a record"
+    group: take-part
+    status: partial
+    note: "Preview only (site/chipin.yml live: false). Missing: the author's approve and answer step. Cross-check: the tools are now committed; docs/FEATURES.md said they were not."
+    frozen: true
+    where: [{file: tools/chipin.py}, {file: tools/field.py}, {file: site/chipin.yml}]
+    infrastructures: [forum, collaborative-problem-solving]
+    roles: [expert]
+    personas: [contributor]
+    motivated_by: [osos/I-012, osos/I-005]
+    deliverables: [osos-ideas/D5]
+    source: features-md
+  - id: F-013
+    was: F13
+    title: "Review a paper in the editor: comments and suggestions"
+    group: take-part
+    status: built
+    note: "By invitation. The supervisor has not used it yet."
+    where: [{url: "/edit/", live_only: true}, {file: editor}]
+    infrastructures: [forum, collaborative-problem-solving]
+    roles: [expert]
+    personas: [academic]
+    motivated_by: [osos/D-002, osos/D-010]
+    deliverables: [collaborative-editor/D3]
+    source: features-md
+  - id: F-014
+    was: F14
+    title: "Deliberation to find common ground (Pol.is style)"
+    group: take-part
+    status: idea
+    note: "A planned deliverable covers discussion threads under an idea, not deliberation."
+    frozen: true
+    where: []
+    infrastructures: [democratic, forum]
+    roles: [visitor, proposer, expert]
+    personas: [contributor]
+    motivated_by: [osos/I-003, osos/I-012, osos/I-007]
+    deliverables: [osos-ideas/D7]
+    source: features-md
+    research: ["democratic-participation-platforms#polis-mechanics"]
+  - id: F-015
+    was: F15
+    title: "Accounts and open sign-up"
+    group: take-part
+    status: idea
+    note: "Open question Q-013. One account across the tools is a planned deliverable; open sign-up is not decided."
+    where: []
+    infrastructures: [democratic, social, software]
+    roles: [proposer, funder]
+    personas: [contributor]
+    motivated_by: [osos/Q-013, osos/D-003, osos/Q-007]
+    deliverables: [osos-ideas/D6]
+    source: features-md
+  # Propose and run a project
+  - id: F-016
+    was: F16
+    title: "Proposal template: eight plain questions"
+    group: propose
+    status: built
+    where: [{url: "/en/start-a-project/"}, {file: docs/proposal-template.md}]
+    infrastructures: [collaborative-problem-solving]
+    roles: [proposer]
+    personas: [contributor, academic]
+    motivated_by: [osos/I-013]
+    deliverables: []
+    source: features-md
+  - id: F-017
+    was: F17
+    title: "Start a project"
+    group: propose
+    status: partial
+    note: "The template page plus a command line that only agents and the author's terminal can run. No button, no form, no account."
+    where: [{url: "/en/start-a-project/"}, {file: tools/new_project.py}]
+    infrastructures: [collaborative-problem-solving, software]
+    roles: [proposer]
+    personas: [contributor]
+    motivated_by: [osos/I-013, osos/D-017]
+    deliverables: []
+    source: features-md
+  - id: F-018
+    was: F18
+    title: "Three-question form; the author approves in the dashboard"
+    group: propose
+    status: planned
+    note: "docs/PROJECTS-FLOW.md, way 3."
+    where: [{file: docs/PROJECTS-FLOW.md}]
+    infrastructures: [collaborative-problem-solving, democratic]
+    roles: [proposer, maintainer]
+    personas: [contributor]
+    motivated_by: [osos/I-013]
+    deliverables: []
+    source: features-md
+  - id: F-019
+    was: F19
+    title: "Self-service: Use this template on the code host"
+    group: propose
+    status: planned
+    note: "docs/PROJECTS-FLOW.md, way 2; needs open sign-up (F-015)."
+    where: [{file: docs/PROJECTS-FLOW.md}]
+    infrastructures: [software, collaborative-problem-solving]
+    roles: [proposer]
+    personas: [contributor]
+    motivated_by: [osos/D-006, osos/D-017]
+    deliverables: []
+    source: features-md
+  - id: F-020
+    was: F20
+    title: "Project package (nine parts) and its checker"
+    group: propose
+    status: built
+    note: "Most projects fail the checker today, which is the honest result."
+    frozen: true
+    where: [{file: tools/check_project.py}, {file: tools/project_template}]
+    infrastructures: [software, collaborative-problem-solving]
+    roles: [proposer, deliverer, maintainer]
+    personas: []
+    motivated_by: [osos/D-017]
+    deliverables: []
+    source: features-md
+  - id: F-021
+    was: F21
+    title: "A proposal names the problem or requirement it answers"
+    group: propose
+    status: partial
+    note: "The checker enforces `answers:`; five requirement records and one problem exist. Empty for most projects."
+    frozen: true
+    where: [{file: tools/check_project.py}, {file: site/requirements}, {file: site/problems}]
+    infrastructures: [collaborative-problem-solving]
+    roles: [proposer, visitor]
+    personas: [contributor]
+    motivated_by: [osos/I-021]
+    deliverables: []
+    source: features-md
+  - id: F-022
+    was: F22
+    title: "Consultation open at every stage"
+    group: propose
+    status: partial
+    note: "A `consultation:` field in the proposal. It points at F-010, which is closed."
+    frozen: true
+    where: [{file: tools/project_template}]
+    infrastructures: [forum, democratic]
+    roles: [visitor, expert]
+    personas: [contributor]
+    motivated_by: [osos/Q-013]
+    deliverables: []
+    source: features-md
+  # Fund
+  - id: F-023
+    was: F23
+    title: "Funding shown per proposal; a looking-for-funding list"
+    group: fund
+    status: partial
+    note: "`funding:` in the proposal front matter and a list on the projects page. No way for a funder to add an entry."
+    frozen: true
+    where: [{url: "/en/projects/"}, {file: site/projects.md}]
+    infrastructures: [collaborative-problem-solving, democratic]
+    roles: [funder, proposer]
+    personas: []
+    motivated_by: [osos/D-018, osos/I-011, osos/Q-021]
+    deliverables: []
+    source: features-md
+  - id: F-024
+    was: F24
+    title: "Pledges and commitments in the public ledger"
+    group: fund
+    status: planned
+    note: "docs/PLAN-2026-12-11-DELIVERABLES.md B3, C3. No payment handling is planned at all."
+    frozen: true
+    where: [{file: docs/PLAN-2026-12-11-DELIVERABLES.md}]
+    infrastructures: [collaborative-problem-solving, democratic]
+    roles: [funder]
+    personas: []
+    motivated_by: [osos/I-011, osos/Q-015]
+    deliverables: []
+    source: features-md
+  # Deliver and verify
+  - id: F-025
+    was: F25
+    title: "Deliverables file and the deliverer's commands"
+    group: deliver
+    status: built
+    note: "Start; ready with evidence and test steps."
+    frozen: true
+    where: [{file: tools/deliverables.py}, {file: tests/test_deliverables.py}]
+    infrastructures: [software, collaborative-problem-solving]
+    roles: [deliverer]
+    personas: []
+    motivated_by: [osos/D-017, osos/I-031]
+    deliverables: []
+    source: features-md
+  - id: F-026
+    was: F26
+    title: "Public status of each deliverable"
+    group: deliver
+    status: built
+    note: "On project pages and as data. No deliverable has been approved."
+    where: [{url: "/api/deliverables.json"}, {file: tools/deliverables.py}]
+    infrastructures: [collaborative-problem-solving, democratic]
+    roles: [visitor, funder]
+    personas: [contributor, academic]
+    motivated_by: [osos/D-017]
+    deliverables: []
+    source: features-md
+  - id: F-027
+    was: F27
+    title: "Approve, request changes with a note, undo"
+    group: deliver
+    status: partial
+    note: "Buttons on the preview's project page only. Never used on a real item: no approval event exists."
+    frozen: true
+    where: [{file: dashboard/server.py}, {file: tools/deliverables-actions.js}]
+    infrastructures: [collaborative-problem-solving]
+    roles: [funder, maintainer]
+    personas: []
+    motivated_by: [osos/I-031]
+    deliverables: []
+    source: features-md
+  - id: F-028
+    was: F28
+    title: "Other people in the roles: a verifier who is not the deliverer, a named funder"
+    group: deliver
+    status: planned
+    note: "docs/PLAN-2026-12-11-DELIVERABLES.md A, C2. Today all roles are the author."
+    frozen: true
+    where: [{file: docs/PLAN-2026-12-11-DELIVERABLES.md}]
+    infrastructures: [collaborative-problem-solving, democratic]
+    roles: [funder, expert]
+    personas: []
+    motivated_by: [osos/I-031, osos/Q-012]
+    deliverables: []
+    source: features-md
+  # Author and edit
+  - id: F-029
+    was: F29
+    title: "Collaborative editor, phone and desktop"
+    group: author
+    status: built
+    where: [{url: "/edit/", live_only: true}, {file: editor}]
+    infrastructures: [collaborative-problem-solving, software]
+    roles: [expert, maintainer]
+    personas: [academic]
+    motivated_by: [osos/D-010, osos/Q-002]
+    deliverables: [collaborative-editor/D1]
+    source: features-md
+  - id: F-030
+    was: F30
+    title: "Personal invite links, pseudonyms, double-blind review"
+    group: author
+    status: built
+    where: [{file: tools/invite.py}, {file: editor/pseudonym.py}]
+    infrastructures: [social, forum, collaborative-problem-solving]
+    roles: [expert, maintainer]
+    personas: [academic, contributor]
+    motivated_by: [osos/I-029, osos/Q-007, osos/Q-020]
+    deliverables: []
+    source: features-md
+  - id: F-031
+    was: F31
+    title: "Translation, English and Farsi"
+    group: author
+    status: partial
+    note: "Some pages only; no Farsi speaker has checked any."
+    frozen: true
+    where: [{url: "/fa/"}, {file: tools/translate.py}]
+    infrastructures: [educational, ai]
+    roles: [visitor, maintainer]
+    personas: [layman]
+    motivated_by: [osos/D-008, osos/D-021, osos/Q-016]
+    deliverables: [video-explanations-farsi/F3, osos-ideas/D3]
+    source: features-md
+  - id: F-032
+    was: F32
+    title: "The author's workbench: agents, results, costs, messages"
+    group: author
+    status: built
+    note: "Local only."
+    frozen: true
+    where: [{file: dashboard}]
+    infrastructures: [ai, software]
+    roles: [maintainer, deliverer]
+    personas: []
+    motivated_by: [osos/I-027]
+    deliverables: [dev-dashboard/D1]
+    source: features-md
+  # Find and navigate
+  - id: F-033
+    was: F33
+    title: "Search in the top bar"
+    group: find
+    status: built
+    where: [{file: shell/topbar.js}]
+    infrastructures: [software, educational]
+    roles: [visitor, learner]
+    personas: [layman, contributor, academic]
+    motivated_by: [osos/D-015]
+    deliverables: []
+    source: features-md
+  - id: F-034
+    was: F34
+    title: "Projects finder: by problem, by need, by topic"
+    group: find
+    status: built
+    frozen: true
+    where: [{url: "/en/projects/"}, {file: site/projects.md}]
+    infrastructures: [collaborative-problem-solving, software]
+    roles: [visitor, proposer, funder]
+    personas: [contributor]
+    motivated_by: [osos/D-014, osos/P-006]
+    deliverables: []
+    source: features-md
+  - id: F-035
+    was: F35
+    title: "Explorer and map"
+    group: find
+    status: built
+    note: "Cross-check: the read-only ideas view with one profile is public since 2026-12-11."
+    frozen: true
+    where: [{url: "/explore/"}, {url: "/en/idea-map/"}, {file: explorer}]
+    infrastructures: [educational, social]
+    roles: [learner, expert]
+    personas: [contributor]
+    motivated_by: [osos/D-023, osos/D-013, osos/I-010, osos/I-014]
+    deliverables: [osos-ideas/D1, osos-ideas/D2]
+    source: features-md
+  - id: F-036
+    was: F36
+    title: "Machine access"
+    group: find
+    status: built
+    frozen: true
+    where: [{url: "/api/graph.json"}, {url: "/api/projects.json"}, {url: "/llms.txt"}, {file: mcp}]
+    infrastructures: [ai, software]
+    roles: [deliverer, expert]
+    personas: []
+    motivated_by: [osos/I-001, osos/I-024]
+    deliverables: []
+    source: features-md
+  # Transparency
+  - id: F-037
+    was: F37
+    title: "Public costs: money, time, AI use"
+    group: transparency
+    status: built
+    where: [{url: "/en/finances/"}, {file: tools/finances.py}]
+    infrastructures: [democratic]
+    roles: [visitor, funder]
+    personas: [contributor, academic]
+    motivated_by: [osos/D-018]
+    deliverables: []
+    source: features-md
+  - id: F-038
+    was: F38
+    title: "Provenance: which model, which prompt"
+    group: transparency
+    status: built
+    where: [{url: "/en/provenance/"}, {file: provenance}]
+    infrastructures: [ai]
+    roles: [visitor, expert]
+    personas: [academic]
+    motivated_by: [osos/I-022]
+    deliverables: []
+    source: features-md
+  - id: F-039
+    was: F39
+    title: "Decisions, and what was tried and dropped"
+    group: transparency
+    status: built
+    where: [{url: "/en/decisions/"}, {url: "/en/explorations/"}, {file: site/decisions.md}]
+    infrastructures: [democratic]
+    roles: [visitor, expert]
+    personas: [contributor, academic]
+    motivated_by: [osos/I-002, osos/D-016]
+    deliverables: []
+    source: features-md
+  - id: F-040
+    was: F40
+    title: "Earlier versions of the site"
+    group: transparency
+    status: built
+    where: [{url: "/versions/", live_only: true}, {file: tools/versions.py}]
+    infrastructures: [software]
+    roles: [visitor, maintainer]
+    personas: []
+    motivated_by: [osos/I-026]
+    deliverables: []
+    source: features-md
+  - id: F-041
+    was: F41
+    title: "Checked-by-a-person marks that are true"
+    group: transparency
+    status: partial
+    note: "Every page says AI draft, not reviewed. How a page becomes reviewed is open (Q-011)."
+    where: [{file: site/provenance.md}]
+    infrastructures: [ai, educational]
+    roles: [visitor, maintainer]
+    personas: [layman, academic]
+    motivated_by: [osos/Q-011, osos/I-005]
+    deliverables: []
+    source: features-md
+  - id: F-042
+    was: F42
+    title: "Threat model and a backup off the machine"
+    group: transparency
+    status: planned
+    note: "docs/CRITIQUE-2026-12-11.md section 6 item 5. Not frozen: one of the five things to do."
+    where: [{file: docs/CRITIQUE-2026-12-11.md}]
+    infrastructures: [software]
+    roles: [maintainer]
+    personas: []
+    motivated_by: [osos/Q-017, osos/Q-008]
+    deliverables: []
+    source: features-md
+    research: ["research-repositories#osf-projects-read-only"]
+  # From research: what similar platforms offer and OSOS has no feature for. None is built; none is a plan. Ideas are saved, not built.
+  - id: F-043
+    title: "A decision with a closing date and a written outcome"
+    group: decide
+    status: idea
+    note: "From research (Loomio). OSOS decisions have no date by which others may speak and no step where others are asked."
+    where: []
+    infrastructures: [democratic]
+    roles: [proposer, expert, maintainer]
+    personas: [contributor]
+    motivated_by: [osos/Q-012]
+    deliverables: []
+    source: research
+    research: ["democratic-participation-platforms#loomio-closing-outcome", "democratic-participation-platforms#loomio-decision-types"]
+  - id: F-044
+    title: "One person, one voice, without identifying anyone"
+    group: decide
+    status: idea
+    note: "From research (Decidim verifies by identity document, post or census; OSOS cannot ask readers in Iran for that). No platform read answers this."
+    where: []
+    infrastructures: [democratic, forum]
+    roles: [visitor, proposer]
+    personas: [layman, contributor]
+    motivated_by: [osos/Q-017, osos/Q-018, osos/Q-019]
+    deliverables: []
+    source: research
+    research: ["democratic-participation-platforms#decidim-authorizations"]
+  - id: F-045
+    title: "Rights that grow with what a person has done"
+    group: take-part
+    status: idea
+    note: "From research (Discourse trust levels). Works with pseudonyms because it needs no identity."
+    where: []
+    infrastructures: [forum]
+    roles: [visitor, expert, maintainer]
+    personas: [contributor]
+    motivated_by: [osos/Q-019, osos/Q-020]
+    deliverables: []
+    source: research
+    research: ["forum-trust-and-moderation#discourse-trust-levels", "forum-trust-and-moderation#discourse-trust-purpose"]
+  - id: F-046
+    title: "Follow a project or a person: updates in time order, also as a feed"
+    group: follow
+    status: idea
+    note: "From research (Mastodon: chronological, no ranking, a feed for every account). I-009 proposes ranking instead; undecided."
+    where: []
+    infrastructures: [social]
+    roles: [visitor, funder, expert]
+    personas: [contributor, academic]
+    motivated_by: [osos/I-009, osos/I-028]
+    deliverables: []
+    source: research
+    research: ["federated-social-media#mastodon-chronological", "federated-social-media#mastodon-rss"]
+  - id: F-047
+    title: "A fixed version with a permanent identifier in an outside archive"
+    group: read
+    status: idea
+    note: "From research (Zenodo gives every record a DOI and keeps it at CERN). Also covers part of F-042."
+    where: []
+    infrastructures: [software]
+    roles: [expert, maintainer]
+    personas: [academic]
+    motivated_by: [osos/Q-003, osos/Q-008]
+    deliverables: []
+    source: research
+    research: ["research-repositories#zenodo-doi-retention", "research-repositories#osf-projects-read-only"]
+  - id: F-048
+    title: "A proposal frozen with a time stamp before the work starts"
+    group: propose
+    status: idea
+    note: "From research (OSF registrations). Git holds the time already; missing is a declared read-only snapshot a reader can find."
+    where: []
+    infrastructures: [software, collaborative-problem-solving]
+    roles: [proposer, expert]
+    personas: [academic]
+    motivated_by: [osos/D-017, osos/I-002]
+    deliverables: []
+    source: research
+    research: ["research-repositories#osf-registrations"]
+  - id: F-049
+    title: "For each AI use: what the model is for, its limits, how its output was checked"
+    group: transparency
+    status: partial
+    note: "From research (model cards). The provenance page gives model and prompt (F-038); limits and checks are missing."
+    where: [{url: "/en/provenance/"}]
+    infrastructures: [ai]
+    roles: [visitor, expert]
+    personas: [academic]
+    motivated_by: [osos/I-022, osos/Q-011]
+    deliverables: []
+    source: research
+    research: ["ai-model-hubs-and-model-cards#hf-model-card-content"]
+  - id: F-050
+    title: "Two or three questions after an explanation"
+    group: learn
+    status: idea
+    note: "From research (Khan Academy pairs videos with practice). It would also be the missing measure of understanding."
+    where: []
+    infrastructures: [educational]
+    roles: [learner]
+    personas: [layman]
+    motivated_by: [osos/I-020, osos/D-026]
+    deliverables: [levels-of-depth/D4]
+    source: research
+    research: ["learning-platforms-and-open-knowledge#khan-video-practice", "learning-platforms-and-open-knowledge#mastery-learning-evidence"]
+  - id: F-051
+    title: "Small tasks many people can do in minutes"
+    group: take-part
+    status: idea
+    note: "From research (Zooniverse). OSOS has such a job: the WLF tweets are not labelled. Safety questions are open."
+    where: []
+    infrastructures: [collaborative-problem-solving]
+    roles: [visitor, learner]
+    personas: [layman, contributor]
+    motivated_by: [wlf-propaganda/P-001, osos/Q-017]
+    deliverables: []
+    source: research
+    research: ["collaborative-problem-solving-platforms#zooniverse-tasks"]
+  - id: F-052
+    title: "Every claim shows its source and what was checked"
+    group: learn
+    status: partial
+    note: "From research (Wikipedia's verifiability rule, Wikidata's sourced statements). The data exists (claims in site/map/graph.yml and the research files); pages do not show it."
+    where: [{file: site/map/graph.yml}, {file: site/projects/osos/research}]
+    infrastructures: [educational, ai]
+    roles: [learner, expert]
+    personas: [academic, layman]
+    motivated_by: [osos/I-005, osos/Q-011, osos/I-004]
+    deliverables: [knowledge-tree-education-open-science/D2]
+    source: research
+    research: ["learning-platforms-and-open-knowledge#wikipedia-verifiability", "learning-platforms-and-open-knowledge#wikidata-model"]

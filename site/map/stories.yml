@@ -1,0 +1,473 @@
+# User stories and user flows of OSOS as data. Supersedes docs/FEATURES.md sections 3 and 4 (15 stories, 4 flows, 2026-12-11) and extends
+# them to the three personas in site/personas.yml and to the seven infrastructures in infrastructures.yml.
+# Data for the Explorer's views; checked by tools/check_views_data.py. By claude-fable-5-2 (AI), 2026-12-11. AI draft, not reviewed by a person.
+#
+# Ids: U-001 to U-015 are U1 to U15 of docs/FEATURES.md and FL-001 to FL-004 are its flows a to d (`was`). New ids come from
+#   `python3 tools/check_views_data.py --mint story` (or flow). An id is never reused.
+# Story fields: id; was; as (a role id in features.yml); persona (an id in site/personas.yml, or null); want; so_that; acceptance;
+#   features (ids in features.yml); status (built | partial | planned | idea: the state of the features for this story) with note;
+#   source (features-md | persona | infrastructure | research); research (topic#claim) when the story comes from research.
+# Flow fields: id; was; title; persona; infrastructures; note; steps: [{does, sees, works (yes | part | no | untested), breaks, features}].
+#   `works` is today's state: yes = it works where a person can reach it; part = works only on the author's machine or in part;
+#   no = it stops here (`breaks` says why); untested = built, never walked by a person. No flow has been walked by a person.
+# The personas are not real names. "Layman" is a reader with no background who reads Farsi, for example an older family member;
+# "contributor" is an expert in digital democracy; "academic" is a supervisor or reviewer.
+checked: "2026-12-11"
+status_values: [built, partial, planned, idea]
+works_values: ["yes", part, "no", untested]
+stories:
+  - id: U-001
+    was: U1
+    as: visitor
+    persona: layman
+    want: "to know in one screen what this is"
+    so_that: "I decide to stay"
+    acceptance: "After the first screen I can say what OSOS is and what to tap next."
+    features: [F-001]
+    status: built
+    note: "Untested with a person."
+    source: features-md
+  - id: U-002
+    was: U2
+    as: visitor
+    persona: layman
+    want: "one study explained plainly"
+    so_that: "I can say what was found and how we know"
+    acceptance: "On a phone, unhelped, in five minutes: I state the finding and one reason."
+    features: [F-002]
+    status: built
+    note: "Untested."
+    source: features-md
+  - id: U-003
+    was: U3
+    as: learner
+    persona: layman
+    want: "to choose how long and how hard an article is"
+    so_that: "I am not lost or bored"
+    acceptance: "One setting on the same article; plain by default."
+    features: [F-005]
+    status: partial
+    source: features-md
+  - id: U-004
+    was: U4
+    as: visitor
+    persona: layman
+    want: "to say \"me too\" or write to the author"
+    so_that: "my problem counts"
+    acceptance: "Sent in under a minute, no account; I see what happens next."
+    features: [F-010, F-011]
+    status: partial
+    note: "Closed on the live site."
+    source: features-md
+  - id: U-005
+    was: U5
+    as: expert
+    persona: contributor
+    want: "to see what was decided, what is open and what was dropped in my field"
+    so_that: "I do not repeat it"
+    acceptance: "Any record within three taps of my link; a dropped item gives its reason."
+    features: [F-012]
+    status: partial
+    note: "Preview only."
+    source: features-md
+  - id: U-006
+    was: U6
+    as: expert
+    persona: contributor
+    want: "to say what is wrong or missing on a record"
+    so_that: "it is corrected, with credit"
+    acceptance: "One useful reply within ten minutes; shown under my pseudonym after approval; an answer in one of four words."
+    features: [F-012]
+    status: partial
+    note: "No answer step."
+    source: features-md
+  - id: U-007
+    was: U7
+    as: expert
+    persona: academic
+    want: "to comment and suggest on a paper without my name shown"
+    so_that: "I can be frank"
+    acceptance: "Ten comments, none lost, my name nowhere public."
+    features: [F-013, F-030]
+    status: built
+    note: "Unused."
+    source: features-md
+  - id: U-008
+    was: U8
+    as: proposer
+    persona: contributor
+    want: "to start a project from the site without a terminal"
+    so_that: "my idea has a page"
+    acceptance: "A button on Projects; three questions; a page marked \"unreviewed\" after approval."
+    features: [F-017, F-018]
+    status: partial
+    note: "The form is planned, not built."
+    source: features-md
+  - id: U-009
+    was: U9
+    as: proposer
+    persona: contributor
+    want: "my proposal tied to a problem"
+    so_that: "people see why it exists"
+    acceptance: "The project page shows the problem it answers; the checker passes."
+    features: [F-021]
+    status: partial
+    source: features-md
+  - id: U-010
+    was: U10
+    as: funder
+    persona: null
+    want: "to see what a proposal costs and commit to it in public"
+    so_that: "work can start"
+    acceptance: "My commitment and its state (pledged, committed, paid) on the page and in the ledger."
+    features: [F-023, F-024]
+    status: partial
+    note: "The ledger is planned, not built."
+    source: features-md
+  - id: U-011
+    was: U11
+    as: deliverer
+    persona: null
+    want: "to mark a deliverable ready with evidence and test steps"
+    so_that: "someone can check it"
+    acceptance: "The command refuses without a link, steps, minutes and evidence."
+    features: [F-025]
+    status: built
+    source: features-md
+  - id: U-012
+    was: U12
+    as: funder
+    persona: null
+    want: "to try a deliverable and approve it or ask for changes"
+    so_that: "\"done\" means I checked"
+    acceptance: "Try it, Approve or Send back with a note, Undo; the page shows who approved and when."
+    features: [F-027]
+    status: partial
+    note: "Never run for real."
+    source: features-md
+  - id: U-013
+    was: U13
+    as: deliverer
+    persona: null
+    want: "sent-back items listed first"
+    so_that: "rework comes before new work"
+    acceptance: "`deliverables.py list --status sent_back` shows note, who, when."
+    features: [F-025, F-027]
+    status: built
+    note: "Never exercised."
+    source: features-md
+  - id: U-014
+    was: U14
+    as: visitor
+    persona: null
+    want: "to see what a project cost and who or what wrote each part"
+    so_that: "I can judge it"
+    acceptance: "Costs and model per project, linked from its page."
+    features: [F-037, F-038]
+    status: built
+    source: features-md
+  - id: U-015
+    was: U15
+    as: maintainer
+    persona: null
+    want: "nothing marked \"reviewed\" or \"approved\" unless a person did it"
+    so_that: "the site is honest"
+    acceptance: "A hand-typed approval fails the check; pages say \"AI draft\"."
+    features: [F-041, F-027]
+    status: partial
+    source: features-md
+
+  # The layman who reads Farsi
+  - id: U-016
+    as: visitor
+    persona: layman
+    want: "the first screen and a short video in Farsi that reads and sounds natural"
+    so_that: "I can say in my own words what this is for"
+    acceptance: "On her phone, unhelped: she plays the video, then says what OSOS is for; the author writes her words down. A native speaker has checked the text and the voice first."
+    features: [F-001, F-004, F-031]
+    status: partial
+    note: "A Farsi home, a Farsi case page and one Farsi video exist. No Farsi speaker has read or heard any of it (video-explanations-farsi F2, F3 planned)."
+    source: persona
+  - id: U-017
+    as: visitor
+    persona: layman
+    want: "to answer in Farsi, in one line or one tap, without an account and without my name"
+    so_that: "the author learns what I did not understand, and I am safe"
+    acceptance: "One field, right-to-left, sent in under a minute; the page says what is stored and what is not."
+    features: [F-010, F-011]
+    status: partial
+    note: "The box is closed on the live site; what is stored about a sender is not stated to her (Q-017)."
+    source: persona
+  - id: U-018
+    as: learner
+    persona: layman
+    want: "two or three questions after an explanation"
+    so_that: "I know whether I understood, and so does the author"
+    acceptance: "After a video or a case: at most three questions, no account, the answer explained at once; the counts are public."
+    features: [F-050]
+    status: idea
+    source: research
+    research: ["learning-platforms-and-open-knowledge#khan-video-practice"]
+
+  # The digital-democracy contributor
+  - id: U-019
+    as: expert
+    persona: contributor
+    want: "to see the ideas and open questions about digital democracy, and add an idea, a criticism or a proposal"
+    so_that: "my expertise changes the work"
+    acceptance: "Within 15 minutes of opening her link she adds one item the author calls useful; it appears under her pseudonym."
+    features: [F-035, F-012, F-016]
+    status: partial
+    note: "Reading works (the ideas view is public). Adding is preview only and has no answer step (osos-ideas D5 planned)."
+    source: persona
+  - id: U-020
+    as: proposer
+    persona: contributor
+    want: "to put a question to the group with a closing date, and read the outcome afterwards"
+    so_that: "a decision is made with others and everyone can see what was decided"
+    acceptance: "A question, a date, the answers with reasons, then one written outcome: what was decided and what happens next."
+    features: [F-043]
+    status: idea
+    source: research
+    research: ["democratic-participation-platforms#loomio-closing-outcome"]
+  - id: U-021
+    as: proposer
+    persona: contributor
+    want: "to state a position in one sentence and see where groups agree"
+    so_that: "common ground is found before a proposal is written"
+    acceptance: "Short statements; agree, disagree or pass; a public result that names the statements most groups accept."
+    features: [F-014]
+    status: idea
+    note: "Pol.is was run locally in a comparison of tools; nothing is offered to a visitor."
+    source: infrastructure
+  - id: U-022
+    as: visitor
+    persona: contributor
+    want: "to take part without being identified, while one person cannot speak as a hundred"
+    so_that: "people at risk can join and the result still means something"
+    acceptance: "No name, phone or e-mail is asked; a stated method limits repeat voices; the method and its limits are public."
+    features: [F-044, F-045]
+    status: idea
+    note: "No platform read today solves both halves. Open questions Q-017, Q-018, Q-019."
+    source: research
+    research: ["democratic-participation-platforms#decidim-authorizations", "forum-trust-and-moderation#discourse-trust-levels"]
+
+  # The supervisor or academic
+  - id: U-023
+    as: expert
+    persona: academic
+    want: "one link that opens the paper where my student needs me, with nothing to install or set up"
+    so_that: "my first session is spent on the paper"
+    acceptance: "A first comment in her first session, none lost, her name nowhere."
+    features: [F-013, F-029, F-030]
+    status: built
+    note: "Unused: the supervisor has not opened it."
+    source: persona
+  - id: U-024
+    as: expert
+    persona: academic
+    want: "to see what changed in the paper since I last read it, as changed words"
+    so_that: "I review the changes and not the whole paper again"
+    acceptance: "Pick two versions; added and removed text is marked in the page as read, not as code."
+    features: [F-008, F-007]
+    status: partial
+    note: "The history exists in Git as a line diff on the code host (docs/UX.md US-21). Not in the reader."
+    source: persona
+  - id: U-025
+    as: expert
+    persona: academic
+    want: "to cite one fixed version of a paper or data set by a permanent identifier"
+    so_that: "the citation still works when the site changes or is gone"
+    acceptance: "A version has an identifier that an outside archive resolves; the page shows how to cite it."
+    features: [F-047]
+    status: idea
+    source: research
+    research: ["research-repositories#zenodo-doi-retention", "research-repositories#osf-projects-read-only"]
+  - id: U-026
+    as: proposer
+    persona: academic
+    want: "my plan frozen with a date before the work starts"
+    so_that: "readers can compare what was planned with what was done"
+    acceptance: "A read-only, dated copy of the proposal that the project page links next to the results."
+    features: [F-048, F-008]
+    status: idea
+    source: research
+    research: ["research-repositories#osf-registrations"]
+
+  # One story at least for each infrastructure that the stories above do not cover
+  - id: U-027
+    as: deliverer
+    persona: null
+    want: "to copy a whole project with its history from a public address"
+    so_that: "I can check, reuse or continue it without asking anyone"
+    acceptance: "One address per project; the copy holds the proposal, the deliverables file and every version."
+    features: [F-008, F-020]
+    status: built
+    note: "One machine holds every copy (F-042)."
+    source: infrastructure
+  - id: U-028
+    as: visitor
+    persona: academic
+    want: "to know, for each AI-made part, what the model is meant for, where it fails and how the output was checked"
+    so_that: "I know how far to trust it"
+    acceptance: "From any page: the model, a link to its card, its known limits for this use, and who or what checked the result."
+    features: [F-049, F-038, F-041]
+    status: partial
+    note: "Model and prompt are shown. Limits and checks are not."
+    source: research
+    research: ["ai-model-hubs-and-model-cards#hf-model-card-content"]
+  - id: U-029
+    as: expert
+    persona: null
+    want: "my own AI assistant to read OSOS and answer from its records"
+    so_that: "I can ask questions in my own words and get the source"
+    acceptance: "The assistant connects without a key, reads records and pages, and cannot write."
+    features: [F-036]
+    status: built
+    note: "Not tried by an outside person."
+    source: infrastructure
+  - id: U-030
+    as: visitor
+    persona: contributor
+    want: "to follow a project or a person and get the updates in the order they happened"
+    so_that: "I come back when something changed, and nothing decides for me what I see"
+    acceptance: "A follow address per project and per person that a feed reader accepts; newest first; no ranking."
+    features: [F-046]
+    status: idea
+    source: research
+    research: ["federated-social-media#mastodon-chronological", "federated-social-media#mastodon-rss"]
+  - id: U-031
+    as: visitor
+    persona: contributor
+    want: "a discussion under a problem or an idea, where I may write at once as a newcomer"
+    so_that: "I am heard on day one and the discussion is not flooded"
+    acceptance: "A newcomer can post; limits for new voices are stated; they lift after stated activity, never after giving a name."
+    features: [F-011, F-045, F-014]
+    status: idea
+    note: "Threads under an idea are a planned deliverable (osos-ideas D7); limits for newcomers are an idea."
+    source: research
+    research: ["forum-trust-and-moderation#discourse-trust-purpose"]
+  - id: U-032
+    as: visitor
+    persona: layman
+    want: "one small task I can finish in ten minutes"
+    so_that: "I help real research without being an expert"
+    acceptance: "One item, one plain question, an example first; my answer counts together with other people's answers."
+    features: [F-051]
+    status: idea
+    note: "The WLF tweets need labels (wlf-propaganda P-001). Whether volunteers may label them is an ethics question nobody has answered."
+    source: research
+    research: ["collaborative-problem-solving-platforms#zooniverse-tasks"]
+  - id: U-033
+    as: learner
+    persona: layman
+    want: "the source of a statement one tap away, with what was checked"
+    so_that: "I do not have to trust the page"
+    acceptance: "Each claim opens its source, the date it was read and the check result (confirmed, adjusted, cannot be checked)."
+    features: [F-052]
+    status: partial
+    note: "Stored as data; not shown on pages."
+    source: research
+    research: ["learning-platforms-and-open-knowledge#wikipedia-verifiability"]
+  - id: U-034
+    as: visitor
+    persona: contributor
+    want: "to see what became of a problem I raised: the proposal, the deliverables and how far they are"
+    so_that: "taking part is worth the effort"
+    acceptance: "From the problem page: each proposal that answers it, each deliverable with its state, and who checked it."
+    features: [F-011, F-021, F-026]
+    status: partial
+    note: "Each part exists. The problem page lists proposals; progress of their deliverables is on other pages."
+    source: research
+    research: ["democratic-participation-platforms#decidim-accountability"]
+
+flows:
+  - id: FL-001
+    was: a
+    title: "A layman's first visit, on a phone"
+    persona: layman
+    infrastructures: [educational, forum]
+    note: "No person has walked this flow. The phone test (critique item 1) is the check."
+    steps:
+      - {does: "Opens the link", sees: "The name, 58 words and a 30-second video marked as a draft no person has heard", works: untested, features: [F-001, F-004]}
+      - {does: "Scrolls", sees: "The five schools of open science as cards", works: "no", breaks: "This explains the literature, not her question; the real study is far below.", features: [F-001]}
+      - {does: "Finds the case", sees: "A question, three findings, how we know, the cost", works: untested, features: [F-002]}
+      - {does: "Wants to react", sees: "\"Writing to the author opens soon\"", works: "no", breaks: "The visit ends with nothing she can do.", features: [F-010]}
+      - {does: "Opens the map", sees: "Hundreds of items of kinds such as Goal, Way, Claim", works: "no", breaks: "A view for the makers, one tap from every page.", features: [F-035]}
+  - id: FL-002
+    was: b
+    title: "An invited expert chips in"
+    persona: contributor
+    infrastructures: [forum, collaborative-problem-solving]
+    note: "docs/PLAN-2026-12-11-CHIP-IN.md. Frozen. The plan's own objection holds: for two experts a 30-minute call is faster."
+    steps:
+      - {does: "The author makes an invite with a question, in a terminal", sees: "A personal link", works: part, features: [F-012, F-030]}
+      - {does: "The author sends the link in his own messenger", sees: "Nothing on the live site", works: "no", breaks: "The link opens only on the preview on the author's machine (live: false).", features: [F-012]}
+      - {does: "The expert opens it", sees: "Her pseudonym, the field, the author's question, three lists: decided, still open, tried and dropped", works: part, features: [F-012]}
+      - {does: "Taps a row, reads the record, picks wrong, missing or agree, and sends", sees: "A thank-you; refused without an invite", works: part, features: [F-012]}
+      - {does: "The author reads the reply, approves, answers in one of four words", sees: "Nothing yet", works: "no", breaks: "Not built; replies wait in a private queue.", features: [F-012]}
+      - {does: "The expert returns", sees: "Should see how many of her replies were answered", works: "no", breaks: "Depends on the step before.", features: [F-012]}
+  - id: FL-003
+    was: c
+    title: "Propose, fund, deliver, verify, changes requested, done"
+    persona: null
+    infrastructures: [collaborative-problem-solving, democratic, software]
+    note: "Worked example in docs/FEATURES.md: the two knowledge tree projects. The author is proposer, funder and verifier; AI agents deliver."
+    steps:
+      - {does: "Someone raises a problem", sees: "A problem or requirement page", works: part, breaks: "Five requirement records and one problem exist; no visitor can add one.", features: [F-011]}
+      - {does: "A proposer writes a proposal", sees: "What, why, cost, deliverables, which problem it answers", works: part, breaks: "Most projects name no problem and fail the checker.", features: [F-016, F-020, F-021]}
+      - {does: "Anyone comments at any stage", sees: "\"Say something about this project\"", works: "no", breaks: "Opens soon; consultation is a field in a file, not something a person can do.", features: [F-022, F-010]}
+      - {does: "A funder commits", sees: "Funded by whom, how much, committed", works: "no", breaks: "No ledger entry behind the public line; a funder other than the author has no way in.", features: [F-023, F-024]}
+      - {does: "A deliverer works and marks an item ready", sees: "A table: deliverable, criterion, status", works: "yes", features: [F-025, F-026]}
+      - {does: "A verifier tries it", sees: "Try it, numbered steps, about n minutes", works: part, breaks: "Only on the author's machine; nobody else can verify.", features: [F-027, F-028]}
+      - {does: "The verifier approves or sends back with a note", sees: "Approve, Send back, Undo", works: untested, breaks: "Never used on a real item; the round trip is unproven.", features: [F-027]}
+      - {does: "A person sets the project to done", sees: "n of n approved by a person", works: part, breaks: "Done is set by hand in a file.", features: [F-026, F-028]}
+  - id: FL-004
+    was: d
+    title: "Start a project yourself"
+    persona: contributor
+    infrastructures: [collaborative-problem-solving, software]
+    note: "docs/PROJECTS-FLOW.md. The plan and the tool have diverged: the plan says one repository per project, the tool writes a folder in the main repository."
+    steps:
+      - {does: "Looks for where to start", sees: "A page that explains the template and says sending is not open yet", works: "no", breaks: "No \"Open a project\" button.", features: [F-016, F-017]}
+      - {does: "Says what she wants", sees: "Eight questions to copy and send to the author by other means", works: "no", breaks: "No form (F-018) and no account (F-015, F-019).", features: [F-016, F-018, F-019]}
+      - {does: "The request becomes a record", sees: "Nothing; the author or an agent runs a command in a terminal", works: part, features: [F-017]}
+      - {does: "The project exists", sees: "A folder with nine placeholder parts, registered in the map", works: part, features: [F-020]}
+      - {does: "The project is visible", sees: "A page on the preview after a build; live only after a publish", works: part, features: [F-009, F-034]}
+  - id: FL-005
+    title: "A Farsi-reading layman meets OSOS on her phone"
+    persona: layman
+    infrastructures: [educational, ai, forum]
+    note: "The persona's success: she says in her own words what OSOS is for. Nothing is shown to her before a native speaker has checked text and voice (site/personas.yml)."
+    steps:
+      - {does: "Gets a link from someone she trusts, in a messenger", sees: "The Farsi home, right to left", works: untested, breaks: "No Farsi speaker has read the Farsi; parts of the site fall back to English.", features: [F-001, F-031]}
+      - {does: "Plays the video", sees: "A narrated explanation in Farsi", works: part, breaks: "One Farsi explainer video exists, with a voice no native speaker has rated.", features: [F-004]}
+      - {does: "Opens the study", sees: "The Farsi case page: question, findings, how we know", works: untested, features: [F-002]}
+      - {does: "Wants to know whether she understood", sees: "Nothing", works: "no", breaks: "No question is asked; understanding is not measured anywhere.", features: [F-050]}
+      - {does: "Wants to say what was unclear, in Farsi, without her name", sees: "\"Opens soon\"", works: "no", breaks: "The message box is closed on the live site, and nothing tells her what would be stored.", features: [F-010]}
+      - {does: "Wants to go deeper on one word, such as propaganda", sees: "An English wiki page", works: "no", breaks: "Wiki pages are English; the knowledge tree is planned.", features: [F-005, F-006]}
+  - id: FL-006
+    title: "A digital-democracy expert takes part"
+    persona: contributor
+    infrastructures: [democratic, forum, social, collaborative-problem-solving]
+    note: "The persona's success: within 15 minutes she adds an idea, a criticism or a proposal the author calls useful."
+    steps:
+      - {does: "Opens the link to the author's profile", sees: "The ideas the author leads, by area, each in one sentence", works: "yes", features: [F-035]}
+      - {does: "Opens an idea about digital democracy", sees: "The idea, what it helps with, what it needs, where it stands", works: untested, features: [F-035, F-039]}
+      - {does: "Wants to reply or add an idea", sees: "Read only", works: "no", breaks: "Replies are off (chipin.yml live: false); adding arrives with a planned deliverable.", features: [F-012]}
+      - {does: "Wants to discuss with others, not only with the author", sees: "Nothing", works: "no", breaks: "No thread, no deliberation, no other participant.", features: [F-014, F-045]}
+      - {does: "Wants a group decision with a date and an outcome", sees: "Decisions made by one person", works: "no", breaks: "No step where others are asked; governance is an open question.", features: [F-043, F-039]}
+      - {does: "Wants to turn the idea into a project", sees: "The template page", works: "no", breaks: "Flow FL-004 from here.", features: [F-016, F-017]}
+      - {does: "Wants to hear when something changes", sees: "Nothing", works: "no", breaks: "No way to follow.", features: [F-046]}
+  - id: FL-007
+    title: "A supervisor reviews the paper"
+    persona: academic
+    infrastructures: [collaborative-problem-solving, software, ai, educational]
+    note: "The persona's success: a first comment in her first session, none lost, her name nowhere."
+    steps:
+      - {does: "Gets a personal link from the author", sees: "The paper in the editor under a random name", works: untested, breaks: "Built and tested by agents; the supervisor has not opened it.", features: [F-013, F-029, F-030]}
+      - {does: "Reads on a phone or a desktop", sees: "The paper, numbered paragraphs", works: untested, features: [F-029, F-007]}
+      - {does: "Comments and suggests a change", sees: "Her comment next to the text; a suggestion the author can accept", works: untested, features: [F-013]}
+      - {does: "Asks which parts an AI wrote and how they were checked", sees: "The model and the prompt per project", works: part, breaks: "No statement of limits or of what a person checked; every page says AI draft.", features: [F-038, F-049, F-041]}
+      - {does: "Comes back after the author's changes", sees: "The new text", works: "no", breaks: "What changed since her last visit is visible only as a line diff on the code host.", features: [F-008]}
+      - {does: "Wants to cite the version she reviewed", sees: "A web address", works: "no", breaks: "No permanent identifier and no copy outside this machine.", features: [F-047, F-042]}
