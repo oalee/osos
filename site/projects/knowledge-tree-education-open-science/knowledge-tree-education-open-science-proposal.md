@@ -62,7 +62,7 @@ By the acceptance criteria in the deliverables table on the [project page](knowl
 
 ## Cost
 
-A modest budget: about 6 to 20 hours of the author's time (190 to 650 EUR at the rate derived in `site/finances/settings.yml`, 32.31 EUR an hour) and AI use inside the existing subscription. These are estimates; the real hours go to the ledger and give the first measured cost per topic.
+No extra money: AI runs inside the 140 EUR a month subscription, already counted once for the platform. The cost is the author's time, about 6 to 20 hours (valued at 190 to 650 EUR at the rate derived in `site/finances/settings.yml`, 32.31 EUR an hour) and AI use inside the existing subscription. These are estimates; the real hours go to the ledger and give the first measured cost per topic.
 
 ## Limits
 
