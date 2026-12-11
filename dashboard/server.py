@@ -861,6 +861,22 @@ def _find_shots(text, names):
     return out[:8]
 
 
+def _expand_shots(pats):
+    """declared shots: a path relative to shots_dir, or a glob (a folder may be '**') that is matched when the page loads, so a result declared
+    before its screenshots exist shows them as soon as they are written"""
+    out = []
+    for p in pats:
+        if not isinstance(p, str):
+            continue
+        if any(c in p for c in "*?["):
+            base = P("shots_dir") if "shots_dir" in CFG else None
+            found = sorted(str(f.relative_to(base)) for f in base.glob(p) if f.is_file()) if base and base.is_dir() and not p.startswith(("/", "..")) else []
+            out += [x for x in found if shot_file(x)]
+        elif shot_file(p):
+            out.append(p)
+    return list(dict.fromkeys(out))[:8]
+
+
 def _clean_title(text):
     """a log line names its screenshots; the title keeps the words, not the file names"""
     t = re.sub(r"\(?\s*(?:shots?:?\s+)?(?:[A-Za-z0-9_*?./-]+\.(?:png|jpe?g|webp)[\s,]*)+\)?", " ", text or "")
@@ -885,7 +901,7 @@ def build_results():
     for r in declared:
         rows.append({"ticket": r.get("ticket") or "", "stream": r.get("stream") or r.get("by") or "", "title": r.get("title") or r.get("id", ""),
                      "kind": r.get("kind") if r.get("kind") in ("build", "research", "comparison") else "build",
-                     "shots": [x for x in r.get("shots") or [] if shot_file(x)], "links": r.get("links") or [], "by": r.get("by") or r.get("stream") or "",
+                     "shots": _expand_shots(r.get("shots") or []), "links": r.get("links") or [], "by": r.get("by") or r.get("stream") or "",
                      "at": str(r.get("at") or ""), "source": "declared", "key": "d:" + str(r.get("id") or r.get("title")), "id": r.get("id")})
     for a in acts:
         who = a.get("who") or ""
@@ -933,6 +949,70 @@ def git_log():
         return []
 
 
+def _has_token(text, tid):
+    return bool(re.search(r"(^|[^A-Za-z0-9_-])" + re.escape(tid) + r"([^A-Za-z0-9_-]|$)", text or "", re.I))
+
+
+def commit_info(plan, acts, results):
+    """each recent commit with the tickets it belongs to. A commit names a ticket when its message does (subject or body, by id), or when
+    a ticket's note, activity or result links name the commit's hash. A commit that names none shows 'no ticket named', never a guess."""
+    try:
+        n = str(int(CFG.get("git_log_count", 15)))
+        out = subprocess.run(["git", "log", "-" + n, "--format=%h%x1f%ad%x1f%s%x1f%b%x1e", "--date=short"], cwd=ROOT, capture_output=True, text=True, timeout=10).stdout
+    except Exception:  # noqa: BLE001
+        return []
+    ids = [r["id"] for r in plan]
+    rows = []
+    for rec in out.split("\x1e"):
+        if not rec.strip():
+            continue
+        h, date, subj, body = (rec.strip("\n").split("\x1f") + ["", "", "", ""])[:4]
+        text = subj + "\n" + body
+        tk = [t for t in ids if _has_token(text, t)]
+        for r in plan:
+            if r["id"] not in tk and h and h in (r.get("note") or ""):
+                tk.append(r["id"])
+        for a in acts:
+            t = a.get("ticket")
+            if t and t in ids and t not in tk and h and h in ((a.get("what") or "") + " " + (a.get("link") or "")):
+                tk.append(t)
+        rows.append({"hash": h, "date": date, "subject": subj, "body": body.strip()[:300], "tickets": tk})
+    return rows
+
+
+def _ts(s):
+    """epoch seconds of an ISO time or of 'YYYY-MM-DD HH:MM' (local time), or None"""
+    try:
+        return datetime.fromisoformat(str(s).strip().replace("Z", "+00:00")).timestamp()
+    except (ValueError, TypeError):
+        return None
+
+
+def instruction_work(ins, acts, results, commits):
+    """for each instruction, the work it caused: reports, results and commits that name its id (I-nnn), or that come after it from the
+    agent or ticket it was aimed at. An instruction aimed at everyone or at an area links only what names its id."""
+    for e in ins:
+        t0 = _ts(e.get("at")) or _ts(e.get("time")) or 0
+        tgt = e.get("target") or ""
+        tick = tgt[7:] if tgt.startswith("ticket:") else ""
+        agent = tgt[6:] if tgt.startswith("agent:") else ""
+
+        def caused(who, ticket, when, text):
+            if _has_token(text, e["id"]):
+                return True
+            ts = _ts(when)
+            if ts is None or ts < t0 or is_me(who or ""):
+                return False
+            return bool((tick and ticket == tick) or (agent and who == agent))
+        acts_ = [a for a in acts if a.get("status") != "closed" and caused(a.get("who"), a.get("ticket"), a.get("time"), a.get("what"))]
+        res_ = [r for r in results if caused(r.get("by") or r.get("stream"), r.get("ticket"), r.get("at"), r.get("title"))]
+        com_ = [c for c in commits if _has_token(c["subject"] + " " + c["body"], e["id"]) or (tick and tick in c["tickets"] and (_ts(c["date"]) or 0) >= t0 - 86399)]
+        e["work"] = {"activity": [{k: a.get(k) for k in ("time", "who", "status", "ticket", "what", "link")} for a in acts_[:5]], "n_activity": len(acts_),
+                     "results": [{"id": r["id"], "title": r["title"], "verdict": (r.get("verdict") or {}).get("verdict")} for r in res_[:5]], "n_results": len(res_),
+                     "commits": [{"hash": c["hash"], "subject": c["subject"]} for c in com_[:5]], "n_commits": len(com_)}
+    return ins
+
+
 def read_stories():
     p = opt_path("stories", "stories.yml")
     return (yaml.load(p.read_text(encoding="utf-8"), Loader=Loader) or []) if p.exists() else []
@@ -946,6 +1026,9 @@ def status():
     _, qs = read_questions()
     _, ins = parse_instructions()
     plan, _ = read_plan()
+    acts, results = read_activity(), build_results()
+    cinfo = commit_info(plan, acts, results)
+    ins = instruction_work(ins, acts, results, cinfo)
     return {
         "now": now_iso(),
         "config": {"title": CFG.get("title", "Workbench"), "site_link": CFG.get("site_link"),
@@ -957,7 +1040,7 @@ def status():
         "statuses": STATUSES,
         "questions": qs,
         "options": read_options(),
-        "results": build_results(),
+        "results": results,
         "ticket_links": read_results(),
         "reviews": read_reviews(),
         "stories": read_stories(),
@@ -967,8 +1050,9 @@ def status():
         "instructions": ins,
         "plan": plan,
         "architecture": read_yaml("architecture"),
-        "activity": read_activity(),
+        "activity": acts,
         "commits": git_log(),
+        "commit_info": cinfo,
         "costs": read_costs(),
         "messages": read_messages(),
     }

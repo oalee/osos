@@ -158,6 +158,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){.wrow .pulse{animation:none}}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .rcard{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;background:var(--card);overflow:hidden}
+.work{margin:6px 0 0}.work.none{margin:6px 0 0}a.tk{display:inline-block;padding:0 8px;border:1px solid var(--border);border-radius:999px;font-size:.75rem;line-height:1.6;margin-left:4px;text-decoration:none;color:var(--accent)}.commit{display:flex;flex-wrap:wrap;gap:4px;align-items:baseline}
 .rcard .thumb{aspect-ratio:16/10}
 .rcard .ph2{aspect-ratio:16/6;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--muted) 10%,var(--bg));font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:.8125rem}
 .rcard .rb{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -1274,20 +1275,31 @@ function fillTargets() {
     h("optgroup", { label: "A ticket" }, D.plan.filter(r => r.status !== "Done").map(r => h("option", { value: "ticket:" + r.id }, r.id + " " + r.step.slice(0, 60)))));
   sel.value = cur;
 }
+/* the work an instruction caused: reports, results and commits that name its id, or follow it from the agent or ticket it was aimed at */
+function workEl(e) {
+  const w = e.work || {}, any = w.n_activity || w.n_results || w.n_commits;
+  const none = h("div", { class: "meta2 work none" }, e.read || e.target ? "No work linked yet." : "Aimed at everyone: only work that names " + e.id + " is linked.");
+  if (!any) return none;
+  const more = (n, k) => n > k ? h("li", { class: "muted" }, "and " + (n - k) + " more") : null;
+  return h("div", { class: "work", "aria-label": "Work this caused" }, h("div", { class: "meta2" }, "Work it caused: " + [w.n_results ? w.n_results + (w.n_results === 1 ? " result" : " results") : "", w.n_activity ? w.n_activity + (w.n_activity === 1 ? " report" : " reports") : "", w.n_commits ? w.n_commits + (w.n_commits === 1 ? " commit" : " commits") : ""].filter(Boolean).join(", ")),
+    h("ul", { class: "plain small" },
+      (w.results || []).map(r => h("li", {}, h("a", { href: "#results/" + r.id }, r.title.slice(0, 90)), h("span", { class: "meta2" }, " · " + r.id + " · " + (r.verdict === "accept" ? "accepted" : r.verdict ? "sent back" : "to review")))), more(w.n_results, 5),
+      (w.activity || []).map(a => h("li", {}, h("span", { class: "muted" }, whoName(a.who) + " " + fmtT(T(a.time)) + ": "), a.what.slice(0, 90), a.ticket ? h("span", {}, " ", h("a", { href: "#plan/" + a.ticket }, a.ticket)) : null)), more(w.n_activity, 5),
+      (w.commits || []).map(c => h("li", {}, h("code", {}, c.hash), " " + c.subject.slice(0, 80))), more(w.n_commits, 5)));
+}
 function renderInstructions() {
   clear($("#ins-seg")).append(segBar());
   fillTargets();
   const l = clear($("#ins-list")), ins = D.instructions || [];
   if (!ins.length) { l.append(h("p", { class: "muted" }, "No instructions yet.")); return; }
   [...ins.keys()].reverse().forEach(i => {
-    const e = ins[i], done = e.status === "done", tm = T(e.time), tid = (e.target || "").startsWith("ticket:") ? e.target.slice(7) : "";
-    const work = tid ? (D.activity || []).filter(a => a.ticket === tid && T(a.time) >= tm) : [];
+    const e = ins[i], done = e.status === "done";
     l.append(h("div", { class: "card", style: "margin-bottom:12px;" + (done ? "opacity:.85" : "") }, h("div", { class: "row" }, h("h3", { style: "font-size:1rem" }, e.time),
       h("span", { class: "pill " + (done ? "s-done" : "s-prog") }, done ? "done" : "active"), e.target ? h("span", { class: "pill target" }, e.target.replace(/^(area|ticket):/, m => m === "area:" ? "" : "ticket ")) : null, h("span", { style: "flex:1" }),
       h("button", { class: "btn small", type: "button", onclick: async () => { try { await api("/api/instruction/status", { index: i, time: e.time, status: done ? "active" : "done" }); load(true); } catch (x) { alert(x.message); } } }, done ? "Reopen" : "Mark done")),
       h("p", { style: "white-space:pre-wrap;margin:8px 0 4px" }, e.text),
       h("div", { class: "meta2" }, e.read ? "Read by the coordinator at " + e.read : "Not read yet"),
-      work.length ? h("div", { class: "meta2" }, "Work since: ", work.slice(0, 4).map(a => h("span", { style: "margin-right:10px" }, a.link ? linkEl({ label: a.what.slice(0, 50), url: a.link }) : a.what.slice(0, 50)))) : null));
+      workEl(e)));
   });
 }
 
@@ -1366,7 +1378,7 @@ function renderTicketPage(v, r) {
       sec("Results", results.length || links.length ? [results.length ? h("ul", { class: "plain" }, results.map(x => h("li", {}, h("a", { href: "#results/" + x.id }, x.title.slice(0, 100)), h("span", { class: "meta2" }, " · " + fmtD(T(x.at)) + " · " + (x.verdict ? x.verdict.verdict : "to review") + " · " + x.id)))) : null, links.length ? h("div", { class: "res" }, links.map(y => linkEl(y))) : null] : null),
       sec("Activity", acts.length ? h("ul", { class: "plain small" }, acts.map(actItem)) : h("p", { class: "muted small", style: "margin:0" }, "No activity logged for this ticket.")),
       sec("Decisions that mention it", decs.length ? h("ul", { class: "plain small" }, decs.map(m => h("li", {}, h("a", { href: "#decisions/" + m.id }, m.id), " " + m.title))) : null),
-      sec("Instructions about it", ins.length ? h("ul", { class: "plain small" }, ins.map(q => h("li", {}, h("span", { class: "muted" }, q.id + " " + q.time + ": "), q.text.slice(0, 160), q.read ? " (read " + q.read + ")" : " (not read yet)"))) : null),
+      sec("Instructions about it", ins.length ? h("ul", { class: "plain small" }, ins.map(q => h("li", {}, h("span", { class: "muted" }, q.id + " " + q.time + ": "), q.text.slice(0, 160), q.read ? " (read " + q.read + ")" : " (not read yet)", workEl(q)))) : null),
       sec("Stories", stories.length ? h("ul", { class: "plain small" }, stories.map(s => h("li", {}, h("a", { href: "#plan/" + s.id }, s.id), " " + s.want))) : null),
       sec("Commits", commits)));
   window.scrollTo(0, 0);
@@ -1411,13 +1423,17 @@ function historyList(limit) {
 }
 
 /* ---- activity tab ---- */
+/* a commit leads to the ticket it names; one that names none says so */
+function commitLi(c) {
+  return h("li", { class: "commit" }, h("code", {}, c.hash), " " + c.subject.slice(0, 90) + " ", c.tickets.length ? c.tickets.map(t => h("a", { class: "tk", href: "#plan/" + t, title: (ticketById(t) || {}).step || "" }, t)) : h("span", { class: "muted" }, "no ticket named"));
+}
 function renderActivity() {
   const v = clear($("#v-activity")), act = [...(D.activity || [])].sort((a, b) => T(b.time) - T(a.time)).slice(0, 60);
   v.append(h("details", { class: "card", id: "fullhist", style: "margin-top:24px" }, h("summary", { style: "cursor:pointer;font-weight:600" }, "Full history"),
     h("div", { class: "grid ov3", style: "margin-top:12px" },
       h("div", {}, h("h4", { style: "margin:0 0 6px" }, "What was changed here, and by whom"), historyList(60)),
       h("div", {}, h("h4", { style: "margin:0 0 6px" }, "What the agents reported"), act.length ? h("ul", { class: "plain" }, act.map(actItem)) : h("p", { class: "muted" }, "Nothing recorded yet. Agents write entries with the logging helper."),
-        h("h4", { style: "margin:14px 0 4px" }, "Last commits"), D.commits.length ? h("ul", { class: "plain small" }, D.commits.map(c => h("li", {}, h("code", {}, c.slice(0, 7)), " " + c.slice(7)))) : h("p", { class: "muted" }, "No Git history found.")))));
+        h("h4", { style: "margin:14px 0 4px" }, "Last commits"), (D.commit_info || []).length ? h("ul", { class: "plain small commits" }, D.commit_info.map(commitLi)) : h("p", { class: "muted" }, "No Git history found.")))));
 }
 
 /* ---- messages from readers (private queue; Approve writes to Git, Discard deletes) ---- */

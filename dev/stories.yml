@@ -1,4 +1,4 @@
-# The 14 workbench stories (from dashboard/STORIES.md). The Plan area, segment Stories, shows them.
+# The 14 workbench stories; this file is the source of truth (dashboard/STORIES.md only points here). The Plan area, segment Stories, shows them.
 # Fields: id, as, want, done_when, status (working | partial | planned), tickets, run {at, result} (the last smoke run),
 #         steps [{text, shot (relative to dev/shots), result (pass | fail; absent = not run)}]
 # Written by the builder of the workbench redesign (2026-12-11): "pass" only where a Playwright check ran against the demo data.
@@ -46,24 +46,25 @@
   as: the lead
   want: "to steer: instruct about an area or ticket and see it was read"
   done_when: "An instruction has an id, a target and \"not read yet\" until an agent writes Read; the work it caused is linked."
-  status: partial
+  status: working
   tickets: []
-  run: {at: '2026-12-11T09:36:00+01:00', result: pass}
+  run: {at: '2026-12-11T11:45:00+01:00', result: pass}
   steps:
     - {text: "Redirect on a Working-now row opens the Instruct sheet with the agent as target", shot: 2026-12-11/workbench/b4-now-1366.png, result: pass}
     - {text: "The row shows \"Sent hh:mm, not read yet\" until the agent acknowledges", result: pass}
-    - {text: "A link from the instruction to the work it caused", result: fail}
+    - {text: "A link from the instruction to the work it caused (reports, results, commits)", shot: 2026-12-11/n6/w-instruction-to-work-1366.png, result: pass}
+    - {text: "The same on a phone", shot: 2026-12-11/n6/w-instruction-to-work-375.png, result: pass}
 - id: S-06
   as: the lead
   want: "to trace anything: node, ticket, result, decision"
   done_when: Each of them links to the others by id, in both directions; a commit links back to a ticket.
-  status: partial
+  status: working
   tickets: []
-  run: {at: '2026-12-11T09:40:00+01:00', result: pass}
+  run: {at: '2026-12-11T11:45:00+01:00', result: pass}
   steps:
     - {text: "A node page lists its results, tickets and decisions", shot: 2026-12-11/workbench/b6-node-wiki.png, result: pass}
     - {text: "A decision and a result link back to the node", result: pass}
-    - {text: "From a commit to its ticket", result: fail}
+    - {text: "From a commit to its ticket (the ticket id in the message, or its hash in a ticket note or report); a commit naming none says so", shot: 2026-12-11/n6/w-commit-to-ticket.png, result: pass}
 - id: S-07
   as: the lead
   want: to go back to an earlier version of the platform

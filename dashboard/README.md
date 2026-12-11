@@ -110,6 +110,12 @@ Every write is one event in `events.jsonl` (`id, at, by, kind, target, prev, nex
 
 `stories.yml`: `[{id: S-01, as, want, done_when, status: working|partial|planned, tickets, run: {at, result}, steps: [{text, shot, result: pass|fail}]}]`. `shot` is relative to `shots_dir`.
 
+## Tracing: from an instruction or a commit to the work
+
+- **Instruction to work.** `/api/status` adds `work` to each instruction: the reports, results and commits that name its id (`I-nnn`), plus, for an instruction aimed at `ticket:<id>` or `agent:<name>`, the later reports, results and commits of that ticket or agent. Everyone-instructions and area instructions link only what names their id, so an agent should write the id in its log line or commit message. The instruction card and the ticket page show the list ("Work it caused").
+- **Commit to ticket.** `/api/status` adds `commit_info` (`hash, date, subject, body, tickets`). A commit belongs to a ticket when its message names the ticket id, or when a ticket's note or report names the commit's hash. Otherwise the list says "no ticket named"; nothing is guessed. Habit for agents: put the ticket id in the commit message.
+- **Declared results.** `deliverables.yml` (next to `questions.yml`, or the `deliverables` key) declares results that show under "To review": `[{id?, title, by, ticket?, at, links, shots}]`. A `shots` entry may be a glob relative to `shots_dir` (`2026-12-11/**/w-*.png`), matched when the page loads, so a result can be declared before its screenshots exist.
+
 ## How the human uses it
 
 - **Try & compare**: options side by side with screenshots; one click per option (Use this, More like this, Drop) plus an Other idea box. Nothing blocks on you.
