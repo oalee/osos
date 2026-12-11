@@ -33,3 +33,20 @@ body.lb-open{overflow:hidden}
 
 /* chapter end: previous / next as two big targets, close to the last line */
 .doc .chapnav{margin-top:1.4em}
+
+/* the paragraph number is a button that opens a small menu: Copy link, Comment, History (docs/CONNECTIONS.md H4) */
+.doc.nums p[data-pn].pm::before{content:none}
+.doc .pnbtn{position:relative;display:inline-block;font:600 12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--accent);background:var(--accent-bg);border:0;border-radius:4px;padding:0 5px;margin:0 6px 0 0;vertical-align:1px;cursor:pointer;min-width:2.4em;text-align:center}
+.doc .pnbtn::before{content:attr(data-pn)}
+.doc .pnbtn::after{content:'';position:absolute;inset:-12px -6px}
+.doc .pnbtn[aria-expanded=true]{background:var(--accent);color:var(--panel,#fff)}
+.doc .pnbtn:hover{text-decoration:underline}
+.pnmenu{margin:4px 0 12px;padding:8px 10px;border:1px solid var(--line,#d9d5cb);border-left:4px solid var(--accent,#1f5f8b);border-radius:8px;background:var(--panel,#fff);color:var(--text,#1d1f23);font:15px/1.4 system-ui,sans-serif}
+.pnmenu .pn-row{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.pnmenu .pn-row b{margin-right:4px}
+.pnmenu button,.pnmenu .pn-hist a{min-height:40px;display:inline-flex;align-items:center;border:1px solid var(--line,#d9d5cb);background:var(--panel,#fff);color:var(--text,#1d1f23);border-radius:8px;padding:0 12px;font:inherit;text-decoration:none;cursor:pointer}
+.pnmenu button[aria-expanded=true]{background:var(--accent-bg,#e6f0f7);border-color:var(--accent,#1f5f8b)}
+.pnmenu .pn-status{margin:6px 0 0;font-size:14px;color:var(--muted,#585d65);overflow-wrap:anywhere}
+.pnmenu .pn-note{font-size:14px;color:var(--muted,#585d65);margin:8px 0 0}
+.pnmenu .pn-say[hidden]{display:none}
+@media print{.doc .pnbtn{border:.5pt solid #000;color:#000;background:none}.pnmenu{display:none}}

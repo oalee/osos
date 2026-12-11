@@ -1,7 +1,9 @@
-/* The one OSOS top bar: logo, search, Projects, Map, theme. Loaded by the shell, the reader pages, the Explorer,
+/* The one OSOS top bar: logo, search, Projects, Problems, Map, theme. Loaded by the shell, the reader pages, the Explorer,
    the history pages and the 404 page, so the whole site has one header. Plain JS, no dependencies.
    Search: the shell's own items and paper chapters first (with the matched words marked), then every page of the site
-   (Pagefind excerpt with the word marked). Enter opens the first result. Where an item exists in the shell, the hit opens there. */
+   (Pagefind excerpt with the word marked). Enter opens the first result. Where an item exists in the shell, the hit opens there.
+   /api/doors.json (tools/doors.py) adds projects, cases, problems and the paper's paragraph numbers ("5.86" opens that paragraph), names
+   the project and door of a hit, and on a page of a project searches "In <Project>" first with one tap to "All of OSOS". */
 (function () {
   'use strict';
   if (document.getElementById('osos-bar')) return;
@@ -19,10 +21,11 @@
   var results = el('ul', { 'class': 'ob-results', id: 'ob-results', hidden: 'hidden' });
   var themeBtn = el('button', { 'class': 'ob-btn', type: 'button', 'aria-label': 'Switch between light and dark', id: 'ob-theme', text: 'Theme' });
   var brand = el('a', { 'class': 'ob-brand', href: '/en/', id: 'ob-brand', 'aria-label': 'OSOS, home', text: 'OSOS' });
-  var projects = el('a', { 'class': 'ob-btn', href: '/en/#/osos/list~projects', id: 'ob-projects', text: 'Projects' });
+  var projects = el('a', { 'class': 'ob-btn', href: '/en/projects/', id: 'ob-projects', text: 'Projects' });
+  var problems = el('a', { 'class': 'ob-btn', href: '/en/problems/', id: 'ob-problems', text: 'Problems' });
   var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand,
     el('div', { 'class': 'ob-search', role: 'search' }, [input, results]),
-    projects, el('a', { 'class': 'ob-btn', href: '/explore/#/map', text: 'Map' }), themeBtn]);
+    projects, problems, el('a', { 'class': 'ob-btn', href: '/explore/#/map', text: 'Map' }), themeBtn]);
   function put() { document.body.insertBefore(bar, document.body.firstChild); }
   if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
 
@@ -81,7 +84,13 @@
       byPath['/en/osos-overview/'] = 'osos';
     }).catch(function () { dataLoading = null; }));
   }
-  input.addEventListener('focus', function () { loadPf(); loadData(); });
+  var doors = null, doorsLoading = null, scopeOff = false;
+  try { scopeOff = sessionStorage.getItem('osos.scope') === 'all'; } catch (e) {}
+  function loadDoors() { return doorsLoading || (doorsLoading = fetch('/api/doors.json').then(function (r) { return r.json(); }).then(function (d) { doors = d; }).catch(function () { doorsLoading = null; })); }
+  function normPath(p) { p = p.replace(/index\.html$/, ''); return p.slice(-1) === '/' ? p : p + '/'; }
+  function scopeSlug() { return doors && doors.index[normPath(location.pathname)] || null; }
+  function doorName(path) { if (!doors) return ''; var s = doors.index[path]; if (!s || !doors.projects[s]) return ''; var d = doors.door_of[path] || 'read', lab = ''; doors.doors.forEach(function (x) { if (x.id === d) lab = x.label; }); return doors.projects[s].title + ' · ' + lab; }
+  input.addEventListener('focus', function () { loadPf(); loadData(); loadDoors(); });
 
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function terms(q) { return q.toLowerCase().split(/\s+/).filter(function (t) { return t.length > 1 || /\d/.test(t) || q.trim().length === 1; }); }
@@ -123,14 +132,43 @@
     if (!q) { close(); lastDone = Promise.resolve(); return; }
     results.hidden = false;
     var shownIds = {};
-    var work = loadData().then(function () {
+    var work = Promise.all([loadData(), loadDoors()]).then(function () {
       if (my !== seq || !data) return;
+      var scope = doors && !scopeOff ? scopeSlug() : null, sp = scope && doors.projects[scope];
+      if (sp) {       /* "In <Project>" first, one tap to all of OSOS */
+        var tog = el('button', { type: 'button', 'class': 'ob-all', text: 'All of OSOS' });
+        tog.onclick = function () { scopeOff = true; try { sessionStorage.setItem('osos.scope', 'all'); } catch (e) {} input.dispatchEvent(new Event('input')); input.focus(); };
+        results.appendChild(el('li', { 'class': 'ob-head ob-scope' }, ['In ' + sp.title + ' first. ', tog]));
+      }
+      if (doors) {    /* a paragraph number, then projects, cases and problems from doors.json */
+        var pm = /^([A\d])\.(\d{1,3})$/.exec(q);
+        if (pm) Object.keys(doors.paragraphs || {}).forEach(function (sl) {
+          if ((doors.paragraphs[sl] || []).indexOf(q) < 0) return;
+          var cu = '/en/case/' + sl + '/#' + q;
+          results.appendChild(row(cu, markText('Paragraph ' + q, [q]), 'In the paper of ' + doors.projects[sl].title + '. Opens the paragraph in the case.', null, doors.projects[sl].title + ' · Read'));
+        });
+        var dh = [], STOP = /^(about|the|and|for|how|what|who|why|are|can|with|from|this|that|not|is|in|of|to|on|a|i)$/;
+        var ks = ts.filter(function (w) { return !STOP.test(w); });
+        if (ks.length) doors.search.forEach(function (e) {
+          var t = (e.t || '').toLowerCase(), x = (e.x || '').toLowerCase(), nt = 0, nx = 0;
+          ks.forEach(function (w) { if (t.indexOf(w) >= 0) nt++; else if (x.indexOf(w) >= 0) nx++; });
+          var need = ks.length === 1 ? 1 : Math.ceil(ks.length / 2);
+          if (nt + nx < need) return;
+          dh.push({ e: e, score: nt * 3 + nx * 2 + (scope && e.p === scope ? 5 : 0) + (e.k === 'problem' ? 1 : 0) });
+        });
+        dh.sort(function (a, b) { return b.score - a.score; });
+        dh.slice(0, 4).forEach(function (h) {
+          var e = h.e, pn = doors.projects[e.p] ? doors.projects[e.p].title : '', door = e.k === 'project' ? '' : ' · ' + (e.k === 'case' ? 'Case' : 'Problems');
+          results.appendChild(row(e.u, markText(e.t, ts), markText(e.x || '', ts), null, e.k + (e.k === 'project' ? '' : ' · ' + pn + door)));
+        });
+      }
       var all = data.items.concat(data.extras || []), hits = [];
       all.forEach(function (o) {
         var title = o.title.toLowerCase(), body = [o.sentence || '', o.paragraph || '', o.doc || ''].concat((o.sections || []).map(function (s) { return s.text; })).join(' ');
         var inTitle = ts.every(function (t) { return title.indexOf(t) >= 0; }), inBody = ts.some(function (t) { return body.toLowerCase().indexOf(t) >= 0; });
         if (!inTitle && !inBody) return;
-        hits.push({ o: o, score: (title.indexOf(q.toLowerCase()) >= 0 ? 4 : 0) + (inTitle ? 2 : 0) + (o.kind === 'paper' ? 0 : 1) });
+        var mine = scope && (o.projects || []).some(function (pp) { return pp.id === scope && pp.distance === 0; });
+        hits.push({ o: o, score: (title.indexOf(q.toLowerCase()) >= 0 ? 4 : 0) + (inTitle ? 2 : 0) + (o.kind === 'paper' ? 0 : 1) + (mine ? 5 : 0) });
       });
       hits.sort(function (a, b) { return b.score - a.score; });
       hits.slice(0, 4).forEach(function (h) {
@@ -157,7 +195,8 @@
           var ex = d.excerpt || '';
           var href = id ? '/en/#/' + (id === 'osos' ? '' : 'osos/' + id) : d.url;
           if (/<mark>/.test(ex) === false) { var s2 = snippet(d.content || '', ts); ex = s2 ? markText(s2, ts) : ex; }
-          results.appendChild(row(href, markText(title, ts), ex, id ? function () { close(); input.value = ''; openItem(id); } : null, id ? 'opens in the reader' : ''));
+          var dn = doorName(path);
+          results.appendChild(row(href, markText(title, ts), ex, id ? function () { close(); input.value = ''; openItem(id); } : null, dn || (id ? 'opens in the reader' : '')));
         });
         if (!n) head.textContent = 'Nothing else found for this word.';
         if (!results.querySelector('a')) head.textContent = 'Nothing found for “' + q + '”. Try a shorter word.';

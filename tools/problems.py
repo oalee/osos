@@ -42,6 +42,12 @@ def graph():
     return {p["slug"]: p for p in g.get("proposals", [])}, {b["id"]: b for b in g.get("bugs", [])}
 
 
+def project_info():
+    """slug -> {title, blind} from the idea map (the project of a problem is its `case`)"""
+    g = load(os.path.join(ROOT, "site/map/graph.yml"))
+    return {p["slug"]: {"title": p.get("title", p["slug"]), "blind": bool(p.get("blind"))} for p in g.get("projects", [])}
+
+
 def problems():
     out = []
     if os.path.isdir(PDIR):
@@ -148,11 +154,12 @@ HEAD = """<!DOCTYPE html>
 """
 FOOT = """<footer class="bar casefoot">
   <nav aria-label="All parts of the site" class="sitenav">
-    <a href="/en/problems/">Problems</a> · <a href="/en/case/wlf-propaganda/">The first case</a> · <a href="/en/projects/">All projects</a> · <a href="/explore/#/map">Map</a> · <a href="/en/about-osos/">About OSOS</a>
+    <a href="/en/projects/">Projects</a> · <a href="/en/problems/">Problems</a> · <a href="/en/finances/">Costs</a> · <a href="/en/about-osos/">About OSOS</a> · <a href="/git/osos/osos">Code</a>
   </nav>
   <span class="note">AI drafts, not reviewed by a person</span>
 </footer>
 <noscript><p style="padding:16px">Reading works without JavaScript. Sending a message needs it.</p></noscript>
+<script src="/en/_app/say.js"></script>
 <script src="/en/_app/problem.js"></script>
 </body>
 </html>
@@ -187,7 +194,9 @@ def page(d, projs, bugs):
     named = "" if own["named"] else " (not confirmed by the author yet)"
     o = [HEAD % {"title": e(d["title"]), "desc": e(d["plain"][:155])}]
     o.append('<main class="prob" id="prob" data-id="%s" data-count="%d">' % (e(pid), metoo))
-    o.append('<p class="crumb"><a href="/en/problems/">Problems</a> › <span>%s</span></p>' % e(d["title"]))
+    pinfo = project_info().get(d.get("case"))
+    o.append('<p class="crumb">%s<a href="/en/problems/">Problems</a> › <span>%s</span></p>' % (
+        ('<a href="/en/projects/%s/">%s</a> › ' % (e(d["case"]), e(pinfo["title"]))) if pinfo else "", e(d["title"])))
     o.append('<h1>%s</h1><p class="ainote aid">AI draft (%s), not reviewed by a person.</p>' % (e(d["title"]), e(d["made_by"].replace("AI: ", ""))))
     o.append('<p class="plainp">%s</p>' % e(" ".join(d["plain"].split())))
     o.append(stage_strip(d["stage"]))
@@ -198,7 +207,7 @@ def page(d, projs, bugs):
     o.append('<section class="card2" aria-labelledby="h-who"><h2 id="h-who">Who answers, and by when</h2><dl class="who">'
              '<dt>Owner</dt><dd>%s%s</dd><dt>Answer date</dt><dd>%s</dd>'
              '<dt>The answer will be one of</dt><dd><ul class="outs">%s</ul>with the reasons written down.</dd></dl>'
-             '<p class="ainote">An owner and a date come first: this is the rule that made vTaiwan work (<a href="/en/projects/">the Taiwan case</a>). Nobody has promised a date yet.</p></section>' % (
+             '<p class="ainote">An owner and a date come first: this is the rule that made vTaiwan work (<a href="/en/case/taiwan-digital-democracy/">the Taiwan case</a>). Nobody has promised a date yet.</p></section>' % (
                  e(own["role"][0].upper() + own["role"][1:]), e(named), e(d["answer_by"]),
                  "".join("<li>%s</li>" % e(x) for x in d["outcomes"])))
     o.append('<section class="card2" aria-labelledby="h-props"><h2 id="h-props">Proposals that address it</h2>')
@@ -208,10 +217,13 @@ def page(d, projs, bugs):
         o.append('<article class="prop" data-slug="%s"><h3><a href="/en/%s/">%s</a></h3>'
                  '<p class="pstat"><span class="pill">%s</span> %s</p>'
                  '<p class="pneed"><span class="lbl">Needs</span> %s</p><p class="pcost"><span class="lbl">Cost</span> %s</p>'
-                 '<div class="prow"><button type="button" class="buildon" data-slug="%s" aria-expanded="false">Build on this</button>%s</div></article>' % (
+                 '<div class="prow"><button type="button" class="buildon" data-slug="%s" aria-expanded="false">Build on this</button>%s</div>'
+                 '<p class="prow pdoors"><a href="/en/%s/">Read the proposal</a><a href="/en/%s/#cost-%s">What it would cost</a>%s</p></article>' % (
                      e(pr["slug"]), e(pr["slug"]), e(g["title"]), e(g["status"].capitalize() + ", not started" if g.get("status") == "proposal" else g.get("status", "")),
                      e(g.get("summary", "")), e(pr["needs"]), e(pr["cost"]), e(pr["slug"]),
-                     ('<span class="muted">%d person%s want to build on this</span>' % (n, "" if n == 1 else "s")) if n else ""))
+                     ('<span class="muted">%d person%s want to build on this</span>' % (n, "" if n == 1 else "s")) if n else "",
+                     e(pr["slug"]), e(pr["slug"]), e(pr["slug"]),
+                     ('<a href="/git/%s">Code</a>' % e(g["repo"])) if g.get("repo") and not (pinfo or {}).get("blind") else ""))
     o.append('<p class="ainote">Status and cost come from the idea map (site/map/graph.yml). Costs are estimates.</p></section>')
     o.append('<section class="card2" aria-labelledby="h-facts"><h2 id="h-facts">What we know</h2><ul class="facts">%s</ul></section>' % "".join(
         '<li>%s <a class="srcl" href="%s">%s</a></li>' % (e(f["text"]), e(f["source"]["url"]), e(f["source"]["label"])) for f in d["facts"]))
@@ -228,6 +240,8 @@ def page(d, projs, bugs):
     if d.get("bug"):
         links.append('<a class="doorb" href="/explore/#/map?focus=bug/%s"><span>The wider problem on the map: %s</span><span class="chev" aria-hidden="true">›</span></a>' % (e(d["bug"]), e(bugs[d["bug"]]["title"])))
     o.append('<section class="card2"><h2>Read on</h2><div class="doors">%s</div></section>' % "".join(links))
+    if d.get("case"):    # the one Say box of the site, aimed at the project of this problem
+        o.append('<section class="card2" aria-labelledby="h-say"><h2 id="h-say">Say something about this project</h2><div id="saybox" data-project="%s" data-part="problem-%s"><p class="ainote">Writing opens when JavaScript is on.</p></div></section>' % (e(d["case"]), e(pid)))
     o.append('<p class="ainote">Nothing here asks for your name, e-mail or phone number. Add a name only if you want one shown with your view.</p></main>')
     o.append(FOOT)
     return "".join(o)

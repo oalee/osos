@@ -19,9 +19,14 @@ const id = 'fin-' + P.slug;
 const T = P.total;
 const nm = (n) => F.unknownN.replace('{n}', n);
 const href = `/${lang}/finances/#${id}`;
+const home = `/en/projects/${P.slug}/`;   // the project home (docs/CONNECTIONS.md K2); English only
+const sessions = !compact && lang === 'en' ? (P.sessions || []) : [];
+const sd = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const eur = (x) => (x == null ? null : new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(x));
 ---
 <section class="fin" id={id} aria-labelledby={id + '-h'}>
   {compact ? <h2 id={id + '-h'}>{F.projectBlock}</h2> : <h2 id={id + '-h'}>{P.title}</h2>}
+  {!compact && lang === 'en' && <p class="fin-home"><a href={home}>‹ {P.title}: project home</a></p>}
   <p class="fin-sum">
     <span class="fin-chip"><b>{h1(T.hours)}</b> {F.hours.toLowerCase()} <span class="fin-est">{F.estimate}</span></span>
     <span class="fin-chip">{F.money}: {hasMoney ? <b>{money(T.amount)}</b> : <span class="fin-ng">{F.notGiven}</span>}{T.unknown > 0 && hasMoney ? <span class="more"> · {nm(T.unknown)}</span> : null}</span>
@@ -60,5 +65,23 @@ const href = `/${lang}/finances/#${id}`;
         <td class="n">{given(l) ? money(l.amount, l.currency) : <span class="fin-ng">{F.notGiven}</span>}</td>
         <td class="src" lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{/^https?:/.test(l.source) ? <a href={l.source}>{l.source}</a> : l.source}</td><td lang="en" dir="ltr">{(l.paid_by || []).map((x, i) => <>{i > 0 && <br />}{x.payer}{l.paid_by.length > 1 ? ' ' + Math.round(x.share * 100) + '%' : ''}</>)}</td></tr>)}</tbody>
     </table></div>
+    {sessions.length > 0 && <>
+      <h3 id={id + '-sessions'}>Work sessions and their commits</h3>
+      <p class="more">Commits less than 2 hours apart are one work session (method above). A session's hours and cost belong to the whole session, so every commit in it shows the same figure. Each commit number opens the commit in the Code door. <span class="fin-est">estimate</span></p>
+      <ul class="fin-sess">{sessions.map((se) => <li id={'s-' + se.id}>
+        <b dir="ltr">{sd(se.date)}</b> · {(Math.round(se.hours * 10) / 10).toFixed(1)} h · {se.amount != null ? <>about {eur(se.amount)}</> : <span class="fin-ng">{F.notGiven}</span>} <span class="fin-est">estimate</span> · {se.commits.length} {se.commits.length === 1 ? 'commit' : 'commits'}:
+        {' '}{se.commits.map((h) => <><a id={'c-' + h} href={`/git/${P.repo}/commit/${h}`} class="fin-hash" dir="ltr">{h}</a>{' '}</>)}
+      </li>)}</ul>
+    </>}
   </>}
 </section>
+<style>
+  .fin-home { margin: 0 0 6px; font-size: 15px; }
+  .fin-sess { list-style: none; margin: 8px 0 0; padding: 0; }
+  .fin-sess li { padding: 8px 0; border-top: 1px solid var(--line, #d9d5cb); line-height: 1.9; }
+  .fin-hash { font-family: ui-monospace, monospace; font-size: 14px; display: inline-block; padding: 0 4px; }
+  .fin-sess li { scroll-margin-top: 130px; }
+  .fin-hash { scroll-margin-top: 130px; }
+  .fin-sess li:target, .fin-sess li:has(.fin-hash:target) { background: #fff3c4; }
+  .fin-hash:target { background: #ffd54a; color: #1d1f23; }
+</style>

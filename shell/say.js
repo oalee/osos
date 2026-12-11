@@ -1,7 +1,7 @@
 /* The one message box, everywhere (docs/CORE-EXPERIENCE.md section 3, T4): a text field, an optional name, three choices,
    Send. No account, no e-mail program, no cookies. It posts to /say (say/server.py). If /say does not answer, the box
    says "Writing to the author opens soon." instead of a form.
-   window.OSOSsay.form({project, part, label, para}) -> element. */
+   window.OSOSsay.form({project, part, label, para, paraValue}) -> element. */
 (function () {
   'use strict';
   var n = 0;
@@ -31,6 +31,7 @@
       var pn = null;
       if (o.para) {
         pn = el('input', { type: 'text', id: uid + 'p', 'class': 'saytext', placeholder: 'for example 5.12', autocomplete: 'off', maxlength: '12' });
+        if (o.paraValue) pn.value = o.paraValue;
         box.appendChild(el('label', { 'for': uid + 'p', text: 'Paragraph number (optional)' })); box.appendChild(pn);
       }
       var ta = el('textarea', { id: uid + 't', rows: '4', maxlength: '2000', 'class': 'saytext', placeholder: 'What do you want the author to know?' });

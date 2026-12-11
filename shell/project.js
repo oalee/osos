@@ -1,0 +1,14 @@
+/* Project home: opens the long goal sentence on tap, and puts the one Say box under the doors (target: this project, part "home").
+   Without JavaScript the page is complete except the box. */
+(function () {
+  'use strict';
+  var slug = document.body.getAttribute('data-osos-home');
+  var g = document.querySelector('.ph .goal'), b = document.querySelector('.ph .goalmore');
+  function toggle() { var o = g.classList.toggle('open'); g.setAttribute('aria-expanded', o ? 'true' : 'false'); if (b) { b.textContent = o ? 'Less' : 'More'; b.setAttribute('aria-expanded', o ? 'true' : 'false'); } }
+  if (g) {
+    if (g.scrollHeight <= g.clientHeight + 2) { if (b) b.hidden = true; }
+    else { if (b) b.onclick = toggle; g.onclick = toggle; g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-expanded', 'false'); g.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }; }
+  }
+  var host = document.getElementById('saybox');
+  if (host && window.OSOSsay) { host.textContent = ''; host.appendChild(window.OSOSsay.form({ project: slug, part: 'home' })); }
+})();

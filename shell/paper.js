@@ -126,6 +126,66 @@
     }, 600);
   }
 
+  /* ---------- the paragraph number is a menu: Copy link · Comment · History (docs/CONNECTIONS.md H4) ---------- */
+  var SITE = location.origin, doorsP = null, itemsP = null, blocksP = null, menu = null, menuBtn = null;
+  var CASE = (/^\/en\/case\/([\w-]+)\//.exec(location.pathname) || [])[1] || 'wlf-propaganda';
+  function getJSON(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function doorsOf() { return doorsP || (doorsP = getJSON('/api/doors.json').then(function (d) { return d && d.projects[CASE] ? d.projects[CASE] : null; })); }
+  function itemsOf() { return itemsP || (itemsP = getJSON('/en/_app/content.json').then(function (d) { var m = {}; if (d) (d.extras || []).concat(d.case_docs || [], d.items || []).forEach(function (o) { m[o.id] = o; }); return m; })); }
+  function blocksOf() { return blocksP || (blocksP = getJSON('/en/_app/paper-blocks.json').then(function (j) { return j || {}; })); }
+  function doorOk(P, id) { if (!P) return true; var r = false; P.doors.forEach(function (d) { if (d.id === id) r = d.state === 'ok'; }); return r; }
+  function closeMenu() { if (menu) { menu.remove(); menu = null; } if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn = null; } }
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, no) {
+      var ta = el('textarea', { 'aria-hidden': 'true' }); ta.value = t; ta.style.cssText = 'position:fixed;left:-999px;top:0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } ta.remove();
+    });
+  }
+  function openMenu(btn) {
+    var p = btn.parentNode, pn = p.getAttribute('data-pn'), d = p.closest('.doc[data-id]'), id = d ? d.getAttribute('data-id') : '';
+    if (menuBtn === btn) { closeMenu(); return; }
+    closeMenu();
+    var url = SITE + '/en/case/' + CASE + '/#' + pn;
+    var status = el('p', { 'class': 'pn-status', role: 'status' });
+    var copy = el('button', { type: 'button', role: 'menuitem', text: 'Copy link' });
+    var say = el('button', { type: 'button', role: 'menuitem', 'aria-expanded': 'false', text: 'Comment' });
+    var hist = el('span', { 'class': 'pn-hist' });
+    var box = el('div', { 'class': 'pn-say', hidden: '' });
+    menu = el('div', { 'class': 'pnmenu', role: 'menu', 'aria-label': 'Paragraph ' + pn }, [el('div', { 'class': 'pn-row' }, [el('b', { text: 'Paragraph ' + pn }), copy, say, hist]), status, box]);
+    p.parentNode.insertBefore(menu, p.nextSibling);
+    menuBtn = btn; btn.setAttribute('aria-expanded', 'true');
+    copy.onclick = function () { copyText(url).then(function () { status.textContent = 'Link copied: ' + url; }, function () { status.textContent = 'Copy this link: ' + url; }); };
+    say.onclick = function () {
+      var open = box.hidden; box.hidden = !open; say.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && !box.firstChild && window.OSOSsay) {
+        box.appendChild(el('p', { 'class': 'pn-note', text: 'Anyone can comment. A person reads it before anything shows.' }));
+        box.appendChild(window.OSOSsay.form({ project: CASE, part: 'paper', para: true, paraValue: pn }));
+        Promise.all([doorsOf(), itemsOf(), blocksOf()]).then(function (a) {
+          var f = a[1][id] && a[1][id].file ? a[1][id].file.split('/').pop() : '';
+          if (!f || !doorOk(a[0], 'write')) return;
+          var q = p.textContent.replace(/\s+/g, ' ').trim().split(' ').slice(0, 10).join(' ');
+          box.appendChild(el('p', { 'class': 'pn-note' }, [el('a', { href: SITE + '/edit/#' + encodeURIComponent('WLF paper/' + f) + (a[2][pn] != null ? '&p=' + a[2][pn] : '') + '&q=' + encodeURIComponent(q), target: '_blank', rel: 'noopener', text: 'Suggest a change (invited reviewers)' }), document.createTextNode(' needs a personal invite link.')]));
+        });
+      }
+    };
+    Promise.all([doorsOf(), itemsOf()]).then(function (a) {
+      if (!menu || !doorOk(a[0], 'history')) return;   /* a project under blind review shows no Git page: it shows authors */
+      var f = a[1][id] && a[1][id].file ? a[1][id].file.split('/').pop() : '';
+      var repo = a[0] && a[0].doors.filter(function (x) { return x.id === 'code'; })[0];
+      if (!f) return;
+      hist.appendChild(el('a', { href: (repo && repo.url ? repo.url : '/git/osos/wlf-propaganda') + '/commits/branch/main/paper/' + f, role: 'menuitem', title: 'Git keeps the history of the chapter file: every change to this chapter, newest first', text: 'History' }));
+    });
+    copy.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var b = t.closest('.doc .pnbtn');
+    if (b) { e.preventDefault(); e.stopPropagation(); openMenu(b); return; }
+    if (menu && !t.closest('.pnmenu')) closeMenu();
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu) { var b = menuBtn; closeMenu(); if (b) b.focus(); } });
+
   /* ---------- per chapter set-up, once its text is in ---------- */
   function hint(box, text) {
     if (box.previousElementSibling && box.previousElementSibling.classList.contains('scrollhint')) return;
@@ -152,6 +212,12 @@
       var im = f.querySelector('img[data-zoom]'); if (!im || f.querySelector('.zoomhint')) return;
       var cap = f.querySelector('figcaption'), h = el('p', { 'class': 'zoomhint', text: 'Tap the picture to see it larger' });
       f.insertBefore(h, cap && cap.parentNode === f ? cap : null);
+    });
+    Array.prototype.forEach.call(d.querySelectorAll('p[data-pn]'), function (p) {
+      if (p.firstChild && p.firstChild.nodeType === 1 && p.firstChild.classList.contains('pnbtn')) return;
+      var pn = p.getAttribute('data-pn');
+      p.insertBefore(el('button', { type: 'button', 'class': 'pnbtn', 'data-pn': pn, 'aria-haspopup': 'menu', 'aria-expanded': 'false', 'aria-label': 'Paragraph ' + pn + ': copy link, comment, history' }), p.firstChild);
+      p.classList.add('pm');
     });
     wide(d);
     offerResume(d);

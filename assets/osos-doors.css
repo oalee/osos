@@ -1,0 +1,28 @@
+/* The project strip: the project name and its seven doors, under the top bar (docs/CONNECTIONS.md section 4). Scoped under #osos-strip. */
+#osos-strip{border-bottom:1px solid var(--ob-line,#d9d5cb);background:var(--ob-bg,#fbfaf7);color:var(--ob-text,#1d1f23);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:900;box-sizing:border-box}
+#osos-strip *{box-sizing:border-box}
+#osos-strip .os-row{display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px;padding:4px 16px;max-width:1400px}
+#osos-strip a,#osos-strip button,#osos-strip .os-off{color:var(--ob-accent,#1f5f8b);text-decoration:none;border-radius:6px;padding:6px 9px;min-height:36px;display:inline-flex;align-items:center;font:inherit}
+#osos-strip a:hover,#osos-strip button:hover{background:var(--ob-accent-bg,#e6f0f7)}
+#osos-strip .os-name{font-weight:700;color:var(--ob-text,#1d1f23);margin-right:6px;padding-left:0}
+#osos-strip .os-name:before{content:"\2039\00a0"}
+#osos-strip a[aria-current]{font-weight:700;background:var(--ob-accent-bg,#e6f0f7);box-shadow:inset 0 -3px 0 var(--ob-accent,#1f5f8b);border-radius:6px 6px 0 0}
+#osos-strip .os-off{color:var(--ob-muted,#585d65);opacity:.75;cursor:default;text-decoration:line-through;text-decoration-color:transparent}
+#osos-strip .os-place{margin:0;padding:0 16px 6px;font-size:13px;color:var(--ob-muted,#585d65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#osos-strip .os-trail{color:var(--ob-muted,#585d65);padding:6px 16px}
+#osos-strip .os-trail a{padding:2px 0;min-height:0}
+#osos-strip :focus-visible{outline:3px solid var(--ob-accent,#1f5f8b);outline-offset:1px}
+#osos-strip .os-sheetbtn{display:none;text-align:left;width:100%;justify-content:space-between;border:0;background:none;padding:8px 16px;min-height:44px;cursor:pointer;color:var(--ob-text,#1d1f23)}
+#osos-strip .os-sheetbtn b{color:var(--ob-accent,#1f5f8b)}
+#osos-strip .os-sheet{display:none;margin:0;padding:4px 8px 8px;list-style:none;border-top:1px solid var(--ob-line,#d9d5cb);background:var(--ob-panel,#fff)}
+#osos-strip .os-sheet a,#osos-strip .os-sheet .os-off{display:flex;width:100%;min-height:44px;padding:8px 10px}
+#osos-strip .os-sheet .why{display:block;font-size:13px}
+@media (max-width:760px){
+  #osos-strip .os-row{display:none}
+  #osos-strip .os-sheetbtn{display:flex}
+  #osos-strip.os-open .os-sheet{display:block}
+  #osos-strip .os-place{padding-left:16px}
+}
+/* the strip replaces the rows "Start here / Explore / Progress ..." of the old reader on project pages */
+body.os-has-strip .osos-sub{display:none}
+@media print{#osos-strip{display:none!important}}

@@ -4,6 +4,11 @@
 (function () {
   'use strict';
   var SITE = 'https://ososcience.duckdns.org', APP = '/en/_app/', FORGE = SITE + '/git/osos/wlf-propaganda';
+  /* api/doors.json (tools/doors.py) says where this project's repository, costs and writing space are, and whether a door is grey
+     (a project under blind review shows no History or Code link: the Git pages show authors). Fallbacks keep the page working without it. */
+  var DP = null;
+  function door(id) { var r = null; if (DP) DP.doors.forEach(function (d) { if (d.id === id) r = d; }); return r; }
+  function doorOn(id) { var d = door(id); return !DP || (d && d.state === 'ok'); }
   var wide = window.matchMedia('(min-width:1280px)');
   var ADDR = /^\/(en|fa)\/case\/([\w-]+)\/?/.exec(location.pathname) || [], LANG = ADDR[1] || 'en', SLUG = ADDR[2] || '';
   var AUDS = [['plain', 'Simple'], ['standard', 'Standard'], ['expert', 'Expert']], AUD = 'plain';
@@ -173,7 +178,7 @@
       sec.appendChild(ul);
     }
     btns.forEach(function (b) { foot.appendChild(b); });
-    foot.appendChild(el('span', { 'class': 'plinks' }, [
+    if (doorOn('history')) foot.appendChild(el('span', { 'class': 'plinks' }, [
       el('a', { href: caseRepo('commits'), target: '_blank', rel: 'noopener', text: 'History' }), ' · ',
       el('a', { href: caseRepo('src'), target: '_blank', rel: 'noopener', text: 'Source' })]));
     sec.appendChild(foot);
@@ -286,7 +291,7 @@
   function links(it) {
     var b = el('div', { 'class': 'btns cpfoot' });
     b.appendChild(el('a', { href: it.site_url, text: 'Open this page on its own' }));
-    b.appendChild(el('a', { href: 'https://ososcience.duckdns.org/git/osos/' + (/^wlf-(paper|method|data)/.test(it.id) ? 'wlf-propaganda' : 'osos') + '/commits/branch/main/' + (/^wlf-(paper|method|data)/.test(it.id) ? 'paper/' + it.file.split('/').pop() : it.file), target: '_blank', rel: 'noopener', text: 'History' }));
+    if (doorOn('history')) b.appendChild(el('a', { href: (/^wlf-(paper|method|data)/.test(it.id) ? FORGE : SITE + '/git/osos/osos') + '/commits/branch/main/' + (/^wlf-(paper|method|data)/.test(it.id) ? 'paper/' + it.file.split('/').pop() : it.file), target: '_blank', rel: 'noopener', text: 'History' }));
     return b;
   }
 
@@ -300,7 +305,7 @@
     [['Paid by', f.payers.join('; ')], ['Not given yet', f.unknown + ' cost' + (f.unknown === 1 ? '' : 's') + ', never guessed']].forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
     pbody.appendChild(dl);
     pbody.appendChild(el('p', { 'class': 'ainote', text: f.estimate_note + ' Data of ' + f.generated_at.slice(0, 10) + '.' }));
-    pbody.appendChild(el('div', { 'class': 'btns' }, [el('a', { href: f.ledger_url, text: 'The full ledger of this project' }), el('a', { href: f.per_task_url, text: 'Cost per task' })]));
+    pbody.appendChild(el('div', { 'class': 'btns' }, [el('a', { href: (door('costs') && door('costs').url) || f.ledger_url, text: 'Costs of this project' }), el('a', { href: f.per_task_url, text: 'Cost per task' }), DP ? el('a', { href: DP.home, text: 'Project home' }) : null]));
   }
 
   function loadKatex() {
@@ -346,7 +351,7 @@
       Array.prototype.forEach.call(box.querySelectorAll('img'), function (m) { m.loading = 'lazy'; });
       chapterNav(box, id);
       box.appendChild(links(it));
-      if (/^wlf-paper/.test(id)) box.lastChild.appendChild(el('span', { 'class': 'edwho' }, [editorLink(it, null), ' (for the author and reviewers)']));
+      if (/^wlf-paper/.test(id) && doorOn('write')) box.lastChild.appendChild(el('span', { 'class': 'edwho' }, [editorLink(it, null)]));
       wireDoc(box, id);
       if (anchorId) setTimeout(function () { if (!paragraphIn(box, id, it, anchorId, num) && !revealAnchor(box, anchorId, true)) revealAnchor(box, 'd-' + id + '-' + anchorId); }, 30);
     }).catch(function () { box.textContent = 'The chapter could not be loaded. Open it on its own page: ' + it.site_url; });
@@ -359,7 +364,7 @@
     var marked = num && markSentence(p, num);
     revealAnchor(box, anchorId, false);
     if (!marked) p.classList.add('hit');
-    var line = el('p', { 'class': 'pfrom' }, [el('span', { text: 'From the paper, ' + (ch === 'A' ? 'appendices' : 'chapter ' + ch) + ', paragraph ' + pn }), ' · ', editorLink(it, blocks[pn], p.textContent)]);
+    var line = el('p', { 'class': 'pfrom' }, [el('span', { text: 'From the paper, ' + (ch === 'A' ? 'appendices' : 'chapter ' + ch) + ', paragraph ' + pn }), doorOn('write') ? ' · ' : null, doorOn('write') ? editorLink(it, blocks[pn], p.textContent) : null, doorOn('history') ? ' · ' : null, doorOn('history') ? historyLink(it) : null]);
     p.parentNode.insertBefore(line, p);
     pbody.scrollTop = Math.max(0, line.getBoundingClientRect().top - pbody.getBoundingClientRect().top + pbody.scrollTop - 12);
     return true;
@@ -385,11 +390,15 @@
   /* the editor opens a file by "#<file id>&p=<block>"; the block number of each paragraph is in paper-blocks.json (tools/paper_blocks.py) */
   var blocks = {};
   fetch(APP + 'paper-blocks.json').then(function (r) { return r.json(); }).then(function (j) { blocks = j; }).catch(function () {});
+  /* Git keeps the history of a file, not of one paragraph: the link opens the commits of this chapter's file */
+  function historyLink(it) {
+    return el('a', { href: FORGE + '/commits/branch/main/paper/' + (it.file ? it.file.split('/').pop() : ''), 'class': 'edlink', title: 'Git keeps the history of the chapter file; every change to this chapter, newest first', text: 'History of this chapter' });
+  }
   function editorLink(it, idx, text) {
     var f = it.file ? it.file.split('/').pop() : '';
     /* q = the paragraph's opening words: the editor finds the paragraph by its text (block numbers can differ) */
     var q = text ? text.replace(/\s+/g, ' ').trim().split(' ').slice(0, 10).join(' ') : '';
-    return el('a', { href: SITE + '/edit/#' + encodeURIComponent('WLF paper/' + f) + (idx != null ? '&p=' + idx : '') + (q ? '&q=' + encodeURIComponent(q) : ''), target: '_blank', rel: 'noopener', 'class': 'edlink', title: 'For the author and reviewers: you need a personal invite', text: 'Comment in the editor' });
+    return el('a', { href: SITE + '/edit/#' + encodeURIComponent('WLF paper/' + f) + (idx != null ? '&p=' + idx : '') + (q ? '&q=' + encodeURIComponent(q) : ''), target: '_blank', rel: 'noopener', 'class': 'edlink', title: 'Only for invited reviewers: you need a personal invite link. Everyone else can use the Say something box.', text: 'Suggest a change (invited reviewers)' });
   }
   function wireDoc(box, id) {
     box.addEventListener('click', function (e) {
@@ -501,7 +510,13 @@
     }
     spy();
   }
-  fetch(APP + 'content.json').then(function (r) { return r.json(); }).then(start).catch(function () {
+  var doorsP = fetch('/api/doors.json').then(function (r) { return r.json(); }).catch(function () { return null; });
+  fetch(APP + 'content.json').then(function (r) { return r.json(); }).then(function (d) {
+    return doorsP.then(function (dj) {
+      if (dj && SLUG && dj.projects[SLUG]) { DP = dj.projects[SLUG]; var c = door('code'); if (c && c.state === 'ok') FORGE = SITE + c.url; }
+      start(d);
+    });
+  }).catch(function () {
     $('story').textContent = 'The case could not be loaded. The same study is on the project page: /en/wlf-overview/.';
   });
 })();

@@ -99,4 +99,7 @@
   } else {
     opener(document.getElementById('raise'), document.getElementById('raisebox'), { kind: 'newproblem', part: 'new', title: true, titleLabel: 'The problem in a few words', titlePlaceholder: 'for example: I cannot find out who runs this account', textLabel: 'One or two sentences: what is the problem?', textPlaceholder: 'Say what happens and why it matters to you.', minText: 10, button: 'Send this problem' });
   }
+  /* the one Say box, aimed at the project of this problem (docs/CONNECTIONS.md H2) */
+  var sb = document.getElementById('saybox');
+  if (sb && window.OSOSsay) { sb.textContent = ''; sb.appendChild(window.OSOSsay.form({ project: sb.getAttribute('data-project'), part: sb.getAttribute('data-part') })); }
 })();

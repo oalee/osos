@@ -20,7 +20,7 @@ const PL = (p) => (p.paid_by || []);
       <p><b>Total cost so far: {eur(P.total_eur_excl_server)}</b> <span class="fin-est">estimate</span>{own ? ' for this proposal' : ''} <span class="more">· {P.tickets} tasks · server cost: <span class="fin-ng">not given yet</span></span></p>
       <p class="more">Of which the author's time {eur(P.author_eur)} ({dur(P.author_minutes)}), AI at list prices {eur(P.cost_eur)} ({usd(P.cost_usd)}, {mt(P.tokens_total)} tokens; covered by the flat subscription, not extra money spent).</p>
       <p class="more">Who paid: {P.paid_by.map((x, i) => <>{i > 0 && '; '}<b>{x.payer}</b> {eur(x.time_eur + x.ai_eur)}</>)}. <a href="/en/finances/#per-task">Per-task table</a></p>
-    </div> : own && par ? <p class="more fin-total">No cost is measured against this proposal separately yet. Its project's total so far: <b>{eur(par.total_eur_excl_server)}</b> <span class="fin-est">estimate</span> (author's time {eur(par.author_eur)}, AI at list prices {eur(par.cost_eur)}). Who paid: {par.paid_by.map((x, i) => <>{i > 0 && '; '}<b>{x.payer}</b> {eur(x.time_eur + x.ai_eur)}</>)}. <a href="/en/finances/#per-task">Per-task table</a></p> : null}
+    </div> : own && par ? <p class="more fin-total" id={'cost-' + proposal}>No cost is measured against this proposal separately yet. Its project's total so far: <b>{eur(par.total_eur_excl_server)}</b> <span class="fin-est">estimate</span> (author's time {eur(par.author_eur)}, AI at list prices {eur(par.cost_eur)}). Who paid: {par.paid_by.map((x, i) => <>{i > 0 && '; '}<b>{x.payer}</b> {eur(x.time_eur + x.ai_eur)}</>)}. <a href="/en/finances/#per-task">Per-task table</a></p> : null}
   </>);
 })() : (
 <section class="fin tc" id="per-task" aria-labelledby="per-task-h" lang="en" dir="ltr">

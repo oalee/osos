@@ -1,36 +1,112 @@
 #!/usr/bin/env python3
-"""Project addresses: make /en/<slug>/ and /fa/<slug>/ lead to each project's page for every project in
-site/map/graph.yml that has no page of its own at that address (static redirect pages).
-Usage: project_pages.py DIST   (run after the reader output is merged into DIST)."""
-import os, sys, html, yaml
+"""Project addresses and project homes (docs/CONNECTIONS.md sections 1-2).
+
+  project_pages.py DIST           /en/<slug>/ and /fa/<slug>/ for every project of site/map/graph.yml that has no page of its
+                                  own at that address become redirects: /en/<slug>/ to the project home /en/projects/<slug>/,
+                                  /fa/<slug>/ to the project's page (as before).
+  project_pages.py homes DIST     write /en/projects/<slug>/index.html for every project from DIST/api/doors.json
+                                  (run after tools/doors.py; the hook tools/build_hooks/zz-doors.sh does both).
+The home is plain HTML (works without JavaScript): head, the seven doors, connected projects, more, the Say box.
+Stdlib + PyYAML."""
+import html, json, os, sys, yaml
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPECIAL = {"qa": "questions"}   # project slugs whose page is not a project page file
+STATUS = {"active": "Active", "idea": "Idea", "proposal": "Proposal", "done": "Done"}
+E = html.escape
 
-def main(dist):
+
+def redirect_page(lang, url, title):
+    t = E(title)
+    return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{t} · OSOS</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{url}">'
+            f'<meta http-equiv="refresh" content="0; url={url}"></head>'
+            f'<body><p>Going to <a href="{url}">{t}</a>.</p></body></html>')
+
+
+def redirects(dist):
     g = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml")))
     made = []
     for p in g["projects"]:
         slug = p["slug"]
         page = p.get("page")
         tgt = SPECIAL.get(slug) or (os.path.splitext(os.path.basename(page))[0] if page else None)
-        if not tgt:
-            continue
         for lang in ("en", "fa"):
-            if not os.path.exists(f"{dist}/{lang}/{tgt}/index.html"):
-                continue
             d = f"{dist}/{lang}/{slug}"
-            if os.path.exists(f"{d}/index.html") or tgt == slug:
+            f = f"{d}/index.html"
+            url = f"/en/projects/{slug}/" if lang == "en" else (f"/{lang}/{tgt}/" if tgt else None)
+            if not url or (lang == "fa" and not os.path.exists(f"{dist}/{lang}/{tgt}/index.html")):
+                continue
+            if os.path.exists(f):
+                old = open(f, encoding="utf-8", errors="replace").read()
+                if 'http-equiv="refresh"' not in old[:2000]:
+                    continue    # a real page of its own (the project overview): keep it
+            elif tgt == slug:
                 continue
             os.makedirs(d, exist_ok=True)
-            url = f"/{lang}/{tgt}/"
-            title = html.escape(p.get("title", slug))
-            open(f"{d}/index.html", "w").write(
-                f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{title} · OSOS</title>'
-                f'<meta name="robots" content="noindex"><link rel="canonical" href="{url}">'
-                f'<meta http-equiv="refresh" content="0; url={url}"></head>'
-                f'<body><p>Going to <a href="{url}">{title}</a>.</p></body></html>')
+            open(f, "w").write(redirect_page(lang, url, p.get("title", slug)))
             made.append(f"/{lang}/{slug}/ -> {url}")
     print("project addresses:", len(made)); [print("  " + m) for m in made]
 
+
+def home_body(slug, e, all_):
+    b = []
+    b.append(f'<p class="crumb"><a href="/en/projects/">‹ Projects</a><span class="t"> › {E(e["title"])}</span></p>')
+    b.append(f'<h1>{E(e["title"])}</h1>')
+    meta = [f'<span class="pill">{E(STATUS.get(e.get("status"), e.get("status") or ""))}</span>', '<span>AI draft, not reviewed</span>']
+    if e.get("last"):
+        l = e["last"]
+        meta.append(f'<span>Last change <a href="{E(l["url"])}">{E(l["date"])}</a></span>')
+    if e.get("who"):
+        if e.get("blind"):
+            meta.append("<span>Who: " + ", ".join(E(w.get("role") or "reviewer") for w in e["who"]) + " (names hidden during blind review)</span>")
+        else:
+            meta.append("<span>Who: " + ", ".join(f'<a href="/en/people/{E(w["id"])}/">{E(w.get("name") or w["id"])}</a>' + (f' ({E(w["role"])})' if w.get("role") else "") for w in e["who"]) + "</span>")
+    b.append('<p class="meta">' + " ".join(meta) + "</p>")
+    if e.get("goal"):
+        b.append(f'<p class="goal">{E(e["goal"])}</p><button type="button" class="goalmore" aria-expanded="false">More</button>')
+    b.append('<h2 id="doors" class="sr">The seven doors</h2><ul class="doorlist">')
+    for d in e["doors"]:
+        if d["state"] == "ok":
+            b.append(f'<li><a class="door" href="{E(d["url"])}" data-door="{d["id"]}"><span class="dn">{E(d["label"])}</span><span class="df">{E(d.get("fact", ""))}</span><span class="go" aria-hidden="true">›</span></a></li>')
+        else:
+            b.append(f'<li><div class="door grey" data-door="{d["id"]}" aria-disabled="true"><span class="dn">{E(d["label"])}</span><span class="df">{E(d["reason"])}</span><span class="go"></span></div></li>')
+    b.append("</ul>")
+    b.append(f'<p class="aid2"><a href="/explore/#/map?focus={E(slug)}">See on the map</a></p>')
+    rel = e.get("related") or []
+    if rel:
+        b.append('<h2>Connected projects</h2><ul class="plain">')
+        for r in rel:
+            o = all_.get(r["project"])
+            if o:
+                b.append(f'<li>{E(r.get("label") or "related")}: <a href="{E(o["home"])}">{E(o["title"])}</a></li>')
+        b.append("</ul>")
+    more = []
+    for d in e["doors"]:
+        for a in d.get("also") or []:
+            more.append(f'<li><a href="{E(a["url"])}">{E(a["label"])}</a> <span class="muted">({E(d["label"])})</span></li>')
+    if more:
+        b.append('<h2>More</h2><ul class="plain">' + "".join(more) + "</ul>")
+    b.append(f'<h2>Say something about this project</h2><div id="saybox"><p class="ainote">A person reads every message. Writing opens when JavaScript is on.</p></div>')
+    return "\n".join(b)
+
+
+def homes(dist):
+    doors = json.load(open(os.path.join(dist, "api/doors.json"), encoding="utf-8"))
+    tpl = open(os.path.join(ROOT, "shell/project.html"), encoding="utf-8").read()
+    n = 0
+    for slug, e in doors["projects"].items():
+        d = os.path.join(dist, "en/projects", slug)
+        os.makedirs(d, exist_ok=True)
+        page = (tpl.replace("{{TITLE}}", E(e["title"])).replace("{{SLUG}}", E(slug))
+                .replace("{{DESC}}", E((e.get("goal") or "")[:200])).replace("{{BODY}}", home_body(slug, e, doors["projects"])))
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
+        n += 1
+    print("project homes:", n)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "homes":
+        homes(sys.argv[2])
+    else:
+        redirects(sys.argv[1])

@@ -21,6 +21,7 @@
 #osos-bar mark{background:#ffe38a;color:#1d1f23;border-radius:2px;padding:0 1px}
 #osos-bar .ob-head{padding:6px 10px;font-size:13px;color:var(--ob-muted);border-top:1px solid var(--ob-line)}
 #osos-bar .ob-head:first-child{border-top:0}
+#osos-bar .ob-all{border:0;background:none;color:var(--ob-accent);text-decoration:underline;font:inherit;padding:4px 2px;min-height:32px;cursor:pointer}
 .osos-sub{display:flex;gap:4px 14px;flex-wrap:wrap;padding:6px 16px;border-bottom:1px solid var(--ob-line);background:var(--ob-bg);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .osos-sub a{color:var(--ob-accent);text-decoration:none;padding:6px 2px;min-height:32px}
 .osos-sub a[aria-current]{font-weight:700;text-decoration:underline}
@@ -31,7 +32,7 @@ body>header.top{display:none!important}
   #osos-bar{padding:6px 12px;gap:6px 8px;min-height:0}
   #osos-bar .ob-search{order:5;flex:1 1 100%;max-width:none}
   #osos-bar .ob-brand{margin-right:auto}
-  #osos-bar .ob-btn{padding:6px 12px;min-height:38px}
+  #osos-bar .ob-btn{padding:6px 9px;min-height:38px;font-size:15px}
   #osos-bar .ob-results{min-width:0}
 }
 @media print{#osos-bar,.osos-sub,.osos-note{display:none!important}}

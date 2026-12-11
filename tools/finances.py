@@ -66,6 +66,37 @@ def sessions(times):
     return res
 
 
+def commit_list(repo):
+    """[(short hash, commit time)] sorted by time. Only hash and time are read: no author, no message."""
+    out = subprocess.run(["git", "-C", repo, "log", "--abbrev=7", "--format=%h %cI"], capture_output=True, text=True, timeout=60).stdout.split("\n")
+    rows = [l.split(" ", 1) for l in out if l.strip()]
+    return sorted((datetime.datetime.fromisoformat(t), h) for h, t in rows)
+
+
+def work_sessions(slug, rate):
+    """The work sessions of a project (same rule as sessions()): id, date, start, end, hours, amount (hours x rate, estimate) and
+    the commits of each. Written to api/commit-costs.json and into the project's block of api/finances.json (docs/CONNECTIONS.md K5)."""
+    repo = repo_of(slug)
+    if not os.path.isdir(os.path.join(repo, ".git")):
+        return []
+    res, cur = [], []
+    for t, h in commit_list(repo):
+        if cur and t - cur[-1][0] >= GAP:
+            res.append(cur); cur = []
+        cur.append((t, h))
+    if cur:
+        res.append(cur)
+    out, perday = [], {}
+    for sess in res:
+        hours = ((sess[-1][0] - sess[0][0]) + START).total_seconds() / 3600
+        day = sess[0][0].date().isoformat()
+        perday[day] = perday.get(day, 0) + 1
+        out.append({"id": "%s-%s-%d" % (slug, day, perday[day]), "date": day, "start": sess[0][0].isoformat(), "end": sess[-1][0].isoformat(),
+                    "hours": round(hours, 2), "amount": round(hours * rate, 2) if rate is not None else None,
+                    "commits": [h for _, h in sess]})
+    return out[::-1]    # newest first
+
+
 def day_hours(times):
     days = {}
     for s in sessions(times):
@@ -346,7 +377,8 @@ def build_json():
             for kk, b in m["by_kind"].items(): tot["by_kind"][kk]["amount"] += b["amount"]; tot["by_kind"][kk]["unknown"] += b["unknown"]
         tot["hours"] = r2(tot["hours"]); tot["amount"] = r2(tot["amount"])
         for b in tot["by_kind"].values(): b["amount"] = r2(b["amount"])
-        out.append({"slug": slug, "title": meta.get("title") or slug, "page": meta.get("page"), "lines": lines, "months": mlist, "total": tot})
+        out.append({"slug": slug, "title": meta.get("title") or slug, "page": meta.get("page"), "lines": lines, "months": mlist, "total": tot,
+                    "repo": "osos/" + slug, "sessions": work_sessions(slug, st["author_hourly_rate"])})
     return {"note": "Public finances per project (docs/DESIGN.md section 10). amount null means not given yet; money is never guessed. Hours are estimates from Git history.",
             "settings": st, "method": METHOD, "kinds": list(KINDS), "projects": out}
 
@@ -588,6 +620,25 @@ def write_tasks():
     for r in rows[:5]: print("  top: %-8s %7.2f EUR time + %7.2f EUR AI  %s" % (r["ticket"], r["author_eur"], r["cost_eur"], r["title"][:50]))
 
 
+def write_commit_costs(dist, data):
+    """api/commit-costs.json: commit -> its work session, hours and estimated cost (docs/CONNECTIONS.md K5). Estimate: the cost of a session
+    is its hours at the author's rate, shared by every commit of the session in the list, not a price per commit."""
+    projects, commits = {}, {}
+    st = data["settings"]
+    for p in data["projects"]:
+        projects[p["slug"]] = {"repo": p["repo"], "sessions": p["sessions"]}
+        for se in p["sessions"]:
+            for h in se["commits"]:
+                commits[h] = {"project": p["slug"], "session": se["id"], "date": se["date"], "hours": se["hours"], "amount": se["amount"],
+                              "commits_in_session": len(se["commits"]), "url": "/en/finances/#c-" + h}
+    out = {"generated_at": data["generated_at"], "estimate": True, "currency": st.get("currency"), "rate": st.get("author_hourly_rate"),
+           "note": "Work sessions of each project and the commits in them; hours and amount belong to the whole session (estimate, method in api/finances.json). Only hashes and times are used: no author and no message.",
+           "method": METHOD, "projects": projects, "commits": commits}
+    with open(os.path.join(dist, "api", "commit-costs.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+    print("finances: wrote %s/api/commit-costs.json (%d commits in %d sessions)" % (dist, len(commits), sum(len(v["sessions"]) for v in projects.values())))
+
+
 def main(argv):
     if argv and argv[0] == "hours":
         return write_hours()
@@ -616,6 +667,7 @@ def main(argv):
     os.makedirs(os.path.join(dist, "api"), exist_ok=True)
     with open(os.path.join(dist, "api", "finances.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
+    write_commit_costs(dist, data)
     print("finances: wrote %s/api/finances.json (%d projects)" % (dist, len(data["projects"])))
 
 
