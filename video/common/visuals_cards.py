@@ -1,6 +1,7 @@
 """Generic cards for the OSOS explainer series: one heading, one simple diagram or only words. Static slides, text and CSS only.
-Visual idea syntax in the script: "flow: a > b > c" ("|" stacks boxes in one step), "chips: a | b | c"."""
-import html
+Visual idea syntax in the script: "flow: a > b > c" ("|" stacks boxes in one step), "chips: a | b | c",
+"shot: <file in video/shots/>" (a real screenshot of a part of OSOS, shown large; the title is smaller on that card)."""
+import base64, html, os
 CSS = """
 *{box-sizing:border-box;margin:0}
 body{width:1280px;height:720px;overflow:hidden;font-family:'DejaVu Sans','Noto Sans',sans-serif;color:#1d2433;background:linear-gradient(135deg,#f7f4ee,#e9eef5);position:relative}
@@ -13,7 +14,11 @@ body{width:1280px;height:720px;overflow:hidden;font-family:'DejaVu Sans','Noto S
 .box.s span{background:#fff;border:3px solid #2b5cab;border-radius:16px;padding:14px 26px}
 .arrow{font-size:52px;color:#6b7690}
 .chip{background:#fff;border:3px solid #2b5cab;color:#2b5cab;border-radius:40px;padding:14px 30px;font-size:34px;font-weight:600}
+body.shot .title{top:56px;font-size:38px}
+body.shot .stage{top:116px;bottom:175px}
+.shotimg{max-width:100%;max-height:100%;border:3px solid #2b5cab;border-radius:10px;box-shadow:0 6px 24px rgba(30,40,70,.25);background:#fff}
 """
+SHOTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "shots")
 def stage(v):
     kind, _, rest = v.partition(":"); rest = rest.strip()
     if kind == "flow":
@@ -25,9 +30,13 @@ def stage(v):
         return '<div class="arrow">&rarr;</div>'.join(parts)
     if kind == "chips":
         return "".join(f'<span class="chip">{html.escape(x.strip())}</span>' for x in rest.split("|"))
+    if kind == "shot":
+        data = base64.b64encode(open(os.path.join(SHOTS, os.path.basename(rest)), "rb").read()).decode()
+        return f'<img class="shotimg" alt="" src="data:image/png;base64,{data}">'
     return ""
 def scene_html(sc, dur, animated, total=None):
-    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
+    cls = ' class="shot"' if sc["visual"].startswith("shot:") else ""
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body{cls}>'
             f'<div class="tag">OSOS</div><div class="title">{html.escape(sc["onscreen"])}</div><div class="stage">{stage(sc["visual"])}</div>'
             f'<div class="foot">AI draft, not yet listened to by a person</div></body></html>')
 
