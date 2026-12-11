@@ -1,6 +1,7 @@
 # The case script for the second OSOS case (docs/PLAN-2026-12-11.md stream B). AI draft, not reviewed by a person.
 # Sources only: the taiwan-*.md project pages (each number is checked against the page it links to, and those pages
 # cite the original source). No paper, no video yet: those parts are left out on purpose.
+# UNCONFIRMED at the original source (paper behind a 403): 5,000-signature rule and 38.5% (a summary, Faunalytics, states them). Only 262 confirmed in the paper's abstract.
 # Links in text: [words](src:taiwan-join) = the number appears on that project page; [words](finances:<project>) = ledger total.
 project: taiwan-digital-democracy
 question: "Can ordinary people really shape what a government decides?"
@@ -21,7 +22,7 @@ parts:
     text: >-
       Three tools, other people's work.
     findings:
-      - 'Join, the petition site: of [262](src:taiwan-join) petitions that passed 5,000 signatures, [38.5%](src:taiwan-join) led to a policy change (Chen 2026).'
+      - 'Join, the petition site: of [262](src:taiwan-join) petitions that passed 5,000 signatures, [38.5%](src:taiwan-join) led to a policy change (Chen 2026; only 262 confirmed at the paper, the rest unconfirmed).'
       - 'Open mask data in 2020, updated every [3](src:taiwan-mask-map) minutes: volunteers and firms built [134](src:taiwan-mask-map) apps, as counted by the government.'
       - 'A 2024 online assembly: [447](src:taiwan-alignment-assemblies) people, invited by random text message, met online. [85%](src:taiwan-alignment-assemblies) said big platforms should do more to regulate themselves.'
 

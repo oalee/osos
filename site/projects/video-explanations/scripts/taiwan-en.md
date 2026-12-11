@@ -16,7 +16,7 @@ built_from:
 
 # Can people shape what a government decides? Taiwan's answer
 
-**AI draft.** Written by an AI only from the pages listed above, nothing added from outside. A person must check every claim against the sources before this video is published. Every number was checked by a second AI pass against the cited source; anything not confirmed was cut.
+**AI draft.** Written by an AI only from the pages listed above, nothing added from outside. A person must check every claim against the sources before this video is published. Every number was checked by a second AI pass at its original source. NOT CONFIRMED at the original (paper not reachable): scene 3, the 5,000 signatures and the 38 percent; they come from a published summary of the study. A person must check these before publishing.
 
 ## Scene 1: A familiar feeling
 - **Narration:** You give your view online, and nothing happens. Many governments ask for opinions and then ignore them. Since 2014, Taiwan has tried the opposite: ways for citizens to shape decisions, with rules that make officials answer in public. What did it learn, and what could an open science platform borrow?
