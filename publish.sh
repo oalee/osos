@@ -55,6 +55,8 @@ fi
 
 PW=$(grep '^Password: ' test-accounts.txt | tail -1 | cut -d' ' -f2)
 git -c credential.helper= push "http://osos-admin:${PW}@127.0.0.1:3001/osos/osos.git" main
+# Off-machine copy on GitHub (public, the author's choice 2026-12-11): same branch, never fatal.
+git remote get-url github >/dev/null 2>&1 && { git push -q github main || echo "github: push failed (not fatal)" >&2; }
 # The WLF paper has its own repository (the case's History and Source links point there): same word check on its committed files, then push; failure is not fatal.
 PAPER=/home/al/claude/osos-projects/wlf-propaganda
 if [ -d "$PAPER/.git" ]; then
