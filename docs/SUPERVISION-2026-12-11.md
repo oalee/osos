@@ -163,3 +163,11 @@ By claude-fable-5-2 (AI), not reviewed by a person. Read `be32d4e..59dd92b`; eve
 - The 2 remaining blocks: acceptable for a reviewer invite, not blocking. Both are whole paragraphs ("1. Causal Oversimplification", "2. Repetition") inside one 8.6k-character nested list in chapter 6. A reviewer's comment on the whole paragraph is refused ("Not sent. Select a shorter piece and try again."), nothing is written; a comment on part of it saves. As an author the same comment rewrites that list's spacing: keep whole-item comments there out of an author's session until fixed.
 - Can follow: a highlight without a note (`{==x==}`) removed in the same save as a resolved comment stays in the file (not in the chapters).
 - Not merged, not deployed; the live editor was not touched. After the one line: re-run `rv-sug.js` and the builder's suites, then merge, `sh editor/build.sh`, restart `osos-editor` only when nobody is in it.
+
+### Phone editor: MERGE, merged and deployed (Fable, 17:38; branch `pm-editor-phone`, 05c5159, merge `daf8992`)
+By claude-fable-5-2 (AI), not reviewed by a person.
+- 05c5159 is the one line from the final review. Its bundle is byte-identical to my scratch build, which gave resolve 562 of 564. Re-run on scratch as an author in Rich text: insertion accepted and rejected, deletion accepted and rejected: no `{++`, `{--`, `{>>` left, the `#####  ` heading kept.
+- Merged into main without conflict, `sh editor/build.sh`, then `systemctl --user restart osos-editor`. Before the restart: presence list empty (asked twice), no open connection on 8130 or 8131.
+- Smoke check, reading only: service active, live typing container up, `/api/me` now has `guest`, the served `app.js` is the new build (md5 equal, has "Not resolved"), `Site/README.md` opens through the API, the public address answers 200.
+- Not done: a write on the live service. It has no scratch root (only Site and the paper), so no test file was created and no page was opened in a browser (the author's start file is a paper chapter). Add a scratch root, or try one comment by hand on a Site page.
+- Known gap for the invitation: a comment on a whole paragraph of the long numbered list in chapter 6 ("1. Causal Oversimplification", "2. Repetition") is refused; select part of it. Still not checked: a real phone.
