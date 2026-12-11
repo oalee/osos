@@ -1,0 +1,16 @@
+# Real use by real people: the only source of "used" in the vision metric (tools/vision_score.py, docs/CRITIQUE-2026-12-11-B.md section 4).
+# One row = one person, who is not the author and not an AI agent, used one thing once, and somebody saw it or the system recorded it.
+#
+# Rules (the script enforces the first four and reports every row it refused, with the reason):
+#   1. `person` is a pseudonym, never a real name (the repository is public). The author, agents, tests and simulated guests do not count.
+#   2. `evidence` is a file in this repository, committed, that describes the session: what the person did, in her own words where possible.
+#      No personal data in it. A link to a chat or a memory is not evidence.
+#   3. `need` is an id in site/map/vision.yml (N-..). `date` is YYYY-MM-DD and not in the future.
+#   4. The same person counts once per need.
+#   5. Only a person adds a row. An agent may prepare the evidence file from a person's notes, and must say so in `recorded_by`.
+#      An agent never adds a row for a session it did not get from a person in writing.
+#
+# Example (not counted: it is a comment):
+#   - {need: N-28, person: "Brave Heron", date: "2026-12-14", did: "read the case on her phone, said the finding in her own words",
+#      evidence: "docs/trials/phone-test-2026-12-14.md", recorded_by: "the author"}
+rows: []

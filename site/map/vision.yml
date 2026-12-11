@@ -1,0 +1,99 @@
+# The vision metric: how close OSOS is to its vision (docs/CRITIQUE-2026-12-11-B.md section 4). Read by tools/vision_score.py,
+# which writes api/vision.json at every build (tools/build_hooks/vision.sh). By claude-fable-5-2 (AI), 2026-12-11. Not reviewed by a person.
+#
+# What is fixed here: the NEEDS (what the vision says a person must be able to do) and the FOUNDATIONS (what each infrastructure
+# must stand on). The score is counted over this list, never over the feature list, so nobody raises it by deleting an unbuilt
+# feature or by adding easy ones. A change to this file changes `definition` in api/vision.json, and Git shows who changed it.
+#
+# A need has: id; text; infrastructure (an id in site/map/infrastructures.yml); schools (topic ids of the five schools);
+#   stage (idea | planned | partial | preview | built), the state today for a person who is not the author;
+#   feature (optional: ids in site/map/features.yml or docs/FEATURES.md; when features.yml carries that id, its status wins);
+#   where (optional: a path of the built site; a need said to be built whose path is missing from the build counts as partial).
+# Real use comes only from site/map/usage.yml. Nothing in this file can say that a person used something.
+version: 1
+weights: {foundations: 0.25, needs: 0.75}
+# Credit of one need. Built and unused stops at 0.4. One real person lifts it to 0.7, three different people to 1.0.
+credit: {idea: 0.0, planned: 0.05, partial: 0.2, preview: 0.3, built: 0.4, used_once: 0.7, used_three: 1.0, used_unfinished: 0.5}
+# Names that never count as a real person other than the author (compared in lower case; a name that starts with one of
+# `not_people_prefixes` is an agent, a test or a simulation). The author's pseudonym is also read from data/profile.yml.
+not_people: [maintainer, "osos maintainer", author, "the author", al, guest, anonymous]
+not_people_prefixes: [claude, fable, sonnet, opus, haiku, agent, ai-, test, sim, night-, stream-, bot, demo]
+# Supported Forgejo major versions on 2026-12-11 (codeberg.org/forgejo/forgejo releases: v15 long-term support, v17 stable).
+# The running version is recorded by deploy/backup.sh in deploy/backup/status.yml, so the build needs no network.
+forge: {supported_majors: [15, 17], checked: "2026-12-11", source: "https://codeberg.org/forgejo/forgejo/releases"}
+
+# Foundations. One foundation may hold up several infrastructures. `check` is computed from files in this repository:
+#   real_people N        N different real people in site/map/usage.yml on needs of that infrastructure
+#   backup_offmachine    deploy/backup/status.yml: last_run not older than 3 days, offmachine: true
+#   restore_tested       deploy/backup/status.yml: restore_test.ok true, not older than 35 days
+#   forge_supported      deploy/backup/status.yml: forge_version major is in forge.supported_majors
+#   signed PATH          the file exists and has a line "Signed off by a person: <name>, <YYYY-MM-DD>" (an agent never writes that line)
+#   yaml_true PATH KEY   the YAML file has KEY: true
+#   people N             N profile files in site/people/
+#   approved N           N deliverables approved by a person who is not their deliverer and not in not_people
+#   file PATH            the file exists
+foundations:
+  - {id: first-person, text: "A real person other than the author has used it", check: "real_people 1",
+     for: [software, ai, social, forum, collaborative-problem-solving, educational, democratic]}
+  - {id: backup-offmachine, text: "A daily backup of the Git host, the editor and the private queues leaves the machine", check: backup_offmachine,
+     for: [software, collaborative-problem-solving]}
+  - {id: restore-tested, text: "A backup was restored once as a test, this month", check: restore_tested, for: [software, collaborative-problem-solving]}
+  - {id: forge-supported, text: "The Git host runs a version that still gets security fixes", check: forge_supported, for: [software, collaborative-problem-solving, social]}
+  - {id: threat-model, text: "A written threat model, signed off by the author, before any write path opens", check: "signed docs/THREAT-MODEL.md",
+     for: [social, forum, collaborative-problem-solving, democratic]}
+  - {id: open-write-path, text: "One way to write (a reply or a message) is open on the live site, read by a person before it shows", check: "yaml_true site/chipin.yml live",
+     for: [forum, collaborative-problem-solving, democratic, social]}
+  - {id: second-profile, text: "A second person has a public page", check: "people 2", for: [social, democratic]}
+  - {id: person-check-ledger, text: "A record of which pages a person checked, shown on the page", check: "file site/map/reviews.yml", for: [ai, educational]}
+  - {id: provenance-all, text: "Every project folder says which model wrote what", check: provenance_all, for: [ai]}
+  - {id: verified-delivery, text: "One deliverable approved by a person who did not deliver it", check: "approved 1", for: [collaborative-problem-solving, democratic]}
+  - {id: governance, text: "Who decides, and how that can be changed, is written and signed off", check: "signed site/governance.md", for: [democratic]}
+  - {id: conduct, text: "Rules for what may be posted exist", check: "file site/code-of-conduct.md", for: [forum]}
+
+needs:
+  # software
+  - {id: N-01, infrastructure: software, schools: [infrastructure-school], stage: built, feature: [F8], text: "Every project's files and full history are public in Git"}
+  - {id: N-02, infrastructure: software, schools: [infrastructure-school], stage: built, feature: [F36], where: "api/graph.json", text: "The public data can be read by a program"}
+  - {id: N-03, infrastructure: software, schools: [infrastructure-school, pragmatic-school], stage: partial, feature: [F17, F18, F19], text: "A person starts a project without a terminal"}
+  - {id: N-04, infrastructure: software, schools: [infrastructure-school], stage: built, feature: [F40], where: "versions/index.html", text: "Earlier versions of the whole site can be opened"}
+  - {id: N-05, infrastructure: software, schools: [infrastructure-school], stage: idea, feature: [F15], text: "One account works for the Git host, the editor and the idea bank"}
+  - {id: N-06, infrastructure: software, schools: [infrastructure-school, pragmatic-school], stage: planned, text: "Another team runs the platform or the workbench from its own copy"}
+  # ai
+  - {id: N-07, infrastructure: ai, schools: [infrastructure-school], stage: built, feature: [F38], where: "en/provenance/index.html", text: "Every AI-made part names the model and the instruction"}
+  - {id: N-08, infrastructure: ai, schools: [public-school], stage: partial, feature: [F41], text: "A page becomes 'checked by a person' through a recorded act, shown on the page"}
+  - {id: N-09, infrastructure: ai, schools: [public-school], stage: partial, feature: [F4], text: "AI narrates an explanation as a video that people learn from"}
+  - {id: N-10, infrastructure: ai, schools: [public-school, democratic-school], stage: partial, feature: [F31], text: "AI translation is checked by a native speaker before it is called ready"}
+  - {id: N-11, infrastructure: ai, schools: [measurement-school], stage: built, feature: [F37], where: "en/finances/index.html", text: "What the AI work cost is public, per project and per task"}
+  - {id: N-12, infrastructure: ai, schools: [infrastructure-school], stage: preview, feature: [F32], text: "A person steers the agents from one workbench without reading logs"}
+  # social
+  - {id: N-13, infrastructure: social, schools: [public-school], stage: partial, text: "Each person has a public page under the name she chose"}
+  - {id: N-14, infrastructure: social, schools: [public-school], stage: idea, text: "A person follows a project or a person and sees what changed"}
+  - {id: N-15, infrastructure: social, schools: [public-school], stage: idea, text: "Short posts and short videos reach people where they already are"}
+  - {id: N-16, infrastructure: social, schools: [measurement-school], stage: partial, text: "Credit is visible: who did what, counted from the record and not from likes"}
+  # forum
+  - {id: N-17, infrastructure: forum, schools: [public-school], stage: partial, feature: [F10], text: "A visitor writes to the author from any page and is told what happens next"}
+  - {id: N-18, infrastructure: forum, schools: [pragmatic-school], stage: preview, feature: [F12], text: "A person replies on any record under a random name; it shows after a person read it"}
+  - {id: N-19, infrastructure: forum, schools: [pragmatic-school, public-school], stage: idea, text: "People ask, answer and criticise in public threads under a topic"}
+  - {id: N-20, infrastructure: forum, schools: [pragmatic-school], stage: built, feature: [F13, F30], text: "A reviewer comments on a paragraph of a paper without her name shown"}
+  - {id: N-21, infrastructure: forum, schools: [public-school], stage: partial, feature: [F11], text: "Every message gets the owner's answer, in one of four words, by a date"}
+  # collaborative problem-solving
+  - {id: N-22, infrastructure: collaborative-problem-solving, schools: [public-school], stage: partial, feature: [F11], text: "A person raises a problem and others say that they share it"}
+  - {id: N-23, infrastructure: collaborative-problem-solving, schools: [pragmatic-school], stage: partial, feature: [F21], text: "A proposal names the problem it answers"}
+  - {id: N-24, infrastructure: collaborative-problem-solving, schools: [pragmatic-school, measurement-school], stage: partial, feature: [F23, F24], text: "Funding is public and a funder can commit to a proposal"}
+  - {id: N-25, infrastructure: collaborative-problem-solving, schools: [pragmatic-school], stage: built, feature: [F25, F26], where: "api/deliverables.json", text: "Each deliverable shows its state, its evidence and how to test it"}
+  - {id: N-26, infrastructure: collaborative-problem-solving, schools: [pragmatic-school], stage: partial, feature: [F27, F28], text: "A person who did not deliver the work tries it and approves it or sends it back"}
+  - {id: N-27, infrastructure: collaborative-problem-solving, schools: [pragmatic-school], stage: built, feature: [F29], text: "People write one paper together, on a phone or a desktop"}
+  # educational
+  - {id: N-28, infrastructure: educational, schools: [public-school], stage: built, feature: [F2], text: "One study is explained so that a person with no background can say what was found and how we know"}
+  - {id: N-29, infrastructure: educational, schools: [public-school], stage: partial, feature: [F1, F5], text: "The same subject can be read at the level the reader chooses"}
+  - {id: N-30, infrastructure: educational, schools: [public-school], stage: partial, feature: [F4], text: "An explanation can be watched and heard, with captions"}
+  - {id: N-31, infrastructure: educational, schools: [democratic-school, public-school], stage: planned, feature: [F6], text: "A person learns any topic together with what she needs to know first"}
+  - {id: N-32, infrastructure: educational, schools: [democratic-school], stage: partial, feature: [F31], text: "The whole path works in Farsi, right to left, checked by a native speaker"}
+  - {id: N-33, infrastructure: educational, schools: [measurement-school, public-school], stage: planned, text: "Understanding is tested: a reader says what she understood and that is recorded"}
+  - {id: N-34, infrastructure: educational, schools: [democratic-school], stage: built, feature: [F7], text: "The paper itself is free to read, on a phone"}
+  # democratic
+  - {id: N-35, infrastructure: democratic, schools: [democratic-school], stage: built, feature: [F39], where: "en/decisions/index.html", text: "Every decision and its reason is public, and so is what was dropped"}
+  - {id: N-36, infrastructure: democratic, schools: [public-school], stage: idea, feature: [F14], text: "The people who use the platform decide together about it and about shared problems"}
+  - {id: N-37, infrastructure: democratic, schools: [public-school], stage: partial, feature: [F11, F22], text: "Anyone can see what became of a problem, a proposal or a comment"}
+  - {id: N-38, infrastructure: democratic, schools: [pragmatic-school, measurement-school], stage: planned, text: "A decision names the research it rests on, and that research becomes part of the knowledge tree"}
+  - {id: N-39, infrastructure: democratic, schools: [democratic-school], stage: idea, text: "Who decides, and how to change that, is written down and agreed"}
