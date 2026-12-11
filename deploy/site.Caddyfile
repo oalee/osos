@@ -40,6 +40,14 @@ http://:{$SITE_PORT:8091} {
 		}
 	}
 
+	# message box of the PREVIEW only: deploy/run-site.sh PREVIEW=1 sets SAY_PREVIEW=1 and forwards /say to a scratch service
+	# (say/server.py with its own empty queue, deploy/run-preview-say.sh). Without SAY_PREVIEW (the live site) this matches nothing:
+	# /say stays closed there.
+	@say expression `"{$SAY_PREVIEW:0}" == "1" && path('/say', '/say/')`
+	handle @say {
+		reverse_proxy 127.0.0.1:{$SAY_PORT:8141}
+	}
+
 	# read-only MCP server (osos-mcp, 127.0.0.1:8093); it applies its own rate limit per client address
 	handle @mcp {
 		reverse_proxy 127.0.0.1:8093 {

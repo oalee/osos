@@ -10,15 +10,30 @@
 # http://127.0.0.1:8094 (local only). The live site changes only when ./publish.sh runs tools/promote_staging.sh
 # (privacy gate, commit and push first). A failing build hook makes this script exit 1 and no staging marker is written,
 # so a broken staging is never promoted.
+#
+#   ./build-sites.sh                full build. It is written to staging.new and swapped over staging at the very end (one atomic
+#                                   exchange), so the preview is never empty or half-built; a failed build leaves staging as it was.
+#   ./build-sites.sh --only shell   fast path (about 30 s): only steps 5b-5d, the build hooks (case, problem, project, doors parts),
+#                                   the top bar and the version bar, in place on the existing staging. Refuses when staging has no
+#                                   complete base build (.base-ok, written by every full build). A failed hook removes .build-ok.
+# OSOS_STAGING=<folder inside this repository, e.g. site/_build/n4-test>: build into/swap that folder instead of site/_build/staging
+#   (for tests; the reader step mounts only the repository; no containers are started).
 # FORGE_BASE: public base of the read-only Git record used in "history" links (default below).
 set -e
 # one build at a time: tools/build_version.sh takes the same lock (waits until the other one is done)
 OSOS_BUILD_LOCK="${OSOS_BUILD_LOCK:-$(cd "$(dirname "$0")" && pwd)/site/_build/build.lock}"
 if [ -z "$OSOS_LOCKED" ]; then mkdir -p "$(dirname "$OSOS_BUILD_LOCK")"; OSOS_LOCKED=1 exec flock "$OSOS_BUILD_LOCK" "$0" "$@"; fi
 ROOT="$(cd "$(dirname "$0")" && pwd)"
+ONLY=""
+case "${1:-}" in
+  "") ;;
+  --only) ONLY="${2:-}"; [ "$ONLY" = shell ] || { echo "usage: build-sites.sh [--only shell]" >&2; exit 2; } ;;
+  *) echo "usage: build-sites.sh [--only shell]" >&2; exit 2 ;;
+esac
 export FORGE_BASE="${FORGE_BASE:-https://ososcience.duckdns.org/git}"
 export SITE_URL="${SITE_URL:-https://ososcience.duckdns.org}"   # public origin (hreflang, sitemaps, cross-language links)
-STAGE="$ROOT/site/_build/staging"
+FINAL="${OSOS_STAGING:-$ROOT/site/_build/staging}"   # what the preview serves
+if [ -n "$ONLY" ]; then STAGE="$FINAL"; else STAGE="$FINAL.new"; fi   # a full build never touches FINAL until the swap at the end
 DIST="$STAGE/html"                 # build target (never the live folder site/_build/html, which is a symlink managed by tools/promote_staging.sh)
 VARIANTS="$STAGE/variants"
 WORK="$ROOT/site/_build/work"
@@ -30,6 +45,13 @@ myst() { # work-tree base-url
   sg docker -c "docker run --rm --sysctl net.ipv6.conf.all.disable_ipv6=1 --user 1000:1000 -e HOME=/tmp -e npm_config_cache=/tmp/.npm -e BASE_URL=$2 -v $1:/site -w /site node:22-slim npx -y mystmd build --html"
 }
 
+if [ -n "$ONLY" ]; then
+  # fast path: needs a complete base build in staging
+  [ -f "$STAGE/.base-ok" ] && [ -f "$DIST/en/about-osos/index.html" ] && [ -f "$DIST/en/_app/content.json" ] && [ -f "$DIST/explore/index.html" ] && [ -d "$DIST/_reader" ] || {
+    echo "build-sites --only shell: $STAGE has no complete base build (.base-ok); run ./build-sites.sh once without --only." >&2; exit 1; }
+  rm -f "$STAGE/.build-ok"      # until this run has finished, staging must not be promoted
+  rsync -a --delete --exclude _build /home/al/claude/osos-projects/wlf-propaganda/paper/ "$ROOT/site/projects/wlf-propaganda/"   # case.yml etc. (step 1)
+else
 # 0. tooling image (cached after the first run)
 sg docker -c "docker build -q -t osos-i18n $ROOT/i18n" >/dev/null
 
@@ -102,6 +124,7 @@ mkdir -p "$DIST/provenance-files" "$DIST/learn"
 cp -r "$ROOT/assets" "$DIST/assets"
 cp -r "$ROOT/provenance/." "$DIST/provenance-files/"
 cp -r "$ROOT/learn/." "$DIST/learn/"
+fi   # end of the base build (skipped by --only shell)
 
 # 5b. UX variants for side-by-side comparison (/variants/a|b|c/ and /variants/history/...)
 "$ROOT/variants/build.sh" "$VARIANTS" || echo "variants build failed (non-fatal)"
@@ -112,8 +135,10 @@ mkdir -p "$VARIANTS/video" && cp "$ROOT"/video/out/*.mp4 "$ROOT"/video/out/*.vtt
 # 5d. the site shell (shell/, was variant A) is the home of /en/: the old reader home moves to /en/about-osos/ (/en/about/ stays the governance page);
 #     the shell app lives in /en/_app/ with its content (variants/build.sh wrote content.json + src/); history of ideas under /en/history/
 mkdir -p "$DIST/en/about-osos" "$DIST/en/_app"
+if [ -z "$ONLY" ]; then   # (on the fast path the move was done by the base build)
 mv "$DIST/en/index.html" "$DIST/en/about-osos/index.html"
 sed -i "s|rel=\"canonical\" href=\"$SITE_URL/en/\"|rel=\"canonical\" href=\"$SITE_URL/en/about-osos/\"|" "$DIST/en/about-osos/index.html"
+fi
 cp "$ROOT/shell/index.html" "$DIST/en/index.html"
 cp "$ROOT/shell/shell.js" "$ROOT/shell/shell.css" "$ROOT/shell/case.js" "$ROOT/shell/say.js" "$DIST/en/_app/"
 # the case page (docs/CORE-EXPERIENCE.md T2): story from site/projects/wlf-propaganda/case.yml via content.json
@@ -146,9 +171,26 @@ if [ -n "$HOOK_FAILS" ]; then
   exit 1
 fi
 date -u +%Y-%m-%dT%H:%M:%SZ > "$STAGE/.build-ok"   # tools/promote_staging.sh refuses a staging without this marker
+if [ -z "$ONLY" ]; then
+  date -u +%Y-%m-%dT%H:%M:%SZ > "$STAGE/.base-ok"  # a complete base build: --only shell may reuse it
+  # swap: staging.new and staging change places in one atomic exchange (renameat2 RENAME_EXCHANGE); the old build is deleted afterwards
+  if [ -d "$FINAL" ]; then
+    python3 - "$STAGE" "$FINAL" <<'PY'
+import ctypes, os, sys
+libc = ctypes.CDLL(None, use_errno=True)
+if libc.renameat2(-100, sys.argv[1].encode(), -100, sys.argv[2].encode(), 2) != 0:   # AT_FDCWD, RENAME_EXCHANGE
+    e = ctypes.get_errno(); sys.exit("build: swap failed: " + os.strerror(e))
+PY
+    rm -rf "$STAGE"
+  else mv "$STAGE" "$FINAL"; fi
+fi
 
 # 8. site servers: make sure the live one runs (it is NOT restarted or changed here) and start the local staging preview
+if [ -n "$OSOS_STAGING" ]; then echo "Built into $FINAL (OSOS_STAGING set: no containers started)"; exit 0; fi
 sg docker -c "docker start osos-site" >/dev/null 2>&1 || "$ROOT/deploy/run-site.sh"
-sg docker -c "docker start osos-site-preview" >/dev/null 2>&1 || PREVIEW=1 "$ROOT/deploy/run-site.sh" >/dev/null   # osos-site-preview
+# osos-site-preview: (re)created when missing or when it was made before the scratch message box existed (no SAY_PREVIEW=1 in its environment)
+if sg docker -c "docker inspect -f '{{.Config.Env}}' osos-site-preview" 2>/dev/null | grep -q "SAY_PREVIEW=1"; then sg docker -c "docker start osos-site-preview" >/dev/null 2>&1 || true
+else PREVIEW=1 "$ROOT/deploy/run-site.sh" >/dev/null; fi
+"$ROOT/deploy/run-preview-say.sh" >/dev/null || echo "preview message box not started (non-fatal)"   # scratch /say for the preview only
 sg docker -c "docker start osos-mcp" >/dev/null 2>&1 || true   # MCP server (deploy/run-mcp.sh); reads the live folder
 echo "Staging built: preview at http://127.0.0.1:8094  (the live site is unchanged; only ./publish.sh goes live)"
