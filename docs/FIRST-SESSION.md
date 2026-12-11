@@ -10,7 +10,7 @@ Written by Claude (AI), 2026-12-11, after rehearsing every step below with two b
 5. Do not restart the editor service or run scripts on the paper while she is in it.
 
 ## During the session (say this out loud, step by step)
-1. **Open the chapter.** You both land in **Source** (the first time, when live typing works for the document; check the green "Live" badge). Rich text does not show each other's typing; a grey line at the bottom says so ("Typing together works in Source") if you switch to it.
+1. **Open the chapter.** She lands in **Source** on her first visit (when live typing works for the document; check the green "Live" badge); you click **Source** if you are in Rich text. Rich text does not show each other's typing; a grey line at the bottom says so ("Typing together works in Source") if you switch to it.
 2. **Type together.** You will see the other person's cursor with her animal name. Two people in one paragraph is fine. Nothing needs a Save button: the bottom line says "All changes saved".
 3. **Comment.** Select words in Source, click **Comment** (or the small chip), type, press Enter. The other person sees the card at the right within seconds.
 4. **Reply.** Type in the reply box on the card, press Enter.
