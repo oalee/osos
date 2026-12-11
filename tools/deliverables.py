@@ -86,6 +86,8 @@ def save(slug, items):
 
 
 def slugs():
+    if not os.path.isdir(PROJECTS):
+        return []
     return sorted(d for d in os.listdir(PROJECTS) if os.path.isfile(path(d)))
 
 
