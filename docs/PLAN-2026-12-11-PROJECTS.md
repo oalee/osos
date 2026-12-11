@@ -1,25 +1,20 @@
 # Plan 2026-12-11 (pm): /en/projects/ becomes a finder, not a list; one cost number everywhere
 
-Spec by claude-fable-5-2 (AI) as product lead. Not built. Source, the author on 2026-12-11: "projects page doesn't
-make sense, it's not scalable, bruh". Follows VISION 4.5 (no global numbers), VISION 5 (lifecycle), DESIGN 7
-("projects are found, not listed") and DESIGN 11a (the project package). **[decided]** = the author can overrule.
+Spec by claude-fable-5-2 (AI). Not built. Source, the author on 2026-12-11: "projects page doesn't make sense, it's
+not scalable, bruh". Follows VISION 4.5 and 5, DESIGN 7 and 11a. **[decided]** = the author can overrule.
 
 ## 1. Diagnosis
 
-1. `site/projects.md` is a hand-typed list. It grows by one line per project, so it is wrong at 200 and useless
-   at 2,000. The ten Taiwan parts and the Farsi videos sit beside whole projects, although the graph already says
-   `nested_in` for all ten.
-2. A row says nothing a visitor can act on: not which problem the project answers, not where it stands, not what
-   it needs. The lifecycle of VISION 5 is invisible.
-3. The reader treats the list as if it were a project: label "Project · active" (the page is bound to graph item
-   `qa`), "Changes (9)", map, timeline and discuss widgets. All of it describes the list, not a project.
-4. Three navigation rows before the title: the top bar, the old section row, the Explore sub-row.
-5. A second finder exists at `/explore/#/projects`, with a topic sidebar. Two places, neither is the entry.
+1. `site/projects.md` is a hand-typed list, one line per project: wrong at 200, useless at 2,000. Parts sit beside
+   whole projects although the graph says `nested_in` for all ten. A row says nothing to act on (which problem,
+   which state, what it needs), so the lifecycle of VISION 5 is invisible.
+2. The reader treats the list as a project (it is bound to graph item `qa`): "Project · active", "Changes (9)", map,
+   timeline and discuss widgets. Three navigation rows stand before the title.
+3. A second finder exists at `/explore/#/projects`, with a topic sidebar. Two places, neither is the entry.
 
 ## 2. What /en/projects/ becomes
 
-**One page, generated, the same structure at every size.** Nothing on it is typed by hand and it never shows
-more than ten project rows at once. Top to bottom:
+**One generated page, the same structure at every size**, never more than ten project rows at once:
 
 1. **Title and one sentence.** "Projects" / "Every project here answers a problem or a requirement with a
    proposal, delivers something you can try, and is checked by a person."
@@ -34,8 +29,8 @@ more than ten project rows at once. Top to bottom:
    - **By topic.** The top-level topics of the graph as links (they exist: natural sciences, social sciences,
      ...). A topic with more than thirty projects shows its narrower topics first.
 4. **Rows** (block title depends on state, see the table). Ten rows, then "Ten more".
-5. One status line: "Made from the project records. The records are AI drafts, not yet reviewed by a person."
-   Then "Have an idea? Start a project" (existing page).
+5. One status line, "Made from the project records, which are AI drafts not yet reviewed by a person", and
+   "Have an idea? Start a project".
 
 | Size | Block 3 | Block 4 by default | Search |
 |---|---|---|---|
@@ -43,9 +38,9 @@ more than ten project rows at once. Top to bottom:
 | 2,000 | seven most active problems, lifecycle links, topics with narrower topics | "Near <the project you last opened>" (its graph neighbours: same problem, depends-on, supports); first visit: "Changed lately" | pagefind with filters |
 | 2,000,000 | the same; every way in must be combined with a topic or a word before rows show | the same neighbourhood block; no "Changed lately" for first visits, the three ways in stand alone | pagefind, one index per top-level topic, merged in the browser (`mergeIndex`); still static files |
 
-**[decided]** The default block is one rule, not three designs: top-level projects sorted by last change, ten at
-a time, replaced by the neighbourhood of the last opened project (kept in `localStorage`, no account) once more
-than ten top-level projects exist. The 2,000,000 column is a design limit to respect now, not something to build.
+**[decided]** The default block is one rule: top-level projects by last change, ten at a time, replaced by the
+neighbourhood of the last opened project (`localStorage`, no account) once more than ten top-level projects exist.
+The 2,000,000 column is a limit to respect now, not something to build.
 
 **Top-level and parts [decided].** A project with `nested_in` never gets a row of its own in any browse block.
 Its parent row ends with "9 parts ›" (a `<details>`): the parts as indented one-line rows, at most ten, then
@@ -76,19 +71,17 @@ explanations with AI". Proposals under `site/proposals/` are rows in the same fo
 - Graph neighbours come from `api/graph.json` as the Explorer reads it. `/explore/#/projects` redirects to
   `/en/projects/` with the same `q`, `topic` and `status`; its topic sidebar goes away with it.
 
-**Goes away:** the typed lists ("Current projects", "Proposals and ideas"); "Project · active"; "Changes (9)";
-the language button (no Farsi version exists); map, timeline and discuss widgets; "the seven doors" sentence;
-the link "Find projects in Explore"; both sub-navigation rows; the Explorer's own project finder.
+**Goes away:** the typed lists; "Project · active"; "Changes (9)"; the language button (no Farsi version exists);
+map, timeline and discuss widgets; the intro paragraphs; both sub-navigation rows; the Explorer's project finder.
 
 ## 3. Navigation rows
 
 **[decided]** One bar: the shared top bar with "All parts". The generated page is not a reader page, so it has
-no `#sitenav` and no `.subnav`; on this page the two rows disappear with no change to the top bar.
-Sitewide the same must hold, and that is a **hand-off to the home builder** (`dev/handoff/home.md`, written by
-this builder, applied after the home build is accepted): in `shell/topbar.js` delete the block "keep what the old
-headers offered, as a thin second row"; in `shell/topbar.css` add `nav.subnav{display:none}`; add two rows to
-`PARTS` so nothing becomes unreachable: "Decisions and records" (`/en/decisions/`) and "Take part"
-(`/en/contribute/`). Roadmap and goal stay linked from those pages and the footer.
+no `#sitenav` and no `.subnav`: both rows disappear here with no change to the top bar. Sitewide the same must
+hold; that is a **hand-off to the home builder** (`dev/handoff/home.md`, applied after the home build is
+accepted): in `shell/topbar.js` delete the block "keep what the old headers offered, as a thin second row"; in
+`shell/topbar.css` add `nav.subnav{display:none}`; add two rows to `PARTS` so nothing becomes unreachable:
+"Decisions and records" (`/en/decisions/`) and "Take part" (`/en/contribute/`).
 
 ## 4. Cost: one method, one number [decided]
 
@@ -97,10 +90,9 @@ server "not given yet".** Source: `site/finances/tasks.yml` (`projects[].total_e
 `api/finances.json` as `tasks.projects`). Today: **OSOS platform 344 EUR** (203.89 author time + 140 fee), all
 projects 385 EUR. The dashboard already shows this and does not change.
 
-Why: the Git-history figure (878.51 EUR) multiplies the author's hourly rate by session time in which AI agents
-were committing round the clock. `tools/finances.py` says so itself: "not hours the author worked". Nobody paid
-that money, so publishing it as cost breaks VISION 4.10 and 4.11. Active-message time is what the author spent.
-AI work is already shown separately as tokens covered by the fee, and is not added.
+Why: the Git-history figure (878.51 EUR) is the author's hourly rate times session time in which AI agents were
+committing; `tools/finances.py` says itself "not hours the author worked". Nobody paid it, so calling it cost
+breaks VISION 4.10 and 4.11. AI work is already shown separately, as tokens covered by the fee, and is not added.
 
 The Git-history hours stay, as activity, never as money: "Activity in the repository: 27.2 hours (author and AI
 agents, estimate)". `tools/finances.py` methods, `tasks.yml` and the ledgers are not changed; only readers:
@@ -113,13 +105,12 @@ agents, estimate)". `tools/finances.py` methods, `tasks.yml` and the ledgers are
 | `tools/doors.py` (Costs door fact) | the canonical number |
 | `tools/variant_data.py` (`total_amount`, the `finances:` cost links in cases) | the canonical number; "hours" in case text means active hours |
 
-A project that is not in `tasks.projects` shows "not measured yet", never the Git figure. Every number keeps a
-link to the method text. If another reader of `total.amount` turns up (`mcp/server.py`, `tools/people.py`), it
-gets the same change and is named in the report.
+A project that is not in `tasks.projects` shows "not measured yet", never the Git figure. Any other reader of
+`total.amount` that turns up (`mcp/server.py`, `tools/people.py`) gets the same change and is named in the report.
 
 ## 5. Builder items
 
-Shots in `dev/shots/2026-12-11/pm/projects-page/`, staging http://127.0.0.1:8094, each at 375 and 1366.
+Shots in `dev/shots/2026-12-11/pm/projects-page/`, staging http://127.0.0.1:8094.
 
 | Item | Owns | Done when | Shots |
 |---|---|---|---|
@@ -128,17 +119,12 @@ Shots in `dev/shots/2026-12-11/pm/projects-page/`, staging http://127.0.0.1:8094
 | P3 one finder | `explorer/src/App.tsx`, `explorer/src/router.ts` (the redirect only), `dev/handoff/home.md` (section 3) | `/explore/#/projects?q=x` lands on `/en/projects/?q=x`; the map still opens; the hand-off text is written | `explore-redirect.png` |
 | P4 one cost number (may be a second builder) | the files in the table of section 4, those functions only | home plot, `/en/finances/`, the Costs door of `/en/projects/osos/`, the WLF case cost line and the dashboard Plan show the same OSOS number; no public page shows 1,019 or 878; `grep` for `total.amount` readers is in the report | `cost-home-plot.png`, `cost-finances-375.png`, `cost-door.png`, `cost-dashboard-plan.png` |
 
-Order: P1 → P2 → P3; P4 independent. One fix round, then ship or cut P3.
-
-**Must not touch.** Home: `shell/index.html`, `shell/shell.css`, `shell/shell.js`, `shell/topbar.js`,
+Order: P1 → P2 → P3; P4 independent. One fix round, then ship or cut P3. **Must not touch.** Home: `shell/index.html`, `shell/shell.css`, `shell/shell.js`, `shell/topbar.js`,
 `shell/topbar.css`, the Basics pages (P4 touches `tools/home_plots.py` `costs()` only). `video/**`, `editor/**`.
 Deliverables builder: `site/projects/*/deliverables.yml`, `tools/deliverables.py`, `tools/check_project.py`,
 the Deliverables sections and `package:chain` blocks of project pages; P1 only reads `api/deliverables.json` and
 front matter. `tools/finances.py`, `site/finances/**`, the dashboard cost code. `site/map/graph.yml` (coordinator).
 If a field is missing in the data, the row says so; the builder does not write proposals, `answers` or problems.
 
-## 6. For the author (does not block)
-
-1. At 20 projects most rows will read "problem not written yet", because only the two video projects have a
-   package. That is the honest state; filling it is the deliverables stream, not this page.
-2. Is "Changed lately" acceptable for a first visit at 2,000, or should a first visit show only the ways in?
+For the author (does not block): today most rows will read "problem not written yet", because only the two video
+projects have a package. That is the honest state; filling it is the deliverables stream, not this page.
