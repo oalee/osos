@@ -29,7 +29,7 @@ function build(){
  items.push({key:P1.id,said:P1.title,plain:P1.plain,kind:'problem',stage:0,stageNote:P1.stageNote,owner:P1.owner,facts:P1.facts,things:P1.things.map(node),url:'/en/problems/'+P1.id+'/',src:'problem record',date:null,group:'a'});
  var b=rec.bugs[0];
  items.push({key:key(b.id),said:b.title,plain:b.summary,kind:'bug',stage:0,owner:null,facts:[],things:thingsFor(b.id),url:'/explore/#/map?focus='+b.id,src:'bug in the map',date:null,group:'a'});
- rec.records.filter(function(r){return r.kind==='question'&&r.audience==='general'&&r.status==='open'}).forEach(function(r){
+ rec.records.filter(function(r){return r.kind==='question'&&r.audience==='general'&&r.status==='open'&&(r.id==='osos/Q-012'||r.id==='osos/Q-013')}).forEach(function(r){
   items.push({key:key(r.id),said:r.title,plain:r.summary,kind:'question',stage:0,owner:null,facts:[],things:thingsFor(r.id),url:r.url,src:'open question about OSOS, '+r.display_id,date:r.date,group:'b'});});
  items.forEach(function(i){byKey[i.key]=i});
  // order: things being done first (no due dates exist yet, so nothing sorts by date)
@@ -41,10 +41,11 @@ function metoo(i){var m=ls('metoo',{});return m[i.key]}
 function count(i){return metoo(i)?'Me too · 1 (you, only in this browser)':'Me too · be the first'}
 function card(i){
  var n=i.things.length;
- return '<article class="card"><a class="main" href="#/p/'+encodeURIComponent(i.key)+'"><q>'+esc(i.said)+'</q></a>'+
+ return '<article class="card"><a class="main" href="'+openHref(i)+'"><'+(i.kind==='problem'?'q':'span class="said"')+'>'+esc(i.said)+'</'+(i.kind==='problem'?'q':'span')+'></a>'+
  '<div class="meta"><span>'+esc(count(i))+'</span><span>Stage: '+STAGES[i.stage]+'</span></div>'+
  '<div class="meta"><span>'+ownerLine(i)+'</span><span>'+(n?n+(n===1?' thing':' things')+' being done':'nothing being done yet')+'</span></div>'+
- '<div class="row"><button class="'+(metoo(i)?'done':'')+'" data-metoo="'+esc(i.key)+'">'+(metoo(i)?'You said me too':'Me too')+'</button><a class="btn" href="#/p/'+encodeURIComponent(i.key)+'">Open</a></div></article>'}
+ '<div class="row"><button class="'+(metoo(i)?'done':'')+'" data-metoo="'+esc(i.key)+'">'+(metoo(i)?'You said me too':'Me too')+'</button><a class="btn" href="'+openHref(i)+'">Open</a></div></article>'}
+function openHref(i){return i.kind==='problem'?i.url:'#/p/'+encodeURIComponent(i.key)}
 function sinceBlock(){
  var last=ls('last',null),today=new Date().toISOString().slice(0,10);
  var dated=items.filter(function(i){return i.date}).map(function(i){return i.date}).sort();
@@ -60,8 +61,8 @@ function home(){
  sinceBlock()+
  (mine.length?'<h2>Yours (only in this browser)</h2>'+mine.map(function(d){return '<article class="card"><span class="said">'+esc(d.title)+'</span><p>'+esc(d.text)+'</p><div class="meta"><span>Stage: not raised, prototype</span><span>answers: nobody, nothing was sent</span></div></article>'}).join(''):'')+
  '<h2>Problems people have</h2><div class="grid">'+a.map(card).join('')+'</div>'+
- '<h2>Raised about OSOS itself</h2><p class="muted small">Open questions the project has written down about how it works. Order: questions with something being done first, then the rest. No ranking by popularity.</p><div class="grid">'+b.map(card).join('')+'</div>'+
- '<p class="muted small">This is every problem record there is. The square is small today: '+a.length+' problems and '+b.length+' open questions, no outside voices yet.</p>';
+ '<h2>Raised about OSOS itself</h2><p class="muted small">Two open questions the project itself has written down, the ones a newcomer would ask: who decides, and how can I be heard. No ranking by popularity.</p><div class="grid">'+b.map(card).join('')+'</div>'+
+ '<p class="muted small">The square is small today: '+a.length+' problems and '+b.length+' questions about OSOS itself, no outside voices yet.</p>';
 }
 function thingRow(t,i){var p=prop(t.id),need=i&&i.key===P1.id&&P1.needs[t.id];
  return '<article class="card"><h3><a href="#/thing/'+encodeURIComponent(key(t.id))+'">'+esc(t.title)+'</a></h3><p>'+esc(t.summary)+'</p><div class="meta"><span class="tag">'+esc(label(t))+'</span>'+(p&&p.cost?'<span>Cost: '+esc(p.cost)+'</span>':'')+'</div>'+(need?'<p><b>Needs:</b> '+esc(need)+'</p>':'')+'</article>'}
@@ -100,9 +101,11 @@ function vote(k){
  (done?'<h2>You and the others</h2><div class="card"><p>You, and nobody else yet. Other people\'s approved views appear here, under pseudonyms, once messages can be received and read by a person.</p><p class="muted">Opinion groups appear only from about 30 voters. Here there is '+1+' ('+'you), so the page shows none.</p><p>Your answers: '+st.map(function(_,n){return (n+1)+' '+esc(v[n])}).join(' · ')+'</p></div>':'<p class="muted">Answer all '+st.length+' to see who else is here.</p>');
 }
 function answers(){
- app.innerHTML='<h1>The answer book</h1><p>Every problem, with the owner\'s outcome word, the reasons, the date promised and the date given. A late answer would be shown as late.</p><div class="note">No problem has an answer yet, and none has a promised date, so nothing here is late. Outcome words: Adopt, Partly adopt, Set aside, Reject.</div>'+
- '<table><thead><tr><th>Problem</th><th>Outcome</th><th>Promised / given</th></tr></thead><tbody>'+items.map(function(i){return '<tr><td><a href="#/p/'+encodeURIComponent(i.key)+'">'+esc(i.said)+'</a></td><td>No answer yet</td><td>not set / not given</td></tr>'}).join('')+'</tbody></table>'+
- '<p class="muted small">One earlier question, "Which method defines audience levels?" (Q-001), is marked answered in the project records (by decision D-001, interim); it was not raised as a problem here, so it has no outcome word.</p>';
+ app.innerHTML='<h1>The answer book</h1><p>Every problem with the owner\'s outcome, the reasons, the date promised and the date given. A late answer is shown as late.</p>'+
+ '<p class="note">Four possible outcomes: <b>Adopt</b>, <b>Partly adopt</b>, <b>Set aside</b>, <b>Reject</b>. Today no problem has an answer, none has a promised date, so nothing is late.</p>'+
+ '<div class="grid">'+items.map(function(i){var n=i.things.length;return '<article class="card"><a class="main" href="'+openHref(i)+'"><span class="said">'+esc(i.said)+'</span></a>'+
+ '<table><tbody><tr><th scope="row">Outcome</th><td>No answer yet</td></tr><tr><th scope="row">Owner</th><td>'+(i.owner?esc(i.owner):'nobody named yet')+'</td></tr><tr><th scope="row">Promised</th><td>not set yet</td></tr><tr><th scope="row">Given</th><td>not given</td></tr><tr><th scope="row">Reasons</th><td>none yet</td></tr><tr><th scope="row">Status</th><td>Not late: no date was promised</td></tr><tr><th scope="row">Being done</th><td>'+(n?n+(n===1?' thing: ':' things: ')+i.things.slice(0,3).map(function(t){return esc(t.title)}).join('; ')+(n>3?'; and '+(n-3)+' more':''):'nothing yet')+'</td></tr></tbody></table></article>'}).join('')+'</div>'+
+ '<p class="muted small">One earlier question, Q-001 "Which method defines audience levels?", is marked answered in the project records (by decision D-001, interim). It was not raised as a problem here, so it has no outcome word.</p>';
 }
 function raise(){
  app.innerHTML='<h1>Raise a problem</h1><p class="note">'+PROTO+'</p><form id="f"><label for="t">Title (a few words)</label><input id="t" maxlength="90" required><label for="x">The problem, in one sentence, in your own words</label><textarea id="x" maxlength="300" required></textarea><p class="row"><button class="pri" type="submit">Raise it</button></p></form><div id="after"></div>';
