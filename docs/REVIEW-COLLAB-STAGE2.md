@@ -2,7 +2,7 @@
 
 Reviewed by Fable (AI), 2026-12-11. Read: full diff, handoff D.md, 3 of 5 screenshots. Ran one isolated test (real `collab/server.mjs`, stub instead of the Python service, container without network). Live service and real paper untouched.
 
-## Verdict: MERGE AFTER FIXES (re-check of d79d036 below: one new blocker)
+## Verdict: MERGE (c0b14c7; fixes 1 to 8 done, see Re-check at the end)
 
 The design is sound (Python stays the authority, websocket asks it with the browser's cookie, internal calls need a secret and are refused through Caddy, private roots still commit only to the shadow history). But one bug doubles the document, and blind mode leaks in three places.
 
@@ -41,10 +41,11 @@ Missing: live typing in Rich text (where a supervisor will land by default, with
 6. Do not restart the service or run scripts on the paper during the session.
 7. After the session: open History, read the last diff, check that the status line says "All changes saved".
 
-## Re-check of d79d036 (2026-12-11): ONE FIX STILL BLOCKS
+## Re-check of d79d036 and c0b14c7 (2026-12-11): MERGE
 Method: real `collab/server.mjs` and real `src/live.js` (Node 22) against a stub of the Python service, container without network; the branch's `blind.py` on its scratch service (ports 8230/8231). Not run: the Playwright tests.
-- Fix 1 holds: sole author reconnects 57 -> 57; service killed and restarted with text typed meanwhile: one heading, typed text once; offline typing arrives once.
+- Fix 1 holds: sole author reconnects 57 -> 57; service killed and restarted with text typed meanwhile: one heading, typed text once; offline typing arrives once. Fix 7 holds: failed writes are retried, the last words reach the file.
 - Fixes 3 to 6 read and correct; `blind.py` passes 17 of 17. The real name is only in the scratch users file and, after reveal, in `blind.json` and later commits: not in any answer, the thread history or the scratch git log.
-- Fix 7 holds: failed writes are retried and the last words reach the file after the last person left.
 - **New blocker 8 (caused by fix 1, reproduced 3 of 3 runs).** `live.js` now sends updates only when `synced`. A key pressed between the server's hello and its sync answer is never sent; Yjs then holds back everything this person types afterwards. The other window and the file get nothing (window 86 characters, file 74) until the next reconnect; closing the tab loses it. Fix: send updates as soon as hello was received on this socket (not only when synced), or send the full state difference once at sync. Add the case to `live-reconnect.js`: two authors, one reconnects and types in every tick until synced, then types more; both windows and the file must be equal.
-After blocker 8: MERGE.
+- **c0b14c7: blocker 8 is fixed** (same test, 2 of 2 runs: keys typed between connect and sync and everything typed afterwards reach the other window and the file).
+- **Known gap, judged acceptable, not blocking.** Only after a service restart or when everybody had left: keys pressed in the one network round trip between the new-epoch hello and the sync answer go to the replaced document and vanish (forced test: 3 to 5 keys in 5 solo reconnects; real typing: at most a character or two, visibly, at the cursor). File and window stay equal, nothing is doubled, earlier offline typing is kept. A named version does not protect against it and is not needed for it; "do not restart during the session" does.
+- First follow-up after the merge: in `startAfresh` keep the old document until the sync answer and take `reset.local` from it then (not at hello); add the case to `live-reconnect.js`.
