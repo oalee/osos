@@ -1,0 +1,9 @@
+[Unit]
+Description=OSOS backup (Git host, repository, private queues) with a restore test; see deploy/backup.sh
+# Not installed by any script. To install: copy this file and osos-backup.timer to ~/.config/systemd/user/, put BACKUP_REMOTE and
+# BACKUP_GPG_RECIPIENT (or BACKUP_PASSFILE) in ~/.config/osos-backup.env, then: systemctl --user enable --now osos-backup.timer
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%h/.config/osos-backup.env
+ExecStart=/bin/sh %h/claude/osos/deploy/backup.sh

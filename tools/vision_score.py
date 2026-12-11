@@ -162,6 +162,14 @@ def check_foundation(f, infra, D, used_by_infra, today):
         dirs = [d for d in glob.glob(os.path.join(ROOT, "site/projects/*/")) if glob.glob(d + "*.md")]
         have = [d for d in dirs if os.path.isfile(d + "provenance.yml")]
         return bool(dirs) and len(have) == len(dirs), f"{len(have)} of {len(dirs)} project folders have provenance.yml"
+    if kind == "reviewed":
+        n = 0
+        for r in (load("site/map/reviews.yml", {}) or {}).get("rows") or []:
+            by = str(r.get("by") or "").strip().lower()
+            agent = any(by.startswith(str(p).lower()) for p in D.get("not_people_prefixes") or [])
+            if by and not agent and as_date(r.get("date")) and tracked(str(r.get("page") or "")):
+                n += 1
+        return n >= int(args[0]), f"{n} page(s) recorded as checked by a person"
     if kind == "file":
         ok = os.path.isfile(os.path.join(ROOT, args[0]))
         return ok, args[0] + (" exists" if ok else " does not exist")

@@ -25,26 +25,29 @@ forge: {supported_majors: [15, 17], checked: "2026-12-11", source: "https://code
 # Foundations. One foundation may hold up several infrastructures. `check` is computed from files in this repository:
 #   real_people N        N different real people in site/map/usage.yml on needs of that infrastructure
 #   backup_offmachine    deploy/backup/status.yml: last_run not older than 3 days, offmachine: true
-#   restore_tested       deploy/backup/status.yml: restore_test.ok true, not older than 35 days
+#   restore_tested       deploy/backup/status.yml: restore_test.ok true, not older than 35 days (the newest backup was unpacked, every
+#                        repository passed git fsck; this is not yet a full restore into a second Git host)
 #   forge_supported      deploy/backup/status.yml: forge_version major is in forge.supported_majors
 #   signed PATH          the file exists and has a line "Signed off by a person: <name>, <YYYY-MM-DD>" (an agent never writes that line)
 #   yaml_true PATH KEY   the YAML file has KEY: true
 #   people N             N profile files in site/people/
 #   approved N           N deliverables approved by a person who is not their deliverer and not in not_people
 #   file PATH            the file exists
+#   reviewed N           site/map/reviews.yml has N rows {page, by, date} where `by` is a person (the author counts here; an agent does not)
+#                        and `page` is a file of this repository
 foundations:
   - {id: first-person, text: "A real person other than the author has used it", check: "real_people 1",
      for: [software, ai, social, forum, collaborative-problem-solving, educational, democratic]}
   - {id: backup-offmachine, text: "A daily backup of the Git host, the editor and the private queues leaves the machine", check: backup_offmachine,
      for: [software, collaborative-problem-solving]}
-  - {id: restore-tested, text: "A backup was restored once as a test, this month", check: restore_tested, for: [software, collaborative-problem-solving]}
+  - {id: restore-tested, text: "The newest backup was unpacked and every repository in it verified, this month", check: restore_tested, for: [software, collaborative-problem-solving]}
   - {id: forge-supported, text: "The Git host runs a version that still gets security fixes", check: forge_supported, for: [software, collaborative-problem-solving, social]}
   - {id: threat-model, text: "A written threat model, signed off by the author, before any write path opens", check: "signed docs/THREAT-MODEL.md",
      for: [social, forum, collaborative-problem-solving, democratic]}
   - {id: open-write-path, text: "One way to write (a reply or a message) is open on the live site, read by a person before it shows", check: "yaml_true site/chipin.yml live",
      for: [forum, collaborative-problem-solving, democratic, social]}
   - {id: second-profile, text: "A second person has a public page", check: "people 2", for: [social, democratic]}
-  - {id: person-check-ledger, text: "A record of which pages a person checked, shown on the page", check: "file site/map/reviews.yml", for: [ai, educational]}
+  - {id: person-check-ledger, text: "A record of which pages a person checked, shown on the page", check: "reviewed 1", for: [ai, educational]}
   - {id: provenance-all, text: "Every project folder says which model wrote what", check: provenance_all, for: [ai]}
   - {id: verified-delivery, text: "One deliverable approved by a person who did not deliver it", check: "approved 1", for: [collaborative-problem-solving, democratic]}
   - {id: governance, text: "Who decides, and how that can be changed, is written and signed off", check: "signed site/governance.md", for: [democratic]}

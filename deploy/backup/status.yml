@@ -1,0 +1,8 @@
+# Written by deploy/backup.sh. No path and no name: the backup itself is private and outside every repository.
+last_run: "2026-12-11T19:34:12Z"
+offmachine: false
+encrypted: false
+forge_version: "9.0.3"
+repositories: 27
+size_mb: 521
+restore_test: {ok: true, at: "2026-12-11T19:34:22Z", repositories_checked: 27, note: "unpacked, every repository passed git fsck, this repository's commit found"}
