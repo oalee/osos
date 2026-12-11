@@ -1163,16 +1163,23 @@ function renderActivity() {
 }
 
 /* ---- messages from readers (private queue; Approve writes to Git, Discard deletes) ---- */
-const KIND_LBL = { remark: "A remark", wrong: "Something is wrong", build: "Wants to build on this" };
+const KIND_LBL = { remark: "A remark", wrong: "Something is wrong", build: "Wants to build on this", metoo: "Me too", view: "A view on a problem", buildon: "Wants to build on a proposal", newproblem: "A new problem" };
 function renderMessages() {
   const v = clear($("#v-messages")), ms = [...(D.messages || [])].reverse();
   v.append(h("h2", {}, "Messages"), h("p", { class: "lead" }, "Sent from the boxes on the site. They wait here, private, until you approve one; Approve saves it in Git (site/messages/) and it shows under its part at the next build. Discard deletes it. No address or device detail is kept."));
   if (!ms.length) { v.append(h("p", { class: "muted" }, "No message waiting.")); return; }
-  ms.forEach(m => {
+  const mt = {}; const mts = {}; ms.forEach(m => { if (m.kind === "metoo") { mt[m.part] = (mt[m.part] || 0) + 1; if (m.simulated) mts[m.part] = (mts[m.part] || 0) + 1; } });
+  Object.keys(mt).forEach(part => {
+    const msg = h("span", { class: "msg", role: "status" });
+    v.append(h("div", { class: "card", style: "margin-bottom:12px" }, h("div", { class: "row" }, h("span", { class: "pill s-prog" }, "Me too"), h("span", { class: "muted small" }, mt[part] + " waiting" + (mts[part] ? " (" + mts[part] + " SIMULATED guests)" : "") + " \u00b7 problem: " + part)),
+      h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn small", type: "button", onclick: async () => { try { msg.className = "msg"; msg.textContent = "Saving..."; await api("/api/message/approve-metoo", { part }); await load(true); } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } } }, "Approve all " + mt[part]), msg)));
+  });
+  ms.filter(m => m.kind !== "metoo").forEach(m => {
     const msg = h("span", { class: "msg", role: "status" });
     const act = async (what) => { try { msg.className = "msg"; msg.textContent = "Saving..."; await api("/api/message/" + what, { id: m.id }); await load(true); } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } };
     v.append(h("div", { class: "card", style: "margin-bottom:12px" },
-      h("div", { class: "row" }, h("span", { class: "pill s-prog" }, KIND_LBL[m.kind] || m.kind), h("span", { class: "muted small" }, m.time + " \u00b7 " + m.project + " \u00b7 part: " + m.part + " \u00b7 " + (m.name ? "name: " + m.name : "no name"))),
+      h("div", { class: "row" }, h("span", { class: "pill s-prog" }, KIND_LBL[m.kind] || m.kind), m.simulated ? h("span", { class: "pill s-todo" }, "SIMULATED guest") : null, h("span", { class: "muted small" }, m.time + " \u00b7 " + m.project + " \u00b7 " + (m.project === "problems" ? "problem: " : "part: ") + m.part + (m.target ? " \u00b7 proposal: " + m.target : "") + " \u00b7 " + (m.name ? "name: " + m.name : "no name"))),
+      m.title ? h("p", { style: "font-weight:700;margin:10px 0 0" }, m.title) : null,
       h("p", { style: "white-space:pre-wrap;margin:10px 0" }, m.text),
       h("div", { class: "row" }, h("button", { class: "btn primary small", type: "button", onclick: () => act("approve") }, "Approve"), h("button", { class: "btn small", type: "button", onclick: () => act("discard") }, "Discard"), msg)));
   });

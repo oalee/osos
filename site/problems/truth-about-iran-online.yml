@@ -1,0 +1,34 @@
+# A problem record for the problem -> proposal process (docs/VTAIWAN-FOR-OSOS.md, option C). AI draft, not reviewed by a person.
+# Validated by tools/problems.py --check; the page /en/problems/<id>/ is built from this file plus site/messages/problems/<id>.yml.
+id: truth-about-iran-online
+title: "I can't tell what is true about Iran online"
+plain: >-
+  During the Woman Life Freedom protests the same hashtags carried very different messages, and organised groups
+  were pushing some of them. Readers cannot check who was pushing what, because the data behind the first study has no human labels.
+raised_by: "The first OSOS case, part 1 (a sentence from a person, as the case quotes it)"
+made_by: "AI: claude-sonnet-5-5"
+human_reviewed: false
+case: wlf-propaganda
+bug: manipulation                 # site/map/graph.yml, bugs: "People can be manipulated: propaganda works"
+stage: raised                     # raised | reactions | synthesis | answer
+owner:
+  role: "the maintainer of OSOS"
+  named: false                    # not confirmed by the author yet (question A-021)
+answer_by: "not set yet"          # an ISO date (2027-01-31) once the owner sets one; never a promise in anyone's name
+outcomes: [Adopt, Partly adopt, Set aside, Reject]
+facts:                            # O in the ORID method: what is known, each with its source
+  - text: "The first study found three small groups that stood out on Persian Twitter; most users were in no group."
+    source: {label: "the study, chapter 5", url: "/en/case/wlf-propaganda/"}
+  - text: "No tweet in the dataset has a human label for propaganda technique or ideology. Only a few hundred hashtags were labelled by hand."
+    source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
+  - text: "An attempt to label tweets with a ChatGPT-assisted tool labelled about 350 tweets in three weeks and was dropped, because several labellers must agree and there were not enough resources."
+    source: {label: "why labelling stopped", url: "/en/decisions/#wlf-propaganda-p-001"}
+  - text: "Without labelled Persian tweets, no model can be trained or tested on them."
+    source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
+proposals:                        # slugs from site/map/graph.yml (proposals); status is read from there; cost is the graph figure rounded to one currency
+  - slug: wlf-research-methodology
+    cost: "About €3,600 to €7,500, an estimate. Researcher time is not included."
+    needs: "An ethics approval and legal check, researcher time, and funding (none yet)."
+  - slug: wlf-labelling
+    cost: "About €3,500 to €7,300, an estimate (trained students, an expert, AI pre-labelling)."
+    needs: "Trained Persian-speaking labellers, an expert adjudicator, and funding (none yet)."

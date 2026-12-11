@@ -20,6 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PENDING = "/home/al/claude/osos-say/pending.jsonl"
 KINDS = {"remark", "wrong", "build"}
+PROBLEM_KINDS = {"metoo", "view", "buildon", "newproblem"}   # project "problems": part = problem id (or "new"), optional target = proposal slug, title for a new problem
 MAX_BODY, MAX_TEXT, MAX_NAME, MAX_QUEUE = 8192, 2000, 60, 500
 PER_MINUTE = 5            # five are accepted, the sixth within 60 seconds is refused
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,59}$")
@@ -110,12 +111,29 @@ class H(BaseHTTPRequestHandler):
             return self.send(200, {"ok": True, "time": now.strftime("%H:%M")})
         project, part, kind = (clean(d.get(k, ""), 60) for k in ("project", "part", "kind"))
         text, name = clean(d.get("text", ""), MAX_TEXT), clean(d.get("name", ""), MAX_NAME)
-        if not SLUG.match(project) or not PART.match(part) or kind not in KINDS:
+        problem = project == "problems"
+        if not SLUG.match(project) or not PART.match(part) or kind not in (PROBLEM_KINDS if problem else KINDS):
             return self.send(400, {"error": "That could not be read."})
-        if len(text) < 2:
+        extra = {}
+        if problem:
+            target, title = clean(d.get("target", ""), 60), clean(d.get("title", ""), 120)
+            if target and not SLUG.match(target):
+                return self.send(400, {"error": "That could not be read."})
+            if kind == "newproblem":
+                if part != "new" or len(title) < 4 or len(text) < 10:
+                    return self.send(400, {"error": "Please write a short title and one sentence."})
+                extra["title"] = title
+            elif kind == "metoo":
+                text = ""                            # a me-too carries no words
+            elif len(text) < 2:
+                return self.send(400, {"error": "Please write a few words."})
+            if target and kind == "buildon":
+                extra["target"] = target
+        elif len(text) < 2:
             return self.send(400, {"error": "Please write a few words."})
         msg = {"id": os.urandom(6).hex(), "time": now.strftime("%Y-%m-%d %H:%M"), "project": project, "part": part,
                "kind": kind, "text": text, "name": name}
+        msg.update(extra)
         if not store(msg):
             return self.send(503, {"error": "The box is full for now. Please try again later."})
         self.send(200, {"ok": True, "time": now.strftime("%H:%M")})

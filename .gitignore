@@ -65,3 +65,5 @@ video/out/work/
 /.review/
 .review/
 *.threads.jsonl
+dev/activity.json.lock
+site/messages/**/*.sim.yml

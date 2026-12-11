@@ -1,0 +1,50 @@
+/* Problem pages (/en/problems/...): phone first, on top of shell.css variables. */
+.prob{max-width:720px;margin:0 auto;padding:10px 16px 40px}
+.prob h1{font-size:clamp(22px,6vw,32px);line-height:1.2;margin:4px 0 4px}
+.prob h2{font-size:19px;margin:0 0 8px}
+.prob h3{font-size:17px;margin:0 0 4px}
+.crumb{font-size:14px;color:var(--muted);margin:6px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aid{margin:0 0 6px}
+.plainp{font-size:17px;margin:4px 0 8px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;list-style:none;margin:6px 0 8px;padding:0}
+.stages li{position:relative;text-align:center;padding:10px 2px 6px;border-top:4px solid var(--line);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.stages li.done{border-top-color:var(--accent);color:var(--muted)}
+.stages li.now{border-top-color:var(--accent);background:var(--accent-bg);border-radius:0 0 8px 8px;font-weight:700}
+.stages .dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:13px;background:var(--panel)}
+.stages li.done .dot{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.stages li.now .dot{border-color:var(--accent);color:var(--accent)}
+.stages .here{font-size:12px;font-weight:600;color:var(--accent)}
+.stagenote{margin:4px 0 14px;font-size:15px;color:var(--muted)}
+.metoorow{margin:8px 0 6px}
+button.metoo,button.addview,button.buildon{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:6px 20px;border:1px solid var(--accent);border-radius:999px;background:var(--accent-bg);color:var(--text);font-size:16px;font-weight:600}
+button.metoo[aria-pressed=true]{background:var(--accent);color:var(--panel)}
+button.metoo:disabled{opacity:.75;cursor:default}
+button.addview,button.buildon{background:var(--panel);font-weight:600}
+button.metoo:hover,button.addview:hover,button.buildon:hover{border-color:var(--accent);background:var(--accent-bg)}
+button.metoo[aria-pressed=true]:hover{background:var(--accent)}
+.metoohelp{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.card2{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px 14px;margin:0 0 14px}
+.who{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.who dt{color:var(--muted);font-size:15px}
+.who dd{margin:0}
+.outs{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 4px}
+.outs li{border:1px solid var(--line);border-radius:999px;padding:2px 12px;background:var(--bg);font-size:15px}
+.facts{margin:0;padding-left:20px}
+.facts li{margin:0 0 10px}
+.srcl{font-size:14px;white-space:nowrap}
+.lbl{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:6px;font-weight:600}
+.prop{border-top:1px solid var(--line);padding:12px 0 6px}
+.prop:first-of-type{border-top:0;padding-top:0}
+.prop p{margin:4px 0}
+.pill{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--bg);color:var(--muted)}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}
+.muted{color:var(--muted);font-size:14px}
+.doors{display:flex;flex-direction:column;gap:8px}
+.plist{list-style:none;margin:10px 0 16px;padding:0}
+.pcard{display:block;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 16px;text-decoration:none;color:var(--text);min-height:56px}
+.pcard:hover{border-color:var(--accent);background:var(--accent-bg)}
+.pcard .pt{display:block;font-weight:700;font-size:18px;color:var(--accent);text-decoration:underline}
+.pcard .pm{display:block;font-size:14px;color:var(--muted)}
+.prob .sayform{margin:10px 0 4px}
+@media (max-width:480px){.stages li{font-size:13px}.who{grid-template-columns:1fr}.who dt{margin-top:6px}}
+.simtag{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 6px;font-weight:700}

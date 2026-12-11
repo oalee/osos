@@ -692,17 +692,22 @@ def _problem_row(m, text=None):
     return row
 
 
+def _problem_file(name, m):
+    """simulated guests (tools/simulate_guests.py) go to <name>.sim.yml, which is never part of a published build"""
+    return ROOT / "site/messages/problems" / (name + (".sim.yml" if m.get("simulated") else ".yml"))
+
+
 PROBLEM_HEAD = "# Approved messages from readers about a problem (dashboard, Messages). Counts and views show on the problem page at the next build.\n"
 
 
 def _approve_problem_message(m, text=None):
     if m.get("kind") == "newproblem":
-        f = ROOT / "site/messages/problems/_raised.yml"
+        f = _problem_file("_raised", m)
     else:
         pid = m.get("part", "")
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,59}", pid) or not (ROOT / "site/problems" / (pid + ".yml")).is_file():
             raise BadRequest("unknown problem")
-        f = ROOT / "site/messages/problems" / (pid + ".yml")
+        f = _problem_file(pid, m)
     _append_rows(f, [_problem_row(m, text)], PROBLEM_HEAD)
     _take_message(m["id"])
     return {"ok": True}
@@ -717,7 +722,10 @@ def message_approve_metoo(d):
         raise BadRequest("no me-too is waiting")
     if not (ROOT / "site/problems" / (pid + ".yml")).is_file():
         raise BadRequest("unknown problem")
-    _append_rows(ROOT / "site/messages/problems" / (pid + ".yml"), [_problem_row(m) for m in hit], PROBLEM_HEAD)
+    for sim in (False, True):
+        grp = [m for m in hit if bool(m.get("simulated")) == sim]
+        if grp:
+            _append_rows(_problem_file(pid, {"simulated": sim}), [_problem_row(m) for m in grp], PROBLEM_HEAD)
     ids = {m["id"] for m in hit}
     with _SayLock():
         rows = read_messages()
