@@ -78,7 +78,36 @@ def stage(n):
                 '<div class="sub a" style="--t:.5">Read the full study at the link</div></div>')
     return ""
 
+# ---- Farsi switch: when the scenes file says lang=fa the same scene ids are drawn right to left (dir=rtl, Vazirmatn embedded, mirrored,
+# Persian digits, texts from the Farsi script). Words-only card: the stage of the English slides holds English words, so it is not reused.
+import base64, os
+def _font(w, f):
+    return "@font-face{font-family:Vazirmatn;font-weight:%d;src:url(data:font/woff2;base64,%s) format('woff2')}" % (
+        w, base64.b64encode(open(os.path.join(os.path.dirname(__file__), "..", "fonts", f), "rb").read()).decode())
+CSS_FA = """
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:720px;overflow:hidden;font-family:Vazirmatn,sans-serif;color:#1d2433;direction:rtl;background:linear-gradient(225deg,#f7f4ee,#e9eef5);position:relative}
+.tag{position:absolute;right:64px;top:30px;font-size:20px;color:#6b7690}
+.dots{position:absolute;left:64px;top:38px;display:flex;gap:10px;direction:rtl}.dots i{width:14px;height:14px;border-radius:50%;background:#c9d1e0}.dots i.on{background:#2b5cab}
+.card{position:absolute;left:80px;right:80px;top:120px;bottom:200px;display:flex;align-items:center;justify-content:center;text-align:center;
+ font-size:78px;font-weight:700;line-height:1.55;color:#2b5cab}
+.foot{position:absolute;left:64px;right:64px;bottom:24px;font-size:15px;color:#7a8499;display:flex;justify-content:space-between}
+.anim .card{opacity:0;transform:translateY(24px);animation:in .8s ease .15s forwards}
+.anim .tag,.anim .dots{opacity:0;animation:in .7s ease forwards}
+@keyframes in{to{opacity:1;transform:none}}
+"""
+def scene_html_fa(sc, dur, animated, total):
+    import fa_text
+    D = fa_text.to_fa_digits
+    dots = "".join('<i class="%s"></i>' % ("on" if k == sc["n"] else "") for k in range(1, total + 1))
+    return (f'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>{_font(400, "Vazirmatn-Regular.woff2")}{_font(700, "Vazirmatn-Bold.woff2")}{CSS_FA}</style></head>'
+            f'<body class="{"anim" if animated else ""}" style="--D:{dur:.2f}s"><div class="tag">صحنهٔ {D(sc["n"])} از {D(total)}</div><div class="dots">{dots}</div>'
+            f'<div class="card">{html.escape(sc["onscreen"] or sc["name"])}</div>'
+            f'<div class="foot"><span>ترجمه و صدای ماشینی؛ هنوز هیچ فارسی‌زبانی آن را بازبینی نکرده است</span></div></body></html>')
+
 def scene_html(sc, dur, animated, total=6):
+    if sc.get("lang") == "fa":
+        return scene_html_fa(sc, dur, animated, sc.get("total", total))
     cls = "anim" if animated else ""
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head>'
             f'<body class="{cls}" style="--D:{dur:.2f}s"><div class="tag">Scene {sc["n"]} of {total}</div>'

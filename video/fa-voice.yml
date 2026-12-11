@@ -1,0 +1,10 @@
+# The Farsi voice of every video made by video/run-fa.sh. One edit here changes it (then re-run the videos).
+# `pick` is rewritten from the author's choice in dashboard option O-017 each time run-fa.sh starts (video/fa-voice-pick.py);
+# env overrides: FA_PICK, FA_LS. Only voices that may be published are listed. Default until the author picks: ganji_adabi.
+pick: ganji_adabi
+length_scale: 1.0        # Piper pace: 1.0 for the short videos V0 to V4; 0.75 only for the three-minute WLF video
+dictionary: pronounce-fa.json
+voices:
+  ganji_adabi:  {piper: fa_IR-ganji_adabi-medium, speaker: null, licence: CC0, credit: ""}
+  alifthi-spk2: {piper: fa_IR-alifthi-medium, speaker: 2, licence: CC-BY-4.0, credit: "Ali Fathi"}
+  ganji:        {piper: fa_IR-ganji-medium, speaker: null, licence: CC0, credit: ""}

@@ -154,3 +154,15 @@ Cache `osos-video-cache/hf-moss` 630 MB (MOSS weights, can be deleted); scratch 
 
 ## 6. Taiwan video in English
 `video/p4-best/run-tw.sh` (P4 pipeline on `site/projects/video-explanations/scripts/taiwan-en.md`, diagram scenes `common/visuals4_tw.py`, names respelled in `common/pronounce-tw.json`): `video/out/p4-tw-en.mp4` (+ `.vtt`), 2:15, Kokoro af_heart, speech check in the run: **WER 1.4%**. Frame: `dev/shots/2026-12-11/E/d-tw-video-frame.png` (mid-animation, as with the WLF frames). On screen: 5,000 signatures, 262 petitions with 38.5% filled (the narration says "about 38 percent"; 38.5% is from taiwan-join.md), 134 apps, 447 people, 85%; all as in the script. The unconfirmed 5,000/38% figures flagged by stream B stay unconfirmed. Not listened to; g0v and vTaiwan are respelled ("G zero V", "V Taiwan") and only the speech check has judged them.
+
+# One command for Farsi ladder videos: `video/run-fa.sh <stem>` (2026-12-11, AI draft, F2 of docs/PLAN-2026-12-11-FARSI-VIDEO.md)
+Voice, pace and dictionary: `video/fa-voice.yml` (`pick` follows the author's choice for O-017). Scenes: `common/visuals.py` in Farsi mode (RTL, Vazirmatn, Persian digits, words-only card; the scene ids and order must equal the English script, else the run stops). Dictionary: `common/pronounce-fa.json` (entries with spoken form, why, `reviewed: false`; v2 merged, OSOS added). Gate: total CER at most 10%, no scene above 15%.
+**Nobody has listened; the numbers are from Whisper medium, a proxy.**
+
+| Run | Voice | Audio | Total CER | WER (words heard wrongly, spacing forgiven) | Scenes CER | Render (warm cache) |
+|---|---|---|---|---|---|---|
+| `ALLOW_NO_EN=1 run-fa.sh osos-0-idea` (trial: the English V0 script is not committed yet) | ganji_adabi, length_scale 1.0 | 29.8 s | 4.4% | 16.9% | 2.2, 5.0, 5.0 | 35 s |
+| `run-fa.sh wlf-propaganda` (English ids checked, same scenes) | ganji_adabi, length_scale 1.0 | about 3:40 | 6.3% | 23.8% | 4.1 to 10.3 | 194 s |
+
+Words heard wrongly in V0 (candidates for the dictionary, not yet changed): دانی (دنی), پاسخ (پاسوخ), نتیجه (نتیج), پژوهشگران (پجوهش گران), بخواند (بخاند). Whisper's own errors may be part of this.
+V0 in Farsi waits for the English V0 scenes: the card here is words only, the English slides' graphics are not reused yet.
