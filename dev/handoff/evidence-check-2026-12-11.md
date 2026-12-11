@@ -33,7 +33,7 @@ Verdicts: CONFIRMED = abstract supports the claim as written. ADJUST = true in p
 | L | Henrich, Heine & Norenzayan 2010 | Most studies use WEIRD samples, so findings may not travel | CONFIRMED | Samples from Western, educated, industrialised, rich, democratic societies are frequent outliers, and results vary across populations. | Review across behavioural science, not specific to learning | https://doi.org/10.1017/S0140525X0999152X |
 
 ## Counts
-22 rows (19 sources with a fetched DOI abstract or description, 3 repo books and papers). CONFIRMED 9, ADJUST 11 (3 of them on secondary descriptions), UNVERIFIABLE 2 (Mayer 2020 book, Rey 2012).
+24 rows (23 plan sources plus Henrich for the limits). CONFIRMED 10, ADJUST 12 (3 of them on secondary descriptions), UNVERIFIABLE 2 (Mayer 2020 book, Rey 2012).
 
 ## Corrections for the plan
 1. Row 5: Mayer & Chandler tests learner-controlled pacing, not short segments. Segmenting evidence is Fiorella & Mayer 2018.
@@ -43,6 +43,5 @@ Verdicts: CONFIRMED = abstract supports the claim as written. ADJUST = true in p
 5. Row 6: Sweller 1988 is about problem solving hogging capacity; worked examples are Sweller & Cooper 1985 (algebra, similar problems only).
 6. Row 11: drop "remembered" and "without good reasons"; the abstract says comprehension, interest, engagement and intrinsic persuasiveness.
 7. Row 1: the Handbook abstract lists no principles; cite per chapter. Mayer 2020 and Rey 2012 stay unchecked.
-8. Plan note "22 sources": 20 with DOI in rows plus Henrich; recount.
 
 The `.bib` (`site/references-learning.bib`) holds the 19 new entries confirmed or adjusted (not Rey; repo entries stay in `site/references-openscience.bib`). Noetel's authors there are still "and others".
