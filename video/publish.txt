@@ -1,0 +1,4 @@
+# Stems of the videos the live site may serve (one per line). build-sites.sh 5c copies <stem>.mp4, .vtt, .jpg and nothing else.
+# Nothing Farsi until F4 of docs/PLAN-2026-12-11-FARSI-VIDEO.md; never voice-sample clips.
+p4-best-en
+osos-0-idea-en

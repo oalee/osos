@@ -131,7 +131,11 @@ fi   # end of the base build (skipped by --only shell)
 "$ROOT/variants/build.sh" "$VARIANTS" || echo "variants build failed (non-fatal)"
 
 # 5c. explainer videos (rendered locally by video/*/run.sh; media is git-ignored) served at /variants/video/
-mkdir -p "$VARIANTS/video" && cp "$ROOT"/video/out/*.mp4 "$ROOT"/video/out/*.vtt "$VARIANTS/video/" 2>/dev/null || true
+# only the stems listed in video/publish.txt are copied (an allow-list: Farsi samples and drafts stay off the live site)
+mkdir -p "$VARIANTS/video"
+grep -vE '^\s*(#|$)' "$ROOT/video/publish.txt" | while read -r stem; do
+  for ext in mp4 vtt jpg; do [ -f "$ROOT/video/out/$stem.$ext" ] && cp "$ROOT/video/out/$stem.$ext" "$VARIANTS/video/"; done
+done || true
 
 # 5d. the site shell (shell/, was variant A) is the home of /en/: the old reader home moves to /en/about-osos/ (/en/about/ stays the governance page);
 #     the shell app lives in /en/_app/ with its content (variants/build.sh wrote content.json + src/); history of ideas under /en/history/
@@ -141,6 +145,7 @@ mv "$DIST/en/index.html" "$DIST/en/about-osos/index.html"
 sed -i "s|rel=\"canonical\" href=\"$SITE_URL/en/\"|rel=\"canonical\" href=\"$SITE_URL/en/about-osos/\"|" "$DIST/en/about-osos/index.html"
 fi
 cp "$ROOT/shell/index.html" "$DIST/en/index.html"
+python3 "$ROOT/tools/home_plots.py" "$DIST/en/index.html" "$DIST/api/finances.json"   # three small plots on the home, from Git, the decisions log and finances.json
 cp "$ROOT/shell/shell.js" "$ROOT/shell/shell.css" "$ROOT/shell/case.js" "$ROOT/shell/say.js" "$DIST/en/_app/"
 # the case page (docs/CORE-EXPERIENCE.md T2): story from site/projects/wlf-propaganda/case.yml via content.json
 cp "$ROOT/shell/topbar.js" "$DIST/assets/osos-topbar.js"; cp "$ROOT/shell/topbar.css" "$DIST/assets/osos-topbar.css"   # the one top bar of every page

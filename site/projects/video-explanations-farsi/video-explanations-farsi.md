@@ -19,7 +19,7 @@ project:
 
 Persian speakers should be able to watch and hear the OSOS explainers in Farsi, spoken by a voice they find clear and natural. This project builds and tests the Farsi side of the [video explanations](../video-explanations/video-explanations.md) pipeline: the translated script, the voice, the right-to-left captions and the listening tests with native speakers.
 
-**Status:** active, research and tests only. **Nothing has been published in Farsi audio.** · **Opened:** 2026-12-11 · **Slug:** `video-explanations-farsi` · **Repository:** [osos/video-explanations-farsi](https://ososcience.duckdns.org/git/osos/video-explanations-farsi) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=video-explanations-farsi)
+**Status:** active, research and tests only. **One AI-draft Farsi video (the WLF propaganda explainer, machine translation and machine voice, not reviewed by any Persian speaker) was publicly reachable until 2026-12-11 and has been withdrawn; the voice samples were withdrawn too. Nothing Farsi is published now.** · **Opened:** 2026-12-11 · **Slug:** `video-explanations-farsi` · **Repository:** [osos/video-explanations-farsi](https://ososcience.duckdns.org/git/osos/video-explanations-farsi) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=video-explanations-farsi)
 
 **Part of** [Video explanations with AI](../video-explanations/video-explanations.md). **Related:** [Localization (Farsi first)](../localization-farsi/localization-farsi.md), which keeps the Farsi text of the site and the case.
 
