@@ -2,8 +2,8 @@
 # The table on the project page is generated from this file by tools/deliverables.py render; do not edit it by hand.
 # 'approved' is written only by the dashboard for a person, together with a deliverable.approve event.
 - id: D1
-  title: "Topic list and data model for the two fields"
-  criterion: "A list of the topics of education science and open science that this part and Phase 1 would cover, each with its broader topic; and a written data model (topic, claim, source, prerequisite link, historical link, with the statuses proposed, accepted, rejected) with one worked example, stored in the existing map and wiki with no new system"
+  title: "Short topic list and data model for the branch"
+  criterion: "A short list of the topics the OSOS videos rest on and the open science topics next to them, each with its broader topic, marking the three to five that this part writes; and a written data model (topic, claim, source, prerequisite link, historical link, with the statuses proposed, accepted, rejected) with one worked example, stored in the existing map and wiki with no new system"
   due: null
   glance: null
   meets:
@@ -19,8 +19,8 @@
   approved: null
   history: []
 - id: D2
-  title: "Five topic pages in two versions from checked sources"
-  criterion: "Five pages (open science and its five schools; multimedia learning; cognitive load; segmenting and the testing effect; video in learning), each with a plain and an expert version on one page; every claim in the expert version names its source and carries a check verdict (confirmed, adjusted, cannot be checked) and what was read; no claim rests on recall alone; every page is labelled as an AI draft with who checked what"
+  title: "Three to five sample topic pages in two versions from checked sources"
+  criterion: "At least three pages (open science and its five schools; multimedia learning; cognitive load) and at most five (then also segmenting and the testing effect; video in learning), each with a plain and an expert version on one page; every claim in the expert version names its source and carries a check verdict (confirmed, adjusted, cannot be checked) and what was read; no claim rests on recall alone; every page is labelled as an AI draft with who checked what"
   due: null
   glance: null
   meets:
@@ -36,8 +36,8 @@
   approved: null
   history: []
 - id: D3
-  title: "Prerequisite links among the five topics"
-  criterion: "Every pair of the five topics has been considered; each proposed 'you need this first' link is recorded with who proposed it and is accepted or rejected with a one-line reason; the plain version of each page lists its accepted prerequisites; the links show on the map"
+  title: "Prerequisite links among the sample topics"
+  criterion: "Every pair of the sample topics has been considered; each proposed 'you need this first' link is recorded with who proposed it and is accepted or rejected with a one-line reason; the plain version of each page lists its accepted prerequisites; the links show on the map"
   due: null
   glance: null
   meets:
