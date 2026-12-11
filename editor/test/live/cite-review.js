@@ -90,6 +90,12 @@ const CASES = [
     await sleep(500); await p.locator('#toolbar >> text=Comment').first().tap({ timeout: 5000 }); await p.waitForSelector('.draft-in'); await p.keyboard.type('A comment.'); await p.locator('#sheet >> text=Send').tap(); await sleep(3500);
     const disk = fs.readFileSync(DISK, 'utf8'), st = await p.evaluate(() => document.querySelector('#status-text').innerText);
     check('whole block "' + quote.slice(0, 24) + '": saved, marker and spacing kept', bad.length === 0 && /Comment sent/.test(st) && /\{==/.test(disk) && disk.replace(/\{==|==\}\{>>c[a-z0-9]+<<\}/g, '') === ORIG, JSON.stringify({ bad, st }));
+    // resolving it must give back the file byte for byte (fix 2)
+    const tid = (fs.readFileSync(DISK, 'utf8').match(/\{>>(c[a-z0-9]+)<<\}/) || [])[1];
+    const clicked = await p.evaluate((t) => { const bt = document.querySelector(`.card[data-tid="${t}"] .row button`); if (bt) bt.click(); return bt ? 'ok' : JSON.stringify({ cards: [...document.querySelectorAll('.card')].map((x) => x.dataset.tid), threads: Object.keys(window.__osos.S.threads), t }); }, tid);
+    if (clicked !== 'ok') console.log('NO CARD', clicked); await sleep(3500);
+    const disk2 = fs.readFileSync(DISK, 'utf8');
+    check('whole block "' + quote.slice(0, 24) + '": after Resolve the file is byte-identical to before the comment', disk2 === ORIG, JSON.stringify({ bad, diff: disk2 === ORIG ? '' : disk2.slice(0, 300) }));
     await c.close();
   }
   // a refused save must never read "Comment sent"
@@ -113,6 +119,25 @@ const CASES = [
     check('after a refusal: no card is left behind without its place', await p.evaluate((n) => Object.keys(window.__osos.S.threads).length === n, before));
     await comment(60, 80, 'Second.'); const u2 = await ui(); const disk = fs.readFileSync(DISK, 'utf8');
     check('the next plain comment saves without a reload', /Comment sent/.test(u2.st) && /\{==/.test(disk) && refused === 1, JSON.stringify({ ...u2, saves }));
+    await c.close(); }
+  { // fix 2: a refused resolve leaves the thread open
+    fs.writeFileSync(DISK, ORIG); await sleep(1500);
+    const c = await b.newContext({ viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true });
+    await c.addInitScript(() => localStorage.setItem('osos-editor-view', 'rich'));
+    const p = await c.newPage(); let deny = false, resolves = 0;
+    await p.route(/api\/save/, (r) => { if (deny) r.fulfill({ status: 403, contentType: 'application/json', body: JSON.stringify({ error: 'Reviewers can only comment and suggest. test' }) }); else r.continue(); });
+    p.on('request', (r) => { if (/api\/thread/.test(r.url()) && /"resolve"/.test(r.postData() || '')) resolves++; });
+    await p.goto(process.env.URL0); await p.waitForSelector('#file-list .file', { state: 'attached' }); await sleep(1000);
+    if (!(await p.locator('#file-list .file').first().isVisible())) { await p.locator('#title').tap(); await sleep(400); }
+    await p.locator(`#file-list .file[data-id="Scratch/${NAME}"]`).tap(); await p.waitForSelector('.rich-doc p', { timeout: 15000 }); await sleep(1500);
+    await p.locator('.rich-doc p').first().tap(); await sleep(400);
+    await p.evaluate(() => window.__osos.rich.editor.chain().focus().setTextSelection({ from: 20, to: 40 }).run()); await sleep(500);
+    await p.locator('#toolbar >> text=Comment').first().tap(); await p.waitForSelector('.draft-in'); await p.keyboard.type('Open me.'); await p.locator('#sheet >> text=Send').tap(); await sleep(3500);
+    const tid = (fs.readFileSync(DISK, 'utf8').match(/\{>>(c[a-z0-9]+)<<\}/) || [])[1];
+    deny = true;
+    await p.evaluate((t) => document.querySelector(`.card[data-tid="${t}"] .row button`).click(), tid); await sleep(3500);
+    const st = await p.evaluate(() => document.querySelector('#status-text').innerText), th = await p.evaluate((t) => window.__osos.S.threads[t] && window.__osos.S.threads[t].status, tid);
+    check('refused resolve: thread stays open, one plain status line, no resolve sent', resolves === 0 && (th === 'open' || th === undefined ? th === 'open' : false) && /^Not resolved/.test(st), JSON.stringify({ resolves, th, st }));
     await c.close(); }
   await b.close(); console.log(fail ? 'FAILED ' + fail : 'ALL PASS'); process.exit(fail ? 1 : 0);
 })();

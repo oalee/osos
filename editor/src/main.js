@@ -317,7 +317,15 @@ async function sendDraft(text) {
 // resolve / reopen / accept / reject
 async function resolveThread(tid, it) {
   removeMark(tid, it);
-  await flushSave();
+  S.refused = false; S.quiet = true;
+  try { await flushSave(); } finally { S.quiet = false; }
+  if (S.refused) {   // the server did not take the text without the mark: the thread stays open, the editor shows the server's text again
+    clearTimeout(saveTimer); S.refused = false;
+    try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); adopt(f.text, f.version); } catch { /* keep what is shown */ }
+    renderMargin();
+    status('Not resolved. The comment stays open.');
+    return;
+  }
   await act({ action: 'resolve', tid });
   toast('Comment resolved. It stays under Resolved.', 'ok', { label: 'Undo', fn: () => reopenThread(tid) });
 }
