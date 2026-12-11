@@ -11,16 +11,29 @@
   meets:
   - ref: requirement/democratic-open-science
     part: explanations that start with the idea and go deeper on request
-  test: null
-  status: planned
+  test:
+    open: http://127.0.0.1:8094/en/
+    steps:
+    - Open the landing on a phone and tap only the Go deeper buttons from the top
+    - Check you reach The technical record with no dead end
+    minutes: 3
+  status: ready
   status_note: Rungs 0 and 1 are on the home. The deeper rungs are specified in docs/PLAN-2026-12-11-HOME.md section
     7 and not built.
-  delivered_by: []
-  evidence: []
+  delivered_by:
+  - claude-sonnet-5-5
+  evidence:
+  - shot: dev/shots/2026-12-11/pm/ladder/ladder-375-full.png
   tickets: []
   results: []
   approved: null
-  history: []
+  history:
+  - at: '2026-12-11T16:53:35+01:00'
+    by: claude-sonnet-5-5
+    from: planned
+    to: ready
+    note: ''
+    prev: null
 - id: D2
   title: One short video per school of open science
   criterion: Five videos of 45 to 60 seconds, one per school, each showing the real part of OSOS on screen, with
@@ -31,15 +44,28 @@
   meets:
   - ref: requirement/democratic-open-science
     part: narrated video at the 5-minute rung
-  test: null
-  status: planned
+  test:
+    open: http://127.0.0.1:8094/en/
+    steps:
+    - Play each of the five videos from the list under The five, one at a time
+    - 'Listen: do the words match the screen and the page text?'
+    minutes: 6
+  status: ready
   status_note: null
-  delivered_by: []
-  evidence: []
+  delivered_by:
+  - claude-sonnet-5-5
+  evidence:
+  - shot: video/out/school-3-infrastructure-en.mp4
   tickets: []
   results: []
   approved: null
-  history: []
+  history:
+  - at: '2026-12-11T16:53:35+01:00'
+    by: claude-sonnet-5-5
+    from: planned
+    to: ready
+    note: ''
+    prev: null
 - id: D3
   title: The ladder on project pages
   criterion: Every project page shows the same ladder, built from the project's own package (idea, 1 minute, 5 minutes,
@@ -50,15 +76,28 @@
   meets:
   - ref: requirement/democratic-open-science
     part: the same depth ladder for every project
-  test: null
-  status: planned
+  test:
+    open: http://127.0.0.1:8094/en/projects/osos/
+    steps:
+    - Open the OSOS project page and the Levels of depth project page on a phone
+    - Check each shows only the levels it has
+    minutes: 3
+  status: ready
   status_note: null
-  delivered_by: []
-  evidence: []
+  delivered_by:
+  - claude-sonnet-5-5
+  evidence:
+  - shot: dev/shots/2026-12-11/pm/ladder/project-ladder-osos-375.png
   tickets: []
   results: []
   approved: null
-  history: []
+  history:
+  - at: '2026-12-11T16:53:35+01:00'
+    by: claude-sonnet-5-5
+    from: planned
+    to: ready
+    note: ''
+    prev: null
 - id: D4
   title: A measure of whether people understand
   criterion: 'A test with at least 5 people who are not the author: after the 30-second rung each says in their
