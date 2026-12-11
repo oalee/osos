@@ -1,5 +1,25 @@
 ---
 title: "Video explanations with AI: research proposal"
+proposer: "the author"
+answers:
+  - ref: requirement/democratic-open-science
+    label: "Open science, everyone understands"
+  - ref: goal/accessible-knowledge
+    label: "Education"
+answers_indirectly:
+  - ref: problem/truth-about-iran-online
+    label: "propaganda"
+funding:
+  - funder: "the author"
+    what: "time and money"
+    amount: null
+    currency: null
+    state: pledged
+    at: "2026-12-11"
+consultation:
+  open: true
+  blocking: false
+  where: "the Say box on the project page"
 options:
   provenance:
     made_by: "AI: claude-opus-5-5"

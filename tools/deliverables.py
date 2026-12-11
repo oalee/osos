@@ -153,7 +153,13 @@ def front_matter(f):
 def proposal_file(slug):
     d = os.path.join(PROJECTS, slug)
     parts = ((front_matter(os.path.join(d, slug + ".md")).get("project") or {}).get("parts") or {})
-    return os.path.join(d, parts.get("proposal") or (slug + "-proposal.md"))
+    own = os.path.join(d, slug + "-proposal.md")
+    if parts.get("proposal"):
+        return os.path.join(d, parts["proposal"])
+    home = os.path.join(d, slug + ".md")
+    if not os.path.exists(own) and "answers" in front_matter(home):
+        return home   # the home page is the proposal (video-explanations)
+    return own
 
 
 def answers(slug, which="answers"):

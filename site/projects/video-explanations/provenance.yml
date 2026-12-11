@@ -1,0 +1,7 @@
+# Provenance per file, from the front matter of each page. "not recorded" is not a guess.
+files:
+  video-explanations.md: {made_by: "AI: claude-opus-5-5", prompt: "provenance/prompts/35-opus-write-real-project-proposals.md", human_reviewed: false, reviewed_by: null, at: "2026-12-09"}
+  video-explanations-explanation.md: {made_by: "AI: claude-opus-5-5", prompt: "provenance/prompts/35-opus-write-real-project-proposals.md", human_reviewed: false, reviewed_by: null, at: "2026-12-09"}
+  video-explanations-details.md: {made_by: "AI: claude-opus-5-5", prompt: "provenance/prompts/51-restructure-proposals-with-claims.md", human_reviewed: false, reviewed_by: null, at: "2026-12-09"}
+  deliverables.yml: {made_by: "tools/deliverables.py migrate from the table in the details page", prompt: "not applicable", human_reviewed: false, reviewed_by: null, at: "2026-12-11"}
+  "*-idea.md, *-1min.md, *-records.md": {made_by: "placeholder files, no text", prompt: "not applicable", human_reviewed: false, reviewed_by: null, at: "2026-12-11"}

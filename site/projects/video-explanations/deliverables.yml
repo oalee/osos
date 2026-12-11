@@ -7,7 +7,9 @@
     scale; published in Git
   due: M1
   glance: '**D1 Test set and rubric:** 3 sources in 2 languages and a scoring rubric (month 1)'
-  meets: []
+  meets:
+  - ref: goal/accessible-knowledge
+    part: narrated video explanations
   test: null
   status: planned
   status_note: null
@@ -23,7 +25,9 @@
     the author makes a video from the README in under 30 minutes
   due: M2
   glance: '**D2 Open pipeline code:** at least 3 pipelines anyone can run from the README (month 2)'
-  meets: []
+  meets:
+  - ref: goal/accessible-knowledge
+    part: narrated video explanations
   test: null
   status: planned
   status_note: null
@@ -38,7 +42,9 @@
   criterion: Explains how to submit a pipeline or a hand-made video and how it is credited ([Q-014](../../decisions.md#q-014))
   due: M2
   glance: null
-  meets: []
+  meets:
+  - ref: goal/accessible-knowledge
+    part: narrated video explanations
   test: null
   status: planned
   status_note: null
@@ -55,7 +61,9 @@
   due: M3
   glance: '**D4 Video set and D5 report:** every pipeline on every source, with measured accuracy, cost and time
     (month 3)'
-  meets: []
+  meets:
+  - ref: goal/accessible-knowledge
+    part: narrated video explanations
   test: null
   status: planned
   status_note: null
@@ -71,7 +79,9 @@
     with this estimate
   due: M3
   glance: null
-  meets: []
+  meets:
+  - ref: goal/accessible-knowledge
+    part: narrated video explanations
   test: null
   status: planned
   status_note: null
@@ -87,7 +97,9 @@
     results published including null results
   due: M5
   glance: '**D6 Learning pilot:** at least 30 English-speaking participants, null results published (month 5)'
-  meets: []
+  meets:
+  - ref: goal/accessible-knowledge
+    part: narrated video explanations
   test: null
   status: planned
   status_note: null
@@ -103,7 +115,9 @@
     report under CC-BY 4.0
   due: M6
   glance: '**D7 Recommendation:** the default pipeline, as a decision record (month 6)'
-  meets: []
+  meets:
+  - ref: goal/accessible-knowledge
+    part: narrated video explanations
   test: null
   status: planned
   status_note: null
