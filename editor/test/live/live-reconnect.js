@@ -102,5 +102,20 @@ const settle = async (p) => { await sleep(3500); };
   const fa = await text(a), fc = await text(c);
   check('F: continuous typing into a dying service: each key once', fa.length === baseF.length + nf + ' [F-after-sync]'.length && count(fa, '[F-after-sync]') === 1, `${nf} f typed, ${baseF.length} -> ${fa.length}`);
   check('F: both windows and the file equal', fa === fc && disk() === fa, `a ${fa.length}, c ${fc.length}, file ${disk().length}`);
+  // G: keys that equal their neighbour (Enter after an empty line, "that " after "that ") typed into a dying service and never confirmed must be put
+  // back after the new epoch, not mistaken for already delivered (they used to vanish).
+  await typeAt(a, 'beta.', ' that '); await sleep(3500);
+  const baseG = await text(a);
+  fs.writeFileSync('/out/restart', '1');
+  await a.waitForFunction(() => !window.__osos.S.live.connected, null, { timeout: 30000, polling: 5 });
+  await a.evaluate(() => { const v = window.__osos.source.view; let t = v.state.doc.toString();
+    const i = t.indexOf(' that \n\n') + ' that \n'.length; v.dispatch({ changes: { from: i, insert: '\n' } });   // Enter on the empty line
+    t = v.state.doc.toString(); const j = t.indexOf(' that ') + ' that '.length; v.dispatch({ changes: { from: j, insert: 'that ' } }); });   // "that " after "that "
+  const expG = (() => { const i = baseG.indexOf(' that \n\n') + ' that \n'.length; let t = baseG.slice(0, i) + '\n' + baseG.slice(i); const j = t.indexOf(' that ') + ' that '.length; return t.slice(0, j) + 'that ' + t.slice(j); })();
+  await a.waitForFunction(() => window.__osos.S.live.synced, null, { timeout: 30000, polling: 5 });
+  await sleep(3500);
+  const ga = await text(a), gc = await text(c);
+  check('G: unconfirmed Enter after an empty line and "that " after "that " are kept', ga === expG, `${baseG.length} -> ${ga.length}, expected ${expG.length}`);
+  check('G: both windows and the file equal', ga === gc && disk() === ga, `a ${ga.length}, c ${gc.length}, file ${disk().length}`);
   await b.close(); console.log(fail ? 'FAILED ' + fail : 'ALL PASS'); process.exit(fail ? 1 : 0);
 })();

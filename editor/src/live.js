@@ -13,6 +13,45 @@ export function wsUrl(id, port) {
   return base.replace(/^http/, 'ws') + '?id=' + encodeURIComponent(id);
 }
 
+/** Pure part of the put-back: the edits (applied from the end backwards) that move what was typed here (r.local, grown from r.base) onto the server's text T. */
+export function localDiffOps(r, T) {
+  if (r.base === r.local) return [];
+  const eq = []; { let bi = 0, ti = 0; for (const p of diffChars(r.base, T)) { const n = p.value.length; if (p.added) ti += n; else if (p.removed) bi += n; else { eq.push([bi, ti, n]); bi += n; ti += n; } } }
+  // lo: just after the last unchanged stretch before pos; hi: start of the next one (both in T)
+  const lo = (pos) => { let t = 0; for (const [b, ti, n] of eq) { if (pos < b) return t; if (pos <= b + n) return ti + (pos - b); t = ti + n; } return t; };
+  const hi = (pos) => { for (const [b, ti, n] of eq) { if (pos <= b + n) return pos < b ? ti : ti + (pos - b); } return T.length; };
+  // nxt: where, in T, the unchanged stretch that starts exactly at pos (in the old text) begins, i.e. the end of what T inserted at that spot (-1: none)
+  const nxt = (pos) => { for (const [b, ti] of eq) if (b === pos) return ti; return -1; };
+  const ops = []; { let bi = 0, cur = null;
+    for (const p of diffChars(r.base, r.local)) {
+      const n = p.value.length;
+      if (p.removed) { cur = cur || { at: bi, del: 0, ins: '' }; cur.del += n; bi += n; }
+      else if (p.added) { cur = cur || { at: bi, del: 0, ins: '' }; cur.ins += p.value; }
+      else { if (cur) ops.push(cur); cur = null; bi += n; }
+    }
+    if (cur) ops.push(cur); }
+  const todo = [];
+  for (const o of ops) {
+    let from = o.del ? hi(o.at) : lo(o.at), to = o.del ? lo(o.at + o.del) : from;
+    if (to < from) { if (!o.ins) continue; to = from; }
+    if (o.del && T.slice(from, to) !== r.base.slice(o.at, o.at + o.del)) { to = from; if (!o.ins) continue; }   // they changed it too: keep theirs, add ours
+    // What T put at this spot is the first part of what was typed here (another window with the same unconfirmed keys put it back first, or the
+    // service had it already): add only the rest. A short stretch proves nothing (it may be someone else's words), so only from 8 characters.
+    if (!o.del) {
+      // R: what T itself inserted at exactly this spot of the old text (never the unchanged text next to it)
+      const s = o.at === 0 && eq.length && eq[0][0] === 0 ? 0 : from;
+      const last = eq[eq.length - 1];
+      const e = nxt(o.at) >= 0 ? nxt(o.at) : (o.at === r.base.length && (!last || last[0] + last[2] === o.at) ? T.length : s);
+      const R = T.slice(s, e);
+      if (R && (R === o.ins || (o.ins.length >= 8 && R.startsWith(o.ins)))) continue;   // delivered after all
+      if (R.length >= 8 && o.ins.startsWith(R)) { todo.push({ from: e, to: e, ins: o.ins.slice(R.length) }); continue; }
+    }
+    todo.push({ from, to, ins: o.ins });
+  }
+  todo.sort((x, y) => y.from - x.from);
+  return todo;
+}
+
 export function createLive({ id, url, user, onState, onMessage, onDoc }) {
   let ws = null, closed = false, synced = false, helloed = false, wait = 500, everSynced = false, reset = null;
   // baseText: the text the server is known to have (set at a sync and when it confirms a save with nothing typed since), so a lost
@@ -60,37 +99,7 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
   /** Put back what was typed here and never reached the server: the character-level difference base -> local, moved onto the server's
    *  text T by the difference base -> T (so other people's edits in the same paragraph stay). */
   function applyLocalDiff(r) {
-    if (r.base === r.local) return;
-    const T = L.ytext.toString();
-    const eq = []; { let bi = 0, ti = 0; for (const p of diffChars(r.base, T)) { const n = p.value.length; if (p.added) ti += n; else if (p.removed) bi += n; else { eq.push([bi, ti, n]); bi += n; ti += n; } } }
-    // lo: just after the last unchanged stretch before pos; hi: start of the next one (both in T)
-    const lo = (pos) => { let t = 0; for (const [b, ti, n] of eq) { if (pos < b) return t; if (pos <= b + n) return ti + (pos - b); t = ti + n; } return t; };
-    const hi = (pos) => { for (const [b, ti, n] of eq) { if (pos <= b + n) return pos < b ? ti : ti + (pos - b); } return T.length; };
-    // nxt: where, in T, the unchanged stretch that starts exactly at pos (in the old text) begins, i.e. the end of what T inserted at that spot (-1: none)
-    const nxt = (pos) => { for (const [b, ti] of eq) if (b === pos) return ti; return -1; };
-    const ops = []; { let bi = 0, cur = null;
-      for (const p of diffChars(r.base, r.local)) {
-        const n = p.value.length;
-        if (p.removed) { cur = cur || { at: bi, del: 0, ins: '' }; cur.del += n; bi += n; }
-        else if (p.added) { cur = cur || { at: bi, del: 0, ins: '' }; cur.ins += p.value; }
-        else { if (cur) ops.push(cur); cur = null; bi += n; }
-      }
-      if (cur) ops.push(cur); }
-    const todo = [];
-    for (const o of ops) {
-      let from = o.del ? hi(o.at) : lo(o.at), to = o.del ? lo(o.at + o.del) : from;
-      if (to < from) { if (!o.ins) continue; to = from; }
-      if (o.del && T.slice(from, to) !== r.base.slice(o.at, o.at + o.del)) { to = from; if (!o.ins) continue; }   // they changed it too: keep theirs, add ours
-      // What T put at this spot is the first part of what was typed here (another window with the same unconfirmed keys put it back first, or the
-      // service had it already): add only the rest. A short stretch proves nothing (it may be someone else's words), so only from 8 characters.
-      if (!o.del) {
-        const e = nxt(o.at);
-        if (e - from >= 8 && o.ins.startsWith(T.slice(from, e))) { if (o.ins.length > e - from) todo.push({ from: e, to: e, ins: o.ins.slice(e - from) }); continue; }
-        if (T.slice(from, from + o.ins.length) === o.ins || T.slice(Math.max(0, from - o.ins.length), from) === o.ins) continue;   // delivered after all
-      }
-      todo.push({ from, to, ins: o.ins });
-    }
-    todo.sort((x, y) => y.from - x.from);
+    const todo = localDiffOps(r, L.ytext.toString());
     L.ydoc.transact(() => { for (const o of todo) { if (o.to > o.from) L.ytext.delete(o.from, o.to - o.from); if (o.ins) L.ytext.insert(o.from, o.ins); } }, 'local-diff');
   }
 
