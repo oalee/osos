@@ -1,0 +1,208 @@
+{
+ "stem": "osos-1-five-schools-fa",
+ "pass": true,
+ "cer": 0.079,
+ "wer": 0.246,
+ "scenes": [
+  {
+   "scene": 1,
+   "wer": 0.269,
+   "cer": 0.089
+  },
+  {
+   "scene": 2,
+   "wer": 0.25,
+   "cer": 0.082
+  },
+  {
+   "scene": 3,
+   "wer": 0.333,
+   "cer": 0.104
+  },
+  {
+   "scene": 4,
+   "wer": 0.3,
+   "cer": 0.115
+  },
+  {
+   "scene": 5,
+   "wer": 0.182,
+   "cer": 0.071
+  },
+  {
+   "scene": 6,
+   "wer": 0.18,
+   "cer": 0.044
+  }
+ ],
+ "model": "faster-whisper medium int8",
+ "gate": "total CER <= 10% and every scene CER <= 15%",
+ "voice": "ganji_adabi",
+ "licence": "CC0",
+ "render_seconds": 77,
+ "date": "2026-12-11",
+ "status": "ai-draft",
+ "reviewed_by": "none",
+ "made_by": "AI: claude-sonnet-5-5, 2026-12-11, translated sentence by sentence from the English script",
+ "source": "site/projects/video-explanations/scripts/osos-1-five-schools-en.md",
+ "source_commit": "e2d5003",
+ "open_questions": [
+  "«بازبین» for «reviewer»: chose it over «داور» (which suggests a referee or judge)",
+  "«مسئله» for «problem» in «open problems»: chose the everyday word, not «مشکل»",
+  "«ویرایشگر مشترک» for «shared editor»",
+  "Git is written in Latin letters and spoken «گیت»",
+  "«پژوهش در فضای باز» for «research done in the open»: a literal image; a native speaker may prefer another phrase"
+ ],
+ "words_heard_wrongly": [
+  {
+   "scene": 1,
+   "script": "علم",
+   "heard": "ارمه"
+  },
+  {
+   "scene": 1,
+   "script": "می گوییم",
+   "heard": "میگویین"
+  },
+  {
+   "scene": 1,
+   "script": "اس",
+   "heard": "بس"
+  },
+  {
+   "scene": 1,
+   "script": "اس",
+   "heard": "بس"
+  },
+  {
+   "scene": 1,
+   "script": "چگونه",
+   "heard": "چه گونه"
+  },
+  {
+   "scene": 2,
+   "script": "اول",
+   "heard": "ابل"
+  },
+  {
+   "scene": 2,
+   "script": "آن",
+   "heard": "ان"
+  },
+  {
+   "scene": 2,
+   "script": "بخوانند",
+   "heard": "بخانند"
+  },
+  {
+   "scene": 2,
+   "script": "خواندن",
+   "heard": "خاندن"
+  },
+  {
+   "scene": 2,
+   "script": "هر",
+   "heard": "ار"
+  },
+  {
+   "scene": 2,
+   "script": "واژه",
+   "heard": "واجه"
+  },
+  {
+   "scene": 2,
+   "script": "گام عمیق تر",
+   "heard": "گامه می ایفتر"
+  },
+  {
+   "scene": 3,
+   "script": "دوم",
+   "heard": "دوبام"
+  },
+  {
+   "scene": 3,
+   "script": "پژوهش",
+   "heard": "پشوهش"
+  },
+  {
+   "scene": 3,
+   "script": "مقاله می",
+   "heard": "مقالمی"
+  },
+  {
+   "scene": 3,
+   "script": "می دهند فعلا",
+   "heard": "میدند فقلن"
+  },
+  {
+   "scene": 3,
+   "script": "دعوت",
+   "heard": "ده عبد"
+  },
+  {
+   "scene": 4,
+   "script": "سوم ابزارهای",
+   "heard": "ثبوم عبزار های"
+  },
+  {
+   "scene": 4,
+   "script": "نسخه",
+   "heard": "نزخ"
+  },
+  {
+   "scene": 4,
+   "script": "مقاله را",
+   "heard": "مغالر ها"
+  },
+  {
+   "scene": 4,
+   "script": "به روز",
+   "heard": "بروز"
+  },
+  {
+   "scene": 4,
+   "script": "نسخه",
+   "heard": "نزخ"
+  },
+  {
+   "scene": 5,
+   "script": "بتواند",
+   "heard": "به طبانت"
+  },
+  {
+   "scene": 5,
+   "script": "همگانی",
+   "heard": "همکانی"
+  },
+  {
+   "scene": 5,
+   "script": "مسئله",
+   "heard": "مسئلهی"
+  },
+  {
+   "scene": 6,
+   "script": "هزینه ای",
+   "heard": "حزینهی"
+  },
+  {
+   "scene": 6,
+   "script": "پروژه",
+   "heard": "پروجه"
+  },
+  {
+   "scene": 6,
+   "script": "هزینه هایش همگانی",
+   "heard": "حزینهایش همکانی"
+  },
+  {
+   "scene": 6,
+   "script": "پژوهش",
+   "heard": "پجوهش"
+  },
+  {
+   "scene": 6,
+   "script": "کورکورانه",
+   "heard": "کور کوران"
+  }
+ ]
+}

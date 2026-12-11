@@ -46,3 +46,6 @@ if __name__ == "__main__":
     for x in (1922, 1928, 465, 2023, 8, 21, 1000, 2000, 100, 120):
         print(x, num_words(x))
     print(speech("حدود ۸ درصد در آوریل ۲۰۲۳ و MEK", {"MEK": "ام ای کی"}))
+
+# the label every Farsi picture and player carries (docs/PLAN-2026-12-11-FARSI-VIDEO.md F4): machine translation and voice, not reviewed
+LABEL = "ترجمه و صدای ماشینی؛ هنوز هیچ فارسی‌زبانی آن را بازبینی نکرده است"

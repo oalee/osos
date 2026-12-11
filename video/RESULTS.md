@@ -166,3 +166,11 @@ Voice, pace and dictionary: `video/fa-voice.yml` (`pick` follows the author's ch
 
 Words heard wrongly in V0 (candidates for the dictionary, not yet changed): دانی (دنی), پاسخ (پاسوخ), نتیجه (نتیج), پژوهشگران (پجوهش گران), بخواند (بخاند). Whisper's own errors may be part of this.
 V0 in Farsi waits for the English V0 scenes: the card here is words only, the English slides' graphics are not reused yet.
+
+## Farsi V0 and V1 from the English cards (2026-12-11, AI draft, ganji_adabi, length_scale 1.0)
+`video/run-fa.sh osos-0-idea` and `osos-1-five-schools`: same cards as the English videos (`visuals_cards.py`, mirrored, Vazirmatn, Persian digits), scene ids checked against the English scripts (passed). Nobody has listened. Piper is not deterministic, so CER moves a few points between runs.
+| Video | Audio | Total CER | WER (words heard wrongly) | Scenes CER | Render |
+|---|---|---|---|---|---|
+| V0 `osos-0-idea-fa` | 27.6 s (video about 30 s) | 6.6% | 25.4% | 2.2, 13.3, 5.0 | 34 s |
+| V1 `osos-1-five-schools-fa` | 82 s (video about 1:30, longer than the English 60 s) | 7.9% | 24.6% | 8.9, 8.2, 10.4, 11.5, 7.1, 4.4 | 77 s |
+Both pass the gate. Not in `video/publish.txt`: nothing Farsi is published before F4.

@@ -113,5 +113,10 @@
   "spoken": "مَنبَع",
   "why": "short vowel marks the voice otherwise guesses wrong",
   "reviewed": false
+ },
+ "Git": {
+  "spoken": "گیت",
+  "why": "Latin name read as Persian letters",
+  "reviewed": false
  }
 }

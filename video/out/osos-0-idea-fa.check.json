@@ -1,0 +1,82 @@
+{
+ "stem": "osos-0-idea-fa",
+ "pass": true,
+ "cer": 0.066,
+ "wer": 0.254,
+ "scenes": [
+  {
+   "scene": 1,
+   "wer": 0.133,
+   "cer": 0.022
+  },
+  {
+   "scene": 2,
+   "wer": 0.444,
+   "cer": 0.133
+  },
+  {
+   "scene": 3,
+   "wer": 0.211,
+   "cer": 0.05
+  }
+ ],
+ "model": "faster-whisper medium int8",
+ "gate": "total CER <= 10% and every scene CER <= 15%",
+ "voice": "ganji_adabi",
+ "licence": "CC0",
+ "render_seconds": 34,
+ "date": "2026-12-11",
+ "status": "ai-draft",
+ "reviewed_by": "none",
+ "made_by": "AI: claude-sonnet-5-5, 2026-12-11, translated sentence by sentence from the English V0 text in docs/PLAN-2026-12-11-HOME.md section 2.7 (commit 47ca4d6) and checked against site/projects/video-explanations/scripts/osos-0-idea-en.md",
+ "source": "site/projects/video-explanations/scripts/osos-0-idea-en.md",
+ "source_commit": "e2d5003",
+ "open_questions": [
+  "«از کجا می‌دانی؟» for «how do you know?»: chose the everyday spoken form, not «چگونه می‌دانید؟»",
+  "«پژوهشگران» for «researchers»: chose it over «محقق‌ها»",
+  "«علم باز» and «منبع باز» for Open Science and Open Source: the usual Persian terms; the English name is spoken after it in letters",
+  "OSOS is written in Latin letters and spoken as four letters (او اس او اس); a Persian spelling may be better"
+ ],
+ "words_heard_wrongly": [
+  {
+   "scene": 1,
+   "script": "کسی به",
+   "heard": "تسیبه"
+  },
+  {
+   "scene": 2,
+   "script": "اغلب نمی توانید پاسخ را",
+   "heard": "اغلط نمیتبانید پاس اخراب"
+  },
+  {
+   "scene": 2,
+   "script": "نتیجه",
+   "heard": "نتیج"
+  },
+  {
+   "scene": 2,
+   "script": "آن است",
+   "heard": "آنه از"
+  },
+  {
+   "scene": 3,
+   "script": "پژوهشگران",
+   "heard": "پجوهشگران"
+  },
+  {
+   "scene": 3,
+   "script": "می تواند آن",
+   "heard": "میتباند ان"
+  },
+  {
+   "scene": 3,
+   "script": "بخواند",
+   "heard": "بخاند"
+  },
+  {
+   "scene": 3,
+   "script": "منبع باز",
+   "heard": "منبباز"
+  }
+ ]
+}

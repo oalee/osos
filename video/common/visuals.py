@@ -98,12 +98,14 @@ body{width:1280px;height:720px;overflow:hidden;font-family:Vazirmatn,sans-serif;
 """
 def scene_html_fa(sc, dur, animated, total):
     import fa_text
+    if sc.get("visual", "").split(":")[0] in ("flow", "chips"):   # the generic cards of the OSOS series (visuals_cards), same diagrams mirrored
+        import visuals_cards; return visuals_cards.scene_html_fa(sc, total)
     D = fa_text.to_fa_digits
     dots = "".join('<i class="%s"></i>' % ("on" if k == sc["n"] else "") for k in range(1, total + 1))
     return (f'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>{_font(400, "Vazirmatn-Regular.woff2")}{_font(700, "Vazirmatn-Bold.woff2")}{CSS_FA}</style></head>'
             f'<body class="{"anim" if animated else ""}" style="--D:{dur:.2f}s"><div class="tag">صحنهٔ {D(sc["n"])} از {D(total)}</div><div class="dots">{dots}</div>'
             f'<div class="card">{html.escape(sc["onscreen"] or sc["name"])}</div>'
-            f'<div class="foot"><span>ترجمه و صدای ماشینی؛ هنوز هیچ فارسی‌زبانی آن را بازبینی نکرده است</span></div></body></html>')
+            f'<div class="foot"><span>{fa_text.LABEL}</span></div></body></html>')
 
 def scene_html(sc, dur, animated, total=6):
     if sc.get("lang") == "fa":

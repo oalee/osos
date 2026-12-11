@@ -30,3 +30,13 @@ def scene_html(sc, dur, animated, total=None):
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
             f'<div class="tag">OSOS</div><div class="title">{html.escape(sc["onscreen"])}</div><div class="stage">{stage(sc["visual"])}</div>'
             f'<div class="foot">AI draft, not yet listened to by a person</div></body></html>')
+
+# ---- Farsi: the same cards right to left (dir=rtl, Vazirmatn embedded, arrows mirrored, Persian digits); texts come from the Farsi script ----
+def scene_html_fa(sc, total):
+    import fa_text, visuals
+    D = fa_text.to_fa_digits
+    css = CSS.replace("font-family:'DejaVu Sans','Noto Sans',sans-serif", "font-family:Vazirmatn,sans-serif;direction:rtl").replace("letter-spacing:.12em;text-transform:uppercase;", "").replace(".tag{position:absolute;left:80px", ".tag{position:absolute;right:80px").replace(".title{position:absolute;left:80px;right:80px;top:70px;font-size:54px;font-weight:700;line-height:1.1}", ".title{position:absolute;left:80px;right:80px;top:70px;font-size:50px;font-weight:700;line-height:1.5}")
+    st = stage(sc["visual"]).replace("&rarr;", "&larr;")
+    return (f'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>{visuals._font(400, "Vazirmatn-Regular.woff2")}{visuals._font(700, "Vazirmatn-Bold.woff2")}{css}</style></head><body>'
+            f'<div class="tag">OSOS \u00b7 {D(sc["n"])}/{D(total)}</div><div class="title">{html.escape(sc["onscreen"])}</div><div class="stage">{D(st)}</div>'
+            f'<div class="foot">{fa_text.LABEL}</div></body></html>')

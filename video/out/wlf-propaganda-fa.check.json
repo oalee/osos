@@ -1,0 +1,422 @@
+{
+ "stem": "wlf-propaganda-fa",
+ "pass": true,
+ "cer": 0.063,
+ "wer": 0.238,
+ "scenes": [
+  {
+   "scene": 1,
+   "wer": 0.162,
+   "cer": 0.041
+  },
+  {
+   "scene": 2,
+   "wer": 0.221,
+   "cer": 0.053
+  },
+  {
+   "scene": 3,
+   "wer": 0.281,
+   "cer": 0.055
+  },
+  {
+   "scene": 4,
+   "wer": 0.267,
+   "cer": 0.067
+  },
+  {
+   "scene": 5,
+   "wer": 0.313,
+   "cer": 0.103
+  },
+  {
+   "scene": 6,
+   "wer": 0.195,
+   "cer": 0.053
+  }
+ ],
+ "model": "faster-whisper medium int8",
+ "gate": "total CER <= 10% and every scene CER <= 15%",
+ "voice": "ganji_adabi",
+ "licence": "CC0",
+ "render_seconds": 194,
+ "date": "2026-12-11",
+ "status": "AI draft translation, needs a native speaker's review",
+ "reviewed_by": null,
+ "made_by": "AI: claude-sonnet-5-5, translated from video/../site/projects/video-explanations/scripts/wlf-propaganda-en.md",
+ "source": null,
+ "source_commit": null,
+ "open_questions": [],
+ "words_heard_wrongly": [
+  {
+   "scene": 1,
+   "script": "واژه پروپاگاندا را می شنوید",
+   "heard": "واجه پروفاگاندارا میشنفید"
+  },
+  {
+   "scene": 1,
+   "script": "معنایش",
+   "heard": "مقنایش"
+  },
+  {
+   "scene": 1,
+   "script": "پروپاگاندا",
+   "heard": "پروفاگاندار"
+  },
+  {
+   "scene": 1,
+   "script": "کنند",
+   "heard": "کند"
+  },
+  {
+   "scene": 1,
+   "script": "رسیدن",
+   "heard": "رزیدن"
+  },
+  {
+   "scene": 1,
+   "script": "واژه",
+   "heard": "واجه"
+  },
+  {
+   "scene": 1,
+   "script": "فکر",
+   "heard": "فکش"
+  },
+  {
+   "scene": 2,
+   "script": "نوشت",
+   "heard": "نبشت"
+  },
+  {
+   "scene": 2,
+   "script": "ذهن",
+   "heard": "زهن"
+  },
+  {
+   "scene": 2,
+   "script": "شکل",
+   "heard": "شکر"
+  },
+  {
+   "scene": 2,
+   "script": "ادوارد",
+   "heard": "ادبارت"
+  },
+  {
+   "scene": 2,
+   "script": "کارشناسان",
+   "heard": "کار شناسن"
+  },
+  {
+   "scene": 2,
+   "script": "شکل",
+   "heard": "شکر"
+  },
+  {
+   "scene": 2,
+   "script": "ابزارها رایانه اند",
+   "heard": "عبزار ها را یانند"
+  },
+  {
+   "scene": 2,
+   "script": "خودکارسازی",
+   "heard": "خودقارسازی"
+  },
+  {
+   "scene": 2,
+   "script": "سریع",
+   "heard": "سری و افراد"
+  },
+  {
+   "scene": 2,
+   "script": "افراد بسیاری",
+   "heard": "سیاری"
+  },
+  {
+   "scene": 3,
+   "script": "سپتامبر",
+   "heard": "سپتامر"
+  },
+  {
+   "scene": 3,
+   "script": "مهسا",
+   "heard": "محسا"
+  },
+  {
+   "scene": 3,
+   "script": "جان باخت",
+   "heard": "جنباخت"
+  },
+  {
+   "scene": 3,
+   "script": "او",
+   "heard": "اود"
+  },
+  {
+   "scene": 3,
+   "script": "به زن",
+   "heard": "بزن"
+  },
+  {
+   "scene": 3,
+   "script": "بخش",
+   "heard": "برش"
+  },
+  {
+   "scene": 3,
+   "script": "وگوها",
+   "heard": "و گوهاد"
+  },
+  {
+   "scene": 3,
+   "script": "توئیتر",
+   "heard": "تویتر"
+  },
+  {
+   "scene": 3,
+   "script": "رسانه ها",
+   "heard": "رسانها"
+  },
+  {
+   "scene": 3,
+   "script": "کنترل",
+   "heard": "کن ترول"
+  },
+  {
+   "scene": 3,
+   "script": "شوند",
+   "heard": "شند"
+  },
+  {
+   "scene": 4,
+   "script": "توییت هایی",
+   "heard": "تویتهایی"
+  },
+  {
+   "scene": 4,
+   "script": "کردیم",
+   "heard": "کردین"
+  },
+  {
+   "scene": 4,
+   "script": "عبارت",
+   "heard": "اوارت"
+  },
+  {
+   "scene": 4,
+   "script": "سپس",
+   "heard": "سپز"
+  },
+  {
+   "scene": 4,
+   "script": "توییت",
+   "heard": "تویت"
+  },
+  {
+   "scene": 4,
+   "script": "جمع آوری کردیم",
+   "heard": "جمعاوری کردین"
+  },
+  {
+   "scene": 4,
+   "script": "چهارصد",
+   "heard": "چهار سد"
+  },
+  {
+   "scene": 4,
+   "script": "شصت",
+   "heard": "شست"
+  },
+  {
+   "scene": 4,
+   "script": "پنج",
+   "heard": "پنجه"
+  },
+  {
+   "scene": 4,
+   "script": "میلیارد توییت رایانه",
+   "heard": "میریارد تویت رایان"
+  },
+  {
+   "scene": 4,
+   "script": "هشتگ هایی",
+   "heard": "هشتکهایی"
+  },
+  {
+   "scene": 4,
+   "script": "گروه",
+   "heard": "گروح"
+  },
+  {
+   "scene": 4,
+   "script": "هشتگ ها",
+   "heard": "هشتکها"
+  },
+  {
+   "scene": 4,
+   "script": "طرفی",
+   "heard": "ترفی"
+  },
+  {
+   "scene": 4,
+   "script": "کردیم",
+   "heard": "کردین"
+  },
+  {
+   "scene": 4,
+   "script": "کی",
+   "heard": "کهی"
+  },
+  {
+   "scene": 4,
+   "script": "درصد",
+   "heard": "درست"
+  },
+  {
+   "scene": 4,
+   "script": "بقیه",
+   "heard": "بریه"
+  },
+  {
+   "scene": 4,
+   "script": "گروهی",
+   "heard": "گروه"
+  },
+  {
+   "scene": 5,
+   "script": "مهسا امینی",
+   "heard": "محسا عمینی"
+  },
+  {
+   "scene": 5,
+   "script": "هشتگ",
+   "heard": "حشتاک"
+  },
+  {
+   "scene": 5,
+   "script": "تندتری به کار",
+   "heard": "تون تری بکار"
+  },
+  {
+   "scene": 5,
+   "script": "هشتگ",
+   "heard": "حشتاک"
+  },
+  {
+   "scene": 5,
+   "script": "شوند",
+   "heard": "شدند"
+  },
+  {
+   "scene": 5,
+   "script": "هشتگ مهسا امینی",
+   "heard": "حشتاک محسا عمینی"
+  },
+  {
+   "scene": 5,
+   "script": "آن افزود",
+   "heard": "آنفزود"
+  },
+  {
+   "scene": 5,
+   "script": "املاهای شبیه",
+   "heard": "املاه های شبیق"
+  },
+  {
+   "scene": 5,
+   "script": "به کار برد",
+   "heard": "بکار بارد"
+  },
+  {
+   "scene": 5,
+   "script": "کم رنگ",
+   "heard": "کمرند"
+  },
+  {
+   "scene": 5,
+   "script": "و",
+   "heard": "به"
+  },
+  {
+   "scene": 5,
+   "script": "ترفندها",
+   "heard": "ترفنتا"
+  },
+  {
+   "scene": 5,
+   "script": "شعار پرچم",
+   "heard": "شوار پرچن"
+  },
+  {
+   "scene": 5,
+   "script": "واژه",
+   "heard": "واجه"
+  },
+  {
+   "scene": 6,
+   "script": "محتاط",
+   "heard": "ملتاد"
+  },
+  {
+   "scene": 6,
+   "script": "هایی",
+   "heard": "های"
+  },
+  {
+   "scene": 6,
+   "script": "و سه پایان",
+   "heard": "دا سپایان"
+  },
+  {
+   "scene": 6,
+   "script": "یابد پژوهش",
+   "heard": "آبد پجوهش"
+  },
+  {
+   "scene": 6,
+   "script": "درباره",
+   "heard": "در باری"
+  },
+  {
+   "scene": 6,
+   "script": "توئیتر",
+   "heard": "تویتر"
+  },
+  {
+   "scene": 6,
+   "script": "درباره",
+   "heard": "در باری"
+  },
+  {
+   "scene": 6,
+   "script": "ذهن ها",
+   "heard": "زهنها"
+  },
+  {
+   "scene": 6,
+   "script": "کند",
+   "heard": "کنند"
+  },
+  {
+   "scene": 6,
+   "script": "کوتاهی",
+   "heard": "کوتایی"
+  },
+  {
+   "scene": 6,
+   "script": "کرده اند",
+   "heard": "کردهند"
+  },
+  {
+   "scene": 6,
+   "script": "تشخیص دهند پس",
+   "heard": "تشهیستهند بس"
+  },
+  {
+   "scene": 6,
+   "script": "چه",
+   "heard": "شه"
+  }
+ ]
+}
