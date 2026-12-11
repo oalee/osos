@@ -757,3 +757,17 @@ features:
     motivated_by: [osos/D-001]
     deliverables: []
     source: author
+  - id: F-055
+    title: "The discussion behind an idea: who said what, what was challenged, what changed"
+    group: transparency
+    status: idea
+    note: "The author (2026-12-11): 'I want the discussions that led to an idea to be in the platform too.' Flow and data model: docs/PLAN-2026-12-11-DISCUSSIONS.md. Only the data exists (tools/discussions.py writes site/map/discussions.yml from public files); no view shows it yet. Words from private AI conversations are not in it."
+    frozen: false
+    where: [{file: tools/discussions.py}, {file: site/map/discussions.yml}]
+    infrastructures: [collaborative-problem-solving, forum]
+    roles: [visitor, expert]
+    personas: [layman, contributor, academic]
+    motivated_by: [osos/I-012, osos/I-022]
+    research: ["discussion-behind-decisions#adr-short-superseded", "discussion-behind-decisions#wikum-summary-tree", "discussion-behind-decisions#tilda-structured-summaries", "discussion-behind-decisions#ai-chat-share-accident"]
+    deliverables: []
+    source: author

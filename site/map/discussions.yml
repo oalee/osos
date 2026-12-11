@@ -1,0 +1,3226 @@
+# The discussion behind each idea: who said what, what was challenged, what changed. Written by tools/discussions.py; do not edit by hand.
+# Format and reading rules for the views: docs/PLAN-2026-12-11-DISCUSSIONS.md, section 5. Everything here comes from files that are
+# already public. A step with `consent: pending` has no words: it marks a private conversation the author has not released.
+# `story` is assembled by the tool from the steps (state: generated); a person has not written or reviewed it.
+version: 1
+log:
+  file: provenance/direction.md
+  times: 110
+  first_day: '2026-12-09'
+  last_day: '2026-12-09'
+stages:
+- said
+- challenged
+- decided
+- recorded
+coverage:
+  ideas: 47
+  steps: 205
+  in_log: 10
+  quote_exact: 6
+  quote_edited: 5
+  quote_not_in_log: 32
+  private_pending: 33
+  challenged: 5
+  with_commits: 33
+  comments: 0
+  no_author_words: 6
+discussions:
+- id: osos/I-002
+  title: A visible history for every page and record
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: partly built: a version list in the page bar (646b557). 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 0
+  steps:
+  - n: 1
+    type: change
+    at: '2026-12-09T17:00:15'
+    text: 'proposed in prompt 24-opus-plan-audience-levels-q-p-i-d-mcp: Opus plan: audience levels, Q/P/I/D, MCP'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-002
+    stage: decided
+    consent: public
+    turning: true
+  - n: 2
+    type: quote
+    at: '2026-12-09'
+    by: author
+    quote: what changed, how, with selectable versions
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-002
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 3
+    type: prompt
+    at: '2026-12-09'
+    by: ai-coordinator
+    text: Instruction written for an AI worker
+    source:
+      kind: prompt
+      file: provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md
+    stage: said
+    consent: public
+    turning: false
+  - n: 4
+    type: change
+    at: '2026-12-09'
+    text: 'partly built: a version list in the page bar (646b557)'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-002
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-09'
+    commit: 646b557
+    repo: osos/osos
+    source:
+      kind: git
+      why: named in the record
+    text: 'W2: page bar (breadcrumb, project tabs, versions, records), versions.json, nav.json, llms.txt, broken-link fixes'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-003
+  title: Many people state positions and find agreement
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: '1 thing challenged it: How is OSOS governed democratically?.'
+    changed: 'Last change, 2026-12-09: extended by I-007.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 1
+    decided: 2
+    recorded: 0
+  pending: 0
+  steps:
+  - n: 1
+    type: message
+    at: '2026-12-09T12:41:43'
+    by: author
+    quote: also in vision to include deliberative democracy like pol.is
+    source:
+      kind: log
+      file: provenance/direction.md
+      at: '2026-12-09T12:41:43'
+    said_in_full: also in vision to include deliberative democracy like pol.is, so read vision from our previous docs to see if something its missed
+    quote_matches_log: exact
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-09T12:41:43'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-003
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: challenge
+    at: '2026-12-09'
+    text: How is OSOS governed democratically?
+    record: osos/Q-012
+    state: open
+    source:
+      kind: graph
+      file: site/map/graph.yml
+      link: relates-to
+    stage: challenged
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-09'
+    text: extended by I-007
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-003
+    records:
+    - osos/I-007
+    stage: decided
+    consent: public
+    turning: false
+- id: osos/I-004
+  title: A history of what we know, with certainty levels
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: extended by I-006.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 2
+    recorded: 0
+  pending: 0
+  steps:
+  - n: 1
+    type: message
+    at: '2026-12-09T12:45:36'
+    by: author
+    quote: you can see when humanity has new arguments and criticism, and when it was accepted, and like whats the consensus and how many people agree with claims (like for climate change for example)
+    source:
+      kind: log
+      file: provenance/direction.md
+      at: '2026-12-09T12:45:36'
+    said_in_full: like i can imagine cscientific progress will be here transparent, and u can see when humanity has new arguments and critisim, and when it was accepted, and like whats the consensus and
+      how many people agree with claims (like for claimate change for example), it kinda shows, then, how humanity knows science changes, and what we know, is subject to change (Maybe a metric like how
+      certain we are?)
+    quote_matches_log: edited
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-09T12:45:36'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-004
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: change
+    at: '2026-12-09'
+    text: extended by I-006
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-004
+    records:
+    - osos/I-006
+    stage: decided
+    consent: public
+    turning: false
+- id: osos/I-005
+  title: Verification before anything is called reviewed
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: proposed from the author''s instruction.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 0
+  steps:
+  - n: 1
+    type: message
+    at: '2026-12-09T17:07:10'
+    by: author
+    quote: because of AI slop, and well, bugs
+    source:
+      kind: log
+      file: provenance/direction.md
+      at: '2026-12-09T17:07:10'
+    said_in_full: HMM, also there is not verification process yet, its ok for dev, but for actual yeah it needs, because of AI slop, and well, bugs. ANyway. We walk the to bring all schools of open science
+      together (deliverbales and actionable, so measurable, demcratic, acess to knoweldge in terms everyone understads (THATS LIKE THE BIG CXHALLENGE HERE TO make sure everyone undersands, pragmantic, collaborative
+      research, and the infrastrcture open source (updatable papers, version history)
+    quote_matches_log: exact
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-09T17:07:10'
+    text: proposed from the author's instruction
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-005
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: prompt
+    at: '2026-12-09'
+    by: ai-coordinator
+    text: Instruction written for an AI worker
+    source:
+      kind: prompt
+      file: provenance/prompts/25-followup-1.md
+    stage: said
+    consent: public
+    turning: false
+- id: osos/I-006
+  title: Living knowledge
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-09, in 2 messages.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: made the centre of the vision (commit 77ec95b). 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 0
+  steps:
+  - n: 1
+    type: message
+    at: '2026-12-09T17:09:09'
+    by: author
+    quote: it just transparently shows ... what are the arguments, counter arguments, how many researchers accepts
+    source:
+      kind: log
+      file: provenance/direction.md
+      at: '2026-12-09T17:09:09'
+    said_in_full: i think maybe ur missing things in our vision and roadmaps and things, like in this platform, in the vision, when there is scientific community here, you can see history of papers, when
+      claims changes, when ccounter claimed ar gued and addressed, and when those, well some, got accepted as. SO papers live, and we have the latest knowqlege of human kind, so and it just trnasparnely
+      shows, like how the community does, like even like gaza, it shows wqhat are the arguments, counter argoumetns, howm many reserachers accepts , etc, what are their disccisions, statistics (like is
+      there consensus?)
+    quote_matches_log: edited
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-09T17:09:09'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-006
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: quote
+    at: '2026-12-09'
+    by: author
+    quote: papers live, and we have the latest knowledge of human kind
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-006
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: false
+  - n: 4
+    type: change
+    at: '2026-12-09'
+    text: made the centre of the vision (commit 77ec95b)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-006
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-09'
+    commit: 77ec95b
+    repo: osos/osos
+    source:
+      kind: git
+      why: named in the record
+    text: 'Vision: five schools together and living knowledge as the centrepiece; prompt links; project #1 links'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-007
+  title: Deliberative digital democracy as research
+  kind: idea
+  state: proposed
+  story:
+    said: The author raised it on 2026-12-09 in a conversation that is not public.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)). 1 commit in Git.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log))
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-007
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-09'
+    commit: c7d12fd
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Decisions record: every record follows DESIGN.md section 4 (claims, options, how decided); new records P-004..006, Q-012..015, I-007..011, D-011..022; levels method moved into Q-001/D-001; TOC
+      prerequisites first'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-008
+  title: 'A constitution: professional legal text plus a plain version'
+  kind: idea
+  state: proposed
+  story:
+    said: The author raised it on 2026-12-09 in a conversation that is not public.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)).'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 1
+  steps:
+  - n: 1
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log))
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-008
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/I-009
+  title: Democratic social media, ranked for civic solutions and common ground
+  kind: idea
+  state: proposed
+  story:
+    said: The author raised it on 2026-12-09 in a conversation that is not public.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)).'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 1
+  steps:
+  - n: 1
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log))
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-009
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/I-010
+  title: A map of how ideas connect
+  kind: idea
+  state: proposed
+  story:
+    said: The author raised it on 2026-12-09 in a conversation that is not public.
+    challenged: '2 things challenged it: Static idea maps drawn with Graphviz; Explorer map layout: force layout, then project hubs, then semantic zoom.'
+    changed: 'Last change, 2026-12-09: Idea map from a graph file in Git.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 2
+    decided: 3
+    recorded: 0
+  pending: 1
+  steps:
+  - n: 1
+    type: tried
+    at: '2026-12-09T20:18:05'
+    text: Static idea maps drawn with Graphviz
+    outcome: dropped
+    record: osos/E-013
+    source:
+      kind: graph
+      file: site/map/graph.yml
+    because: a picture of a map cannot be zoomed or searched; the map has to be interactive.
+    stage: challenged
+    consent: public
+    turning: true
+  - n: 2
+    type: tried
+    at: '2026-12-09T21:57:46'
+    text: 'Explorer map layout: force layout, then project hubs, then semantic zoom'
+    outcome: changed
+    record: osos/E-014
+    source:
+      kind: graph
+      file: site/map/graph.yml
+    stage: challenged
+    consent: public
+    turning: true
+  - n: 3
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log))
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-010
+    stage: decided
+    consent: public
+    turning: true
+  - n: 5
+    type: change
+    at: '2026-12-09'
+    text: 'design accepted: D-013'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-010
+    records:
+    - osos/D-013
+    stage: decided
+    consent: public
+    turning: false
+  - n: 6
+    type: decision
+    at: '2026-12-09'
+    text: Idea map from a graph file in Git
+    record: osos/D-013
+    state: accepted for the next build; not yet implemented
+    source:
+      kind: graph
+      file: site/map/graph.yml
+      link: answers
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/I-011
+  title: Funding through an outside fiscal host with a public ledger
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)); listed under "Later" in the design
+      document.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-09'
+    by: author
+    quote: " ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 10). Why a host: Not recorded.\n- **Depends on:** [D-018](#d-018) (open finances in\
+      \ Git first).\n- **Status history:**\n  - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)));\
+      \ listed under "
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-011
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)); listed under "Later" in the design document
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-011
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/I-012
+  title: A discussion under every problem, idea and question
+  kind: idea
+  state: proposed
+  story:
+    said: The author raised it on 2026-12-09 in a conversation that is not public.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)); listed as the deliberation layer
+      in the design document, section 1a. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)); listed as the deliberation layer in the design document, section
+      1a
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-012
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-09'
+    commit: f5329fd
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Real proposals for video explanations, collaborative editor, explaining propaganda; propose-an-idea guide and template; records I-012, I-013, Q-016, D-024; footers link their prompts
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-013
+  title: Anyone can write a proposal
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)); template written on start a project.
+      1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 1
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-09'
+    by: author
+    quote: Also a platform is to create ideas/proposals, even for normal people, so easy UI, no experts. So it should have details like citations, backings, arguments, questions, a proposal like legit,
+      like a research proposal or grant proposals, which are open source.
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-013
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)); template written on start a project
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-013
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: commit
+    at: '2026-12-09'
+    commit: f5329fd
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Real proposals for video explanations, collaborative editor, explaining propaganda; propose-an-idea guide and template; records I-012, I-013, Q-016, D-024; footers link their prompts
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-014
+  title: Watch ideas change over time
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09).'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 1
+  steps:
+  - n: 1
+    type: message
+    at: '2026-12-09T20:54:07'
+    by: author
+    quote: the retired dead ones are removed, but in Version selection can show previous
+    source:
+      kind: log
+      file: provenance/direction.md
+      at: '2026-12-09T20:54:07'
+    said_in_full: the retired dead ones are removed, but in Version selection can show previous
+    quote_matches_log: exact
+    found_by: search of the log (the record gives no time)
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author (the author's instructions of 2026-12-09)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-014
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/I-015
+  title: Digital democracy research under dictatorships, with Iran as a case study
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09).'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-09'
+    by: author
+    quote: or do digital democracy research in context of dictatorships, case study Iran
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-015
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author (the author's instructions of 2026-12-09)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-015
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/I-016
+  title: Fill the wiki with scientific knowledge
+  kind: idea
+  state: proposed; queued with a cost analysis
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: '1 thing challenged it: A wiki seed of main scientific topics from Wikipedia.'
+    changed: 'Last change, 2026-12-09: proposed by the author; queued with a cost analysis; showcase seed written (the author''s instructions of 2026-12-09). 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 1
+    decided: 1
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-09'
+    by: author
+    quote: i want in the platform to be like one part ish wiki, and fill everything scientific from wiki there so map would be populated and also ideas/educations (but like queue those with cost analysis,
+      just do a few main subjects like we talked before)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-016
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: tried
+    at: '2026-12-09'
+    text: A wiki seed of main scientific topics from Wikipedia
+    outcome: kept
+    record: osos/E-015
+    source:
+      kind: graph
+      file: site/map/graph.yml
+    stage: challenged
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author; queued with a cost analysis; showcase seed written (the author's instructions of 2026-12-09)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-016
+    stage: decided
+    consent: public
+    turning: true
+  - n: 5
+    type: commit
+    at: '2026-12-09'
+    commit: e8b1c9e
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Wiki: 96 scientific topics seeded from Wikipedia (CC BY-SA, attributed) with plain drafts; Wikipedia-import proposal (overview, explanation, details, claims) and idea I-016; UX foundation (docs/UX.md,
+      wireframes) and platform options'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-017
+  title: A tree of science through time
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: proposed by the author as an idea, not a build.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: imagine the topic science, it could be viewed chronologically with videos … expand into different branches (psychology, history, sociology), and each branch also has its chronological tree, and
+      at the end of branches is the latest scientific knowledge, or experiments, and this showed when something was proposed but denied and later accepted.
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-017
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author as an idea, not a build
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-017
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/I-018
+  title: Documentaries that grow
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: proposed by the author as an idea, not a build.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: imagine all videos together would give you 1 hour documentary, or 2, or 10 (each adds, so you can first watch 1 h then 2 h then the rest episodes, each episode goes into more depth).
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-018
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author as an idea, not a build
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-018
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/I-019
+  title: Propaganda, told from the beginning
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: proposed by the author as an idea, not a build.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: first explaining the definition, what it is, different definitions, and first instances in history and what accounts as propaganda and how it works (specially how it works, the story of Bernays,
+      Freud's nephew, that brought psychology into propaganda, and how propaganda taps into cognitive errors of humans (fallacies) and works on an unconscious level, unless that person practises critical
+      thinking.
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-019
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author as an idea, not a build
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-019
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/I-020
+  title: Learn a subject with what it builds on
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: proposed by the author as an idea, not a build.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: maybe UX is that you want to learn this, it loads prerequisites and gives you prerequisites + the subject.
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-020
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author as an idea, not a build
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-020
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/I-021
+  title: 'Moshkelat: from a shared problem to a funded project'
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: '5 things challenged it: how are users kept safe from surveillance?; how are people who share a problem counted without identities and without fake accounts?; how is discussion kept from
+      manipulation (state trolls, brigading) with no central moderator to trust?.'
+    changed: 'Last change, 2026-12-11: proposed by the author as an idea, not a build. 3 commits in Git.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 5
+    decided: 1
+    recorded: 3
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: an app, moshkelat or problems, so Iranians can raise their voice by raising their problems, and the system matching with other users and showing how many have the problems; then connected to
+      a discussion forum where people discuss ideas, then proposals that address these problems, explained to people, and then people can fund the proposals for specific projects with deliverables. Digital
+      democracy in a dictatorship context is an open question; this is one idea, so people can contribute meaningfully at any level … names don't matter, arguments and data do.
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-021
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: challenge
+    at: '2026-12-11'
+    text: how are users kept safe from surveillance?
+    record: osos/Q-017
+    state: open
+    source:
+      kind: graph
+      file: site/map/graph.yml
+      link: relates-to
+    stage: challenged
+    consent: public
+    turning: true
+  - n: 3
+    type: challenge
+    at: '2026-12-11'
+    text: how are people who share a problem counted without identities and without fake accounts?
+    record: osos/Q-018
+    state: open
+    source:
+      kind: graph
+      file: site/map/graph.yml
+      link: relates-to
+    stage: challenged
+    consent: public
+    turning: true
+  - n: 4
+    type: challenge
+    at: '2026-12-11'
+    text: how is discussion kept from manipulation (state trolls, brigading) with no central moderator to trust?
+    record: osos/Q-019
+    state: open
+    source:
+      kind: graph
+      file: site/map/graph.yml
+      link: relates-to
+    stage: challenged
+    consent: public
+    turning: true
+  - n: 5
+    type: challenge
+    at: '2026-12-11'
+    text: how can anonymous experts be trusted?
+    record: osos/Q-020
+    state: open
+    source:
+      kind: graph
+      file: site/map/graph.yml
+      link: relates-to
+    stage: challenged
+    consent: public
+    turning: true
+  - n: 6
+    type: challenge
+    at: '2026-12-11'
+    text: how can projects be funded from or into a sanctioned or censored country?
+    record: osos/Q-021
+    state: open
+    source:
+      kind: graph
+      file: site/map/graph.yml
+      link: relates-to
+    stage: challenged
+    consent: public
+    turning: true
+  - n: 7
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author as an idea, not a build
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-021
+    stage: decided
+    consent: public
+    turning: true
+  - n: 8
+    type: commit
+    at: '2026-12-11'
+    commit: 3ec5fda
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Explore I-021 Moshkelat: open problems Q-017 to Q-021 with candidate solutions'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 9
+    type: commit
+    at: '2026-12-11'
+    commit: 5627ab2
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'I-021: one idea in the idea bank, not a direction (the author)'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 10
+    type: commit
+    at: '2026-12-11'
+    commit: '8095457'
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea I-021 (the author): Moshkelat, raise a problem, see who shares it, carry it to a funded project; saved, not built'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-022
+  title: Every page says which AI made it, and from which prompt
+  kind: idea
+  state: built
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 0
+  steps:
+  - n: 1
+    type: message
+    at: '2026-12-09T13:19:40'
+    by: author
+    quote: like everything connected too, this version is translated with this AI model, or this is generated with this AI model with this prompt. MAXIMUM TRANSPARENCY
+    source:
+      kind: log
+      file: provenance/direction.md
+      at: '2026-12-09T13:19:40'
+    said_in_full: like everything connected too, this version is translated, with  this AI model, or this is generated with this AI model with this prompt. MAXIMUM TRANSPARENCY
+    quote_matches_log: exact
+    found_by: search of the log (the record gives no time)
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-022
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-022
+    stage: decided
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-11'
+    commit: a48ae04
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-022 to I-031 harvested from the author''s instructions (provenance, five schools, interfaces, bugs in arguments, platform versions, task board, public CV, random names, landing
+      doors, verified delivery)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-023
+  title: The platform is an implementation of the five schools of open science
+  kind: idea
+  state: explored
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-09'
+    by: author
+    quote: the platform itself is the implementation of the open science, the five schools of thought, the idea is to implement that, it does address all … it's a platform that is open itself in the platform,
+      and if errors are found, people can update it
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-023
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-023
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: explored, partly built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-023
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: a48ae04
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-022 to I-031 harvested from the author''s instructions (provenance, five schools, interfaces, bugs in arguments, platform versions, task board, public CV, random names, landing
+      doors, verified delivery)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-024
+  title: The same work through the interface each person prefers
+  kind: idea
+  state: explored
+  story:
+    said: The author said it on 2026-12-10.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-10'
+    by: author
+    quote: so ideally this is accessible for all, given all their preferences, and what works for them, like for techies that like Overleaf, an Overleaf-like UI, for social scientists, Google Docs-like?
+      not necessarily limited to those but maybe we can start with those? all platforms are connected to the same data, Git version controlled, everything open
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-024
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-10'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-10'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-024
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: explored, partly built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-024
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: a48ae04
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-022 to I-031 harvested from the author''s instructions (provenance, five schools, interfaces, bugs in arguments, platform versions, task board, public CV, random names, landing
+      doors, verified delivery)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-025
+  title: Report a bug in science or in an argument
+  kind: idea
+  state: explored
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-09'
+    by: author
+    quote: 'like in democracy there is a question, or raising or finding a bug (bug as in software, but a bug in the science or the argument, the claim), like a bug against democracy: well, people can be
+      manipulated (propaganda works); a solution would be digital democracy, such that we disseminate truth (scientific facts), and solutions for this such as teaching critical thinking to people, which
+      connects to education and democracy'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-025
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-025
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: explored, partly built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-025
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: a48ae04
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-022 to I-031 harvested from the author''s instructions (provenance, five schools, interfaces, bugs in arguments, platform versions, task board, public CV, random names, landing
+      doors, verified delivery)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-026
+  title: The whole platform has versions, not only its text
+  kind: idea
+  state: built
+  story:
+    said: The author said it on 2026-12-10.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-10'
+    by: author
+    quote: make sure everything is version controlled (even the platform itself, I should be able to easily change the version to see previous versions, not just the text, the whole platform, ideally, changes
+      of UI, algo, stuff)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-026
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-10'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-10'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-026
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-026
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: a48ae04
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-022 to I-031 harvested from the author''s instructions (provenance, five schools, interfaces, bugs in arguments, platform versions, task board, public CV, random names, landing
+      doors, verified delivery)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-027
+  title: A shared task board for developing software and ideas together
+  kind: idea
+  state: explored
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-09'
+    by: author
+    quote: maybe it also needs to get connected (the software dev part and maybe idea dev) to something like Jira? well for collaborative working something like that is needed, no?
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-027
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-027
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: explored, partly built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-027
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: a48ae04
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-022 to I-031 harvested from the author''s instructions (provenance, five schools, interfaces, bugs in arguments, platform versions, task board, public CV, random names, landing
+      doors, verified delivery)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-028
+  title: A public CV for each contributor, with an anonymous form
+  kind: idea
+  state: explored
+  story:
+    said: The author said it on 2026-12-10.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-10'
+    by: author
+    quote: ideally I think we can connect that I can have like a public CV too (… anonymised; oh well, let's start with public and then think about this later)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-028
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-10'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-10'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-028
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: explored, partly built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-028
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: a48ae04
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-022 to I-031 harvested from the author''s instructions (provenance, five schools, interfaces, bugs in arguments, platform versions, task board, public CV, random names, landing
+      doors, verified delivery)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-029
+  title: 'Random names: double-blind writing and guest voices'
+  kind: idea
+  state: built
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: in the collaborative writing platform, everyone gets a randomized name for double blindness, until the paper is published in a publication publicly
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-029
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-11'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-029
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-029
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: a48ae04
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-022 to I-031 harvested from the author''s instructions (provenance, five schools, interfaces, bugs in arguments, platform versions, task board, public CV, random names, landing
+      doors, verified delivery)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-030
+  title: A landing page that links each principle to the tool that provides it
+  kind: idea
+  state: built
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: better with like links to the platform in landing, like open source -> Git, etc … also maybe plots here would be nice … maybe the landing page should explain open source open science and the
+      schools of thought defined in the paper, and how we provide it, linked to features and platforms
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-030
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-11'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-030
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-030
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: a48ae04
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-022 to I-031 harvested from the author''s instructions (provenance, five schools, interfaces, bugs in arguments, platform versions, task board, public CV, random names, landing
+      doors, verified delivery)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-031
+  title: A funded project is done only when a person has verified what was delivered
+  kind: idea
+  state: built
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: that's a feature of the platform, like if someone makes a proposal, someone funds it, then they deliver, it needs to be verified etc, and maybe changes requested, and always there could be the
+      consultation process
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-031
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-11'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-031
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-031
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: a48ae04
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-022 to I-031 harvested from the author''s instructions (provenance, five schools, interfaces, bugs in arguments, platform versions, task board, public CV, random names, landing
+      doors, verified delivery)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-032
+  title: 'Pay to start: a proposal waits until someone funds it, in whole or in part'
+  kind: idea
+  state: explored
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: a first rule in software: a deliverable cannot be started while the project''s proposal lists funders and none has pledged, committed or paid. Tested; not yet shown
+      on a page. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 3
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: make a proposal in the project that it can be done, but pause; if I pay the cost it gets going … the project is kind of paid a little (not full, so I can start with a few samples and pay for
+      that subproject, so you can in a project make a subproject)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-032
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-11'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-032
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: explored, partly built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-032
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: change
+    at: '2026-12-11'
+    text: 'a first rule in software: a deliverable cannot be started while the project''s proposal lists funders and none has pledged, committed or paid. Tested; not yet shown on a page'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-032
+    stage: decided
+    consent: public
+    turning: false
+  - n: 6
+    type: commit
+    at: '2026-12-11'
+    commit: aa80f58
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-032 to I-041 harvested from the author''s instructions (pay to start, start a project, editable video scripts, social posts, chip in, places to talk, build on an idea, changeable
+      defaults, themes, public editing)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-033
+  title: Start a project from inside the platform
+  kind: idea
+  state: explored
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: so where can I, like in the platform, start the project? Now for the sake of efficiency just start, but that is a feature of the platform
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-033
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-11'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-033
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: explored, partly built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-033
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: aa80f58
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-032 to I-041 harvested from the author''s instructions (pay to start, start a project, editable video scripts, social posts, chip in, places to talk, build on an idea, changeable
+      defaults, themes, public editing)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-034
+  title: Videos are made from a script on the platform that anyone can propose changes to
+  kind: idea
+  state: explored
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: one requirement is that it is generated from specific text that is in the platform, that I or others can propose changes to (so I should be able to completely write the script word by word)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-034
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-11'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-034
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: explored, partly built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-034
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: aa80f58
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-032 to I-041 harvested from the author''s instructions (pay to start, start a project, editable video scripts, social posts, chip in, places to talk, build on an idea, changeable
+      defaults, themes, public editing)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-035
+  title: Social media posts as a kind of explanation
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: so those would be social media post artifact types and should be multiple, so IG/TikTok; we want like YouTube?
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-035
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-11'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-035
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: saved as an idea, not built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-035
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: aa80f58
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-032 to I-041 harvested from the author''s instructions (pay to start, start a project, editable video scripts, social posts, chip in, places to talk, build on an idea, changeable
+      defaults, themes, public editing)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-036
+  title: 'Chip in: share the thinking with one person and let them add to it'
+  kind: idea
+  state: explored
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: how can I now share this to another person, so they can give me also ideas, comments, suggestions? like on creation of ideas itself, the discussions I am having, other people can also chip in
+      the discussion, bring ideas, identify problems; good criticism and correction is the base … But also, humanly possible to navigate (not 100000x clutter), so easy to chip in and get into the platform
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-036
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-11'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-036
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: explored, partly built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-036
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: aa80f58
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-032 to I-041 harvested from the author''s instructions (pay to start, start a project, editable video scripts, social posts, chip in, places to talk, build on an idea, changeable
+      defaults, themes, public editing)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-037
+  title: 'Two places to talk: a forum and a Mastodon instance'
+  kind: idea
+  state: explored
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: we can discuss somewhere, maybe a Mastodon instance or a forum (or both, but for different usages, yes)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-037
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-11'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-037
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: explored, partly built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-037
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: aa80f58
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-032 to I-041 harvested from the author''s instructions (pay to start, start a project, editable video scripts, social posts, chip in, places to talk, build on an idea, changeable
+      defaults, themes, public editing)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-038
+  title: Start from an idea, and build on someone else's
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-10.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-10'
+    by: author
+    quote: it also should be possible to just start with an idea, and you can build upon other ideas, suggest changes
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-038
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-10'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-10'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-038
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: saved as an idea, not built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-038
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: aa80f58
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-032 to I-041 harvested from the author''s instructions (pay to start, start a project, editable video scripts, social posts, chip in, places to talk, build on an idea, changeable
+      defaults, themes, public editing)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-039
+  title: Choose a default now; let tests or the community change it later
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: for now select one, but it should be changeable later based on A/B testing or community decision
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-039
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-11'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-039
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: saved as an idea, not built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-039
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: aa80f58
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-032 to I-041 harvested from the author''s instructions (pay to start, start a project, editable video scripts, social posts, chip in, places to talk, build on an idea, changeable
+      defaults, themes, public editing)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-040
+  title: Light and dark theme, always both
+  kind: idea
+  state: built
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 0
+  steps:
+  - n: 1
+    type: message
+    at: '2026-12-09T23:02:09'
+    by: author
+    quote: also have black and white theme always both
+    source:
+      kind: log
+      file: provenance/direction.md
+      at: '2026-12-09T23:02:09'
+    said_in_full: also have black and white theme always both
+    quote_matches_log: exact
+    found_by: search of the log (the record gives no time)
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-040
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-040
+    stage: decided
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-11'
+    commit: aa80f58
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-032 to I-041 harvested from the author''s instructions (pay to start, start a project, editable video scripts, social posts, chip in, places to talk, build on an idea, changeable
+      defaults, themes, public editing)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-041
+  title: Public editing in the browser
+  kind: idea
+  state: explored
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-09'
+    by: author
+    quote: yes I want public editing in browser
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-041
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-041
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: explored, partly built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-041
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: aa80f58
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-032 to I-041 harvested from the author''s instructions (pay to start, start a project, editable video scripts, social posts, chip in, places to talk, build on an idea, changeable
+      defaults, themes, public editing)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-042
+  title: 'Every task is measured: time, AI tokens and who paid'
+  kind: idea
+  state: built
+  story:
+    said: The author said it on 2026-12-10.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-10'
+    by: author
+    quote: 'the idea is task: everything is measured, so finances is transparent, it cost for me, the token cost (covered by subscription etc) … we need to separate token costs using API vs using subscription
+      (so flat rate: this is token raw cost but covered by that, so only the subscription cost)'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-042
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-10'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-10'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-042
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-042
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: '3786478'
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-042 to I-044 (measured tasks, AI work budget, stronger model checks) and decision D-027 (decisions rest on research; the research becomes knowledge-tree topics)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-043
+  title: A budget of AI work, spent on the projects that matter most for the goal
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: always keep projects moving, invest in those that matter most for our goal and spend the resources; we have these many resources (tokens) that you can spend, spend wisely for the platform
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-043
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-11'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-043
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: saved as an idea, not built'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-043
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: '3786478'
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-042 to I-044 (measured tasks, AI work budget, stronger model checks) and decision D-027 (decisions rest on research; the research becomes knowledge-tree topics)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-044
+  title: A stronger AI model plans and checks before a cheaper model builds
+  kind: idea
+  state: built
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 0
+  steps:
+  - n: 1
+    type: message
+    at: '2026-12-09T16:47:17'
+    by: author
+    quote: do proper analysis with a proper good model to think and verify the small model decisions before small models do a task
+    source:
+      kind: log
+      file: provenance/direction.md
+      at: '2026-12-09T16:47:17'
+    said_in_full: do proper analysis with a proper good model to think and verify the small model decisions before small models do a task
+    quote_matches_log: exact
+    found_by: search of the log (the record gives no time)
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-09'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-044
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-044
+    stage: decided
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-11'
+    commit: '3786478'
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea bank: ideas I-042 to I-044 (measured tasks, AI work budget, stronger model checks) and decision D-027 (decisions rest on research; the research becomes knowledge-tree topics)'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-045
+  title: A fair, open method to decide pay for contributions
+  kind: idea
+  state: proposed
+  story:
+    said: The author said it on 2026-12-11.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built. The rate is marked as a placeholder. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-11'
+    by: author
+    quote: 'a placeholder like the salary doesn''t need to be exact for an MVP ... this design problem of how much needs a method: research how much salary should be given for what I am doing, role, deliverables,
+      seniority, experience ... that would need work for later, or something simple now, later better, so when others come they can work on this idea too'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-045
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-11'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-11'
+    text: proposed by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-045
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-11'
+    text: 'recorded as an idea; state judged from the repository: saved as an idea, not built. The rate is marked as a placeholder.'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-045
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-11'
+    commit: 8ac91fb
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Re-evaluation from the author''s own messages: 103 requirements with status as data, the pay rate marked as a placeholder, idea I-045 (a fair, open pay method), pay to start as a rule in the
+      deliverables tool'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/D-017
+  title: 'Every project in the open: proposal, deliverables, costs'
+  kind: decision
+  state: accepted for the next build; not yet implemented
+  story:
+    said: The author said it on 2026-12-09.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: One public Git repository per project.'
+    state: generated
+  stages:
+    said: 2
+    challenged: 0
+    decided: 2
+    recorded: 0
+  pending: 1
+  steps:
+  - n: 1
+    type: message
+    at: '2026-12-09T17:07:10'
+    by: author
+    quote: deliverables and actionable, so measurable
+    source:
+      kind: log
+      file: provenance/direction.md
+      at: '2026-12-09T17:07:10'
+    said_in_full: HMM, also there is not verification process yet, its ok for dev, but for actual yeah it needs, because of AI slop, and well, bugs. ANyway. We walk the to bring all schools of open science
+      together (deliverbales and actionable, so measurable, demcratic, acess to knoweldge in terms everyone understads (THATS LIKE THE BIG CXHALLENGE HERE TO make sure everyone undersands, pragmantic, collaborative
+      research, and the infrastrcture open source (updatable papers, version history)
+    quote_matches_log: edited
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 3
+    type: change
+    at: '2026-12-09'
+    text: accepted for the next build; not yet implemented
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/D-017
+    stage: decided
+    consent: public
+    turning: true
+  - n: 4
+    type: decision
+    at: '2026-12-09'
+    text: One public Git repository per project
+    record: osos/D-006
+    state: accepted
+    source:
+      kind: graph
+      file: site/map/graph.yml
+      link: implements
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/D-022
+  title: Explain from the basics, by narrated video
+  kind: decision
+  state: accepted for the next build; not yet implemented
+  story:
+    said: The author said it on 2026-12-09, in 2 messages.
+    challenged: Nothing on record has challenged it yet.
+    changed: 'Last change, 2026-12-09: accepted for the next build; not yet implemented. 2 commits in Git.'
+    state: generated
+  stages:
+    said: 3
+    challenged: 0
+    decided: 1
+    recorded: 2
+  pending: 1
+  steps:
+  - n: 1
+    type: message
+    at: '2026-12-09T13:25:18'
+    by: author
+    quote: START WITH OPEN SCIENCE AND OPEN SOURCE, TRANSPARENCY, ACCESSIBILITY THE IDEAAA NOT DETAILS OF IMPL
+    source:
+      kind: log
+      file: provenance/direction.md
+      at: '2026-12-09T13:25:18'
+    said_in_full: farsi crashes, also idk startingv iwth each idea 6 level? NO START WITH OPEN SCIENCE AND OPEN SOURCE, TRANSPARNECY, ACCESIBLITY THE IDEAAA NOT DEETAILS OF IMPL
+    quote_matches_log: edited
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: message
+    at: '2026-12-09T17:07:10'
+    by: author
+    quote: THATS LIKE THE BIG CHALLENGE HERE TO make sure everyone understands
+    source:
+      kind: log
+      file: provenance/direction.md
+      at: '2026-12-09T17:07:10'
+    said_in_full: HMM, also there is not verification process yet, its ok for dev, but for actual yeah it needs, because of AI slop, and well, bugs. ANyway. We walk the to bring all schools of open science
+      together (deliverbales and actionable, so measurable, demcratic, acess to knoweldge in terms everyone understads (THATS LIKE THE BIG CXHALLENGE HERE TO make sure everyone undersands, pragmantic, collaborative
+      research, and the infrastrcture open source (updatable papers, version history)
+    quote_matches_log: edited
+    stage: said
+    consent: public
+    turning: false
+  - n: 3
+    type: private
+    at: '2026-12-09'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: false
+  - n: 4
+    type: change
+    at: '2026-12-09'
+    text: accepted for the next build; not yet implemented
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/D-022
+    stage: decided
+    consent: public
+    turning: true
+  - n: 5
+    type: commit
+    at: '2026-12-09'
+    commit: b4cac88
+    repo: osos/osos
+    source:
+      kind: git
+      why: named in the record
+    text: Basics path, simpler home, one plain explainer per project, retire level tabs and Learn, rewrite vision
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 6
+    type: commit
+    at: '2026-12-09'
+    commit: 0d9a66c
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Link implementing commit from D-011, D-012, D-022
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-001
+  title: AI assistants can read OSOS
+  kind: idea
+  state: proposed
+  story:
+    said: The record does not say who first said it.
+    challenged: '1 thing challenged it: A read-only MCP server for AI assistants.'
+    changed: 'Last change, 2026-12-09: first read-only version built (baf5c6b); not yet publicly routed. 1 commit in Git.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 1
+    decided: 2
+    recorded: 1
+  pending: 0
+  steps:
+  - n: 1
+    type: tried
+    at: '2026-12-09T17:00:15'
+    text: A read-only MCP server for AI assistants
+    outcome: kept
+    record: osos/E-012
+    source:
+      kind: graph
+      file: site/map/graph.yml
+    stage: challenged
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-09T17:00:15'
+    text: proposed
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-001
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: prompt
+    at: '2026-12-09'
+    by: ai-coordinator
+    text: Instruction written for an AI worker
+    source:
+      kind: prompt
+      file: provenance/prompts/24-opus-plan-audience-levels-q-p-i-d-mcp.md
+    stage: said
+    consent: public
+    turning: true
+  - n: 4
+    type: change
+    at: '2026-12-09'
+    text: first read-only version built (baf5c6b); not yet publicly routed
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-001
+    stage: decided
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-09'
+    commit: baf5c6b
+    repo: osos/osos
+    source:
+      kind: git
+      why: named in the record
+    text: MCP server (read-only, Streamable HTTP), run/route scripts, how-it-works section
+    stage: recorded
+    consent: public
+    turning: false

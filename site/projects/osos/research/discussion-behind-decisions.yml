@@ -1,0 +1,117 @@
+# Topic page for the knowledge tree, written by the osos project (research for docs/PLAN-2026-12-11-DISCUSSIONS.md and feature F-055).
+# By claude-fable-5-2 (AI), 2026-12-11. AI draft, not reviewed by a person. Same format as the other files in this folder.
+# How sources were checked: each page was fetched on 2026-12-11 and read through a tool that returns a summary with short quotes;
+# one paper (Wikum) was read as text from the authors' PDF. `checked:` says which page and how much of it. Nothing rests on recall.
+# Several sources are Wikipedia articles or the makers' own manuals: they show what a system does, not how well it works.
+topic: discussion-behind-decisions
+title: "Showing the discussion behind an idea or a decision"
+from_project: osos
+infrastructure: collaborative-problem-solving
+summary: "A long discussion is followed best through a short story in fixed parts that opens onto the original words; a private talk is shown only piece by piece, with consent."
+broader: [argumentation, design]
+layman: |
+  A decision looks simple once it is made. The talk that led to it is long, and most people will never read it. Tools deal with this
+  in three ways. Some keep the whole talk and let you scroll, like the discussion page behind a Wikipedia article. Some turn the talk
+  into a map of questions, answers and reasons for and against. Some write a short note after the fact: what the situation was, what
+  was decided, what follows.
+
+  Think of a family that chose a school. A recording of every dinner conversation is honest but nobody will listen to it. A short note
+  ("we wanted the nearer school; grandmother pointed out the bus; so we chose the other one") is what a newcomer needs, as long as
+  each sentence can be opened to show who really said what.
+
+  Two small studies point the same way: a summary that opens onto the original words helps people get an overview fast, and people
+  want the summary in clear parts, not as one block of text. A private talk is different from a public one. When a chat service let
+  people make their chats findable on the web with one tick, many shared things they did not mean to, and the service removed the tick.
+expert: |
+  Three families of representation exist. Argument structures: IBIS models a discussion as issues, positions and arguments
+  (ibis-elements); QOC models a design space as questions, options and criteria (qoc-design-space); Kialo arranges pro and con claims
+  as a tree under a thesis (kialo-tree). Short records written after the fact: an architecture decision record has five fixed parts on
+  one or two pages and is kept when superseded (adr-short-superseded). Threads with links: wiki talk pages and edit summaries
+  (wikipedia-edit-summary, wikipedia-talk-pages), forge references between issues, pull requests and commits (forge-linking), Loomio
+  threads with milestones (loomio-thread-milestones), Decidim answers with a reason (decidim-answer). Pol.is has statements and votes
+  but no replies (polis-no-replies), so it shows where a group stands, not how one idea came about. On cost, the design-rationale
+  literature as summarised by Wikipedia says formal capture is intrusive and reconstruction is costly and biased
+  (rationale-capture-cost); the main IBIS tool is no longer maintained (compendium-unmaintained). On reading, Wikum's lab study found
+  summaries helpful for an overview but no statistically significant recall difference, and some readers found the tree overwhelming
+  (wikum-summary-tree); Tilda's interviews found that people want structured summaries linked to the original
+  (tilda-structured-summaries). On privacy, contextual integrity judges a flow of information by the context it came from
+  (contextual-integrity); an opt-in "discoverable" tick on shared AI chats was withdrawn because people shared by accident
+  (ai-chat-share-accident). No source read here studies excerpts of AI conversations shown as the provenance of a decision.
+claims:
+  - id: ibis-elements
+    statement: "IBIS (issue-based information system), invented by Werner Kunz and Horst Rittel in the 1960s, describes a discussion with three elements: issues (questions to be answered), positions (alternative answers) and arguments (for or against a position). Dialogue mapping is a facilitator recording a group's conversation in this notation on a shared display. Compendium and gIBIS are tools for it."
+    sources: [{key: wikipedia-ibis, url: "https://en.wikipedia.org/wiki/Issue-based_information_system", verdict: confirmed, checked: "article read 2026-12-11; it states no criticism of IBIS; the 1970 paper by Kunz and Rittel was not read"}]
+  - id: compendium-unmaintained
+    statement: "Compendium, the open-source tool for IBIS maps (node types include question, answer, pro, con, decision, note and reference), can still be downloaded but is no longer actively maintained; its last release is version 2.1.3 of January 2014."
+    sources: [{key: wikipedia-compendium, url: "https://en.wikipedia.org/wiki/Compendium_(software)", verdict: confirmed, checked: "article read 2026-12-11"}]
+  - id: qoc-design-space
+    statement: "QOC (questions, options, criteria) describes a design space: key design problems are questions, possible answers are options, criteria are the means to evaluate options, and a link between an option and a criterion is an assessment. It comes from MacLean, Young, Bellotti and Moran, Human-Computer Interaction 6(3), 1991, pages 201 to 250."
+    sources:
+      - {key: wikipedia-design-rationale, url: "https://en.wikipedia.org/wiki/Design_rationale", verdict: adjusted, corrected: "The article cites a 1996 reprint; the first publication is the 1991 journal article, as the Crossref record shows.", checked: "article read 2026-12-11"}
+      - {key: maclean1991qoc, doi: "10.1207/s15327051hci0603&4_2", url: "https://doi.org/10.1207/s15327051hci0603&4_2", verdict: cannot_be_checked, checked: "only the Crossref record was read 2026-12-11 (title, authors, journal, volume, pages); the publisher refused the page, so the paper itself was not read"}
+  - id: rationale-capture-cost
+    statement: "Wikipedia's article on design rationale lists ways to capture it (reconstruction from raw records, record and replay, a by-product of a method, an apprentice that asks questions, automatic generation, a historian that watches) and says that reconstruction can be costly and biased by the person who writes it, and that formal representations take more effort and are more intrusive than informal ones, which in turn are hard for a program to interpret."
+    sources: [{key: wikipedia-design-rationale, url: "https://en.wikipedia.org/wiki/Design_rationale", verdict: confirmed, checked: "article read 2026-12-11; it has no section on whether such systems are used in practice"}]
+  - id: adr-short-superseded
+    statement: "An architecture decision record, as Michael Nygard proposed it in 2011, has a title, context, decision, status and consequences, is one or two pages long, and is kept and marked as superseded when the decision is reversed; his reason for small records is that large documents are neither read nor kept up to date."
+    sources: [{key: nygard2011adr, url: "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions", verdict: confirmed, checked: "blog post read 2026-12-11 (the proposer's own text, not a study)"}]
+  - id: kialo-tree
+    statement: "Kialo arranges a debate as a tree of claims under a thesis, each claim in a pro or a con column; registered users rate the impact of a claim on its parent and claims are sorted by that rating; a sunburst diagram shows the shape of a large debate. The article cites a preprint that calls its notion of argument structure too simplified to be flexible."
+    sources: [{key: wikipedia-kialo, url: "https://en.wikipedia.org/wiki/Kialo", verdict: confirmed, checked: "first 100,000 of 104,552 characters of the article read 2026-12-11; the cited studies were not read"}]
+  - id: polis-no-replies
+    statement: "Pol.is collects short statements and agree, disagree or pass votes, sorts participants into opinion groups and reports statements that all groups agree on and statements that divide them; its own description names no replies or threads."
+    sources: [{key: compdemocracy-polis, url: "https://compdemocracy.org/Polis/", verdict: confirmed, checked: "page read 2026-12-11 (the maker's own description)"}]
+  - id: wikipedia-edit-summary
+    statement: "On Wikipedia an edit summary is a brief explanation of an edit by its author, about 500 characters at most, shown in page histories, watchlists and above the difference view; the guidance is that all edits should be explained because the reason cannot always be read from the difference, and that a longer explanation goes on the talk page with 'see talk' in the summary."
+    sources: [{key: wikipedia-help-edit-summary, url: "https://en.wikipedia.org/wiki/Help:Edit_summary", verdict: confirmed, checked: "help page read 2026-12-11"}]
+  - id: wikipedia-talk-pages
+    statement: "A Wikipedia talk page is where editors discuss improvements to a page; replies are indented by hand with colons and signed with four tildes, and old discussions are archived to keep the page at a manageable size. The Wikimedia Foundation's 2019 consultation page calls counting colons and typing tildes 'headaches for everyone'."
+    sources:
+      - {key: wikipedia-help-talk-pages, url: "https://en.wikipedia.org/wiki/Help:Talk_pages", verdict: confirmed, checked: "first 100,000 of 110,658 characters read 2026-12-11; the page does not say how hard talk pages are for newcomers"}
+      - {key: mediawiki-talk-consultation-2019, url: "https://www.mediawiki.org/wiki/Talk_pages_consultation_2019", verdict: adjusted, corrected: "The page supports only the quoted words about colons and tildes; it lists the question about newcomers as asked and gives no findings on it.", checked: "page read 2026-12-11; it does not state the final decision"}
+  - id: forge-linking
+    statement: "On GitHub a keyword such as 'fixes' before an issue number in a pull request or commit message links the two; the issue closes when the pull request is merged and the link shows in the issue's sidebar. On Forgejo a reference to an issue, pull request or commit hash becomes a link, the referenced item gets a notice, and the same closing keywords work."
+    sources:
+      - {key: github-docs-linking, url: "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue", verdict: confirmed, checked: "page read 2026-12-11 (the maker's manual)"}
+      - {key: forgejo-docs-linked-references, url: "https://forgejo.org/docs/latest/user/linked-references/", verdict: confirmed, checked: "page read 2026-12-11 (the maker's manual)"}
+  - id: loomio-thread-milestones
+    statement: "A Loomio discussion keeps comments, replies, polls and proposals on one topic in one place; as people comment and vote the thread builds a record of milestones a reader can jump to, and a proposal is raised to record the decision."
+    sources: [{key: loomio-docs-discussions, url: "https://www.loomio.com/docs/en/user_manual/discussions", verdict: confirmed, checked: "page read 2026-12-11 (the maker's manual); pinning and a summary at the top are not described there"}]
+  - id: decidim-answer
+    statement: "In Decidim an administrator answers a proposal with a state (by default not answered, evaluating, accepted or rejected) and an optional explanation of why; the answer is public once published, and an answered proposal can no longer be edited."
+    sources:
+      - {key: decidim-docs-answers, url: "https://docs.decidim.org/en/develop/admin/components/proposals/answers.html", verdict: confirmed, checked: "page read 2026-12-11 (administrator manual); it does not say whether the proposal's author is told"}
+      - {key: decidim-docs-proposals, url: "https://docs.decidim.org/en/develop/admin/components/proposals.html", verdict: confirmed, checked: "page read 2026-12-11 (administrator manual); version history is not described on this page"}
+  - id: wikum-summary-tree
+    statement: "Wikum (Zhang, Verou and Karger, 2017) lets editors summarise a long threaded discussion bit by bit into a tree of summaries that opens down to the original comments. In its lab studies 20 people summarised faster in Wikum than in a shared document; among 13 readers, those with summaries (in Wikum or in a document) recalled more than those with the raw discussion, most of whom ran out of time before reading half of it, but no difference was statistically significant. Some readers disliked clicking to open a summary and wanted to see how much lay ahead; some found the tree drawing overwhelming, and the authors say it may be less needed for readers than for editors."
+    sources: [{key: zhang2017wikum, doi: "10.1145/2998181.2998235", url: "https://homes.cs.washington.edu/~axz/papers/wikum.pdf", verdict: confirmed, checked: "pages 1 to 14 of the authors' PDF read as text 2026-12-11 (abstract, study design, results); a small lab study on three discussions"}]
+  - id: tilda-structured-summaries
+    statement: "In interviews with 15 group-chat users (Zhang and Cranshaw, 2018), people disliked summaries made only of picked-out messages because they lacked context, and summaries written as free text because they were hard to skim; they found marks of what kind of act a message is (such as a question or a decision) helpful, and wanted to open a summary into more detail. In a lab study, people who followed links from a summary to the original discussion had an easier time; accuracy and time did not differ significantly."
+    sources: [{key: zhang2018tilda, doi: "10.1145/3274465", url: "https://homes.cs.washington.edu/~axz/tilda.html", verdict: confirmed, checked: "the authors' project page with abstract and talk text read 2026-12-11; the paper itself was not read; Crossref confirms title, authors and venue"}]
+  - id: contextual-integrity
+    statement: "Contextual integrity is Helen Nissenbaum's theory of privacy: whether a flow of information is appropriate depends on its context, described by five parameters: the data subject, the sender, the recipient, the type of information and the transmission principle."
+    sources: [{key: wikipedia-contextual-integrity, url: "https://en.wikipedia.org/wiki/Contextual_integrity", verdict: confirmed, checked: "article read 2026-12-11; the book (Privacy in Context, 2010) was not read"}]
+  - id: ai-chat-share-accident
+    statement: "In 2025 OpenAI removed an opt-in tick, 'make this chat discoverable', that let a shared ChatGPT conversation appear in web search; its security chief said the feature 'introduced too many opportunities for folks to accidentally share things they didn't intend to'."
+    sources: [{key: engadget2025chatgpt, url: "https://www.engadget.com/ai/openai-is-removing-chatgpt-conversations-from-google-194735704.html", verdict: confirmed, checked: "news article of 2025-08-01 read 2026-12-11; a press report quoting the company, not a study"}]
+used_in_design:
+  taken:
+    - "A short record with fixed parts, kept when replaced (adr-short-superseded): the story has three fixed parts (said, challenged, changed)."
+    - "A summary that opens onto the original words, and says how much lies under it (wikum-summary-tree): each turning point opens to the verbatim quote; each stage shows its count."
+    - "Parts by kind of act, not one block of text, with links to the original (tilda-structured-summaries): the trail has four stages; every step names its source."
+    - "Links made by naming, shown at both ends (forge-linking): a commit or comment that names a record joins its trail without anyone filing it."
+    - "One line of why with every change (wikipedia-edit-summary) and a reason with every answer (decidim-answer): the status history lines are the 'decided' steps."
+    - "Milestones to jump to (loomio-thread-milestones): turning points are marked in the data."
+    - "Sharing by one deliberate act per piece, never a switch for a whole conversation (ai-chat-share-accident, contextual-integrity): an excerpt of a private AI chat is private until the author approves that excerpt."
+  rejected:
+    - "An argument map as the reader's view (ibis-elements, kialo-tree): it needs someone to restructure every talk (rationale-capture-cost), readers found a tree drawing overwhelming (wikum-summary-tree), and the tool for it is unmaintained (compendium-unmaintained)."
+    - "Formal capture with options and criteria for every idea (qoc-design-space): intrusive to write (rationale-capture-cost); decisions already list options considered."
+    - "Opinion groups (polis-no-replies): they need many voters and show no sequence; they stay the model for F-014."
+    - "The whole transcript as a talk page with archives (wikipedia-talk-pages): long, and the author's AI conversations are private."
+  open:
+    - "Whether a story assembled by a tool is trusted less than one a person wrote: not studied in the sources read. The data marks it as generated."
+    - "No source read here studies excerpts of AI conversations as provenance, or consent per excerpt; the rule rests on contextual-integrity and one incident, not on evidence of what readers need."
+not_read:
+  - {key: maclean1991qoc, doi: "10.1207/s15327051hci0603&4_2", title: "Questions, Options, and Criteria: Elements of Design Space Analysis"}
+  - {key: kunz1970ibis, title: "Issues as elements of information systems (working paper 131, 1970)"}
+  - {key: nissenbaum2010privacy, title: "Privacy in Context: Technology, Policy, and the Integrity of Social Life"}
