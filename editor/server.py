@@ -925,7 +925,7 @@ def make_handler(store, port, public_host):
                     return self.send(200, REFUSED.encode(), "text/html; charset=utf-8")
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
                 if u.path == "/api/me":
-                    return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"name": store.nm_any(usr), "local": bool(usr.get("local")),
+                    return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)}})
                 if u.path == "/api/collab/auth":

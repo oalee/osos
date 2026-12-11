@@ -25,7 +25,7 @@ title: Scratch chapter (made up)
 
 This chapter elucidates the core ideas of the Tweetersphere and the socio-political setting; subsequent sections give statistical detail.
 
-The intricate interplay of propaganda and platform design is studied here. Computational propaganda is the use of automated accounts to shape opinion [@woolley2018]. Earlier work focused on bots, but later studies show that coordinated human accounts matter just as much.
+The intricate interplay of propaganda and platform design is studied here. Computational propaganda is the use of automated accounts to shape opinion (Woolley, 2018). Earlier work focused on bots, but later studies show that coordinated human accounts matter just as much.
 
 ## Method
 
@@ -64,8 +64,13 @@ try:
     ur, tr = auth.create("Test Supervisor", "reviewer", ["Scratch"], start=start); ids = [ua, ur]
     (work / "out" / "urls.json").write_text(json.dumps({"author": f"http://127.0.0.1:8230/i/{ta}", "reviewer": f"http://127.0.0.1:8230/i/{tr}"}))
     shutil.copy(HERE.parent / script, work / "out" / script)
-    rc = subprocess.run(f"sg docker -c \"docker run --rm --network host -v {work}/out:/out -v {shots}:/shots -v {scratch}:/scratch -w /tmp mcr.microsoft.com/playwright:v1.49.0-noble "
-                        f"sh -c 'npm i -s playwright@1.49.0 >/dev/null 2>&1 && cp /out/{script} . && node {script}'\"", shell=True).returncode
+    proc = subprocess.Popen(f"sg docker -c \"docker run --rm --network host -v {work}/out:/out -v {shots}:/shots -v {scratch}:/scratch -w /tmp mcr.microsoft.com/playwright:v1.49.0-noble "
+                        f"sh -c 'npm i -s playwright@1.49.0 >/dev/null 2>&1 && cp /out/{script} . && node {script}'\"", shell=True)
+    while proc.poll() is None:   # access.js asks for its reviewer to be revoked: it writes /out/ready and waits for /out/revoked
+        if (work / "out" / "ready").exists() and not (work / "out" / "revoked").exists():
+            auth.revoke(ur); (work / "out" / "revoked").write_text("1")
+        time.sleep(0.3)
+    rc = proc.returncode
 finally:
     for u in ids: auth.revoke(u)
     srv.terminate()

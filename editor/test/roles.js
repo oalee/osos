@@ -1,11 +1,13 @@
 // Inline MyST roles and [](#label) links: shown as chips in the Rich view, Markdown unchanged on save,
 // chips selectable in a comment/suggestion range without breaking CriticMarkup.
 const { chromium } = require('playwright');
+// Runs on the SCRATCH service (python3 editor/test/live/run-stage1.py FILE): the author invite from /out/urls.json, else http://127.0.0.1:8230/. Never the real editor.
+const START = (() => { try { return require('/out/urls.json').author; } catch { return process.env.BASE || 'http://127.0.0.1:8230/'; } })();
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
   p.on('pageerror', (e) => console.log('PAGEERROR', e.message));
-  await p.addInitScript(() => localStorage.setItem('osos-editor-name', 'Tester'));
-  await p.goto('http://127.0.0.1:8130/');
+  await p.addInitScript(() => { localStorage.setItem('osos-editor-name', 'Tester'); localStorage.setItem('osos-editor-view', 'rich'); });   // pinned: a first visit lands in Source
+  await p.goto(START);
   const text = `# Chapter 5: Test\n\n(sec-y)=\n## Methods\n\nShown in {numref}\`fig-x\` and {ref}\`sec-y\`, also {cite}\`nokey\`, {eq}\`e1\`, {term}\`bot\`, [](#fig-x), [](#tab-t) and [](#other:file). Note[^a] and $x^2$ and {sub}\`2\`.\n\n:::{figure} a.png\n:label: fig-x\n:::\n\n:::{table}\n:label: tab-t\n:::\n\n[^a]: A note.\n`;
   const r = await p.evaluate((text) => {
     const rich = window.__osos.rich; const out = {};

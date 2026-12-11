@@ -27,7 +27,7 @@ Written by Claude (AI), 2026-12-11, after rehearsing every step below with two b
 - Your real names are shown only after you decide to reveal them (a separate step; do not do it without her agreement).
 
 ## What may surprise her (seen in the rehearsal)
-- On a phone the top bar is crowded and the file name shows as "n.." (the name is cut). Tap **Files** to see names. The shared text is readable in Source on the phone.
+- On a phone the top bar is one row: the file name (tap it to see the list of files), the people circles, Rich text / Source, and **More**. Comments, Resolved, History, Save version and Invite a guest are under **More**. The Comment strip appears at the bottom when she touches the text; the Suggest buttons only while words are selected.
 - If live typing cannot start for the document she opens, she lands in Rich text (the grey line at the bottom points to Source).
 - After the other person saves, a blue line "Changed by <animal name> at <time>. Dismiss" stays at the top until you click **Dismiss**. It is only information.
 - A brown message can say "This file already had changes in Git that are not committed. They are included in the next save." That is only information; nothing to do.

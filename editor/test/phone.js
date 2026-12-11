@@ -38,7 +38,7 @@ const wait = async (page, fn, arg, ms = 16000) => { const t = Date.now(); try { 
   const ov2 = await r.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
   check('375px with sheet: no sideways scroll', ov2);
   // Files menu on phone
-  await r.locator('#sheet-close').tap(); await r.locator('#btn-files').tap(); await r.waitForTimeout(300);
+  await r.locator('#sheet-close').tap(); await r.locator('#title').tap(); await r.waitForTimeout(300);
   await r.screenshot({ path: '/shots/collab1-phone-chapters.png' });
   // second comment from reviewer on desktop-ish: a suggestion
   await rc.close();
