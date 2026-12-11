@@ -83,7 +83,7 @@ export function splitBlocks(preS, htmlForMap) {
   const tokens = md.parse(htmlForMap, {});
   const starts = tokens.filter((t) => t.level === 0 && t.map).map((t) => t.map[0]);
   const lines = preS.split('\n');
-  const chunk = (a, b) => lines.slice(a, b).join('\n') + (b < lines.length ? '\n' : '');
+  const chunk = (a, b) => (b <= a ? '' : lines.slice(a, b).join('\n') + (b < lines.length ? '\n' : ''));   // an empty range is empty (it used to give a lone newline: an empty first line)
   const blocks = [];
   const prefix = starts.length ? chunk(0, starts[0]) : preS;
   starts.forEach((s, k) => {

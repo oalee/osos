@@ -14,7 +14,7 @@ PRIVACY (A-017, default private): comment threads live in review_dir (outside ev
 "private_roots" are committed to a private shadow repository in review_dir, not to the project's own repository, because
 their files carry unaccepted suggestions. See docs/COLLAB-UX.md section 5 and editor/README notes in this file's config.
 """
-import argparse, hashlib, json, os, re, secrets, signal, subprocess, sys, tempfile, threading, time, mimetypes, collections
+import argparse, datetime, hashlib, json, os, re, secrets, signal, subprocess, sys, tempfile, threading, time, mimetypes, collections
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -576,7 +576,7 @@ class Store:
             if e["replies"]: parts.append(f"{e['replies']} repl" + ("ies" if e["replies"] != 1 else "y"))
             if e.get("decided"): parts.append(f"{e['decided']} suggestion decision" + ("s" if e["decided"] != 1 else ""))
         if named:
-            msg = "Version: " + named.strip()[:200]
+            msg = "Version: " + named.strip()[:200] + "\n\nFile: " + v[2]   # the File line lets History list a version saved when nothing had changed (an empty commit touches no file)
         else:
             msg = f"{main['name']}: " + (", ".join(parts) + " in " if parts else "changes in ") + self.title_of(fid)
         if others:
@@ -614,6 +614,19 @@ class Store:
         v = self.vcs(label, p)
         r = git(v[0], *v[1], "log", "-n", "300", "--follow", "--format=%H%x1f%an%x1f%aI%x1f%s", "--", v[2], check=False)
         cs = self.parse_log(r.stdout)
+        # a named version saved when nothing had changed is an empty commit: it is in no file's log, but carries "File: <path>"
+        seen = {c["hash"] for c in cs}
+        r2 = git(v[0], *v[1], "log", "-n", "300", "--fixed-strings", "--grep", "File: " + v[2], "--format=%H%x1f%an%x1f%aI%x1f%s%x1e", check=False)
+        for rec in r2.stdout.split("\x1e"):
+            rec = rec.strip("\n")
+            if rec:
+                for c in self.parse_log(rec):
+                    if c["subject"].startswith("Version:") and c["hash"] not in seen:
+                        cs.append(c); seen.add(c["hash"])
+        def when(c):
+            try: return datetime.datetime.fromisoformat(c["date"]).timestamp()
+            except Exception: return 0
+        cs.sort(key=when, reverse=True)
         for c in cs:
             c["author"] = self.hide_author(label, c["author"]); c["subject"] = self.hide_names(label, c["subject"])
         return {"commits": cs, "note": self.reveal_note(label)}
@@ -624,10 +637,12 @@ class Store:
             raise Api(400, "Bad revision")
         v = self.vcs(label, p)
         r = git(v[0], *v[1], "show", "--no-color", "--format=%H%x1f%an%x1f%aI%x1f%B%x1e", "-U2", "--follow", rev, "--", v[2])
+        if not r.stdout.strip():   # an empty commit (a named version saved with nothing changed) touches no file: git prints nothing for it with a path
+            r = git(v[0], *v[1], "show", "-s", "--no-color", "--format=%H%x1f%an%x1f%aI%x1f%B%x1e", rev, check=False)
         head, _, patch = r.stdout.partition("\x1e")
         h, an, ad, body = (head.strip().split("\x1f") + ["", "", "", ""])[:4]
         i = patch.find("@@")
-        return {"hash": h, "author": self.hide_author(label, an), "date": ad, "message": self.hide_names(label, body.strip()), "patch": patch[i:] if i >= 0 else ""}
+        return {"hash": h, "author": self.hide_author(label, an), "date": ad, "message": self.hide_names(label, re.sub(r"\n*File: [^\n]*\s*$", "", body.strip())), "patch": patch[i:] if i >= 0 else ""}
 
     def merge(self, fid, base, mine, user=None):
         label, root, p = self.resolve(fid, user)

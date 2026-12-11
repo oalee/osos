@@ -15,6 +15,7 @@ const sel = (page, str) => page.evaluate((str) => {
 const wait = async (page, fn, arg, ms = 16000) => { const t = Date.now(); try { await page.waitForFunction(fn, arg, { timeout: ms, polling: 300 }); return Date.now() - t; } catch { return -1; } };
 async function ctx(b, url, w = 1440, h = 900) {
   const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 500 });
+  await c.addInitScript(() => localStorage.setItem('osos-editor-view', 'rich'));   // this test is about Rich text (an author's first visit now lands in Source)
   const p = await c.newPage();
   p.on('pageerror', (e) => { console.log('PAGEERROR', e.message); failed++; });
   await p.goto(url); await p.waitForSelector('.rich-doc p', { timeout: 20000 });
