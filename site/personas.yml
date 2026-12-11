@@ -1,0 +1,33 @@
+# Personas (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 2). Data: read by tools/chipin.py (invites) and tools/ideas.py (api/ideas.json).
+# No persona is named in code. An invite carries a persona id; the link lands on that persona's first screen.
+# `level` is a level id in site/levels.yml; `language` is the site language folder; `landing` is the first screen, with {author} replaced by the
+# author's profile slug and {lang} by `language`; `needs` says what must exist before the person may use that screen.
+# AI draft, not reviewed by a person. Preview only (site/chipin.yml live: false).
+personas:
+  - id: layman
+    label: "A reader with no background"
+    level: easy
+    language: fa
+    landing: "/{lang}/"
+    surfaces: [home, video, case]
+    may: [read, listen]
+    needs: "Farsi text: the author's approved English script, then a native check (FARSI-VIDEO F3). Nothing here is machine-translated into the interface."
+    success: "Says in her own words what OSOS is for; the author writes it down word for word."
+  - id: contributor
+    label: "An expert who may reply and add ideas"
+    level: expert
+    language: en
+    landing: "/explore/#/people/{author}"
+    surfaces: [profile, ideas]
+    may: [read, reply, add-idea, propose]
+    needs: "Reply, add and propose arrive with item 6 of the plan; the first screen is read only."
+    success: "Within 15 minutes adds an idea, a criticism or a proposal the author calls useful."
+  - id: academic
+    label: "A supervisor or reviewer"
+    level: research
+    language: en
+    landing: null
+    surfaces: [editor, paper, ideas]
+    may: [read, comment, suggest, add-idea]
+    needs: "Her link is made in the editor (item 7); the ideas view is optional."
+    success: "A first comment in her first session, none lost, her name nowhere."

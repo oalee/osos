@@ -37,7 +37,7 @@ projects:
   - {slug: levels-of-depth, page: "projects/levels-of-depth/levels-of-depth.md", title: "Levels of depth: from 30 seconds to the paper", status: proposal, repo: null, goal: "Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then one step deeper and harder at a time, down to the paper and the technical record. Going deeper is one click and is never required. The author asked for this on 2026-12-11.", topics: ["education", "open-science"]}
   - {slug: human-knowledge-tree, page: "projects/human-knowledge-tree/human-knowledge-tree.md", title: "Human knowledge tree", status: paused, repo: osos/human-knowledge-tree, goal: "A tree of what humans know: every topic in two versions (plain and expert), every claim tied to a source that was checked, with links for what you need to know first and for how the idea developed through history, including ideas that were proposed and rejected. Paused: the author funds the first pa", topics: ["knowledge-graphs", "science", "history", "educational-sciences", "open-science"]}
   - {slug: knowledge-tree-education-open-science, page: "projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md", title: "Knowledge tree: education science and open science", status: active, repo: osos/knowledge-tree-education-open-science, goal: "The first, small part of the human knowledge tree: a topic list and data model for two fields (education science and open science), three to five sample topic pages in two versions written only from sources that were checked, the prerequisite links among them, and a check with two real readers. Funded by the author", topics: ["educational-sciences", "open-science", "multimedia-learning", "cognitive-load", "knowledge-graphs"], nested_in: human-knowledge-tree}
-  - {slug: osos-ideas, page: "projects/osos-ideas/osos-ideas.md", title: "OSOS ideas: a shared idea bank with profiles", status: proposal, repo: null, goal: "One place to see a person's ideas, go in depth (idea, reasons, related ideas, discussion, proposals) and add your own, with one profile and one login shared by the Git host, the editor, the documents and the idea bank. It is built from tools OSOS already runs.", topics: ["open-science", "digital-democracy", "civic-tech"]}
+  - {slug: osos-ideas, page: "projects/osos-ideas/osos-ideas.md", title: "OSOS ideas: a shared idea bank with profiles", status: proposal, repo: null, goal: "One place to see a person's ideas, go in depth (idea, reasons, related ideas, discussion, proposals) and add your own, with one profile and one login shared by the Git host, the editor, the documents and the idea bank. It is built from tools OSOS already runs.", topics: ["open-science", "digital-democracy", "civic-tech"], nested_in: osos}
 project_links:
   - {from: osos-ideas, type: part-of, to: osos}
   - {from: knowledge-tree-education-open-science, type: part-of, to: human-knowledge-tree}
@@ -270,6 +270,15 @@ links:
   - {from: osos/Q-016, type: about, to: topic/natural-language-processing}
   - {from: osos/P-005, type: about, to: topic/multimedia-learning}
   - {from: osos/I-002, type: about, to: topic/version-control}
+  - {from: osos/I-021, type: about, to: topic/participation}
+  - {from: osos/I-021, type: about, to: topic/civic-tech}
+  - {from: osos/I-003, type: about, to: topic/participation}
+  - {from: osos/I-012, type: about, to: topic/participation}
+  - {from: osos/I-013, type: about, to: topic/participation}
+  - {from: osos/I-010, type: about, to: topic/design}
+  - {from: osos/I-002, type: about, to: topic/platform}
+  - {from: osos/I-014, type: about, to: topic/platform}
+  - {from: osos/I-001, type: about, to: topic/platform}
   - {from: osos/I-003, type: about, to: topic/deliberative-democracy}
   - {from: osos/I-003, type: about, to: topic/consensus-measurement}
   - {from: osos/I-004, type: about, to: topic/consensus-measurement}
@@ -498,6 +507,9 @@ topics:
   - {id: computer-science, level: 2, title: "Computer science", definition: "The study of computation, algorithms, software and information systems.", url: "https://plato.stanford.edu/entries/computer-science/", broader: [formal-sciences], page: "https://ososcience.duckdns.org/en/wiki-computer-science/", wikipedia: "https://en.wikipedia.org/wiki/Computer_science"}
   - {id: open-source, level: 2, title: "Open source", definition: "Software whose source code anyone may read, use, change and share.", url: "https://opensource.org/osd", broader: [computer-science], page: "https://ososcience.duckdns.org/en/wiki-open-source/", wikipedia: "https://en.wikipedia.org/wiki/Open_source"}
   - {id: version-control, level: 3, title: "Version control", definition: "Keeping every change to a set of files, so that any earlier version can be seen, compared and restored.", url: "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control", broader: [computer-science], page: "https://ososcience.duckdns.org/en/wiki-version-control/", wikipedia: "https://en.wikipedia.org/wiki/Version_control"}
+  - {id: platform, level: 2, title: "Platform", definition: "The shared software and rules on which many projects, people and documents work together.", url: null, broader: [computer-science]}
+  - {id: design, level: 2, title: "Design", definition: "How a tool looks and behaves so that people can use it without help.", url: null, broader: [computer-science]}
+  - {id: participation, level: 2, title: "Participation", definition: "Ways for people to take part in decisions and in work that affects them.", url: null, broader: [democracy]}
   - {id: knowledge-graphs, level: 2, title: "Knowledge graphs", definition: "Networks of things and typed links between them, used to store and explore knowledge.", url: "https://doi.org/10.1145/3447772", broader: [computer-science], page: "https://ososcience.duckdns.org/en/wiki-knowledge-graphs/", wikipedia: "https://en.wikipedia.org/wiki/Knowledge_graph"}
   - {id: information-retrieval, level: 3, title: "Information retrieval", definition: "Finding relevant documents or information in large collections, as search engines do.", url: "https://doi.org/10.1017/cbo9780511809071", broader: [computer-science], page: "https://ososcience.duckdns.org/en/wiki-information-retrieval/", wikipedia: "https://en.wikipedia.org/wiki/Information_retrieval"}
   - {id: artificial-intelligence, level: 2, title: "Artificial intelligence", definition: "Building computer systems that do tasks that normally need human intelligence.", url: "https://plato.stanford.edu/entries/artificial-intelligence/", broader: [computer-science], page: "https://ososcience.duckdns.org/en/wiki-artificial-intelligence/", wikipedia: "https://en.wikipedia.org/wiki/Artificial_intelligence"}

@@ -8,3 +8,9 @@ role: "R&D"
 about: null               # the person writes this; empty means "not written yet"
 projects: [osos, wlf-propaganda]
 show: {role: true, about: true, projects: true, commits: true, pages: true, records: true, hours: true, finances: true}
+# The idea bank (site/map/ideas.yml): `author: true` takes the public name from data/profile.yml (the stable random pseudonym; never a real name).
+# `vision` is a goal id in site/map/graph.yml; `lead` lists up to seven record ids the person puts first (the author's to change). I-015 stays off the public
+# profile on purpose (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 6A3).
+author: true
+vision: accessible-knowledge
+lead: [osos/I-006, osos/I-004, osos/I-005, osos/D-022, osos/D-017, osos/I-007, osos/I-021]

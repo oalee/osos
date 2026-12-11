@@ -1,0 +1,31 @@
+# The idea bank's wording (docs/PLAN-2026-12-11-PROFILES-IDEAS.md item 2). Read by tools/ideas.py, which writes api/ideas.json.
+# The bank is every record of kind idea (audience general or feature) plus any record a person lists under `lead:` in site/people/<id>.yml.
+# Per record, `title` and `sentence` replace the record's own title and the first sentence of its text in site/decisions.md;
+# `area` replaces the area derived from its topics (site/map/areas.yml). A sentence is at most 140 characters; the build stops
+# on an idea with no sentence, a sentence that is too long, or no area. AI drafts of plain words, not reviewed by a person.
+hidden: [Q-022]             # kept off every public page: it states the fear that the thesis reads as an attack on a political camp (plan 6A3)
+states:                      # status in the graph -> one word on the page
+  proposed: Proposed
+  accepted: Decided
+  planned: Decided
+  open: Open
+  answered: Answered
+  resolved: Done
+ideas:
+  I-001: {title: "AI assistants can read OSOS", sentence: "A public, read-only server that AI assistants can connect to."}
+  I-002: {title: "A visible history for every page and record", sentence: "Every page and every record has a visible, selectable history."}
+  I-003: {title: "Many people state positions and find agreement", sentence: "A way for many people to state positions and find agreement, like pol.is."}
+  I-005: {title: "Verification before anything is called reviewed", sentence: "People and experts check AI-made content against sources before anything is marked reviewed."}
+  I-007: {title: "Deliberative digital democracy as research", sentence: "Research how to run real deliberation online, and build it."}
+  I-010: {title: "A map of how ideas connect", area: design}
+  I-012: {title: "A discussion under every problem, idea and question", sentence: "Each one gets its own discussion where people state positions and find common ground."}
+  I-013: {title: "Anyone can write a proposal", sentence: "A simple form of plain questions turns anyone's idea into a proper, open proposal.", area: civic-tech}
+  I-014: {title: "Watch ideas change over time", sentence: "Step through earlier versions of the map and see what was added, changed or retired."}
+  I-016: {title: "Fill the wiki with scientific knowledge", sentence: "Bring in Wikipedia's science articles, with plain versions and learning material on top.", area: education}
+  I-017: {title: "A tree of science through time", sentence: "Science in time order, from its beginnings to today, with a video at every branch."}
+  I-018: {title: "Documentaries that grow", sentence: "Videos on one topic form a series: an hour first, then more episodes that go deeper."}
+  I-019: {title: "Propaganda, told from the beginning", sentence: "A learning path from definitions and history to how propaganda works on the mind."}
+  I-020: {title: "Learn a subject with what it builds on", sentence: "Choosing a subject also loads the topics it needs, such as cognitive biases for propaganda."}
+  I-021: {title: "Moshkelat: from a shared problem to a funded project", sentence: "People raise problems, see who shares them, and carry them to funded projects."}
+  D-017: {title: "Every project in the open: proposal, deliverables, costs", sentence: "No project exists without a repository, a proposal and deliverables with a measure and a due date."}
+  D-022: {title: "Explain from the basics, by narrated video", sentence: "Every reading path starts with what science is."}
