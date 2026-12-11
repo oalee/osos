@@ -26,21 +26,20 @@
     };
   }
   /* Words of the bar on the Farsi pages. AI draft (claude-sonnet-5-5), not reviewed by a native speaker. */
-  var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', projects: 'پروژه‌ها', problems: 'مسئله‌ها', map: 'نقشه', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت' };
+  var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', doors: 'بخش‌های اوسوس', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت' };
   /* All parts of OSOS: the one list (the landing no longer repeats it). */
   var PARTS = [
     ['Basics', 'Science, open science, open source, in four short pages', '/en/what-is-science/'],
     ['Wiki', '96 science topics in plain words', '/en/wiki/'],
     ['Cases and videos', 'One study told in short parts, with video', '/en/case/'],
     ['Projects', 'The research projects and their papers', '/en/projects/'],
-    ['Map', 'How ideas, problems and projects connect', '/explore/#/map'],
     ['Write together', 'The shared editor for papers (invite only for now)', '/edit/'],
     ['Problems and questions', 'What is open and unsolved. Asking opens soon.', '/en/problems/'],
     ['Code and history', 'Every file and every change, in Git', '/git/osos/osos'],
     ['Costs', 'What this has cost so far', '/en/finances/'],
     ['For programs', 'Text index and MCP for AI tools', '/llms.txt']
   ];
-  var FAPARTS = { 'Basics': 'مبانی', 'Wiki': 'ویکی', 'Cases and videos': 'پرونده‌ها و ویدیوها', 'Projects': 'پروژه‌ها', 'Map': 'نقشه', 'Write together': 'نوشتن با هم', 'Problems and questions': 'مسئله‌ها و پرسش‌ها', 'Code and history': 'کد و تاریخچه', 'Costs': 'هزینه‌ها', 'For programs': 'برای برنامه‌ها' };
+  var FAPARTS = { 'Basics': 'مبانی', 'Wiki': 'ویکی', 'Cases and videos': 'پرونده‌ها و ویدیوها', 'Projects': 'پروژه‌ها', 'Write together': 'نوشتن با هم', 'Problems and questions': 'مسئله‌ها و پرسش‌ها', 'Code and history': 'کد و تاریخچه', 'Costs': 'هزینه‌ها', 'For programs': 'برای برنامه‌ها' };
   function W(k, d) { return ROOT === '/fa' ? FAW[k] : d; }
 
   /* ---------- the bar ---------- */
@@ -59,28 +58,52 @@
     langBtn = el('a', { 'class': 'ob-btn ob-lang', id: 'ob-lang', href: h, hreflang: OTHER, lang: OTHER, dir: OTHER === 'fa' ? 'rtl' : 'ltr', rel: 'alternate', text: OTHER === 'fa' ? '\u0641\u0627\u0631\u0633\u06CC' : 'English' });
   })();
   var brand = el('a', { 'class': 'ob-brand', href: ROOT + '/', id: 'ob-brand', 'aria-label': W('home', 'OSOS, home'), text: 'OSOS' });
-  var partsBtn = el('button', { 'class': 'ob-btn ob-partsbtn', type: 'button', id: 'ob-parts', 'aria-expanded': 'false', 'aria-controls': 'ob-partspanel', text: W('parts', 'All parts') });
-  var panel = el('ul', { 'class': 'ob-partspanel', id: 'ob-partspanel', hidden: 'hidden' });
-  PARTS.forEach(function (p) {
-    var a = el('a', { href: p[2] }, [el('strong', { text: ROOT === '/fa' ? FAPARTS[p[0]] : p[0] })]);
-    if (ROOT !== '/fa') a.appendChild(el('span', { text: p[1] }));
-    panel.appendChild(el('li', {}, [a]));
-  });
-  var partsWrap = el('div', { 'class': 'ob-parts' }, [partsBtn, panel]);
-  function setParts(open) { panel.hidden = !open; partsBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
-  partsBtn.onclick = function () { setParts(panel.hidden); };
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { setParts(false); partsBtn.focus(); } });
-  document.addEventListener('click', function (e) { if (!panel.hidden && !(e.target.closest && e.target.closest('.ob-parts'))) setParts(false); });
-  var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand, partsWrap, searchBtn,
-    el('div', { 'class': 'ob-search', role: 'search' }, [input, results]),
-    el('a', { 'class': 'ob-btn ob-wide', href: '/en/projects/', id: 'ob-projects', text: W('projects', 'Projects') }), el('a', { 'class': 'ob-btn ob-wide', href: '/en/problems/', id: 'ob-problems', text: W('problems', 'Problems') }), el('a', { 'class': 'ob-btn ob-wide', href: '/explore/#/map', text: W('map', 'Map') })].concat(langBtn ? [langBtn] : [], [themeBtn]));
+  /* The doors (docs/UX-DESIGN.md section 2): People, Platform, Projects, Knowledge, then Add. The list, the words and the targets come from
+     window.OSOS_NAV, which tools/inject_topbar.py writes into each page from `doors:` in site/map/views.yml. Nothing is named here. */
+  var NAV = window.OSOS_NAV || { doors: [], add: null, status: null };
+  function here(m) {   /* an address prefix: "/path/" or "/path/#/hash" */
+    var h = m.indexOf('#'), path = h < 0 ? m : m.slice(0, h), hash = h < 0 ? '' : m.slice(h);
+    var lp = location.pathname.replace(/^\/(en|fa)\//, '/en/'); if (lp.slice(-1) !== '/' && !/\.\w+$/.test(lp)) lp += '/';
+    if (lp.indexOf(path) !== 0) return false;
+    return !hash || location.hash.indexOf(hash.replace(/^#/, '#')) === 0;
+  }
+  function doorLinks(cls) {
+    return NAV.doors.map(function (d) {
+      var a = el('a', { 'class': cls, href: d.target, 'data-door': d.id, text: d.label });
+      a._m = d.match || [d.target]; return a;
+    });
+  }
+  var topDoors = doorLinks('ob-door'), dockDoors = doorLinks('ob-dockdoor');
+  var addTop = NAV.add ? el('a', { 'class': 'ob-btn ob-add', href: NAV.add.target, id: 'ob-add', text: '+ ' + NAV.add.label }) : null;
+  var addDock = NAV.add ? el('a', { 'class': 'ob-dockadd', href: NAV.add.target, id: 'ob-dockadd', 'aria-label': NAV.add.label }, [el('span', { 'aria-hidden': 'true', text: '+' })]) : null;
+  function mark() {   /* the door whose address the page is under; the longest match wins, so a project page is not the Projects door when it is the Platform's */
+    var best = -1, bestLen = 0;
+    topDoors.forEach(function (a, i) { a._m.forEach(function (m) { if (here(m) && m.length > bestLen) { best = i; bestLen = m.length; } }); });
+    [topDoors, dockDoors].forEach(function (list) { list.forEach(function (a, i) { if (i === best) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); });
+  }
+  window.addEventListener('hashchange', mark); window.addEventListener('osos-route', mark);
+  var doorNav = el('nav', { 'class': 'ob-doors', 'aria-label': W('doors', 'Sections of OSOS') }, topDoors);
+  var dock = el('nav', { 'class': 'ob-dock', id: 'ob-dock', 'aria-label': W('doors', 'Sections of OSOS') },
+    dockDoors.slice(0, 2).concat(addDock ? [addDock] : [], dockDoors.slice(2)));
+  var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand, doorNav, searchBtn,
+    el('div', { 'class': 'ob-search', role: 'search' }, [input, results])].concat(addTop ? [addTop] : [], langBtn ? [langBtn] : [], [themeBtn]));
+  mark();
+  /* the foot of every page: the other parts of the site and the Explorer's Status page */
+  var foot = el('footer', { 'class': 'ob-foot', 'aria-label': W('parts', 'All parts') });
+  foot.appendChild(el('p', { 'class': 'ob-footh', text: W('parts', 'All parts') }));
+  var fl = el('ul', {});
+  PARTS.forEach(function (p) { fl.appendChild(el('li', {}, [el('a', { href: p[2], text: ROOT === '/fa' ? FAPARTS[p[0]] : p[0] })])); });
+  if (NAV.status) fl.appendChild(el('li', {}, [el('a', { href: NAV.status.target, text: NAV.status.label })]));
+  foot.appendChild(fl);
   searchBtn.onclick = function () {
     var open = !bar.classList.contains('ob-searching');
     bar.classList.toggle('ob-searching', open); searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) input.focus(); else close();
   };
-  function put() { document.body.insertBefore(bar, document.body.firstChild); }
+  function put() { document.body.insertBefore(bar, document.body.firstChild); mark(); }
+  function putEnd() { document.body.appendChild(foot); document.body.appendChild(dock); }   /* after the page has been read: the foot is the last thing on it */
   if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', putEnd); else putEnd();
 
   /* ---------- theme ---------- */
   function effective() { var t = root.getAttribute('data-theme'); return t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }

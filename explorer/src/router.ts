@@ -2,11 +2,17 @@ import { useEffect, useState } from "preact/hooks";
 
 export interface Route { path: string; params: URLSearchParams }
 
+// Old addresses go to the nearest new screen (UX 8): the ideas and the views list are the People door; the map stays by address only.
+const OLD: Record<string, string> = { "/ideas": "/people", "/views": "/people" };
+
 function parse(): Route {
-  const h = location.hash.replace(/^#/, "") || "/map";
+  let h = location.hash.replace(/^#/, "");
+  if (!h) { h = "/people"; history.replaceState(null, "", location.pathname + location.search + "#" + h); }
+  const q = h.indexOf("?"), p0 = q < 0 ? h : h.slice(0, q);
+  if (OLD[p0]) { h = OLD[p0]; history.replaceState(null, "", location.pathname + location.search + "#" + h); }
   const i = h.indexOf("?");
   const path = i < 0 ? h : h.slice(0, i);
-  return { path: path || "/map", params: new URLSearchParams(i < 0 ? "" : h.slice(i + 1)) };
+  return { path: path || "/people", params: new URLSearchParams(i < 0 ? "" : h.slice(i + 1)) };
 }
 
 export function href(path: string, params: Record<string, string | null | undefined> = {}): string {

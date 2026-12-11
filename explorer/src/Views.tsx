@@ -1,6 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
-import { href } from "./router";
+import { go, href } from "./router";
 import type { Route } from "./router";
 import { OpenRow } from "./OpenRow";
 import { StoryLines, Strip, useTalk } from "./Discussion";
@@ -200,6 +200,12 @@ export function Views({ route }: { route: Route }) {
   const inv = useInvite(), wide = useWide();
   useEffect(() => { loadViews().then(setG); }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [route.path, route.params.get("pg")]);
+  // old addresses: an area of the ideas view is now the author's profile (the group screen comes with the profile rebuild)
+  useEffect(() => {
+    if (!g || !(route.path.startsWith("/v/ideas") || route.path.startsWith("/ideas/"))) return;
+    const who = g.nodes.find((n) => n.kind === "person" && n.author) ?? g.nodes.find((n) => n.kind === "person");
+    if (who) go("/people/" + who.id.slice(7), {}, true);
+  }, [g, route.path]);
   if (g === undefined) return <p class="muted pad" role="status">Loading…</p>;
   if (g === null) return <div class="page ideas"><h1>Ideas</h1><p class="lead">The ideas are not published yet.</p></div>;
   const p = route.path, via = stopsOf(route), flt = route.params.get("for"), pg = Math.max(0, +(route.params.get("pg") ?? 0) || 0);
@@ -210,7 +216,7 @@ export function Views({ route }: { route: Route }) {
   let body;
   if (p.startsWith("/r/")) body = rec(decodeURIComponent(p.slice(3)));
   else if (p.startsWith("/idea/")) body = rec(decodeURIComponent(p.slice(6)));
-  else if (p.startsWith("/people/")) body = rec("person/" + decodeURIComponent(p.slice(8)));
+  else if (p.startsWith("/people/")) body = rec("person/" + decodeURIComponent(p.slice(8).split("/")[0]));
   else if (p === "/views") body = <Hub {...ctx} />;
   else {
     const parts = p.startsWith("/v/") ? p.slice(3).split("/") : p.startsWith("/ideas/") ? ["ideas", p.slice(7)] : [g.home];
@@ -226,7 +232,7 @@ export function Views({ route }: { route: Route }) {
 interface Ctx { g: G; via: string[]; wide: boolean; flt: string | null; only: Set<string> | null; pg: number; inv: Invite | null }
 
 function Missing() {
-  return <><h1>Not found</h1><p class="lead">There is no such page here.</p><a class="btn" href={href("/ideas")}>Back to the people and their ideas</a></>;
+  return <><h1>Not found</h1><p class="lead">There is no such page here.</p><a class="btn" href={href("/people")}>Back to the people</a></>;
 }
 
 const step = (via: string[], here: string) => [...via.filter((s) => s !== here), here].slice(-6).join(",");
@@ -252,7 +258,7 @@ function Filter({ g, flt, path }: { g: G; flt: string | null; path: string }) {
 function Hub({ g, via, wide, flt, only }: Ctx) {
   const rows = g.views.map((v) => ({ v, n: v.visual === "seats" ? g.nodes.filter((x) => x.kind === "person").length : viewRecords(g, v, only).length })).filter((x) => x.n > 0);     // a view with nothing in it is not offered
   const who = flt ? g.by.get(flt) : null;
-  const items: Item[] = rows.slice(0, RING + 2).map(({ v }) => ({ key: v.id, to: href(v.visual === "seats" ? "/ideas" : "/v/" + v.id, { for: v.visual === "seats" ? null : flt, via: "v:" }), title: v.title, kind: v.visual === "seats" ? "person" : v.kinds?.[0], tone: "needs" }));
+  const items: Item[] = rows.slice(0, RING + 2).map(({ v }) => ({ key: v.id, to: href(v.visual === "seats" ? "/people" : "/v/" + v.id, { for: v.visual === "seats" ? null : flt, via: "v:" }), title: v.title, kind: v.visual === "seats" ? "person" : v.kinds?.[0], tone: "needs" }));
   return (
     <>
       <Trail g={g} via={via} here="v:" />
