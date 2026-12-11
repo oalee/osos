@@ -5,11 +5,18 @@
     var v = box.querySelector('video'), b = box.querySelector('.lad-play');
     if (!v || !b) return;
     b.onclick = function () { v.controls = true; b.hidden = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-    var s = v.querySelector('source');
-    function gone() { var host = box.closest('.lad-video,.lad-stage'); if (host) host.hidden = true; }
-    if (s) s.addEventListener('error', gone);
+    // a video file that is not there: its player goes, and with it the list that would play into it (no dead rows)
+    function gone() { var host = box.closest('.lad-video,.lad-stage'), ser = box.closest('.lad-series'), l = ser && ser.querySelector('.lad-list'); if (host) host.hidden = true; if (l) l.hidden = true; }
+    v.addEventListener('error', gone, true);
   }
   function init() {
+    // Go deeper: land on the whole next section (heading first); no button when that section already starts on the first screen
+    Array.prototype.forEach.call(document.querySelectorAll('.lad-next[href^="#"]'), function (a) {
+      var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+      var sec = t.closest('section') || t;
+      if (sec.getBoundingClientRect().top + window.pageYOffset + 120 < window.innerHeight) { (a.closest('.lad-go') || a).hidden = true; return; }
+      a.addEventListener('click', function (e) { e.preventDefault(); sec.scrollIntoView(); history.replaceState(null, '', a.getAttribute('href')); });
+    });
     Array.prototype.forEach.call(document.querySelectorAll('.lad-player'), wire);
     Array.prototype.forEach.call(document.querySelectorAll('.lad-series'), function (ser) {
       var stage = ser.querySelector('.lad-stage'); if (!stage) return;

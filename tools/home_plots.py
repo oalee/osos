@@ -51,7 +51,7 @@ def hbars(rows, unit_label, none_label):
 def commits():
     r = subprocess.run(["git", "-C", ROOT, "log", "--format=%ad", "--date=short"], capture_output=True, text=True)
     c = collections.Counter(r.stdout.split())
-    return days_bars(c, "commits", "commits", "Commits per day in this repository, each one kept with who and why", "Commits per day")
+    return days_bars(c, "saved changes", "saved changes", "Saved changes per day to OSOS itself, each one kept with who made it and why", "Saved changes per day")
 
 def costs():
     try: d = json.load(open(fin, encoding="utf-8"))

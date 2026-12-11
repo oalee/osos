@@ -5,7 +5,7 @@
 .lad-chip{display:inline-block;vertical-align:middle;margin-left:6px;font-size:13px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--bg);white-space:nowrap}
 .lad-miss{font-size:14px;color:var(--muted);margin:0 0 8px}
 .lad-btn,.lad-next{display:block;box-sizing:border-box;text-align:center;text-decoration:none;font-weight:600;font-size:16px;min-height:44px;line-height:24px;padding:10px 16px;border-radius:10px;border:1px solid var(--accent)}
-.lad-btn{background:var(--accent);color:#fff}
+.lad-btn{background:var(--accent);color:var(--bg)}
 .lad-next{background:var(--panel);color:var(--accent)}
 .lad-btn:hover{filter:brightness(1.1)}.lad-next:hover{background:var(--accent-bg)}
 .lad-open{margin:0 0 10px!important}
@@ -21,13 +21,14 @@
 .lad-last{color:var(--muted);font-size:15px}
 .lad-links,.lad-reads{list-style:none;margin:0 0 8px;padding:0}
 .lad-links li,.lad-reads li{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 6px;padding:0}
-.lad-links li{padding:9px 12px;line-height:1.4}
+.lad-links li{padding:9px 12px;line-height:1.4;position:relative}
+.lad-links a::after{content:"";position:absolute;inset:0}
 .lad-links a{font-weight:600}
 .lad-links li span{display:block}
 .lad-reads li a{display:block;padding:11px 12px;min-height:44px;font-size:15.5px;text-decoration:none}
 .lad-reads li a:hover{background:var(--accent-bg)}
 .lad-video{margin:0 0 10px;max-width:420px}
-.lad-vlabel{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.lad-vlabel,.idea .idea-video .fc-label{margin:0 0 4px;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
 .lad-player{position:relative;margin:0 0 8px;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .lad-player video{width:100%;height:100%;display:block;object-fit:cover}
 .lad-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #fff;background:rgba(20,23,26,.72);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -48,11 +49,14 @@
 /* project pages: the ladder sits under the doors */
 .ph .ladder{margin:14px 0 6px}
 .ph .lad-rung{max-width:none}
-/* landing, rung 1: the video beside the heading on desktop, above the rows on a phone */
-.rung1 .rung1-head{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:4px 24px;align-items:start}
-.rung1 .rung1-head .lad-video{margin:0 0 8px;grid-column:2;grid-row:1 / span 2}
-.rung1 .rung1-head .steps-h{grid-column:1}
-@media (max-width:899px){.rung1 .rung1-head{grid-template-columns:minmax(0,1fr)}.rung1 .rung1-head .lad-video{grid-column:1;grid-row:auto;order:-1;max-width:none}}
-
+/* landing, rung 1: heading, then its video, then the rows, at every width (no empty column beside the heading) */
+.rung1 .rung1-head .lad-video{margin:0 0 10px;max-width:420px}
+/* a 'Go deeper' lands with the heading below the sticky header, not under it */
+.lad-rung,.rung1,.lad-h{scroll-margin-top:68px}
+@media (max-width:760px){.lad-rung,.rung1,.lad-h{scroll-margin-top:108px}}
+/* phone: the idea's video comes before its 'Go deeper' */
+@media (max-width:899px){.idea .idea-text{display:contents}.idea .idea-video{order:2}.idea .lad-go{order:3}.rung1 .rung1-head .lad-video{max-width:none}}
+/* project pages: the page's own button is the one filled button; the paper's is outline */
+.ph .ladder .lad-btn{background:var(--panel);color:var(--accent)}
 .rung1 .lad-go,.idea .lad-go{margin-top:6px!important}
 .hero .lad-h{margin-top:4px}
