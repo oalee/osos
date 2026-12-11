@@ -81,7 +81,7 @@ if [ "${1:-}" = "--restore-test" ]; then restore_test; exit $?; fi
 
 W="$(mktemp -d "$DIR/.work.XXXXXX")"; trap 'rm -rf "$W"' EXIT
 # 1. the Git host: its own dump (repositories, database, settings, attachments)
-FV="$(docker exec -u git "$FORGE" forgejo --version | sed -n 's/^Forgejo version \([0-9.]*\).*/\1/p')"
+FV="$(docker exec -u git "$FORGE" forgejo --version | sed -n 's/^[Ff]orgejo version \([0-9.]*\).*/\1/p')"
 docker exec -u git "$FORGE" sh -c 'rm -f /tmp/osos-dump.zip; cd /tmp && forgejo dump -c /data/gitea/conf/app.ini --type zip -f /tmp/osos-dump.zip --quiet' >/dev/null
 docker cp -q "$FORGE:/tmp/osos-dump.zip" "$W/forge-dump.zip"
 docker exec -u git "$FORGE" rm -f /tmp/osos-dump.zip
