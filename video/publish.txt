@@ -2,9 +2,3 @@
 # Nothing Farsi until F4 of docs/PLAN-2026-12-11-FARSI-VIDEO.md; never voice-sample clips.
 p4-best-en
 osos-0-idea-en
-osos-1-five-schools-en
-school-1-democratic-en
-school-2-pragmatic-en
-school-3-infrastructure-en
-school-4-public-en
-school-5-measurement-en

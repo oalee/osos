@@ -6,7 +6,7 @@ words_per_minute: 200         # reading time = words / this
 series_kind: explanation      # the rung that holds the series
 series_of_landing: schools    # scripts in site/projects/video-explanations/scripts/ with `series: schools` form the landing's series
 landing_videos:           # videos of the landing's own rungs (not the series), by rung kind
-  1min: [osos-1-five-schools-en]
+  1min: []       # withdrawn 2026-12-11 (plan video quality): text only
 platform_sources:         # the platform project's own levels ARE the landing's: its text and videos are read from the landing page, not copied
   idea: {html: shell/index.html, match: 'id="idea"', text_class: idea-p}
   1min: {html: shell/index.html, match: 'class="rung1"', items: true}
