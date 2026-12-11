@@ -1,0 +1,10 @@
+# Provenance per file: made_by, prompt, human_reviewed, reviewed_by, at. Write only what is known.
+# Source of the content: the author's public repository https://github.com/oalee/os-digital-democracy-iran (2023, CC0 1.0), read in full on 2026-12-11.
+files:
+  digital-democracy-iran-2023.md: {made_by: 'AI: claude-fable-5-2', human_reviewed: false, at: '2026-12-11'}
+  digital-democracy-iran-2023-proposal.md: {made_by: 'AI: claude-fable-5-2', human_reviewed: false, at: '2026-12-11'}
+  digital-democracy-iran-2023-idea.md: {made_by: 'AI: claude-fable-5-2', human_reviewed: false, at: '2026-12-11'}
+  digital-democracy-iran-2023-details.md: {made_by: 'AI: claude-fable-5-2', human_reviewed: false, at: '2026-12-11'}
+  references.bib: {made_by: 'AI: claude-fable-5-2', human_reviewed: false, at: '2026-12-11'}
+  research/open-consultation-and-civic-tech.yml: {made_by: 'AI: claude-fable-5-2', human_reviewed: false, at: '2026-12-11'}
+  research/who-wants-to-deliberate.yml: {made_by: 'AI: claude-fable-5-2', human_reviewed: false, at: '2026-12-11'}

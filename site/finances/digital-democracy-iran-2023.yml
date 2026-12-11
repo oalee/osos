@@ -1,0 +1,8 @@
+# Ledger for project "digital-democracy-iran-2023". Edit by hand; tools/finances.py validates it and writes api/finances.json.
+# One line per cost per month. amount: null means "not given yet" (never guess). kind: subscription | server | hours | other.
+# Funding (who has committed what, what is sought) is in the proposal's front matter; this file keeps real costs only.
+project: digital-democracy-iran-2023
+title: "Digital democracy for Iran: open science research (2023)"   # must equal the project title in site/map/graph.yml
+page: digital-democracy-iran-2023
+entries:
+  - {date: "2026-12-11", kind: other, item: "Paused since 2023: no cost recorded. The 2023 work was the author's own unpaid time; the hours are not known. Adding it to OSOS on 2026-12-11 was AI work counted under the platform", amount: null, currency: null, period: month, source: "not given yet; the author states real costs", estimate: false, paid_by: [{payer: "the author", share: 1}]}

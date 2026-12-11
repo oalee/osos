@@ -27,5 +27,11 @@ ideas:
   I-019: {title: "Propaganda, told from the beginning", sentence: "A learning path from definitions and history to how propaganda works on the mind."}
   I-020: {title: "Learn a subject with what it builds on", sentence: "Choosing a subject also loads the topics it needs, such as cognitive biases for propaganda."}
   I-021: {title: "Moshkelat: from a shared problem to a funded project", sentence: "People raise problems, see who shares them, and carry them to funded projects."}
+  # 2023: from the author's repository os-digital-democracy-iran (project digital-democracy-iran-2023); recorded 2026-12-11
+  I-046: {title: "Charters written in the open", sentence: "A charter is written like open-source software: everyone sees each revision and who worked on it.", area: digital-democracy}
+  I-047: {title: "Public questions, answered in one place", sentence: "Questions and reasoned criticism that people post in public are collected and answered in one open place.", area: participation}
+  I-048: {title: "A wiki joined with Git, questions and discussions", sentence: "An open writing platform, like a wiki joined with Git, where each text has questions and discussions.", area: platform}
+  I-049: {title: "Every text at rising levels, down to children", sentence: "Each article comes at rising levels of difficulty, so that anyone, children included, can understand it.", area: education}
+  I-050: {title: "Trial zones for new technology", sentence: "A city tests a new technology for one year under relaxed rules; the law changes only after the effects are known.", area: civic-tech}
   D-017: {title: "Every project in the open: proposal, deliverables, costs", sentence: "No project exists without a repository, a proposal and deliverables with a measure and a due date."}
   D-022: {title: "Explain from the basics, by narrated video", sentence: "Every reading path starts with what science is."}

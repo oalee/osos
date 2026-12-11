@@ -129,6 +129,9 @@ project:
         - title: "OSOS ideas: a shared idea bank with profiles"
           hidden: true
           file: projects/osos-ideas/osos-ideas.md
+        - title: "Digital democracy for Iran: open science research (2023)"
+          hidden: true
+          file: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
         - title: "Proposals"
           hidden: true
           children:

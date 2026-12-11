@@ -1,0 +1,90 @@
+# Topic file of the knowledge tree (format: site/projects/knowledge-tree-education-open-science/tree.yml, section "model").
+# Written from the references of the author's 2023 paper (https://github.com/oalee/os-digital-democracy-iran) after they were verified on 2026-12-11.
+# Only abstracts were read. The 2023 paper itself is not used as a source for any claim.
+id: who-wants-to-deliberate
+title: 'Deliberation: what it asks for, and who is willing to take part'
+from_project: digital-democracy-iran-2023
+field: deliberative-democracy
+broader:
+- deliberative-democracy
+- participation
+grounds:
+- osos/I-015
+- osos/I-012
+summary: Deliberation means weighing reasons together about shared matters; a large United States study found more people willing to do it than expected, most of
+  all people who stay away from party politics.
+made_by: 'AI: claude-fable-5-2'
+date: '2026-12-11'
+review:
+  layman: ai_draft
+  expert: checked_against_sources_by_ai
+reviewed_by_person: null
+layman: 'To deliberate is to talk about something that concerns everyone, and to weigh the wishes, values and interests of the people involved before deciding.
+
+  Deliberative democracy asks for more than talk. People must be treated as equals and with respect. They must answer each other. No one should have so much power
+  that reasons stop counting.
+
+  Some researchers doubt this can work. They say most people dislike politics and do not want to be asked.
+
+  A study in the United States tested this. It asked many people if they would join such a talk. It also sent real invitations to talk with their member of
+  Congress. More people were willing than expected. The people most interested were those who usually stay away from party politics. They saw it as a different way
+  to take part.
+
+  This was found in one country that is a democracy. It does not say what people would do where speaking is dangerous.
+
+  '
+expert: 'Bächtiger, Dryzek, Mansbridge and Warren (2018) define deliberation minimally as mutual communication that involves weighing and reflecting on preferences,
+  values and interests regarding matters of common concern; deliberative democracy adds the requirements of equal recognition, respect, reciprocity and sufficiently
+  equal power for communicative influence to function, and is studied across many sites of a deliberative system. Against the objection that most citizens dislike
+  politics and that deliberative initiatives are a paternalistic imposition, Neblo et al. (2010) use two large national United States samples, one on hypothetical
+  willingness and one on actual participation after a real invitation to deliberate with the respondent''s member of Congress. Willingness was much more widespread
+  than expected, and those less likely to take part in traditional partisan politics were the most interested, as a partial alternative to politics as usual.
+
+  '
+claims:
+- id: C1
+  text: Deliberation, defined minimally, is mutual communication that involves weighing and reflecting on preferences, values and interests regarding matters of
+    common concern.
+  effect: None stated in what was read.
+  sources:
+  - key: ddi2023-bachtiger2018deliberative
+    verdict: confirmed
+    read: abstract (Crossref record, 2026-12-11)
+- id: C2
+  text: Deliberative democracy requires in addition that deliberation takes place with equal recognition, respect, reciprocity and sufficiently equal power, so that
+    communicative influence can work.
+  effect: None stated in what was read.
+  sources:
+  - key: ddi2023-bachtiger2018deliberative
+    verdict: confirmed
+    read: abstract (Crossref record, 2026-12-11); the authors call these aspirational ideals
+- id: C3
+  text: Many scholars doubt that deliberative democracy is practical; they argue, among other things, that most people dislike politics and that deliberative
+    initiatives would be a paternalistic imposition.
+  effect: None stated in what was read.
+  sources:
+  - key: ddi2023-neblo2010who
+    verdict: confirmed
+    read: abstract (Crossref record, 2026-12-11); the objection as the authors report it
+- id: C4
+  text: In two large national samples in the United States, willingness to deliberate was much more widespread than expected, and the people less likely to take part
+    in traditional partisan politics were the most interested in deliberative participation.
+  effect: Direction only; no numbers are given in the abstract.
+  sources:
+  - key: ddi2023-neblo2010who
+    verdict: confirmed
+    read: abstract (Crossref record, 2026-12-11); one sample asked about hypothetical willingness, the other measured answers to a real invitation to deliberate
+      with a member of Congress
+limits:
+- Only abstracts were read; sample sizes, effect sizes and methods are not known from them.
+- The empirical finding (C4) is from the United States around 2010. It says nothing about willingness where taking part can be punished.
+- Online deliberation is not covered by what was read; the sources on it in the 2023 bibliography have no abstract in Crossref or could not be confirmed.
+disputes:
+- Whether deliberative democracy is practically viable (C3 against C4).
+not_checked:
+- key: ddi2023-mansbridge2012systemic
+  why: only the Crossref metadata was checked; no abstract is in the record
+- key: ddi2023-dahlberg2001extending
+  why: only the Crossref metadata was checked; no abstract is in the record
+- key: ddi2023-habermas1996between
+  why: only the catalogue records were checked; the book was not read

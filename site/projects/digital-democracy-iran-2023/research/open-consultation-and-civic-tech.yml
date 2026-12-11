@@ -1,0 +1,101 @@
+# Topic file of the knowledge tree (format: site/projects/knowledge-tree-education-open-science/tree.yml, section "model").
+# Written from the references of the author's 2023 paper (https://github.com/oalee/os-digital-democracy-iran) after they were verified on 2026-12-11.
+# Only abstracts were read. The 2023 paper itself is not used as a source for any claim.
+id: open-consultation-and-civic-tech
+title: 'Open consultation and civic technology: vTaiwan, and what the research covers'
+from_project: digital-democracy-iran-2023
+field: digital-democracy
+broader:
+- digital-democracy
+- civic-tech
+grounds:
+- osos/I-015
+- osos/I-048
+summary: vTaiwan brings citizens and government together to reach rough consensus on digital law; research on civic technology and on online government transparency
+  shows what is studied and what is disputed.
+made_by: 'AI: claude-fable-5-2'
+date: '2026-12-11'
+review:
+  layman: ai_draft
+  expert: checked_against_sources_by_ai
+reviewed_by_person: null
+layman: 'Civic technology means digital tools that help people take part in public life.
+
+  One known example is vTaiwan. It started in Taiwan in 2014. Citizens and people from the government meet online and in rooms. They talk about a national question until
+  most can live with an answer. This is called rough consensus. The answer can then become a law about digital matters. One early case was about a ride service
+  called UberX. The people who run vTaiwan write that it has limits and that they keep changing it.
+
+  Researchers have counted what is known. One review read 224 research papers about civic technology. It describes the tools, the ways people take part, and the
+  history of the field. It asks that future tools be made by citizens, not only for them.
+
+  Putting government information on the web is one part of this. Researchers do not agree that it makes people trust government more. One study of local government
+  websites found that openness has three parts, about decisions, about policy and about results, and that each part has different causes.
+
+  '
+expert: 'Hsiao et al. (2018) document vTaiwan as an open consultation process launched in 2014 in which citizens and government deliberate online and offline towards
+  rough consensus on national issues and draft digital legislation, with open-source engagement tools and the UberX case; the authors, who include organisers,
+  name limitations and describe the model as iterating towards decentralised consultation. Zhang et al. (2022) review 224 papers from the ACM Digital Library (CSCW
+  and HCI) on civic technology: concepts, theories, history, tools, social processes and participation mechanisms, and argue for a phase "by the citizens". On
+  transparency as a precondition, Meijer (2009) shows that the dispute over whether computer-mediated transparency raises trust follows from premodern, modern and
+  post-modern assumptions, and argues for diverse systems of transparency. Grimmelikhuijsen and Welch (2012) separate decision-making, policy-information and
+  policy-outcome transparency of local government websites and find different determinants for each (political influence; media attention and group pressure;
+  group pressure and organisational capacity).
+
+  '
+claims:
+- id: C1
+  text: vTaiwan was launched in 2014 as an open consultation process that brings citizens and government in Taiwan together, online and offline, to deliberate, reach
+    rough consensus on national issues and craft national digital legislation.
+  effect: None stated in what was read.
+  sources:
+  - key: ddi2023-vtaiwan
+    verdict: confirmed
+    read: abstract (Crossref record of the SocArXiv preprint, 2026-12-11); a description by people who took part in running vTaiwan, not an independent evaluation
+- id: C2
+  text: The same paper uses the UberX case to show vTaiwan's open format and crowdsourcing, says vTaiwan has limitations and challenges, and describes it as still
+    iterating towards a feasible model of decentralised consultation.
+  effect: None stated in what was read.
+  sources:
+  - key: ddi2023-vtaiwan
+    verdict: confirmed
+    read: abstract (Crossref record, 2026-12-11); which limitations is not in the abstract
+- id: C3
+  text: 'A 2022 review covers 224 papers on civic technology from the ACM Digital Library in the fields of computer-supported cooperative work and human-computer
+    interaction; it discusses concepts, theories and history, and the tools, social processes and participation mechanisms involved, and wants future civic tech
+    to reach a phase "by the citizens".'
+  effect: None stated in what was read.
+  sources:
+  - key: ddi2023-zhang2022review
+    verdict: confirmed
+    read: abstract (arXiv record 2204.11461, 2026-12-11); a preprint
+- id: C4
+  text: Whether transparency through the internet raises trust in the public sector is disputed; Meijer traces the dispute to three views of society (premodern,
+    modern, post-modern) and argues for a variety of transparency systems to get the most trust.
+  effect: None stated in what was read.
+  sources:
+  - key: ddi2023-meijer2009understanding
+    verdict: confirmed
+    read: abstract (Crossref record, 2026-12-11); the example in the article is school performance data in the Netherlands
+- id: C5
+  text: 'A study of local government websites separates three kinds of transparency (of decision making, of policy information, of policy outcomes) and finds each
+    linked to different factors: decision-making transparency to political influence, policy-information transparency to media attention and pressure from outside
+    groups, policy-outcome transparency to outside pressure and the capacity of the organisation.'
+  effect: None stated in what was read.
+  sources:
+  - key: ddi2023-grimmelikhuijsen2012transparency
+    verdict: confirmed
+    read: abstract (Crossref record, 2026-12-11); where and how many governments were studied is not in the abstract
+limits:
+- Only abstracts were read. No effect size, sample or method detail is known from them.
+- The vTaiwan paper is by people involved in vTaiwan. Independent accounts of its results and its later decline are in the OSOS case study of Taiwan (project
+  taiwan-vtaiwan), not here.
+- All sources describe democracies. None is about people living under a dictatorship, which is the setting of the 2023 paper these references come from.
+disputes:
+- Whether online transparency raises trust in government (C4).
+not_checked:
+- key: ddi2023-tseng2022rethinking
+  why: only the Crossref metadata was checked; no abstract is in the record and the article was not read
+- key: ddi2023-hamm2021makes
+  why: only the Crossref metadata was checked; no abstract is in the record and the paper was not read
+- key: ddi2023-townsend2013smart
+  why: only the catalogue record was checked; the book was not read
