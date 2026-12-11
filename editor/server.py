@@ -107,6 +107,44 @@ def git(cwd, *args, check=True, input=None, env=None):
 NOTICE = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
           "<meta name=robots content=noindex><title>Private</title><body style=\"font:18px/1.5 system-ui;max-width:30em;margin:18vh auto;padding:0 1.2em;color:#222\">"
           "<p>%s</p>")
+REFUSED = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>The OSOS writing space (invite only)</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1f2328;--mu:#5b6470;--ln:#d9d6cf;--ac:#2f5d8a;--pn:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e8e6e1;--mu:#a2a8b0;--ln:#34383d;--ac:#8fb7e0;--pn:#1d2024}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{display:flex;gap:8px;align-items:center;padding:6px 16px;border-bottom:1px solid var(--ln);font-size:14px;color:var(--mu)}
+.bar a{color:var(--fg);text-decoration:none;font-weight:650}
+main{max-width:34em;margin:0 auto;padding:6vh 20px 10vh}
+h1{font-size:1.55em;line-height:1.25;margin:.2em 0 .6em}
+p{margin:.7em 0}.mu{color:var(--mu)}
+.back{display:none;margin:1em 0;padding:.7em 1em;border:1px solid var(--ln);border-radius:10px;background:var(--pn)}
+.links{display:flex;flex-wrap:wrap;gap:.6em;margin:1.4em 0}
+.links a{display:inline-block;padding:.55em .95em;border:1px solid var(--ln);border-radius:999px;background:var(--pn);color:var(--ac);text-decoration:none;font-weight:600}
+.links a:hover,.links a:focus-visible{border-color:var(--ac)}
+a{color:var(--ac)}.note{border-left:3px solid var(--ln);padding-left:1em;margin-top:1.6em}
+</style></head><body>
+<div class="bar"><a href="/">OSOS</a><span aria-hidden="true">&rsaquo;</span><span>Propaganda on Twitter around Woman Life Freedom</span></div>
+<main>
+<h1>This is the writing space for invited reviewers</h1>
+<p>The editor is where people write, comment and suggest changes together, and see each other type. Every change is kept, and nothing is lost.</p>
+<p>It is <b>invite only</b> while the paper is in double-blind review: each person gets a personal link, and in the paper's project everybody, including the author, appears under a random name.</p>
+<p id="back" class="back"></p>
+<div class="links">
+<a href="/en/projects/wlf-propaganda/">&lsaquo; Project home</a>
+<a id="read" href="/en/case/wlf-propaganda/">Read the paper</a>
+</div>
+<p class="note"><b>How to ask for access.</b> Write to the author and ask for a personal link. A message box on the project page opens soon; until then, ask the person who told you about the paper. You can always say something about a paragraph of the paper without an invite, on its page on the site.</p>
+</main>
+<script>
+(function(){try{
+var h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^WLF paper\/([^&]+\.md)&p=(\d+)/);if(!m)return;
+fetch("/en/_app/paper-paragraphs.json").then(function(r){return r.json()}).then(function(j){
+var pn=(j[m[1].split("/").pop()]||{})[m[2]];if(!pn)return;
+var b=document.getElementById("back"),a=document.createElement("a");a.href="/en/case/wlf-propaganda/#"+pn;a.textContent="\u2039 Back to paragraph "+pn;
+b.appendChild(a);b.appendChild(document.createTextNode(" \u00b7 on that page you can say something instead, without an invite."));b.style.display="block";}).catch(function(){});
+}catch(e){}})();
+</script></body></html>"""
 HOOK_RE = r"\{>>[cs][a-z0-9]{4,8}<<\}"
 
 
@@ -127,6 +165,7 @@ class Store:
         self.shadow_dirs = {}
         self.top_cache = {}
         self.blind = set(cfg.get("blind_roots", []))
+        self.projects = dict(cfg.get("projects", {}))   # root label -> project slug (the site's api/doors.json), for the project name and "See on the site"
         self.blind_file = self.review_dir / "blind.json"
         self.secret_file = self.review_dir / "collab.secret"
         if not self.secret_file.exists():
@@ -866,11 +905,14 @@ def make_handler(store, port, public_host):
                         return self.send(429, {"error": "Too many requests, slow down"})
                     if u.path.startswith("/api/"):
                         return self.send(401, {"error": "Not signed in"})
-                    return self.notice("This is the private writing space. You need an invite link.")
+                    # A real page for strangers, with status 200 (the site's link check treats any other status on a linked address as
+                    # broken). It is not a lie: the address does answer with a page; the editor itself and every /api/ call stay 401.
+                    return self.send(200, REFUSED.encode(), "text/html; charset=utf-8")
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
                 if u.path == "/api/me":
                     return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"name": store.nm_any(usr), "local": bool(usr.get("local")),
-                                                                                                                  "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l))})
+                                                                                                                  "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
+                                                                                                                  "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)}})
                 if u.path == "/api/collab/auth":
                     label, root, p = store.resolve(q.get("id"), usr)
                     if usr["role"] != "author":

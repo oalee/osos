@@ -11,6 +11,7 @@
 </head>
 <body>
 <div id="app">
+  <nav id="osos-bar" aria-label="OSOS"><a id="bar-osos" class="bar-osos" href="/" title="OSOS, the open science platform">OSOS</a><span class="bar-sep" aria-hidden="true">&rsaquo;</span><a id="bar-project" class="bar-project" href="/">Project</a><span class="grow"></span><a id="bar-paper" class="bar-link" href="/" hidden>The paper on the site</a><span id="btn-name" class="who-am-i" title="You are signed in with a personal link"></span></nav>
   <header id="top">
     <button id="btn-files" class="btn ghost" title="Show or hide the list of files" aria-label="Files">Files</button>
     <div id="title"><span id="title-name">Choose a file</span><span id="title-path"></span></div>
@@ -25,14 +26,13 @@
     <button id="btn-guest" class="btn" title="Create a link for a guest who gets a random name" hidden>Invite a guest</button>
     <button id="btn-version" class="btn" title="Give this moment a name, for example: Draft sent to the committee">Save version</button>
     <button id="btn-history" class="btn" disabled>History</button>
-    <span id="btn-name" class="who-am-i"></span>
     <button id="btn-theme" class="btn ghost" title="Light or dark">Dark</button>
   </header>
   <div id="toolbar"></div>
   <div id="revbar"></div>
   <div id="banner" role="status"></div>
   <div id="body">
-    <aside id="files"><input id="file-q" type="search" placeholder="Find a file" aria-label="Find a file"><div id="file-list"></div></aside>
+    <aside id="files"><div id="proj-head"><b id="proj-name"></b><select id="root-pick" aria-label="Project" hidden></select></div><input id="file-q" type="search" placeholder="Find a file" aria-label="Find a file"><div id="file-list"></div></aside>
     <main id="stage">
       <section id="pane-empty" class="pane on"><div class="empty"><h2>Write together, every change is kept</h2><p>Pick a document on the left. Use <b>Rich text</b> to write like in a word processor, or <b>Source</b> to see the Markdown with a live preview. Changes are saved as you type.</p></div></section>
       <section id="pane-rich" class="pane"><div class="scroll"><div id="rich-wrap" class="doc-wrap"><div id="rich" class="page"></div><div id="bars"></div><div id="rich-margin" class="margin"></div></div></div></section>
@@ -40,6 +40,7 @@
       <section id="pane-history" class="pane"></section>
     </main>
   </div>
+  <a id="see-site" target="_blank" rel="noopener" hidden>See on the site</a>
   <footer id="status"><span id="status-text">Ready.</span><span class="grow"></span><span id="status-hint"></span></footer>
 </div>
 <div id="resolved-panel"></div>

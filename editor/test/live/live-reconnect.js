@@ -71,5 +71,21 @@ const settle = async (p) => { await sleep(3500); };
   const da = await text(a), dc = await text(c);
   check('D: key pressed before the sync answer is not held back', da === dc && disk() === da, `window a ${da.length}, window c ${dc.length}, file ${disk().length}`);
   check('D: exactly the typed characters, once', da.length === baseD.length + nk + ' [D-after-sync]'.length && count(da, '[D-after-sync]') === 1, `${nk} k typed`);
+  // E: the live service restarts (new epoch) while she types a character every few ms; the sync answer is delayed 300 ms. Everything typed
+  // between the old connection's end and the new sync answer, including the keys after the new hello, must survive once (follow-up of review blocker 8).
+  const baseE = await text(a);
+  await a.evaluate(() => { window.__typed = 0; window.__delay = true; });
+  fs.writeFileSync('/out/restart', '1');
+  // she starts typing once the old connection is gone (so no key is in flight to the dying service) and keeps going through the new hello until the sync answer
+  await a.waitForFunction(() => !window.__osos.S.live.connected, null, { timeout: 30000, polling: 5 });
+  await a.evaluate(() => { window.__tick = setInterval(() => { const v = window.__osos.source.view, t = v.state.doc.toString(); v.dispatch({ changes: { from: t.indexOf('Third'), insert: 'e' } }); window.__typed++; }, 4); });
+  await sleep(9000);
+  await a.waitForFunction(() => window.__osos.S.live.synced, null, { timeout: 30000, polling: 5 });
+  await a.evaluate(() => { clearInterval(window.__tick); window.__delay = false; });
+  await typeAt(a, 'beta.', ' [E-after-sync]'); await sleep(3500);
+  const ne = await a.evaluate(() => window.__typed);
+  const ea = await text(a), ec = await text(c);
+  check('E: keys typed across a service restart (new epoch) are kept once', ea.length === baseE.length + ne + ' [E-after-sync]'.length && count(ea, '[E-after-sync]') === 1, `${ne} e typed, ${baseE.length} -> ${ea.length}`);
+  check('E: both windows and the file equal', ea === ec && disk() === ea, `a ${ea.length}, c ${ec.length}, file ${disk().length}`);
   await b.close(); console.log(fail ? 'FAILED ' + fail : 'ALL PASS'); process.exit(fail ? 1 : 0);
 })();

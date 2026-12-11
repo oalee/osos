@@ -19,33 +19,43 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
   // last keystroke cannot be mistaken for delivered
   const L = { epoch: null, baseText: '', lastLocal: 0, get synced() { return synced; }, get everSynced() { return everSynced; }, get connected() { return !!ws && ws.readyState === 1; } };
 
-  /** A fresh shared document (at the start, and again when the server's copy is of another epoch). */
-  function setup() {
+  // W: the document that talks to the server (L itself, except between a new-epoch hello and its sync answer, when W is a
+  // fresh one and L.ydoc is still the old one the person types into)
+  let W = L;
+  function make() {
     const ydoc = new Y.Doc(), ytext = ydoc.getText('t');
     const awareness = new awarenessProtocol.Awareness(ydoc);
     awareness.setLocalStateField('user', { name: user.name, color: user.color, colorLight: user.color + '33' });
-    L.ydoc = ydoc; L.ytext = ytext; L.awareness = awareness;
     ydoc.on('update', (u, origin) => {
-      if (origin !== L && L.connected && helloed) { const e = encoding.createEncoder(); encoding.writeVarUint(e, 0); sync.writeUpdate(e, u); ws.send(encoding.toUint8Array(e)); }
+      if (origin !== L && W.ydoc === ydoc && L.connected && helloed) { const e = encoding.createEncoder(); encoding.writeVarUint(e, 0); sync.writeUpdate(e, u); ws.send(encoding.toUint8Array(e)); }
       if (origin !== L) L.lastLocal = Date.now();
     });
     awareness.on('update', ({ added, updated, removed }, origin) => {
-      if (origin === L || !L.connected || !helloed) return;
+      if (origin === L || W.awareness !== awareness || !L.connected || !helloed) return;
       const e = encoding.createEncoder(); encoding.writeVarUint(e, 1);
       encoding.writeVarUint8Array(e, awarenessProtocol.encodeAwarenessUpdate(awareness, added.concat(updated, removed))); ws.send(encoding.toUint8Array(e));
     });
-    onDoc && onDoc(L);
+    return { ydoc, ytext, awareness };
   }
+  function setup() { Object.assign(L, make()); onDoc && onDoc(L); }
   setup();
 
   /** The server's document is not the one this browser grew from (everybody left, or the service restarted): its text is the file.
    *  Start a new document from the server and put back only what was typed here and never reached the server. */
   function startAfresh() {
-    reset = { base: L.baseText, local: L.ytext.toString() };
-    try { L.awareness.setLocalState(null); } catch {}
-    L.ydoc.destroy();
+    // The old document stays what the person types into until the sync answer (then reset.local is read from it); a fresh one only talks to the server.
+    if (reset) { try { W.awareness.destroy(); W.ydoc.destroy(); } catch {} } else reset = { base: L.baseText };
     synced = false;
-    setup();
+    W = make();
+  }
+  /** The sync answer of a new epoch has arrived in W: it becomes the document, and what was typed meanwhile is put back. */
+  function swapIn() {
+    const r = reset; reset = null;
+    r.local = L.ytext.toString();
+    try { L.awareness.destroy(); } catch {}
+    L.ydoc.destroy();
+    Object.assign(L, { ydoc: W.ydoc, ytext: W.ydoc.getText('t'), awareness: W.awareness }); W = L;
+    onDoc && onDoc(L);
   }
   /** Put back what was typed here and never reached the server: the character-level difference base -> local, moved onto the server's
    *  text T by the difference base -> T (so other people's edits in the same paragraph stay). */
@@ -86,8 +96,8 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
         if (m.type === 'hello') {
           if (L.epoch && m.epoch !== L.epoch) startAfresh();
           L.epoch = m.epoch; helloed = true;   // from here on every local change is sent, synced or not (a key pressed before the sync answer must not be held back)
-          const e = encoding.createEncoder(); encoding.writeVarUint(e, 0); sync.writeSyncStep1(e, L.ydoc); ws.send(encoding.toUint8Array(e));
-          if (L.awareness.getLocalState() !== null) { const a = encoding.createEncoder(); encoding.writeVarUint(a, 1); encoding.writeVarUint8Array(a, awarenessProtocol.encodeAwarenessUpdate(L.awareness, [L.ydoc.clientID])); ws.send(encoding.toUint8Array(a)); }
+          const e = encoding.createEncoder(); encoding.writeVarUint(e, 0); sync.writeSyncStep1(e, W.ydoc); ws.send(encoding.toUint8Array(e));
+          if (W.awareness.getLocalState() !== null) { const a = encoding.createEncoder(); encoding.writeVarUint(a, 1); encoding.writeVarUint8Array(a, awarenessProtocol.encodeAwarenessUpdate(W.awareness, [W.ydoc.clientID])); ws.send(encoding.toUint8Array(a)); }
           return;
         }
         if (m.type === 'saved') { const at = Date.now(); setTimeout(() => { if (L.lastLocal < at - 300 && L.connected && synced) L.baseText = L.ytext.toString(); }, 400); }
@@ -96,19 +106,19 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
       const dec = decoding.createDecoder(new Uint8Array(ev.data)); const t = decoding.readVarUint(dec);
       if (t === 0) {
         const e = encoding.createEncoder(); encoding.writeVarUint(e, 0);
-        const st = sync.readSyncMessage(dec, e, L.ydoc, L);
+        const st = sync.readSyncMessage(dec, e, W.ydoc, L);
         if (encoding.length(e) > 1) ws.send(encoding.toUint8Array(e));
         if (st === sync.messageYjsSyncStep2 && !synced) {
           synced = true; everSynced = true;
-          L.baseText = L.ytext.toString();
-          if (reset) { const r = reset; reset = null; applyLocalDiff(r); onState && onState('reset'); }
+          if (reset) { const r = reset; swapIn(); L.baseText = L.ytext.toString(); applyLocalDiff(r); onState && onState('reset'); }
+          else L.baseText = L.ytext.toString();
           onState && onState('synced');
         }
-      } else if (t === 1) awarenessProtocol.applyAwarenessUpdate(L.awareness, decoding.readVarUint8Array(dec), L);
+      } else if (t === 1) awarenessProtocol.applyAwarenessUpdate(W.awareness, decoding.readVarUint8Array(dec), L);
     };
     ws.onclose = () => {
       const was = synced; synced = false; helloed = false;
-      awarenessProtocol.removeAwarenessStates(L.awareness, [...L.awareness.getStates().keys()].filter((c) => c !== L.ydoc.clientID), L);
+      awarenessProtocol.removeAwarenessStates(W.awareness, [...W.awareness.getStates().keys()].filter((c) => c !== W.ydoc.clientID), L);
       if (closed) return;
       onState && onState(everSynced ? 'offline' : 'failed', was);
       setTimeout(open, wait); wait = Math.min(wait * 2, 8000);
@@ -117,7 +127,7 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
   }
   open();
   L.send = (o) => { if (L.connected) ws.send(JSON.stringify(o)); };
-  L.destroy = () => { closed = true; try { L.awareness.setLocalState(null); } catch {} try { ws && ws.close(); } catch {} L.ydoc.destroy(); };
+  L.destroy = () => { closed = true; try { L.awareness.setLocalState(null); } catch {} try { ws && ws.close(); } catch {} if (W !== L) { try { W.ydoc.destroy(); } catch {} } L.ydoc.destroy(); };
   L.disconnect = () => { try { ws && ws.close(); } catch {} };   // for tests; reconnects by itself
   return L;
 }

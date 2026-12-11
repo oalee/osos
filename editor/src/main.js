@@ -701,18 +701,45 @@ async function switchView(v) {
 document.querySelectorAll('#view-switch button').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
 
 // ---- files ------------------------------------------------------------------------------------------------
+const SITE = location.pathname.startsWith('/edit/') ? location.origin : '';   // the site's own address, when the editor runs behind it
+async function siteJson(p) { if (!SITE) return null; try { const r = await fetch(SITE + p); return r.ok ? await r.json() : null; } catch { return null; } }
+function setName() { const n = $('#btn-name'); n.replaceChildren(el('i', { style: `background:${S.me.color || '#888'}` }), S.me.name || ''); }
+const rootOf = (id) => id.split('/')[0];
+/** The project of a root: its title and home from the site's api/doors.json, when the root is tied to one (config "projects"). */
+function projectOf(root) {
+  const slug = (S.me.projects || {})[root], pr = slug && S.doors && S.doors.projects && S.doors.projects[slug];
+  return { slug, title: pr ? pr.title : root, home: pr && SITE ? SITE + pr.home : null };
+}
+function renderBar() {
+  const p = projectOf(S.root);
+  $('#proj-name').textContent = p.title;
+  const bp = $('#bar-project'); bp.textContent = p.title;
+  for (const a of [bp, $('#bar-osos')]) if (!SITE) a.removeAttribute('href');
+  if (SITE) { $('#bar-osos').href = SITE + '/'; if (p.home) bp.href = p.home; }
+  const pa = $('#bar-paper'); pa.hidden = !(SITE && p.slug); if (!pa.hidden) pa.href = `${SITE}/en/case/${p.slug}/`;
+  const pick = $('#root-pick'); pick.hidden = (S.roots || []).length < 2;
+  if (!pick.hidden) pick.replaceChildren(...S.roots.map((r) => el('option', { value: r, selected: r === S.root }, projectOf(r).title)));
+  document.title = p.title + ' · OSOS Writing';
+}
+function setRoot(root) { S.root = root; renderBar(); renderFiles(); }
+$('#root-pick').addEventListener('change', (e) => { setRoot(e.target.value); const f = S.files.find((x) => x.root === S.root); if (f && !S.me.start) { /* stay on the open file; the list shows the other project */ } });
 async function loadFiles() {
   const j = await api('api/files');
-  S.files = j.files; renderFiles();
+  S.files = j.files; S.roots = j.roots || [...new Set(j.files.map((f) => f.root))];
+  if (!S.doors) S.doors = await siteJson('/api/doors.json');
+  if (!S.root) {
+    const h = decodeURIComponent(location.hash.slice(1).split('&')[0]);
+    const mapped = S.roots.find((r) => (S.me.projects || {})[r]);
+    S.root = S.roots.includes(rootOf(h)) ? rootOf(h) : S.me.start && S.roots.includes(rootOf(S.me.start)) ? rootOf(S.me.start) : mapped || S.roots[0] || '';
+  }
+  renderBar(); renderFiles();
 }
 function renderFiles() {
   const q = $('#file-q').value.trim().toLowerCase();
   const box = $('#file-list'); box.replaceChildren();
   const roots = {};
-  S.files.filter((f) => !q || f.id.toLowerCase().includes(q)).forEach((f) => (roots[f.root] ||= []).push(f));
-  const single = Object.keys(roots).length === 1;
+  S.files.filter((f) => f.root === S.root && (!q || f.id.toLowerCase().includes(q))).forEach((f) => (roots[f.root] ||= []).push(f));   // only the open project
   for (const [root, fs] of Object.entries(roots)) {
-    if (!single) box.append(el('div', { class: 'root' }, root));
     for (const f of fs) {
       const parts = f.path.split('/'); const name = parts.pop();
       box.append(el('button', { class: 'file' + (f.id === S.id ? ' on' : ''), 'data-id': f.id, title: f.path, onclick: () => { openFile(f.id); if (PHONE()) document.body.classList.add('nofiles'); } },
@@ -731,7 +758,7 @@ async function openFile(id) {
     const f = await api('api/file?id=' + encodeURIComponent(id));
     renderCtx.fileId = id;
     try { const b = await api('api/bib?id=' + encodeURIComponent(id)); renderCtx.bib = b.entries; renderCtx.bibFiles = b.files; } catch { renderCtx.bib = {}; renderCtx.bibFiles = []; }
-    S.id = id; if (f.me_name) { S.me.name = f.me_name; $('#btn-name').textContent = f.me_name; } S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
+    S.id = id; if (rootOf(id) !== S.root && S.roots.includes(rootOf(id))) setRoot(rootOf(id)); if (f.me_name) { S.me.name = f.me_name; setName(); } S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
     S.threads = Object.fromEntries((f.threads || []).map((t) => [t.id, t])); S.threadSig = JSON.stringify(f.threads || []);
     const parts = id.split('/');
     $('#title-name').textContent = parts[parts.length - 1].replace(/\.md$/, '');
@@ -903,12 +930,13 @@ async function start() {
   document.body.classList.toggle('reviewer', S.reviewer);
   if (S.reviewer) S.view = 'rich';
   if (PHONE()) document.body.classList.add('nofiles');
-  $('#btn-name').textContent = S.me.name; $('#btn-name').title = 'You are signed in with a personal link';
+  setName();
   if (S.reviewer) { $('#btn-version').hidden = true; $('#btn-history').hidden = true; }
   $('#btn-guest').hidden = S.reviewer;
   document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === S.view));
   await loadFiles();
   if (S.reviewer && S.files.length <= 1) document.body.classList.add('nofiles');
+  loadParas();
   const h = decodeURIComponent(location.hash.slice(1).split('&')[0]);   // the file id; &p= and &q= follow it
   const target = S.files.some((f) => f.id === h) ? h : (S.me.start && S.files.some((f) => f.id === S.me.start) ? S.me.start : null);
   if (target) openFile(target);
@@ -916,4 +944,58 @@ async function start() {
 }
 start().catch((e) => toast(e.message, 'err'));
 document.addEventListener('selectionchange', cursorTick);
-window.__osos = { S, rich, source, flushSave, pollOnce };
+// "See on the site": hover (or tap) a paragraph of a paper chapter; the link goes to that paragraph on the case page (/en/case/<slug>/#5.86)
+async function loadParas() { S.paras = await siteJson('/en/_app/paper-paragraphs.json') || {}; }
+// The block's number in the map is its place among the blank-line separated chunks of the Markdown (front matter left out), the same
+// as tools/paper_blocks.py counts them. The rendered views do not have the same blocks (headings, lists, figures), so the block under
+// the pointer is found in the chunks by its text, as paper_blocks.py does, and only then looked up.
+const nz = (t) => t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\{[a-z]+\}`[^`]*`/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+let chunkCache = { text: null, chunks: [] };
+function chunksNow() {
+  const t = S.live ? S.live.ytext.toString() : S.view === 'source' ? source.get() : S.saved;   // (not rich.commit(): too slow per hover)
+  if (chunkCache.text !== t) chunkCache = { text: t, chunks: t.replace(/^---[\s\S]*?\n---\n/, '').split(/\n\s*\n/).filter((c) => c.trim()).map(nz) };
+  return chunkCache.chunks;
+}
+function paraOf(el0) {
+  const root = el0.closest('#rich .ProseMirror, #preview'); if (!root || !S.id || !S.paras) return null;
+  let b = el0; while (b && b.parentElement !== root) b = b.parentElement;
+  if (!b) return null;
+  const slug = (S.me.projects || {})[rootOf(S.id)], map = S.paras[S.id.split('/').pop()];
+  if (!slug || !map) return null;
+  const t = nz(b.textContent); if (t.length < 12) return null;
+  const chunks = chunksNow();
+  for (const k of [t.slice(0, 30), t.slice(60, 90), t.slice(-30)]) {
+    if (k.length < 12) continue;
+    const i = chunks.findIndex((c) => c.includes(k));
+    if (i >= 0) return map[i] ? { b, pn: map[i], slug } : null;
+  }
+  return null;
+}
+(() => {
+  const a = $('#see-site'); let cur = null;
+  const hide = () => { a.hidden = true; cur = null; };
+  // sits at the top right of the block, kept inside the visible part of its scroll area; hidden when the block is scrolled away
+  const place = () => {
+    if (!cur) return;
+    const r = cur.b.getBoundingClientRect(), s = cur.b.closest('.scroll').getBoundingClientRect();
+    if (r.bottom < s.top + 24 || r.top > s.bottom - 24) { a.hidden = true; return; }
+    a.hidden = false;
+    a.style.top = Math.min(Math.max(r.top + 2, s.top + 4), r.bottom - 26) + 'px';
+    a.style.left = Math.max(4, Math.min(r.right - a.offsetWidth - 6, innerWidth - a.offsetWidth - 6)) + 'px';
+  };
+  const show = (t) => {
+    const p = t && t.closest ? paraOf(t) : null;
+    if (!p) { if (!a.matches(':hover')) hide(); return; }
+    if (cur && cur.b === p.b) return;
+    cur = p;
+    a.href = `${SITE}/en/case/${p.slug}/#${p.pn}`; a.textContent = `See on the site \u00b7 ${p.pn}`; a.title = `Open paragraph ${p.pn} of the paper on the site`;
+    a.hidden = false; place();
+  };
+  if (!SITE) return;
+  let touchAt = 0;   // a tap is followed by emulated mouse events: ignore them
+  document.addEventListener('mouseover', (e) => { if (Date.now() - touchAt > 1200) show(e.target); });
+  document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') { touchAt = Date.now(); show(e.target); } });
+  for (const sel of ['#pane-rich .scroll', '#preview-scroll']) { const sc = $(sel); sc && sc.addEventListener('scroll', () => requestAnimationFrame(place), { passive: true }); }
+  a.addEventListener('mouseleave', hide);
+})();
+window.__osos = { paraOf, S, rich, source, flushSave, pollOnce };
