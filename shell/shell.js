@@ -91,7 +91,7 @@
       el('details', {}, [el('summary', { text: 'Read the transcript' }), renderText(v.transcript)])]);
   }
   function finBox(f) {
-    var rows = [['Cost of this project on OSOS so far (author time + AI), not the cost of the original study', f.total_amount.toFixed(2) + ' ' + f.currency + ' (' + f.total_hours.toFixed(1) + ' hours)']];
+    var rows = [['Cost of this project on OSOS so far (author time at the author\'s rate; AI is on a flat subscription, counted once for the platform), not the cost of the original study', f.total_amount.toFixed(2) + ' ' + f.currency + ' (' + f.total_hours.toFixed(1) + ' hours)']];
     if (f.month_amount !== f.total_amount) rows.push(['This month (' + f.month + ')', f.month_amount.toFixed(2) + ' ' + f.currency]);
     rows = rows.concat([['Paid by', f.payers.join('; ')],
       ['Not given yet', f.unknown + ' cost' + (f.unknown === 1 ? '' : 's') + ', never guessed']]);

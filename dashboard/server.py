@@ -830,15 +830,16 @@ def read_activity():
 
 def read_costs():
     """Per-ticket cost measurement written by a finances tool: optional, path in config "costs" (a YAML file with `tasks`
-    [{ticket, author_minutes, author_eur, tokens_total, requests, cost_usd, cost_eur, agents, paid_by...}]). Generic: any file of that shape."""
+    [{ticket, author_minutes, author_eur, tokens_total, requests, ai_api_eur, ai_covered_eur, ai_covered_usd, agents, paid_by...}]). Generic: any file of that shape."""
     if not CFG.get("costs"):
         return None
     try:
         d = yaml.safe_load(P("costs").read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError):
         return None
-    keep = ("title", "project", "author_minutes", "author_eur", "tokens_total", "requests", "cost_usd", "cost_eur", "agents", "first", "last", "paid_by", "estimate")
+    keep = ("title", "project", "author_minutes", "author_eur", "tokens_total", "requests", "ai_api_usd", "ai_api_eur", "ai_covered_usd", "ai_covered_eur", "agents", "first", "last", "paid_by", "estimate")
     return {"generated": d.get("generated"), "rate_eur_per_hour": d.get("rate_eur_per_hour"), "method": d.get("method"),
+            "total": d.get("total"), "projects": d.get("projects"),
             "tasks": {t["ticket"]: {k: t.get(k) for k in keep} for t in d.get("tasks") or [] if t.get("ticket")}}
 
 

@@ -13,3 +13,14 @@ payers:
   time:   [{payer: "the author (own time, unpaid)", share: 1}]
   ai:     [{payer: "the author (Claude subscription, 140 EUR/month)", share: 1}]
   server: [{payer: "the author", share: 1}]
+# How AI usage is billed (author decision 2026-12-11). Two kinds:
+#   subscription  flat monthly fee: only the fee (ledger line, kind subscription) is money spent. The tokens' list-price value is shown
+#                 as information ("covered by the subscription") and is NEVER added to a cost total.
+#   api           pay per token: the token cost at list prices IS money spent and IS added to totals.
+# `default` applies to all usage. `rules` mark usage as api; every key but `billing` is optional, the last matching rule wins:
+#   rules:
+#     - {billing: api, from: "2027-01-05", to: "2027-01-20", source: subagent, model: claude-sonnet-4-5}
+# source is `main` (a coordinator session) or `subagent`; from/to are dates (inclusive). Nothing is guessed: no rule today.
+ai_billing:
+  default: subscription
+  rules: []

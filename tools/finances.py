@@ -140,6 +140,25 @@ def request_cost(m, u):
     return sum(u[k] * p[k] for k in TKEYS) / 1e6
 
 
+def billing_rules():
+    """settings.yml ai_billing -> (default, rules). A rule: {billing: api, from: DATE, to: DATE, source: main|subagent, model: id}; every key but billing is optional;
+    the last matching rule wins; usage that matches none is billed as the default (subscription)."""
+    b = load(os.path.join(DIR, "settings.yml")).get("ai_billing") or {}
+    return b.get("default") or "subscription", list(b.get("rules") or [])
+
+
+def billing_of(day, model, source, cfg):
+    default, rules = cfg
+    out = default
+    for r in rules:
+        if r.get("from") and str(day) < str(r["from"]): continue
+        if r.get("to") and str(day) > str(r["to"]): continue
+        if r.get("source") and r["source"] != source: continue
+        if r.get("model") and r["model"] != model: continue
+        out = r["billing"]
+    return out
+
+
 def role_of(source, model):
     if source == "main":
         return "coordinator"
@@ -205,6 +224,7 @@ def scan_transcripts(root=TRANSCRIPTS):
 def write_tokens():
     prices = load(os.path.join(DIR, "ai-prices.yml"))
     rows, unpriced = {}, set()
+    cfg = billing_rules()
     for day, model, source, t, *_ in scan_transcripts():
         r = rows.setdefault((day, model, source), {"requests": 0, **{k: 0 for k in TKEYS}, "cost_usd": 0.0})
         r["requests"] += 1
@@ -215,11 +235,12 @@ def write_tokens():
     out = []
     for (day, model, source) in sorted(rows):
         r = rows[(day, model, source)]
-        out.append({"date": day, "model": model, "source": source, "role": role_of(source, model), "requests": r["requests"],
+        out.append({"date": day, "model": model, "source": source, "role": role_of(source, model), "billing": billing_of(day, model, source, cfg), "requests": r["requests"],
                     **{k: r[k] for k in TKEYS}, "cost_usd": round(r["cost_usd"], 4) if model in prices["models"] else None})
     with open(os.path.join(DIR, "ai-usage.yml"), "w", encoding="utf-8") as f:
         f.write("# Written by tools/finances.py tokens. Do not edit by hand. Only numbers: no text, no file names, no session ids.\n")
-        f.write("# Counted once per API request. cost_usd is API-equivalent at list prices (ai-prices.yml), an estimate, not money spent.\n")
+        f.write("# Counted once per API request. cost_usd is API-equivalent at list prices (ai-prices.yml), an estimate.\n")
+        f.write("# billing: subscription = covered by the flat fee, the list-price value is information and is never money spent; api = pay per token, the cost is money spent. Rules: settings.yml ai_billing.\n")
         f.write("project: osos\n")
         f.write("attribution: \"All of this work is counted for project osos unless clearly otherwise.\"\n")
         f.write("source: \"Claude Code session transcripts (main sessions and subagents), usage fields only\"\n")
@@ -253,8 +274,13 @@ def ai_block():
         for a in d.values():
             a["cost_usd"] = round(a["cost_usd"], 2); a["cost_eur"] = round(a["cost_usd"] / fx, 2)
         return d
+    def split(bill):
+        v = round(sum(r["cost_usd"] or 0 for r in rows if r.get("billing", "subscription") == bill), 2)
+        return v, round(v / fx, 2)
+    api_usd, api_eur = split("api"); cov_usd, cov_eur = split("subscription")
     return {"project": u.get("project"), "attribution": u.get("attribution"), "source": u.get("source"), "generated": u.get("generated"),
-            "prices": p, "rows": rows, "total": agg(lambda r: "all")["all"] if rows else None,
+            "prices": p, "rows": rows, "total": ({**agg(lambda r: "all")["all"], "api_usd": api_usd, "api_eur": api_eur, "covered_usd": cov_usd, "covered_eur": cov_eur,
+                      "note": "cost_usd/cost_eur are list-price values. Only api_* is money spent; covered_* is covered by the flat subscription and is information only."} if rows else None),
             "by_day": [{"date": k, **v} for k, v in sorted(agg(lambda r: r["date"]).items())],
             "by_model": [{"model": k, "name": (p["models"].get(k) or {}).get("name", k), **v} for k, v in sorted(agg(lambda r: r["model"]).items(), key=lambda kv: -kv[1]["cost_usd"])],
             "by_role": [{"role": k, **v} for k, v in sorted(agg(lambda r: r["role"]).items())],
@@ -393,8 +419,9 @@ TASKS_METHOD = (
     "reading and writing before it. AI tokens: every API request of a subagent is counted for the ticket its task label maps to "
     "(site/finances/task-map.yml, hand-editable; guess: true marks an uncertain match). Coordinator requests and the author's active time "
     "cannot be tied to one ticket, so each hour is split equally among the tickets that had an agent or log entry running in that hour; "
-    "an hour with none goes to 'coordination (general)'. All such splits are estimates. AI cost is the API-equivalent at list prices "
-    "(not money spent: the flat subscription pays it). The server cost is not given yet and is never guessed.")
+    "an hour with none goes to 'coordination (general)'. All such splits are estimates. AI usage is of two kinds: "
+    "covered by the flat subscription (its list-price value is shown as information and is never added to money spent; only the monthly fee counts) "
+    "or billed per token by the API (that cost is money spent). The rule is in settings.yml ai_billing. The server cost is not given yet and is never guessed.")
 GENERAL = "general"
 UNASSIGNED = "unassigned"
 
@@ -482,10 +509,11 @@ def write_tasks():
     payers = st.get("payers") or {}
     # 1. requests -> (ticket or None for coordinator, hour)
     reqs = scan_transcripts()
+    cfg = billing_rules()
     tick = {}   # ticket -> accumulators
     def T(tid):
         return tick.setdefault(tid, {"tok": {k: 0 for k in TKEYS}, "requests": 0, "usd": 0.0, "usd_direct": 0.0, "usd_coord": 0.0, "agents": set(),
-                                     "models": set(), "days": set(), "minutes": 0.0, "hours_main": 0.0})
+                                     "models": set(), "days": set(), "minutes": 0.0, "hours_main": 0.0, "api": 0.0})
     agent_hours, agent_win, unmapped = {}, {}, set()
     coord = []
     for day, model, source, t, ts, desc in reqs:
@@ -497,12 +525,13 @@ def write_tasks():
             if not m: unmapped.add(desc)
             a = T(tid)
             a["agents"].add(desc); a["usd_direct"] += usd
+            if billing_of(day, model, source, cfg) == "api": a["api"] += usd
             agent_hours.setdefault(tid, set()).add(hour_floor(ts))
             w = agent_win.setdefault(tid, [ts, ts]); w[0] = min(w[0], ts); w[1] = max(w[1], ts)
             for k in TKEYS: a["tok"][k] += t[k]
             a["requests"] += 1; a["usd"] += usd; a["models"].add(model); a["days"].add(day)
         else:
-            coord.append((ts, model, t, usd))
+            coord.append((ts, model, t, usd, billing_of(day, model, source, cfg) == "api"))
     # activity log entries also mark a ticket as active
     act_hours = {}
     ap = os.path.join(ROOT, "dev", "activity.json")
@@ -522,12 +551,13 @@ def write_tasks():
         s = sorted(active.get(h) or [])
         return s or [GENERAL]
     # 2. coordinator requests, split per hour
-    for ts, model, t, usd in coord:
+    for ts, model, t, usd, is_api in coord:
         s = share(hour_floor(ts))
         for tid in s:
             a = T(tid); n = len(s)
             for k in TKEYS: a["tok"][k] += t[k] / n
             a["requests"] += 1 / n; a["usd"] += usd / n; a["usd_coord"] += usd / n; a["models"].add(model)
+            if is_api: a["api"] += usd / n
             a["days"].add(ts.date().isoformat()); a["hours_main"] += 1 / n
     # 3. author time
     msgs, iv = author_intervals()
@@ -550,10 +580,11 @@ def write_tasks():
         if project not in projects: project = "osos"
         title = {GENERAL: "Coordination (general): hours with no specific task", UNASSIGNED: "Unassigned agents (task label not in task-map.yml)"}.get(tid) or titles.get(tid) or tid
         eur_t = a["minutes"] / 60 * rate
-        eur_ai = a["usd"] / fx
+        eur_api = a["api"] / fx                       # money spent: API-billed usage only
+        eur_cov = (a["usd"] - a["api"]) / fx          # list-price value covered by the subscription: information
         ov = m.get("paid_by")
         paid = {}
-        for kind, eur, dflt in (("time", eur_t, pay_time), ("ai", eur_ai, pay_ai)):
+        for kind, eur, dflt in (("time", eur_t, pay_time), ("ai", eur_api, pay_ai)):
             for x in split_payers(ov, dflt):
                 paid.setdefault(x["payer"], {"time_eur": 0.0, "ai_eur": 0.0, "server_eur": None})
                 paid[x["payer"]][kind + "_eur"] += eur * x["share"]
@@ -562,62 +593,79 @@ def write_tasks():
             "ticket": tid, "title": title, "project": project, "proposal": m.get("proposal"),
             "author_minutes": round(a["minutes"], 1), "author_eur": round(eur_t, 2),
             "tokens": {k: int(round(a["tok"][k])) for k in TKEYS}, "tokens_total": int(round(sum(a["tok"].values()))),
-            "requests": round(a["requests"], 1), "cost_usd": round(a["usd"], 4), "cost_eur": round(eur_ai, 4),
-            "cost_usd_direct": round(a["usd_direct"], 4), "cost_usd_coordinator_estimate": round(a["usd_coord"], 4),
+            "requests": round(a["requests"], 1),
+            "ai_api_usd": round(a["api"], 4), "ai_api_eur": round(eur_api, 4),
+            "ai_covered_usd": round(a["usd"] - a["api"], 4), "ai_covered_eur": round(eur_cov, 4),
+            "list_usd_direct": round(a["usd_direct"], 4), "list_usd_coordinator_estimate": round(a["usd_coord"], 4),
             "server_eur": None, "agents": len(a["agents"]), "models": sorted(a["models"]),
             "first": days[0] if days else None, "last": days[-1] if days else None,
             "paid_by": [{"payer": k, **{kk: (round(vv, 4) if vv is not None else None) for kk, vv in v.items()}} for k, v in sorted(paid.items())],
             "estimate": True})
-    rows.sort(key=lambda r: -(r["author_eur"] + r["cost_eur"]))
-    # 5. rollups
-    def roll(keyf):
+    rows.sort(key=lambda r: -(r["author_eur"] + r["ai_api_eur"]))
+    # 5. rollups. Money spent = author time + subscription fee (ledger) + AI billed by the API + server (not given).
+    _, ledgers, _ = collect()
+    fee = {slug: sum(e["amount"] for e in ents if e["kind"] == "subscription" and e.get("amount") is not None) for slug, (_, ents, _) in ledgers.items()}
+    def roll(keyf, with_fee=False):
         d = {}
         for r in rows:
             k = keyf(r)
             if k is None: continue
-            x = d.setdefault(k, {"tickets": 0, "author_minutes": 0.0, "author_eur": 0.0, "tokens_total": 0, "requests": 0.0, "cost_usd": 0.0, "cost_eur": 0.0, "paid": {}})
+            x = d.setdefault(k, {"tickets": 0, "author_minutes": 0.0, "author_eur": 0.0, "tokens_total": 0, "requests": 0.0, "api_usd": 0.0, "api_eur": 0.0, "cov_usd": 0.0, "cov_eur": 0.0, "paid": {}})
             x["tickets"] += 1; x["author_minutes"] += r["author_minutes"]; x["author_eur"] += r["author_eur"]
-            x["tokens_total"] += r["tokens_total"]; x["requests"] += r["requests"]; x["cost_usd"] += r["cost_usd"]; x["cost_eur"] += r["cost_eur"]
+            x["tokens_total"] += r["tokens_total"]; x["requests"] += r["requests"]; x["api_usd"] += r["ai_api_usd"]; x["api_eur"] += r["ai_api_eur"]; x["cov_usd"] += r["ai_covered_usd"]; x["cov_eur"] += r["ai_covered_eur"]
             for p in r["paid_by"]:
                 q = x["paid"].setdefault(p["payer"], {"time_eur": 0.0, "ai_eur": 0.0, "server_eur": None})
                 q["time_eur"] += p["time_eur"]; q["ai_eur"] += p["ai_eur"]
         out = []
-        for k, x in sorted(d.items(), key=lambda kv: -(kv[1]["author_eur"] + kv[1]["cost_eur"])):
+        if with_fee:
+            for k in fee:
+                if fee[k]: d.setdefault(k, {"tickets": 0, "author_minutes": 0.0, "author_eur": 0.0, "tokens_total": 0, "requests": 0.0, "api_usd": 0.0, "api_eur": 0.0, "cov_usd": 0.0, "cov_eur": 0.0, "paid": {}})
+        for k, x in sorted(d.items(), key=lambda kv: -(kv[1]["author_eur"] + kv[1]["api_eur"] + (fee.get(kv[0], 0) if with_fee else 0))):
+            f = fee.get(k, 0.0) if with_fee else 0.0
             out.append({"key": k, "tickets": x["tickets"], "author_minutes": round(x["author_minutes"], 1), "author_eur": round(x["author_eur"], 2),
-                        "tokens_total": x["tokens_total"], "requests": round(x["requests"], 1), "cost_usd": round(x["cost_usd"], 2), "cost_eur": round(x["cost_eur"], 2),
-                        "server_eur": None, "total_eur_excl_server": round(x["author_eur"] + x["cost_eur"], 2),
+                        "tokens_total": x["tokens_total"], "requests": round(x["requests"], 1),
+                        "subscription_eur": round(f, 2), "ai_api_usd": round(x["api_usd"], 2), "ai_api_eur": round(x["api_eur"], 2),
+                        "ai_covered_usd": round(x["cov_usd"], 2), "ai_covered_eur": round(x["cov_eur"], 2),
+                        "server_eur": None, "total_eur_excl_server": round(x["author_eur"] + f + x["api_eur"], 2),
                         "paid_by": [{"payer": p, "time_eur": round(v["time_eur"], 2), "ai_eur": round(v["ai_eur"], 2), "server_eur": None} for p, v in sorted(x["paid"].items())]})
         return out
-    by_project = roll(lambda r: r["project"])
+    by_project = roll(lambda r: r["project"], with_fee=True)
     for x in by_project:
         x["project"] = x.pop("key"); x["title"] = (projects.get(x["project"]) or {}).get("title", x["project"])
     by_proposal = roll(lambda r: r["proposal"])
     for x in by_proposal: x["proposal"] = x.pop("key")
     # 6. reconciliation with ai-usage.yml
     u = load(os.path.join(DIR, "ai-usage.yml")).get("rows") or []
-    ref = {"requests": sum(r["requests"] for r in u), "tokens": sum(sum(r[k] for k in TKEYS) for r in u), "cost_usd": round(sum(r["cost_usd"] or 0 for r in u), 2)}
-    got = {"requests": round(sum(r["requests"] for r in rows)), "tokens": sum(r["tokens_total"] for r in rows), "cost_usd": round(sum(r["cost_usd"] for r in rows), 2)}
+    ref = {"requests": sum(r["requests"] for r in u), "tokens": sum(sum(r[k] for k in TKEYS) for r in u), "cost_usd": round(sum(r["cost_usd"] or 0 for r in u), 2),
+           "api_usd": round(sum(r["cost_usd"] or 0 for r in u if r.get("billing") == "api"), 2),
+           "covered_usd": round(sum(r["cost_usd"] or 0 for r in u if r.get("billing", "subscription") != "api"), 2)}
+    got = {"requests": round(sum(r["requests"] for r in rows)), "tokens": sum(r["tokens_total"] for r in rows),
+           "cost_usd": round(sum(r["ai_api_usd"] + r["ai_covered_usd"] for r in rows), 2),
+           "api_usd": round(sum(r["ai_api_usd"] for r in rows), 2), "covered_usd": round(sum(r["ai_covered_usd"] for r in rows), 2)}
     tot_min = sum(r["author_minutes"] for r in rows)
-    ok = abs(ref["requests"] - got["requests"]) <= max(2, ref["requests"] * 0.002) and abs(ref["tokens"] - got["tokens"]) <= max(50, ref["tokens"] * 0.002) and abs(ref["cost_usd"] - got["cost_usd"]) <= max(0.05, ref["cost_usd"] * 0.002)
+    ok = abs(ref["requests"] - got["requests"]) <= max(2, ref["requests"] * 0.002) and abs(ref["tokens"] - got["tokens"]) <= max(50, ref["tokens"] * 0.002) and abs(ref["cost_usd"] - got["cost_usd"]) <= max(0.05, ref["cost_usd"] * 0.002) and abs(ref["api_usd"] - got["api_usd"]) <= max(0.05, ref["cost_usd"] * 0.002)
     recon = {"ai_usage_yml": ref, "tasks_yml": got, "match": bool(ok),
              "note": "ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.",
              "author_minutes_total": round(tot_min, 1), "author_minutes_from_timestamps": round(sum((b - a).total_seconds() for a, b in iv) / 60, 1),
-             "project_sums_match_total": abs(sum(x["author_eur"] for x in by_project) - sum(r["author_eur"] for r in rows)) < 0.05 and abs(sum(x["cost_usd"] for x in by_project) - got["cost_usd"]) < 0.05}
+             "project_sums_match_total": abs(sum(x["author_eur"] for x in by_project) - sum(r["author_eur"] for r in rows)) < 0.05 and abs(sum(x["ai_api_usd"] + x["ai_covered_usd"] for x in by_project) - got["cost_usd"]) < 0.1 and abs(sum(x["total_eur_excl_server"] for x in by_project) - (sum(r["author_eur"] for r in rows) + sum(fee.values()) + sum(r["ai_api_eur"] for r in rows))) < 0.1}
     if unmapped: recon["unmapped_task_labels"] = sorted(x for x in unmapped if x)
     sessions_n = 1 + sum(1 for i in range(1, len(msgs)) if msgs[i] - msgs[i - 1] >= MIN_GAP) if msgs else 0
     data = {"generated": datetime.date.today().isoformat(), "method": TASKS_METHOD, "estimate": True,
             "rate_eur_per_hour": rate, "fx_usd_per_eur": fx,
             "author": {"typed_messages": len(msgs), "sessions": sessions_n, "active_minutes": round(tot_min, 1), "active_hours": round(tot_min / 60, 1), "cost_eur": round(tot_min / 60 * rate, 2)},
-            "total": {"author_eur": round(tot_min / 60 * rate, 2), "ai_cost_usd": got["cost_usd"], "ai_cost_eur": round(got["cost_usd"] / fx, 2),
+            "total": {"author_eur": round(tot_min / 60 * rate, 2), "subscription_eur": round(sum(fee.values()), 2),
+                      "ai_api_usd": got["api_usd"], "ai_api_eur": round(got["api_usd"] / fx, 2),
+                      "ai_covered_usd": got["covered_usd"], "ai_covered_eur": round(got["covered_usd"] / fx, 2),
+                      "money_spent_eur_excl_server": round(tot_min / 60 * rate + sum(fee.values()) + got["api_usd"] / fx, 2),
                       "tokens": got["tokens"], "requests": got["requests"], "server_eur": None},
             "reconciliation": recon, "projects": by_project, "proposals": by_proposal, "tasks": rows}
     with open(os.path.join(DIR, "tasks.yml"), "w", encoding="utf-8") as f:
         f.write("# Written by tools/finances.py tasks. Do not edit by hand (edit task-map.yml). Only numbers and public ticket titles. Every split is an estimate.\n")
         yaml.safe_dump(data, f, sort_keys=False, allow_unicode=True, width=140)
-    print("finances: tasks.yml: %d tasks, author %.1f h = %.2f EUR (estimate), AI %.2f USD list-price equivalent" % (len(rows), tot_min / 60, tot_min / 60 * rate, got["cost_usd"]))
+    print("finances: tasks.yml: %d tasks, author %.1f h = %.2f EUR (estimate), AI list-price value %.2f USD (covered %.2f, API-billed %.2f), subscription fee %.2f EUR" % (len(rows), tot_min / 60, tot_min / 60 * rate, got["cost_usd"], got["covered_usd"], got["api_usd"], sum(fee.values())))
     print("finances: reconcile ai-usage.yml: requests %s vs %s, tokens %s vs %s, USD %s vs %s -> %s" % (ref["requests"], got["requests"], ref["tokens"], got["tokens"], ref["cost_usd"], got["cost_usd"], "OK" if ok else "MISMATCH"))
     print("finances: reconcile projects sum to total: %s; unmapped labels: %s" % (recon["project_sums_match_total"], len(unmapped)))
-    for r in rows[:5]: print("  top: %-8s %7.2f EUR time + %7.2f EUR AI  %s" % (r["ticket"], r["author_eur"], r["cost_eur"], r["title"][:50]))
+    for r in rows[:5]: print("  top: %-8s %7.2f EUR time + %7.2f EUR API-billed AI (+%7.2f covered)  %s" % (r["ticket"], r["author_eur"], r["ai_api_eur"], r["ai_covered_eur"], r["title"][:50]))
 
 
 def write_commit_costs(dist, data):

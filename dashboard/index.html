@@ -864,15 +864,27 @@ $("#ins-save").addEventListener("click", async () => {
 
 const eurF = x => new Intl.NumberFormat("en", { style: "currency", currency: "EUR", maximumFractionDigits: x < 10 ? 2 : 0 }).format(x);
 const costOf = id => ((D.costs || {}).tasks || {})[id];
-const costBadge = id => { const c = costOf(id); return c ? h("span", { class: "cost", title: "Estimated cost: author time + AI at list prices. Click the ticket for details." }, "Cost " + eurF(c.author_eur + c.cost_eur)) : null; };
+const costBadge = id => { const c = costOf(id); return c ? h("span", { class: "cost", title: "Money spent: author time + AI billed per token. AI covered by the flat subscription is not counted. Click the ticket for details." }, "Cost " + eurF(c.author_eur + c.ai_api_eur)) : null; };
+const coveredLine = (eur, usd) => "AI tokens: worth " + eurF(eur) + " at API prices (USD " + usd.toFixed(2) + "), covered by the flat subscription (not extra money)";
 function costSection(id) {
   const c = costOf(id); if (!c) return null;
   const dur = m => m >= 60 ? Math.floor(m / 60) + " h " + String(Math.round(m % 60)).padStart(2, "0") + " min" : Math.round(m) + " min";
-  return sec2("Cost (estimate)", h("div", {}, h("p", { style: "margin:0 0 4px" }, h("b", {}, eurF(c.author_eur + c.cost_eur)), " in total, of which:"),
+  return sec2("Cost (estimate)", h("div", {}, h("p", { style: "margin:0 0 4px" }, h("b", {}, eurF(c.author_eur + c.ai_api_eur)), " money spent on this ticket, of which:"),
     h("ul", { class: "plain small" }, h("li", {}, "Author time: " + dur(c.author_minutes) + " = " + eurF(c.author_eur) + " at " + (D.costs.rate_eur_per_hour || "?") + " EUR/h"),
-      h("li", {}, "AI at list prices: " + eurF(c.cost_eur) + " (USD " + c.cost_usd.toFixed(2) + ", " + (c.tokens_total / 1e6).toFixed(1) + " M tokens, " + Math.round(c.requests) + " requests, " + c.agents + " agents); covered by the flat subscription"),
+      h("li", {}, "AI billed per token: " + eurF(c.ai_api_eur)),
       h("li", {}, "Server: not given yet"), h("li", {}, "Paid by: " + (c.paid_by || []).map(p => p.payer).join("; "))),
-    h("p", { class: "muted small", style: "margin:0" }, "Estimate: coordinator work and author time are split among tasks running in the same hour. Tracked " + (c.first || "") + (c.last && c.last !== c.first ? " to " + c.last : "") + ".")));
+    h("p", { class: "small", style: "margin:0 0 4px" }, coveredLine(c.ai_covered_eur, c.ai_covered_usd) + "; " + (c.tokens_total / 1e6).toFixed(1) + " M tokens, " + Math.round(c.requests) + " requests, " + c.agents + " agents."),
+    h("p", { class: "muted small", style: "margin:0" }, "Estimate: coordinator work and author time are split among tasks running in the same hour. The monthly subscription fee belongs to the whole platform, not to one ticket. Tracked " + (c.first || "") + (c.last && c.last !== c.first ? " to " + c.last : "") + ".")));
+}
+function costOverview() {
+  const C = D.costs; if (!C || !C.total) return document.createDocumentFragment();
+  const t = C.total, rows = C.projects || [];
+  const line = (name, x) => h("tr", {}, h("th", { scope: "row", style: "text-align:start;padding:2px 8px" }, name), ...[x.author_eur, x.subscription_eur, x.ai_api_eur].map(v => h("td", { class: "n", style: "padding:2px 8px" }, eurF(v))), h("td", { class: "n", style: "padding:2px 8px" }, h("b", {}, eurF(x.author_eur + x.subscription_eur + x.ai_api_eur))), h("td", { class: "n muted", style: "padding:2px 8px" }, eurF(x.ai_covered_eur)));
+  return h("details", { class: "card", style: "margin:12px 0" }, h("summary", { style: "cursor:pointer;font-weight:600" }, "Costs so far: " + eurF(t.author_eur + t.subscription_eur + t.ai_api_eur) + " money spent (estimate)"),
+    h("p", { class: "small", style: "margin:8px 0" }, "Money spent = author time + the flat subscription fee + AI billed per token. Server: not given yet."),
+    h("p", { class: "small", style: "margin:0 0 8px" }, coveredLine(t.ai_covered_eur, t.ai_covered_usd) + "."),
+    h("div", { style: "overflow-x:auto" }, h("table", { class: "small", style: "border-collapse:collapse;width:100%" }, h("thead", {}, h("tr", {}, ["Project", "Author time", "Subscription fee", "AI per token", "Money spent", "AI covered (info, not added)"].map(x => h("th", { scope: "col", style: "text-align:start;padding:2px 8px" }, x)))),
+      h("tbody", {}, rows.map(p => line(p.title || p.project, p))), h("tfoot", {}, line("All projects", t)))));
 }
 const sec2 = (title, kids) => h("div", {}, h("h4", { style: "margin:14px 0 4px" }, title), kids);
 function openProject() {
@@ -1353,7 +1365,7 @@ function renderPlan() {
   const sel = state.phase === "*" ? "*" : (state.phase || cur), q = (state.q || "").toLowerCase();
   const rows = D.plan.filter(r => (sel === "*" || r.phase === sel) && (!q || (r.id + " " + r.step + " " + r.note + " " + r.phase).toLowerCase().includes(q)));
   const open = rows.filter(r => r.status !== "Done"), done = rows.filter(r => r.status === "Done");
-  v.append(phaseStrip(order, cur),
+  v.append(costOverview(), phaseStrip(order, cur),
     h("div", { class: "row", style: "margin:12px 0" }, h("div", { style: "flex:1;min-width:200px" }, h("label", { class: "sr", for: "f-q" }, "Search tickets"), h("input", { type: "search", id: "f-q", placeholder: "Search id, step, note", value: state.q, oninput: e => { state.q = e.target.value; renderPlan(); const i = document.getElementById("f-q"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } })),
       h("div", { class: "chipbar desk-only", style: "margin:0" }, ["list", "board"].map(k => h("button", { type: "button", class: "btn small" + ((state.planView || "list") === k ? " on" : ""), "aria-pressed": String((state.planView || "list") === k), onclick: () => { state.planView = k; renderPlan(); } }, k === "list" ? "List" : "Board")))),
     newTicketForm(order),

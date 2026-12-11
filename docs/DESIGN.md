@@ -206,6 +206,7 @@ All costs are public, per project and in total. The author funds the projects fo
 - **Ledger in Git:** date, project, category (subscription, server, hardware, software, time, other), description, amount, currency, funder, cash or in-kind, allocation basis, evidence reference.
 - **Time:** hours × the author's stated hourly rate, shown openly and labelled in-kind (not paid).
 - **Shared costs** (AI subscription, home server): split each month in proportion to hours logged per project; equally across active projects if no hours were logged.
+- **AI usage is billed one of two ways** (claim; reason: author decision 2026-12-11, "the subscription is a flat rate, so only the subscription cost counts"). `subscription` (all Claude Code use today): money spent is the monthly fee only; the tokens' list-price value is shown as information ("covered by the subscription, not extra money") and is never added to a total. `api` (pay per token): the token cost is money spent and is added. The rule is `ai_billing` in `site/finances/settings.yml`; `tools/finances.py tokens` writes `billing` on every usage row. Money spent = author time + subscription fee + API-billed AI + server.
 - **Never published:** receipts, addresses, account, card, IBAN or tax numbers, invoice numbers, email addresses, other people's data. The privacy gate is extended to block these patterns; it is never weakened.
 - **Later:** an outside fiscal host with a public ledger (Open Collective style).
 

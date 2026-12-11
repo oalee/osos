@@ -373,6 +373,7 @@
     var dl = el('dl', { 'class': 'fin' });
     [[T('paidby', 'Paid by'), UI.payers || f.payers.join('; ')], [T('notgiven', 'Not given yet'), UI.unknown ? UI.unknown.replace('{n}', f.unknown) : f.unknown + ' cost' + (f.unknown === 1 ? '' : 's') + ', never guessed']].forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
     pbody.appendChild(dl);
+    if (f.ai_covered_amount != null && (LANG !== 'fa' || UI.aicovered)) pbody.appendChild(el('p', { 'class': 'ainote aicover', text: UI.aicovered ? UI.aicovered.replace('{v}', f.ai_covered_amount.toFixed(2)).replace('{fee}', f.subscription_month || '') : 'AI: paid by one flat subscription' + (f.subscription_month ? ' (' + f.subscription_month + ' ' + f.currency + ' a month for the whole platform, counted once there)' : '') + '. The AI tokens of this project are worth ' + f.ai_covered_amount.toFixed(2) + ' ' + f.currency + ' at API prices. That is not extra money and is not in the number above.' }));
     pbody.appendChild(el('p', { 'class': 'ainote', text: (UI.estimate || f.estimate_note) + ' ' + T('dataof', 'Data of') + ' ' + '\u2066' + f.generated_at.slice(0, 10) + '\u2069.' }));
     pbody.appendChild(el('div', { 'class': 'btns' }, [el('a', { href: rel((door('costs') && door('costs').url) || f.ledger_url), text: T('costsof', 'Costs of this project') }), el('a', { href: rel(f.per_task_url), text: T('pertask', 'Cost per task') }), DP ? el('a', { href: rel(DP.home), text: T('projhome', 'Project home') }) : null]));
   }

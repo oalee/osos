@@ -278,7 +278,12 @@ def finances_item(nodes_by_item):
     payers = sorted({x["payer"] for l in p["lines"] if l["amount"] for x in l.get("paid_by", [])})
     unknown = [l["item"] for l in p["lines"] if l["amount"] is None]
     paid = [("%s: %.2f %s" % (l["item"], l["amount"], cur)) if l["amount"] is not None else ("%s: not given yet" % l["item"]) for l in p["lines"]]
-    fin = dict(project=p["title"], currency=cur, total_amount=t["amount"], total_hours=t["hours"], month=m["month"],
+    # AI tokens: the flat subscription is paid once for the platform (ledger line, kind subscription); the tokens' list-price value is information only and is
+    # never added to total_amount (author decision 2026-12-11, docs/DESIGN.md section 10).
+    tk = os.path.join(ROOT, "site/finances/tasks.yml")
+    tp = next((x for x in (yaml.safe_load(open(tk, encoding="utf-8")).get("projects") or []) if x["project"] == FIN_PROJECT), None) if os.path.exists(tk) else None
+    fee = next((l["amount"] for q in d["projects"] for l in q["lines"] if l["kind"] == "subscription" and l["amount"]), None)
+    fin = dict(project=p["title"], currency=cur, ai_covered_amount=(tp or {}).get("ai_covered_eur"), subscription_month=fee, total_amount=t["amount"], total_hours=t["hours"], month=m["month"],
                month_amount=m["amount"], month_hours=m["hours"], unknown=t["unknown"], payers=payers, lines=paid,
                rate=d["settings"]["author_hourly_rate"], estimate_note="Hours are estimates from Git history; the amount is hours times the rate.",
                generated_at=d["generated_at"],
