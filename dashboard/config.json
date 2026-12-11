@@ -78,5 +78,14 @@
   "projects_dir": "site/projects",
   "events": "dev/events.jsonl",
   "seen": "dev/seen.json",
-  "stories": "dev/stories.yml"
+  "stories": "dev/stories.yml",
+  "project_deliverables": {
+    "verifiers": [
+      "al"
+    ],
+    "origins": [
+      "http://127.0.0.1:8094",
+      "http://localhost:8094"
+    ]
+  }
 }

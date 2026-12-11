@@ -43,5 +43,14 @@
     "dashboard/README.md"
   ],
   "reviews": "dev/reviews.yml",
-  "costs": "dev/costs.yml"
+  "costs": "dev/costs.yml",
+  "project_deliverables": {
+    "verifiers": [
+      "user"
+    ],
+    "origins": [
+      "http://127.0.0.1:8094",
+      "http://localhost:8094"
+    ]
+  }
 }

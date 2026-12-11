@@ -1056,6 +1056,7 @@ def status():
         "commit_info": cinfo,
         "costs": read_costs(),
         "messages": read_messages(),
+        "project_deliverables": deliverables_summary(),
     }
 
 
@@ -1258,7 +1259,141 @@ def message_approve(d):
     return {"ok": True}
 
 
+# ---- project deliverables (site/projects/<slug>/deliverables.yml): approve or request changes, from the project page on the preview ----
+def _deliv():
+    cfg = CFG.get("project_deliverables")
+    if not cfg:
+        raise BadRequest("project deliverables are not configured")
+    sys.path[:0] = [str(ROOT / "tools"), str(HERE.parent / "tools")]
+    import deliverables as D
+    D.ROOT, D.PROJECTS = str(ROOT), str(ROOT / "site" / "projects")
+    os.environ["OSOS_DELIV_CONFIG"] = str(CFG_PATH)
+    os.environ["OSOS_DELIV_EVENTS"] = str(events_path())
+    return D, cfg
+
+
+def deliverable_verifier(loopback=True):
+    """The role check: who may approve. Today the configured user of this single-user workbench, from this machine only.
+    Real accounts plug in here: return the account id that holds the verifier role, or None."""
+    cfg = CFG.get("project_deliverables") or {}
+    allowed = cfg.get("verifiers") or [USER["id"]]
+    return USER["id"] if loopback and USER["id"] in allowed else None
+
+
+def _project_arg(v):
+    s = clean_text(v, "project", True)
+    if not SEG.fullmatch(s) or s.startswith("."):
+        raise BadRequest("bad project")
+    return s
+
+
+def _can_undo(it, who):
+    h = it["history"][-1] if it["history"] else None
+    return bool(h and h.get("prev") and not h.get("undone") and h.get("to") == it["status"] and it["status"] in ("approved", "sent_back") and h.get("by") == who)
+
+
+def project_deliverables(slug, loopback=True):
+    D, _ = _deliv()
+    who = deliverable_verifier(loopback)
+    items = D.load(_project_arg(slug))
+    return {"can_verify": bool(who), "user": {"id": USER["id"], "name": USER["name"]} if who else None,
+            "items": [{"id": i["id"], "title": i["title"], "status": i["status"], "can_undo": bool(who) and _can_undo(i, who)} for i in items]}
+
+
+def deliverables_summary():
+    if not CFG.get("project_deliverables"):
+        return None
+    D, _ = _deliv()
+    s = D.summary()
+    return {"ready": s["ready"], "sent_back": s["sent_back"]}
+
+
+def deliverable(d):
+    D, _ = _deliv()
+    who = deliverable_verifier()
+    if not who:
+        raise BadRequest("only the verifier can do this")
+    slug, iid = _project_arg(d.get("project")), clean_text(d.get("id"), "id", True)
+    verdict = d.get("verdict")
+    if verdict not in ("approve", "sendback"):
+        raise BadRequest("verdict must be approve or sendback")
+    note = clean_text(d.get("note"), "note", verdict == "sendback")
+    target = f"{slug}/{iid}"
+    with flock(D.path(slug)), flock(P("plan")):
+        try:
+            items, it = D.find(slug, iid)
+        except D.Fail as e:
+            raise BadRequest(str(e))
+        if it["status"] != "ready":
+            raise BadRequest("only a deliverable that is ready to test can be approved or sent back")
+        prev = {"status": it["status"], "approved": it["approved"], "tickets": list(it["tickets"]), "plan": [], "created": None}
+        at = now_iso()
+        if verdict == "approve":
+            ev = event("deliverable.approve", target, {"status": "ready"}, {"status": "approved"}, by=who)
+            at = ev["at"]
+            it["status"], it["approved"] = "approved", {"by": who, "at": at}
+        else:
+            rows, fields = read_plan()
+            linked = [r for r in rows if r["id"] in it["tickets"]]
+            for r in linked:
+                prev["plan"].append({"id": r["id"], "status": r["status"], "note": r["note"]})
+                r["status"] = "To do"
+                r["note"] = ("Sent back by " + USER["name"] + ": " + note + (" | " + r["note"] if r.get("note") else ""))[:5000]
+            if not linked:
+                nums = [int(m.group(1)) for r in rows if (m := re.fullmatch(r"t(\d+)", r["id"]))]
+                tid = f"t{max(nums, default=0) + 1}"
+                rows.append({"id": tid, "phase": "Rework", "step": f"Rework {target}: {it['title']}"[:300], "status": "To do",
+                             "note": ("Sent back by " + USER["name"] + ": " + note)[:5000]})
+                it["tickets"].append(tid)
+                prev["created"] = tid
+            write_plan(rows, fields)
+            ev = event("deliverable.sendback", target, {"status": "ready"}, {"status": "sent_back", "note": note}, by=who)
+            at = ev["at"]
+            it["status"] = "sent_back"
+        it["history"].append({"at": at, "by": who, "from": "ready", "to": it["status"], "note": note, "prev": prev})
+        D.save(slug, items)
+    D.render(slug)
+    append_activity({"what": (f"approved {target}" if verdict == "approve" else f"sent back {target}: {note}")[:300]})
+    return {"ok": True, "status": it["status"]}
+
+
+def deliverable_undo(d):
+    D, _ = _deliv()
+    who = deliverable_verifier()
+    if not who:
+        raise BadRequest("only the verifier can do this")
+    slug, iid = _project_arg(d.get("project")), clean_text(d.get("id"), "id", True)
+    target = f"{slug}/{iid}"
+    with flock(D.path(slug)), flock(P("plan")):
+        try:
+            items, it = D.find(slug, iid)
+        except D.Fail as e:
+            raise BadRequest(str(e))
+        if not _can_undo(it, who):
+            raise BadRequest("nothing to take back")
+        h = it["history"][-1]
+        pv = h["prev"]
+        rows, fields = read_plan()
+        for p in pv["plan"]:
+            for r in rows:
+                if r["id"] == p["id"]:
+                    r["status"], r["note"] = p["status"], p["note"]
+        if pv.get("created"):
+            rows = [r for r in rows if r["id"] != pv["created"]]
+        write_plan(rows, fields)
+        event("deliverable.undo", target, {"status": it["status"]}, {"status": pv["status"]}, by=who)
+        h["undone"] = True
+        it["status"], it["approved"], it["tickets"] = pv["status"], pv["approved"], pv["tickets"]
+        it["history"].append({"at": now_iso(), "by": who, "from": h["to"], "to": pv["status"], "note": "undo", "prev": None})
+        D.save(slug, items)
+    D.render(slug)
+    return {"ok": True, "status": it["status"]}
+
+
+
 ROUTES = {
+    "/api/deliverable": deliverable,
+    "/api/deliverable/undo": deliverable_undo,
     "/api/message/approve": message_approve,
     "/api/message/approve-metoo": message_approve_metoo,
     "/api/message/discard": message_discard,
@@ -1285,11 +1420,31 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(code)
             self.send_header("Content-Type", ctype)
             self.send_header("Cache-Control", "no-store")
+            self._cors()
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass  # the browser went away; nothing to do
+
+    def _cors(self):
+        """the project pages on the local preview (default http://127.0.0.1:8094) may call the deliverable endpoints; no other site"""
+        o = self.headers.get("Origin")
+        allowed = (CFG.get("project_deliverables") or {}).get("origins") or []
+        if o and o in allowed:
+            self.send_header("Access-Control-Allow-Origin", o)
+            self.send_header("Vary", "Origin")
+
+    def do_OPTIONS(self):
+        o = self.headers.get("Origin")
+        if not o or o not in ((CFG.get("project_deliverables") or {}).get("origins") or []):
+            return self.send_error(403)
+        self.send_response(204)
+        self._cors()
+        self.send_header("Access-Control-Allow-Methods", "GET, POST")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def _json(self, code, obj):
         self._send(code, json.dumps(obj, default=str).encode(), "application/json")
@@ -1300,6 +1455,13 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/trace":
             try:
                 self._json(200, trace(urllib.parse.parse_qs(u.query).get("ticket", [""])[0]))
+            except BadRequest as e:
+                self._json(400, {"error": str(e)})
+            return
+        if path == "/api/project_deliverables":
+            try:
+                host = (self.headers.get("Host") or "").split(":")[0]
+                self._json(200, project_deliverables(urllib.parse.parse_qs(u.query).get("project", [""])[0], host in ("127.0.0.1", "localhost")))
             except BadRequest as e:
                 self._json(400, {"error": str(e)})
             return

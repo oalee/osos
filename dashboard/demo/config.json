@@ -29,5 +29,14 @@
     }
   },
   "reviews": "reviews.yml",
-  "stories": "stories.yml"
+  "stories": "stories.yml",
+  "project_deliverables": {
+    "verifiers": [
+      "sam"
+    ],
+    "origins": [
+      "http://127.0.0.1:8094",
+      "http://localhost:8094"
+    ]
+  }
 }
