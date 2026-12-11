@@ -4,72 +4,70 @@
 import { ui } from '../lib/ui.mjs';
 import TaskCosts from './TaskCosts.astro';
 const { project: P, lang = 'en', compact = false, settings = {}, ai = null, tasks = null } = Astro.props;
+// One cost number (docs/PLAN-2026-12-11-PROJECTS.md section 4): money spent = tasks.projects[].total_eur_excl_server. The Git-history hours are activity, never money.
+// New strings are English on a Farsi page too (not translated yet), so they come from the English table.
 const F = ui(lang).fin;
 const KIND = F.kinds;
 const AI = F.ai || ui('en').fin.ai;
+const N = ui('en').fin.n;
+const K = tasks ? (tasks.projects || []).find((x) => x.project === P.slug) : null;
 const cur = settings.currency || null;
 const h1 = (x) => (Math.round(x * 10) / 10).toLocaleString('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const money = (x, c) => (x == null ? null : (c || cur) ? new Intl.NumberFormat('en', { style: 'currency', currency: c || cur }).format(x) : String(x));
 const given = (l) => l.amount != null;
-const monthsKnown = P.months.filter((m) => m.amount > 0);
 const maxH = Math.max(1, ...P.months.map((m) => m.hours));
-const maxM = Math.max(1, ...P.months.map((m) => m.amount));
-const hasMoney = P.total.amount > 0;
+const hasMoney = !!K;
+const KINDS = ['subscription', 'server', 'other'];   // the ledger kind "hours" is activity, shown as hours and never as money
 const id = 'fin-' + P.slug;
 const T = P.total;
-const nm = (n) => F.unknownN.replace('{n}', n);
+const parts = (k) => N.parts.replace('{a}', money(k.author_eur)).replace('{s}', money(k.subscription_eur)).replace('{api}', k.ai_api_eur > 0 ? N.api.replace('{x}', money(k.ai_api_eur)) : '');
 const href = `/${lang}/finances/#${id}`;
 const home = `/en/projects/${P.slug}/`;   // the project home (docs/CONNECTIONS.md K2); English only
 const sessions = !compact && lang === 'en' ? (P.sessions || []) : [];
 const sd = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-const eur = (x) => (x == null ? null : new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(x));
 ---
 <section class="fin" id={id} aria-labelledby={id + '-h'}>
   {compact ? <h2 id={id + '-h'}>{F.projectBlock}</h2> : <h2 id={id + '-h'}>{P.title}</h2>}
   {!compact && lang === 'en' && <p class="fin-home"><a href={home}>‹ {P.title}: project home</a></p>}
   <p class="fin-sum">
-    <span class="fin-chip"><b>{h1(T.hours)}</b> {F.hours.toLowerCase()} <span class="fin-est">{F.estimate}</span></span>
-    <span class="fin-chip">{F.money}: {hasMoney ? <b>{money(T.amount)}</b> : <span class="fin-ng">{F.notGiven}</span>}{T.unknown > 0 && hasMoney ? <span class="more"> · {nm(T.unknown)}</span> : null}</span>
+    <span class="fin-chip" lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{N.activity.replace('{h}', h1(T.hours))} <span class="fin-est">estimate</span></span>
+    <span class="fin-chip">{F.money}: {hasMoney ? <b>{money(K.total_eur_excl_server)}</b> : <span class="fin-ng" lang={lang === 'fa' ? 'en' : undefined}>{N.notMeasured}</span>}</span>
     {compact && <a href={href}>{F.seeAll} ›</a>}
   </p>
   {compact && tasks && <TaskCosts tasks={tasks} compact={true} project={P.slug} />}
   {!compact && <>
     <div class="fin-total">
-      <p><b>{AI.totalCost}: {hasMoney ? money(T.amount) : F.notGiven}</b> <span class="more">{AI.totalCostHow}{T.unknown > 0 ? ' · ' + nm(T.unknown) : ''}</span></p>
+      <p lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}><b>{N.spent}: {hasMoney ? money(K.total_eur_excl_server) : N.notMeasured}</b> <span class="fin-est">estimate</span> <span class="more">{hasMoney ? parts(K) + '. ' : ''}{N.serverNg}</span></p>
       {ai && <p>{AI.apiSep}: <b dir="ltr">{new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR' }).format(ai.cost_eur)}</b> <span class="fin-est">{F.estimate}</span><br /><span class="more">{AI.apiWhy}</span></p>}
     </div>
     <div class="fin-wrap"><table class="fin-t">
       <caption>{F.tableOf.replace('{t}', F.byMonth)} · {P.title}</caption>
-      <thead><tr><th scope="col">{F.month}</th><th scope="col" class="n">{F.hours} ({F.estimate})</th>{P.total && ['subscription', 'server', 'hours', 'other'].map((k) => <th scope="col" class="n">{KIND[k]}</th>)}</tr></thead>
+      <thead><tr><th scope="col">{F.month}</th><th scope="col" class="n" lang={lang === 'fa' ? 'en' : undefined}>{N.activityCol} ({lang === 'fa' ? 'estimate' : F.estimate})</th>{KINDS.map((k) => <th scope="col" class="n">{KIND[k]}</th>)}</tr></thead>
       <tbody>
         {P.months.map((m) => <tr><th scope="row" dir="ltr">{m.month}</th><td class="n">{h1(m.hours)}</td>
-          {['subscription', 'server', 'hours', 'other'].map((k) => { const b = m.by_kind[k]; return <td class="n">{b.amount > 0 ? money(b.amount) : b.unknown > 0 ? <span class="fin-ng">{F.notGiven}</span> : '–'}</td>; })}</tr>)}
+          {KINDS.map((k) => { const b = m.by_kind[k]; return <td class="n">{b.amount > 0 ? money(b.amount) : b.unknown > 0 ? <span class="fin-ng">{F.notGiven}</span> : '–'}</td>; })}</tr>)}
       </tbody>
       <tfoot><tr><th scope="row">{F.allTime}</th><td class="n">{h1(T.hours)}</td>
-        {['subscription', 'server', 'hours', 'other'].map((k) => { const b = T.by_kind[k]; return <td class="n">{b.amount > 0 ? money(b.amount) : b.unknown > 0 ? <span class="fin-ng">{F.notGiven}</span> : '–'}</td>; })}</tr></tfoot>
+        {KINDS.map((k) => { const b = T.by_kind[k]; return <td class="n">{b.amount > 0 ? money(b.amount) : b.unknown > 0 ? <span class="fin-ng">{F.notGiven}</span> : '–'}</td>; })}</tr></tfoot>
     </table></div>
     <figure class="fin-chart" aria-label={F.chartHours}>
       <figcaption>{F.chartHours}</figcaption>
       {P.months.map((m) => <div class="fbar"><span class="bl" dir="ltr">{m.month}</span><span class="track"><span class="fill" style={`width:${Math.max(2, (m.hours / maxH) * 100)}%`}></span></span><span class="bv" dir="ltr">{h1(m.hours)} h <span class="fin-est">{F.estimate}</span></span></div>)}
     </figure>
-    {hasMoney && <figure class="fin-chart money" aria-label={F.chartMoney}>
-      <figcaption>{F.chartMoney}</figcaption>
-      {P.months.map((m) => <div class="fbar"><span class="bl" dir="ltr">{m.month}</span><span class="track"><span class="fill m" style={`width:${m.amount > 0 ? Math.max(2, (m.amount / maxM) * 100) : 0}%`}></span></span><span class="bv" dir="ltr">{m.amount > 0 ? money(m.amount) : F.notGiven}</span></div>)}
-    </figure>}
     <h3>{F.lines}</h3>
     <div class="fin-wrap"><table class="fin-t fin-lines">
       <thead><tr><th scope="col">{F.date}</th><th scope="col">{F.kind}</th><th scope="col">{F.item}</th><th scope="col" class="n">{F.hours}</th><th scope="col" class="n">{F.amount}</th><th scope="col">{F.source}</th><th scope="col">Paid by</th></tr></thead>
       <tbody>{P.lines.map((l) => <tr>
         <td dir="ltr" style="white-space:nowrap">{l.date}</td><td>{KIND[l.kind]}</td><td lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{l.item}{' '}{(l.estimate || given(l)) && <span class={l.estimate ? 'fin-est' : 'fin-ok'}>{l.estimate ? F.estimate : F.exact}</span>}</td>
         <td class="n">{l.hours != null ? h1(l.hours) : '–'}</td>
-        <td class="n">{given(l) ? money(l.amount, l.currency) : <span class="fin-ng">{F.notGiven}</span>}</td>
+        <td class="n">{l.kind === 'hours' ? '–' : given(l) ? money(l.amount, l.currency) : <span class="fin-ng">{F.notGiven}</span>}</td>
         <td class="src" lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{/^https?:/.test(l.source) ? <a href={l.source}>{l.source}</a> : l.source}</td><td lang="en" dir="ltr">{(l.paid_by || []).map((x, i) => <>{i > 0 && <br />}{x.payer}{l.paid_by.length > 1 ? ' ' + Math.round(x.share * 100) + '%' : ''}</>)}</td></tr>)}</tbody>
     </table></div>
     {sessions.length > 0 && <>
       <h3 id={id + '-sessions'}>Work sessions and their commits</h3>
-      <p class="more">Commits less than 2 hours apart are one work session (method above). A session's hours and cost belong to the whole session, so every commit in it shows the same figure. Each commit number opens the commit in the Code door. <span class="fin-est">estimate</span></p>
+      <p class="more">Commits less than 2 hours apart are one work session (method above). A session's hours belong to the whole session, so every commit in it shows the same figure. These are hours of activity in the repository (author and AI agents), not money. Each commit number opens the commit in the Code door. <span class="fin-est">estimate</span></p>
       <ul class="fin-sess">{sessions.map((se) => <li id={'s-' + se.id}>
-        <b dir="ltr">{sd(se.date)}</b> · {(Math.round(se.hours * 10) / 10).toFixed(1)} h · {se.amount != null ? <>about {eur(se.amount)}</> : <span class="fin-ng">{F.notGiven}</span>} <span class="fin-est">estimate</span> · {se.commits.length} {se.commits.length === 1 ? 'commit' : 'commits'}:
+        <b dir="ltr">{sd(se.date)}</b> · {(Math.round(se.hours * 10) / 10).toFixed(1)} h <span class="fin-est">estimate</span> · {se.commits.length} {se.commits.length === 1 ? 'commit' : 'commits'}:
         {' '}{se.commits.map((h) => <><a id={'c-' + h} href={`/git/${P.repo}/commit/${h}`} class="fin-hash" dir="ltr">{h}</a>{' '}</>)}
       </li>)}</ul>
     </>}

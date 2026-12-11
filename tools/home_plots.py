@@ -76,7 +76,7 @@ def costs():
                f"Money spent so far per project, {cur}: the author's active time and the subscription fee. AI use covered by the fee is not added. Server: not given yet.", 2 + len(rows) * 19)
 
 h = open(page, encoding="utf-8").read()
-for key, fn in (("open-science", decisions), ("open-source", commits), ("osos", costs)):
+for key, fn in (("open-science", decisions), ("open-source", commits), ("osos", costs), ("infrastructure", commits), ("measurement", costs)):   # the first three: old home; the last two: the five-schools home
     try: svg = fn()
     except Exception as e: print("home_plots: skipped", key, e); svg = ""
     h = h.replace(f"<!--plot:{key}-->", svg)

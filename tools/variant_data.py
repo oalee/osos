@@ -277,7 +277,9 @@ def finances_item(nodes_by_item):
     t, m = p["total"], p["months"][-1]
     payers = sorted({x["payer"] for l in p["lines"] if l["amount"] for x in l.get("paid_by", [])})
     unknown = [l["item"] for l in p["lines"] if l["amount"] is None]
-    paid = [("%s: %.2f %s" % (l["item"], l["amount"], cur)) if l["amount"] is not None else ("%s: not given yet" % l["item"]) for l in p["lines"]]
+    # a line of kind "hours" is repository activity (Git history): shown as hours, never as money
+    paid = [("%s: %.1f hours of activity in the repository (estimate), not money" % (l["item"], l["hours"])) if l["kind"] == "hours" and l.get("hours") is not None
+            else ("%s: %.2f %s" % (l["item"], l["amount"], cur)) if l["amount"] is not None else ("%s: not given yet" % l["item"]) for l in p["lines"]]
     # AI tokens: the flat subscription is paid once for the platform (ledger line, kind subscription); the tokens' list-price value is information only and is
     # never added to total_amount (author decision 2026-12-11, docs/DESIGN.md section 10).
     tk = os.path.join(ROOT, "site/finances/tasks.yml")
