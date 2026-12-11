@@ -450,3 +450,5 @@ body.caselist .crail{display:none!important}
 .metoo .cnt{margin-inline-start:.35em}
 .cmeta a[lang]{font-weight:600}
 .pfoot button[hidden]{display:none!important}
+
+.watchlink{font-size:15px;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}

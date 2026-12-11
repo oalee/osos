@@ -37,10 +37,13 @@
   var DOC = { 'wlf-overview': 'wlf-propaganda', 'wlf-explainer': 'wlf-explainer', 'wlf-method': 'wlf-method', 'wlf-data': 'wlf-data', 'wlf-paper': 'chapters' };
 
   /* ---------- the video ---------- */
+  /* the captions are already burned into the picture; the <track> stays for tools but is never drawn, or they show twice */
+  function holdTrack(vid) { var tt = vid.textTracks; function hide() { for (var i = 0; i < tt.length; i++) if (tt[i].mode === 'showing') tt[i].mode = 'hidden'; } hide(); if (tt.addEventListener) { tt.addEventListener('addtrack', hide); tt.addEventListener('change', hide); } vid.addEventListener('loadedmetadata', hide); vid.addEventListener('play', hide); }
   function player(v) {
     var vid = el('video', { preload: 'none', playsinline: 'playsinline', poster: v.poster, 'aria-label': v.title });
     vid.appendChild(el('source', { src: v.src, type: 'video/mp4' }));
-    vid.appendChild(el('track', { kind: 'captions', src: v.vtt, srclang: 'en', label: 'English', 'default': 'default' }));
+    vid.appendChild(el('track', { kind: 'captions', src: v.vtt, srclang: 'en', label: 'English' }));
+    holdTrack(vid);
     var btn = el('button', { type: 'button', 'class': 'playbtn', 'aria-label': T('play', 'Play the video, about 2 minutes, with captions') }, [el('span', { 'aria-hidden': 'true' })]);
     btn.onclick = function () { vid.controls = true; btn.hidden = true; var p = vid.play(); if (p && p.catch) p.catch(function () {}); };
     return el('div', { 'class': 'player' }, [vid, btn]);
@@ -128,6 +131,15 @@
     var sec = el('section', { 'class': 'part', id: p.id, 'aria-labelledby': 'h-' + p.id });
     sec.appendChild(el('h2', { id: 'h-' + p.id }, [el('span', { 'class': 'pn', text: String(i + 1) }), p.title]));
     var V = ver(p);
+    var vp = i === 0 && parts.filter(function (q) { return q.video && hasVideo(q); })[0];
+    if (vp && vp !== p) {
+      var wl = el('a', { href: '#' + vp.id, 'class': 'watchlink', text: '\u25B6 ' + T('watchnow', 'Watch the 2-minute video') });
+      wl.onclick = function (e) {
+        var t = document.getElementById(vp.id), b = t && t.querySelector('.playbtn'); if (!t) return;
+        e.preventDefault(); t.scrollIntoView({ block: 'start' }); if (b && !b.hidden) b.click();
+      };
+      sec.appendChild(el('p', { 'class': 'plain' }, [wl]));
+    }
     var db = detailBar(p); if (db) sec.appendChild(db);
     if (p.findings && hasVideo(p)) sec.appendChild(el('p', { 'class': 'ainote vidnote' }, richText(V.text)));
     if (p.video) {

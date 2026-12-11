@@ -80,10 +80,13 @@
     flush();
     return f;
   }
+  /* the captions are already burned into the picture; the <track> stays for tools but is never drawn, or they show twice */
+  function holdTrack(vid) { var tt = vid.textTracks; function hide() { for (var i = 0; i < tt.length; i++) if (tt[i].mode === 'showing') tt[i].mode = 'hidden'; } hide(); if (tt.addEventListener) { tt.addEventListener('addtrack', hide); tt.addEventListener('change', hide); } vid.addEventListener('loadedmetadata', hide); vid.addEventListener('play', hide); }
   function videoBox(v) {
     var vid = el('video', { controls: 'controls', preload: 'metadata', playsinline: 'playsinline', poster: v.poster, 'aria-label': v.title });
     vid.appendChild(el('source', { src: v.src, type: 'video/mp4' }));
-    vid.appendChild(el('track', { kind: 'captions', src: v.vtt, srclang: 'en', label: 'English', 'default': 'default' }));
+    vid.appendChild(el('track', { kind: 'captions', src: v.vtt, srclang: 'en', label: 'English' }));
+    holdTrack(vid);
     return el('div', { 'class': 'video' }, [vid, el('p', { 'class': 'vcap', text: v.title }),
       el('details', {}, [el('summary', { text: 'Read the transcript' }), renderText(v.transcript)])]);
   }
@@ -524,6 +527,7 @@
   function homeInit() {
     var b = $('homeplay'), box = $('homeplayer'), v = box && box.querySelector('video');
     if (!b || !v) return;
+    holdTrack(v);   /* captions are burned into the picture; a shown track would draw them twice */
     b.onclick = function () { v.controls = true; b.hidden = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
   }
 

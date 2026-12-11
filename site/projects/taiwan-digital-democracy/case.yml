@@ -25,9 +25,9 @@ parts:
     text: >-
       Three tools, other people's work.
     findings:
-      - 'Join, the government petition site: one study looked at [262](src:taiwan-join) petitions. We could not open it to check how many changed policy.'
+      - 'Join, the government petition site: one study looked at [262](src:taiwan-join) petitions. We could not open it to check policy change.'
       - 'Open mask data in 2020, updated every [3](src:taiwan-mask-map) minutes: volunteers and firms built [134](src:taiwan-mask-map) apps, as counted by the government.'
-      - 'A 2024 online assembly: [447](src:taiwan-alignment-assemblies) people, invited by random text message, met online. [85%](src:taiwan-alignment-assemblies) said big platforms should do more to regulate themselves.'
+      - 'A 2024 online assembly: [447](src:taiwan-alignment-assemblies) people, invited by random text message, met online. [85%](src:taiwan-alignment-assemblies) said large platforms should self-regulate more and take primary responsibility.'
     standard:
       text: >-
         Three tools, from other people's work. Each number was read at its original source.
@@ -36,7 +36,7 @@ parts:
       findings:
         - 'Join, the petition site: a study looked at [262](src:taiwan-join) petitions, with interviews of citizens and officials.'
         - 'Open mask data in 2020, updated every [3](src:taiwan-mask-map) minutes: the government recorded [134](src:taiwan-mask-map) apps built on it, and the authors analysed [110](src:taiwan-mask-map) of them.'
-        - 'A 2024 online assembly: [447](src:taiwan-alignment-assemblies) people, invited by random text message from [200,000](src:taiwan-alignment-assemblies) sent. [85%](src:taiwan-alignment-assemblies) said big platforms should do more to regulate themselves.'
+        - 'A 2024 online assembly: [447](src:taiwan-alignment-assemblies) people, invited by random text message from [200,000](src:taiwan-alignment-assemblies) sent. [85%](src:taiwan-alignment-assemblies) said large platforms should self-regulate more and take primary responsibility.'
     expert:
       text: >-
         Three tools, from other people's work, each number read at its original source.
@@ -47,7 +47,7 @@ parts:
       findings:
         - 'Join: the 2026 study analysed [262](src:taiwan-join) petitions, plus interviews and public documents.'
         - 'Mask data: the NHI Administration published stock for contracted pharmacies at an interval of [3](src:taiwan-mask-map) minutes. By mid-March 2020 the government had recorded [134](src:taiwan-mask-map) apps. The [110](src:taiwan-mask-map) analysed were a subset, and the paper did not measure use.'
-        - 'Alignment assembly, March 2024: [447](src:taiwan-alignment-assemblies) attended both sessions, after [200,000](src:taiwan-alignment-assemblies) text messages. The 2024 page reports [85%](src:taiwan-alignment-assemblies) for more self-regulation by large platforms, and [436](src:taiwan-alignment-assemblies) elsewhere in its methods.'
+        - 'Alignment assembly, March 2024: [447](src:taiwan-alignment-assemblies) attended both sessions, after [200,000](src:taiwan-alignment-assemblies) text messages. The page reports [85%](src:taiwan-alignment-assemblies) saying large platforms should self-regulate more and take primary responsibility, and [436](src:taiwan-alignment-assemblies) elsewhere.'
 
   - id: first
     title: Two things to know first
