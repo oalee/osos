@@ -301,6 +301,10 @@ class Graph:
                          url="/en/record/%s/" % field.slug_of(r["scope"], r["id"]) if os.path.isdir(os.path.join(ROOT, "site/_build/staging/html/en/record", field.slug_of(r["scope"], r["id"]))) else None)
             if by:
                 self.link(k, "by", by)
+            for x_ in o.get("infrastructures") or []:
+                self._later.append((k, "part-of", "infrastructure/" + x_))
+            for x_ in o.get("came_from") or []:
+                self._later.append(("osos/" + str(x_), "led-to", k))
             for t in m.about.get(k, []):
                 self.link(k, "about", "topic/" + t)
             if r["kind"] == "exploration":
@@ -504,6 +508,16 @@ class Graph:
                 errors.append("%s (%s): no one-sentence summary; add sentence: in site/map/ideas.yml" % (k, n["title"]))
             elif len(n["sentence"]) > MAX_SENTENCE:
                 errors.append("%s: the sentence is %d characters, at most %d" % (k, len(n["sentence"]), MAX_SENTENCE))
+
+        # every idea of the bank serves a way or a goal, and is part of an infrastructure unless `outside_platform: true` (site/map/ideas.yml)
+        for k in bank:
+            if k not in m.recs or m.recs[k]["scope"] != "osos" or m.recs[k]["kind"] != "idea":
+                continue
+            out_ = [(t, self.nodes[b]["kind"]) for a, t, b in self.edges if a == k and b in self.nodes]
+            if not any(t == "serves" and kd in ("way", "goal") for t, kd in out_):
+                errors.append("%s: no serves link to a way or a goal (site/map/graph.yml)" % k)
+            if not any(t == "part-of" and kd == "infrastructure" for t, kd in out_) and not (over.get(m.recs[k]["id"]) or {}).get("outside_platform"):
+                errors.append("%s: no part-of link to an infrastructure; add one or outside_platform: true in site/map/ideas.yml" % k)
 
         self.edges = [e for e in self.edges if e[0] in self.nodes and e[2] in self.nodes]
         for n in self.nodes.values():

@@ -610,20 +610,15 @@ links:
   - {from: digital-democracy-iran-2023, type: relates-to, to: osos/I-049}
   - {from: digital-democracy-iran-2023, type: relates-to, to: osos/I-050}
   - {from: digital-democracy-iran-2023, type: relates-to, to: proposal/digital-democracy-iran}
-  - {from: osos/I-046, type: relates-to, to: osos/I-008}
   - {from: osos/I-046, type: relates-to, to: osos/I-002}
   - {from: osos/I-046, type: relates-to, to: osos/I-015}
   - {from: osos/I-046, type: about, to: topic/digital-democracy, by: ai}
   - {from: osos/I-046, type: about, to: topic/deliberative-democracy, by: ai}
-  - {from: osos/I-047, type: relates-to, to: osos/I-021}
   - {from: osos/I-047, type: relates-to, to: osos/I-012}
   - {from: osos/I-047, type: relates-to, to: osos/I-015}
   - {from: osos/I-047, type: about, to: topic/participation, by: ai}
   - {from: osos/I-047, type: about, to: topic/civic-tech, by: ai}
   - {from: osos/I-048, type: relates-to, to: osos/D-004}
-  - {from: osos/I-048, type: relates-to, to: osos/I-003}
-  - {from: osos/I-048, type: relates-to, to: osos/I-012}
-  - {from: osos/I-048, type: relates-to, to: osos/I-002}
   - {from: osos/I-048, type: relates-to, to: osos/I-023}
   - {from: osos/I-048, type: relates-to, to: osos/I-049}
   - {from: osos/I-048, type: about, to: topic/platform, by: ai}
@@ -637,6 +632,55 @@ links:
   - {from: osos/I-050, type: relates-to, to: osos/I-039}
   - {from: osos/I-050, type: about, to: topic/civic-tech, by: ai}
   - {from: osos/I-050, type: about, to: topic/digital-democracy, by: ai}
+  # idea links, T1 of docs/BUILD-SPEC-2026-12-12.md Appendix A: an AI draft of the author's meaning, by: ai marks them for the author to correct
+  - {from: osos/I-001, type: serves, to: way/w-8, by: ai}
+  - {from: osos/I-026, type: serves, to: way/w-5, by: ai}
+  - {from: osos/I-002, type: serves, to: way/w-5, by: ai}
+  - {from: osos/I-027, type: serves, to: way/w-9, by: ai}
+  - {from: osos/I-028, type: serves, to: way/w-9, by: ai}
+  - {from: osos/I-004, type: serves, to: way/w-5, by: ai}
+  - {from: osos/I-029, type: serves, to: way/w-9, by: ai}
+  - {from: osos/I-005, type: serves, to: way/w-9, by: ai}
+  - {from: osos/I-030, type: serves, to: goal/accessible-knowledge, by: ai}
+  - {from: osos/I-006, type: serves, to: way/w-5, by: ai}
+  - {from: osos/I-031, type: serves, to: way/w-10, by: ai}
+  - {from: osos/I-007, type: serves, to: way/w-6, by: ai}
+  - {from: osos/I-032, type: serves, to: way/w-10, by: ai}
+  - {from: osos/I-008, type: serves, to: way/w-9, by: ai}
+  - {from: osos/I-033, type: serves, to: way/w-10, by: ai}
+  - {from: osos/I-009, type: serves, to: way/w-6, by: ai}
+  - {from: osos/I-034, type: serves, to: way/w-2, by: ai}
+  - {from: osos/I-010, type: serves, to: way/w-4, by: ai}
+  - {from: osos/I-035, type: serves, to: way/w-2, by: ai}
+  - {from: osos/I-011, type: serves, to: way/w-10, by: ai}
+  - {from: osos/I-036, type: serves, to: way/w-9, by: ai}
+  - {from: osos/I-037, type: serves, to: way/w-6, by: ai}
+  - {from: osos/I-038, type: serves, to: way/w-10, by: ai}
+  - {from: osos/I-014, type: serves, to: way/w-4, by: ai}
+  - {from: osos/I-039, type: serves, to: way/w-6, by: ai}
+  - {from: osos/I-015, type: serves, to: way/w-6, by: ai}
+  - {from: osos/I-040, type: serves, to: goal/accessible-knowledge, by: ai}
+  - {from: osos/I-016, type: serves, to: way/w-1, by: ai}
+  - {from: osos/I-041, type: serves, to: way/w-9, by: ai}
+  - {from: osos/I-017, type: serves, to: way/w-4, by: ai}
+  - {from: osos/I-042, type: serves, to: way/w-5, by: ai}
+  - {from: osos/I-018, type: serves, to: way/w-2, by: ai}
+  - {from: osos/I-043, type: serves, to: goal/accessible-knowledge, by: ai}
+  - {from: osos/I-019, type: serves, to: way/w-3, by: ai}
+  - {from: osos/I-044, type: serves, to: way/w-9, by: ai}
+  - {from: osos/I-020, type: serves, to: way/w-3, by: ai}
+  - {from: osos/I-045, type: serves, to: way/w-6, by: ai}
+  - {from: osos/I-021, type: serves, to: way/w-10, by: ai}
+  - {from: osos/I-046, type: serves, to: way/w-9, by: ai}
+  - {from: osos/I-022, type: serves, to: way/w-5, by: ai}
+  - {from: osos/I-047, type: serves, to: way/w-6, by: ai}
+  - {from: osos/I-023, type: serves, to: goal/accessible-knowledge, by: ai}
+  - {from: osos/I-048, type: serves, to: way/w-9, by: ai}
+  - {from: osos/I-024, type: serves, to: way/w-8, by: ai}
+  - {from: osos/I-049, type: serves, to: way/w-1, by: ai}
+  - {from: osos/I-025, type: serves, to: way/w-5, by: ai}
+  - {from: osos/I-050, type: serves, to: goal/accessible-knowledge, by: ai}
+
 goals:
   - {id: accessible-knowledge, title: "Accessible knowledge", statement: "Anyone, whatever their background, can find knowledge, understand it, check it and add to it.", measure: "People understand: the D-001 comprehension tasks (docs/UX.md section 6.1); not measured yet"}
 ways:

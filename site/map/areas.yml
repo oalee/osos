@@ -9,3 +9,4 @@ areas:
   - {id: science, title: "Science", sentence: "How knowledge is built, checked and kept alive.", topics: [science, open-science, peer-review, evidence, argumentation, consensus-measurement, economics]}
   - {id: civic-tech, title: "Civic tech", sentence: "Technology that helps citizens take part in public life.", topics: [civic-tech]}
   - {id: digital-democracy, title: "Digital democracy", sentence: "Running real deliberation and democracy online.", topics: [digital-democracy, democracy, social-media]}
+  - {id: funding, title: "Money and credit", sentence: "Who pays, who is paid, and how that is decided in the open.", topics: []}

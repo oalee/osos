@@ -3,6 +3,9 @@
 # Per record, `title` and `sentence` replace the record's own title and the first sentence of its text in site/decisions.md;
 # `area` replaces the area derived from its topics (site/map/areas.yml). A sentence is at most 140 characters; the build stops
 # on an idea with no sentence, a sentence that is too long, or no area. AI drafts of plain words, not reviewed by a person.
+# T1 of docs/BUILD-SPEC-2026-12-12.md (an AI draft of the author's meaning, by: ai, for the author to correct): `infrastructures` are ids in site/map/infrastructures.yml
+# (part-of), `came_from` the ideas that led to this one (led-to), `outside_platform: true` an idea that is no part of any infrastructure.
+# They live here because tools/idea_map.py allows part-of and led-to only for other kinds.
 hidden: [Q-022]             # kept off every public page: it states the fear that the thesis reads as an attack on a political camp (plan 6A3)
 states:                      # status in the graph -> one word on the page
   proposed: Proposed
@@ -12,26 +15,56 @@ states:                      # status in the graph -> one word on the page
   answered: Answered
   resolved: Done
 ideas:
-  I-001: {title: "AI assistants can read OSOS", sentence: "A public, read-only server that AI assistants can connect to."}
-  I-002: {title: "A visible history for every page and record", sentence: "Every page and every record has a visible, selectable history."}
-  I-003: {title: "Many people state positions and find agreement", sentence: "A way for many people to state positions and find agreement, like pol.is."}
-  I-005: {title: "Verification before anything is called reviewed", sentence: "People and experts check AI-made content against sources before anything is marked reviewed."}
-  I-007: {title: "Deliberative digital democracy as research", sentence: "Research how to run real deliberation online, and build it."}
-  I-010: {title: "A map of how ideas connect", area: design}
-  I-012: {title: "A discussion under every problem, idea and question", sentence: "Each one gets its own discussion where people state positions and find common ground."}
-  I-013: {title: "Anyone can write a proposal", sentence: "A simple form of plain questions turns anyone's idea into a proper, open proposal.", area: civic-tech}
-  I-014: {title: "Watch ideas change over time", sentence: "Step through earlier versions of the map and see what was added, changed or retired."}
-  I-016: {title: "Fill the wiki with scientific knowledge", sentence: "Bring in Wikipedia's science articles, with plain versions and learning material on top.", area: education}
-  I-017: {title: "A tree of science through time", sentence: "Science in time order, from its beginnings to today, with a video at every branch."}
-  I-018: {title: "Documentaries that grow", sentence: "Videos on one topic form a series: an hour first, then more episodes that go deeper."}
-  I-019: {title: "Propaganda, told from the beginning", sentence: "A learning path from definitions and history to how propaganda works on the mind."}
-  I-020: {title: "Learn a subject with what it builds on", sentence: "Choosing a subject also loads the topics it needs, such as cognitive biases for propaganda."}
-  I-021: {title: "Moshkelat: from a shared problem to a funded project", sentence: "People raise problems, see who shares them, and carry them to funded projects."}
+  I-001: {title: "AI assistants can read OSOS", sentence: "A public, read-only server that AI assistants can connect to.", infrastructures: [ai, software]}
+  I-002: {title: "A visible history for every page and record", sentence: "Every page and every record has a visible, selectable history.", infrastructures: [software], came_from: [I-048]}
+  I-003: {title: "Many people state positions and find agreement", sentence: "A way for many people to state positions and find agreement, like pol.is.", infrastructures: [democratic, forum], came_from: [I-048]}
+  I-005: {title: "Verification before anything is called reviewed", sentence: "People and experts check AI-made content against sources before anything is marked reviewed.", infrastructures: [ai, collaborative-problem-solving]}
+  I-007: {title: "Deliberative digital democracy as research", sentence: "Research how to run real deliberation online, and build it.", infrastructures: [democratic]}
+  I-010: {title: "A map of how ideas connect", area: design, infrastructures: [software]}
+  I-012: {title: "A discussion under every problem, idea and question", sentence: "Each one gets its own discussion where people state positions and find common ground.", infrastructures: [forum, democratic], came_from: [I-048]}
+  I-013: {title: "Anyone can write a proposal", sentence: "A simple form of plain questions turns anyone's idea into a proper, open proposal.", area: civic-tech, infrastructures: [collaborative-problem-solving]}
+  I-014: {title: "Watch ideas change over time", sentence: "Step through earlier versions of the map and see what was added, changed or retired.", infrastructures: [software]}
+  I-016: {title: "Fill the wiki with scientific knowledge", sentence: "Bring in Wikipedia's science articles, with plain versions and learning material on top.", area: education, infrastructures: [educational]}
+  I-017: {title: "A tree of science through time", sentence: "Science in time order, from its beginnings to today, with a video at every branch.", infrastructures: [educational]}
+  I-018: {title: "Documentaries that grow", sentence: "Videos on one topic form a series: an hour first, then more episodes that go deeper.", infrastructures: [educational]}
+  I-019: {title: "Propaganda, told from the beginning", sentence: "A learning path from definitions and history to how propaganda works on the mind.", outside_platform: true}
+  I-020: {title: "Learn a subject with what it builds on", sentence: "Choosing a subject also loads the topics it needs, such as cognitive biases for propaganda.", infrastructures: [educational]}
+  I-021: {title: "Moshkelat: from a shared problem to a funded project", sentence: "People raise problems, see who shares them, and carry them to funded projects.", infrastructures: [collaborative-problem-solving, democratic], came_from: [I-047]}
   # 2023: from the author's repository os-digital-democracy-iran (project digital-democracy-iran-2023); recorded 2026-12-11
-  I-046: {title: "Charters written in the open", sentence: "A charter is written like open-source software: everyone sees each revision and who worked on it.", area: digital-democracy}
-  I-047: {title: "Public questions, answered in one place", sentence: "Questions and reasoned criticism that people post in public are collected and answered in one open place.", area: participation}
-  I-048: {title: "A wiki joined with Git, questions and discussions", sentence: "An open writing platform, like a wiki joined with Git, where each text has questions and discussions.", area: platform}
-  I-049: {title: "Every text at rising levels, down to children", sentence: "Each article comes at rising levels of difficulty, so that anyone, children included, can understand it.", area: education}
-  I-050: {title: "Trial zones for new technology", sentence: "A city tests a new technology for one year under relaxed rules; the law changes only after the effects are known.", area: civic-tech}
+  I-046: {title: "Charters written in the open", sentence: "A charter is written like open-source software: everyone sees each revision and who worked on it.", area: digital-democracy, infrastructures: [democratic]}
+  I-047: {title: "Public questions, answered in one place", sentence: "Questions and reasoned criticism that people post in public are collected and answered in one open place.", area: participation, infrastructures: [forum]}
+  I-048: {title: "A wiki joined with Git, questions and discussions", sentence: "An open writing platform, like a wiki joined with Git, where each text has questions and discussions.", area: platform, infrastructures: [software, forum]}
+  I-049: {title: "Every text at rising levels, down to children", sentence: "Each article comes at rising levels of difficulty, so that anyone, children included, can understand it.", area: education, infrastructures: [educational]}
+  I-050: {title: "Trial zones for new technology", sentence: "A city tests a new technology for one year under relaxed rules; the law changes only after the effects are known.", area: civic-tech, outside_platform: true}
+  I-008: {area: digital-democracy, infrastructures: [democratic], came_from: [I-046]}
+  I-011: {area: funding, infrastructures: [collaborative-problem-solving]}
+  I-031: {area: funding, infrastructures: [collaborative-problem-solving]}
+  I-032: {area: funding, infrastructures: [collaborative-problem-solving]}
+  I-042: {area: funding, infrastructures: [ai, software]}
+  I-043: {area: funding, infrastructures: [ai]}
+  I-045: {area: funding, infrastructures: [collaborative-problem-solving, democratic]}
+  I-015: {outside_platform: true}
+  I-026: {infrastructures: [software]}
+  I-027: {infrastructures: [collaborative-problem-solving, software]}
+  I-028: {infrastructures: [social]}
+  I-004: {infrastructures: [educational, software]}
+  I-029: {infrastructures: [collaborative-problem-solving, forum]}
+  I-030: {infrastructures: [software]}
+  I-006: {infrastructures: [educational]}
+  I-033: {infrastructures: [collaborative-problem-solving]}
+  I-009: {infrastructures: [social, democratic]}
+  I-034: {infrastructures: [educational]}
+  I-035: {infrastructures: [educational, social]}
+  I-036: {infrastructures: [forum]}
+  I-037: {infrastructures: [forum, social]}
+  I-038: {infrastructures: [collaborative-problem-solving, forum]}
+  I-039: {infrastructures: [democratic]}
+  I-040: {infrastructures: [software]}
+  I-041: {infrastructures: [collaborative-problem-solving]}
+  I-044: {infrastructures: [ai]}
+  I-022: {infrastructures: [ai]}
+  I-023: {infrastructures: [software]}
+  I-024: {infrastructures: [software, ai]}
+  I-025: {infrastructures: [collaborative-problem-solving, forum]}
   D-017: {title: "Every project in the open: proposal, deliverables, costs", sentence: "No project exists without a repository, a proposal and deliverables with a measure and a due date."}
   D-022: {title: "Explain from the basics, by narrated video", sentence: "Every reading path starts with what science is."}
