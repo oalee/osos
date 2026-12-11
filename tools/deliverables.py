@@ -114,6 +114,10 @@ def persons():
     return {i for i in ids if i}
 
 
+LOCAL_OPEN = "in the workbench on the author's computer (not on the public site)"   # a local address never goes into a public page
+def is_local(u): return "127.0.0.1" in u or "localhost" in u
+
+
 def public_name():
     return str((config().get("user") or {}).get("public_name") or "the author")
 
@@ -250,7 +254,7 @@ def render_table(items):
             L += ["", f":::{{admonition}} {i['id']}: {i['title']}", ":class: deliv-block", f":name: deliverable-{i['id']}", "",
                   f"**Status:** {status_text(i)}", "",
                   f"**Meets:** {meets_text(i)}", "", f"**Criterion:** {i['criterion']}", "",
-                  f"**Test it** (about {t['minutes']} minutes): {('[open](' + t['open'] + ')') if t['open'].startswith('http') else '`' + t['open'] + '`'}", ""]
+                  f"**Test it** (about {t['minutes']} minutes): {LOCAL_OPEN if is_local(t['open']) else ('[open](' + t['open'] + ')') if t['open'].startswith('http') else '`' + t['open'] + '`'}", ""]
             L += [f"{n}. {s}" for n, s in enumerate(t["steps"], 1)]
             if i["evidence"]:
                 L += ["", "**Evidence:** " + evidence_text(i["evidence"])]
@@ -291,6 +295,7 @@ def render_home_section(slug):
         o.append(f'<p><b>Meets:</b> {e(meets_text(i))}' + (f' <span class="muted">Due: {e(i["due"])}</span>' if i["due"] else "") + "</p>")
         if i["status"] in ("ready", "sent_back", "approved") and t:
             link = f'<a class="dtry" href="{e(t["open"])}">Test it</a>' if t["open"].startswith(("http", "/")) else f'<code>{e(t["open"])}</code>'
+            if is_local(t["open"]): link = LOCAL_OPEN
             o.append(f'<p><b>Test it</b> (about {t["minutes"]} minutes): {link}</p><ol>' + "".join(f"<li>{e(s)}</li>" for s in t["steps"]) + "</ol>")
             if i["evidence"]:
                 ev = evidence_text(i["evidence"]).replace("`", "")

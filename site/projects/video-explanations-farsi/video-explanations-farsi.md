@@ -91,7 +91,7 @@ All of this is local test work from 2026-12-10 and 2026-12-11, described in `vid
 
 **Criterion:** Every candidate voice has its licence read from the model card and a program check on the same script
 
-**Test it** (about 3 minutes): [open](http://127.0.0.1:8090/#try/O-017)
+**Test it** (about 3 minutes): in the workbench on the author's computer (not on the public site)
 
 1. Restart the workbench once (python3 dashboard/server.py) so it serves the audio; open the first screen (Now): the row 'Listen: pick the Farsi voice' is under Needs you
 2. Tap the row; press play on the three voices (each about 25 s, same text, shown in Persian under the player)
