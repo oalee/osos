@@ -8,6 +8,9 @@
 #        5 provenance, assets, /learn/ redirect   6 restart the preview.
 # FORGE_BASE: public base of the read-only Git record used in "history" links (default below).
 set -e
+# one build at a time: tools/build_version.sh takes the same lock (waits until the other one is done)
+OSOS_BUILD_LOCK="${OSOS_BUILD_LOCK:-$(cd "$(dirname "$0")" && pwd)/site/_build/build.lock}"
+if [ -z "$OSOS_LOCKED" ]; then mkdir -p "$(dirname "$OSOS_BUILD_LOCK")"; OSOS_LOCKED=1 exec flock "$OSOS_BUILD_LOCK" "$0" "$@"; fi
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 export FORGE_BASE="${FORGE_BASE:-https://ososcience.duckdns.org/git}"
 export SITE_URL="${SITE_URL:-https://ososcience.duckdns.org}"   # public origin (hreflang, sitemaps, cross-language links)

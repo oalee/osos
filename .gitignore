@@ -67,3 +67,4 @@ video/out/work/
 *.threads.jsonl
 dev/activity.json.lock
 site/messages/**/*.sim.yml
+site/_build/build.lock
