@@ -82,6 +82,19 @@ flowchart TB
   Bench -.shows.-> Queue
 ```
 
+**Lifecycle of a project (added 2026-12-11, spec `docs/PLAN-2026-12-11-DELIVERABLES.md`).** Each step is a versioned file in the project's own Git repository, so the history is public. Roles: proposer, funder, deliverer (a person or an AI agent, always named as such), verifier (a person), the public (consulted). One person may hold several roles; the record says which, and "delivered and approved by the same person" is shown (default, the author may override).
+
+| Step | Record |
+|---|---|
+| 1 Problem or requirement | `site/problems/<id>.yml`, graph records of kind problem, stories, goals |
+| 2 Proposal | `<slug>-proposal.md`, front matter `answers:` (at least one link to step 1), checked |
+| 3 Consultation | open at every step; blocks only if the proposal says `consultation.blocking: true` |
+| 4 Funding | `funding:` list in the proposal; public pledges, no payment processing |
+| 5 Delivery | `deliverables.yml`, status `building`, then `ready` with evidence and test steps |
+| 6 Verification | a person tries it (dashboard: Results, Test & approve) |
+| 7 Approve or changes requested | `approved`, or `sent_back` with a note, back to step 5 |
+| 8 Done | every deliverable approved; a person may set the project to `done` |
+
 - **Case and explanations** are the spine. Every other part is reached from a case or feeds one.
 - **Paper and reading** is depth: the same Markdown the editor writes, shown for reading. The thesis is presented in the explanation style now and transformed later.
 - **Writing** (editor) and **reading** share one file and one paragraph address; review marks never reach the public build.
