@@ -10,6 +10,28 @@ export function splitFront(text) {
   return m ? { front: m[0], body: text.slice(m[0].length) } : { front: '', body: text };
 }
 
+/** The Markdown serialiser escapes [ ] _ * ~ in text. Pandoc citations ([@key], [@a; @b], [-@key], @key) must come back as written,
+ *  or the paper changes (and a reviewer's save is refused). Undo the escapes inside citations only. */
+const KEY = String.raw`@(?=\w)(?:[\w]|[:.#$%&+?<>~/-](?=\w)|\\_)*`;
+const unesc = (x) => x.replace(/\\([_*~\[\]])/g, '$1');
+export function unescapeCitations(s) {
+  if (!s.includes('\\')) return s;
+  if (s.includes('`')) return s.split(/((`+)[^`]*?\2(?!`))/).map((x, i) => (i % 3 === 0 ? unescapeOne(x) : i % 3 === 1 ? x : '')).join('');
+  return unescapeOne(s);
+}
+function unescapeOne(s) {
+  let out = '', i = 0, m;
+  const open = /\\\[(?=-?@)/g;
+  while ((m = open.exec(s))) {
+    const close = s.indexOf('\\]', open.lastIndex);
+    if (close < 0 || /\n/.test(s.slice(open.lastIndex, close)) || close - open.lastIndex > 400) continue;
+    out += s.slice(i, m.index) + '[' + unesc(s.slice(open.lastIndex, close)) + ']';
+    i = open.lastIndex = close + 2;
+  }
+  out += s.slice(i);
+  return out.replace(new RegExp('(?<![\\w\\\\])' + KEY, 'g'), unesc);
+}
+
 const encAttr = (s) => encodeURIComponent(s);
 const INLINE = /(`+)[^`]*?\1(?!`)|\{[A-Za-z0-9:_.-]+\}(`+)[^`\n]+?\2(?!`)|\[\]\((?:<[^>\n]*>|[^)\s]*)\)|(?<![\\$])\$(?!\$)[^$\n]*[^$\s\\\n]\$(?!\d)|\[\^[^\]\s]+\]|\\\([^\n]*?\\\)/g;
 
@@ -112,8 +134,100 @@ function lcs(a, b) {
   return pairs;
 }
 
+/** Review markup only: comment/highlight/suggestion pieces (a piece may be half of a mark, the rest sits around existing text). */
+const MARKUP = /^(?:\{==|==\}|\{>>[\s\S]*?<<\}|\{\+\+[\s\S]*?\+\+\}|\{--|--\}|\{~~|~>[\s\S]*?~~\}|\{\+\+|\+\+\})+$/;
+
+/** A change that only ADDS text (a comment or suggestion mark around words): put the added pieces into S at the matching places,
+ *  so the block's own prefix (`#####`, `1.  `, extra spaces) and everything else stays as written. null when it does not apply. */
+function patchInsertions(S, nOld0, nNew0) {
+  // emphasis marks may move when a mark splits a run (*a [b](u)*  ->  *a* [*b*](u)): leave all of them to S, compare the rest
+  const nOld = nOld0.replace(/\*/g, ''), nNew = nNew0.replace(/\*/g, '');
+  const n = nOld.length;
+  if (!n || S.length > 60000 || nNew.length > 60000) return null;
+  const OPT = /[\\\s\u00a0*_]/;   // what the serialiser adds or drops: escapes, spacing, emphasis marks
+  const sPos = new Array(n).fill(-1);
+  if (S.length * n <= 4e6) lcs(S, nOld).forEach(([i, j]) => (sPos[j] = i));
+  else {   // long block: walk both texts once (S may have extra characters; nOld may lack some escapes)
+    let i = 0, j = 0;
+    while (j < n && i < S.length) { if (S[i] === nOld[j]) sPos[j++] = i++; else if (OPT.test(nOld[j])) j++; else i++; }
+  }
+  for (let j = 0; j < n; j++) if (sPos[j] < 0 && !OPT.test(nOld[j])) return null;   // only escapes, spacing and emphasis marks may be missing from S
+  if (sPos.every((x) => x < 0)) return null;
+  const b = lcs(nOld, nNew); if (b.length !== n) return null;        // nNew is not nOld plus added text
+  const nPos = new Array(n); b.forEach(([i, j]) => (nPos[i] = j));
+  const nextS = (k) => { while (k < n && sPos[k] < 0) k++; return k < n ? sPos[k] : S.length; };
+  const prevS = (k) => { while (k >= 0 && sPos[k] < 0) k--; return k >= 0 ? sPos[k] + 1 : 0; };
+  const at = new Map();   // position in S -> text to insert there (in order)
+  let marks = 0;
+  for (let k = 0; k <= n; k++) {
+    const from = k === 0 ? 0 : nPos[k - 1] + 1, to = k === n ? nNew.length : nPos[k];
+    if (to <= from) continue;
+    const text = nNew.slice(from, to);
+    if (!MARKUP.test(text)) return null;   // an author's own typing (a star, a word): the normal path writes it
+    marks++;
+    const pos = k === 0 ? nextS(0) : k === n ? prevS(n - 1) : text[0] === '{' ? nextS(k) : prevS(k - 1);
+    at.set(pos, (at.get(pos) || '') + text);
+  }
+  if (!marks) return null;   // nothing but review markup counts as an insertion
+  let out = '';
+  for (let i = 0; i <= S.length; i++) { if (at.has(i)) out += at.get(i); if (i < S.length) out += S[i]; }
+  const cnt = (t, x) => t.split(x).length - 1;   // a serialiser slip can lose half of a mark: then do not patch
+  for (const [o, c] of [['{==', '==}'], ['{++', '++}'], ['{--', '--}'], ['{~~', '~~}']]) if (cnt(out, o) - cnt(S, o) !== cnt(out, c) - cnt(S, c)) return null;
+  return out;
+}
+
+/** The opposite: a change that only REMOVES review markup (a resolved comment). Take just those comments out of S
+ *  ({==text==}{>>id<<} becomes text; the rest stays byte for byte). The serialiser may put a mark elsewhere than the source has it,
+ *  so the comment is found in S by its own text, not by position. null when it does not apply. */
+function patchRemovals(S, nOld0, nNew0) {
+  const nOld = nOld0.replace(/\*/g, ''), nNew = nNew0.replace(/\*/g, '');
+  const n = nOld.length;
+  if (!n || nNew.length >= n || S.length > 2e6) return null;
+  const b = lcs(nOld, nNew);   // lcs trims the common prefix and suffix first: cheap for one removed mark
+  if (b.length !== nNew.length) return null;   // nNew is not nOld minus something
+  const kept = new Array(n).fill(false); b.forEach(([i]) => (kept[i] = true));
+  const notes = [];   // the {>>...<<} pieces that went away
+  let any = false;
+  for (let j = 0; j < n;) {
+    if (kept[j]) { j++; continue; }
+    let e = j; while (e < n && !kept[e]) e++;
+    const run = nOld.slice(j, e);
+    if (!/^(?:\{==|==\}|\{>>[\s\S]*?<<\})+$/.test(run)) return null;   // only comment marks are removed here; suggestions are accepted or rejected by the normal path
+    for (const m of run.matchAll(/\{>>[\s\S]*?<<\}/g)) notes.push(m[0]);
+    any = true; j = e;
+  }
+  if (!any || !notes.length) return null;
+  let out = S;
+  for (const note of notes) {
+    const at = out.indexOf(note); if (at < 0) return null;
+    let a = at, z = at + note.length;
+    // the group of notes that follows one ==}  (==}{>>c1<<}{>>c2<<})
+    let g0 = at; while (g0 >= 3 && out.startsWith('<<}', g0 - 3)) { const k0 = out.lastIndexOf('{>>', g0 - 1); if (k0 < 0) break; g0 = k0; }
+    const closes = out.slice(0, g0).endsWith('==}');
+    let g1 = z; while (out.startsWith('{>>', g1)) { const k = out.indexOf('<<}', g1); if (k < 0) break; g1 = k + 3; }
+    const others = (out.slice(g0, g1).split('{>>').length - 1) - 1;
+    if (others > 0 || !closes) { out = out.slice(0, a) + out.slice(z); continue; }   // other notes stay on the mark, or a bare note
+    // remove ==} + the group, and the matching {==
+    const closeAt = g0 - 3;
+    let depth = 1, k = closeAt;
+    while (k > 0 && depth > 0) { k--; if (out.startsWith('==}', k)) depth++; else if (out.startsWith('{==', k)) depth--; }
+    if (depth !== 0) return null;
+    let inner = out.slice(k + 3, closeAt);
+    const ls = out.lastIndexOf('\n', k - 1) + 1;
+    if (/^[ \t>]*$/.test(out.slice(ls, k))) {   // the text now opens the line: a bare "1. " or "- " there would turn into a list, as it did before the mark was added
+      const m = /^(\d+)([.)]\s)/.exec(inner); if (m) inner = m[1] + '\\' + inner.slice(m[1].length); else if (/^[-+#]+\s/.test(inner)) inner = '\\' + inner;
+    }
+    out = out.slice(0, k) + inner + out.slice(g1);
+  }
+  const cnt = (t, x) => t.split(x).length - 1;
+  if (cnt(out, '{==') !== cnt(out, '==}')) return null;
+  return out;
+}
+
 /** Apply the change N_old -> N_new to the original source block S, when S differs only by normalisation. */
 export function patchBlock(S, nOld, nNew) {
+  const ins = patchInsertions(S, nOld, nNew); if (ins !== null) return ins;
+  const rem = patchRemovals(S, nOld, nNew); if (rem !== null) return rem;
   if (S === nOld) return nNew;
   let p = 0; while (p < nOld.length && p < nNew.length && nOld[p] === nNew[p]) p++;
   let s = 0; while (s < nOld.length - p && s < nNew.length - p && nOld[nOld.length - 1 - s] === nNew[nNew.length - 1 - s]) s++;

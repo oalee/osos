@@ -94,7 +94,7 @@ async function write(d, outside = false) {
         const [p, s] = prefixSuffix(text, r.text);
         d.ydoc.transact(() => { d.ytext.delete(p, text.length - p - s); d.ytext.insert(p, r.text.slice(p, r.text.length - s)); }, 'external');
         d.base = { text: r.text, version: r.version };
-        const who = r.by ? `Changed by ${r.by}.` : 'Changed outside the editor (for example by a script or a Git pull).';
+        const who = r.by ? `Changed by ${r.by}.` : 'Changed outside the editor.';
         broadcastJson(d, { type: 'banner', text: r.conflict ? 'Your text and a change made outside the editor overlapped; both were kept. Please read it through.' : who });
       } else { d.again = true; }   // typing went on meanwhile: keep the old base, the next write merges again
     } else d.base = { text, version: r.version };

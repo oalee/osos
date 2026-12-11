@@ -236,21 +236,43 @@ span.raw-i code.raw-i { font: .85em ui-monospace, Menlo, Consolas, monospace; ba
   .margin { display: none; }
   #preview-scroll .doc-wrap { padding-right: 0; }
 }
-/* phone */
+/* phone: one row (file name, people, view, More); the rest is under More */
+#btn-more { display: none; }
+#tip { display: none; }
 @media (max-width: 699px) {
-  #top { flex-wrap: wrap; gap: 6px; padding: 6px 10px; }
-  .reviewer #top { flex-wrap: nowrap; }
-  #title { flex: 1 1 0; min-width: 0; overflow: hidden; }
-  #title-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #btn-sheet { padding: 5px 10px; }
-  #title-path { display: none; }
-  .who-am-i { display: none; }
-  #btn-theme { display: none; }
-  #top .grow { display: none; }
-  #view-switch { order: 5; }
-  #view-switch button { padding: 5px 10px; }
-  #toolbar { padding: 4px 8px; overflow-x: auto; flex-wrap: nowrap; min-height: 40px; }
+  #top { flex-wrap: nowrap; gap: 8px; padding: 5px 10px; min-height: 46px; }
+  #btn-files, #btn-sheet, #btn-guest, #btn-version, #btn-history, #btn-theme, #top .grow, #title-path, .who-am-i { display: none; }
+  #title { flex: 1 1 0; min-width: 0; order: 1; cursor: pointer; }
+  #title-name { font-size: 14px; line-height: 1.25; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .reviewer #title { cursor: default; }
+  #people { order: 2; flex: none; }
+  #view-switch { order: 3; flex: none; }
+  #view-switch button { padding: 6px 8px; font-size: 13px; }
+  #btn-more { display: inline-block; order: 4; flex: none; padding: 6px 12px; position: relative; }
+  #btn-more .badge { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); font-size: 12px; line-height: 18px; text-align: center; }
+  #btn-more .badge[hidden] { display: none; }
+  #osos-bar .bar-project { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  #tip { display: flex; align-items: center; gap: 8px; padding: 4px 10px; font-size: 13px; color: var(--muted); background: var(--panel2); border-bottom: 1px solid var(--line); }
+  #tip[hidden], #banner.on + #tip { display: none; }
+  #tip span { flex: 1; min-width: 0; }
+  #tip .x { border: 0; background: transparent; color: var(--muted); font-size: 18px; line-height: 1; padding: 0 4px; }
+  #banner.on.one { display: flex; align-items: center; gap: 6px; padding: 3px 10px; font-size: 13px; }
+  #banner .bt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #banner .bt.open { white-space: normal; }
+  #banner .btn.small { padding: 2px 8px; font-size: 13px; }
+  .chip { display: none !important; }
+  #btn-resolved { display: none; }
+  /* the comment and formatting strip: only while the text is touched, above the keyboard; suggest buttons only while words are selected */
+  #toolbar { display: none; position: fixed; left: 0; right: 0; bottom: var(--kb, 0px); z-index: 44; padding: 4px 8px; overflow-x: auto; flex-wrap: nowrap; min-height: 48px; border-top: 1px solid var(--line); border-bottom: 0; box-shadow: 0 -4px 14px rgba(0,0,0,.12); }
+  body.ed-focus #toolbar:not(:empty) { display: flex; }
+  #toolbar .tb { min-height: 40px; white-space: nowrap; }
+  #toolbar .tb.sg { display: none; }
+  body.sel-on #toolbar .tb.sg { display: inline-block; }
   #toolbar .hint, #toolbar .seg { display: none; }
+  #cm .cm-gutters { display: none; }
+  .reviewer #pane-rich.suggesting .rich-doc { box-shadow: none; }
+  body.ed-focus .scroll, body.ed-focus #cm .cm-scroller { padding-bottom: 56px; }
+  #status-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #revbar { padding: 5px 10px; }
   .page { padding: 18px 16px; font-size: 16px; border-radius: 0; border-left: 0; border-right: 0; }
   .doc-wrap { margin: 0 auto; }
@@ -302,3 +324,11 @@ span.raw-i:has(.xref) { white-space: normal; }
 #see-site { position: fixed; z-index: 40; font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--accent); text-decoration: none; box-shadow: var(--shadow); cursor: pointer; }
 #see-site:hover { border-color: var(--accent); }
 @media (max-width: 760px) { #osos-bar { padding: 3px 10px; gap: 6px; } #bar-paper { display: none; } #osos-bar .who-am-i { margin-left: auto; max-width: 48vw; overflow: hidden; text-overflow: ellipsis; } .bar-project { flex: 0 1 auto; } }
+
+/* the More sheet (a phone shows it from the bottom) */
+.modal.more { display: grid; gap: 6px; padding: 12px; }
+.more-row { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; min-height: 48px; padding: 8px 14px; text-align: left; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); cursor: pointer; font-size: 16px; }
+.more-row .sub { font-size: 12.5px; color: var(--muted); }
+.more-row:disabled { opacity: .5; }
+.more-row.close { align-items: center; justify-content: center; border-color: transparent; color: var(--muted); }
+@media (max-width: 699px) { .overlay:has(.modal.more) { align-items: flex-end; } .modal.more { width: 100%; max-height: 80vh; border-radius: 16px 16px 0 0; border-bottom: 0; } }

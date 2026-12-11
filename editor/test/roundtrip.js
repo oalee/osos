@@ -1,11 +1,13 @@
 // Opens every file of the first root in the Rich view: untouched text must come back byte-identical,
 // and one changed word must change exactly one line.
 const { chromium } = require('playwright');
+// Runs on the SCRATCH service (python3 editor/test/live/run-stage1.py FILE): the author invite from /out/urls.json, else http://127.0.0.1:8230/. Never the real editor.
+const START = (() => { try { return require('/out/urls.json').author; } catch { return process.env.BASE || 'http://127.0.0.1:8230/'; } })();
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
   p.on('pageerror', (e) => console.log('PAGEERROR', e.message));
-  await p.addInitScript(() => localStorage.setItem('osos-editor-name', 'Tester'));
-  await p.goto('http://127.0.0.1:8130/');
+  await p.addInitScript(() => { localStorage.setItem('osos-editor-name', 'Tester'); localStorage.setItem('osos-editor-view', 'rich'); });   // pinned: a first visit lands in Source
+  await p.goto(START);
   const files = await p.evaluate(() => fetch('/api/files').then((r) => r.json()).then((j) => j.files.map((f) => f.id)));
   let bad = 0;
   for (const id of files) {

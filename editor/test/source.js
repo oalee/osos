@@ -8,7 +8,7 @@ const U = require('/out/urls.json');
 let failed = 0; const check = (n, ok, x = '') => { console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  ' + x : '')); if (!ok) failed++; };
 (async () => {
   const b = await chromium.launch();
-  const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); const a = await c.newPage();
+  const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); await c.addInitScript(() => { try { localStorage.setItem('osos-editor-view', 'rich'); } catch (e) {} }); const a = await c.newPage();   // pinned: the test switches to Source itself
   a.on('pageerror', (e) => { console.log('PAGEERROR', e.message); failed++; });
   await a.goto(U.author); await a.waitForSelector('.rich-doc p');
   await a.click('#view-switch [data-view=source]'); await a.waitForSelector('#cm .cm-content');

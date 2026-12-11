@@ -143,7 +143,7 @@ async function autosave(opts = {}) {
       S.offline = false;
     } catch (e) {
       if (e.status === 409) { S.dirty = true; showConflict(text, e.data); status('Waiting for you: your change overlaps with someone else\'s'); }
-      else if (e.status === 403 || e.status === 401 || e.status === 413) { S.refused = true; status('Not saved: ' + e.message); toast(e.message, 'err'); if (e.status === 401) location.reload(); }
+      else if (e.status === 403 || e.status === 401 || e.status === 413) { S.refused = true; if (!S.quiet) { status('Not saved: ' + e.message); toast(e.message, 'err'); } if (e.status === 401) location.reload(); }
       else if (e.status === 429) { status('Saving slowly: too many changes in a minute'); setTimeout(() => scheduleSave(), 5000); }
       else { S.offline = true; status('Offline: your changes are kept and will be sent'); setTimeout(() => scheduleSave(), 5000); }
     } finally { S.saving = null; if (S.again) { S.again = false; scheduleSave(200); } }
@@ -175,8 +175,8 @@ function restoreCursor(c) {
   } catch { /* leave the cursor where it is */ }
 }
 function banner(text, sticky) {
-  const b = $('#banner'); b.replaceChildren(el('span', {}, text), ' ', el('button', { class: 'btn small ghost', onclick: () => (b.className = '') }, 'Dismiss'));
-  b.className = 'on'; clearTimeout(banner.t); if (!sticky) banner.t = setTimeout(() => (b.className = ''), 20000);
+  const b = $('#banner'); b.replaceChildren(el('span', { class: 'bt', onclick: (e) => e.currentTarget.classList.toggle('open') }, text), ' ', el('button', { class: 'btn small ghost', onclick: () => (b.className = '') }, 'Dismiss'));
+  b.className = 'on one'; clearTimeout(banner.t); if (!sticky) banner.t = setTimeout(() => (b.className = ''), 20000);
 }
 
 function showConflict(mine, data) {
@@ -298,7 +298,16 @@ async function sendDraft(text) {
       if (!t2) return toast('The text moved. Select it again.', 'warn');
       source.silent = false; source.replace(t2, source.view.state.selection.main.head);
     }
-    await flushSave();
+    S.refused = false; S.quiet = true;
+    try { await flushSave(); } finally { S.quiet = false; }
+    if (S.refused) {   // the server did not take the text with the mark: load its text again (the editor's copy is out of step), keep the place, say it once
+      clearTimeout(saveTimer); S.refused = false;
+      try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); adopt(f.text, f.version); } catch { /* keep what is shown */ }
+      if (!WIDE()) S.sheet = false;   // the sheet would cover the bar: give the phone its toolbar back
+      renderMargin();
+      status('Not sent. Select a shorter piece and try again.');
+      return;
+    }
     await act({ action: 'new', tid: d.id, quote: d.quote, before: d.before, after: d.after, text });
     await act({ action: 'flush' });
     status('Comment sent');
@@ -308,7 +317,15 @@ async function sendDraft(text) {
 // resolve / reopen / accept / reject
 async function resolveThread(tid, it) {
   removeMark(tid, it);
-  await flushSave();
+  S.refused = false; S.quiet = true;
+  try { await flushSave(); } finally { S.quiet = false; }
+  if (S.refused) {   // the server did not take the text without the mark: the thread stays open, the editor shows the server's text again
+    clearTimeout(saveTimer); S.refused = false;
+    try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); adopt(f.text, f.version); } catch { /* keep what is shown */ }
+    renderMargin();
+    status('Not resolved. The comment stays open.');
+    return;
+  }
   await act({ action: 'resolve', tid });
   toast('Comment resolved. It stays under Resolved.', 'ok', { label: 'Undo', fn: () => reopenThread(tid) });
 }
@@ -444,6 +461,7 @@ function renderMargin() {
   const n = entries.filter((e) => !e.draft).length;
   $('#btn-sheet').textContent = 'Comments' + (n ? ` (${n})` : '');
   $('#btn-sheet').hidden = WIDE();
+  S.openCount = n; const bd = $('#btn-more .badge'); if (bd) { bd.textContent = n || ''; bd.hidden = !n; }
 }
 window.addEventListener('resize', () => { queueMargin(); updateChip(); });
 document.addEventListener('load', () => queueMargin(), true);
@@ -472,7 +490,24 @@ function refreshPreview() {
 })();
 
 // selection chip: select, one click, type
+/** On a phone the formatting and comment buttons sit in a strip that shows only while the text is being touched; the suggest buttons only while words are selected. */
+function phoneBar() {
+  let focus = false, sel = false;
+  try {
+    if (S.id && ['rich', 'source'].includes(S.view) && !$('#pane-history').classList.contains('on')) {
+      if (S.view === 'rich') { focus = rich.editor.isFocused; sel = focus && !rich.editor.state.selection.empty; }
+      else { focus = source.view.hasFocus; const s = source.selection(); sel = focus && s.from !== s.to; }
+    }
+  } catch { /* leave as is */ }
+  document.body.classList.toggle('ed-focus', focus && !S.draft); document.body.classList.toggle('sel-on', sel);
+}
+document.addEventListener('focusout', () => setTimeout(() => updateChip(), 250));
+if (window.visualViewport) {   // keep the strip above the on-screen keyboard
+  const kb = () => { const v = window.visualViewport; document.documentElement.style.setProperty('--kb', Math.max(0, window.innerHeight - v.height - v.offsetTop) + 'px'); };
+  window.visualViewport.addEventListener('resize', kb); window.visualViewport.addEventListener('scroll', kb);
+}
 function updateChip() {
+  phoneBar();
   const chip = $('#chip');
   if (!S.id || S.draft || !['rich', 'source'].includes(S.view) || $('#pane-history').classList.contains('on')) { chip.classList.remove('on'); return; }
   let c = null;
@@ -491,7 +526,7 @@ document.addEventListener('keydown', (e) => { if (e.ctrlKey && e.altKey && e.key
 
 // ---- revbar: since line, counts, resolved list, accept all ---------------------------------------------------
 function renderRevbar() {
-  const bar = $('#revbar'); bar.replaceChildren();
+  const bar = $('#revbar'); bar.replaceChildren(); renderTip();
   if (!S.id) { bar.className = ''; return; }
   bar.className = 'on';
   const left = el('div', { class: 'since' });
@@ -512,6 +547,8 @@ function renderRevbar() {
   if (!S.reviewer && sugg > 0) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted') }, `Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, 'Reject all'));
   const resolved = all.filter((t) => t.status === 'resolved'), lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
   bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, `Resolved (${resolved.length})` + (lost.length ? ` · Text changed (${lost.length})` : '')));
+  if (PHONE() && !left.childNodes.length && !(!S.reviewer && sugg > 0)) bar.className = '';   // nothing to show: the Resolved list is under More
+  S.resolvedLabel = `Resolved (${resolved.length})` + (lost.length ? ` · Text changed (${lost.length})` : '');
   renderPanel();
   document.title = (S.highlight.length || (sn && sn.ids && !S.sinceDismissed) ? `(${(sn && sn.ids ? sn.ids.length : 0)}) ` : '') + 'OSOS Writing';
 }
@@ -642,9 +679,9 @@ function buildToolbar() {
       composer({ title: ask.title, placeholder: ask.ph, submit: (t) => apply(t) });
     };
     tb.append(commentBtn,
-      btn('Suggest deletion', 'Mark the selected text for deletion', () => { const { from, to } = cmSel(); if (from === to) return toast('Select the text to delete first.'); act2('delete'); }),
-      btn('Suggest replacement', 'Propose new wording for the selected text', () => act2('replace', { title: 'Suggest replacement', ph: 'The new wording' })),
-      btn('Suggest insertion', 'Propose text to add at the cursor', () => act2('insert', { title: 'Suggest an addition', ph: 'The text to add' })),
+      btn('Suggest deletion', 'Mark the selected text for deletion', () => { const { from, to } = cmSel(); if (from === to) return toast('Select the text to delete first.'); act2('delete'); }, 'sg'),
+      btn('Suggest replacement', 'Propose new wording for the selected text', () => act2('replace', { title: 'Suggest replacement', ph: 'The new wording' }), 'sg'),
+      btn('Suggest insertion', 'Propose text to add at the cursor', () => act2('insert', { title: 'Suggest an addition', ph: 'The text to add' }), 'sg'),
       el('span', { class: 'grow' }),
       el('span', { class: 'hint' }, 'Comments and suggestions are written into the file as CriticMarkup.'));
   }
@@ -716,7 +753,7 @@ function renderBar() {
   $('#proj-name').textContent = p.title;
   const bp = $('#bar-project'); bp.textContent = p.title;
   for (const a of [bp, $('#bar-osos')]) if (!SITE) a.removeAttribute('href');
-  if (SITE) { $('#bar-osos').href = SITE + '/'; if (p.home) bp.href = p.home; }
+  if (SITE) { $('#bar-osos').href = SITE + '/'; const home = p.home || (p.slug ? `${SITE}/projects/${p.slug}/` : null); if (home) bp.href = home; else bp.removeAttribute('href'); }
   const pa = $('#bar-paper'); pa.hidden = !(SITE && p.slug); if (!pa.hidden) pa.href = `${SITE}/en/case/${p.slug}/`;
   const pick = $('#root-pick'); pick.hidden = (S.roots || []).length < 2;
   if (!pick.hidden) pick.replaceChildren(...S.roots.map((r) => el('option', { value: r, selected: r === S.root }, projectOf(r).title)));
@@ -771,7 +808,7 @@ async function openFile(id) {
     // first visit (no view chosen yet): an author lands in Source when live typing works for this document (typing together only works there); otherwise Rich text
     if (S.landAuto && !S.reviewer && S.view === 'rich' && await startLive(id)) { S.landAuto = false; enterView('source'); status('Live: changes are shared as you type and saved without a button'); }
     else if (S.view === 'source' && await startLive(id)) { enterView(S.view); status('Live: changes are shared as you type and saved without a button'); }
-    if (f.uncommitted && !S.reviewer) toast('This file already had changes in Git that are not committed. They are included in the next save.', 'warn');
+    if (f.uncommitted && !S.reviewer) { if (PHONE()) banner('Earlier edits are saved along with yours.'); else toast('This file already had changes in Git that are not committed. They are included in the next save.', 'warn'); }
     renderFiles(); renderRevbar();
     const h = location.hash.match(/p=(\d+)/);   // read the paragraph before the address is rewritten
     const qm = location.hash.match(/[&]q=([^&]*)/);
@@ -902,6 +939,29 @@ async function restore(c) {
 $('#btn-history').addEventListener('click', openHistory);
 
 
+// ---- phone: the "More" sheet, the one-line tip, the file name that opens Files ---------------------------------------
+function openMore() {
+  const row = (label, fn, { sub, disabled } = {}) => el('button', { class: 'more-row', disabled: disabled || null, onclick: () => { closeModal(); setTimeout(fn, 0); } }, el('span', {}, label), sub ? el('span', { class: 'sub' }, sub) : null);
+  const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
+  const rows = [row('Comments' + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: 'Read and answer', disabled: !S.id }),
+    row(S.resolvedLabel || 'Resolved (0)', () => { S.panel = true; renderPanel(); }, { disabled: !S.id })];
+  if (!S.reviewer) rows.push(row('History', () => $('#btn-history').click(), { sub: 'Earlier versions of this file', disabled: $('#btn-history').disabled }),
+    row('Save version', () => $('#btn-version').click(), { sub: 'Give this moment a name', disabled: !S.id }));
+  if (!$('#btn-guest').hidden) rows.push(row('Invite a guest', () => $('#btn-guest').click(), { sub: 'A link for one more person' }));
+  rows.push(row(dark ? 'Light colours' : 'Dark colours', () => $('#btn-theme').click()));
+  showModal(el('div', { class: 'modal more', role: 'dialog', 'aria-label': 'More' }, ...rows, el('button', { class: 'more-row close', onclick: closeModal }, 'Close')));
+}
+$('#btn-more').addEventListener('click', openMore);
+$('#title').addEventListener('click', () => { if (PHONE() && !(S.reviewer && S.files.length <= 1)) document.body.classList.toggle('nofiles'); });
+/** One line of help under the bar, until the first comment is sent or the person closes it. */
+function renderTip() {
+  const t = $('#tip'); let gone = false; try { gone = localStorage.getItem('osos-editor-tip') === '1'; } catch {}
+  const show = PHONE() && S.id && !gone && !S.draft && !Object.values(S.threads).some((x) => S.me && x.uid === S.me.id);
+  t.hidden = !show; if (!show) return;
+  t.replaceChildren(el('span', {}, 'Select a sentence, then tap Comment.'), el('button', { class: 'x', 'aria-label': 'Hide this tip', onclick: () => { try { localStorage.setItem('osos-editor-tip', '1'); } catch {} renderTip(); } }, '\u00d7'));
+}
+window.matchMedia('(max-width: 699px)').addEventListener('change', () => { renderRevbar(); renderTip(); updateChip(); });
+
 // ---- theme, start -----------------------------------------------------------------------------------------
 function applyTheme(t) { document.documentElement.dataset.theme = t; $('#btn-theme').textContent = t === 'dark' ? 'Light' : 'Dark'; }
 $('#btn-theme').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('osos-editor-theme', t); applyTheme(t); });
@@ -935,7 +995,9 @@ async function start() {
   if (PHONE()) document.body.classList.add('nofiles');
   setName();
   if (S.reviewer) { $('#btn-version').hidden = true; $('#btn-history').hidden = true; }
-  $('#btn-guest').hidden = S.reviewer;
+  $('#btn-guest').hidden = S.reviewer || !!S.me.guest;
+  $('#btn-more').replaceChildren('More', el('span', { class: 'badge', hidden: true }));
+  // (the More button is shown by the style sheet on a phone only)
   document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === S.view));
   await loadFiles();
   if (S.reviewer && S.files.length <= 1) document.body.classList.add('nofiles');
@@ -944,6 +1006,7 @@ async function start() {
   const target = S.files.some((f) => f.id === h) ? h : (S.me.start && S.files.some((f) => f.id === S.me.start) ? S.me.start : null);
   if (target) openFile(target);
   else if (S.reviewer && S.files.length === 1) openFile(S.files[0].id);
+  else document.body.classList.remove('nofiles');   // no file to open: on a phone show the list instead of an empty page
 }
 start().catch((e) => toast(e.message, 'err'));
 document.addEventListener('selectionchange', cursorTick);
