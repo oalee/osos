@@ -10,6 +10,12 @@ GET  /say?invite=TOKEN   {"ok": true, "invite": {pseudonym, field, question}} fo
 POST /say with project "reply": a reply on a record, ONLY with a valid invite token: {project:"reply", part:"<scope>/<id>", kind: wrong|missing|agree,
                          text, proposed?, version?, invite}. No valid invite: 403 and nothing is stored. kind "undo" (part = message id) takes
                          the guest's own waiting reply back out of the queue.
+POST /say with project "open": writing that is open to everyone, no invite (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8): {project:"open",
+                         part:"<record id>", kind: comment|idea|feature|topic|offer, text, title? (idea, feature), link?: answers|relates-to, pen?}. "pen" is a random
+                         token the reader's browser keeps; the public name is derived from it ("Quiet Heron 4821"), so one reader keeps one name
+                         with no account. The answer gives id, pseudonym and pen. kind "undo" (part = message id, same pen) takes it back.
+                         Only when site/chipin.yml open_writing says so for this site (--site preview|live); else 403 and nothing is stored.
+GET  /say?mine=PEN       {"ok": true, "open": bool, "waiting": [{id, part, kind, title}]}: what this reader sent that still waits for review.
 Binds to 127.0.0.1 only; the site's Caddy would forward /say here once the author has said yes (not yet).
 
 PRIVACY: messages wait in a private queue file OUTSIDE every Git repository (chmod 600). Nothing is published until the
@@ -26,6 +32,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 PENDING = "/home/al/claude/osos-say/pending.jsonl"
 INVITES = None            # private invites file (tools/chipin.py); default: invites.json next to the queue
 REPLY_KINDS = {"wrong", "missing", "agree"}
+OPEN_KINDS = {"comment", "idea", "feature", "topic", "offer"}
+OPEN_TITLED = {"idea", "feature", "topic"}
+OPEN_LINKS = {"answers", "relates-to", "branch"}
+OPEN_PART = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$")
+PEN = re.compile(r"^[A-Za-z0-9_-]{16,80}$")
+SITE = "live"             # which switch of site/chipin.yml open_writing this server obeys (--site)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REC = re.compile(r"^[a-z0-9][a-z0-9-]{0,59}/[A-Za-z0-9][A-Za-z0-9._-]{0,59}$")
 KINDS = {"remark", "wrong", "build"}
 PROBLEM_KINDS = {"metoo", "view", "buildon", "newproblem"}   # project "problems": part = problem id (or "new"), optional target = proposal slug, title for a new problem
@@ -35,6 +48,67 @@ SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,59}$")
 PART = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._#:-]{0,59}$")
 HITS = collections.defaultdict(collections.deque)   # address -> times; memory only
 LOCK = threading.Lock()
+
+
+def open_on():
+    """is writing open to everyone on this site? Read from site/chipin.yml at each request, so the switch needs no restart."""
+    try:
+        txt = open(os.path.join(ROOT, "site", "chipin.yml"), encoding="utf-8").read()
+    except OSError:
+        return False
+    m = re.search(r"^open_writing:\s*\{([^}]*)\}", txt, re.M)
+    return bool(m and re.search(r"\b%s:\s*true\b" % re.escape(SITE), m.group(1)))
+
+
+def pen_name(pen):
+    """the public name of a pen: two words and four digits from its hash; the pen itself is never stored"""
+    sys.path.insert(0, os.path.join(ROOT, "editor"))
+    import pseudonym                                  # only its word lists
+    h = hashlib.sha256(("name:" + pen).encode()).digest()
+    return "%s %s %04d" % (pseudonym.ADJ[h[0] % len(pseudonym.ADJ)], pseudonym.ANIMAL[h[1] % len(pseudonym.ANIMAL)], int.from_bytes(h[2:4], "big") % 10000)
+
+
+def waiting_of(pen_hash):
+    out = []
+    try:
+        for line in open(PENDING, encoding="utf-8"):
+            try:
+                m = json.loads(line)
+            except ValueError:
+                continue
+            if m.get("project") == "open" and m.get("pen") == pen_hash:
+                out.append({"id": m.get("id"), "part": m.get("part"), "kind": m.get("kind"), "title": m.get("title", ""), "text": m.get("text", "")[:200]})
+    except OSError:
+        pass
+    return out[-50:]
+
+
+def take_back_open(mid, pen_hash):
+    lock = open(PENDING + ".lock", "a")
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    try:
+        try:
+            rows = [l for l in open(PENDING, encoding="utf-8") if l.strip()]
+        except OSError:
+            return False
+        keep = []
+        for l in rows:
+            try:
+                m = json.loads(l)
+            except ValueError:
+                keep.append(l); continue
+            if not (m.get("id") == mid and m.get("pen") == pen_hash and m.get("project") == "open"):
+                keep.append(l)
+        if len(keep) == len(rows):
+            return False
+        tmp = PENDING + ".tmp"
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.writelines(keep)
+        os.replace(tmp, PENDING)
+        return True
+    finally:
+        fcntl.flock(lock, fcntl.LOCK_UN); lock.close()
 
 
 def token_hash(tok):
@@ -155,7 +229,10 @@ class H(BaseHTTPRequestHandler):
             if inv:
                 return self.send(200, {"ok": True, "invite": {"pseudonym": inv.get("pseudonym", ""), "field": inv.get("field", ""), "profile": inv.get("profile", ""),
                                                               "question": inv.get("question") or {}, "id": inv.get("id", "")}})
-            return self.send(200, {"ok": True})
+            mm = re.search(r"(?:^|&)mine=([A-Za-z0-9_-]{16,80})(?:&|$)", q)
+            if mm and not limited("g" + self.addr(), 60):
+                return self.send(200, {"ok": True, "open": open_on(), "name": pen_name(mm.group(1)), "waiting": waiting_of(token_hash(mm.group(1)))})
+            return self.send(200, {"ok": True, "open": open_on()})
         self.send(404, {"error": "not found"})
 
     def do_POST(self):
@@ -180,7 +257,9 @@ class H(BaseHTTPRequestHandler):
             return self.send(200, {"ok": True, "time": now.strftime("%H:%M")})
         project, part, kind = (clean(d.get(k, ""), 60) for k in ("project", "part", "kind"))
         if project == "reply":
-            return self.reply(d, part, kind, now)
+            return self.reply(d, clean(d.get("part", ""), 60), kind, now)
+        if project == "open":
+            return self.open(d, clean(d.get("part", ""), 120), kind, now)
         text, name = clean(d.get("text", ""), MAX_TEXT), clean(d.get("name", ""), MAX_NAME)
         problem = project == "problems"
         if not SLUG.match(project) or not PART.match(part) or kind not in (PROBLEM_KINDS if problem else KINDS):
@@ -230,19 +309,49 @@ class H(BaseHTTPRequestHandler):
             return self.send(503, {"error": "The box is full for now. Please try again later."})
         self.send(200, {"ok": True, "time": now.strftime("%H:%M"), "id": msg["id"], "pseudonym": msg["pseudonym"]})
 
+    def open(self, d, part, kind, now):
+        if not open_on():
+            return self.send(403, {"error": "Writing is not open yet."})
+        pen = clean(d.get("pen", ""), 80)
+        if not PEN.match(pen):
+            pen = os.urandom(18).hex()
+        ph = token_hash(pen)
+        if kind == "undo":
+            ok = take_back_open(part, ph)
+            return self.send(200 if ok else 404, {"ok": ok})
+        text, title, link = clean(d.get("text", ""), MAX_TEXT), clean(d.get("title", ""), 140), clean(d.get("link", ""), 20)
+        if not OPEN_PART.match(part) or ".." in part or kind not in OPEN_KINDS:
+            return self.send(400, {"error": "That could not be read."})
+        if kind in OPEN_TITLED and len(title) < 4:
+            return self.send(400, {"error": "Please write the idea in one sentence."})
+        if kind == "comment" and len(text) < 2:
+            return self.send(400, {"error": "Please write a few words."})
+        if len(waiting_of(ph)) >= 20:
+            return self.send(429, {"error": "Twenty of your messages are waiting for review. Please wait until some are read."})
+        msg = {"id": "o-" + os.urandom(6).hex(), "time": now.strftime("%Y-%m-%d"), "project": "open", "part": part, "kind": kind,
+               "text": text, "name": "", "pseudonym": pen_name(pen), "pen": ph}
+        if kind in OPEN_TITLED:
+            msg["title"] = title
+            msg["link"] = link if link in OPEN_LINKS else "relates-to"
+        if not store(msg):
+            return self.send(503, {"error": "The box is full for now. Please try again later."})
+        self.send(200, {"ok": True, "id": msg["id"], "pseudonym": msg["pseudonym"], "pen": pen})
+
     def log_message(self, *a):      # no access log: it would hold addresses
         pass
 
 
 def main():
-    global PENDING, INVITES
+    global PENDING, INVITES, SITE
     ap = argparse.ArgumentParser()
     ap.add_argument("--invites", default=None, help="private invites file (default: invites.json next to the queue)")
     ap.add_argument("--port", type=int, default=8140)
     ap.add_argument("--pending", default=PENDING)
+    ap.add_argument("--site", default="live", choices=["live", "preview"], help="which switch of site/chipin.yml open_writing to obey")
     a = ap.parse_args()
     PENDING = a.pending
     INVITES = a.invites
+    SITE = a.site
     os.makedirs(os.path.dirname(PENDING), exist_ok=True)
     if not os.path.exists(PENDING):
         os.close(os.open(PENDING, os.O_CREAT | os.O_WRONLY, 0o600))

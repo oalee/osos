@@ -2,13 +2,13 @@ import { useEffect, useState } from "preact/hooks";
 import { Data, loadData } from "./data";
 import { href, redirectToProjects, useRoute } from "./router";
 import { Status } from "./Status";
-import { Ideas, loadIdeas } from "./Ideas";
+import { Views, loadViews } from "./Views";
 import type { ComponentType } from "preact";
 
-const IDEAS_TAB: [string, string] = ["/ideas", "Ideas"];   // drawn only when /api/ideas.json exists (it is left out of live releases)
+const IDEAS_TAB: [string, string] = ["/ideas", "Ideas"];   // people, ideas and every other view; drawn only when /api/graph-views.json exists
 const TABS: [string, string][] = [["/map", "Map"], ["/status", "Status"]];
 // the ideas view, its areas, one idea and the profiles all sit under the Ideas tab
-const isIdeas = (p: string) => p === "/ideas" || p.startsWith("/ideas/") || p.startsWith("/idea/") || p.startsWith("/people/");
+const isIdeas = (p: string) => p === "/ideas" || p === "/views" || ["/ideas/", "/idea/", "/people/", "/v/", "/r/"].some((x) => p.startsWith(x));
 
 export function App() {
   const route = useRoute();
@@ -17,7 +17,7 @@ export function App() {
   const [Map_, setMap] = useState<ComponentType<{ data: Data; params: URLSearchParams }> | null>(null);
   const ideas = isIdeas(route.path);
   const [hasIdeas, setHasIdeas] = useState(false);
-  useEffect(() => { loadIdeas().then((x) => setHasIdeas(!!x)); }, []);
+  useEffect(() => { loadViews().then((x) => setHasIdeas(!!x)); }, []);
   const tabs = hasIdeas ? [IDEAS_TAB, ...TABS] : TABS;
   const load = () => { setErr(null); loadData().then(setData, (e) => setErr(String(e.message || e))); };
   // the map's data and code are fetched only when the map or the status page is opened; the ideas view reads its own small file
@@ -34,7 +34,7 @@ export function App() {
         </nav>
       </header>
       <main id="main">
-        {ideas && <Ideas route={route} />}
+        {ideas && <Views route={route} />}
         {!ideas && err && <div class="notice" role="alert"><p><strong>The data could not be loaded.</strong> {err}</p><button onClick={load}>Try again</button></div>}
         {!ideas && (!data || (path === "/map" && !Map_)) && !err && <p class="muted pad" role="status">Loading…</p>}
         {!ideas && data && Map_ && path === "/map" && <Map_ data={data} params={route.params} />}

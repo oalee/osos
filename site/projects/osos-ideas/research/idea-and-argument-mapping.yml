@@ -1,0 +1,127 @@
+# Topic file of the knowledge tree (format: site/projects/knowledge-tree-education-open-science/tree.yml, section "model").
+# Research for the views of the Explorer (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8). `used_in_design` is an extra field: what the design took and rejected.
+id: idea-and-argument-mapping
+title: Idea and argument mapping, and how deliberation tools show who said what
+from_project: osos-ideas
+field: deliberative-democracy
+broader:
+- argumentation
+- deliberative-democracy
+grounds:
+- osos/I-010
+summary: Discussion tools since the 1970s use a few typed things (a question, answers, reasons) and show whose each point is and what was decided.
+made_by: 'AI: claude-fable-5-2'
+date: '2026-12-11'
+review:
+  layman: ai_draft
+  expert: checked_against_sources_by_ai
+reviewed_by_person: null
+layman: 'For fifty years people have drawn discussions as maps: a question, the answers people propose, and the reasons for and against each answer.
+
+  Tools for public discussion use the same parts. Some show a tree of reasons for and against. Some let you take over a point another person wrote.
+
+  Some keep a timeline that ends with what was decided. Most give every person a page that shows what they have done.
+
+  '
+expert: 'IBIS (Kunz and Rittel, 1970) models a discussion as issues, positions that answer them, and arguments for or against positions, with
+
+  a fixed set of allowed links. gIBIS made this a typed, colour-coded hypertext network for teams; its authors report that the method
+
+  was still incomplete (Conklin and Begeman 1988). Compendium and dialogue mapping continue the notation with a facilitator who draws
+
+  the map. Kialo builds a tree of pro and con claims under one thesis, in green and red, with a radial overview. ConsiderIt frames
+
+  deliberation around pro and con points that participants create, adopt and share, and shows the most salient ones; in a state election
+
+  people often adopted points written by those who disagreed with them (Kriplean et al. 2012). Pol.is maps many participants'' votes
+
+  on short statements into opinion groups (Small et al. 2021). Loomio keeps one thread per topic whose timeline collects proposals and
+
+  ends in a stated outcome. Decidim gives each participant a public profile with an activity list.
+
+  '
+claims:
+- id: C1
+  text: IBIS describes a discussion with three kinds of node (issues, positions, arguments) and a fixed set of links between them; it was proposed by Kunz and Rittel
+    in a 1970 working paper for political decision processes.
+  effect: None stated in what was read.
+  sources:
+  - ref: Wikipedia, Issue-based information system. https://en.wikipedia.org/wiki/Issue-based_information_system
+    verdict: confirmed
+    read: the page, as summarised by a fetch tool, 2026-12-11; secondary source; the 1970 working paper was not read
+- id: C2
+  text: gIBIS was a hypertext tool that used colour to build and browse typed IBIS networks collaboratively; its authors wrote that early experiments suggested the
+    IBIS method was still incomplete.
+  effect: None stated in what was read.
+  sources:
+  - ref: 'Conklin and Begeman (1988). gIBIS: a hypertext tool for exploratory policy discussion. ACM TOIS. https://doi.org/10.1145/58566.59297'
+    verdict: confirmed
+    read: abstract (Crossref or the authors' copy, 2026-12-11)
+- id: C3
+  text: ConsiderIt frames deliberation around pro and con points that participants create, adopt and share; in a deployment on nine ballot measures, users often built
+    positions with both pros and cons and with points written by people who disagreed with them.
+  effect: None stated in what was read.
+  sources:
+  - ref: Kriplean, Morgan, Freelon, Borning and Bennett (2012). Supporting reflective public thought with ConsiderIt. CSCW 2012. https://doi.org/10.1145/2145204.2145249
+    verdict: confirmed
+    read: abstract (Crossref or the authors' copy, 2026-12-11)
+- id: C4
+  text: Kialo structures a debate as a tree of pro (green) and con (red) claims under a thesis, with a radial view of the whole debate.
+  effect: None stated in what was read.
+  sources:
+  - ref: Wikipedia, Kialo. https://en.wikipedia.org/wiki/Kialo
+    verdict: adjusted
+    read: 'secondary description: search summary of the page and of Kialo''s help pages; mostly the maker''s own description'
+    corrected: Worded only as far as the secondary description goes; the primary text was not read.
+- id: C5
+  text: Pol.is scales deliberation by mapping participants' positions in a high-dimensional opinion space.
+  effect: None stated in what was read.
+  sources:
+  - ref: 'Small et al. (2021). Polis: scaling deliberation by mapping high dimensional opinion spaces. Recerca. https://doi.org/10.6035/recerca.5516'
+    verdict: confirmed
+    read: abstract (Crossref or the authors' copy, 2026-12-11)
+- id: C6
+  text: In Loomio a thread holds discussion, polls and proposals; a timeline of milestones builds as people take part, and a closed proposal gets a stated outcome
+    shown first.
+  effect: None stated in what was read.
+  sources:
+  - ref: Loomio help, Intro to threads. https://help.loomio.com/en/user_manual/threads/intro_to_threads
+    verdict: adjusted
+    read: 'secondary description: search summary of the help pages (the maker''s own description)'
+    corrected: Worded only as far as the secondary description goes; the primary text was not read.
+- id: C7
+  text: A Decidim participant has a public profile with an activity list, newest first.
+  effect: None stated in what was read.
+  sources:
+  - ref: Decidim documentation, My public profile. https://docs.decidim.org/en/develop/admin/features/participant_actions/my_public_profile
+    verdict: adjusted
+    read: 'secondary description: search summary of the documentation page'
+    corrected: Worded only as far as the secondary description goes; the primary text was not read.
+limits:
+- The descriptions of Kialo, Loomio and Decidim are the makers' own or secondary; no independent evaluation of them was read.
+- The 1970 IBIS working paper was not read; it is described from a secondary source.
+disputes: []
+not_checked:
+- ref: 'Computer-supported argumentation: a review of the state of the art. https://doi.org/10.1007/s11412-009-9080-x'
+  why: only the Crossref metadata was checked; nothing was read
+- ref: Enabling large-scale deliberation using attention-mediation metrics. https://doi.org/10.1007/s10606-012-9156-4
+  why: only the Crossref metadata was checked; nothing was read
+- ref: Decidim, a technopolitical network for participatory democracy. https://doi.org/10.1007/978-3-031-50784-7
+  why: only the Crossref metadata was checked; nothing was read
+- ref: Preece and Shneiderman (2009). The reader-to-leader framework. https://doi.org/10.17705/1thci.00005
+  why: only the Crossref metadata was checked
+used_in_design:
+  taken:
+  - A small set of typed things (a person, an idea, a problem, something tried, a proposal) and named links between them, each kind with its own mark (ibis-elements,
+    gibis-typed-network).
+  - 'The problem an idea answers is drawn first: an idea is a position on an issue (ibis-elements).'
+  - Every idea shows whose it is, and a person's page is the way in to their ideas (considerit-adopt-points, decidim-profile-activity).
+  - Each idea shows where it stands and a short dated history (loomio-timeline-outcome).
+  rejected:
+  - 'Asking contributors to write in IBIS notation: the gIBIS authors found the method incomplete, and facilitated mapping needs a facilitator; OSOS asks for one
+    sentence and a reason.'
+  - 'Pro and con trees and opinion clustering now: they need many participants; there is one, and three are expected.'
+  - 'A radial overview of everything (Kialo''s sunburst): without labels on a phone it shows shape, not ideas.'
+  - 'Badges, follower counts and rankings on profiles (offered by Decidim): the plan forbids rankings, and they would identify activity patterns of people at risk.'
+  open:
+  - Adopting another person's idea or reason as your own (ConsiderIt) fits OSOS once a second person writes; not built.

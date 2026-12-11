@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
-"""The idea bank as data: DIST/api/ideas.json for the Explorer's ideas view (docs/PLAN-2026-12-11-PROFILES-IDEAS.md items 2 and 3). AI draft.
+"""One graph of typed records for the Explorer's views: DIST/api/graph-views.json (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8). AI draft.
 
-  ideas.py [DIST]       write DIST/api/ideas.json (default site/_build/staging/html). Stops with exit 1 on an idea without area or
-                        sentence, a sentence over 140 characters, a lead id that is not in the graph, or a persona with an unknown level.
-  ideas.py --check      the same checks, no file
+  ideas.py [DIST] [--live]   write DIST/api/graph-views.json (default DIST: site/_build/staging/html). --live takes the live switches of
+                             site/chipin.yml (open writing) instead of the preview ones. Stops with exit 1 on an idea of the bank without area
+                             or sentence, a sentence over 140 characters, a lead id that is not a record, or a persona with an unknown level.
+  ideas.py --check           the same checks, no file
 
-Everything is read from files, nothing is named here: records, links, topics, proposals and goals from site/map/graph.yml; sentences from
-site/decisions.md (tools/field.py's reader); wording overrides from site/map/ideas.yml; areas from site/map/areas.yml; people from
-site/people/*.yml (the author's public name from data/profile.yml, never a real name); personas from site/personas.yml.
-The file holds no e-mail, time of day or real name. Hidden lists (`show:` in a person's file) are left out.
+Everything is read from files; no record, kind, view or person is named here:
+  site/map/views.yml          kinds, link words, stages, views, filters, seats
+  site/map/graph.yml          records, links, projects, proposals, goals, ways, topics, explorations, bugs, case studies
+  site/map/*.yml (others)     any further file of lists (features, stories, flows, infrastructures ...): each list item becomes a record of the
+                              kind that lists the list's name in views.yml; any field whose value names another record becomes a link
+  site/decisions.md, site/explorations.md   sentences, reasons, the honest state in each heading, the dated status history
+  site/map/ideas.yml, areas.yml             plain wording, hidden records, areas
+  site/people/*.yml, data/profile.yml       people (public name only), site/personas.yml
+  site/projects/*/deliverables.yml, site/projects/*/research/*.yml   deliverables, research topics of the knowledge tree
+  site/map/contributions.yml  approved comments and ideas from readers (tools/open_queue.py)
+The file holds no e-mail, time of day or real name.
 """
-import datetime, json, os, re, sys
+import datetime, glob, json, os, re, sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,204 +26,525 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import field  # noqa: E402  (its record reader and plain-sentence helpers)
 
 MAX_SENTENCE = 140
-BANK_KINDS = ("idea",)
 BANK_AUDIENCE = ("general", "feature")
-RELATED = [  # (link type, direction as written, heading): what the rows under "Related" are called
-    ("depends-on", "out", "Needs"), ("part-of", "out", "Is part of"), ("addresses", "out", "Helps with"),
-    ("supports", "out", "Helps with"), ("supersedes", "in", "Replaced by"), ("relates-to", "any", "Related"),
-]
+TITLE_KEYS = ("title", "name", "label")
+TEXT_KEYS = ("sentence", "summary", "statement", "purpose", "goal", "definition", "description", "hypothesis", "text", "criterion", "note")
+SKIP_FILES = ("graph.yml", "ideas.yml", "areas.yml", "views.yml", "contributions.yml")
+CODE = re.compile(r"\b[A-Z]{1,2}-?\d{1,4}\b:?\s*")
 
 
 def load(p):
-    with open(os.path.join(ROOT, p), encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+    try:
+        with open(os.path.join(ROOT, p), encoding="utf-8") as f:
+            return yaml.safe_load(f) or {}
+    except OSError:
+        return {}
 
 
 def slug(s):
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    return re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")
 
 
 def plain_title(t):
     """a title without its code prefix ("Name P1: how ...") and with a capital letter"""
-    t = re.sub(r"^\S+ [A-Z]\d+: ", "", t)
+    t = re.sub(r"^\S+ [A-Z]\d+: ", "", str(t))
+    t = re.sub(r"^[A-Z]{1,2}-?\d{1,4}[:.]?\s+", "", t)
     return t[:1].upper() + t[1:]
 
 
-def one_sentence(text):
-    return field.shorten(text, 1, 400)
-
-
-def build(errors):
-    g = load("site/map/graph.yml")
-    areas = load("site/map/areas.yml").get("areas") or []
-    wording = load("site/map/ideas.yml")
-    states = wording.get("states") or {}
-    over = wording.get("ideas") or {}
-    hide = set(wording.get("hidden") or [])      # record ids never shown in the bank (the author's call; plan section 6A3)
-    personas = (load("site/personas.yml").get("personas")) or []
-    levels = {l["id"] for l in load("site/levels.yml").get("levels") or []}
-    m = field.Model()
-    topics = m.topics
-    # leads first: they may name records that are not ideas
-    people_src = []
-    pdir = os.path.join(ROOT, "site", "people")
-    for f in sorted(os.listdir(pdir)):
-        if f.endswith(".yml"):
-            y = load("site/people/" + f)
-            y.setdefault("id", f[:-4])
-            people_src.append(y)
-    leads = {k for y in people_src for k in (y.get("lead") or [])}
-    for k in leads:
-        if k not in m.recs:
-            errors.append("lead %s is not a record in the graph" % k)
-    bank = [k for k, r in m.recs.items() if (r["kind"] in BANK_KINDS and r.get("audience") in BANK_AUDIENCE and r["scope"] == "osos") or k in leads]
-    areas_of = {a["id"]: set().union(*[m.narrower(t) for t in a["topics"] if t in topics]) for a in areas}
-    for a in areas:
-        for t in a["topics"]:
-            if t not in topics:
-                errors.append("area %s: topic %s is not in the graph" % (a["id"], t))
-    # links, both ways
-    out, inn = {}, {}
-    for l in g.get("links") or []:
-        out.setdefault(l["from"], []).append(l)
-        inn.setdefault(l["to"], []).append(l)
-
-    def title_of(k):
-        o = over.get(m.recs[k]["id"]) if m.recs[k]["scope"] == "osos" else None
-        return (o or {}).get("title") or m.recs[k]["title"]
-
-    def area_of(k):
-        r = m.recs[k]
-        o = over.get(r["id"]) if r["scope"] == "osos" else None
-        if o and o.get("area"):
-            if o["area"] not in areas_of:
-                errors.append("%s: area %s is not in site/map/areas.yml" % (k, o["area"]))
-            return o["area"]
-        best, bn = None, 0
-        for a in areas:
-            n = sum(1 for t in m.about.get(k, []) if t in areas_of[a["id"]])
-            if n > bn:
-                best, bn = a["id"], n
-        return best
-
-    def sentence_of(k):
-        r = m.recs[k]
-        o = over.get(r["id"]) if r["scope"] == "osos" else None
-        if o and o.get("sentence"):
-            return o["sentence"]
-        sec = m.sections.get(r["id"]) if r["scope"] == "osos" else None
-        return one_sentence(field.sentence_clean(sec["sentence"], m.title_of)) if sec else ""
-
-    def why_of(k):
-        r = m.recs[k]
-        sec = m.sections.get(r["id"]) if r["scope"] == "osos" else None
-        if not sec:
-            return []
-        out_ = []
-        for lab in ("Why it matters", "Context", "Problem addressed"):
-            if lab in sec["fields"]:
-                t = field.sentence_clean(sec["fields"][lab], m.title_of)
-                if t:
-                    out_.append(field.shorten(t, 2, 300))
-                    break
-        return out_
-
-    bankset = set(bank)
-    ideas, by_area = [], {a["id"]: [] for a in areas}
-    for k in bank:
-        r = m.recs[k]
-        a, s = area_of(k), sentence_of(k)
-        if not a:
-            errors.append("%s (%s): no area; add an about link to a topic of an area, or area: in site/map/ideas.yml" % (k, r["title"]))
-        if not s:
-            errors.append("%s (%s): no one-sentence summary; add sentence: in site/map/ideas.yml" % (k, r["title"]))
-        elif len(s) > MAX_SENTENCE:
-            errors.append("%s: the sentence is %d characters, at most %d" % (k, len(s), MAX_SENTENCE))
-        rel, probs, hidden = {}, [], set()
-        for l in out.get(k, []) + inn.get(k, []):
-            other = l["to"] if l["from"] == k else l["from"]
-            direction = "out" if l["from"] == k else "in"
-            if other not in m.recs or (m.recs[other]["scope"] == "osos" and m.recs[other]["id"] in hide):
-                continue
-            orr = m.recs[other]
-            if orr["kind"] in ("question", "problem") and orr.get("audience") in ("general", "feature"):
-                if other not in probs:
-                    probs.append(other)
-                continue
-            if not (m.visible(other) or other in bankset) or other in hidden:
-                continue
-            for t, d, head in RELATED:
-                if l["type"] == t and d in (direction, "any"):
-                    row = {"id": other, "title": title_of(other), "bank": other in bankset}
-                    if row not in rel.setdefault(head, []) and all(row["id"] != x["id"] for h in rel.values() for x in h):
-                        rel[head].append(row)
-                    break
-        props = [{"title": p["title"], "status": p.get("status") or "", "slug": p["slug"]} for p in g.get("proposals") or [] if k in (p.get("addresses") or [])]
-        replies = len(field.replies_for(field.slug_of(r["scope"], r["id"])))
-        why = why_of(k)
-        why_rows = ([{"kind": "why", "text": w} for w in why]
-                    + [{"kind": "problem", "id": p, "text": plain_title(m.recs[p]["title"]), "open": m.recs[p].get("status") == "open"} for p in probs][:10])
-        item = {"id": k, "title": title_of(k), "sentence": s, "area": a, "state": states.get(r.get("status") or "", (r.get("status") or "").capitalize()),
-                "why": why_rows, "related": [{"head": h, "rows": rows[:10]} for h, rows in rel.items()],
-                "open_questions": sum(1 for p in probs if m.recs[p].get("status") == "open"), "proposals": props, "replies": replies}
-        ideas.append(item)
-        if a in by_area:
-            by_area[a].append(k)
-    order = {k: i for i, k in enumerate(bank)}
-    for a in by_area:
-        by_area[a].sort(key=lambda k: (-[i for i in ideas if i["id"] == k][0]["open_questions"], order[k]))
-    out_areas = [{"id": a["id"], "title": a["title"], "sentence": a["sentence"], "ideas": by_area[a["id"]]} for a in areas if by_area[a["id"]]]
-    # people
-    goals = {x["id"]: x for x in g.get("goals") or []}
-    projs = {p["slug"]: p for p in g.get("projects") or []}
-    author_name = field.profile_name()
-    people = []
-    for y in people_src:
-        sh = y.get("show") or {}
-        name = y.get("display_name")
-        if y.get("author"):
-            if not author_name:
-                errors.append("%s is the author but data/profile.yml has no pseudonym (tools/chipin.py profile-init)" % y["id"])
-            name = author_name or name
-        if not name:
+def status_history():
+    """{record id: [(date, text)]} from the "Status history" bullets, and {record id: state word} from the headings of site/decisions.md"""
+    hist, state = {}, {}
+    try:
+        txt = open(os.path.join(ROOT, "site/decisions.md"), encoding="utf-8").read()
+    except OSError:
+        return hist, state
+    for sec in re.split(r"\n(?=#{3} [A-Z]-\d+)", txt)[1:]:
+        m = re.match(r"### ([A-Z]-\d+) · [^·\n]+ · ([a-z-]+)", sec)
+        if not m:
             continue
-        ld = [k for k in (y.get("lead") or []) if k in bankset][:7]
-        v = goals.get(y.get("vision") or "")
-        if y.get("vision") and not v:
-            errors.append("%s: vision %s is not a goal in the graph" % (y["id"], y["vision"]))
-        people.append({"id": y["id"], "slug": slug(name), "name": name, "author": bool(y.get("author")),
-                       "about": (y.get("about") or None) if sh.get("about", True) else None,
-                       "vision": {"title": v["title"], "statement": v["statement"]} if v else None, "lead": ld,
-                       "projects": [{"slug": s_, "title": projs[s_]["title"]} for s_ in (y.get("projects") or []) if s_ in projs][:10] if sh.get("projects", True) else []})
-    for p in personas:
-        if p.get("level") not in levels:
-            errors.append("persona %s: level %r is not in site/levels.yml" % (p["id"], p.get("level")))
-        if not os.path.isdir(os.path.join(ROOT, "locales", p["language"])) and p["language"] != "en":
-            errors.append("persona %s: language %r has no folder in locales/" % (p["id"], p["language"]))
-    return {"generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "note": "The idea bank, generated from the record. AI drafts; preview only.",
-            "areas": out_areas, "ideas": ideas, "people": people,
-            "personas": [{k: p.get(k) for k in ("id", "label", "level", "language", "surfaces", "may")} for p in personas]}
+        state[m.group(1)] = m.group(2)
+        on = False
+        for l in sec.split("\n"):
+            if l.startswith("- **Status history:**"):
+                on = True
+            elif on and re.match(r"\s{2,}- ", l):
+                d = re.match(r"\s+- (\d{4}-\d{2}-\d{2})(?:T[\d:]+)?\s+(.*)", l)
+                if d:
+                    hist.setdefault(m.group(1), []).append((d.group(1), d.group(2)))
+            elif on:
+                on = False
+    return hist, state
+
+
+class Graph:
+    def __init__(self, errors, live=False):
+        self.errors, self.live = errors, live
+        self.cfg = load("site/map/views.yml")
+        self.kinds = self.cfg.get("kinds") or []
+        self.kind_of_word = {w: k["id"] for k in self.kinds for w in [k["id"]] + (k.get("from") or [])}
+        self.rels = self.cfg.get("relations") or []
+        self.rel_of_word, self.rel_reversed = {}, set()
+        for r in self.rels:
+            for w in [r["type"]] + (r.get("same") or []):
+                self.rel_of_word.setdefault(w, r["type"])
+            for w in r.get("reversed") or []:
+                self.rel_of_word.setdefault(w, r["type"]); self.rel_reversed.add(w)
+        self.stage_of_status = {}
+        for s in self.cfg.get("stages") or []:
+            for w in s.get("statuses") or []:
+                self.stage_of_status.setdefault(w, s["id"])
+        self.extra_stages = {}
+        self.nodes, self.edges, self.alias, self._later = {}, [], {}, []
+
+    # -- building blocks
+    def clean(self, s, n=2, limit=320):
+        s = re.sub(r"\s*\([^()]*\bdocs/[^()]*\)", "", str(s or ""))
+        s = re.sub(r"\s*\((?:[^()]|\([^()]*\))*\binstructions\b(?:[^()]|\([^()]*\))*\)", "", s)
+        s = field.sentence_clean(s, self.m.title_of)
+        s = re.sub(r"\s*\((?:see |in )?[\w/.-]+\.(?:yml|py|md|json|sh)\)", "", s)             # a file name in brackets is for makers
+        s = re.sub(r"\b[\w/-]+\.(?:yml|py|md|json|sh)\b", "a data file", s)
+        s = re.sub(r"\s*\(?\b[A-Z]{2}-\d{2,4}\b\)?", "", s)
+        return field.shorten(re.sub(r"\s+([,.;])", r"\1", s), n, limit)
+
+    def stage(self, status):
+        w = str(status or "").strip().lower().split(" ")[0]
+        if not w:
+            return None
+        if w not in self.stage_of_status:
+            self.stage_of_status[w] = w
+            self.extra_stages[w] = w.replace("-", " ").replace("_", " ").capitalize()
+        return self.stage_of_status[w]
+
+    def git(self, g):
+        """where the public Git record is: the base from the build script (one place), the repository of the project most records belong to"""
+        base = os.environ.get("FORGE_BASE")
+        if not base:
+            try:
+                mm = re.search(r'FORGE_BASE="\$\{FORGE_BASE:-([^}"]+)\}"', open(os.path.join(ROOT, "build-sites.sh"), encoding="utf-8").read())
+                base = mm.group(1) if mm else ""
+            except OSError:
+                base = ""
+        scopes = {}
+        for r in g.get("records") or []:
+            scopes[r["scope"]] = scopes.get(r["scope"], 0) + 1
+        main = max(scopes, key=scopes.get) if scopes else None
+        repo = next((p.get("repo") for p in g.get("projects") or [] if p["slug"] == main), None)
+        return {"base": base.rstrip("/"), "repo": repo} if base and repo else None
+
+    def add(self, nid, kind, title, sentence="", **more):
+        n = {"id": nid, "kind": kind, "title": plain_title(title), "sentence": sentence or ""}
+        n.update({k: v for k, v in more.items() if v not in (None, "", [], {})})
+        self.nodes[nid] = n
+        return n
+
+    def link(self, a, t, b):
+        a, b = self.alias.get(a, a), self.alias.get(b, b)
+        if a != b and (a, t, b) not in self._seen:
+            self._seen.add((a, t, b)); self.edges.append((a, t, b))
+
+    def resolve(self, v, kinds_hint=()):
+        """the node a written reference means, or None"""
+        if not isinstance(v, str):
+            return None
+        v = v.split("#")[0]
+        for c in [v] + ["%s/%s" % (k, v) for k in kinds_hint] + ["osos/" + v, "topic/" + v, "proposal/" + v, "goal/" + v, "persona/" + v, "person/" + v, "area/" + v]:
+            c = self.alias.get(c, c)
+            if c in self.nodes:
+                return c
+        return None
+
+    # -- sources
+    def build(self):
+        errors = self.errors
+        self._seen = set()
+        g = load("site/map/graph.yml")
+        self.m = m = field.Model()
+        wording = load("site/map/ideas.yml")
+        over, hide = wording.get("ideas") or {}, set(wording.get("hidden") or [])
+        areas = load("site/map/areas.yml").get("areas") or []
+        hist, head_state = status_history()
+        K = self.kind_of_word
+
+        # areas, most specific first: a topic belongs to the area whose topic family is the smallest that holds it
+        fam = {a["id"]: set().union(*[m.narrower(t) for t in a["topics"] if t in m.topics]) for a in areas}
+        for a in areas:
+            for t in a["topics"]:
+                if t not in m.topics:
+                    errors.append("area %s: topic %s is not in the graph" % (a["id"], t))
+            self.add("area/" + a["id"], "area", a["title"], a["sentence"])
+        area_of_topic = {}
+        for t in m.topics:
+            own = [a["id"] for a in areas if t in a["topics"]]
+            inn = sorted((len(fam[a["id"]]), i, a["id"]) for i, a in enumerate(areas) if t in fam[a["id"]])
+            if own or inn:
+                area_of_topic[t] = own[0] if own else inn[0][2]
+
+        def area_for(topics, given=None):
+            if given:
+                if "area/" + given not in self.nodes:
+                    errors.append("area %s is not in site/map/areas.yml" % given)
+                return given
+            n = {}
+            for t in topics:
+                a = area_of_topic.get(t)
+                if a:
+                    n[a] = n.get(a, 0) + 1
+            order = [a["id"] for a in areas]
+            return sorted(n, key=lambda a: (-n[a], order.index(a)))[0] if n else None
+
+        # goals, ways, topics, personas
+        for x in g.get("goals") or []:
+            self.add("goal/" + x["id"], K.get("goals", "goal"), x["title"], x.get("statement", ""), file="site/map/graph.yml")
+        for x in g.get("ways") or []:
+            self.add("way/" + x["id"], K.get("ways", "way"), x["title"], self.clean(x.get("hypothesis"), 1), stage=self.stage(x.get("status")), file="site/map/graph.yml")
+        for p in load("site/personas.yml").get("personas") or []:
+            self.add("persona/" + p["id"], "persona", p["label"], p.get("success", ""), file="site/personas.yml")
+        levels = {l["id"] for l in load("site/levels.yml").get("levels") or []}
+        personas = load("site/personas.yml").get("personas") or []
+        for p in personas:
+            if p.get("level") not in levels:
+                errors.append("persona %s: level %r is not in site/levels.yml" % (p["id"], p.get("level")))
+            if not os.path.isdir(os.path.join(ROOT, "locales", p["language"])) and p["language"] != "en":
+                errors.append("persona %s: language %r has no folder in locales/" % (p["id"], p["language"]))
+
+        # people (public names only) and seats
+        people_src = []
+        for f in sorted(glob.glob(os.path.join(ROOT, "site", "people", "*.yml"))):
+            y = load(os.path.relpath(f, ROOT)); y.setdefault("id", os.path.basename(f)[:-4]); people_src.append(y)
+        author_name, author_id, taken = field.profile_name(), None, set()
+        leads = [k for y in people_src for k in (y.get("lead") or [])]
+        for k in leads:
+            if k not in m.recs:
+                errors.append("lead %s is not a record in the graph" % k)
+        for y in people_src:
+            sh = y.get("show") or {}
+            name = y.get("display_name")
+            if y.get("author"):
+                if not author_name:
+                    errors.append("%s is the author but data/profile.yml has no pseudonym (tools/chipin.py profile-init)" % y["id"])
+                name = author_name or name
+            if not name:
+                continue
+            pid = "person/" + slug(name)
+            self.alias["person/" + y["id"]] = pid
+            if y.get("author"):
+                author_id = pid
+            if y.get("seat"):
+                taken.add(y["seat"])
+            self.add(pid, "person", name, (y.get("about") or "") if sh.get("about", True) else "", author=bool(y.get("author")), vision=y.get("vision"), file="site/people/%s.yml" % y["id"],
+                     lead=[k for k in (y.get("lead") or []) if k in m.recs][:8], _projects=(y.get("projects") or []) if sh.get("projects", True) else [])
+        states = self.cfg.get("seat_states") or {}
+        for s in self.cfg.get("seats") or []:
+            if s["id"] in taken:
+                continue
+            n = self.add("seat/" + s["id"], "seat", s["label"], "", state=states.get("invited" if s.get("invited") else "not_invited", ""), persona=s.get("persona"))
+            for a in s.get("areas") or []:
+                if "area/" + a in self.nodes:
+                    self.link(n["id"], "in-area", "area/" + a)
+            if s.get("persona") and "persona/" + s["persona"] in self.nodes:
+                self.link(n["id"], "for", "persona/" + s["persona"])
+
+        # topics
+        for t, v in m.topics.items():
+            self.add("topic/" + t, "topic", v["title"], self.clean(v.get("definition"), 1), area=area_of_topic.get(t), url=v.get("page") if str(v.get("page") or "").startswith("/") else None, file="site/map/graph.yml")
+        for t, v in m.topics.items():
+            for b in v.get("broader") or []:
+                if b in m.topics:
+                    self.link("topic/" + t, "branch", "topic/" + b)
+
+        # projects and proposals
+        for p in g.get("projects") or []:
+            self.add(p["slug"], K.get("projects", "project"), p["title"], self.clean(p.get("goal"), 1), stage=self.stage(p.get("status")), status=p.get("status"),
+                     area=area_for(p.get("topics") or []), url="/en/projects/%s/" % p["slug"], repo=p.get("repo"), file="site/projects/%s" % p["slug"])
+            for t in p.get("topics") or []:
+                self.link(p["slug"], "about", "topic/" + t)
+        for l in g.get("project_links") or []:
+            self.link(l["from"], self.rel_of_word.get(l["type"], l["type"]), l["to"])
+        for p in g.get("proposals") or []:
+            pid = "proposal/" + p["slug"]
+            self.add(pid, K.get("proposals", "proposal"), p["title"], self.clean(p.get("summary"), 1), stage=self.stage(p.get("status")), status=p.get("status"),
+                     area=area_for(p.get("about") or []), url="/en/projects/%s/" % p["slug"] if p["slug"] in self.nodes else None, repo=p.get("repo"), file=("site/" + p["page"]) if p.get("page") else None)
+        for p in g.get("proposals") or []:
+            pid = "proposal/" + p["slug"]
+            for a in p.get("addresses") or []:
+                self._later = getattr(self, "_later", []) + [(pid, "answers", a)]
+            if p.get("part_of"):
+                self._later = getattr(self, "_later", []) + [(pid, "part-of", p["part_of"])]
+            for t in p.get("about") or []:
+                self.link(pid, "about", "topic/" + t)
+
+        # records and explorations
+        default_by = set(self.cfg.get("default_by_author") or [])
+        for k, r in m.recs.items():
+            if r["scope"] == "osos" and r["id"] in hide:
+                continue
+            osos = r["scope"] == "osos"
+            o = (over.get(r["id"]) if osos else None) or {}
+            sec = (m.sections.get(r["id"]) if osos else None) or {"sentence": "", "fields": {}}
+            kind = K.get(r["kind"], r["kind"])
+            status = (head_state.get(r["id"]) if osos and r["kind"] != "exploration" else None) or r.get("status") or r.get("outcome")
+            why = []
+            for lab in ("Why it matters", "Context", "Problem addressed", "Reason", "Result"):
+                if sec["fields"].get(lab):
+                    t = self.clean(sec["fields"][lab], 2, 300)
+                    if t:
+                        why.append(t); break
+            raised = " ".join(sec["fields"].get(x, "") for x in ("Raised by", "Idea", "Problem addressed", "Decided by")) + " ".join(t for _, t in hist.get(r["id"], []) if osos)
+            by = self.alias.get("person/" + str(r.get("raised_by")), None) if r.get("raised_by") else (author_id if (r["kind"] in default_by or re.search(r"\bthe author\b", raised, re.I)) else None)
+            hs = [{"date": d, "text": self.clean(t, 1, 160)} for d, t in (hist.get(r["id"], []) if osos else [])]
+            if r["kind"] == "exploration" and r.get("started"):
+                hs = [{"date": str(r["started"])[:10], "text": "Started"}] + ([{"date": str(r["decided"])[:10], "text": str(r.get("outcome", "")).capitalize()}] if r.get("decided") else [])
+            n = self.add(k, kind, o.get("title") or r["title"], o.get("sentence") or self.clean(sec["sentence"], 1, 400), stage=self.stage(status),
+                         area=area_for(m.about.get(k, []), o.get("area")), by=by, why=why, history=[h for h in hs if h["text"]][:8],
+                         file=("site/explorations.md" if r["kind"] == "exploration" else "site/decisions.md") if osos else None, audience=r.get("audience"), replies=len(field.replies_for(field.slug_of(r["scope"], r["id"]))) or None,
+                         url="/en/record/%s/" % field.slug_of(r["scope"], r["id"]) if os.path.isdir(os.path.join(ROOT, "site/_build/staging/html/en/record", field.slug_of(r["scope"], r["id"]))) else None)
+            if by:
+                self.link(k, "by", by)
+            for t in m.about.get(k, []):
+                self.link(k, "about", "topic/" + t)
+            if r["kind"] == "exploration":
+                for t in r.get("tested") or []:
+                    self._later.append((k, "tested", t))
+                for t in r.get("led_to") or []:
+                    self._later.append((k, "led-to", t))
+        for x in g.get("bugs") or []:
+            self.add("bug/" + x["id"], K.get("bugs", "problem"), x["title"], self.clean(x.get("statement"), 1), stage=self.stage("open"))
+            for t in x.get("affects") or []:
+                self._later.append(("bug/" + x["id"], "about", t))
+        for x in g.get("case_studies") or []:
+            self.add("case/" + x["id"], K.get("case_studies", "case"), x["title"], self.clean(x.get("summary"), 1))
+            for t in x.get("case_of") or []:
+                self.link("case/" + x["id"], "about", "topic/" + t)
+
+        # deliverables of every project
+        for f in sorted(glob.glob(os.path.join(ROOT, "site", "projects", "*", "deliverables.yml"))):
+            proj = os.path.basename(os.path.dirname(f))
+            rows = load(os.path.relpath(f, ROOT))
+            for d in rows if isinstance(rows, list) else []:
+                did = "%s/deliverable/%s" % (proj, d["id"])
+                self.add(did, K.get("deliverables", "deliverable"), d.get("title", ""), self.clean("Done when: " + str(d.get("criterion") or ""), 1, 300) if d.get("criterion") else "",
+                         stage=self.stage("approved" if d.get("approved") else d.get("status")), file=os.path.relpath(f, ROOT), url="/en/projects/%s/#deliverable-%s" % (proj, d["id"]),
+                         try_url=(d.get("test") or {}).get("open") if str((d.get("test") or {}).get("open") or "").startswith(("/", "https://")) else None)
+                self.alias.setdefault("%s/%s" % (proj, d["id"]), did)
+                self._later.append((proj, "delivers", did))
+                for mt in d.get("meets") or []:
+                    self._later.append((did, "meets", mt.get("ref")))
+
+        # any further list file in site/map/: features, stories, flows, infrastructures ...
+        generic = []
+        for f in sorted(glob.glob(os.path.join(ROOT, "site", "map", "*.yml"))):
+            if os.path.basename(f) in SKIP_FILES:
+                continue
+            y = load(os.path.relpath(f, ROOT))
+            group_title = {x["id"]: x.get("title", x["id"]) for x in (y.get("groups") or []) if isinstance(x, dict) and "id" in x} if isinstance(y, dict) else {}
+            for lst, rows in (y.items() if isinstance(y, dict) else []):
+                if lst not in K or not isinstance(rows, list):
+                    continue
+                for x in rows:
+                    if not isinstance(x, dict) or "id" not in x:
+                        continue
+                    kind = K[lst]
+                    nid = "%s/%s" % (kind, x["id"])
+                    kd = next((k_ for k_ in self.kinds if k_["id"] == kind), {})
+                    fill = lambda tpl: re.sub(r"\{(\w+)\}", lambda mm: str(x.get(mm.group(1)) or ""), tpl) if tpl and all(x.get(w) for w in re.findall(r"\{(\w+)\}", tpl)) else ""
+                    text = fill(kd.get("sentence")) or next((x[k] for k in TEXT_KEYS[:-1] if isinstance(x.get(k), str) and x.get(k)), "")
+                    title = fill(kd.get("title")) or next((x[k] for k in TITLE_KEYS if x.get(k)), "")
+                    if not title:
+                        title, text = (text or str(x["id"])), ""
+                    st = x.get("status") or x.get("state") or x.get("stage")
+                    wh = x.get("where")
+                    where = wh if isinstance(wh, dict) else next((w for w in wh if isinstance(w, dict) and w.get("url")), {}) if isinstance(wh, list) else {}
+                    steps = [{k_: self.clean(str(s_.get(k_) or ""), 2, 240) for k_ in ("does", "sees", "works", "breaks") if s_.get(k_)} for s_ in (x.get("steps") or []) if isinstance(s_, dict)]
+                    tools_ = [str(b.get("tool") or b.get("name") or "") for b in (x.get("built_from") or []) if isinstance(b, dict)]
+                    self.add(nid, kind, title, self.clean(text, 1, 300), stage=self.stage(st), status=str(st) if st else None, area=x.get("area") if "area/" + str(x.get("area")) in self.nodes else None,
+                             try_url=next((c for c in [where.get("url")] + [x.get(k) for k in ("try", "try_url", "url", "open")] if str(c or "").startswith(("/", "https://"))), None),
+                             note=self.clean(x.get("status_note") or (x.get("note") if text else "") or "", 2, 260), group=group_title.get(x.get("group")), steps=steps[:10],
+                             file=os.path.relpath(f, ROOT), made_from=[t_ for t_ in tools_ if t_][:6], accept=self.clean(x.get("acceptance") or "", 2, 300))
+                    self.alias.setdefault(str(x["id"]), nid)
+                    generic.append((nid, kind, x))
+        for nid, kind, x in generic:
+            for fld, v in x.items():
+                if fld in ("id",) + TITLE_KEYS + TEXT_KEYS or fld in ("status", "state", "stage", "area", "note", "status_note", "group", "where", "built_from", "was", "acceptance", "want", "so_that", "roles", "as", "source", "frozen"):
+                    continue
+                vals = v if isinstance(v, list) else [v]
+                if fld == "steps":
+                    vals = [f_ for s_ in vals if isinstance(s_, dict) for f_ in (s_.get("features") or [])]
+                for one in vals:
+                    one = one.get("id") or one.get("ref") if isinstance(one, dict) else one
+                    to = self.resolve(one, (self.kind_of_word.get(fld, fld),))
+                    if not to:
+                        continue
+                    if fld in ("by", "raised_by", "owner", "person"):
+                        self.nodes[nid]["by"] = to; self.link(nid, "by", to)
+                    elif fld in self.rel_reversed:
+                        self.link(to, self.rel_of_word[fld], nid)
+                    else:
+                        self.link(nid, self.rel_of_word.get(fld, fld), to)
+
+        # the knowledge tree: research topics of every project (the model is in the tree.yml of the knowledge-tree project), on the map's topics
+        try:
+            import tree as tree_tool
+            refs = tree_tool.bib()
+            cite = lambda s_: s_.get("ref") or (tree_tool.cite(refs[s_["key"]]) if s_.get("key") in refs else s_.get("url") or str(s_.get("key") or ""))
+        except Exception:                                   # the tree tool is another project's; without it a source shows as written
+            cite = lambda s_: s_.get("ref") or s_.get("url") or str(s_.get("key") or "")
+        research = {}
+        for f in sorted(glob.glob(os.path.join(ROOT, "site", "projects", "*", "research", "*.yml"))):
+            y = load(os.path.relpath(f, ROOT))
+            y["id"] = y.get("id") or y.get("topic")
+            if y.get("id") and y.get("title"):
+                y["_file"] = os.path.relpath(f, ROOT)
+                research[y["id"]] = y
+        def paras(t):       # paragraphs; a block of "- " lines stays a list (one item a line)
+            out_ = []
+            for x in re.split(r"\n\s*\n", str(t or "").strip()):
+                lines = [l.strip() for l in x.strip().split("\n") if l.strip()]
+                i = next((j for j, l in enumerate(lines) if l.startswith("- ")), None)
+                if i is None:
+                    out_.append(" ".join(lines))
+                else:
+                    out_ += ([" ".join(lines[:i])] if i else []) + ["\n".join(lines[i:])]
+            return [x for x in out_ if x]
+        for tid, y in research.items():
+            rid = "research/" + tid
+            claims = [{"text": c.get("text") or c.get("statement") or "", "limits": c.get("limits") if isinstance(c.get("limits"), str) else None,
+                       "sources": [{"ref": self.clean(cite(s_), 3, 400) or str(cite(s_)), "verdict": str(s_.get("verdict") or "").replace("_", " ")} for s_ in (c.get("sources") or [])[:4]]}
+                      for c in (y.get("claims") or [])[:10]]
+            lay = paras(y.get("layman"))
+            self.add(rid, "research", y["title"], y.get("summary") or (field.shorten(lay[0], 1, 240) if lay else ""),
+                     area=area_for([t for t in [y.get("field")] + (y.get("broader") or []) if t]), layman=lay[:12], expert=paras(y.get("expert"))[:4], claims=claims,
+                     limits=[str(x) for x in (y.get("limits") or [])][:5],
+                     moments=[{"text": "%s → %s" % (h.get("from_idea", ""), h.get("to_idea", "")), "status": h.get("status", ""), "how": str(h.get("relation", "")).replace("_", " ")} for h in (y.get("history") or []) if isinstance(h, dict)][:6],
+                     review="Reviewed by a person" if y.get("reviewed_by_person") else "An AI wrote this and checked it against the sources; no person has reviewed it",
+                     url=None, file=y["_file"])
+            if "topic/" + tid in self.nodes:                 # the written version of a topic of the map: one place in the tree, not two
+                self.nodes["topic/" + tid]["content"] = rid
+                self.alias["tree/" + tid] = "topic/" + tid
+            self._later.append((rid, "from-project", y.get("from_project")))
+            for r_ in y.get("grounds") or []:
+                self._later.append((r_, "about", rid))
+        place = lambda t: "topic/" + t if "topic/" + t in self.nodes else ("research/" + t if t in research else None)
+        for f in sorted(glob.glob(os.path.join(ROOT, "site", "projects", "*", "tree.yml"))):       # branches that are planned but not written
+            for b in load(os.path.relpath(f, ROOT)).get("branch") or []:
+                if not place(b["id"]):
+                    n_src = len(b.get("sources_in_hand") or [])
+                    self.add("topic/" + b["id"], "topic", b["title"], "", planned=True, note="Not written yet." + (" %d %s in hand." % (n_src, "source" if n_src == 1 else "sources") if n_src else ""))
+                for up in b.get("broader") or []:
+                    self._later.append((place(b["id"]) or "topic/" + b["id"], "branch", "topic/" + up))
+        for tid, y in research.items():
+            me = place(tid)
+            for up in y.get("broader") or []:
+                if place(up) and place(up) != me:
+                    self.link(me, "branch", place(up))
+            if "topic/" + tid not in self.nodes and not any(place(up) for up in y.get("broader") or []) and y.get("field") and place(y["field"]):
+                self.link(me, "branch", place(y["field"]))
+            for nd in y.get("needs") or []:
+                if isinstance(nd, dict) and nd.get("status") != "rejected" and place(nd.get("topic")):
+                    self.link(me, "prerequisite", place(nd["topic"]))
+
+        # approved contributions from readers
+        con = load("site/map/contributions.yml")
+        for c in con.get("records") or []:
+            kind = K.get(c.get("kind"), "idea")
+            pid = "person/" + slug(c.get("by") or "")
+            if c.get("by") and pid not in self.nodes:
+                self.add(pid, "person", c["by"], "", guest=True)
+            nid = "open/" + str(c["id"])
+            self.add(nid, kind, c.get("title", ""), c.get("text", "")[:300], stage=self.stage("proposed") if kind != "topic" else None, planned=True if kind == "topic" else None, by=pid if c.get("by") else None,
+                     history=[{"date": str(c.get("date", ""))[:10], "text": "Sent by a reader and approved"}])
+            if c.get("by"):
+                self.link(nid, "by", pid)
+            if c.get("parent"):
+                self._later.append((nid, self.rel_of_word.get(c.get("link") or "relates-to", "relates-to"), c["parent"]))
+        comments = {}
+        for c in con.get("comments") or []:
+            to = self.resolve(c.get("parent"))
+            if to:
+                comments.setdefault(to, []).append({"by": c.get("by", ""), "date": str(c.get("date", ""))[:10], "text": c.get("text", "")})
+        for to, rows in comments.items():
+            self.nodes[to]["comments"] = rows[-10:]
+
+        # graph links between whatever exists
+        for l in g.get("links") or []:
+            if l["type"] == "about":
+                continue
+            self._later.append((l["from"], self.rel_of_word.get(l["type"], l["type"]), l["to"]))
+        for a, t, b in self._later:
+            a2, b2 = self.resolve(a), self.resolve(b)
+            if a2 and b2:
+                self.link(a2, t, b2)
+        for n in list(self.nodes.values()):
+            for s_ in n.pop("_projects", []):
+                if s_ in self.nodes:
+                    self.link(n["id"], "works-on", s_)
+            if n.get("vision"):
+                v = self.resolve(n.pop("vision"), ("goal",))
+                if v:
+                    n["vision"] = v; self.link(n["id"], "serves", v)
+                else:
+                    errors.append("%s: vision is not a goal in the graph" % n["id"])
+            if n.get("area"):
+                self.link(n["id"], "in-area", "area/" + n["area"])
+
+        # a proposed record that was tried, or that a proposal answers, is under way
+        rule = self.cfg.get("raise_when_tried") or {}
+        for a, t, b in self.edges:
+            n = self.nodes.get(b)
+            if n and n.get("stage") in (rule.get("from") or []) and ((t == "tested") or (t == "answers" and self.nodes[a]["kind"] == "proposal")):
+                n["stage"] = rule["to"]
+
+        # the idea bank's rules (unchanged): every general or feature idea of the platform has an area and a short sentence
+        bank = [k for k, r in m.recs.items() if k in self.nodes and ((r["kind"] == "idea" and r.get("audience") in BANK_AUDIENCE and r["scope"] == "osos") or k in leads)]
+        for k in bank:
+            n = self.nodes[k]
+            if not n.get("area"):
+                errors.append("%s (%s): no area; add an about link to a topic of an area, or area: in site/map/ideas.yml" % (k, n["title"]))
+            if not n["sentence"]:
+                errors.append("%s (%s): no one-sentence summary; add sentence: in site/map/ideas.yml" % (k, n["title"]))
+            elif len(n["sentence"]) > MAX_SENTENCE:
+                errors.append("%s: the sentence is %d characters, at most %d" % (k, len(n["sentence"]), MAX_SENTENCE))
+
+        self.edges = [e for e in self.edges if e[0] in self.nodes and e[2] in self.nodes]
+        for n in self.nodes.values():
+            n.pop("audience", None)
+
+        chip = load("site/chipin.yml")
+        ow = chip.get("open_writing") or {}
+        stages = [{"id": s["id"], "label": s["label"]} for s in self.cfg.get("stages") or []] + [{"id": k, "label": v} for k, v in self.extra_stages.items()]
+        any_ = self.cfg.get("any_link") or {}
+        return {"generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "note": "One graph of typed records, generated from the record. AI drafts.",
+                "kinds": [{k: v for k, v in x.items() if k != "from"} for x in self.kinds],
+                "relations": [{k: r.get(k) for k in ("type", "out", "in", "tone")} for r in self.rels], "any_link": any_,
+                "stages": stages, "track": self.cfg.get("track") or [], "views": self.cfg.get("views") or [], "home": self.cfg.get("home"),
+                "filters": self.cfg.get("filters") or [], "open_writing": bool(ow.get("live" if self.live else "preview")),
+                "git": self.git(g), "nodes": list(self.nodes.values()), "edges": [list(e) for e in self.edges],
+                "personas": [{k: p.get(k) for k in ("id", "label", "level", "language", "surfaces", "may")} for p in personas]}
 
 
 def main(argv):
-    check = "--check" in argv
+    check, live = "--check" in argv, "--live" in argv
     rest = [a for a in argv if not a.startswith("--")]
     dist = rest[0] if rest else os.path.join(ROOT, "site", "_build", "staging", "html")
     errors = []
-    data = build(errors)
+    data = Graph(errors, live).build()
     if errors:
         print("ideas: %d problem(s):" % len(errors), file=sys.stderr)
         for x in errors:
             print("  - " + x, file=sys.stderr)
         sys.exit(1)
+    kinds = {}
+    for n in data["nodes"]:
+        kinds[n["kind"]] = kinds.get(n["kind"], 0) + 1
+    summary = "%d records, %d links (%s)" % (len(data["nodes"]), len(data["edges"]), ", ".join("%d %s" % (v, k) for k, v in sorted(kinds.items(), key=lambda x: -x[1])))
     if check:
-        print("ideas: OK (%d ideas, %d areas, %d people)" % (len(data["ideas"]), len(data["areas"]), len(data["people"])))
+        print("ideas: OK, " + summary)
         return
     api = os.path.join(dist, "api")
     os.makedirs(api, exist_ok=True)
-    json.dump(data, open(os.path.join(api, "ideas.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    print("ideas: wrote %s/ideas.json (%d ideas, %d areas)" % (api, len(data["ideas"]), len(data["areas"])))
+    json.dump(data, open(os.path.join(api, "graph-views.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("ideas: wrote %s/graph-views.json: %s" % (api, summary))
 
 
 if __name__ == "__main__":

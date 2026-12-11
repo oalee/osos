@@ -4,3 +4,7 @@ live: false
 # The read-only ideas view (Explorer #/ideas, api/ideas.json) under the author's pseudonym: public since 2026-12-11 (the author:
 # "make it public anon"). Replies stay off until live: true above.
 ideas_live: true
+# Writing open to everyone, with no invite (comments, ideas and features on any record; docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8).
+# Everything waits in the private queue until it is approved (tools/open_queue.py). preview: the staging site; live: the public site.
+# The say service reads this at each request (say/server.py --site preview|live); tools/ideas.py writes it into api/graph-views.json.
+open_writing: {preview: true, live: false}

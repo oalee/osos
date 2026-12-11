@@ -1,0 +1,119 @@
+# Topic file of the knowledge tree (format: site/projects/knowledge-tree-education-open-science/tree.yml, section "model").
+# Research for the views of the Explorer (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8). `used_in_design` is an extra field: what the design took and rejected.
+id: browsing-connected-ideas
+title: 'Browsing connected ideas: a picture or a list?'
+from_project: osos-ideas
+field: design
+broader:
+- design
+- knowledge-graphs
+grounds:
+- osos/I-010
+summary: A small picture of one thing and its neighbours helps people follow connections; a picture of everything does not.
+made_by: 'AI: claude-fable-5-2'
+date: '2026-12-11'
+review:
+  layman: ai_draft
+  expert: checked_against_sources_by_ai
+reviewed_by_person: null
+layman: 'When ideas are connected to each other, a drawing with dots and lines can help you follow a path from one idea to the next.
+
+  This works while the drawing is small. With more than about twenty dots it becomes a tangle, and a list or a table is easier.
+
+  So a good screen shows one idea in the middle, the few things connected to it around it, and lets you tap to move on.
+
+  A short line at the top shows where you came from, so you do not get lost.
+
+  '
+expert: 'For small, sparse graphs a node-link diagram is readable, and it is the better representation for following paths; beyond about
+
+  twenty vertices matrix views outperform it on most tasks (Ghoniem et al. 2005). Large graphs are better explored from a focus
+
+  node outward than from a global overview: show the neighbourhood of the node of interest and expand on demand (van Ham and Perer 2009).
+
+  Interfaces that relate focus and context fall into four families (overview+detail, zooming, focus+context, cue-based); the review
+
+  that defines them reports mixed empirical results, so no family is a safe default (Cockburn et al. 2009). In exploratory search a
+
+  knowledge graph let people open source documents less often with no loss in answer quality, while a hierarchy gave a view of the
+
+  central topics; the two were complementary (Sarrafzadeh et al. 2016). Viewing or building node-link maps is associated with better
+
+  retention across 55 studies (Nesbit and Adesope 2006). Working memory holds about three to five chunks (Cowan 2001), which argues
+
+  for few groups on a screen.
+
+  '
+claims:
+- id: C1
+  text: Node-link diagrams are readable for small graphs and stay the better choice for path finding; above about twenty vertices a matrix outperforms them on most
+    tasks.
+  effect: None stated in what was read.
+  sources:
+  - ref: Ghoniem, Fekete and Castagliola (2005). On the readability of graphs using node-link and matrix-based representations. Information Visualization. https://doi.org/10.1057/palgrave.ivs.9500092
+    verdict: confirmed
+    read: abstract (Crossref or the authors' copy, 2026-12-11)
+- id: C2
+  text: For large graphs, showing the neighbourhood of a node of interest and expanding on demand serves users who need a local view rather than a global overview.
+  effect: None stated in what was read.
+  sources:
+  - ref: 'van Ham and Perer (2009). Search, show context, expand on demand: supporting large graph exploration with degree-of-interest. IEEE TVCG. https://doi.org/10.1109/TVCG.2009.108'
+    verdict: adjusted
+    read: 'secondary description: abstract as given by the authors'' institution page, not the full paper'
+    corrected: Worded only as far as the secondary description goes; the primary text was not read.
+- id: C3
+  text: 'Interfaces that let people move between focused and contextual views fall into four families: overview+detail, zooming, focus+context and cue-based.'
+  effect: None stated in what was read.
+  sources:
+  - ref: Cockburn, Karlson and Bederson (2009). A review of overview+detail, zooming, and focus+context interfaces. ACM Computing Surveys. https://doi.org/10.1145/1456650.1456652
+    verdict: confirmed
+    read: abstract (Crossref or the authors' copy, 2026-12-11)
+- id: C4
+  text: In an exploratory search study, people using a knowledge graph viewed source documents fewer times and read them for less time than people using a hierarchical
+    tree, with no difference in the quality of their answers.
+  effect: None stated in what was read.
+  sources:
+  - ref: Sarrafzadeh, Vtyurina, Lank and Vechtomova (2016). Knowledge graphs versus hierarchies. CHIIR 2016. https://doi.org/10.1145/2854946.2854958
+    verdict: confirmed
+    read: abstract (Crossref or the authors' copy, 2026-12-11)
+- id: C5
+  text: Across 55 studies with 5,818 participants, learning with concept maps was associated with increased knowledge retention.
+  effect: None stated in what was read.
+  sources:
+  - ref: 'Nesbit and Adesope (2006). Learning with concept and knowledge maps: a meta-analysis. Review of Educational Research. https://doi.org/10.3102/00346543076003413'
+    verdict: confirmed
+    read: abstract (Crossref or the authors' copy, 2026-12-11)
+- id: C6
+  text: The capacity of short-term memory is about three to five chunks, not seven.
+  effect: None stated in what was read.
+  sources:
+  - ref: Cowan (2001). The magical number 4 in short-term memory. Behavioral and Brain Sciences. https://doi.org/10.1017/S0140525X01003922
+    verdict: confirmed
+    read: abstract (Crossref or the authors' copy, 2026-12-11)
+limits:
+- Only abstracts were read, not full texts. The twenty-vertex figure comes from one experiment with generic graph tasks, not with ideas or lay readers.
+- None of the sources tested a phone screen.
+disputes: []
+not_checked:
+- ref: Generalized fisheye views. https://doi.org/10.1145/22627.22342
+  why: only the Crossref metadata was checked; nothing was read
+- ref: 'The eyes have it: a task by data type taxonomy for information visualizations. https://doi.org/10.1109/VL.1996.545307'
+  why: only the Crossref metadata was checked; nothing was read
+- ref: Information foraging. https://doi.org/10.1037/0033-295X.106.4.643
+  why: only the Crossref metadata was checked; nothing was read
+- ref: Yee, Swearingen, Li and Hearst (2003). Faceted metadata for image search and browsing. https://doi.org/10.1145/642611.642681
+  why: only the Crossref metadata was checked
+- ref: Wang Baldonado, Woodruff and Kuchinsky (2000). Guidelines for using multiple views in information visualization. https://doi.org/10.1145/345513.345271
+  why: only the Crossref metadata was checked
+used_in_design:
+  taken:
+  - One focus with its neighbours, at most ten things, tap to move the focus (node-link-small-graphs, local-view-expand-on-demand).
+  - Start from something the reader knows, a person, not from a picture of everything (local-view-expand-on-demand).
+  - Neighbours grouped under at most five named relations (working-memory-four).
+  - Areas stay as a second way in, as a hierarchy (graph-vs-hierarchy-search).
+  - 'Phone: the focus changes in time, with a trail of where you came from; desktop: the picture and the detail side by side (focus-context-four-families).'
+  rejected:
+  - 'A whole-network picture as the first screen: 23 ideas and their neighbours are past the size where node-link reads well, and the author rejected the big map
+    as an entry before.'
+  - 'Fisheye distortion and animated zoom: the review reports mixed results, and they need a canvas that is poor on a phone and absent in some private browsers.'
+  - 'A matrix: better for dense graphs, but nobody reads a matrix without training.'

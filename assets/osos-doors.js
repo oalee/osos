@@ -43,7 +43,9 @@
     }
     return null;
   }
-  function section() { var p = key(norm(location.pathname)); for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i][0].test(p)) return SECTIONS[i][1]; return null; }
+  /* the Explorer has views (Ideas, Status, Map): the trail names the one on screen, read from the hash route */
+  function exploreView() { var r = (location.hash || '').replace(/^#/, '').split('?')[0]; return /^\/(ideas|idea|people|views|v|r)(\/|$)/.test(r) ? 'Ideas' : /^\/status/.test(r) ? 'Status' : 'Map'; }
+  function section() { var p = key(norm(location.pathname)); for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i][0].test(p)) return SECTIONS[i][0].test('/explore/') ? exploreView() : SECTIONS[i][1]; return null; }
   function doorOf(d, slug) {
     var path = key(norm(location.pathname));
     if (d.door_of[path]) return d.door_of[path];

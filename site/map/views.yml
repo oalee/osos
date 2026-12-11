@@ -1,0 +1,103 @@
+# The views of the Explorer: one graph of typed records, seen in different ways (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8).
+# Read by tools/ideas.py, which writes api/graph-views.json. Nothing here is named in code: kinds, links, stages, views, filters and seats are data.
+# AI draft of the words, not reviewed by a person.
+
+# Kinds of record. `from` lists the kind words used in the sources (site/map/graph.yml records, the list names of site/map/*.yml files).
+# `hue` colours the mark; `mark` is the one letter or sign drawn in it.
+kinds:
+  - {id: person, label: Person, plural: People, hue: 200, mark: "●"}
+  - {id: seat, label: "Open seat", plural: "Open seats", hue: 200, mark: "○"}
+  - {id: idea, label: Idea, plural: Ideas, hue: 215, mark: "i", from: [idea, ideas]}
+  - {id: problem, label: Problem, plural: Problems, hue: 12, mark: "!", from: [problem, issue, bug, bugs, problems]}
+  - {id: question, label: Question, plural: Questions, hue: 35, mark: "?", from: [question, questions]}
+  - {id: requirement, label: Requirement, plural: Requirements, hue: 280, mark: "R", from: [requirement, requirements, needs]}
+  - {id: decision, label: Decision, plural: Decisions, hue: 160, mark: "✓", from: [decision, decisions]}
+  - {id: exploration, label: "Something tried", plural: "Things tried", hue: 50, mark: "~", from: [exploration, explorations]}
+  - {id: proposal, label: Proposal, plural: Proposals, hue: 265, mark: "P", from: [proposals]}
+  - {id: project, label: Project, plural: Projects, hue: 180, mark: "▣", from: [projects]}
+  - {id: deliverable, label: Deliverable, plural: Deliverables, hue: 140, mark: "▸", from: [deliverables]}
+  - {id: feature, label: Feature, plural: Features, hue: 230, mark: "F", from: [feature, features]}
+  - {id: story, label: "User story", plural: "User stories", hue: 320, mark: "S", from: [story, stories, user-story], title: "I want {want}", sentence: "So that {so_that}"}
+  - {id: flow, label: "User flow", plural: "User flows", hue: 300, mark: "→", from: [flow, flows]}
+  - {id: infrastructure, label: Infrastructure, plural: Infrastructures, hue: 100, mark: "▦", from: [infrastructure, infrastructures]}
+  - {id: goal, label: Objective, plural: Objectives, hue: 345, mark: "★", from: [goals]}
+  - {id: way, label: "Way to get there", plural: "Ways to get there", hue: 75, mark: "W", from: [ways]}
+  - {id: persona, label: "Kind of user", plural: "Kinds of user", hue: 330, mark: "U", from: [personas]}
+  - {id: area, label: Area, plural: Areas, hue: 190, mark: "◆"}
+  - {id: topic, label: Topic, plural: Topics, hue: 250, mark: "T", from: [topics]}
+  - {id: research, label: Research, plural: Research, hue: 245, mark: "§"}
+  - {id: case, label: "Case study", plural: "Case studies", hue: 20, mark: "C", from: [case_studies]}
+
+# Links, in the order a trail reads them. `out` is said from the record that carries the link, `in` from the other end.
+# `same` lists other words for the same link in the sources (`reversed`: words that mean the link the other way round). `tone` is one of five line colours: why, needs, related, tried, made.
+relations:
+  - {type: answers, same: [addresses, answer, solves], out: "Answers", in: "Answered by", tone: why}
+  - {type: meets, same: [requirement, requirements], reversed: [feature], out: "Meets", in: "Met by", tone: why}
+  - {type: serves, same: [objective, goal], out: "Serves", in: "Served by", tone: why}
+  - {type: depends-on, same: [needs, depends_on], out: "Needs", in: "Needed by", tone: needs}
+  - {type: part-of, same: [part_of, infrastructure, infrastructures], out: "Part of", in: "Includes", tone: needs}
+  - {type: for, same: [persona, personas, user, users], out: "For", in: "Wants", tone: needs}
+  - {type: relates-to, same: [related], out: "Related", in: "Related", tone: related}
+  - {type: supports, out: "Supports", in: "Supported by", tone: related}
+  - {type: contradicts, out: "Contradicts", in: "Contradicted by", tone: related}
+  - {type: tested, out: "Tried for", in: "Tried", tone: tried}
+  - {type: led-to, same: [led_to], out: "Led to", in: "Came from", tone: tried}
+  - {type: supersedes, out: "Replaces", in: "Replaced by", tone: tried}
+  - {type: implements, same: [builds, idea, ideas, motivated_by], reversed: [deliverable, deliverables, built_by], out: "Carries out", in: "Carried out by", tone: made}
+  - {type: delivers, out: "Delivers", in: "Deliverable of", tone: made}
+  - {type: steps, same: [flow, flows, story, stories, feature, features, steps], out: "Uses", in: "Used in", tone: made}
+  - {type: by, out: "By", in: "Raised", tone: related}
+  - {type: works-on, out: "Works on", in: "People", tone: made}
+  - {type: in-area, out: "Area", in: "In this area", tone: related}
+  - {type: prerequisite, out: "First understand", in: "Needed to understand", tone: needs}
+  - {type: branch, same: [broader], out: "Branch of", in: "Branches", tone: needs}
+  - {type: about, same: [case-of, affects, cites, topics, grounds, schools, research], out: "About", in: "About this", tone: related}
+  - {type: from-project, out: "From project", in: "Research", tone: made}
+any_link: {out: "Linked to", in: "Linked from", tone: related}   # a link word that is not in the list above
+
+# Where a record stands. `statuses` are the words used in the sources; the first stage that lists the word wins. An unknown word becomes its own stage.
+# A decisions.md heading ("Idea · built") is the honest state and wins over the status in the graph.
+stages:
+  - {id: open, label: Open, statuses: [open, untested]}
+  - {id: proposed, label: Proposed, statuses: [proposed, proposal, idea, planned-idea]}
+  - {id: underway, label: "Under way", statuses: [explored, exploring, in-progress, in_progress, changed, partial, active, ready, started, paused, building, preview]}
+  - {id: planned, label: Planned, statuses: [planned]}
+  - {id: decided, label: Decided, statuses: [accepted, answered, decided]}
+  - {id: built, label: Built, statuses: [built, kept, done, implemented, approved, delivered, live]}
+  - {id: solved, label: Solved, statuses: [resolved]}
+  - {id: dropped, label: Dropped, statuses: [dropped, rejected, superseded, retired]}
+track: [proposed, underway, decided, built]     # the steps drawn on a record; "open" and "dropped" are said in words
+raise_when_tried: {from: [proposed], to: underway}   # a proposed record that something was tried for, or that a proposal answers, is under way
+
+# The views. `kinds`: which records; `area`: only records of that area; `group_by`: area | stage | kind | persona | project | none;
+# `visual`: seats (people on top, their ideas around them) | ring (groups around the centre) | track (stages in a row with counts) |
+# tree (the knowledge tree: one branch at a time, from `root`, the path from the trunk on top).
+# A view with no records is not drawn. Postponed on 2026-12-11 (flow before more views): a Design view (decisions, ideas and tries of the design area,
+# grouped by kind) and a view of decisions and things tried by stage; both are one line each here when wanted.
+views:
+  - {id: people, title: People, sentence: "Who is here, and what each person brought.", visual: seats}
+  - {id: ideas, title: Ideas, sentence: "Every idea, by the area it belongs to.", kinds: [idea], group_by: area, visual: ring}
+  - {id: problems, title: "Problems and questions", sentence: "What is wrong or not yet known, and what answers it.", kinds: [problem, question], group_by: stage, visual: track}
+  - {id: projects, title: "Proposals and projects", sentence: "What someone offered to do, and what is being done.", kinds: [proposal, project], group_by: stage, visual: track}
+  - {id: features, title: Features, sentence: "What the platform does, and what is built so far.", kinds: [feature], group_by: stage, visual: track}
+  - {id: stories, title: "User stories and flows", sentence: "What each kind of user wants to do, step by step.", kinds: [story, flow], group_by: persona, visual: ring}
+  - {id: infrastructures, title: Infrastructures, sentence: "The kinds of infrastructure OSOS brings together.", kinds: [infrastructure], group_by: none, visual: ring}
+  - {id: knowledge, title: "Knowledge tree", sentence: "What is known, from the trunk to the newest branch, with sources.", kinds: [research, topic], visual: tree, root: science}
+home: people            # the view the Ideas tab opens
+
+# "Show only what is connected to …": the kinds a reader may filter by, and how many links away still counts.
+filters:
+  - {kind: person, label: "A person", depth: 1}
+  - {kind: infrastructure, label: "An infrastructure", depth: 2}
+  - {kind: persona, label: "A kind of user", depth: 2}
+  - {kind: goal, label: "An objective", depth: 3}
+
+# Seats for people who are not here yet. No name, ever: a label for the kind of person, and whether the author has sent the invitation.
+# A seat goes when a file in site/people/ carries `seat: <id>`.
+seats:
+  - {id: expert, persona: contributor, label: "A digital-democracy expert", areas: [digital-democracy, civic-tech, participation], invited: false}
+  - {id: supervisor, persona: academic, label: "A thesis supervisor", areas: [science], invited: false}
+seat_states: {invited: "Invited, not yet joined", not_invited: "Seat kept, not invited yet"}
+
+# Records whose person is not written down take the author for these kinds; for other kinds the record's own text must say "the author".
+default_by_author: [idea]
