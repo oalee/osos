@@ -97,3 +97,5 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertic
   main{padding-top:16px}
 }
 .minis .t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fh{margin:8px 0 2px}.found{margin:0 0 6px;padding-left:1.1em;font-size:16px}.found li{margin:0 0 6px}
+.minis .t{-webkit-line-clamp:unset;display:block}

@@ -24,7 +24,7 @@
   var prev = sessionStorage.getItem('nb-prev');
   if (prev === null) { prev = localStorage.getItem('nb-last') || ''; sessionStorage.setItem('nb-prev', prev); }
   localStorage.setItem('nb-last', new Date().toISOString());
-  function isNew(e) { return !!prev && e.date > prev.slice(0, 10); }
+  function isNew(e) { return !e.local && !!prev && e.date > prev.slice(0, 10); }
 
   /* ---------- build the model ---------- */
   function build(rec, fin, con) {
@@ -59,9 +59,7 @@
       });
       if (slug === cs.project) {
         var w = cs.parts.filter(function (p) { return p.findings; })[0];
-        (w ? w.findings : []).forEach(function (f, i) {
-          E.push({ id: 'f-' + (i + 1), kind: 'Found', date: cs.changed, t: cs.changed + 'T' + (9 - i), title: '', text: plain(f), who: whoOf(cs.made_by + ' ' + cs.reviewed_by), raw: { made_by: cs.made_by, reviewed_by: cs.reviewed_by }, type: 'finding' });
-        });
+        P.findings = (w ? w.findings : []).map(plain);
       }
       var byDay = {};
       Object.keys(allCommits).forEach(function (h) { var c = allCommits[h]; if (c.repo === repo) (byDay[c.date] = byDay[c.date] || []).push(c); });
@@ -107,7 +105,9 @@
       var E = entriesOf(P), n = E.filter(isNew).length;
       h += '<section class="block"><h2><a href="#/q/' + P.slug + '">' + esc(P.question || P.title) + '</a></h2>';
       if (!P.question) h += '<p class="lede">' + esc(P.sentence) + '</p>';
-      h += statusHtml(P) + '<ul class="minis">';
+      h += statusHtml(P);
+      if (P.findings) h += '<p class="fh"><b>What the study found</b> <span class="note">(summarized by AI, from the story)</span></p><ul class="found">' + P.findings.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
+      h += '<ul class="minis">';
       E.slice(0, 3).forEach(function (e) { h += '<li><a href="#/q/' + P.slug + '/' + e.id + '"><span class="d">' + fd(e.date) + '</span><span class="t">' + kindTag(e.kind) + ' ' + esc(e.title || e.text) + (isNew(e) ? '<span class="tag-new">New</span>' : '') + '</span></a></li>'; });
       h += '</ul><a class="openlink" href="#/q/' + P.slug + '">Open the notebook' + (n ? ' · ' + n + ' new' : '') + ' (' + E.length + ' entries) ›</a></section>';
     });
@@ -124,7 +124,7 @@
     var h = '<section class="story"><h2>Story so far <small>· 5 min · made by ' + esc(cs.made_by) + '; not checked by a person</small></h2>';
     h += '<p>' + esc(sentences(plain(pr.text).replace(/^"[^"]*"\s*/, ''), 3)) + '</p><p><b>What the study found</b></p><ul>';
     w.findings.forEach(function (f) { h += '<li>' + esc(plain(f)) + '</li>'; });
-    h += '</ul><details><summary>Read the whole story (' + cs.parts.length + ' parts)</summary>';
+    h += '</ul><p class="note">Findings of the study, not of an AI. Summarized by ' + esc(cs.made_by) + '; reviewed by ' + esc(cs.reviewed_by) + '. The numbers point to paragraphs of the paper.</p><details><summary>Read the whole story (' + cs.parts.length + ' parts)</summary>';
     cs.parts.forEach(function (p) { h += '<div class="part"><h3>' + esc(p.title) + '</h3><p>' + esc(plain(p.text)) + '</p></div>'; });
     h += '</details></section>';
     return h;
@@ -224,9 +224,12 @@
     } else if (e.type === 'said') {
       h += '<p class="note">Kept only in this browser. In the real site a person approves a message before it shows (the story says so on its last part).</p>';
     }
+    if (e.type === 'decision') { var me = r.display_id; led = []; entriesOf(P).forEach(function (o) { if (o.raw && o.raw.display_id !== me && o.type === 'decision' && new RegExp('\\b' + me + '\\b').test((o.raw.summary || '') + ' ' + ((o.raw.fields || {}).Context || '') + ' ' + ((o.raw.fields || {}).Consequences || ''))) led.push(o.raw.display_id); }); }
     if (built.length) h += '<h3>Built on</h3><ul>' + built.map(function (x) { return '<li>' + linkRef(P, x) + '</li>'; }).join('') + '</ul>';
     if (led.length) h += '<h3>Led to</h3><ul>' + led.map(function (x) { return '<li>' + linkRef(P, x) + '</li>'; }).join('') + '</ul>';
+    if (!built.length && !led.length && e.type !== 'proposal' && e.type !== 'commits' && e.type !== 'said') h += '<h3>Built on / led to</h3><p>No links recorded for this entry.</p>';
     if (e.type === 'exploration') h += commitsHtml(r.commits);
+    if ((e.type === 'decision' || e.type === 'problem') && r.url) h += '<h3>Source</h3><p><a href="https://ososcience.duckdns.org' + esc(r.url) + '">The record on the site</a></p>';
     if (r.url && e.type === 'exploration') h += '<p><a href="' + esc(r.url) + '">Open on the site</a></p>';
     h += '<h3>Cost of this step</h3><p>' + (e.cost ? esc(e.cost) : 'Not recorded for this step.') + '</p>';
     h += '<div class="say"><button class="btn ghost" id="say-entry" type="button">Say something about this</button><div id="say-box2"></div></div></div>';
@@ -284,6 +287,7 @@
   function route() {
     if (!D) return;
     var h = location.hash.replace(/^#\/?/, ''), p = h.split('/');
+    if (!h && !prev && !sessionStorage.getItem('nb-redir')) { sessionStorage.setItem('nb-redir', '1'); location.replace('#/q/' + D.case.project); return; }
     document.body.style.overflow = '';
     if (p[0] === 'q' && p[1]) notebook(p[1], p[2] || null);
     else if (p[0] === 'margin') { closeScrim(); margin(); }
