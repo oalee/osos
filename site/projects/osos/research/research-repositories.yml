@@ -1,0 +1,44 @@
+# Topic page for the knowledge tree, written by the osos project (research for site/map/infrastructures.yml, features.yml and stories.yml).
+# By claude-fable-5-2 (AI), 2026-12-11. AI draft, not reviewed by a person. Same format as site/projects/osos-ideas/research/*.yml.
+# How sources were checked: each page was fetched on 2026-12-11 and read through a tool that returns a summary with short quotes;
+# `checked:` says which page and how much of it. Nothing here rests on recall alone. Most sources are the makers' own descriptions.
+topic: research-repositories
+title: "Where research is kept: OSF and Zenodo"
+from_project: osos
+infrastructure: software
+broader: [open-science, open-data, open-access, infrastructure-school]
+layman: |
+  Researchers need a place to keep plans, data and papers so that others can find them years later. Zenodo, run at the CERN
+  laboratory, gives every published item a permanent address called a DOI. The Open Science Framework (OSF) lets a researcher write
+  down a plan with a date stamp before the study starts, so nobody can change the plan afterwards. In 2026 OSF announced that its
+  project workspaces will close for new work, because the money to run them could not be raised. A free service can end.
+expert: |
+  Zenodo issues a DOI for every published record, registers it through DataCite, releases metadata under CC0, and promises retention
+  for the lifetime of the repository, tied to CERN's programme of at least 20 years (zenodo-doi-retention). OSF registrations are
+  time-stamped, read-only versions of a project, used for preregistration; projects are private by default (osf-registrations).
+  The Center for Open Science has announced that no new OSF projects can be created after 16 November 2026 and that all projects
+  become read-only on 19 February 2027, while registrations and preprints continue and DOIs keep resolving; the stated reason is that
+  running OSF as it is would need 4 to 5 million dollars a year (osf-projects-read-only).
+claims:
+  - id: zenodo-doi-retention
+    statement: "Zenodo issues a DOI to every published record, registered through DataCite; all metadata may be used under the CC0 waiver; data and metadata are retained for the lifetime of the repository, which Zenodo ties to its host CERN, whose experimental programme is defined for at least the next 20 years."
+    sources: [{key: zenodo-principles, url: "https://about.zenodo.org/principles/", checked: "page read 2026-12-11 (the operator's own statement)"}]
+  - id: zenodo-doi-versioning
+    statement: "Zenodo says it pioneered DOI versioning."
+    sources: [{key: zenodo-principles, url: "https://about.zenodo.org/principles/", checked: "page read 2026-12-11; how versioning works was not read"}]
+  - id: osf-registrations
+    statement: "OSF registrations create time-stamped, read-only versions of a project, used to preregister hypotheses and analysis plans; everything on OSF is private by default; OSF describes itself as free and open source."
+    sources: [{key: cos-osf-product, url: "https://www.cos.io/products/osf", checked: "page read 2026-12-11 (the maker's product page)"}]
+  - id: osf-projects-read-only
+    statement: "The Center for Open Science announced that no new OSF projects or components can be created after 16 November 2026 and that all public and private projects become read-only on 19 February 2027; registrations and preprints continue, links and DOIs keep resolving, and the stated reason is a funding environment in which the 4 to 5 million dollars a year needed could not be raised."
+    sources:
+      - {key: cos-osf-changes, url: "https://www.cos.io/osf-changes", checked: "page read 2026-12-11 (the operator's announcement)"}
+      - {key: wikipedia-cos, url: "https://en.wikipedia.org/wiki/Center_for_Open_Science", checked: "page read 2026-12-11; secondary, words it more bluntly"}
+used_in_design:
+  taken:
+    - "A fixed, citable version with a permanent identifier, kept by an archive outside the author's machine (zenodo-doi-retention): new feature F-047; it also answers part of F-042."
+    - "A proposal can be frozen with a time stamp before work starts (osf-registrations): new feature F-048. Git already holds the time; what is missing is a declared, read-only snapshot a reader can find."
+  rejected:
+    - "Building OSOS as the place where research files are stored: OSF could not fund that (osf-projects-read-only). OSOS links to archives instead of becoming one."
+  open:
+    - "OSOS runs on one machine with one maintainer and no income. The OSF announcement is the strongest evidence read today that this is the main risk to every infrastructure listed, not a missing feature."

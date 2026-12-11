@@ -1,0 +1,44 @@
+# Topic page for the knowledge tree, written by the osos project (research for site/map/infrastructures.yml, features.yml and stories.yml).
+# By claude-fable-5-2 (AI), 2026-12-11. AI draft, not reviewed by a person. Same format as site/projects/osos-ideas/research/*.yml.
+# How sources were checked: each page was fetched on 2026-12-11 and read through a tool that returns a summary with short quotes;
+# `checked:` says which page and how much of it. Nothing here rests on recall alone. Most sources are the makers' own descriptions.
+topic: learning-platforms-and-open-knowledge
+title: "Learning and open knowledge: Khan Academy, Wikipedia and Wikidata"
+from_project: osos
+infrastructure: educational
+broader: [education, educational-sciences, multimedia-learning, knowledge-graphs]
+layman: |
+  Khan Academy teaches with short videos followed by practice questions, and you move on when you have understood. Wikipedia has a
+  rule that every statement must be backed by a source a reader can look up, and the person who adds a statement must give that
+  source. Wikidata stores facts as small pieces that programs can read, each with its source, and one entry serves all languages.
+expert: |
+  Khan Academy pairs short instructional videos with interactive practice and tracks progress for learners and teachers, following
+  mastery learning (khan-video-practice). Mastery learning (Bloom 1968) requires a set level, often 80 to 90 per cent on a test,
+  before moving on; a review of 108 studies found positive effects, strongest for weaker students, but the largest effects
+  essentially disappeared on standardised tests (mastery-learning-evidence). Wikipedia's verifiability policy puts the burden on
+  the editor who adds or restores material, met by an inline citation to a reliable source (wikipedia-verifiability). Wikidata
+  is a CC0, multilingual base of items (Q ids) with property and value statements that can cite sources (wikidata-model).
+claims:
+  - id: khan-video-practice
+    statement: "Khan Academy lessons are typically short instructional videos paired with interactive practice; the platform tracks progress and teachers can follow their students; the organisation is a nonprofit and its materials are free."
+    sources: [{key: wikipedia-khan-academy, url: "https://en.wikipedia.org/wiki/Khan_Academy", checked: "page read 2026-12-11; secondary source. Khan Academy's own help page on mastery levels refused the fetch (HTTP 403) and was not read"}]
+  - id: mastery-learning-evidence
+    statement: "Mastery learning was first formally proposed by Benjamin Bloom in 1968; students must reach a set level (for example 80 to 90 per cent on a test) before moving on; Kulik and colleagues (1990) reviewed 108 studies and found positive effects, strongest for weaker students, while the largest effects essentially disappeared when standardised tests were used."
+    sources: [{key: wikipedia-mastery-learning, url: "https://en.wikipedia.org/wiki/Mastery_learning", checked: "page read 2026-12-11; secondary source, the review itself was not read"}]
+  - id: wikipedia-verifiability
+    statement: "Wikipedia's verifiability policy says the burden to demonstrate verifiability lies with the editor who adds or restores material, and is met by an inline citation to a reliable source that directly supports it."
+    sources: [{key: wikipedia-policy-verifiability, url: "https://en.wikipedia.org/wiki/Wikipedia:Verifiability", checked: "first 100,000 of 104,617 characters read 2026-12-11 (primary: the policy itself)"}]
+  - id: wikidata-model
+    statement: "Wikidata is a free, collaborative, multilingual knowledge base of structured data under CC0; each item has an id starting with Q, each statement pairs a property with a value and can cite its sources; people and bots edit it."
+    sources: [{key: wikidata-introduction, url: "https://www.wikidata.org/wiki/Wikidata:Introduction", checked: "page read 2026-12-11 (primary: the project's own introduction)"}]
+used_in_design:
+  taken:
+    - "After an explanation, two or three questions tell the learner whether she understood (khan-video-practice): new feature F-050. It is also the measure OSOS lacks (levels-of-depth D4)."
+    - "Every claim a reader sees can show its source and what was checked (wikipedia-verifiability, wikidata-model): new feature F-052. The research files and site/map/graph.yml already store this; pages do not show it."
+  rejected:
+    - "Mastery gates (no next step until a test is passed): the evidence is mixed on standard tests (mastery-learning-evidence) and a visitor is not a pupil."
+    - "Progress dashboards and accounts for learners: they need sign-up (F-015) and identify readers."
+  open:
+    - "Linking OSOS topics to Wikidata Q ids so that one topic serves both languages: the topics in graph.yml have Wikipedia links but no Q ids."
+not_read:
+  - {key: kulik1990mastery, title: "Effectiveness of Mastery Learning Programs: A Meta-Analysis (Kulik, Kulik and Bangert-Drowns 1990)"}

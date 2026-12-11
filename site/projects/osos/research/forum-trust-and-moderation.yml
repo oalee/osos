@@ -1,0 +1,34 @@
+# Topic page for the knowledge tree, written by the osos project (research for site/map/infrastructures.yml, features.yml and stories.yml).
+# By claude-fable-5-2 (AI), 2026-12-11. AI draft, not reviewed by a person. Same format as site/projects/osos-ideas/research/*.yml.
+# How sources were checked: each page was fetched on 2026-12-11 and read through a tool that returns a summary with short quotes;
+# `checked:` says which page and how much of it. Nothing here rests on recall alone. Most sources are the makers' own descriptions.
+topic: forum-trust-and-moderation
+title: "Forums: how Discourse lets newcomers in and keeps spam out"
+from_project: osos
+infrastructure: forum
+broader: [participation, platform]
+layman: |
+  A forum is a place where people write to each other under topics. The hard part is letting new people speak at once while keeping
+  out spam and abuse. Discourse, a widely used open-source forum, gives a new account a few limits. After a little reading the limits
+  go away. People who stay active for months get rights to help tidy the forum. The stated idea: protect newcomers and the community
+  first, then hand trust to those who earned it.
+expert: |
+  Discourse has five trust levels, 0 to 4. Level 0 cannot flag or send personal messages; level 1 is reached by entering 5 topics,
+  reading 30 posts and 10 minutes of reading; level 3 needs sustained activity over 100 days and can be lost; level 4 is granted by
+  staff only and may edit all posts and close or merge topics (discourse-trust-levels). The two stated purposes are sandboxing new
+  users and granting experienced users more rights over time (discourse-trust-purpose). The thresholds are the maker's defaults; no
+  evaluation of their effect was read.
+claims:
+  - id: discourse-trust-levels
+    statement: "Discourse has five trust levels (0 new, 1 basic, 2 member, 3 regular, 4 leader); level 1 is reached by entering 5 topics, reading 30 posts and spending 10 minutes reading; level 3 requires sustained activity over 100 days and can be lost; level 4 is given only by staff."
+    sources: [{key: discourse-blog-trust, url: "https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/", checked: "page read 2026-12-11 (the maker's blog, 2018; defaults may have changed since)"}]
+  - id: discourse-trust-purpose
+    statement: "Discourse states two purposes for trust levels: sandboxing new users so they and the community are protected while they learn, and granting experienced users more rights over time so they can help moderate."
+    sources: [{key: discourse-blog-trust, url: "https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/", checked: "page read 2026-12-11"}]
+used_in_design:
+  taken:
+    - "Rights grow with what a person has done, not with who they say they are (discourse-trust-levels): new feature F-045. It fits pseudonyms, because it needs no identity."
+  rejected:
+    - "Installing a forum now: there is one writer. OSOS already has four places to write (Say, Problems, Chip in, editor comments) and none is open to the public."
+  open:
+    - "Activity counts can be farmed by patient attackers; whether they resist organised manipulation (Q-019) was not checked in any source."

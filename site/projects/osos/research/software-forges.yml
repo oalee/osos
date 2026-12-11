@@ -1,0 +1,34 @@
+# Topic page for the knowledge tree, written by the osos project (research for site/map/infrastructures.yml, features.yml and stories.yml).
+# By claude-fable-5-2 (AI), 2026-12-11. AI draft, not reviewed by a person. Same format as site/projects/osos-ideas/research/*.yml.
+# How sources were checked: each page was fetched on 2026-12-11 and read through a tool that returns a summary with short quotes;
+# `checked:` says which page and how much of it. Nothing here rests on recall alone. Most sources are the makers' own descriptions.
+topic: software-forges
+title: "Where open-source work happens: software forges"
+from_project: osos
+infrastructure: software
+broader: [open-source, version-control, platform, infrastructure-school]
+layman: |
+  Open-source projects live on websites called forges. A forge keeps every version of every file, lists the problems people report,
+  and lets anyone suggest a change that the owners can accept or refuse. Forgejo is a forge that a group can run on its own computer.
+  It is made by a community under a non-profit association with democratic rules. OSOS keeps its projects in Forgejo.
+expert: |
+  Forgejo describes itself as a self-hosted, lightweight software forge with an interface familiar to GitHub users, committed to
+  staying free software, developed under Codeberg e.V., a non-profit with democratic governance, and with federation as a stated
+  goal (forgejo-self-hosted). The Hugging Face Hub shows a simplification for non-programmers: suggested changes and discussions in
+  one list, with no fork (hf-no-fork-prs). Forges assume the contributor can use Git; none of the pages read describes a way in for a
+  person who cannot.
+claims:
+  - id: forgejo-self-hosted
+    statement: "Forgejo describes itself as a self-hosted lightweight software forge, easy to install and low in maintenance, with an interface familiar to GitHub users; it commits to remaining free and open-source software, is developed under Codeberg e.V., a non-profit organisation with democratic governance, and names federation as a goal."
+    sources: [{key: forgejo-home, url: "https://forgejo.org/", checked: "page read 2026-12-11 (the maker's own description); pull requests, wiki and Actions are not named on this page"}]
+  - id: hf-no-fork-prs
+    statement: "On the Hugging Face Hub pull requests involve no forks, and discussions and pull requests are shown in the same list; the stated aim is a simpler version of other Git hosts' pull requests and issues."
+    sources: [{key: hf-docs-discussions, url: "https://huggingface.co/docs/hub/repositories-pull-requests-discussions", checked: "full page read 2026-12-11"}]
+used_in_design:
+  taken:
+    - "OSOS already uses Forgejo for the Git record of each project (F-008); nothing new is needed to match a forge."
+    - "A suggestion needs no fork and no Git (hf-no-fork-prs): the editor's suggestions (F-013) do this for papers; for other pages there is no way."
+  rejected:
+    - "Opening the forge's sign-up as the way to take part (F-019): it asks a layman to learn Git."
+  open:
+    - "Forgejo's federation is a goal, not a feature (forgejo-self-hosted); whether OSOS projects could be followed from other forges depends on it."

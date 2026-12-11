@@ -1,0 +1,37 @@
+# Topic page for the knowledge tree, written by the osos project (research for site/map/infrastructures.yml, features.yml and stories.yml).
+# By claude-fable-5-2 (AI), 2026-12-11. AI draft, not reviewed by a person. Same format as site/projects/osos-ideas/research/*.yml.
+# How sources were checked: each page was fetched on 2026-12-11 and read through a tool that returns a summary with short quotes;
+# `checked:` says which page and how much of it. Nothing here rests on recall alone. Most sources are the makers' own descriptions.
+topic: collaborative-problem-solving-platforms
+title: "Solving problems together in the open: Polymath and Zooniverse"
+from_project: osos
+infrastructure: collaborative-problem-solving
+broader: [citizen-science, participation, open-science, pragmatic-school]
+layman: |
+  Two examples show how strangers solve a problem together online. In the Polymath Project a mathematician posted an unsolved problem
+  on his blog and invited anyone to add small ideas in the comments; in about seven weeks, more than forty people had probably solved
+  it. On Zooniverse, researchers cut a large job into small tasks, such as saying what shape a galaxy has, and millions of volunteers
+  do them. In both, one person's part is small and the work is visible to all.
+expert: |
+  Polymath was started by Timothy Gowers in January 2009; contributors posted partial ideas in blog comments; Polymath1 sought a
+  combinatorial proof of the density Hales-Jewett theorem, was announced as probably solved after seven weeks with over 40
+  contributors, and its papers were published under the collective pseudonym D. H. J. Polymath (polymath-open-comments). Zooniverse
+  hosts projects that need active human work on research tasks, had over 2.7 million registered volunteers by March 2025, lets
+  anyone build a project with workflows, tutorials and a talk forum, and its data supported more than 450 peer-reviewed publications
+  (zooniverse-tasks). Both are secondary accounts; no study of why they worked was read.
+claims:
+  - id: polymath-open-comments
+    statement: "The Polymath Project was started by Timothy Gowers on his blog in January 2009; contributors posted partial ideas in blog comments; after seven weeks Gowers announced that the first problem, a combinatorial proof of the density Hales-Jewett theorem, was probably solved; more than 40 people contributed and the papers appeared under the pseudonym D. H. J. Polymath."
+    sources: [{key: wikipedia-polymath, url: "https://en.wikipedia.org/wiki/Polymath_Project", checked: "page read 2026-12-11; secondary source, Gowers's posts were not read"}]
+  - id: zooniverse-tasks
+    statement: "Zooniverse is a citizen-science platform whose projects need volunteers to complete research tasks such as answering questions about an image; it had over 2.7 million registered volunteers by March 2025; anyone can create a project with workflows, tutorials, a field guide and a talk forum; its data supported more than 450 peer-reviewed publications."
+    sources: [{key: wikipedia-zooniverse, url: "https://en.wikipedia.org/wiki/Zooniverse", checked: "first 100,000 of 132,442 characters read 2026-12-11; secondary source"}]
+used_in_design:
+  taken:
+    - "A large job is cut into tasks a volunteer finishes in minutes (zooniverse-tasks): new feature F-051. OSOS has such a job: the WLF tweets are not labelled (wlf-propaganda/P-001)."
+    - "Partial ideas are welcome and credit goes to a shared name (polymath-open-comments): OSOS pseudonyms (F-030) already allow this; no place to post partial ideas is open (F-010, F-012)."
+  rejected:
+    - "A project builder for outside researchers (zooniverse-tasks): OSOS cannot yet start a project without a terminal (F-017)."
+  open:
+    - "Labelling tweets about Iran by volunteers raises the ethics and safety questions of Q-017; not examined here."
+    - "See also site/projects/taiwan-vtaiwan and taiwan-g0v for the cases already researched in this repository."

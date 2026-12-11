@@ -1,0 +1,54 @@
+# Topic page for the knowledge tree, written by the osos project (research for site/map/infrastructures.yml, features.yml and stories.yml).
+# By claude-fable-5-2 (AI), 2026-12-11. AI draft, not reviewed by a person. Same format as site/projects/osos-ideas/research/*.yml.
+# How sources were checked: each page was fetched on 2026-12-11 and read through a tool that returns a summary with short quotes;
+# `checked:` says which page and how much of it. Nothing here rests on recall alone. Most sources are the makers' own descriptions.
+topic: democratic-participation-platforms
+title: "Platforms for democratic participation: Decidim, Loomio and Pol.is"
+from_project: osos
+infrastructure: democratic
+broader: [digital-democracy, deliberative-democracy, civic-tech, participation]
+layman: |
+  Some websites are built so that a group can decide things together. On Decidim, a city can ask people for proposals, let them vote,
+  and later show what was done with each proposal. On Loomio, a group puts a question to its members with a closing date, people answer
+  and give a reason, and at the end someone writes down what was decided. On Pol.is, people write short statements and tap agree,
+  disagree or pass on each other's statements; the program then shows where the whole group agrees.
+expert: |
+  Decidim organises participation into spaces (processes, initiatives) that hold components such as proposals, meetings, surveys and
+  participatory budgets (decidim-spaces-components). Its accountability component publishes results with a completion percentage,
+  milestones and a change history, linked to the proposals, meetings or budget projects they come from (decidim-accountability).
+  Participation rights can be tied to a verification: identity document, a code sent by post, or a census (decidim-authorizations).
+  Loomio separates proposals (sense check, advice, consent, consensus) from polls (choose, score, allocate, rank, time poll, STV
+  election); a poll closes at a set time and the outcome states what was decided and what happens next (loomio-decision-types,
+  loomio-closing-outcome). Pol.is collects statements under 140 characters, shows them semi-randomly for agree, disagree or pass,
+  clusters participants and reports statements that find agreement across clusters; it is AGPL-3 software (polis-mechanics).
+claims:
+  - id: decidim-spaces-components
+    statement: "Decidim's documentation describes participatory processes and initiatives as spaces, and proposals, meetings, surveys and participatory budgets as parts of them, with statistics on meetings, proposals, votes and results per process."
+    sources: [{key: decidim-docs-general, url: "https://docs.decidim.org/en/develop/features/general-features", checked: "page read 2026-12-11; debates and traceability are not named on this page"}]
+  - id: decidim-accountability
+    statement: "Decidim's accountability component lets participants see the status of a project's implementation: results carry a completion percentage, milestones and a history of changes, and can be linked to proposals, meetings or budget projects."
+    sources: [{key: decidim-docs-accountability, url: "https://docs.decidim.org/en/develop/admin/components/accountability.html", checked: "page read 2026-12-11 (administrator manual)"}]
+  - id: decidim-authorizations
+    statement: "In Decidim an authorization grants a participation right, such as voting on proposals in one process, only to participants who passed a verification; the three default methods are identity documents, a code by postal letter and the organisation's census, and administrators can revoke verifications that are out of date."
+    sources: [{key: decidim-docs-authorizations, url: "https://docs.decidim.org/en/develop/admin/participants/authorizations.html", checked: "page read 2026-12-11 (administrator manual)"}]
+  - id: loomio-decision-types
+    statement: "Loomio offers four proposal types (sense check, advice, consent, consensus) and six poll types (choose, score, allocate, rank, time poll, STV election); people can give a reason with a vote and change it while the poll is open."
+    sources: [{key: loomio-docs-decisions, url: "https://www.loomio.com/docs/en/user_manual/polls/intro_to_decisions", checked: "page read 2026-12-11 (the maker's manual)"}]
+  - id: loomio-closing-outcome
+    statement: "A Loomio poll closes automatically at its closing time, non-voters are reminded 24 hours before by default, and an outcome that states what was decided and what happens next is shown above the results."
+    sources: [{key: loomio-docs-decisions, url: "https://www.loomio.com/docs/en/user_manual/polls/intro_to_decisions", checked: "page read 2026-12-11 (the maker's manual)"}]
+  - id: polis-mechanics
+    statement: "In Pol.is participants submit short statements (under 140 characters), are shown others' statements semi-randomly and answer agree, disagree or pass; an algorithm sorts participants into clusters and finds statements with agreement across clusters; real-time reports and a data export exist; the software is under the AGPL-3 licence."
+    sources: [{key: compdemocracy-polis, url: "https://compdemocracy.org/Polis/", checked: "page read 2026-12-11 (the maker's own description); threaded replies are not described there"}]
+used_in_design:
+  taken:
+    - "A decision has a closing date and ends with a stated outcome (loomio-closing-outcome): new feature F-043."
+    - "What became of a proposal is shown next to it, with progress (decidim-accountability): story U-035; OSOS has deliverable status (F-026) but no link back from the problem a person raised."
+    - "Statements with agree, disagree, pass and no replies (polis-mechanics) stays the model for F-014."
+  rejected:
+    - "Verification by identity document, post or census (decidim-authorizations): it identifies people; OSOS questions Q-017 and Q-018 ask for the opposite for readers in Iran."
+    - "Ten kinds of poll (loomio-decision-types): one kind first; there is no group yet to vote."
+  open:
+    - "How to stop one person from voting many times without identifying anyone (Q-018, Q-019): no platform read here answers it. New feature F-044, status idea."
+not_read:
+  - {key: barandiaran2024decidim, doi: "10.1007/978-3-031-50784-7", title: "Decidim, a technopolitical network for participatory democracy"}

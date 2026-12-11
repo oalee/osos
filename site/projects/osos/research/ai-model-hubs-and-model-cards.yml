@@ -1,0 +1,43 @@
+# Topic page for the knowledge tree, written by the osos project (research for site/map/infrastructures.yml, features.yml and stories.yml).
+# By claude-fable-5-2 (AI), 2026-12-11. AI draft, not reviewed by a person. Same format as site/projects/osos-ideas/research/*.yml.
+# How sources were checked: each page was fetched on 2026-12-11 and read through a tool that returns a summary with short quotes;
+# `checked:` says which page and how much of it. Nothing here rests on recall alone. Most sources are the makers' own descriptions.
+topic: ai-model-hubs-and-model-cards
+title: "Open AI infrastructure: the Hugging Face Hub and model cards"
+from_project: osos
+infrastructure: ai
+broader: [artificial-intelligence, large-language-models, machine-learning, open-source]
+layman: |
+  An AI model is a program that was trained on examples. The Hugging Face Hub is a website where people share such models. Each model
+  has a page, called a model card, that should say what the model is for, where it fails, what it was trained on and how well it did
+  in tests. Anyone can open a discussion on that page or suggest a change.
+expert: |
+  A model card on the Hub is the repository's README.md with a YAML block; it should describe the model, intended uses and
+  limitations including biases, training parameters, training datasets and evaluation results, following Mitchell et al. 2018
+  (hf-model-card-content). The metadata carries licence, datasets, base model and structured evaluation results, and drives filters
+  on the Hub (hf-model-card-metadata). Every repository (model, dataset, Space) has a community tab with discussions and pull requests
+  that need no fork (hf-discussions-prs). Khan Academy's Khanmigo is an AI chatbot tutor offered for a monthly fee (khanmigo), an
+  example of AI as a tutor that OSOS has not planned.
+claims:
+  - id: hf-model-card-content
+    statement: "The Hugging Face documentation says a model card should describe the model, its intended uses and potential limitations including biases and ethical considerations, the training parameters, the datasets used for training and the evaluation results; it is the README.md file of the model repository."
+    sources: [{key: hf-docs-model-cards, url: "https://huggingface.co/docs/hub/model-cards", checked: "full page read 2026-12-11 (the maker's documentation)"}]
+  - id: hf-model-card-metadata
+    statement: "A model card's YAML metadata can state licence, training datasets, base model and structured evaluation results; the Hub displays them and lets users filter models by them."
+    sources: [{key: hf-docs-model-cards, url: "https://huggingface.co/docs/hub/model-cards", checked: "full page read 2026-12-11"}]
+  - id: hf-discussions-prs
+    statement: "Every Hub repository has a community tab with discussions and pull requests; they work the same for models, datasets and Spaces, involve no forks, and repository writers can pin, lock and hide."
+    sources: [{key: hf-docs-discussions, url: "https://huggingface.co/docs/hub/repositories-pull-requests-discussions", checked: "full page read 2026-12-11 (the maker's documentation)"}]
+  - id: khanmigo
+    statement: "Khanmigo is Khan Academy's chatbot for questions on mathematics, science, humanities and coding; users pay 4 dollars a month for access."
+    sources: [{key: wikipedia-khan-academy, url: "https://en.wikipedia.org/wiki/Khan_Academy", checked: "page read 2026-12-11; secondary source, the price may be out of date"}]
+used_in_design:
+  taken:
+    - "Each AI use on OSOS states what the model is for, its known limits and how its output was checked (hf-model-card-content): new feature F-049. Today the provenance page gives the model and the prompt, not limits or checks."
+  rejected:
+    - "Hosting models or datasets: the Hub does it; OSOS links to the card of each model it uses."
+    - "An AI tutor (khanmigo): no evidence on its effect was read, and Q-011 (how AI text is verified) is still open."
+  open:
+    - "The videos use text-to-speech voices whose licences were read from model cards (video-explanations-farsi F1); whether a card's claims can be trusted was not checked."
+not_read:
+  - {key: mitchell2018modelcards, url: "https://arxiv.org/abs/1810.03993", title: "Model Cards for Model Reporting"}

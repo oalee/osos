@@ -1,0 +1,42 @@
+# Topic page for the knowledge tree, written by the osos project (research for site/map/infrastructures.yml, features.yml and stories.yml).
+# By claude-fable-5-2 (AI), 2026-12-11. AI draft, not reviewed by a person. Same format as site/projects/osos-ideas/research/*.yml.
+# How sources were checked: each page was fetched on 2026-12-11 and read through a tool that returns a summary with short quotes;
+# `checked:` says which page and how much of it. Nothing here rests on recall alone. Most sources are the makers' own descriptions.
+topic: federated-social-media
+title: "Social media without one owner: Mastodon"
+from_project: osos
+infrastructure: social
+broader: [social-media, platform, open-source]
+layman: |
+  Mastodon looks like other social media: short posts, following people, a home feed. Two things differ. It is not one website but
+  many, each with its own rules, and people on different ones can still follow each other. And the home feed shows posts in the order
+  they were written; no program decides what you see first, and there are no ads.
+expert: |
+  Mastodon federates through ActivityPub, an open protocol, so other software that implements it can exchange posts with it
+  (mastodon-federation). Each server sets and enforces its own rules (mastodon-server-rules). The project states that posts arrive in
+  chronological order with no algorithm and no ads, and that the software has no monetisation (mastodon-chronological). Every account
+  and tag page has an RSS feed (mastodon-rss). This is the opposite design choice to idea I-009, which proposes ranking for civic
+  solutions and common ground: Mastodon ranks nothing.
+claims:
+  - id: mastodon-federation
+    statement: "Mastodon is federated: instead of one central service there are many, and it implements federation with ActivityPub, a standardised open protocol, so other software that implements the protocol can communicate with it."
+    sources: [{key: mastodon-docs, url: "https://docs.joinmastodon.org/", checked: "page read 2026-12-11 (the maker's documentation)"}]
+  - id: mastodon-server-rules
+    statement: "Each Mastodon server creates its own rules, which are enforced locally."
+    sources: [{key: joinmastodon-home, url: "https://joinmastodon.org/", checked: "page read 2026-12-11 (the maker's own description)"}]
+  - id: mastodon-chronological
+    statement: "Mastodon states that people receive posts from those they follow in chronological order, with no algorithms or ads, and that the software implements no monetisation strategy."
+    sources:
+      - {key: joinmastodon-home, url: "https://joinmastodon.org/", checked: "page read 2026-12-11 (the maker's own description)"}
+      - {key: mastodon-docs, url: "https://docs.joinmastodon.org/", checked: "page read 2026-12-11; the documentation page on timelines does not state the ordering"}
+  - id: mastodon-rss
+    statement: "Every Mastodon account page and tag page provides an RSS feed."
+    sources: [{key: mastodon-docs-network, url: "https://docs.joinmastodon.org/user/network/", checked: "page read 2026-12-11"}]
+used_in_design:
+  taken:
+    - "Following a project or a person gives updates in time order, also as a plain feed that any reader program can use (mastodon-chronological, mastodon-rss): new feature F-046."
+  rejected:
+    - "Running a Mastodon server or building a social network: no audience yet, and moderation would fall on one person."
+  open:
+    - "I-009 wants ranking for common ground; Mastodon shows a working network with no ranking. Which serves OSOS is undecided, and no evidence on either was read."
+    - "Publishing OSOS updates through ActivityPub so people follow from the account they already have: not examined."
