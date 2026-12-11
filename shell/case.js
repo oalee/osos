@@ -124,7 +124,8 @@
       }
     }
     if (p.findings) {
-      sec.appendChild(el('h3', { 'class': 'found', text: T('found', 'What it found') }));
+      var fh = T('found', 'What it found');   // skip when the part's own title already says it
+      if (String(p.title || '').trim().toLowerCase() !== fh.toLowerCase()) sec.appendChild(el('h3', { 'class': 'found', text: fh }));
       var fo = el('ol', { 'class': 'findings' });
       V.findings.forEach(function (f) { fo.appendChild(el('li', {}, richText(f))); });
       sec.appendChild(fo);
