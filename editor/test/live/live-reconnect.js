@@ -55,5 +55,21 @@ const settle = async (p) => { await sleep(3500); };
   check('C: exactly the typed characters added', ta.length === base.length + typed, `${base.length} + ${typed} = ${ta.length}`);
   check('C: each edit present once', ['[C-A1]', '[C-A2]', '[C-B1]', '[C-B2]'].every((s) => count(ta, s) === 1) && count(ta, 'Second paragraph about beta.') === 1);
   check('C: file equals window', disk() === ta);
+  // D: one author reconnects while a second stays; she types a character every few ms from the moment the network is back until the
+  // sync answer arrives, then more. Nothing may be held back: both windows and the file must be equal (review blocker 8).
+  // widen the window between the server's hello and its sync answer: the server's sync answer (2nd binary frame after hello) is delayed 300 ms
+  await a.evaluate(() => { const W = window.WebSocket; window.WebSocket = class extends W { set onmessage(h) { super.onmessage = (ev) => { if (typeof ev.data === 'string' && ev.data.includes('"hello"')) window.__binSeen = 0; if (window.__delay && typeof ev.data !== 'string' && ++window.__binSeen > 1) setTimeout(() => h(ev), 300); else h(ev); }; } }; });
+  const baseD = await text(c);
+  await a.context().setOffline(true); await a.evaluate(() => window.__osos.S.live.disconnect()); await sleep(1500);
+  await a.evaluate(() => { window.__typed = 0; window.__tick = setInterval(() => { const v = window.__osos.source.view, t = v.state.doc.toString(); v.dispatch({ changes: { from: t.indexOf('Third'), insert: 'k' } }); window.__typed++; }, 4); });
+  await a.evaluate(() => { window.__delay = true; });
+  await a.context().setOffline(false);
+  await a.waitForFunction(() => window.__osos.S.live.synced, null, { timeout: 30000, polling: 5 });
+  await a.evaluate(() => { clearInterval(window.__tick); window.__delay = false; });
+  await typeAt(a, 'beta.', ' [D-after-sync]'); await sleep(3500);
+  const nk = await a.evaluate(() => window.__typed);
+  const da = await text(a), dc = await text(c);
+  check('D: key pressed before the sync answer is not held back', da === dc && disk() === da, `window a ${da.length}, window c ${dc.length}, file ${disk().length}`);
+  check('D: exactly the typed characters, once', da.length === baseD.length + nk + ' [D-after-sync]'.length && count(da, '[D-after-sync]') === 1, `${nk} k typed`);
   await b.close(); console.log(fail ? 'FAILED ' + fail : 'ALL PASS'); process.exit(fail ? 1 : 0);
 })();

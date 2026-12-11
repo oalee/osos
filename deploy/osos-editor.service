@@ -8,7 +8,7 @@ ExecStart=/usr/bin/python3 /home/al/claude/osos/editor/server.py
 Restart=on-failure
 RestartSec=3
 KillSignal=SIGTERM
-TimeoutStopSec=20
+TimeoutStopSec=30
 
 [Install]
 WantedBy=default.target

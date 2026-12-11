@@ -14,7 +14,7 @@ export function wsUrl(id, port) {
 }
 
 export function createLive({ id, url, user, onState, onMessage, onDoc }) {
-  let ws = null, closed = false, synced = false, wait = 500, everSynced = false, reset = null;
+  let ws = null, closed = false, synced = false, helloed = false, wait = 500, everSynced = false, reset = null;
   // baseText: the text the server is known to have (set at a sync and when it confirms a save with nothing typed since), so a lost
   // last keystroke cannot be mistaken for delivered
   const L = { epoch: null, baseText: '', lastLocal: 0, get synced() { return synced; }, get everSynced() { return everSynced; }, get connected() { return !!ws && ws.readyState === 1; } };
@@ -26,11 +26,11 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
     awareness.setLocalStateField('user', { name: user.name, color: user.color, colorLight: user.color + '33' });
     L.ydoc = ydoc; L.ytext = ytext; L.awareness = awareness;
     ydoc.on('update', (u, origin) => {
-      if (origin !== L && L.connected && synced) { const e = encoding.createEncoder(); encoding.writeVarUint(e, 0); sync.writeUpdate(e, u); ws.send(encoding.toUint8Array(e)); }
+      if (origin !== L && L.connected && helloed) { const e = encoding.createEncoder(); encoding.writeVarUint(e, 0); sync.writeUpdate(e, u); ws.send(encoding.toUint8Array(e)); }
       if (origin !== L) L.lastLocal = Date.now();
     });
     awareness.on('update', ({ added, updated, removed }, origin) => {
-      if (origin === L || !L.connected || !synced) return;
+      if (origin === L || !L.connected || !helloed) return;
       const e = encoding.createEncoder(); encoding.writeVarUint(e, 1);
       encoding.writeVarUint8Array(e, awarenessProtocol.encodeAwarenessUpdate(awareness, added.concat(updated, removed))); ws.send(encoding.toUint8Array(e));
     });
@@ -79,13 +79,13 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
   function open() {
     if (closed) return;
     ws = new WebSocket(url); ws.binaryType = 'arraybuffer';
-    ws.onopen = () => { wait = 500; };    // nothing is sent before the server's hello: it says which document epoch this is
+    ws.onopen = () => { wait = 500; helloed = false; };    // nothing is sent before the server's hello: it says which document epoch this is
     ws.onmessage = (ev) => {
       if (typeof ev.data === 'string') {
         let m; try { m = JSON.parse(ev.data); } catch { return; }
         if (m.type === 'hello') {
           if (L.epoch && m.epoch !== L.epoch) startAfresh();
-          L.epoch = m.epoch;
+          L.epoch = m.epoch; helloed = true;   // from here on every local change is sent, synced or not (a key pressed before the sync answer must not be held back)
           const e = encoding.createEncoder(); encoding.writeVarUint(e, 0); sync.writeSyncStep1(e, L.ydoc); ws.send(encoding.toUint8Array(e));
           if (L.awareness.getLocalState() !== null) { const a = encoding.createEncoder(); encoding.writeVarUint(a, 1); encoding.writeVarUint8Array(a, awarenessProtocol.encodeAwarenessUpdate(L.awareness, [L.ydoc.clientID])); ws.send(encoding.toUint8Array(a)); }
           return;
@@ -107,7 +107,7 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
       } else if (t === 1) awarenessProtocol.applyAwarenessUpdate(L.awareness, decoding.readVarUint8Array(dec), L);
     };
     ws.onclose = () => {
-      const was = synced; synced = false;
+      const was = synced; synced = false; helloed = false;
       awarenessProtocol.removeAwarenessStates(L.awareness, [...L.awareness.getStates().keys()].filter((c) => c !== L.ydoc.clientID), L);
       if (closed) return;
       onState && onState(everSynced ? 'offline' : 'failed', was);
