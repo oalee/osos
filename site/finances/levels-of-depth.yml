@@ -1,0 +1,8 @@
+# Ledger for project "levels-of-depth". Edit by hand; tools/finances.py validates it and writes api/finances.json.
+# One line per cost per month. amount: null means "not given yet" (never guess). kind: subscription | server | hours | other.
+# Hours are NOT written here: tools/finances.py estimates them from Git history into levels-of-depth.hours.yml.
+project: levels-of-depth
+title: "Levels of depth: from 30 seconds to the paper"   # must equal the project title in site/map/graph.yml
+page: levels-of-depth
+entries:
+  - {date: "2026-12-11", kind: other, item: "No cost recorded yet for this project beyond the shared subscription (counted once for the platform)", amount: null, currency: null, period: month, source: "not given yet; the author states real costs", estimate: false, paid_by: [{payer: "the author", share: 1}]}
