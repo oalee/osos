@@ -4,6 +4,7 @@ This is the living design of the OSOS platform. It is versioned in Git like ever
 
 - **Status:** draft for the next build cycle, 2026-12-09. Written by AI (claude-opus-5-5) from the author's direction; not yet reviewed by a person.
 - **Change process:** edit this file in a commit that names the records it implements (for example `Refs osos/D-011`). Larger changes start as a question or idea in the [records](../site/decisions.md).
+- **What is built and what is not:** [FEATURES.md](FEATURES.md) lists every feature with its status, the roles, user stories and user flows (2026-12-11).
 - **Language:** English first. Farsi follows once the English design is stable (author's decision, 2026-12-09).
 
 ## 0. The goal
