@@ -8,13 +8,16 @@ question: "Can ordinary people really shape what a government decides?"
 made_by: "AI: claude-sonnet-5-5"
 human_reviewed: false
 reviewed_by: "fact check by a second AI pass, 2026-12-11; no person yet"
+# 2026-12-11, after the phone rehearsal (docs/REHEARSAL-2026-12-11.md): part 1 now answers the title question ("partly") from what
+# the taiwan-vtaiwan page confirms. Added by claude-fable-5-2. AI draft, not reviewed by a person.
 parts:
   - id: problem
     title: The problem
     text: >-
-      "I give my view online and nothing happens." Many governments ask for opinions and then ignore them.
-      Since 2014, Taiwan has tried the opposite: ways for citizens to shape decisions, and rules that make
-      an official answer in public. This page asks what worked, what did not, and what OSOS can take from it.
+      "I give my view online and nothing happens." Since 2014, Taiwan has tried ways for citizens to shape
+      decisions. Does it work? Partly. In one case, about the taxi app Uber, the government made what citizens
+      agreed on into a rule in [2016](src:taiwan-vtaiwan). But that process was never binding, another citizens'
+      proposal did not become law, and how often petitions change policy is not confirmed here.
     actions: [me-too]
 
   - id: found
@@ -22,14 +25,14 @@ parts:
     text: >-
       Three tools, other people's work.
     findings:
-      - 'Join, the petition site: one study looked at [262](src:taiwan-join) petitions. How many changed policy is not confirmed here.'
+      - 'Join, the government petition site: one study looked at [262](src:taiwan-join) petitions. We could not open it to check how many changed policy.'
       - 'Open mask data in 2020, updated every [3](src:taiwan-mask-map) minutes: volunteers and firms built [134](src:taiwan-mask-map) apps, as counted by the government.'
       - 'A 2024 online assembly: [447](src:taiwan-alignment-assemblies) people, invited by random text message, met online. [85%](src:taiwan-alignment-assemblies) said big platforms should do more to regulate themselves.'
     standard:
       text: >-
         Three tools, from other people's work. Each number was read at its original source.
         One is left out on purpose: a published summary gives a share of petitions that changed policy,
-        but the study itself could not be opened, so we leave it out.
+        but the study itself could not be opened. So the answer stays "partly".
       findings:
         - 'Join, the petition site: a study looked at [262](src:taiwan-join) petitions, with interviews of citizens and officials.'
         - 'Open mask data in 2020, updated every [3](src:taiwan-mask-map) minutes: the government recorded [134](src:taiwan-mask-map) apps built on it, and the authors analysed [110](src:taiwan-mask-map) of them.'
@@ -39,7 +42,8 @@ parts:
         Three tools, from other people's work, each number read at its original source.
         Not confirmed, so not used: the share of Join petitions that led to policy change, and the exact signature
         rule, because the paper was behind a paywall error. The assembly page itself gives two attendance figures,
-        and we use the attendance one.
+        and we use the attendance one. So the title question is answered "partly": vTaiwan's own site says
+        [80%](src:taiwan-vtaiwan) of its cases led to government action, and no outside count was found.
       findings:
         - 'Join: the 2026 study analysed [262](src:taiwan-join) petitions, plus interviews and public documents.'
         - 'Mask data: the NHI Administration published stock for contracted pharmacies at an interval of [3](src:taiwan-mask-map) minutes. By mid-March 2020 the government had recorded [134](src:taiwan-mask-map) apps. The [110](src:taiwan-mask-map) analysed were a subset, and the paper did not measure use.'
