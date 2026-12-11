@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 20:34+0000\n"
+"POT-Creation-Date: 2026-12-11 15:35+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -132,23 +132,41 @@ msgstr ""
 msgid "Deliverables"
 msgstr ""
 
-#. type: Bullet: '- '
+#. type: Plain text
 #: projects/dev-dashboard/dev-dashboard.md
-msgid ""
-"**D1** Local dashboard with overview, questions, instructions, tickets, "
-"roadmap, architecture and activity (in progress)"
+#, no-wrap
+msgid "| ID | Deliverable | Acceptance criterion | Meets | Status |\n"
 msgstr ""
 
-#. type: Bullet: '- '
+#. type: Plain text
 #: projects/dev-dashboard/dev-dashboard.md
+#, no-wrap
 msgid ""
-"**D2** Used to build OSOS itself, with a record of which questions were "
-"asked and how long they waited"
+"| D1 | Local dashboard with overview, questions, instructions, tickets, "
+"roadmap, architecture and activity |  | not linked yet | In progress, AI "
+"draft |\n"
 msgstr ""
 
-#. type: Bullet: '- '
+#. type: Plain text
 #: projects/dev-dashboard/dev-dashboard.md
+#, no-wrap
 msgid ""
-"**D3** Own repository, setup guide and example configuration so any project "
-"can use it"
+"| D2 | Used to build OSOS itself, with a record of which questions were "
+"asked and how long they waited |  | not linked yet | Planned |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/dev-dashboard/dev-dashboard.md
+#, no-wrap
+msgid ""
+"| D3 | Own repository, setup guide and example configuration so any project "
+"can use it |  | not linked yet | Planned |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/dev-dashboard/dev-dashboard.md
+#, no-wrap
+msgid ""
+"0 of 3 approved by a person.\n"
+"<!-- /deliverables -->\n"
 msgstr ""

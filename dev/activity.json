@@ -1479,5 +1479,55 @@
   "who": "claude-sonnet-5-5",
   "status": "done",
   "what": "M0 hard-coding ratchet"
+ },
+ {
+  "time": "2026-12-11T16:38:30+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "Deliverables lifecycle + project page Test & approve; Farsi pilot checkable"
+ },
+ {
+  "time": "2026-12-11T16:39:51+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "third review pm-editor-phone: MERGE AFTER FIXES (author bold/italic not saved; resolving a whole-block comment rewrites the block)"
+ },
+ {
+  "time": "2026-12-11T16:40:08+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "running",
+  "what": "pm-editor-phone: fixes 1+2"
+ },
+ {
+  "time": "2026-12-11T16:44:19+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "UX pass: landing, project page, author tasks (phone+desktop, light+dark)",
+  "ended": "2026-12-11T16:51:06+01:00"
+ },
+ {
+  "time": "2026-12-11T16:51:06+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "UX pass written: docs/UX-PASS-2026-12-11.md (defects per surface, UX gate, ladder guidance)"
+ },
+ {
+  "time": "2026-12-11T16:53:59+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "UX gate on depth ladder (staging 8094)",
+  "ended": "2026-12-11T17:01:20+01:00"
+ },
+ {
+  "time": "2026-12-11T17:01:20+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "UX gate on depth ladder: landing PASS, project pages FAIL (3 fixes); small ladder fixes committed"
+ },
+ {
+  "time": "2026-12-11T17:01:41+01:00",
+  "who": "builder",
+  "status": "running",
+  "what": "project page fixes (rows, dup links, ladder data)"
  }
 ]

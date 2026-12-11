@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:15+0000\n"
+"POT-Creation-Date: 2026-12-11 15:35+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -27,6 +27,12 @@ msgstr "چرا هر دو: اوسوس"
 #, no-wrap
 msgid "Why both: open science and open source"
 msgstr "چرا هر دو: علم باز و منبع باز"
+
+#. type: Plain text
+#: open-source-open-science.md
+msgid ""
+"Where the ideas come from, step 4 of 4 · [OSOS on one page](/en/#schools)"
+msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -209,6 +215,13 @@ msgstr ""
 #, no-wrap
 msgid "Where to go next"
 msgstr "گام بعدی کجاست"
+
+#. type: Bullet: '- '
+#: open-source-open-science.md
+msgid ""
+"Go deeper: see it in one real study, [the Woman Life Freedom "
+"case](/en/case/wlf-propaganda/) · 5 minutes"
+msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

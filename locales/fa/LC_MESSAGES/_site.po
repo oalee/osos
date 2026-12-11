@@ -241,6 +241,14 @@ msgstr ""
 msgid "Localization (Farsi first)"
 msgstr ""
 
+#. myst.yml
+msgid "Farsi video explanations"
+msgstr ""
+
+#. myst.yml
+msgid "Levels of depth: from 30 seconds to the paper"
+msgstr ""
+
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid "Ideas & decisions"
 #~ msgstr "ایده‌ها و تصمیم‌ها"

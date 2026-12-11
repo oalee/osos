@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:32+0000\n"
+"POT-Creation-Date: 2026-12-11 15:35+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -187,19 +187,24 @@ msgstr "ماه‌ها از آغاز پروژه (M0) شمرده می‌شوند. 
 # date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, no-wrap
-msgid "| ID | Deliverable | Acceptance criterion | Due |\n"
+#, fuzzy, no-wrap
+#| msgid "| ID | Deliverable | Acceptance criterion | Due |\n"
+msgid "| ID | Deliverable | Acceptance criterion | Due | Meets | Status |\n"
 msgstr "| شناسه | خروجی | معیار پذیرش | موعد |\n"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| D1 | Test set and rubric | 3 sources in 2 languages with checked key-claim"
+#| " lists; rubric with the 8 criteria above and a scoring scale; published in "
+#| "Git | M1 |\n"
 msgid ""
 "| D1 | Test set and rubric | 3 sources in 2 languages with checked key-claim"
 " lists; rubric with the 8 criteria above and a scoring scale; published in "
-"Git | M1 |\n"
+"Git | M1 | Education (narrated video explanations) | Planned |\n"
 msgstr ""
 "| D1 | مجموعه‌ی آزمون و معیار نمره‌دهی | ۳ منبع به ۲ زبان با فهرست‌های "
 "بررسی‌شده‌ی ادعاهای کلیدی؛ معیار نمره‌دهی با ۸ معیار بالا و یک مقیاس نمره؛ "
@@ -209,11 +214,16 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| D2 | Open pipeline code | At least 3 pipelines (target 5) in `osos/video-"
+#| "explanations` under an OSI licence; a person other than the author makes a "
+#| "video from the README in under 30 minutes | M2 |\n"
 msgid ""
 "| D2 | Open pipeline code | At least 3 pipelines (target 5) in `osos/video-"
 "explanations` under an OSI licence; a person other than the author makes a "
-"video from the README in under 30 minutes | M2 |\n"
+"video from the README in under 30 minutes | M2 | Education (narrated video "
+"explanations) | Planned |\n"
 msgstr ""
 "| D2 | کد باز خط‌لوله | دست‌کم ۳ خط‌لوله (هدف ۵) در `osos/video-"
 "explanations` با یک پروانه‌ی OSI؛ کسی غیر از نویسنده در کمتر از ۳۰ دقیقه از "
@@ -223,11 +233,16 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| D3 | Contribution guide for outside pipelines | Explains how to submit a "
+#| "pipeline or a hand-made video and how it is credited "
+#| "([Q-014](../../decisions.md#q-014)) | M2 |\n"
 msgid ""
 "| D3 | Contribution guide for outside pipelines | Explains how to submit a "
 "pipeline or a hand-made video and how it is credited "
-"([Q-014](../../decisions.md#q-014)) | M2 |\n"
+"([Q-014](../../decisions.md#q-014)) | M2 | Education (narrated video "
+"explanations) | Planned |\n"
 msgstr ""
 "| D3 | راهنمای مشارکت برای خط‌لوله‌های بیرونی | توضیح می‌دهد چگونه یک "
 "خط‌لوله یا یک ویدیوی دست‌ساز ارسال و چگونه از آن قدردانی می‌شود "
@@ -237,10 +252,14 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| D4 | Video set | Each pipeline × 3 sources × 2 languages; every video 60 "
+#| "to 90 s with captions, transcript and a provenance file | M3 |\n"
 msgid ""
 "| D4 | Video set | Each pipeline × 3 sources × 2 languages; every video 60 "
-"to 90 s with captions, transcript and a provenance file | M3 |\n"
+"to 90 s with captions, transcript and a provenance file | M3 | Education "
+"(narrated video explanations) | Planned |\n"
 msgstr ""
 "| D4 | مجموعه‌ی ویدیوها | هر خط‌لوله × ۳ منبع × ۲ زبان؛ هر ویدیو ۶۰ تا ۹۰ "
 "ثانیه با زیرنویس، رونوشت و پرونده‌ی منشأ | M3 |\n"
@@ -249,11 +268,15 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| D5 | Accuracy and cost report | Sentence-level accuracy and measured cost "
+#| "and time per finished minute for every pipeline, compared with this estimate"
+#| " | M3 |\n"
 msgid ""
 "| D5 | Accuracy and cost report | Sentence-level accuracy and measured cost "
 "and time per finished minute for every pipeline, compared with this estimate"
-" | M3 |\n"
+" | M3 | Education (narrated video explanations) | Planned |\n"
 msgstr ""
 "| D5 | گزارش دقت و هزینه | دقت در سطح جمله و هزینه و زمان اندازه‌گیری‌شده "
 "برای هر دقیقه‌ی تمام‌شده در هر خط‌لوله، در مقایسه با این برآورد | M3 |\n"
@@ -262,11 +285,15 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| D6 | Learning pilot | Plan published before data; at least 30 participants"
+#| " for English and, if recruitable, 15 for Farsi; results published including "
+#| "null results | M5 |\n"
 msgid ""
 "| D6 | Learning pilot | Plan published before data; at least 30 participants"
 " for English and, if recruitable, 15 for Farsi; results published including "
-"null results | M5 |\n"
+"null results | M5 | Education (narrated video explanations) | Planned |\n"
 msgstr ""
 "| D6 | آزمایش یادگیری | طرح پیش از داده منتشر شود؛ دست‌کم ۳۰ شرکت‌کننده برای"
 " انگلیسی و، اگر جذب‌شدنی باشد، ۱۵ برای فارسی؛ انتشار نتیجه‌ها از جمله "
@@ -276,14 +303,26 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| D7 | Recommendation | A decision record naming the pipeline OSOS uses by "
+#| "default, with its claims and counter-claims; full report under CC-BY 4.0 | "
+#| "M6 |\n"
 msgid ""
 "| D7 | Recommendation | A decision record naming the pipeline OSOS uses by "
 "default, with its claims and counter-claims; full report under CC-BY 4.0 | "
-"M6 |\n"
+"M6 | Education (narrated video explanations) | Planned |\n"
 msgstr ""
 "| D7 | توصیه | یک سند تصمیم که خط‌لوله‌ی پیش‌فرض اوسوس را نام می‌برد، با "
 "ادعاها و ادعاهای مخالفش؛ گزارش کامل با CC-BY 4.0 | M6 |\n"
+
+#. type: Plain text
+#: projects/video-explanations/video-explanations-details.md
+#, no-wrap
+msgid ""
+"0 of 7 approved by a person.\n"
+"<!-- /deliverables -->\n"
+msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

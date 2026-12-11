@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 20:34+0000\n"
+"POT-Creation-Date: 2026-12-11 15:35+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -96,59 +96,18 @@ msgstr ""
 msgid "Deliverables at a glance"
 msgstr "خروجی‌ها در یک نگاه"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
+#. type: Plain text
 #: projects/collaborative-editor/collaborative-editor.md
+#, no-wrap
 msgid ""
-"**D1 Comparison report:** every criterion tested or marked \"not tested\", "
-"with screenshots (final at month 1)"
+"<!-- deliverables:glance -->\n"
+"- **D1 Comparison report:** every criterion tested or marked \"not tested\", with screenshots (final at month 1)\n"
+"- **D2 Completed tests:** two-person typing, comments, suggestions, version restore and Farsi on each remaining candidate (month 1)\n"
+"- **D3 User test:** at least 3 people without technical background do the review flow (month 2)\n"
+"- **D4 Decision record:** an answer to Q-002 with options, claims and counter-claims (month 2)\n"
+"- **D5 Git bridge prototype:** the chosen editor's document saved into a project repository (month 3)\n"
+"<!-- /deliverables -->\n"
 msgstr ""
-"**D1 گزارش مقایسه:** هر معیار آزمایش‌شده یا با برچسب «آزمایش نشده»، همراه با"
-" تصویر صفحه (نسخه‌ی نهایی در ماه ۱)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: projects/collaborative-editor/collaborative-editor.md
-msgid ""
-"**D2 Completed tests:** two-person typing, comments, suggestions, version "
-"restore and Farsi on each remaining candidate (month 1)"
-msgstr ""
-"**D2 آزمایش‌های تکمیل‌شده:** تایپ دونفره، نظرها، پیشنهادها، بازگردانی نسخه و"
-" فارسی روی هر نامزد باقی‌مانده (ماه ۱)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: projects/collaborative-editor/collaborative-editor.md
-msgid ""
-"**D3 User test:** at least 3 people without technical background do the "
-"review flow (month 2)"
-msgstr ""
-"**D3 آزمون کاربر:** دست‌کم ۳ نفر بدون پیشینه‌ی فنی جریان بازبینی را انجام "
-"می‌دهند (ماه ۲)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: projects/collaborative-editor/collaborative-editor.md
-msgid ""
-"**D4 Decision record:** an answer to Q-002 with options, claims and counter-"
-"claims (month 2)"
-msgstr ""
-"**D4 سند تصمیم:** پاسخی به Q-002 با گزینه‌ها، ادعاها و ادعاهای مخالف (ماه ۲)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: projects/collaborative-editor/collaborative-editor.md
-msgid ""
-"**D5 Git bridge prototype:** the chosen editor's document saved into a "
-"project repository (month 3)"
-msgstr ""
-"**D5 نمونه‌ی اولیه‌ی پل به Git:** سند ویرایشگر برگزیده در مخزن یک پروژه "
-"ذخیره می‌شود (ماه ۳)"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -279,3 +238,47 @@ msgstr ""
 "real-project-proposals.md) · هنوز توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/collaborative-"
 "editor/collaborative-editor.md) · [منشأ هوش مصنوعی](../../provenance.md)*\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "**D1 Comparison report:** every criterion tested or marked \"not tested\", "
+#~ "with screenshots (final at month 1)"
+#~ msgstr ""
+#~ "**D1 گزارش مقایسه:** هر معیار آزمایش‌شده یا با برچسب «آزمایش نشده»، همراه با"
+#~ " تصویر صفحه (نسخه‌ی نهایی در ماه ۱)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "**D2 Completed tests:** two-person typing, comments, suggestions, version "
+#~ "restore and Farsi on each remaining candidate (month 1)"
+#~ msgstr ""
+#~ "**D2 آزمایش‌های تکمیل‌شده:** تایپ دونفره، نظرها، پیشنهادها، بازگردانی نسخه و"
+#~ " فارسی روی هر نامزد باقی‌مانده (ماه ۱)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "**D3 User test:** at least 3 people without technical background do the "
+#~ "review flow (month 2)"
+#~ msgstr ""
+#~ "**D3 آزمون کاربر:** دست‌کم ۳ نفر بدون پیشینه‌ی فنی جریان بازبینی را انجام "
+#~ "می‌دهند (ماه ۲)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "**D4 Decision record:** an answer to Q-002 with options, claims and counter-"
+#~ "claims (month 2)"
+#~ msgstr ""
+#~ "**D4 سند تصمیم:** پاسخی به Q-002 با گزینه‌ها، ادعاها و ادعاهای مخالف (ماه ۲)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "**D5 Git bridge prototype:** the chosen editor's document saved into a "
+#~ "project repository (month 3)"
+#~ msgstr ""
+#~ "**D5 نمونه‌ی اولیه‌ی پل به Git:** سند ویرایشگر برگزیده در مخزن یک پروژه "
+#~ "ذخیره می‌شود (ماه ۳)"

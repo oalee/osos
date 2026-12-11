@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 02:10+0000\n"
+"POT-Creation-Date: 2026-12-11 15:35+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,6 +20,12 @@ msgstr ""
 #, no-wrap
 msgid "What is open science?"
 msgstr "علم باز چیست؟"
+
+#. type: Plain text
+#: what-is-open-science.md
+msgid ""
+"Where the ideas come from, step 2 of 4 · [OSOS on one page](/en/#schools)"
+msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

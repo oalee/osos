@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 20:34+0000\n"
+"POT-Creation-Date: 2026-12-11 15:35+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -90,6 +90,96 @@ msgstr ""
 "است. هر کسی می‌تواند آن را بخواند، دوباره به کار ببرد، نقد کند یا طرح بهتری "
 "پیشنهاد دهد."
 
+#. type: Title ##
+#: projects/video-explanations/video-explanations.md
+#, no-wrap
+msgid "How this project is built"
+msgstr ""
+
+#. type: Plain text
+#: projects/video-explanations/video-explanations.md
+#, no-wrap
+msgid ""
+"**Problem or requirement:** Open science, everyone understands · Education →"
+" **Proposal** → 7 deliverables, 0 approved by a person.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/video-explanations/video-explanations.md
+#, no-wrap
+msgid "**Also helps against:** propaganda (an indirect link).\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/video-explanations/video-explanations.md
+msgid "Proposal: [video-explanations](video-explanations.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/video-explanations/video-explanations.md
+msgid "Explanation, 30 seconds: not written yet"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/video-explanations/video-explanations.md
+msgid "Explanation, 1 minute: not written yet"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: projects/video-explanations/video-explanations.md
+#, fuzzy
+#| msgid ""
+#| "**Explanation:** [the problem, the idea and how it would work](video-"
+#| "explanations-explanation.md)"
+msgid ""
+"Explanation, 5 minutes: [video-explanations-explanation](video-explanations-"
+"explanation.md)"
+msgstr ""
+"**توضیح:** [مسئله، ایده و شیوه‌ی کار](video-explanations-explanation.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: projects/video-explanations/video-explanations.md
+#, fuzzy
+#| msgid ""
+#| "**Details:** [deliverables with measures, cost, risks, open questions and "
+#| "claims](video-explanations-details.md)"
+msgid "Details: [video-explanations-details](video-explanations-details.md)"
+msgstr ""
+"**جزئیات:** [خروجی‌ها با معیارها، هزینه، خطرها، پرسش‌های باز و "
+"ادعاها](video-explanations-details.md)"
+
+#. type: Bullet: '- '
+#: projects/video-explanations/video-explanations.md
+msgid "Records: not written yet"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/video-explanations/video-explanations.md
+msgid "Citations: `site/projects/video-explanations/references.bib`"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/video-explanations/video-explanations.md
+msgid "Deliverables: `site/projects/video-explanations/deliverables.yml`"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/video-explanations/video-explanations.md
+msgid "Finances: not written yet"
+msgstr ""
+
+#. type: Plain text
+#: projects/video-explanations/video-explanations.md
+#, no-wrap
+msgid ""
+"- Provenance: `site/projects/video-explanations/provenance.yml`\n"
+"<!-- /package -->\n"
+msgstr ""
+
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Title ##
@@ -98,57 +188,18 @@ msgstr ""
 msgid "Deliverables at a glance"
 msgstr "خروجی‌ها در یک نگاه"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
+#. type: Plain text
 #: projects/video-explanations/video-explanations.md
+#, no-wrap
 msgid ""
-"**D1 Test set and rubric:** 3 sources in 2 languages and a scoring rubric "
-"(month 1)"
+"<!-- deliverables:glance -->\n"
+"- **D1 Test set and rubric:** 3 sources in 2 languages and a scoring rubric (month 1)\n"
+"- **D2 Open pipeline code:** at least 3 pipelines anyone can run from the README (month 2)\n"
+"- **D4 Video set and D5 report:** every pipeline on every source, with measured accuracy, cost and time (month 3)\n"
+"- **D6 Learning pilot:** at least 30 English-speaking participants, null results published (month 5)\n"
+"- **D7 Recommendation:** the default pipeline, as a decision record (month 6)\n"
+"<!-- /deliverables -->\n"
 msgstr ""
-"**D1 مجموعه‌ی آزمون و معیار نمره‌دهی:** ۳ منبع به ۲ زبان و یک معیار نمره‌دهی"
-" (ماه ۱)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: projects/video-explanations/video-explanations.md
-msgid ""
-"**D2 Open pipeline code:** at least 3 pipelines anyone can run from the "
-"README (month 2)"
-msgstr ""
-"**D2 کد باز خط‌لوله:** دست‌کم ۳ خط‌لوله که هر کس بتواند از روی README "
-"اجرایشان کند (ماه ۲)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: projects/video-explanations/video-explanations.md
-msgid ""
-"**D4 Video set and D5 report:** every pipeline on every source, with "
-"measured accuracy, cost and time (month 3)"
-msgstr ""
-"**D4 مجموعه‌ی ویدیوها و D5 گزارش:** هر خط‌لوله روی هر منبع، با دقت، هزینه و "
-"زمان اندازه‌گیری‌شده (ماه ۳)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: projects/video-explanations/video-explanations.md
-msgid ""
-"**D6 Learning pilot:** at least 30 English-speaking participants, null "
-"results published (month 5)"
-msgstr ""
-"**D6 آزمایش یادگیری:** دست‌کم ۳۰ شرکت‌کننده‌ی انگلیسی‌زبان، با انتشار "
-"نتیجه‌های تهی (ماه ۵)"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '- '
-#: projects/video-explanations/video-explanations.md
-msgid ""
-"**D7 Recommendation:** the default pipeline, as a decision record (month 6)"
-msgstr "**D7 توصیه:** خط‌لوله‌ی پیش‌فرض، به‌صورت یک سند تصمیم (ماه ۶)"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -265,6 +316,14 @@ msgstr ""
 " زن، زندگی، آزادی](../wlf-propaganda/wlf-overview.md) و [توضیح "
 "پروپاگاندا](../explaining-propaganda/explaining-propaganda.md) است.\n"
 
+#. type: Plain text
+#: projects/video-explanations/video-explanations.md
+#, no-wrap
+msgid ""
+"**Subprojects:** [Farsi video explanations](../video-explanations-"
+"farsi/video-explanations-farsi.md), the Farsi voices, script and captions.\n"
+msgstr ""
+
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Plain text
@@ -292,3 +351,45 @@ msgstr ""
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/video-"
 "explanations/video-explanations.md) · [منشأ هوش "
 "مصنوعی](../../provenance.md)*\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "**D1 Test set and rubric:** 3 sources in 2 languages and a scoring rubric "
+#~ "(month 1)"
+#~ msgstr ""
+#~ "**D1 مجموعه‌ی آزمون و معیار نمره‌دهی:** ۳ منبع به ۲ زبان و یک معیار نمره‌دهی"
+#~ " (ماه ۱)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "**D2 Open pipeline code:** at least 3 pipelines anyone can run from the "
+#~ "README (month 2)"
+#~ msgstr ""
+#~ "**D2 کد باز خط‌لوله:** دست‌کم ۳ خط‌لوله که هر کس بتواند از روی README "
+#~ "اجرایشان کند (ماه ۲)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "**D4 Video set and D5 report:** every pipeline on every source, with "
+#~ "measured accuracy, cost and time (month 3)"
+#~ msgstr ""
+#~ "**D4 مجموعه‌ی ویدیوها و D5 گزارش:** هر خط‌لوله روی هر منبع، با دقت، هزینه و "
+#~ "زمان اندازه‌گیری‌شده (ماه ۳)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "**D6 Learning pilot:** at least 30 English-speaking participants, null "
+#~ "results published (month 5)"
+#~ msgstr ""
+#~ "**D6 آزمایش یادگیری:** دست‌کم ۳۰ شرکت‌کننده‌ی انگلیسی‌زبان، با انتشار "
+#~ "نتیجه‌های تهی (ماه ۵)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "**D7 Recommendation:** the default pipeline, as a decision record (month 6)"
+#~ msgstr "**D7 توصیه:** خط‌لوله‌ی پیش‌فرض، به‌صورت یک سند تصمیم (ماه ۶)"

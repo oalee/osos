@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:32+0000\n"
+"POT-Creation-Date: 2026-12-11 15:35+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -232,19 +232,25 @@ msgstr "ماه‌ها از آغاز دوباره‌ی مقایسه شمرده م
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, no-wrap
-msgid "| ID | Deliverable | Acceptance criterion | Due |\n"
+#, fuzzy, no-wrap
+#| msgid "| ID | Deliverable | Acceptance criterion | Due |\n"
+msgid "| ID | Deliverable | Acceptance criterion | Due | Meets | Status |\n"
 msgstr "| شناسه | خروجی | معیار پذیرش | موعد |\n"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| D1 | Comparison report | Every criterion above tested or marked \"not "
+#| "tested\" with a reason, for all four editors; published in Git with "
+#| "screenshots | done in draft; final at M1 |\n"
 msgid ""
 "| D1 | Comparison report | Every criterion above tested or marked \"not "
 "tested\" with a reason, for all four editors; published in Git with "
-"screenshots | done in draft; final at M1 |\n"
+"screenshots | done in draft; final at M1 | not linked yet | In progress, AI "
+"draft: done in draft |\n"
 msgstr ""
 "| D1 | گزارش مقایسه | هر معیار بالا آزموده شده یا با دلیل «آزموده نشده» "
 "علامت خورده، برای هر چهار ویرایشگر؛ در Git با تصویر صفحه منتشر شده | "
@@ -254,11 +260,15 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| D2 | Completed tests | Two-person typing, reviewer comment, suggestion "
+#| "accept/reject, version restore and Farsi paragraph tested on each remaining "
+#| "candidate | M1 |\n"
 msgid ""
 "| D2 | Completed tests | Two-person typing, reviewer comment, suggestion "
 "accept/reject, version restore and Farsi paragraph tested on each remaining "
-"candidate | M1 |\n"
+"candidate | M1 | not linked yet | Planned |\n"
 msgstr ""
 "| D2 | آزمون‌های تکمیل‌شده | تایپ دونفره، نظر بازبین، پذیرش/رد پیشنهاد، "
 "بازگردانی نسخه و بند فارسی روی هر نامزد باقی‌مانده آزموده شود | M1 |\n"
@@ -267,10 +277,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| D3 | User test | At least 3 people without technical background do the "
+#| "review flow; time and problems recorded | M2 |\n"
 msgid ""
 "| D3 | User test | At least 3 people without technical background do the "
-"review flow; time and problems recorded | M2 |\n"
+"review flow; time and problems recorded | M2 | not linked yet | Planned |\n"
 msgstr ""
 "| D3 | آزمون کاربر | دست‌کم ۳ نفر بدون پیشینه‌ی فنی جریان بازبینی را انجام "
 "می‌دهند؛ زمان و مشکل‌ها ثبت می‌شود | M2 |\n"
@@ -279,10 +292,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| D4 | Decision record | A decision answering Q-002 with options, claims, "
+#| "counter-claims and who decided | M2 |\n"
 msgid ""
 "| D4 | Decision record | A decision answering Q-002 with options, claims, "
-"counter-claims and who decided | M2 |\n"
+"counter-claims and who decided | M2 | not linked yet | Planned |\n"
 msgstr ""
 "| D4 | سند تصمیم | تصمیمی که به Q-002 پاسخ می‌دهد، با گزینه‌ها، ادعاها، "
 "ادعاهای مخالف و اینکه چه کسی تصمیم گرفت | M2 |\n"
@@ -291,13 +307,24 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| D5 | Git bridge prototype | The chosen editor's document saved into a "
+#| "project repository with history | M3 |\n"
 msgid ""
 "| D5 | Git bridge prototype | The chosen editor's document saved into a "
-"project repository with history | M3 |\n"
+"project repository with history | M3 | not linked yet | Planned |\n"
 msgstr ""
 "| D5 | نمونه‌ی اولیه‌ی پل به Git | سند ویرایشگر برگزیده با تاریخچه در مخزن "
 "یک پروژه ذخیره شود | M3 |\n"
+
+#. type: Plain text
+#: projects/collaborative-editor/collaborative-editor-details.md
+#, no-wrap
+msgid ""
+"0 of 5 approved by a person.\n"
+"<!-- /deliverables -->\n"
+msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
