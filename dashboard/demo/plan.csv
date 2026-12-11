@@ -1,0 +1,6 @@
+id,phase,step,status,note
+t1,0 Design,Write the project brief,Done,Brief agreed
+t2,1 Build,Set up the data model,In progress,Schema draft in schemas/
+t3,1 Build,Add the search page,To do,Needs a decision on the search tool (Q-001)
+t4,1 Build,Write the install guide,Paused,Waiting for the API to settle
+t5,2 Launch,Publish the first release,Blocked,Needs t2 and t3

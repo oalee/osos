@@ -1,0 +1,138 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "options.yml",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "id",
+   "title",
+   "status",
+   "options"
+  ],
+  "properties": {
+   "id": {
+    "type": "string",
+    "minLength": 1
+   },
+   "area": {
+    "type": "string"
+   },
+   "title": {
+    "type": "string",
+    "minLength": 1
+   },
+   "goal": {
+    "type": "string"
+   },
+   "note": {
+    "type": "string"
+   },
+   "status": {
+    "enum": [
+     "exploring",
+     "picked",
+     "dropped"
+    ]
+   },
+   "current": {
+    "type": "object",
+    "required": [
+     "option"
+    ],
+    "properties": {
+     "option": {
+      "type": "string",
+      "minLength": 1
+     },
+     "by": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   },
+   "options": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "name",
+      "state"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "summary": {
+       "type": "string"
+      },
+      "pros": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "cons": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "state": {
+       "enum": [
+        "idea",
+        "building",
+        "ready",
+        "picked",
+        "dropped"
+       ]
+      },
+      "url": {
+       "type": "string"
+      },
+      "screenshot": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "feedback": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "date",
+      "action"
+     ],
+     "properties": {
+      "date": {
+       "type": "string"
+      },
+      "action": {
+       "enum": [
+        "use",
+        "more",
+        "drop",
+        "other"
+       ]
+      },
+      "option": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

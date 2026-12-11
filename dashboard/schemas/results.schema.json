@@ -1,0 +1,34 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "results.yml",
+ "type": "object",
+ "additionalProperties": {
+  "type": "array",
+  "items": {
+   "type": "object",
+   "required": [
+    "label",
+    "url"
+   ],
+   "properties": {
+    "label": {
+     "type": "string",
+     "minLength": 1
+    },
+    "url": {
+     "type": "string",
+     "minLength": 1
+    },
+    "kind": {
+     "enum": [
+      "page",
+      "view",
+      "trial",
+      "report",
+      "code"
+     ]
+    }
+   }
+  }
+ }
+}

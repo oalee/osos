@@ -1,0 +1,12 @@
+# Demo architecture. layers (top to bottom), nodes {id, layer, name, status, desc, keywords, uses, for}, crosscutting, flows
+layers:
+  - {id: platform, name: 1 - Platforms, desc: What people use.}
+  - {id: tech, name: 2 - Technology, desc: The software behind it.}
+nodes:
+  - {id: p_site, layer: platform, name: Site, status: live, for: Everyone, desc: The public pages., keywords: [site, search], uses: [t_static]}
+  - {id: p_docs, layer: platform, name: Docs, status: planned, for: Contributors, desc: Install and contribute guides., keywords: [docs], uses: [t_static]}
+  - {id: t_static, layer: tech, name: Static generator, status: live, desc: Builds pages from Markdown., keywords: [build]}
+crosscutting:
+  - {name: One identity, desc: Every page has one stable id.}
+flows:
+  - [p_docs, p_site, links to]

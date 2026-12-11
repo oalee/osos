@@ -1,0 +1,26 @@
+# Demo questions. Fields: id, asked, area, question, context, options [{label, detail, recommended}], multi, status,
+# answer {choice, note, date}, decision {choice, by, reason, date}.
+- id: Q-001
+  asked: '2026-12-01'
+  area: Search
+  question: Which search tool should the demo site use?
+  context: Both work offline; the first needs no server.
+  multi: false
+  options:
+    - {label: Static index, detail: Built at publish time; no server to run, recommended: true}
+    - {label: Search server, detail: Faster on large sites but one more thing to run}
+  status: open
+- id: Q-002
+  asked: '2026-12-02'
+  area: Licence
+  question: Which licence for the text?
+  multi: false
+  options:
+    - {label: CC BY 4.0, recommended: true}
+    - {label: CC0}
+  status: decided
+  decision:
+    choice: [CC BY 4.0]
+    by: agent
+    reason: Matches common open-science practice and keeps attribution.
+    date: '2026-12-02'

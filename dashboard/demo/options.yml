@@ -1,0 +1,21 @@
+# Demo options. Fields: id, area, title, goal, status, current {option, by}, options [{id, name, summary, pros, cons, state, url, screenshot}]
+- id: O-001
+  area: Home page
+  title: Layout of the home page
+  goal: A visitor understands the project in ten seconds.
+  status: exploring
+  current: {option: simple, by: agent}
+  options:
+    - id: simple
+      name: A. Simple
+      summary: One headline, one paragraph, one button.
+      pros: [Fast, Easy on a phone]
+      cons: [Says little]
+      state: ready
+    - id: cards
+      name: B. Cards
+      summary: Four cards, one per topic.
+      pros: [Shows the range]
+      cons: [Busier]
+      state: building
+  feedback: []

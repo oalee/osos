@@ -1,0 +1,3 @@
+# ticket id -> links
+t1:
+  - {label: Project brief, url: "doc:brief.md"}

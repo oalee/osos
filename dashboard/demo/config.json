@@ -1,0 +1,17 @@
+{
+  "title": "Demo workbench",
+  "port": 8137,
+  "repo_root": ".",
+  "plan": "plan.csv",
+  "questions": "questions.yml",
+  "instructions": "instructions.md",
+  "activity": "activity.json",
+  "architecture": "architecture.yml",
+  "options": "options.yml",
+  "results": "results.yml",
+  "shots_dir": "shots",
+  "git_log_count": 5,
+  "site_link": "https://example.org/",
+  "site_label": "Example site",
+  "docs_allow": ["*.md", "docs/**"]
+}

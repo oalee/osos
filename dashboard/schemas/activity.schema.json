@@ -1,0 +1,49 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "activity.json",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "time",
+   "who",
+   "status",
+   "what"
+  ],
+  "properties": {
+   "time": {
+    "type": "string",
+    "pattern": "^\\d{4}-\\d{2}-\\d{2}[T ]"
+   },
+   "who": {
+    "type": "string",
+    "minLength": 1
+   },
+   "status": {
+    "enum": [
+     "running",
+     "done",
+     "failed",
+     "review",
+     "closed"
+    ]
+   },
+   "ticket": {
+    "type": "string"
+   },
+   "what": {
+    "type": "string",
+    "minLength": 1
+   },
+   "link": {
+    "type": "string"
+   },
+   "ended": {
+    "type": "string"
+   },
+   "stale": {
+    "type": "boolean"
+   }
+  }
+ }
+}

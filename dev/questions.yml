@@ -271,7 +271,12 @@
     note: From chat, after the dashboard answer. The dashboard answer said keep it local; the newer chat message asks for online collaboration.
     by: author
     date: '2026-12-10'
-  decision: 'Yes (author, 2026-12-10): an Overleaf-like online editor for the author and supervisor: see who is editing, comments with replies and resolve, suggestions to accept or reject; several connected ways in; design from use cases first.'
+  decision:
+    choice:
+    - Yes, put it online with invite links
+    by: author
+    reason: 'Yes (author, 2026-12-10): an Overleaf-like online editor for the author and supervisor: see who is editing, comments with replies and resolve, suggestions to accept or reject; several connected ways in; design from use cases first.'
+    date: '2026-12-10'
   history:
   - date: 2026-12-10 21:39
     by: author
@@ -290,7 +295,12 @@
     recommended: true
   - label: Always private
   - label: Public, she agrees on the invite page
-  status: open
+  status: answered
+  answer:
+    choice: []
+    note: public but anaonymized username that is conencted securily to her account (no one can know), and becomes public when its published
+    by: author
+    date: 2026-12-11 09:05
 - id: A-018
   asked: '2026-12-11'
   area: Public site
@@ -301,7 +311,12 @@
   - label: Yes, switch it on
     recommended: true
   - label: Not yet
-  status: open
+  status: answered
+  answer:
+    choice: []
+    note: simulate user creation with guest users for now (Random name)
+    by: author
+    date: 2026-12-11 09:04
 - id: A-019
   asked: '2026-12-11'
   area: Writing
@@ -327,4 +342,22 @@
   - label: Of users
   - label: Of tweets
   - label: Something else (note)
+  status: answered
+  answer:
+    choice:
+    - Something else (note)
+    note: ''
+    by: author
+    date: 2026-12-11 09:05
+- id: A-021
+  asked: '2026-12-11'
+  area: Democratic layer
+  question: The first problem page ("I can't tell what is true about Iran online") names the maintainer of OSOS as the one who answers. Are you the named owner, and by which date do you answer?
+  context: 'Option C of the vTaiwan design: a problem enters the process only with a named owner and an answer date, and the answer is one of four outcomes (adopt, partly adopt, set aside, reject). The page now says the owner is not confirmed and the date is "not set yet"; nothing is promised in your name. Write the date (for example 2027-01-31) in the note.'
+  multi: false
+  options:
+  - label: Yes, I am the owner; the date is in my note
+    recommended: true
+  - label: Yes, I am the owner, but no date yet
+  - label: Someone else (name in the note)
   status: open
