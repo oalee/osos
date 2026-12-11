@@ -476,6 +476,24 @@ def doc_item(cid, fname, label):
                 commits=commits_of(None, PROJ_REPO, "paper/" + fname, "wlf-propaganda"), parent="wlf-propaganda")
 
 
+
+def live_costs(obj):
+    """Cost links in a case, "[About 191 euros](finances:<project>)", get the ledger's current total at build time,
+    so the case never disagrees with the Costs page as work goes on (the number in case.yml is only a placeholder)."""
+    f = os.path.join(ROOT, "site/_build/html/api/finances.json")
+    if not os.path.exists(f): return obj
+    tot = {x["slug"]: x["total"]["amount"] for x in json.load(open(f, encoding="utf-8")).get("projects", [])}
+    pat = re.compile(r"\[([^\]]*?)(\d[\d,]*)([^\]\d]*)\]\(finances:([\w-]+)\)")
+    def fix(m):
+        t = tot.get(m.group(4))
+        return m.group(0) if t is None else "[%s%d%s](finances:%s)" % (m.group(1), round(t), m.group(3), m.group(4))
+    def walk(o):
+        if isinstance(o, str): return pat.sub(fix, o)
+        if isinstance(o, list): return [walk(x) for x in o]
+        if isinstance(o, dict): return {k: walk(v) for k, v in o.items()}
+        return o
+    return walk(obj)
+
 def case_files():
     """Every project with a case.yml; the first case (wlf-propaganda) stays first, the others follow by name."""
     fs = sorted(glob.glob(os.path.join(ROOT, "site/projects/*/case.yml")))
@@ -551,7 +569,7 @@ def build():
     cases, cases_fa, case_docs = [], {}, []
     seen_docs = set(DOOR_ITEMS) | {i["id"] for i in items} | {e["id"] for e in [fin] + docs}
     for rel in case_files():
-        case = yaml.safe_load(open(os.path.join(ROOT, rel), encoding="utf-8"))
+        case = live_costs(yaml.safe_load(open(os.path.join(ROOT, rel), encoding="utf-8")))
         slug = case.get("project", "")
         case["file"] = rel
         case["changed"] = git_date_proj("case.yml") if slug == "wlf-propaganda" else git_date(rel)
@@ -560,7 +578,7 @@ def build():
         cases.append(case)
         fa = os.path.join(ROOT, os.path.dirname(rel), "case.fa.yml")
         if os.path.exists(fa):
-            c = yaml.safe_load(open(fa, encoding="utf-8")); c["file"] = os.path.dirname(rel) + "/case.fa.yml"; c["messages"] = case["messages"]
+            c = live_costs(yaml.safe_load(open(fa, encoding="utf-8"))); c["file"] = os.path.dirname(rel) + "/case.fa.yml"; c["messages"] = case["messages"]
             cases_fa[slug] = c
         for d in referenced_docs(case):
             if d not in seen_docs:

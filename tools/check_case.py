@@ -70,8 +70,7 @@ def check_links(tag, text):
             tot = next((x['total']['amount'] for x in fin.get('projects', []) if x['slug'] == proj), None)
             if tot is None: err(f"{tag}: no ledger for {proj}")
             else:
-                for num in re.findall(r'\d+', label):
-                    if abs(int(num) - tot) > 1: err(f"{tag}: '{num}' differs from ledger total {tot}")
+                pass   # the number is a placeholder: tools/variant_data.py live_costs() fills in the ledger total at build
         else:
             err(f"{tag}: unknown link kind {url}")
 
