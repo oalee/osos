@@ -9,6 +9,7 @@ import TableHeader from '@tiptap/extension-table-header';
 import TableCell from '@tiptap/extension-table-cell';
 import { Markdown } from 'tiptap-markdown';
 import { Plugin, TextSelection } from '@tiptap/pm/state';
+import { MarkdownSerializerState } from 'prosemirror-markdown';
 import { splitFront, protect, expand, splitBlocks, reconcile, joinPieces, unescapeCitations } from './docmodel.js';
 import { COMMENT_SEP, cleanComment, ID_RE, newId } from './critic.js';
 const idsOf = (t) => (t || '').split(COMMENT_SEP).filter((x) => ID_RE.test(x));
@@ -172,7 +173,21 @@ export function createRich(el, { onChange, onSelect, reviewer = () => false }) {
     onSelectionUpdate: () => onSelect && onSelect(),
   });
   let model = null; // {front, raws, prefix, blocks, N}
-  const serializer = () => editor.storage.markdown.serializer;
+  // tiptap-markdown's own state class trims emphasis marks at offsets of the OUTPUT before the inline text is appended: after a block prefix
+  // (`> `, `- `) it eats the first character of a bold start, and of a comment mark's `{`. The base class of prosemirror-markdown already moves
+  // whitespace out of emphasis marks, so serialise with it.
+  const serializer = () => {
+    const sz = editor.storage.markdown.serializer;
+    if (!sz.__base) {
+      sz.__base = true;
+      sz.serialize = function (content) {
+        const st = new MarkdownSerializerState(this.nodes, this.marks, { hardBreakNodeName: 'hardBreak' });
+        st.renderContent(content);
+        return st.out;
+      };
+    }
+    return sz;
+  };
   const blockStrings = () => {
     const doc = editor.state.doc, out = [];
     doc.forEach((child) => out.push(
@@ -205,7 +220,7 @@ export function createRich(el, { onChange, onSelect, reviewer = () => false }) {
     return out;
   }
   return {
-    editor, load, commit,
+    editor, load, commit, get model() { return model; },
     get ok() { return model && model.ok; },
     setSuggesting(v) { suggesting = v; },
     isSuggesting: () => suggesting,

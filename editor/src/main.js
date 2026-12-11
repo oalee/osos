@@ -143,7 +143,7 @@ async function autosave(opts = {}) {
       S.offline = false;
     } catch (e) {
       if (e.status === 409) { S.dirty = true; showConflict(text, e.data); status('Waiting for you: your change overlaps with someone else\'s'); }
-      else if (e.status === 403 || e.status === 401 || e.status === 413) { S.refused = true; status('Not saved: ' + e.message); toast(e.message, 'err'); if (e.status === 401) location.reload(); }
+      else if (e.status === 403 || e.status === 401 || e.status === 413) { S.refused = true; if (!S.quiet) { status('Not saved: ' + e.message); toast(e.message, 'err'); } if (e.status === 401) location.reload(); }
       else if (e.status === 429) { status('Saving slowly: too many changes in a minute'); setTimeout(() => scheduleSave(), 5000); }
       else { S.offline = true; status('Offline: your changes are kept and will be sent'); setTimeout(() => scheduleSave(), 5000); }
     } finally { S.saving = null; if (S.again) { S.again = false; scheduleSave(200); } }
@@ -298,11 +298,14 @@ async function sendDraft(text) {
       if (!t2) return toast('The text moved. Select it again.', 'warn');
       source.silent = false; source.replace(t2, source.view.state.selection.main.head);
     }
-    S.refused = false;
-    await flushSave();
-    if (S.refused) {   // the server did not take the text with the mark: say so, and take the mark out again
-      removeMark(d.id); S.dirty = false;
-      status('Not sent: the server refused the change. Your comment was not saved.');
+    S.refused = false; S.quiet = true;
+    try { await flushSave(); } finally { S.quiet = false; }
+    if (S.refused) {   // the server did not take the text with the mark: load its text again (the editor's copy is out of step), keep the place, say it once
+      clearTimeout(saveTimer); S.refused = false;
+      try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); adopt(f.text, f.version); } catch { /* keep what is shown */ }
+      if (!WIDE()) S.sheet = false;   // the sheet would cover the bar: give the phone its toolbar back
+      renderMargin();
+      status('Not sent. Select a shorter piece and try again.');
       return;
     }
     await act({ action: 'new', tid: d.id, quote: d.quote, before: d.before, after: d.after, text });

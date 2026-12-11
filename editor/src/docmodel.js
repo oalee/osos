@@ -12,10 +12,14 @@ export function splitFront(text) {
 
 /** The Markdown serialiser escapes [ ] _ * ~ in text. Pandoc citations ([@key], [@a; @b], [-@key], @key) must come back as written,
  *  or the paper changes (and a reviewer's save is refused). Undo the escapes inside citations only. */
-const KEY = String.raw`@(?=\w)(?:[\w]|[:.#$%&+?<>~/-](?=\w)|\\[_*~])*`;
+const KEY = String.raw`@(?=\w)(?:[\w]|[:.#$%&+?<>~/-](?=\w)|\\_)*`;
 const unesc = (x) => x.replace(/\\([_*~\[\]])/g, '$1');
 export function unescapeCitations(s) {
   if (!s.includes('\\')) return s;
+  if (s.includes('`')) return s.split(/((`+)[^`]*?\2(?!`))/).map((x, i) => (i % 3 === 0 ? unescapeOne(x) : i % 3 === 1 ? x : '')).join('');
+  return unescapeOne(s);
+}
+function unescapeOne(s) {
   let out = '', i = 0, m;
   const open = /\\\[(?=-?@)/g;
   while ((m = open.exec(s))) {
@@ -130,8 +134,44 @@ function lcs(a, b) {
   return pairs;
 }
 
+/** A change that only ADDS text (a comment or suggestion mark around words): put the added pieces into S at the matching places,
+ *  so the block's own prefix (`#####`, `1.  `, extra spaces) and everything else stays as written. null when it does not apply. */
+function patchInsertions(S, nOld0, nNew0) {
+  // emphasis marks may move when a mark splits a run (*a [b](u)*  ->  *a* [*b*](u)): leave all of them to S, compare the rest
+  const nOld = nOld0.replace(/\*/g, ''), nNew = nNew0.replace(/\*/g, '');
+  const n = nOld.length;
+  if (!n || S.length > 60000 || nNew.length > 60000) return null;
+  const OPT = /[\\\s\u00a0*_]/;   // what the serialiser adds or drops: escapes, spacing, emphasis marks
+  const sPos = new Array(n).fill(-1);
+  if (S.length * n <= 4e6) lcs(S, nOld).forEach(([i, j]) => (sPos[j] = i));
+  else {   // long block: walk both texts once (S may have extra characters; nOld may lack some escapes)
+    let i = 0, j = 0;
+    while (j < n && i < S.length) { if (S[i] === nOld[j]) sPos[j++] = i++; else if (OPT.test(nOld[j])) j++; else i++; }
+  }
+  for (let j = 0; j < n; j++) if (sPos[j] < 0 && !OPT.test(nOld[j])) return null;   // only escapes, spacing and emphasis marks may be missing from S
+  if (sPos.every((x) => x < 0)) return null;
+  const b = lcs(nOld, nNew); if (b.length !== n) return null;        // nNew is not nOld plus added text
+  const nPos = new Array(n); b.forEach(([i, j]) => (nPos[i] = j));
+  const nextS = (k) => { while (k < n && sPos[k] < 0) k++; return k < n ? sPos[k] : S.length; };
+  const prevS = (k) => { while (k >= 0 && sPos[k] < 0) k--; return k >= 0 ? sPos[k] + 1 : 0; };
+  const at = new Map();   // position in S -> text to insert there (in order)
+  for (let k = 0; k <= n; k++) {
+    const from = k === 0 ? 0 : nPos[k - 1] + 1, to = k === n ? nNew.length : nPos[k];
+    if (to <= from) continue;
+    const text = nNew.slice(from, to);
+    const pos = k === 0 ? nextS(0) : k === n ? prevS(n - 1) : text[0] === '{' ? nextS(k) : prevS(k - 1);
+    at.set(pos, (at.get(pos) || '') + text);
+  }
+  let out = '';
+  for (let i = 0; i <= S.length; i++) { if (at.has(i)) out += at.get(i); if (i < S.length) out += S[i]; }
+  const cnt = (t, x) => t.split(x).length - 1;   // a serialiser slip can lose half of a mark: then do not patch
+  for (const [o, c] of [['{==', '==}'], ['{++', '++}'], ['{--', '--}'], ['{~~', '~~}']]) if (cnt(out, o) - cnt(S, o) !== cnt(out, c) - cnt(S, c)) return null;
+  return out;
+}
+
 /** Apply the change N_old -> N_new to the original source block S, when S differs only by normalisation. */
 export function patchBlock(S, nOld, nNew) {
+  const ins = patchInsertions(S, nOld, nNew); if (ins !== null) return ins;
   if (S === nOld) return nNew;
   let p = 0; while (p < nOld.length && p < nNew.length && nOld[p] === nNew[p]) p++;
   let s = 0; while (s < nOld.length - p && s < nNew.length - p && nOld[nOld.length - 1 - s] === nNew[nNew.length - 1 - s]) s++;
