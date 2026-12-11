@@ -46,6 +46,7 @@ const en = lang === 'fa' ? { lang: 'en', dir: 'ltr' } : {};
     </dl>
     <div class="fin-set"><div><dt>{F.role}</dt><dd>{s.role || F.notGiven}</dd></div></div>
     {s.currency_note && <p class="more">{F.curNote.replace('{n}', s.currency_note)}</p>}
+    {s.rate_basis === 'placeholder' && <p class="more">{F.ratePlaceholder}{s.rate_idea && <> <a href={`/${lang}/records/${s.rate_idea}/`}>{F.ratePlaceholderLink}</a></>}</p>}
     {s.calculation ? <><h2>{F.calcTitle}</h2><p dir="ltr">{F.calc.replaceAll('{m}', s.calculation.contract_monthly).replaceAll('{h}', s.calculation.hours_per_week).replaceAll('{hm}', s.calculation.hours_per_month).replaceAll('{r}', s.calculation.rate)}</p><p class="more">{F.costNote}</p></> : s.author_hourly_rate == null && <p class="more">{F.rate}: {F.ratePlain}</p>}
     <h2>{F.how}</h2>
     <p {...en}>{finances.method}</p>

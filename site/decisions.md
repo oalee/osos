@@ -898,9 +898,10 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Status history:**
   - 2026-12-11 proposed by the author
   - 2026-12-11 recorded as an idea; state judged from the repository: explored, partly built
+  - 2026-12-11 a first rule in software: a deliverable cannot be started while the project's proposal lists funders and none has pledged, committed or paid. Tested; not yet shown on a page
 - **Links:**
   - Source: the author's instructions of 2026-12-11
-  - Implemented by: by hand, once: the [human knowledge tree](projects/human-knowledge-tree/human-knowledge-tree.md) is paused and its first part is a sub-project paid by the author. Pledges are records only; no payment is processed
+  - Implemented by: `tools/deliverables.py` (`start` reads the `funding:` list of the proposal); and by hand, once: the [human knowledge tree](projects/human-knowledge-tree/human-knowledge-tree.md) is paused and its first part is a sub-project paid by the author. Pledges are records only; no payment is processed
   - Supersedes or revisits: relates to [I-011](#i-011), [D-018](#d-018) and [D-017](#d-017)
 
 (i-033)=
@@ -1118,6 +1119,26 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Source: the author's instructions of 2026-12-09
   - Implemented by: a working practice, not software: the roles are written in `docs/VISION.md`, section 8
   - Supersedes or revisits: relates to [I-005](#i-005) and [I-022](#i-022)
+
+(i-045)=
+### I-045 · Idea · proposed (2026-12-11)
+
+**A fair, open method to decide pay for contributions**
+
+`osos/I-045` · audience: general · A fair, open method decides what a contribution is paid. It looks at role, deliverables, seniority and experience, and it rests on research. The rate used today is a placeholder.
+
+- **Idea:** The author: "a placeholder like the salary doesn't need to be exact for an MVP ... this design problem of how much needs a method: research how much salary should be given for what I am doing, role, deliverables, seniority, experience ... that would need work for later, or something simple now, later better, so when others come they can work on this idea too" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** The cost pages turn hours into money with one rate. That rate is a placeholder: a round contract figure the author gave so that costs can be counted (`site/finances/settings.yml`, `rate_basis: placeholder`). It was not derived by any method, and nothing says what another contributor would be paid.
+- **Simple for now:** one flat placeholder rate for the author's time, marked as a placeholder on the finances page. No work waits on making it exact.
+- **Better later (not designed):** a method that anyone can read and criticise. Questions it must answer: what is paid (time, a deliverable, or both); how role, seniority and experience count; how the country a person lives in counts; who decides and how a rate is disputed; how AI work is counted next to a person's work. Sources to study first: published open salary formulas of companies that work in the open, collective pay scales for research staff, and how open-source funding platforms pay maintainers. None of these has been read yet.
+- **Depends on:** Costs per task ([I-042](#i-042)); open finances per project ([D-018](#d-018)).
+- **Status history:**
+  - 2026-12-11 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: saved as an idea, not built. The rate is marked as a placeholder.
+- **Links:**
+  - Source: the author's instructions of 2026-12-11
+  - Implemented by: not implemented. The placeholder is in `site/finances/settings.yml`
+  - Supersedes or revisits: relates to [I-042](#i-042), [I-032](#i-032), [I-028](#i-028), [D-018](#d-018) and the open question [Q-015](#q-015)
 
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)

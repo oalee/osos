@@ -51,12 +51,29 @@ class T(unittest.TestCase):
         D.save("p", items)
         self.assertTrue(any("p/F2" in e and "step" in e for e in D.check("p")))
 
+    def test_pay_to_start(self):
+        """osos/I-032: start is decided by the proposal's funding list, not by an approval message"""
+        D.do_migrate(False)
+        prop = os.path.join(self.tmp, "p", "p-proposal.md")
+        a = argparse.Namespace(target="p/F2", by="agent")
+        open(prop, "w").write("---\nfunding:\n  - {funder: null, what: money, state: sought}\n---\n")
+        self.assertEqual(D.funding_state("p")[0], "waiting")
+        with self.assertRaises(D.Fail):
+            D.cmd_start(a)
+        self.assertEqual(D.load("p")[1]["status"], "planned")
+        open(prop, "w").write("---\nfunding:\n  - {funder: x, what: time, state: committed}\n  - {funder: null, what: money, state: sought}\n---\n")
+        self.assertEqual(D.funding_state("p")[0], "funded")
+        D.cmd_start(a)
+        self.assertEqual(D.load("p")[1]["status"], "building")
+        os.remove(prop)
+        self.assertEqual(D.funding_state("p")[0], "not_stated")   # nothing stated: work is not stopped
+
     def test_ready_refuses(self):
         D.do_migrate(False)
         a = argparse.Namespace(target="p/F1", open=None, step=[], minutes=None, evidence=[], by="agent", ticket=[], result=[])
         with self.assertRaises(D.Fail):
             D.cmd_ready(a)
-        a = argparse.Namespace(target="p/F1", open="https://x.org", step=["Open it"], minutes=5, evidence=["abc1234"], by="agent", ticket=[], result=[])
+        a = argparse.Namespace(target="p/F1", open="https://x.org", step=["Open it"], minutes=5, evidence=["abc1234"], by="agent", ticket=[], result=[], label=None)
         D.cmd_ready(a)
         self.assertEqual(D.load("p")[0]["status"], "ready")
         self.assertEqual(D.check("p"), [])

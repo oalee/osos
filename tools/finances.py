@@ -332,6 +332,7 @@ def collect():
         calc = {"contract_monthly": cm, "hours_per_week": ch, "hours_per_month": round(hpm, 2), "rate": rate}
     if rate is not None and (isinstance(rate, bool) or not isinstance(rate, (int, float)) or rate < 0): errs.append("settings: author_hourly_rate must be a number or null")
     if rate is not None and not cur: errs.append("settings: a rate needs a currency")
+    if st.get("rate_basis") not in (None, "placeholder", "method"): errs.append("settings: rate_basis must be placeholder or method")
     projects = {}
     for slug in slugs():
         d = load(os.path.join(DIR, slug + ".yml"))
@@ -344,7 +345,7 @@ def collect():
         for e in ents + hents:
             if isinstance(e, dict) and e.get("project", slug) != slug: errs.append("%s: entry in the wrong project ledger" % slug)
         projects[slug] = (d, ents, hents)
-    return {"author_hourly_rate": rate, "currency": cur, "currency_note": st.get("currency_note"), "role": st.get("role"), "payers": st.get("payers"),
+    return {"author_hourly_rate": rate, "currency": cur, "currency_note": st.get("currency_note"), "rate_basis": st.get("rate_basis"), "rate_idea": st.get("rate_idea"), "role": st.get("role"), "payers": st.get("payers"),
             "calculation": calc}, projects, errs
 
 

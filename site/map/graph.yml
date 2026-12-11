@@ -150,6 +150,7 @@ records:
   - {id: I-042, scope: osos, kind: idea, audience: general, status: resolved, title: "Every task is measured: time, AI tokens and who paid"}
   - {id: I-043, scope: osos, kind: idea, audience: general, status: proposed, title: "A budget of AI work, spent on the projects that matter most for the goal"}
   - {id: I-044, scope: osos, kind: idea, audience: general, status: resolved, title: "A stronger AI model plans and checks before a cheaper model builds"}
+  - {id: I-045, scope: osos, kind: idea, audience: general, status: proposed, title: "A fair, open method to decide pay for contributions"}
   - {id: P-001, scope: wlf-propaganda, kind: problem, audience: general, status: open, title: "The WLF tweet data are not labelled"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
   - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
@@ -573,6 +574,12 @@ links:
   - {from: osos/I-044, type: relates-to, to: osos/I-022}
   - {from: osos/I-044, type: about, to: topic/artificial-intelligence, by: ai}
   - {from: osos/I-044, type: about, to: topic/platform, by: ai}
+  - {from: osos/I-045, type: depends-on, to: osos/I-042}
+  - {from: osos/I-045, type: relates-to, to: osos/D-018}
+  - {from: osos/I-045, type: relates-to, to: osos/I-032}
+  - {from: osos/I-045, type: relates-to, to: osos/I-028}
+  - {from: osos/I-045, type: relates-to, to: osos/Q-015}
+  - {from: osos/I-045, type: about, to: topic/platform, by: ai}
   - {from: osos/D-027, type: relates-to, to: osos/I-017}
   - {from: osos/D-027, type: relates-to, to: osos/D-026}
   - {from: human-knowledge-tree, type: relates-to, to: osos/D-027}

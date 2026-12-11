@@ -547,8 +547,27 @@ def ref(s):
     return s.split("/", 1)
 
 
+FUNDED_STATES = ("pledged", "committed", "paid")   # a named funder has at least promised; `sought` alone means nobody has
+
+
+def funding_state(slug):
+    """Pay to start (osos/I-032), read from data: the `funding:` list in the project's proposal.
+    Returns ("funded" | "waiting" | "not_stated", the states found). Funded = an entry is pledged, committed or paid.
+    Waiting = funders are listed and none has committed. No list = not stated (work is not stopped, a line says so)."""
+    states = [str((f or {}).get("state") or "") for f in front_matter(proposal_file(slug)).get("funding") or [] if isinstance(f, dict)]
+    if any(st in FUNDED_STATES for st in states):
+        return "funded", states
+    return ("waiting" if states else "not_stated"), states
+
+
 def cmd_start(a):
     slug, iid = ref(a.target)
+    funded, states = funding_state(slug)
+    if funded == "waiting":
+        raise Fail("%s is not funded yet (funding: %s). Work starts when a funder commits: set an entry of `funding:` in its "
+                   "proposal to pledged, committed or paid. This is the pay-to-start rule; no approval message is needed." % (slug, ", ".join(sorted(set(states)))))
+    if funded == "not_stated":
+        print(f"note: {slug} does not say who funds it (`funding:` in the proposal is empty); started anyway")
     with lock(path(slug)):
         items, it = find(slug, iid)
         if it["status"] == "approved":

@@ -1,0 +1,1029 @@
+# What the author asked for, re-read from the author's own messages, and whether it is met (docs/REEVALUATION-2026-12-11.md).
+# By claude-fable-5-2 (AI), 2026-12-11. Not reviewed by a person: the author can change any status. No quotes and no personal content;
+# the wording is ours. The private list with the author's words is kept outside this repository. Made with tools/author_prompts.py.
+# Meant as data for the vision metric (tools/vision_score.py): count `status` over the list `author_requirements`.
+#   id        stable id (letter = theme)          theme     one of `themes`
+#   status    done | partial | not_done | misread | superseded.  misread = built, but not what was meant (counts as not met)
+#   said      how many separate messages asked for it (repeats are the strongest signal)
+#   last      date of the latest message that asked for it
+#   evidence  where it is, or where the gap shows        note   what is missing, or how it was misread and the fix
+#   features  ids in site/map/features.yml             records ids in site/map/graph.yml (scope osos)
+# The list name is deliberately not a kind in site/map/views.yml, so the Explorer does not draw these as records.
+checked: "2026-12-11"
+met_values: {done: 1.0, partial: 0.5, not_done: 0.0, misread: 0.0, superseded: null}   # a suggestion for counting; superseded is left out
+themes:
+  - {id: what-the-platform-is, title: "What the platform is"}
+  - {id: ux-and-views, title: "UX and views"}
+  - {id: explanations-levels-video, title: "Explanations, levels, video"}
+  - {id: knowledge-map-science-base, title: "Knowledge, map, science base"}
+  - {id: projects-proposals-funding-delivery, title: "Projects, proposals, funding, delivery"}
+  - {id: people-profiles-taking-part, title: "People, profiles, taking part"}
+  - {id: finances-and-measurement, title: "Finances and measurement"}
+  - {id: how-the-ai-works, title: "How the AI works"}
+counts: {misread: 10, not_done: 10, partial: 47, done: 35, superseded: 1, total: 103}
+author_requirements:
+  - id: AR-A01
+    theme: what-the-platform-is
+    requirement: "Start as a neutral open source open science platform, not a political one"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "site name, home, docs/VISION.md"
+    features: []
+    records: [D-004]
+  - id: AR-A02
+    theme: what-the-platform-is
+    requirement: "Build from existing tools; do not reinvent"
+    status: misread
+    said: 1
+    last: "2026-12-09"
+    evidence: "docs/CRITIQUE-2026-12-11.md section 4"
+    note: "Three renderers, a hand-written shell of about 3,000 lines and about 50 scripts were written by us. Fix: no new custom surface where an existing tool does the job; name the existing tool in every plan."
+    features: []
+    records: [D-005]
+  - id: AR-A03
+    theme: what-the-platform-is
+    requirement: "Architecture first, then UX, then MVP; several connected layers"
+    status: partial
+    said: 2
+    last: "2026-12-10"
+    evidence: "docs/DESIGN.md, D-024"
+    note: "The architecture is written. UX was not designed before building, which is the order asked."
+    features: []
+    records: [D-024]
+  - id: AR-A04
+    theme: what-the-platform-is
+    requirement: "The platform is the implementation of the five schools of open science; say that, not which software it uses"
+    status: partial
+    said: 1
+    last: "2026-12-09"
+    evidence: "home (schools with doors), tools/doors.py"
+    note: "Shown on the home; several schools have no working tool behind the door for a person who is not the author."
+    features: [F-001]
+    records: [I-023, I-030]
+  - id: AR-A05
+    theme: what-the-platform-is
+    requirement: "The platform explains itself first: the idea (open science, open source, transparency, access, collaboration, education, measurement), not implementation details and not a report about the project"
+    status: misread
+    said: 4
+    last: "2026-12-11"
+    evidence: "home, video/, docs/CRITIQUE-2026-12-11.md section 1"
+    note: "Said four times. We answered with level tabs, then basics-first (what is science), then a critic's case-first home, then a video that describes the project. Fix: one explanation of the idea on the home and in the video. Owned by the OSOS video and OSOS project page work."
+    features: [F-001, F-004]
+    records: [D-022]
+  - id: AR-A06
+    theme: what-the-platform-is
+    requirement: "One connected system with several layers (wiki, Git, writing, education); the landing page connects them and has search"
+    status: partial
+    said: 1
+    last: "2026-12-09"
+    evidence: "D-024, shell/topbar.js (search), home doors"
+    note: "The layers exist as separate surfaces with separate data paths; moving between them is by links, not one shared record."
+    features: [F-033]
+    records: [D-024, I-024]
+  - id: AR-A07
+    theme: what-the-platform-is
+    requirement: "Each person works in the interface they prefer (Overleaf-like, Google-Docs-like) on the same Git data"
+    status: partial
+    said: 1
+    last: "2026-12-10"
+    evidence: "/edit/ (one editor)"
+    note: "One editor exists. The second interface is an idea record only."
+    features: [F-029]
+    records: [I-024]
+  - id: AR-A08
+    theme: what-the-platform-is
+    requirement: "OSOS itself is the first project and an idea on the platform"
+    status: done
+    said: 2
+    last: "2026-12-09"
+    evidence: "site/projects/osos/, D-004"
+    features: []
+    records: [D-004]
+  - id: AR-A09
+    theme: what-the-platform-is
+    requirement: "Seven infrastructures: software, AI, social media, forum, collaborative problem solving, education, democracy"
+    status: partial
+    said: 1
+    last: "2026-12-11"
+    evidence: "site/map/infrastructures.yml"
+    note: "Recorded as data today. Forum, social media and democratic infrastructure do not exist. Owned by the infrastructure gaps work."
+    features: []
+    records: []
+  - id: AR-A10
+    theme: what-the-platform-is
+    requirement: "The vision is too big for now: start with a layman explanation and perhaps one detailed one"
+    status: partial
+    said: 1
+    last: "2026-12-11"
+    evidence: "D-025"
+    note: "Applied to videos only. The number of surfaces and projects was not narrowed."
+    features: []
+    records: [D-025]
+  - id: AR-B01
+    theme: ux-and-views
+    requirement: "Views must be easy to follow and visual; a plain list or click-through of records is not a UX"
+    status: misread
+    said: 8
+    last: "2026-12-11"
+    evidence: "D-011, docs/UX-PASS-2026-12-11.md, Explorer ideas view"
+    note: "The strongest signal: eight complaints in three days. Each time the data was right and the view was a list (level tabs, Learn view, deliverable cards, idea bank in three rows). Fix: design the view from a user story before any data work, and reject a list as a first screen. Owned by the Explorer view work."
+    features: [F-035]
+    records: [D-011]
+  - id: AR-B02
+    theme: ux-and-views
+    requirement: "Non-technical readers need a different experience from software documentation"
+    status: partial
+    said: 1
+    last: "2026-12-09"
+    evidence: "case page, home"
+    note: "The case page is built for a reader. Most other pages still read as documentation."
+    features: [F-002]
+    records: []
+  - id: AR-B03
+    theme: ux-and-views
+    requirement: "Finding the paper, an idea or a discussion is easy"
+    status: partial
+    said: 1
+    last: "2026-12-09"
+    evidence: "shell/topbar.js, home"
+    note: "Search exists. There are five ways in and no place for discussion."
+    features: [F-033]
+    records: [D-015]
+  - id: AR-B04
+    theme: ux-and-views
+    requirement: "Feature lists, user stories and user flows exist and drive the design"
+    status: misread
+    said: 4
+    last: "2026-12-11"
+    evidence: "docs/FEATURES.md"
+    note: "Asked four times. Written once, as an internal document after the building, so it describes what was built instead of deciding it. Fix: stories as data, shown in the platform, checked before a view is built. Owned by the features and stories data work."
+    features: []
+    records: []
+  - id: AR-B05
+    theme: ux-and-views
+    requirement: "Features, stories and ideas are open in the platform: anyone can see them, comment, propose a feature, and see what is implemented"
+    status: not_done
+    said: 1
+    last: "2026-12-11"
+    evidence: "none yet"
+    note: "Owned by the Explorer view framework with open commenting."
+    features: []
+    records: [I-036, I-038]
+  - id: AR-B06
+    theme: ux-and-views
+    requirement: "Many views of the same connected records (design, idea, problem, proposal), for different people and goals"
+    status: partial
+    said: 1
+    last: "2026-12-11"
+    evidence: "site/map/views.yml"
+    note: "Views are defined as data; the framework is being built. Owned by the Explorer view work."
+    features: [F-035]
+    records: [D-023]
+  - id: AR-B07
+    theme: ux-and-views
+    requirement: "Choices can be compared and undone"
+    status: done
+    said: 1
+    last: "2026-12-10"
+    evidence: "dashboard/server.py (undo_answer)"
+    features: []
+    records: []
+  - id: AR-B08
+    theme: ux-and-views
+    requirement: "Never block on a question: decide what does not need the author, and keep working"
+    status: partial
+    said: 4
+    last: "2026-12-11"
+    evidence: "dev/questions.yml (no open question today), docs/VISION.md"
+    note: "Said four times. No question is open now, but work was held for small values (currency, an exact rate) and by a freeze the author did not ask for."
+    features: []
+    records: [I-039]
+  - id: AR-B09
+    theme: ux-and-views
+    requirement: "The author sees what the AI chose, can change it, and the change shows on the decision"
+    status: partial
+    said: 2
+    last: "2026-12-11"
+    evidence: "dashboard (answers, undo)"
+    note: "Answers are saved and can be undone. Whether an answer updates the public decision card was not verified today."
+    features: []
+    records: []
+  - id: AR-B10
+    theme: ux-and-views
+    requirement: "Light and dark theme, always both"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "I-040"
+    features: []
+    records: [I-040]
+  - id: AR-B11
+    theme: ux-and-views
+    requirement: "No 'Made with MyST' line; the language switch sits where a wiki has it"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "site/_parts/sidebar-footer.md, shell/topbar.js"
+    features: []
+    records: []
+  - id: AR-B12
+    theme: ux-and-views
+    requirement: "Images only when they help learning"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "D-012"
+    features: []
+    records: [D-012]
+  - id: AR-B13
+    theme: ux-and-views
+    requirement: "No hard-coding: content and structure come from data"
+    status: partial
+    said: 2
+    last: "2026-12-11"
+    evidence: "tools/check_hardcoding.py, tools/hardcoding-baseline.json"
+    note: "A ratchet stops new literals. The existing ones remain (hundreds of project slugs and ids in code)."
+    features: []
+    records: []
+  - id: AR-B14
+    theme: ux-and-views
+    requirement: "Retired items leave the view but stay in history; technical records are filtered out by default; defaults can be changed"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "site/map/graph.yml (audience, status), D-016"
+    features: []
+    records: [D-016, I-039]
+  - id: AR-B15
+    theme: ux-and-views
+    requirement: "Project and idea views must scale to thousands; no numbered list, no sidebar list"
+    status: partial
+    said: 3
+    last: "2026-12-09"
+    evidence: "/en/projects/ (finder), D-014"
+    note: "Projects use names and a finder. Ideas are still shown by number in lists."
+    features: [F-034]
+    records: [D-014]
+  - id: AR-B16
+    theme: ux-and-views
+    requirement: "Every project and proposal opens, and there is one place to see and check everything"
+    status: partial
+    said: 4
+    last: "2026-12-11"
+    evidence: "/en/projects/<slug>/, dashboard (local)"
+    note: "Project pages open. 'One place to check everything' is the local dashboard only; results still arrive as a long queue."
+    features: [F-009, F-032]
+    records: []
+  - id: AR-B17
+    theme: ux-and-views
+    requirement: "The landing page explains OSOS and the schools of open science, each linked to the feature that provides it"
+    status: done
+    said: 2
+    last: "2026-12-11"
+    evidence: "home, tools/doors.py, I-030"
+    features: [F-001]
+    records: [I-030]
+  - id: AR-B18
+    theme: ux-and-views
+    requirement: "Plots on the landing page, drawn well"
+    status: partial
+    said: 1
+    last: "2026-12-11"
+    evidence: "tools/home_plots.py"
+    note: "Plots exist; no person has judged them."
+    features: []
+    records: []
+  - id: AR-B19
+    theme: ux-and-views
+    requirement: "Depth by steps: the idea in 30 seconds, then deeper videos and text, down to the paper"
+    status: partial
+    said: 2
+    last: "2026-12-11"
+    evidence: "shell/ladder.js, site/ladder.yml, project levels-of-depth"
+    note: "The ladder exists. Most steps have no video; one 30 second draft is live."
+    features: [F-001, F-004]
+    records: [D-026]
+  - id: AR-B20
+    theme: ux-and-views
+    requirement: "A dashboard that always shows the plan, what is being done, and opens every view and result"
+    status: done
+    said: 3
+    last: "2026-12-10"
+    evidence: "dashboard/, dev/log.py"
+    note: "Local only."
+    features: [F-032]
+    records: []
+  - id: AR-B21
+    theme: ux-and-views
+    requirement: "Anything live has screenshots to check"
+    status: partial
+    said: 1
+    last: "2026-12-10"
+    evidence: "dev/shots/"
+    note: "Done for most streams, not enforced."
+    features: []
+    records: []
+  - id: AR-B22
+    theme: ux-and-views
+    requirement: "Order of explanation: the idea first; prerequisites and details one step away, not in front"
+    status: superseded
+    said: 2
+    last: "2026-12-10"
+    evidence: "D-022"
+    note: "The 12-09 message asked for prerequisites first; the 12-10 message reversed it. We followed the first for a day. The later one stands (see A05)."
+    features: []
+    records: [D-022]
+  - id: AR-C01
+    theme: explanations-levels-video
+    requirement: "English and Farsi; several levels of explanation; several kinds of artifact (text, image, video)"
+    status: partial
+    said: 1
+    last: "2026-12-09"
+    evidence: "case page (en, fa), D-007"
+    note: "Levels exist on the case page; video is one draft."
+    features: [F-002, F-031]
+    records: [D-007]
+  - id: AR-C02
+    theme: explanations-levels-video
+    requirement: "No six click-through levels on every idea"
+    status: partial
+    said: 2
+    last: "2026-12-09"
+    evidence: "D-011"
+    note: "Level tabs were retired, then returned under other names (the critique records it)."
+    features: []
+    records: [D-011]
+  - id: AR-C03
+    theme: explanations-levels-video
+    requirement: "Define open science from the scientific literature"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "site/what-is-open-science.md, site/requirements/"
+    note: "The school definitions rest on one chapter that was not re-read."
+    features: []
+    records: [I-023]
+  - id: AR-C04
+    theme: explanations-levels-video
+    requirement: "A project for making narrated explanation videos with AI: proposal, deliverables, repository, methods compared"
+    status: partial
+    said: 3
+    last: "2026-12-11"
+    evidence: "site/projects/video-explanations/, video/RESULTS.md"
+    note: "The project exists, but the author asked 'where is it' twice: it is hard to find and its results are hard to check."
+    features: [F-004]
+    records: []
+  - id: AR-C05
+    theme: explanations-levels-video
+    requirement: "No pointless variants (karaoke); research and test Farsi narration"
+    status: partial
+    said: 1
+    last: "2026-12-10"
+    evidence: "video/fa-voice.yml, Q-016"
+    note: "Farsi voices were tested. The karaoke pipeline is still in the repository, and eight slide videos were made after slides were judged the weaker method."
+    features: []
+    records: [Q-016]
+  - id: AR-C06
+    theme: explanations-levels-video
+    requirement: "Farsi video is a subproject with a repository and deliverables the author can test and approve"
+    status: partial
+    said: 4
+    last: "2026-12-11"
+    evidence: "site/projects/video-explanations-farsi/, tools/deliverables.py"
+    note: "Deliverables are marked ready. Approval works on the preview only and has never been used on a real item."
+    features: [F-027]
+    records: [I-031]
+  - id: AR-C07
+    theme: explanations-levels-video
+    requirement: "A video is generated from a script that lives on the platform; the author can write it word by word and others can propose changes"
+    status: partial
+    said: 1
+    last: "2026-12-11"
+    evidence: "site/projects/video-explanations/scripts/, I-034"
+    note: "Scripts are files in the project. No person can edit or propose a change from the platform. Owned by the video work."
+    features: []
+    records: [I-034]
+  - id: AR-C08
+    theme: explanations-levels-video
+    requirement: "Video length is decided from research, not from a guess"
+    status: done
+    said: 2
+    last: "2026-12-11"
+    evidence: "D-026, docs/PLAN-2026-12-11-VIDEO-QUALITY.md"
+    note: "Decided from literature; not yet tested with a person."
+    features: []
+    records: [D-026]
+  - id: AR-C09
+    theme: explanations-levels-video
+    requirement: "Social media posts as a kind of explanation (an idea)"
+    status: done
+    said: 1
+    last: "2026-12-11"
+    evidence: "I-035"
+    note: "Saved as an idea, as asked."
+    features: []
+    records: [I-035]
+  - id: AR-C10
+    theme: explanations-levels-video
+    requirement: "Save, do not build: tree of science through time, growing documentaries, propaganda from the beginning, prerequisites loaded with a subject"
+    status: done
+    said: 1
+    last: "2026-12-11"
+    evidence: "I-017, I-018, I-019, I-020"
+    features: []
+    records: [I-017, I-018, I-019, I-020]
+  - id: AR-C11
+    theme: explanations-levels-video
+    requirement: "Use the visual method the earlier research found best to make a good educational video"
+    status: partial
+    said: 1
+    last: "2026-12-11"
+    evidence: "video/p4-best/"
+    note: "A pilot exists and is not published. Owned by the video work."
+    features: [F-004]
+    records: []
+  - id: AR-C12
+    theme: explanations-levels-video
+    requirement: "Figures appear in the paper where they belong"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "reader/, /en/wlf-overview/"
+    features: [F-007]
+    records: []
+  - id: AR-C13
+    theme: explanations-levels-video
+    requirement: "The thesis text is a stand-in; build the explanation style and several versions of a text (layman, technical) now"
+    status: partial
+    said: 3
+    last: "2026-12-11"
+    evidence: "case page, site/projects/knowledge-tree-education-open-science/"
+    note: "Two versions exist for five topics and the case. The length and difficulty setting on wiki articles is not built."
+    features: [F-005]
+    records: []
+  - id: AR-C14
+    theme: explanations-levels-video
+    requirement: "A science base like a wiki, each topic in two versions: layman and expert"
+    status: partial
+    said: 1
+    last: "2026-12-11"
+    evidence: "tools/tree.py, api/tree.json (preview)"
+    note: "Five topics in two versions, preview only. Owned by the knowledge tree work."
+    features: [F-006]
+    records: [D-027]
+  - id: AR-C15
+    theme: explanations-levels-video
+    requirement: "All languages in principle; English first, then automatic translation; Farsi is the first case"
+    status: partial
+    said: 2
+    last: "2026-12-09"
+    evidence: "tools/translate.py, D-021"
+    note: "English and Farsi only; no Farsi speaker has checked a page."
+    features: [F-031]
+    records: [D-021]
+  - id: AR-C16
+    theme: explanations-levels-video
+    requirement: "Language switching works and languages are not mixed on a page"
+    status: done
+    said: 3
+    last: "2026-12-09"
+    evidence: "D-008"
+    note: "Three defects, fixed at the time."
+    features: []
+    records: [D-008]
+  - id: AR-D01
+    theme: knowledge-map-science-base
+    requirement: "An idea map: ideas, problems and projects connect; a needed explanation becomes its own project"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "site/map/graph.yml, /en/idea-map/, site/projects/explaining-propaganda/"
+    features: []
+    records: [I-010, D-013]
+  - id: AR-D02
+    theme: knowledge-map-science-base
+    requirement: "The map shows only the high level by default; detail on zoom; the connection map belongs on a project or idea, not as the overview of everything"
+    status: misread
+    said: 4
+    last: "2026-12-10"
+    evidence: "/en/idea-map/, /explore/"
+    note: "Said four times. The map kept growing (318 items) and is still offered as an overview. Fix: high-level areas first; the connection graph only around one project or idea. Owned by the Explorer view work."
+    features: [F-035]
+    records: [I-010]
+  - id: AR-D03
+    theme: knowledge-map-science-base
+    requirement: "A view of how scientific ideas on a topic developed over time (proposed, denied, accepted)"
+    status: partial
+    said: 3
+    last: "2026-12-11"
+    evidence: "site/timelines/propaganda.yml, I-017"
+    note: "One timeline file; the tree is preview only."
+    features: []
+    records: [I-017, I-014]
+  - id: AR-D04
+    theme: knowledge-map-science-base
+    requirement: "Living knowledge: the history of claims and counter-claims, when each was accepted, how many researchers agree, a certainty measure"
+    status: not_done
+    said: 2
+    last: "2026-12-09"
+    evidence: "I-004, I-006, Q-009 (records only)"
+    note: "Said twice, the core of the vision. Decisions carry claims and counter-claims; nothing shows consensus or certainty."
+    features: []
+    records: [I-004, I-006, Q-009]
+  - id: AR-D05
+    theme: knowledge-map-science-base
+    requirement: "Seed a wiki with the main scientific topics (about 100), a few subjects in depth, the rest queued with a cost estimate"
+    status: partial
+    said: 2
+    last: "2026-12-09"
+    evidence: "site/wiki/ (96 topic pages), tools/wiki_seed.py, I-016"
+    note: "Topic pages exist. The queue with cost analysis does not."
+    features: [F-005]
+    records: [I-016]
+  - id: AR-D06
+    theme: knowledge-map-science-base
+    requirement: "Report a bug in science or in an argument"
+    status: partial
+    said: 1
+    last: "2026-12-09"
+    evidence: "site/map/graph.yml (bugs), I-025"
+    note: "A record type exists; a person cannot report one."
+    features: []
+    records: [I-025]
+  - id: AR-D07
+    theme: knowledge-map-science-base
+    requirement: "Research Taiwan's processes; bring the vTaiwan steps into the system; a Taiwan case study project with subprojects"
+    status: partial
+    said: 1
+    last: "2026-12-10"
+    evidence: "docs/VTAIWAN-FOR-OSOS.md, site/projects/taiwan-*/ (10)"
+    note: "Research and projects exist. The steps are not a working process on the platform."
+    features: []
+    records: [I-007]
+  - id: AR-D08
+    theme: knowledge-map-science-base
+    requirement: "A human knowledge tree project with a proper proposal, the author as funder; start only the education science and open science branch, partly paid"
+    status: partial
+    said: 2
+    last: "2026-12-11"
+    evidence: "site/projects/human-knowledge-tree/, site/projects/knowledge-tree-education-open-science/"
+    note: "First deliverables wait for the author's check. Owned by the knowledge tree work."
+    features: [F-006]
+    records: [D-027, I-032]
+  - id: AR-D09
+    theme: knowledge-map-science-base
+    requirement: "Decisions rest on research; the research is added to the knowledge tree"
+    status: partial
+    said: 4
+    last: "2026-12-11"
+    evidence: "D-027, site/projects/osos/research/, api/tree.json"
+    note: "Said four times. 15 research topics so far; most earlier decisions cite sources no person verified."
+    features: []
+    records: [D-027]
+  - id: AR-D10
+    theme: knowledge-map-science-base
+    requirement: "Record what was explored, what came of it and what was dropped"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "/en/explorations/, site/map/graph.yml (explorations)"
+    features: [F-039]
+    records: []
+  - id: AR-D11
+    theme: knowledge-map-science-base
+    requirement: "A decision shows its claims, reasons and how it was taken"
+    status: done
+    said: 2
+    last: "2026-12-09"
+    evidence: "site/decisions.md"
+    features: [F-039]
+    records: []
+  - id: AR-D12
+    theme: knowledge-map-science-base
+    requirement: "Questions and answers (FAQ) as their own thing, linked from where they matter"
+    status: partial
+    said: 3
+    last: "2026-12-09"
+    evidence: "site/projects/qa/, site/qa/"
+    note: "A Q&A project exists; no person can ask a question (sending is closed)."
+    features: [F-010]
+    records: []
+  - id: AR-D13
+    theme: knowledge-map-science-base
+    requirement: "Technical problems and ideas stay with the technical project, apart from problems about the idea"
+    status: done
+    said: 2
+    last: "2026-12-10"
+    evidence: "D-016, audience field in site/map/graph.yml"
+    features: []
+    records: [D-016]
+  - id: AR-D14
+    theme: knowledge-map-science-base
+    requirement: "Versions of everything, the whole platform included; step through versions in the map"
+    status: partial
+    said: 3
+    last: "2026-12-10"
+    evidence: "/versions/, tools/versions.py, I-026"
+    note: "Earlier builds can be opened. Stepping through versions in the map is an idea record."
+    features: [F-040]
+    records: [I-026, I-014, I-002]
+  - id: AR-D15
+    theme: knowledge-map-science-base
+    requirement: "Citations (deferred by the author)"
+    status: not_done
+    said: 1
+    last: "2026-12-09"
+    evidence: "Q-003"
+    note: "Deferred by the author; still open."
+    features: []
+    records: [Q-003]
+  - id: AR-E01
+    theme: projects-proposals-funding-delivery
+    requirement: "Every project has a proposal, deliverables and open costs; projects relate to each other and can have subprojects"
+    status: done
+    said: 2
+    last: "2026-12-11"
+    evidence: "D-014, D-017, site/projects/"
+    note: "The 12-11 message allows subprojects, which replaces 'related, not sub' of 12-09."
+    features: []
+    records: [D-014, D-017]
+  - id: AR-E02
+    theme: projects-proposals-funding-delivery
+    requirement: "A real proposal (cost estimate, deliverables, citations, arguments, questions); anyone can write one with an easy form"
+    status: partial
+    said: 1
+    last: "2026-12-09"
+    evidence: "/en/start-a-project/, docs/proposal-template.md, tools/check_project.py"
+    note: "A template exists. Most proposals are placeholders (18 of 21 projects fail the checker) and there is no form."
+    features: [F-016, F-018]
+    records: [I-013]
+  - id: AR-E03
+    theme: projects-proposals-funding-delivery
+    requirement: "Everything comes from Git and links to it; each project has its own repository"
+    status: partial
+    said: 4
+    last: "2026-12-10"
+    evidence: "tools/mirror_projects.py, D-006, D-017"
+    note: "The paper has a repository; other projects are folders in one repository. The only remote is on the same machine until the author pushes a backup."
+    features: [F-008]
+    records: [D-006, D-017]
+  - id: AR-E04
+    theme: projects-proposals-funding-delivery
+    requirement: "The lifecycle is a platform feature: propose, fund, deliver, verify, request changes, done; consultation at any stage"
+    status: partial
+    said: 2
+    last: "2026-12-11"
+    evidence: "tools/deliverables.py, dashboard (approve, send back), I-031"
+    note: "Built with tests; preview only; never run on a real deliverable; consultation is a field, not something a person can do."
+    features: [F-025, F-026, F-027, F-022]
+    records: [I-031]
+  - id: AR-E05
+    theme: projects-proposals-funding-delivery
+    requirement: "Start a project from inside the platform"
+    status: not_done
+    said: 1
+    last: "2026-12-11"
+    evidence: "tools/new_project.py, the local workbench (optional button), I-033"
+    note: "A command line and a button on the author's own machine; nothing on the platform itself."
+    features: [F-017]
+    records: [I-033]
+  - id: AR-E06
+    theme: projects-proposals-funding-delivery
+    requirement: "Pay to start as a mechanism: a proposal waits until someone funds it, in whole or part; design the mechanism, do not make the author the gate"
+    status: misread
+    said: 2
+    last: "2026-12-11"
+    evidence: "I-032, tools/deliverables.py (start), human-knowledge-tree proposal section 10"
+    note: "We made 'wait for the author's approval' a working rule for the agents instead of building the funding mechanism as a feature. First fix today: starting a deliverable is decided by the proposal's funding list (tested). Still missing: the funding line on project pages and a way for a funder other than the author to commit."
+    features: [F-023, F-024]
+    records: [I-032]
+  - id: AR-E07
+    theme: projects-proposals-funding-delivery
+    requirement: "People raise problems, see who shares them, discuss, and see proposals that answer them (Moshkelat is saved as an idea)"
+    status: partial
+    said: 2
+    last: "2026-12-11"
+    evidence: "/en/problems/, I-021, Q-017 to Q-021"
+    note: "One problem page; sending is closed on the live site. The app itself is saved as an idea with its open problems, as asked."
+    features: [F-011]
+    records: [I-021]
+  - id: AR-E08
+    theme: projects-proposals-funding-delivery
+    requirement: "Deliberative democracy in the vision; a Pol.is-style discussion attached to problems, ideas and questions; constitution and democratic social media as ideas"
+    status: partial
+    said: 4
+    last: "2026-12-09"
+    evidence: "docs/VISION.md, I-003, I-007, I-008, I-009, I-012"
+    note: "In the vision and saved as ideas. No discussion layer exists."
+    features: [F-014]
+    records: [I-003, I-007, I-008, I-009, I-012]
+  - id: AR-E09
+    theme: projects-proposals-funding-delivery
+    requirement: "Others can submit a better pipeline or a hand-made video"
+    status: not_done
+    said: 1
+    last: "2026-12-09"
+    evidence: "Q-014"
+    note: "An open question only."
+    features: []
+    records: [Q-014]
+  - id: AR-F01
+    theme: people-profiles-taking-part
+    requirement: "No GitHub account needed to take part"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "D-003, tools/invite.py"
+    features: []
+    records: [D-003]
+  - id: AR-F02
+    theme: people-profiles-taking-part
+    requirement: "Comments live in the writing platform"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "D-002, /edit/"
+    features: []
+    records: [D-002]
+  - id: AR-F03
+    theme: people-profiles-taking-part
+    requirement: "An Overleaf-like editor for the author and the supervisor, with Git underneath"
+    status: partial
+    said: 3
+    last: "2026-12-10"
+    evidence: "/edit/, editor/"
+    note: "Built; the supervisor has not used it."
+    features: [F-013, F-029]
+    records: [Q-002]
+  - id: AR-F04
+    theme: people-profiles-taking-part
+    requirement: "Random names for everyone until publication (double-blind); simulated guest users for now"
+    status: done
+    said: 2
+    last: "2026-12-11"
+    evidence: "editor/pseudonym.py, tools/simulate_guests.py, I-029"
+    features: [F-030]
+    records: [I-029]
+  - id: AR-F05
+    theme: people-profiles-taking-part
+    requirement: "Public editing in the browser"
+    status: not_done
+    said: 1
+    last: "2026-12-09"
+    evidence: "I-041"
+    note: "Invite only."
+    features: []
+    records: [I-041]
+  - id: AR-F06
+    theme: people-profiles-taking-part
+    requirement: "Share with one person so they can see the ideas (explored, rejected) and add ideas, problems and corrections, without clutter"
+    status: partial
+    said: 1
+    last: "2026-12-11"
+    evidence: "tools/chipin.py, site/chipin.yml (live: false), I-036"
+    note: "Works on the preview only; the author's answer step is not built."
+    features: [F-012]
+    records: [I-036]
+  - id: AR-F07
+    theme: people-profiles-taking-part
+    requirement: "Everyone has a profile, shared across the tools; a person's ideas hang on their profile; other users add their own"
+    status: misread
+    said: 4
+    last: "2026-12-11"
+    evidence: "site/people/, api/ideas.json, Explorer ideas view"
+    note: "Said four times in two hours. We built a profile page generated from records and an idea list; ideas are not attached to a user and nobody else can have one. Fix: person first, then their ideas, then other people. Owned by the Explorer view work."
+    features: []
+    records: [I-028, I-038]
+  - id: AR-F08
+    theme: people-profiles-taking-part
+    requirement: "A place to discuss: a forum and a Mastodon instance"
+    status: not_done
+    said: 1
+    last: "2026-12-11"
+    evidence: "I-037"
+    note: "Idea record only."
+    features: []
+    records: [I-037]
+  - id: AR-F09
+    theme: people-profiles-taking-part
+    requirement: "Three kinds of user to design for first: a parent, a digital democracy expert, a supervisor"
+    status: done
+    said: 1
+    last: "2026-12-11"
+    evidence: "site/personas.yml"
+    features: []
+    records: []
+  - id: AR-F10
+    theme: people-profiles-taking-part
+    requirement: "The author's ideas are public under a pseudonym"
+    status: done
+    said: 1
+    last: "2026-12-11"
+    evidence: "Explorer ideas view (read-only)"
+    note: "Public, but the view was rejected the next hour (see B01, F07)."
+    features: [F-035]
+    records: []
+  - id: AR-F11
+    theme: people-profiles-taking-part
+    requirement: "A public CV per contributor, with an anonymous form later"
+    status: partial
+    said: 1
+    last: "2026-12-10"
+    evidence: "site/people/maintainer.yml, tools/people.py, I-028"
+    note: "A generated profile; not a CV."
+    features: []
+    records: [I-028]
+  - id: AR-F12
+    theme: people-profiles-taking-part
+    requirement: "A verification process before real use"
+    status: not_done
+    said: 1
+    last: "2026-12-09"
+    evidence: "Q-011, I-005"
+    note: "Pages say 'AI draft'; how a page becomes reviewed is open."
+    features: [F-041]
+    records: [Q-011, I-005]
+  - id: AR-F13
+    theme: people-profiles-taking-part
+    requirement: "Reviewers are acknowledged; contributors can become authors"
+    status: not_done
+    said: 1
+    last: "2026-12-09"
+    evidence: "Q-004"
+    note: "An open question only."
+    features: []
+    records: [Q-004]
+  - id: AR-G01
+    theme: finances-and-measurement
+    requirement: "Open finances per project: subscription, server, the author's time; every task measured"
+    status: done
+    said: 3
+    last: "2026-12-10"
+    evidence: "/en/finances/, tools/finances.py, I-042, D-018"
+    features: [F-037]
+    records: [I-042, D-018]
+  - id: AR-G02
+    theme: finances-and-measurement
+    requirement: "The pay figure is a placeholder; what matters is what the system supports"
+    status: misread
+    said: 2
+    last: "2026-12-11"
+    evidence: "site/finances/settings.yml, dev/questions.yml A-015"
+    note: "We treated the figure as an exact fact ('nothing here is guessed'), opened a currency question and showed 'to be confirmed'. Fixed today: the settings mark the rate as a placeholder (rate_basis) and I-045 records the real question."
+    features: [F-037]
+    records: [I-045]
+  - id: AR-G03
+    theme: finances-and-measurement
+    requirement: "Costs in tokens and money; tokens are covered by the flat subscription, so the total is the subscription plus the author's time"
+    status: done
+    said: 3
+    last: "2026-12-11"
+    evidence: "site/finances/settings.yml (ai_billing), I-042"
+    features: []
+    records: [I-042]
+  - id: AR-G04
+    theme: finances-and-measurement
+    requirement: "A metric for how close the platform is to the vision; work towards it, infrastructure first"
+    status: partial
+    said: 1
+    last: "2026-12-11"
+    evidence: "tools/vision_score.py (being built)"
+    note: "Owned by the vision metric work. This file feeds it: site/map/requirements-author.yml."
+    features: []
+    records: []
+  - id: AR-G05
+    theme: finances-and-measurement
+    requirement: "A fair, open method to decide pay for contributions (role, deliverables, seniority, experience), research-based; something simple now"
+    status: done
+    said: 1
+    last: "2026-12-11"
+    evidence: "I-045 (idea record)"
+    note: "Recorded as an idea others can work on; the method itself is not designed."
+    features: []
+    records: [I-045]
+  - id: AR-H01
+    theme: how-the-ai-works
+    requirement: "A stronger model plans and checks, cheaper models build; the simplest tasks go to the cheapest model"
+    status: done
+    said: 7
+    last: "2026-12-11"
+    evidence: "I-044, docs/VISION.md section 8"
+    note: "The latest message ('mostly Fable for a while') overrides the earlier share limit."
+    features: []
+    records: [I-044]
+  - id: AR-H02
+    theme: how-the-ai-works
+    requirement: "Keep working without stopping; use the available budget; commit regularly"
+    status: partial
+    said: 7
+    last: "2026-12-11"
+    evidence: "dev/activity.json, Git history"
+    note: "Said seven times. Work stopped overnight once, and waited on the author several times."
+    features: []
+    records: [I-043]
+  - id: AR-H03
+    theme: how-the-ai-works
+    requirement: "Criticise the author's ideas instead of building every remark; ideas are saved, not built"
+    status: misread
+    said: 5
+    last: "2026-12-11"
+    evidence: "docs/CRITIQUE-2026-12-11.md, docs/FEATURES.md"
+    note: "Said five times. Each remark still became a plan and a feature (about a dozen plan files in one day). When we did criticise, we then froze things the author had asked for. Fix: a remark becomes an idea record first; building needs a user story; criticism is said, not enforced."
+    features: []
+    records: []
+  - id: AR-H04
+    theme: how-the-ai-works
+    requirement: "This is a research phase: try different ways to reach the goal and show options to compare"
+    status: partial
+    said: 3
+    last: "2026-12-09"
+    evidence: "variants/, docs/UX-DIRECTIONS.md, /en/explorations/"
+    note: "Options were made for editors, video and the home; fewer for the views the author rejects most."
+    features: []
+    records: [D-023]
+  - id: AR-H05
+    theme: how-the-ai-works
+    requirement: "Provenance includes the first plan and the prompts"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "provenance/initial-plan.md, provenance/direction.md, I-022"
+    features: [F-038]
+    records: [I-022]
+  - id: AR-H06
+    theme: how-the-ai-works
+    requirement: "Re-read only the author's input and re-evaluate everything"
+    status: done
+    said: 1
+    last: "2026-12-11"
+    evidence: "docs/REEVALUATION-2026-12-11.md, site/map/requirements-author.yml"
+    features: []
+    records: []
+  - id: AR-H07
+    theme: how-the-ai-works
+    requirement: "The roadmap page reads as a roadmap"
+    status: partial
+    said: 1
+    last: "2026-12-09"
+    evidence: "site/roadmap.md, site/roadmap.new.md"
+    note: "Two roadmap files exist; not checked by the author since."
+    features: []
+    records: []
+  - id: AR-H08
+    theme: how-the-ai-works
+    requirement: "Small early requests: a status dashboard, a vision page, no local addresses on public pages"
+    status: done
+    said: 3
+    last: "2026-12-09"
+    evidence: "dashboard/, site/vision.md"
+    features: []
+    records: []
+  - id: AR-H09
+    theme: how-the-ai-works
+    requirement: "A shared task board for developing software and ideas together"
+    status: not_done
+    said: 1
+    last: "2026-12-09"
+    evidence: "I-027"
+    note: "Idea record only."
+    features: []
+    records: [I-027]
+  - id: AR-H10
+    theme: how-the-ai-works
+    requirement: "Keep a few site copies; build older versions on demand"
+    status: done
+    said: 1
+    last: "2026-12-11"
+    evidence: "tools/snapshot_prune.py, tools/build_version.sh"
+    features: []
+    records: [I-026]
+  - id: AR-H11
+    theme: how-the-ai-works
+    requirement: "Content for the OSOS project is generated automatically"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "site/projects/osos/"
+    features: []
+    records: []
+  - id: AR-H12
+    theme: how-the-ai-works
+    requirement: "AI assistants can connect to the platform to help people find things"
+    status: done
+    said: 1
+    last: "2026-12-09"
+    evidence: "/mcp, /llms.txt, I-001"
+    note: "From provenance/direction.md."
+    features: [F-036]
+    records: [I-001]
+  - id: AR-D16
+    theme: knowledge-map-science-base
+    requirement: "The knowledge tree and the ideas are shown as something a person can follow (a tree, a flow), not as document pages; show the user flow first"
+    status: misread
+    said: 2
+    last: "2026-12-11"
+    evidence: "site/projects/knowledge-tree-education-open-science/ (preview pages)"
+    note: "Said twice in 90 minutes, the newest message of all. The tree's data was built and shown as document pages. Fix: draw the user flow, then a tree view on the same data. The tree data is owned by the knowledge tree work; the view by the Explorer work."
+    features: [F-006]
+    records: [I-017]

@@ -1,11 +1,17 @@
-# Finance settings (docs/DESIGN.md section 10). Only the author fills these in. null means "not given yet"; nothing here is guessed.
-# The author's contract: a monthly amount for a number of hours per week. The hourly rate is derived from it:
+# Finance settings (docs/DESIGN.md section 10). null means "not given yet".
+# PLACEHOLDER. The contract below is a round working figure the author gave so that the cost pages have a rate to count with.
+# It is not an exact salary and not a decided pay rule, and no work waits on confirming it (the author, 2026-12-11:
+# "a placeholder like the salary doesn't need to be exact for an MVP"). How pay for a contribution should be decided
+# (role, deliverables, seniority, experience) is an open idea: osos/I-045 in site/decisions.md. `rate_basis` says this to the pages.
+# The hourly rate is derived from the contract:
 #   rate = contract_monthly / (contract_hours_per_week x 52 / 12)
 role: "R&D"
-contract_monthly: 5600
+contract_monthly: 5600       # placeholder, see above
 contract_hours_per_week: 40
 currency: EUR
-currency_note: "assumed EUR (to be confirmed)"   # the author did not state the currency; remove this line once confirmed
+currency_note: "assumed EUR"   # the author did not state the currency; a placeholder like the rest
+rate_basis: placeholder      # placeholder | method. `method` is for the day a pay method (osos/I-045) sets the rate
+rate_idea: osos/I-045        # the record that holds the open question
 author_hourly_rate: null     # leave null to derive from the contract; a number here overrides it
 # Who pays, by kind of cost. A list per kind so a cost can be split between payers later (shares add up to 1).
 # A ticket can override this with `paid_by` in task-map.yml; a ledger line can carry its own `paid_by`.
