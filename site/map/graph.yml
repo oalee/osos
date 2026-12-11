@@ -136,6 +136,16 @@ records:
   - {id: I-029, scope: osos, kind: idea, audience: feature, status: resolved, title: "Random names: double-blind writing and guest voices"}
   - {id: I-030, scope: osos, kind: idea, audience: feature, status: resolved, title: "A landing page that links each principle to the tool that provides it"}
   - {id: I-031, scope: osos, kind: idea, audience: general, status: resolved, title: "A funded project is done only when a person has verified what was delivered"}
+  - {id: I-032, scope: osos, kind: idea, audience: general, status: proposed, title: "Pay to start: a proposal waits until someone funds it, in whole or in part"}
+  - {id: I-033, scope: osos, kind: idea, audience: feature, status: proposed, title: "Start a project from inside the platform"}
+  - {id: I-034, scope: osos, kind: idea, audience: feature, status: proposed, title: "Videos are made from a script on the platform that anyone can propose changes to"}
+  - {id: I-035, scope: osos, kind: idea, audience: general, status: proposed, title: "Social media posts as a kind of explanation"}
+  - {id: I-036, scope: osos, kind: idea, audience: general, status: proposed, title: "Chip in: share the thinking with one person and let them add to it"}
+  - {id: I-037, scope: osos, kind: idea, audience: general, status: proposed, title: "Two places to talk: a forum and a Mastodon instance"}
+  - {id: I-038, scope: osos, kind: idea, audience: feature, status: proposed, title: "Start from an idea, and build on someone else's"}
+  - {id: I-039, scope: osos, kind: idea, audience: general, status: proposed, title: "Choose a default now; let tests or the community change it later"}
+  - {id: I-040, scope: osos, kind: idea, audience: feature, status: resolved, title: "Light and dark theme, always both"}
+  - {id: I-041, scope: osos, kind: idea, audience: feature, status: proposed, title: "Public editing in the browser"}
   - {id: P-001, scope: wlf-propaganda, kind: problem, audience: general, status: open, title: "The WLF tweet data are not labelled"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
   - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
@@ -472,7 +482,6 @@ links:
   - {from: osos/I-022, type: relates-to, to: osos/D-020}
   - {from: osos/I-022, type: about, to: topic/platform, by: ai}
   - {from: osos/I-022, type: about, to: topic/artificial-intelligence, by: ai}
-  - {from: osos/I-022, type: about, to: topic/open-science, by: ai}
   - {from: osos/I-023, type: relates-to, to: osos/D-022}
   - {from: osos/I-023, type: relates-to, to: osos/D-004}
   - {from: osos/I-023, type: about, to: topic/open-science, by: ai}
@@ -496,7 +505,6 @@ links:
   - {from: osos/I-028, type: relates-to, to: osos/D-018}
   - {from: osos/I-028, type: relates-to, to: osos/Q-007}
   - {from: osos/I-028, type: about, to: topic/platform, by: ai}
-  - {from: osos/I-028, type: about, to: topic/participation, by: ai}
   - {from: osos/I-029, type: relates-to, to: osos/Q-007}
   - {from: osos/I-029, type: relates-to, to: osos/Q-004}
   - {from: osos/I-029, type: relates-to, to: osos/D-002}
@@ -511,8 +519,45 @@ links:
   - {from: osos/I-031, type: relates-to, to: osos/I-005}
   - {from: osos/I-031, type: relates-to, to: osos/I-021}
   - {from: osos/I-031, type: about, to: topic/participation, by: ai}
-  - {from: osos/I-031, type: about, to: topic/platform, by: ai}
-  - {from: osos/I-031, type: about, to: topic/civic-tech, by: ai}
+  - {from: osos/I-032, type: relates-to, to: osos/I-011}
+  - {from: osos/I-032, type: relates-to, to: osos/D-018}
+  - {from: osos/I-032, type: relates-to, to: osos/D-017}
+  - {from: osos/I-032, type: relates-to, to: human-knowledge-tree}
+  - {from: osos/I-032, type: about, to: topic/platform, by: ai}
+  - {from: osos/I-033, type: relates-to, to: osos/I-013}
+  - {from: osos/I-033, type: relates-to, to: osos/D-017}
+  - {from: osos/I-033, type: depends-on, to: osos/Q-013}
+  - {from: osos/I-033, type: about, to: topic/participation, by: ai}
+  - {from: osos/I-034, type: relates-to, to: osos/D-026}
+  - {from: osos/I-034, type: relates-to, to: osos/Q-014}
+  - {from: osos/I-034, type: relates-to, to: video-explanations}
+  - {from: osos/I-034, type: about, to: topic/multimedia-learning, by: ai}
+  - {from: osos/I-034, type: about, to: topic/science-communication, by: ai}
+  - {from: osos/I-035, type: relates-to, to: osos/I-018}
+  - {from: osos/I-035, type: relates-to, to: osos/D-025}
+  - {from: osos/I-035, type: about, to: topic/science-communication, by: ai}
+  - {from: osos/I-035, type: about, to: topic/multimedia-learning, by: ai}
+  - {from: osos/I-036, type: addresses, to: osos/Q-013}
+  - {from: osos/I-036, type: relates-to, to: osos/I-012}
+  - {from: osos/I-036, type: relates-to, to: osos/I-013}
+  - {from: osos/I-036, type: about, to: topic/participation, by: ai}
+  - {from: osos/I-037, type: relates-to, to: osos/I-012}
+  - {from: osos/I-037, type: relates-to, to: osos/I-009}
+  - {from: osos/I-037, type: relates-to, to: osos-ideas}
+  - {from: osos/I-037, type: about, to: topic/participation, by: ai}
+  - {from: osos/I-038, type: relates-to, to: osos/I-013}
+  - {from: osos/I-038, type: relates-to, to: osos/I-002}
+  - {from: osos/I-038, type: relates-to, to: osos/I-036}
+  - {from: osos/I-038, type: about, to: topic/participation, by: ai}
+  - {from: osos/I-039, type: relates-to, to: osos/Q-012}
+  - {from: osos/I-039, type: relates-to, to: osos/Q-016}
+  - {from: osos/I-039, type: about, to: topic/participation, by: ai}
+  - {from: osos/I-040, type: relates-to, to: osos/D-015}
+  - {from: osos/I-040, type: about, to: topic/design, by: ai}
+  - {from: osos/I-041, type: relates-to, to: osos/Q-002}
+  - {from: osos/I-041, type: depends-on, to: osos/Q-013}
+  - {from: osos/I-041, type: relates-to, to: osos/D-003}
+  - {from: osos/I-041, type: about, to: topic/participation, by: ai}
 # goal and ways (docs/UX.md sections 0 and 8.3): the goal is what we want; each way is a hypothesis about how to reach it,
 # with a measure. status: untested, testing, supported, not-supported. "supported" needs `evidence` (a test result with
 # people); nothing is supported yet. Every way serves the goal through a `serves` link in links: below; proposals,

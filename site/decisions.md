@@ -885,6 +885,186 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: `deliverables.yml` per project, `tools/deliverables.py`, and Approve / Request changes on the local preview (`docs/PLAN-2026-12-11-DELIVERABLES.md`). So far the proposer, funder and verifier are the same person, and the record says so
   - Supersedes or revisits: extends [D-017](#d-017); relates to [I-013](#i-013), [I-005](#i-005) and [I-021](#i-021)
 
+(i-032)=
+### I-032 · Idea · explored (2026-12-11)
+
+**Pay to start: a proposal waits until someone funds it, in whole or in part**
+
+`osos/I-032` · audience: general · A proposal can wait, paused, and start when a funder pays; a funder can also pay for one small part only. The small part runs as a sub-project. A project record shows its funder.
+
+- **Idea:** The author: "make a proposal in the project that it can be done, but pause; if I pay the cost it gets going … the project is kind of paid a little (not full, so I can start with a few samples and pay for that subproject, so you can in a project make a subproject)" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Large projects never start because nobody can pay for all of it at once.
+- **Depends on:** A way to take money ([I-011](#i-011)); open finances ([D-018](#d-018)).
+- **Status history:**
+  - 2026-12-11 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: explored, partly built
+- **Links:**
+  - Source: the author's instructions of 2026-12-11
+  - Implemented by: by hand, once: the [human knowledge tree](projects/human-knowledge-tree/human-knowledge-tree.md) is paused and its first part is a sub-project paid by the author. Pledges are records only; no payment is processed
+  - Supersedes or revisits: relates to [I-011](#i-011), [D-018](#d-018) and [D-017](#d-017)
+
+(i-033)=
+### I-033 · Idea · explored (2026-12-11)
+
+**Start a project from inside the platform**
+
+`osos/I-033` · audience: feature · A person starts a project on the platform itself and gets its repository, proposal and deliverables list.
+
+- **Idea:** The author: "so where can I, like in the platform, start the project? Now for the sake of efficiency just start, but that is a feature of the platform" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Today only someone with access to the server can create a project.
+- **Depends on:** Accounts ([Q-007](#q-007), [Q-013](#q-013)); the guided proposal form ([I-013](#i-013)).
+- **Status history:**
+  - 2026-12-11 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: explored, partly built
+- **Links:**
+  - Source: the author's instructions of 2026-12-11
+  - Implemented by: partly: the page [Start a project](start-a-project.md) and a command-line tool (`tools/new_project.py`); no form on the web
+  - Supersedes or revisits: relates to [I-013](#i-013) and [D-017](#d-017)
+
+(i-034)=
+### I-034 · Idea · explored (2026-12-11)
+
+**Videos are made from a script on the platform that anyone can propose changes to**
+
+`osos/I-034` · audience: feature · Each video is generated from a script kept as text on the platform, which anyone can read and propose changes to. The author can write the script word by word; the video is made again from the changed text.
+
+- **Idea:** The author: "one requirement is that it is generated from specific text that is in the platform, that I or others can propose changes to (so I should be able to completely write the script word by word)" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** A video cannot be corrected like text; an error in it stays unless the source of the video is open.
+- **Depends on:** A working video pipeline; a way to propose changes ([Q-013](#q-013)).
+- **Status history:**
+  - 2026-12-11 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: explored, partly built
+- **Links:**
+  - Source: the author's instructions of 2026-12-11
+  - Implemented by: partly: scripts are files in the [video explanations](projects/video-explanations/video-explanations.md) project and the pipeline builds videos from them; proposing a change on the page is not built
+  - Supersedes or revisits: relates to [D-026](#d-026) and [Q-014](#q-014)
+
+(i-035)=
+### I-035 · Idea · proposed (2026-12-11)
+
+**Social media posts as a kind of explanation**
+
+`osos/I-035` · audience: general · Short posts and clips made for social media are one more form an explanation can take, in several formats. Short vertical clips for Instagram and TikTok; longer videos on a YouTube-like place.
+
+- **Idea:** The author: "so those would be social media post artifact types and should be multiple, so IG/TikTok; we want like YouTube?" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Most people will never open the site; they meet knowledge where they already are.
+- **Depends on:** Videos a person has judged good enough ([D-026](#d-026)); a decision to go public.
+- **Status history:**
+  - 2026-12-11 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: saved as an idea, not built
+- **Links:**
+  - Source: the author's instructions of 2026-12-11
+  - Implemented by: not implemented; going public is frozen in `docs/PLAN-2026-12-11-PROFILES-IDEAS.md`
+  - Supersedes or revisits: relates to [I-018](#i-018) and [D-025](#d-025)
+
+(i-036)=
+### I-036 · Idea · explored (2026-12-11)
+
+**Chip in: share the thinking with one person and let them add to it**
+
+`osos/I-036` · audience: general · An invited person sees the ideas, what was explored and what was rejected, and adds ideas, problems and criticism. It must stay possible for a person to find their way: no clutter.
+
+- **Idea:** The author: "how can I now share this to another person, so they can give me also ideas, comments, suggestions? like on creation of ideas itself, the discussions I am having, other people can also chip in the discussion, bring ideas, identify problems; good criticism and correction is the base … But also, humanly possible to navigate (not 100000x clutter), so easy to chip in and get into the platform" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** The ideas were developed by one person talking to an AI; nobody else could see them or correct them.
+- **Depends on:** A safe way to write without open sign-up ([Q-013](#q-013)).
+- **Status history:**
+  - 2026-12-11 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: explored, partly built
+- **Links:**
+  - Source: the author's instructions of 2026-12-11
+  - Implemented by: partly: `site/chipin.yml`, `tools/chipin.py` and the say service, on the preview only (`docs/PLAN-2026-12-11-CHIP-IN.md`); replies are off (`live: false`) until the author agrees
+  - Supersedes or revisits: addresses [Q-013](#q-013); relates to [I-012](#i-012) and [I-013](#i-013)
+
+(i-037)=
+### I-037 · Idea · explored (2026-12-11)
+
+**Two places to talk: a forum and a Mastodon instance**
+
+`osos/I-037` · audience: general · Discussion happens in a forum and on a Mastodon instance, each used for a different purpose.
+
+- **Idea:** The author: "we can discuss somewhere, maybe a Mastodon instance or a forum (or both, but for different usages, yes)" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Ideas on the platform have no place where people talk about them.
+- **Depends on:** One login for all tools (project [OSOS ideas](projects/osos-ideas/osos-ideas.md)).
+- **Status history:**
+  - 2026-12-11 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: explored, partly built
+- **Links:**
+  - Source: the author's instructions of 2026-12-11
+  - Implemented by: compared in `docs/PLAN-2026-12-11-PROFILES-IDEAS.md`: a thread per idea in the Git host's issues was chosen for now; a forum service and Mastodon are frozen. Nothing is built
+  - Supersedes or revisits: relates to [I-012](#i-012) and [I-009](#i-009)
+
+(i-038)=
+### I-038 · Idea · proposed (2026-12-10)
+
+**Start from an idea, and build on someone else's**
+
+`osos/I-038` · audience: feature · A person can start with only an idea, build on another person's idea, or suggest a change to it. No proposal or plan is needed first.
+
+- **Idea:** The author: "it also should be possible to just start with an idea, and you can build upon other ideas, suggest changes" (The author, 2026-12-10; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Asking for a full proposal keeps out people who have one good thought.
+- **Depends on:** Accounts or guest names ([Q-013](#q-013)); a history for every record ([I-002](#i-002)).
+- **Status history:**
+  - 2026-12-10 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: saved as an idea, not built
+- **Links:**
+  - Source: the author's instructions of 2026-12-10
+  - Implemented by: not implemented; the link type between ideas exists in the map
+  - Supersedes or revisits: relates to [I-013](#i-013), [I-002](#i-002) and [I-036](#i-036)
+
+(i-039)=
+### I-039 · Idea · proposed (2026-12-11)
+
+**Choose a default now; let tests or the community change it later**
+
+`osos/I-039` · audience: general · When a choice is unclear, pick one default now and let an A/B test or a community decision change it later. The author said this about the Farsi narration voice.
+
+- **Idea:** The author: "for now select one, but it should be changeable later based on A/B testing or community decision" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Waiting for the perfect choice stops the work; a fixed choice by one person is not democratic.
+- **Depends on:** Enough users for a test; a way to decide together ([Q-012](#q-012)).
+- **Status history:**
+  - 2026-12-11 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: saved as an idea, not built
+- **Links:**
+  - Source: the author's instructions of 2026-12-11
+  - Implemented by: not implemented
+  - Supersedes or revisits: relates to [Q-012](#q-012) and [Q-016](#q-016)
+
+(i-040)=
+### I-040 · Idea · built (2026-12-09)
+
+**Light and dark theme, always both**
+
+`osos/I-040` · audience: feature · Every page and tool works in a light and a dark theme.
+
+- **Idea:** The author: "also have black and white theme always both" (The author, 2026-12-09; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Not recorded.
+- **Depends on:** Not recorded.
+- **Status history:**
+  - 2026-12-09 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)
+- **Links:**
+  - Source: the author's instructions of 2026-12-09
+  - Implemented by: the reading site, the Explorer and the workbench have both themes; not every page was checked by a person
+  - Supersedes or revisits: relates to [D-015](#d-015)
+
+(i-041)=
+### I-041 · Idea · explored (2026-12-09)
+
+**Public editing in the browser**
+
+`osos/I-041` · audience: feature · Anyone can edit a page in the browser, as on a wiki, with every change kept in Git.
+
+- **Idea:** The author: "yes I want public editing in browser" (The author, 2026-12-09; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Correcting a page today needs Git or an invitation.
+- **Depends on:** Protection against spam and abuse; [Q-013](#q-013); verification ([Q-011](#q-011)).
+- **Status history:**
+  - 2026-12-09 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: explored, partly built
+- **Links:**
+  - Source: the author's instructions of 2026-12-09
+  - Implemented by: partly: a browser editor exists for invited people only (`editor/`); MediaWiki was tried for the wiki layer (exploration E-016). Public editing is closed
+  - Supersedes or revisits: relates to [Q-002](#q-002), [Q-013](#q-013) and [D-003](#d-003)
+
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)
 
