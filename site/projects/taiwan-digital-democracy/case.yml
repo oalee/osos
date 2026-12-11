@@ -1,0 +1,72 @@
+# The case script for the second OSOS case (docs/PLAN-2026-12-11.md stream B). AI draft, not reviewed by a person.
+# Sources only: the taiwan-*.md project pages (each number is checked against the page it links to, and those pages
+# cite the original source). No paper, no video yet: those parts are left out on purpose.
+# Links in text: [words](src:taiwan-join) = the number appears on that project page; [words](finances:<project>) = ledger total.
+project: taiwan-digital-democracy
+question: "Can ordinary people really shape what a government decides?"
+made_by: "AI: claude-sonnet-5-5"
+human_reviewed: false
+reviewed_by: "fact check by a second AI pass, 2026-12-11; no person yet"
+parts:
+  - id: problem
+    title: The problem
+    text: >-
+      "I give my view online and nothing happens." Many governments ask for opinions and then ignore them.
+      Since 2014, Taiwan has tried the opposite: ways for citizens to shape decisions, and rules that make
+      an official answer in public. This page asks what worked, what did not, and what OSOS can take from it.
+    actions: [me-too]
+
+  - id: found
+    title: What it found
+    text: >-
+      Three tools, other people's work.
+    findings:
+      - 'Join, the petition site: of [262](src:taiwan-join) petitions that passed 5,000 signatures, [38.5%](src:taiwan-join) led to a policy change (Chen 2026).'
+      - 'Open mask data in 2020, updated every [3](src:taiwan-mask-map) minutes: volunteers and firms built [134](src:taiwan-mask-map) apps, as counted by the government.'
+      - 'A 2024 online assembly: [447](src:taiwan-alignment-assemblies) people, invited by random text message, met online. [85%](src:taiwan-alignment-assemblies) said big platforms should do more to regulate themselves.'
+
+  - id: first
+    title: Two things to know first
+    text: >-
+      vTaiwan is an open process with four stages: proposal, opinion, reflection, legislation.
+      It starts only when someone with power to act has agreed to answer.
+      Pol.is is a tool where people vote agree or disagree on short statements, and see where groups agree.
+    more:
+      - {label: "vTaiwan and its four stages", doc: taiwan-vtaiwan}
+      - {label: "Pol.is and opinion mapping", doc: taiwan-polis}
+
+  - id: study
+    title: The sources
+    text: >-
+      Nine short pages, each with its sources and the date they were read.
+      They say what is disputed: vTaiwan was never binding, a contact-tracing text service had a real dispute
+      about police access, and much of this ran through one minister's office.
+    doors:
+      - {label: "The whole case study", doc: taiwan-digital-democracy}
+      - {label: "g0v civic tech", doc: taiwan-g0v}
+      - {label: "Join and petitions", doc: taiwan-join}
+      - {label: "Alignment Assemblies on AI", doc: taiwan-alignment-assemblies}
+
+  - id: next
+    title: What comes next
+    text: >-
+      OSOS takes two ideas. First, a problem is raised in plain words, and a named person must answer in public.
+      Second, people vote on short statements, so common ground shows without a long argument.
+      The first problem is already open: who is behind what you read about Iran online.
+    doors:
+      - {label: "See the problem and who answers for it", url: "/en/problems/truth-about-iran-online/"}
+    actions: [build-on, i-can-help]
+
+  - id: cost
+    title: What it cost
+    text: >-
+      Nothing so far beyond AI drafting; no money has been spent and no one was paid.
+      No figure is entered in the finances ledger yet. Taiwan's own costs are not part of this page.
+
+  - id: turn
+    title: Your turn
+    text: >-
+      Did we get something wrong? Have you seen a better way to make officials answer?
+      Tell us; you do not need to be an expert. The author reads every message,
+      and nothing shows on the site until it is approved.
+    actions: [remark, something-wrong, build-on]
