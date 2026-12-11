@@ -6,7 +6,8 @@
 VOICE="${1:-fa_IR-ganji_adabi-medium}"; SPK="${2:-}"
 W="$VIDEO/out/work/fa/p4"; mkdir -p "$W"; S=$(rel $W)
 python3 "$VIDEO/common/script_parse.py" "$VIDEO/scripts-fa/wlf-propaganda-fa.md" "$W/scenes.json"
-tts_run tts_fa.py $S/scenes.json $S/voice $VOICE $SPK
+# vowel marks for the voice only (pronounce-fa-v2.json) and a faster reading (length_scale 0.75: audio 175 s instead of 217 s, check CER 8.4% vs 6.8% on scenes 1-5)
+TTS_ENV="-e PRON=${PRON:-pronounce-fa-v2.json} -e LS=${LS:-0.75}" tts_run tts_fa.py $S/scenes.json $S/voice $VOICE $SPK
 tts_run align_fa.py $S/scenes.json $S/voice medium
 dk "docker image inspect osos-pw >/dev/null 2>&1 || docker build -q -t osos-pw -f $VIDEO/docker/Dockerfile.pw $VIDEO/docker"
 dk "docker run --rm --user $UIDGID -e HOME=/tmp -e VISUALS=visuals4_fa -v $VIDEO:/work osos-pw python3 /work/common/browser.py record $S/scenes.json $S/voice/durations.json $S/clips"

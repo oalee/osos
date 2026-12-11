@@ -9,7 +9,7 @@ dk() { sg docker -c "$*"; }     # run docker through the docker group if you are
 tts_run() {  # tts_run <python-script> args...   (osos-tts image; builds it on first use)
   dk "docker image inspect osos-tts >/dev/null 2>&1 || docker build -q -t osos-tts -f $VIDEO/docker/Dockerfile.tts $VIDEO/docker"
   local s="$1"; shift
-  dk "docker run --rm --user $UIDGID -e HOME=/tmp -v $VIDEO:/work -v $CACHE:/cache osos-tts python /work/common/$s $*"
+  dk "docker run --rm --user $UIDGID -e HOME=/tmp -v $VIDEO:/work ${TTS_ENV:-} -v $CACHE:/cache osos-tts python /work/common/$s $*"
 }
 pw_run() {   # osos-pw = Playwright v1.49.0-noble + Python client; built on first use
   dk "docker image inspect osos-pw >/dev/null 2>&1 || docker build -q -t osos-pw -f $VIDEO/docker/Dockerfile.pw $VIDEO/docker"
