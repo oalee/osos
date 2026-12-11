@@ -35,6 +35,7 @@ export SITE_URL="${SITE_URL:-https://ososcience.duckdns.org}"   # public origin 
 FINAL="${OSOS_STAGING:-$ROOT/site/_build/staging}"   # what the preview serves
 if [ -n "$ONLY" ]; then STAGE="$FINAL"; else STAGE="$FINAL.new"; fi   # a full build never touches FINAL until the swap at the end
 DIST="$STAGE/html"                 # build target (never the live folder site/_build/html, which is a symlink managed by tools/promote_staging.sh)
+export OSOS_DIST="$DIST"           # tools/variant_data.py and tools/check_case.py read the api/ files of THIS build (not the previous staging)
 VARIANTS="$STAGE/variants"
 WORK="$ROOT/site/_build/work"
 

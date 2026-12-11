@@ -15,7 +15,9 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT = os.path.join(ROOT, "site/_build/staging/variants/content.json")
-GRAPH = os.path.join(ROOT, "site/_build/staging/html/api/graph.json")
+# the build target of the running build (build-sites.sh exports OSOS_DIST); standalone: the staging preview
+DIST_DIR = os.environ.get("OSOS_DIST") or os.path.join(ROOT, "site/_build/staging/html")
+GRAPH = os.path.join(DIST_DIR, "api/graph.json")
 SITE = "https://ososcience.duckdns.org"
 
 P = "site/projects/"
@@ -268,7 +270,7 @@ def video_transcript():
 
 def finances_item(nodes_by_item):
     """The last step of the thread: the WLF project's public totals, copied from api/finances.json (never guessed)."""
-    f = os.path.join(ROOT, "site/_build/staging/html/api/finances.json")
+    f = os.path.join(DIST_DIR, "api/finances.json")
     d = json.load(open(f, encoding="utf-8"))
     p = next(x for x in d["projects"] if x["slug"] == FIN_PROJECT)
     cur = d["settings"]["currency"]
@@ -489,7 +491,7 @@ def doc_item(cid, fname, label):
 def live_costs(obj):
     """Cost links in a case, "[About 191 euros](finances:<project>)", get the ledger's current total at build time,
     so the case never disagrees with the Costs page as work goes on (the number in case.yml is only a placeholder)."""
-    f = os.path.join(ROOT, "site/_build/staging/html/api/finances.json")
+    f = os.path.join(DIST_DIR, "api/finances.json")
     if not os.path.exists(f): return obj
     projs = json.load(open(f, encoding="utf-8")).get("projects", [])
     tot = {x["slug"]: x["total"]["amount"] for x in projs}

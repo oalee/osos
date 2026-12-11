@@ -129,7 +129,7 @@
     sec.appendChild(el('h2', { id: 'h-' + p.id }, [el('span', { 'class': 'pn', text: String(i + 1) }), p.title]));
     var V = ver(p);
     var db = detailBar(p); if (db) sec.appendChild(db);
-    if (p.findings) sec.appendChild(el('p', { 'class': 'ainote vidnote' }, richText(V.text)));
+    if (p.findings && hasVideo(p)) sec.appendChild(el('p', { 'class': 'ainote vidnote' }, richText(V.text)));
     if (p.video) {
       var v = hasVideo(p);
       if (v) {
@@ -554,7 +554,7 @@
     C = LANG === 'fa' ? (d.cases_fa || {})[SLUG] : d.cases[caseNo];
     if (!C) { $('story').textContent = 'This case does not exist.'; return; }
     UI = C.ui || {};
-    parts = C.parts.filter(function (p) { return !p.video || hasVideo(p); });   /* a part that only promises a video is left out where there is none */
+    parts = C.parts.filter(function (p) { return p.findings || !p.video || hasVideo(p); });   /* a part that only promises a video is left out where there is none; one with findings stays, without player */
     if (LANG === 'fa' && C.project_title && DP && DP.title) nameStrip(DP.title, C.project_title);
     build(); buildPanel();
     window.OSOSsay.probe(function (on) { if (!on) { CLOSED = true; parts.forEach(function (p, i) { quiet(document.getElementById(p.id), i); }); } });
