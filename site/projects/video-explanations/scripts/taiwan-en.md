@@ -16,7 +16,7 @@ built_from:
 
 # Can people shape what a government decides? Taiwan's answer
 
-**AI draft.** Written by an AI only from the pages listed above, nothing added from outside. A person must check every claim against the sources before this video is published. Every number was checked by a second AI pass at its original source. NOT CONFIRMED at the original (paper not reachable): scene 3, the 5,000 signatures and the 38 percent; they come from a published summary of the study. A person must check these before publishing.
+**AI draft.** Written by an AI only from the pages listed above, nothing added from outside. A person must check every claim against the sources before this video is published. Every number was checked by a second AI pass at its original source. Cut because not confirmed at the original (paper not reachable): the 5,000-signature rule and the share of petitions that changed policy. A person may add them once the paper is opened.
 
 ## Scene 1: A familiar feeling
 - **Narration:** You give your view online, and nothing happens. Many governments ask for opinions and then ignore them. Since 2014, Taiwan has tried the opposite: ways for citizens to shape decisions, with rules that make officials answer in public. What did it learn, and what could an open science platform borrow?
@@ -31,10 +31,10 @@ built_from:
 - **Source:** taiwan-digital-democracy.md ("The story in five steps", step 2); taiwan-vtaiwan.md.
 
 ## Scene 3: A rule that forces an answer
-- **Narration:** The government also opened Join, a petition site. If a petition gets five thousand signatures, a ministry must answer in public. One study looked at 262 such petitions. About 38 percent led to a change in policy. It worked best in areas like animal protection, where officials already agreed, so a rule alone is not enough.
-- **On-screen:** 5,000 signatures, a public answer
-- **Visual idea:** A bar of 262 small squares, 38.5 percent of them filled in.
-- **Source:** taiwan-join.md ("Does it change policy?"; Chen 2026).
+- **Narration:** The government also opened Join, a petition site, where a ministry must answer a popular petition in public. One study looked at 262 such petitions, with interviews of citizens and officials. How often they changed policy is something we could not confirm, so we do not say. What counts is the idea: an answer is owed.
+- **On-screen:** A petition, a public answer
+- **Visual idea:** A bar of 262 small squares, none highlighted, then one square opening into a written answer.
+- **Source:** taiwan-join.md ("Join in more depth"; Chen 2026, only the 262 confirmed at the paper).
 
 ## Scene 4: Open data
 - **Narration:** In 2020, masks were scarce. The government rationed them and published how many each pharmacy had left, updated every three minutes. Volunteers and companies built maps and apps on it, so people could see where to go before they queued. By mid-March the government had counted 134 of them.

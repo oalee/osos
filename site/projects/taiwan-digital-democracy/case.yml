@@ -1,7 +1,7 @@
 # The case script for the second OSOS case (docs/PLAN-2026-12-11.md stream B). AI draft, not reviewed by a person.
 # Sources only: the taiwan-*.md project pages (each number is checked against the page it links to, and those pages
 # cite the original source). No paper, no video yet: those parts are left out on purpose.
-# UNCONFIRMED at the original source (paper behind a 403): 5,000-signature rule and 38.5% (a summary, Faunalytics, states them). Only 262 confirmed in the paper's abstract.
+# Cut because UNCONFIRMED at the original (paper behind a 403): the 5,000-signature rule and 38.5% (only a summary, Faunalytics, states them).
 # Links in text: [words](src:taiwan-join) = the number appears on that project page; [words](finances:<project>) = ledger total.
 project: taiwan-digital-democracy
 question: "Can ordinary people really shape what a government decides?"
@@ -22,9 +22,28 @@ parts:
     text: >-
       Three tools, other people's work.
     findings:
-      - 'Join, the petition site: of [262](src:taiwan-join) petitions that passed 5,000 signatures, [38.5%](src:taiwan-join) led to a policy change (Chen 2026; only 262 confirmed at the paper, the rest unconfirmed).'
+      - 'Join, the petition site: one study looked at [262](src:taiwan-join) petitions. How many changed policy is not confirmed here.'
       - 'Open mask data in 2020, updated every [3](src:taiwan-mask-map) minutes: volunteers and firms built [134](src:taiwan-mask-map) apps, as counted by the government.'
       - 'A 2024 online assembly: [447](src:taiwan-alignment-assemblies) people, invited by random text message, met online. [85%](src:taiwan-alignment-assemblies) said big platforms should do more to regulate themselves.'
+    standard:
+      text: >-
+        Three tools, from other people's work. Each number was read at its original source.
+        One is left out on purpose: a published summary gives a share of petitions that changed policy,
+        but the study itself could not be opened, so we leave it out.
+      findings:
+        - 'Join, the petition site: a study looked at [262](src:taiwan-join) petitions, with interviews of citizens and officials.'
+        - 'Open mask data in 2020, updated every [3](src:taiwan-mask-map) minutes: the government recorded [134](src:taiwan-mask-map) apps built on it, and the authors analysed [110](src:taiwan-mask-map) of them.'
+        - 'A 2024 online assembly: [447](src:taiwan-alignment-assemblies) people, invited by random text message from [200,000](src:taiwan-alignment-assemblies) sent. [85%](src:taiwan-alignment-assemblies) said big platforms should do more to regulate themselves.'
+    expert:
+      text: >-
+        Three tools, from other people's work, each number read at its original source.
+        Not confirmed, so not used: the share of Join petitions that led to policy change, and the exact signature
+        rule, because the paper was behind a paywall error. The assembly page itself gives two attendance figures,
+        and we use the attendance one.
+      findings:
+        - 'Join: the 2026 study analysed [262](src:taiwan-join) petitions, plus interviews and public documents.'
+        - 'Mask data: the NHI Administration published stock for contracted pharmacies at an interval of [3](src:taiwan-mask-map) minutes. By mid-March 2020 the government had recorded [134](src:taiwan-mask-map) apps. The [110](src:taiwan-mask-map) analysed were a subset, and the paper did not measure use.'
+        - 'Alignment assembly, March 2024: [447](src:taiwan-alignment-assemblies) attended both sessions, after [200,000](src:taiwan-alignment-assemblies) text messages. The 2024 page reports [85%](src:taiwan-alignment-assemblies) for more self-regulation by large platforms, and [436](src:taiwan-alignment-assemblies) elsewhere in its methods.'
 
   - id: first
     title: Two things to know first
