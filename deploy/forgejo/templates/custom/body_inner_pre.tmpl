@@ -8,3 +8,29 @@
   &middot; its case, problems and costs are behind the doors on that page
 </p>
 {{end}}
+{{/*
+  Commit pages only: one line "Cost of this work" from /api/commit-costs.json (written at build time by tools/finances.py,
+  same domain as the code host). The commit is matched by the first 7 characters of its id. A commit that is in no recorded
+  work session gets no line. Numbers are the whole session's estimate, as the Costs page says.
+*/}}
+<script>
+(function () {
+  var m = location.pathname.match(/\/commit\/([0-9a-f]{7,40})\/?$/);
+  if (!m) return;
+  fetch('/api/commit-costs.json', {credentials: 'omit'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var c = d && d.commits && d.commits[m[1].slice(0, 7)];
+    if (!c || c.hours == null) return;
+    var p = document.createElement('p');
+    p.className = 'osos-cost'; p.lang = 'en';
+    p.style.cssText = 'margin:8px 16px;font-size:14px';
+    var t = 'Cost of this work: about ' + c.hours + ' hours' + (c.amount != null ? ', about €' + Number(c.amount).toFixed(2) : '') +
+      ' (estimate for the whole work session of ' + c.commits_in_session + (c.commits_in_session === 1 ? ' commit' : ' commits') + ', ' + c.date + ') · ';
+    p.appendChild(document.createTextNode(t));
+    var a = document.createElement('a'); a.href = c.url; a.textContent = 'on the Costs page ›';
+    p.appendChild(a);
+    var anchor = document.querySelector('.osos-project') || document.querySelector('.osos-back');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(p, anchor.nextSibling);
+    else document.body.insertBefore(p, document.body.firstChild);
+  }).catch(function () {});
+})();
+</script>
