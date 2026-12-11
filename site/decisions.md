@@ -602,6 +602,23 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: not implemented; saved as an idea
   - Supersedes or revisits: Uses the map's broader/depends-on links ([I-010](#i-010) idea map).
 
+(i-021)=
+### I-021 · Idea · proposed (2026-12-11)
+
+**Moshkelat: raise a problem, see who shares it, and carry it to a funded project**
+
+`osos/I-021` · audience: general · An app (Persian *moshkelat*, "problems") where people, for example in Iran, raise their problems; the system matches similar problems and shows how many people share each; each problem opens a discussion; proposals answer problems, are explained plainly, and people fund specific project proposals with deliverables. Anyone contributes at their level and anonymously: a lawyer can help write a constitution in legal language from inside Iran, because arguments and data matter, not names.
+
+- **Idea:** The author: "an app, moshkelat or problems, so Iranians can raise their voice by raising their problems, and the system matching with other users and showing how many have the problems; then connected to a discussion forum where people discuss ideas, then proposals that address these problems, explained to people, and then people can fund the proposals for specific projects with deliverables. Digital democracy in a dictatorship context is an open question; this is one idea, so people can contribute meaningfully at any level … names don't matter, arguments and data do." (The author, 2026-12-11; saved as an idea, not to build yet.)
+- **Problem addressed:** People under a dictatorship cannot safely say what is wrong, see that others share it, or turn it into solutions.
+- **Coordinator's notes:** this is the platform's own lifecycle (problem, discussion, proposal, funding, delivery, verification) seen from a citizen's side, and may be the one product the critique of 2026-12-11 asks for. Open risks: the safety of users (anonymity against IP, timing and writing-style identification; home hosting), and counting people who share a problem without identities is open to fake accounts (an open research question, not a promise).
+- **Depends on:** a threat model and security design before any public use; [I-015](#i-015); [I-012](#i-012) discussion on each problem; the deliverables lifecycle.
+- **Status history:**
+  - 2026-12-11 proposed by the author as an idea, not a build
+- **Links:**
+  - Implemented by: not implemented; saved as an idea
+  - Supersedes or revisits: relates to [I-015](#i-015), [I-008](#i-008), [I-009](#i-009), [I-012](#i-012)
+
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)
 

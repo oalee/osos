@@ -117,6 +117,7 @@ records:
   - {id: I-020, scope: osos, kind: idea, audience: general, status: proposed, title: "Learn X: the prerequisites come with it"}
   - {id: D-025, scope: osos, kind: decision, audience: general, status: accepted, title: "Two video levels for now: one for everyone, one academic"}
   - {id: D-026, scope: osos, kind: decision, audience: general, status: accepted, title: "Video length follows content, in learner-controlled segments, judged by a real-people understanding test; 75 s is a hypothesis"}
+  - {id: I-021, scope: osos, kind: idea, audience: general, status: proposed, title: "Moshkelat: raise a problem, see who shares it, and carry it to a funded project"}
   - {id: I-016, scope: osos, kind: idea, audience: general, status: proposed, title: "Fill the wiki with scientific knowledge from Wikipedia, so the map and education are populated"}
   - {id: P-001, scope: wlf-propaganda, kind: problem, audience: general, status: open, title: "The WLF tweet data are not labelled"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
@@ -180,6 +181,10 @@ links:
   - {from: osos/I-002, type: relates-to, to: osos/D-020}
   - {from: osos/I-003, type: depends-on, to: osos/Q-013}
   - {from: osos/I-004, type: depends-on, to: osos/Q-009}
+  - {from: osos/I-021, type: relates-to, to: osos/I-015}
+  - {from: osos/I-021, type: relates-to, to: osos/I-008}
+  - {from: osos/I-021, type: relates-to, to: osos/I-012}
+  - {from: osos/I-021, type: relates-to, to: osos/I-009}
   - {from: osos/I-017, type: relates-to, to: osos/I-004}
   - {from: osos/I-020, type: depends-on, to: osos/I-010}
   - {from: osos/I-019, type: relates-to, to: osos/I-020}
