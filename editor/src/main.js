@@ -15,7 +15,7 @@ const el = (tag, attrs = {}, ...kids) => {
 };
 const S = {
   me: null, reviewer: false, files: [], id: null, version: null, saved: '', dirty: false, view: localStorage.getItem('osos-editor-view') || 'rich',
-  baseText: '', suggesting: false, threads: {}, threadSig: '', presence: [], draft: null, drafts: {}, since: null, highlight: [], sheet: false, panel: false,
+  landAuto: !localStorage.getItem('osos-editor-view'), baseText: '', suggesting: false, threads: {}, threadSig: '', presence: [], draft: null, drafts: {}, since: null, highlight: [], sheet: false, panel: false,
 };
 const WIDE = () => window.innerWidth >= 1100;
 const PHONE = () => window.innerWidth < 700;
@@ -691,6 +691,7 @@ function enterView(v, text) {
 }
 async function switchView(v) {
   if (S.reviewer) return;
+  S.landAuto = false;
   if (v === S.view && $('#pane-' + v).classList.contains('on')) return;
   if (!S.id) { S.view = v; document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === v)); return; }
   const text = S.live ? undefined : S.view && $('#pane-history').classList.contains('on') ? S.pending : getText();
@@ -767,7 +768,9 @@ async function openFile(id) {
     status.last = f.last ? `Last saved by ${f.last.author}, ${fmtDate(f.last.date)}` : 'Opened';
     enterView(S.view, f.text);
     S.dirty = false; status(status.last);
-    if (S.view === 'source' && await startLive(id)) { enterView(S.view); status('Live: changes are shared as you type and saved without a button'); }
+    // first visit (no view chosen yet): an author lands in Source when live typing works for this document (typing together only works there); otherwise Rich text
+    if (S.landAuto && !S.reviewer && S.view === 'rich' && await startLive(id)) { S.landAuto = false; enterView('source'); status('Live: changes are shared as you type and saved without a button'); }
+    else if (S.view === 'source' && await startLive(id)) { enterView(S.view); status('Live: changes are shared as you type and saved without a button'); }
     if (f.uncommitted && !S.reviewer) toast('This file already had changes in Git that are not committed. They are included in the next save.', 'warn');
     renderFiles(); renderRevbar();
     const h = location.hash.match(/p=(\d+)/);   // read the paragraph before the address is rewritten

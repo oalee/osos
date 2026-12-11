@@ -23,16 +23,16 @@ async function person(b, url, w, h, view) {
 const openNote = async (p) => { await p.evaluate(() => { const f = document.querySelector('#file-list .file[data-id="Scratch/note.md"]'); if (f) f.click(); }); };
 (async () => {
   const b = await chromium.launch(); const start = disk();
-  // 1. the author opens the chapter (Rich is the default view; here: the scratch note)
-  const a = await person(b, process.env.URL0, 1366, 768); await openNote(a); await a.waitForSelector('.rich-doc p', { timeout: 15000 });
+  // 1. the author opens the chapter (an author lands in Source when live typing works; here: the scratch note)
+  const a = await person(b, process.env.URL0, 1366, 768); await openNote(a); await a.waitForSelector('#cm .cm-content', { timeout: 15000 }); await live(a);
   await shot(a, '01-author-open-1366'); check('01 author opens the document', true);
-  // 2. the supervisor opens her invite link on the phone: she lands in Rich view, with the hint about Source
-  const sp = await person(b, process.env.URL1, 375, 667); await openNote(sp); await sp.waitForSelector('.rich-doc p', { timeout: 15000 }); await sleep(800);
+  // 2. the supervisor opens her invite link on the phone: she lands in Source (live), not in Rich
+  const sp = await person(b, process.env.URL1, 375, 667); await openNote(sp); await sp.waitForSelector('#cm .cm-content', { timeout: 15000 }); await live(sp); await sleep(800);
   await shot(sp, '02-supervisor-phone-landing-375');
-  const hint = await sp.evaluate(() => (document.querySelector('#status-hint') || {}).textContent || '');
-  check('02 supervisor on the phone lands in Rich and the hint says typing together works in Source', /Source/.test(hint), JSON.stringify(hint));
-  const s = await person(b, process.env.URL1, 1366, 768); await openNote(s); await s.waitForSelector('.rich-doc p', { timeout: 15000 });
-  await shot(s, '02b-supervisor-rich-1366');
+  const ind = await sp.evaluate(() => (document.querySelector('#live-ind') || {}).textContent || '');
+  check('02 supervisor on the phone lands in Source and the line says Live', ind === 'Live', JSON.stringify(ind));
+  const s = await person(b, process.env.URL1, 1366, 768); await openNote(s); await s.waitForSelector('#cm .cm-content', { timeout: 15000 }); await live(s);
+  await shot(s, '02b-supervisor-landing-1366');
   // 3. both click Source and type in the same paragraph
   for (const p of [a, s]) { await p.click('#view-switch [data-view=source]'); await p.waitForSelector('#cm .cm-content'); await live(p); }
   await sleep(1500);
@@ -93,9 +93,11 @@ const openNote = async (p) => { await p.evaluate(() => { const f = document.quer
   await s.click('#btn-history'); await sleep(2500);
   const hist = await s.evaluate(() => (document.querySelector('#pane-history') || {}).innerText || '');
   check('11 History lists pseudonyms and no real name', NAMES.some((n) => hist.includes(n)) && !/Test Owner/.test(hist), JSON.stringify(hist.slice(0, 160)));
+  const det = await s.evaluate(() => (document.querySelector('#pane-history') || {}).innerText || '');
+  check('11 the version saved with nothing changed opens with a date and its message', !/Invalid Date/.test(det) && /Before the session/.test(det.split('Restore')[0]), JSON.stringify(det.slice(150, 330)));
   await shot(s, '11-history-1366');
-  if (!hist.includes('Before the session')) console.log('FINDING 09: the named version "Before the session" is not listed in History (the commit is empty, so a per-file log skips it; the toast said it was saved)');
-  console.log('FINDING 10: first line of the file after the round trip through Rich: ' + JSON.stringify(disk().slice(0, 20)));
+  check('11 History lists the named version "Before the session" (saved with nothing changed)', hist.includes('Before the session'), JSON.stringify(hist.slice(0, 200)));
+  check('11 the file does not start with an empty line after Source -> Rich -> Source', !disk().startsWith('\n'), JSON.stringify(disk().slice(0, 20)));
   check('12 nothing doubled or lost overall', count(disk(), 'Author types here.') === 1 && count(disk(), 'Supervisor types here.') === 1 && disk().length >= start.length);
   await b.close(); console.log(fail ? 'FAILED ' + fail : 'ALL PASS'); process.exit(fail ? 1 : 0);
 })();
