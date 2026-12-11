@@ -474,6 +474,25 @@
    "url": "https://ososcience.duckdns.org/en/knowledge-tree-education-open-science/"
   },
   {
+   "id": "osos-ideas",
+   "type": "project",
+   "kind": "project",
+   "scope": "osos-ideas",
+   "audience": "general",
+   "status": "proposal",
+   "title": "OSOS ideas: a shared idea bank with profiles",
+   "repo": null,
+   "goal": "One place to see a person's ideas, go in depth (idea, reasons, related ideas, discussion, proposals) and add your own, with one profile and one login shared by the Git host, the editor, the documents and the idea bank. It is built from tools OSOS already runs.",
+   "topics": [
+    "open-science",
+    "digital-democracy",
+    "civic-tech"
+   ],
+   "page": "projects/osos-ideas/osos-ideas.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/osos-ideas/"
+  },
+  {
    "id": "osos/Q-001",
    "type": "record",
    "kind": "question",
@@ -628,6 +647,66 @@
    "anchor": "q-016",
    "level": 3,
    "url": "https://ososcience.duckdns.org/en/records/osos/Q-016/"
+  },
+  {
+   "id": "osos/Q-017",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Moshkelat P1: how are users kept safe from surveillance?",
+   "anchor": "q-017",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-017/"
+  },
+  {
+   "id": "osos/Q-018",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Moshkelat P2: how are people who share a problem counted without identities and without fake accounts?",
+   "anchor": "q-018",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-018/"
+  },
+  {
+   "id": "osos/Q-019",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Moshkelat P3: how is discussion kept from manipulation with no central moderator to trust?",
+   "anchor": "q-019",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-019/"
+  },
+  {
+   "id": "osos/Q-020",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Moshkelat P4: how can anonymous experts be trusted?",
+   "anchor": "q-020",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-020/"
+  },
+  {
+   "id": "osos/Q-021",
+   "type": "record",
+   "kind": "question",
+   "scope": "osos",
+   "audience": "general",
+   "status": "open",
+   "title": "Moshkelat P5: how can projects be funded from or into a sanctioned or censored country?",
+   "anchor": "q-021",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/Q-021/"
   },
   {
    "id": "osos/P-004",
@@ -1144,6 +1223,18 @@
    "anchor": "d-026",
    "level": 3,
    "url": "https://ososcience.duckdns.org/en/records/osos/D-026/"
+  },
+  {
+   "id": "osos/I-021",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Moshkelat: raise a problem, see who shares it, and carry it to a funded project",
+   "anchor": "i-021",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-021/"
   },
   {
    "id": "osos/I-016",
@@ -1763,6 +1854,54 @@
    ],
    "level": 3,
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/version-control"
+  },
+  {
+   "id": "topic/platform",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Platform",
+   "definition": "The shared software and rules on which many projects, people and documents work together.",
+   "source_url": null,
+   "broader": [
+    "topic/computer-science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/platform"
+  },
+  {
+   "id": "topic/design",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Design",
+   "definition": "How a tool looks and behaves so that people can use it without help.",
+   "source_url": null,
+   "broader": [
+    "topic/computer-science"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/design"
+  },
+  {
+   "id": "topic/participation",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Participation",
+   "definition": "Ways for people to take part in decisions and in work that affects them.",
+   "source_url": null,
+   "broader": [
+    "topic/democracy"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/participation"
   },
   {
    "id": "topic/knowledge-graphs",
@@ -5483,6 +5622,11 @@
  ],
  "links": [
   {
+   "from": "osos-ideas",
+   "type": "part-of",
+   "to": "osos"
+  },
+  {
    "from": "knowledge-tree-education-open-science",
    "type": "part-of",
    "to": "human-knowledge-tree"
@@ -5833,6 +5977,51 @@
    "to": "osos/Q-009"
   },
   {
+   "from": "osos/I-021",
+   "type": "relates-to",
+   "to": "osos/I-015"
+  },
+  {
+   "from": "osos/I-021",
+   "type": "relates-to",
+   "to": "osos/I-008"
+  },
+  {
+   "from": "osos/I-021",
+   "type": "relates-to",
+   "to": "osos/I-012"
+  },
+  {
+   "from": "osos/I-021",
+   "type": "relates-to",
+   "to": "osos/I-009"
+  },
+  {
+   "from": "osos/Q-017",
+   "type": "relates-to",
+   "to": "osos/I-021"
+  },
+  {
+   "from": "osos/Q-018",
+   "type": "relates-to",
+   "to": "osos/I-021"
+  },
+  {
+   "from": "osos/Q-019",
+   "type": "relates-to",
+   "to": "osos/I-021"
+  },
+  {
+   "from": "osos/Q-020",
+   "type": "relates-to",
+   "to": "osos/I-021"
+  },
+  {
+   "from": "osos/Q-021",
+   "type": "relates-to",
+   "to": "osos/I-021"
+  },
+  {
    "from": "osos/I-017",
    "type": "relates-to",
    "to": "osos/I-004"
@@ -6176,6 +6365,51 @@
    "from": "osos/I-002",
    "type": "about",
    "to": "topic/version-control"
+  },
+  {
+   "from": "osos/I-021",
+   "type": "about",
+   "to": "topic/participation"
+  },
+  {
+   "from": "osos/I-021",
+   "type": "about",
+   "to": "topic/civic-tech"
+  },
+  {
+   "from": "osos/I-003",
+   "type": "about",
+   "to": "topic/participation"
+  },
+  {
+   "from": "osos/I-012",
+   "type": "about",
+   "to": "topic/participation"
+  },
+  {
+   "from": "osos/I-013",
+   "type": "about",
+   "to": "topic/participation"
+  },
+  {
+   "from": "osos/I-010",
+   "type": "about",
+   "to": "topic/design"
+  },
+  {
+   "from": "osos/I-002",
+   "type": "about",
+   "to": "topic/platform"
+  },
+  {
+   "from": "osos/I-014",
+   "type": "about",
+   "to": "topic/platform"
+  },
+  {
+   "from": "osos/I-001",
+   "type": "about",
+   "to": "topic/platform"
   },
   {
    "from": "osos/I-003",
@@ -7324,6 +7558,21 @@
    "from": "topic/version-control",
    "type": "broader",
    "to": "topic/computer-science"
+  },
+  {
+   "from": "topic/platform",
+   "type": "broader",
+   "to": "topic/computer-science"
+  },
+  {
+   "from": "topic/design",
+   "type": "broader",
+   "to": "topic/computer-science"
+  },
+  {
+   "from": "topic/participation",
+   "type": "broader",
+   "to": "topic/democracy"
   },
   {
    "from": "topic/knowledge-graphs",
@@ -9402,34 +9651,34 @@
     "taiwan-lessons-for-osos",
     "taiwan-polis",
     "video-explanations",
+    "osos/I-021",
     "osos/D-011",
     "osos/D-023",
     "osos/D-024",
+    "osos/I-003",
     "osos/I-016",
     "osos/D-007",
-    "osos/I-003",
+    "osos/I-012",
     "osos/Q-013",
+    "osos/I-010",
+    "osos/I-015",
     "osos/D-001",
     "osos/D-013",
     "osos/I-007",
-    "osos/I-010",
-    "osos/I-012",
-    "osos/I-015",
     "osos/Q-011",
     "osos/D-014",
     "osos/D-017",
+    "osos/I-002",
     "osos/I-004",
     "osos/I-006",
+    "osos/I-008",
+    "osos/I-013",
     "osos/I-017",
     "osos/I-020",
     "osos/Q-012",
-    "osos/D-003",
-    "osos/D-004",
-    "osos/D-015",
-    "osos/D-018",
-    "osos/D-021"
+    "osos/D-003"
    ],
-   "total": 59
+   "total": 65
   },
   {
    "key": "questions",
@@ -9450,22 +9699,25 @@
     "osos/Q-005",
     "osos/Q-003",
     "osos/Q-010",
+    "osos/Q-017",
+    "osos/Q-018",
+    "osos/Q-019",
+    "osos/Q-020",
+    "osos/Q-021",
     "video-explanations",
+    "osos/I-021",
+    "osos/I-003",
     "osos/I-016",
     "osos/D-007",
-    "osos/I-003",
+    "osos/I-012",
     "osos/D-001",
     "osos/I-007",
-    "osos/I-012",
     "osos/I-004",
     "osos/I-006",
-    "osos/D-003",
-    "osos/D-018",
     "osos/I-008",
-    "osos/I-013",
-    "osos/I-005"
+    "osos/I-013"
    ],
-   "total": 27
+   "total": 33
   },
   {
    "key": "problems",
@@ -9485,24 +9737,25 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
-    "osos/I-016",
+    "osos/I-021",
     "osos/I-003",
-    "osos/I-007",
-    "osos/I-010",
+    "osos/I-016",
     "osos/I-012",
+    "osos/I-010",
     "osos/I-015",
+    "osos/I-007",
+    "osos/I-002",
     "osos/I-004",
     "osos/I-006",
-    "osos/I-017",
-    "osos/I-020",
-    "osos/I-002",
     "osos/I-008",
     "osos/I-013",
+    "osos/I-017",
+    "osos/I-020",
     "osos/I-001",
-    "osos/I-005",
     "osos/I-009",
-    "osos/I-011",
     "osos/I-014",
+    "osos/I-005",
+    "osos/I-011",
     "osos/I-018",
     "osos/I-019",
     "proposal/digital-democracy-iran",
@@ -9513,10 +9766,9 @@
     "taiwan-lessons-for-osos",
     "osos/D-013",
     "osos/Q-011",
-    "human-knowledge-tree",
-    "osos/D-017"
+    "human-knowledge-tree"
    ],
-   "total": 36
+   "total": 42
   },
   {
    "key": "decisions",
@@ -9546,14 +9798,14 @@
     "osos/D-002",
     "osos/D-016",
     "osos/I-016",
+    "osos/I-012",
     "osos/Q-013",
     "osos/I-010",
-    "osos/I-012",
     "osos/I-002",
     "osos/I-013",
+    "osos/I-014",
     "osos/Q-001",
-    "osos/I-011",
-    "osos/I-014"
+    "osos/I-011"
    ],
    "total": 32
   },
@@ -9566,35 +9818,35 @@
     "osos",
     "collaborative-editor",
     "dev-dashboard",
+    "osos-ideas",
     "qa",
     "taiwan-lessons-for-osos",
     "video-explanations",
+    "osos/I-021",
     "osos/D-011",
     "osos/D-023",
     "osos/D-024",
+    "osos/I-003",
     "osos/I-016",
     "osos/D-007",
-    "osos/I-003",
+    "osos/I-012",
     "osos/Q-013",
+    "osos/I-010",
+    "osos/I-015",
     "osos/Q-002",
     "osos/D-001",
     "osos/D-013",
     "osos/I-007",
-    "osos/I-010",
-    "osos/I-012",
-    "osos/I-015",
     "osos/Q-011",
     "osos/D-006",
     "osos/D-008",
     "osos/D-014",
     "osos/D-017",
+    "osos/I-002",
     "osos/I-004",
-    "osos/I-006",
-    "osos/I-017",
-    "osos/I-020",
-    "osos/Q-012"
+    "osos/I-006"
    ],
-   "total": 76
+   "total": 83
   },
   {
    "key": "project-wlf-propaganda",
@@ -9856,6 +10108,17 @@
    "total": 2
   },
   {
+   "key": "project-osos-ideas",
+   "title": "OSOS ideas: a shared idea bank with profiles",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "osos-ideas",
+    "osos"
+   ],
+   "total": 2
+  },
+  {
    "key": "topics",
    "title": "Topics",
    "page": "https://ososcience.duckdns.org/explore/#/map",
@@ -9867,11 +10130,11 @@
     "topic/open-science",
     "topic/knowledge-graphs",
     "topic/digital-democracy",
+    "topic/computer-science",
     "topic/social-media",
     "topic/deliberative-democracy",
     "topic/social-sciences",
     "topic/communication-studies",
-    "topic/computer-science",
     "topic/open-source",
     "topic/plain-language",
     "topic/peer-review",
@@ -9880,11 +10143,11 @@
     "topic/scientific-method",
     "topic/version-control",
     "topic/artificial-intelligence",
+    "topic/democracy",
     "topic/disinformation",
     "topic/information-retrieval",
     "topic/biology",
     "topic/deliberative-polling",
-    "topic/democracy",
     "topic/iranian-studies",
     "topic/natural-sciences",
     "topic/philosophy",
@@ -9892,7 +10155,7 @@
     "topic/digital-authoritarianism",
     "topic/formal-sciences"
    ],
-   "total": 103
+   "total": 106
   },
   {
    "key": "proposals",
@@ -9906,8 +10169,8 @@
     "proposal/wlf-labelling",
     "wlf-propaganda",
     "topic/open-science",
-    "topic/knowledge-graphs",
     "osos",
+    "topic/knowledge-graphs",
     "topic/digital-democracy",
     "topic/computational-propaganda",
     "topic/deliberative-democracy",
@@ -9918,9 +10181,9 @@
     "topic/data-annotation",
     "topic/large-language-models",
     "taiwan-lessons-for-osos",
+    "osos/I-015",
     "way/w-1",
     "case/iran",
-    "osos/I-015",
     "topic/iranian-studies",
     "topic/privacy",
     "osos/E-015",

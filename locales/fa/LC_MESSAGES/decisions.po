@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 17:29+0000\n"
+"POT-Creation-Date: 2026-12-11 18:23+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -1334,6 +1334,376 @@ msgstr ""
 #: decisions.md
 msgid "Supersedes or revisits: related to [P-005](#p-005), [Q-014](#q-014)"
 msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [P-005](#p-005)، [Q-014](#q-014)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "Q-007 · Question · open (2026-12-09)"
+msgid "Q-017 · Question · open (2026-12-11)"
+msgstr "Q-007 · پرسش · باز (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Moshkelat P1: how are users kept safe from surveillance?**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/Q-004` · audience: general · What contribution turns a reviewer into a"
+#| " co-author?"
+msgid ""
+"`osos/Q-017` · audience: general · Who could be identified, by what, and "
+"what can reduce it?"
+msgstr ""
+"`osos/Q-004` · مخاطب: عمومی · چه مشارکتی یک بازبین را همنویسنده می‌کند؟"
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Raised by:** The author, on idea [I-021](#i-021) (Moshkelat), 2026-12-11: "
+"it \"has problems, and perhaps solutions for those problems, that can be "
+"explored.\" Candidates below were written by the AI coordinator; each source"
+" was checked on 2026-12-11. Nothing is built or chosen."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Why it matters:** Under a dictatorship, being identified as someone who "
+"named a problem can mean prison. Identification can come from the network "
+"address, the timing of activity, writing style, the device, or from seizing "
+"the server; hosting at home exposes the host. No design is safe without a "
+"written threat model."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Candidate solutions to explore:** (1) Serve the site only as a Tor onion "
+"service: traffic stays inside Tor, hiding both visitor and server location; "
+"limit: Tor can be blocked, and traffic-correlation attacks by an observer of"
+" both ends exist (a 2024 flow-correlation paper reports them, "
+"[doi:10.1145/3663408.3665824](https://doi.org/10.1145/3663408.3665824)); "
+"[onion services](https://community.torproject.org/onion-services/), "
+"[Snowflake](https://snowflake.torproject.org/) for reaching Tor when "
+"blocked. (2) Follow SecureDrop's pattern (onion-only, no logs, separate "
+"hardened machines; [securedrop.org](https://securedrop.org/)); limit: built "
+"for a few sources, not mass use. (3) Defeat stylometry by rewriting or "
+"obfuscating text; Brennan, Afroz and Greenstadt show obfuscation works "
+"against current classifiers but is hard to do by hand "
+"([doi:10.1145/2382448.2382450](https://doi.org/10.1145/2382448.2382450)); "
+"limit: effort, and attacks improve. (4) Peer-to-peer sync without a central "
+"server (Briar syncs by Bluetooth/Wi-Fi when the internet is down; "
+"[briarproject.org](https://briarproject.org/how-it-works/)); limit: small "
+"groups, phone seizure. Not verified: stylometry tools such as Anonymouth "
+"(page unreachable)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Current answer:** Open. Needs a threat model first ([I-021](#i-021) says "
+"so)."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "2026-12-09 reopened by [Q-002](#q-002)"
+msgid "2026-12-11 raised as an open problem of [I-021](#i-021)"
+msgstr "2026-12-09 با [Q-002](#q-002) دوباره باز شد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Supersedes or revisits: relates to [I-007](#i-007)"
+msgid "Supersedes or revisits: relates to [I-021](#i-021)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [I-007](#i-007)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "Q-010 · Question · open (2026-12-09)"
+msgid "Q-018 · Question · open (2026-12-11)"
+msgstr "Q-010 · پرسش · باز (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Moshkelat P2: how are people who share a problem counted without "
+"identities and without fake accounts?**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/Q-013` · audience: general · People cannot sign up yet, so there is no"
+#| " public way to take part."
+msgid ""
+"`osos/Q-018` · audience: general · A count is only worth showing if it "
+"cannot be inflated or used to unmask people."
+msgstr ""
+"`osos/Q-013` · مخاطب: عمومی · مردم هنوز نمی‌توانند ثبت‌نام کنند، پس راه "
+"عمومی‌ای برای مشارکت نیست."
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Why it matters:** The headline feature is \"how many share this problem\"."
+" With anonymous accounts, one person can make thousands (the Sybil attack, "
+"[doi:10.1007/3-540-45748-8_24](https://doi.org/10.1007/3-540-45748-8_24)); "
+"demanding identity defeats safety ([Q-017](#q-017))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Candidate solutions to explore:** (1) Proof of personhood: one human, one "
+"credential, e.g. at in-person \"pseudonym parties\" ([Borge et al., "
+"doi:10.1109/EuroSPW.2017.46](https://doi.org/10.1109/EuroSPW.2017.46)); "
+"limit: gatherings are unsafe under surveillance. BrightID builds a social-"
+"vouching graph ([brightid.org](https://www.brightid.org/); page loads, its "
+"claims were not read here, so unverified). (2) Social-graph Sybil defences "
+"such as SybilGuard use that attackers have few real trust links to honest "
+"users "
+"([doi:10.1145/1159913.1159945](https://doi.org/10.1145/1159913.1159945)); "
+"limit: the vouching graph itself reveals who knows whom. (3) Publish counts "
+"with differential privacy, so no single person's presence changes them "
+"noticeably ([Dwork et al., "
+"doi:10.1007/11681878_14](https://doi.org/10.1007/11681878_14); book "
+"[doi:10.1561/0400000042](https://doi.org/10.1561/0400000042)); limit: "
+"protects privacy, not against fakes, and noise hides small groups. (4) Show "
+"confidence levels, not exact numbers, and label counts as unverified."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Current answer:** Open. No scheme gives strong anonymity and strong Sybil "
+"resistance together; an honest design may report ranges."
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "Q-009 · Question · open (2026-12-09)"
+msgid "Q-019 · Question · open (2026-12-11)"
+msgstr "Q-009 · پرسش · باز (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Moshkelat P3: how is discussion kept from manipulation (state trolls, "
+"brigading) with no central moderator to trust?**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/Q-012` · audience: general · Who decides how the platform is run, once"
+#| " people other than the author take part?"
+msgid ""
+"`osos/Q-019` · audience: general · Who moderates, and how, when any "
+"moderator can be coerced or captured?"
+msgstr ""
+"`osos/Q-012` · مخاطب: عمومی · وقتی افرادی جز نویسنده مشارکت کنند، چه کسی "
+"تصمیم می‌گیرد بستر چگونه اداره شود؟"
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Why it matters:** State-run accounts and coordinated groups can flood or "
+"derail discussion; yet a central moderation team is a single point of "
+"coercion and of distrust."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Candidate solutions to explore:** (1) Opinion-mapping instead of replies: "
+"Pol.is has people vote on short statements and clusters opinions, so there "
+"is no thread to flood and bridging statements surface ([Computational "
+"Democracy Project](https://compdemocracy.org/); used in Taiwan's "
+"[vTaiwan](https://info.vtaiwan.tw/)); limit: still countable by fake "
+"accounts ([Q-018](#q-018)); the Polis paper's DOI could not be verified. (2)"
+" Bridging-based ranking, as in X's Community Notes: show what people who "
+"usually disagree both rate helpful (Wojcik et al., "
+"[arXiv:2210.15723](https://arxiv.org/abs/2210.15723)); limit: slow, and "
+"needs a diverse rater pool. (3) Decidim's rule-bound participation (public "
+"processes, traceability; free software one can self-host; "
+"[decidim.org](https://decidim.org/)); limit: assumes a trusted "
+"administrator. (4) Federated or user-chosen moderation, with blocklists "
+"people subscribe to; no source verified here."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [I-003](#i-003), [I-007](#i-007), "
+#| "[I-008](#i-008)"
+msgid ""
+"**Current answer:** Open. Related: [I-003](#i-003), [I-009](#i-009), "
+"[I-012](#i-012)."
+msgstr ""
+"جایگزین یا بازبینی‌کننده: مرتبط با [I-003](#i-003)، [I-007](#i-007)، "
+"[I-008](#i-008)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "Q-010 · Question · open (2026-12-09)"
+msgid "Q-020 · Question · open (2026-12-11)"
+msgstr "Q-010 · پرسش · باز (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Moshkelat P4: how can anonymous experts be trusted?**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/Q-007` · audience: general · How does a pseudonymous author fit with "
+#| "ORCID and journal authorship?"
+msgid ""
+"`osos/Q-020` · audience: general · How does a pseudonym earn reputation "
+"without revealing who it is?"
+msgstr ""
+"`osos/Q-007` · مخاطب: عمومی · نویسنده‌ی با نام مستعار چگونه با ORCID و "
+"نویسندگی در مجله‌ها جور درمی‌آید؟"
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Why it matters:** Value comes from arguments and data, \"names don't "
+"matter\", but a reader must still judge whether an anonymous lawyer's draft "
+"constitution is competent. Verifying a diploma would identify the person."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Candidate solutions to explore:** (1) Let work earn trust: a pseudonym's "
+"record of checked contributions (sources, reviews, accepted fixes) as in the"
+" OSOS verification process ([I-005](#i-005)); limit: slow start, and one "
+"person's several pseudonyms. (2) Anonymous credentials: a trusted body (a "
+"bar association abroad) issues a credential \"holder is a lawyer\" that is "
+"shown without revealing identity (Camenisch and Lysyanskaya, "
+"[doi:10.1007/3-540-44987-6_7](https://doi.org/10.1007/3-540-44987-6_7)); "
+"limit: needs an issuer people trust, and issuing needs contact. (3) "
+"Revocable pseudonyms: BLAC lets a service block a misbehaving anonymous user"
+" without learning who they are ([Tsang et al., "
+"doi:10.1145/1880022.1880033](https://doi.org/10.1145/1880022.1880033)); "
+"limit: research-grade, heavy. (4) Review by several independent pseudonymous"
+" experts and publish the agreement, rather than trusting one. Not verified: "
+"any deployed system of anonymous professional credentials."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [I-004](#i-004), [I-006](#i-006)"
+msgid "**Current answer:** Open. Related: [I-008](#i-008), [I-005](#i-005)."
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [I-004](#i-004)، [I-006](#i-006)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "Q-011 · Question · open (2026-12-09)"
+msgid "Q-021 · Question · open (2026-12-11)"
+msgstr "Q-011 · پرسش · باز (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Moshkelat P5: how can projects be funded from or into a sanctioned or "
+"censored country?**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/I-011` · audience: general · Money is held by an outside organisation,"
+#| " and everyone can read the ledger."
+msgid ""
+"`osos/Q-021` · audience: general · Money, sanctions law, and the safety of "
+"donors and recipients."
+msgstr ""
+"`osos/I-011` · مخاطب: عمومی · پول نزد یک سازمان بیرونی نگه داشته می‌شود و "
+"همه می‌توانند دفتر کل را بخوانند."
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Why it matters:** Funding specific projects is part of the idea. Sanctions"
+" limit payments to or from Iran; banks may refuse; donors and recipients "
+"inside the country can be traced through payments. This is a legal and "
+"practical question, not a legal opinion here."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Candidate solutions to explore:** (1) Fund projects abroad (deliverables "
+"made outside, such as research, software, legal drafts) through a fiscal "
+"sponsor or foundation with sanctions counsel, so no money crosses the "
+"border; limit: excludes local spending. (2) Use existing authorisations: "
+"OFAC's Iran general licences cover some personal-communications and related "
+"services (the ITSR section 560.540 and former GL D-2 are described at [OFAC "
+"FAQ topic 1551](https://ofac.treasury.gov/faqs/topic/1551)); limit: narrow, "
+"and OSOS would need counsel to confirm scope. (3) Humanitarian carve-outs: a"
+" UN Security Council resolution of 2022 (2664) is reported to exempt "
+"humanitarian aid from asset-freeze regimes; the UN page could not be "
+"fetched, so unverified. (4) Cryptocurrency or cash intermediaries; limit: "
+"traceable, may itself break rules, and puts recipients at risk; not "
+"recommended without legal advice. A donor-side risk: published donor lists "
+"should be optional."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid "**Current answer:** Open. Nothing is built."
+msgid "**Current answer:** Open. Needs a lawyer, not a developer."
+msgstr "**پاسخ فعلی:** باز. چیزی ساخته نشده است."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
@@ -2994,6 +3364,103 @@ msgid ""
 "Supersedes or revisits: Uses the map's broader/depends-on links "
 "([I-010](#i-010) idea map)."
 msgstr "جایگزین یا بازبینی‌کننده: [I-010](#i-010) را طراحی می‌کند"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-021 · Idea · proposed (2026-12-11)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Moshkelat: raise a problem, see who shares it, and carry it to a funded "
+"project**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-021` · audience: general · An app (Persian *moshkelat*, "
+"\"problems\") where people, for example in Iran, raise their problems; the "
+"system matches similar problems and shows how many people share each; each "
+"problem opens a discussion; proposals answer problems, are explained "
+"plainly, and people fund specific project proposals with deliverables. "
+"Anyone contributes at their level and anonymously: a lawyer can help write a"
+" constitution in legal language from inside Iran, because arguments and data"
+" matter, not names."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"an app, moshkelat or problems, so Iranians can raise"
+" their voice by raising their problems, and the system matching with other "
+"users and showing how many have the problems; then connected to a discussion"
+" forum where people discuss ideas, then proposals that address these "
+"problems, explained to people, and then people can fund the proposals for "
+"specific projects with deliverables. Digital democracy in a dictatorship "
+"context is an open question; this is one idea, so people can contribute "
+"meaningfully at any level … names don't matter, arguments and data do.\" "
+"(The author, 2026-12-11; saved as an idea, not to build yet.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** People under a dictatorship cannot safely say what is"
+" wrong, see that others share it, or turn it into solutions."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Coordinator's notes:** this is the platform's own lifecycle (problem, "
+"discussion, proposal, funding, delivery, verification) seen from a citizen's"
+" side. The author: it is one idea in the idea bank, not a direction. Open "
+"risks: the safety of users (anonymity against IP, timing and writing-style "
+"identification; home hosting), and counting people who share a problem "
+"without identities is open to fake accounts (an open research question, not "
+"a promise)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** a threat model and security design before any public use; "
+"[I-015](#i-015); [I-012](#i-012) discussion on each problem; the "
+"deliverables lifecycle."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problems to explore:** [Q-017](#q-017) safety under surveillance; "
+"[Q-018](#q-018) counting without identities or fake accounts; "
+"[Q-019](#q-019) manipulation and moderation; [Q-020](#q-020) trust in "
+"anonymous experts; [Q-021](#q-021) funding under sanctions. Also: reaching "
+"the site during internet shutdowns (candidates: Snowflake, Briar) is covered"
+" in Q-017."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [I-003](#i-003), [I-007](#i-007), "
+#| "[I-008](#i-008)"
+msgid ""
+"Supersedes or revisits: relates to [I-015](#i-015), [I-008](#i-008), "
+"[I-009](#i-009), [I-012](#i-012)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: مرتبط با [I-003](#i-003)، [I-007](#i-007)، "
+"[I-008](#i-008)"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###

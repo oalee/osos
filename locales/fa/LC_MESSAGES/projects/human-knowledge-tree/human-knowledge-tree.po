@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 17:28+0000\n"
+"POT-Creation-Date: 2026-12-11 18:23+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -44,13 +44,12 @@ msgstr ""
 
 #. type: Title #
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Human knowledge tree"
 msgstr ""
 
 #. type: Plain text
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text
 msgid ""
 "A tree of what humans know. Every topic has two versions, plain and expert. "
 "Every claim is tied to a source that was checked. Topics are joined by what "
@@ -60,7 +59,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** partly funded: 1 of 4 parts; the rest is paused · **Funding:** "
 "the author (own time and money), committed, for the one subproject (Phase "
@@ -73,7 +72,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**AI draft (claude-fable-5-2), not reviewed by a person.** This project is a"
 " proposal and one small funded part with a few sample topics. The tree "
@@ -82,13 +81,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What is wanted and why"
 msgstr ""
 
 #. type: Plain text
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text
 msgid ""
 "The author, 2026-12-11: \"One big project is building the human knowledge "
 "tree in here.\" Being allowed to open a paper is not the same as "
@@ -98,13 +96,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Where it stands"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text
 msgid ""
 "**The proposal:** [a scientific proposal](human-knowledge-tree-proposal.md) "
 "with the problem, related work, research questions, method, evaluation with "
@@ -113,7 +110,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text
 msgid ""
 "**Funded, in progress (1 of 4 parts):** the subproject [Knowledge tree: "
 "education science and open science](../knowledge-tree-education-open-"
@@ -124,7 +120,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text
 msgid ""
 "**Paused (3 of 4 parts).** The whole tree is not feasible with current means"
 " ([D-025](../../decisions.md#d-025)). Each further part is funded separately"
@@ -133,19 +128,19 @@ msgstr ""
 
 #. type: Title ##
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Phases and costs (estimates; the method is in the proposal, section 8)"
 msgstr ""
 
 #. type: Plain text
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Phase | Size | Cost | Funding |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 1. A branch, a few samples (the subproject) | 3 to 5 topics, 2 readers | "
 "about 190 to 650 EUR of the author's time | Funded: the author, committed "
@@ -154,7 +149,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 2. Two fields, every claim audited, 20 to 30 readers | 60 to 100 topics | "
 "about 4,200 to 17,100 EUR | Not funded, sought |\n"
@@ -162,7 +157,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 3. History links and a third field | 300 to 500 topics | about 20,000 to "
 "83,000 EUR | Not funded, sought |\n"
@@ -170,7 +165,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| 4. Breadth | about 5,000 topics | about 0.3 to 0.8 million EUR, several "
 "people, several years | Not funded, sought, only after 2 and 3 report |\n"
@@ -178,13 +173,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Where the idea comes from"
 msgstr ""
 
 #. type: Plain text
 #: projects/human-knowledge-tree/human-knowledge-tree.md
-#, markdown-text
 msgid ""
 "Ideas [I-017](../../decisions.md#i-017) (a tree of science through time), "
 "[I-016](../../decisions.md#i-016) (Wikipedia import), "

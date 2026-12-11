@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 17:28+0000\n"
+"POT-Creation-Date: 2026-12-11 18:23+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -44,13 +44,12 @@ msgstr ""
 
 #. type: Title #
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Knowledge tree: education science and open science"
 msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text
 msgid ""
 "The first, small part of the [Human knowledge tree](../human-knowledge-"
 "tree/human-knowledge-tree.md): a branch towards education science (what the "
@@ -61,7 +60,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** active, nothing written yet · **Funding:** the author (own time "
 "and money), committed · **Opened:** 2026-12-11 · **Slug:** `knowledge-tree-"
@@ -74,7 +73,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Part of** [Human knowledge tree](../human-knowledge-tree/human-knowledge-"
 "tree.md) (partly funded: 1 of 4 parts; this is its Phase 1 and the only "
@@ -83,7 +82,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**AI draft (claude-fable-5-2), not reviewed by a person.** The topic pages "
 "do not exist yet.\n"
@@ -91,13 +90,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What is wanted and why"
 msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text
 msgid ""
 "Before anyone pays for a large tree, a small one must show that the method "
 "works: sources first, claims checked against them, two versions, and a real "
@@ -107,7 +105,6 @@ msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text
 msgid ""
 "The plan is in [the proposal](knowledge-tree-education-open-science-"
 "proposal.md)."
@@ -115,19 +112,19 @@ msgstr ""
 
 #. type: Title ##
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Deliverables"
 msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| ID | Deliverable | Acceptance criterion | Meets | Status |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D1 | Short topic list and data model for the branch | A short list of the "
 "topics the OSOS videos rest on and the open science topics next to them, "
@@ -141,7 +138,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D2 | Three to five sample topic pages in two versions from checked sources"
 " | At least three pages (open science and its five schools; multimedia "
@@ -156,7 +153,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D3 | Prerequisite links among the sample topics | Every pair of the sample"
 " topics has been considered; each proposed 'you need this first' link is "
@@ -168,7 +165,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D4 | A check with two real readers | Two people who are not the author and"
 " did not write the pages each read at least two plain versions on their own "
@@ -182,7 +179,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "0 of 4 approved by a person.\n"
 "<!-- /deliverables -->\n"
