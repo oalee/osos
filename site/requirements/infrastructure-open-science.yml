@@ -1,0 +1,7 @@
+# A requirement record. ai-proposed from the five schools table in docs/DESIGN.md section 1 (Fecher and Friesike 2014); not reviewed by a person.
+id: infrastructure-open-science
+title: "Open science: the tools are open"
+stated_by: "ai-proposed, not reviewed"
+stated_at: "2026-12-11"
+statement: "Infrastructure school. The tools and platforms research runs on are open: every project is a Git repository, papers can be updated and every revision is kept."
+source: "docs/DESIGN.md section 1 (the five schools of open science); site/what-is-open-science.md"
