@@ -55,6 +55,22 @@ fi
 
 PW=$(grep '^Password: ' test-accounts.txt | tail -1 | cut -d' ' -f2)
 git -c credential.helper= push "http://osos-admin:${PW}@127.0.0.1:3001/osos/osos.git" main
+# The WLF paper has its own repository (the case's History and Source links point there): same word check on its committed files, then push; failure is not fatal.
+PAPER=/home/al/claude/osos-projects/wlf-propaganda
+if [ -d "$PAPER/.git" ]; then
+  ph=0
+  while IFS= read -r pat; do
+    [ -z "$pat" ] && continue
+    case "$pat" in "Username:"|"password") continue;; esac
+    n=$(git -C "$PAPER" grep -I -i -F -l -- "$pat" HEAD | wc -l || true); ph=$((ph+n))
+  done < .privacy-words.txt
+  n=$(git -C "$PAPER" grep -I -l -e "@gmail" HEAD | wc -l || true); ph=$((ph+n))
+  if [ "$ph" -eq 0 ]; then
+    git -C "$PAPER" -c credential.helper= push -q "http://osos-admin:${PW}@127.0.0.1:3001/osos/wlf-propaganda.git" main || echo "paper repository: push failed (not fatal)" >&2
+  else
+    echo "paper repository: $ph privacy hit(s), not pushed" >&2
+  fi
+fi
 # One public repository per project (projects/repos.yml); same privacy check; failure is not fatal.
 python3 tools/mirror_projects.py --run || echo "project mirrors: some failed (see above); main push succeeded" >&2
 # build into staging (stops here, set -e, when the build or a build hook fails), then the one step that changes the live site
