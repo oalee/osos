@@ -113,3 +113,30 @@ Rules as in the day plan: owned files only, hand-offs in `dev/handoff/`, shots i
 
 **The three journeys K9 walks (each must need no Back button and no new tab):** (1) case number 4.1% → paragraph 5.86 → its history → the session that paid for it → the project's Costs; (2) problem → proposal → what it would cost → its code → back to the problem; (3) project home → each of the seven doors and back, on a phone.
 Order: K1 first (30 to 60 minutes), then K2, K3, K5, K6, K7, K8 in parallel (no shared files; only K2 and K3 share the hook, K2 owns it), K4 after K2. Nothing is published before K9.
+
+## K9 review
+
+By claude-fable-5-2 (AI), 2026-12-11, not reviewed by a person. Live site, build `438ccb7`, 1366×768 and 375×667. Shots: `dev/shots/2026-12-11/k9/01`–`12`. Not walked: a signed-in editor session; sending a message.
+
+| Journey | Verdict | Where it holds and where it breaks |
+|---|---|---|
+| 1. 4.1% → 5.86 → history → session → Costs | **Fails at step 3** | Number opens the paragraph with the sentence marked (`01`); the number menu gives Copy link · Comment · History (`02`). History is the chapter file's commit list in Forgejo, which has no link to OSOS (`03`): the session is reached only by typing an address. On the Costs page the commit is found in one search, with hours and amount (`04`), and the section links home (`05`). |
+| 2. problem → proposal → cost → code → problem | **Passes, weakly** | No Back needed: row links (`06`), strip on the proposal (`07`), cost anchor (`08`), repo (`09`), whose description links the proposal, whose strip leads to Problems. Three faults on the way, defects 2 and 4. |
+| 3. home → seven doors and back, phone | **4 of 7** | Seven doors without scrolling (`10`). Case, Read, Problems, Costs carry the strip and its sheet. Write ends on one grey line (`11`, known, accepted). History and Code end in Forgejo with no way back (`12`). |
+
+**Defects (five):**
+1. Forgejo pages have no "‹ OSOS" line or project line; the K8 templates in `deploy/forgejo/` are not active. Breaks journeys 1 and 3. Needs the lead's restart of the Git service.
+2. Costs disagree. WLF head: 4.2 h, €135.38. Its six sessions add up to 5.9 h, about €191 (the 10 Dec 1.0 h and 11 Dec 0.7 h sessions are not in the total). The proposal's cost box opens with "Its project's total so far: €7.94", above the real estimate (€3,600 to €7,500). Home and case repeat 135.
+3. `/say` is not routed (GET and POST answer 404; the service runs on :8140). Every Say box, Me too, Raise a problem and paragraph Comment shows "Writing to the author opens soon", while the pages say "Anyone can raise one" and "correct it".
+4. Proposal page: "Answers the problem" names another title and opens record P-001, not the problem page; the old "Explorer:" row and the "Home ›" trail still sit under the strip; no link to the proposal's own repo (strip Code is the parent's).
+5. `/en/projects/` is still the old reader page: its rows open old overviews (`/en/wlf-overview/`, `/en/taiwan-digital-democracy/`), never a project home. Link 12 is not done.
+
+Seen, not counted: `/versions/` has no top bar; the Farsi case has no strip and English bar words; case "History · Source" open a new tab; 5 of 18 WLF and 35 platform commit links on Costs (and "Last change" on the WLF home) answer 404 until the push and mirrors run; home says 18 commits, Forgejo 13.
+
+**Fit to publish: PUBLISH AFTER FIXES.** Privacy: 0 identity hits in tracked and untracked files; no e-mail address. Every AI page I opened carries its "AI draft, not checked" line. Before `publish.sh`:
+- Defect 2: one total per project, or mark the head "without the last two sessions". Numbers that disagree must not be mirrored.
+- Defect 3: route `/say`, or change "Anyone can raise one" and "correct it" to say it opens soon.
+- Problem page: "this is the rule that made vTaiwan work" is a causal claim in AI text; the Taiwan case itself says vTaiwan was never binding. Write "the rule vTaiwan used".
+- `dev/shots/2026-12-11/D/d-guest-invite.png` shows an invite link of the test editor (:8230). Confirm it is dead or leave the shot out; 726 shots go public with this push (141 commits).
+- After publishing, check that the 40 commit links answer 200 (the mirror step may fail without stopping the script).
+Defects 1, 4, 5 can follow the publish; none shows a false fact.
