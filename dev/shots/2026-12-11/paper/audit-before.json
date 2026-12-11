@@ -1,0 +1,1256 @@
+{
+ "base": "https://ososcience.duckdns.org",
+ "tag": "before",
+ "chapters": {
+  "wlf-paper-1:m": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [],
+   "linkBadLocal": [
+    "#d-wlf-paper-1-sec:snap"
+   ],
+   "loaded": true,
+   "pageScrollWidth": 375,
+   "vw": 375,
+   "images": 0,
+   "tables": 0,
+   "maths": 0,
+   "linkBad": [
+    "#d-wlf-paper-1-sec:snap"
+   ],
+   "linkBadLocalCount": 1,
+   "citations": 13
+  },
+  "wlf-paper-2:m": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [],
+   "linkBadLocal": [],
+   "loaded": true,
+   "pageScrollWidth": 375,
+   "vw": 375,
+   "images": 0,
+   "tables": 0,
+   "maths": 0,
+   "linkBad": [],
+   "linkBadLocalCount": 0,
+   "citations": 90
+  },
+  "wlf-paper-3:m": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [],
+   "linkBadLocal": [],
+   "loaded": true,
+   "pageScrollWidth": 375,
+   "vw": 375,
+   "images": 0,
+   "tables": 0,
+   "maths": 0,
+   "linkBad": [],
+   "linkBadLocalCount": 0,
+   "citations": 45
+  },
+  "wlf-paper-4:m": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [
+    {
+     "i": 2,
+     "src": "/en/_app/img/users_before_mahsa_t-53dd35d24e930636b0686e0bb96526a3.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 3,
+     "src": "/en/_app/img/users_after_mahsa_tw-12eadd015c37bc1a163a54d221a124b7.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 4,
+     "src": "/en/_app/img/gtop_hashtags-608149ad70ccc16717e69df6c2b5df43.png",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    }
+   ],
+   "linkBadLocal": [],
+   "loaded": true,
+   "pageScrollWidth": 375,
+   "vw": 375,
+   "tablesScrollingInBox": 1,
+   "images": 5,
+   "tables": 1,
+   "maths": 0,
+   "linkBad": [],
+   "linkBadLocalCount": 0,
+   "citations": 3
+  },
+  "wlf-paper-5:m": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [
+    {
+     "i": 0,
+     "src": "/en/_app/img/community_unsupervis-b288e01d387948a992c64c7d3f79332d.jpeg",
+     "shown": 177,
+     "natural": 1907,
+     "ratio": 0.09
+    },
+    {
+     "i": 1,
+     "src": "/en/_app/img/affiliation_groups__-9ca8215d80f3c82eaff6987ebebec32c.png",
+     "shown": 257,
+     "natural": 1023,
+     "ratio": 0.25
+    },
+    {
+     "i": 2,
+     "src": "/en/_app/img/affiliation_groups__-8338ea729aeb4f2a56590c610d34031c.jpeg",
+     "shown": 321,
+     "natural": 2370,
+     "ratio": 0.14
+    },
+    {
+     "i": 3,
+     "src": "/en/_app/img/affiliation_groups__-18e2fd41ab2eee973e8a5fdf04ce719d.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 4,
+     "src": "/en/_app/img/percentage_affiliati-585aa8944545a3c8b573d2223334aa6b.jpeg",
+     "shown": 209,
+     "natural": 800,
+     "ratio": 0.26
+    },
+    {
+     "i": 5,
+     "src": "/en/_app/img/top__top_100_Islamic-6d2ac2e9074b4d7fb69be9eec17d32f3.png",
+     "shown": 321,
+     "natural": 1670,
+     "ratio": 0.19
+    },
+    {
+     "i": 6,
+     "src": "/en/_app/img/top__top_100_MEK-41cf8c0b9909dd564078d2e2c417ec54.png",
+     "shown": 321,
+     "natural": 1801,
+     "ratio": 0.18
+    },
+    {
+     "i": 7,
+     "src": "/en/_app/img/top__top_100_Monarch-5521ee43f1e720bb8b989dc181e0bb3b.png",
+     "shown": 321,
+     "natural": 1771,
+     "ratio": 0.18
+    },
+    {
+     "i": 8,
+     "src": "/en/_app/img/top__top_co_occurren-2de3017b3682b1c6c433b1ee6832ff26.png",
+     "shown": 321,
+     "natural": 1310,
+     "ratio": 0.25
+    },
+    {
+     "i": 9,
+     "src": "/en/_app/img/top__top_co_occurren-c694b1b4e36fec1734426b13222feff9.png",
+     "shown": 321,
+     "natural": 1293,
+     "ratio": 0.25
+    },
+    {
+     "i": 10,
+     "src": "/en/_app/img/top__top_co_occurren-2f049e0e118fdf7ba40d7f0358b5405a.png",
+     "shown": 321,
+     "natural": 1587,
+     "ratio": 0.2
+    },
+    {
+     "i": 11,
+     "src": "/en/_app/img/top__top_co_occurren-fd50a0256fb2517868e54e5fceafa8ee.png",
+     "shown": 321,
+     "natural": 1587,
+     "ratio": 0.2
+    },
+    {
+     "i": 12,
+     "src": "/en/_app/img/top__top_co_occurren-cf5864e4e16723080baee079daf5f363.png",
+     "shown": 321,
+     "natural": 1282,
+     "ratio": 0.25
+    },
+    {
+     "i": 13,
+     "src": "/en/_app/img/top__top_co_occurren-988cc3ff799dc56758524e7902db56e5.png",
+     "shown": 321,
+     "natural": 1274,
+     "ratio": 0.25
+    },
+    {
+     "i": 14,
+     "src": "/en/_app/img/ngrams__Unaffiliated-5fbcbcf301499cd1ef67365693eb0ec8.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 15,
+     "src": "/en/_app/img/ngrams__Monarchy_Bi--a9583bd4e1a3684e61cf57ceb33f1770.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 16,
+     "src": "/en/_app/img/ngrams__Islamic_Repu-6b10c7ecd3f7fa37cb82b6f2f111f8fd.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 17,
+     "src": "/en/_app/img/ngrams__Unaffiliated-008fcd1f27d5583d42db125a0536dc66.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 18,
+     "src": "/en/_app/img/ngrams__Monarchy_Tri-987af8a134ea1e581edc939effa7798d.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 19,
+     "src": "/en/_app/img/ngrams__Islamic_Repu-d0362d8f63c7b7c2d3aaff549f04132e.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 20,
+     "src": "/en/_app/img/ngrams__time__Unaffi-a5ab973688cd8423d7ea80aebc8137aa.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 21,
+     "src": "/en/_app/img/ngrams__time__Monarc-d9ee7e128bc71bcefe3b376cf68b7706.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 22,
+     "src": "/en/_app/img/ngrams__time__Islami-6b84c1560593d9248156f0a11e9d1da9.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 23,
+     "src": "/en/_app/img/ngrams__time__Unaffi-edcbab3c05d4a56aa2dd1b05fc70524c.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 24,
+     "src": "/en/_app/img/ngrams__time__Monarc-dd0d494180946b9bff2b72a4dc5ea988.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 25,
+     "src": "/en/_app/img/ngrams__time__Islami-3bd82ffc6db5021c0ec2e2f986ccd936.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 26,
+     "src": "/en/_app/img/ngrams__time__Unaffi-80cf7628eeef710b50894216e63c429a.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 27,
+     "src": "/en/_app/img/ngrams__time__Monarc-49444f0f90c9daab16dba56c5b5de889.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 28,
+     "src": "/en/_app/img/ngrams__time__Islami-d485502f1c028e1530c5305096ef794c.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 29,
+     "src": "/en/_app/img/ngrams__time__Unaffi-b1131c3736533c009380f6cce7e5e7db.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 30,
+     "src": "/en/_app/img/ngrams__time__Monarc-1f40bf41c393d397b18920edd2719936.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 31,
+     "src": "/en/_app/img/ngrams__time__Islami-bad0d208f33b746feea291b3a1a49e18.jpeg",
+     "shown": 321,
+     "natural": 3600,
+     "ratio": 0.09
+    },
+    {
+     "i": 32,
+     "src": "/en/_app/img/Unaffiliated_People_-3428f0d8ee428c04cecc4dc3d087b4a5.png",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    }
+   ],
+   "linkBadLocal": [],
+   "loaded": true,
+   "pageScrollWidth": 375,
+   "vw": 375,
+   "tablesScrollingInBox": 4,
+   "images": 33,
+   "tables": 4,
+   "maths": 2,
+   "linkBad": [],
+   "linkBadLocalCount": 0,
+   "citations": 33
+  },
+  "wlf-paper-6:m": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [
+    {
+     "i": 0,
+     "src": "/en/_app/img/ex_dataset__original-f183f5f4e92330e5134763ed9b0e91b9.png",
+     "shown": 321,
+     "natural": 1189,
+     "ratio": 0.27
+    },
+    {
+     "i": 1,
+     "src": "/en/_app/img/ex_dataset__original-be9666dc28d4e29d6ed8777a9d005909.png",
+     "shown": 321,
+     "natural": 1189,
+     "ratio": 0.27
+    },
+    {
+     "i": 2,
+     "src": "/en/_app/img/ex_dataset__original-7891b2b125b53fcd645053786ab01b3b.png",
+     "shown": 321,
+     "natural": 1189,
+     "ratio": 0.27
+    },
+    {
+     "i": 3,
+     "src": "/en/_app/img/ex_dataset__explain_-257956b5810589e3aab4f60b5292e418.png",
+     "shown": 321,
+     "natural": 1189,
+     "ratio": 0.27
+    },
+    {
+     "i": 4,
+     "src": "/en/_app/img/train_loss-cf9c8e38f6f874ca8fc9f381c4805cda.png",
+     "shown": 193,
+     "natural": 2528,
+     "ratio": 0.08
+    },
+    {
+     "i": 5,
+     "src": "/en/_app/img/ptc-13335bdc145b250272d233c1bea97d9d.png",
+     "shown": 321,
+     "natural": 1641,
+     "ratio": 0.2
+    }
+   ],
+   "linkBadLocal": [],
+   "loaded": true,
+   "pageScrollWidth": 375,
+   "vw": 375,
+   "images": 6,
+   "tables": 9,
+   "maths": 0,
+   "linkBad": [
+    "wlf-paper-5#sec-deadend"
+   ],
+   "linkBadLocalCount": 0,
+   "citations": 57
+  },
+  "wlf-paper-7:m": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [],
+   "linkBadLocal": [],
+   "loaded": true,
+   "pageScrollWidth": 375,
+   "vw": 375,
+   "images": 0,
+   "tables": 0,
+   "maths": 0,
+   "linkBad": [],
+   "linkBadLocalCount": 0,
+   "citations": 3
+  },
+  "wlf-paper-8:m": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [
+    {
+     "i": 0,
+     "src": "/en/_app/img/community_unsupervis-8a2e4892cc60e6bf03ab0a24c7a33020.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 1,
+     "src": "/en/_app/img/community_unsupervis-a67286f45817986fc13a7d1a6912554c.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 2,
+     "src": "/en/_app/img/community_unsupervis-b4aa85cd06c5cdef33261cc72e401c34.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 3,
+     "src": "/en/_app/img/community_unsupervis-d434aa19c1406d36056125c3f7cb00aa.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 4,
+     "src": "/en/_app/img/community_unsupervis-1ba7d9e85303d43a9cbb9cf1da917e71.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 5,
+     "src": "/en/_app/img/community_unsupervis-94a8fe2d4dae2b4a6a1059bafec09da8.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 6,
+     "src": "/en/_app/img/community_unsupervis-f4a542fa4c02d4bab67ed17661aaf123.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 7,
+     "src": "/en/_app/img/community_unsupervis-b89e635c6e1db1e0899ee73c597a2532.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 8,
+     "src": "/en/_app/img/community_unsupervis-6d81e544ff11e928f358442a45a91404.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 9,
+     "src": "/en/_app/img/community_unsupervis-b3da856ae613d05d1edab94741cd6242.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 10,
+     "src": "/en/_app/img/community_unsupervis-e493c9216ca65e45c73ebb671ed791a3.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 11,
+     "src": "/en/_app/img/community_unsupervis-50009c15a1312e5a35b50bc29cb6cad3.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 12,
+     "src": "/en/_app/img/community_unsupervis-98cab68af626b7c965bd7d52070617db.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 13,
+     "src": "/en/_app/img/community_unsupervis-9dd7203efd47b6929f5e323e072ff62d.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 14,
+     "src": "/en/_app/img/community_unsupervis-965419ede15753f40ad36b1c2b9c05ea.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 15,
+     "src": "/en/_app/img/community_unsupervis-245b236bb185ab4a9e1f8da816e07c55.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 16,
+     "src": "/en/_app/img/community_unsupervis-49b8c3e6fec88e3b2e8411436fad6da5.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 17,
+     "src": "/en/_app/img/community_unsupervis-bcf13ee0387f4e3d81aa6eab22e2ecb9.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 18,
+     "src": "/en/_app/img/community_unsupervis-e3620f1e49576d9d3b2b4183c09ac27c.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 19,
+     "src": "/en/_app/img/community_unsupervis-4e78952c201ad9e252c631582a44512a.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 20,
+     "src": "/en/_app/img/community_unsupervis-c27e54e631f8d1e324e3fb7dee9719c4.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 21,
+     "src": "/en/_app/img/community_unsupervis-724220af3d20d03e368ed4199f1c7f1e.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 22,
+     "src": "/en/_app/img/community_unsupervis-e7db141ce6fc7cb36ac459d5e42ad41b.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 23,
+     "src": "/en/_app/img/community_unsupervis-5faf8974f1e70cac828c35491b94a8ba.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 24,
+     "src": "/en/_app/img/community_unsupervis-c079fcf739f037fd5995f8e5d8b27f26.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 25,
+     "src": "/en/_app/img/community_unsupervis-79dea279770f94b664def439de35b0c8.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 26,
+     "src": "/en/_app/img/community_unsupervis-a515d76ca7faab062e89a540caa2a623.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 27,
+     "src": "/en/_app/img/community_unsupervis-e667d3bd8c9d1dee5bae86dca406b586.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 28,
+     "src": "/en/_app/img/community_unsupervis-8590c61dac769393904b766562d74aaf.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 29,
+     "src": "/en/_app/img/community_unsupervis-42c1376b05c8da2919003194b08521c3.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 30,
+     "src": "/en/_app/img/community_unsupervis-21635a404327d5c0f567d268ef52faaa.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 31,
+     "src": "/en/_app/img/community_unsupervis-4e1f1fa2f315fedfe912dc12537c9fc8.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 32,
+     "src": "/en/_app/img/community_unsupervis-9fc088bbadbfbe54484f2a9bc15d5ca0.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 33,
+     "src": "/en/_app/img/community_unsupervis-5d1f229eefae8000b3def10f0b5811b8.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 34,
+     "src": "/en/_app/img/community_unsupervis-05d6dd90b4f9bff7fa7c6881f1c69e2d.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 35,
+     "src": "/en/_app/img/community_unsupervis-1fa8ec8429fc0491777b1d62ca45d4de.jpeg",
+     "shown": 321,
+     "natural": 1000,
+     "ratio": 0.32
+    },
+    {
+     "i": 36,
+     "src": "/en/_app/img/affiliation_groups__-e106f11006ae9a882090da1f7f45d975.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 37,
+     "src": "/en/_app/img/affiliation_groups__-be2caf68bb7cfa3d61f6aae99d51152d.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 38,
+     "src": "/en/_app/img/affiliation_groups__-0f4e855a2bff34352ae487a641b2a99b.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 39,
+     "src": "/en/_app/img/affiliation_groups__-b020ea0c480e9b28bdf3a42c3f43cc85.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 40,
+     "src": "/en/_app/img/affiliation_groups__-6a32369496fb2a743934b98fe9608d32.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 41,
+     "src": "/en/_app/img/affiliation_groups__-0e462564282e5622f7d0aa47b9b76301.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 42,
+     "src": "/en/_app/img/affiliation_groups__-3bf876af7c4cb79aa1fd8eb4315ece54.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 43,
+     "src": "/en/_app/img/affiliation_groups__-c8ca8789badbac3aa54ef81f0bca6cf0.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 44,
+     "src": "/en/_app/img/affiliation_groups__-9daa832677d92d93f8ef4f8c02b37d17.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 45,
+     "src": "/en/_app/img/affiliation_groups__-951fe60d7340bddbe869a123f443775f.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 46,
+     "src": "/en/_app/img/affiliation_groups__-0d50e8dc07a053062d2900aa32a8285a.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 47,
+     "src": "/en/_app/img/affiliation_groups__-f6c2cb909cb98e778bb61f25d175241a.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 48,
+     "src": "/en/_app/img/affiliation_groups__-24254370b46c201d7e5d0617a8b08420.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 49,
+     "src": "/en/_app/img/affiliation_groups__-2b537e4cce6d7e824468080fe127fde4.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 50,
+     "src": "/en/_app/img/affiliation_groups__-402cf8847f268592a26c0298e39301d7.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    },
+    {
+     "i": 51,
+     "src": "/en/_app/img/affiliation_groups__-aa116b6fd6936611ae7437ad0b0d2285.jpeg",
+     "shown": 321,
+     "natural": 3000,
+     "ratio": 0.11
+    }
+   ],
+   "linkBadLocal": [
+    "#d-wlf-paper-8-sec:snap"
+   ],
+   "loaded": true,
+   "pageScrollWidth": 375,
+   "vw": 375,
+   "tablesScrollingInBox": 7,
+   "images": 52,
+   "tables": 7,
+   "maths": 0,
+   "linkBad": [
+    "#d-wlf-paper-8-sec:snap"
+   ],
+   "linkBadLocalCount": 1,
+   "citations": 0
+  },
+  "wlf-paper-1:d": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [],
+   "linkBadLocal": [
+    "#d-wlf-paper-1-sec:snap"
+   ],
+   "loaded": true,
+   "pageScrollWidth": 1366,
+   "vw": 1366,
+   "images": 0,
+   "tables": 0,
+   "maths": 0,
+   "linkBad": [
+    "#d-wlf-paper-1-sec:snap"
+   ],
+   "linkBadLocalCount": 1,
+   "citations": 13
+  },
+  "wlf-paper-2:d": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [],
+   "linkBadLocal": [],
+   "loaded": true,
+   "pageScrollWidth": 1366,
+   "vw": 1366,
+   "images": 0,
+   "tables": 0,
+   "maths": 0,
+   "linkBad": [],
+   "linkBadLocalCount": 0,
+   "citations": 90
+  },
+  "wlf-paper-3:d": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [],
+   "linkBadLocal": [],
+   "loaded": true,
+   "pageScrollWidth": 1366,
+   "vw": 1366,
+   "images": 0,
+   "tables": 0,
+   "maths": 0,
+   "linkBad": [],
+   "linkBadLocalCount": 0,
+   "citations": 45
+  },
+  "wlf-paper-4:d": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [
+    {
+     "i": 4,
+     "src": "/en/_app/img/gtop_hashtags-608149ad70ccc16717e69df6c2b5df43.png",
+     "shown": 900,
+     "natural": 3600,
+     "ratio": 0.25
+    }
+   ],
+   "linkBadLocal": [],
+   "loaded": true,
+   "pageScrollWidth": 1366,
+   "vw": 1366,
+   "images": 5,
+   "tables": 1,
+   "maths": 0,
+   "linkBad": [],
+   "linkBadLocalCount": 0,
+   "citations": 3
+  },
+  "wlf-paper-5:d": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [
+    {
+     "i": 0,
+     "src": "/en/_app/img/community_unsupervis-b288e01d387948a992c64c7d3f79332d.jpeg",
+     "shown": 583,
+     "natural": 1907,
+     "ratio": 0.31
+    },
+    {
+     "i": 2,
+     "src": "/en/_app/img/affiliation_groups__-8338ea729aeb4f2a56590c610d34031c.jpeg",
+     "shown": 900,
+     "natural": 2370,
+     "ratio": 0.38
+    },
+    {
+     "i": 3,
+     "src": "/en/_app/img/affiliation_groups__-18e2fd41ab2eee973e8a5fdf04ce719d.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 14,
+     "src": "/en/_app/img/ngrams__Unaffiliated-5fbcbcf301499cd1ef67365693eb0ec8.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 15,
+     "src": "/en/_app/img/ngrams__Monarchy_Bi--a9583bd4e1a3684e61cf57ceb33f1770.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 16,
+     "src": "/en/_app/img/ngrams__Islamic_Repu-6b10c7ecd3f7fa37cb82b6f2f111f8fd.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 17,
+     "src": "/en/_app/img/ngrams__Unaffiliated-008fcd1f27d5583d42db125a0536dc66.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 18,
+     "src": "/en/_app/img/ngrams__Monarchy_Tri-987af8a134ea1e581edc939effa7798d.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 19,
+     "src": "/en/_app/img/ngrams__Islamic_Repu-d0362d8f63c7b7c2d3aaff549f04132e.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 20,
+     "src": "/en/_app/img/ngrams__time__Unaffi-a5ab973688cd8423d7ea80aebc8137aa.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 21,
+     "src": "/en/_app/img/ngrams__time__Monarc-d9ee7e128bc71bcefe3b376cf68b7706.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 22,
+     "src": "/en/_app/img/ngrams__time__Islami-6b84c1560593d9248156f0a11e9d1da9.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 23,
+     "src": "/en/_app/img/ngrams__time__Unaffi-edcbab3c05d4a56aa2dd1b05fc70524c.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 24,
+     "src": "/en/_app/img/ngrams__time__Monarc-dd0d494180946b9bff2b72a4dc5ea988.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 25,
+     "src": "/en/_app/img/ngrams__time__Islami-3bd82ffc6db5021c0ec2e2f986ccd936.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 26,
+     "src": "/en/_app/img/ngrams__time__Unaffi-80cf7628eeef710b50894216e63c429a.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 27,
+     "src": "/en/_app/img/ngrams__time__Monarc-49444f0f90c9daab16dba56c5b5de889.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 28,
+     "src": "/en/_app/img/ngrams__time__Islami-d485502f1c028e1530c5305096ef794c.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 29,
+     "src": "/en/_app/img/ngrams__time__Unaffi-b1131c3736533c009380f6cce7e5e7db.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 30,
+     "src": "/en/_app/img/ngrams__time__Monarc-1f40bf41c393d397b18920edd2719936.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 31,
+     "src": "/en/_app/img/ngrams__time__Islami-bad0d208f33b746feea291b3a1a49e18.jpeg",
+     "shown": 1060,
+     "natural": 3600,
+     "ratio": 0.29
+    },
+    {
+     "i": 32,
+     "src": "/en/_app/img/Unaffiliated_People_-3428f0d8ee428c04cecc4dc3d087b4a5.png",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    }
+   ],
+   "linkBadLocal": [],
+   "loaded": true,
+   "pageScrollWidth": 1366,
+   "vw": 1366,
+   "images": 33,
+   "tables": 4,
+   "maths": 2,
+   "linkBad": [],
+   "linkBadLocalCount": 0,
+   "citations": 33
+  },
+  "wlf-paper-6:d": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [
+    {
+     "i": 4,
+     "src": "/en/_app/img/train_loss-cf9c8e38f6f874ca8fc9f381c4805cda.png",
+     "shown": 636,
+     "natural": 2528,
+     "ratio": 0.25
+    }
+   ],
+   "linkBadLocal": [],
+   "loaded": true,
+   "pageScrollWidth": 1366,
+   "vw": 1366,
+   "images": 6,
+   "tables": 9,
+   "maths": 0,
+   "linkBad": [
+    "wlf-paper-5#sec-deadend"
+   ],
+   "linkBadLocalCount": 0,
+   "citations": 57
+  },
+  "wlf-paper-7:d": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [],
+   "linkBadLocal": [],
+   "loaded": true,
+   "pageScrollWidth": 1366,
+   "vw": 1366,
+   "images": 0,
+   "tables": 0,
+   "maths": 0,
+   "linkBad": [],
+   "linkBadLocalCount": 0,
+   "citations": 3
+  },
+  "wlf-paper-8:d": {
+   "sideways": 0,
+   "tableWide": [],
+   "mathWide": [],
+   "figBroken": [],
+   "figSmall": [
+    {
+     "i": 36,
+     "src": "/en/_app/img/affiliation_groups__-e106f11006ae9a882090da1f7f45d975.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 37,
+     "src": "/en/_app/img/affiliation_groups__-be2caf68bb7cfa3d61f6aae99d51152d.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 38,
+     "src": "/en/_app/img/affiliation_groups__-0f4e855a2bff34352ae487a641b2a99b.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 39,
+     "src": "/en/_app/img/affiliation_groups__-b020ea0c480e9b28bdf3a42c3f43cc85.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 40,
+     "src": "/en/_app/img/affiliation_groups__-6a32369496fb2a743934b98fe9608d32.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 41,
+     "src": "/en/_app/img/affiliation_groups__-0e462564282e5622f7d0aa47b9b76301.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 42,
+     "src": "/en/_app/img/affiliation_groups__-3bf876af7c4cb79aa1fd8eb4315ece54.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 43,
+     "src": "/en/_app/img/affiliation_groups__-c8ca8789badbac3aa54ef81f0bca6cf0.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 44,
+     "src": "/en/_app/img/affiliation_groups__-9daa832677d92d93f8ef4f8c02b37d17.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 45,
+     "src": "/en/_app/img/affiliation_groups__-951fe60d7340bddbe869a123f443775f.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 46,
+     "src": "/en/_app/img/affiliation_groups__-0d50e8dc07a053062d2900aa32a8285a.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 47,
+     "src": "/en/_app/img/affiliation_groups__-f6c2cb909cb98e778bb61f25d175241a.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 48,
+     "src": "/en/_app/img/affiliation_groups__-24254370b46c201d7e5d0617a8b08420.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 49,
+     "src": "/en/_app/img/affiliation_groups__-2b537e4cce6d7e824468080fe127fde4.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 50,
+     "src": "/en/_app/img/affiliation_groups__-402cf8847f268592a26c0298e39301d7.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    },
+    {
+     "i": 51,
+     "src": "/en/_app/img/affiliation_groups__-aa116b6fd6936611ae7437ad0b0d2285.jpeg",
+     "shown": 900,
+     "natural": 3000,
+     "ratio": 0.3
+    }
+   ],
+   "linkBadLocal": [
+    "#d-wlf-paper-8-sec:snap"
+   ],
+   "loaded": true,
+   "pageScrollWidth": 1366,
+   "vw": 1366,
+   "images": 52,
+   "tables": 7,
+   "maths": 0,
+   "linkBad": [
+    "#d-wlf-paper-8-sec:snap"
+   ],
+   "linkBadLocalCount": 1,
+   "citations": 0
+  }
+ },
+ "totals": {
+  "sideways": 0,
+  "tableWide": 0,
+  "mathWide": 0,
+  "figBroken": 0,
+  "figSmall": 134,
+  "linkBad": 5,
+  "notLoaded": 0
+ }
+}

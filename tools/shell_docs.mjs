@@ -97,13 +97,13 @@ function build(slug, id) {
   const ids = new Set(); prep(j.mdast, id, ids);
   const ctx = { lang: 'en', cited: new Set(), footRefs: new Set(), footDefs: [], tableLabel: 'Table' };
   const top = flatten(j.mdast);
-  const intro = [], secs = []; let cur = null, h1 = true, chars = 0;
+  const intro = [], secs = []; let cur = null, h1 = true, chars = 0, seenH1 = false;
   for (const n of top) {
     if (n.type === 'comment' && /provenance-footer/.test(n.value || '')) break_ = true;
     if (typeof break_ !== 'undefined' && break_ && n.type !== 'footnoteDefinition') continue;
-    if (n.type === 'heading' && n.depth === 1) continue;
+    if (n.type === 'heading' && n.depth === 1 && !seenH1) { seenH1 = true; continue; }   // the first h1 is the chapter title; a later h1 (chapter 5 "Deadends") is a section, as in the source
     if (n.type === 'paragraph' && /^Draft based on a 2023/.test(textOf(n))) continue;
-    if (n.type === 'heading' && n.depth === 2) { cur = { h: n, body: [] }; secs.push(cur); continue; }
+    if (n.type === 'heading' && (n.depth === 2 || n.depth === 1)) { cur = { h: n, body: [] }; secs.push(cur); continue; }
     (cur ? cur.body : intro).push(n);
   }
   var break_; // eslint-disable-line
@@ -133,6 +133,9 @@ function build(slug, id) {
     .replace(/ href="#([^"]+)"/g, (_, x) => ` href="#${P}${x}" data-local="1"`)
     .replace(/ href="x-col:([^:"]+):([^"]*)"/g, (_, c, a) => ` href="#/osos/${c}" data-col="${c}" data-anchor="${esc(a)}"`)
     .replace(/<th( |>)/g, '<th scope="col"$1');
+  // a same-page link whose target does not exist (e.g. the label sec:snap is not defined in the paper) becomes plain text, not a dead link; the wording is unchanged
+  const have = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  html = html.replace(/<a(?: class="[^"]*")? href="#([^"]+)" data-local="1">([\s\S]*?)<\/a>/g, (m, x, t) => (have.has(x) ? m : (stats.deadLocal = (stats.deadLocal || 0) + 1, t)));
   html = numberParagraphs(html, id);
   fs.writeFileSync(path.join(APP, 'doc', id + '.html'), html);
   TITLES[id] = (j.frontmatter && j.frontmatter.title) || id;
