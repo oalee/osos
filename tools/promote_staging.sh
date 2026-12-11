@@ -24,6 +24,8 @@ echo "promote: copying staging ($(cat "$STAGE/.build-ok")) to releases/$NAME"
 mkdir "$REL"
 cp -a "$STAGE/html" "$REL/html"
 cp -a "$STAGE/variants" "$REL/variants"
+# invited-replies pages stay on the preview until site/chipin.yml says live: true (plan 2026-12-11 questions 1 and 3)
+if ! grep -qE '^live: *true' "$ROOT/site/chipin.yml" 2>/dev/null; then rm -rf "$REL/html/en/field" "$REL/html/en/record" "$REL/html/en/_app/chipin.js" "$REL/html/en/_app/chipin.css"; fi
 
 # snapshot of exactly what goes live (+ version bar, /versions/ page and osos-versions.json inside the release)
 "$ROOT/tools/snapshot.sh" "$REL/html"
