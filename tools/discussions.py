@@ -26,6 +26,8 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = "site/map/discussions.yml"
 LOG = "provenance/direction.md"
+OMITTED = "[private, omitted]"
+NEAR, NEAR_GAP = 0.85, 0.2          # a corrected quote is tied to a log message only when one message holds it and no other comes close
 STAGES = ("said", "challenged", "decided", "recorded")
 STAGE_OF = {"message": "said", "quote": "said", "prompt": "said", "private": "said", "challenge": "challenged", "tried": "challenged",
             "comment": "challenged", "change": "decided", "decision": "decided", "commit": "recorded"}
@@ -66,6 +68,8 @@ def log_messages():
     out = {}
     for m in re.finditer(r"^\*\*(%s)\*\*\n\n((?:>.*\n?)+)" % TS, read(LOG), re.M):
         said = "\n".join(l[1:].strip() for l in m.group(2).strip().split("\n")).strip()
+        if said == OMITTED:                                # left out of the public log: no words, the step stays locked
+            continue
         out[m.group(1)] = (out[m.group(1)] + "\n" + said) if m.group(1) in out else said        # two messages in one second
     return out
 
@@ -78,8 +82,15 @@ def match(quote, text):
         return "differs"
     if all(p in t for p in parts):
         return "exact"
-    kept = sum(sum(b.size for b in difflib.SequenceMatcher(None, p, t, autojunk=False).get_matching_blocks() if b.size >= 3) for p in parts)
-    return "edited" if kept >= 0.75 * sum(len(p) for p in parts) else "differs"
+    return "edited" if kept(quote, text) >= 0.75 else "differs"
+
+
+def kept(quote, text):
+    """share of the quote's letters found in the message, in runs of three or more"""
+    t = norm(text)
+    parts = [norm(p) for p in re.split(r"\.\.\.|…", quote) if norm(p)]
+    n = sum(sum(b.size for p in parts for b in difflib.SequenceMatcher(None, p, t, autojunk=False).get_matching_blocks() if b.size >= 3) for _ in (0,))
+    return n / max(1, sum(len(p) for p in parts))
 
 
 def sections():
@@ -171,13 +182,17 @@ class Trail:
             if norm(q) in quoted:
                 continue
             quoted.add(norm(q))
-            hit = next((ts for ts, full in self.log.items() if match(q, full) == "exact"), None)
+            hit, how = next((ts for ts, full in self.log.items() if match(q, full) == "exact"), None), "exact"
+            if not hit:                                    # the record corrected the spelling: the one message that clearly holds these words
+                near = sorted(((kept(q, full), ts) for ts, full in self.log.items()), reverse=True)[:2]
+                if near and near[0][0] >= NEAR and (len(near) < 2 or near[0][0] - near[1][0] >= NEAR_GAP):
+                    hit, how = near[0][1], "edited"
             if hit and hit in seen_ts:
                 continue
             st = {"type": "message" if hit else "quote", "at": hit or head["date"], "by": "author", "quote": q,
                   "source": {"kind": "log", "file": LOG, "at": hit} if hit else {"kind": "record", "file": "site/decisions.md", "record": ref}}
             if hit:
-                seen_ts.add(hit); st["said_in_full"] = self.log[hit]; st["quote_matches_log"] = "exact"; st["found_by"] = "search of the log (the record gives no time)"
+                seen_ts.add(hit); st["said_in_full"] = self.log[hit]; st["quote_matches_log"] = how; st["found_by"] = "search of the log (the record gives no time)"
             else:
                 st["quote_matches_log"] = "not in log"
             steps.append(st)
@@ -191,7 +206,7 @@ class Trail:
         private_days = set(re.findall(r"author's instructions of (\d{4}-\d\d-\d\d)", sec))
         log_days = {ts[:10] for ts in self.log}
         for day in sorted(private_days):
-            if "not yet in the" in sec or day not in log_days or not any(s["type"] == "message" and s["at"][:10] == day for s in steps):
+            if day not in log_days or not any(s["type"] == "message" and s["at"][:10] == day for s in steps):
                 steps.append({"type": "private", "at": day, "by": "author", "source": {"kind": "private-chat"}, "consent": "pending",
                               "note": "The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt."})
 

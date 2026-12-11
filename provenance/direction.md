@@ -1,6 +1,6 @@
 # Human direction log
 
-Every instruction the project author gave to the AI coordinator while building OSOS, verbatim and in order (typos kept), except redactions of personal names and private links. Messages from the earlier planning conversations on claude.ai, before this build session, are summarised in [initial-plan.md](initial-plan.md).
+Every instruction the project author gave to the AI coordinator while building OSOS, verbatim and in order (typos kept), except redactions of personal names and private links. A message that is about the author's private life, or that is a political statement naming its targets, is left out whole: its time stays, with "[private, omitted]" in place of the words. Messages from the earlier planning conversations on claude.ai, before this build session, are summarised in [initial-plan.md](initial-plan.md).
 
 **2026-12-09T12:27:09**
 
@@ -450,3 +450,334 @@ Every instruction the project author gave to the AI coordinator while building O
 
 > maybe it makes sense to have the myst as like the documentation platform? maybe it also needs to get connected (the software dev part and maybe idea dev to soemthing like jira? well for collaborative working something like that is needed no?)
 
+**2026-12-10T06:40:31**
+
+> but still the platform idea is that first it explaind itself....... OSPEN SOURE OPEN SDINCE aha
+
+**2026-12-10T17:03:59**
+
+> so ideally this is accessible for all, given all their preferences, and what works for them, like for techies that like overleaf, an overleaf like UI, for social scienities, google docs like? not necessarily limited to those but maybe we can start with those? all platforms are connected to the same data yk git version controlled everything open. ALso starting with basics what is science doesnt makes sense. In like explaining an idea, if u want more details it goes over there! the MAP, well, this is too much and not good anymore, it was better when nothing was there that it showed what the site had (So that detailed kinda worked) but this  doesnt, the overall overview view is not good. I still cannot openb a fucking project!! werent u sopposed to make it? why did u stop???
+
+**2026-12-10T17:11:43**
+
+> liek hard coded steps are horrible overnight even wrong, i want u to work all overnight and dont stop, Use fable to decide if in doubt, make more options and od more options to try, but make sure everything is version controlled (even the platform itself, i should be able to easily change the version to see previous versions, not just the text the whole patform, ideally, changes of ui, algo, stuff) why r U lyinh the UX is terrible. UGHHHH what did i say
+
+**2026-12-10T17:15:16**
+
+> system architecture of the platform itself then tech, yk, multiple layers and things, what did i say, there is like multipel platforms
+
+**2026-12-10T17:17:04**
+
+> bruh the ask me ui is terrible. Like I said this is the exploration, reaserch & dev phase, so i want u to try different things to reach our goal and give me more options, instead of getting stuck on some decsiions paralesis
+
+**2026-12-10T17:18:12**
+
+> architecture is now better but why can i not open em from there?
+
+**2026-12-10T17:25:23**
+
+> [private, omitted]
+
+**2026-12-10T17:26:28**
+
+> in the architecture map of of dev dashboards, i want to be able to open different view sand pages and also, results of tickets and researches like comparison or whatever
+
+**2026-12-10T17:28:31**
+
+> [private, omitted]
+
+**2026-12-10T17:29:28**
+
+> never let ur work to be bclock by such questions u have a lot
+
+**2026-12-10T17:29:59**
+
+> yes Q and A i want to be able to see what u selected maybe change
+
+**2026-12-10T17:30:58**
+
+> dashboard is down.... look think of the complex UX stories, does this UI do that?
+
+**2026-12-10T17:32:27**
+
+> the map we have is good probably for the project or the idea itself to show the connection, like the platform itself shows at middle of things maybe and u can go in deetails? its not a liek scientific hsitory progression map (THAT UX is not this)
+
+**2026-12-10T17:35:05**
+
+> where is the AI Pipeline for video educational (with voice) project?
+
+**2026-12-10T17:38:25**
+
+> funding now is cloud the 140euro model max or whatever
+
+**2026-12-10T17:38:49**
+
+> cost estimate alsop in token and then total cost tokens
+
+**2026-12-10T17:49:11**
+
+> the idea is task every thing is measured (meseramenitos :D) so finances is transparent, it cost for me, the token cost (covered by subecription etc)
+
+**2026-12-10T20:26:00**
+
+> each project has a repo you know? each project should be mirrored in git for version control and transparency, so the other sub projects become projects
+
+**2026-12-10T20:31:02**
+
+> the use this doesnt makes sense, i want to compare diffrent, so i migvht misclick but now i cannot go back
+
+**2026-12-10T20:33:16**
+
+> language switch crashed is a technical problem, not a Problem about the idea, impl tech problem, code problem, code problems no,
+
+**2026-12-10T20:39:04**
+
+> i mean als odont do stupid exploration, like ofc video generation, karaoke doesnt makes sense. But for videos, resarch for farsi to and do tests
+
+**2026-12-10T20:42:25**
+
+> reserach about the vtaiwan 4 step process, kinda try to bring that here to the system (explore). ALso research the taiwan's processes (during covid) and now, what are the processes. Taiwan also needs a big case study project and lots of this subprojects.
+
+**2026-12-10T20:45:29**
+
+> for really dumb tasks, that haiku can do, use haiku. also why something is live but no screenshots? those should be easy tasks, even haiku can do it
+
+**2026-12-10T20:52:30**
+
+> core experience very weak
+
+**2026-12-11T07:58:42**
+
+> i answered but naswer doesnt looks like it changes the card in decisions. Also, Dec 12 our tokens reset, so MAX USE token bfor our goals and stuff, dont stup!
+
+**2026-12-11T08:03:22**
+
+> also like we wanted mutliple versions of the text, so non tech too, layman, etc. simulate user creation with guest users for now (Random name). So in the collaborative writing platform, everyone getrs a randomized name for double blidness, until the paper is published in a publication publicly. The paper changes later, that was my thesis, it needs transformation, but later stage, for now, maybe just make it in the style we want (explaiantion) of thesis paper come later. for testing video generation and the feature of explanations, do farsi tooo (localization project, case farsi)
+
+**2026-12-11T08:04:31**
+
+> [private, omitted]
+
+**2026-12-11T08:06:58**
+
+> also sicen we habe fable, we can use it to analyse the vision, what the project is, that are the goals, problems, compelexities, what UX, what the platfor shoudl look like and etc and manage the subagents better, the plans, etc
+
+**2026-12-11T08:08:56**
+
+> fable on planning and architecture and supervision, UX stuff
+
+**2026-12-11T08:23:05**
+
+> take a few copies, and for rest build on demand
+
+**2026-12-11T14:54:37**
+
+> continue the OSOS project
+
+**2026-12-11T15:02:07**
+
+> where can i see verything and check em? like i want to see project proposal pages, video pipeline project and the test etc
+
+**2026-12-11T15:05:57**
+
+> like i liked the screnshoted exploration page showed comparison and etc
+
+**2026-12-11T15:09:58**
+
+> well image the user experience, what if they have 1 minute or 30s, so first only idea, then more in depth and in depth so multiple videos that each goes more in depth and leves of difficulty, starting wit hsimples possible for everyone even a child or grandma kinda
+
+**2026-12-11T15:11:05**
+
+> where is the project for aducational video generation pipeline ???? a subproject is farsi, that needs to have like a repo
+
+**2026-12-11T15:12:42**
+
+> better with like links to the platform in landing, like open source -> git, etc
+
+**2026-12-11T15:12:52**
+
+> also maybe pltos here would be nice
+
+**2026-12-11T15:13:17**
+
+> kind visualize em well
+
+**2026-12-11T15:13:50**
+
+> priotize video pipeline farsi
+
+**2026-12-11T15:14:48**
+
+> so that project has delivberable, now i can test the deliverables, and approve it and its done like that
+
+**2026-12-11T15:16:19**
+
+> thats a feature of the platform, like if someone makes a propsal, someone funds it the nthey deliver needs to be verifeid etc and maybe changes requested, and always there could be the consutation process etc
+
+**2026-12-11T15:19:20**
+
+> also is a requirement of open science so addresses that and education and then indirectly propganda etc
+
+**2026-12-11T15:19:53**
+
+> i see no video...
+
+**2026-12-11T15:21:08**
+
+> u dont even ened screenshoting its in the code to that this is not scalable or good UX
+
+**2026-12-11T15:22:54**
+
+> also landing bage, maybve we can instead of sciecne open scien open source and then open source open sicen (that is how the ideas connected and in future when in depth we explain OSOS we need to in depth expain those) maybe landing page should explain the open source open sicne and the schools of thoughs defined i the ppaer nad how we provie id linked to features and platforms
+
+**2026-12-11T15:23:19**
+
+> so impl the project features, such that i can check the video generation pipeline farsi project
+
+**2026-12-11T15:23:33**
+
+> so farsi is a subproject of the educational video generation pipeline
+
+**2026-12-11T15:24:20**
+
+> keep ai, look non blocking desciosn should be done auto
+
+**2026-12-11T15:31:28**
+
+> why  u dont update landing page?
+
+**2026-12-11T15:32:45**
+
+> so also impl the project of increasing levels of depth and difficulty so u can in landing page slick on more in depth and see more the videos and latest also linked to paper itself and technical stuff
+
+**2026-12-11T15:44:01**
+
+> proper UX always bruh
+
+**2026-12-11T17:08:54**
+
+> so you'redoing too much biased on my prompt, i can be wrong too, and sometimes, it makes sense to critizie, for example, well the vision is that sciences becomes open, maening accessible, meaning anyone no matter their level can learn any subject. imagine the topic science, it could be viewed cronoligically with videos (connected to content, science), that how this started, first scientific theories that we know, and like expand into different branches (psychology, history sociology), and each branch also has its chronological tree, and at the end of branches, is the latest scientific knowelge, or experiments, and tis showed when somethng pas proposed but denied and later accepted etc. But for the educational videos u already did resaerach before, and found better visualizatoin, use fable, to make good educational video. But the critisim is the vision si too big, it wants to bring all huyman knowledge here, and acessiblity for all languages, all leves, costumized for each person. That is not feasible given current constraints at the moment, so a layman's video, makes most sense, and perhaps 2, a layman, a detailed (academic presentation). Animations, stories, how do we educatione visually best? well we need to connect our methology with the latest scientific knowledge and research, so like then education data base needs to be filled more so the decisions become best on science (acknolging limitatoins). Another story way of seeing is like propaganda, imagine all videos togther would give u 1 hour documation, or 2, or 10 (each add, so u can first 1h watch then 2h then the rest episdoes, each episode goes into more depth). this are just ideas so save them as ideas, like proaganda topic can become for example first explaianing, the definion what it iz, different definitons, and first instances in histor and what accoutns as propaganda nad how it works (specially how it works, that the story of bernays frued's nephew that brough psychology into propganda, and how propaganda taops in cognitive erros of humans (fallacies) and work on uncounsel level, unless that person practices critical thinking (so then now connects and should explain critical thinking). SO maybe UX is that u want to learn thix, it loads prequestives and gives u prequesives + the subject
+
+**2026-12-11T17:11:04**
+
+> the idea of being based on science though, should be adhered, logically, so we need to add papers and humnn nknoldege about education and its science and best methods, so we do need to create a science base, that is kinda like wiki, but more scientic, hmm, we can imagine wiki but there is expert level vs layman so 2 versions of the topic, that is one UX and UI of the platform, one dimention
+
+**2026-12-11T17:11:24**
+
+> so first we need to explai nthe platform and idea best
+
+**2026-12-11T17:14:06**
+
+> then also explore, how can i now share this, to another person, so they can give me also ideas, comments, suggestions? like on creation of ideas itself, the disccions i am having, other people can also chip in the discisson, bring ideas, identifiy problems, good critisicm and correction is the base. So now imagin this UX too, to someone that knows about digital democracy, has tech knowledge, or someone that is a pyscholoist, and has pyschologyh knowledge, can come and if they find decisn problems, or problems, or ideas, than share, and ofc, they should be able to see like my ideas, what was explored, what was rejected. But also, humanly possible to navigate (not 100000x clutter), so easy to chip in and get into platform
+
+**2026-12-11T17:14:41**
+
+> do u thiunk 30s is enough?! be critical, fable, do constructive critisim on plan, archietecture, idea, everything
+
+**2026-12-11T17:15:33**
+
+> so those would be social media post artifact types and should be multiple :D so IG/TikTok, we want like UTube?
+
+**2026-12-11T17:19:12**
+
+> idk if 75s is enough. base your decision on scientif method,s knowledge, research. (One big project, is building the human knoweldge tree in here, so add to the projects, and its in progress, and i am funder (so projects have ehis attributes and features), This hsould be added to projects in the platform you know, its a project, so nbeed proposal, motivatoin, A PROPER PROPOSAL scientific (BUT then so its in the platform and video etc, but that dont do just know, make a proposal in the project that it can eb done but pause if i pay the cost it gets  going, and now i am paying em with my time and money. but start the knoweldge db tree project for educational sciences and openscience
+
+**2026-12-11T17:20:40**
+
+> so where can i like in the platform start the project? Now for sake of efficieny just start, but that is a feature of the platform (do make feature lists! user flows, user stories)
+
+**2026-12-11T17:23:48**
+
+> dude start with osos platform not the paper, so the educational video in the project, one requriement is that it is generated from spicifc text that is in teh platform, that I can or others propose changes (So i should be able to compeltely write the script word by word. ALso in the osos video its stupid that u tell about the project!!!!!!! U shoiuld tell about ope nscience, transparency, collaborative, education, the measurement etc..... its so bad. yaeh i dont think thats enough to even a layman, it needs longer
+
+**2026-12-11T17:26:12**
+
+> tree only starts with branching towards educational science specific video and open science. not full projects, so the project is kinda payed a little (not full so i can start with a few samples and pay for that subproject, so u can in a project make subproject etc)
+
+**2026-12-11T17:27:05**
+
+> thats token cost (but covered) so total cost 140 perMonth plus my time
+
+**2026-12-11T17:52:14**
+
+> [private, omitted]
+
+**2026-12-11T17:53:02**
+
+> [private, omitted]
+
+**2026-12-11T17:53:20**
+
+> it has problems, and perhaps solutions for those problems, that can be explored
+
+**2026-12-11T17:56:25**
+
+> [private, omitted]
+
+**2026-12-11T18:00:25**
+
+> no myst is not good to see my ideas, dude i neew and everytone need to have a profile, (shared accors platforms we have, connected to same content like git or the overleaf or the docs or the idea bank/box), so they can see my idea about different things, and go in depth, like in the platform, or other ieads connected to science civic tech etc digita ldemocracy, also she can add her ideas to the platforms, projects, probosals, and we can discuss somewhere, maybe mastadon instance or forum (or both but for different usages, yes). So platform of ideas too is a project. Like opening open source open science (osos, this platform idea), should say vision, idea,s why, motivatoin, method, and show the ideas in a good UX way (like the ideas about the platform we discussed, design, education, etc).
+
+**2026-12-11T18:03:37**
+
+> [private, omitted]
+
+**2026-12-11T18:03:55**
+
+> DO most of these high level stuff with fable
+
+**2026-12-11T18:09:23**
+
+> so where can i see my ideas? make it public anon (private shared ip is fine)
+
+**2026-12-11T19:16:36**
+
+> are u working on something or waiting?
+
+**2026-12-11T19:18:07**
+
+> i asked a lot! eveyrhing is not done. the ideas is not connected to users like that would be my user then my ideas other users other ides ux is terrible again,m just list some ideas in simple list???????? thing should be easily followed, visualized. Do fable mostly for a while
+
+**2026-12-11T19:20:10**
+
+> now that i described only, maybe i didnt think of everthing, as i sad, do resaerch, and do action based on research, and doing so, populate the knowledge database tree that if time goes it will get bigger and bigger given projects there
+
+**2026-12-11T19:23:16**
+
+> dont wait for approval for now, i said, make the mechanism, the feature will be like that, and the mecahnicsm / feature is not well desgined. where are my feature lists, ideas, user stories, etc? design view, idea view, problem view, proposal view, etc etc this is like n dimentional connecting things together different ways, platforms, for different people and differet objectives, user stories. The idea is to implement open science with open source methodlogy, and software ifrastructure, ai infrastructure, social media infrastrcuture, forum infrastructure, collaborative solving problem infrastructure, educational infrastrcuture, mostly digital, democratic ifrastrcuture.
+
+**2026-12-11T19:24:48**
+
+> even for the features, user stories, everything, make it open, as in, accessible, with nice ui so anyone can see, make comment, bring idea for new feature, see problem and make a idea / feature, so idea can be open, and explored with different ways, which feature is implemented should be in the platform design the open access with good ux
+
+**2026-12-11T19:26:53**
+
+> do another set of critsicm and analysis, is the UX good enoguh? are the requirements met? how close are we? make a metric, how close are we to the vision. work towards that, first infrastructure
+
+**2026-12-11T19:29:35**
+
+> read my propmts again, only mt input, and do revaluate everything. i will push githubv later. dude placeholder like salary doesnt need to be exat for a MVP for this things... the design, the ux, ui, thsose matter not small detail what is my salary just a number, the system supports whwat? then yhes this desing problem of how much needsa a method, research how much salary should be given what i am doing, role, deliver, seniority/experience/etc, whatever, that would need work for later, or something simple now later better, so when others come they can like work on this idea too
+
+**2026-12-11T19:33:18**
+
+> myst is not tree, its not good ux, dude, are u, stupid? how does the user flow looks
+
+**2026-12-11T19:35:21**
+
+> whats the dashboard ip?
+
+**2026-12-11T19:40:51**
+
+> also how everything get connected, like a project proposal has link to git, isntead of changes evertyhing has 2 versions (layman, expert). changes -> version history (also comprable, that is desired feature but since things are not there yet, no need to impl, save as a feature nice to have to better be accessible, now only techies can go to git) but practicality! what matters most is easy flow and navigation, and great videos (spend a lot in video for better refienemnt).
+
+**2026-12-11T19:45:44**
+
+> [private, omitted]
+
+**2026-12-11T19:48:56**
+
+> for now only do osos created it
+
+**2026-12-11T19:51:57**
+
+> ok public dude its low ley no security concerns, i havent done anything risky
