@@ -207,7 +207,7 @@ def page(d, projs, bugs):
     o.append('<section class="card2" aria-labelledby="h-who"><h2 id="h-who">Who answers, and by when</h2><dl class="who">'
              '<dt>Owner</dt><dd>%s%s</dd><dt>Answer date</dt><dd>%s</dd>'
              '<dt>The answer will be one of</dt><dd><ul class="outs">%s</ul>with the reasons written down.</dd></dl>'
-             '<p class="ainote">An owner and a date come first: this is the rule that made vTaiwan work (<a href="/en/case/taiwan-digital-democracy/">the Taiwan case</a>). Nobody has promised a date yet.</p></section>' % (
+             '<p class="ainote">An owner and a date come first: this is the rule vTaiwan used (<a href="/en/case/taiwan-digital-democracy/">the Taiwan case</a>). Nobody has promised a date yet.</p></section>' % (
                  e(own["role"][0].upper() + own["role"][1:]), e(named), e(d["answer_by"]),
                  "".join("<li>%s</li>" % e(x) for x in d["outcomes"])))
     o.append('<section class="card2" aria-labelledby="h-props"><h2 id="h-props">Proposals that address it</h2>')
@@ -255,7 +255,7 @@ def index_page(ds, projs):
     o = [HEAD % {"title": "Problems", "desc": "Problems people have raised, who answers each one, and the proposals that address them."}]
     o.append('<main class="prob" id="prob" data-id="">')
     o.append('<h1>Problems</h1><p class="ainote aid">AI draft, not reviewed by a person.</p>')
-    o.append('<p class="plainp">A problem is something a person cannot solve alone. Each one has a named owner who answers, one of four outcomes, and proposals that address it. Anyone can raise one.</p>')
+    o.append('<p class="plainp">A problem is something a person cannot solve alone. Each one has a named owner who answers, one of four outcomes, and proposals that address it. Raising a problem opens soon; for now the author reads every message by hand.</p>')
     o.append('<ul class="plist">')
     for d in ds:
         metoo = sum(1 for m in messages(d["id"]) if m["kind"] == "metoo")
@@ -267,7 +267,7 @@ def index_page(ds, projs):
         o.append('<section class="card2"><h2>Raised by readers, no owner yet</h2><ul class="facts">%s</ul>'
                  '<p class="ainote">These were read and approved. They become problems only when an owner takes them and sets a date.</p></section>' % "".join(
                      "<li><b>%s</b>%s%s</li>" % (e(m["title"]), (" " + e(m["text"])) if m.get("text") else "", ' <b class="simtag">simulated</b>' if m["simulated"] else "") for m in rr))
-    o.append('<section class="card2" aria-labelledby="h-raise"><h2 id="h-raise">Raise a problem</h2><p>A title and one sentence. A person reads it before anything shows.</p>'
+    o.append('<section class="card2" aria-labelledby="h-raise"><h2 id="h-raise">Raise a problem</h2><p>Opens soon. For now the author reads every message by hand.</p>'
              '<button type="button" class="addview" id="raise" aria-expanded="false">Raise a problem</button><div id="raisebox"></div></section>')
     o.append("</main>")
     o.append(FOOT)

@@ -281,7 +281,7 @@
   function closingCard(i) {
     var d = el('section', { 'class': 'closing', 'aria-labelledby': 'closing-h' });
     d.appendChild(el('h3', { id: 'closing-h', text: 'You have seen the whole case' }));
-    d.appendChild(el('p', { text: 'One study, from a problem to a paper, in the open: a stated problem, a proposal, a plain-words video, a paper you can read at three depths, a next step and a public cost. What you learned: every claim has its source and its history, every page says it is an AI draft until a person has checked it, and anyone can comment or correct.' }));
+    d.appendChild(el('p', { text: 'One study, from a problem to a paper, in the open: a stated problem, a proposal, a plain-words video, a paper you can read at three depths, a next step and a public cost. What you learned: every claim has its source and its history, every page says it is an AI draft until a person has checked it, and comments and corrections open soon.' }));
     d.appendChild(el('p', { 'class': 'closing-q', text: 'What you can do now' }));
     var ul = el('ul', { 'class': 'closing-acts' });
     function act(label, small, fn, href) {

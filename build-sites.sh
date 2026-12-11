@@ -67,6 +67,7 @@ cp "$ROOT/site/decisions.md" "$ROOT/site/levels.yml" "$ROOT/site/idea-map/graph.
 
 # 4c. OSOS Explorer (docs/DESIGN.md section 6a): read-only JSON API from Git, then the Vite + Preact app at /explore/
 python3 "$ROOT/tools/api.py" "$DIST"          # api/{graph,projects,records,status}.json; stops the build if a plan step fails the privacy filter
+python3 "$ROOT/tools/finances.py" hours || echo "hours estimate failed (non-fatal)"   # K9: one source for hours (head, home, case panel, session list)
 python3 "$ROOT/tools/finances.py" tokens || echo "token usage scan failed (non-fatal)"
 python3 "$ROOT/tools/finances.py" tasks || echo "per-task costs failed (non-fatal)"
 python3 "$ROOT/tools/finances.py" "$DIST"

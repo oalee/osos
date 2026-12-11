@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import Search from './Search.astro';
 import QaBits from './QaBits.astro';
 import IdeaViews from './IdeaViews.astro';
-import { questionsAbout, KIND_LABEL, groups, argumentsOf, timelineOf, ideaViewsOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, projectOf, wikiLangs, wikiLangList } from '../lib/data.mjs';
+import { questionsAbout, KIND_LABEL, groups, argumentsOf, timelineOf, ideaViewsOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, hasStrip, problemPageOf, proposalRepo, projectOf, wikiLangs, wikiLangList } from '../lib/data.mjs';
 import { ui, isFallback, hasFa } from '../lib/ui.mjs';
 import { pages, out, inn, finances, people } from '../lib/data.mjs';
 import Finances from './Finances.astro';
@@ -82,6 +82,10 @@ const proj = it ? projectOf(it) : null;
 const mapHref = it ? mapUrl(it) : null;
 // a proposal says which problem it answers (the problems it addresses; the problem page lists the proposals back)
 const answered = it?.kind === 'proposal' ? (out.get(it.id) || []).filter((l) => l.type === 'addresses').map((l) => byId.get(l.to)).filter((o) => o && o.kind === 'problem') : [];
+const pslug = it?.kind === 'proposal' ? it.id.replace(/^proposal\//, '') : null;
+const ppage = pslug ? problemPageOf(pslug) : null;   // the problem page, when a problem record exists (not the P-001 record)
+const repoHref = pslug ? proposalRepo(pslug) : null;
+const stripped = lang === 'en' && hasStrip(`/${lang}${path}`);   // the project strip already says where the page is: no old trail, no Explorer row
 let title = p.title;
 // a chapter keeps its chapter title: the first section heading must not replace it ("Chapter 5: ..." is the frontmatter title)
 if (/^Chapter \d/.test(p.fm?.title || '')) title = p.fm.title;
@@ -95,12 +99,14 @@ const labels = { plain: T.plain, standard: T.standard, expert: T.expert, short: 
 const pfKind = it ? it.kind : 'page';
 const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}, hist:${histHref}`;
 ---
-<Base title={title} lang={lang} desc={(p.desc || '').slice(0, 160)} place={placeKey} slug={slug} path={path}>
+<Base nosub={stripped && it?.kind === 'proposal'} title={title} lang={lang} desc={(p.desc || '').slice(0, 160)} place={placeKey} slug={slug} path={path}>
   <main id="main" data-pagefind-body data-item={it?.id}>
     <span hidden data-pagefind-filter={`kind:${pfKind}`}></span>{it && <span hidden data-pagefind-meta={`id:${it.id}`}></span>}<span hidden data-pagefind-meta={`hist:${histHref}`}></span>
     {kindLabel && <p class="kind">{kindLabel}{lang === 'en' && statusWord && statusWord.toLowerCase() !== it.kind ? ' · ' + statusWord : ''}{proj && <> · {T.project}: <a href={hrefOf(proj.id, lang)} lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{proj.title}</a></>}</p>}
-    {answered.length > 0 && <p class="more answers" data-pagefind-ignore>{T.answersProblem}: {answered.map((o, i) => <>{i > 0 && ', '}<a href={hrefOf(o.id, lang)} lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{o.title}</a></>)}</p>}
-    {crumbs.length > 0 && <nav class="crumbs" data-pagefind-ignore aria-label={T.path}><a href={`/${lang}/`}>{T.home}</a>{' › '}{crumbs.map((c) => <>{c.href ? <a href={c.href} lang={c.en && lang === 'fa' ? 'en' : undefined}>{c.title}</a> : <span>{c.title}</span>}{' › '}</>)}<span aria-current="page" lang={tEn ? 'en' : undefined} dir={tEn ? 'ltr' : undefined}>{title}</span></nav>}
+    {ppage && <p class="more answers" data-pagefind-ignore>{T.answersProblem}: <a href={`/${lang}/problems/${ppage.id}/`} lang={lang === 'fa' ? 'en' : undefined}>{ppage.title}</a>{repoHref && <> · <a href={repoHref}>Code of this proposal</a></>}</p>}
+    {!ppage && repoHref && <p class="more answers" data-pagefind-ignore><a href={repoHref}>Code of this proposal</a></p>}
+    {!ppage && answered.length > 0 && <p class="more answers" data-pagefind-ignore>{T.answersProblem}: {answered.map((o, i) => <>{i > 0 && ', '}<a href={hrefOf(o.id, lang)} lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{o.title}</a></>)}</p>}
+    {crumbs.length > 0 && !(stripped && it?.kind === 'proposal') && <nav class="crumbs" data-pagefind-ignore aria-label={T.path}><a href={`/${lang}/`}>{T.home}</a>{' › '}{crumbs.map((c) => <>{c.href ? <a href={c.href} lang={c.en && lang === 'fa' ? 'en' : undefined}>{c.title}</a> : <span>{c.title}</span>}{' › '}</>)}<span aria-current="page" lang={tEn ? 'en' : undefined} dir={tEn ? 'ltr' : undefined}>{title}</span></nav>}
     <h1 data-pagefind-weight="10" lang={tEn ? 'en' : undefined} dir={tEn ? 'ltr' : undefined}>{title}</h1>
     <div class="pagebar" data-pagefind-ignore>
       {showReading && <button class="btn" id="reading-btn" aria-expanded="false" aria-controls="reading-panel" data-labels={JSON.stringify(labels)}>{T.reading}: {T.plain} ▾</button>}
@@ -156,7 +162,7 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
     {showReading && <noscript><style>.ver[hidden]{display:block!important}</style></noscript>}
 
     {finProject && <div data-pagefind-ignore><Finances project={finProject} lang={lang} settings={finances.settings} compact={true} tasks={finances.tasks} />{people.length > 0 && <p class="more">{T.ppl.team}: {people.map((x, i) => <>{i > 0 && ', '}<a href={`/${lang}/people/${x.id}/`} lang={lang === 'fa' ? 'en' : undefined}>{x.display_name}</a></>)}</p>}</div>}
-    {it && it.kind === 'proposal' && it.part_of && finances.tasks && <div data-pagefind-ignore><TaskCosts tasks={finances.tasks} compact={true} proposal={it.id.replace(/^proposal\//, '')} project={it.part_of} /></div>}
+    {it && it.kind === 'proposal' && it.part_of && finances.tasks && <div data-pagefind-ignore><TaskCosts tasks={finances.tasks} compact={true} proposal={it.id.replace(/^proposal\//, '')} project={it.part_of} estimate={ppage?.cost || it.cost} /></div>}
     {it && <>
       {it.cost && <p class="more" lang={lang === 'fa' ? 'en' : undefined}>{T.estCost}: {it.cost}</p>}
       <nav class="waysin" data-pagefind-ignore aria-label={lang === 'fa' ? 'راه‌های ورود' : 'Ways in'}>

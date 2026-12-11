@@ -1,7 +1,7 @@
 ---
 // Cost per task (ticket), per project, and who paid. Data: api/finances.json -> tasks (tools/finances.py tasks). English only.
 // Table first; sorting is a small progressive enhancement (the table is complete without script). Everything is an estimate.
-const { tasks, compact = false, project = null, proposal = null } = Astro.props;
+const { tasks, compact = false, project = null, proposal = null, estimate = null } = Astro.props;
 const eur = (x) => new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 }).format(x);
 const usd = (x) => new Intl.NumberFormat('en', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(x);
 const nf = (x, d = 0) => x.toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -20,7 +20,7 @@ const PL = (p) => (p.paid_by || []);
       <p><b>Total cost so far: {eur(P.total_eur_excl_server)}</b> <span class="fin-est">estimate</span>{own ? ' for this proposal' : ''} <span class="more">· {P.tickets} tasks · server cost: <span class="fin-ng">not given yet</span></span></p>
       <p class="more">Of which the author's time {eur(P.author_eur)} ({dur(P.author_minutes)}), AI at list prices {eur(P.cost_eur)} ({usd(P.cost_usd)}, {mt(P.tokens_total)} tokens; covered by the flat subscription, not extra money spent).</p>
       <p class="more">Who paid: {P.paid_by.map((x, i) => <>{i > 0 && '; '}<b>{x.payer}</b> {eur(x.time_eur + x.ai_eur)}</>)}. <a href="/en/finances/#per-task">Per-task table</a></p>
-    </div> : own && par ? <p class="more fin-total" id={'cost-' + proposal}>No cost is measured against this proposal separately yet. Its project's total so far: <b>{eur(par.total_eur_excl_server)}</b> <span class="fin-est">estimate</span> (author's time {eur(par.author_eur)}, AI at list prices {eur(par.cost_eur)}). Who paid: {par.paid_by.map((x, i) => <>{i > 0 && '; '}<b>{x.payer}</b> {eur(x.time_eur + x.ai_eur)}</>)}. <a href="/en/finances/#per-task">Per-task table</a></p> : null}
+    </div> : own && par ? <p class="more fin-total" id={'cost-' + proposal}>{estimate && <><b>The proposal's own estimate: {estimate}</b> <span class="fin-est">estimate</span><br /></>}No cost is measured against this proposal separately yet. Its project's total so far: <b>{eur(par.total_eur_excl_server)}</b> <span class="fin-est">estimate</span> (author's time {eur(par.author_eur)}, AI at list prices {eur(par.cost_eur)}). Who paid: {par.paid_by.map((x, i) => <>{i > 0 && '; '}<b>{x.payer}</b> {eur(x.time_eur + x.ai_eur)}</>)}. <a href="/en/finances/#per-task">Per-task table</a></p> : null}
   </>);
 })() : (
 <section class="fin tc" id="per-task" aria-labelledby="per-task-h" lang="en" dir="ltr">

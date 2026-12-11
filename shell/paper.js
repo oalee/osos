@@ -159,7 +159,7 @@
     say.onclick = function () {
       var open = box.hidden; box.hidden = !open; say.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open && !box.firstChild && window.OSOSsay) {
-        box.appendChild(el('p', { 'class': 'pn-note', text: 'Anyone can comment. A person reads it before anything shows.' }));
+        box.appendChild(el('p', { 'class': 'pn-note', text: 'Comments open soon; for now the author reads every message by hand.' }));
         box.appendChild(window.OSOSsay.form({ project: CASE, part: 'paper', para: true, paraValue: pn }));
         Promise.all([doorsOf(), itemsOf(), blocksOf()]).then(function (a) {
           var f = a[1][id] && a[1][id].file ? a[1][id].file.split('/').pop() : '';

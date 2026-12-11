@@ -11,29 +11,32 @@ options:
 
 A project is a piece of research done in the open: its question, method, data, code, paper and plain-language explanation are all public, and each page shows who or what made it and whether a person has reviewed it.
 
+Each project below opens its home: the seven doors (Case, Read, Write, Problems, Costs, History, Code).
+
 **[Find projects in Explore](https://ososcience.duckdns.org/explore/#/projects)** to search, filter and sort them, and to see how they connect to ideas and decisions.
 
 ## Current projects
 
-- [OSOS, the platform](projects/osos/osos-overview.md): the platform studies itself. Its design, decisions and code follow the same open process as any other project.
-- [Propaganda on Twitter around Woman Life Freedom](projects/wlf-propaganda/wlf-overview.md): an analysis of propaganda on Persian Twitter, being revised from a 2023 master's thesis into a paper in the open.
-- [AI dev workbench](projects/dev-dashboard/dev-dashboard.md): open-source software that helps people use AI to build software; the agent keeps working while a person answers its questions from one dashboard.
+- [OSOS, the platform](/en/projects/osos/): the platform studies itself. Its design, decisions and code follow the same open process as any other project.
+- [Propaganda on Twitter around Woman Life Freedom](/en/projects/wlf-propaganda/): an analysis of propaganda on Persian Twitter, being revised from a 2023 master's thesis into a paper in the open.
+- [AI dev workbench](/en/projects/dev-dashboard/): open-source software that helps people use AI to build software; the agent keeps working while a person answers its questions from one dashboard.
 
 ## Proposals and ideas
 
-- [Taiwan's digital democracy (case study)](projects/taiwan-digital-democracy/taiwan-digital-democracy.md): a case study in parts
-  - [vTaiwan and its four stages](projects/taiwan-vtaiwan/taiwan-vtaiwan.md)
-  - [Pol.is and opinion mapping](projects/taiwan-polis/taiwan-polis.md)
-  - [Join, participation officers and the Presidential Hackathon](projects/taiwan-join/taiwan-join.md)
-  - [g0v civic tech](projects/taiwan-g0v/taiwan-g0v.md)
-  - [COVID mask map and open data](projects/taiwan-mask-map/taiwan-mask-map.md)
-  - [1922 SMS contact tracing](projects/taiwan-1922-sms/taiwan-1922-sms.md)
-  - [Cofacts and humour over rumour](projects/taiwan-cofacts/taiwan-cofacts.md)
-  - [Alignment Assemblies on AI](projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md)
-  - [What OSOS can learn from Taiwan](projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md)
-- [Video explanations with AI](projects/video-explanations/video-explanations.md)
-- [Collaborative writing and review editor](projects/collaborative-editor/collaborative-editor.md)
-- [Explaining propaganda](projects/explaining-propaganda/explaining-propaganda.md)
+- [Localization (Farsi first)](/en/projects/localization-farsi/)
+- [Taiwan's digital democracy (case study)](/en/projects/taiwan-digital-democracy/): a case study in parts
+  - [vTaiwan and its four stages](/en/projects/taiwan-vtaiwan/)
+  - [Pol.is and opinion mapping](/en/projects/taiwan-polis/)
+  - [Join, participation officers and the Presidential Hackathon](/en/projects/taiwan-join/)
+  - [g0v civic tech](/en/projects/taiwan-g0v/)
+  - [COVID mask map and open data](/en/projects/taiwan-mask-map/)
+  - [1922 SMS contact tracing](/en/projects/taiwan-1922-sms/)
+  - [Cofacts and humour over rumour](/en/projects/taiwan-cofacts/)
+  - [Alignment Assemblies on AI](/en/projects/taiwan-alignment-assemblies/)
+  - [What OSOS can learn from Taiwan](/en/projects/taiwan-lessons-for-osos/)
+- [Video explanations with AI](/en/projects/video-explanations/)
+- [Collaborative writing and review editor](/en/projects/collaborative-editor/)
+- [Explaining propaganda](/en/projects/explaining-propaganda/)
 - [Research methodology for the WLF dataset](proposals/wlf-research-methodology.md)
 - [Label the WLF tweet dataset](proposals/wlf-labelling.md)
 - [Import scientific knowledge from Wikipedia](proposals/wiki-import/wiki-import.md)

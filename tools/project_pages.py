@@ -87,7 +87,7 @@ def home_body(slug, e, all_):
             more.append(f'<li><a href="{E(a["url"])}">{E(a["label"])}</a> <span class="muted">({E(d["label"])})</span></li>')
     if more:
         b.append('<h2>More</h2><ul class="plain">' + "".join(more) + "</ul>")
-    b.append(f'<h2>Say something about this project</h2><div id="saybox"><p class="ainote">A person reads every message. Writing opens when JavaScript is on.</p></div>')
+    b.append(f'<h2>Say something about this project</h2><div id="saybox"><p class="ainote">Writing to the author opens soon; for now the author reads every message by hand.</p></div>')
     return "\n".join(b)
 
 

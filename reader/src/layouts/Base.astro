@@ -4,7 +4,7 @@ import 'katex/dist/katex.min.css';
 import Search from '../components/Search.astro';
 import { PLACES, EXPLORE, SITE, stats, pageTitle } from '../lib/data.mjs';
 import { ui, navLabel } from '../lib/ui.mjs';
-const { title, lang = 'en', desc = 'OSOS: knowledge that anyone can find, understand, check and add to.', place = null, slug = null, path = '', landing = false } = Astro.props;
+const { title, lang = 'en', desc = 'OSOS: knowledge that anyone can find, understand, check and add to.', place = null, slug = null, path = '', landing = false, nosub = false } = Astro.props;
 const T = ui(lang);
 const rtl = lang === 'fa';
 const other = lang === 'fa' ? 'en' : 'fa';
@@ -49,7 +49,7 @@ const cur = PLACES.find((p) => p.key === place);
       </select>
     </nav>
   </header>
-  {cur && <nav class="subnav" aria-label={T.nav[cur.key]}>{subItems(cur).map((s) => <a href={s.href} aria-current={s.slug && s.slug === slug ? 'page' : undefined}>{s.text}</a>)}</nav>}
+  {cur && !nosub && <nav class="subnav" aria-label={T.nav[cur.key]}>{subItems(cur).map((s) => <a href={s.href} aria-current={s.slug && s.slug === slug ? 'page' : undefined}>{s.text}</a>)}</nav>}
   <slot />
   <footer class="site">
     <p>{T.footerLead} ·

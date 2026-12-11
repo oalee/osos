@@ -23,6 +23,15 @@ export const finances = readJson('api/finances.json', { projects: [], settings: 
 export const people = readJson('api/people.json', { people: [] }).people;
 const qaJson = readJson('api/qa.json', { questions: [] });
 const faqJson = readJson('api/faq.json', { faqs: [] });
+// K9 fix 4: the problem page (site/problems/<id>.yml, tools/problems.py) that lists a proposal, the strip of a page (api/doors.json), the repo of a proposal (projects/repos.yml)
+const ROOTDIR = path.resolve(DIST, '../../..');
+const doorsIndex = readJson('api/doors.json', { index: {} }).index || {};
+export const hasStrip = (p) => !!doorsIndex[p];
+const problemPages = new Map();
+try { const d = path.join(ROOTDIR, 'site/problems'); for (const f of fs.readdirSync(d)) if (f.endsWith('.yml')) { const y = yaml.load(fs.readFileSync(path.join(d, f), 'utf8')); for (const p of y?.proposals || []) problemPages.set(p.slug, { id: y.id, title: y.title, cost: p.cost || null }); } } catch {}
+export const problemPageOf = (slug) => problemPages.get(slug) || null;
+let repoKeys = {}; try { repoKeys = yaml.load(fs.readFileSync(path.join(ROOTDIR, 'projects/repos.yml'), 'utf8')) || {}; } catch {}
+export const proposalRepo = (slug) => (repoKeys[slug] ? `/git/osos/${slug}` : null);
 export const navJson = readJson('nav.json', {});
 export const versionsJson = readJson('versions.json', {});
 
