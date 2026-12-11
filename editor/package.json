@@ -25,7 +25,12 @@
     "diff": "^7.0.0",
     "katex": "^0.16.11",
     "markdown-it": "^14.1.0",
-    "tiptap-markdown": "^0.8.10"
+    "tiptap-markdown": "^0.8.10",
+    "yjs": "^13.6.20",
+    "y-codemirror.next": "^0.3.5",
+    "y-protocols": "^1.0.6",
+    "lib0": "^0.2.99",
+    "ws": "^8.18.0"
   },
   "devDependencies": {
     "esbuild": "^0.24.0"

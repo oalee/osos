@@ -3,6 +3,7 @@ import { createRich, collectItems, resolveSuggestion, removeComment, removeThrea
 import { createSource, renderPreview } from './source.js';
 import { findCritic, resolveItem, markupFor, splitComment, parseComment, COMMENT_SEP, cleanComment, ensureIds, newId, addCommentMark, ID_RE, removeThreadMark } from './critic.js';
 import { ctx as renderCtx } from './render.js';
+import { createLive, wsUrl, prefixSuffix, mapThrough } from './live.js';
 import { diffWordsWithSpace as diffWords, diffLines } from 'diff';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -42,7 +43,7 @@ const colorFor = (uid) => { const p = S.presence.find((x) => x.id === uid); if (
 const avatar = (name, uid, cls = '') => el('span', { class: 'av ' + cls, style: `background:${colorFor(uid)}`, title: name }, initials(name));
 
 // ---- editors ----------------------------------------------------------------------------------------------
-const rich = createRich($('#rich'), { reviewer: () => S.reviewer, onChange: () => { setDirty(true); queueMargin(); }, onSelect: () => { updateToolbar(); queueMargin(true); updateChip(); } });
+const rich = createRich($('#rich'), { reviewer: () => S.reviewer, onChange: () => { setDirty(true); queueMargin(); if (S.live && !S.richBusy) { clearTimeout(syncT); syncT = setTimeout(syncRich, 120); } }, onSelect: () => { updateToolbar(); queueMargin(true); updateChip(); } });
 let previewTimer = null;
 const source = createSource($('#cm'), {
   onChange: () => { if (!source.silent) setDirty(source.get() !== S.saved); clearTimeout(previewTimer); previewTimer = setTimeout(refreshPreview, 160); },
@@ -51,9 +52,80 @@ const source = createSource($('#cm'), {
 
 function setDirty(d) {
   S.dirty = d;
-  if (d) scheduleSave();
+  if (d && !S.live) scheduleSave();
 }
-const getText = () => (S.view === 'rich' ? rich.commit() : source.get());
+const getText = () => (S.live ? (syncRich(), S.live.ytext.toString()) : S.view === 'rich' ? rich.commit() : source.get());
+
+// ---- live typing (docs/COLLAB-UX.md stage 2): the shared text is the truth; Source binds to it, Rich syncs paragraph by paragraph ----
+const RICH = { rich: true };   // transaction origin of changes that come from the Rich view
+let syncT = null;
+async function startLive(id) {
+  if (S.reviewer) return false;
+  let info;
+  try { info = await api('api/collab/auth?id=' + encodeURIComponent(id)); } catch { return false; }
+  const user = { name: S.me.name, color: S.me.color };
+  const ok = await new Promise((resolve) => {
+    const L = createLive({ id, url: wsUrl(id, info.port), user,
+      onState: (st) => {
+        if (st === 'synced') { if (S.live === L) { status(status.last || 'Ready'); markSaved(); } else resolve(L); }
+        else if (S.live === L && st === 'offline') status('Offline: your changes are kept and will be sent');
+        else if (st === 'failed' && S.live !== L) { clearTimeout(L.giveUp); L.destroy(); resolve(null); }
+      },
+      onMessage: (m) => {
+        if (m.type === 'saved') { const at = Date.now(); setTimeout(() => { if (S.live === L && (S.liveTouch || 0) < at - 300) markSaved(); }, 400); }
+        else if (m.type === 'banner') banner(m.text);
+        else if (m.type === 'flushed' && L.flushed) L.flushed();
+      } });
+    L.giveUp = setTimeout(() => { if (S.live !== L) { L.destroy(); resolve(null); } }, 6000);
+  });
+  if (!ok || S.id !== id) { if (ok) ok.destroy(); return false; }
+  clearTimeout(ok.giveUp);
+  S.live = ok; S.richLog = [];
+  ok.ytext.observe((ev, tr) => {
+    if (S.live !== ok) return;
+    if (tr.origin === RICH || tr.local) return;
+    if (S.view === 'rich') { S.richLog.push(ev.delta); clearTimeout(syncT); syncT = setTimeout(syncRich, 60); }
+  });
+  ok.ydoc.on('update', (u, origin) => { if (origin !== ok) { S.liveTouch = Date.now(); status('Saving…'); } });
+  return true;
+}
+function markSaved() { status.last = 'All changes saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); status(status.last); S.dirty = false; }
+function stopLive() { if (!S.live) return; clearTimeout(syncT); syncT = null; try { source.bind(null); } catch {} S.live.destroy(); S.live = null; }
+function liveFlush() {
+  const L = S.live; if (!L) return Promise.resolve();
+  return new Promise((res) => { const t = setTimeout(res, 3000); L.flushed = () => { clearTimeout(t); res(); }; L.send({ type: 'flush' }); if (!L.connected) { clearTimeout(t); res(); } });
+}
+function setRichBase() { S.richBase = rich.commit(); S.richLog = []; }
+/** Rich view: push this person's change into the shared text (only the changed part), then show what others changed. */
+function syncRich() {
+  const L = S.live;
+  if (!L || S.view !== 'rich' || S.richBusy || !L.synced && !L.everSynced) return;
+  clearTimeout(syncT);
+  const N = rich.commit();
+  if (N !== S.richBase) {
+    const [p, sfx] = prefixSuffix(S.richBase, N);
+    let a = p, b = S.richBase.length - sfx; const ins = N.slice(p, N.length - sfx);
+    for (const d of S.richLog) { a = mapThrough(a, d, 1); b = mapThrough(b, d, -1); }
+    if (b < a) b = a;
+    L.ydoc.transact(() => { if (b > a) L.ytext.delete(a, b - a); if (ins) L.ytext.insert(a, ins); }, RICH);
+  }
+  S.richLog = [];
+  const T = L.ytext.toString();
+  if (T !== N) reloadRich(T);
+  S.richBase = T;
+}
+function reloadRich(text) {
+  const sc = $('#pane-rich .scroll'), top = sc ? sc.scrollTop : 0, cur = captureCursor();
+  S.richBusy = true; try { rich.load(text); } finally { S.richBusy = false; }
+  if (sc) sc.scrollTop = top;
+  restoreCursor(cur); queueMargin();
+}
+/** Put a whole new text (restore, accept all) into the shared text as one small change. */
+function liveSetText(text) {
+  const L = S.live, cur = L.ytext.toString(); if (cur === text) return;
+  const [p, sfx] = prefixSuffix(cur, text);
+  L.ydoc.transact(() => { L.ytext.delete(p, cur.length - p - sfx); L.ytext.insert(p, text.slice(p, text.length - sfx)); }, RICH);
+}
 
 // ---- autosave: no Save button. Every change is sent 1.5 s after typing stops; the server merges with others' changes ----
 let saveTimer = null;
@@ -66,6 +138,14 @@ function textForSave() {
 }
 async function autosave(opts = {}) {
   if (!S.id) return;
+  if (S.live) {
+    syncRich();
+    if (opts.named) {
+      await liveFlush();
+      try { const r = await api('api/save', { id: S.id, text: S.live.ytext.toString(), base_version: null, base: null, named: true, message: opts.message, force: true }); if (r.commit) toast('Version saved: ' + r.commit.subject.replace(/^Version: /, ''), 'ok'); } catch (e) { toast(e.message, 'err'); }
+    }
+    return;
+  }
   if (S.saving) { S.again = true; return S.saving; }
   const text = textForSave();
   if (text === S.saved && !opts.named) { S.dirty = false; return; }
@@ -91,7 +171,7 @@ async function autosave(opts = {}) {
   })();
   return S.saving;
 }
-async function flushSave() { clearTimeout(saveTimer); if (S.saving) await S.saving; await autosave(); if (S.saving) await S.saving; }
+async function flushSave() { if (S.live) { syncRich(); await liveFlush(); return; } clearTimeout(saveTimer); if (S.saving) await S.saving; await autosave(); if (S.saving) await S.saving; }
 
 /** Show text that came from the server (others' changes, or a merge) without losing the reader's place. */
 function adopt(text, version, note) {
@@ -524,7 +604,7 @@ async function pollOnce() {
     const r = await api('api/presence', { id: S.id, ...cursorInfo() });
     S.presence = r.presence; renderPeople();
     setThreads(r.threads);
-    if (r.version !== S.version && !S.saving && !S.dirty && !S.draft && !S.refused) {
+    if (r.version !== S.version && !S.live && !S.saving && !S.dirty && !S.draft && !S.refused) {
       const f = await api('api/file?id=' + encodeURIComponent(S.id));
       const w = r.writer || {};
       adopt(f.text, f.version, w.external || !w.name ? 'Changed outside the editor.' : `Changed by ${w.name} at ${fmtShort(w.at)}.`);
@@ -612,6 +692,10 @@ function enterView(v, text) {
   S.view = v; localStorage.setItem('osos-editor-view', v);
   document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
   if (!S.id) { showPane('empty'); return; }
+  if (S.live && v === 'rich') {   // Rich text keeps the stage 1 autosave for now: leave the shared text, carrying its latest content over
+    text = S.live.ytext.toString(); stopLive(); S.saved = S.baseText = text; S.version = null; S.dirty = false;
+  }
+  if (S.live) { if (text !== undefined && text !== S.live.ytext.toString()) liveSetText(text); text = S.live.ytext.toString(); }
   if (v === 'rich') {
     showPane('rich');
     const ok = rich.load(text);
@@ -619,7 +703,7 @@ function enterView(v, text) {
     $('#status-hint').textContent = S.reviewer ? '' : 'Rich text keeps front matter, equations and MyST blocks exactly as written.';
   } else {
     showPane('source');
-    source.silent = true; source.set(text); source.silent = false;
+    source.silent = true; if (S.live) source.bind(S.live); else source.set(text); source.silent = false;
     $('#status-hint').textContent = 'Source view: edit Markdown on the left, live preview on the right.';
     refreshPreview();
   }
@@ -630,9 +714,10 @@ async function switchView(v) {
   if (S.reviewer) return;
   if (v === S.view && $('#pane-' + v).classList.contains('on')) return;
   if (!S.id) { S.view = v; document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === v)); return; }
-  const text = S.view && $('#pane-history').classList.contains('on') ? S.pending : getText();
+  const text = S.live ? undefined : S.view && $('#pane-history').classList.contains('on') ? S.pending : getText();
   enterView(v, text);
-  setDirty(text !== S.saved);
+  if (!S.live) setDirty(text !== S.saved);
+  if (v === 'source' && !S.live) { await flushSave(); if (await startLive(S.id)) { enterView('source'); status('Live: changes are shared as you type and saved without a button'); } }
 }
 document.querySelectorAll('#view-switch button').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
 
@@ -662,12 +747,12 @@ $('#file-q').addEventListener('input', renderFiles);
 $('#btn-files').addEventListener('click', () => document.body.classList.toggle('nofiles'));
 
 async function openFile(id) {
-  if (S.id && S.id !== id) { leave(); await flushSave(); }
+  if (S.id && S.id !== id) { leave(); await flushSave(); stopLive(); }
   try {
     const f = await api('api/file?id=' + encodeURIComponent(id));
     renderCtx.fileId = id;
     try { const b = await api('api/bib?id=' + encodeURIComponent(id)); renderCtx.bib = b.entries; renderCtx.bibFiles = b.files; } catch { renderCtx.bib = {}; renderCtx.bibFiles = []; }
-    S.id = id; S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
+    S.id = id; if (f.me_name) { S.me.name = f.me_name; $('#btn-name').textContent = f.me_name; } S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
     S.threads = Object.fromEntries((f.threads || []).map((t) => [t.id, t])); S.threadSig = JSON.stringify(f.threads || []);
     const parts = id.split('/');
     $('#title-name').textContent = parts[parts.length - 1].replace(/\.md$/, '');
@@ -676,6 +761,7 @@ async function openFile(id) {
     status.last = f.last ? `Last saved by ${f.last.author}, ${fmtDate(f.last.date)}` : 'Opened';
     enterView(S.view, f.text);
     S.dirty = false; status(status.last);
+    if (S.view === 'source' && await startLive(id)) { enterView(S.view); status('Live: changes are shared as you type and saved without a button'); }
     if (f.uncommitted && !S.reviewer) toast('This file already had changes in Git that are not committed. They are included in the next save.', 'warn');
     renderFiles(); renderRevbar();
     const h = location.hash.match(/p=(\d+)/);   // read the paragraph before the address is rewritten
@@ -794,14 +880,14 @@ async function openHistory() {
       rows.push(row); list.append(row);
     });
     pane.replaceChildren(el('div', { class: 'hwrap' }, el('div', { class: 'hside' },
-      el('div', { class: 'hbar' }, el('button', { class: 'btn', onclick: closeHistory }, 'Back to writing'), el('b', {}, 'History')), list), detail));
+      el('div', { class: 'hbar' }, el('button', { class: 'btn', onclick: closeHistory }, 'Back to writing'), el('b', {}, 'History')), h.note ? el('div', { class: 'hnote' }, h.note.text) : null, list), detail));
     if (rows[0]) rows[0].click();
   } catch (e) { pane.replaceChildren(el('div', { class: 'empty' }, e.message)); }
 }
-function closeHistory() { const t = S.pending; enterView(S.beforeHistory, t); setDirty(t !== S.saved); renderRevbar(); }
+function closeHistory() { const t = S.pending; enterView(S.beforeHistory, S.live ? undefined : t); if (!S.live) setDirty(t !== S.saved); renderRevbar(); }
 async function restore(c) {
   const f = await api(`api/file?id=${encodeURIComponent(S.id)}&rev=${c.hash}`);
-  S.pending = f.text; closeHistory(); enterView(S.view, f.text); setDirty(f.text !== S.saved);
+  S.pending = f.text; closeHistory(); enterView(S.view, f.text); if (!S.live) setDirty(f.text !== S.saved);
   toast(`Version ${c.short} is back in the editor and is saved automatically.`, 'ok');
 }
 $('#btn-history').addEventListener('click', openHistory);
@@ -813,6 +899,24 @@ $('#btn-theme').addEventListener('click', () => { const t = document.documentEle
 applyTheme(document.documentElement.dataset.theme);
 $('#btn-version').addEventListener('click', () => composer({ title: 'Save a named version', placeholder: 'For example: Draft sent to the committee', multiline: false, submit: async (m) => { await flushSave(); await autosave({ named: true, message: m }); } }));
 
+$('#btn-guest').addEventListener('click', () => {
+  const sel = el('select', { 'aria-label': 'Role' }, el('option', { value: 'reviewer' }, 'Reviewer: comments and suggestions'), el('option', { value: 'author' }, 'Author: edits the text'));
+  const out = el('div', { class: 'guest-out' });
+  const make = el('button', { class: 'btn primary', onclick: async () => {
+    try {
+      const r = await api('api/guest', { role: sel.value });
+      const link = new URL('i/' + r.token, location.href).href.replace(/#.*/, '');
+      const box = el('input', { type: 'text', readonly: true, value: link, 'aria-label': 'Invite link', onfocus: (e) => e.target.select() });
+      out.replaceChildren(el('p', {}, 'Guest ', el('b', {}, r.pseudonym), ' (', r.role, '). Send this link by any messenger; it works once per person and is shown only now.'), box,
+        el('button', { class: 'btn', onclick: () => { box.select(); navigator.clipboard && navigator.clipboard.writeText(link); toast('Link copied', 'ok'); } }, 'Copy'));
+      make.hidden = true;
+    } catch (e) { toast(e.message, 'err'); }
+  } }, 'Create guest link');
+  showModal(el('div', { class: 'modal small', role: 'dialog', 'aria-label': 'Invite a guest' }, el('h3', {}, 'Invite a guest'),
+    el('p', { class: 'hint' }, 'The guest gets a random name (for example "Quiet Heron"). In a double-blind project everybody is shown under such a name, you too.'), sel, out,
+    el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: closeModal }, 'Close'), make)));
+});
+
 async function start() {
   try { S.me = await api('api/me'); } catch (e) { document.body.textContent = 'This is the private writing space. You need an invite link.'; return; }
   S.reviewer = S.me.role === 'reviewer';
@@ -821,6 +925,7 @@ async function start() {
   if (PHONE()) document.body.classList.add('nofiles');
   $('#btn-name').textContent = S.me.name; $('#btn-name').title = 'You are signed in with a personal link';
   if (S.reviewer) { $('#btn-version').hidden = true; $('#btn-history').hidden = true; }
+  $('#btn-guest').hidden = S.reviewer;
   document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === S.view));
   await loadFiles();
   if (S.reviewer && S.files.length <= 1) document.body.classList.add('nofiles');
@@ -831,4 +936,4 @@ async function start() {
 }
 start().catch((e) => toast(e.message, 'err'));
 document.addEventListener('selectionchange', cursorTick);
-window.__osos = { S, rich, source, flushSave, pollOnce };
+window.__osos = { S, rich, source, flushSave, pollOnce, syncRich };

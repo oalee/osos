@@ -7,6 +7,7 @@ Roles: author (everything), reviewer (comments, replies, resolve, suggestions on
 import fcntl, hashlib, json, os, secrets, time
 from contextlib import contextmanager
 from pathlib import Path
+import pseudonym
 
 HERE = Path(__file__).resolve().parent
 USERS = Path(os.environ.get("OSOS_EDITOR_USERS", HERE / "users.local.json"))
@@ -47,7 +48,17 @@ def save(d):
     os.chmod(USERS, 0o600)
 
 
-def create(name, role, roots=None, start=None):
+def create_guest(role="reviewer", roots=None, start=None, real=None):
+    """A guest: no real name needed. Her pseudonym is made per project by pseudonym.py when she first appears there."""
+    return create(real or "Guest", role, roots=roots or [], start=start, guest=True)
+
+
+def pseudonym_of(u, project):
+    """Pseudonym of a user in a project (one per person per project; see pseudonym.py)."""
+    return pseudonym.get(project, u["id"])
+
+
+def create(name, role, roots=None, start=None, guest=False):
     """New invite. Returns (user id, token). The token is shown once by the caller and is not recoverable."""
     name = " ".join((name or "").replace("<", "").replace(">", "").split())[:60]
     if not name or role not in ROLES:
@@ -56,7 +67,7 @@ def create(name, role, roots=None, start=None):
     with locked():
         d = load()
         uid = "u" + secrets.token_hex(3)
-        d["users"][uid] = {"id": uid, "name": name, "role": role, "roots": roots or (["*"] if role == "author" else []),
+        d["users"][uid] = {"id": uid, "name": name, "role": role, "guest": guest, "roots": roots or (["*"] if role == "author" else []),
                            "color": COLORS[len(d["users"]) % len(COLORS)], "start": start, "token_hash": h(token), "revoked": False,
                            "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "last_seen": None}
         save(d)
@@ -75,7 +86,7 @@ def revoke(uid):
 
 
 def listing():
-    return [{k: u[k] for k in ("id", "name", "role", "roots", "revoked", "created", "last_seen")} for u in load()["users"].values()]
+    return [{k: u.get(k) for k in ("id", "name", "guest", "role", "roots", "revoked", "created", "last_seen")} for u in load()["users"].values()]
 
 
 def redeem(token):
