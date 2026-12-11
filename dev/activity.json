@@ -1589,5 +1589,134 @@
   "who": "builder",
   "status": "done",
   "what": "projects data: proposals with answers for 8 top-level projects, 4 requirement records, wlf proposal in paper repo"
+ },
+ {
+  "time": "2026-12-11T18:10:41+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Plan: video quality (evidence-based, two levels, one pilot)",
+  "ended": "2026-12-11T18:13:34+01:00"
+ },
+ {
+  "time": "2026-12-11T18:13:34+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Plan: video quality, science base, pilot What is OSOS (docs/PLAN-2026-12-11-VIDEO-QUALITY.md)"
+ },
+ {
+  "time": "2026-12-11T18:14:05+01:00",
+  "who": "research",
+  "status": "closed",
+  "what": "Evidence check of 23 learning-science sources",
+  "ended": "2026-12-11T18:16:16+01:00"
+ },
+ {
+  "time": "2026-12-11T18:14:08+01:00",
+  "who": "builder-pilot",
+  "status": "closed",
+  "what": "Withdraw 6 videos; pilot layman video",
+  "ended": "2026-12-11T18:19:53+01:00"
+ },
+ {
+  "time": "2026-12-11T18:14:37+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Plan: chip-in (invited experts reply on records) — docs/PLAN-2026-12-11-CHIP-IN.md",
+  "ended": "2026-12-11T18:16:33+01:00"
+ },
+ {
+  "time": "2026-12-11T18:15:06+01:00",
+  "who": "fable",
+  "status": "closed",
+  "what": "Critique of plan, architecture, idea (docs/CRITIQUE-2026-12-11.md)",
+  "ended": "2026-12-11T18:18:04+01:00"
+ },
+ {
+  "time": "2026-12-11T18:16:16+01:00",
+  "who": "research",
+  "status": "done",
+  "what": "Evidence check written: 9 confirmed, 11 adjust, 2 unverifiable",
+  "link": "dev/handoff/evidence-check-2026-12-11.md"
+ },
+ {
+  "time": "2026-12-11T18:16:33+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Plan written and committed: chip-in (invited replies on records); 3 questions for the author",
+  "link": "docs/PLAN-2026-12-11-CHIP-IN.md"
+ },
+ {
+  "time": "2026-12-11T18:18:04+01:00",
+  "who": "fable",
+  "status": "done",
+  "what": "Critique written: docs/CRITIQUE-2026-12-11.md",
+  "link": "docs/CRITIQUE-2026-12-11.md"
+ },
+ {
+  "time": "2026-12-11T18:19:48+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Human knowledge tree: two projects, scientific proposal, D-026",
+  "ended": "2026-12-11T18:21:07+01:00"
+ },
+ {
+  "time": "2026-12-11T18:19:53+01:00",
+  "who": "builder-pilot",
+  "status": "done",
+  "what": "Withdrew 6 videos; pilot layman video rendered, review page at :8197"
+ },
+ {
+  "time": "2026-12-11T18:21:07+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "FEATURES.md: feature list, roles, stories, flows, gaps (map, not build order)",
+  "ended": "2026-12-11T18:24:24+01:00"
+ },
+ {
+  "time": "2026-12-11T18:24:24+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Rewrite layman pilot video script: platform-first, open science, longer (author overruled case-first)",
+  "ended": "2026-12-11T18:24:29+01:00"
+ },
+ {
+  "time": "2026-12-11T18:24:29+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "FEATURES.md committed: 42 features (22 built, 12 partial, 5 planned, 3 idea), roles, 15 stories, 4 flows, 5 gaps",
+  "link": "docs/FEATURES.md"
+ },
+ {
+  "time": "2026-12-11T18:26:11+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Human knowledge tree: two projects (paused parent with scientific proposal, active part with 4 deliverables), D-026, mirrored; commit cd9c543",
+  "link": "site/projects/human-knowledge-tree/human-knowledge-tree-proposal.md"
+ },
+ {
+  "time": "2026-12-11T18:26:29+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Knowledge tree: reshape to partly funded parent, small sample subproject",
+  "ended": "2026-12-11T18:26:35+01:00"
+ },
+ {
+  "time": "2026-12-11T18:26:35+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Layman pilot script rewritten (open science first, 11 scenes, ~3 min 20 s, not rendered); D8 text-to-video requirement recorded"
+ },
+ {
+  "time": "2026-12-11T18:27:26+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Knowledge tree reshaped: partly funded parent (1 of 4 parts), small sample subproject, parent/part funding spec; mirrored",
+  "link": "site/projects/human-knowledge-tree/human-knowledge-tree-proposal.md"
+ },
+ {
+  "time": "2026-12-11T18:27:42+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "Chip-in items 1 to 5: 54 records tagged (by: ai), field pages + record pages + reply box (invite-only, preview only), dashboard Messages for replies; phone shots in dev/shots/2026-12-11/pm/chipin/"
  }
 ]
