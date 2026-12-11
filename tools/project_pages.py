@@ -302,7 +302,7 @@ def index_page(rows, pways, tways):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects · OSOS</title>
-<meta name="description" content="Every project here answers a problem or a requirement with a proposal, delivers something you can try, and is checked by a person.">
+<meta name="description" content="Each project shows the problem it answers, what it delivers, and whether a person has checked it yet. So far no project has been checked by anyone outside the team.">
 <link rel="stylesheet" href="/en/_app/shell.css">
 <link rel="stylesheet" href="/en/_app/projects.css">
 <script>(function(){{try{{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}}catch(e){{}}document.documentElement.className+=' js';}})();</script>
@@ -311,7 +311,7 @@ def index_page(rows, pways, tways):
 <link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>
 <main class="ph pj" id="main" data-rows="/api/projects-rows.json">
 <h1>Projects</h1>
-<p class="lead">Every project here answers a problem or a requirement with a proposal, delivers something you can try, and is checked by a person.</p>
+<p class="lead">Each project shows the problem it answers, what it delivers, and whether a person has checked it yet. So far no project has been checked by anyone outside the team.</p>
 <form class="needjs pfind" role="search" onsubmit="return false"><label for="pj-q">Find a project</label>
 <input id="pj-q" type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="A problem, a topic or a name"></form>
 <div class="needjs pways">
