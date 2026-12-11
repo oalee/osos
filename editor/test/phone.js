@@ -10,7 +10,7 @@ const wait = async (page, fn, arg, ms = 16000) => { const t = Date.now(); try { 
 (async () => {
   const b = await chromium.launch();
   // author first visit, then leaves (marks "last seen")
-  let ac = await b.newContext({ viewport: { width: 1440, height: 900 } }); let a = await ac.newPage();
+  let ac = await b.newContext({ viewport: { width: 1440, height: 900 } }); await ac.addInitScript(() => localStorage.setItem('osos-editor-view', 'rich')); let a = await ac.newPage();   // this test is about Rich text
   await a.goto(U.author); await a.waitForSelector('.rich-doc p'); await a.waitForTimeout(1500); await a.close(); await ac.close();
   await new Promise((r) => setTimeout(r, 1500));
   // reviewer on a phone
@@ -43,7 +43,7 @@ const wait = async (page, fn, arg, ms = 16000) => { const t = Date.now(); try { 
   // second comment from reviewer on desktop-ish: a suggestion
   await rc.close();
   // author returns: since line
-  ac = await b.newContext({ viewport: { width: 1440, height: 900 } }); a = await ac.newPage();
+  ac = await b.newContext({ viewport: { width: 1440, height: 900 } }); await ac.addInitScript(() => localStorage.setItem('osos-editor-view', 'rich')); a = await ac.newPage();
   await a.goto(U.author); await a.waitForSelector('.rich-doc p'); await a.waitForTimeout(1500);
   const since = await a.evaluate(() => document.querySelector('#revbar .since').textContent);
   check('since line', /Since .*Test Supervisor left 1 comment/.test(since), since);

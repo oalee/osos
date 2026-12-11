@@ -3,8 +3,10 @@
 
     python3 editor/test/live/run-stage1.py SCRIPT [--chapter FILE.md] [--shots DIR]
 
+Without --chapter a made-up scratch chapter (named like the real one, so the scripts find it) is used; give --chapter only to try another file (it is copied, never written).
+
 Starts a private editor service on port 8230 (live typing on 8231) with its own users file, a scratch git repository (root "Scratch")
-holding a COPY of the chapter, one author ("Test Author") and one reviewer ("Test Supervisor", opens the chapter), writes urls.json for the
+holding a COPY of the chapter (made-up by default), one author ("Test Author") and one reviewer ("Test Supervisor", opens the chapter), writes urls.json for the
 script (as /out/urls.json) and mounts DIR as /shots. Names are real (no double-blind). Cleans up after itself.
 """
 import json, os, shutil, subprocess, sys, tempfile, time
@@ -15,12 +17,37 @@ EDITOR = HERE.parent.parent
 args = sys.argv[1:]
 opt = lambda k, d=None: args[args.index(k) + 1] if k in args else d
 script = args[0]
-chapter = Path(opt("--chapter", "/home/al/claude/osos-projects/wlf-propaganda/paper/wlf-paper-5-propaganda-analysis.md"))
+SCRATCH_CHAPTER = """---
+title: Scratch chapter (made up)
+---
+
+# Chapter 5: Propaganda analysis (scratch)
+
+This chapter elucidates the core ideas of the Tweetersphere and the socio-political setting; subsequent sections give statistical detail.
+
+The intricate interplay of propaganda and platform design is studied here. Computational propaganda is the use of automated accounts to shape opinion [@woolley2018]. Earlier work focused on bots, but later studies show that coordinated human accounts matter just as much.
+
+## Method
+
+This section elucidates how the two groups were chosen.
+
+We compare two groups of accounts over {math}`n` weeks, with an effect size of $d = 0.4$ in the pilot data.
+
+## Results
+
+The first result is clear. The second result needs more data, and the third is open.
+
+## Discussion
+
+This text is made up for tests; it is not part of any paper.
+"""
+chapter = Path(opt("--chapter", "wlf-paper-5-propaganda-analysis.md"))
 work = Path(tempfile.mkdtemp(prefix="osos-stage1-test-"))
 shots = Path(opt("--shots", work / "shots")); shots.mkdir(parents=True, exist_ok=True)
 (work / "out").mkdir()
 scratch = work / "scratch"; scratch.mkdir(); subprocess.run(["git", "init", "-q", str(scratch)])
-shutil.copy(chapter, scratch / chapter.name)
+if chapter.exists() and "--chapter" in args: shutil.copy(chapter, scratch / chapter.name)
+else: (scratch / chapter.name).write_text(SCRATCH_CHAPTER)
 subprocess.run(["git", "-C", str(scratch), "add", "-A"]); subprocess.run(["git", "-C", str(scratch), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "init"])
 (work / "config.json").write_text(json.dumps({"port": 8230, "collab_port": 8231, "roots": [{"label": "Scratch", "path": str(scratch)}],
                                               "review_dir": str(work / "review"), "public_host": "ososcience.duckdns.org"}))
