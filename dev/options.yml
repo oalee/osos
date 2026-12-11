@@ -728,3 +728,50 @@
     - The synthesis can bias the result
     - Less engaging than voting
     state: idea
+- id: O-016
+  area: Whole platform
+  title: Where OSOS goes next (concepts)
+  goal: 'Decide what the whole platform is organised around in six months: what a page is about, and what a stranger does first. Three concepts with different units, not skins; the case page stays in all three. Compare on a phone with three tasks: find what the WLF study found, see what is new a week later, say a problem. Details: docs/CONCEPTS.md.'
+  status: exploring
+  current: null
+  options:
+  - id: notebook
+    name: 'A. Notebook: one living notebook per research question'
+    summary: 'Every question has one page of dated entries (found, decided, tried and dropped, proposed, spent, said), written by people and AI agents; the case is its pinned "story so far". Answers: what brings anyone back, and where does the making show? Static prototype with real OSOS data, at most 3 hours of Sonnet; not built.'
+    pros:
+    - A reason to come back
+    - Honest about dropped attempts and cost per step
+    - Makes the AI workbench visible to the public
+    - 'Rich real data already: explorations, decisions, ledgers, commits'
+    cons:
+    - Weak for a first visit; can slide into a changelog
+    - Every entry needs a readable sentence that somebody writes
+    - Quiet weeks look dead
+    state: idea
+  - id: square
+    name: 'B. Square: problems first, research attached'
+    summary: 'The front is a square of problems in people''s own words, each with "me too", a stage, and who answers by when; cases and proposals hang under a problem as "what is being done". Answers: does OSOS start from people''s problems or from research? Static prototype with real OSOS data, at most 3 hours of Sonnet; not built.'
+    pros:
+    - A reason to come that is not "learn science"
+    - Connects people with the same problem
+    - Accountable answers in public (the vTaiwan gate)
+    - Builds on the problem page of 2026-12-11
+    cons:
+    - Only one real problem record today; an empty square looks dead
+    - Moderation and coordinated voting with one maintainer
+    - Research with no problem attached has no home
+    state: idea
+  - id: ask
+    name: 'C. Ask: start from your own question'
+    summary: 'One box. The answer is two or three sentences stitched from checked claims, each with its source; "simpler", "more detail" and "how do we know?" change it in place; an unanswered question becomes an open question others can join. Answers: how is research explained at your level without level tabs? Static prototype with real OSOS data, at most 3 hours of Sonnet; not built. The prototype looks answers up; it uses no AI.'
+    pros:
+    - Any level without level tabs
+    - Every sentence can be checked
+    - Shows what people actually want to know
+    - Works for Farsi later
+    cons:
+    - 'Needs an AI at request time: a cost per answer, and somebody pays'
+    - 53 claims is thin, few about the WLF findings
+    - No natural place for writing together; the video is one tap further away
+    state: idea
+  note: Added at the author's request for exploration on 2026-12-11 by claude-fable-5-2 (AI). Nothing is built; prototypes would go under variants/concepts/<notebook|square|ask>/ with a compare page at /variants/concepts/. Does not replace T7 of docs/CORE-EXPERIENCE.md.
