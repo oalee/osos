@@ -72,3 +72,6 @@ video/out/listen-fa.html
 video/out/listen-fa/
 video/out/p4-best-fa-slow.vtt
 video/out/p4-tw-en.vtt
+
+# generated review sheets (tools/review_sheet.py), local only
+dev/review/

@@ -361,3 +361,15 @@
   - label: Yes, I am the owner, but no date yet
   - label: Someone else (name in the note)
   status: open
+- id: A-022
+  asked: '2026-12-11'
+  area: Review
+  question: I read the WLF case against the paper with the review sheet (python3 tools/review_sheet.py wlf-propaganda, then open dev/review/wlf-propaganda.html). Is it right?
+  context: 'The sheet puts each case sentence beside the paper paragraph it cites (19 rows, about 950 words; about ten minutes). 8 rows are marked "cannot be judged from the two sentences" and say what is missing (for example 4.1% "of users" vs "of the dataset", which is A-020). Your answer does not flip the page to "Checked by a person" for the whole case; rows you mark wrong get fixed or hedged first.'
+  multi: false
+  options:
+  - label: All right as it stands
+  - label: All right except the rows in my note
+    recommended: true
+  - label: Not right, I need to read more (note)
+  status: open
