@@ -134,7 +134,7 @@ a{color:var(--ac)}.note{border-left:3px solid var(--ln);padding-left:1em;margin-
 <a href="/en/projects/wlf-propaganda/">&lsaquo; Project home</a>
 <a id="read" href="/en/case/wlf-propaganda/">Read the paper</a>
 </div>
-<p class="note"><b>How to ask for access.</b> Write to the author and ask for a personal link. A message box on the project page opens soon; until then, ask the person who told you about the paper. You can always say something about a paragraph of the paper without an invite, on its page on the site.</p>
+<p class="note"><b>How to ask for access.</b> Write to the author and ask for a personal link. A message box on the project page opens soon; until then, ask the person who told you about the paper.</p>
 </main>
 <script>
 (function(){try{
@@ -142,7 +142,7 @@ var h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^WLF paper\/([^&]+\.
 fetch("/en/_app/paper-paragraphs.json").then(function(r){return r.json()}).then(function(j){
 var pn=(j[m[1].split("/").pop()]||{})[m[2]];if(!pn)return;
 var b=document.getElementById("back"),a=document.createElement("a");a.href="/en/case/wlf-propaganda/#"+pn;a.textContent="\u2039 Back to paragraph "+pn;
-b.appendChild(a);b.appendChild(document.createTextNode(" \u00b7 on that page you can say something instead, without an invite."));b.style.display="block";}).catch(function(){});
+b.appendChild(a);b.appendChild(document.createTextNode(" \u00b7 read it on the site."));b.style.display="block";}).catch(function(){});
 }catch(e){}})();
 </script></body></html>"""
 HOOK_RE = r"\{>>[cs][a-z0-9]{4,8}<<\}"
