@@ -133,7 +133,7 @@ NEEDS = [("funding", "Proposals looking for funding"), ("view", "Open for your v
 
 
 def state_of(graph_status, has_proposal, items, funded):
-    """derived, never guessed: Idea, Proposal, In delivery (k of n approved), Ready to check, Changes requested, Done, Paused"""
+    """derived, never guessed: Idea, Proposal, In progress (active), In delivery (k of n approved), Ready to check, Changes requested, Done, Paused"""
     n = len(items)
     k = sum(1 for i in items if i["status"] == "approved")
     if graph_status == "paused":
@@ -146,6 +146,8 @@ def state_of(graph_status, has_proposal, items, funded):
         return "Changes requested"
     if n and (funded or k or any(i["status"] == "building" for i in items)):
         return f"In delivery, {k} of {n} approved"
+    if graph_status == "active":   # work is under way even before deliverables are recorded
+        return f"In progress, {k} of {n} approved" if n else "In progress"
     if has_proposal or graph_status == "proposal":
         return "Proposal"
     return "Idea"
