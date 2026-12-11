@@ -66,6 +66,8 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
     // lo: just after the last unchanged stretch before pos; hi: start of the next one (both in T)
     const lo = (pos) => { let t = 0; for (const [b, ti, n] of eq) { if (pos < b) return t; if (pos <= b + n) return ti + (pos - b); t = ti + n; } return t; };
     const hi = (pos) => { for (const [b, ti, n] of eq) { if (pos <= b + n) return pos < b ? ti : ti + (pos - b); } return T.length; };
+    // nxt: where, in T, the unchanged stretch that starts exactly at pos (in the old text) begins, i.e. the end of what T inserted at that spot (-1: none)
+    const nxt = (pos) => { for (const [b, ti] of eq) if (b === pos) return ti; return -1; };
     const ops = []; { let bi = 0, cur = null;
       for (const p of diffChars(r.base, r.local)) {
         const n = p.value.length;
@@ -79,7 +81,13 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
       let from = o.del ? hi(o.at) : lo(o.at), to = o.del ? lo(o.at + o.del) : from;
       if (to < from) { if (!o.ins) continue; to = from; }
       if (o.del && T.slice(from, to) !== r.base.slice(o.at, o.at + o.del)) { to = from; if (!o.ins) continue; }   // they changed it too: keep theirs, add ours
-      if (!o.del && (T.slice(from, from + o.ins.length) === o.ins || T.slice(Math.max(0, from - o.ins.length), from) === o.ins)) continue;   // delivered after all
+      // What T put at this spot is the first part of what was typed here (another window with the same unconfirmed keys put it back first, or the
+      // service had it already): add only the rest. A short stretch proves nothing (it may be someone else's words), so only from 8 characters.
+      if (!o.del) {
+        const e = nxt(o.at);
+        if (e - from >= 8 && o.ins.startsWith(T.slice(from, e))) { if (o.ins.length > e - from) todo.push({ from: e, to: e, ins: o.ins.slice(e - from) }); continue; }
+        if (T.slice(from, from + o.ins.length) === o.ins || T.slice(Math.max(0, from - o.ins.length), from) === o.ins) continue;   // delivered after all
+      }
       todo.push({ from, to, ins: o.ins });
     }
     todo.sort((x, y) => y.from - x.from);
@@ -109,10 +117,15 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
         const st = sync.readSyncMessage(dec, e, W.ydoc, L);
         if (encoding.length(e) > 1) ws.send(encoding.toUint8Array(e));
         if (st === sync.messageYjsSyncStep2 && !synced) {
-          synced = true; everSynced = true;
-          if (reset) { const r = reset; swapIn(); L.baseText = L.ytext.toString(); applyLocalDiff(r); onState && onState('reset'); }
-          else L.baseText = L.ytext.toString();
-          onState && onState('synced');
+          if (reset) {
+            // Every window that watched the same typing holds the same unconfirmed keys and would put them back at the same moment (doubling them).
+            // So each waits a random moment, then looks at the server's text again: what a faster window put back is found there and not added twice.
+            const r = reset, w = W;
+            setTimeout(() => {
+              if (closed || reset !== r || W !== w || !L.connected || synced) return;
+              synced = true; everSynced = true; swapIn(); L.baseText = L.ytext.toString(); applyLocalDiff(r); onState && onState('reset'); onState && onState('synced');
+            }, 30 + Math.random() * 500);
+          } else { synced = true; everSynced = true; L.baseText = L.ytext.toString(); onState && onState('synced'); }
         }
       } else if (t === 1) awarenessProtocol.applyAwarenessUpdate(W.awareness, decoding.readVarUint8Array(dec), L);
     };

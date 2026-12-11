@@ -87,5 +87,20 @@ const settle = async (p) => { await sleep(3500); };
   const ea = await text(a), ec = await text(c);
   check('E: keys typed across a service restart (new epoch) are kept once', ea.length === baseE.length + ne + ' [E-after-sync]'.length && count(ea, '[E-after-sync]') === 1, `${ne} e typed, ${baseE.length} -> ${ea.length}`);
   check('E: both windows and the file equal', ea === ec && disk() === ea, `a ${ea.length}, c ${ec.length}, file ${disk().length}`);
+  // F: she types without a pause (a key every 20 ms) from before the live service dies until after the new sync answer, while the other window
+  // watches. Both windows then hold the same keys the dying service never saved or confirmed; each must put back only what it typed itself,
+  // so every key ends up once (it used to end up about 1.5 times).
+  const baseF = await text(a);
+  await a.evaluate(() => { window.__typed = 0; window.__tick = setInterval(() => { const v = window.__osos.source.view, t = v.state.doc.toString(); v.dispatch({ changes: { from: t.indexOf('Third'), insert: 'f' } }); window.__typed++; }, 20); });
+  await sleep(4000);   // typing goes on, so the service's save is held back and no "saved" arrives
+  fs.writeFileSync('/out/restart', '1');
+  await a.waitForFunction(() => !window.__osos.S.live.connected, null, { timeout: 30000, polling: 5 });
+  await a.waitForFunction(() => window.__osos.S.live.synced, null, { timeout: 30000, polling: 5 });
+  await a.evaluate(() => { clearInterval(window.__tick); });
+  await typeAt(a, 'beta.', ' [F-after-sync]'); await sleep(3500);
+  const nf = await a.evaluate(() => window.__typed);
+  const fa = await text(a), fc = await text(c);
+  check('F: continuous typing into a dying service: each key once', fa.length === baseF.length + nf + ' [F-after-sync]'.length && count(fa, '[F-after-sync]') === 1, `${nf} f typed, ${baseF.length} -> ${fa.length}`);
+  check('F: both windows and the file equal', fa === fc && disk() === fa, `a ${fa.length}, c ${fc.length}, file ${disk().length}`);
   await b.close(); console.log(fail ? 'FAILED ' + fail : 'ALL PASS'); process.exit(fail ? 1 : 0);
 })();
