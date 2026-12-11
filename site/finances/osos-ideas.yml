@@ -1,0 +1,9 @@
+# Ledger for project "osos-ideas". Edit by hand; tools/finances.py validates it and writes api/finances.json.
+# One line per cost per month. amount: null means "not given yet" (never guess). kind: subscription | server | hours | other.
+# Hours are NOT written here: tools/finances.py estimates them from Git history into osos-ideas.hours.yml.
+# Funding (who has committed what, what is sought) is in the proposal's front matter; this file keeps real costs only.
+project: osos-ideas
+title: "OSOS ideas: a shared idea bank with profiles"   # must equal the project title in site/map/graph.yml
+page: osos-ideas
+entries:
+  - {date: "2026-12-11", kind: other, item: "No cost recorded for this project beyond the shared 140 EUR a month subscription (counted once for the platform); the author pays with his time", amount: null, currency: null, period: month, source: "The author, 2026-12-11: time and the existing subscription, no extra money", estimate: false, paid_by: [{payer: "the author", share: 1}]}

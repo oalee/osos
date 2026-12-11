@@ -126,6 +126,9 @@ project:
         - title: "Knowledge tree: education science and open science"
           hidden: true
           file: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+        - title: "OSOS ideas: a shared idea bank with profiles"
+          hidden: true
+          file: projects/osos-ideas/osos-ideas.md
         - title: "Proposals"
           hidden: true
           children:

@@ -1,0 +1,14 @@
+# Provenance per file: made_by, prompt, human_reviewed, reviewed_by, at. Write only what is known.
+files:
+  osos-ideas.md:
+    made_by: 'AI: claude-fable-5-2'
+    human_reviewed: false
+    at: '2026-12-11'
+  osos-ideas-proposal.md:
+    made_by: 'AI: claude-fable-5-2'
+    human_reviewed: false
+    at: '2026-12-11'
+  deliverables.yml:
+    made_by: 'AI: claude-fable-5-2'
+    human_reviewed: false
+    at: '2026-12-11'

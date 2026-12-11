@@ -1,0 +1,143 @@
+# Deliverables of this project: the source of truth (docs/PLAN-2026-12-11-DELIVERABLES.md).
+# The table on the project page is generated from this file by tools/deliverables.py render; do not edit it by hand.
+# 'approved' is written only by the dashboard for a person, together with a deliverable.approve event.
+- id: D1
+  title: Personas and ideas as data
+  criterion: A personas file gives each persona its level, language, first screen, surfaces, rights and success measure, and an invite made with a persona lands on that first screen with no persona named in code; an areas file maps the seven areas to topics; the author's profile names five to seven lead ideas; every general idea has a plain title, one sentence and an area, and the build fails on one that has not
+  due: null
+  glance: null
+  meets:
+  - ref: requirement/public-open-science
+    part: people and ideas described in data, so a new kind of user needs no new code
+  test:
+    open: null
+    steps: []
+    minutes: null
+  status: planned
+  status_note: Not started
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D2
+  title: Ideas view, read only, with profiles
+  criterion: 'In the Explorer on a phone: a first screen for a visitor and one for the author, browsing by area, one idea in depth (why, related, discussion, proposals), a profile per person; at most ten items a screen; no codes in visible text; the author reaches any of his ideas in three taps and says it shows them better than the pages did'
+  due: null
+  glance: null
+  meets:
+  - ref: requirement/public-open-science
+    part: anyone can see the ideas and what they rest on
+  test:
+    open: null
+    steps: []
+    minutes: null
+  status: planned
+  status_note: Not started
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D3
+  title: Layman screen in Farsi, tested with one layman
+  criterion: The plain explanation of OSOS as about 60 Farsi words and a Farsi layman video, made from an English script the author approved, with the Farsi text checked by a named native speaker before rendering; one layman reader, on her own phone and unhelped, says in her own words what OSOS is for, and her words are recorded
+  due: null
+  glance: null
+  meets:
+  - ref: requirement/democratic-open-science
+    part: a person with no background understands what OSOS is for, in her language
+  test:
+    open: null
+    steps: []
+    minutes: null
+  status: planned
+  status_note: Not started
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D4
+  title: OSOS project page opens with vision, why, motivation, method, ideas
+  criterion: The five blocks are generated from the project's own proposal, the goal record, the ways and the ideas file, for any project and with no project named in code; the motivation block holds only the author's quoted words; the author reads the page aloud and changes no sentence of his own
+  due: null
+  glance: null
+  meets:
+  - ref: requirement/democratic-open-science
+    part: the platform explains itself from its own records
+  test:
+    open: null
+    steps: []
+    minutes: null
+  status: planned
+  status_note: Not started
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D5
+  title: An invited person adds an idea, a criticism or a proposal
+  criterion: With only a personal link, on the live site, an invited contributor sends a reply, an idea or a proposal; the author approves and answers in one of four words; the approved item shows under the random name unless she ticked private; one invited expert does this within 15 minutes and the author calls the contribution useful
+  due: null
+  glance: null
+  meets:
+  - ref: requirement/public-open-science
+    part: a person outside the project is heard and answered on the record
+  test:
+    open: null
+    steps: []
+    minutes: null
+  status: planned
+  status_note: Not started
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D6
+  title: One account across the tools
+  criterion: 'After the Git host is on a supported release, backed up off the machine and covered by a threat model the author signed: one account made by the author, with no real name, e-mail or phone, signs in to the ideas view, the say service and the editor; editor invite links still work; an account can be signed out everywhere'
+  due: null
+  glance: null
+  meets:
+  - ref: requirement/pragmatic-open-science
+    part: one identity for working together across writing, review and ideas
+  test:
+    open: null
+    steps: []
+    minutes: null
+  status: planned
+  status_note: Not started
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D7
+  title: Discussion threads under an idea
+  criterion: Signed-in members reply to each other under an idea inside the ideas view, stored as one thread per idea in the Git host's issues in a private repository; a signed-out visitor cannot see a thread; the author and one member exchange three replies without opening the Git host
+  due: null
+  glance: null
+  meets:
+  - ref: requirement/pragmatic-open-science
+    part: people discuss an idea where the idea is
+  test:
+    open: null
+    steps: []
+    minutes: null
+  status: planned
+  status_note: Not started
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []

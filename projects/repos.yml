@@ -58,3 +58,5 @@ human-knowledge-tree:
   paths: [site/projects/human-knowledge-tree/, site/finances/human-knowledge-tree.yml]
 knowledge-tree-education-open-science:
   paths: [site/projects/knowledge-tree-education-open-science/, site/finances/knowledge-tree-education-open-science.yml]
+osos-ideas:
+  paths: [site/projects/osos-ideas/, site/finances/osos-ideas.yml]
