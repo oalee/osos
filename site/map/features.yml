@@ -729,3 +729,31 @@ features:
     deliverables: [knowledge-tree-education-open-science/D2]
     source: research
     research: ["learning-platforms-and-open-knowledge#wikipedia-verifiability", "learning-platforms-and-open-knowledge#wikidata-model"]
+
+  # Added by the coordinator from the author's words (2026-12-11)
+  - id: F-053
+    title: "Version history for everyone: see and compare earlier versions without Git"
+    group: transparency
+    status: idea
+    note: "Nice to have, not now (the author, 2026-12-11): today only technical people can read history in Git. Replaces the 'Changes' menu on pages."
+    frozen: false
+    where: []
+    infrastructures: [software]
+    roles: [visitor, learner]
+    personas: [layman, academic]
+    motivated_by: [osos/I-002]
+    deliverables: []
+    source: features-md
+  - id: F-054
+    title: "Every record links to its source in Git and has two versions, plain and expert"
+    group: find
+    status: partial
+    note: "The author (2026-12-11): a proposal links to its Git; everything has two versions (layman, expert) instead of a 'Changes' menu. Cases and tree topics have both; most records do not."
+    frozen: false
+    where: []
+    infrastructures: [software, educational]
+    roles: [visitor, learner, expert]
+    personas: [layman, contributor, academic]
+    motivated_by: [osos/D-001]
+    deliverables: []
+    source: features-md
