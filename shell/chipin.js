@@ -28,10 +28,15 @@
       startq.hidden = false; startq.textContent = '';
       var href = q.record ? '/en/record/' + q.record.replace('/', '-').toLowerCase() + '/' : null;
       if (href) startq.appendChild(el('a', { 'class': 'cbtn', href: href, text: 'Start here: ' + q.text }));
-      else startq.appendChild(el('span', { 'class': 'lead', text: q.text }));
+      else {
+        var who2 = root.getAttribute('data-profile-name');
+        if (who2) startq.appendChild(el('span', { 'class': 'cqwho', text: who2 + ' asks' }));
+        startq.appendChild(el('span', { 'class': 'lead cq', text: q.text }));
+      }
     }
     var bl = document.getElementById('backlink');
     if (bl && inv.field) { try { JSON.parse(root.getAttribute('data-fields') || '[]').forEach(function (f) { if (f[0] === inv.field) { bl.href = '/en/field/' + f[0] + '/'; bl.textContent = '\u2039 ' + f[1]; } }); } catch (e) {} }
+    if (bl && inv.profile && !inv.field) { bl.href = '/en/profile/' + inv.profile + '/'; bl.textContent = '\u2039 Back to the ideas'; }
     if (root.getAttribute('data-record') && box) reply(inv);
   }).catch(function () { closed('Replying is not open right now.'); });
 

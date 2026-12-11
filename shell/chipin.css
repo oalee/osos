@@ -46,3 +46,6 @@
 .crow .ct{display:block}
 .crow .cs{display:block;color:var(--muted);font-size:15px;margin-top:2px}
 [hidden]{display:none!important}
+.chip #startq{margin:10px 0 0}
+.cqwho{display:block;font-size:14px;color:var(--muted)}
+.chip .cq{display:block;margin:2px 0 4px;padding:10px 14px;border-left:4px solid var(--accent);border-radius:6px;background:var(--accent-bg);font-weight:700}

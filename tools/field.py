@@ -19,6 +19,15 @@ e = html.escape
 SHOW_KINDS = ("question", "problem", "idea", "decision", "exploration")
 ROWS_FIRST = 3
 ROWS_MAX = 10
+PROFILE_FILE = "data/profile.yml"       # {pseudonym: "..."}: made once by `tools/chipin.py profile-init`, never a real name
+# profile groups, derived from kind / audience / status (nothing is listed by hand): (key, heading, test(record) or None for goals/explorations)
+PROFILE_GROUPS = [
+    ("vision", "Vision"),
+    ("core", "Core ideas"),
+    ("problems", "Problems"),
+    ("impl", "Implementation ideas"),
+    ("dropped", "Tried and dropped"),
+]
 LISTS = [("decided", "Decided"), ("open", "Still open"), ("dropped", "Tried and dropped")]
 KIND_LABEL = {"question": "Question", "problem": "Problem", "idea": "Idea", "decision": "Decision", "exploration": "Tried"}
 
@@ -115,6 +124,7 @@ class Model:
         for l in g.get("links") or []:
             if l["type"] == "about" and str(l["to"]).startswith("topic/") and l["from"] in self.recs:
                 self.about.setdefault(l["from"], []).append(l["to"][6:])
+        self.goals = g.get("goals") or []
         self.sections = parse_sections()
         self.explo_of = {}                                  # record -> explorations that tested it or led to it
         for k, r in self.recs.items():
@@ -198,6 +208,43 @@ class Model:
         return self._fields
 
 
+def profile_name():
+    """the author's pseudonym from data/profile.yml, or None"""
+    try:
+        return (load(PROFILE_FILE) or {}).get("pseudonym") or None
+    except OSError:
+        return None
+
+
+def profile_slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def profile_group(m, k):
+    """which profile group a record belongs to, from its kind, audience and status; None = not shown"""
+    r = m.recs[k]
+    if r["kind"] == "exploration":
+        return "dropped" if m.list_of(k) == "dropped" else None
+    if not m.visible(k):
+        return None
+    if r["kind"] in ("problem", "issue", "question"):
+        return "problems" if r.get("status") == "open" else None
+    if r["kind"] in ("idea", "decision"):
+        return "impl" if r.get("audience") == "feature" else "core"
+    return None
+
+
+def profile_lists(m):
+    """{group: [row keys]}; vision rows are goals, keyed 'goal/<id>'"""
+    out = {n: [] for n, _ in PROFILE_GROUPS}
+    out["vision"] = ["goal/" + g["id"] for g in m.goals]
+    for k in m.recs:
+        n = profile_group(m, k)
+        if n:
+            out[n].append(k)
+    return out
+
+
 def replies_for(slug):
     p = os.path.join(ROOT, "site/messages/records", slug + ".yml")
     try:
@@ -232,6 +279,9 @@ def page(title, body):
 
 
 def row(m, k, back=""):
+    if k.startswith("goal/"):
+        gl = [x for x in m.goals if x["id"] == k[5:]][0]
+        return '<li><a class="crow" href="/en/record/goal-%s/"><span class="ct">%s<span class="cs">%s</span></span></a></li>' % (e(gl["id"]), e(gl["title"]), e(gl["statement"]))
     r = m.recs[k]
     chip = {"decided": "Decided", "open": "Still open", "dropped": "Dropped"}[m.list_of(k)] if m.list_of(k) else ""
     sub = ""
@@ -389,10 +439,73 @@ def record_pages(m, dist, version):
     return n
 
 
+def goal_pages(m, dist, version):
+    """a record page for each goal (the vision), with the same reply box"""
+    for g in m.goals:
+        o = ['<main class="chip rec" id="chip" data-record="goal/%s" data-version="%s" data-field="" data-fields="[]">' % (e(g["id"]), e(version)),
+             '<p class="whoami" id="whoami" hidden></p>',
+             '<p class="crumb"><a id="backlink" href="/en/field/">&lsaquo; Fields</a></p>',
+             "<h1>%s</h1>" % e(g["title"]), '<p><span class="cchip">Vision</span></p>', '<p class="lead">%s</p>' % e(g["statement"])]
+        if g.get("measure"):
+            o.append('<section class="csec"><h2>How we would know</h2><p>%s</p></section>' % e(re.sub(r"\s*\([^()]*\.md[^()]*\)", "", sentence_clean(g["measure"], m.title_of))))
+        o.append('<div id="replybox" class="csec"></div></main>')
+        d = os.path.join(dist, "en/record", "goal-" + g["id"])
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(g["title"], "\n".join(o)))
+
+
+def profile_pages(m, dist):
+    """the author's profile under a stable pseudonym: five groups, three rows each, then 'All N' (pages of ten)"""
+    name = profile_name()
+    if not name:
+        print("profile: no data/profile.yml (run tools/chipin.py profile-init); profile page not built")
+        return {}
+    slug = profile_slug(name)
+    base = os.path.join(dist, "en/profile", slug)
+    lists = profile_lists(m)
+    os.makedirs(base, exist_ok=True)
+    o = ['<main class="chip" id="chip" data-profile="%s" data-profile-name="%s">' % (e(slug), e(name)), '<p class="whoami" id="whoami" hidden></p>',
+         "<h1>%s&rsquo;s ideas about OSOS</h1>" % e(name),
+         '<p class="lead">%s is a random name; the real name is not shown. These are the ideas, problems and open questions behind OSOS. Open any one and reply.</p>' % e(name),
+         '<p id="startq" hidden></p>']
+    for n, lab in PROFILE_GROUPS:
+        keys = lists[n]
+        if not keys:
+            continue
+        o.append('<section class="clist"><h2>%s</h2><ul class="crows">' % e(lab))
+        o += [row(m, k) for k in keys[:ROWS_FIRST]]
+        o.append("</ul>")
+        if len(keys) > ROWS_FIRST:
+            o.append('<p class="call"><a href="/en/profile/%s/%s/">All %d</a></p>' % (e(slug), n, len(keys)))
+        o.append("</section>")
+    o.append('<p class="cfoot"><a href="/en/field/">Browse by field</a> &middot; <a href="/explore/">See how these connect</a></p></main>')
+    open(os.path.join(base, "index.html"), "w", encoding="utf-8").write(page("%s's ideas about OSOS" % name, "\n".join(o)))
+    for n, lab in PROFILE_GROUPS:
+        keys = lists[n]
+        if len(keys) <= ROWS_FIRST:
+            continue
+        pages = [keys[i:i + ROWS_MAX] for i in range(0, len(keys), ROWS_MAX)]
+        for i, chunk in enumerate(pages):
+            d = os.path.join(base, n) if i == 0 else os.path.join(base, n, "p%d" % (i + 1))
+            os.makedirs(d, exist_ok=True)
+            ro = ['<main class="chip"><p class="crumb"><a id="backlink" href="/en/profile/%s/">&lsaquo; %s&rsquo;s ideas</a></p><h1>%s</h1><ul class="crows">' % (e(slug), e(name), e(lab))]
+            ro += [row(m, k) for k in chunk]
+            ro.append("</ul>")
+            if i + 1 < len(pages):
+                ro.append('<p class="call"><a href="/en/profile/%s/%s/p%d/">Next %d of %d</a></p>' % (e(slug), n, i + 2, len(pages[i + 1]), len(keys) - (i + 1) * ROWS_MAX))
+            ro.append("</main>")
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page("%s: %s" % (name, lab), "\n".join(ro)))
+    return {n: len(v) for n, v in lists.items()}
+
+
 def build(dist):
     m = Model()
     nf = field_pages(m, dist)
     nr = record_pages(m, dist, version_tag())
+    goal_pages(m, dist, version_tag())
+    pc = profile_pages(m, dist)
+    if pc:
+        print("profile: " + ", ".join("%s %d" % (n, c) for n, c in pc.items()))
     app = os.path.join(dist, "en/_app")
     os.makedirs(app, exist_ok=True)
     for fn in ("chipin.js", "chipin.css"):
@@ -408,6 +521,7 @@ def report():
         l = m.field(t)
         print("%-28s %3d  decided %d, open %d, dropped %d" % (t, f[t], len(l["decided"]), len(l["open"]), len(l["dropped"])))
     print("hidden for lack of a reason:", m.hidden_no_reason)
+    print("profile %r:" % profile_name(), {n: len(v) for n, v in profile_lists(m).items()})
 
 
 if __name__ == "__main__":

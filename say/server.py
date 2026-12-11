@@ -153,7 +153,7 @@ class H(BaseHTTPRequestHandler):
             m = re.search(r"(?:^|&)invite=([A-Za-z0-9_-]{16,80})(?:&|$)", q)
             inv = find_invite(m.group(1), touch=True) if m and not limited("g" + self.addr(), 60) else None
             if inv:
-                return self.send(200, {"ok": True, "invite": {"pseudonym": inv.get("pseudonym", ""), "field": inv.get("field", ""),
+                return self.send(200, {"ok": True, "invite": {"pseudonym": inv.get("pseudonym", ""), "field": inv.get("field", ""), "profile": inv.get("profile", ""),
                                                               "question": inv.get("question") or {}, "id": inv.get("id", "")}})
             return self.send(200, {"ok": True})
         self.send(404, {"error": "not found"})
