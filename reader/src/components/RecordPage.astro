@@ -24,7 +24,7 @@ const rel = gr.filter((g) => g.label !== 'Answers' && g.label !== 'Answered by')
 const grLabel = (l) => (fa ? (T.groups[l] || l) : l);
 const kindWord = R.kind[letter];
 const prov = decisionsFm.options?.provenance || {};
-const L = (p) => `/${lang}/${p}/`;
+const L = (p) => (p ? `/${lang}/${p}/` : `/${lang}/`);   // the home page is /en/, not /en//
 const statusClass = /^(accepted|answered|done|decided)/.test(r.status || '') ? 'ok' : /^(open|proposed|drafted)/.test(r.status || '') ? 'open' : 'other';
 const scopeName = r.scope === 'osos' ? 'osos' : r.scope;
 const title = (useFa && faTitle) || r.title;

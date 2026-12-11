@@ -27,7 +27,7 @@ const total = (k) => p.projects.reduce((a, x) => a + (x[k] || 0), 0);
       <div class="fin-wrap"><table class="fin-t">
         <thead><tr><th scope="col">{P.project}</th>{p.projects[0].commits !== undefined && <th scope="col" class="n">{P.commits}</th>}{p.projects[0].pages !== undefined && <th scope="col" class="n">{P.pages}</th>}{p.projects[0].records && <th scope="col">{P.records}</th>}{p.projects[0].hours_estimate !== undefined && <th scope="col" class="n">{P.hours}</th>}</tr></thead>
         <tbody>{p.projects.map((x) => <tr>
-          <th scope="row" lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{x.page ? <a href={`/${lang}/${x.page}/`}>{x.title}</a> : x.title}</th>
+          <th scope="row" lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{x.home ? <a href={`/${lang}${x.home}`}>{x.title}</a> : x.title}{x.costs && <><br /><small><a href={`/${lang}${x.costs}`}>{P.costs}</a></small></>}</th>
           {x.commits !== undefined && <td class="n">{x.commits ?? '–'}</td>}
           {x.pages !== undefined && <td class="n">{x.pages}</td>}
           {x.records && <td>{Object.keys(x.records).length ? Object.entries(x.records).map(([k, n]) => `${P.recKinds[k] || k}: ${n}`).join(', ') : P.none}</td>}

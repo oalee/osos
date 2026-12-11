@@ -1,0 +1,11 @@
+{{/*
+  One project line on every repository page (repository name = project slug, as in tools/mirror_projects.py).
+  Links go to the project home and its doors on the OSOS site (same domain, Forgejo under /git/).
+*/}}
+{{with .Repository}}
+<p class="osos-project" lang="en" style="margin:8px 16px;font-size:14px">
+  OSOS project: <a href="/en/projects/{{.Name}}/">{{.Name}}</a>
+  &middot; <a href="/en/case/{{.Name}}/">Case</a>
+  &middot; <a href="/en/finances/#fin-{{.Name}}">Costs</a>
+</p>
+{{end}}

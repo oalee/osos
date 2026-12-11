@@ -2,6 +2,7 @@
 // the reader trial); where none exists the English text is used (marked lang="en" by the template), never invented here.
 const en = {
   skip: 'Skip to content', home: 'Home', menu: 'Menu', search: 'Search', searchPh: 'Search topics, papers, projects, decisions', searchAll: 'Search everything',
+  answersProblem: 'Answers the problem',
   nav: { start: 'Start here', explore: 'Explore', progress: 'Progress', records: 'Records', take: 'Take part' },
   moreDetail: 'More detail', explainSimpler: 'Explain more simply', moreDetailOn: 'on', simplerOn: 'about',
   theme: 'Theme', system: 'System', light: 'Light', dark: 'Dark',
@@ -52,7 +53,7 @@ const en = {
     intro: 'This profile is generated from the public record (Git, the decision log and the finance ledger). Only the display name is published. The person chooses what is shown.',
     projects: 'Projects worked on', project: 'Project', commits: 'Commits', pages: 'Pages', records: 'Records in the decision log', hours: 'Estimated hours', est: 'estimate',
     recKinds: { question: 'Questions', problem: 'Problems', idea: 'Ideas', decision: 'Decisions' }, finance: 'Costs of these projects', team: 'Team', pseudo: 'Works under a pseudonym.',
-    none: 'none', openPage: 'Project page', note: 'Names and titles stay in English; the Farsi interface is an AI draft.',
+    none: 'none', openPage: 'Project page', costs: 'Costs of this project', note: 'Names and titles stay in English; the Farsi interface is an AI draft.',
   },
   fin: {
     title: 'Finances', desc: 'What every OSOS project costs, in public: subscriptions, the server and the author\'s hours. Every line has a source.',

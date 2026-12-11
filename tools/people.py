@@ -47,7 +47,9 @@ def main(argv):
             recs = [r for r in rj["records"] if r.get("scope") == slug]
             kinds = {}
             for r in recs: kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
-            p = {"slug": slug, "title": (fp.get(slug) or {}).get("title") or slug, "page": (fp.get(slug) or {}).get("page")}
+            # language-free paths (the reader adds /en or /fa): the project home (K2) and that project's rows in the ledger (Costs door)
+            p = {"slug": slug, "title": (fp.get(slug) or {}).get("title") or slug, "page": (fp.get(slug) or {}).get("page"),
+                 "home": "/projects/%s/" % slug, "costs": "/finances/#fin-%s" % slug}
             if on("commits"): p["commits"] = count_commits(repo)
             if on("pages"): p["pages"] = pages(slug)
             if on("records"): p["records"] = kinds

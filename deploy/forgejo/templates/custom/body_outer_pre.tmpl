@@ -1,0 +1,9 @@
+{{/*
+  OSOS back link for the Forgejo header. Forgejo custom templates: copy this folder to the Forgejo custom
+  directory as custom/templates/custom/ (FORGEJO custom path, see deploy/go-live.sh), then restart Forgejo.
+  Restart is for the lead (see dev/handoff/coordinator.md). Nothing here is read from the database.
+*/}}
+<nav class="osos-back" aria-label="OSOS" style="display:flex;align-items:center;gap:12px;padding:6px 14px;background:#0b4f4a;color:#fff;font-size:14px">
+  <a href="/en/" style="color:#fff;font-weight:600;text-decoration:none">&lsaquo; OSOS</a>
+  <span style="opacity:.8">Git: public read-only record of the project</span>
+</nav>

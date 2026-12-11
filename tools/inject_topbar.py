@@ -23,3 +23,13 @@ for p in files:
     s = s[:m.end()] + TAG + s[m.end():]
     open(p, "w", encoding="utf-8", errors="surrogateescape").write(s); n += 1
 print(f"inject_topbar: {n} pages")
+
+# the printable paper: "Read online" goes to the Read door of the project (the paper's chapters in the case panel), not to the case top
+PRINT = os.path.join(DIST, "en", "print", "index.html")
+OLD_READ = 'href="/en/#/osos/wlf-propaganda">Read online'
+NEW_READ = 'href="/en/case/wlf-propaganda/#doc:chapters">Read online'
+if os.path.exists(PRINT):
+    s = open(PRINT, encoding="utf-8", errors="surrogateescape").read()
+    if OLD_READ in s:
+        open(PRINT, "w", encoding="utf-8", errors="surrogateescape").write(s.replace(OLD_READ, NEW_READ))
+        print("inject_topbar: print page Read online -> Read door")

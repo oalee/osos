@@ -80,7 +80,11 @@ const grLabel = (l) => (lang === 'fa' ? (T.groups[l] || l) : l);
 const moreN = (n) => T.andMore.replace('{n}', n);
 const proj = it ? projectOf(it) : null;
 const mapHref = it ? mapUrl(it) : null;
+// a proposal says which problem it answers (the problems it addresses; the problem page lists the proposals back)
+const answered = it?.kind === 'proposal' ? (out.get(it.id) || []).filter((l) => l.type === 'addresses').map((l) => byId.get(l.to)).filter((o) => o && o.kind === 'problem') : [];
 let title = p.title;
+// a chapter keeps its chapter title: the first section heading must not replace it ("Chapter 5: ..." is the frontmatter title)
+if (/^Chapter \d/.test(p.fm?.title || '')) title = p.fm.title;
 // Wikipedia's own language versions of a wiki topic (reuse first, DESIGN section 11): Farsi lead on /fa/, languages line on /en/
 const wl = it?.kind === 'topic' && slug && slug.startsWith('wiki-') ? wikiLangs(slug.slice(5)) : null;
 const wfa = lang === 'fa' && wl ? wl.fa : null;
@@ -95,6 +99,7 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
   <main id="main" data-pagefind-body data-item={it?.id}>
     <span hidden data-pagefind-filter={`kind:${pfKind}`}></span>{it && <span hidden data-pagefind-meta={`id:${it.id}`}></span>}<span hidden data-pagefind-meta={`hist:${histHref}`}></span>
     {kindLabel && <p class="kind">{kindLabel}{lang === 'en' && statusWord && statusWord.toLowerCase() !== it.kind ? ' · ' + statusWord : ''}{proj && <> · {T.project}: <a href={hrefOf(proj.id, lang)} lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{proj.title}</a></>}</p>}
+    {answered.length > 0 && <p class="more answers" data-pagefind-ignore>{T.answersProblem}: {answered.map((o, i) => <>{i > 0 && ', '}<a href={hrefOf(o.id, lang)} lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{o.title}</a></>)}</p>}
     {crumbs.length > 0 && <nav class="crumbs" data-pagefind-ignore aria-label={T.path}><a href={`/${lang}/`}>{T.home}</a>{' › '}{crumbs.map((c) => <>{c.href ? <a href={c.href} lang={c.en && lang === 'fa' ? 'en' : undefined}>{c.title}</a> : <span>{c.title}</span>}{' › '}</>)}<span aria-current="page" lang={tEn ? 'en' : undefined} dir={tEn ? 'ltr' : undefined}>{title}</span></nav>}
     <h1 data-pagefind-weight="10" lang={tEn ? 'en' : undefined} dir={tEn ? 'ltr' : undefined}>{title}</h1>
     <div class="pagebar" data-pagefind-ignore>

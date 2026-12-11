@@ -94,9 +94,29 @@ def live_url(slug, i):
     return "%s/en/%s/" % (PUBLIC, tgt)
 
 
+def doors_line(slug):
+    """The seven doors of a project as the first line of its README: from the site build's api/doors.json (tools/doors.py);
+    only the project home link when that file is missing or has no entry for the project."""
+    home = "[Project home](%s/en/projects/%s/)" % (PUBLIC, slug)
+    try:
+        doors = json.load(open(os.path.join(ROOT, "site", "_build", "html", "api", "doors.json"), encoding="utf-8"))["projects"][slug]["doors"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return "**Doors:** " + home
+    parts = []
+    for x in doors:
+        label, url = x.get("label") or x.get("id") or "", x.get("url")
+        if url and x.get("state") == "ok":
+            parts.append("[%s](%s%s)" % (label, PUBLIC, url) if url.startswith("/") else "[%s](%s)" % (label, url))
+        else:
+            parts.append(label)
+    return "**Doors:** " + " · ".join(parts) + " · " + home
+
+
 def readme(slug, i, sha, subject):
     kind = "proposal" if i["kind"] == "proposal" else "project"
-    return """# %s
+    return """%s
+
+# %s
 
 %s
 
@@ -109,7 +129,7 @@ Text and figures are CC BY 4.0, code is MIT; see `LICENSE`, `LICENSE-CC-BY-4.0.t
 Do not edit here: changes are made in osos/osos and copied over at every publish.
 
 %s Mirrored from osos/osos %s: %s
-""" % (i["title"], i["summary"], i["status"], kind, live_url(slug, i), PUBLIC, kind, PUBLIC, slug, MARK, sha, subject)
+""" % (doors_line(slug), i["title"], i["summary"], i["status"], kind, live_url(slug, i), PUBLIC, kind, PUBLIC, slug, MARK, sha, subject)
 
 
 def privacy(files):

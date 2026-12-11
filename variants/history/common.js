@@ -25,6 +25,8 @@ var H = (function () {
       el("a", {class: "brand", href: "../"}, "OSOS · History of ideas"),
       el("span", {class: "ai", text: "Curated by AI, not reviewed by a person"}),
       el("button", {class: "hbtn", type: "button", id: "theme", onclick: function () { setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); }}, "Light / dark"));
+    // on the site build (build-en.sh sets it): the project this history belongs to
+    if (window.OSOS_PART_OF) top.appendChild(el("span", {class: "partof"}, "Part of: ", el("a", {href: window.OSOS_PART_OF.href}, window.OSOS_PART_OF.title)));
     var bar = el("nav", {class: "bar", "aria-label": "Other views"}, el("b", {text: "History of ideas"}));
     NAV.forEach(function (n) { bar.appendChild(el("span", {class: "sep", "aria-hidden": "true"}, "·")); bar.appendChild(n[0] === current ? el("b", {text: n[1]}) : el("a", {href: "../" + n[0] + "/"}, n[1])); });
     bar.appendChild(el("span", {class: "sep", "aria-hidden": "true"}, "·"));
