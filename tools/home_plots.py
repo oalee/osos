@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Fill the three small plots on the home (rung 1) from real files, at build time. No numbers are typed here.
+"""Fill the two small plots on the home (rung 1) from real files, at build time. No numbers are typed here.
 Usage: home_plots.py <built en/index.html> <api/finances.json>
-  open science  : entries by kind in site/decisions.md (headings "### Q-001 · Question · open"; all dated 2026-12-09, so by kind, not over time)
   open source   : commits per day from `git log` of this repository
   OSOS          : money spent per project = tasks.projects[].total_eur_excl_server in finances.json (author's active time + subscription fee
                   + AI billed per token; AI covered by the fee is NOT added; Git-history hours are activity, never money)
-Science has no real data on the platform, so it gets no plot. A missing source leaves its plot out."""
+Only rows 3 (Infrastructure) and 5 (Measurement) of the five schools get a plot; the decisions log by kind was dropped (those entries were written by the author and AI, not by the public). A missing source leaves its plot out."""
 import html, json, re, subprocess, sys, collections, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 page, fin = sys.argv[1:3]
@@ -19,7 +18,7 @@ def days_bars(counts, label, unit, caption, aria_what):
     x0 = 2; out = []
     for i, (d, v) in enumerate(items):
         h = max(2, (base - top) * v / mx); x = x0 + i * (bw + gap)
-        out.append(f'<rect x="{x}" y="{base - h:.1f}" width="{bw}" height="{h:.1f}" rx="3" class="m"><title>{d}: {v} {unit}</title></rect>')
+        out.append(f'<rect x="{x}" y="{base - h:.1f}" width="{bw}" height="{h:.1f}" rx="3" class="m" tabindex="0" data-tip="{d}: {v} {unit}" aria-label="{d}: {v} {unit}"><title>{d}: {v} {unit}</title></rect>')
         out.append(f'<text x="{x + bw / 2}" y="{base - h - 3:.1f}" text-anchor="middle" class="v">{v}</text>')
         if i in (0, len(items) - 1):
             out.append(f'<text x="{x + bw / 2}" y="{base + 11}" text-anchor="{"start" if i == 0 else "end"}" class="t" dx="{-bw / 2 if i == 0 else bw / 2}">{d[5:].replace("-", "/")}</text>')
@@ -41,22 +40,13 @@ def hbars(rows, unit_label, none_label):
         out.append(f'<text x="0" y="{y + 11}" class="t2">{html.escape(n)}</text>')
         if v > 0:
             w = max(2, 96 * v / mx)
-            out.append(f'<rect x="84" y="{y + 1}" width="{w:.1f}" height="12" rx="3" class="m"><title>{html.escape(n)}: {v:,.0f} {unit_label}</title></rect>')
+            out.append(f'<rect x="84" y="{y + 1}" width="{w:.1f}" height="12" rx="3" class="m" tabindex="0" data-tip="{html.escape(n)}: {v:,.0f} {unit_label}" aria-label="{html.escape(n)}: {v:,.0f} {unit_label}"><title>{html.escape(n)}: {v:,.0f} {unit_label}</title></rect>')
             out.append(f'<text x="{84 + w + 5:.1f}" y="{y + 11}" class="v">{v:,.0f}</text>')
             aria.append(f"{n} {v:,.0f} {unit_label}".strip())
         else:
             out.append(f'<text x="86" y="{y + 11}" class="t">{none_label}</text>'); aria.append(f"{n} {none_label}")
     out.append(f'<line x1="84" x2="84" y1="0" y2="{2 + len(rows) * 19 - 4}" class="ax"/>')
     return "".join(out), aria
-
-def decisions():
-    t = open(os.path.join(ROOT, "site/decisions.md"), encoding="utf-8").read()
-    c = collections.Counter(re.findall(r"^### [QPID]-\d+ · (\w+) · ", t, re.M))
-    if not c: return ""
-    rows = [("Decisions", c["Decision"]), ("Ideas", c["Idea"]), ("Questions", c["Question"]), ("Problems", c["Problem"] + c["Issue"])]
-    body, aria = hbars(rows, "", "none")
-    return fig(f"Entries in the public decisions log, {sum(c.values())} in all: " + ", ".join(aria), body,
-               f"The public log holds {sum(c.values())} entries: every decision, idea and open question, with its history.", 2 + len(rows) * 19)
 
 def commits():
     r = subprocess.run(["git", "-C", ROOT, "log", "--format=%ad", "--date=short"], capture_output=True, text=True)
@@ -76,7 +66,7 @@ def costs():
                f"Money spent so far per project, {cur}: the author's active time and the subscription fee. AI use covered by the fee is not added. Server: not given yet.", 2 + len(rows) * 19)
 
 h = open(page, encoding="utf-8").read()
-for key, fn in (("open-science", decisions), ("open-source", commits), ("osos", costs), ("infrastructure", commits), ("measurement", costs)):   # the first three: old home; the last two: the five-schools home
+for key, fn in (("infrastructure", commits), ("measurement", costs)):   # row 3 and row 5 of the five-schools home
     try: svg = fn()
     except Exception as e: print("home_plots: skipped", key, e); svg = ""
     h = h.replace(f"<!--plot:{key}-->", svg)

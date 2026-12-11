@@ -339,7 +339,9 @@ body.panel-open{overflow:hidden}
 .godeep{margin:0 0 6px;font-weight:600;font-size:16px}
 .rung1{margin:0 0 18px}
 .steps-h{font-size:15px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
-.plot{--p:#257de0;margin:6px 0 4px}
+.plot{--p:#257de0;margin:6px 0 4px;position:relative}
+.plot .m{cursor:pointer;outline:none}.plot .m:focus-visible{stroke:var(--text);stroke-width:2}
+.plot-tip{position:absolute;left:0;top:-4px;transform:translateY(-100%);background:var(--text);color:var(--bg);font-size:13px;line-height:1.3;padding:5px 9px;border-radius:6px;pointer-events:none;z-index:5;max-width:100%}
 [data-theme=dark] .plot{--p:#338ced}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .plot{--p:#338ced}}
 .plot svg{display:block;width:100%;max-width:300px;height:auto;overflow:visible}

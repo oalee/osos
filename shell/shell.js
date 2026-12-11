@@ -524,7 +524,23 @@
     var t = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     return t[0] === 'osos' && t.length > 1 && (OLD_THREAD[t[1].split('~')[0]] || t[1] === 'list~thread') ? true : false;
   }
+  /* tap or focus a bar in a home plot: its exact value and date (hover shows the same through the SVG title) */
+  function plotTips() {
+    var tip = null;
+    function hide() { if (tip) { tip.remove(); tip = null; } }
+    function show(m) {
+      hide(); var fig = m.closest('figure'); if (!fig) return;
+      tip = document.createElement('div'); tip.className = 'plot-tip'; tip.setAttribute('aria-hidden', 'true'); tip.textContent = m.getAttribute('data-tip');
+      fig.appendChild(tip);
+      var f = fig.getBoundingClientRect(), r = m.getBoundingClientRect();
+      tip.style.left = Math.max(0, Math.min(r.left - f.left, f.width - tip.offsetWidth)) + 'px';
+    }
+    document.addEventListener('click', function (e) { var m = e.target.closest && e.target.closest('.plot .m'); if (m) show(m); else hide(); });
+    document.addEventListener('focusin', function (e) { var m = e.target.closest && e.target.closest('.plot .m'); if (m) show(m); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+  }
   function homeInit() {
+    plotTips();
     [['homeplay', 'homeplayer'], ['ideaplay', 'ideaplayer']].forEach(function (ids) {
       var b = $(ids[0]), box = $(ids[1]), v = box && box.querySelector('video');
       if (!b || !v) return;
