@@ -169,10 +169,74 @@ def links_ul(links, dist, primary=None):
     return '<ul class="lad-links">' + "".join(li) + "</ul>" if li else ""
 
 
+def technical_links(slug, pdir, doors, dist):
+    """The links of the technical rung ([] when it has nothing of the project itself). A door link carries the door's plain-words fact."""
+    links = []
+    dmap = {d["id"]: d for d in doors}
+    for x in CFG["technical_links"]:
+        if x.get("door"):
+            d = dmap.get(x["door"])
+            if d and d.get("state") == "ok":
+                links.append({"label": x["label"], "url": d["url"], "line": d.get("fact") or x["line"], "door": x["door"], "own": True})
+        elif x.get("suffix"):
+            f = os.path.join(pdir, "%s-%s.md" % (slug, x["suffix"]))
+            page = "/en/%s-%s/" % (slug, x["suffix"])
+            if os.path.exists(f) and not front(f)[0].get("placeholder") and (not dist or os.path.exists(os.path.join(dist, page.lstrip("/"), "index.html"))):
+                links.append({"label": x["label"], "url": page, "line": x["line"], "own": True})
+        elif x.get("file") and os.path.exists(os.path.join(pdir, x["file"])):
+            links.append({"label": x["label"], "url": x["url"].replace("{slug}", slug), "line": x["line"]})
+    if not any(l.get("own") for l in links):
+        return []     # only the provenance file: nothing of the project itself
+    return links
+
+
+def technical_door_ids(slug, doors, dist=None):
+    """Ids of the doors the technical rung already shows, so the project page lists them once."""
+    return {l["door"] for l in technical_links(slug, os.path.join(ROOT, "site/projects", slug), doors, dist) if l.get("door")}
+
+
+def source_text(spec, key):
+    """Text and video of a level of the platform project, read from the landing page the reader sees (one source, no copy)."""
+    h = open(os.path.join(ROOT, spec["html"]), encoding="utf-8").read()
+    m = re.search(r'<section[^>]*%s.*?</section>' % re.escape(spec["match"]), h, re.S)
+    sec = m.group(0) if m else ""
+    paras = [re.sub(r"<[^>]+>", "", p) for p in re.findall(r'<p class="%s">(.*?)</p>' % re.escape(spec.get("text_class", "x")), sec, re.S)]
+    heads = [re.sub(r"<[^>]+>", "", t) for t in re.findall(r"<h3>(.*?)</h3>", sec, re.S)] if spec.get("items") else []
+    vids = re.findall(r'<source src="/variants/video/([^"]+)\.mp4"', sec)
+    return [html.unescape(p) for p in paras], [html.unescape(t) for t in heads], vids
+
+
+def platform_rung(slug, rung, pub):
+    """A level of the platform project: the landing's own text and videos, named in site/ladder.yml `platform_sources`."""
+    srcs = CFG.get("platform_sources") or {}
+    spec = srcs.get(rung["kind"])
+    if rung["kind"] not in srcs or slug != CFG["platform_project"]:
+        return None
+    parts, vids = [], []
+    if rung["kind"] == CFG.get("series_kind", "explanation"):
+        rows, reads = landing_series(pub)
+        if not (rows or reads):
+            return None
+        parts.append(series(rows, reads, "Videos, simplest first"))
+    else:
+        paras, heads, stems = source_text(spec, rung["kind"])
+        stems = stems or (CFG.get("landing_videos") or {}).get(rung["kind"]) or []
+        parts.append("".join("<p>%s</p>" % E(p) for p in paras))
+        if heads:
+            parts.append("<ul class=\"lad-links\">" + "".join("<li>%s</li>" % E(t) for t in heads) + "</ul>")
+        vids = [r for r in (video_info(v, fm_title(None, slug, v), pub) for v in stems) if r]
+        if not "".join(parts).strip() and not vids:
+            return None
+    return {"parts": parts, "videos": vids}
+
+
 def package_rung(rung, slug, pdir, doors, dist, pub):
     """(html body parts) for a rung of a project's own package, or None when nothing is there."""
     kind = rung["kind"]
     parts, vids = [], []
+    pr = platform_rung(slug, rung, pub)
+    if pr:
+        return pr
     if rung.get("file_suffix"):
         f = os.path.join(pdir, "%s-%s.md" % (slug, rung["file_suffix"]))
         fm, body = front(f)
@@ -200,21 +264,8 @@ def package_rung(rung, slug, pdir, doors, dist, pub):
             return None
         parts.append(links_ul(links, None, rung.get("primary")))
     elif kind == "technical":
-        links = []
-        dmap = {d["id"]: d for d in doors}
-        for x in CFG["technical_links"]:
-            if x.get("door"):
-                d = dmap.get(x["door"])
-                if d and d.get("state") == "ok":
-                    links.append({"label": x["label"], "url": d["url"], "line": x["line"]})
-            elif x.get("suffix"):
-                f = os.path.join(pdir, "%s-%s.md" % (slug, x["suffix"]))
-                page = "/en/%s-%s/" % (slug, x["suffix"])
-                if os.path.exists(f) and not front(f)[0].get("placeholder") and (not dist or os.path.exists(os.path.join(dist, page.lstrip("/"), "index.html"))):
-                    links.append({"label": x["label"], "url": page, "line": x["line"]})
-            elif x.get("file") and os.path.exists(os.path.join(pdir, x["file"])):
-                links.append({"label": x["label"], "url": x["url"].replace("{slug}", slug), "line": x["line"]})
-        if not any(not x.get("file") for x in CFG["technical_links"] if x["label"] in [l["label"] for l in links]):
+        links = technical_links(slug, pdir, doors, dist)
+        if not links:
             return None     # nothing of the project itself to show: no repository, no history, no records
         parts.append(links_ul(links, None))
     else:
@@ -320,7 +371,7 @@ def fragment(slug, dist, landing=False, kinds=None):
         pdir = os.path.join(ROOT, "site/projects", slug)
         gone = []
         for r in CFG["rungs"]:
-            if r.get("file_suffix") and r.get("missing_label"):
+            if r.get("file_suffix") and r.get("missing_label") and not platform_rung(slug, r, published()):
                 fm = front(os.path.join(pdir, "%s-%s.md" % (slug, r["file_suffix"])))[0]
                 if not os.path.exists(os.path.join(pdir, "%s-%s.md" % (slug, r["file_suffix"]))) or fm.get("placeholder"):
                     gone.append(r["missing_label"])

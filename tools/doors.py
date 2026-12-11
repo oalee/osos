@@ -156,10 +156,10 @@ def build(dist):
             if pr_slugs:
                 bits.append(plural(len(pr_slugs), "proposal"))
             if open_recs:
-                bits.append(plural(len(open_recs), "open record"))
+                bits.append(plural(len(open_recs), "open question"))
             doors.append(dict(id="problems", url=u, state="ok", fact=", ".join(bits)))
         elif open_recs:
-            doors.append(dict(id="problems", url="/en/decisions/", state="ok", fact=plural(len(open_recs), "open record") + " (questions and issues)"))
+            doors.append(dict(id="problems", url="/en/decisions/", state="ok", fact=plural(len(open_recs), "open question") + " and issue" + ("" if len(open_recs) == 1 else "s")))
         else:
             doors.append(dict(id="problems", url=None, state="grey", reason="No problem raised yet: nobody has said what is unsolved here."))
 
@@ -169,9 +169,10 @@ def build(dist):
             t = f.get("total") or {}
             amt = (taskfin.get(slug) or {}).get("total_eur_excl_server")   # the one cost number: tasks.projects (never the Git-history hours)
             cur = "EUR"
-            fact = ("%s %s spent so far (estimate)" % (format(round(amt), ","), cur)) if amt is not None else "not measured yet"
-            if t.get("unknown"):
-                fact += ", %s not given" % plural(t["unknown"], "line")
+            fact = ("Costs so far: %s %s" % (format(round(amt), ","), cur)) if amt is not None else "Costs not measured yet"
+            if t.get("unknown") and amt is not None:
+                nu = t["unknown"]
+                fact += " (%s not known yet)" % ("one cost" if nu == 1 else "%d costs" % nu)
             doors.append(dict(id="costs", url="/en/finances/#fin-%s" % slug, state="ok", fact=fact))
             anchors["/en/finances/#fin-%s" % slug] = slug
         else:
@@ -191,13 +192,13 @@ def build(dist):
             doors.append(dict(id="history", url=None, state="grey", also=also or None, reason="Authors are hidden while the project is under blind review; the history is shown after the review."))
         elif repo and n:
             doors.append(dict(id="history", url="/git/%s/commits/branch/main" % repo, state="ok", also=also or None,
-                              fact="%s, last on %s" % (plural(n, "commit"), last[:10])))
+                              fact="Full history of every change, latest on %s" % last[:10]))
         else:
             doors.append(dict(id="history", url=None, state="grey", also=also or None, reason="No commits yet."))
         if blind:
             doors.append(dict(id="code", url=None, state="grey", reason="The repository shows who wrote what; it opens after the blind review."))
         elif repo:
-            doors.append(dict(id="code", url="/git/%s" % repo, state="ok", fact=repo,
+            doors.append(dict(id="code", url="/git/%s" % repo, state="ok", fact="All the files of the project",
                               also=[dict(label="For programs and AI tools: /llms.txt", url="/llms.txt"), dict(label="/api/doors.json", url="/api/doors.json")]))
             repo_idx["/git/%s" % repo] = slug
         else:

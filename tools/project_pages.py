@@ -9,6 +9,8 @@
 The home is plain HTML (works without JavaScript): head, the seven doors, connected projects, more, the Say box.
 Stdlib + PyYAML."""
 import html, json, os, sys, yaml
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ladder
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPECIAL = {"qa": "questions"}   # project slugs whose page is not a project page file
@@ -49,7 +51,7 @@ def redirects(dist):
     print("project addresses:", len(made)); [print("  " + m) for m in made]
 
 
-def home_body(slug, e, all_):
+def home_body(slug, e, all_, dist=None):
     b = []
     b.append(f'<p class="crumb"><a href="/en/projects/">‹ Projects</a><span class="t"> › {E(e["title"])}</span></p>')
     b.append(f'<h1>{E(e["title"])}</h1>')
@@ -70,8 +72,9 @@ def home_body(slug, e, all_):
         b.append(f'<p class="lad-open"><a class="lad-btn" href="{E(rd["url"])}">Read the plain explanation \u203a</a></p>')
     b.append("<!-- ladder --><!-- /ladder -->")   # the depth ladder of this project's package, filled by tools/ladder.py
     b.append('<h2 id="doors" class="sr">The seven doors</h2><ul class="doorlist">')
+    shown = ladder.technical_door_ids(slug, e["doors"], dist)   # Code, History, Costs are in the technical record: one link each
     for d in e["doors"]:
-        if d["state"] != "ok" or (rd and d is rd):   # the next-action button above is the Read door
+        if d["state"] != "ok" or (rd and d is rd) or d["id"] in shown:   # the next-action button above is the Read door
             continue
         if d["state"] == "ok":
             b.append(f'<li><a class="door" href="{E(d["url"])}" data-door="{d["id"]}"><span class="dn">{E(d["label"])}</span><span class="df">{E(d.get("fact", ""))}</span><span class="go" aria-hidden="true">›</span></a></li>')
@@ -106,7 +109,7 @@ def homes(dist):
         d = os.path.join(dist, "en/projects", slug)
         os.makedirs(d, exist_ok=True)
         page = (tpl.replace("{{TITLE}}", E(e["title"])).replace("{{SLUG}}", E(slug))
-                .replace("{{DESC}}", E((e.get("goal") or "")[:200])).replace("{{BODY}}", home_body(slug, e, doors["projects"])))
+                .replace("{{DESC}}", E((e.get("goal") or "")[:200])).replace("{{BODY}}", home_body(slug, e, doors["projects"], dist)))
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
         n += 1
     print("project homes:", n)
