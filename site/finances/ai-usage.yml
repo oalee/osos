@@ -3,7 +3,7 @@
 project: osos
 attribution: "All of this work is counted for project osos unless clearly otherwise."
 source: "Claude Code session transcripts (main sessions and subagents), usage fields only"
-generated: "2026-12-10"
+generated: "2026-12-11"
 rows:
   - {"date": "2026-12-06", "model": "claude-opus-5-5", "source": "main", "role": "coordinator", "requests": 29, "input": 92, "cache_write_5m": 0, "cache_write_1h": 99965, "cache_read": 1446988, "output": 15411, "cost_usd": 1.3977}
   - {"date": "2026-12-09", "model": "claude-fable-5-2", "source": "subagent", "role": "reviewer", "requests": 43, "input": 92, "cache_write_5m": 259891, "cache_write_1h": 0, "cache_read": 4404948, "output": 103561, "cost_usd": 7.6231}
@@ -13,6 +13,10 @@ rows:
   - {"date": "2026-12-09", "model": "claude-sonnet-5-5", "source": "subagent", "role": "builder", "requests": 1144, "input": 2350, "cache_write_5m": 3858981, "cache_write_1h": 0, "cache_read": 114795225, "output": 1300911, "cost_usd": 34.1408}
   - {"date": "2026-12-10", "model": "claude-fable-5-2", "source": "subagent", "role": "reviewer", "requests": 149, "input": 312, "cache_write_5m": 813859, "cache_write_1h": 0, "cache_read": 10923381, "output": 167513, "cost_usd": 17.0263}
   - {"date": "2026-12-10", "model": "claude-haiku-5-5", "source": "subagent", "role": "builder", "requests": 36, "input": 72, "cache_write_5m": 151987, "cache_write_1h": 0, "cache_read": 1405967, "output": 25557, "cost_usd": 0.0458}
-  - {"date": "2026-12-10", "model": "claude-opus-5-5", "source": "main", "role": "coordinator", "requests": 476, "input": 1178, "cache_write_5m": 0, "cache_write_1h": 829683, "cache_read": 87921217, "output": 278991, "cost_usd": 29.8062}
+  - {"date": "2026-12-10", "model": "claude-opus-5-5", "source": "main", "role": "coordinator", "requests": 484, "input": 1200, "cache_write_5m": 0, "cache_write_1h": 835535, "cache_read": 90027200, "output": 281941, "cost_usd": 30.3333}
   - {"date": "2026-12-10", "model": "claude-opus-5-5", "source": "subagent", "role": "builder", "requests": 103, "input": 212, "cache_write_5m": 351545, "cache_write_1h": 0, "cache_read": 12189346, "output": 104400, "cost_usd": 6.2844}
-  - {"date": "2026-12-10", "model": "claude-sonnet-5-5", "source": "subagent", "role": "builder", "requests": 1845, "input": 3818, "cache_write_5m": 6115189, "cache_write_1h": 0, "cache_read": 225873632, "output": 2144420, "cost_usd": 59.3272}
+  - {"date": "2026-12-10", "model": "claude-sonnet-5-5", "source": "subagent", "role": "builder", "requests": 1879, "input": 3888, "cache_write_5m": 6193017, "cache_write_1h": 0, "cache_read": 227886009, "output": 2165947, "cost_usd": 59.9384}
+  - {"date": "2026-12-11", "model": "claude-fable-5-2", "source": "subagent", "role": "reviewer", "requests": 169, "input": 344, "cache_write_5m": 1068011, "cache_write_1h": 0, "cache_read": 11663760, "output": 214716, "cost_usd": 21.6043}
+  - {"date": "2026-12-11", "model": "claude-haiku-5-5", "source": "subagent", "role": "builder", "requests": 83, "input": 166, "cache_write_5m": 134431, "cache_write_1h": 0, "cache_read": 7833009, "output": 45356, "cost_usd": 0.339}
+  - {"date": "2026-12-11", "model": "claude-opus-5-5", "source": "main", "role": "coordinator", "requests": 193, "input": 514, "cache_write_5m": 0, "cache_write_1h": 312764, "cache_read": 44187727, "output": 92574, "cost_usd": 13.1932}
+  - {"date": "2026-12-11", "model": "claude-sonnet-5-5", "source": "subagent", "role": "builder", "requests": 822, "input": 1714, "cache_write_5m": 2411328, "cache_write_1h": 0, "cache_read": 101745445, "output": 834168, "cost_usd": 24.548}

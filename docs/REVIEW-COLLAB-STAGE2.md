@@ -2,7 +2,7 @@
 
 Reviewed by Fable (AI), 2026-12-11. Read: full diff, handoff D.md, 3 of 5 screenshots. Ran one isolated test (real `collab/server.mjs`, stub instead of the Python service, container without network). Live service and real paper untouched.
 
-## Verdict: MERGE AFTER FIXES
+## Verdict: MERGE AFTER FIXES (re-check of d79d036 below: one new blocker)
 
 The design is sound (Python stays the authority, websocket asks it with the browser's cookie, internal calls need a secret and are refused through Caddy, private roots still commit only to the shadow history). But one bug doubles the document, and blind mode leaks in three places.
 
@@ -23,14 +23,10 @@ The design is sound (Python stays the authority, websocket asks it with the brow
 - **Caddy block:** correct and placed before `/edit/*`; Caddy adds the forwarded headers, so nobody is taken for the local author.
 - **Stale preview (d-live-two-cursors.png, also d-live-outside.png):** yes, stale, not broken. The preview is debounced 160 ms and every change, remote ones too, resets the timer; while anybody types steadily it never redraws. Not verified in a browser.
 
-## Non-blocking
-- Preview: redraw at the latest every 500 ms while changes keep coming (throttle, not only debounce).
-- Cursor names come from the browser; let the server stamp `user.name` on awareness. Re-check rights every minute and close sockets of revoked people.
-- If live typing cannot start, Source silently falls back to stage 1 saving. Show "Live" / "Not live" next to the people row.
-- A colleague in Rich text saves every 1.5 s: authors in Source may get a "Changed by" banner each time. Show it once per person per minute.
-- Guests in non-blind roots all show as "Guest" (three "G" avatars in the shot); always show the pseudonym. `hide_names` also replaces the plain word "Guest" in old commit subjects.
-- Old `{>>Name: text<<}` comments and the paper's own author line are not hidden by blind mode.
-- Remove dormant `syncRich`; watch loop restarts docker every 3 s forever without a log line; D.md says the bundle is built with node:22-slim, `build.sh` uses the Playwright image.
+## Non-blocking (still open after d79d036)
+- Cursor names come from the browser; let the server stamp `user.name`. Re-check rights every minute and close sockets of revoked people.
+- A Rich-text colleague's saves can show a "Changed by" banner every 1.5 s; old `{>>Name: text<<}` comments and the paper's author line are not hidden by blind mode.
+- `deploy/osos-editor.service`: `TimeoutStopSec=30` (stopping now takes up to 20 s). `editor/package.json`: add `"type": "module"` or rename, Node warns.
 
 ## UX: does it feel like Overleaf for two?
 In Source: nearly. Named cursors, people row, no Save button, "All changes saved", offline message, outside changes merged. Comment, reply, resolve, suggest and accept work as in stage 1 through the toolbar and margin.
@@ -44,3 +40,11 @@ Missing: live typing in Rich text (where a supervisor will land by default, with
 5. Save a named version of the paper before the session. Know the way back: History, choose the version, Restore.
 6. Do not restart the service or run scripts on the paper during the session.
 7. After the session: open History, read the last diff, check that the status line says "All changes saved".
+
+## Re-check of d79d036 (2026-12-11): ONE FIX STILL BLOCKS
+Method: real `collab/server.mjs` and real `src/live.js` (Node 22) against a stub of the Python service, container without network; the branch's `blind.py` on its scratch service (ports 8230/8231). Not run: the Playwright tests.
+- Fix 1 holds: sole author reconnects 57 -> 57; service killed and restarted with text typed meanwhile: one heading, typed text once; offline typing arrives once.
+- Fixes 3 to 6 read and correct; `blind.py` passes 17 of 17. The real name is only in the scratch users file and, after reveal, in `blind.json` and later commits: not in any answer, the thread history or the scratch git log.
+- Fix 7 holds: failed writes are retried and the last words reach the file after the last person left.
+- **New blocker 8 (caused by fix 1, reproduced 3 of 3 runs).** `live.js` now sends updates only when `synced`. A key pressed between the server's hello and its sync answer is never sent; Yjs then holds back everything this person types afterwards. The other window and the file get nothing (window 86 characters, file 74) until the next reconnect; closing the tab loses it. Fix: send updates as soon as hello was received on this socket (not only when synced), or send the full state difference once at sync. Add the case to `live-reconnect.js`: two authors, one reconnects and types in every tick until synced, then types more; both windows and the file must be equal.
+After blocker 8: MERGE.

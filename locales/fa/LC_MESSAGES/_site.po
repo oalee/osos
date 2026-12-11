@@ -237,6 +237,10 @@ msgstr ""
 msgid "What OSOS can learn from Taiwan"
 msgstr ""
 
+#. myst.yml
+msgid "Localization (Farsi first)"
+msgstr ""
+
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid "Ideas & decisions"
 #~ msgstr "ایده‌ها و تصمیم‌ها"

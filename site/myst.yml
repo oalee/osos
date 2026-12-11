@@ -111,6 +111,9 @@ project:
         - title: "What OSOS can learn from Taiwan"
           hidden: true
           file: projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md
+        - title: "Localization (Farsi first)"
+          hidden: true
+          file: projects/localization-farsi/localization-farsi.md
         - title: "Proposals"
           hidden: true
           children:

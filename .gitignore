@@ -68,3 +68,7 @@ video/out/work/
 dev/activity.json.lock
 site/messages/**/*.sim.yml
 site/_build/build.lock
+video/out/listen-fa.html
+video/out/listen-fa/
+video/out/p4-best-fa-slow.vtt
+video/out/p4-tw-en.vtt

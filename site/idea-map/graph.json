@@ -375,6 +375,25 @@
    "url": "https://ososcience.duckdns.org/en/taiwan-lessons-for-osos/"
   },
   {
+   "id": "localization-farsi",
+   "type": "project",
+   "kind": "project",
+   "scope": "localization-farsi",
+   "audience": "general",
+   "status": "active",
+   "title": "Localization (Farsi first)",
+   "repo": null,
+   "goal": "Explain the same case in Farsi, to test video generation and the explanations feature. Goal: the first case (Persian Twitter during Woman Life Freedom) as a Farsi page in three audience versions, a Farsi video, and a listening page where a native speaker can judge the voices. Everything Farsi here i",
+   "topics": [
+    "localization",
+    "farsi",
+    "video"
+   ],
+   "page": "projects/localization-farsi/localization-farsi.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/localization-farsi/"
+  },
+  {
    "id": "osos/Q-001",
    "type": "record",
    "kind": "question",
@@ -8974,6 +8993,16 @@
     "osos/I-015"
    ],
    "total": 6
+  },
+  {
+   "key": "project-localization-farsi",
+   "title": "Localization (Farsi first)",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "localization-farsi"
+   ],
+   "total": 1
   },
   {
    "key": "topics",

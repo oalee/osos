@@ -33,8 +33,10 @@
  {
   "time": "2026-12-10T18:31:39+01:00",
   "who": "builder-versions",
-  "status": "running",
-  "what": "Project addresses, real 404, History button, whole-platform versions, public /mcp"
+  "status": "closed",
+  "what": "Project addresses, real 404, History button, whole-platform versions, public /mcp",
+  "stale": true,
+  "ended": "2026-12-11T09:10:39+01:00"
  },
  {
   "time": "2026-12-10T18:31:39+01:00",
@@ -47,9 +49,11 @@
  {
   "time": "2026-12-10T18:31:39+01:00",
   "who": "builder-dashboard",
-  "status": "running",
+  "status": "closed",
   "ticket": "p5",
-  "what": "Links from architecture, document viewer, ticket results, Decisions tab"
+  "what": "Links from architecture, document viewer, ticket results, Decisions tab",
+  "stale": true,
+  "ended": "2026-12-11T09:10:39+01:00"
  },
  {
   "time": "2026-12-10T18:31:39+01:00",
@@ -553,5 +557,452 @@
   "status": "done",
   "ticket": "c2",
   "what": "Rich view: roles and [](#label) refs as read-only chips, tests/roles.js"
+ },
+ {
+  "time": "2026-12-11T09:02:56+01:00",
+  "who": "stream-E",
+  "status": "closed",
+  "what": "start E",
+  "ended": "2026-12-11T09:12:11+01:00"
+ },
+ {
+  "time": "2026-12-11T09:02:56+01:00",
+  "who": "stream-B",
+  "status": "closed",
+  "what": "start",
+  "ended": "2026-12-11T09:11:54+01:00"
+ },
+ {
+  "time": "2026-12-11T09:03:00+01:00",
+  "who": "stream-D",
+  "status": "closed",
+  "what": "start collab stage 2",
+  "ended": "2026-12-11T09:31:01+01:00"
+ },
+ {
+  "time": "2026-12-11T09:03:01+01:00",
+  "who": "stream-F",
+  "status": "closed",
+  "what": "audit start",
+  "ended": "2026-12-11T09:15:03+01:00"
+ },
+ {
+  "time": "2026-12-11T09:03:06+01:00",
+  "who": "stream-A",
+  "status": "closed",
+  "what": "task 1 hooks",
+  "ended": "2026-12-11T09:11:09+01:00"
+ },
+ {
+  "time": "2026-12-11T09:03:47+01:00",
+  "who": "stream-C",
+  "status": "closed",
+  "what": "C1 problem data and validator",
+  "ended": "2026-12-11T09:16:37+01:00"
+ },
+ {
+  "time": "2026-12-11T09:04:14+01:00",
+  "who": "stream-E",
+  "status": "closed",
+  "what": "opened project localization-farsi, repos.yml, handoff A",
+  "ended": "2026-12-11T09:12:11+01:00"
+ },
+ {
+  "time": "2026-12-11T09:05:29+01:00",
+  "who": "stream-B",
+  "status": "closed",
+  "what": "B1-B3 written + fact-checked; waiting on A2 for screenshots",
+  "ended": "2026-12-11T09:11:54+01:00"
+ },
+ {
+  "time": "2026-12-11T09:05:32+01:00",
+  "who": "stream-B",
+  "status": "done",
+  "what": "B1-B3 done; B4 shots blocked on A2"
+ },
+ {
+  "time": "2026-12-11T09:06:22+01:00",
+  "who": "stream-C",
+  "status": "closed",
+  "what": "C2 problem page built; C3 write path",
+  "ended": "2026-12-11T09:16:37+01:00"
+ },
+ {
+  "time": "2026-12-11T09:06:55+01:00",
+  "who": "stream-A",
+  "status": "done",
+  "what": "task 1 hooks done"
+ },
+ {
+  "time": "2026-12-11T09:08:17+01:00",
+  "who": "concept-A",
+  "status": "closed",
+  "what": "start notebook prototype",
+  "ended": "2026-12-11T09:16:06+01:00"
+ },
+ {
+  "time": "2026-12-11T09:08:57+01:00",
+  "who": "concept-C",
+  "status": "closed",
+  "what": "building ask prototype",
+  "ended": "2026-12-11T09:13:34+01:00"
+ },
+ {
+  "time": "2026-12-11T09:10:01+01:00",
+  "who": "concept-B",
+  "status": "closed",
+  "what": "building Square prototype",
+  "ended": "2026-12-11T09:11:55+01:00"
+ },
+ {
+  "time": "2026-12-11T09:10:14+01:00",
+  "who": "builder-workbench",
+  "status": "closed",
+  "what": "workbench tasks 1,2,4,12",
+  "ended": "2026-12-11T09:13:06+01:00"
+ },
+ {
+  "time": "2026-12-11T09:11:09+01:00",
+  "who": "stream-A",
+  "status": "closed",
+  "what": "tasks 2+versions: build",
+  "ended": "2026-12-11T09:20:20+01:00"
+ },
+ {
+  "time": "2026-12-11T09:11:54+01:00",
+  "who": "stream-B",
+  "status": "done",
+  "what": "original-source recheck; Chen 38.5% unconfirmed marked; B4 waits A2"
+ },
+ {
+  "time": "2026-12-11T09:11:55+01:00",
+  "who": "concept-B",
+  "status": "done",
+  "what": "Square prototype built, deployed to site/_build/variants/concepts/square/, verified at 375 and 1366"
+ },
+ {
+  "time": "2026-12-11T09:12:11+01:00",
+  "who": "stream-E",
+  "status": "closed",
+  "what": "tasks 1 and 4 done; task 3 running",
+  "ended": "2026-12-11T09:29:04+01:00"
+ },
+ {
+  "time": "2026-12-11T09:13:06+01:00",
+  "who": "builder-workbench",
+  "status": "done",
+  "what": "workbench tasks 1,2,4,12: log.py lock+stale, check_workbench + schemas, README/LICENSE/demo, 22 tests"
+ },
+ {
+  "time": "2026-12-11T09:13:34+01:00",
+  "who": "concept-C",
+  "status": "done",
+  "what": "ask prototype built, deployed at /variants/concepts/ask/, shots dev/shots/concept-ask-*.png"
+ },
+ {
+  "time": "2026-12-11T09:15:03+01:00",
+  "who": "stream-F",
+  "status": "running",
+  "what": "audit done, fixes written, waiting for a build to re-measure"
+ },
+ {
+  "time": "2026-12-11T09:16:06+01:00",
+  "who": "concept-A",
+  "status": "done",
+  "what": "notebook prototype + compare page deployed"
+ },
+ {
+  "time": "2026-12-11T09:16:37+01:00",
+  "who": "stream-C",
+  "status": "done",
+  "what": "C1-C4 problem page, local write path (simulated guests), index; waiting for full build + review"
+ },
+ {
+  "time": "2026-12-11T09:18:41+01:00",
+  "who": "builder-workbench-ux",
+  "status": "running",
+  "ticket": "B0",
+  "what": "save test (tests/test_workbench_save.py): note-only persists; fails only on missing by/at (B1)"
+ },
+ {
+  "time": "2026-12-11T09:20:20+01:00",
+  "who": "stream-A",
+  "status": "done",
+  "what": "tasks 1-5 + audience versions; needs full build"
+ },
+ {
+  "time": "2026-12-11T09:23:29+01:00",
+  "who": "builder-versions",
+  "status": "closed",
+  "what": "retention, on-demand version builds",
+  "ended": "2026-12-11T09:33:10+01:00"
+ },
+ {
+  "time": "2026-12-11T09:23:51+01:00",
+  "who": "builder-workbench-ux",
+  "status": "running",
+  "ticket": "B1",
+  "what": "identity from config, by/at + events.jsonl on every write, R-/I- ids, seen on server; tests/test_workbench_events.py"
+ },
+ {
+  "time": "2026-12-11T09:25:08+01:00",
+  "who": "builder-k678",
+  "status": "closed",
+  "ticket": "K6",
+  "what": "old reader fixes started",
+  "ended": "2026-12-11T09:28:54+01:00"
+ },
+ {
+  "time": "2026-12-11T09:25:08+01:00",
+  "who": "builder-k678",
+  "status": "closed",
+  "ticket": "K7",
+  "what": "history/print fixes started",
+  "ended": "2026-12-11T09:28:55+01:00"
+ },
+ {
+  "time": "2026-12-11T09:25:08+01:00",
+  "who": "builder-k678",
+  "status": "closed",
+  "ticket": "K8",
+  "what": "forgejo templates started",
+  "ended": "2026-12-11T09:28:55+01:00"
+ },
+ {
+  "time": "2026-12-11T09:25:47+01:00",
+  "who": "builder-connections",
+  "status": "closed",
+  "ticket": "K1",
+  "what": "doors.json + check",
+  "ended": "2026-12-11T09:29:19+01:00"
+ },
+ {
+  "time": "2026-12-11T09:28:54+01:00",
+  "who": "builder-k678",
+  "status": "done",
+  "ticket": "K6",
+  "what": "reader fixes (Article, RecordPage, people, ui) written; unverified"
+ },
+ {
+  "time": "2026-12-11T09:28:55+01:00",
+  "who": "builder-k678",
+  "status": "done",
+  "ticket": "K7",
+  "what": "history Part of, print Read online written; /versions/ bar deferred to coordinator"
+ },
+ {
+  "time": "2026-12-11T09:28:55+01:00",
+  "who": "builder-k678",
+  "status": "closed",
+  "ticket": "K8",
+  "what": "forgejo templates + README doors written; restart for lead",
+  "ended": "2026-12-11T09:29:09+01:00"
+ },
+ {
+  "time": "2026-12-11T09:29:04+01:00",
+  "who": "stream-E",
+  "status": "closed",
+  "what": "task 3 done (video 3:22 from 3:44); task 6 next",
+  "ended": "2026-12-11T09:33:32+01:00"
+ },
+ {
+  "time": "2026-12-11T09:29:09+01:00",
+  "who": "builder-k678",
+  "status": "done",
+  "ticket": "K8",
+  "what": "forgejo header + project line templates, README doors line; restart and mirror run left to lead"
+ },
+ {
+  "time": "2026-12-11T09:29:09+01:00",
+  "who": "builder-k678",
+  "status": "done",
+  "ticket": "K7",
+  "what": "history Part of + print Read online; versions bar in coordinator"
+ },
+ {
+  "time": "2026-12-11T09:29:19+01:00",
+  "who": "builder-connections",
+  "status": "done",
+  "ticket": "K1",
+  "what": "doors.json + check pass, 18 projects"
+ },
+ {
+  "time": "2026-12-11T09:29:19+01:00",
+  "who": "builder-connections",
+  "status": "done",
+  "ticket": "K2",
+  "what": "project homes"
+ },
+ {
+  "time": "2026-12-11T09:29:19+01:00",
+  "who": "builder-connections",
+  "status": "closed",
+  "ticket": "K3",
+  "what": "strip and trail",
+  "ended": "2026-12-11T09:33:03+01:00"
+ },
+ {
+  "time": "2026-12-11T09:30:09+01:00",
+  "who": "builder-workbench-ux",
+  "status": "running",
+  "ticket": "B2",
+  "what": "five areas, bottom bar, item addresses + redirects, Instruct sheet, service-worker shell, offline bar, first-visit message"
+ },
+ {
+  "time": "2026-12-11T09:31:01+01:00",
+  "who": "stream-D",
+  "status": "done",
+  "what": "stage 2 Source live, pseudonyms, guests on branch collab-stage2; handoff dev/handoff/D.md"
+ },
+ {
+  "time": "2026-12-11T09:31:10+01:00",
+  "who": "stream-D",
+  "status": "done",
+  "what": "stage 2 Source live, pseudonyms, guests on branch collab-stage2; handoff dev/handoff/D.md"
+ },
+ {
+  "time": "2026-12-11T09:32:55+01:00",
+  "who": "stream-B",
+  "status": "done",
+  "what": "Taiwan shots taken; taiwan-join marks unconfirmed figures"
+ },
+ {
+  "time": "2026-12-11T09:33:03+01:00",
+  "who": "builder-connections",
+  "status": "done",
+  "ticket": "K3",
+  "what": "strip and trail"
+ },
+ {
+  "time": "2026-12-11T09:33:03+01:00",
+  "who": "builder-connections",
+  "status": "closed",
+  "ticket": "K5",
+  "what": "costs <-> commits",
+  "ended": "2026-12-11T09:35:13+01:00"
+ },
+ {
+  "time": "2026-12-11T09:33:10+01:00",
+  "who": "builder-versions",
+  "status": "done",
+  "what": "Retention (SNAP_KEEP=5 + keep:true), versions page lists all, tools/build_version.sh on demand; snapshots 5.2G -> ~0.95G"
+ },
+ {
+  "time": "2026-12-11T09:33:32+01:00",
+  "who": "stream-E",
+  "status": "done",
+  "what": "E: listen page, MOSS test, pace 3:00, vtt, case.fa.yml, Taiwan video"
+ },
+ {
+  "time": "2026-12-11T09:33:57+01:00",
+  "who": "builder-workbench-ux",
+  "status": "running",
+  "ticket": "B3",
+  "what": "one decision card for questions, AI decisions, compare items; Save-only writes; take back; drafts; tests"
+ },
+ {
+  "time": "2026-12-11T09:35:13+01:00",
+  "who": "builder-connections",
+  "status": "done",
+  "ticket": "K5",
+  "what": "costs<->commits: commit-costs.json, sessions list"
+ },
+ {
+  "time": "2026-12-11T09:36:39+01:00",
+  "who": "builder-workbench-ux",
+  "status": "running",
+  "ticket": "B4",
+  "what": "Now: Needs you, To review, Working now (one row per agent, quiet/stopped, Clear+Undo, Redirect/Ask to stop), Since you were here, messages group, Full history"
+ },
+ {
+  "time": "2026-12-11T09:37:58+01:00",
+  "who": "builder-connections",
+  "status": "done",
+  "ticket": "H1",
+  "what": "top bar, search, case.js doors, footers"
+ },
+ {
+  "time": "2026-12-11T09:37:58+01:00",
+  "who": "builder-connections",
+  "status": "closed",
+  "ticket": "H2",
+  "what": "problem pages",
+  "ended": "2026-12-11T09:38:57+01:00"
+ },
+ {
+  "time": "2026-12-11T09:38:57+01:00",
+  "who": "builder-connections",
+  "status": "done",
+  "ticket": "H2",
+  "what": "problem pages trail, proposal links, Say box, strip (link 19 dashboard not mine)"
+ },
+ {
+  "time": "2026-12-11T09:38:57+01:00",
+  "who": "builder-connections",
+  "status": "closed",
+  "ticket": "H4",
+  "what": "paragraph number menu",
+  "ended": "2026-12-11T09:41:06+01:00"
+ },
+ {
+  "time": "2026-12-11T09:39:11+01:00",
+  "who": "builder-workbench-ux",
+  "status": "running",
+  "ticket": "B5",
+  "what": "Results: results model (R- ids), segments, stream/ticket grouping, result page, verdict with Undo, comparison table, 60 cap"
+ },
+ {
+  "time": "2026-12-11T09:40:30+01:00",
+  "who": "builder-workbench-ux",
+  "status": "running",
+  "ticket": "B6",
+  "what": "System: Open page, node pages (views, built on/used by, results, tickets, decisions, research), phone lists, links both ways"
+ },
+ {
+  "time": "2026-12-11T09:41:06+01:00",
+  "who": "builder-connections",
+  "status": "done",
+  "ticket": "H4",
+  "what": "paragraph number menu"
+ },
+ {
+  "time": "2026-12-11T09:43:56+01:00",
+  "who": "builder-connections",
+  "status": "done",
+  "what": "K1 K2 K3 K5 H1 H2 H4 built; check_case PASS; click test 1 broken (/edit/ 401, invite-only door)"
+ },
+ {
+  "time": "2026-12-11T09:44:03+01:00",
+  "who": "builder-workbench-ux",
+  "status": "closed",
+  "ticket": "B7",
+  "what": "Plan: phase strip, ticket list/board, ticket page, status Undo, Stories from dev/stories.yml (14 stories)",
+  "ended": "2026-12-11T09:45:34+01:00"
+ },
+ {
+  "time": "2026-12-11T09:45:34+01:00",
+  "who": "builder-workbench-ux",
+  "status": "done",
+  "ticket": "B7",
+  "what": "B0-B7 done: 44 tests OK, check_workbench 0 errors"
+ },
+ {
+  "time": "2026-12-11T09:49:43+01:00",
+  "who": "stream-D",
+  "status": "done",
+  "what": "review fixes 1-7 + non-blocking on collab-stage2"
+ },
+ {
+  "time": "2026-12-11T09:53:54+01:00",
+  "who": "builder-k9fix",
+  "status": "closed",
+  "what": "k9 fixes start",
+  "ended": "2026-12-11T09:57:57+01:00"
+ },
+ {
+  "time": "2026-12-11T09:57:57+01:00",
+  "who": "builder-k9fix",
+  "status": "done",
+  "what": "k9 fixes 1-5 done, not built"
  }
 ]

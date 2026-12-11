@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 21:06+0000\n"
+"POT-Creation-Date: 2026-12-11 08:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -34,6 +34,13 @@ msgstr ""
 "مقاله و توضیح ساده‌ی آن همه عمومی‌اند و هر صفحه نشان می‌دهد چه کسی یا چه "
 "چیزی آن را ساخته و آیا انسانی آن را بازبینی کرده است."
 
+#. type: Plain text
+#: projects.md
+msgid ""
+"Each project below opens its home: the seven doors (Case, Read, Write, "
+"Problems, Costs, History, Code)."
+msgstr ""
+
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Plain text
@@ -60,10 +67,15 @@ msgstr "پروژه‌های کنونی"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
+#, fuzzy
+#| msgid ""
+#| "[OSOS, the platform](projects/osos/osos-overview.md): the platform studies "
+#| "itself. Its design, decisions and code follow the same open process as any "
+#| "other project."
 msgid ""
-"[OSOS, the platform](projects/osos/osos-overview.md): the platform studies "
-"itself. Its design, decisions and code follow the same open process as any "
-"other project."
+"[OSOS, the platform](/en/projects/osos/): the platform studies itself. Its "
+"design, decisions and code follow the same open process as any other "
+"project."
 msgstr ""
 "[اوسوس، خودِ بستر](projects/osos/osos-overview.md): بستر خودش را مطالعه "
 "می‌کند. طراحی، تصمیم‌ها و کد آن همان روند باز را دنبال می‌کنند که هر پروژه‌ی"
@@ -73,10 +85,15 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
+#, fuzzy
+#| msgid ""
+#| "[Propaganda on Twitter around Woman Life Freedom](projects/wlf-"
+#| "propaganda/wlf-overview.md): an analysis of propaganda on Persian Twitter, "
+#| "being revised from a 2023 master's thesis into a paper in the open."
 msgid ""
-"[Propaganda on Twitter around Woman Life Freedom](projects/wlf-"
-"propaganda/wlf-overview.md): an analysis of propaganda on Persian Twitter, "
-"being revised from a 2023 master's thesis into a paper in the open."
+"[Propaganda on Twitter around Woman Life Freedom](/en/projects/wlf-"
+"propaganda/): an analysis of propaganda on Persian Twitter, being revised "
+"from a 2023 master's thesis into a paper in the open."
 msgstr ""
 "[پروپاگاندا در توییتر پیرامون زن، زندگی، آزادی](projects/wlf-propaganda/wlf-"
 "overview.md): تحلیلی از پروپاگاندا در توییتر فارسی که از یک پایان‌نامه‌ی "
@@ -85,9 +102,9 @@ msgstr ""
 #. type: Bullet: '- '
 #: projects.md
 msgid ""
-"[AI dev workbench](projects/dev-dashboard/dev-dashboard.md): open-source "
-"software that helps people use AI to build software; the agent keeps working"
-" while a person answers its questions from one dashboard."
+"[AI dev workbench](/en/projects/dev-dashboard/): open-source software that "
+"helps people use AI to build software; the agent keeps working while a "
+"person answers its questions from one dashboard."
 msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
@@ -100,73 +117,74 @@ msgstr "طرح‌های پیشنهادی و ایده‌ها"
 
 #. type: Bullet: '- '
 #: projects.md
+msgid "[Localization (Farsi first)](/en/projects/localization-farsi/)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects.md
 msgid ""
-"[Taiwan's digital democracy (case study)](projects/taiwan-digital-"
-"democracy/taiwan-digital-democracy.md): a case study in parts"
+"[Taiwan's digital democracy (case study)](/en/projects/taiwan-digital-"
+"democracy/): a case study in parts"
 msgstr ""
 
 #. type: Bullet: '  - '
 #: projects.md
-msgid ""
-"[vTaiwan and its four stages](projects/taiwan-vtaiwan/taiwan-vtaiwan.md)"
+msgid "[vTaiwan and its four stages](/en/projects/taiwan-vtaiwan/)"
 msgstr ""
 
 #. type: Bullet: '  - '
 #: projects.md
-msgid "[Pol.is and opinion mapping](projects/taiwan-polis/taiwan-polis.md)"
+msgid "[Pol.is and opinion mapping](/en/projects/taiwan-polis/)"
 msgstr ""
 
 #. type: Bullet: '  - '
 #: projects.md
 msgid ""
 "[Join, participation officers and the Presidential "
-"Hackathon](projects/taiwan-join/taiwan-join.md)"
+"Hackathon](/en/projects/taiwan-join/)"
 msgstr ""
 
 #. type: Bullet: '  - '
 #: projects.md
-msgid "[g0v civic tech](projects/taiwan-g0v/taiwan-g0v.md)"
+msgid "[g0v civic tech](/en/projects/taiwan-g0v/)"
 msgstr ""
 
 #. type: Bullet: '  - '
 #: projects.md
-msgid ""
-"[COVID mask map and open data](projects/taiwan-mask-map/taiwan-mask-map.md)"
+msgid "[COVID mask map and open data](/en/projects/taiwan-mask-map/)"
 msgstr ""
 
 #. type: Bullet: '  - '
 #: projects.md
-msgid ""
-"[1922 SMS contact tracing](projects/taiwan-1922-sms/taiwan-1922-sms.md)"
+msgid "[1922 SMS contact tracing](/en/projects/taiwan-1922-sms/)"
 msgstr ""
 
 #. type: Bullet: '  - '
 #: projects.md
-msgid ""
-"[Cofacts and humour over rumour](projects/taiwan-cofacts/taiwan-cofacts.md)"
-msgstr ""
-
-#. type: Bullet: '  - '
-#: projects.md
-msgid ""
-"[Alignment Assemblies on AI](projects/taiwan-alignment-assemblies/taiwan-"
-"alignment-assemblies.md)"
+msgid "[Cofacts and humour over rumour](/en/projects/taiwan-cofacts/)"
 msgstr ""
 
 #. type: Bullet: '  - '
 #: projects.md
 msgid ""
-"[What OSOS can learn from Taiwan](projects/taiwan-lessons-for-osos/taiwan-"
-"lessons-for-osos.md)"
+"[Alignment Assemblies on AI](/en/projects/taiwan-alignment-assemblies/)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: projects.md
+msgid ""
+"[What OSOS can learn from Taiwan](/en/projects/taiwan-lessons-for-osos/)"
 msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
-msgid ""
-"[Video explanations with AI](projects/video-explanations/video-"
-"explanations.md)"
+#, fuzzy
+#| msgid ""
+#| "[Video explanations with AI](projects/video-explanations/video-"
+#| "explanations.md)"
+msgid "[Video explanations with AI](/en/projects/video-explanations/)"
 msgstr ""
 "[توضیح ویدیویی با هوش مصنوعی](projects/video-explanations/video-"
 "explanations.md)"
@@ -175,9 +193,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
+#, fuzzy
+#| msgid ""
+#| "[Collaborative writing and review editor](projects/collaborative-"
+#| "editor/collaborative-editor.md)"
 msgid ""
-"[Collaborative writing and review editor](projects/collaborative-"
-"editor/collaborative-editor.md)"
+"[Collaborative writing and review editor](/en/projects/collaborative-"
+"editor/)"
 msgstr ""
 "[ویرایشگر مشارکتی نوشتن و بازبینی](projects/collaborative-"
 "editor/collaborative-editor.md)"
@@ -186,9 +208,11 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects.md
-msgid ""
-"[Explaining propaganda](projects/explaining-propaganda/explaining-"
-"propaganda.md)"
+#, fuzzy
+#| msgid ""
+#| "[Explaining propaganda](projects/explaining-propaganda/explaining-"
+#| "propaganda.md)"
+msgid "[Explaining propaganda](/en/projects/explaining-propaganda/)"
 msgstr ""
 "[توضیح پروپاگاندا](projects/explaining-propaganda/explaining-propaganda.md)"
 
