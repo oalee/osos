@@ -30,3 +30,7 @@ a.door:hover{border-color:var(--accent);background:var(--accent-bg)}
 .ph .sayform{margin:6px 0 0}
 @media (max-width:480px){.goalmore{display:none}.door{min-height:44px;font-size:14px}.door .df{font-size:13.5px}.doorlist{gap:4px}.door{grid-template-columns:78px 1fr 10px;padding:4px 10px}.door .dn{font-size:16px}}
 @media (min-width:900px){.ph{padding-top:18px}}
+
+/* summary in full (UX pass 2026-12-11); missing parts are one quiet line */
+.ph .goal{display:block;-webkit-line-clamp:unset;overflow:visible;cursor:auto}
+.ph .notyet{font-size:14px;color:var(--muted);margin:6px 0 0}

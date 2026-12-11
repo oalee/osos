@@ -64,14 +64,21 @@ def home_body(slug, e, all_):
             meta.append("<span>Who: " + ", ".join(f'<a href="/en/people/{E(w["id"])}/">{E(w.get("name") or w["id"])}</a>' + (f' ({E(w["role"])})' if w.get("role") else "") for w in e["who"]) + "</span>")
     b.append('<p class="meta">' + " ".join(meta) + "</p>")
     if e.get("goal"):
-        b.append(f'<p class="goal">{E(e["goal"])}</p><button type="button" class="goalmore" aria-expanded="false">More</button>')
+        b.append(f'<p class="goal">{E(e["goal"])}</p>')
+    rd = next((d for d in e["doors"] if d["id"] == "read" and d["state"] == "ok"), None)
+    if rd:   # the one next action
+        b.append(f'<p class="lad-open"><a class="lad-btn" href="{E(rd["url"])}">Read the plain explanation \u203a</a></p>')
+    b.append("<!-- ladder --><!-- /ladder -->")   # the depth ladder of this project's package, filled by tools/ladder.py
     b.append('<h2 id="doors" class="sr">The seven doors</h2><ul class="doorlist">')
     for d in e["doors"]:
+        if d["state"] != "ok" or (rd and d is rd):   # the next-action button above is the Read door
+            continue
         if d["state"] == "ok":
             b.append(f'<li><a class="door" href="{E(d["url"])}" data-door="{d["id"]}"><span class="dn">{E(d["label"])}</span><span class="df">{E(d.get("fact", ""))}</span><span class="go" aria-hidden="true">›</span></a></li>')
-        else:
-            b.append(f'<li><div class="door grey" data-door="{d["id"]}" aria-disabled="true"><span class="dn">{E(d["label"])}</span><span class="df">{E(d["reason"])}</span><span class="go"></span></div></li>')
     b.append("</ul>")
+    grey = [d["label"].lower() for d in e["doors"] if d["state"] != "ok"]
+    if grey:    # missing parts collapse into one quiet line, never a list of apologies
+        b.append(f'<p class="notyet">Not yet: {E(", ".join(grey))}.</p>')
     b.append(f'<p class="aid2"><a href="/explore/#/map?focus={E(slug)}">See on the map</a></p>')
     rel = e.get("related") or []
     if rel:

@@ -73,7 +73,7 @@
             } else { go.disabled = false; msg.textContent = a[1].error || X('fail', 'It was not sent. Please try again.'); }
           }).catch(function () { go.disabled = false; msg.textContent = X('fail', 'It was not sent. Please try again.'); });
       };
-      ta.focus();
+      if (!o.nofocus) ta.focus();   /* a form built on page load must not take focus or scroll */
     }
     return box;
   }

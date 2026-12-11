@@ -1,0 +1,58 @@
+/* The depth ladder (tools/ladder.py): on the landing and on project pages. Same type and spacing as the landing's rungs. Phone first. */
+.ladder{margin:6px 0 18px}
+.lad-rung{margin:0 0 20px;max-width:760px}
+.lad-h{font-size:20px;font-weight:600;line-height:1.25;color:var(--text);margin:0 0 8px}
+.lad-chip{display:inline-block;vertical-align:middle;margin-left:6px;font-size:13px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--bg);white-space:nowrap}
+.lad-miss{font-size:14px;color:var(--muted);margin:0 0 8px}
+.lad-btn,.lad-next{display:block;box-sizing:border-box;text-align:center;text-decoration:none;font-weight:600;font-size:16px;min-height:44px;line-height:24px;padding:10px 16px;border-radius:10px;border:1px solid var(--accent)}
+.lad-btn{background:var(--accent);color:#fff}
+.lad-next{background:var(--panel);color:var(--accent)}
+.lad-btn:hover{filter:brightness(1.1)}.lad-next:hover{background:var(--accent-bg)}
+.lad-open{margin:0 0 10px!important}
+.lad-all{margin:0 0 8px;font-size:15px}.lad-all summary{cursor:pointer;color:var(--accent);min-height:44px;line-height:44px}
+.lad-all[open] summary{line-height:32px;min-height:32px}
+@media (min-width:600px){.lad-btn,.lad-next{display:inline-block}}
+[data-theme=dark] .lad-player video:not([controls]){filter:brightness(.82)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lad-player video:not([controls]){filter:brightness(.82)}}
+.lad-rung p{margin:0 0 8px;font-size:16px;line-height:1.45}
+.lad-rung p span,.lad-links li span{color:var(--muted);font-size:14.5px}
+.lad-more{font-size:15px}
+.lad-go{margin:10px 0 0!important}
+.lad-last{color:var(--muted);font-size:15px}
+.lad-links,.lad-reads{list-style:none;margin:0 0 8px;padding:0}
+.lad-links li,.lad-reads li{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 6px;padding:0}
+.lad-links li{padding:9px 12px;line-height:1.4}
+.lad-links a{font-weight:600}
+.lad-links li span{display:block}
+.lad-reads li a{display:block;padding:11px 12px;min-height:44px;font-size:15.5px;text-decoration:none}
+.lad-reads li a:hover{background:var(--accent-bg)}
+.lad-video{margin:0 0 10px;max-width:420px}
+.lad-vlabel{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.lad-player{position:relative;margin:0 0 8px;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.lad-player video{width:100%;height:100%;display:block;object-fit:cover}
+.lad-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #fff;background:rgba(20,23,26,.72);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lad-play span{display:block;width:0;height:0;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.lad-play:hover{background:rgba(31,95,139,.9)}
+.lad-play[hidden]{display:none}
+.lad-series{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:4px 24px;align-items:start;margin:0 0 10px}
+.lad-stage{grid-row:1 / span 2}
+.lad-playing{font-weight:600;margin:0 0 4px!important}
+.lad-words{font-size:14.5px!important;color:var(--muted);max-height:9em;overflow:auto}
+.lad-list{list-style:decimal;margin:0;padding:0 0 0 22px}
+.lad-row{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;font-size:15.5px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 6px;min-height:44px;cursor:pointer}
+.lad-row.on{border-color:var(--accent);background:var(--accent-bg)}
+.lad-row:hover{border-color:var(--accent)}
+.lad-l{color:var(--muted);font-variant-numeric:tabular-nums}
+.lad-reads{grid-column:2}
+@media (max-width:899px){.lad-series{grid-template-columns:minmax(0,1fr)}.lad-stage{grid-row:auto}.lad-reads{grid-column:1}.lad-video{max-width:none}}
+/* project pages: the ladder sits under the doors */
+.ph .ladder{margin:14px 0 6px}
+.ph .lad-rung{max-width:none}
+/* landing, rung 1: the video beside the heading on desktop, above the rows on a phone */
+.rung1 .rung1-head{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:4px 24px;align-items:start}
+.rung1 .rung1-head .lad-video{margin:0 0 8px;grid-column:2;grid-row:1 / span 2}
+.rung1 .rung1-head .steps-h{grid-column:1}
+@media (max-width:899px){.rung1 .rung1-head{grid-template-columns:minmax(0,1fr)}.rung1 .rung1-head .lad-video{grid-column:1;grid-row:auto;order:-1;max-width:none}}
+
+.rung1 .lad-go,.idea .lad-go{margin-top:6px!important}
+.hero .lad-h{margin-top:4px}

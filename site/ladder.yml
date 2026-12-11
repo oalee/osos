@@ -1,0 +1,74 @@
+# The depth ladder (docs/PLAN-2026-12-11-HOME.md section 7, DESIGN 11a). Data for tools/ladder.py: labels, level files, links.
+# Nothing here is typed in code. Rung order is the order of this list. Landing wording overrides a rung only on the landing.
+platform_project: osos        # the project whose package the landing's ladder is built from
+words_per_minute: 200         # reading time = words / this
+series_kind: explanation      # the rung that holds the series
+series_of_landing: schools    # scripts in site/projects/video-explanations/scripts/ with `series: schools` form the landing's series
+landing_videos:           # videos of the landing's own rungs (not the series), by rung kind
+  1min: [osos-1-five-schools-en]
+series_link: "/en/open-source-open-science/#{school}"
+series_read_prefix: "Read: "
+rungs:
+  - kind: idea
+    label: "The idea · 30 seconds"
+    anchor: ladder-idea
+    file_suffix: idea
+    missing_label: "30-second explanation"
+  - kind: 1min
+    label: "In 1 minute"
+    anchor: ladder-1min
+    file_suffix: 1min
+    missing_label: "1-minute explanation"
+  - kind: explanation
+    label: "In 5 minutes"
+    anchor: ladder-5min
+    file_suffix: explanation
+    missing_label: "5-minute explanation"
+    landing:
+      label: "The five, one at a time · about 5 minutes"
+      anchor: deeper
+      links:
+        - {label: "Where the ideas come from: science, open science, open source · four short pages", url: /en/what-is-science/}
+      go_separate: true     # the 'Go deeper' link is placed by <!-- ladder-go explanation --> after the case block
+      godeep: "Go deeper: the paper about OSOS"
+  - kind: paper
+    label: "The paper"
+    anchor: ladder-paper
+    primary: "Read the details"
+    files:      # package files <slug>-<suffix>.md, shown as links
+      - {suffix: paper, label: "Paper", button: "Open the paper"}
+      - {suffix: details, label: "Details", button: "Read the details"}
+      - {suffix: method, label: "Method"}
+      - {suffix: data, label: "Data"}
+      - {suffix: process-log, label: "Process log"}
+    landing:
+      label: "The paper · as long as you like"
+      primary: "Open the paper"
+      anchor: paper
+      godeep: "Go deeper: how it is built"
+      links:
+        - {label: "The OSOS paper", url: /en/osos-paper/, line: "The full write-up, with its sources."}
+        - {label: "Method", url: /en/osos-method/, line: "How the work is designed and tested."}
+        - {label: "Data", url: /en/osos-data/, line: "What is published, and where."}
+        - {label: "Process log", url: /en/osos-process-log/, line: "What was done, step by step."}
+  - kind: technical
+    label: "The technical record"
+    anchor: ladder-technical
+    landing:
+      label: "The technical record"
+      anchor: technical
+      last: "This is the deepest level. Everything else is under All of OSOS."
+      links:
+        - {label: "Vision", url: /en/vision/, line: "What OSOS is for."}
+        - {label: "Design", url: "/git/osos/osos/src/branch/main/docs/DESIGN.md", line: "The design document, in Git."}
+        - {label: "How it works", url: /en/how-it-works/, line: "The parts and how they fit."}
+        - {label: "Code and history", url: /git/osos/osos, line: "Every file and every change."}
+        - {label: "Decisions", url: /en/decisions/, line: "What was decided, and why."}
+        - {label: "Who made what", url: /en/provenance/, line: "Which model or person made each page."}
+# Links of the technical rung of any project; {slug} is the project. A link shows only if its door is open or its page is built.
+technical_links:
+  - {door: code, label: "Code", line: "The project's repository."}
+  - {door: history, label: "History", line: "Every change, in Git."}
+  - {suffix: records, label: "Records", line: "Decisions, questions and what was learned."}
+  - {door: costs, label: "Costs", line: "What it has cost."}
+  - {file: provenance.yml, url: "/git/osos/osos/src/branch/main/site/projects/{slug}/provenance.yml", label: "Who made what", line: "Which model or person made each file."}

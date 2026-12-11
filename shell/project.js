@@ -10,5 +10,5 @@
     else { if (b) b.onclick = toggle; g.onclick = toggle; g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-expanded', 'false'); g.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }; }
   }
   var host = document.getElementById('saybox');
-  if (host && window.OSOSsay) { host.textContent = ''; host.appendChild(window.OSOSsay.form({ project: slug, part: 'home' })); }
+  if (host && window.OSOSsay) { host.textContent = ''; host.appendChild(window.OSOSsay.form({ project: slug, part: 'home', nofocus: true })); }
 })();
