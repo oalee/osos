@@ -21,7 +21,7 @@ m7,2 MVP,"Invite the supervisor, then 2 or 3 academics",To do,
 c1,2 MVP,"Explainers at four levels (child, teen, adult, expert)",Paused,Levels were arbitrary: methodology being planned (x3)
 c2,2 MVP,Farsi versions of explainers and key pages (right-to-left),Done,"Proper localization: gettext PO, /en and /fa; 155 AI-draft sentences, 0 reviewed"
 c3,2 MVP,"Images: diagrams, infographics and share cards (EN and FA)",Paused,Worker on project #0
-c4,2 MVP,"Video: storyboard, script and captioned slideshow",Paused,Author will remake the video later
+c4,2 MVP,"Video: storyboard, script and captioned slideshow",To do,Plan 2026-12-11 stream E: Farsi listening page and voice tests; Taiwan video with the P4 pipeline
 u1,2 MVP,"Learn view for the public: phone-first story mode, FA/EN",Paused,Author: Learn view is bad UX; being replaced (Opus planning)
 u2,2 MVP,Test the Learn view with a non-technical reader (e.g. a grandparent),Paused,Watch where they get stuck
 t1,2 MVP,"Public record in Git (Forgejo, read-only, no account to read)",Done,127.0.0.1:3001/osos/osos; edits happen in the editor
@@ -68,7 +68,7 @@ p5,7 Projects,AI dev workbench as its own open-source project,Paused,dashboard o
 u9,6 UX,Map overview shows what the site has; more detail inside each idea,Paused,author feedback 2026-12-10
 j1,8 WLF thread,Public finances per project: ledger + page + dashboard,In progress,needs author numbers (A-014); hours from work log as estimates
 j2,8 WLF thread,Thread page: problem → proposal → video → prerequisites → paper → next proposal,To do,docs/JOURNEY-WLF.md
-j3,8 WLF thread,"Problems page: raise a problem, me too, discussion, proposals",Paused,public writes through moderated queue
+j3,8 WLF thread,"Problems page: raise a problem, me too, discussion, proposals",To do,"Plan 2026-12-11 stream C: one problem end to end, option C (written rounds), local queue until A-018"
 j4,8 WLF thread,Supervisor editing: comments + suggested changes saved to Git (3 options),To do,"Fidus Writer, Overleaf CE + sync, built-in + CriticMarkup"
 j5,8 WLF thread,Video for the WLF thread: script and storyboard; pipeline options,To do,video-explanations proposal
 j6,8 WLF thread,Build on this / Suggest a change on every idea and proposal,To do,
