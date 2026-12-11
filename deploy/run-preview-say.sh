@@ -10,6 +10,6 @@ Q="${SAY_SCRATCH_QUEUE:-$ROOT/site/_build/say-scratch/pending.jsonl}"
 case "$Q" in /home/al/claude/osos-say/*) echo "run-preview-say: refusing the real queue" >&2; exit 1;; esac
 if curl -fs "http://127.0.0.1:$PORT/say" >/dev/null 2>&1; then echo "preview say already on $PORT (queue $Q)"; exit 0; fi
 mkdir -p "$(dirname "$Q")"
-setsid nohup python3 "$ROOT/say/server.py" --port "$PORT" --pending "$Q" >"$(dirname "$Q")/server.log" 2>&1 </dev/null &
+setsid nohup python3 "$ROOT/say/server.py" --port "$PORT" --pending "$Q" --site preview >"$(dirname "$Q")/server.log" 2>&1 </dev/null &
 sleep 1
 curl -fs "http://127.0.0.1:$PORT/say" >/dev/null && echo "preview say on 127.0.0.1:$PORT, queue $Q"
