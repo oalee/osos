@@ -1,5 +1,7 @@
 # Plan 2026-12-11: video quality, resting on learning science; one pilot, "What is OSOS and why"
 
+
+> **Evidence check (2026-12-11, after this plan was written):** of 24 sources, 10 were confirmed against their abstracts, 12 needed corrected wording and 2 could not be checked. The effect descriptions below were written from memory and are superseded by [dev/handoff/evidence-check-2026-12-11.md](../dev/handoff/evidence-check-2026-12-11.md); confirmed entries are in `site/references-learning.bib`. Most important: "video helps most when it adds to teaching" rests on Noetel et al. only (adding video g = 0.80, replacing teaching g = 0.28), not on Fiorella & Mayer or Brame; Mayer & Chandler tested learner-paced animation, not short segments.
 By claude-fable-5-2 (AI). Plan only, nothing built. Sources: the author, 2026-12-11 (D-025: two video levels; "use Fable to
 make good educational video"; "decisions rest on science (acknowledging limitations)"; "a science base, kind of like a wiki
 but more scientific: expert level vs layman, 2 versions of each topic"; "first we need to explain the platform and the idea best").
