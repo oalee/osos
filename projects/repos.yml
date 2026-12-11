@@ -47,3 +47,4 @@ taiwan-alignment-assemblies:
 taiwan-lessons-for-osos:
   paths: [site/projects/taiwan-lessons-for-osos/, docs/VTAIWAN-FOR-OSOS.md]
 localization-farsi:
+  paths: [site/projects/localization-farsi/, video/scripts-fa/, video/common/fa_text.py, video/common/pronounce-fa.json, video/common/pronounce-fa-v2.json, video/common/tts_fa.py, video/common/align_fa.py, video/common/asr_fa.py, video/common/sample_fa.py, video/common/phrases_fa.py, video/common/visuals4_fa.py, video/p4-best/run-fa.sh, video/fonts/, i18n/glossary/]
