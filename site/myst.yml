@@ -117,6 +117,9 @@ project:
         - title: "Farsi video explanations"
           hidden: true
           file: projects/video-explanations-farsi/video-explanations-farsi.md
+        - title: "Levels of depth: from 30 seconds to the paper"
+          hidden: true
+          file: projects/levels-of-depth/levels-of-depth.md
         - title: "Proposals"
           hidden: true
           children:

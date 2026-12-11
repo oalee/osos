@@ -23,6 +23,7 @@ Each project below opens its home: the seven doors (Case, Read, Write, Problems,
 
 ## Proposals and ideas
 
+- [Levels of depth: from 30 seconds to the paper](projects/levels-of-depth/levels-of-depth.md)
 - [Localization (Farsi first)](/en/projects/localization-farsi/)
 - [Taiwan's digital democracy (case study)](/en/projects/taiwan-digital-democracy/): a case study in parts
   - [vTaiwan and its four stages](/en/projects/taiwan-vtaiwan/)
