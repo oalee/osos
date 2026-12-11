@@ -6,7 +6,8 @@
   if (h !== '127.0.0.1' && h !== 'localhost') return;
   var m = location.pathname.match(/\/projects\/([^\/]+)\//);
   if (!m) return;
-  var slug = m[1], API = (function () { try { return localStorage.getItem('osos.delivApi') || 'http://127.0.0.1:8090'; } catch (e) { return 'http://127.0.0.1:8090'; } })();
+  var LOCAL = location.protocol + '//' + h + ':8090';   /* the dashboard on the same machine as the preview */
+  var slug = m[1], API = (function () { try { return localStorage.getItem('osos.delivApi') || LOCAL; } catch (e) { return LOCAL; } })();
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
   function post(path, body) {
     return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })

@@ -75,3 +75,8 @@ video/out/p4-tw-en.vtt
 
 # generated review sheets (tools/review_sheet.py), local only
 dev/review/
+site/projects/*/*.lock
+
+# local lock and UI-state files of the workbench
+*.lock
+dev/seen.json
