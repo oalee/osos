@@ -116,6 +116,10 @@ Records are how the platform thinks in public.
 
 OSOS is R&D, so trying things is part of the record. Every exploration is a record of kind `exploration`: the idea or hypothesis, what was tried (with commits and screenshots), the result, and the outcome — **kept**, **changed**, or **dropped** — with the reason and who decided. Dropped features leave the current interface (section 5a), but the exploration that tested them stays visible in the explorations log, because a failed attempt is knowledge too. Examples: level tabs and the Learn view (dropped), static SVG maps (dropped, replaced by the Explorer), a hand-copied Farsi site (dropped for gettext), MediaWiki and a custom reader for the wiki layer (being explored).
 
+### 4b. Participation: invited replies on records (plan, 2026-12-11)
+
+Not built. A person the author invites gets a personal link that carries a random pseudonym, a field and one question from the author. It opens that field's page (Decided, Still open, Tried and dropped; at most ten rows a screen; plain titles), never the full map or the decisions log. On any record they can reply in three ways: something is wrong (with an optional correction), something is missing, or I agree. The author reads every reply first, in the dashboard's Messages, and approves, answers (Adopt, Partly adopt, Set aside, Reject, with the reason), turns it into a problem or idea credited to the pseudonym, or discards it. Approved replies are versioned rows in Git linked to the record and its version; they add no record kinds and no link types, and a correction is credited above a report. The message box for everyone stays closed, and the author's raw AI conversations are not shared. Plan and test: `docs/PLAN-2026-12-11-CHIP-IN.md`.
+
 ## 5. Idea map
 
 Records and projects form a graph.
