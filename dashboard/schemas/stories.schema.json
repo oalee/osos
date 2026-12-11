@@ -1,0 +1,82 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "stories.yml",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "id",
+   "as",
+   "want",
+   "done_when"
+  ],
+  "properties": {
+   "id": {
+    "type": "string",
+    "pattern": "^S-\\d+$"
+   },
+   "as": {
+    "type": "string"
+   },
+   "want": {
+    "type": "string"
+   },
+   "done_when": {
+    "type": "string"
+   },
+   "status": {
+    "enum": [
+     "working",
+     "partial",
+     "planned"
+    ]
+   },
+   "tickets": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "type": "object",
+    "required": [
+     "result"
+    ],
+    "properties": {
+     "at": {
+      "type": "string"
+     },
+     "result": {
+      "enum": [
+       "pass",
+       "fail"
+      ]
+     }
+    }
+   },
+   "steps": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "text"
+     ],
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "shot": {
+       "type": "string"
+      },
+      "result": {
+       "enum": [
+        "pass",
+        "fail"
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

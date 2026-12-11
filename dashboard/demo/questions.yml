@@ -7,7 +7,7 @@
   context: Both work offline; the first needs no server.
   multi: false
   options:
-    - {label: Static index, detail: Built at publish time; no server to run, recommended: true}
+    - {label: Static index, detail: "Built at publish time; no server to run", recommended: true}
     - {label: Search server, detail: Faster on large sites but one more thing to run}
   status: open
 - id: Q-002
@@ -24,3 +24,40 @@
     by: agent
     reason: Matches common open-science practice and keeps attribution.
     date: '2026-12-02'
+- id: Q-003
+  asked: '2026-12-09'
+  area: Release
+  question: Which languages should the first release cover?
+  context: Each language needs a reviewer. Pick all that you can review yourself; a note can name others.
+  multi: true
+  options:
+    - {label: English, detail: The source language}
+    - {label: German, detail: Needs a reviewer}
+    - {label: French, detail: Needs a reviewer}
+  status: open
+- id: Q-004
+  asked: '2026-12-08'
+  area: Hosting
+  question: Where should the demo site run?
+  context: Free tiers differ in build minutes and in how long they keep old builds.
+  multi: false
+  options:
+    - {label: Static hosting, detail: "No server; builds run on every push", recommended: true}
+    - {label: Own server, detail: Full control, but someone must keep it patched}
+  status: decided
+  decision:
+    choice: [Static hosting]
+    by: agent
+    reason: Nothing here needs a server, and a static host keeps old builds so a release can be rolled back.
+    sources: ['docs/hosting.md']
+    date: '2026-12-08'
+- id: Q-005
+  asked: '2026-12-07'
+  area: Search
+  question: Should search index the comments too?
+  multi: false
+  options:
+    - {label: "Yes"}
+    - {label: "No"}
+  status: withdrawn
+  withdrawn_reason: Comments are not part of the first release.

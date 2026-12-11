@@ -13,5 +13,21 @@
   "git_log_count": 5,
   "site_link": "https://example.org/",
   "site_label": "Example site",
-  "docs_allow": ["*.md", "docs/**"]
+  "docs_allow": [
+    "*.md",
+    "docs/**"
+  ],
+  "user": {
+    "id": "sam",
+    "name": "Sam",
+    "role": "lead"
+  },
+  "people": {
+    "agent": {
+      "name": "The agent",
+      "kind": "agent"
+    }
+  },
+  "reviews": "reviews.yml",
+  "stories": "stories.yml"
 }

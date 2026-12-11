@@ -1,0 +1,139 @@
+# The 14 workbench stories (from dashboard/STORIES.md). The Plan area, segment Stories, shows them.
+# Fields: id, as, want, done_when, status (working | partial | planned), tickets, run {at, result} (the last smoke run),
+#         steps [{text, shot (relative to dev/shots), result (pass | fail; absent = not run)}]
+# Written by the builder of the workbench redesign (2026-12-11): "pass" only where a Playwright check ran against the demo data.
+- id: S-01
+  as: the lead
+  want: to see what changed since my last visit
+  done_when: Now shows what went live, what was decided for me and what failed, grouped and counted; the time comes from the server, not one browser.
+  status: working
+  tickets: []
+  run: {at: '2026-12-11T09:36:00+01:00', result: pass}
+  steps:
+    - {text: "Open Now; the groups under \"Since\" are counted", shot: 2026-12-11/workbench/b4-now-1366.png, result: pass}
+    - {text: "Open it again from another browser session; last visit is read from the server", shot: 2026-12-11/workbench/b4-now-375.png, result: pass}
+- id: S-02
+  as: the lead
+  want: to see what the agents are doing right now
+  done_when: "One row per agent; quiet rows grey, 2 hours without a report moves a row to \"Probably stopped\"; Redirect and Ask to stop write an instruction."
+  status: working
+  tickets: []
+  run: {at: '2026-12-11T09:36:00+01:00', result: pass}
+  steps:
+    - {text: "Working now lists one row per agent", shot: 2026-12-11/workbench/b4-now-1366.png, result: pass}
+    - {text: "Open \"Quiet\" and \"Probably stopped\"; Clear can be undone", shot: 2026-12-11/workbench/b4-stale.png, result: pass}
+- id: S-03
+  as: the lead
+  want: to review a result
+  done_when: A result shows screenshots, live link and report; Accept or Send back, each with Undo; Send back reopens the ticket with the comment.
+  status: working
+  tickets: []
+  run: {at: '2026-12-11T09:38:00+01:00', result: pass}
+  steps:
+    - {text: "To review lists unreviewed results by stream and ticket", shot: 2026-12-11/workbench/b5-review.png, result: pass}
+    - {text: "Open a result on a phone; Accept and Send back are one tap", shot: 2026-12-11/workbench/b5-result-page-375.png, result: pass}
+- id: S-04
+  as: the lead
+  want: to compare built options and pick, drop or mix
+  done_when: "A compare item is a card in Decisions with a screenshot per option, Drop and More like this; \"mix: take this part\" exists."
+  status: partial
+  tickets: []
+  run: {at: '2026-12-11T09:33:00+01:00', result: pass}
+  steps:
+    - {text: "Pick an option and mark another Drop; nothing is saved until Save", shot: 2026-12-11/workbench/b3-compare.png, result: pass}
+    - {text: "Mix (take this part of that option)", result: fail}
+- id: S-05
+  as: the lead
+  want: "to steer: instruct about an area or ticket and see it was read"
+  done_when: "An instruction has an id, a target and \"not read yet\" until an agent writes Read; the work it caused is linked."
+  status: partial
+  tickets: []
+  run: {at: '2026-12-11T09:36:00+01:00', result: pass}
+  steps:
+    - {text: "Redirect on a Working-now row opens the Instruct sheet with the agent as target", shot: 2026-12-11/workbench/b4-now-1366.png, result: pass}
+    - {text: "The row shows \"Sent hh:mm, not read yet\" until the agent acknowledges", result: pass}
+    - {text: "A link from the instruction to the work it caused", result: fail}
+- id: S-06
+  as: the lead
+  want: "to trace anything: node, ticket, result, decision"
+  done_when: Each of them links to the others by id, in both directions; a commit links back to a ticket.
+  status: partial
+  tickets: []
+  run: {at: '2026-12-11T09:40:00+01:00', result: pass}
+  steps:
+    - {text: "A node page lists its results, tickets and decisions", shot: 2026-12-11/workbench/b6-node-wiki.png, result: pass}
+    - {text: "A decision and a result link back to the node", result: pass}
+    - {text: "From a commit to its ticket", result: fail}
+- id: S-07
+  as: the lead
+  want: to go back to an earlier version of the platform
+  done_when: A version list with a diff summary; any version opens.
+  status: planned
+  tickets: []
+  steps:
+    - {text: "Open the version list from System"}
+- id: S-08
+  as: the lead
+  want: to see the decisions made for me and change them
+  done_when: One card model; picking never writes; Save is the only write; Take back my answer returns the AI decision.
+  status: working
+  tickets: []
+  run: {at: '2026-12-11T09:33:00+01:00', result: pass}
+  steps:
+    - {text: "Pick an option and type a note; the card says \"Not saved yet\"", shot: 2026-12-11/workbench/b3-card-dirty.png, result: pass}
+    - {text: "Save; the card is redrawn from the stored record", shot: 2026-12-11/workbench/b3-card-saved.png, result: pass}
+    - {text: "A note alone is a full answer (\"Your own answer\")", shot: 2026-12-11/workbench/b3-note-only-375.png, result: pass}
+- id: S-09
+  as: the lead
+  want: to ask why
+  done_when: Why? on each AI decision and compare option shows reason and sources; tickets have no Why? yet.
+  status: partial
+  tickets: []
+  steps:
+    - {text: "Open Why? on the option the AI chose", shot: 2026-12-11/workbench/b3-card-saved.png}
+- id: S-10
+  as: the lead
+  want: to see what the work costs
+  done_when: A cost line per ticket and per project, linked to public finances.
+  status: partial
+  tickets: []
+  steps:
+    - {text: "The ticket page shows author time and AI cost where the finances file has the ticket"}
+- id: S-11
+  as: the lead
+  want: to use it on a phone for quick answers and reviews
+  done_when: No sideways scroll at 375; a bottom bar with the five areas; the Save bar stays in view.
+  status: working
+  tickets: []
+  run: {at: '2026-12-11T09:40:00+01:00', result: pass}
+  steps:
+    - {text: "Now on a phone", shot: 2026-12-11/workbench/b4-now-375.png, result: pass}
+    - {text: "Answer with a note only", shot: 2026-12-11/workbench/b3-note-only-375.png, result: pass}
+    - {text: "A node page", shot: 2026-12-11/workbench/b6-node-375.png, result: pass}
+- id: S-12
+  as: a collaborator
+  want: to see only what concerns me and comment
+  done_when: Identity and role come from config and every write records by; a per-person view filters by project.
+  status: partial
+  tickets: []
+  steps:
+    - {text: "Every write shows who did it in Full history", shot: 2026-12-11/workbench/b1-events.png, result: pass}
+    - {text: "A per-person view filtered by project", result: fail}
+- id: S-13
+  as: the coordinator agent
+  want: to report automatically
+  done_when: Activity is written by dev/log.py; a new entry closes the same agent's earlier running row; stale rows are swept.
+  status: working
+  tickets: []
+  run: {at: '2026-12-11T09:13:00+01:00', result: pass}
+  steps:
+    - {text: "tests/test_workbench_log.py covers close, sweep and parallel writers", result: pass}
+- id: S-14
+  as: the lead
+  want: that the workbench never goes blank
+  done_when: "A reload with the server stopped shows the last data under \"Showing data from hh:mm, reconnecting\"; a first visit with no data says it cannot reach the server."
+  status: working
+  tickets: []
+  run: {at: '2026-12-11T09:29:00+01:00', result: pass}
+  steps:
+    - {text: "Stop the server and reload", shot: 2026-12-11/workbench/b2-offline.png, result: pass}

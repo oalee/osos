@@ -51,7 +51,11 @@ Every path is relative to `repo_root`, which is relative to the config file. Kee
 | new_project | optional | `command` (argv list with `{title} {summary} {topics} {status}`, run from repo_root without a shell; last stdout line = new slug), `statuses`, `note`. Omit to hide "Open a project". |
 | say_pending | see note | optional reader-messages queue (JSON lines). Leave out unless you run a message form. |
 
-Note: the code still has a project-specific default for `say_pending` and writes approved messages under `site/messages/`; both are optional plugin features that are being made configurable.
+More keys (all optional): `user {id,name,role,aliases}` (who you are; every write records `by`; an alias maps an older name to you), `people`, `events` (append-only log, one event per write, with `prev`), `seen` (per-person last visit, stored on the server), `stories` (stories.yml, shown in Plan > Stories), `deliverables` (declared results), `problems_dir`, `projects_dir`.
+
+Messages plugin: it is on only when both `say_pending` (JSON lines queue) and `messages_dir` (where approved messages are written) are set. Opening a project is on when `new_project` is set. `/api/status` lists them under `plugins`.
+
+Startup check: the server reads every data file once at start and stops with `file:line` for a broken one.
 
 ## Data model
 
@@ -98,6 +102,14 @@ Block to paste into an agent's instructions file:
 - `options.yml`: items `{id, area, title, goal, status: exploring|picked|dropped, current: {option, by}, options: [{id, name, summary, pros, cons, state: idea|building|ready|picked|dropped, url?, screenshot?}], feedback: []}`. The dashboard appends `feedback` (`{date, action: use|more|drop|other, option?, note?}`); "use" also sets `current` and `status: picked`.
 - `results.yml`: `{ticket_id: [{label, url}]}`; url is `doc:<path>.md`, a screenshot path, or http(s).
 
+## Areas
+
+Five areas with addresses you can bookmark: Now (`#now`), Decisions (`#decisions`, `#decisions/<id>`), Results (`#results`, `#results/R-nnnn`), Plan (`#plan`, `#plan/<ticket>`, `#plan/stories`, `#plan/S-nn`) and System (`#system/<node>`). The header count is open questions plus unreviewed results. A service worker keeps the shell, and localStorage keeps the last data, so a reload without the server still shows something.
+
+Every write is one event in `events.jsonl` (`id, at, by, kind, target, prev, next`); the Full history on Now lists them. Picking in a decision card writes nothing; Save is the only write, and Take back restores the earlier decision. Status changes, verdicts and clears all have Undo.
+
+`stories.yml`: `[{id: S-01, as, want, done_when, status: working|partial|planned, tickets, run: {at, result}, steps: [{text, shot, result: pass|fail}]}]`. `shot` is relative to `shots_dir`.
+
 ## How the human uses it
 
 - **Try & compare**: options side by side with screenshots; one click per option (Use this, More like this, Drop) plus an Other idea box. Nothing blocks on you.
@@ -109,4 +121,4 @@ The page keeps the last data (also in localStorage) and shows a "Reconnecting" b
 
 ## HTTP API
 
-GET `/api/status`, GET `/api/questions`; POST `/api/answer`, `/api/instruction`, `/api/instruction/status`, `/api/ticket`, `/api/ticket/new`, `/api/project/new`, `/api/option` (`{item, option, action, note}`), `/api/review` (`{ticket, verdict, comment}`); GET `/api/doc?path=`, `/api/trace?ticket=`, `/shots/<name>`. Input is validated (ids must exist, choices must be listed options, text up to 5000 characters). Files are written atomically (temp file and rename).
+GET `/api/status`, GET `/api/questions`; POST `/api/answer`, `/api/answer/undo`, `/api/option/save`, `/api/option/takeback`, `/api/review/undo`, `/api/activity/clear`, `/api/seen`, `/api/message/approve|discard|approve-metoo`, `/api/instruction`, `/api/instruction/status`, `/api/ticket`, `/api/ticket/new`, `/api/project/new`, `/api/option` (`{item, option, action, note}`), `/api/review` (`{ticket, verdict, comment}`); GET `/api/doc?path=`, `/api/trace?ticket=`, `/shots/<name>`. Input is validated (ids must exist, choices must be listed options, text up to 5000 characters). Files are written atomically (temp file and rename).

@@ -1,10 +1,11 @@
-# Demo options. Fields: id, area, title, goal, status, current {option, by}, options [{id, name, summary, pros, cons, state, url, screenshot}]
+# Demo options. Fields: id, area, title, goal, current {option, by, reason}, options [{id, name, summary, pros, cons, state, url, screenshot}]
+# The item state is derived from `current`: no current = needs you; current by an agent = decided by AI; by a person = answered by them.
 - id: O-001
   area: Home page
   title: Layout of the home page
   goal: A visitor understands the project in ten seconds.
   status: exploring
-  current: {option: simple, by: agent}
+  current: {option: simple, by: agent, reason: Fastest to build and the only one that reads well on a phone.}
   options:
     - id: simple
       name: A. Simple
@@ -12,10 +13,34 @@
       pros: [Fast, Easy on a phone]
       cons: [Says little]
       state: ready
+      screenshot: home-simple-desktop.png
+      url: https://example.org/a
     - id: cards
       name: B. Cards
       summary: Four cards, one per topic.
       pros: [Shows the range]
       cons: [Busier]
-      state: building
+      state: ready
+      screenshot: home-cards-desktop.png
+  feedback: []
+- id: O-002
+  area: Look and feel
+  title: Colour theme
+  goal: Pick the colours the site starts with.
+  status: exploring
+  options:
+    - id: theme-a
+      name: A. Violet
+      summary: Calm, with a violet accent.
+      pros: [Distinct]
+      cons: [Less contrast on white]
+      state: ready
+      screenshot: theme-a-desktop.png
+    - id: theme-b
+      name: B. Amber
+      summary: Warm, with an amber accent.
+      pros: [High contrast]
+      cons: [Looks like a warning]
+      state: ready
+      screenshot: theme-b-desktop.png
   feedback: []

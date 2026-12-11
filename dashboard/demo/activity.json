@@ -1,4 +1,5 @@
 [
- {"time": "2026-12-10T09:00:00+01:00", "who": "agent-a", "status": "done", "ticket": "t1", "what": "Wrote the project brief", "link": "doc:brief.md"},
- {"time": "2026-12-10T10:00:00+01:00", "who": "agent-b", "status": "review", "ticket": "t2", "what": "Draft of the data model"}
+ {"time": "2026-12-10T09:00:00+01:00", "who": "agent-a", "status": "done", "ticket": "t1", "what": "Wrote the project brief (t1-brief-desktop.png)", "link": "doc:brief.md"},
+ {"time": "2026-12-10T10:00:00+01:00", "who": "agent-b", "status": "review", "ticket": "t2", "what": "Draft of the data model: t2-model-desktop.png t2-model-phone.png", "link": "https://example.org/model"},
+ {"time": "2026-12-10T11:00:00+01:00", "who": "agent-a", "status": "done", "ticket": "t3", "what": "Search page built, shots t3-search-desktop.png t3-search-phone.png", "link": "https://example.org/search"}
 ]

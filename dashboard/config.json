@@ -1,5 +1,5 @@
 {
-  "title": "OSOS dev dashboard",
+  "title": "Workbench",
   "port": 8090,
   "repo_root": "..",
   "plan": "dashboard/plan.csv",
@@ -45,5 +45,38 @@
     "dashboard/README.md"
   ],
   "reviews": "dev/reviews.yml",
-  "costs": "site/finances/tasks.yml"
+  "costs": "site/finances/tasks.yml",
+  "user": {
+    "id": "al",
+    "name": "Al",
+    "role": "lead",
+    "aliases": [
+      "author"
+    ]
+  },
+  "people": {
+    "fable": {
+      "name": "Fable",
+      "kind": "agent"
+    },
+    "coordinator": {
+      "name": "Coordinator",
+      "kind": "agent"
+    },
+    "ai": {
+      "name": "AI",
+      "kind": "agent"
+    },
+    "agent": {
+      "name": "The agent",
+      "kind": "agent"
+    }
+  },
+  "say_pending": "../osos-say/pending.jsonl",
+  "messages_dir": "site/messages",
+  "problems_dir": "site/problems",
+  "projects_dir": "site/projects",
+  "events": "dev/events.jsonl",
+  "seen": "dev/seen.json",
+  "stories": "dev/stories.yml"
 }

@@ -8,6 +8,8 @@ Run:  python3 server.py [path/to/config.json]
 Binds to 127.0.0.1 only. Python standard library + PyYAML.
 """
 import csv
+import fcntl
+import fnmatch
 import io
 import json
 import os
@@ -17,6 +19,8 @@ import sys
 import tempfile
 import threading
 import urllib.parse
+import zlib
+from contextlib import contextmanager
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -39,6 +43,96 @@ ROOT = (CFG_PATH.parent / CFG.get("repo_root", ".")).resolve()
 
 def P(key):
     return (ROOT / CFG[key]).resolve()
+
+
+# ---- identity: who is "me" comes from config; agents are identities too ----
+_U = CFG.get("user") or {}
+USER = {"id": str(_U.get("id") or "user"), "name": str(_U.get("name") or "You"), "role": str(_U.get("role") or "lead"),
+        "aliases": [str(a) for a in _U.get("aliases") or []]}
+PEOPLE = {k: {"name": v.get("name", k), "kind": v.get("kind", "agent")} for k, v in (CFG.get("people") or {}).items()}
+
+
+def is_me(by):
+    return by == USER["id"] or by in USER["aliases"]
+
+
+def me():
+    return USER["id"]
+
+
+def now_iso():
+    return datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def data_dir():
+    return P("questions").parent
+
+
+def opt_path(key, default):
+    """optional data file: config key, else a default name next to questions"""
+    return (ROOT / CFG[key]).resolve() if CFG.get(key) else (data_dir() / default)
+
+
+@contextmanager
+def flock(path):
+    """exclusive lock on <file>.lock: the same lock dev/log.py takes for activity.json"""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(str(path) + ".lock", "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lk, fcntl.LOCK_UN)
+
+
+# ---- the event log: one append-only line per write (id, at, by, kind, target, prev, next) ----
+def events_path():
+    return opt_path("events", "events.jsonl")
+
+
+def event(kind, target, prev=None, next=None, by=None):
+    f = events_path()
+    with flock(f):
+        n = sum(1 for _ in f.open(encoding="utf-8")) if f.exists() else 0
+        ev = {"id": "E-%06d" % (n + 1), "at": now_iso(), "by": by or me(), "kind": kind, "target": target, "prev": prev, "next": next}
+        with f.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(ev, ensure_ascii=False, default=str) + "\n")
+    return ev
+
+
+def read_events(limit=300):
+    f = events_path()
+    if not f.exists():
+        return []
+    out = []
+    for line in f.read_text(encoding="utf-8").splitlines():
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            pass
+    return out[-limit:]
+
+
+# ---- "seen" lives on the server per user id, not in one browser ----
+def seen_path():
+    return opt_path("seen", "seen.json")
+
+
+def read_seen():
+    try:
+        return json.loads(seen_path().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def mark_seen(d):
+    f = seen_path()
+    with flock(f):
+        data = read_seen()
+        data.setdefault(me(), {})["last_visit"] = now_iso()
+        atomic_write(f, json.dumps(data, indent=1))
+    return {"ok": True, "last_visit": data[me()]["last_visit"]}
 
 
 class Dumper(yaml.SafeDumper):
@@ -110,13 +204,16 @@ def set_ticket(d):
     status = d.get("status")
     if status not in STATUSES:
         raise BadRequest("unknown status")
-    rows, fields = read_plan()
-    for r in rows:
-        if r["id"] == tid:
-            if r["status"] != status:
-                r["status"] = status
-                write_plan(rows, fields)
-            return {"ok": True}
+    with flock(P("plan")):
+        rows, fields = read_plan()
+        for r in rows:
+            if r["id"] == tid:
+                prev = r["status"]
+                if prev != status:
+                    r["status"] = status
+                    write_plan(rows, fields)
+                    event("ticket.status", tid, {"status": prev}, {"status": status})
+                return {"ok": True, "prev": prev}
     raise BadRequest("unknown ticket id")
 
 
@@ -124,12 +221,44 @@ def new_ticket(d):
     phase = clean_text(d.get("phase"), "phase", True)[:100]
     step = clean_text(d.get("step"), "step", True)[:300]
     note = clean_text(d.get("note"), "note")
-    rows, fields = read_plan()
-    nums = [int(m.group(1)) for r in rows if (m := re.fullmatch(r"t(\d+)", r["id"]))]
-    tid = f"t{max(nums, default=0) + 1}"
-    rows.append({"id": tid, "phase": phase, "step": step, "status": "To do", "note": note})
-    write_plan(rows, fields)
+    with flock(P("plan")):
+        rows, fields = read_plan()
+        nums = [int(m.group(1)) for r in rows if (m := re.fullmatch(r"t(\d+)", r["id"]))]
+        tid = f"t{max(nums, default=0) + 1}"
+        rows.append({"id": tid, "phase": phase, "step": step, "status": "To do", "note": note})
+        write_plan(rows, fields)
+        event("ticket.new", tid, None, {"phase": phase, "step": step})
     return {"ok": True, "id": tid}
+
+
+# ---- activity (shared file with dev/log.py: same lock) ----
+def append_activity(row):
+    with flock(P("activity")):
+        acts = read_activity()
+        row = {"time": now_iso(), "who": me(), "status": "done", **{k: v for k, v in row.items() if v is not None}}
+        acts.append(row)
+        atomic_write(P("activity"), json.dumps(acts, indent=1, ensure_ascii=False) + "\n")
+
+
+def clear_activity(d):
+    """Clear a 'probably stopped' row (or take the clear back): sets/removes cleared and cleared_by; nothing is deleted."""
+    who, tm = clean_text(d.get("who"), "who", True), clean_text(d.get("time"), "time", True)
+    undo = bool(d.get("undo"))
+    with flock(P("activity")):
+        acts = read_activity()
+        row = next((a for a in acts if a.get("who") == who and a.get("time") == tm), None)
+        if row is None:
+            raise BadRequest("unknown activity row")
+        prev = {"cleared": row.get("cleared")}
+        if undo:
+            row.pop("cleared", None)
+            row.pop("cleared_by", None)
+        else:
+            row["cleared"] = now_iso()
+            row["cleared_by"] = me()
+        atomic_write(P("activity"), json.dumps(acts, indent=1, ensure_ascii=False) + "\n")
+    event("activity.unclear" if undo else "activity.clear", f"{who}@{tm}", prev, {"cleared": row.get("cleared")})
+    return {"ok": True}
 
 
 # ---- questions ----
@@ -152,60 +281,108 @@ def write_questions(header, data, key="questions"):
     atomic_write(P(key), header + body)
 
 
+def _snap(q):
+    """what an event stores as prev/next of a question: status plus the answer"""
+    return {"status": q.get("status"), "answer": q.get("answer")}
+
+
 def answer_question(d):
     qid = clean_text(d.get("id"), "id", True)
-    header, data = read_questions()
-    q = next((x for x in data if x.get("id") == qid), None)
-    if q is None:
-        raise BadRequest("unknown question id")
     choice = d.get("choice")
     if not isinstance(choice, list) or not all(isinstance(c, str) for c in choice):
         raise BadRequest("choice must be a list of labels")
-    labels = [o["label"] for o in q.get("options", [])]
-    if any(c not in labels for c in choice):
-        raise BadRequest("choice is not among the options")
-    if len(set(choice)) != len(choice):
-        raise BadRequest("duplicate choice")
-    if len(choice) > 1 and not q.get("multi"):
-        raise BadRequest("only one choice allowed")
     note = clean_text(d.get("note"), "note")
     if not choice and not note:
         raise BadRequest("pick an option or write a note")
-    prev = q.get("answer") or q.get("decision")
-    if prev:
-        hist = q.setdefault("history", [])
-        hist.append({"choice": prev.get("choice", []), "by": prev.get("by", "author" if q.get("answer") else "ai"),
-                     "note": prev.get("note") or prev.get("reason") or "", "date": str(prev.get("date", "")), "replaced": now_str()})
-    q["status"] = "answered"
-    q["answer"] = {"choice": choice, "note": note, "by": "author", "date": now_str()}
-    write_questions(header, data)
-    return {"ok": True}
+    with flock(P("questions")):
+        header, data = read_questions()   # read-modify-write under the lock: every other answer stays as it is
+        q = next((x for x in data if x.get("id") == qid), None)
+        if q is None:
+            raise BadRequest("unknown question id")
+        labels = [o["label"] for o in q.get("options", [])]
+        if any(c not in labels for c in choice):
+            raise BadRequest("choice is not among the options")
+        if len(set(choice)) != len(choice):
+            raise BadRequest("duplicate choice")
+        if len(choice) > 1 and not q.get("multi"):
+            raise BadRequest("only one choice allowed")
+        before = _snap(q)
+        prev = q.get("answer") or q.get("decision")
+        if prev:
+            hist = q.setdefault("history", [])
+            hist.append({"choice": prev.get("choice", []), "by": prev.get("by") or ("ai" if not q.get("answer") else me()),
+                         "note": prev.get("note") or prev.get("reason") or "", "date": str(prev.get("date", "")), "at": prev.get("at", ""),
+                         "replaced": now_str(), "replaced_at": now_iso(), "replaced_by": me()})
+        q["status"] = "answered"
+        q["answer"] = {"choice": choice, "note": note, "by": me(), "date": now_str(), "at": now_iso()}
+        write_questions(header, data)
+        after = _snap(q)
+    event("answer", qid, before, after)
+    return {"ok": True, "question": q}
 
 
 def undo_answer(d):
-    """Take back the author's latest answer: the earlier answer comes back, or the question is open again."""
+    """Undo (one step) or, with all=true, Take back my answer: the card returns to what it was before a person
+    answered (the AI decision, or open). One call for both; the event log keeps what was taken back."""
     qid = clean_text(d.get("id"), "id", True)
-    header, data = read_questions()
-    q = next((x for x in data if x.get("id") == qid), None)
-    if q is None or not q.get("answer"):
-        raise BadRequest("nothing to undo")
-    hist = q.get("history") or []
-    last = hist[-1] if hist and hist[-1].get("replaced") else None
-    if last and last.get("by") == "author":
-        hist.pop()
-        q["answer"] = {"choice": last.get("choice", []), "note": last.get("note", ""), "by": "author", "date": last.get("date", "")}
-        q["status"] = "answered"
-    else:
-        if last:
-            hist.pop()
-        q.pop("answer", None)
-        q["status"] = "decided" if q.get("decision") else "open"
-    write_questions(header, data)
-    return {"ok": True}
+    every = bool(d.get("all"))
+    with flock(P("questions")):
+        header, data = read_questions()
+        q = next((x for x in data if x.get("id") == qid), None)
+        if q is None or not q.get("answer") or not is_me(q["answer"].get("by")):
+            raise BadRequest("nothing to take back")
+        before = _snap(q)
+        while q.get("answer") and is_me(q["answer"].get("by")):
+            hist = q.get("history") or []
+            last = hist[-1] if hist and hist[-1].get("replaced") else None
+            if last and is_me(last.get("by")):
+                hist.pop()
+                q["answer"] = {"choice": last.get("choice", []), "note": last.get("note", ""), "by": last.get("by"), "date": last.get("date", ""), "at": last.get("at", "")}
+                q["status"] = "answered"
+                if not every:
+                    break
+            else:
+                if last:
+                    hist.pop()
+                q.pop("answer", None)
+                q["status"] = "decided" if q.get("decision") else "open"
+        if not q.get("history"):
+            q.pop("history", None)
+        write_questions(header, data)
+        after = _snap(q)
+    event("answer.takeback" if every else "answer.undo", qid, before, after)
+    return {"ok": True, "question": q}
 
 
-# ---- options (try & compare) ----
+# ---- options (try & compare; shown in Decisions) ----
 ACTIONS = ("use", "more", "drop", "other", "undo")
+
+
+def _opt_state(item, oid):
+    fb = [e for e in item.get("feedback") or [] if e.get("option") == oid and not e.get("undone") and e.get("action") not in ("undo", "other")]
+    return fb[-1]["action"] if fb else None
+
+
+def _item_snap(item):
+    return {"current": item.get("current"), "status": item.get("status"),
+            "marks": {o["id"]: _opt_state(item, o["id"]) for o in item.get("options") or [] if _opt_state(item, o["id"])}}
+
+
+def _apply_action(item, opt, action, note, save=None):
+    entry = {"date": now_str(), "at": now_iso(), "by": me(), "action": action}
+    if save:
+        entry["save"] = save
+    if opt:
+        entry["option"] = opt["id"]
+    if note:
+        entry["note"] = note
+    item.setdefault("feedback", []).append(entry)
+    if action == "use":
+        entry["prev"] = {"current": item.get("current"), "status": item.get("status")}
+        item["current"] = {"option": opt["id"], "by": me(), "at": entry["at"]}
+        item["status"] = "picked"
+        return f"chose {opt.get('name', opt['id'])} for {item.get('title', item['id'])}"
+    return None
 
 
 def option_action(d):
@@ -216,66 +393,117 @@ def option_action(d):
     if action not in ACTIONS:
         raise BadRequest("unknown action")
     note = clean_text(d.get("note"), "note", action == "other")
-    header, data = read_questions("options")
-    item = next((x for x in data if x.get("id") == item_id), None)
-    if item is None:
-        raise BadRequest("unknown item id")
-    if action == "undo":
-        return undo_option(item_id, clean_text(d.get("option"), "option", False), header, data, item)
-    opt = None
-    if action != "other":
-        oid = clean_text(d.get("option"), "option", True)
-        opt = next((o for o in item.get("options") or [] if o.get("id") == oid), None)
-        if opt is None:
-            raise BadRequest("unknown option id")
-    entry = {"date": now_str(), "action": action}
-    if opt:
-        entry["option"] = opt["id"]
-    if note:
-        entry["note"] = note
-    item.setdefault("feedback", []).append(entry)
-    if action == "use":
-        entry["prev"] = {"current": item.get("current"), "status": item.get("status")}
-        item["current"] = {"option": opt["id"], "by": "author"}
-        item["status"] = "picked"
-        acts = read_activity()
-        acts.append({"time": now_str(), "who": "author", "what": f"chose {opt.get('name', opt['id'])} for {item.get('title', item_id)}", "status": "done"})
-        atomic_write(P("activity"), json.dumps(acts, indent=2, ensure_ascii=False) + "\n")
-    write_questions(header, data, "options")
-    return {"ok": True}
-
-
-def undo_option(item_id, oid, header, data, item):
-    """Take back the author's latest click on this item (or on one option of it).
-    Nothing is deleted: the click is marked undone and an undo entry is added."""
-    fb = item.get("feedback") or []
-    target = None
-    for e in reversed(fb):
-        if e.get("action") in ("undo", "other") or e.get("undone"):
-            continue
-        if oid and e.get("option") != oid:
-            continue
-        target = e
-        break
-    if target is None:
-        raise BadRequest("nothing to undo")
-    target["undone"] = True
-    if target.get("action") == "use":
-        prev = target.get("prev")
-        if prev is None:  # clicks saved before undo existed: fall back to the earlier pick
-            earlier = [e for e in fb if e is not target and e.get("action") == "use" and not e.get("undone")]
-            prev = {"current": {"option": earlier[-1]["option"], "by": "author"}, "status": "picked"} if earlier else {}
-        if prev.get("current"):
-            item["current"] = prev["current"]
+    said = None
+    with flock(P("options")):
+        header, data = read_questions("options")
+        item = next((x for x in data if x.get("id") == item_id), None)
+        if item is None:
+            raise BadRequest("unknown item id")
+        before = _item_snap(item)
+        if action == "undo" and d.get("save"):   # undo one whole Save of a card
+            _undo_entries(item, [e for e in item.get("feedback") or [] if e.get("save") == d["save"] and e.get("action") != "undo" and not e.get("undone")])
+        elif action == "undo":
+            _undo_entries(item, [e for e in reversed(item.get("feedback") or []) if e.get("action") not in ("undo", "other") and not e.get("undone")
+                                 and (not d.get("option") or e.get("option") == d.get("option"))][:1])
         else:
-            item.pop("current", None)
-        item["status"] = prev.get("status") or "open"
-    fb.append({"date": now_str(), "action": "undo", "option": target.get("option"), "of": target.get("action")})
-    acts = read_activity()
-    acts.append({"time": now_str(), "who": "author", "what": f"took back '{target.get('action')}' on {target.get('option')} for {item.get('title', item_id)}", "status": "done"})
-    atomic_write(P("activity"), json.dumps(acts, indent=2, ensure_ascii=False) + "\n")
-    write_questions(header, data, "options")
-    return {"ok": True}
+            opt = None
+            if action != "other":
+                oid = clean_text(d.get("option"), "option", True)
+                opt = next((o for o in item.get("options") or [] if o.get("id") == oid), None)
+                if opt is None:
+                    raise BadRequest("unknown option id")
+            said = _apply_action(item, opt, action, note)
+        write_questions(header, data, "options")
+        after = _item_snap(item)
+    if said:
+        append_activity({"what": said})
+    event("option." + action, item_id, before, after)
+    return {"ok": True, "item": item}
+
+
+def _undo_entries(item, targets):
+    """mark the given feedback entries undone, newest first, and restore the pick they replaced"""
+    if not targets:
+        raise BadRequest("nothing to undo")
+    fb = item.setdefault("feedback", [])
+    for target in sorted(targets, key=lambda e: fb.index(e), reverse=True):
+        target["undone"] = True
+        if target.get("action") == "use":
+            prev = target.get("prev")
+            if prev is None:  # clicks saved before undo existed: fall back to the earlier pick
+                earlier = [e for e in fb if e is not target and e.get("action") == "use" and not e.get("undone")]
+                prev = {"current": {"option": earlier[-1]["option"], "by": me()}, "status": "picked"} if earlier else {}
+            if prev.get("current"):
+                item["current"] = prev["current"]
+            else:
+                item.pop("current", None)
+            item["status"] = prev.get("status") or "open"
+        fb.append({"date": now_str(), "at": now_iso(), "by": me(), "action": "undo", "option": target.get("option"), "of": target.get("action")})
+
+
+def option_save(d):
+    """The one write of a compare card: the option in use, marks (more | drop | '' to clear) per option and a note,
+    saved together. Returns the stored item; the card redraws from it."""
+    if "options" not in CFG:
+        raise BadRequest("options not configured")
+    item_id = clean_text(d.get("item"), "item", True)
+    note = clean_text(d.get("note"), "note")
+    use = d.get("use")
+    marks = d.get("marks") or {}
+    if not isinstance(marks, dict) or not all(v in ("more", "drop", "", None) for v in marks.values()):
+        raise BadRequest("marks must be more, drop or empty")
+    said = []
+    with flock(P("options")):
+        header, data = read_questions("options")
+        item = next((x for x in data if x.get("id") == item_id), None)
+        if item is None:
+            raise BadRequest("unknown item id")
+        by_id = {o["id"]: o for o in item.get("options") or []}
+        if (use is not None and use not in by_id) or any(k not in by_id for k in marks):
+            raise BadRequest("unknown option id")
+        before = _item_snap(item)
+        save = "S%08x" % zlib.crc32((now_iso() + item_id).encode())
+        changed = False
+        for oid, m in marks.items():
+            cur = _opt_state(item, oid)
+            if (m or None) == cur:
+                continue
+            if cur:
+                _undo_entries(item, [e for e in reversed(item.get("feedback") or []) if e.get("option") == oid and e.get("action") == cur and not e.get("undone")][:1])
+            if m:
+                _apply_action(item, by_id[oid], m, "", save)
+            changed = True
+        if use and (item.get("current") or {}).get("option") != use:
+            said.append(_apply_action(item, by_id[use], "use", "", save))
+            changed = True
+        if note:
+            _apply_action(item, None, "other", note, save)
+            changed = True
+        if not changed:
+            raise BadRequest("nothing changed")
+        write_questions(header, data, "options")
+        after = _item_snap(item)
+    for s in said:
+        append_activity({"what": s})
+    event("option.save", item_id, before, after)
+    return {"ok": True, "item": item, "save": save}
+
+
+def option_takeback(d):
+    """Take back every click of mine on this item: the item returns to the AI default."""
+    item_id = clean_text(d.get("item"), "item", True)
+    with flock(P("options")):
+        header, data = read_questions("options")
+        item = next((x for x in data if x.get("id") == item_id), None)
+        if item is None:
+            raise BadRequest("unknown item id")
+        before = _item_snap(item)
+        mine = [e for e in item.get("feedback") or [] if is_me(e.get("by") or me()) and e.get("action") not in ("undo", "other") and not e.get("undone")]
+        _undo_entries(item, mine)
+        write_questions(header, data, "options")
+        after = _item_snap(item)
+    event("option.takeback", item_id, before, after)
+    return {"ok": True, "item": item}
 
 
 def read_options():
@@ -284,41 +512,72 @@ def read_options():
     return read_questions("options")[1]
 
 
-# ---- reviews (accept / send back) ----
-REVIEW_HEADER = ("# Author reviews of finished work. Written by the dev dashboard; the coordinator reads them each cycle.\n"
-                 "# Fields: ticket, verdict (accept | sendback), comment, date. Send back also sets the ticket to To do with the comment in its note.\n\n")
+# ---- reviews: a verdict on one result; the list of verdicts per result is kept ----
+REVIEW_HEADER = ("# Reviews of finished work (verdicts on results). Written by the workbench; the coordinator reads them each cycle.\n"
+                 "# Fields: id, result, ticket, verdict (accept | sendback), comment, by, at, undone. Send back also sets the ticket to To do with the comment in its note.\n\n")
+
+
+def _verdict(data, rid):
+    mine = [v for v in data if v.get("result") == rid and not v.get("undone")]
+    return mine[-1] if mine else None
 
 
 def review(d):
     if "reviews" not in CFG:
         raise BadRequest("reviews not configured")
-    tid = clean_text(d.get("ticket"), "ticket", True)
+    rid = clean_text(d.get("result"), "result", True)
     verdict = d.get("verdict")
     if verdict not in ("accept", "sendback"):
         raise BadRequest("verdict must be accept or sendback")
     comment = clean_text(d.get("comment"), "comment", verdict == "sendback")
-    rows, fields = read_plan()
-    tk = next((r for r in rows if r["id"] == tid), None)
-    items = read_options()
-    if tk is None and not any(i.get("id") == tid for i in items):
-        raise BadRequest("unknown ticket id")
-    if tk is not None:
-        if verdict == "accept":
-            tk["status"] = "Done"
-        else:
+    res = next((r for r in build_results() if r["id"] == rid), None)
+    if res is None:
+        raise BadRequest("unknown result id")
+    if res["kind"] != "build":
+        raise BadRequest("only finished work (a build) is accepted or sent back")
+    tid = res.get("ticket")
+    with flock(P("reviews")), flock(P("plan")):
+        prev_ticket = None
+        rows, fields = read_plan()
+        tk = next((r for r in rows if r["id"] == tid), None) if tid else None
+        if tk is not None and verdict == "sendback":
+            prev_ticket = {"status": tk["status"], "note": tk["note"]}
             tk["status"] = "To do"
-            tk["note"] = ("Author: " + comment + (" | " + tk["note"] if tk.get("note") else ""))[:5000]
-        write_plan(rows, fields)
-    header, data = (REVIEW_HEADER, []) if not P("reviews").exists() else read_questions("reviews")
-    if not data:
-        header = REVIEW_HEADER
-    entry = {"ticket": tid, "verdict": verdict, "comment": comment, "date": now_str()}
-    data.append(entry)
-    write_questions(header, data, "reviews")
-    acts = read_activity()
-    what = (f"accepted {tid}" if verdict == "accept" else f"sent back {tid}: {comment}")[:300]
-    acts.append({"time": datetime.now().astimezone().isoformat(timespec="seconds"), "who": "author", "status": "done", "ticket": tid, "what": what})
-    atomic_write(P("activity"), json.dumps(acts, indent=1, ensure_ascii=False) + "\n")
+            tk["note"] = ("Sent back by " + USER["name"] + ": " + comment + (" | " + tk["note"] if tk.get("note") else ""))[:5000]
+            write_plan(rows, fields)
+        header, data = (REVIEW_HEADER, []) if not P("reviews").exists() else read_questions("reviews")
+        if not data:
+            header = REVIEW_HEADER
+        last = _verdict(data, rid)
+        entry = {"id": "V-%03d" % (len(data) + 1), "result": rid, "ticket": tid or "", "verdict": verdict, "comment": comment, "by": me(), "at": now_iso(), "date": now_str()}
+        if prev_ticket:
+            entry["prev_ticket"] = prev_ticket
+        data.append(entry)
+        write_questions(header, data, "reviews")
+    event("review", rid, {"verdict": last and last["verdict"]}, {"verdict": verdict, "comment": comment})
+    append_activity({"what": (f"accepted {res['title']}" if verdict == "accept" else f"sent back {res['title']}: {comment}")[:300], "ticket": tid or None})
+    return {"ok": True, "verdict": entry}
+
+
+def review_undo(d):
+    rid = clean_text(d.get("result"), "result", True)
+    with flock(P("reviews")), flock(P("plan")):
+        header, data = read_questions("reviews") if "reviews" in CFG and P("reviews").exists() else ("", [])
+        v = _verdict(data, rid)
+        if v is None:
+            raise BadRequest("no verdict to take back")
+        v["undone"] = True
+        v["undone_at"] = now_iso()
+        v["undone_by"] = me()
+        pt = v.get("prev_ticket")
+        if pt and v.get("ticket"):
+            rows, fields = read_plan()
+            tk = next((r for r in rows if r["id"] == v["ticket"]), None)
+            if tk is not None:
+                tk["status"], tk["note"] = pt["status"], pt["note"]
+                write_plan(rows, fields)
+        write_questions(header, data, "reviews")
+    event("review.undo", rid, {"verdict": v["verdict"]}, {"verdict": None})
     return {"ok": True}
 
 
@@ -339,8 +598,8 @@ def trace(tid):
         return {"commits": []}
 
 
-# ---- instructions ----
-META = re.compile(r"(Status|Target|Read):[ \t]*(.*?)[ \t]*")
+# ---- instructions: Id, By, At, Target (area: ticket: agent: node:), Read (written by the agent that read it) ----
+META = re.compile(r"(Status|Target|Read|Id|By|At):[ \t]*(.*?)[ \t]*")
 
 
 def parse_instructions():
@@ -353,7 +612,7 @@ def parse_instructions():
     entries = []
     for l in lines[first:]:
         if l.startswith("## "):
-            entries.append({"time": l[3:].strip(), "status": "active", "target": "", "read": "", "body": []})
+            entries.append({"time": l[3:].strip(), "status": "active", "target": "", "read": "", "id": "", "by": "", "at": "", "body": []})
         else:
             e = entries[-1]
             m = META.fullmatch(l)
@@ -362,9 +621,11 @@ def parse_instructions():
                 e[k] = v if k != "status" or v in ("active", "done") else "active"
             else:
                 e["body"].append(l)
-    for e in entries:
+    for i, e in enumerate(entries):
         body = "\n".join(e.pop("body")).strip()
         e["text"] = re.sub(r"(?m)^\\(\\*## )", r"\1", body)
+        e["id"] = e["id"] or "I-%03d" % (i + 1)
+        e["to"] = e["target"][6:] if e["target"].startswith("agent:") else ""
     return pre, entries
 
 
@@ -372,7 +633,8 @@ def write_instructions(pre, entries):
     out = pre.rstrip() + "\n\n" if pre.strip() else ""
     for e in entries:
         body = re.sub(r"(?m)^(\\*## )", r"\\\1", e["text"])
-        meta = f"Status: {e['status']}\n" + (f"Target: {e['target']}\n" if e.get("target") else "") + (f"Read: {e['read']}\n" if e.get("read") else "")
+        meta = (f"Id: {e['id']}\nStatus: {e['status']}\n" + (f"By: {e['by']}\n" if e.get("by") else "") + (f"At: {e['at']}\n" if e.get("at") else "")
+                + (f"Target: {e['target']}\n" if e.get("target") else "") + (f"Read: {e['read']}\n" if e.get("read") else ""))
         out += f"## {e['time']}\n{meta}\n{body}\n\n"
     atomic_write(P("instructions"), out.rstrip() + "\n")
 
@@ -382,21 +644,27 @@ def add_instruction(d):
     target = clean_text(d.get("target"), "target")
     if len(target) > 120 or "\n" in target:
         raise BadRequest("target is invalid")
-    pre, entries = parse_instructions()
-    entries.append({"time": now_str(), "status": "active", "target": target, "read": "", "text": text})
-    write_instructions(pre, entries)
-    return {"ok": True}
+    with flock(P("instructions")):
+        pre, entries = parse_instructions()
+        e = {"id": "I-%03d" % (len(entries) + 1), "time": now_str(), "at": now_iso(), "by": me(), "status": "active", "target": target, "read": "", "text": text}
+        entries.append(e)
+        write_instructions(pre, entries)
+    event("instruction.add", e["id"], None, {"target": target, "text": text[:200]})
+    return {"ok": True, "id": e["id"]}
 
 
 def set_instruction(d):
     idx, status = d.get("index"), d.get("status")
     if status not in ("active", "done"):
         raise BadRequest("status must be active or done")
-    pre, entries = parse_instructions()
-    if not isinstance(idx, int) or not 0 <= idx < len(entries) or entries[idx]["time"] != d.get("time"):
-        raise BadRequest("unknown instruction")
-    entries[idx]["status"] = status
-    write_instructions(pre, entries)
+    with flock(P("instructions")):
+        pre, entries = parse_instructions()
+        if not isinstance(idx, int) or not 0 <= idx < len(entries) or entries[idx]["time"] != d.get("time"):
+            raise BadRequest("unknown instruction")
+        prev = entries[idx]["status"]
+        entries[idx]["status"] = status
+        write_instructions(pre, entries)
+    event("instruction.status", entries[idx]["id"], {"status": prev}, {"status": status})
     return {"ok": True}
 
 
@@ -502,16 +770,34 @@ def read_doc(rel):
             "modified": datetime.fromtimestamp(f.stat().st_mtime).strftime("%Y-%m-%d %H:%M")}
 
 
-def list_shots():
+SHOT_OK = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
+SEG = re.compile(r"[A-Za-z0-9._-]+")
+
+
+def shot_file(name):
+    """a screenshot path relative to shots_dir (sub folders allowed); None when it is not a plain image inside it"""
+    if "shots_dir" not in CFG or not isinstance(name, str) or not name:
+        return None
+    parts = name.split("/")
+    if len(parts) > 6 or any(not SEG.fullmatch(x) or x in (".", "..") for x in parts) or Path(name).suffix.lower() not in SHOT_OK:
+        return None
+    base = P("shots_dir")
+    f = (base / name).resolve()
+    return f if base in f.parents and f.is_file() else None
+
+
+_SHOTS = {"t": 0.0, "v": []}
+
+
+def top_shots():
+    """names of the images directly in shots_dir (cached 20 s); used to find the shots a log entry mentions"""
+    import time
     if "shots_dir" not in CFG:
         return []
-    d = P("shots_dir")
-    if not d.is_dir():
-        return []
-    ok = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
-    return sorted(({"name": f.name, "modified": datetime.fromtimestamp(f.stat().st_mtime).isoformat(timespec="seconds")}
-                   for f in d.iterdir() if f.is_file() and f.suffix.lower() in ok and re.fullmatch(r"[A-Za-z0-9._-]+", f.name)),
-                  key=lambda x: x["modified"], reverse=True)
+    if time.time() - _SHOTS["t"] > 20:
+        d = P("shots_dir")
+        _SHOTS.update(t=time.time(), v=sorted(f.name for f in d.iterdir() if f.is_file() and f.suffix.lower() in SHOT_OK and SEG.fullmatch(f.name)) if d.is_dir() else [])
+    return _SHOTS["v"]
 
 
 def mtime(key):
@@ -522,6 +808,7 @@ def mtime(key):
 
 
 def read_results():
+    """ticket id -> links (results.yml): extra links shown on a ticket"""
     if "results" not in CFG or not P("results").exists():
         return {}
     return read_yaml("results")
@@ -555,6 +842,87 @@ def read_costs():
             "tasks": {t["ticket"]: {k: t.get(k) for k in keep} for t in d.get("tasks") or [] if t.get("ticket")}}
 
 
+# ---- results: one deliverable an agent declares (screenshots are attachments, never results) ----
+def _rid(key, used):
+    n = zlib.crc32(key.encode()) % 10000
+    while n in used:
+        n = (n + 1) % 10000
+    used.add(n)
+    return "R-%04d" % n
+
+
+def _find_shots(text, names):
+    out = []
+    for m in re.finditer(r"([A-Za-z0-9_*?./-]+\.(?:png|jpe?g|webp))", text or ""):
+        pat = m.group(1).split("/")[-1]
+        for n in names:
+            if fnmatch.fnmatchcase(n, pat) and n not in out:
+                out.append(n)
+    return out[:8]
+
+
+def _clean_title(text):
+    """a log line names its screenshots; the title keeps the words, not the file names"""
+    t = re.sub(r"\(?\s*(?:shots?:?\s+)?(?:[A-Za-z0-9_*?./-]+\.(?:png|jpe?g|webp)[\s,]*)+\)?", " ", text or "")
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"[\s:;,(-]+$", "", t)
+    return t or (text or "")
+
+
+def build_results():
+    """results derived from the data the agents already write, in a stable order so ids never move:
+    - declared: deliverables.yml [{id?, ticket, stream, title, kind, shots, links, by, at}]
+    - builds: activity rows (done or review) by an agent that carry a link, name a screenshot, or ask for review
+    - comparisons: an option item with at least two options (its card is in Decisions)
+    - research: the allowlisted documents (kind research)"""
+    names, acts, rows, used = top_shots(), read_activity(), [], set()
+    verdicts = [v for v in read_reviews() if not v.get("undone")]
+    links = read_results()
+    declared = []
+    dp = opt_path("deliverables", "deliverables.yml")
+    if dp.exists():
+        declared = yaml.load(dp.read_text(encoding="utf-8"), Loader=Loader) or []
+    for r in declared:
+        rows.append({"ticket": r.get("ticket") or "", "stream": r.get("stream") or r.get("by") or "", "title": r.get("title") or r.get("id", ""),
+                     "kind": r.get("kind") if r.get("kind") in ("build", "research", "comparison") else "build",
+                     "shots": [x for x in r.get("shots") or [] if shot_file(x)], "links": r.get("links") or [], "by": r.get("by") or r.get("stream") or "",
+                     "at": str(r.get("at") or ""), "source": "declared", "key": "d:" + str(r.get("id") or r.get("title")), "id": r.get("id")})
+    for a in acts:
+        who = a.get("who") or ""
+        if is_me(who) or a.get("status") not in ("done", "review") or a.get("cleared"):
+            continue
+        shots = _find_shots((a.get("what") or "") + " " + (a.get("link") or ""), names)
+        if not (a.get("link") or shots or a.get("status") == "review"):
+            continue
+        link = a.get("link")
+        isdoc = bool(link) and (link.startswith("doc:") or link.endswith(".md")) and not shots
+        t = a.get("ticket") or ""
+        lk = ([{"label": "Open", "url": link}] if link else []) + [x for x in (links.get(t) or []) if x.get("url") != link][:4]
+        rows.append({"ticket": t, "stream": who, "title": _clean_title(a.get("what")), "kind": "research" if isdoc else "build", "shots": shots, "links": lk,
+                     "by": who, "at": a.get("time") or "", "source": "activity", "key": "a:%s|%s" % (who, a.get("time"))})
+    for it in read_options():
+        if len(it.get("options") or []) >= 2:
+            sh = [o.get("shot") or o.get("screenshot") for o in it["options"]]
+            rows.append({"ticket": "", "item": it.get("id"), "stream": "", "title": it.get("title") or it.get("id"), "kind": "comparison",
+                         "shots": [x for x in sh if x and shot_file(x)][:4], "links": [], "by": (it.get("current") or {}).get("by") or "",
+                         "at": str((it.get("current") or {}).get("at") or (it.get("feedback") or [{}])[-1].get("date") or ""), "source": "options", "key": "o:" + str(it.get("id"))})
+    for dct in list_docs():
+        rows.append({"ticket": "", "stream": "", "title": dct["title"], "kind": "research", "shots": [], "links": [{"label": "Read", "url": "doc:" + dct["path"]}],
+                     "by": "", "at": dct["modified"], "source": "docs", "key": "p:" + dct["path"]})
+    rows.sort(key=lambda r: (r["at"], r["key"]))
+    for r in rows:
+        if r.get("id"):
+            used.add(int(re.sub(r"\D", "", r["id"]) or -1)) if re.fullmatch(r"R-\d{4}", r["id"]) else None
+    for r in rows:
+        r["id"] = r.get("id") or _rid(r["key"], used)
+        vs = [v for v in verdicts if v.get("result") == r["id"]]
+        r["verdicts"] = [{k: v.get(k) for k in ("id", "verdict", "comment", "by", "at")} for v in vs]
+        r["verdict"] = r["verdicts"][-1] if vs else None
+        r.pop("key", None)
+    rows.sort(key=lambda r: r["at"], reverse=True)
+    return rows
+
+
 def git_log():
     try:
         n = str(int(CFG.get("git_log_count", 15)))
@@ -565,22 +933,35 @@ def git_log():
         return []
 
 
+def read_stories():
+    p = opt_path("stories", "stories.yml")
+    return (yaml.load(p.read_text(encoding="utf-8"), Loader=Loader) or []) if p.exists() else []
+
+
+def plugins():
+    return {"messages": say_path() is not None, "new_project": bool(CFG.get("new_project"))}
+
+
 def status():
     _, qs = read_questions()
     _, ins = parse_instructions()
     plan, _ = read_plan()
     return {
-        "now": datetime.now().isoformat(timespec="seconds"),
-        "config": {"title": CFG.get("title", "Dev dashboard"), "site_link": CFG.get("site_link"),
+        "now": now_iso(),
+        "config": {"title": CFG.get("title", "Workbench"), "site_link": CFG.get("site_link"),
                    "site_label": CFG.get("site_label", "Live site"),
                    "new_project": bool(CFG.get("new_project")),
                    "new_project_statuses": (CFG.get("new_project") or {}).get("statuses", ["idea", "proposal", "active"])},
+        "me": USER, "people": PEOPLE, "plugins": plugins(),
+        "seen": read_seen().get(me(), {}),
         "statuses": STATUSES,
         "questions": qs,
         "options": read_options(),
-        "results": read_results(),
+        "results": build_results(),
+        "ticket_links": read_results(),
         "reviews": read_reviews(),
-        "shots": list_shots(),
+        "stories": read_stories(),
+        "events": read_events(400),
         "mtimes": {"plan": mtime("plan"), "options": mtime("options") if "options" in CFG else ""},
         "docs": list_docs(),
         "instructions": ins,
@@ -620,15 +1001,32 @@ def new_project(d):
         msg = (r.stderr.strip() or r.stdout.strip() or "command failed").splitlines()[-1]
         raise BadRequest(msg[:300])
     slug = (r.stdout.strip().splitlines() or [""])[-1][:100]
-    acts = read_activity()
-    acts.append({"time": now_str(), "who": "author", "what": f"opened project {slug}", "status": "done"})
-    atomic_write(P("activity"), json.dumps(acts, indent=2, ensure_ascii=False) + "\n")
+    append_activity({"what": f"opened project {slug}"})
+    event("project.new", slug, None, {"title": title, "status": status})
     return {"ok": True, "slug": slug, "note": cfg.get("note", "")}
 
 
 # ---- reader messages (T4): the private queue is written by say/server.py outside Git; Approve copies one message to site/messages/ ----
 def say_path():
-    return Path(CFG.get("say_pending", "/home/al/claude/osos-say/pending.jsonl"))
+    """the private message queue; None (feature off) unless config has say_pending (resolved against the repo root)"""
+    return (ROOT / CFG["say_pending"]).resolve() if CFG.get("say_pending") and CFG.get("messages_dir") else None
+
+
+def msg_dir():
+    return (ROOT / CFG["messages_dir"]).resolve()
+
+
+def problems_dir():
+    return (ROOT / CFG.get("problems_dir", "site/problems")).resolve()
+
+
+def projects_dir():
+    return (ROOT / CFG.get("projects_dir", "site/projects")).resolve()
+
+
+def need_messages():
+    if say_path() is None:
+        raise BadRequest("messages not configured")
 
 
 class _SayLock:
@@ -644,6 +1042,8 @@ class _SayLock:
 
 
 def read_messages():
+    if say_path() is None:
+        return []
     try:
         out = []
         for line in say_path().read_text(encoding="utf-8").splitlines():
@@ -668,8 +1068,14 @@ def _take_message(mid):
         return hit[0]
 
 
+def _msg_brief(m):
+    return {"id": m.get("id"), "kind": m.get("kind"), "part": m.get("part"), "text": (m.get("text") or "")[:200]}
+
+
 def message_discard(d):
-    _take_message(str(d.get("id", "")))
+    need_messages()
+    m = _take_message(str(d.get("id", "")))
+    event("message.discard", m.get("id"), _msg_brief(m), None)
     return {"ok": True}
 
 
@@ -694,7 +1100,7 @@ def _problem_row(m, text=None):
 
 def _problem_file(name, m):
     """simulated guests (tools/simulate_guests.py) go to <name>.sim.yml, which is never part of a published build"""
-    return ROOT / "site/messages/problems" / (name + (".sim.yml" if m.get("simulated") else ".yml"))
+    return msg_dir() / "problems" / (name + (".sim.yml" if m.get("simulated") else ".yml"))
 
 
 PROBLEM_HEAD = "# Approved messages from readers about a problem (dashboard, Messages). Counts and views show on the problem page at the next build.\n"
@@ -705,36 +1111,43 @@ def _approve_problem_message(m, text=None):
         f = _problem_file("_raised", m)
     else:
         pid = m.get("part", "")
-        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,59}", pid) or not (ROOT / "site/problems" / (pid + ".yml")).is_file():
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,59}", pid) or not (problems_dir() / (pid + ".yml")).is_file():
             raise BadRequest("unknown problem")
         f = _problem_file(pid, m)
-    _append_rows(f, [_problem_row(m, text)], PROBLEM_HEAD)
+    with flock(f):
+        _append_rows(f, [_problem_row(m, text)], PROBLEM_HEAD)
     _take_message(m["id"])
+    event("message.approve", m["id"], _msg_brief(m), {"file": f.name})
     return {"ok": True}
 
 
 def message_approve_metoo(d):
     """approve every waiting me-too of one problem at once"""
+    need_messages()
     pid = str(d.get("part", ""))
     with _SayLock():
         hit = [m for m in read_messages() if m.get("project") == "problems" and m.get("kind") == "metoo" and m.get("part") == pid]
     if not hit:
         raise BadRequest("no me-too is waiting")
-    if not (ROOT / "site/problems" / (pid + ".yml")).is_file():
+    if not (problems_dir() / (pid + ".yml")).is_file():
         raise BadRequest("unknown problem")
     for sim in (False, True):
         grp = [m for m in hit if bool(m.get("simulated")) == sim]
         if grp:
-            _append_rows(_problem_file(pid, {"simulated": sim}), [_problem_row(m) for m in grp], PROBLEM_HEAD)
+            pf = _problem_file(pid, {"simulated": sim})
+            with flock(pf):
+                _append_rows(pf, [_problem_row(m) for m in grp], PROBLEM_HEAD)
     ids = {m["id"] for m in hit}
     with _SayLock():
         rows = read_messages()
         atomic_write(say_path(), "".join(json.dumps(m, ensure_ascii=False) + "\n" for m in rows if m.get("id") not in ids))
         os.chmod(say_path(), 0o600)
+    event("message.approve-metoo", pid, {"waiting": len(hit)}, None)
     return {"ok": True, "n": len(hit)}
 
 
 def message_approve(d):
+    need_messages()
     mid = str(d.get("id", ""))
     text = clean_text(d.get("text", None), "text") if d.get("text") else None
     with _SayLock():
@@ -744,17 +1157,19 @@ def message_approve(d):
     m = hit[0]
     if m.get("project") == "problems":
         return _approve_problem_message(m, text)
-    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,59}", m.get("project", "")) or not (ROOT / "site/projects" / m["project"]).is_dir():
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,59}", m.get("project", "")) or not (projects_dir() / m["project"]).is_dir():
         raise BadRequest("unknown project")
-    f = ROOT / "site/messages" / (m["project"] + ".yml")
-    rows = (yaml.safe_load(f.read_text(encoding="utf-8")) or []) if f.exists() else []
+    f = msg_dir() / (m["project"] + ".yml")
     row = {"date": datetime.now().strftime("%Y-%m-%d"), "part": m["part"], "kind": m["kind"], "text": text or m["text"]}
     if m.get("name"):
         row["name"] = m["name"]
-    rows.append(row)
-    atomic_write(f, "# Approved messages from readers (dashboard, Messages). Shown under their part of the case at the next build.\n"
-                 + yaml.dump(rows, Dumper=Dumper, allow_unicode=True, sort_keys=False, width=110))
+    with flock(f):
+        rows = (yaml.safe_load(f.read_text(encoding="utf-8")) or []) if f.exists() else []
+        rows.append(row)
+        atomic_write(f, "# Approved messages from readers (dashboard, Messages). Shown under their part of the case at the next build.\n"
+                     + yaml.dump(rows, Dumper=Dumper, allow_unicode=True, sort_keys=False, width=110))
     _take_message(mid)
+    event("message.approve", mid, _msg_brief(m), {"file": f.name})
     return {"ok": True}
 
 
@@ -767,6 +1182,11 @@ ROUTES = {
     "/api/review": review,
     "/api/answer": answer_question,
     "/api/answer/undo": undo_answer,
+    "/api/option/save": option_save,
+    "/api/option/takeback": option_takeback,
+    "/api/review/undo": review_undo,
+    "/api/activity/clear": clear_activity,
+    "/api/seen": lambda d: mark_seen(d),
     "/api/instruction": add_instruction,
     "/api/instruction/status": set_instruction,
     "/api/ticket": set_ticket,
@@ -809,12 +1229,18 @@ class Handler(BaseHTTPRequestHandler):
                 s = status()
             self._json(200, s["questions"] if path == "/api/questions" else s)
         elif path.startswith("/shots/") and "shots_dir" in CFG:
-            name = path[len("/shots/"):]
-            f = (P("shots_dir") / name).resolve() if re.fullmatch(r"[A-Za-z0-9._-]+", name) else None
+            f = shot_file(urllib.parse.unquote(path[len("/shots/"):]))
             types = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml"}
-            if f is None or P("shots_dir") not in f.parents or not f.is_file() or f.suffix.lower() not in types:
+            if f is None:
                 return self.send_error(404)
             self._send(200, f.read_bytes(), types[f.suffix.lower()])
+        elif path == "/sw.js":
+            self.send_response(200)
+            body = (HERE / "sw.js").read_bytes()
+            for k, v in (("Content-Type", "text/javascript"), ("Cache-Control", "no-store"), ("Service-Worker-Allowed", "/"), ("Content-Length", str(len(body)))):
+                self.send_header(k, v)
+            self.end_headers()
+            self.wfile.write(body)
         elif path in ("/", "/index.html"):
             self._send(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
         else:
@@ -866,7 +1292,47 @@ class Server(ThreadingHTTPServer):
         super().handle_error(request, client_address)
 
 
+REQUIRED = ("plan", "questions", "instructions", "activity", "architecture")
+OPTIONAL = ("options", "results", "reviews", "stories", "deliverables")
+
+
+def check_data():
+    """Start with a clear error when a data file is missing or malformed: file:line: what is wrong."""
+    errs = []
+    for key in REQUIRED + OPTIONAL:
+        if key not in CFG and key not in ("stories", "deliverables") :
+            if key in REQUIRED:
+                errs.append(f"{CFG_PATH}: config key '{key}' is missing")
+            continue
+        if key in ("stories", "deliverables") and key not in CFG:
+            continue
+        p = P(key)
+        if not p.exists():
+            if key in REQUIRED + ("options", "results"):
+                errs.append(f"{p}: file not found (config key '{key}')")
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+            if key == "plan":
+                list(csv.DictReader(io.StringIO(text)))
+            elif key == "activity":
+                if text.strip() and not isinstance(json.loads(text), list):
+                    errs.append(f"{p}:1: expected a JSON list")
+            elif key != "instructions":
+                yaml.load(text, Loader=Loader)
+        except yaml.YAMLError as e:
+            m = getattr(e, "problem_mark", None)
+            errs.append(f"{p}:{m.line + 1 if m else 1}: {getattr(e, 'problem', None) or e}")
+        except json.JSONDecodeError as e:
+            errs.append(f"{p}:{e.lineno}: {e.msg}")
+        except (OSError, csv.Error, UnicodeDecodeError) as e:
+            errs.append(f"{p}:1: {e}")
+    if errs:
+        sys.exit("The workbench cannot start:\n  " + "\n  ".join(errs))
+
+
 if __name__ == "__main__":
+    check_data()
     port = int(CFG.get("port", 8090))
     print(f"{CFG.get('title', 'Dev dashboard')} on http://127.0.0.1:{port}")
     Server(("127.0.0.1", port), Handler).serve_forever()

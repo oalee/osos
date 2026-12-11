@@ -1,0 +1,21 @@
+# Stories: id, as, want, done_when, steps [{text, shot, result}], tickets, status, run {at, result}
+- id: S-01
+  as: the lead
+  want: to answer a question and take the answer back
+  done_when: The card shows "Saved", and after "Take back my answer" the AI decision is back.
+  status: working
+  tickets: [t3]
+  run: {at: '2026-12-11T09:00:00+01:00', result: pass}
+  steps:
+    - {text: Open Decisions and pick an option, shot: story-1.png, result: pass}
+    - {text: Press Save and read the card back, shot: story-2.png, result: pass}
+    - {text: Press Take back my answer, shot: story-3.png, result: pass}
+- id: S-02
+  as: the lead
+  want: to review a finished result
+  done_when: Accept or Send back is one click from Now, and Undo restores the state.
+  status: planned
+  tickets: [t2]
+  steps:
+    - {text: Open the result from Needs you, shot: story-1.png}
+    - {text: Accept it}

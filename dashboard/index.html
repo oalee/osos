@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dev dashboard</title>
+<title>Workbench</title>
 <style>
 :root{
   color-scheme: light;
@@ -35,20 +35,34 @@ button,select,input,textarea{font:inherit;color:inherit}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .sr{position:absolute;left:-9999px}
-header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 28px;background:var(--card);border-bottom:1px solid var(--border)}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 28px;background:var(--card);border-bottom:1px solid var(--border)}
 header.top h1{font-size:1.35rem;letter-spacing:-.01em}
 header.top .sp{flex:1}
+header.top #refreshed{margin-left:auto}
 .meta{color:var(--muted);font-size:.875rem}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:.8125rem;font-weight:600;border:1px solid var(--c,var(--border));color:var(--c,var(--text));background:color-mix(in srgb,var(--c,var(--muted)) 12%,var(--card));white-space:nowrap}
 .badge{display:inline-block;min-width:1.5em;text-align:center;border-radius:999px;padding:0 7px;font-size:.8125rem;font-weight:700;background:var(--accent);color:var(--accent-text)}
 .badge.zero{background:var(--border);color:var(--text)}
 .btn{border:1px solid var(--border);background:var(--card);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:600}
 .btn:hover{border-color:var(--accent)}
+a.btn{text-decoration:none;display:inline-block}
 .btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
 .btn.small{padding:3px 10px;font-size:.875rem}
-nav.tabs{display:flex;gap:4px;padding:0 28px;background:var(--card);border-bottom:1px solid var(--border);overflow-x:auto}
-nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap;display:flex;gap:8px;align-items:center}
-nav.tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}
+nav.tabs{display:flex;gap:2px;margin-left:8px}
+nav.tabs a,nav.bottombar a{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap;display:flex;gap:8px;align-items:center;text-decoration:none}
+nav.tabs a[aria-current=page]{color:var(--text);border-bottom-color:var(--accent)}
+nav.bottombar{display:none}
+.flash{outline:3px solid var(--accent);outline-offset:3px;transition:outline-color 1s}
+@media (max-width:760px){
+  header.top{padding:10px 14px;gap:8px 10px}header.top h1{font-size:1.1rem}
+  nav.tabs{display:none}
+  .sheet{margin:0;top:auto;bottom:0;left:0;width:100%;max-width:100%;border-radius:14px 14px 0 0}
+  nav.bottombar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+  nav.bottombar a{flex:1;justify-content:center;padding:14px 2px;border-bottom:0;border-top:3px solid transparent;font-size:.8125rem;min-height:48px}
+  nav.bottombar a[aria-current=page]{color:var(--text);border-top-color:var(--accent)}
+  main{padding-bottom:84px}
+  #refreshed{display:none}
+}
 main{max-width:1400px;margin:0 auto;padding:28px}
 section.view{display:none}
 section.view.on{display:block}
@@ -129,7 +143,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .road.mini h3{font-size:.875rem}
 @media (max-width:700px){.road{flex-direction:column;overflow:visible}.ph{max-width:none;flex-basis:auto}.ph .mark u{display:none}}
 /* stories */
-#reconn{position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:50;background:var(--paused);color:var(--card);padding:6px 16px;border-radius:999px;font-weight:700;font-size:.875rem;display:none;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+#reconn{display:none;background:var(--paused);color:var(--card);padding:6px 16px;text-align:center;font-weight:700;font-size:.875rem}
 #reconn.on{display:block}
 .grp{margin:0 0 14px}
 .grp h4{display:flex;gap:8px;align-items:center;font-size:.9375rem;margin:0 0 4px}
@@ -157,6 +171,86 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .dopt.pick{outline:3px solid var(--accent);outline-offset:1px}
 .dopt .d{font-size:.8125rem;color:var(--muted)}
 .hist li{font-size:.8125rem;color:var(--muted)}
+.nowgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);grid-template-areas:"needs working" "review working" "since working";gap:16px 20px;align-items:start}
+.ga-needs{grid-area:needs}.ga-review{grid-area:review}.ga-working{grid-area:working;position:sticky;top:12px}.ga-since{grid-area:since}
+@media (max-width:900px){.nowgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"needs" "review" "working" "since"}.ga-working{position:static}}
+.ph3{display:flex;gap:8px;align-items:center;font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 8px}
+.rlist{padding:6px 12px}
+.rrow{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--border);text-decoration:none;color:var(--text);min-height:56px}
+.rrow:first-child{border-top:0}.rrow:hover .rmain b{text-decoration:underline}
+.rrow.more{justify-content:center;color:var(--accent);font-weight:600}
+.rmain{flex:1;display:flex;flex-direction:column;min-width:0}
+.rthumb{width:96px;height:60px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--border);flex:none;background:var(--bg)}
+.rthumb.big{width:100%;height:auto;aspect-ratio:16/10}
+.rthumb.none{display:flex;align-items:center;justify-content:center;text-align:center;font-size:.6875rem;color:var(--muted);font-weight:600}
+.chev{font-size:1.5rem;color:var(--muted)}
+.wrow.quiet,.wrow.stopped{border-left-color:var(--todo);background:color-mix(in srgb,var(--todo) 8%,var(--card));color:var(--muted)}
+.wgroup{margin-top:10px}.wgroup summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
+.sent{color:var(--paused)}
+.phstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.phchip{text-align:left;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.phchip.sel{border:2px solid var(--accent);padding:9px 11px}
+.phchip.cur b::after{content:" \25CF";color:var(--accent)}
+.tlist{padding:4px 16px}
+.trow{display:grid;grid-template-columns:130px minmax(0,1fr) auto auto;gap:6px 14px;align-items:start;padding:10px 0;border-top:1px solid var(--border)}
+.trow:first-child{border-top:0}
+.tstep{font-weight:600;text-decoration:none;color:var(--text)}.tstep:hover{text-decoration:underline}
+.stsel{width:auto;padding:4px 6px;font-size:.8125rem;min-height:32px}
+.donebox summary{cursor:pointer;color:var(--muted);font-weight:600;padding:8px 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.step1{display:flex;flex-direction:column;gap:6px}
+.step1 .thumb{aspect-ratio:16/10;border-radius:8px;border:1px solid var(--border)}
+a.tstep+.note{margin-top:2px}
+@media (max-width:760px){.trow{grid-template-columns:1fr}.desk-only{display:none}.stsel{width:100%}}
+
+.nsec{margin-bottom:14px}.nsec h3{margin-bottom:8px}
+.views{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.view1{display:flex;flex-direction:column;gap:6px}
+a.nodelink{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;text-decoration:none;color:var(--text);padding:6px 0;min-height:44px}
+.rgroup{margin-bottom:12px;padding:12px 16px}
+.rgroup summary{cursor:pointer;display:flex;gap:10px;align-items:center;list-style:none}
+.rgroup summary::-webkit-details-marker{display:none}
+.rgroup summary::before{content:"\25B8";color:var(--muted)}
+.rgroup[open] summary::before{content:"\25BE"}
+.rtick h4{margin:14px 0 2px;font-size:.9375rem}
+.rres{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--border)}
+.rresmain{display:flex;gap:12px;align-items:center;flex:1 1 320px;min-width:0;text-decoration:none;color:var(--text)}
+.rresmain:hover b{text-decoration:underline}
+.rthumbs{display:flex;gap:4px;flex:none}
+.rthumb2{width:72px;height:48px;object-fit:cover;object-position:top;border-radius:5px;border:1px solid var(--border);background:var(--bg)}
+.rres-act{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.shotbox{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+.shotbox .shotcount{grid-column:1/-1;text-align:center}
+.thumb.bigshot{aspect-ratio:auto;max-height:70vh;cursor:zoom-in;background:var(--card);border:1px solid var(--border);border-radius:10px}
+.thumb.bigshot img{height:auto;max-height:70vh;object-fit:contain;object-position:top}
+table.cmp{border-collapse:collapse;width:100%;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top;font-size:.875rem}
+table.cmp th{background:color-mix(in srgb,var(--muted) 10%,var(--card));white-space:nowrap}
+@media (max-width:760px){.rthumb2{width:56px;height:38px}}
+
+a.tkl{padding:0 8px}
+#working .wrow{grid-template-columns:1fr}
+
+.dcard{margin-bottom:16px}
+.dcard.needs{border-left:5px solid var(--prog)}
+.dcard.one{padding:12px 16px}
+.dcard .ctx{margin:0 0 6px}
+.dcard .ctxp{margin:0}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dtiles.big{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.dopt{cursor:default}
+.dopt.own{grid-column:1/-1}
+.optpick{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:44px}
+.optpick input{margin-top:5px;width:20px;height:20px;accent-color:var(--accent);flex:none}
+.dopt .thumb{aspect-ratio:16/9;border-radius:8px}
+.savebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:10px 0;position:sticky;bottom:0;background:var(--card);z-index:3;border-top:1px solid var(--border)}
+.savebar[hidden]{display:none}
+.dirtymsg{color:var(--paused);font-weight:600;font-size:.875rem}
+.cfoot{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;margin-top:10px;font-size:.8125rem;color:var(--muted)}
+.lk.inl{display:inline;width:auto;padding:0;text-decoration:underline}
+.dcard textarea{min-height:56px;margin-top:8px}
+@media (max-width:760px){.savebar{bottom:56px;padding-bottom:12px}.dcard textarea{min-height:72px}}
+
 details.why summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.875rem}
 .target{--c:var(--planned)}
 /* links, docs, results */
@@ -271,23 +365,20 @@ details.mp .body{padding:0 12px 12px}
 <body>
 <div id="reconn" role="status" aria-live="polite"></div>
 <header class="top">
-  <h1 id="title">Dev dashboard</h1>
-  <a class="pill" id="hdrq" href="#decisions?f=needs" style="--c:var(--prog);text-decoration:none">0 need you</a>
-  <span class="sp"></span>
+  <h1 id="title">Workbench</h1>
+  <a class="pill" id="hdrq" href="#now" style="--c:var(--prog);text-decoration:none">0 need you</a>
+  <nav class="tabs" aria-label="Areas" id="tabs"></nav>
   <span class="meta" id="refreshed" aria-live="off">Loading...</span>
+  <button class="btn small primary" id="instructbtn" type="button">Instruct</button>
   <button class="btn small" id="themebtn" type="button"></button>
 </header>
-<nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
-<main>
-  <section class="view" id="v-overview" role="tabpanel" aria-labelledby="t-overview"></section>
-  <section class="view" id="v-results" role="tabpanel" aria-labelledby="t-results"></section>
-  <section class="view" id="v-decisions" role="tabpanel" aria-labelledby="t-decisions"></section>
-  <section class="view" id="v-messages" role="tabpanel" aria-labelledby="t-messages"></section>
-  <section class="view" id="v-try" role="tabpanel" aria-labelledby="t-try"></section>
-  <section class="view" id="v-ask" role="tabpanel" aria-labelledby="t-ask"></section>
-  <section class="view" id="v-instructions" role="tabpanel" aria-labelledby="t-instructions">
-    <h2>Instructions</h2>
-    <p class="lead">Standing instructions. The coordinator reads every active entry each cycle.</p>
+<main id="main">
+  <div id="firstfail" class="card" hidden role="alert"><h2>Cannot reach the workbench server</h2><p class="muted">Nothing is shown because no data has been loaded yet. Start it with <code>python3 dashboard/server.py</code> and try again.</p><button class="btn primary" id="retry" type="button">Retry</button></div>
+  <section class="view" id="v-now" aria-label="Now"><div id="v-overview"></div><div id="v-messages"></div><div id="v-activity"></div></section>
+  <section class="view" id="v-decisions-area" aria-label="Decisions"><div id="v-decisions"></div>
+  <section id="v-instructions">
+    <h2>Decisions</h2><div id="ins-seg"></div>
+    <p class="lead">Standing instructions. The agents read every active entry each cycle.</p>
     <div class="card" style="margin-bottom:20px">
       <label class="f" for="ins-text" style="margin-top:0">New instruction</label>
       <textarea id="ins-text" maxlength="5000" placeholder="Write what the coordinator should always do or keep in mind"></textarea>
@@ -295,29 +386,20 @@ details.mp .body{padding:0 12px 12px}
       <div class="row" style="margin-top:10px"><button class="btn primary" id="ins-save" type="button">Save instruction</button><span class="msg" id="ins-msg" role="status"></span></div>
     </div>
     <div id="ins-list"></div>
-  </section>
-  <section class="view" id="v-tickets" role="tabpanel" aria-labelledby="t-tickets">
-    <h2>Tickets</h2>
-    <div class="filters">
-      <div><label class="f" for="f-phase" style="margin-top:0">Phase</label><select id="f-phase"></select></div>
-      <div><label class="f" for="f-q" style="margin-top:0">Search</label><input type="search" id="f-q" placeholder="Search id, step, note"></div>
-    </div>
-    <details class="card" style="margin-bottom:16px" id="newtk">
-      <summary style="cursor:pointer;font-weight:600">Add a ticket</summary>
-      <label class="f" for="n-phase">Phase</label><input type="text" id="n-phase" list="phases" maxlength="100">
-      <datalist id="phases"></datalist>
-      <label class="f" for="n-step">Step</label><input type="text" id="n-step" maxlength="300">
-      <label class="f" for="n-note">Note</label><textarea id="n-note" maxlength="5000" style="min-height:60px"></textarea>
-      <div class="row" style="margin-top:10px"><button class="btn primary" id="n-save" type="button">Add ticket</button><span class="msg" id="n-msg" role="status"></span></div>
-    </details>
-    <div class="board" id="board"></div>
-  </section>
-  <section class="view" id="v-roadmap" role="tabpanel" aria-labelledby="t-roadmap"></section>
-  <section class="view" id="v-architecture" role="tabpanel" aria-labelledby="t-architecture"></section>
-  <section class="view" id="v-research" role="tabpanel" aria-labelledby="t-research"></section>
-  <section class="view" id="v-doc" role="tabpanel"></section>
-  <section class="view" id="v-activity" role="tabpanel" aria-labelledby="t-activity"></section>
+  </section></section>
+  <section class="view" id="v-plan" aria-label="Plan"><div id="v-plan-body"></div></section>
+  <section class="view" id="v-system" aria-label="System"><div id="v-architecture"></div></section>
+  <section class="view" id="v-results" aria-label="Results"></section>
+  <section class="view" id="v-doc" aria-label="Document"></section>
 </main>
+<nav class="bottombar" aria-label="Areas" id="bottombar"></nav>
+<dialog id="isheet" class="sheet" aria-labelledby="isheet-title">
+  <h3 id="isheet-title">Instruct</h3>
+  <p class="muted small" style="margin:4px 0 0">Written to the agents. They read it at their next cycle; it shows "not read yet" until one does.</p>
+  <label class="f" for="is-text">What should they do or keep in mind?</label><textarea id="is-text" maxlength="5000"></textarea>
+  <label class="f" for="is-target">About</label><select id="is-target"></select>
+  <div class="row" style="margin-top:12px"><button class="btn primary" id="is-send" type="button">Send</button><button class="btn" id="is-cancel" type="button">Cancel</button><span class="msg" id="is-msg" role="status"></span></div>
+</dialog>
 <dialog id="rdlg" aria-labelledby="rdlg-title">
   <h3 id="rdlg-title">Send back</h3>
   <label class="f" for="r-comment">What should change?</label><textarea id="r-comment" maxlength="5000"></textarea>
@@ -354,20 +436,20 @@ const app = (el, ...k) => el.append(...k.filter(x => x != null && x !== false));
 const clear = e => { while (e.firstChild) e.removeChild(e.firstChild); return e; };
 
 let D = null, lastKey = "";
-const state = { rtype: "all", rticket: "", rgroup: "", rq: "", dfilter: "all", docq: "", docPath: "", cameFrom: false, tab: "overview", archSel: null, editing: new Set(), drafts: {}, phase: "", q: "" };
-const TABS = [["overview","Overview"],["results","Results"],["try","Try & compare"],["decisions","Decisions"],["messages","Messages"],["instructions","Instructions"],["tickets","Tickets"],["roadmap","Roadmap"],["architecture","Architecture"],["research","Research"],["activity","Activity"]];
+const state = { rstream: "", rkind: "", rlimit: 60, shotIdx: 0, rticket: "", rq: "", dfilter: "all", docq: "", docPath: "", cameFrom: false, tab: "now", seg: "", id: "", focused: "", openItem: "", archSel: null, editing: new Set(), drafts: {}, phase: "", q: "" };
+const AREAS = [["now","Now"],["decisions","Decisions"],["results","Results"],["plan","Plan"],["system","System"]];
 const SK = { "To do":"todo", "In progress":"prog", "Paused":"paused", "Blocked":"blocked", "Done":"done" };
 const COLS = ["To do","In progress","Paused","Blocked","Done"];
 
 /* ---- theme ---- */
 function applyTheme() {
-  const t = localStorage.getItem("osos.theme") || "system";
+  const t = localStorage.getItem("workbench.theme") || "system";
   if (t === "system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
   $("#themebtn").textContent = "Theme: " + t;
 }
 $("#themebtn").addEventListener("click", () => {
-  const order = ["system","light","dark"], cur = localStorage.getItem("osos.theme") || "system";
-  localStorage.setItem("osos.theme", order[(order.indexOf(cur) + 1) % 3]); applyTheme();
+  const order = ["system","light","dark"], cur = localStorage.getItem("workbench.theme") || "system";
+  localStorage.setItem("workbench.theme", order[(order.indexOf(cur) + 1) % 3]); applyTheme();
 });
 applyTheme();
 
@@ -379,9 +461,14 @@ async function api(path, body) {
   return j;
 }
 let retryTimer = null, lastOk = 0;
+const hm = ms => new Date(ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
 function reconnBar(on) {
   const b = $("#reconn"); b.classList.toggle("on", on);
-  if (on) b.textContent = "Reconnecting\u2026 showing the last data" + (lastOk ? " from " + new Date(lastOk).toLocaleTimeString() : "");
+  if (on) b.textContent = "Showing data from " + (lastOk ? hm(lastOk) : "an earlier visit") + ", reconnecting\u2026";
+}
+function stamp() {
+  const age = Date.now() - lastOk;
+  $("#refreshed").textContent = "as of " + hm(lastOk) + (age > 12e4 ? " \u00b7 " + Math.round(age / 6e4) + " min old" : "");
 }
 async function load(force) {
   clearTimeout(retryTimer);
@@ -392,29 +479,19 @@ async function load(force) {
     const d = await r.json();
     clearTimeout(to);
     const key = JSON.stringify({ ...d, now: 0 });
-    D = d; lastOk = Date.now(); reconnBar(false);
-    try { localStorage.setItem("osos.cache", JSON.stringify(d)); } catch (e) { /* storage full: ignore */ }
-    $("#refreshed").textContent = "Refreshed " + new Date().toLocaleTimeString();
+    D = d; lastOk = Date.now(); reconnBar(false); $("#firstfail").hidden = true; stamp();
+    try { localStorage.setItem("workbench.cache", JSON.stringify({ at: lastOk, d })); } catch (e) { /* storage full: ignore */ }
     if (key !== lastKey || force) { lastKey = key; renderAll(force); }
   } catch (e) {
     clearTimeout(to);
-    reconnBar(true);
-    $("#refreshed").textContent = "Offline";
-    retryTimer = setTimeout(() => load(false), 2000);
+    if (D) { reconnBar(true); stamp(); }
+    else { $("#firstfail").hidden = false; $("#refreshed").textContent = "Offline"; document.querySelectorAll("section.view").forEach(x => x.classList.remove("on")); }
+    retryTimer = setTimeout(() => load(false), 3000);
   }
 }
 function loadCache() {
-  try { const c = localStorage.getItem("osos.cache"); if (c && !D) { D = JSON.parse(c); lastKey = ""; renderAll(true); reconnBar(true); } } catch (e) { /* ignore */ }
+  try { const c = JSON.parse(localStorage.getItem("workbench.cache") || "null"); if (c && c.d && !D) { D = c.d; lastOk = c.at || 0; lastKey = ""; route(); reconnBar(true); stamp(); } } catch (e) { /* ignore */ }
 }
-/* visits: "since you were here" */
-(function () {
-  let s = sessionStorage.getItem("osos.since");
-  if (!s) { const last = +localStorage.getItem("osos.lastSeen") || 0; s = String(last || Date.now() - 864e5); sessionStorage.setItem("osos.since", s); }
-  const seen = () => localStorage.setItem("osos.lastSeen", String(Date.now()));
-  seen(); window.addEventListener("pagehide", seen); document.addEventListener("visibilitychange", () => { if (document.hidden) seen(); });
-})();
-const sinceMs = () => +sessionStorage.getItem("osos.since");
-
 /* ---- helpers ---- */
 const openQs = () => D.questions.filter(q => q.status === "open");
 function phaseOrder() {
@@ -442,7 +519,9 @@ function bar(c, total) {
 const legend = () => h("div", { class: "legend" }, COLS.map(s => h("span", { class: "s-" + SK[s] }, h("span", { class: "dot" }), s)));
 const statusPill = s => h("span", { class: "pill s-" + SK[s] }, s);
 function show(label, id) { return h("button", { class: "btn small", type: "button", onclick: () => go(id) }, label); }
-function go(tab) { location.hash = "#" + tab; }
+/* old addresses keep working: they redirect to the five areas */
+const OLD = { overview: "now", activity: "now", messages: "now", ask: "decisions?f=needs", try: "decisions", instructions: "decisions/instructions", research: "results/research", tickets: "plan", roadmap: "plan", architecture: "system" };
+function go(tab) { location.hash = "#" + (OLD[tab] !== undefined ? OLD[tab] : tab); }
 
 /* ---- links, results, markdown ---- */
 const IMG = /\.(png|jpe?g|webp|svg)$/i;
@@ -464,7 +543,7 @@ function linkEl(l, kind) {
 }
 function ticketResults(r) {
   const out = [], seen = new Set(), add = (label, url) => { if (url && !seen.has(url)) { seen.add(url); out.push({ label, url }); } };
-  ((D.results || {})[r.id] || []).forEach(x => add(x.label, x.url));
+  ((D.ticket_links || {})[r.id] || []).forEach(x => add(x.label, x.url));
   const note = r.note || "";
   for (const m of note.matchAll(/https?:\/\/[^\s,;)<>"]+/g)) add(m[0].replace(/^https?:\/\//, "").replace(/\/$/, ""), m[0].replace(/[.]+$/, ""));
   for (const m of note.matchAll(/\b((?:docs|trial|bakeoff|dev|dashboard|site)\/[\w./-]*\.(?:md|png|jpe?g|webp|svg))/g)) {
@@ -645,7 +724,8 @@ function renderArchPanel() {
   const layer = ((A.layers || []).find(l => l.id === n.layer) || {}).name || n.layer, rel = related(n);
   box.append(h("h3", { style: "font-size:1.125rem" }, n.name, h("span", { class: "pill s-" + n.status }, n.status)), h("p", { class: "muted small", style: "margin:2px 0 10px" }, layer),
     n.for ? h("p", { style: "margin:0 0 6px" }, h("b", {}, "For: "), n.for) : null, h("p", { style: "margin:0 0 10px" }, n.desc));
-  if (n.url) box.append(h("p", { style: "margin:0 0 12px" }, h("a", { class: "btn primary", href: n.url, target: "_blank", rel: "noopener" }, "Open \u2197" + (n.url_label ? " " + n.url_label : ""))));
+  box.append(h("p", { class: "row", style: "margin:0 0 12px" }, h("a", { class: "btn primary", id: "openpage", href: "#system/" + n.id }, "Open page"),
+    n.url ? h("a", { class: "btn", href: n.url, target: "_blank", rel: "noopener" }, "Open \u2197" + (n.url_label ? " " + n.url_label : "")) : null));
   const groups = {}; (n.links || []).forEach(l => { const g = (KINDS[l.kind] || ["Other", l.kind])[0]; (groups[g] = groups[g] || []).push(l); });
   [...KIND_ORDER, "Other"].filter(g => groups[g]).forEach(g => box.append(h("div", { class: "lgroup" }, h("h4", {}, g), groups[g].map(l => h("div", {}, linkEl(l))))));
   if (n.uses && n.uses.length) box.append(h("h4", { style: "margin:8px 0 6px" }, "Uses"), h("div", {}, n.uses.map(nodeById).filter(Boolean).map(nodeBtn)));
@@ -654,10 +734,8 @@ function renderArchPanel() {
   box.append(h("h4", { style: "margin:8px 0 6px" }, "Related tickets"), rel.length ? h("ul", { class: "plain small" }, rel.slice(0, 8).map(r => h("li", {}, statusPill(r.status), " ", h("span", { class: "muted" }, r.id + " "), r.step, resultsEl(r))), rel.length > 8 ? h("li", { class: "muted" }, `+ ${rel.length - 8} more`) : null) : h("p", { class: "muted small", style: "margin:0" }, "No ticket mentions this yet."));
 }
 function archMobile() {
-  return h("div", { class: "archmobile" }, inLayer("platform").map(p => h("details", { class: "mp s-" + p.status },
-    h("summary", {}, h("span", { class: "nm", style: "font-weight:700" }, p.name), h("span", { class: "stt", style: "color:var(--c);font-weight:700;font-size:.75rem;text-transform:uppercase" }, p.status), h("span", { class: "muted small" }, "For: " + (p.for || ""))),
-    h("div", { class: "body" }, h("p", { style: "margin:0 0 8px" }, p.desc), h("b", { class: "small" }, "Uses"),
-      h("ul", { class: "plain small" }, (p.uses || []).map(nodeById).filter(Boolean).map(n => h("li", {}, n.name + " ", h("span", { class: "pill s-" + n.status }, n.status))))))));
+  return h("div", { class: "archmobile" }, (ARCH().layers || []).map(l => h("section", { class: "card", style: "margin-bottom:14px" }, h("h3", {}, l.name), h("p", { class: "muted small", style: "margin:0 0 8px" }, l.desc || ""),
+    h("ul", { class: "plain" }, inLayer(l.id).map(n => h("li", {}, h("a", { class: "nodelink s-" + n.status, href: "#system/" + n.id }, h("b", {}, n.name), h("span", { class: "pill s-" + n.status }, n.status), n.for ? h("span", { class: "muted small" }, "For: " + n.for) : null)))))));
 }
 function archPlatformsCompact() {
   return h("div", { class: "ovp" }, inLayer("platform").map(n => archCard(n, "p", () => { state.archSel = n.id; go("architecture"); })));
@@ -665,40 +743,73 @@ function archPlatformsCompact() {
 window.addEventListener("resize", () => archLines());
 
 /* ---- views ---- */
+/* what needs me: open questions plus results waiting for a verdict */
+const unreviewed = () => (D.results || []).filter(r => r.kind === "build" && !r.verdict);
+const needsCount = () => decisionModels().filter(m => m.state === "needs" && !m.withdrawn).length + unreviewed().length;
 function renderHeader() {
   $("#title").textContent = D.config.title; document.title = D.config.title;
-  const n = openQs().length;
-  const p = $("#hdrq"); p.textContent = n ? `${n} need${n === 1 ? "s" : ""} you` : "Nothing needs you"; p.title = "Questions that need an account or money";
+  const n = needsCount();
+  const p = $("#hdrq"); p.textContent = n ? `${n} need${n === 1 ? "s" : ""} you` : "Nothing needs you"; p.title = `${decisionModels().filter(m => m.state === "needs" && !m.withdrawn).length} questions, ${unreviewed().length} results to review`;
   p.style.setProperty("--c", n ? "var(--prog)" : "var(--done)");
-  const tabs = $("#tabs"); clear(tabs);
-  TABS.forEach(([id, label]) => tabs.append(h("button", { role: "tab", id: "t-" + id, "aria-selected": String(state.tab === id), "aria-controls": "v-" + id, tabindex: state.tab === id ? 0 : -1, onclick: () => go(id), onkeydown: tabKey },
-    label, id === "messages" && (D.messages || []).length ? h("span", { class: "badge" }, String((D.messages || []).length)) : null)));
-}
-function tabKey(e) {
-  const i = TABS.findIndex(t => t[0] === state.tab); let j = i;
-  if (e.key === "ArrowRight") j = (i + 1) % TABS.length; else if (e.key === "ArrowLeft") j = (i + TABS.length - 1) % TABS.length;
-  else if (e.key === "Home") j = 0; else if (e.key === "End") j = TABS.length - 1; else return;
-  e.preventDefault(); go(TABS[j][0]); setTimeout(() => $("#t-" + TABS[j][0]).focus(), 0);
+  for (const [box, id] of [[$("#tabs"), "t"], [$("#bottombar"), "b"]]) {
+    clear(box);
+    AREAS.forEach(([a, label]) => box.append(h("a", { href: "#" + a, id: id + "-" + a, "aria-current": state.tab === a ? "page" : null }, label)));
+  }
 }
 
-function roadmap(order, cur, mini) {
-  return h("div", { class: "road" + (mini ? " mini" : ""), role: "list" }, order.map(p => {
-    const s = phaseStats(p), complete = s.c.Done === s.total;
-    return h("div", { class: "ph" + (p === cur ? " current" : "") + (complete ? " complete" : ""), role: "listitem" },
-      h("div", { class: "mark", "aria-hidden": "true" }, h("i"), h("u")),
-      h("div", { class: "box" }, h("h3", {}, p), h("div", { class: "small muted", style: "margin-bottom:8px" }, `${s.c.Done}/${s.total} done` + (p === cur ? " · current" : "")), bar(s.c, s.total),
-        mini ? null : [h("div", { class: "legend" }, COLS.filter(c => s.c[c]).map(c => h("span", { class: "s-" + SK[c] }, h("span", { class: "dot" }), `${s.c[c]} ${c}`))),
-          h("ul", { class: "plain" }, s.rows.map(r => h("li", {}, h("span", { class: "dot s-" + SK[r.status], title: r.status }), h("span", {}, h("span", { class: "sr" }, r.status + ": "), r.step))))]));
-  }));
+/* ---- a node page: every node of the system opens one. Node, ticket, result and decision link to each other by id. ---- */
+const kwRe = n => { const kws = [n.name, ...(n.keywords || [])].map(k => String(k).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")); return new RegExp("(^|[^a-z0-9])(" + kws.join("|") + ")([^a-z0-9]|$)", "i"); };
+const nodesFor = text => { const t = String(text || ""); return archNodes().filter(n => kwRe(n).test(t)); };
+function nodeLinks(text, label) {
+  const ns = nodesFor(text).slice(0, 6);
+  return ns.length ? h("div", { class: "cfoot", style: "margin-top:6px" }, h("span", {}, label || "Part of the system:"), ns.map(n => h("a", { class: "btn small tkl", href: "#system/" + n.id }, n.name))) : null;
 }
-function renderRoadmap() {
-  const v = clear($("#v-roadmap")), order = phaseOrder();
-  v.append(h("h2", {}, "Roadmap"), h("p", { class: "lead" }, "Phases from the plan, in order. The current phase is outlined."), legend(), h("div", { style: "height:14px" }), roadmap(order, currentPhase(order), false));
+function nodeViews(n) {
+  const items = [];
+  if (n.url) items.push({ label: n.url_label || "Open " + n.name, url: n.url, kind: "page" });
+  (n.links || []).forEach(l => { if (!items.some(x => x.url === l.url)) items.push(l); });
+  return items;
+}
+function thumbForLink(l, n) {
+  if (l.shot) return shotSrc(l.shot);
+  const res = (D.results || []).find(r => (r.links || []).some(x => x.url === l.url) && (r.shots || []).length);
+  return res ? shotSrc(res.shots[0]) : null;
+}
+function nodePage(n) {
+  const re = kwRe(n), rel = related(n), open = rel.filter(r => r.status !== "Done"), doneT = rel.filter(r => r.status === "Done");
+  const tickets = [...open, ...doneT];
+  const tids = new Set(rel.map(r => r.id));
+  const results = (D.results || []).filter(r => (r.ticket && tids.has(r.ticket)) || re.test(r.title)).sort((a, b) => T(b.at) - T(a.at)).slice(0, 3);
+  const decs = decisionModels().filter(m => !m.withdrawn && re.test(m.title + " " + m.context));
+  const docs = (D.docs || []).filter(d => re.test(d.title + " " + d.path)).slice(0, 6);
+  const views = nodeViews(n), uses = (n.uses || []).map(nodeById).filter(Boolean), by = n.layer === "tech" ? usedBy(n.id) : [];
+  const layer = ((ARCH().layers || []).find(l => l.id === n.layer) || {}).name || n.layer;
+  const sec = (title, kids) => kids && (!Array.isArray(kids) || kids.length) ? h("section", { class: "card nsec" }, h("h3", {}, title), kids) : null;
+  const nl = x => h("a", { class: "btn small tkl", href: "#system/" + x.id }, x.name, " · ", x.status);
+  return h("article", { id: "item-" + n.id },
+    h("p", {}, h("a", { class: "btn small", href: "#system" }, "‹ System")),
+    h("div", { class: "row" }, h("h2", { style: "flex:1" }, n.name), h("span", { class: "pill s-" + n.status }, n.status), h("button", { type: "button", class: "btn small", onclick: () => openInstruct() }, "Instruct about this")),
+    h("p", { class: "muted", style: "margin:2px 0 12px" }, layer),
+    sec("What it is", [h("p", { style: "margin:0 0 6px" }, n.desc), n.for ? h("p", { style: "margin:0" }, h("b", {}, "For: "), n.for) : null]),
+    views.length ? sec("Views and pages", h("div", { class: "views" }, views.map(l => { const th = thumbForLink(l, n), nm = normLink(l.url);
+      return h("div", { class: "view1" }, th ? h("img", { class: "rthumb big", src: th, alt: "" }) : h("span", { class: "rthumb big none" }, (KINDS[l.kind] || ["", l.kind || "Link"])[1]), h("div", {}, h("b", {}, l.label || l.url), h("div", {}, nm.type === "doc" ? h("a", { class: "btn small", href: docHref(nm.path) }, "Open") : nm.type === "img" ? h("button", { type: "button", class: "btn small", onclick: () => enlarge(nm.href, l.label) }, "Open") : h("a", { class: "btn small", href: nm.href, target: "_blank", rel: "noopener" }, "Open ↗"))));
+    }))) : h("section", { class: "card nsec" }, h("h3", {}, "Views and pages"), h("p", { class: "muted", style: "margin:0" }, "Nothing to open yet.")),
+    uses.length || by.length || n.layer === "tech" ? sec("Built on and used by", [uses.length ? h("div", {}, h("b", { class: "small" }, "Built on "), uses.map(nl)) : null, n.layer === "tech" ? h("div", { style: "margin-top:6px" }, h("b", { class: "small" }, "Used by "), by.length ? by.map(nl) : h("span", { class: "muted small" }, "shared by all platforms")) : null]) : null,
+    sec("Results (newest three)", results.length ? h("ul", { class: "plain" }, results.map(r => h("li", {}, h("a", { href: "#results/" + r.id }, r.title.slice(0, 100)), h("span", { class: "meta2" }, " · " + fmtD(T(r.at)) + " · " + r.id)))) : null),
+    sec("Tickets (open first)", tickets.length ? h("ul", { class: "plain small" }, tickets.slice(0, 12).map(r => h("li", {}, statusPill(r.status), " ", h("a", { href: "#plan/" + r.id }, r.id), " " + r.step)), tickets.length > 12 ? h("li", { class: "muted" }, `+ ${tickets.length - 12} more`) : null) : null),
+    sec("Decisions that touch it", decs.length ? h("ul", { class: "plain small" }, decs.slice(0, 8).map(m => h("li", {}, h("a", { href: "#decisions/" + m.id }, m.id), " " + m.title, h("span", { class: "muted" }, " · " + stateLabel(m))))) : null),
+    sec("Research", docs.length ? h("ul", { class: "plain small" }, docs.map(d => h("li", {}, h("a", { href: docHref(d.path) }, d.title), h("span", { class: "muted" }, " " + d.path)))) : null));
 }
 
 function renderArch() {
   const v = clear($("#v-architecture")), A = ARCH();
-  v.append(h("h2", {}, "Architecture"), h("p", { class: "lead" }, "Ten connected platforms, the technology behind them, and where it runs."));
+  if (state.id) {
+    const n = nodeById(state.id);
+    if (n) { v.append(nodePage(n)); window.scrollTo(0, 0); return; }
+    v.append(h("p", {}, h("a", { class: "btn small", href: "#system" }, "\u2039 System")), h("p", { class: "muted" }, "There is no part called " + state.id + "."));
+    return;
+  }
+  v.append(h("h2", {}, "System"), h("p", { class: "lead" }, "The platforms, the technology behind them, and where it runs. Select a part, then open its page."));
   if (!archNodes().length) { v.append(h("p", { class: "muted" }, "No architecture data.")); return; }
   const cb = h("input", { type: "checkbox", id: "flowtog", checked: !!state.archFlows, onchange: e => { state.archFlows = e.target.checked; archLines(); } });
   v.append(h("div", { class: "togglebar" }, h("span", { class: "legend-row" }, ["live", "trial", "planned", "idea"].map(s => h("span", { class: "pill s-" + s }, s))),
@@ -720,21 +831,10 @@ function renderArch() {
   requestAnimationFrame(archLines);
 }
 
-const BY = { agent: "the agent", fable: "Fable", author: "you" };
-function optState(item, o) {
-  const fb = (item.feedback || []).filter(f => f.option === o.id && !f.undone && f.action !== "undo");
-  return fb.length ? fb[fb.length - 1].action : null;
-}
-const OPT_DONE = { use: "Now in use", more: "Asked for more like this", drop: "Dropped", other: "Idea sent", undo: "Taken back" };
-async function sendOpt(body) {
-  try {
-    await api("/api/option", body); document.activeElement && document.activeElement.blur(); await load(true);
-    if (body.action !== "other") optToast(OPT_DONE[body.action] || "Saved", body.action === "undo" ? null : () => sendOpt({ item: body.item, option: body.option, action: "undo" }));
-  } catch (e) { alert(e.message); }
-}
+const byName = w => (isMe(w) ? "you" : whoName(w));
 function optToast(msg, undo) {
   let t = document.getElementById("opttoast"); if (t) t.remove();
-  t = h("div", { id: "opttoast", role: "status", style: "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:var(--fg,#222);color:var(--bg,#fff);padding:10px 16px;border-radius:8px;display:flex;gap:14px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.25)" },
+  t = h("div", { id: "opttoast", role: "status", style: "position:fixed;left:50%;bottom:" + (innerWidth <= 760 ? 72 : 20) + "px;transform:translateX(-50%);z-index:50;background:var(--fg,#222);color:var(--bg,#fff);padding:10px 16px;border-radius:8px;display:flex;gap:14px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.25)" },
     h("span", {}, msg), undo ? h("button", { type: "button", style: "background:transparent;color:inherit;border:1px solid currentColor;border-radius:6px;padding:4px 12px;font:inherit;font-weight:600;cursor:pointer", onclick: () => { t.remove(); undo(); } }, "Undo") : null);
   document.body.append(t); setTimeout(() => t.isConnected && t.remove(), 8000);
 }
@@ -743,51 +843,9 @@ function enlarge(src, name) {
   d.append(h("div", { class: "row" }, h("h3", { id: "dlg-title", style: "flex:1" }, name), h("button", { class: "btn small", type: "button", onclick: () => d.close() }, "Close")), h("img", { src: src, alt: "Screenshot of " + name }));
   d.addEventListener("close", () => d.classList.remove("big"), { once: true }); d.showModal();
 }
-function tile(item, o) {
-  const inUse = item.current && item.current.option === o.id, st = optState(item, o), dropped = st === "drop" && !inUse;
-  const shot = o.shot || o.screenshot, src = shot ? "/shots/" + encodeURIComponent(shot) : null;
-  const thumb = src ? h("button", { type: "button", class: "thumb", "aria-label": "Enlarge screenshot of " + o.name, onclick: () => enlarge(src, o.name) }, h("img", { src, alt: "Screenshot of " + o.name }),
-      inUse ? h("span", { class: "inuse" }, "In use \u2014 picked by " + (BY[item.current.by] || item.current.by)) : null)
-    : h("div", { class: "thumb none s-" + (o.state === "building" ? "prog" : "todo") }, h("span", { style: "font-size:1.5rem" }, o.state === "building" ? "Being built" : o.url ? "No screenshot yet" : "Not built yet"), inUse ? h("span", { class: "inuse" }, "In use \u2014 picked by " + (BY[item.current.by] || item.current.by)) : null);
-  const btn = (label, action, extra) => h("button", { type: "button", class: "btn small" + (st === action ? " on" : ""), "aria-pressed": String(st === action), onclick: () => sendOpt({ item: item.id, option: o.id, action: st === action ? "undo" : action }), title: st === action ? "Click again to take it back" : "" }, label);
-  const fbTxt = { use: "You chose this", more: "You asked for more like this", drop: "You dropped this" }[st];
-  return h("article", { class: "tile" + (inUse ? " use" : "") + (dropped ? " dropped" : "") },
-    thumb,
-    h("div", { class: "tbody" }, h("div", { class: "row", style: "justify-content:space-between;gap:8px" }, h("h4", {}, o.name), h("span", { class: "pill s-" + (["built", "ready", "picked"].includes(o.state) ? "done" : o.state === "building" ? "prog" : "todo") }, o.state)),
-      h("p", { class: "muted small", style: "margin:0" }, o.summary),
-      (o.pros || o.cons || []).length || (o.pros || []).length ? h("ul", { class: "pc" }, (o.pros || []).map(x => h("li", { class: "pro" }, x)), (o.cons || []).map(x => h("li", { class: "con" }, x))) : null,
-      (o.reason || o.why || o.sources) ? h("details", { class: "why" }, h("summary", {}, "Why?"), h("p", { style: "margin:6px 0;font-size:.8125rem" }, o.reason || o.why || ""), o.sources ? h("ul", { class: "plain small" }, [].concat(o.sources).map(s => h("li", {}, /^(https?:|doc:|docs\/)/.test(s) ? linkEl({ label: s, url: s }) : s))) : null) : null,
-      fbTxt ? h("div", { class: "fb" }, fbTxt) : null,
-      h("div", { class: "acts" }, o.url ? h("a", { class: "btn small", href: o.url, target: "_blank", rel: "noopener" }, "Try it \u2197") : null,
-        (inUse && item.current.by === "author" ? h("button", { type: "button", class: "btn small", title: "Go back to what was in use before", onclick: () => sendOpt({ item: item.id, option: o.id, action: "undo" }) }, "Undo pick")
-          : h("button", { type: "button", class: "btn small primary", disabled: inUse, onclick: () => sendOpt({ item: item.id, option: o.id, action: "use" }) }, inUse ? "In use" : "Use this")), btn("More like this", "more"), btn("Drop", "drop"))));
-}
-function renderTry() {
-  const v = clear($("#v-try")), items = D.options || [];
-  v.append(h("h2", {}, "Try & compare"), h("p", { class: "lead" }, "Options to look at side by side. Open each with \u201cTry it\u201d first. Every click can be taken back: click the same button again, or press Undo. Nothing waits for you; the agent keeps going with the one in use."));
-  if (!items.length) v.append(h("p", { class: "muted" }, "No items yet."));
-  items.forEach(item => {
-    const ta = h("textarea", { id: "oth-" + item.id, maxlength: 5000, placeholder: "Another idea? Write it here.", "aria-label": "Other idea for " + item.title, value: state.drafts["o" + item.id] || "", oninput: e => state.drafts["o" + item.id] = e.target.value });
-    v.append(h("section", { class: "card item", "aria-label": item.title }, h("div", { class: "row", style: "justify-content:space-between" }, h("div", {}, h("div", { class: "muted small" }, item.area || ""), h("h3", {}, item.title)), h("span", { class: "pill s-" + (item.status === "picked" ? "done" : item.status === "dropped" ? "todo" : "prog") }, item.status)),
-      h("p", { class: "goal" }, item.goal), h("div", { class: "tiles" }, (item.options || []).map(o => tile(item, o))),
-      h("div", { class: "other" }, ta, h("button", { class: "btn", type: "button", onclick: () => { const note = ta.value; sendOpt({ item: item.id, action: "other", note }).then(() => { state.drafts["o" + item.id] = ""; }); } }, "Send idea"))));
-  });
-}
-
-function renderResearch() {
-  const v = clear($("#v-research")), docs = D.docs || [];
-  const list = h("ul", { class: "plain doclist" });
-  const fill = () => { clear(list); const q = state.docq.toLowerCase(); const rows = docs.filter(d => !q || (d.title + " " + d.path).toLowerCase().includes(q));
-    rows.forEach(d => list.append(h("li", {}, h("span", {}, h("a", { href: docHref(d.path) }, d.title), " ", h("span", { class: "muted small" }, d.path)), h("span", { class: "muted small" }, fmtDate(d.modified)))));
-    if (!rows.length) list.append(h("li", { class: "muted" }, "No documents match.")); };
-  fill();
-  v.append(h("h2", {}, "Research"), h("p", { class: "lead" }, "Docs, reports and comparisons, newest first. Click one to read it here."),
-    h("div", { class: "filters" }, h("div", {}, h("label", { class: "f", for: "dq", style: "margin-top:0" }, "Search"), h("input", { type: "search", id: "dq", value: state.docq, oninput: e => { state.docq = e.target.value; fill(); } }))),
-    h("div", { class: "card" }, list));
-}
 async function renderDoc() {
   const v = clear($("#v-doc")), path = state.docPath;
-  v.append(h("p", {}, h("button", { class: "btn small", type: "button", onclick: () => { if (state.cameFrom) history.back(); else go("research"); } }, "‹ Back")));
+  v.append(h("p", {}, h("button", { class: "btn small", type: "button", onclick: () => { if (state.cameFrom) history.back(); else go("results/research"); } }, "‹ Back")));
   const body = h("div", { class: "card" }, h("p", { class: "muted" }, "Loading..."));
   v.append(body);
   try {
@@ -796,43 +854,6 @@ async function renderDoc() {
     clear(body).append(h("div", { class: "muted small", style: "margin-bottom:10px" }, d.path + " · modified " + d.modified), mdRender(d.text, d.path));
   } catch (e) { clear(body).append(h("p", { class: "msg err" }, "Cannot open this document: " + e.message), h("p", { class: "muted small" }, path || "")); }
   window.scrollTo(0, 0);
-}
-
-function renderAsk() {
-  const v = clear($("#v-ask")), qs = D.questions, open = qs.filter(q => q.status === "open"), ans = qs.filter(q => q.status === "answered");
-  v.append(h("h2", {}, "Needs you"), h("p", { class: "lead" }, open.length ? `${open.length} open. Only things that need your own account or money. Pick an option, add a note if you want, then Save.` : "Nothing is waiting for you."), h("p", {}, h("button", { class: "btn small", type: "button", onclick: () => go("overview") }, "\u2039 Back to overview")));
-  open.forEach(q => v.append(qCard(q)));
-  if (ans.length) {
-    v.append(h("h3", { style: "margin:28px 0 8px" }, `Answered (${ans.length})`));
-    const box = h("div", { class: "card" });
-    ans.forEach(q => {
-      if (state.editing.has(q.id)) { box.append(qCard(q, true)); return; }
-      const a = q.answer || {};
-      box.append(h("details", { class: "ans" }, h("summary", {}, `${q.id}: ${q.question}`),
-        h("p", { style: "margin:8px 0 2px" }, h("b", {}, "Answer: "), (a.choice || []).join("; ") || "(note only)"), a.note ? h("p", { style: "margin:2px 0" }, h("b", {}, "Note: "), a.note) : null,
-        h("p", { class: "muted small", style: "margin:2px 0 8px" }, a.date || ""),
-        h("button", { class: "btn small", type: "button", onclick: () => { const dr = state.drafts[q.id] = { choice: [...(a.choice || [])], note: a.note || "" }; state.editing.add(q.id); renderAsk(); } }, "Edit answer")));
-    });
-    v.append(box);
-  }
-}
-function qCard(q, editing) {
-  const dr = state.drafts[q.id] || (state.drafts[q.id] = { choice: [], note: "" });
-  const msg = h("span", { class: "msg", role: "status" });
-  const type = q.multi ? "checkbox" : "radio";
-  const opts = h("fieldset", { class: "opts" }, h("legend", { class: "sr" }, q.question + (q.multi ? " (choose one or more)" : " (choose one)")),
-    (q.options || []).map(o => h("label", { class: "opt" }, h("input", { type, name: "q-" + q.id, value: o.label, checked: dr.choice.includes(o.label),
-      onchange: e => { if (q.multi) { dr.choice = [...document.querySelectorAll(`#v-ask input[name="q-${q.id}"]:checked`)].map(i => i.value); } else dr.choice = [o.label]; } }),
-      h("span", {}, h("b", {}, o.label, o.recommended ? h("span", { class: "pill rec" }, "Recommended") : null), o.detail ? h("span", { class: "muted small" }, o.detail) : null))));
-  const note = h("textarea", { id: "note-" + q.id, maxlength: 5000, value: dr.note, oninput: e => dr.note = e.target.value });
-  return h("div", { class: "card q" }, h("div", { class: "row" }, h("span", { class: "pill area" }, q.area || "General"), h("span", { class: "muted small" }, q.id + (q.asked ? " · asked " + q.asked : "") + (q.multi ? " · choose any" : ""))),
-    h("h3", {}, q.question), q.context ? h("p", { class: "muted", style: "margin:0" }, q.context) : null, opts,
-    h("label", { class: "f", for: "note-" + q.id, style: "margin-top:0" }, "Note (optional)"), note,
-    h("div", { class: "row", style: "margin-top:12px" },
-      h("button", { class: "btn primary", type: "button", onclick: async () => {
-        try { msg.className = "msg"; msg.textContent = "Saving..."; await api("/api/answer", { id: q.id, choice: dr.choice, note: dr.note });
-          delete state.drafts[q.id]; state.editing.delete(q.id); document.activeElement.blur(); await load(true); } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } } }, "Save"),
-      editing ? h("button", { class: "btn", type: "button", onclick: () => { state.editing.delete(q.id); delete state.drafts[q.id]; renderAsk(); } }, "Cancel") : null, msg));
 }
 
 $("#ins-save").addEventListener("click", async () => {
@@ -853,22 +874,6 @@ function costSection(id) {
     h("p", { class: "muted small", style: "margin:0" }, "Estimate: coordinator work and author time are split among tasks running in the same hour. Tracked " + (c.first || "") + (c.last && c.last !== c.first ? " to " + c.last : "") + ".")));
 }
 const sec2 = (title, kids) => h("div", {}, h("h4", { style: "margin:14px 0 4px" }, title), kids);
-function renderTickets() {
-  const phases = phaseOrder(), sel = $("#f-phase");
-  const cur = state.phase; clear(sel).append(h("option", { value: "" }, "All phases"), phases.map(p => h("option", { value: p, selected: p === cur }, p)));
-  const dl = clear($("#phases")); phases.forEach(p => dl.append(h("option", { value: p })));
-  const q = state.q.toLowerCase(), b = clear($("#board"));
-  const rows = D.plan.filter(r => (!state.phase || r.phase === state.phase) && (!q || (r.id + " " + r.step + " " + r.note + " " + r.phase).toLowerCase().includes(q)));
-  COLS.forEach(c => {
-    const items = rows.filter(r => r.status === c);
-    b.append(h("section", { class: "col s-" + SK[c], "aria-label": c }, h("h3", {}, c, h("span", { class: "badge zero" }, items.length)),
-      items.map(r => h("div", { class: "tk" }, h("div", { class: "id" }, r.id + " · " + r.phase, costBadge(r.id)),
-        h("button", { class: "step", type: "button", onclick: () => openTicket(r) }, r.step), r.note ? h("div", { class: "note" }, r.note) : null,
-        h("label", { class: "sr", for: "st-" + r.id }, "Status of " + r.id),
-        h("select", { id: "st-" + r.id, onchange: async e => { try { await api("/api/ticket", { id: r.id, status: e.target.value }); document.activeElement.blur(); load(true); } catch (x) { alert(x.message); } } },
-          COLS.map(s => h("option", { value: s, selected: s === r.status }, s)))))));
-  });
-}
 function openProject() {
   const s = clear($("#p-status")); (D.config.new_project_statuses || []).forEach(x => s.append(h("option", { value: x }, x)));
   $("#p-msg").textContent = ""; $("#p-msg").className = "msg"; $("#pdlg").showModal(); $("#p-title").focus();
@@ -879,230 +884,385 @@ $("#p-save").addEventListener("click", async () => {
   try { m.className = "msg"; m.textContent = "Opening..."; const r = await api("/api/project/new", { title: $("#p-title").value, summary: $("#p-summary").value, topics: $("#p-topics").value, status: $("#p-status").value });
     m.textContent = `Opened "${r.slug}". ${r.note}`; ["#p-title","#p-summary","#p-topics"].forEach(i => $(i).value = ""); load(true); } catch (e) { m.className = "msg err"; m.textContent = e.message; }
 });
-$("#f-phase").addEventListener("change", e => { state.phase = e.target.value; renderTickets(); });
-$("#f-q").addEventListener("input", e => { state.q = e.target.value; renderTickets(); });
-$("#n-save").addEventListener("click", async () => {
-  const m = $("#n-msg");
-  try { m.className = "msg"; const r = await api("/api/ticket/new", { phase: $("#n-phase").value, step: $("#n-step").value, note: $("#n-note").value });
-    $("#n-step").value = ""; $("#n-note").value = ""; m.textContent = "Added " + r.id; load(true); } catch (e) { m.className = "msg err"; m.textContent = e.message; }
-});
-
 
 /* ---- stories: time, review, results, decisions ---- */
 const T = s => { if (!s) return 0; s = String(s); if (/^\d{4}-\d\d-\d\d \d\d:\d\d/.test(s)) s = s.replace(" ", "T"); const d = Date.parse(s.length === 10 ? s + "T00:00" : s); return isNaN(d) ? 0 : d; };
-const fmtT = ms => ms ? new Date(ms).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+const fmtT = ms => ms ? new Date(ms).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
 const fmtD = ms => ms ? new Date(ms).toLocaleDateString([], { month: "short", day: "numeric" }) : "";
 const dur = ms => ms < 6e4 ? "under a minute" : ms < 36e5 ? Math.round(ms / 6e4) + " min" : ms < 864e5 ? (ms / 36e5).toFixed(1) + " h" : Math.round(ms / 864e5) + " days";
-const WHO = { fable: "Fable", coordinator: "Coordinator", author: "You", agent: "The agent", ai: "AI" };
-const whoName = w => WHO[w] || w || "";
+/* identity: "me" comes from the server's config (D.me); agents are identities too */
+const isMe = w => !!D && !!w && (w === D.me.id || (D.me.aliases || []).includes(w));
+const whoName = w => !w ? "" : isMe(w) ? D.me.name : ((D.people || {})[w] || {}).name || w;
 const ticketById = id => D.plan.find(r => r.id === id);
-const reviewOf = id => [...(D.reviews || [])].reverse().find(r => r.ticket === id);
 const isLocal = u => /^https?:\/\/(127\.0\.0\.1|localhost)/.test(u || "");
 const ACT_LABEL = { running: "running", done: "done", failed: "failed", review: "review", closed: "closed" };
 function actPill(s) { return h("span", { class: "pill s-" + ({ running: "running", done: "done", failed: "failed", review: "paused", closed: "todo" }[s] || "todo") }, ACT_LABEL[s] || s); }
-function openTicketById(id) { const r = ticketById(id); if (r) openTicket(r); }
+function openTicketById(id) { location.hash = "#plan/" + id; }
 const ticketChip = id => id ? (ticketById(id) ? h("button", { type: "button", class: "btn small", style: "padding:0 8px", onclick: () => openTicketById(id) }, id) : h("span", { class: "pill s-todo" }, id)) : null;
 
-function reviewState(id) {
-  const r = reviewOf(id);
-  if (!r) return null;
-  return h("span", { class: "pill s-" + (r.verdict === "accept" ? "done" : "blocked"), title: r.comment || "" }, (r.verdict === "accept" ? "Accepted " : "Sent back ") + fmtD(T(r.date)));
-}
-async function doReview(id, verdict, comment) { await api("/api/review", { ticket: id, verdict, comment }); await load(true); }
-function sendBackDialog(id) {
-  const d = $("#rdlg"); $("#r-comment").value = ""; $("#r-msg").textContent = ""; $("#rdlg-title").textContent = "Send back " + id;
-  $("#r-send").onclick = async () => { try { await doReview(id, "sendback", $("#r-comment").value); d.close(); } catch (e) { $("#r-msg").className = "msg err"; $("#r-msg").textContent = e.message; } };
-  $("#r-cancel").onclick = () => d.close(); d.showModal(); $("#r-comment").focus();
-}
-function reviewControls(id) {
-  return h("span", { class: "row", style: "gap:6px" }, reviewState(id),
-    h("button", { type: "button", class: "btn small", onclick: async () => { try { await doReview(id, "accept", ""); } catch (e) { alert(e.message); } } }, "Accept"),
-    h("button", { type: "button", class: "btn small", onclick: () => sendBackDialog(id) }, "Send back"));
-}
+/* ---- Results: a result is one deliverable an agent declares. Screenshots are attachments of a result, never results. ---- */
+const RES_SEGS = [["", "To review"], ["accepted", "Accepted"], ["sentback", "Sent back"], ["research", "Research and comparisons"], ["all", "Everything"]];
+const isResultId = id => /^R-\d{4}$/.test(id || "");
+const resultById = id => (D.results || []).find(r => r.id === id);
+const verdictPill = r => r.verdict ? h("span", { class: "pill s-" + (r.verdict.verdict === "accept" ? "done" : "blocked"), title: r.verdict.comment || "" }, (r.verdict.verdict === "accept" ? "Accepted " : "Sent back ") + fmtD(T(r.verdict.at))) : (r.kind === "build" ? h("span", { class: "pill s-paused" }, "To review") : null);
+const firstLink = (r, type) => (r.links || []).find(l => normLink(l.url).type === type);
+const ticketTitle = t => t ? (ticketById(t) ? t + " " + ticketById(t).step : t) : "Unfiled";
+const docDir = r => { const l = firstLink(r, "doc"); return l ? (normLink(l.url).path.split("/").length > 1 ? normLink(l.url).path.split("/")[0] : "documents") : ""; };
 
-/* since you were here */
-function sinceGroups() {
-  const since = sinceMs(), acts = (D.activity || []).filter(a => T(a.time) > since && a.who !== "author");
-  const used = new Set(), take = (f) => acts.filter(a => !used.has(a) && f(a) && used.add(a));
-  const live = take(a => a.status === "done" && a.link && /^https?:/.test(a.link) && !isLocal(a.link));
-  const failed = take(a => a.status === "failed");
-  const review = take(a => a.status === "review" || (a.status === "done" && a.ticket && ticketById(a.ticket) && !(reviewOf(a.ticket) && T(reviewOf(a.ticket).date) > T(a.time))));
-  const other = take(a => a.status === "done" || a.status === "closed");
-  const dec = (D.questions || []).filter(q => q.decision && q.decision.by !== "author" && (T(q.decision.date) + 864e5) > since);
-  return { live, dec, review, failed, other, since };
+function resultRow(r) {
+  const shots = (r.shots || []).slice(0, 3);
+  const thumbs = shots.length ? h("span", { class: "rthumbs" }, shots.map(n => h("img", { class: "rthumb2", src: shotSrc(n), alt: "", loading: "lazy" }))) : h("span", { class: "rthumb none" }, "No screenshot");
+  const live = firstLink(r, "ext"), rep = firstLink(r, "doc");
+  return h("div", { class: "rres", id: "item-" + r.id },
+    h("a", { class: "rresmain", href: "#results/" + r.id }, thumbs, h("span", { class: "rmain" }, h("b", {}, r.title.slice(0, 110)), h("span", { class: "meta2" }, [r.kind !== "build" ? r.kind[0].toUpperCase() + r.kind.slice(1) : null, r.by ? whoName(r.by) : null, fmtT(T(r.at)), r.id].filter(Boolean).join(" · ")))),
+    h("span", { class: "rres-act" }, live ? h("a", { class: "lk inl", href: live.url, target: "_blank", rel: "noopener" }, "Live ↗") : null, rep ? h("a", { class: "lk inl", href: docHref(normLink(rep.url).path) }, "Report") : null, verdictPill(r)));
 }
-function actRow(a) {
-  const n = a.link ? normLink(a.link) : null;
-  return h("div", { class: "irow" }, h("span", { class: "what" }, a.what), ticketChip(a.ticket), h("span", { class: "meta2" }, whoName(a.who) + " \u00b7 " + fmtT(T(a.time))), a.link ? linkEl({ label: "Open", url: a.link }) : null);
-}
-function sinceCard() {
-  const g = sinceGroups(), total = g.live.length + g.dec.length + g.review.length + g.failed.length + g.other.length;
-  const grp = (title, c, items, render) => items.length ? h("div", { class: "grp" }, h("h4", {}, title, h("span", { class: "pill", style: "--c:" + c }, items.length)), items.slice(0, 4).map(render), items.length > 4 ? h("div", { class: "meta2", style: "padding:4px 0" }, `+ ${items.length - 4} more`, " ", title === "Decided for you" ? h("a", { href: "#decisions" }, "see all decisions") : h("a", { href: "#activity" }, "see all activity")) : null) : null;
-  return h("div", { class: "card" }, h("div", { class: "row", style: "justify-content:space-between" }, h("h3", { style: "margin:0" }, "Since you were here"), h("span", { class: "meta2 muted small" }, "since " + fmtT(g.since) + " ", h("button", { type: "button", class: "btn small", onclick: () => { sessionStorage.setItem("osos.since", String(Date.now())); renderOverview(); } }, "Mark all seen"))),
-    h("div", { style: "height:10px" }),
-    total ? [
-      grp("Ready for your review", "var(--paused)", g.review, actRow),
-      grp("Went live", "var(--done)", g.live, actRow),
-      grp("Decided for you", "var(--planned)", g.dec, q => h("div", { class: "irow" }, h("span", { class: "what" }, q.question), h("span", { class: "meta2" }, whoName(q.decision.by) + " chose: " + (q.decision.choice || []).join("; ")), h("a", { class: "lk", style: "width:auto;padding:0", href: "#decisions" }, "Why?"))),
-      grp("Failed", "var(--blocked)", g.failed, actRow),
-      grp("Other finished work", "var(--todo)", g.other, actRow)] : h("p", { class: "muted", style: "margin:0" }, "Nothing new since your last visit."));
-}
-/* working now */
-function workingCard() {
-  const run = (D.activity || []).filter(a => a.status === "running" && !a.ended).sort((a, b) => T(b.time) - T(a.time));
-  const rows = run.map(a => {
-    const last = (D.activity || []).filter(x => x.who === a.who && x.status !== "running" && T(x.time) > T(a.time)).sort((x, y) => T(y.time) - T(x.time))[0];
-    return h("div", { class: "wrow" }, h("div", {}, h("div", {}, h("span", { class: "pulse", "aria-hidden": "true" }), h("b", {}, a.who), " ", ticketChip(a.ticket)), h("div", {}, a.what),
-      h("div", { class: "meta2" }, "since " + fmtT(T(a.time)) + " \u00b7 running " + dur(Date.now() - T(a.time)) + (last ? " \u00b7 last step: " + last.what : ""))),
-      h("div", { class: "row", style: "gap:6px" }, h("button", { type: "button", class: "btn small", onclick: () => redirectDialog(a) }, "Redirect"), h("button", { type: "button", class: "btn small", onclick: () => stopAgent(a) }, "Stop")));
-  });
-  return h("div", { class: "card" }, h("h3", {}, "Working now", h("span", { class: "pill s-running" }, run.length + " running")), run.length ? h("div", { class: "work" }, rows) : h("p", { class: "muted", style: "margin:0" }, "No agent is running right now."));
-}
-function redirectDialog(a) {
-  const d = clear($("#dlg")); d.classList.remove("big");
-  const ta = h("textarea", { id: "red-text", maxlength: 5000, placeholder: "What should " + a.who + " do instead or in addition?" }), msg = h("span", { class: "msg" });
-  d.append(h("h3", { id: "dlg-title" }, "Redirect " + a.who), h("p", { class: "muted small" }, a.what), ta,
-    h("div", { class: "row", style: "margin-top:12px" }, h("button", { class: "btn primary", type: "button", onclick: async () => { try { await api("/api/instruction", { text: "Redirect " + a.who + ": " + ta.value, target: a.ticket ? "ticket:" + a.ticket : "" }); d.close(); load(true); } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } } }, "Send"), h("button", { class: "btn", type: "button", onclick: () => d.close() }, "Cancel"), msg));
-  d.showModal(); ta.focus();
-}
-async function stopAgent(a) {
-  if (!confirm("Ask " + a.who + " to stop" + (a.ticket ? " work on " + a.ticket : "") + "?")) return;
-  try { await api("/api/instruction", { text: "Stop: " + a.who + " should stop now" + (a.ticket ? " (ticket " + a.ticket + ")" : "") + ": " + a.what, target: a.ticket ? "ticket:" + a.ticket : "" }); load(true); } catch (e) { alert(e.message); }
-}
-
-/* results */
-const resKey = u => { const n = normLink(u); return n.type === "doc" ? "doc:" + n.path : (n.href || u); };
-function buildResults() {
-  const map = new Map(), out = [];
-  const add = r => {
-    r.key = resKey(r.url);
-    const old = map.get(r.key);
-    if (old) { if (!old.ticket && r.ticket) { old.ticket = r.ticket; old.source = r.source; } if (!old.date) old.date = r.date; return; }
-    map.set(r.key, r); out.push(r);
-  };
-  const typeOf = u => { const n = normLink(u); return n.type === "doc" ? "doc" : n.type === "img" ? "image" : isLocal(u) ? "variant" : "live"; };
-  (D.activity || []).filter(a => a.link).forEach(a => add({ type: typeOf(a.link), title: a.what, url: a.link, source: `${whoName(a.who)}${a.ticket ? " \u00b7 " + a.ticket : ""}`, ticket: a.ticket, date: T(a.time) }));
-  Object.entries(D.results || {}).forEach(([tid, ls]) => (ls || []).forEach(l => add({ type: typeOf(l.url), title: l.label, url: l.url, source: "Ticket " + tid, ticket: tid, date: T((D.mtimes || {}).plan) })));
-  D.plan.forEach(r => ticketResults(r).forEach(l => add({ type: typeOf(l.url), title: l.label, url: l.url, source: "Ticket " + r.id, ticket: r.id, date: T((D.mtimes || {}).plan) })));
-  (D.options || []).forEach(it => (it.options || []).filter(o => o.url && ["ready", "picked", "built"].includes(o.state)).forEach(o => add({ type: "variant", title: it.title + ": " + o.name, url: o.url, source: "Option " + it.id, ticket: it.id, date: T((D.mtimes || {}).options) })));
-  (D.shots || []).forEach(s => add({ type: "image", title: s.name.replace(/\.[^.]+$/, ""), url: "dev/shots/" + s.name, source: "Screenshot", group: s.name.split(/[-.]/)[0], date: T(s.modified) }));
-  (D.docs || []).forEach(d => add({ type: "doc", title: d.title, url: "doc:" + d.path, source: d.path, date: T(d.modified) }));
-  out.forEach(r => { if (r.type === "image" && !r.group) r.group = (normLink(r.url).href || "").split("/").pop().split(/[-.]/)[0] || "other"; });
-  return out.sort((a, b) => b.date - a.date);
-}
-const TYPE_LABEL = { image: "Screenshot", variant: "Built / local", doc: "Report", live: "Live page" };
-function resultCard(r, small) {
-  const n = normLink(r.url), lab = r.title;
-  const thumb = r.type === "image" ? h("button", { type: "button", class: "thumb", "aria-label": "Enlarge " + lab, onclick: () => enlarge(n.href, lab) }, h("img", { src: n.href, alt: lab })) : h("div", { class: "ph2" }, TYPE_LABEL[r.type]);
-  const open = r.type === "image" ? h("button", { type: "button", class: "btn small", onclick: () => enlarge(n.href, lab) }, "Open") : n.type === "doc" ? h("a", { class: "btn small", href: docHref(n.path) }, "Open") : h("a", { class: "btn small", href: n.href, target: "_blank", rel: "noopener" }, "Open \u2197");
-  return h("article", { class: "rcard" }, thumb, h("div", { class: "rb" }, h("div", { class: "rt" }, lab), h("div", { class: "meta2" }, r.source + (r.date ? " \u00b7 " + fmtD(r.date) : "")),
-    h("div", { class: "row", style: "gap:6px;margin-top:auto;padding-top:6px" }, open, !small && r.ticket && (ticketById(r.ticket) || (D.options || []).some(i => i.id === r.ticket)) ? reviewControls(r.ticket) : null)));
+/* stream -> ticket -> results, newest first at every level; groups after the first three are closed */
+function groupedResults(list) {
+  const streams = new Map();
+  list.forEach(r => { const s = r.stream || docDir(r) || "Other", t = r.ticket || "", sg = streams.get(s) || streams.set(s, new Map()).get(s); (sg.get(t) || sg.set(t, []).get(t)).push(r); });
+  const newest = rs => Math.max(...rs.map(r => T(r.at)));
+  const sorted = [...streams.entries()].map(([s, tm]) => [s, [...tm.entries()].sort((a, b) => newest(b[1]) - newest(a[1])), newest([...tm.values()].flat())]).sort((a, b) => b[2] - a[2]);
+  return h("div", { class: "rgroups" }, sorted.map(([s, tickets, nw], i) => {
+    const count = tickets.reduce((n, t) => n + t[1].length, 0);
+    return h("details", { class: "card rgroup", open: i < 3 }, h("summary", {}, h("b", {}, whoName(s)), h("span", { class: "badge zero" }, String(count)), h("span", { class: "meta2" }, "newest " + fmtD(nw))),
+      tickets.map(([t, rs]) => h("div", { class: "rtick" }, h("h4", {}, t ? h("a", { href: "#plan/" + t }, ticketTitle(t)) : "Unfiled", h("span", { class: "meta2" }, " " + rs.length + " · " + fmtD(newest(rs)))), rs.sort((a, b) => T(b.at) - T(a.at)).map(resultRow))));
+  }));
 }
 function renderResults() {
-  const v = clear($("#v-results")), all = buildResults();
-  const tickets = [...new Set(all.map(r => r.ticket).filter(Boolean))].sort(), groups = [...new Set(all.filter(r => r.type === "image").map(r => r.group))].sort();
-  const grid = h("div", { class: "rgrid" }), cnt = h("p", { class: "muted small" });
-  const fill = () => { clear(grid); const q = state.rq.toLowerCase();
-    const rows = all.filter(r => (state.rtype === "all" || r.type === state.rtype) && (!state.rticket || r.ticket === state.rticket) && (!state.rgroup || r.group === state.rgroup) && (!q || (r.title + " " + r.source + " " + r.url).toLowerCase().includes(q)));
-    rows.slice(0, 150).forEach(r => grid.append(resultCard(r))); cnt.textContent = rows.length + " results" + (rows.length > 150 ? " (showing 150)" : "");
-    if (!rows.length) grid.append(h("p", { class: "muted" }, "Nothing matches.")); };
-  const chips = h("div", { class: "chipbar", role: "group", "aria-label": "Type" }, [["all", "All"], ["image", "Screenshots"], ["variant", "Built / local"], ["doc", "Reports"], ["live", "Live pages"]].map(([k, l]) =>
-    h("button", { type: "button", class: "btn small" + (state.rtype === k ? " on" : ""), "aria-pressed": String(state.rtype === k), onclick: () => { state.rtype = k; renderResults(); } }, l)));
-  v.append(h("h2", {}, "Results"), h("p", { class: "lead" }, "Everything that was produced, newest first. Accept it or send it back with a comment."), chips,
-    h("div", { class: "filters" }, h("div", {}, h("label", { class: "f", for: "rq", style: "margin-top:0" }, "Search"), h("input", { type: "search", id: "rq", value: state.rq, oninput: e => { state.rq = e.target.value; fill(); } })),
-      h("div", {}, h("label", { class: "f", for: "rt", style: "margin-top:0" }, "Ticket"), h("select", { id: "rt", onchange: e => { state.rticket = e.target.value; fill(); } }, h("option", { value: "" }, "All tickets"), tickets.map(x => h("option", { value: x, selected: x === state.rticket }, x)))),
-      h("div", {}, h("label", { class: "f", for: "rg", style: "margin-top:0" }, "Screenshot group"), h("select", { id: "rg", onchange: e => { state.rgroup = e.target.value; fill(); } }, h("option", { value: "" }, "All groups"), groups.map(x => h("option", { value: x, selected: x === state.rgroup }, x))))),
-    cnt, grid); fill();
+  const v = clear($("#v-results")), id = state.id;
+  if (isResultId(id)) { renderResultPage(v, id); return; }
+  const all = D.results || [], seg = state.seg || "";
+  const inSeg = { "": r => r.kind === "build" && !r.verdict, accepted: r => r.verdict && r.verdict.verdict === "accept", sentback: r => r.verdict && r.verdict.verdict === "sendback", research: r => r.kind !== "build", all: () => true };
+  const counts = Object.fromEntries(RES_SEGS.map(([k]) => [k, all.filter(inSeg[k]).length]));
+  const q = (state.rq || "").toLowerCase();
+  let rows = all.filter(inSeg[seg]).filter(r => seg !== "all" || ((!state.rticket || r.ticket === state.rticket) && (!state.rstream || r.stream === state.rstream) && (!state.rkind || r.kind === state.rkind)))
+    .filter(r => !q || (r.title + " " + r.stream + " " + r.ticket + " " + r.id).toLowerCase().includes(q)).sort((a, b) => T(b.at) - T(a.at));
+  const limit = state.rlimit || 60, shown = rows.slice(0, limit);
+  v.append(h("h2", {}, "Results"), h("p", { class: "lead" }, "Deliverables the agents declared, grouped by stream and ticket. Open one to accept it or send it back."),
+    h("div", { class: "chipbar", role: "group", "aria-label": "Segment" }, RES_SEGS.map(([k, l]) => h("a", { class: "btn small" + (seg === k ? " on" : ""), href: "#results" + (k ? "/" + k : ""), "aria-current": seg === k ? "page" : null }, l + " (" + counts[k] + ")"))));
+  if (seg === "all") {
+    const opts = (key) => [...new Set(all.map(r => r[key]).filter(Boolean))].sort();
+    v.append(h("div", { class: "filters" },
+      h("div", {}, h("label", { class: "f", for: "rq", style: "margin-top:0" }, "Search"), h("input", { type: "search", id: "rq", value: state.rq, oninput: e => { state.rq = e.target.value; state.rlimit = 60; renderResults(); document.getElementById("rq").focus(); } })),
+      h("div", {}, h("label", { class: "f", for: "rt", style: "margin-top:0" }, "Ticket"), h("select", { id: "rt", onchange: e => { state.rticket = e.target.value; renderResults(); } }, h("option", { value: "" }, "All tickets"), opts("ticket").map(x => h("option", { value: x, selected: x === state.rticket }, x)))),
+      h("div", {}, h("label", { class: "f", for: "rs", style: "margin-top:0" }, "Stream"), h("select", { id: "rs", onchange: e => { state.rstream = e.target.value; renderResults(); } }, h("option", { value: "" }, "All streams"), opts("stream").map(x => h("option", { value: x, selected: x === state.rstream }, x)))),
+      h("div", {}, h("label", { class: "f", for: "rk", style: "margin-top:0" }, "Kind"), h("select", { id: "rk", onchange: e => { state.rkind = e.target.value; renderResults(); } }, h("option", { value: "" }, "All kinds"), ["build", "research", "comparison"].map(x => h("option", { value: x, selected: x === state.rkind }, x))))));
+  }
+  if (!rows.length) { v.append(h("p", { class: "muted", id: "res-empty" }, { "": "Nothing is waiting for a verdict.", accepted: "Nothing accepted yet.", sentback: "Nothing sent back.", research: "No research or comparison yet.", all: "Nothing matches." }[seg])); return; }
+  v.append(groupedResults(shown), h("p", { class: "muted small", id: "res-count" }, `Showing ${shown.length} of ${rows.length}.`),
+    rows.length > limit ? h("button", { type: "button", class: "btn", onclick: () => { state.rlimit = limit + 60; renderResults(); } }, "Show 60 more") : null);
 }
-function latestResultsCard() {
-  const all = buildResults(), imgs = all.filter(r => r.type === "image").slice(0, 4), rest = all.filter(r => r.type !== "image").slice(0, 4);
-  return h("div", { class: "card" }, h("h3", {}, "Latest results", show("All results", "results")),
-    imgs.length ? h("div", { class: "rgrid", style: "grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin-bottom:10px" }, imgs.map(r => h("button", { type: "button", class: "thumb", style: "aspect-ratio:16/10;border-radius:8px", "aria-label": "Enlarge " + r.title, onclick: () => enlarge(normLink(r.url).href, r.title) }, h("img", { src: normLink(r.url).href, alt: r.title })))) : null,
-    h("ul", { class: "plain small" }, rest.map(r => h("li", {}, linkEl({ label: r.title, url: r.url }), h("span", { class: "meta2" }, " \u00b7 " + r.source)))));
+
+/* ---- the result page ---- */
+async function giveVerdict(r, verdict, comment) {
+  await api("/api/review", { result: r.id, verdict, comment }); await load(true);
+  optToast(verdict === "accept" ? "Accepted." : "Sent back.", () => api("/api/review/undo", { result: r.id }).then(() => load(true)).catch(e => alert(e.message)));
+}
+function sendBackDialog(r) {
+  const d = $("#rdlg"); $("#r-comment").value = ""; $("#r-msg").textContent = ""; $("#rdlg-title").textContent = "Send back: " + r.title.slice(0, 60);
+  $("#r-send").onclick = async () => { try { await giveVerdict(r, "sendback", $("#r-comment").value); d.close(); } catch (e) { $("#r-msg").className = "msg err"; $("#r-msg").textContent = "Not sent: " + e.message + ". Your text is kept."; } };
+  $("#r-cancel").onclick = () => d.close(); d.showModal(); $("#r-comment").focus();
+}
+function comparisonTable(it) {
+  const opts = it.options || [], rowsDef = [["Summary", o => o.summary], ["Pros", o => (o.pros || []).join("; ")], ["Cons", o => (o.cons || []).join("; ")], ["State", o => o.state], ["Try it", o => o.url ? h("a", { href: o.url, target: "_blank", rel: "noopener" }, "Open ↗") : ""],
+    ["Sources", o => [].concat(o.sources || []).map(x => /^(https?:|doc:|docs\/)/.test(x) ? linkEl({ label: x, url: x }) : x)]];
+  return h("div", { class: "card", style: "overflow-x:auto" }, h("table", { class: "cmp" }, h("thead", {}, h("tr", {}, h("th", {}, ""), opts.map(o => h("th", {}, o.name)))),
+    h("tbody", {}, h("tr", {}, h("th", {}, "Screenshot"), opts.map(o => h("td", {}, (o.shot || o.screenshot) ? h("img", { class: "rthumb big", src: shotSrc(o.shot || o.screenshot), alt: "" }) : h("span", { class: "muted" }, "No screenshot")))),
+      rowsDef.map(([l, f]) => h("tr", {}, h("th", {}, l), opts.map(o => h("td", {}, f(o))))))));
+}
+function renderResultPage(v, id) {
+  const r = resultById(id);
+  v.append(h("p", {}, h("a", { class: "btn small", href: "#results" }, "‹ Results")));
+  if (!r) { v.append(h("p", { class: "muted" }, "There is no result " + id + ".")); return; }
+  const dec = (D.questions || []).filter(q => r.ticket && new RegExp("(^|[^A-Za-z0-9_-])" + r.ticket.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^A-Za-z0-9_-]|$)").test(JSON.stringify([q.question, q.context, q.decision, q.answer])));
+  const shots = r.shots || [], idx = Math.min(state.shotIdx || 0, Math.max(0, shots.length - 1));
+  const big = shots.length ? h("div", { class: "shotbox" }, h("button", { type: "button", class: "btn small", "aria-label": "Previous screenshot", disabled: shots.length < 2, onclick: () => { state.shotIdx = (idx + shots.length - 1) % shots.length; renderResults(); } }, "‹"),
+    h("button", { type: "button", class: "thumb bigshot", "aria-label": "Enlarge screenshot " + (idx + 1), onclick: () => enlarge(shotSrc(shots[idx]), r.title) }, h("img", { src: shotSrc(shots[idx]), alt: "Screenshot " + (idx + 1) + " of " + r.title })),
+    h("button", { type: "button", class: "btn small", "aria-label": "Next screenshot", disabled: shots.length < 2, onclick: () => { state.shotIdx = (idx + 1) % shots.length; renderResults(); } }, "›"),
+    h("div", { class: "meta2 shotcount" }, `${idx + 1} of ${shots.length}`)) : h("div", { class: "card muted" }, "No screenshot was attached to this result.");
+  const rep = firstLink(r, "doc"), live = (r.links || []).filter(l => normLink(l.url).type === "ext");
+  const acts = r.kind === "build" ? (r.verdict ? h("div", { class: "row" }, verdictPill(r), r.verdict.comment ? h("span", { class: "muted small" }, "“" + r.verdict.comment + "”") : null, h("span", { class: "muted small" }, whoName(r.verdict.by) + ", " + fmtT(T(r.verdict.at))),
+    h("button", { type: "button", class: "btn small", onclick: async () => { try { await api("/api/review/undo", { result: r.id }); await load(true); } catch (e) { alert(e.message); } } }, "Take back this verdict"))
+    : h("div", { class: "row" }, h("button", { type: "button", class: "btn primary", onclick: async () => { try { await giveVerdict(r, "accept", ""); } catch (e) { alert("Not saved: " + e.message); } } }, "Accept"), h("button", { type: "button", class: "btn", onclick: () => sendBackDialog(r) }, "Send back"))) : null;
+  v.append(h("section", { id: "item-" + r.id }, h("div", { class: "row" }, h("h2", { style: "flex:1" }, r.title), verdictPill(r)),
+    h("p", { class: "meta2" }, [r.kind, r.stream ? whoName(r.stream) : null, fmtT(T(r.at)), r.id].filter(Boolean).join(" · "), r.ticket ? [" · ", h("a", { href: "#plan/" + r.ticket }, ticketTitle(r.ticket))] : null),
+    nodeLinks(r.title + " " + (r.ticket && ticketById(r.ticket) ? ticketById(r.ticket).step : ""), "Part of the system:"),
+    r.kind === "comparison" ? null : big,
+    h("div", { class: "row", style: "margin:12px 0" }, live.map(l => h("a", { class: "btn", href: l.url, target: "_blank", rel: "noopener" }, (l.label || "Live") + " ↗")), rep ? h("a", { class: "btn", href: "#doc?path=" + encodeURIComponent(normLink(rep.url).path) }, "Open the report") : null),
+    acts ? h("div", { class: "card", style: "margin:12px 0" }, acts) : null,
+    r.kind === "comparison" ? [h("h3", { style: "margin:16px 0 8px" }, "Options side by side"), comparisonTable((D.options || []).find(o => o.id === r.item) || { options: [] }), h("h3", { style: "margin:16px 0 8px" }, "The decision this led to"),
+      (D.options || []).find(o => o.id === r.item) ? (state.openItem = r.item, decisionCard(oModel((D.options || []).find(o => o.id === r.item)))) : null] : null,
+    dec.length ? [h("h3", { style: "margin:16px 0 6px" }, "Decisions that mention " + r.ticket), h("ul", { class: "plain" }, dec.map(q => h("li", {}, h("a", { href: "#decisions/" + q.id }, q.id), " " + q.question)))] : null,
+    rep ? [h("h3", { style: "margin:16px 0 6px" }, "Report"), h("div", { class: "card", id: "res-report" }, h("p", { class: "muted" }, "Loading..."))] : null));
+  if (rep) fetch("/api/doc?path=" + encodeURIComponent(normLink(rep.url).path), { cache: "no-store" }).then(x => x.json().then(j => ({ ok: x.ok, j }))).then(({ ok, j }) => { const b = document.getElementById("res-report"); if (!b) return; clear(b); if (!ok) b.append(h("p", { class: "msg err" }, "Cannot open the report: " + (j.error || ""))); else b.append(mdRender(j.text, j.path)); }).catch(() => { const b = document.getElementById("res-report"); if (b) clear(b).append(h("p", { class: "muted" }, "The report is unavailable (offline).")); });
 }
 
 /* decisions */
-const decOf = q => q.answer ? { ...q.answer, by: q.answer.by || "author", reason: q.answer.note } : q.decision ? { ...q.decision } : null;
-function decKind(q) { if (q.status === "open") return "needs"; const d = decOf(q); return d && d.by === "author" ? "you" : "ai"; }
-function dqCard(q) {
-  const d = decOf(q), dr = state.drafts["d" + q.id] || (state.drafts["d" + q.id] = { choice: [], note: "" }), kind = decKind(q);
-  const chosen = d ? (d.choice || []) : [];
+const decOf = q => q.answer ? { ...q.answer, by: q.answer.by || D.me.id, reason: q.answer.note } : q.decision ? { ...q.decision } : null;
+function decKind(q) { if (q.status === "open") return "needs"; const d = decOf(q); return d && isMe(d.by) ? "you" : "ai"; }
+/* ---- Decisions: ONE card model for questions, AI decisions and compare items ----
+   Picking never writes. Save is the only write. Saved means read back: the card redraws from the record the server returns.
+   Drafts live in localStorage and survive the 30-second refresh, a reload and an outage. */
+const DRAFTS_KEY = "workbench.drafts";
+const drafts = (() => { try { return JSON.parse(localStorage.getItem(DRAFTS_KEY) || "{}"); } catch (e) { return {}; } })();
+function setDraft(id, patch) {
+  const d = Object.assign(drafts[id] || {}, patch);
+  if (!Object.keys(d).length || Object.values(d).every(v => v === undefined)) delete drafts[id]; else drafts[id] = d;
+  try { localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts)); } catch (e) { /* storage full: the draft stays in memory */ }
+}
+const dropDraft = id => { delete drafts[id]; try { localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts)); } catch (e) { /* ignore */ } };
+
+function optMark(it, oid) {
+  const fb = (it.feedback || []).filter(f => f.option === oid && !f.undone && f.action !== "undo" && f.action !== "other");
+  return fb.length && fb[fb.length - 1].action !== "use" ? fb[fb.length - 1].action : "";
+}
+/* both kinds become one model, read straight from the stored record */
+function qModel(q) {
+  const ans = q.answer, dec = q.decision, eff = ans || dec;
+  const st = q.status === "open" ? "needs" : eff && isMe(eff.by) ? "me" : "ai";
+  return { kind: "q", id: q.id, area: q.area || "General", title: q.question, context: q.context || "", asked: q.asked, multi: !!q.multi, state: st, withdrawn: q.status === "withdrawn", raw: q,
+    options: (q.options || []).map(o => ({ key: o.label, label: o.label, detail: o.detail, rec: o.recommended })),
+    chosen: eff ? (eff.choice || []) : [], mine: ans && isMe(ans.by) ? ans : null, by: eff ? eff.by : "", at: eff ? (eff.at || eff.date) : "", note: ans ? ans.note || "" : "",
+    reason: dec ? dec.reason || "" : "", sources: dec ? [].concat(dec.sources || []) : [], decChoice: dec ? (dec.choice || []) : [],
+    earlier: (q.history || []).map(x => ({ by: x.by, at: x.replaced_at || x.replaced || x.date, text: ((x.choice || []).join("; ") || "(note only)") + (x.note ? " — " + x.note : "") })) };
+}
+function oModel(it) {
+  const cur = it.current, st = !cur ? "open" : isMe(cur.by) ? "me" : "ai";
+  return { kind: "o", id: it.id, area: it.area || "Compare", title: it.title, context: it.goal || "", asked: "", multi: false, state: st, withdrawn: false, raw: it,
+    options: (it.options || []).map(o => ({ key: o.id, label: o.name, detail: o.summary, shot: o.shot || o.screenshot, url: o.url, pros: o.pros || [], cons: o.cons || [], reason: o.reason || o.why, sources: [].concat(o.sources || []), ostate: o.state })),
+    chosen: cur ? [cur.option] : [], mine: cur && isMe(cur.by) ? { by: cur.by, at: cur.at || "", note: "" } : null, by: cur ? cur.by : "", at: cur ? (cur.at || "") : "", note: "",
+    reason: cur && !isMe(cur.by) ? cur.reason || "" : "", sources: [], decChoice: cur && !isMe(cur.by) ? [cur.option] : [],
+    earlier: (it.feedback || []).filter(f => f.action !== "undo" && !f.undone).map(f => ({ by: f.by || D.me.id, at: f.at || f.date, text: ({ use: "chose", more: "wanted more like", drop: "dropped", other: "idea" }[f.action] || f.action) + " " + (f.option || "") + (f.note ? ": " + f.note : "") })) };
+}
+const decisionModels = () => [...(D.questions || []).map(qModel), ...(D.options || []).map(oModel)];
+const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+function isDirty(m) {
+  const dr = drafts[m.id]; if (!dr) return false;
+  if (m.kind === "q") return (dr.choice !== undefined && !sameSet(dr.choice, m.mine ? m.mine.choice || [] : [])) || (dr.note !== undefined && dr.note.trim() !== (m.mine ? (m.mine.note || "").trim() : ""));
+  return (dr.use !== undefined && dr.use !== (m.chosen[0] || "")) || Object.entries(dr.marks || {}).some(([k, v]) => (v || "") !== optMark(m.raw, k)) || !!(dr.note && dr.note.trim());
+}
+const stateLabel = m => m.state === "needs" ? "Needs you" : m.state === "open" ? "Not chosen yet" : m.state === "me" ? "Answered by " + D.me.name : "Decided by AI";
+const ownAnswer = m => m.kind === "q" && m.mine && !(m.mine.choice || []).length && (m.mine.note || "").trim();
+function replaceRecord(kind, rec) {
+  const list = kind === "q" ? D.questions : D.options, i = list.findIndex(x => x.id === rec.id);
+  if (i >= 0) list[i] = rec; else list.push(rec);
+  try { localStorage.setItem("workbench.cache", JSON.stringify({ at: lastOk, d: D })); } catch (e) { /* ignore */ }
+}
+function redrawCard(m0) {
+  const el = document.getElementById("item-" + m0.id); if (!el) return;
+  const m = decisionModels().find(x => x.id === m0.id); if (!m) { el.remove(); return; }
+  const n = decisionCard(m); el.replaceWith(n); renderHeader();
+}
+async function saveCard(m, msg, btn) {
+  const dr = drafts[m.id] || {};
+  try {
+    btn.disabled = true; msg.className = "msg"; msg.textContent = "Saving...";
+    let res;
+    if (m.kind === "q") res = await api("/api/answer", { id: m.id, choice: dr.choice !== undefined ? dr.choice : (m.mine ? m.mine.choice || [] : []), note: dr.note !== undefined ? dr.note : (m.mine ? m.mine.note || "" : "") });
+    else res = await api("/api/option/save", { item: m.id, use: dr.use !== undefined ? dr.use : null, marks: dr.marks || {}, note: dr.note || "" });
+    replaceRecord(m.kind, res.question || res.item); dropDraft(m.id); redrawCard(m);
+    const undo = m.kind === "q" ? () => api("/api/answer/undo", { id: m.id }) : () => api("/api/option", { item: m.id, action: "undo", save: res.save });
+    optToast("Saved " + hm(Date.now()) + ".", () => undo().then(r => { replaceRecord(m.kind, r.question || r.item); redrawCard(m); }).catch(e => alert(e.message)));
+  } catch (e) { btn.disabled = false; msg.className = "msg err"; msg.textContent = "Not saved: " + e.message + ". Your text is kept."; }
+}
+async function takeBack(m) {
+  try {
+    const r = m.kind === "q" ? await api("/api/answer/undo", { id: m.id, all: true }) : await api("/api/option/takeback", { item: m.id });
+    replaceRecord(m.kind, r.question || r.item); dropDraft(m.id); redrawCard(m); optToast("Taken back. The card is " + (decisionModels().find(x => x.id === m.id).state === "ai" ? "back to the AI decision." : "open again."));
+  } catch (e) { alert("Not taken back: " + e.message); }
+}
+function whyBlock(m, o) {
+  const isAi = m.decChoice.includes(o.key);
+  const reason = m.kind === "o" ? (o.reason || (isAi ? m.reason : "")) : (isAi ? m.reason : ""), src = m.kind === "o" ? o.sources : (isAi ? m.sources : []);
+  if (!reason && !(src || []).length) return null;
+  return h("details", { class: "why" }, h("summary", {}, "Why?"), h("p", { style: "margin:6px 0;font-size:.8125rem;white-space:pre-wrap" }, reason || ""),
+    (src || []).length ? h("ul", { class: "plain small" }, src.map(x => h("li", {}, /^(https?:|doc:|docs\/)/.test(x) ? linkEl({ label: x, url: x }) : x))) : null);
+}
+function optionTile(m, o, redraw, dirtyTick) {
+  const dr = drafts[m.id] || {};
+  const picked = m.kind === "q" ? (dr.choice !== undefined ? dr.choice : m.chosen).includes(o.key) : (dr.use !== undefined ? dr.use : (m.chosen[0] || "")) === o.key;
+  const stored = m.chosen.includes(o.key) && m.state !== "needs";
+  const draftPicked = dr.choice !== undefined || dr.use !== undefined ? picked && !stored : false;
+  const toggle = () => {
+    if (m.kind === "q") {
+      const cur = dr.choice !== undefined ? dr.choice : [...(m.mine ? m.mine.choice || [] : [])];
+      const next = m.multi ? (cur.includes(o.key) ? cur.filter(x => x !== o.key) : [...cur, o.key]) : (cur.includes(o.key) ? [] : [o.key]);
+      setDraft(m.id, { choice: next });
+    } else setDraft(m.id, { use: (dr.use !== undefined ? dr.use : (m.chosen[0] || "")) === o.key ? (m.chosen[0] || "") : o.key });
+    redraw();
+  };
+  const mark = (kind, label) => {
+    const cur = dr.marks && dr.marks[o.key] !== undefined ? dr.marks[o.key] : optMark(m.raw, o.key);
+    return h("button", { type: "button", class: "btn small" + (cur === kind ? " on" : ""), "aria-pressed": String(cur === kind), onclick: e => { e.stopPropagation(); setDraft(m.id, { marks: { ...(dr.marks || {}), [o.key]: cur === kind ? "" : kind } }); redraw(); } }, label);
+  };
+  const src = o.shot ? "/shots/" + o.shot.split("/").map(encodeURIComponent).join("/") : null;
+  return h("div", { class: "dopt" + (stored ? " chosen" : "") + (picked && !stored ? " pick" : ""), "data-key": o.key },
+    m.kind === "o" ? (src ? h("button", { type: "button", class: "thumb", "aria-label": "Enlarge screenshot of " + o.label, onclick: () => enlarge(src, o.label) }, h("img", { src, alt: "Screenshot of " + o.label, loading: "lazy" })) : h("div", { class: "thumb none" }, o.ostate === "building" ? "Being built" : "No screenshot")) : null,
+    h("label", { class: "optpick" }, h("input", { type: m.multi ? "checkbox" : "radio", name: "pick-" + m.id, checked: picked, onchange: toggle }),
+      h("span", {}, h("b", {}, o.label), o.rec ? h("span", { class: "pill rec" }, "Recommended") : null, stored ? h("span", { class: "pill", style: "--c:var(--done);margin-left:6px" }, m.kind === "o" ? "In use" : "Chosen") : null,
+        draftPicked ? h("span", { class: "pill", style: "--c:var(--prog);margin-left:6px" }, "Selected, not saved") : null)),
+    o.detail ? h("span", { class: "d" }, o.detail) : null,
+    m.kind === "o" && (o.pros.length || o.cons.length) ? h("ul", { class: "pc" }, o.pros.slice(0, 3).map(x => h("li", { class: "pro" }, x)), o.cons.slice(0, 3).map(x => h("li", { class: "con" }, x))) : null,
+    whyBlock(m, o),
+    m.kind === "o" ? h("div", { class: "acts" }, o.url ? h("a", { class: "btn small", href: o.url, target: "_blank", rel: "noopener" }, "Try it ↗") : null, mark("drop", "Drop"), mark("more", "More like this")) : null);
+}
+function decisionCard(m) {
+  const dr = drafts[m.id] || {}, dirty = isDirty(m);
+  const redraw = () => redrawCard(m);
   const msg = h("span", { class: "msg", role: "status" });
-  const tiles = h("div", { class: "dtiles" }, (q.options || []).map(o => {
-    const isChosen = chosen.includes(o.label), picked = dr.choice.includes(o.label);
-    return h("button", { type: "button", class: "dopt" + (isChosen ? " chosen" : "") + (picked ? " pick" : ""), "aria-pressed": String(picked), onclick: () => {
-      if (q.multi) { dr.choice = picked ? dr.choice.filter(x => x !== o.label) : [...dr.choice, o.label]; renderDecisions(); return; }
-      if (isChosen) return;
-      /* one click saves (no separate Save step); Undo puts back what was there */
-      (async () => { try { msg.className = "msg"; msg.textContent = "Saving..."; await api("/api/answer", { id: q.id, choice: [o.label], note: dr.note });
-        delete state.drafts["d" + q.id]; await load(true); optToast("Saved: " + o.label, () => api("/api/answer/undo", { id: q.id }).then(() => load(true)).catch(e => alert(e.message)));
-      } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } })(); } },
-      h("b", {}, o.label), o.recommended ? h("span", { class: "pill", style: "--c:var(--done);align-self:flex-start" }, "Recommended") : null, isChosen ? h("span", { class: "pill", style: "--c:var(--done);align-self:flex-start" }, "Chosen") : null, o.detail ? h("span", { class: "d" }, o.detail) : null);
-  }));
-  const hist = q.history || [];
-  const who = d ? (d.by === "author" ? (hist.length ? "Changed by you" : "Answered by you") : whoName(d.by) + " decided") : "Needs you";
-  const sources = d && d.sources ? [].concat(d.sources) : [];
-  return h("div", { class: "card", style: "margin-bottom:16px" }, h("div", { class: "row" }, h("span", { class: "pill", style: "--c:var(--planned)" }, q.area || "General"), h("span", { class: "pill s-" + (kind === "needs" ? "prog" : kind === "you" ? "done" : "todo") }, who),
-    h("span", { class: "muted small" }, q.id + (d && d.date ? " \u00b7 " + fmtD(T(d.date)) : ""))),
-    h("h3", { style: "display:block;font-size:1.125rem;margin:8px 0 0" }, q.question), q.context ? h("p", { class: "muted small", style: "margin:4px 0 0" }, q.context) : null, tiles,
-    d && d.by === "author" && d.note ? h("p", { class: "fb", style: "margin:8px 0 0" }, h("b", {}, "Your note: "), d.note) : null,
-    d && (d.reason || sources.length) ? h("details", { class: "why" }, h("summary", {}, "Why?"), h("p", { style: "margin:6px 0" }, d.reason || ""), sources.length ? h("ul", { class: "plain small" }, sources.map(s => h("li", {}, /^(https?:|doc:|docs\/)/.test(s) ? linkEl({ label: s, url: s }) : s))) : null) : null,
-    h("label", { class: "f", for: "dn-" + q.id, style: "margin-top:4px" }, d ? "Change it (optional note)" : "Note (optional)"), h("textarea", { id: "dn-" + q.id, maxlength: 5000, style: "min-height:56px", value: dr.note, oninput: e => { dr.note = e.target.value; const b = document.getElementById("dsave-" + q.id); if (b) b.disabled = q.multi ? (!dr.choice.length && !dr.note.trim()) : !dr.note.trim(); } }),
-    h("div", { class: "row", style: "margin-top:10px" }, h("button", { type: "button", id: "dsave-" + q.id, class: "btn primary", disabled: q.multi ? (!dr.choice.length && !dr.note) : !dr.note, onclick: async () => {
-      try { msg.className = "msg"; await api("/api/answer", { id: q.id, choice: q.multi ? dr.choice : (chosen.length ? chosen : []), note: dr.note }); delete state.drafts["d" + q.id]; document.activeElement.blur(); await load(true); } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } } }, q.multi ? (d ? "Change" : "Answer") : "Save note"), h("span", { class: "muted small" }, q.multi ? "" : "Click an option to answer; it saves at once."), msg),
-    hist.length ? h("details", { class: "why", style: "margin-top:8px" }, h("summary", {}, `Earlier decisions (${hist.length})`), h("ul", { class: "hist plain" }, [...hist].reverse().map(x => h("li", {}, `${whoName(x.by)}: ${(x.choice || []).join("; ")}${x.note ? " \u2014 " + x.note : ""} (${fmtD(T(x.date))}, replaced ${fmtD(T(x.replaced))})`)))) : null);
+  const saveBtn = h("button", { type: "button", class: "btn primary", disabled: !dirty, onclick: () => saveCard(m, msg, saveBtn) }, "Save");
+  const bar = h("div", { class: "savebar", hidden: !dirty }, saveBtn, h("button", { type: "button", class: "btn", onclick: () => { dropDraft(m.id); redraw(); } }, "Cancel"), h("span", { class: "dirtymsg" }, "Not saved yet"), msg);
+  const noteVal = dr.note !== undefined ? dr.note : (m.mine && m.kind === "q" ? m.mine.note || "" : "");
+  const note = h("textarea", { id: "note-" + m.id, maxlength: 5000, "aria-label": "Your note for " + m.title, placeholder: m.kind === "q" ? "Your note (can be the whole answer)" : "Another idea? Write it here (saved with Save)", value: noteVal, oninput: e => {
+    setDraft(m.id, { note: e.target.value }); const d = isDirty(m); bar.hidden = !d; saveBtn.disabled = !d; } });
+  const ctx = m.context ? h("div", { class: "ctx" }, h("p", { class: "muted ctxp clamp" }, m.context), m.context.length > 200 ? h("button", { type: "button", class: "lk more", style: "width:auto;padding:0", "aria-expanded": "false", onclick: e => { const p = e.target.previousSibling, o = p.classList.toggle("clamp"); e.target.textContent = o ? "more" : "less"; e.target.setAttribute("aria-expanded", String(!o)); } }, "more") : null) : null;
+  const tiles = h("div", { class: "dtiles" + (m.kind === "o" ? " big" : "") }, ownAnswer(m) && dr.choice === undefined ? h("div", { class: "dopt chosen own" }, h("b", {}, "Your own answer"), h("span", { class: "d", style: "white-space:pre-wrap" }, m.mine.note)) : null,
+    m.options.map(o => optionTile(m, o, redraw)));
+  const age = m.mine && m.mine.at ? Date.now() - T(m.mine.at) : Infinity;
+  const hasStep = m.kind === "o" || (m.raw.history || []).length && isMe(m.raw.history[m.raw.history.length - 1].by);
+  const foot = m.mine ? h("div", { class: "cfoot" },
+    h("span", {}, "Saved " + fmtT(T(m.at)) + " by " + whoName(m.by)),
+    m.kind === "q" && age < 6e5 && hasStep ? h("button", { type: "button", class: "lk inl", onclick: async () => { try { const r = await api("/api/answer/undo", { id: m.id }); replaceRecord("q", r.question); redraw(); } catch (e) { alert(e.message); } } }, "Undo") : null,
+    h("button", { type: "button", class: "lk inl", onclick: () => takeBack(m) }, "Take back my answer"),
+    h("span", { class: "muted" }, "Next: read by the agents at their next cycle"),
+    m.earlier.length ? h("details", { class: "why", style: "display:inline-block" }, h("summary", {}, `Earlier (${m.earlier.length})`), h("ul", { class: "hist plain" }, [...m.earlier].reverse().map(x => h("li", {}, whoName(x.by) + ", " + fmtT(T(x.at)) + ": " + x.text)))) : null) : null;
+  const head = h("div", { class: "row" }, h("span", { class: "pill", style: "--c:var(--planned)" }, m.area), h("span", { class: "pill s-" + (m.state === "needs" ? "prog" : m.state === "me" ? "done" : "todo"), title: m.by ? whoName(m.by) : "" }, stateLabel(m)),
+    m.kind === "o" ? h("span", { class: "kind" }, "Compare") : null, h("span", { class: "muted small" }, m.id + (m.asked ? " · asked " + m.asked : "") + (m.multi ? " · choose any" : "")));
+  /* picked and dropped compare items collapse to one line */
+  const collapsed = m.kind === "o" && m.state !== "needs" && m.state !== "open" && !dirty && state.openItem !== m.id && state.id !== m.id;
+  if (collapsed) {
+    const cur = m.options.find(o => o.key === m.chosen[0]);
+    return h("article", { class: "card dcard one", id: "item-" + m.id }, h("div", { class: "row", style: "justify-content:space-between" }, h("div", {}, head, h("div", { style: "font-weight:700;margin-top:4px" }, m.title), h("div", { class: "muted small" }, "In use: " + (cur ? cur.label : "none") + " · " + (m.state === "me" ? "picked by " + whoName(m.by) : "decided by AI"))),
+      h("button", { type: "button", class: "btn small", "aria-expanded": "false", onclick: () => { state.openItem = m.id; redraw(); } }, "Open")));
+  }
+  return h("article", { class: "card dcard" + (m.state === "needs" ? " needs" : ""), id: "item-" + m.id }, head,
+    h("h3", { style: "display:block;font-size:1.125rem;margin:8px 0 4px" }, m.title), ctx, tiles,
+    h("label", { class: "sr", for: "note-" + m.id }, "Your note"), note, bar, foot, nodeLinks(m.title + " " + m.context, "Touches:"));
+}
+function segBar() {
+  return h("div", { class: "chipbar", role: "group", "aria-label": "Part of Decisions" }, [["", "Decisions"], ["instructions", "Instructions"]].map(([k, l]) => h("a", { class: "btn small" + (state.seg === k ? " on" : ""), href: "#decisions" + (k ? "/" + k : ""), "aria-current": state.seg === k ? "page" : null }, l)));
 }
 function renderDecisions() {
-  const v = clear($("#v-decisions")), qs = D.questions || [], live = qs.filter(q => q.status !== "withdrawn"), wd = qs.filter(q => q.status === "withdrawn");
-  const sorted = [...live].sort((a, b) => (decKind(a) === "needs" ? 0 : 1) - (decKind(b) === "needs" ? 0 : 1) || T((decOf(b) || {}).date || b.asked) - T((decOf(a) || {}).date || a.asked));
-  const F = [["all", "All"], ["ai", "Decided by AI"], ["you", "Answered by you"], ["needs", "Needs you"]];
-  const rows = sorted.filter(q => state.dfilter === "all" || decKind(q) === state.dfilter);
-  v.append(h("h2", {}, "Decisions"), h("p", { class: "lead" }, "What was chosen, by whom and why. Pick another option and press Change; the earlier decision stays as history."),
-    h("div", { class: "chipbar", role: "group", "aria-label": "Filter" }, F.map(([k, l]) => h("button", { type: "button", class: "btn small" + (state.dfilter === k ? " on" : ""), "aria-pressed": String(state.dfilter === k), onclick: () => { state.dfilter = k; renderDecisions(); } },
-      l + " (" + (k === "all" ? live.length : live.filter(q => decKind(q) === k).length) + ")"))),
-    ...(rows.length ? rows.map(dqCard) : [h("p", { class: "muted" }, "Nothing here.")]));
-  const items = D.options || [];
-  if (items.length) v.append(h("div", { class: "card", style: "margin-top:24px" }, h("h3", {}, "Picks in Try & compare", show("Open", "try")), h("ul", { class: "plain" }, items.map(it => {
-    const cur = it.current && (it.options || []).find(o => o.id === it.current.option);
-    return h("li", {}, h("b", {}, it.title), " \u2192 ", cur ? cur.name : "(none)", h("span", { class: "muted small" }, it.current ? " \u00b7 picked by " + whoName(it.current.by) : ""));
-  }))));
-  if (wd.length) v.append(h("details", { class: "card", style: "margin-top:20px" }, h("summary", { style: "cursor:pointer;font-weight:600" }, `Withdrawn (${wd.length})`), h("ul", { class: "plain small" }, wd.map(q => h("li", {}, h("b", {}, q.id + " "), q.question, q.withdrawn_reason ? h("div", { class: "muted" }, q.withdrawn_reason) : null)))));
+  const v = clear($("#v-decisions")), all = decisionModels(), live = all.filter(m => !m.withdrawn), wd = all.filter(m => m.withdrawn), since = sinceMs();
+  const rank = m => m.state === "needs" ? 0 : m.state === "ai" && T(m.at) > since ? 1 : 2;
+  const sorted = [...live].sort((a, b) => rank(a) - rank(b) || T(b.at || b.asked) - T(a.at || a.asked));
+  const F = [["needs", "Needs you"], ["ai", "Decided by AI"], ["me", "Answered by me"], ["all", "All"]];
+  const f = state.dfilter === "you" ? "me" : state.dfilter;
+  const rows = sorted.filter(m => f === "all" || m.state === f);
+  v.append(h("h2", {}, "Decisions"), segBar(), h("p", { class: "lead" }, "Pick, then Save. Nothing is stored until you save; everything can be taken back."),
+    h("div", { class: "chipbar", role: "group", "aria-label": "Filter" }, F.map(([k, l]) => h("button", { type: "button", class: "btn small" + (f === k ? " on" : ""), "aria-pressed": String(f === k), onclick: () => { state.dfilter = k; renderDecisions(); } },
+      l + " (" + (k === "all" ? all.length : live.filter(m => m.state === k).length) + ")"))),
+    ...(rows.length ? rows.map(decisionCard) : [h("p", { class: "muted" }, f === "needs" ? "Nothing needs you." : "Nothing here.")]));
+  if (f === "all" && wd.length) v.append(h("details", { class: "card", style: "margin-top:20px" }, h("summary", { style: "cursor:pointer;font-weight:600" }, `Withdrawn (${wd.length})`), h("ul", { class: "plain small" }, wd.map(m => h("li", {}, h("b", {}, m.id + " "), m.title, m.raw.withdrawn_reason ? h("div", { class: "muted" }, m.raw.withdrawn_reason) : null)))));
 }
-function recentDecisionsCard() {
-  const rows = (D.questions || []).filter(q => q.status !== "withdrawn" && decOf(q)).sort((a, b) => T(decOf(b).date) - T(decOf(a).date)).slice(0, 5);
-  return h("div", { class: "card" }, h("h3", {}, "Recent decisions", show("All decisions", "decisions")), rows.length ? h("ul", { class: "plain" }, rows.map(q => { const d = decOf(q);
-    return h("li", {}, h("div", {}, q.question), h("div", { class: "meta2" }, whoName(d.by) + " chose: " + (d.choice || []).join("; ") + " \u00b7 " + fmtD(T(d.date))));
-  })) : h("p", { class: "muted" }, "No decisions yet."));
+/* ---- Now: Needs you, To review, Working now, Since you were here. One screen for the daily sitting. ---- */
+const SINCE_KEY = "workbench.since";
+/* "seen" lives on the server per user; this tab keeps the value it started with, so a reload does not reset the groups */
+function sinceMs() {
+  let s = sessionStorage.getItem(SINCE_KEY);
+  if (!s) { const seen = D && D.seen && D.seen.last_visit; s = String(seen ? T(seen) : Date.now() - 864e5); sessionStorage.setItem(SINCE_KEY, s); }
+  return +s;
+}
+const sendSeen = () => { try { fetch("/api/seen", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}", keepalive: true }); } catch (e) { /* ignore */ } };
+window.addEventListener("pagehide", sendSeen);
+document.addEventListener("visibilitychange", () => { if (document.hidden) sendSeen(); });
+async function markAllSeen() { try { await api("/api/seen", {}); sessionStorage.setItem(SINCE_KEY, String(Date.now())); renderOverview(); } catch (e) { alert(e.message); } }
+
+const QUIET_MS = 30 * 6e4, STOPPED_MS = 2 * 36e5;
+/* one row per agent, derived from activity.json only: its newest open entry */
+function agentRows() {
+  const by = {};
+  (D.activity || []).filter(a => a.who && !isMe(a.who)).forEach(a => (by[a.who] = by[a.who] || []).push(a));
+  const rows = [];
+  for (const [who, list] of Object.entries(by)) {
+    const open = list.filter(a => a.status === "running" && !a.ended && !a.cleared).sort((x, y) => T(y.time) - T(x.time))[0];
+    if (!open) continue;
+    const last = Math.max(...list.map(a => T(a.time))), quiet = Date.now() - last;
+    rows.push({ who, e: open, started: T(open.time), last, quiet, kind: quiet >= STOPPED_MS ? "stopped" : quiet >= QUIET_MS ? "quiet" : "live" });
+  }
+  return rows.sort((a, b) => b.started - a.started);
+}
+function sentNote(who) {
+  const ins = [...(D.instructions || [])].filter(i => i.to === who && i.status === "active" && Date.now() - T(i.at || i.time) < 864e5).sort((a, b) => T(b.at || b.time) - T(a.at || a.time))[0];
+  if (!ins) return null;
+  return h("div", { class: "meta2 sent" }, ins.read ? "Sent " + hm(T(ins.at || ins.time)) + ", read " + ins.read : "Sent " + hm(T(ins.at || ins.time)) + ", not read yet");
+}
+async function askStop(r) {
+  try {
+    const res = await api("/api/instruction", { text: "Please stop what you are doing (" + r.e.what + ") and report why in the activity log.", target: "agent:" + r.who });
+    await load(true);
+    optToast("Asked " + r.who + " to stop. The workbench cannot stop a process.", () => api("/api/instruction/status", { index: (D.instructions || []).findIndex(i => i.id === res.id), time: (D.instructions.find(i => i.id === res.id) || {}).time, status: "done" }).then(() => load(true)).catch(e => alert(e.message)));
+  } catch (e) { alert("Not sent: " + e.message); }
+}
+function agentRow(r) {
+  const tk = r.e.ticket, cls = r.kind;
+  return h("div", { class: "wrow " + cls, "data-who": r.who },
+    h("div", {}, h("div", {}, cls === "live" ? h("span", { class: "pulse", "aria-hidden": "true" }) : null, h("b", {}, whoName(r.who)), " ", tk ? (ticketById(tk) ? h("a", { class: "btn small tkl", href: "#plan/" + tk }, tk) : h("span", { class: "pill s-todo" }, tk)) : h("span", { class: "muted small" }, "no ticket")),
+      h("div", {}, r.e.what),
+      h("div", { class: "meta2" }, "started " + fmtT(r.started) + " · last report " + hm(r.last) + (cls !== "live" ? " · quiet for " + dur(r.quiet) : "")), sentNote(r.who)),
+    cls === "stopped" ? h("div", { class: "row", style: "gap:6px" }, h("button", { type: "button", class: "btn small", onclick: () => clearRow(r) }, "Clear"))
+      : h("div", { class: "row", style: "gap:6px" }, h("button", { type: "button", class: "btn small", onclick: () => openInstruct("agent:" + r.who, "Redirect " + r.who + ": ") }, "Redirect"), h("button", { type: "button", class: "btn small", onclick: () => askStop(r) }, "Ask to stop")));
+}
+async function clearRow(r) {
+  try { await api("/api/activity/clear", { who: r.who, time: r.e.time }); await load(true); optToast("Cleared.", () => api("/api/activity/clear", { who: r.who, time: r.e.time, undo: true }).then(() => load(true)).catch(e => alert(e.message))); }
+  catch (e) { alert(e.message); }
+}
+function workingPanel() {
+  const rows = agentRows(), live = rows.filter(r => r.kind === "live"), quiet = rows.filter(r => r.kind === "quiet"), stopped = rows.filter(r => r.kind === "stopped");
+  const age = Date.now() - lastOk;
+  const fin = [...(D.activity || [])].filter(a => a.status === "done" && !isMe(a.who)).sort((a, b) => T(b.time) - T(a.time))[0];
+  const res = fin && (D.results || []).find(x => x.stream === fin.who && x.at === fin.time);
+  const group = (id, title, list) => list.length ? h("details", { class: "wgroup", id }, h("summary", {}, `${title} (${list.length})`), h("div", { class: "work" }, list.map(agentRow))) : null;
+  return h("section", { class: "card", id: "working", "aria-label": "Working now" }, h("h3", {}, "Working now", h("span", { class: "pill s-running" }, live.length + " live")),
+    h("div", { class: "meta2", style: "margin:-6px 0 8px" }, "as of " + hm(lastOk) + (age > 12e4 ? " · this data is " + dur(age) + " old" : "")),
+    live.length ? h("div", { class: "work" }, live.map(agentRow))
+      : h("p", { class: "muted", style: "margin:0 0 6px" }, "No agent is running." + (fin ? " Last finished: " + whoName(fin.who) + ", " + hm(T(fin.time)) + ", " + fin.what.slice(0, 60) + " " : ""), res ? h("a", { href: "#results/" + res.id }, "open the result") : null),
+    group("w-quiet", "Quiet", quiet), group("w-stopped", "Probably stopped", stopped));
+}
+function needsPanel() {
+  const qs = decisionModels().filter(m => m.state === "needs" && !m.withdrawn);
+  return h("section", { class: "needs-p", "aria-label": "Needs you" }, h("h3", { class: "ph3" }, "Needs you", h("span", { class: "badge" + (qs.length ? "" : " zero") }, String(qs.length))),
+    qs.length ? [decisionCard(qs[0]), qs.length > 1 ? h("div", { class: "card" }, h("ul", { class: "plain" }, qs.slice(1, 6).map(m => h("li", { class: "row", style: "justify-content:space-between" }, h("span", {}, h("span", { class: "muted small" }, m.id + " "), m.title), h("a", { class: "btn small", href: "#decisions/" + m.id }, "Open"))),
+      qs.length > 6 ? h("li", { class: "muted" }, `+ ${qs.length - 6} more in Decisions`) : null)) : null] : h("p", { class: "muted" }, "No question is waiting for you."));
+}
+const shotSrc = n => "/shots/" + n.split("/").map(encodeURIComponent).join("/");
+function thumbEl(r, big) { return r.shots && r.shots.length ? h("img", { class: "rthumb" + (big ? " big" : ""), src: shotSrc(r.shots[0]), alt: "", loading: "lazy" }) : h("span", { class: "rthumb none" + (big ? " big" : "") }, "No screenshot"); }
+function reviewPanel() {
+  const list = unreviewed().sort((a, b) => T(b.at) - T(a.at));
+  return h("section", { class: "review-p", "aria-label": "To review" }, h("h3", { class: "ph3" }, "To review", h("span", { class: "badge" + (list.length ? "" : " zero") }, String(list.length))),
+    list.length ? h("div", { class: "card rlist" }, list.slice(0, 6).map(r => h("a", { class: "rrow", href: "#results/" + r.id }, thumbEl(r), h("span", { class: "rmain" }, h("b", {}, r.title.slice(0, 90)), h("span", { class: "meta2" }, whoName(r.stream) + (r.ticket ? " · " + r.ticket : "") + " · " + fmtT(T(r.at)))), h("span", { class: "chev", "aria-hidden": "true" }, "›"))),
+      list.length > 6 ? h("a", { class: "rrow more", href: "#results" }, `All ${list.length} to review in Results ›`) : null)
+      : h("p", { class: "muted" }, "Nothing is waiting for a verdict."));
+}
+function sinceGroups() {
+  const since = sinceMs(), acts = (D.activity || []).filter(a => T(a.time) > since && !isMe(a.who));
+  const used = new Set(), take = f => acts.filter(a => !used.has(a) && f(a) && used.add(a));
+  const live = take(a => a.status === "done" && a.link && /^https?:/.test(a.link) && !isLocal(a.link));
+  const failed = take(a => a.status === "failed");
+  const other = take(a => a.status === "done" || a.status === "closed");
+  const dec = decisionModels().filter(m => m.state === "ai" && T(m.at) > since);
+  return { live, dec, failed, other, since };
+}
+function actRow(a) {
+  return h("div", { class: "irow" }, h("span", { class: "what" }, a.what), a.ticket ? h("a", { class: "btn small tkl", href: "#plan/" + a.ticket }, a.ticket) : null, h("span", { class: "meta2" }, whoName(a.who) + " · " + fmtT(T(a.time))), a.link ? linkEl({ label: "Open", url: a.link }) : null);
+}
+function sincePanel() {
+  const g = sinceGroups(), total = g.live.length + g.dec.length + g.failed.length + g.other.length;
+  const grp = (title, c, items, render, more) => items.length ? h("div", { class: "grp" }, h("h4", {}, title, h("span", { class: "pill", style: "--c:" + c }, items.length)), items.slice(0, 4).map(render), items.length > 4 ? h("div", { class: "meta2", style: "padding:4px 0" }, `+ ${items.length - 4} more `, more) : null) : null;
+  return h("section", { class: "card", id: "since", "aria-label": "Since you were here" }, h("div", { class: "row", style: "justify-content:space-between" }, h("h3", { style: "margin:0" }, "Since " + fmtT(g.since)),
+    h("button", { type: "button", class: "btn small", onclick: markAllSeen }, "Mark all seen")), h("div", { style: "height:8px" }),
+    total ? [h("p", { class: "meta2", id: "since-sum", style: "margin:0 0 8px" }, [["Went live", g.live.length], ["Decided for you", g.dec.length], ["Failed", g.failed.length], ["Other finished", g.other.length]].filter(x => x[1]).map(x => x[0] + " " + x[1]).join(" · ")),
+      grp("Went live", "var(--done)", g.live, actRow, h("a", { href: "#results" }, "see Results")),
+      grp("Decided for you", "var(--planned)", g.dec, m => h("div", { class: "irow" }, h("span", { class: "what" }, m.title), h("span", { class: "meta2" }, whoName(m.by) + " chose: " + m.chosen.join("; ")), h("a", { class: "lk", style: "width:auto;padding:0", href: "#decisions/" + m.id }, "Why?")), h("a", { href: "#decisions" }, "see Decisions")),
+      grp("Failed", "var(--blocked)", g.failed, actRow, null), grp("Other finished work", "var(--todo)", g.other, actRow, null)]
+      : h("p", { class: "muted", style: "margin:0" }, "Nothing new since your last visit."));
+}
+function renderOverview() {
+  const v = clear($("#v-overview"));
+  v.append(h("div", { class: "nowgrid" }, h("div", { class: "ga-needs" }, needsPanel()), h("div", { class: "ga-review" }, reviewPanel()), h("div", { class: "ga-working" }, workingPanel()), h("div", { class: "ga-since" }, sincePanel())));
 }
 
-/* ---- overview (stories) ---- */
-function renderOverview() {
-  const v = clear($("#v-overview")), qs = openQs(), P = D.plan;
-  const cnt = s => P.filter(r => r.status === s).length, total = P.length;
-  const order = phaseOrder(), cur = currentPhase(order);
-  v.append(h("div", { class: "row", style: "justify-content:space-between;align-items:flex-start" }, h("div", {}, h("h2", {}, "Overview"), h("p", { class: "lead", style: "margin-bottom:12px" }, `${cnt("Done")} of ${total} tickets done. Current phase: ${cur || "none"}.`)),
-    D.config.new_project ? h("button", { class: "btn primary", type: "button", onclick: openProject }, "+ Open a project") : null));
-  v.append(h("div", { class: "grid ov3", style: "margin-top:0" }, sinceCard(), workingCard()));
-  const stat = (num, lbl, c, extra) => h("div", { class: "card stat " + (c || "") }, h("div", { class: "num", style: c ? "color:var(--c)" : "" }, num), h("div", { class: "lbl" }, lbl), extra);
-  v.append(h("div", { class: "grid stats", style: "margin-top:20px" },
-    stat(qs.length, qs.length === 1 ? "needs you (account or money)" : "need you (account or money)", "", h("div", { style: "margin-top:10px" }, h("button", { class: "btn primary small", type: "button", onclick: () => { state.dfilter = "needs"; go("decisions"); } }, qs.length ? "Answer" : "Decisions"))),
-    stat(cnt("In progress"), "in progress", "s-prog"), stat(cnt("Blocked"), "blocked", "s-blocked"), stat(cnt("To do"), "to do", "s-todo"), stat(cnt("Done"), "done", "s-done")));
-  const prog = P.filter(r => r.status === "In progress"), blocked = P.filter(r => r.status === "Blocked");
-  const tk = h("div", { class: "card" }, h("h3", {}, "Tickets", show("Open board", "tickets")), bar(Object.fromEntries(COLS.map(s => [s, cnt(s)])), total || 1), legend(),
-    h("h4", { style: "margin:16px 0 4px" }, "In progress"),
-    prog.length ? h("ul", { class: "plain" }, prog.slice(0, 5).map(r => h("li", {}, h("span", { class: "muted small" }, r.id + " "), r.step)), prog.length > 5 ? h("li", { class: "muted small" }, `+ ${prog.length - 5} more on the board`) : null) : h("p", { class: "muted small" }, "Nothing in progress."),
-    blocked.length ? [h("h4", { style: "margin:12px 0 4px" }, "Blocked"), h("ul", { class: "plain" }, blocked.slice(0, 3).map(r => h("li", {}, h("span", { class: "muted small" }, r.id + " "), r.step)))] : null);
-  v.append(h("div", { class: "grid ov2" },
-    h("div", { class: "card" }, h("h3", {}, "Platforms", h("button", { class: "btn small", type: "button", onclick: () => go("architecture") }, "See all layers \u203a")), archPlatformsCompact(), h("p", { class: "hint", style: "margin:10px 0 0" }, "Each platform shows its status. Open Architecture for the technology and infrastructure behind it.")), tk));
-  v.append(h("div", { class: "card", style: "margin-top:20px" }, h("h3", {}, "Roadmap", show("Details", "roadmap")), roadmap(order, cur, true)));
-  v.append(h("div", { class: "grid ov3" }, latestResultsCard(), recentDecisionsCard()));
-  const act = [...(D.activity || [])].sort((a, b) => T(b.time) - T(a.time)).slice(0, 5);
-  v.append(h("div", { class: "grid ov3" },
-    qs.length ? h("div", { class: "card" }, h("h3", {}, "Needs you (account or money)", show("Answer", "decisions")),
-      h("ul", { class: "plain" }, qs.slice(0, 4).map(q => h("li", {}, h("span", { class: "muted small" }, q.id + " " + (q.area || "") + ": "), q.question)))) : null,
-    h("div", { class: "card", style: qs.length ? "" : "grid-column:1/-1" }, h("h3", {}, "Latest activity", show("All activity", "activity")), act.length ? h("ul", { class: "plain" }, act.map(actItem)) : h("p", { class: "muted" }, "No agent activity recorded yet."),
-      h("h4", { style: "margin:14px 0 4px" }, "Latest commits"), h("ul", { class: "plain small" }, D.commits.slice(0, 3).map(c => h("li", {}, c))))));
-}
 function actItem(a) {
   return h("li", {}, actPill(a.status), " ", h("span", { class: "muted small" }, `${fmtT(T(a.time))} ${a.who}${a.ticket ? " \u00b7 " + a.ticket : ""}: `), a.link ? linkEl({ label: a.what, url: a.link }) : a.what);
 }
@@ -1115,6 +1275,7 @@ function fillTargets() {
   sel.value = cur;
 }
 function renderInstructions() {
+  clear($("#ins-seg")).append(segBar());
   fillTargets();
   const l = clear($("#ins-list")), ins = D.instructions || [];
   if (!ins.length) { l.append(h("p", { class: "muted" }, "No instructions yet.")); return; }
@@ -1130,43 +1291,142 @@ function renderInstructions() {
   });
 }
 
-/* ---- ticket detail (trace) ---- */
-function openTicket(r) {
-  const d = clear($("#dlg"));
+/* ---- Plan: phase strip, ticket list (the board stays a desktop option), ticket page, Stories ---- */
+const isStoryId = id => /^S-\d+$/.test(id || "");
+const PLAN_SEGS = [["", "Plan"], ["stories", "Stories"]];
+function planSegBar() {
+  return h("div", { class: "chipbar", role: "group", "aria-label": "Part of Plan" }, PLAN_SEGS.map(([k, l]) => h("a", { class: "btn small" + (state.seg === k ? " on" : ""), href: "#plan" + (k ? "/" + k : ""), "aria-current": state.seg === k ? "page" : null }, l + (k === "stories" ? " (" + (D.stories || []).length + ")" : ""))));
+}
+/* a status change gets the same Undo as everything else */
+async function setStatus(r, status, sel) {
+  const prev = r.status;
+  try {
+    await api("/api/ticket", { id: r.id, status });
+    await load(true);
+    optToast(r.id + " is now " + status + ".", () => api("/api/ticket", { id: r.id, status: prev }).then(() => load(true)).catch(e => alert(e.message)));
+  } catch (e) { if (sel) sel.value = prev; alert("Not saved: " + e.message); }
+}
+const statusSelect = r => h("select", { class: "stsel", "aria-label": "Status of " + r.id, onchange: e => setStatus(r, e.target.value, e.target) }, COLS.map(s => h("option", { value: s, selected: s === r.status }, s)));
+
+function phaseStrip(order, cur) {
+  const sel = state.phase === "*" ? "*" : (state.phase || cur);
+  const chip = (p, label, sub, c) => h("button", { type: "button", class: "phchip" + (sel === p ? " sel" : "") + (p === cur ? " cur" : ""), "aria-pressed": String(sel === p), onclick: () => { state.phase = p; renderPlan(); } },
+    h("b", {}, label), h("span", { class: "meta2" }, sub + (p === cur ? " · current" : "")), c ? h("div", { style: "width:100%;min-height:10px" }, bar(c.c, c.total || 1)) : null);
+  return h("div", { class: "phstrip", role: "group", "aria-label": "Phases" }, order.map(p => { const s = phaseStats(p); return chip(p, p, `${s.c.Done}/${s.total} done`, s); }), chip("*", "All phases", D.plan.filter(r => r.status === "Done").length + "/" + D.plan.length + " done", null));
+}
+function ticketRow(r) {
+  return h("div", { class: "trow", id: "item-" + r.id }, statusSelect(r),
+    h("div", { class: "tmain" }, h("a", { class: "tstep", href: "#plan/" + r.id }, h("span", { class: "muted small" }, r.id + " "), r.step), r.note ? h("div", { class: "note" }, r.note) : null),
+    h("span", { class: "meta2" }, r.phase), costBadge(r.id));
+}
+function boardView(rows) {
+  return h("div", { class: "board" }, COLS.map(c => { const items = rows.filter(r => r.status === c);
+    return h("section", { class: "col s-" + SK[c], "aria-label": c }, h("h3", {}, c, h("span", { class: "badge zero" }, items.length)),
+      items.map(r => h("div", { class: "tk" }, h("div", { class: "id" }, r.id + " · " + r.phase, costBadge(r.id)), h("a", { class: "step", href: "#plan/" + r.id }, r.step), r.note ? h("div", { class: "note" }, r.note) : null, statusSelect(r)))); }));
+}
+function newTicketForm(order) {
+  const msg = h("span", { class: "msg", role: "status" }), ph = h("input", { type: "text", id: "n-phase", list: "phases", maxlength: 100 }), st = h("input", { type: "text", id: "n-step", maxlength: 300 }), nt = h("textarea", { id: "n-note", maxlength: 5000, style: "min-height:60px" });
+  return h("details", { class: "card", style: "margin:12px 0" }, h("summary", { style: "cursor:pointer;font-weight:600" }, "Add a ticket"),
+    h("datalist", { id: "phases" }, order.map(p => h("option", { value: p }))), h("label", { class: "f", for: "n-phase" }, "Phase"), ph, h("label", { class: "f", for: "n-step" }, "Step"), st, h("label", { class: "f", for: "n-note" }, "Note"), nt,
+    h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn primary", type: "button", onclick: async () => { try { const r = await api("/api/ticket/new", { phase: ph.value, step: st.value, note: nt.value }); await load(true); optToast("Added " + r.id + "."); } catch (e) { msg.className = "msg err"; msg.textContent = "Not added: " + e.message; } } }, "Add ticket"), msg));
+}
+function renderPlan() {
+  const v = clear($("#v-plan-body"));
+  if (isStoryId(state.id)) { renderStoryPage(v, state.id); return; }
+  if (state.id && ticketById(state.id)) { renderTicketPage(v, ticketById(state.id)); return; }
+  if (state.id) { v.append(h("p", {}, h("a", { class: "btn small", href: "#plan" }, "‹ Plan")), h("p", { class: "muted" }, "There is no ticket or story " + state.id + ".")); return; }
+  const order = phaseOrder(), cur = currentPhase(order);
+  v.append(h("div", { class: "row", style: "justify-content:space-between;align-items:flex-start" }, h("h2", {}, "Plan"), D.plugins && D.plugins.new_project ? h("button", { class: "btn small primary", type: "button", onclick: openProject }, "+ Open a project") : null), planSegBar());
+  if (state.seg === "stories") { renderStories(v); return; }
+  const sel = state.phase === "*" ? "*" : (state.phase || cur), q = (state.q || "").toLowerCase();
+  const rows = D.plan.filter(r => (sel === "*" || r.phase === sel) && (!q || (r.id + " " + r.step + " " + r.note + " " + r.phase).toLowerCase().includes(q)));
+  const open = rows.filter(r => r.status !== "Done"), done = rows.filter(r => r.status === "Done");
+  v.append(phaseStrip(order, cur),
+    h("div", { class: "row", style: "margin:12px 0" }, h("div", { style: "flex:1;min-width:200px" }, h("label", { class: "sr", for: "f-q" }, "Search tickets"), h("input", { type: "search", id: "f-q", placeholder: "Search id, step, note", value: state.q, oninput: e => { state.q = e.target.value; renderPlan(); const i = document.getElementById("f-q"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } })),
+      h("div", { class: "chipbar desk-only", style: "margin:0" }, ["list", "board"].map(k => h("button", { type: "button", class: "btn small" + ((state.planView || "list") === k ? " on" : ""), "aria-pressed": String((state.planView || "list") === k), onclick: () => { state.planView = k; renderPlan(); } }, k === "list" ? "List" : "Board")))),
+    newTicketForm(order),
+    (state.planView === "board" && innerWidth > 760) ? boardView(rows)
+      : h("div", { class: "card tlist" }, open.length ? open.map(ticketRow) : h("p", { class: "muted" }, "Nothing open in this phase."), done.length ? h("details", { class: "donebox" }, h("summary", {}, `Done (${done.length})`), done.map(ticketRow)) : null));
+}
+function renderTicketPage(v, r) {
   const acts = (D.activity || []).filter(a => a.ticket === r.id).sort((a, b) => T(b.time) - T(a.time));
   const idRe = new RegExp("(^|[^A-Za-z0-9_-])" + r.id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^A-Za-z0-9_-]|$)");
-  const decs = (D.questions || []).filter(q => idRe.test(JSON.stringify([q.question, q.context, q.decision, q.answer])));
+  const decs = decisionModels().filter(m => idRe.test(JSON.stringify([m.title, m.context, m.raw.decision, m.raw.answer])));
   const ins = (D.instructions || []).filter(x => x.target === "ticket:" + r.id);
+  const results = (D.results || []).filter(x => x.ticket === r.id), links = ticketResults(r);
+  const stories = (D.stories || []).filter(s => (s.tickets || []).includes(r.id));
   const commits = h("ul", { class: "plain small" }, h("li", { class: "muted" }, "Loading..."));
   fetch("/api/trace?ticket=" + encodeURIComponent(r.id)).then(x => x.json()).then(j => { clear(commits); (j.commits || []).forEach(c => commits.append(h("li", {}, h("code", {}, c.slice(0, 7)), " " + c.slice(8)))); if (!(j.commits || []).length) commits.append(h("li", { class: "muted" }, "No commit mentions " + r.id + ".")); }).catch(() => { clear(commits).append(h("li", { class: "muted" }, "Commits unavailable (offline).")); });
-  const sec = (title, kids) => h("div", {}, h("h4", { style: "margin:14px 0 4px" }, title), kids);
-  const x = ticketResults(r);
-  d.classList.remove("big"); app(d, h("div", { class: "row" }, h("h3", { id: "dlg-title", style: "flex:1" }, r.id + ": " + r.step), h("button", { class: "btn small", type: "button", onclick: () => d.close() }, "Close")),
-    h("p", { class: "muted", style: "margin:6px 0" }, "Phase: " + r.phase + " "), h("p", { style: "margin:0 0 8px" }, statusPill(r.status), " ", reviewState(r.id)), h("p", { style: "white-space:pre-wrap;margin:0" }, r.note || "No note."),
-    sec("Review", reviewControls(r.id)),
-    costSection(r.id),
-    x.length ? sec("Results", h("div", { class: "res", style: "flex-direction:column" }, x.map(y => linkEl(y)))) : null,
-    sec("Activity", acts.length ? h("ul", { class: "plain small" }, acts.map(actItem)) : h("p", { class: "muted small", style: "margin:0" }, "No activity logged for this ticket.")),
-    sec("Commits", commits),
-    decs.length ? sec("Decisions mentioning it", h("ul", { class: "plain small" }, decs.map(q => h("li", {}, h("a", { href: "#decisions", onclick: () => d.close() }, q.id), " " + q.question)))) : null,
-    ins.length ? sec("Instructions about it", h("ul", { class: "plain small" }, ins.map(q => h("li", {}, q.time + ": " + q.text.slice(0, 120))))) : null);
-  d.showModal();
+  const sec = (title, kids) => kids ? h("section", { class: "card nsec" }, h("h3", {}, title), kids) : null;
+  v.append(h("p", {}, h("a", { class: "btn small", href: "#plan" }, "‹ Plan")),
+    h("article", { id: "item-" + r.id }, h("div", { class: "row" }, h("h2", { style: "flex:1" }, r.id + ": " + r.step), h("button", { type: "button", class: "btn small", onclick: () => openInstruct() }, "Instruct about this")),
+      h("div", { class: "row", style: "margin:4px 0 10px" }, h("span", { class: "muted" }, "Phase: " + r.phase), statusSelect(r)), h("p", { style: "white-space:pre-wrap;margin:0 0 6px" }, r.note || "No note."),
+      nodeLinks(r.step + " " + r.note, "Part of the system:"),
+      costSection(r.id) ? h("section", { class: "card nsec" }, costSection(r.id)) : null,
+      sec("Results", results.length || links.length ? [results.length ? h("ul", { class: "plain" }, results.map(x => h("li", {}, h("a", { href: "#results/" + x.id }, x.title.slice(0, 100)), h("span", { class: "meta2" }, " · " + fmtD(T(x.at)) + " · " + (x.verdict ? x.verdict.verdict : "to review") + " · " + x.id)))) : null, links.length ? h("div", { class: "res" }, links.map(y => linkEl(y))) : null] : null),
+      sec("Activity", acts.length ? h("ul", { class: "plain small" }, acts.map(actItem)) : h("p", { class: "muted small", style: "margin:0" }, "No activity logged for this ticket.")),
+      sec("Decisions that mention it", decs.length ? h("ul", { class: "plain small" }, decs.map(m => h("li", {}, h("a", { href: "#decisions/" + m.id }, m.id), " " + m.title))) : null),
+      sec("Instructions about it", ins.length ? h("ul", { class: "plain small" }, ins.map(q => h("li", {}, h("span", { class: "muted" }, q.id + " " + q.time + ": "), q.text.slice(0, 160), q.read ? " (read " + q.read + ")" : " (not read yet)"))) : null),
+      sec("Stories", stories.length ? h("ul", { class: "plain small" }, stories.map(s => h("li", {}, h("a", { href: "#plan/" + s.id }, s.id), " " + s.want))) : null),
+      sec("Commits", commits)));
+  window.scrollTo(0, 0);
+}
+/* ---- Stories: stories.yml {id, as, want, done_when, steps: [{text, shot, result}], tickets, status, run} ---- */
+const storyPill = s => s.run ? h("span", { class: "pill s-" + (s.run.result === "pass" ? "done" : "blocked"), title: "Last smoke run " + (s.run.at || "") }, "Smoke: " + s.run.result) : h("span", { class: "pill s-todo" }, "Not run");
+function renderStories(v) {
+  const list = D.stories || [];
+  if (!list.length) { v.append(h("p", { class: "muted", id: "no-stories" }, "No stories yet. Add them to the stories file named in the config.")); return; }
+  v.append(h("p", { class: "lead" }, "How a flow is specified, checked and shown: who wants what, done when, and the steps as screenshots."),
+    h("div", { class: "card tlist" }, list.map(s => h("div", { class: "trow", id: "item-" + s.id }, h("span", { class: "pill s-" + ({ working: "done", partial: "paused", planned: "todo" }[s.status] || "todo") }, s.status || "planned"),
+      h("div", { class: "tmain" }, h("a", { class: "tstep", href: "#plan/" + s.id }, h("span", { class: "muted small" }, s.id + " "), "As " + s.as + ", " + s.want), h("div", { class: "note" }, s.done_when || "")), storyPill(s)))));
+}
+function renderStoryPage(v, id) {
+  const s = (D.stories || []).find(x => x.id === id);
+  v.append(h("p", {}, h("a", { class: "btn small", href: "#plan/stories" }, "‹ Stories")));
+  if (!s) { v.append(h("p", { class: "muted" }, "There is no story " + id + ".")); return; }
+  const steps = s.steps || [];
+  v.append(h("article", { id: "item-" + s.id }, h("div", { class: "row" }, h("h2", { style: "flex:1" }, s.id + ": " + s.want), storyPill(s)),
+    h("p", {}, h("b", {}, "As "), s.as + ", I want " + s.want + "."), h("p", {}, h("b", {}, "Done when: "), s.done_when || ""),
+    h("p", { class: "meta2" }, "Status: " + (s.status || "planned") + (s.run ? " · last run " + fmtT(T(s.run.at)) : ""), (s.tickets || []).length ? [" · Tickets: ", (s.tickets || []).map(t => ticketById(t) ? h("a", { class: "btn small tkl", href: "#plan/" + t }, t) : h("span", { class: "pill s-todo" }, t))] : null),
+    h("h3", { style: "margin:16px 0 8px" }, "Steps"),
+    steps.length ? h("ol", { class: "steps" }, steps.map((st, i) => h("li", { class: "step1" },
+      st.shot ? h("button", { type: "button", class: "thumb", "aria-label": "Enlarge the screenshot of step " + (i + 1), onclick: () => enlarge(shotSrc(st.shot), st.text) }, h("img", { src: shotSrc(st.shot), alt: "Step " + (i + 1) + ": " + st.text, loading: "lazy" })) : h("span", { class: "thumb none" }, "No screenshot"),
+      h("div", {}, h("span", { class: "pill s-" + (st.result === "pass" ? "done" : st.result === "fail" ? "blocked" : "todo") }, st.result || "not run"), " ", st.text)))) : h("p", { class: "muted" }, "This story has no steps yet.")));
+  window.scrollTo(0, 0);
+}
+
+/* ---- full history: the append-only event log, with names ---- */
+const EV_LABEL = { answer: "answered", "answer.undo": "undid an answer on", "answer.takeback": "took back the answer on", "option.use": "chose an option on", "option.more": "asked for more like this on", "option.drop": "dropped an option on",
+  "option.other": "sent an idea on", "option.undo": "took back a click on", "option.save": "saved", "option.takeback": "took back the pick on", review: "reviewed", "review.undo": "took back a verdict on", "instruction.add": "wrote instruction",
+  "instruction.status": "changed instruction", "ticket.status": "changed ticket", "ticket.new": "added ticket", "activity.clear": "cleared", "activity.unclear": "brought back", "project.new": "opened project", "message.approve": "approved message", "message.discard": "discarded message", "message.approve-metoo": "approved me-too on" };
+function evPrevNext(e) {
+  const f = x => x == null ? "" : typeof x !== "object" ? String(x) : x.status && x.answer !== undefined ? ((x.answer && ((x.answer.choice || []).join(", ") || x.answer.note)) || x.status) : x.status ? x.status : x.verdict ? x.verdict : x.current ? (x.current.option || "") : x.cleared ? "cleared" : x.title || "";
+  const a = f(e.prev), b = f(e.next);
+  return a || b ? (a || "(nothing)") + " \u2192 " + (b || "(nothing)") : "";
+}
+function historyList(limit) {
+  const ev = [...(D.events || [])].reverse().slice(0, limit || 60);
+  return ev.length ? h("ul", { class: "plain small", id: "histlist" }, ev.map(e => h("li", {}, h("span", { class: "muted" }, fmtT(T(e.at)) + " "), h("b", {}, whoName(e.by)), " " + (EV_LABEL[e.kind] || e.kind) + " ", h("code", {}, e.target),
+    evPrevNext(e) ? h("span", { class: "muted" }, " (" + evPrevNext(e).slice(0, 140) + ")") : null, h("span", { class: "muted small" }, " " + e.id)))) : h("p", { class: "muted" }, "Nothing has been changed from the workbench yet.");
 }
 
 /* ---- activity tab ---- */
 function renderActivity() {
-  const v = clear($("#v-activity")), act = [...(D.activity || [])].sort((a, b) => T(b.time) - T(a.time));
-  v.append(h("h2", {}, "Activity"), h("p", { class: "lead" }, D.config.site_link ? ["Live: ", h("a", { href: D.config.site_link }, D.config.site_label + " (" + D.config.site_link + ")")] : ""),
-    h("div", { class: "grid ov3", style: "margin-top:0" },
-      h("div", { class: "card" }, h("h3", {}, "Agent log"), act.length ? h("ul", { class: "plain" }, act.map(actItem)) : h("p", { class: "muted" }, "Nothing recorded yet. Agents write entries with the logging helper.")),
-      h("div", { class: "card" }, h("h3", {}, "Last commits"), D.commits.length ? h("ul", { class: "plain small" }, D.commits.map(c => h("li", {}, h("code", {}, c.slice(0, 7)), " " + c.slice(7)))) : h("p", { class: "muted" }, "No Git history found."))));
+  const v = clear($("#v-activity")), act = [...(D.activity || [])].sort((a, b) => T(b.time) - T(a.time)).slice(0, 60);
+  v.append(h("details", { class: "card", id: "fullhist", style: "margin-top:24px" }, h("summary", { style: "cursor:pointer;font-weight:600" }, "Full history"),
+    h("div", { class: "grid ov3", style: "margin-top:12px" },
+      h("div", {}, h("h4", { style: "margin:0 0 6px" }, "What was changed here, and by whom"), historyList(60)),
+      h("div", {}, h("h4", { style: "margin:0 0 6px" }, "What the agents reported"), act.length ? h("ul", { class: "plain" }, act.map(actItem)) : h("p", { class: "muted" }, "Nothing recorded yet. Agents write entries with the logging helper."),
+        h("h4", { style: "margin:14px 0 4px" }, "Last commits"), D.commits.length ? h("ul", { class: "plain small" }, D.commits.map(c => h("li", {}, h("code", {}, c.slice(0, 7)), " " + c.slice(7)))) : h("p", { class: "muted" }, "No Git history found.")))));
 }
 
 /* ---- messages from readers (private queue; Approve writes to Git, Discard deletes) ---- */
 const KIND_LBL = { remark: "A remark", wrong: "Something is wrong", build: "Wants to build on this", metoo: "Me too", view: "A view on a problem", buildon: "Wants to build on a proposal", newproblem: "A new problem" };
 function renderMessages() {
   const v = clear($("#v-messages")), ms = [...(D.messages || [])].reverse();
-  v.append(h("h2", {}, "Messages"), h("p", { class: "lead" }, "Sent from the boxes on the site. They wait here, private, until you approve one; Approve saves it in Git (site/messages/) and it shows under its part at the next build. Discard deletes it. No address or device detail is kept."));
+  if (!(D.plugins || {}).messages) return;   /* a plugin: off unless the config names a message queue */
+  v.append(h("h3", { class: "ph3", style: "margin-top:24px" }, "Messages to approve", h("span", { class: "badge" + (ms.length ? "" : " zero") }, String(ms.length))),
+    h("p", { class: "muted small", style: "margin:0 0 10px" }, "Sent from the boxes on the site. They wait here, private, until you approve one; Approve saves it in Git and it shows at the next build. Discard deletes it."));
   if (!ms.length) { v.append(h("p", { class: "muted" }, "No message waiting.")); return; }
   const mt = {}; const mts = {}; ms.forEach(m => { if (m.kind === "metoo") { mt[m.part] = (mt[m.part] || 0) + 1; if (m.simulated) mts[m.part] = (mts[m.part] || 0) + 1; } });
   Object.keys(mt).forEach(part => {
@@ -1185,26 +1445,83 @@ function renderMessages() {
   });
 }
 
-/* ---- orchestration ---- */
-const renderers = { research: renderResearch, overview: renderOverview, results: renderResults, try: renderTry, decisions: renderDecisions, messages: renderMessages, tickets: renderTickets, roadmap: renderRoadmap, architecture: renderArch, activity: renderActivity, instructions: renderInstructions };
-const busy = id => { const a = document.activeElement; return a && a !== document.body && $("#v-" + id).contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName); };
+/* ---- orchestration: only the open area is drawn; a panel that fails says so and the rest keeps working ---- */
+const AREA_VIEWS = { now: ["overview", "messages", "activity"], decisions: ["decisions", "instructions"], results: ["results"], plan: ["plan"], system: ["architecture"] };
+const renderers = { overview: renderOverview, results: renderResults, decisions: renderDecisions, messages: renderMessages, architecture: renderArch, plan: renderPlan, activity: renderActivity, instructions: renderInstructions };
+const busy = id => { const a = document.activeElement; const el = $("#v-" + id); return a && a !== document.body && el && el.contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName); };
 function renderAll(force) {
   renderHeader();
-  for (const id of Object.keys(renderers)) { if (force || !busy(id)) { try { renderers[id](); } catch (e) { console.error(id, e); } } }
+  for (const id of AREA_VIEWS[state.tab] || []) {
+    if (!force && busy(id)) continue;
+    try { renderers[id](); } catch (e) {
+      console.error(id, e);
+      const el = $("#v-" + id); if (el && !el.querySelector(".panelfail")) el.prepend(h("div", { class: "card panelfail", role: "alert" }, "This panel could not be drawn. The rest of the page keeps working."));
+    }
+  }
+  focusItem();
 }
+function parseHash() {
+  const [path, qs] = location.hash.slice(1).split("?"), [area, ...rest] = path.split("/");
+  return { area, id: decodeURIComponent(rest.join("/")), params: new URLSearchParams(qs || "") };
+}
+function resetFilters() { Object.assign(state, { dfilter: "all", rtype: "all", rticket: "", rstream: "", rkind: "", rlimit: 60, shotIdx: 0, rq: "", phase: "", q: "", seg: "" }); }
 function route() {
-  let [name, qs] = location.hash.slice(1).split("?");
-  const prev = state.tab, params = new URLSearchParams(qs || "");
-  if (name === "ask") { name = "decisions"; state.dfilter = "needs"; }
-  if (name === "decisions" && params.get("f")) state.dfilter = params.get("f");
-  state.tab = TABS.some(x => x[0] === name) || name === "doc" ? name : "overview";
+  let r = parseHash();
+  if (OLD[r.area] !== undefined) { history.replaceState(null, "", "#" + OLD[r.area]); r = parseHash(); }
+  if (!AREAS.some(a => a[0] === r.area) && r.area !== "doc") { history.replaceState(null, "", "#now"); r = parseHash(); }
+  const prev = state.tab;
+  if (prev !== r.area) resetFilters();           /* a filter never survives leaving its area */
+  state.tab = r.area; state.id = r.id;
   state.cameFrom = prev !== state.tab || prev === "doc" ? history.length > 1 && prev !== undefined && state.tab === "doc" : state.cameFrom;
-  document.querySelectorAll("section.view").forEach(s => s.classList.toggle("on", s.id === "v-" + state.tab));
-  if (state.tab === "doc") { state.docPath = params.get("path") || ""; renderDoc(); }
-  if (D) { renderHeader(); if (state.tab === "decisions") renderDecisions(); }
+  if (r.area === "decisions" && r.params.get("f")) state.dfilter = r.params.get("f");
+  if (r.area === "plan") { state.seg = r.id === "stories" ? "stories" : ""; if (state.seg) state.id = ""; }
+  if (r.area === "decisions") state.seg = r.id === "instructions" ? "instructions" : ""; if (r.id === "instructions") state.id = "";
+  if (r.area === "results") { state.seg = ["accepted", "sentback", "research", "all"].includes(r.id) ? r.id : ""; if (state.seg) state.id = ""; state.shotIdx = 0; }
+  const sec = { now: "v-now", decisions: "v-decisions-area", results: "v-results", plan: "v-plan", system: "v-system", doc: "v-doc" }[state.tab];
+  document.querySelectorAll("section.view").forEach(x => x.classList.toggle("on", x.id === sec));
+  $("#v-instructions").hidden = !(state.tab === "decisions" && state.seg === "instructions");
+  $("#v-decisions").hidden = state.tab === "decisions" && state.seg === "instructions";
+  if (state.tab === "doc") { state.docPath = r.params.get("path") || ""; renderDoc(); }
+  if (D) renderAll(true);
 }
-window.addEventListener("hashchange", route);
+/* an item address (#decisions/A-021, #plan/t42, #system/p_wiki, #results/R-0412) lands on that item */
+function focusItem() {
+  if (!state.id || state.focused === location.hash) return;
+  const el = document.getElementById("item-" + state.id);
+  if (el) { state.focused = location.hash; el.scrollIntoView({ block: "start" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2500); }
+}
+window.addEventListener("hashchange", () => { state.focused = ""; document.querySelectorAll("dialog[open]").forEach(d => { if (d.id !== "isheet") d.close(); }); route(); });
 window.addEventListener("hashchange", () => requestAnimationFrame(archLines));
+
+/* ---- Instruct: a small sheet on every screen; the target is pre-filled from where you are ---- */
+function instructTarget() {
+  const id = state.id;
+  if (state.tab === "plan" && id && ticketById(id)) return "ticket:" + id;
+  if (state.tab === "system" && id && nodeById(id)) return nodeById(id).layer === "platform" ? "area:" + nodeById(id).name : "node:" + id;
+  if (state.tab === "results" && id) { const r = (D.results || []).find(x => x.id === id); if (r && r.ticket) return "ticket:" + r.ticket; }
+  return "";
+}
+function openInstruct(target, text) {
+  const sel = clear($("#is-target")), agents = [...new Set((D.activity || []).filter(a => a.status === "running" && !a.ended && !a.cleared).map(a => a.who))];
+  sel.append(h("option", { value: "" }, "Everything"), agents.length ? h("optgroup", { label: "An agent" }, agents.map(w => h("option", { value: "agent:" + w }, w))) : null,
+    h("optgroup", { label: "A platform or area" }, archNodes().filter(n => n.layer === "platform").map(n => h("option", { value: "area:" + n.name }, n.name))),
+    h("optgroup", { label: "A ticket" }, D.plan.filter(r => r.status !== "Done").map(r => h("option", { value: "ticket:" + r.id }, r.id + " " + r.step.slice(0, 60)))));
+  const t = target !== undefined ? target : instructTarget();
+  if (t && ![...sel.options].some(o => o.value === t)) sel.append(h("option", { value: t }, t));
+  sel.value = t; $("#is-text").value = text || ""; $("#is-msg").textContent = "";
+  $("#isheet").showModal(); $("#is-text").focus();
+}
+$("#instructbtn").addEventListener("click", () => D && openInstruct());
+$("#is-cancel").addEventListener("click", () => $("#isheet").close());
+$("#is-send").addEventListener("click", async () => {
+  const m = $("#is-msg");
+  try { m.className = "msg"; m.textContent = "Sending..."; await api("/api/instruction", { text: $("#is-text").value, target: $("#is-target").value }); $("#isheet").close(); await load(true); optToast("Sent. Not read yet."); }
+  catch (e) { m.className = "msg err"; m.textContent = e.message + " Your text is kept."; }
+});
+
+/* ---- start ---- */
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+$("#retry").addEventListener("click", () => load(true));
 route(); loadCache(); load(true); setInterval(() => load(false), 30000);
 </script>
 </body>
