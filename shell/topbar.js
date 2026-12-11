@@ -1,4 +1,4 @@
-/* The one OSOS top bar: logo, search, Projects, Problems, Map, theme. Loaded by the shell, the reader pages, the Explorer,
+/* The one OSOS top bar: logo, All parts, search, Projects, Problems, Map, theme. Loaded by the shell, the reader pages, the Explorer,
    the history pages and the 404 page, so the whole site has one header. Plain JS, no dependencies.
    Search: the shell's own items and paper chapters first (with the matched words marked), then every page of the site
    (Pagefind excerpt with the word marked). Enter opens the first result. Where an item exists in the shell, the hit opens there.
@@ -26,7 +26,21 @@
     };
   }
   /* Words of the bar on the Farsi pages. AI draft (claude-sonnet-5-5), not reviewed by a native speaker. */
-  var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', projects: 'پروژه‌ها', problems: 'مسئله‌ها', map: 'نقشه', light: 'روشن', dark: 'تاریک' };
+  var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', projects: 'پروژه‌ها', problems: 'مسئله‌ها', map: 'نقشه', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک' };
+  /* All parts of OSOS: the one list. shell/index.html (#parts) shows the same labels in the same order. */
+  var PARTS = [
+    ['Basics', 'Science, open science, open source, in four short pages', '/en/what-is-science/'],
+    ['Wiki', '96 science topics in plain words', '/en/wiki/'],
+    ['Cases and videos', 'One study told in short parts, with video', '/en/case/'],
+    ['Projects', 'The research projects and their papers', '/en/projects/'],
+    ['Map', 'How ideas, problems and projects connect', '/explore/#/map'],
+    ['Write together', 'The shared editor for papers (invite only for now)', '/edit/'],
+    ['Problems and questions', 'What is open and unsolved. Asking opens soon.', '/en/problems/'],
+    ['Code and history', 'Every file and every change, in Git', '/git/osos/osos'],
+    ['Costs', 'What this has cost so far', '/en/finances/'],
+    ['For programs', 'Text index and MCP for AI tools', '/llms.txt']
+  ];
+  var FAPARTS = { 'Basics': 'مبانی', 'Wiki': 'ویکی', 'Cases and videos': 'پرونده‌ها و ویدیوها', 'Projects': 'پروژه‌ها', 'Map': 'نقشه', 'Write together': 'نوشتن با هم', 'Problems and questions': 'مسئله‌ها و پرسش‌ها', 'Code and history': 'کد و تاریخچه', 'Costs': 'هزینه‌ها', 'For programs': 'برای برنامه‌ها' };
   function W(k, d) { return ROOT === '/fa' ? FAW[k] : d; }
 
   /* ---------- the bar ---------- */
@@ -34,11 +48,21 @@
   var results = el('ul', { 'class': 'ob-results', id: 'ob-results', hidden: 'hidden' });
   var themeBtn = el('button', { 'class': 'ob-btn', type: 'button', 'aria-label': W('theme', 'Switch between light and dark'), id: 'ob-theme', text: W('themeBtn', 'Theme') });
   var brand = el('a', { 'class': 'ob-brand', href: ROOT + '/', id: 'ob-brand', 'aria-label': W('home', 'OSOS, home'), text: 'OSOS' });
-  var projects = el('a', { 'class': 'ob-btn', href: '/en/projects/', id: 'ob-projects', text: W('projects', 'Projects') });
-  var problems = el('a', { 'class': 'ob-btn', href: '/en/problems/', id: 'ob-problems', text: W('problems', 'Problems') });
-  var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand,
+  var partsBtn = el('button', { 'class': 'ob-btn ob-partsbtn', type: 'button', id: 'ob-parts', 'aria-expanded': 'false', 'aria-controls': 'ob-partspanel', text: W('parts', 'All parts') });
+  var panel = el('ul', { 'class': 'ob-partspanel', id: 'ob-partspanel', hidden: 'hidden' });
+  PARTS.forEach(function (p) {
+    var a = el('a', { href: p[2] }, [el('strong', { text: ROOT === '/fa' ? FAPARTS[p[0]] : p[0] })]);
+    if (ROOT !== '/fa') a.appendChild(el('span', { text: p[1] }));
+    panel.appendChild(el('li', {}, [a]));
+  });
+  var partsWrap = el('div', { 'class': 'ob-parts' }, [partsBtn, panel]);
+  function setParts(open) { panel.hidden = !open; partsBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  partsBtn.onclick = function () { setParts(panel.hidden); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { setParts(false); partsBtn.focus(); } });
+  document.addEventListener('click', function (e) { if (!panel.hidden && !(e.target.closest && e.target.closest('.ob-parts'))) setParts(false); });
+  var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand, partsWrap,
     el('div', { 'class': 'ob-search', role: 'search' }, [input, results]),
-    projects, problems, el('a', { 'class': 'ob-btn', href: '/explore/#/map', text: W('map', 'Map') }), themeBtn]);
+    el('a', { 'class': 'ob-btn ob-wide', href: '/en/projects/', id: 'ob-projects', text: W('projects', 'Projects') }), el('a', { 'class': 'ob-btn ob-wide', href: '/en/problems/', id: 'ob-problems', text: W('problems', 'Problems') }), el('a', { 'class': 'ob-btn ob-wide', href: '/explore/#/map', text: W('map', 'Map') }), themeBtn]);
   function put() { document.body.insertBefore(bar, document.body.firstChild); }
   if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
 

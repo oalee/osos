@@ -58,7 +58,8 @@ nav.bottombar{display:none}
   nav.tabs{display:none}
   .sheet{margin:0;top:auto;bottom:0;left:0;width:100%;max-width:100%;border-radius:14px 14px 0 0}
   nav.bottombar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
-  nav.bottombar a{flex:1;justify-content:center;padding:14px 2px;border-bottom:0;border-top:3px solid transparent;font-size:.8125rem;min-height:48px}
+  nav.bottombar{overflow-x:auto}
+  nav.bottombar a{flex:1 0 auto;justify-content:center;padding:14px 10px;border-bottom:0;border-top:3px solid transparent;font-size:.8125rem;min-height:48px}
   nav.bottombar a[aria-current=page]{color:var(--text);border-top-color:var(--accent)}
   main{padding-bottom:84px}
   #refreshed{display:none}
@@ -388,6 +389,7 @@ details.mp .body{padding:0 12px 12px}
     </div>
     <div id="ins-list"></div>
   </section></section>
+  <section class="view" id="v-try" aria-label="Try &amp; compare"></section>
   <section class="view" id="v-plan" aria-label="Plan"><div id="v-plan-body"></div></section>
   <section class="view" id="v-system" aria-label="System"><div id="v-architecture"></div></section>
   <section class="view" id="v-results" aria-label="Results"></section>
@@ -438,7 +440,7 @@ const clear = e => { while (e.firstChild) e.removeChild(e.firstChild); return e;
 
 let D = null, lastKey = "";
 const state = { rstream: "", rkind: "", rlimit: 60, shotIdx: 0, rticket: "", rq: "", dfilter: "all", docq: "", docPath: "", cameFrom: false, tab: "now", seg: "", id: "", focused: "", openItem: "", archSel: null, editing: new Set(), drafts: {}, phase: "", q: "" };
-const AREAS = [["now","Now"],["decisions","Decisions"],["results","Results"],["plan","Plan"],["system","System"]];
+const AREAS = [["now","Now"],["decisions","Decisions"],["try","Try & compare"],["results","Results"],["plan","Plan"],["system","System"]];
 const SK = { "To do":"todo", "In progress":"prog", "Paused":"paused", "Blocked":"blocked", "Done":"done" };
 const COLS = ["To do","In progress","Paused","Blocked","Done"];
 
@@ -521,7 +523,7 @@ const legend = () => h("div", { class: "legend" }, COLS.map(s => h("span", { cla
 const statusPill = s => h("span", { class: "pill s-" + SK[s] }, s);
 function show(label, id) { return h("button", { class: "btn small", type: "button", onclick: () => go(id) }, label); }
 /* old addresses keep working: they redirect to the five areas */
-const OLD = { overview: "now", activity: "now", messages: "now", ask: "decisions?f=needs", try: "decisions", instructions: "decisions/instructions", research: "results/research", tickets: "plan", roadmap: "plan", architecture: "system" };
+const OLD = { overview: "now", activity: "now", messages: "now", ask: "decisions?f=needs", instructions: "decisions/instructions", research: "results/research", tickets: "plan", roadmap: "plan", architecture: "system" };
 function go(tab) { location.hash = "#" + (OLD[tab] !== undefined ? OLD[tab] : tab); }
 
 /* ---- links, results, markdown ---- */
@@ -832,6 +834,52 @@ function renderArch() {
   requestAnimationFrame(archLines);
 }
 
+const BY = { agent: "the agent", fable: "Fable", author: "you" };
+function optState(item, o) {
+  const fb = (item.feedback || []).filter(f => f.option === o.id && !f.undone && f.action !== "undo");
+  return fb.length ? fb[fb.length - 1].action : null;
+}
+const OPT_DONE = { use: "Now in use", more: "Asked for more like this", drop: "Dropped", other: "Idea sent", undo: "Taken back" };
+async function sendOpt(body) {
+  try {
+    await api("/api/option", body); document.activeElement && document.activeElement.blur(); await load(true);
+    if (body.action !== "other") optToast(OPT_DONE[body.action] || "Saved", body.action === "undo" ? null : () => sendOpt({ item: body.item, option: body.option, action: "undo" }));
+  } catch (e) { alert(e.message); }
+}
+function tile(item, o) {
+  const inUse = item.current && item.current.option === o.id, st = optState(item, o), dropped = st === "drop" && !inUse;
+  const shot = o.shot || o.screenshot, src = shot ? shotSrc(shot) : null;
+  const badge = inUse ? h("span", { class: "inuse" }, "In use \u2014 picked by " + (BY[item.current.by] || item.current.by)) : null;
+  const thumb = src ? h("button", { type: "button", class: "thumb", "aria-label": "Enlarge screenshot of " + o.name, onclick: () => enlarge(src, o.name) }, h("img", { src, alt: "Screenshot of " + o.name, loading: "lazy" }), badge)
+    : h("div", { class: "thumb none s-" + (o.state === "building" ? "prog" : "todo") }, h("span", { style: "font-size:1.5rem" }, o.state === "building" ? "Being built" : o.url ? "No screenshot yet" : "Not built yet"), badge);
+  const btn = (label, action) => h("button", { type: "button", class: "btn small" + (st === action ? " on" : ""), "aria-pressed": String(st === action), onclick: () => sendOpt({ item: item.id, option: o.id, action: st === action ? "undo" : action }), title: st === action ? "Click again to take it back" : "" }, label);
+  const fbTxt = { use: "You chose this", more: "You asked for more like this", drop: "You dropped this" }[st];
+  return h("article", { class: "tile" + (inUse ? " use" : "") + (dropped ? " dropped" : "") },
+    thumb,
+    h("div", { class: "tbody" }, h("div", { class: "row", style: "justify-content:space-between;gap:8px" }, h("h4", {}, o.name), h("span", { class: "pill s-" + (["built", "ready", "picked"].includes(o.state) ? "done" : o.state === "building" ? "prog" : "todo") }, o.state)),
+      h("p", { class: "muted small", style: "margin:0" }, o.summary),
+      (o.pros || []).length || (o.cons || []).length ? h("ul", { class: "pc" }, (o.pros || []).map(x => h("li", { class: "pro" }, x)), (o.cons || []).map(x => h("li", { class: "con" }, x))) : null,
+      (o.reason || o.why || o.sources) ? h("details", { class: "why" }, h("summary", {}, "Why?"), h("p", { style: "margin:6px 0;font-size:.8125rem" }, o.reason || o.why || ""), o.sources ? h("ul", { class: "plain small" }, [].concat(o.sources).map(x => h("li", {}, /^(https?:|doc:|docs\/)/.test(x) ? linkEl({ label: x, url: x }) : x))) : null) : null,
+      fbTxt ? h("div", { class: "fb" }, fbTxt) : null,
+      h("div", { class: "acts" }, o.url ? h("a", { class: "btn small", href: o.url, target: "_blank", rel: "noopener" }, "Try it \u2197") : null,
+        (inUse && item.current.by === "author" ? h("button", { type: "button", class: "btn small", title: "Go back to what was in use before", onclick: () => sendOpt({ item: item.id, option: o.id, action: "undo" }) }, "Undo pick")
+          : h("button", { type: "button", class: "btn small primary", disabled: inUse, onclick: () => sendOpt({ item: item.id, option: o.id, action: "use" }) }, inUse ? "In use" : "Use this")), btn("More like this", "more"), btn("Drop", "drop"))));
+}
+function tryItem(item) {
+  const ta = h("textarea", { id: "oth-" + item.id, maxlength: 5000, placeholder: "Another idea? Write it here.", "aria-label": "Other idea for " + item.title, value: state.drafts["o" + item.id] || "", oninput: e => state.drafts["o" + item.id] = e.target.value });
+  return h("section", { class: "card item", "aria-label": item.title }, h("div", { class: "row", style: "justify-content:space-between" }, h("div", {}, h("div", { class: "muted small" }, item.area || ""), h("h3", {}, item.title)), h("span", { class: "pill s-" + (item.status === "picked" ? "done" : item.status === "dropped" ? "todo" : "prog") }, item.status)),
+    h("p", { class: "goal" }, item.goal), h("p", { class: "small", style: "margin:-8px 0 12px" }, h("a", { href: "#decisions/" + item.id }, "Open as decision \u203a")), h("div", { class: "tiles" }, (item.options || []).map(o => tile(item, o))),
+    h("div", { class: "other" }, ta, h("button", { class: "btn", type: "button", onclick: () => { const note = ta.value; sendOpt({ item: item.id, action: "other", note }).then(() => { state.drafts["o" + item.id] = ""; }); } }, "Send idea")));
+}
+function renderTry() {
+  const v = clear($("#v-try")), items = D.options || [], nres = (D.results || []).filter(r => r.kind === "comparison").length;
+  const live = items.filter(i => i.status === "exploring"), picked = items.filter(i => i.status === "picked"), dropped = items.filter(i => i.status === "dropped"), rest = items.filter(i => !["exploring", "picked", "dropped"].includes(i.status));
+  v.append(h("h2", {}, "Try & compare"), h("p", { class: "lead" }, "Options to look at side by side, with screenshots. Open each with \u2018Try it\u2019 first. Every click can be taken back."),
+    h("p", { class: "small" }, h("a", { href: "#results/research" }, "Research and comparisons (" + (nres || (D.docs || []).length) + ") \u203a"), " \u00b7 ", h("a", { href: "https://ososcience.duckdns.org/en/explorations/", target: "_blank", rel: "noopener" }, "What we tried, public log \u2197")));
+  if (!items.length) v.append(h("p", { class: "muted" }, "No items yet."));
+  [...live, ...rest, ...picked].forEach(i => v.append(tryItem(i)));
+  if (dropped.length) v.append(h("details", { class: "card" }, h("summary", {}, "Dropped (" + dropped.length + ")"), dropped.map(tryItem)));
+}
 const byName = w => (isMe(w) ? "you" : whoName(w));
 function optToast(msg, undo) {
   let t = document.getElementById("opttoast"); if (t) t.remove();
@@ -1235,7 +1283,8 @@ function workingPanel() {
 }
 function needsPanel() {
   const qs = decisionModels().filter(m => m.state === "needs" && !m.withdrawn);
-  return h("section", { class: "needs-p", "aria-label": "Needs you" }, h("h3", { class: "ph3" }, "Needs you", h("span", { class: "badge" + (qs.length ? "" : " zero") }, String(qs.length))),
+  const opts = D.options || [], tryRow = h("p", { class: "small", style: "margin:8px 0 0" }, h("a", { href: "#try" }, "Try & compare: " + opts.filter(i => i.status === "exploring").length + " being explored, " + opts.length + " in all \u203a"));
+  return h("section", { class: "needs-p", "aria-label": "Needs you" }, h("h3", { class: "ph3" }, "Needs you", h("span", { class: "badge" + (qs.length ? "" : " zero") }, String(qs.length))), tryRow,
     qs.length ? [decisionCard(qs[0]), qs.length > 1 ? h("div", { class: "card" }, h("ul", { class: "plain" }, qs.slice(1, 6).map(m => h("li", { class: "row", style: "justify-content:space-between" }, h("span", {}, h("span", { class: "muted small" }, m.id + " "), m.title), h("a", { class: "btn small", href: "#decisions/" + m.id }, "Open"))),
       qs.length > 6 ? h("li", { class: "muted" }, `+ ${qs.length - 6} more in Decisions`) : null)) : null] : h("p", { class: "muted" }, "No question is waiting for you."));
 }
@@ -1474,8 +1523,8 @@ function renderMessages() {
 }
 
 /* ---- orchestration: only the open area is drawn; a panel that fails says so and the rest keeps working ---- */
-const AREA_VIEWS = { now: ["overview", "messages", "activity"], decisions: ["decisions", "instructions"], results: ["results"], plan: ["plan"], system: ["architecture"] };
-const renderers = { overview: renderOverview, results: renderResults, decisions: renderDecisions, messages: renderMessages, architecture: renderArch, plan: renderPlan, activity: renderActivity, instructions: renderInstructions };
+const AREA_VIEWS = { now: ["overview", "messages", "activity"], decisions: ["decisions", "instructions"], try: ["try"], results: ["results"], plan: ["plan"], system: ["architecture"] };
+const renderers = { overview: renderOverview, results: renderResults, decisions: renderDecisions, try: renderTry, messages: renderMessages, architecture: renderArch, plan: renderPlan, activity: renderActivity, instructions: renderInstructions };
 const busy = id => { const a = document.activeElement; const el = $("#v-" + id); return a && a !== document.body && el && el.contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName); };
 function renderAll(force) {
   renderHeader();
@@ -1504,8 +1553,9 @@ function route() {
   if (r.area === "decisions" && r.params.get("f")) state.dfilter = r.params.get("f");
   if (r.area === "plan") { state.seg = r.id === "stories" ? "stories" : ""; if (state.seg) state.id = ""; }
   if (r.area === "decisions") state.seg = r.id === "instructions" ? "instructions" : ""; if (r.id === "instructions") state.id = "";
+  if (r.area === "try") state.seg = "";
   if (r.area === "results") { state.seg = ["accepted", "sentback", "research", "all"].includes(r.id) ? r.id : ""; if (state.seg) state.id = ""; state.shotIdx = 0; }
-  const sec = { now: "v-now", decisions: "v-decisions-area", results: "v-results", plan: "v-plan", system: "v-system", doc: "v-doc" }[state.tab];
+  const sec = { now: "v-now", decisions: "v-decisions-area", try: "v-try", results: "v-results", plan: "v-plan", system: "v-system", doc: "v-doc" }[state.tab];
   document.querySelectorAll("section.view").forEach(x => x.classList.toggle("on", x.id === sec));
   $("#v-instructions").hidden = !(state.tab === "decisions" && state.seg === "instructions");
   $("#v-decisions").hidden = state.tab === "decisions" && state.seg === "instructions";
