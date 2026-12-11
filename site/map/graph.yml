@@ -79,6 +79,7 @@ records:
   - {id: Q-019, scope: osos, kind: question, audience: general, status: open, title: "Moshkelat P3: how is discussion kept from manipulation with no central moderator to trust?"}
   - {id: Q-020, scope: osos, kind: question, audience: general, status: open, title: "Moshkelat P4: how can anonymous experts be trusted?"}
   - {id: Q-021, scope: osos, kind: question, audience: general, status: open, title: "Moshkelat P5: how can projects be funded from or into a sanctioned or censored country?"}
+  - {id: Q-022, scope: osos, kind: question, audience: general, status: open, title: "Start with the thesis (science) or with digital democracy, or lean on both?"}
   - {id: P-004, scope: osos, kind: issue, audience: feature, status: open, title: "Level-tab explainers and the Learn view are bad UX"}
   - {id: P-005, scope: osos, kind: issue, audience: feature, status: open, title: "Explanations need narrated video"}
   - {id: P-006, scope: osos, kind: issue, audience: feature, status: open, title: "The sidebar project list does not make sense"}
@@ -186,6 +187,8 @@ links:
   - {from: osos/I-002, type: relates-to, to: osos/D-020}
   - {from: osos/I-003, type: depends-on, to: osos/Q-013}
   - {from: osos/I-004, type: depends-on, to: osos/Q-009}
+  - {from: osos/Q-022, type: relates-to, to: osos/I-015}
+  - {from: osos/Q-022, type: relates-to, to: osos/I-021}
   - {from: osos/I-021, type: relates-to, to: osos/I-015}
   - {from: osos/I-021, type: relates-to, to: osos/I-008}
   - {from: osos/I-021, type: relates-to, to: osos/I-012}
