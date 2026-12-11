@@ -96,13 +96,24 @@ def feature_stages():
     d = load("site/map/features.yml")
     if not d:
         return {}
-    rows = d if isinstance(d, list) else next((v for v in d.values() if isinstance(v, list) and v and isinstance(v[0], dict)), [])
+    rows = d if isinstance(d, list) else d.get("features") if isinstance(d.get("features"), list) else []
     out = {}
     for r in rows:
         st = FEATURE_WORDS.get(str(r.get("status") or "").strip().lower())
-        if r.get("id") and st:
-            out[str(r["id"])] = st
+        for k in (r.get("id"), r.get("was")):                    # F-008 and its old name F8 both work
+            if k and st:
+                out[str(k)] = st
     return out
+
+
+def flow_steps():
+    """how the steps of the user flows in site/map/stories.yml stand today (yes | part | no | untested), when the file exists"""
+    c = {}
+    for fl in (load("site/map/stories.yml", {}) or {}).get("flows") or []:
+        for st in fl.get("steps") or []:
+            w = {True: "yes", False: "no"}.get(st.get("works"), str(st.get("works")))
+            c[w] = c.get(w, 0) + 1
+    return c
 
 
 def backup_status():
@@ -194,10 +205,12 @@ def score(dist=None, today=None):
     for n in needs:
         stage, src = n["stage"], "vision.yml"
         found = [fstage[f] for f in n.get("feature") or [] if f in fstage]
-        if found:
-            best = max(found, key=ORDER.index)
-            if not (best == "built" and stage == "preview"):   # features.yml cannot say "live"; vision.yml keeps "preview only"
+        if found:                                                # two keys: the lower of vision.yml and features.yml counts
+            best = max(found, key=ORDER.index)                   # (several features are alternatives: the best of them)
+            if ORDER.index(best) < ORDER.index(stage):
                 stage, src = best, "features.yml"
+            else:
+                src = "vision.yml and features.yml"
         note = None
         if dist and n.get("where") and stage in ("built", "preview") and not os.path.exists(os.path.join(dist, n["where"])):
             stage, note = "partial", f"{n['where']} is missing from the build"
@@ -248,6 +261,7 @@ def score(dist=None, today=None):
         "overall": overall, "real_people": len(set().union(*used.values())) if used else 0,
         "needs_total": len(out_needs), "needs_used_by_a_person": sum(1 for n in out_needs if n["people"]), "needs_by_stage": stages,
         "highest_score_without_any_user": ceiling, "build_checked": bool(dist),
+        "flow_steps": flow_steps(),
         "infrastructures": infras, "schools": out_schools, "needs": out_needs,
         "gaps": [dict(g, adds=round(g["adds"], 1)) for g in sorted(gaps.values(), key=lambda g: -g["adds"])],
         "usage_rows_refused": refused,

@@ -7,7 +7,8 @@
 #
 # A need has: id; text; infrastructure (an id in site/map/infrastructures.yml); schools (topic ids of the five schools);
 #   stage (idea | planned | partial | preview | built), the state today for a person who is not the author;
-#   feature (optional: ids in site/map/features.yml or docs/FEATURES.md; when features.yml carries that id, its status wins);
+#   feature (optional: ids in site/map/features.yml, old names F1.. accepted; alternatives, the best of them is taken; the need's
+#   stage is then the LOWER of this file and features.yml, so raising a stage takes a change in both files);
 #   where (optional: a path of the built site; a need said to be built whose path is missing from the build counts as partial).
 # Real use comes only from site/map/usage.yml. Nothing in this file can say that a person used something.
 version: 1
