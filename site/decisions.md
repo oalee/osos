@@ -1129,6 +1129,29 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Pages affected: [levels of depth](projects/levels-of-depth/levels-of-depth.md), the landing page
   - Supersedes or revisits: narrows the video part of the depth ladder; ideas [I-017](#i-017) to [I-020](#i-020) are saved for later
 
+(d-026)=
+### D-026 · Decision · accepted (2026-12-11)
+
+**Video length follows content, in learner-controlled segments, judged by a real-people understanding test; 75 s is a hypothesis**
+
+`osos/D-026` · audience: general · A video is as long as its content needs. It is cut into short segments that the learner starts, stops and repeats herself. Whether a video works is decided by a test in which real people show they understood, not by its length. The 75 seconds planned for the layman explanation is a hypothesis to test, not a rule.
+
+- **Claim:** No fixed length (30 s, 75 s or any other) is set for OSOS videos. The evidence we checked on 2026-12-11 does not support a length rule; it supports segments under the learner's control and questions between them.
+- **Options:** a fixed short length for every video; length by content with learner-controlled segments, judged by an understanding test; no rule.
+- **Reasons** (sources as checked in `dev/handoff/evidence-check-2026-12-11.md`; abstracts, not full texts):
+  - Shorter videos held attention longer in four edX courses, measured by watch time and attempts at the questions after the video. This is attention, not learning (Guo, Kim and Rubin, 2014, https://doi.org/10.1145/2556325.2566239).
+  - New information passes through a working memory that is limited in capacity and duration, which is a reason to give content in parts, not a reason for a given number of seconds (Sweller, van Merriënboer and Paas, 2019, https://doi.org/10.1007/s10648-019-09465-5).
+  - Lessons broken into segments that the learner paces helped; this is a commentary on a special issue, not one experiment (Fiorella and Mayer, 2018, https://doi.org/10.1016/j.chb.2018.07.015).
+  - Memory tests placed between the segments of an online lecture lowered mind-wandering and improved learning, in two experiments with students (Szpunar, Khan and Schacter, 2013, https://doi.org/10.1073/pnas.1221764110).
+  - Across 105 randomised trials with university students, video gave a small gain when it replaced other teaching (g = 0.28) and a large one when added to it (g = 0.80); the authors note possible publication bias. The review supports video as such and says nothing that fixes a length (Noetel et al., 2021, https://doi.org/10.3102/0034654321990713).
+- **Limits:** mostly university students in Western countries; the studies used lectures and courses, not 30 to 75 second explainers; no person outside the project has watched an OSOS video yet, so this decision is itself untested.
+- **How decided:** proposed by the product lead (claude-fable-5-2, AI) from the evidence check and the critique of 2026-12-11 (`docs/CRITIQUE-2026-12-11.md`, section 1), on the author's instruction of 2026-12-11 to record it. Not reviewed by a person beyond that instruction.
+- **Status history:**
+  - 2026-12-11 accepted (recorded on the author's instruction)
+- **Links:**
+  - Pages affected: [video explanations](projects/video-explanations/video-explanations.md), [levels of depth](projects/levels-of-depth/levels-of-depth.md), the landing page
+  - Supersedes or revisits: refines [D-025](#d-025) (two video levels); replaces "about 75 s" in `docs/PLAN-2026-12-11-VIDEO-QUALITY.md` as a target with a hypothesis; the test is item 2 of the critique's next two weeks
+
 (project-osos-engineering)=
 ## OSOS engineering
 

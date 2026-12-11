@@ -1,0 +1,9 @@
+# Ledger for project "knowledge-tree-education-open-science". Edit by hand; tools/finances.py validates it and writes api/finances.json.
+# One line per cost per month. amount: null means "not given yet" (never guess). kind: subscription | server | hours | other.
+# Hours are NOT written here: tools/finances.py estimates them from Git history into knowledge-tree-education-open-science.hours.yml.
+# Funding (who has committed what, what is sought) is in the proposal's front matter; this file keeps real costs only.
+project: knowledge-tree-education-open-science
+title: "Knowledge tree: education science and open science"   # must equal the project title in site/map/graph.yml
+page: knowledge-tree-education-open-science
+entries:
+  - {date: "2026-12-11", kind: other, item: "No cost recorded yet for this project beyond the shared subscription (counted once for the platform); the author pays with his time and money", amount: null, currency: null, period: month, source: "not given yet; the author states real costs", estimate: false, paid_by: [{payer: "the author", share: 1}]}

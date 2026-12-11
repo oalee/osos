@@ -1,0 +1,71 @@
+# Deliverables of this project: the source of truth (docs/PLAN-2026-12-11-DELIVERABLES.md).
+# The table on the project page is generated from this file by tools/deliverables.py render; do not edit it by hand.
+# 'approved' is written only by the dashboard for a person, together with a deliverable.approve event.
+- id: D1
+  title: "Topic list and data model for the two fields"
+  criterion: "A list of the topics of education science and open science that this part and Phase 1 would cover, each with its broader topic; and a written data model (topic, claim, source, prerequisite link, historical link, with the statuses proposed, accepted, rejected) with one worked example, stored in the existing map and wiki with no new system"
+  due: null
+  glance: null
+  meets:
+  - ref: requirement/democratic-open-science
+    part: "the structure that lets a reader find a topic and what comes before it"
+  test: {open: null, steps: [], minutes: null}
+  status: planned
+  status_note: "Not started"
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D2
+  title: "Five topic pages in two versions from checked sources"
+  criterion: "Five pages (open science and its five schools; multimedia learning; cognitive load; segmenting and the testing effect; video in learning), each with a plain and an expert version on one page; every claim in the expert version names its source and carries a check verdict (confirmed, adjusted, cannot be checked) and what was read; no claim rests on recall alone; every page is labelled as an AI draft with who checked what"
+  due: null
+  glance: null
+  meets:
+  - ref: requirement/democratic-open-science
+    part: "explanations at two levels whose claims can be checked"
+  test: {open: null, steps: [], minutes: null}
+  status: planned
+  status_note: "Not started"
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D3
+  title: "Prerequisite links among the five topics"
+  criterion: "Every pair of the five topics has been considered; each proposed 'you need this first' link is recorded with who proposed it and is accepted or rejected with a one-line reason; the plain version of each page lists its accepted prerequisites; the links show on the map"
+  due: null
+  glance: null
+  meets:
+  - ref: requirement/democratic-open-science
+    part: "what to read first"
+  test: {open: null, steps: [], minutes: null}
+  status: planned
+  status_note: "Not started"
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D4
+  title: "A check with two real readers"
+  criterion: "Two people who are not the author and did not write the pages each read at least two plain versions on their own phone, unhelped, and then say in their own words what each topic is about and answer four questions written beforehand; the result is published per topic, failures included; at least one change to the pages or the method is recorded from what they said, or a written reason why none was needed"
+  due: null
+  glance: null
+  meets:
+  - ref: requirement/democratic-open-science
+    part: "a published check that people understand"
+  test: {open: null, steps: [], minutes: null}
+  status: planned
+  status_note: "Not started"
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []

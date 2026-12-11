@@ -120,6 +120,12 @@ project:
         - title: "Levels of depth: from 30 seconds to the paper"
           hidden: true
           file: projects/levels-of-depth/levels-of-depth.md
+        - title: "Human knowledge tree"
+          hidden: true
+          file: projects/human-knowledge-tree/human-knowledge-tree.md
+        - title: "Knowledge tree: education science and open science"
+          hidden: true
+          file: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
         - title: "Proposals"
           hidden: true
           children:

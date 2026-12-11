@@ -1,0 +1,9 @@
+# Ledger for project "human-knowledge-tree". Edit by hand; tools/finances.py validates it and writes api/finances.json.
+# One line per cost per month. amount: null means "not given yet" (never guess). kind: subscription | server | hours | other.
+# Hours are NOT written here: tools/finances.py estimates them from Git history into human-knowledge-tree.hours.yml.
+# Funding (who has committed what, what is sought) is in the proposal's front matter; this file keeps real costs only.
+project: human-knowledge-tree
+title: "Human knowledge tree"   # must equal the project title in site/map/graph.yml
+page: human-knowledge-tree
+entries:
+  - {date: "2026-12-11", kind: other, item: "Paused: no cost recorded for this project itself. The cost so far is the author's time on the proposal, estimated from Git history; planned costs per phase are in the proposal, section 8, and are not entries here", amount: null, currency: null, period: month, source: "not given yet; the author states real costs", estimate: false, paid_by: [{payer: "the author", share: 1}]}
