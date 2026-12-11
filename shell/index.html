@@ -15,16 +15,51 @@
   <div class="home" id="hero">
     <div class="hero" id="hero-text">
       <h1>OSOS: Open Source Open Science</h1>
-      <p class="lead">A place where research is done in the open: you can read every idea in plain words, see how we know it, and see every change. Corrections open soon; for now the author reads every message by hand.</p>
-      <dl class="three">
-        <dt>Open science</dt><dd>The questions, methods, drafts and mistakes are public, not only the final paper.</dd>
-        <dt>Open source</dt><dd>The text, code and data are free to copy, with their full history.</dd>
-        <dt>For everyone</dt><dd>Each idea is explained simply first; more depth is one click away.</dd>
-      </dl>
-      <p class="honest">Built by one researcher with AI. Every page is an AI draft until a person has reviewed it. <a href="/en/finances/">Costs are public.</a></p>
+      <section class="idea" id="idea" aria-labelledby="idea-l">
+        <div class="idea-text">
+          <p class="fc-label" id="idea-l">The idea · 30 seconds</p>
+          <p class="idea-p">Someone tells you: &ldquo;this is true&rdquo;. You ask: how do you know? Often you cannot see the answer. You get the result, but not the work behind it. OSOS is a place where researchers show all their work. Anyone can read it, check it and help fix mistakes.</p>
+          <p class="godeep"><a href="#path">Go deeper: the idea in four steps &middot; 1 minute &darr;</a></p>
+        </div>
+        <div class="idea-video">
+          <p class="fc-label">Watch · 30 seconds</p>
+          <div class="player" id="ideaplayer">
+            <video preload="none" playsinline poster="/variants/video/osos-0-idea-en.jpg" aria-label="Video: What is OSOS, 30 seconds, with captions">
+              <source src="/variants/video/osos-0-idea-en.mp4" type="video/mp4">
+              <track kind="captions" src="/variants/video/osos-0-idea-en.vtt" srclang="en" label="English">
+            </video>
+            <button type="button" class="playbtn" id="ideaplay" aria-label="Play the video, 30 seconds, with captions"><span aria-hidden="true"></span></button>
+          </div>
+        </div>
+      </section>
+      <section class="rung1" aria-labelledby="path-h">
+      <h2 class="steps-h" id="path-h">The idea in four steps &middot; 1 minute</h2>
+      <ol class="path" id="path">
+        <li><h3><a href="/en/what-is-science/">Science</a></h3><p>A careful way to find out what is true. You say what you think, you show how you know, and other people check it.</p><p class="seerow"><a class="see" href="/en/wiki/">See it here: the wiki</a></p></li>
+        <li><h3><a href="/en/what-is-open-science/">Open science</a></h3><p>Most of that checking happens where you cannot see it. Open science shows everything: the questions, the method, the numbers and the mistakes. Anyone can read it for free.</p><p class="seerow"><a class="see" href="/edit/">See it here: the editor</a> <a class="see" href="/en/decisions/">the decisions</a></p></li>
+        <li><h3><a href="/en/what-is-open-source/">Open source</a></h3><p>The words, the computer code and the numbers are public, and anyone may copy them. Every change is kept, with who made it and why.</p><p class="seerow"><a class="see" href="/git/osos/osos">See it here: the code in Git</a></p></li>
+        <li><h3><a href="/en/open-source-open-science/">Open Source Open Science</a></h3><p>OSOS does both. Research is done in the open and every change is kept, so anyone can read it, check it and suggest a fix.</p><p class="seerow"><a class="see" href="/en/projects/">See it here: the projects</a> <a class="see" href="/en/finances/">their costs</a></p></li>
+      </ol>
+      <p class="godeep"><a href="/en/what-is-science/">Go deeper: each step on its own short page &rsaquo;</a></p>
+      </section>
+      <nav class="parts" id="parts" aria-label="All parts of OSOS">
+        <h2>All of OSOS</h2>
+        <ul>
+          <li><a href="/en/what-is-science/"><strong>Basics</strong><span>Science, open science, open source, in four short pages</span></a></li>
+          <li><a href="/en/wiki/"><strong>Wiki</strong><span>96 science topics in plain words</span></a></li>
+          <li><a href="/en/case/"><strong>Cases and videos</strong><span>One study told in short parts, with video</span></a></li>
+          <li><a href="/en/projects/"><strong>Projects</strong><span>The research projects and their papers</span></a></li>
+          <li><a href="/explore/#/map"><strong>Map</strong><span>How ideas, problems and projects connect</span></a></li>
+          <li><a href="/edit/"><strong>Write together</strong><span>The shared editor for papers (invite only for now)</span></a></li>
+          <li><a href="/en/problems/"><strong>Problems and questions</strong><span>What is open and unsolved. Asking opens soon.</span></a></li>
+          <li><a href="/git/osos/osos"><strong>Code and history</strong><span>Every file and every change, in Git</span></a></li>
+          <li><a href="/en/finances/"><strong>Costs</strong><span>What this has cost so far</span></a></li>
+          <li><a href="/llms.txt"><strong>For programs</strong><span>Text index and MCP for AI tools</span></a></li>
+        </ul>
+      </nav>
     </div>
     <section class="firstcase" id="firstcase" aria-labelledby="fc-q">
-      <p class="fc-label">First case</p>
+      <p class="fc-label">One real study · 5 minutes</p>
       <h2 id="fc-q">Who was pushing what on Persian Twitter during Woman Life Freedom?</h2>
       <div class="player" id="homeplayer">
         <video preload="none" playsinline poster="/variants/video/p4-best-en.jpg" aria-label="Video: what propaganda is and what the paper found, about 2 minutes, with captions">
@@ -36,6 +71,7 @@
       <a class="casebtn" href="/en/case/wlf-propaganda/"><strong>Follow the case</strong><span>5 minutes, in seven short parts</span></a>
       <!--more-cases-->
     </section>
+    <p class="honest">Built by one researcher with AI. Every page is an AI draft until a person has reviewed it.</p>
   </div>
   <nav class="trail" id="trail" aria-label="Your trail" hidden></nav>
   <div class="cols" id="cols"></div>

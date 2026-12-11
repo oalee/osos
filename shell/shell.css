@@ -196,33 +196,12 @@ a.hbtn{text-decoration:none;color:var(--text);display:inline-flex;align-items:ce
 
 /* first screen */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.home{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 28px;align-items:start;padding:18px 0 4px}
-.home .hero{padding:0;max-width:640px}
-.home .hero h1{font-size:clamp(25px,4.4vw,38px);margin:0 0 8px}
-.home .lead{font-size:19px;line-height:1.45}
-.three{margin:12px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}
-.three dt{font-weight:700;color:var(--accent)}
-.three dd{margin:0}
-.honest{margin:12px 0 0;font-size:15px;color:var(--muted)}
 .home .thread-btn{max-width:560px;margin:12px 0 0}
 .home .thread-btn strong{font-size:17px}
 .homesteps{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px 10px}
 .homesteps h2{font-size:21px;margin:0 0 2px}
 .homesteps ol{margin:6px 0 0}
-@media (min-width:900px){.home{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
-@media (max-width:899px){
-  .home .hero{max-width:none}
-}
 @media (max-width:760px){
-  .home{padding-top:8px;gap:12px}
-  .home .hero h1{font-size:24px;margin-bottom:4px}
-  .home .lead{font-size:16px;line-height:1.35}
-  .three{margin-top:8px;display:block}
-  .three dt{display:inline;font-size:15px}
-  .three dt::after{content:': ';font-weight:700}
-  .three dd{display:inline;font-size:15px}
-  .three dd::after{content:'';display:block;margin-bottom:4px}
-  .honest{font-size:14px;margin-top:6px;line-height:1.35}
   .home .thread-btn{margin-top:8px;padding:9px 12px}
   .home .thread-btn strong{font-size:16px;line-height:1.25}
   .home .thread-btn span{font-size:13px}
@@ -348,39 +327,68 @@ body.panel-open{overflow:hidden}
   .case{padding:0 14px}
 }
 
-/* ===== the home: the case question and the video first ===== */
-.home{display:grid;grid-template-columns:minmax(0,1fr);column-gap:40px;row-gap:0;align-content:start;align-items:start;padding:14px 0 6px}
-.home .hero{display:contents}
-.home .hero>*{max-width:580px}
-.home .hero h1{order:1;margin:0 0 6px}
-.home .hero .lead{order:2;margin:0 0 12px}
-.firstcase{order:3;max-width:none;margin:0 0 12px}
-.home .hero .three{order:4;margin:6px 0 0}
-.home .hero .honest{order:5}
+/* ===== the home: explain first (the path), every part one tap away, then one case ===== */
+.home{padding:18px 0 0}
+.home .hero{padding:0;max-width:none}
+.home .hero h1{font-size:34px;line-height:1.15;margin:0 0 8px;max-width:760px}
+.idea{display:grid;grid-template-columns:minmax(0,560px) minmax(0,480px);gap:28px;align-items:center;margin:0 0 14px}
+.idea-p{font-size:21px;line-height:1.45;margin:0 0 8px}
+.idea .fc-label{margin:0 0 4px}
+.idea .player{margin:0;max-width:480px}
+.idea.novideo{grid-template-columns:minmax(0,760px)}.idea.novideo .idea-video{display:none}
+.godeep{margin:0 0 6px;font-weight:600;font-size:16px}
+.rung1{margin:0 0 18px}
+.steps-h{font-size:15px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.path .seerow{margin:auto 0 0;font-size:14.5px}
+.path .see{font-weight:600;display:inline-block;margin-right:10px;padding:2px 0}
+.path{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:step}
+.path li{counter-increment:step;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px;display:flex;flex-direction:column}
+.path h3{font-size:18px;line-height:1.25;margin:0 0 6px}
+.path h3::before{content:counter(step);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-right:8px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;font-weight:700;vertical-align:1px}
+.path h3 a{color:var(--text);text-decoration:none}
+.path h3 a:hover{text-decoration:underline}
+.path p{margin:0 0 8px;font-size:15.5px;line-height:1.45}
+.path .more{margin-top:auto;font-weight:600;font-size:15px;display:inline-block;padding:6px 0;min-height:32px}
+.parts{margin:0 0 22px}
+.parts h2{font-size:15px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.parts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.parts li a{display:block;height:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none;color:var(--text)}
+.parts li a:hover{border-color:var(--accent);background:var(--accent-bg)}
+.parts li strong{display:block;color:var(--accent)}
+.parts li span{display:block;font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:2px}
+.firstcase{max-width:760px;margin:0 0 12px}
 .fc-label{margin:0 0 2px;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
-.firstcase h2{font-size:clamp(21px,5.4vw,29px);line-height:1.2;margin:0 0 10px}
-.firstcase .player{margin:0 0 10px}
+.firstcase h2{font-size:clamp(21px,5.4vw,26px);line-height:1.2;margin:0 0 10px}
+.firstcase .player{margin:0 0 10px;max-width:520px}
 .casebtn{display:block;max-width:560px;padding:11px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent-bg);color:var(--text);text-decoration:none}
 .casebtn strong,.casebtn span{display:block}
 .casebtn strong{font-size:17px}
 .casebtn span{color:var(--muted);font-size:14px}
 .casebtn:hover{background:var(--accent);color:#fff}
 .casebtn:hover span{color:#fff}
-.homemore{margin:6px 0 20px;font-size:15px;color:var(--muted)}
-@media (min-width:900px){
-  .home{grid-template-columns:minmax(0,1fr) minmax(0,600px);padding-top:22px}
-  .home .hero{display:block}
-  .home .hero>*{order:0}
-  .firstcase{grid-column:2;grid-row:1;order:0;margin:0}
-  .home .hero h1{font-size:34px}
-}
+.homemore,.morecases{margin:8px 0 12px;font-size:15px;color:var(--muted)}
+.honest{margin:12px 0 20px;font-size:15px;color:var(--muted);max-width:760px}
+@media (max-width:899px){.idea{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}.parts ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){
   .home{padding-top:6px}
-  .home .hero h1{font-size:23px;margin-bottom:2px}
-  .home .hero .lead{font-size:15.5px;line-height:1.35;margin-bottom:8px}
+  .home .hero h1{font-size:24px;margin-bottom:4px}
+  .idea{grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:8px}
+  .idea-p{font-size:17px;line-height:1.38;margin-bottom:6px}
+  .idea .idea-video .fc-label{display:none}
+  .godeep{font-size:16px}
+  .path{grid-template-columns:1fr;gap:8px;margin-bottom:16px}
+  .path li{padding:9px 12px}
+  .path h3{font-size:17px;margin-bottom:3px}
+  .path p{font-size:16px;line-height:1.38;margin-bottom:2px}
+  .path .more{padding:4px 0;min-height:0}
+  .parts ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .parts li span{display:none}
+  .parts li a{padding:9px 10px;min-height:44px}
   .fc-label{font-size:12px}
   .firstcase h2{font-size:20px;margin-bottom:8px}
   .casebtn{padding:9px 14px}
+  .honest{font-size:14px}
 }
 
 /* the one message box (shell/say.js) and approved messages under a part */

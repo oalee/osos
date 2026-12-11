@@ -9,6 +9,8 @@ options:
 
 # Why both: open science and open source
 
+Step 4 of 4 · [All steps](/en/#path)
+
 **This page explains why OSOS joins open science with open source, and what that means for you.**
 
 ## The idea in one sentence
@@ -39,6 +41,7 @@ OSOS is an early draft. Some of this exists today, such as the public history an
 
 ## Where to go next
 
+- Go deeper: see it in one real study, [the Woman Life Freedom case](/en/case/wlf-propaganda/) · 5 minutes
 - See the work itself on the [Projects](projects.md) page.
 - Read the [Vision](vision.md) for what we want to make possible.
 - Read the [Ideas and decisions](decisions.md) to see why things are done this way.

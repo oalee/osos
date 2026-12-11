@@ -9,6 +9,8 @@ options:
 
 # What is science?
 
+Step 1 of 4 · [All steps](/en/#path)
+
 **This page shows how we come to know things, and why science can change its mind.**
 
 ## A claim needs evidence

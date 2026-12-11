@@ -9,6 +9,8 @@ options:
 
 # What is open source?
 
+Step 3 of 4 · [All steps](/en/#path)
+
 **This page explains open source: what it is, what a licence is, and how Git keeps the history of every change.**
 
 ## Code anyone can read

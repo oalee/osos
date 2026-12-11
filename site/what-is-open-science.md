@@ -9,6 +9,8 @@ options:
 
 # What is open science?
 
+Step 2 of 4 · [All steps](/en/#path)
+
 **This page explains open science in plain words: what it is, where the idea comes from, and what it asks for.**
 
 ## The short answer

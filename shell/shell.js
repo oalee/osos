@@ -525,10 +525,19 @@
     return t[0] === 'osos' && t.length > 1 && (OLD_THREAD[t[1].split('~')[0]] || t[1] === 'list~thread') ? true : false;
   }
   function homeInit() {
-    var b = $('homeplay'), box = $('homeplayer'), v = box && box.querySelector('video');
-    if (!b || !v) return;
-    holdTrack(v);   /* captions are burned into the picture; a shown track would draw them twice */
-    b.onclick = function () { v.controls = true; b.hidden = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    [['homeplay', 'homeplayer'], ['ideaplay', 'ideaplayer']].forEach(function (ids) {
+      var b = $(ids[0]), box = $(ids[1]), v = box && box.querySelector('video');
+      if (!b || !v) return;
+      holdTrack(v);   /* captions are burned into the picture; a shown track would draw them twice */
+      b.onclick = function () { v.controls = true; b.hidden = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      if (ids[1] === 'ideaplayer') {   /* no video yet or it fails to load: the text alone, full width, no empty box */
+        var idea = $('idea'), s = v.querySelector('source');
+        function gone() { if (idea) idea.classList.add('novideo'); }
+        if (s) s.addEventListener('error', gone);
+        v.addEventListener('error', gone);
+        var probe = new XMLHttpRequest(); probe.open('HEAD', s ? s.getAttribute('src') : ''); probe.onload = function () { if (probe.status >= 400) gone(); }; probe.onerror = gone; try { probe.send(); } catch (e) { gone(); }
+      }
+    });
   }
 
   function title(key) {
