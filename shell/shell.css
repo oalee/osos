@@ -339,6 +339,14 @@ body.panel-open{overflow:hidden}
 .godeep{margin:0 0 6px;font-weight:600;font-size:16px}
 .rung1{margin:0 0 18px}
 .steps-h{font-size:15px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.plot{--p:#257de0;margin:6px 0 4px}
+[data-theme=dark] .plot{--p:#338ced}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .plot{--p:#338ced}}
+.plot svg{display:block;width:100%;max-width:300px;height:auto;overflow:visible}
+.plot figcaption{font-size:13px;line-height:1.3;color:var(--muted);margin-top:2px}
+.plot .m{fill:var(--p)}.plot .ax{stroke:var(--line);stroke-width:1}
+.plot text{font-family:inherit;fill:var(--muted);font-size:9.5px}
+.plot .v{fill:var(--text);font-weight:700}.plot .big{fill:var(--text);font-size:20px;font-weight:700}.plot .t2{fill:var(--text);font-size:10px}
 .path .seerow{margin:auto 0 0;font-size:14.5px}
 .path .see{font-weight:600;display:inline-block;margin-right:10px;padding:2px 0}
 .path{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:step}
