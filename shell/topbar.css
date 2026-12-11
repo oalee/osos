@@ -36,15 +36,31 @@ body>header.top{display:none!important}
 #osos-bar .ob-partspanel strong{display:block;color:var(--ob-accent)}
 #osos-bar .ob-partspanel span{display:block;font-size:14px;line-height:1.35;color:var(--ob-muted)}
 #osos-bar .ob-partsbtn[aria-expanded=true]{background:var(--ob-accent-bg);border-color:var(--ob-accent)}
+#osos-bar .ob-searchbtn,#osos-bar .ob-ic{display:none}
+#osos-bar .ob-lang{font-weight:600;color:var(--ob-accent)}
+#osos-bar .ob-lang[lang=fa]{font-family:Vazirmatn,Tahoma,system-ui,sans-serif}
+[dir=rtl] #osos-bar .ob-results .ob-w{margin-left:0;margin-right:6px}
 @media (max-width:899px){#osos-bar .ob-wide{display:none}}
+/* phone: one row of 52 px (was 97): the search box opens from its icon; every control is 44 px high */
 @media (max-width:760px){
-  #osos-bar{padding:6px 12px;gap:6px 8px;min-height:0}
-  #osos-bar .ob-search{order:5;flex:1 1 100%;max-width:none}
-  #osos-bar .ob-brand{margin-right:0}
-  #osos-bar .ob-parts{margin-right:auto}
-  #osos-bar .ob-parts{position:static}
-  #osos-bar .ob-partspanel{top:50px;left:12px;right:12px;width:auto}
-  #osos-bar .ob-btn{padding:6px 9px;min-height:38px;font-size:15px}
+  #osos-bar{padding:3px 12px;gap:4px 6px;min-height:52px}
+  #osos-bar .ob-search{display:none;order:5;flex:1 1 100%;max-width:none;margin:0 0 5px}
+  #osos-bar.ob-searching .ob-search{display:block}
+  #osos-bar .ob-searchbtn{display:inline-flex;justify-content:center;min-width:44px;padding:0}
+  #osos-bar .ob-searchbtn[aria-expanded=true]{background:var(--ob-accent-bg);border-color:var(--ob-accent)}
+  #osos-bar .ob-brand{display:inline-flex;align-items:center;min-height:44px;margin-inline-end:2px}
+  #osos-bar .ob-parts{margin-inline-end:auto;position:static}
+  #osos-bar .ob-partspanel{top:54px;left:12px;right:12px;width:auto}
+  #osos-bar .ob-btn{padding:6px 10px;min-height:44px;font-size:15px}
+  #osos-bar input{min-height:44px}
+  #osos-bar .ob-themebtn{min-width:44px;justify-content:center;padding:0}
+  #osos-bar .ob-themebtn .ob-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #osos-bar .ob-themebtn .ob-ic{display:inline;font-size:20px;line-height:1}
   #osos-bar .ob-results{min-width:0}
 }
+/* reader pages: the list of changes is not part of reader view; one quiet link to the source stays (see topbar.js) */
+.pagebar details.menu:has(time),.osos-versions{display:none!important}
+.pagebar .srclink{font-size:.85rem;color:var(--ob-muted);text-decoration:underline;padding:10px 2px}
+/* the other language is in the bar: the page bar does not print it a second time */
+body:has(#osos-bar .ob-lang) .pagebar .langsw{display:none}
 @media print{#osos-bar,.osos-sub,.osos-note{display:none!important}}

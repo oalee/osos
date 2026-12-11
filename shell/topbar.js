@@ -26,8 +26,8 @@
     };
   }
   /* Words of the bar on the Farsi pages. AI draft (claude-sonnet-5-5), not reviewed by a native speaker. */
-  var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', projects: 'پروژه‌ها', problems: 'مسئله‌ها', map: 'نقشه', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک' };
-  /* All parts of OSOS: the one list. shell/index.html (#parts) shows the same labels in the same order. */
+  var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', projects: 'پروژه‌ها', problems: 'مسئله‌ها', map: 'نقشه', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت' };
+  /* All parts of OSOS: the one list (the landing no longer repeats it). */
   var PARTS = [
     ['Basics', 'Science, open science, open source, in four short pages', '/en/what-is-science/'],
     ['Wiki', '96 science topics in plain words', '/en/wiki/'],
@@ -46,7 +46,18 @@
   /* ---------- the bar ---------- */
   var input = el('input', { type: 'search', placeholder: W('search', 'Search ideas and projects'), 'aria-label': W('search', 'Search ideas and projects'), autocomplete: 'off', id: 'ob-q' });
   var results = el('ul', { 'class': 'ob-results', id: 'ob-results', hidden: 'hidden' });
-  var themeBtn = el('button', { 'class': 'ob-btn', type: 'button', 'aria-label': W('theme', 'Switch between light and dark'), id: 'ob-theme', text: W('themeBtn', 'Theme') });
+  var themeWord = el('span', { 'class': 'ob-tx', text: W('themeBtn', 'Theme') });
+  var themeBtn = el('button', { 'class': 'ob-btn ob-themebtn', type: 'button', 'aria-label': W('theme', 'Switch between light and dark'), id: 'ob-theme' }, [el('span', { 'class': 'ob-ic', 'aria-hidden': 'true', text: '\u25D0' }), themeWord]);
+  /* phone: search is an icon that opens the box (one 52 px row, docs/PLAN-2026-12-11-LANDING-V2.md) */
+  var searchBtn = el('button', { 'class': 'ob-btn ob-searchbtn', type: 'button', id: 'ob-searchbtn', 'aria-label': W('searchBtn', 'Search'), 'aria-expanded': 'false', 'aria-controls': 'ob-q' });
+  searchBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+  /* the other language, by its own name: only where the page names its mirror (link rel=alternate hreflang) */
+  var OTHER = ROOT === '/fa' ? 'en' : 'fa', langBtn = null;
+  (function () {
+    var l = document.querySelector('link[rel="alternate"][hreflang="' + OTHER + '"]'); if (!l) return;
+    var h = l.getAttribute('href') || ''; try { h = new URL(h, location.href).pathname; } catch (e) {}
+    langBtn = el('a', { 'class': 'ob-btn ob-lang', id: 'ob-lang', href: h, hreflang: OTHER, lang: OTHER, dir: OTHER === 'fa' ? 'rtl' : 'ltr', rel: 'alternate', text: OTHER === 'fa' ? '\u0641\u0627\u0631\u0633\u06CC' : 'English' });
+  })();
   var brand = el('a', { 'class': 'ob-brand', href: ROOT + '/', id: 'ob-brand', 'aria-label': W('home', 'OSOS, home'), text: 'OSOS' });
   var partsBtn = el('button', { 'class': 'ob-btn ob-partsbtn', type: 'button', id: 'ob-parts', 'aria-expanded': 'false', 'aria-controls': 'ob-partspanel', text: W('parts', 'All parts') });
   var panel = el('ul', { 'class': 'ob-partspanel', id: 'ob-partspanel', hidden: 'hidden' });
@@ -60,15 +71,20 @@
   partsBtn.onclick = function () { setParts(panel.hidden); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { setParts(false); partsBtn.focus(); } });
   document.addEventListener('click', function (e) { if (!panel.hidden && !(e.target.closest && e.target.closest('.ob-parts'))) setParts(false); });
-  var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand, partsWrap,
+  var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand, partsWrap, searchBtn,
     el('div', { 'class': 'ob-search', role: 'search' }, [input, results]),
-    el('a', { 'class': 'ob-btn ob-wide', href: '/en/projects/', id: 'ob-projects', text: W('projects', 'Projects') }), el('a', { 'class': 'ob-btn ob-wide', href: '/en/problems/', id: 'ob-problems', text: W('problems', 'Problems') }), el('a', { 'class': 'ob-btn ob-wide', href: '/explore/#/map', text: W('map', 'Map') }), themeBtn]);
+    el('a', { 'class': 'ob-btn ob-wide', href: '/en/projects/', id: 'ob-projects', text: W('projects', 'Projects') }), el('a', { 'class': 'ob-btn ob-wide', href: '/en/problems/', id: 'ob-problems', text: W('problems', 'Problems') }), el('a', { 'class': 'ob-btn ob-wide', href: '/explore/#/map', text: W('map', 'Map') })].concat(langBtn ? [langBtn] : [], [themeBtn]));
+  searchBtn.onclick = function () {
+    var open = !bar.classList.contains('ob-searching');
+    bar.classList.toggle('ob-searching', open); searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) input.focus(); else close();
+  };
   function put() { document.body.insertBefore(bar, document.body.firstChild); }
   if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
 
   /* ---------- theme ---------- */
   function effective() { var t = root.getAttribute('data-theme'); return t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
-  function label() { themeBtn.textContent = effective() === 'dark' ? W('light', 'Light') : W('dark', 'Dark'); }
+  function label() { themeWord.textContent = effective() === 'dark' ? W('light', 'Light') : W('dark', 'Dark'); }
   function setTheme(t) {
     root.setAttribute('data-theme', t); label();
     try { localStorage.setItem('osos.theme', t); localStorage.setItem('osos-theme', t); } catch (e) {}
@@ -90,6 +106,15 @@
         sub.appendChild(c);
       });
       if (sub.children.length) bar.parentNode.insertBefore(sub, bar.nextSibling);
+    }
+    /* reader view: no "Changes (N)" menu with dates and "Compare with current" (the author, 2026-12-11: two versions, plain and expert,
+       not a list of changes). One quiet link to the page's source stays. Pages built after the reader change carry the link themselves. */
+    var pb = document.querySelector('.pagebar');
+    if (pb && !pb.querySelector('.srclink')) {
+      var gone = false;
+      Array.prototype.forEach.call(pb.querySelectorAll('details.menu'), function (d) { if (d.querySelector('time')) { d.remove(); gone = true; } });
+      var hm = document.querySelector('[data-pagefind-meta^="hist:"]'), hh = hm && hm.getAttribute('data-pagefind-meta').slice(5);
+      if (gone && hh) pb.appendChild(el('a', { 'class': 'srclink', href: hh, text: W('source', 'Source in Git') }));
     }
     var mo = new MutationObserver(function () {              /* the history pages draw their header with a script */
       var ai = document.querySelector('header.top .ai');

@@ -111,11 +111,8 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
     <div class="pagebar" data-pagefind-ignore>
       {showReading && <button class="btn" id="reading-btn" aria-expanded="false" aria-controls="reading-panel" data-labels={JSON.stringify(labels)}>{T.reading}: {T.plain} ▾</button>}
       {tabs.length > 0 && <ul class="tabs" aria-label="Project pages" style="margin:0;flex-basis:100%;order:9">{tabs.map((t) => <li><a href={`/${lang}/${t.slug}/`} aria-current={t.slug === slug || (slug && slug.startsWith(t.slug + '-')) ? 'page' : undefined}>{t.title}</a></li>)}</ul>}
-      {vlist.length > 0 ? <details class="menu">
-        <summary class="btn">{T.versions} ({vlist.length}) ▾</summary>
-        <ul>{vlist.slice(0, 15).map((v, i) => <li><a href={v.view}><time dir="ltr">{(v.date || '').slice(0, 10)}</time>{i === 0 && <em> ({T.current})</em>}</a></li>)}
-          <li><a href={vlist[0].compare}>{T.compare}</a></li>{vlist.length > 15 && <li><a href={histHref}>{T.moreHistory} ({vlist.length})</a></li>}</ul>
-      </details> : <a class="btn" href={histHref}>{T.history}</a>}
+      {/* reader view has no list of changes (the author, 2026-12-11; version history for everyone is F-053, later): one quiet link to the source */}
+      <a class="srclink" href={histHref}>{T.source}</a>
       {records.length > 0 && <details class="menu">
         <summary class="btn" title={T.qd}>{T.recordsAbout} ({records.length}) ▾</summary>
         <ul>{records.map((r) => <li><a href={`/${lang}/records/osos/${r.id}/`}><strong dir="ltr">{r.id}</strong><span dir="auto">{(r.title && (r.title[lang] || r.title.en)) || ''}</span></a></li>)}

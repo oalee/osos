@@ -6,7 +6,7 @@ const en = {
   nav: { start: 'Start here', explore: 'Explore', progress: 'Progress', records: 'Records', take: 'Take part' },
   moreDetail: 'More detail', explainSimpler: 'Explain more simply', moreDetailOn: 'on', simplerOn: 'about',
   theme: 'Theme', system: 'System', light: 'Light', dark: 'Dark',
-  versions: 'Changes', compare: 'Compare with current', noVersions: 'No earlier versions recorded yet', current: 'current',
+  source: 'Source in Git', versions: 'Changes', compare: 'Compare with current', noVersions: 'No earlier versions recorded yet', current: 'current',
   qd: 'Questions & decisions about this page', recordsAbout: 'Records about this page',
   read: 'Read', map: 'Map', timeline: 'Timeline', arguments: 'Arguments', history: 'History', discuss: 'Discuss', notOpen: 'not open yet',
   connections: 'Connections', report: 'Report an error or ask a question', reading: 'Reading', plain: 'Plain', standard: 'Standard', expert: 'Expert',

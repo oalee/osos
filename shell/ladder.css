@@ -53,7 +53,7 @@
 .rung1 .rung1-head .lad-video{margin:0 0 10px;max-width:420px}
 /* a 'Go deeper' lands with the heading below the sticky header, not under it */
 .lad-rung,.rung1,.lad-h{scroll-margin-top:68px}
-@media (max-width:760px){.lad-rung,.rung1,.lad-h{scroll-margin-top:108px}}
+@media (max-width:760px){.lad-rung,.rung1,.lad-h{scroll-margin-top:64px}}
 /* phone: the idea's video comes before its 'Go deeper' */
 @media (max-width:899px){.idea .idea-text{display:contents}.idea .idea-video{order:2}.idea .lad-go{order:3}.rung1 .rung1-head .lad-video{max-width:none}}
 /* project pages: the page's own button is the one filled button; the paper's is outline */

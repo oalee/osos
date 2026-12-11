@@ -1,0 +1,25 @@
+# The landing's video, per language (docs/PLAN-2026-12-11-LANDING-V2.md). Read by tools/landing.py at build time.
+# For each language the first stem of `stems` that is allowed on the site (video/publish.txt) and was copied to the build is shown.
+# When none is, the page shows the `coming` line: never an empty player. Nothing here is typed in code.
+video:
+  en:
+    stems: [osos-pilot-layman-en, osos-0-idea-en]
+    label: "Watch · {length} · draft, not yet heard by a person"
+    aria: "Draft video: the idea of open science and OSOS, {length}, with captions"
+    play: "Play the video, {length}, with captions"
+    captions: English
+    coming: "The video is not ready yet. It will be here."
+    seconds: "{n} seconds"
+    minute: "1 minute"
+    minutes: "{n} minutes"
+  fa:   # AI translation, not checked by a native speaker
+    stems: [osos-pilot-layman-fa]
+    label: "ببینید · {length} · صدای ماشینی؛ هنوز کسی آن را بازبینی نکرده است"
+    aria: "ویدیوی پیش‌نویس: علم باز و OSOS چیست، {length}، با زیرنویس"
+    play: "پخش ویدیو، {length}، با زیرنویس"
+    captions: فارسی
+    coming: "ویدیوی فارسی هنوز آماده نیست. به‌زودی همین‌جا می‌آید."
+    seconds: "{n} ثانیه"
+    minute: "۱ دقیقه"
+    minutes: "{n} دقیقه"
+    persian_digits: true

@@ -62,7 +62,7 @@ rungs:
     landing:
       label: "The technical record"
       anchor: technical
-      last: "This is the deepest level. Everything else is under All of OSOS."
+      last: "This is the deepest level. Everything else is under All parts, at the top of the page."
       links:
         - {label: "Vision", url: /en/vision/, line: "What OSOS is for."}
         - {label: "Design", url: "/git/osos/osos/src/branch/main/docs/DESIGN.md", line: "The design document, in Git."}

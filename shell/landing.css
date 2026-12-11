@@ -1,0 +1,32 @@
+/* Landing v2 (docs/PLAN-2026-12-11-LANDING-V2.md): the idea first, on one phone screen, in English and Farsi.
+   Loaded after shell.css and ladder.css by shell/index.html and shell/index.fa.html; uses their parts (idea, lad-next, schools). */
+.l2 .hero h1{margin-bottom:10px}
+.l2 .idea{align-items:start}
+.l2 .idea .lad-video{margin:0;max-width:420px}
+.l2 .idea .lad-player{margin:0}
+.l2-ai{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 8px}
+/* no video of this language yet: one line, never an empty player */
+.l2-coming{display:flex;align-items:center;gap:10px;margin:0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:15px;line-height:1.5;max-width:420px}
+.l2-coming-ic{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--muted);position:relative;opacity:.7}
+.l2-coming-ic::after{content:"";position:absolute;left:10px;top:7px;border-left:9px solid var(--muted);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.l2 .firstcase{margin:6px 0 16px}
+.l2 .firstcase .casebtn strong{font-size:16.5px;line-height:1.35}
+.l2 .rung1 .lad-go{margin:10px 0 2px!important}
+.l2-bar .note{display:inline}
+@media (max-width:899px){.l2 .idea .lad-video,.l2-coming{max-width:none}.l2 .idea .l2-ai{order:4}}
+@media (max-width:760px){
+  .l2 .hero h1{font-size:22px;line-height:1.25;margin-bottom:6px}
+  .l2 .idea-p{font-size:17px;line-height:1.45}
+  .l2 .idea .lad-vlabel{font-size:12.5px;margin-bottom:3px}
+}
+/* Farsi: right to left, Vazirmatn (served from this site), a little more line height for the script */
+html[lang=fa] body,html[lang=fa] #osos-bar{font-family:Vazirmatn,Tahoma,system-ui,sans-serif}
+html[lang=fa] .l2 .idea-p{line-height:1.75}
+html[lang=fa] .l2 .schools p{line-height:1.7}
+html[lang=fa] .l2 .lad-h{line-height:1.5}
+html[lang=fa] .lad-chip{margin-left:0;margin-right:6px}
+html[lang=fa] .sc-cols{letter-spacing:0}
+html[lang=fa] .l2-bar a{margin-right:0;margin-left:6px}
+@media (max-width:760px){html[lang=fa] .l2 .hero h1{line-height:1.5}html[lang=fa] .l2 .idea-p{font-size:16.5px;line-height:1.7}}
+@media (max-width:760px){.l2 .rung1{margin-top:16px}}
+.l2-bar a{display:inline-flex;align-items:center;min-height:44px}

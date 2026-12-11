@@ -186,7 +186,7 @@ stories:
     acceptance: "On her phone, unhelped: she plays the video, then says what OSOS is for; the author writes her words down. A native speaker has checked the text and the voice first."
     features: [F-001, F-004, F-031]
     status: partial
-    note: "A Farsi home, a Farsi case page and one Farsi video exist. No Farsi speaker has read or heard any of it (video-explanations-farsi F2, F3 planned)."
+    note: "A Farsi case page and one Farsi video exist. On the preview the Farsi home mirrors the English landing (the idea first, the video or a 'not ready yet' line; docs/PLAN-2026-12-11-LANDING-V2.md); the live /fa/ is still the old home. No Farsi speaker has read or heard any of it (video-explanations-farsi F2, F3 planned)."
     source: persona
   - id: U-017
     as: visitor

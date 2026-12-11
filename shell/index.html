@@ -4,83 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OSOS: Open Source Open Science</title>
-<meta name="description" content="OSOS: knowledge that anyone can find, understand, check and add to.">
+<meta name="description" content="Open science means the work is open, not only the result: everyone can see it, check it and add to it. OSOS is a place to do science this way.">
 <link rel="stylesheet" href="/en/_app/shell.css">
 <link rel="stylesheet" href="/en/_app/paper.css">
 <link rel="stylesheet" href="/en/_app/ladder.css">
+<link rel="stylesheet" href="/en/_app/landing.css">
+<link rel="alternate" hreflang="en" href="/en/"><link rel="alternate" hreflang="fa" href="/fa/">
 <script>(function(){try{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
 </head>
 <body>
 <link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>
 <main>
-  <div class="home" id="hero">
+  <div class="home l2" id="hero" data-landing="2">
     <div class="hero" id="hero-text">
       <h1>OSOS: Open Source Open Science</h1>
-      <section class="idea" id="idea" aria-labelledby="idea-l">
+      <section class="idea" id="idea" aria-label="The idea">
         <div class="idea-text">
-          <h2 class="lad-h" id="idea-l">The idea <span class="lad-chip">30 seconds</span></h2>
-          <p class="idea-p">Someone tells you: &ldquo;this is true&rdquo;. You ask: how do you know? Often you cannot see the answer. You get the result, but not the work behind it. OSOS is a place where researchers show all their work. Anyone can read it, check it and help fix mistakes.</p>
-          <p class="lad-go"><a class="lad-next" href="#schools">Go deeper: what open science asks for &middot; 1 minute &darr;</a></p>
+          <p class="idea-p">Science is how we find out what is true. Most of the time we only get the result, not the work behind it. Open science means the work is open too: everyone can see it, check it and add to it. OSOS is a place to do science this way.</p>
+          <p class="lad-go"><a class="lad-next" href="#schools">Go deeper: what open science asks for &darr;</a></p>
         </div>
         <div class="idea-video">
-          <p class="fc-label">Watch · 30 seconds · draft, not yet heard by a person</p>
-          <div class="player" id="ideaplayer">
-            <video preload="none" playsinline poster="/variants/video/osos-0-idea-en.jpg" aria-label="Draft video: What is OSOS, 30 seconds, with captions">
-              <source src="/variants/video/osos-0-idea-en.mp4" type="video/mp4">
-              <track kind="captions" src="/variants/video/osos-0-idea-en.vtt" srclang="en" label="English">
-            </video>
-            <button type="button" class="playbtn" id="ideaplay" aria-label="Play the video, 30 seconds, with captions"><span aria-hidden="true"></span></button>
-          </div>
+          <!-- landing-video en --><div class="lad-video"><p class="lad-vlabel">Watch &middot; 30 seconds &middot; draft, not yet heard by a person</p><div class="lad-player"><video preload="none" playsinline poster="/variants/video/osos-0-idea-en.jpg" aria-label="Draft video: the idea of open science and OSOS, 30 seconds, with captions"><source src="/variants/video/osos-0-idea-en.mp4" type="video/mp4"><track kind="captions" src="/variants/video/osos-0-idea-en.vtt" srclang="en" label="English"></video><button type="button" class="lad-play" aria-label="Play the video, 30 seconds, with captions"><span aria-hidden="true"></span></button></div></div><!-- /landing-video -->
         </div>
       </section>
       <section class="rung1" aria-labelledby="schools-h">
       <div class="rung1-head">
       <h2 class="lad-h" id="schools-h">What open science asks for, and how OSOS does it <span class="lad-chip">1 minute</span></h2>
-      <!-- ladder-video 1min --><!-- /ladder-video -->
       </div>
       <div class="sc-cols" aria-hidden="true"><span></span><span>Open science asks</span><span>Here</span></div>
       <ul class="schools" id="schools">
-        <li><div class="sc-h"><h3>Everyone can read it and understand it</h3><small>Democratic school</small></div><p class="sc-ask"><b>Open science asks:</b> Knowledge should be open to everyone, not only to people who pay or who studied the subject.</p><div class="sc-here"><p><b>Here:</b> Everything is free to read, with no account. Every idea starts in the simplest words and goes deeper step by step.</p><p class="seerow"><a class="see" href="/en/wiki/">Wiki</a> <a class="see" href="/en/case/">Cases and videos</a></p></div></li>
-        <li><div class="sc-h"><h3>People do research together</h3><small>Pragmatic school</small></div><p class="sc-ask"><b>Open science asks:</b> Research gets better when people work on it together.</p><div class="sc-here"><p><b>Here:</b> Authors and reviewers write and comment on the same paper in a shared editor. It is invite only for now.</p><p class="seerow"><a class="see" href="/edit/">Write together</a></p></div></li>
-        <li><div class="sc-h"><h3>Open tools that keep every version</h3><small>Infrastructure school</small></div><p class="sc-ask"><b>Open science asks:</b> Research needs open tools that anyone can use and inspect.</p><div class="sc-here"><p><b>Here:</b> Every project is kept in Git. A paper can be updated, and every earlier version stays.</p><!--plot:infrastructure--><p class="seerow"><a class="see" href="/git/osos/osos">Code and history</a></p></div></li>
-        <li><div class="sc-h"><h3>Anyone can take part</h3><small>Public school</small></div><p class="sc-ask"><b>Open science asks:</b> Science should be open to citizens, not only to researchers.</p><div class="sc-here"><p><b>Here:</b> The open problems and questions are public. Sending your own opens soon.</p><p class="seerow"><a class="see" href="/en/problems/">Problems and questions</a></p></div></li>
-        <li><div class="sc-h"><h3>You can see what it achieved and what it cost</h3><small>Measurement school</small></div><p class="sc-ask"><b>Open science asks:</b> There should be new, open ways to show what research is worth.</p><div class="sc-here"><p><b>Here:</b> Every project lists results that can be checked, and its costs are public.</p><!--plot:measurement--><p class="seerow"><a class="see" href="/en/projects/">Projects</a> <a class="see" href="/en/finances/">Costs</a></p></div></li>
+        <li><div class="sc-h"><h3>Everyone can read it and understand it</h3></div><p class="sc-ask"><b>Open science asks:</b> Knowledge should be open to everyone, not only to people who pay or who studied the subject.</p><div class="sc-here"><p><b>Here:</b> Everything is free to read, with no account. Every idea starts in the simplest words and goes deeper step by step.</p><p class="seerow"><a class="see" href="/en/wiki/">Wiki</a> <a class="see" href="/en/case/">Cases and videos</a></p></div></li>
+        <li><div class="sc-h"><h3>People do research together</h3></div><p class="sc-ask"><b>Open science asks:</b> Research gets better when people work on it together.</p><div class="sc-here"><p><b>Here:</b> Authors and reviewers write and comment on the same paper in a shared editor. It is invite only for now.</p><p class="seerow"><a class="see" href="/edit/">Write together</a></p></div></li>
+        <li><div class="sc-h"><h3>Open tools that keep every version</h3></div><p class="sc-ask"><b>Open science asks:</b> Research needs open tools that anyone can use and inspect.</p><div class="sc-here"><p><b>Here:</b> Every project keeps its full history. A paper can be updated, and every earlier version stays.</p><p class="seerow"><a class="see" href="/git/osos/osos">Code and history</a></p></div></li>
+        <li><div class="sc-h"><h3>Anyone can take part</h3></div><p class="sc-ask"><b>Open science asks:</b> Science should be open to citizens, not only to researchers.</p><div class="sc-here"><p><b>Here:</b> The open problems and questions are public. Sending your own opens soon.</p><p class="seerow"><a class="see" href="/en/problems/">Problems and questions</a></p></div></li>
+        <li><div class="sc-h"><h3>You can see what it achieved and what it cost</h3></div><p class="sc-ask"><b>Open science asks:</b> There should be new, open ways to show what research is worth.</p><div class="sc-here"><p><b>Here:</b> Every project lists results that can be checked, and its costs are public.</p><p class="seerow"><a class="see" href="/en/projects/">Projects</a> <a class="see" href="/en/finances/">Costs</a></p></div></li>
       </ul>
-      <p class="source">These are the five schools of open science described by Fecher and Friesike (2014), &ldquo;Open Science: One Term, Five Schools of Thought&rdquo;, in <i>Opening Science</i> (Springer), <a href="https://doi.org/10.1007/978-3-319-00026-8_2">doi:10.1007/978-3-319-00026-8_2</a>. The wording here is ours.</p>
-      <p class="lad-why"><a href="/en/projects/osos/">Why OSOS exists: the vision, the method and the ideas behind it &rsaquo;</a></p>
+      <p class="source">These are the five schools of open science (democratic, pragmatic, infrastructure, public, measurement) described by Fecher and Friesike (2014), &ldquo;Open Science: One Term, Five Schools of Thought&rdquo;, in <i>Opening Science</i> (Springer), <a href="https://doi.org/10.1007/978-3-319-00026-8_2">doi:10.1007/978-3-319-00026-8_2</a>. The wording here is ours.</p>
       <p class="lad-go"><a class="lad-next" href="#deeper">Go deeper: each of the five, one at a time &middot; about 5 minutes &darr;</a></p>
+      <p class="lad-why"><a href="/en/projects/osos/">Why OSOS exists: the vision, the method and the ideas behind it &rsaquo;</a></p>
       </section>
       <!-- ladder explanation --><!-- /ladder -->
       <section class="firstcase" id="firstcase" aria-labelledby="fc-q">
-        <p class="fc-label">One real study · 5 minutes</p>
-        <h2 id="fc-q">Who was pushing what on Persian Twitter during Woman Life Freedom?</h2>
-        <div class="player" id="homeplayer">
-          <video preload="none" playsinline poster="/variants/video/p4-best-en.jpg" aria-label="Video: what propaganda is and what the paper found, about 2 minutes, with captions">
-            <source src="/variants/video/p4-best-en.mp4" type="video/mp4">
-            <track kind="captions" src="/variants/video/p4-best-en.vtt" srclang="en" label="English">
-          </video>
-          <button type="button" class="playbtn" id="homeplay" aria-label="Play the video, about 2 minutes, with captions"><span aria-hidden="true"></span></button>
-        </div>
-        <a class="casebtn" href="/en/case/wlf-propaganda/"><strong>Follow the case</strong><span>5 minutes, in seven short parts</span></a>
+        <h2 class="lad-h" id="fc-q">One real study <span class="lad-chip">5 minutes</span></h2>
+        <a class="casebtn" href="/en/case/wlf-propaganda/"><strong>Who was pushing what on Persian Twitter during Woman Life Freedom?</strong><span>Follow the case, in seven short parts</span></a>
         <!--more-cases-->
       </section>
       <!-- ladder-go explanation --><!-- /ladder-go -->
       <!-- ladder paper technical --><!-- /ladder -->
-      <nav class="parts" id="parts" aria-label="All parts of OSOS">
-        <h2>All of OSOS</h2>
-        <ul>
-          <li><a href="/en/what-is-science/"><strong>Basics</strong><span>Science, open science, open source, in four short pages</span></a></li>
-          <li><a href="/en/wiki/"><strong>Wiki</strong><span>96 science topics in plain words</span></a></li>
-          <li><a href="/en/case/"><strong>Cases and videos</strong><span>One study told in short parts, with video</span></a></li>
-          <li><a href="/en/projects/"><strong>Projects</strong><span>The research projects and their papers</span></a></li>
-          <li><a href="/explore/#/map"><strong>Map</strong><span>How ideas, problems and projects connect</span></a></li>
-          <li><a href="/edit/"><strong>Write together</strong><span>The shared editor for papers (invite only for now)</span></a></li>
-          <li><a href="/en/problems/"><strong>Problems and questions</strong><span>What is open and unsolved. Asking opens soon.</span></a></li>
-          <li><a href="/git/osos/osos"><strong>Code and history</strong><span>Every file and every change, in Git</span></a></li>
-          <li><a href="/en/finances/"><strong>Costs</strong><span>What this has cost so far</span></a></li>
-          <li><a href="/llms.txt"><strong>For programs</strong><span>Text index and MCP for AI tools</span></a></li>
-        </ul>
-      </nav>
     </div>
     <p class="honest">Built by one researcher with AI. Every page is an AI draft until a person has reviewed it.</p>
   </div>
@@ -97,5 +67,6 @@
 <script src="/en/_app/say.js"></script>
 <script src="/en/_app/shell.js"></script>
 <script src="/en/_app/paper.js"></script>
+<script src="/en/_app/ladder.js" defer></script>
 </body>
 </html>
