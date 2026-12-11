@@ -6,7 +6,9 @@
   criterion: Every candidate voice has its licence read from the model card and a program check on the same script
   due: null
   glance: null
-  meets: []
+  meets:
+  - ref: goal/accessible-knowledge
+    part: in spoken Persian
   test: null
   status: building
   status_note: done for 9 voices (AI draft)
@@ -22,7 +24,9 @@
     voice
   due: null
   glance: null
-  meets: []
+  meets:
+  - ref: goal/accessible-knowledge
+    part: in spoken Persian
   test: null
   status: planned
   status_note: null
@@ -37,7 +41,9 @@
   criterion: A native speaker corrects the translation and answers its open wording questions
   due: null
   glance: null
-  meets: []
+  meets:
+  - ref: goal/accessible-knowledge
+    part: in spoken Persian
   test: null
   status: planned
   status_note: null
@@ -53,7 +59,9 @@
     AI-made
   due: null
   glance: null
-  meets: []
+  meets:
+  - ref: goal/accessible-knowledge
+    part: in spoken Persian
   test: null
   status: planned
   status_note: null
@@ -68,7 +76,9 @@
   criterion: Names, numbers and short vowels the voice gets wrong, fixed and checked by a native speaker
   due: null
   glance: null
-  meets: []
+  meets:
+  - ref: goal/accessible-knowledge
+    part: in spoken Persian
   test: null
   status: building
   status_note: started, unreviewed
@@ -83,7 +93,9 @@
   criterion: Anyone can make a Farsi video from the repository README
   due: null
   glance: null
-  meets: []
+  meets:
+  - ref: goal/accessible-knowledge
+    part: in spoken Persian
   test: null
   status: planned
   status_note: null

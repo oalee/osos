@@ -66,7 +66,10 @@ def load(slug):
     if not os.path.exists(p):
         return []
     data = yaml.load(open(p, encoding="utf-8").read(), Loader=_Loader) or []
-    return [norm(x) for x in data]
+    out = [norm(x) for x in data]
+    for i in out:
+        i["_slug"] = slug
+    return out
 
 
 def save(slug, items):
@@ -134,13 +137,49 @@ def esc(s):
     return str(s).replace("|", "\\|").replace("\n", " ")
 
 
-def record_title(ref):
+def front_matter(f):
+    try:
+        s = open(f, encoding="utf-8").read()
+    except OSError:
+        return {}
+    if not s.startswith("---\n"):
+        return {}
+    try:
+        return yaml.load(s.split("\n---", 1)[0][4:], Loader=_Loader) or {}
+    except yaml.YAMLError:
+        return {}
+
+
+def proposal_file(slug):
+    d = os.path.join(PROJECTS, slug)
+    parts = ((front_matter(os.path.join(d, slug + ".md")).get("project") or {}).get("parts") or {})
+    return os.path.join(d, parts.get("proposal") or (slug + "-proposal.md"))
+
+
+def answers(slug, which="answers"):
+    """list of (ref, label or None) from the proposal's front matter; entries are 'ref' or {ref, label}"""
+    out = []
+    for a in front_matter(proposal_file(slug)).get(which) or []:
+        out.append((a, None) if isinstance(a, str) else (a.get("ref"), a.get("label")))
+    return out
+
+
+def record_title(ref, slug=None):
+    for r, lab in (answers(slug) + answers(slug, "answers_indirectly")) if slug else []:
+        if r == ref and lab:
+            return lab
     kind, _, rid = ref.partition("/")
-    if kind == "problem":
-        f = os.path.join(ROOT, "site", "problems", rid + ".yml")
+    if kind in ("problem", "requirement"):
+        f = os.path.join(ROOT, "site", "problems" if kind == "problem" else "requirements", rid + ".yml")
         try:
             d = yaml.load(open(f, encoding="utf-8").read(), Loader=_Loader) or {}
-            return d.get("title") or d.get("problem") or ref
+            return d.get("title") or ref
+        except OSError:
+            return ref
+    if kind == "goal":
+        try:
+            g = yaml.load(open(os.path.join(ROOT, "site", "map", "graph.yml"), encoding="utf-8").read(), Loader=_Loader) or {}
+            return next((x["title"] for x in g.get("goals") or [] if x.get("id") == rid), ref)
         except OSError:
             return ref
     return ref
@@ -149,7 +188,7 @@ def record_title(ref):
 def meets_text(it):
     if not it["meets"]:
         return "not linked yet"
-    return "; ".join(record_title(m["ref"]) + (f" ({m['part']})" if m.get("part") else "") for m in it["meets"])
+    return "; ".join(record_title(m["ref"], it.get("_slug")) + (f" ({m['part']})" if m.get("part") else "") for m in it["meets"])
 
 
 def date_of(iso):

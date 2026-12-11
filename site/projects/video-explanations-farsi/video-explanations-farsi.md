@@ -48,17 +48,36 @@ All of this is local test work from 2026-12-10 and 2026-12-11, described in `vid
 - **A listening page** (local, marked as a test) where every voice reads the same sentences, then names and numbers, with one line to answer per item.
 - **Captions** in the WebVTT format opened right to left in Chromium. Not tried in Safari, Firefox or phone players.
 
+<!-- package:chain -->
+## How this project is built
+
+**Problem or requirement:** Open science, everyone understands · Education → **Proposal** → 6 deliverables, 0 approved by a person.
+
+**Also helps against:** propaganda (an indirect link).
+
+- Proposal: not written yet
+- Explanation, 30 seconds: not written yet
+- Explanation, 1 minute: not written yet
+- Explanation, 5 minutes: not written yet
+- Details: not written yet
+- Records: not written yet
+- Citations: `site/projects/video-explanations-farsi/references.bib`
+- Deliverables: `site/projects/video-explanations-farsi/deliverables.yml`
+- Finances: `site/finances/video-explanations-farsi.yml`
+- Provenance: `site/projects/video-explanations-farsi/provenance.yml`
+<!-- /package -->
+
 ## Deliverables
 
 <!-- deliverables:table -->
 | ID | Deliverable | Acceptance criterion | Meets | Status |
 |---|---|---|---|---|
-| F1 | Voice comparison with licences | Every candidate voice has its licence read from the model card and a program check on the same script | not linked yet | In progress, AI draft: done for 9 voices (AI draft) |
-| F2 | Native-speaker voice ratings | At least three native speakers rate intelligibility and naturalness from 1 to 5 for each short-listed voice | not linked yet | Planned |
-| F3 | Reviewed Farsi script | A native speaker corrects the translation and answers its open wording questions | not linked yet | Planned |
-| F4 | One Farsi explainer video, published | Spoken Farsi, right-to-left captions, transcript, provenance file naming models and voice, marked as AI-made | not linked yet | Planned |
-| F5 | Name and number lexicon | Names, numbers and short vowels the voice gets wrong, fixed and checked by a native speaker | not linked yet | In progress, AI draft: started, unreviewed |
-| F6 | Recipe | Anyone can make a Farsi video from the repository README | not linked yet | Planned |
+| F1 | Voice comparison with licences | Every candidate voice has its licence read from the model card and a program check on the same script | Education (in spoken Persian) | In progress, AI draft: done for 9 voices (AI draft) |
+| F2 | Native-speaker voice ratings | At least three native speakers rate intelligibility and naturalness from 1 to 5 for each short-listed voice | Education (in spoken Persian) | Planned |
+| F3 | Reviewed Farsi script | A native speaker corrects the translation and answers its open wording questions | Education (in spoken Persian) | Planned |
+| F4 | One Farsi explainer video, published | Spoken Farsi, right-to-left captions, transcript, provenance file naming models and voice, marked as AI-made | Education (in spoken Persian) | Planned |
+| F5 | Name and number lexicon | Names, numbers and short vowels the voice gets wrong, fixed and checked by a native speaker | Education (in spoken Persian) | In progress, AI draft: started, unreviewed |
+| F6 | Recipe | Anyone can make a Farsi video from the repository README | Education (in spoken Persian) | Planned |
 
 0 of 6 approved by a person.
 <!-- /deliverables -->

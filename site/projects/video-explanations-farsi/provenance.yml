@@ -1,0 +1,5 @@
+# Provenance per file (docs/PLAN-2026-12-11-DELIVERABLES.md). Only what is known is written; "not recorded" is not a guess.
+files:
+  video-explanations-farsi.md: {made_by: "AI (model not recorded for this file; see Git history)", prompt: "not recorded", human_reviewed: false, reviewed_by: null, at: "2026-12-11"}
+  deliverables.yml: {made_by: "tools/deliverables.py migrate from the table on the project page", prompt: "not applicable", human_reviewed: false, reviewed_by: null, at: "2026-12-11"}
+  "*-proposal.md, *-idea.md, *-1min.md, *-explanation.md, *-details.md, *-records.md": {made_by: "placeholder files, no text", prompt: "not applicable", human_reviewed: false, reviewed_by: null, at: "2026-12-11"}
