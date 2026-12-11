@@ -4,7 +4,7 @@
 # ./run-osos.sh [kokoro-voice]  ->  video/out/osos-pilot-layman-en.mp4 (+ .vtt, .jpg poster)
 . "$(dirname "$0")/../common/lib.sh"
 V="${1:-af_heart}"; N=osos-pilot-layman-en
-SRC="$REPO/site/projects/video-explanations/scripts/$N.md"
+SRC="$REPO/$(python3 -c "import yaml;print(yaml.safe_load(open('$REPO/site/ladder.yml'))['scripts_dir'])")/$N.md"   # scripts folder from site/ladder.yml
 need_models kokoro-v1.0.onnx voices-v1.0.bin
 W="$VIDEO/out/work/en/$N"; mkdir -p "$W"; S=$(rel $W)
 python3 "$VIDEO/common/script_parse.py" "$SRC" "$W/scenes.json"
