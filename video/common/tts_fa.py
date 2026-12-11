@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run inside osos-tts. Persian narration with Piper-format voices -> one WAV per scene + durations.json.
 Usage: tts_fa.py <scenes.json> <outdir> <voice-file-stem> [speaker-id]   (models in /cache/models)
-Env: ZW=keep|space|strip (what to do with ZWNJ in the TTS input, default space: marginally lower CER in the test), SAMPLE=<seconds> (only scene 1, whole
+Env: PRON=<json file in common/> (respelling and vowel marks for the voice only), LS=<length_scale, 0.8 = 25% faster>, ZW=keep|space|strip (what to do with ZWNJ in the TTS input, default space: marginally lower CER in the test), SAMPLE=<seconds> (only scene 1, whole
 sentences until that many seconds, write sample.wav)."""
 import json, sys, os, re, time, wave
 sys.path.insert(0, os.path.dirname(__file__))
@@ -10,14 +10,15 @@ from piper import PiperVoice, SynthesisConfig
 sc, outdir, voice = sys.argv[1:4]
 spk = int(sys.argv[4]) if len(sys.argv) > 4 else None
 ZW = os.environ.get("ZW", "space"); SAMPLE = float(os.environ.get("SAMPLE", 0))
-pron = json.load(open(os.path.join(os.path.dirname(__file__), "pronounce-fa.json"), encoding="utf-8"))
+pron = json.load(open(os.path.join(os.path.dirname(__file__), os.environ.get("PRON", "pronounce-fa.json")), encoding="utf-8"))
+LS = float(os.environ.get("LS", 1.0))  # Piper length_scale: below 1 = faster speech
 def speak(t):
     t = fa_text.speech(t, pron)
     return t.replace("‌", {"keep": "‌", "space": " ", "strip": ""}[ZW])
 data = json.load(open(sc, encoding="utf-8"))
 os.makedirs(outdir, exist_ok=True)
 v = PiperVoice.load(f"/cache/models/{voice}.onnx")
-cfg = SynthesisConfig(speaker_id=spk) if spk is not None else None
+cfg = SynthesisConfig(speaker_id=spk, length_scale=LS) if spk is not None else SynthesisConfig(length_scale=LS)
 def synth(text, path):
     with wave.open(path, "wb") as w: v.synthesize_wav(text, w, syn_config=cfg)
 def dur(p):

@@ -46,3 +46,4 @@ taiwan-alignment-assemblies:
   paths: [site/projects/taiwan-alignment-assemblies/]
 taiwan-lessons-for-osos:
   paths: [site/projects/taiwan-lessons-for-osos/, docs/VTAIWAN-FOR-OSOS.md]
+localization-farsi:

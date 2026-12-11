@@ -120,3 +120,37 @@ Piper medium voices are clearly synthetic; expect a flat, slow reading (ganji_ad
 No one listened; no native review; WebVTT not tested in a browser; MOSS-TTS-Nano-Persian, Chatterbox-Persian and the cloud services not tested; speaker choice among `alifthi`'s 7 voices is by CER of one 22 s sample (noisy, a few points either way); Whisper medium is itself imperfect on Persian, so CER is a rough proxy;
 the gyro licence was not resolved (the model card points to a GitHub profile only).
 Disk used: models cache 0.9 to 2.7 GB (+1.8 GB: Whisper medium 1.5 GB, 6 Persian voices 0.4 GB), `video/out` 240 MB (128 MB of it work files), fonts 0.4 MB, frames in `dev/shots` a few MB; scratch files (MMS packages 1.2 GB) deleted. Disk free now 47 GB.
+
+# Farsi, second round (2026-12-11, AI draft): listening page, two newer voices, vowels and pace, captions, Taiwan video
+Still an AI draft; **nobody has listened or read as a native speaker.**
+
+## 1. Listening page
+`video/out/listen-fa.html` (local, git-ignored, marked TEST PAGE; built by `video/listen_fa.py`, audio in `video/out/listen-fa/`, 2.5 MB). Same 22 s of scene 1 in every voice (first Play button on the first phone screen),
+then 7 names and 5 number sentences in 5 voices, the open translation questions, captions, overall pick; one line to answer per item, saved in the browser, a button gathers the answers to copy.
+Licence badges: red = listening only (gyro: unclear; reza_ibrahim: unsafe chain; MMS: non-commercial). Shots: `dev/shots/2026-12-11/E/d-listen-fa.png`, `m-listen-fa.png`, `m-listen-fa-names.png`.
+Serve it with any static server (`python3 -m http.server` in `video/out`) or open the file directly.
+
+## 2. Two newer voices (stopped by course correction after the first run)
+| Voice | Licence | Result |
+|---|---|---|
+| `nimaaaAI/MOSS-TTS-Nano-Persian` (117 M, voice cloning from a 10 s clip of our own CC0 Piper voice) | Apache-2.0 (tokenizer Apache-2.0; trained on Common Voice) | runs on CPU with torch 2.7 (needs `trust_remote_code` and the project's repo on the path, 1.1 GB of Python packages, 0.6 GB of weights). Speed: 3.4 s of audio in 18 s (about 5x slower than real time, 20 s load). Quality by the check: **CER 65%** on the first four sentences: it dropped most of the long third sentence (the README warns about long input). Short sentences only; names and numbers not tested. Audio is on the listening page for accent only. **Not usable for the full script as it is.** Code: `common/moss_fa.py` |
+| `mazrba/Chatterbox-TTS-Persian-gguf` (MIT, 1.1 GB + 0.35 GB) | MIT (base Chatterbox MIT) | **not run**: it needs the prebuilt CrispASR binary from GitHub, and the permission system refused to run a downloaded third-party binary. Files were downloaded to scratch (1.5 GB) and are deleted. Left as a gap |
+Neither is clearer than ganji_adabi, so no full script was made.
+
+## 3. Short vowels and pace
+- Vowel marks for the voice only: `common/pronounce-fa-v2.json` (base map plus 17 words with fatha/kasra/damma: واژِه, فِکر, آگاهانِه, لیپمَن, اِرشاد, هَشتَگ, شَبیه, اِشاره, عَوَض, کارشِناسان, مَهسا, پَرچَم‌تَکانی, اِدوارد, کُنترُل, پِلَتفُرم, بَرانگیخت). The words came from what Whisper heard wrongly (واجه for واژه, فیکش for فکر, حشتگ for هشتگ, ...). Captions and the check text keep the plain spelling. Whisper's mismatches also include many plain spelling variants (می‌شنوی/میشنوی), which are not errors.
+- CER per scene, Whisper medium, scenes 1 to 5 (scene 6 was dropped by a script slip in the comparison): plain 4.1 / 4.9 / 6.5 / 5.9 / 12.7 (mean 6.8%); with vowel marks 4.1 / 4.2 / 5.5 / 8.1 / 9.3 (mean 6.2%): a small gain, within noise; whether the vowel marks sound better only an ear can say.
+- Pace (Piper `length_scale`, `LS` in `tts_fa.py`): 1.0 = 217 s of audio; 0.75 = 175 s (mean CER 8.4%); 0.65 = 154 s (mean CER 10.7%). Chosen: **0.75 with vowel marks**: full script CER 8.2% (was 6.4%; WER 37.1%), **video 3:00 (was 3:44)**. Still slow-ish and flat; the author must say if 0.75 is clear enough or too fast. The old video is kept as `out/p4-best-fa-slow.mp4` (+ `.vtt`) for a side-by-side listen.
+- Run: `video/p4-best/run-fa.sh` (now sets `PRON` and `LS`; override with env). Frame: `dev/shots/2026-12-11/E/d-fa-video-t100.png`. Fault seen: in the burned-in caption "MEK، یک گروه مخالف" the comma lands before MEK at a line break (a bidi wrap detail of libass).
+
+## 4. Captions in a real player
+The `.vtt` opened in Chromium (Playwright 1.49) in an HTML `<video>` with a `<track>`: 5 cues loaded, text right to left with the full stop at the left end, readable at 375 px; Chromium's own cue box is drawn over the burned-in caption in this test (the test clip came from the burned-in mp4). Shot: `dev/shots/2026-12-11/E/m-fa-vtt.png`. Chromium cannot play H.264, so a WebM cut of 25 s was used. Not tested: Safari, Firefox, phone players.
+
+## 5. case.fa.yml
+`/home/al/claude/osos-projects/wlf-propaganda/paper/case.fa.yml`: 7 parts with the same ids as `case.yml`, each in plain, standard and expert versions, open wording questions, AI-draft line. `tools/check_case.py` on it fails exactly the same paper-anchor lines as `case.yml` (the print build numbers differ from the anchors), so no Farsi-only error.
+
+## Disk used by stream E
+Cache `osos-video-cache/hf-moss` 630 MB (MOSS weights, can be deleted); scratch (torch/transformers packages 1.1 GB, Chatterbox files 1.5 GB) deleted at the end; `video/out/listen-fa` 2.5 MB; new `out/work` files about 120 MB (git-ignored). Disk free about 45 GB.
+
+## 6. Taiwan video in English
+`video/p4-best/run-tw.sh` (P4 pipeline on `site/projects/video-explanations/scripts/taiwan-en.md`, diagram scenes `common/visuals4_tw.py`, names respelled in `common/pronounce-tw.json`): `video/out/p4-tw-en.mp4` (+ `.vtt`), 2:15, Kokoro af_heart, speech check in the run: **WER 1.4%**. Frame: `dev/shots/2026-12-11/E/d-tw-video-frame.png` (mid-animation, as with the WLF frames). On screen: 5,000 signatures, 262 petitions with 38.5% filled (the narration says "about 38 percent"; 38.5% is from taiwan-join.md), 134 apps, 447 people, 85%; all as in the script. The unconfirmed 5,000/38% figures flagged by stream B stay unconfirmed. Not listened to; g0v and vTaiwan are respelled ("G zero V", "V Taiwan") and only the speech check has judged them.

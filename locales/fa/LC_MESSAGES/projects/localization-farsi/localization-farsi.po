@@ -1,0 +1,137 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-11 08:06+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. type: Yaml Front Matter Array Element: project topics
+#: projects/localization-farsi/localization-farsi.md
+#, no-wrap
+msgid "localization"
+msgstr ""
+
+#. type: Yaml Front Matter Array Element: project topics
+#: projects/localization-farsi/localization-farsi.md
+#, no-wrap
+msgid "farsi"
+msgstr ""
+
+#. type: Yaml Front Matter Array Element: project topics
+#: projects/localization-farsi/localization-farsi.md
+#, no-wrap
+msgid "video"
+msgstr ""
+
+#. type: Title #
+#: projects/localization-farsi/localization-farsi.md
+#, no-wrap
+msgid "Localization (Farsi first)"
+msgstr ""
+
+#. type: Plain text
+#: projects/localization-farsi/localization-farsi.md
+msgid ""
+"Explain the same case in Farsi, to test video generation and the "
+"explanations feature. Goal: the first case (Persian Twitter during Woman "
+"Life Freedom) as a Farsi page in three audience versions, a Farsi video, and"
+" a listening page where a native speaker can judge the voices. Everything "
+"Farsi here is an AI draft and needs a native speaker's review."
+msgstr ""
+
+#. type: Plain text
+#: projects/localization-farsi/localization-farsi.md
+#, no-wrap
+msgid ""
+"**Status:** active · **Opened:** 2026-12-11 · **Slug:** `localization-farsi`"
+" · [Show in "
+"map](https://ososcience.duckdns.org/explore/#/map?focus=localization-"
+"farsi)\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/localization-farsi/localization-farsi.md
+msgid ""
+"This project was just opened. Everything on this page can change; every "
+"change is kept in Git."
+msgstr ""
+
+#. type: Title ##
+#: projects/localization-farsi/localization-farsi.md
+#, no-wrap
+msgid "What is wanted and why"
+msgstr ""
+
+#. type: Title ##
+#: projects/localization-farsi/localization-farsi.md
+#, no-wrap
+msgid "What is in it"
+msgstr ""
+
+#. type: Plain text
+#: projects/localization-farsi/localization-farsi.md
+msgid ""
+"AI draft throughout; nothing here has been read or listened to by a native "
+"speaker."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/localization-farsi/localization-farsi.md
+msgid ""
+"**The case in Farsi:** the first case, [/fa/case/wlf-"
+"propaganda/](/fa/case/wlf-propaganda/), written right to left from "
+"`site/projects/wlf-propaganda/case.fa.yml`, in the same three audience "
+"versions (plain, standard, expert) as the English case. The open wording "
+"questions are listed at the top of that file."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/localization-farsi/localization-farsi.md
+msgid ""
+"**The Farsi video:** the six-scene explainer, narrated by a Persian voice "
+"(Piper ganji_adabi, CC0), with right-to-left captions. Files: "
+"`video/out/p4-best-fa.mp4` and `.vtt` (local, not published)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/localization-farsi/localization-farsi.md
+msgid ""
+"**The voice tests:** a listening page, `video/out/listen-fa.html` (local "
+"only, marked as a test): every voice reads the same sentences, then names "
+"and numbers alone, with one line to answer per item. Results and licences: "
+"`video/RESULTS.md`."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/localization-farsi/localization-farsi.md
+msgid ""
+"**Why:** to test video generation and the explanations feature in a second "
+"language, before any other language."
+msgstr ""
+
+#. type: Title ##
+#: projects/localization-farsi/localization-farsi.md
+#, no-wrap
+msgid "What is needed"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/localization-farsi/localization-farsi.md
+msgid ""
+"A native Farsi speaker to listen, and to read the translation and its open "
+"wording questions."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/localization-farsi/localization-farsi.md
+msgid ""
+"Until then everything stays marked \"AI draft, needs a native speaker's "
+"review\"."
+msgstr ""
