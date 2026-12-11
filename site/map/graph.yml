@@ -126,6 +126,16 @@ records:
   - {id: D-026, scope: osos, kind: decision, audience: general, status: accepted, title: "Video length follows content, in learner-controlled segments, judged by a real-people understanding test; 75 s is a hypothesis"}
   - {id: I-021, scope: osos, kind: idea, audience: general, status: proposed, title: "Moshkelat: raise a problem, see who shares it, and carry it to a funded project"}
   - {id: I-016, scope: osos, kind: idea, audience: general, status: proposed, title: "Fill the wiki with scientific knowledge from Wikipedia, so the map and education are populated"}
+  - {id: I-022, scope: osos, kind: idea, audience: feature, status: resolved, title: "Every page says which AI made it, and from which prompt"}
+  - {id: I-023, scope: osos, kind: idea, audience: general, status: proposed, title: "The platform is an implementation of the five schools of open science"}
+  - {id: I-024, scope: osos, kind: idea, audience: general, status: proposed, title: "The same work through the interface each person prefers"}
+  - {id: I-025, scope: osos, kind: idea, audience: general, status: proposed, title: "Report a bug in science or in an argument"}
+  - {id: I-026, scope: osos, kind: idea, audience: feature, status: resolved, title: "The whole platform has versions, not only its text"}
+  - {id: I-027, scope: osos, kind: idea, audience: feature, status: proposed, title: "A shared task board for developing software and ideas together"}
+  - {id: I-028, scope: osos, kind: idea, audience: feature, status: proposed, title: "A public CV for each contributor, with an anonymous form"}
+  - {id: I-029, scope: osos, kind: idea, audience: feature, status: resolved, title: "Random names: double-blind writing and guest voices"}
+  - {id: I-030, scope: osos, kind: idea, audience: feature, status: resolved, title: "A landing page that links each principle to the tool that provides it"}
+  - {id: I-031, scope: osos, kind: idea, audience: general, status: resolved, title: "A funded project is done only when a person has verified what was delivered"}
   - {id: P-001, scope: wlf-propaganda, kind: problem, audience: general, status: open, title: "The WLF tweet data are not labelled"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
   - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
@@ -458,6 +468,51 @@ links:
   - {from: osos/E-016, type: about, to: topic/knowledge-graphs, by: ai}
   - {from: osos/E-017, type: about, to: topic/open-source, by: ai}
   - {from: osos/E-017, type: about, to: topic/knowledge-graphs, by: ai}
+  - {from: osos/I-022, type: relates-to, to: osos/I-005}
+  - {from: osos/I-022, type: relates-to, to: osos/D-020}
+  - {from: osos/I-022, type: about, to: topic/platform, by: ai}
+  - {from: osos/I-022, type: about, to: topic/artificial-intelligence, by: ai}
+  - {from: osos/I-022, type: about, to: topic/open-science, by: ai}
+  - {from: osos/I-023, type: relates-to, to: osos/D-022}
+  - {from: osos/I-023, type: relates-to, to: osos/D-004}
+  - {from: osos/I-023, type: about, to: topic/open-science, by: ai}
+  - {from: osos/I-023, type: about, to: topic/science, by: ai}
+  - {from: osos/I-024, type: relates-to, to: osos/D-024}
+  - {from: osos/I-024, type: relates-to, to: osos/Q-002}
+  - {from: osos/I-024, type: relates-to, to: osos/D-002}
+  - {from: osos/I-024, type: about, to: topic/design, by: ai}
+  - {from: osos/I-025, type: relates-to, to: osos/I-006}
+  - {from: osos/I-025, type: relates-to, to: osos/I-004}
+  - {from: osos/I-025, type: about, to: topic/argumentation, by: ai}
+  - {from: osos/I-025, type: about, to: topic/evidence, by: ai}
+  - {from: osos/I-025, type: about, to: topic/science, by: ai}
+  - {from: osos/I-026, type: relates-to, to: osos/I-002}
+  - {from: osos/I-026, type: relates-to, to: osos/I-014}
+  - {from: osos/I-026, type: about, to: topic/version-control, by: ai}
+  - {from: osos/I-026, type: about, to: topic/platform, by: ai}
+  - {from: osos/I-027, type: relates-to, to: osos/D-020}
+  - {from: osos/I-027, type: relates-to, to: dev-dashboard}
+  - {from: osos/I-027, type: about, to: topic/platform, by: ai}
+  - {from: osos/I-028, type: relates-to, to: osos/D-018}
+  - {from: osos/I-028, type: relates-to, to: osos/Q-007}
+  - {from: osos/I-028, type: about, to: topic/platform, by: ai}
+  - {from: osos/I-028, type: about, to: topic/participation, by: ai}
+  - {from: osos/I-029, type: relates-to, to: osos/Q-007}
+  - {from: osos/I-029, type: relates-to, to: osos/Q-004}
+  - {from: osos/I-029, type: relates-to, to: osos/D-002}
+  - {from: osos/I-029, type: about, to: topic/peer-review, by: ai}
+  - {from: osos/I-029, type: about, to: topic/open-science, by: ai}
+  - {from: osos/I-030, type: relates-to, to: osos/D-015}
+  - {from: osos/I-030, type: relates-to, to: osos/D-024}
+  - {from: osos/I-030, type: relates-to, to: osos/I-023}
+  - {from: osos/I-030, type: about, to: topic/design, by: ai}
+  - {from: osos/I-031, type: depends-on, to: osos/D-017}
+  - {from: osos/I-031, type: relates-to, to: osos/I-013}
+  - {from: osos/I-031, type: relates-to, to: osos/I-005}
+  - {from: osos/I-031, type: relates-to, to: osos/I-021}
+  - {from: osos/I-031, type: about, to: topic/participation, by: ai}
+  - {from: osos/I-031, type: about, to: topic/platform, by: ai}
+  - {from: osos/I-031, type: about, to: topic/civic-tech, by: ai}
 # goal and ways (docs/UX.md sections 0 and 8.3): the goal is what we want; each way is a hypothesis about how to reach it,
 # with a measure. status: untested, testing, supported, not-supported. "supported" needs `evidence` (a test result with
 # people); nothing is supported yet. Every way serves the goal through a `serves` link in links: below; proposals,

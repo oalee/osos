@@ -705,6 +705,186 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: not implemented; saved as an idea
   - Supersedes or revisits: relates to [I-015](#i-015), [I-008](#i-008), [I-009](#i-009), [I-012](#i-012)
 
+(i-022)=
+### I-022 · Idea · built (2026-12-09)
+
+**Every page says which AI made it, and from which prompt**
+
+`osos/I-022` · audience: feature · Every page and translation names the AI model that made it and the prompt it was made from. A reader can always see what a person wrote, what an AI wrote, and whether a person checked it.
+
+- **Idea:** The author: "like everything connected too, this version is translated with this AI model, or this is generated with this AI model with this prompt. MAXIMUM TRANSPARENCY" (The author, 2026-12-09; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** AI-written text reads like fact; without its origin a reader cannot judge it.
+- **Depends on:** A verification process ([Q-011](#q-011)) to make "reviewed by a person" mean something.
+- **Status history:**
+  - 2026-12-09 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)
+- **Links:**
+  - Source: the author's instructions of 2026-12-09
+  - Implemented by: the `provenance` block in each page's front matter, the prompts in `provenance/prompts/` and the [provenance page](provenance.md); no page is reviewed by a person yet
+  - Supersedes or revisits: relates to [I-005](#i-005) verification and [D-020](#d-020) the living design document
+
+(i-023)=
+### I-023 · Idea · explored (2026-12-09)
+
+**The platform is an implementation of the five schools of open science**
+
+`osos/I-023` · audience: general · OSOS is built to carry out all five schools of open science, and is open itself, so anyone can correct it. The schools (after Fecher and Friesike) are: democratic, pragmatic, infrastructure, public and measurement.
+
+- **Idea:** The author: "the platform itself is the implementation of the open science, the five schools of thought, the idea is to implement that, it does address all … it's a platform that is open itself in the platform, and if errors are found, people can update it" (The author, 2026-12-09; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Open science is usually taken up one part at a time (open access, or open data); no single place tries all of it.
+- **Depends on:** Not recorded.
+- **Status history:**
+  - 2026-12-09 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: explored, partly built
+- **Links:**
+  - Source: the author's instructions of 2026-12-09
+  - Implemented by: the page [What is open science](what-is-open-science.md) and the landing page name the schools; five videos about the schools were made and withdrawn on 2026-12-11 (`docs/PLAN-2026-12-11-VIDEO-QUALITY.md`); which feature serves which school is not checked by a person
+  - Supersedes or revisits: relates to [D-022](#d-022) explain from the basics and [D-004](#d-004) platform first
+
+(i-024)=
+### I-024 · Idea · explored (2026-12-10)
+
+**The same work through the interface each person prefers**
+
+`osos/I-024` · audience: general · One body of work in Git, reached through the interface each person is used to. For example an Overleaf-like editor for technical writers, a Google Docs-like one for social scientists, a wiki for readers, Git for programmers. Every person is a user; they differ in which interface and which dimension of the platform they see.
+
+- **Idea:** The author: "so ideally this is accessible for all, given all their preferences, and what works for them, like for techies that like Overleaf, an Overleaf-like UI, for social scientists, Google Docs-like? not necessarily limited to those but maybe we can start with those? all platforms are connected to the same data, Git version controlled, everything open" (The author, 2026-12-10; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** One interface fits one kind of person; the others stay out.
+- **Depends on:** [D-024](#d-024) connected layers; the editor question [Q-002](#q-002).
+- **Status history:**
+  - 2026-12-10 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: explored, partly built
+- **Links:**
+  - Source: the author's instructions of 2026-12-10
+  - Implemented by: partly: the editor has a rich-text view and a source view on the same Markdown file (`editor/`); the reading site, the Explorer and the Git host show the same repositories. No Google Docs-like mode
+  - Supersedes or revisits: extends [D-024](#d-024); relates to [Q-002](#q-002) and [D-002](#d-002)
+
+(i-025)=
+### I-025 · Idea · explored (2026-12-09)
+
+**Report a bug in science or in an argument**
+
+`osos/I-025` · audience: general · Anyone can file a bug against a claim or an argument, as programmers do against software. The bug is linked to the claim it weakens and to proposed fixes. The author's example: a bug in democracy is that people can be manipulated (propaganda works); candidate fixes are digital democracy that spreads checked facts, and teaching critical thinking.
+
+- **Idea:** The author: "like in democracy there is a question, or raising or finding a bug (bug as in software, but a bug in the science or the argument, the claim), like a bug against democracy: well, people can be manipulated (propaganda works); a solution would be digital democracy, such that we disseminate truth (scientific facts), and solutions for this such as teaching critical thinking to people, which connects to education and democracy" (The author, 2026-12-09; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Criticism of a claim is scattered over papers and replies; there is no one place where a weakness is stated, linked and answered.
+- **Depends on:** Claims as records ([I-006](#i-006)); a verification process ([Q-011](#q-011)).
+- **Status history:**
+  - 2026-12-09 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: explored, partly built
+- **Links:**
+  - Source: the author's instructions of 2026-12-09
+  - Implemented by: partly: the map has node kinds `bug` and `claim` (`site/map/graph.yml`, design document section 5a) with a few examples; nobody outside can file one
+  - Supersedes or revisits: relates to [I-006](#i-006) living knowledge and [I-004](#i-004)
+
+(i-026)=
+### I-026 · Idea · built (2026-12-10)
+
+**The whole platform has versions, not only its text**
+
+`osos/I-026` · audience: feature · Any earlier version of the whole site can be opened: its pages, its interface and its behaviour.
+
+- **Idea:** The author: "make sure everything is version controlled (even the platform itself, I should be able to easily change the version to see previous versions, not just the text, the whole platform, ideally, changes of UI, algo, stuff)" (The author, 2026-12-10; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** A text history does not show how the platform itself looked and behaved when a decision was made.
+- **Depends on:** [D-006](#d-006) Git as the record.
+- **Status history:**
+  - 2026-12-10 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)
+- **Links:**
+  - Source: the author's instructions of 2026-12-10
+  - Implemented by: a frozen copy of the site is kept at each publish and a version bar switches between them (`tools/build_version.sh`, `tools/osos-version-bar.js`); the services (editor, say) are not frozen
+  - Supersedes or revisits: extends [I-002](#i-002); relates to [I-014](#i-014)
+
+(i-027)=
+### I-027 · Idea · explored (2026-12-09)
+
+**A shared task board for developing software and ideas together**
+
+`osos/I-027` · audience: feature · A board of tasks, like Jira, connected to the platform, so several people can develop software and ideas together.
+
+- **Idea:** The author: "maybe it also needs to get connected (the software dev part and maybe idea dev) to something like Jira? well for collaborative working something like that is needed, no?" (The author, 2026-12-09; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** With several contributors nobody can see who is doing what, or what is waiting.
+- **Depends on:** Accounts for contributors ([Q-007](#q-007)).
+- **Status history:**
+  - 2026-12-09 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: explored, partly built
+- **Links:**
+  - Source: the author's instructions of 2026-12-09
+  - Implemented by: partly: the [AI dev workbench](projects/dev-dashboard/dev-dashboard.md) has tickets, a queue and results for one user; the author wants it collaborative later. No shared board exists
+  - Supersedes or revisits: relates to [D-020](#d-020)
+
+(i-028)=
+### I-028 · Idea · explored (2026-12-10)
+
+**A public CV for each contributor, with an anonymous form**
+
+`osos/I-028` · audience: feature · Each contributor has a public page that says who did the work and at what rate, under a pseudonym if needed. The page is linked from the open finances. People who cannot safely use their name get an anonymised form.
+
+- **Idea:** The author: "ideally I think we can connect that I can have like a public CV too (… anonymised; oh well, let's start with public and then think about this later)" (The author, 2026-12-10; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Open finances name an hourly rate; a reader needs to know whose work it pays for, without forcing anyone to be identified.
+- **Depends on:** The identity question [Q-007](#q-007); open finances [D-018](#d-018).
+- **Status history:**
+  - 2026-12-10 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: explored, partly built
+- **Links:**
+  - Source: the author's instructions of 2026-12-10
+  - Implemented by: partly: one maintainer page under a pseudonym (`site/people/maintainer.yml`, `tools/people.py`)
+  - Supersedes or revisits: relates to [D-018](#d-018) and [Q-007](#q-007)
+
+(i-029)=
+### I-029 · Idea · built (2026-12-11)
+
+**Random names: double-blind writing and guest voices**
+
+`osos/I-029` · audience: feature · Everyone in the editor writes under a random name until the paper is published; guests get random names too. The link between a name and a person is kept private.
+
+- **Idea:** The author: "in the collaborative writing platform, everyone gets a randomized name for double blindness, until the paper is published in a publication publicly" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Names bias review, and a public Git history would expose reviewers who did not agree to be named.
+- **Depends on:** The identity question [Q-007](#q-007); the authorship rule [Q-004](#q-004) for what happens at publication.
+- **Status history:**
+  - 2026-12-11 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)
+- **Links:**
+  - Source: the author's instructions of 2026-12-11
+  - Implemented by: `editor/pseudonym.py` and `editor/blind.py` (invited users only); guest names in the say service. Not tested with a real reviewer
+  - Supersedes or revisits: relates to [Q-007](#q-007), [Q-004](#q-004) and [D-002](#d-002)
+
+(i-030)=
+### I-030 · Idea · built (2026-12-11)
+
+**A landing page that links each principle to the tool that provides it**
+
+`osos/I-030` · audience: feature · The landing page explains open source open science and links each principle to the tool that provides it. For example "open source" opens the Git host. Plots show the state of the platform where a picture says more than text.
+
+- **Idea:** The author: "better with like links to the platform in landing, like open source -> Git, etc … also maybe plots here would be nice … maybe the landing page should explain open source open science and the schools of thought defined in the paper, and how we provide it, linked to features and platforms" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** A visitor reads principles but cannot see where they are real.
+- **Depends on:** [D-024](#d-024) connected layers.
+- **Status history:**
+  - 2026-12-11 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)
+- **Links:**
+  - Source: the author's instructions of 2026-12-11
+  - Implemented by: the "doors" on the landing page (`tools/doors.py`, `assets/osos-doors.js`) and its plots (`tools/home_plots.py`); AI-made, not reviewed by a person
+  - Supersedes or revisits: relates to [D-015](#d-015), [D-024](#d-024) and [I-023](#i-023)
+
+(i-031)=
+### I-031 · Idea · built (2026-12-11)
+
+**A funded project is done only when a person has verified what was delivered**
+
+`osos/I-031` · audience: general · A proposal answers a problem, someone funds it, the work is delivered, and a person verifies it or asks for changes. Consultation with the public stays open at every step.
+
+- **Idea:** The author: "that's a feature of the platform, like if someone makes a proposal, someone funds it, then they deliver, it needs to be verified etc, and maybe changes requested, and always there could be the consultation process" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
+- **Problem addressed:** Funded work is often reported as done by the people who did it; nobody else tries the result.
+- **Depends on:** [D-017](#d-017) every project has a proposal and measurable deliverables.
+- **Status history:**
+  - 2026-12-11 proposed by the author
+  - 2026-12-11 recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person)
+- **Links:**
+  - Source: the author's instructions of 2026-12-11
+  - Implemented by: `deliverables.yml` per project, `tools/deliverables.py`, and Approve / Request changes on the local preview (`docs/PLAN-2026-12-11-DELIVERABLES.md`). So far the proposer, funder and verifier are the same person, and the record says so
+  - Supersedes or revisits: extends [D-017](#d-017); relates to [I-013](#i-013), [I-005](#i-005) and [I-021](#i-021)
+
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)
 
