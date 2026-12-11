@@ -80,3 +80,5 @@ site/projects/*/*.lock
 # local lock and UI-state files of the workbench
 *.lock
 dev/seen.json
+# stray test build output
+/dist/

@@ -1203,8 +1203,9 @@
  {
   "time": "2026-12-11T15:55:05+01:00",
   "who": "claude-opus-5-5",
-  "status": "running",
-  "what": "Editor phone branch: finish and test FIX 1 (refused save) and FIX 2 (whole-block comments)"
+  "status": "closed",
+  "what": "Editor phone branch: finish and test FIX 1 (refused save) and FIX 2 (whole-block comments)",
+  "ended": "2026-12-11T17:39:29+01:00"
  },
  {
   "time": "2026-12-11T16:00:06+01:00",
@@ -1495,8 +1496,9 @@
  {
   "time": "2026-12-11T16:40:08+01:00",
   "who": "claude-sonnet-5-5",
-  "status": "running",
-  "what": "pm-editor-phone: fixes 1+2"
+  "status": "closed",
+  "what": "pm-editor-phone: fixes 1+2",
+  "ended": "2026-12-11T17:18:43+01:00"
  },
  {
   "time": "2026-12-11T16:44:19+01:00",
@@ -1527,7 +1529,65 @@
  {
   "time": "2026-12-11T17:01:41+01:00",
   "who": "builder",
-  "status": "running",
-  "what": "project page fixes (rows, dup links, ladder data)"
+  "status": "closed",
+  "what": "project page fixes (rows, dup links, ladder data)",
+  "ended": "2026-12-11T17:50:53+01:00"
+ },
+ {
+  "time": "2026-12-11T17:18:43+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "pm-editor-phone: fixes 1+2 committed"
+ },
+ {
+  "time": "2026-12-11T17:19:07+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "final review pm-editor-phone 59dd92b",
+  "ended": "2026-12-11T17:31:19+01:00"
+ },
+ {
+  "time": "2026-12-11T17:31:19+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "final review pm-editor-phone 59dd92b: NO, one-line fix in patchRemovals; not merged, not deployed"
+ },
+ {
+  "time": "2026-12-11T17:37:04+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "re-check 05c5159, merge+deploy if it holds",
+  "ended": "2026-12-11T17:39:15+01:00"
+ },
+ {
+  "time": "2026-12-11T17:39:15+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "pm-editor-phone 05c5159 merged (daf8992) and deployed; smoke read-only"
+ },
+ {
+  "time": "2026-12-11T17:39:29+01:00",
+  "who": "claude-opus-5-5",
+  "status": "done",
+  "what": "Editor phone branch merged and deployed (Fable daf8992); live site published twice today (landing ladder, project pages)"
+ },
+ {
+  "time": "2026-12-11T17:40:09+01:00",
+  "who": "builder-projects",
+  "status": "closed",
+  "what": "P1-P3 projects finder page",
+  "ended": "2026-12-11T17:47:30+01:00"
+ },
+ {
+  "time": "2026-12-11T17:47:30+01:00",
+  "who": "builder-projects",
+  "status": "done",
+  "what": "P1-P3 projects finder page, shots in dev/shots/2026-12-11/pm/projects-page"
+ },
+ {
+  "time": "2026-12-11T17:50:53+01:00",
+  "who": "builder",
+  "status": "done",
+  "what": "projects data: proposals with answers for 8 top-level projects, 4 requirement records, wlf proposal in paper repo"
  }
 ]

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 15:35+0000\n"
+"POT-Creation-Date: 2026-12-11 16:05+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -26,13 +26,12 @@ msgstr ""
 
 #. type: Title #
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Levels of depth: from 30 seconds to the paper"
 msgstr ""
 
 #. type: Plain text
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text
 msgid ""
 "Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, "
 "then one step deeper and harder at a time, down to the paper and the "
@@ -42,7 +41,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** proposal · **Opened:** 2026-12-11 · **Slug:** `levels-of-depth` "
 "· [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=levels-"
@@ -51,7 +50,6 @@ msgstr ""
 
 #. type: Plain text
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text
 msgid ""
 "This project was just opened. Everything on this page can change; every "
 "change is kept in Git."
@@ -59,19 +57,18 @@ msgstr ""
 
 #. type: Title ##
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What is wanted and why"
 msgstr ""
 
 #. type: Title ##
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "How it relates to other projects"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text
 msgid ""
 "[Video explanations with AI](../video-explanations/video-explanations.md) is"
 " the pipeline that makes the videos. This project says which videos are "
@@ -80,7 +77,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text
 msgid ""
 "It tries two ways of the map: linear learning paths (W-3) and narrated video"
 " (W-2)."
@@ -88,7 +84,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text
 msgid ""
 "The proposal is in [the proposal](levels-of-depth-proposal.md). AI draft, "
 "not reviewed by a person."
@@ -96,56 +91,56 @@ msgstr ""
 
 #. type: Title ##
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Deliverables"
 msgstr ""
 
 #. type: Plain text
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| ID | Deliverable | Acceptance criterion | Meets | Status |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D1 | The ladder on the landing page | From the landing page a visitor "
 "reaches every rung (30 seconds, 1 minute, 5 minutes, the paper, the "
 "technical record) by following only the 'Go deeper' links, with no dead end,"
 " on a phone and on a desktop; a rung without a video shows text and no empty"
 " player | Open science, everyone understands (explanations that start with "
-"the idea and go deeper on request) | Planned (Rungs 0 and 1 are on the home."
-" The deeper rungs are specified in docs/PLAN-2026-12-11-HOME.md section 7 "
-"and not built.) |\n"
+"the idea and go deeper on request) | Ready to test, AI draft, not checked by"
+" a person |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D2 | One short video per school of open science | Five videos of 45 to 60 "
 "seconds, one per school, each showing the real part of OSOS on screen, with "
 "captions and the same words as text on the page; made with the Video "
 "explanations pipeline; a person has listened to each | Open science, "
-"everyone understands (narrated video at the 5-minute rung) | Planned |\n"
+"everyone understands (narrated video at the 5-minute rung) | Ready to test, "
+"AI draft, not checked by a person |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D3 | The ladder on project pages | Every project page shows the same "
 "ladder, built from the project's own package (idea, 1 minute, 5 minutes, "
 "details, paper, records, code); no project name or id is written in the "
 "code; a project with a missing level shows the levels it has | Open science,"
-" everyone understands (the same depth ladder for every project) | Planned "
-"|\n"
+" everyone understands (the same depth ladder for every project) | Ready to "
+"test, AI draft, not checked by a person |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D4 | A measure of whether people understand | A test with at least 5 "
 "people who are not the author: after the 30-second rung each says in their "
@@ -157,8 +152,153 @@ msgstr ""
 
 #. type: Plain text
 #: projects/levels-of-depth/levels-of-depth.md
-#, markdown-text, no-wrap
+msgid "0 of 4 approved by a person."
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+msgid "D1: The ladder on the landing page"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
+msgid "**Status:** Ready to test, AI draft, not checked by a person\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
 msgid ""
-"0 of 4 approved by a person.\n"
-"<!-- /deliverables -->\n"
+"**Meets:** Open science, everyone understands (explanations that start with "
+"the idea and go deeper on request)\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
+msgid ""
+"**Criterion:** From the landing page a visitor reaches every rung (30 "
+"seconds, 1 minute, 5 minutes, the paper, the technical record) by following "
+"only the 'Go deeper' links, with no dead end, on a phone and on a desktop; a"
+" rung without a video shows text and no empty player\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
+msgid ""
+"**Test it** (about 3 minutes): in the workbench on the author's computer "
+"(not on the public site)\n"
+msgstr ""
+
+#. type: Bullet: '1. '
+#: projects/levels-of-depth/levels-of-depth.md
+msgid ""
+"Open the landing on a phone and tap only the Go deeper buttons from the top"
+msgstr ""
+
+#. type: Bullet: '2. '
+#: projects/levels-of-depth/levels-of-depth.md
+msgid "Check you reach The technical record with no dead end"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
+msgid "**Evidence:** Screenshot of the whole ladder on a phone\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
+msgid "**Delivered by:** claude-sonnet-5-5 (AI agent)\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+msgid "D2: One short video per school of open science"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
+msgid ""
+"**Meets:** Open science, everyone understands (narrated video at the "
+"5-minute rung)\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
+msgid ""
+"**Criterion:** Five videos of 45 to 60 seconds, one per school, each showing"
+" the real part of OSOS on screen, with captions and the same words as text "
+"on the page; made with the Video explanations pipeline; a person has "
+"listened to each\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
+msgid ""
+"**Test it** (about 6 minutes): in the workbench on the author's computer "
+"(not on the public site)\n"
+msgstr ""
+
+#. type: Bullet: '1. '
+#: projects/levels-of-depth/levels-of-depth.md
+msgid ""
+"Play each of the five videos from the list under The five, one at a time"
+msgstr ""
+
+#. type: Bullet: '2. '
+#: projects/levels-of-depth/levels-of-depth.md
+msgid "Listen: do the words match the screen and the page text?"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
+msgid "**Evidence:** The five school videos\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+msgid "D3: The ladder on project pages"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
+msgid ""
+"**Meets:** Open science, everyone understands (the same depth ladder for "
+"every project)\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
+msgid ""
+"**Criterion:** Every project page shows the same ladder, built from the "
+"project's own package (idea, 1 minute, 5 minutes, details, paper, records, "
+"code); no project name or id is written in the code; a project with a "
+"missing level shows the levels it has\n"
+msgstr ""
+
+#. type: Bullet: '1. '
+#: projects/levels-of-depth/levels-of-depth.md
+msgid ""
+"Open the OSOS project page and the Levels of depth project page on a phone"
+msgstr ""
+
+#. type: Bullet: '2. '
+#: projects/levels-of-depth/levels-of-depth.md
+msgid "Check each shows only the levels it has"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
+msgid "**Evidence:** Screenshot of the ladder on a project page\n"
 msgstr ""
