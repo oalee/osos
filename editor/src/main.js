@@ -3,6 +3,7 @@ import { createRich, collectItems, resolveSuggestion, removeComment, removeThrea
 import { createSource, renderPreview } from './source.js';
 import { findCritic, resolveItem, markupFor, splitComment, parseComment, COMMENT_SEP, cleanComment, ensureIds, newId, addCommentMark, ID_RE, removeThreadMark } from './critic.js';
 import { ctx as renderCtx } from './render.js';
+import { createLive, wsUrl, prefixSuffix, mapThrough } from './live.js';
 import { diffWordsWithSpace as diffWords, diffLines } from 'diff';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -45,15 +46,66 @@ const avatar = (name, uid, cls = '') => el('span', { class: 'av ' + cls, style: 
 const rich = createRich($('#rich'), { reviewer: () => S.reviewer, onChange: () => { setDirty(true); queueMargin(); }, onSelect: () => { updateToolbar(); queueMargin(true); updateChip(); } });
 let previewTimer = null;
 const source = createSource($('#cm'), {
-  onChange: () => { if (!source.silent) setDirty(source.get() !== S.saved); clearTimeout(previewTimer); previewTimer = setTimeout(refreshPreview, 160); },
+  onChange: () => { if (!source.silent) setDirty(source.get() !== S.saved); if (!previewTimer) previewTimer = setTimeout(() => { previewTimer = null; refreshPreview(); }, S.live ? 400 : 160); },
   onSelect: () => updateChip(),
 });
 
 function setDirty(d) {
   S.dirty = d;
-  if (d) scheduleSave();
+  if (d && !S.live) scheduleSave();
 }
-const getText = () => (S.view === 'rich' ? rich.commit() : source.get());
+const getText = () => (S.live ? S.live.ytext.toString() : S.view === 'rich' ? rich.commit() : source.get());
+
+// ---- live typing (docs/COLLAB-UX.md stage 2): in Source, the shared text is the truth. Rich text keeps the stage 1 autosave. ----
+async function startLive(id) {
+  if (S.reviewer) return false;
+  let info;
+  try { info = await api('api/collab/auth?id=' + encodeURIComponent(id)); } catch { return false; }
+  const user = { name: S.me.name, color: S.me.color };
+  const ok = await new Promise((resolve) => {
+    const L = createLive({ id, url: wsUrl(id, info.port), user,
+      onDoc: (l) => l.ydoc.on('update', (u, origin) => { if (origin !== l && S.live === l) { S.liveTouch = Date.now(); status('Saving…'); } }),
+      onState: (st) => {
+        if (st === 'reset') { if (S.live === L && S.view === 'source') { source.silent = true; source.bind(L); source.silent = false; } }
+        else if (st === 'synced') { if (S.live === L) { markSaved(); } else resolve(L); liveIndicator(); }
+        else if (S.live === L && st === 'offline') { status('Offline: your changes are kept and will be sent'); liveIndicator(); }
+        else if (st === 'failed' && S.live !== L) { clearTimeout(L.giveUp); L.destroy(); resolve(null); }
+      },
+      onMessage: (m) => {
+        if (m.type === 'saved') { const at = Date.now(); setTimeout(() => { if (S.live === L && (S.liveTouch || 0) < at - 300) markSaved(); }, 400); }
+        else if (m.type === 'banner') banner(m.text);
+        else if (m.type === 'flushed' && L.flushed) L.flushed();
+      } });
+    L.giveUp = setTimeout(() => { if (S.live !== L) { L.destroy(); resolve(null); } }, 6000);
+  });
+  if (!ok || S.id !== id) { if (ok) ok.destroy(); return false; }
+  clearTimeout(ok.giveUp);
+  S.live = ok; liveIndicator();
+  return true;
+}
+function liveIndicator() {
+  const i = $('#live-ind'); if (!i) return;
+  const showing = S.id && !S.reviewer && S.view === 'source';
+  i.hidden = !showing;
+  if (!showing) return;
+  const L = S.live;
+  i.className = L && L.connected ? 'on' : 'off';
+  i.textContent = L ? (L.connected ? 'Live' : 'Offline: kept, will be sent') : 'Not live: saving normally';
+  i.title = L ? (L.connected ? 'Changes are shared as you type' : 'Your changes are kept and sent when the connection is back') : 'Live typing could not start, changes are saved when you pause';
+}
+setInterval(liveIndicator, 2000);
+function markSaved() { status.last = 'All changes saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); status(status.last); S.dirty = false; }
+function stopLive() { if (!S.live) return; try { source.bind(null); } catch {} S.live.destroy(); S.live = null; liveIndicator(); }
+function liveFlush() {
+  const L = S.live; if (!L) return Promise.resolve();
+  return new Promise((res) => { const t = setTimeout(res, 3000); L.flushed = () => { clearTimeout(t); res(); }; L.send({ type: 'flush' }); if (!L.connected) { clearTimeout(t); res(); } });
+}
+/** Put a whole new text (restore, accept all) into the shared text as one small change. */
+function liveSetText(text) {
+  const L = S.live, cur = L.ytext.toString(); if (cur === text) return;
+  const [p, sfx] = prefixSuffix(cur, text);
+  L.ydoc.transact(() => { L.ytext.delete(p, cur.length - p - sfx); L.ytext.insert(p, text.slice(p, text.length - sfx)); }, 'set-text');
+}
 
 // ---- autosave: no Save button. Every change is sent 1.5 s after typing stops; the server merges with others' changes ----
 let saveTimer = null;
@@ -66,6 +118,13 @@ function textForSave() {
 }
 async function autosave(opts = {}) {
   if (!S.id) return;
+  if (S.live) {
+    if (opts.named) {
+      await liveFlush();
+      try { const r = await api('api/save', { id: S.id, text: S.live.ytext.toString(), base_version: null, base: null, named: true, message: opts.message, force: true }); if (r.commit) toast('Version saved: ' + r.commit.subject.replace(/^Version: /, ''), 'ok'); } catch (e) { toast(e.message, 'err'); }
+    }
+    return;
+  }
   if (S.saving) { S.again = true; return S.saving; }
   const text = textForSave();
   if (text === S.saved && !opts.named) { S.dirty = false; return; }
@@ -91,7 +150,7 @@ async function autosave(opts = {}) {
   })();
   return S.saving;
 }
-async function flushSave() { clearTimeout(saveTimer); if (S.saving) await S.saving; await autosave(); if (S.saving) await S.saving; }
+async function flushSave() { if (S.live) { await liveFlush(); return; } clearTimeout(saveTimer); if (S.saving) await S.saving; await autosave(); if (S.saving) await S.saving; }
 
 /** Show text that came from the server (others' changes, or a merge) without losing the reader's place. */
 function adopt(text, version, note) {
@@ -524,7 +583,7 @@ async function pollOnce() {
     const r = await api('api/presence', { id: S.id, ...cursorInfo() });
     S.presence = r.presence; renderPeople();
     setThreads(r.threads);
-    if (r.version !== S.version && !S.saving && !S.dirty && !S.draft && !S.refused) {
+    if (r.version !== S.version && !S.live && !S.saving && !S.dirty && !S.draft && !S.refused) {
       const f = await api('api/file?id=' + encodeURIComponent(S.id));
       const w = r.writer || {};
       adopt(f.text, f.version, w.external || !w.name ? 'Changed outside the editor.' : `Changed by ${w.name} at ${fmtShort(w.at)}.`);
@@ -612,27 +671,32 @@ function enterView(v, text) {
   S.view = v; localStorage.setItem('osos-editor-view', v);
   document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
   if (!S.id) { showPane('empty'); return; }
+  if (S.live && v === 'rich') {   // Rich text keeps the stage 1 autosave for now: leave the shared text, carrying its latest content over
+    text = S.live.ytext.toString(); stopLive(); S.saved = S.baseText = text; S.version = null; S.dirty = false;
+  }
+  if (S.live) { if (text !== undefined && text !== S.live.ytext.toString()) liveSetText(text); text = S.live.ytext.toString(); }
   if (v === 'rich') {
     showPane('rich');
     const ok = rich.load(text);
     if (!ok) toast('This file has unusual structure. Rich text may reformat parts you change; Source is safest.', 'warn');
-    $('#status-hint').textContent = S.reviewer ? '' : 'Rich text keeps front matter, equations and MyST blocks exactly as written.';
+    $('#status-hint').textContent = S.reviewer ? '' : 'Typing together works in Source. Rich text keeps front matter, equations and MyST blocks as written.';
   } else {
     showPane('source');
-    source.silent = true; source.set(text); source.silent = false;
+    source.silent = true; if (S.live) source.bind(S.live); else source.set(text); source.silent = false;
     $('#status-hint').textContent = 'Source view: edit Markdown on the left, live preview on the right.';
     refreshPreview();
   }
   if (S.reviewer) setSuggesting(true);
-  buildToolbar(); renderMargin(); renderBars(); updateChip();
+  buildToolbar(); renderMargin(); renderBars(); updateChip(); liveIndicator();
 }
 async function switchView(v) {
   if (S.reviewer) return;
   if (v === S.view && $('#pane-' + v).classList.contains('on')) return;
   if (!S.id) { S.view = v; document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === v)); return; }
-  const text = S.view && $('#pane-history').classList.contains('on') ? S.pending : getText();
+  const text = S.live ? undefined : S.view && $('#pane-history').classList.contains('on') ? S.pending : getText();
   enterView(v, text);
-  setDirty(text !== S.saved);
+  if (!S.live) setDirty(text !== S.saved);
+  if (v === 'source' && !S.live) { await flushSave(); if (await startLive(S.id)) { enterView('source'); status('Live: changes are shared as you type and saved without a button'); } }
 }
 document.querySelectorAll('#view-switch button').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
 
@@ -662,12 +726,12 @@ $('#file-q').addEventListener('input', renderFiles);
 $('#btn-files').addEventListener('click', () => document.body.classList.toggle('nofiles'));
 
 async function openFile(id) {
-  if (S.id && S.id !== id) { leave(); await flushSave(); }
+  if (S.id && S.id !== id) { leave(); await flushSave(); stopLive(); }
   try {
     const f = await api('api/file?id=' + encodeURIComponent(id));
     renderCtx.fileId = id;
     try { const b = await api('api/bib?id=' + encodeURIComponent(id)); renderCtx.bib = b.entries; renderCtx.bibFiles = b.files; } catch { renderCtx.bib = {}; renderCtx.bibFiles = []; }
-    S.id = id; S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
+    S.id = id; if (f.me_name) { S.me.name = f.me_name; $('#btn-name').textContent = f.me_name; } S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
     S.threads = Object.fromEntries((f.threads || []).map((t) => [t.id, t])); S.threadSig = JSON.stringify(f.threads || []);
     const parts = id.split('/');
     $('#title-name').textContent = parts[parts.length - 1].replace(/\.md$/, '');
@@ -676,6 +740,7 @@ async function openFile(id) {
     status.last = f.last ? `Last saved by ${f.last.author}, ${fmtDate(f.last.date)}` : 'Opened';
     enterView(S.view, f.text);
     S.dirty = false; status(status.last);
+    if (S.view === 'source' && await startLive(id)) { enterView(S.view); status('Live: changes are shared as you type and saved without a button'); }
     if (f.uncommitted && !S.reviewer) toast('This file already had changes in Git that are not committed. They are included in the next save.', 'warn');
     renderFiles(); renderRevbar();
     const h = location.hash.match(/p=(\d+)/);   // read the paragraph before the address is rewritten
@@ -794,14 +859,14 @@ async function openHistory() {
       rows.push(row); list.append(row);
     });
     pane.replaceChildren(el('div', { class: 'hwrap' }, el('div', { class: 'hside' },
-      el('div', { class: 'hbar' }, el('button', { class: 'btn', onclick: closeHistory }, 'Back to writing'), el('b', {}, 'History')), list), detail));
+      el('div', { class: 'hbar' }, el('button', { class: 'btn', onclick: closeHistory }, 'Back to writing'), el('b', {}, 'History')), h.note ? el('div', { class: 'hnote' }, h.note.text) : null, list), detail));
     if (rows[0]) rows[0].click();
   } catch (e) { pane.replaceChildren(el('div', { class: 'empty' }, e.message)); }
 }
-function closeHistory() { const t = S.pending; enterView(S.beforeHistory, t); setDirty(t !== S.saved); renderRevbar(); }
+function closeHistory() { const t = S.pending; enterView(S.beforeHistory, S.live ? undefined : t); if (!S.live) setDirty(t !== S.saved); renderRevbar(); }
 async function restore(c) {
   const f = await api(`api/file?id=${encodeURIComponent(S.id)}&rev=${c.hash}`);
-  S.pending = f.text; closeHistory(); enterView(S.view, f.text); setDirty(f.text !== S.saved);
+  S.pending = f.text; closeHistory(); enterView(S.view, f.text); if (!S.live) setDirty(f.text !== S.saved);
   toast(`Version ${c.short} is back in the editor and is saved automatically.`, 'ok');
 }
 $('#btn-history').addEventListener('click', openHistory);
@@ -813,6 +878,25 @@ $('#btn-theme').addEventListener('click', () => { const t = document.documentEle
 applyTheme(document.documentElement.dataset.theme);
 $('#btn-version').addEventListener('click', () => composer({ title: 'Save a named version', placeholder: 'For example: Draft sent to the committee', multiline: false, submit: async (m) => { await flushSave(); await autosave({ named: true, message: m }); } }));
 
+$('#btn-guest').addEventListener('click', () => {
+  const sel = el('select', { 'aria-label': 'Role' }, el('option', { value: 'reviewer' }, 'Reviewer: comments and suggestions'), el('option', { value: 'author' }, 'Author: edits the text'));
+  const out = el('div', { class: 'guest-out' });
+  const make = el('button', { class: 'btn primary', onclick: async () => {
+    try {
+      if (!S.id) return toast('Open a document first: a guest is invited to its project.', 'warn');
+      const r = await api('api/guest', { role: sel.value, root: S.id.split('/')[0] });
+      const link = new URL('i/' + r.token, location.href).href.replace(/#.*/, '');
+      const box = el('input', { type: 'text', readonly: true, value: link, 'aria-label': 'Invite link', onfocus: (e) => e.target.select() });
+      out.replaceChildren(el('p', {}, 'Guest ', el('b', {}, r.pseudonym), ' (', r.role, '). Send this link by any messenger; it works once per person and is shown only now.'), box,
+        el('button', { class: 'btn', onclick: () => { box.select(); navigator.clipboard && navigator.clipboard.writeText(link); toast('Link copied', 'ok'); } }, 'Copy'));
+      make.hidden = true;
+    } catch (e) { toast(e.message, 'err'); }
+  } }, 'Create guest link');
+  showModal(el('div', { class: 'modal small', role: 'dialog', 'aria-label': 'Invite a guest' }, el('h3', {}, 'Invite a guest'),
+    el('p', { class: 'hint' }, 'The guest gets a random name (for example "Quiet Heron"). In a double-blind project everybody is shown under such a name, you too.'), sel, out,
+    el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: closeModal }, 'Close'), make)));
+});
+
 async function start() {
   try { S.me = await api('api/me'); } catch (e) { document.body.textContent = 'This is the private writing space. You need an invite link.'; return; }
   S.reviewer = S.me.role === 'reviewer';
@@ -821,6 +905,7 @@ async function start() {
   if (PHONE()) document.body.classList.add('nofiles');
   $('#btn-name').textContent = S.me.name; $('#btn-name').title = 'You are signed in with a personal link';
   if (S.reviewer) { $('#btn-version').hidden = true; $('#btn-history').hidden = true; }
+  $('#btn-guest').hidden = S.reviewer;
   document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === S.view));
   await loadFiles();
   if (S.reviewer && S.files.length <= 1) document.body.classList.add('nofiles');

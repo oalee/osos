@@ -25,6 +25,12 @@ http://:{$SITE_PORT:8091} {
 	# limits (60 writes a minute per person, 10 invite tries and 30 anonymous requests a minute per address) are enforced in
 	# editor/server.py. The prefix is stripped here and handed on in X-Forwarded-Prefix.
 	redir /edit /edit/
+	# live typing: websocket service (editor/collab, 127.0.0.1:8131); it asks the editor service whether the cookie may type here
+	handle_path /edit/collab/* {
+		reverse_proxy 127.0.0.1:8131 {
+			header_up X-Forwarded-Prefix /edit
+		}
+	}
 	handle_path /edit/* {
 		request_body {
 			max_size 12MB

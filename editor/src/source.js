@@ -1,6 +1,9 @@
 // Source view: CodeMirror 6 editor + live preview (rendered Markdown with CriticMarkup).
 import { EditorView, keymap, lineNumbers, highlightActiveLine, drawSelection, Decoration, ViewPlugin } from '@codemirror/view';
-import { EditorState } from '@codemirror/state';
+import { EditorState, Compartment } from '@codemirror/state';
+import { yCollab, yUndoManagerKeymap } from 'y-codemirror.next';
+import * as Y from 'yjs';
+import { prefixSuffix } from './live.js';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { markdown } from '@codemirror/lang-markdown';
 import { syntaxHighlighting, HighlightStyle, bracketMatching } from '@codemirror/language';
@@ -29,13 +32,15 @@ const criticDecos = ViewPlugin.fromClass(class {
 }, { decorations: (v) => v.decorations });
 
 export function createSource(parent, { onChange, onSelect }) {
+  const mode = new Compartment();   // plain editing history, or the shared text of live typing
+  const plain = [history(), keymap.of(historyKeymap)];
   const view = new EditorView({
     parent,
     state: EditorState.create({
       doc: '',
       extensions: [
-        lineNumbers(), history(), drawSelection(), highlightActiveLine(), bracketMatching(),
-        keymap.of([...defaultKeymap, ...historyKeymap, indentWithTab]),
+        lineNumbers(), mode.of(plain), drawSelection(), highlightActiveLine(), bracketMatching(),
+        keymap.of([...defaultKeymap, indentWithTab]),
         markdown(), syntaxHighlighting(hl), criticDecos, EditorView.lineWrapping,
         EditorView.updateListener.of((u) => { if (u.docChanged) onChange && onChange(); if (u.selectionSet || u.docChanged) onSelect && onSelect(); }),
       ],
@@ -44,8 +49,21 @@ export function createSource(parent, { onChange, onSelect }) {
   return {
     view,
     get: () => view.state.doc.toString(),
+    /** Bind to the shared text of live typing (live = {ytext, awareness}) or back to plain editing (null). */
+    bind(live) {
+      if (this.live) view.dispatch({ effects: mode.reconfigure(plain) });   // let go of the old shared text first
+      if (live) {
+        const t = live.ytext.toString();
+        if (view.state.doc.toString() !== t) view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: t } });
+        view.dispatch({ effects: mode.reconfigure([yCollab(live.ytext, live.awareness, { undoManager: new Y.UndoManager(live.ytext) }), keymap.of(yUndoManagerKeymap)]) });
+      } else view.dispatch({ effects: mode.reconfigure(plain) });
+      this.live = live || null;
+    },
     set(text) { view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text }, selection: { anchor: 0 } }); },
-    replace(text, cursor) { view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text }, selection: { anchor: Math.min(cursor ?? 0, text.length) } }); },
+    replace(text, cursor) {
+      const cur = view.state.doc.toString(), [p, s] = prefixSuffix(cur, text);
+      view.dispatch({ changes: { from: p, to: cur.length - s, insert: text.slice(p, text.length - s) }, selection: { anchor: Math.min(cursor ?? 0, text.length) } });
+    },
     selection() { const s = view.state.selection.main; return { from: s.from, to: s.to }; },
     focus: () => view.focus(),
   };

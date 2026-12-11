@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import auth, review
+import auth, review, pseudonym
 
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
@@ -126,6 +126,15 @@ class Store:
         self.presence = {}   # uid -> {...}
         self.shadow_dirs = {}
         self.top_cache = {}
+        self.blind = set(cfg.get("blind_roots", []))
+        self.blind_file = self.review_dir / "blind.json"
+        self.secret_file = self.review_dir / "collab.secret"
+        if not self.secret_file.exists():
+            fd = os.open(self.secret_file, os.O_WRONLY | os.O_CREAT, 0o600)
+            with os.fdopen(fd, "w") as f:
+                f.write(secrets.token_urlsafe(32))
+        self.secret = self.secret_file.read_text().strip()
+        self.collab_port = cfg.get("collab_port", 8131)
         self.seen_file = self.review_dir / "seen.json"
         self.seen_t = {}
         self.lock = SAVE_LOCK
@@ -133,6 +142,55 @@ class Store:
             if label in self.roots:
                 self.shadow(label)
                 self.guard_public(label)
+
+    # ---- double-blind: names shown are pseudonyms until the author marks the project published ----------------------------
+    def revealed(self):
+        try:
+            return json.loads(self.blind_file.read_text())
+        except Exception:
+            return {}
+
+    def is_blind(self, label):
+        return label in self.blind and label not in self.revealed()
+
+    def nm(self, user, fid):
+        """The name this person is shown under in this document (her pseudonym in a blind project; never her real name there)."""
+        label = (fid or "").partition("/")[0]
+        if label in self.blind and label not in self.revealed() and user.get("id") != "local":
+            return auth.pseudonym_of(user, label)
+        return user.get("name") or "Author"
+
+    def nm_any(self, user):
+        """Name for places without a document (header): pseudonym if any root she can open is blind."""
+        if user.get("id") != "local":
+            for l in self.roots:
+                if self.is_blind(l) and self.can_open(user, l):
+                    return auth.pseudonym_of(user, l)
+        return user.get("name") or "Author"
+
+    def hide_names(self, label, text):
+        """History of a blind project: git authors and names inside commit messages become pseudonyms (or 'Earlier author')."""
+        if not self.is_blind(label) or not text:
+            return text
+        for u in auth.load()["users"].values():
+            p = pseudonym.peek(label, u["id"])
+            if p and u.get("name") and u["name"] not in (p, "Guest"):
+                text = re.sub(r"(?<![\w])" + re.escape(u["name"]) + r"(?![\w])", p, text)
+                text = text.replace(slugify(u["name"]) + "@editor.osos.local", slugify(p) + "@editor.osos.local")
+        return text
+
+    def hide_author(self, label, name):
+        if not self.is_blind(label):
+            return name
+        n = self.hide_names(label, name)
+        return n if n in set(pseudonym.mapping(label).values()) else "Earlier author"
+
+    def reveal_note(self, label):
+        r = self.revealed().get(label)
+        if not r:
+            return None
+        return {"at": r.get("at"), "map": r.get("map", {}),
+                "text": "Names were revealed when the project was published. Saves made before that show the pseudonym: " + "; ".join(f"{k} is {v}" for k, v in r.get("map", {}).items())}
 
     # ---- repositories ----------------------------------------------------------------------------------
     def top(self, label):
@@ -258,6 +316,11 @@ class Store:
         r = git(v[0], *v[1], "log", "-1", "--format=%H%x1f%an%x1f%aI%x1f%s", *([] if anywhere else ["--", v[2]]), check=False)
         return self.parse_log(r.stdout)[0] if r.stdout.strip() else None
 
+    def hide_commit(self, label, c):
+        if c:
+            c = dict(c, author=self.hide_author(label, c["author"]), subject=self.hide_names(label, c["subject"]))
+        return c
+
     def read(self, fid, rev=None, user=None):
         label, root, p = self.resolve(fid, user)
         if rev:
@@ -273,7 +336,7 @@ class Store:
             dirty = bool(git(v[0], "status", "--porcelain", "--", v[2], check=False).stdout.strip())
         return {"id": fid, "text": data.decode("utf-8"), "version": hashlib.sha1(data).hexdigest(),
                 "repo": v[0].name if v else None, "git": bool(v), "uncommitted": dirty, "private": label in self.private,
-                "last": self.last_commit(label, p) if v else None}
+                "last": self.hide_commit(label, self.last_commit(label, p)) if v else None, "me_name": self.nm(user, fid) if user else None}
 
     # ---- saving: autosave, merge, role check, batched commits ----------------------------------------------
     def merge3(self, base, mine, disk):
@@ -331,7 +394,7 @@ class Store:
             if data == cur:
                 self.known.setdefault(fid, {"version": cur_v, "by": None, "at": review.now(), "external": False})
                 if named:
-                    e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": user["name"], "comments": 0, "replies": 0, "suggestions": 0})
+                    e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
                     e["last"] = time.time()
                     return {"unchanged": True, "version": cur_v, "text": text if merged else None, "commit": self.flush(fid, user["id"], named=message)}
                 return {"unchanged": True, "version": cur_v, "text": text if merged else None}
@@ -344,14 +407,70 @@ class Store:
                 if os.path.exists(tmp): os.unlink(tmp)
                 raise
             ver = hashlib.sha1(data).hexdigest()
-            self.known[fid] = {"version": ver, "by": user["name"], "at": review.now(), "external": False}
+            self.known[fid] = {"version": ver, "by": self.nm(user, fid), "at": review.now(), "external": False}
             self.note_threads(fid, cur_t, text, user)
-            e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": user["name"], "comments": 0, "replies": 0, "suggestions": 0})
+            e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             e["last"] = time.time()
         res = {"version": ver, "text": text if merged else None, "merged": merged, "git": bool(self.top(label))}
         if named:
             res["commit"] = self.flush(fid, user["id"], named=message)
         return res
+
+    # ---- live typing: the websocket service (editor/collab) keeps the shared text and calls these over localhost ----------
+    def collab_load(self, fid):
+        label, root, p = self.resolve(fid)
+        data = p.read_bytes()
+        return {"text": data.decode("utf-8"), "version": hashlib.sha1(data).hexdigest()}
+
+    def collab_disk(self, fid, v):
+        label, root, p = self.resolve(fid)
+        data = p.read_bytes()
+        ver = hashlib.sha1(data).hexdigest()
+        if ver == v:
+            return {"changed": False}
+        k = self.known.get(fid)
+        return {"changed": True, "version": ver}
+
+    def collab_write(self, fid, text, base_version, base_text, uids):
+        """The shared text goes to the file. If the file changed meanwhile (a reviewer's save, an agent, a pull) the two are merged."""
+        label, root, p = self.resolve(fid)
+        if len(text.encode()) > MAX_BYTES:
+            raise Api(413, "File too large")
+        users = auth.load()["users"]
+        with SAVE_LOCK:
+            cur = p.read_bytes(); cur_v = hashlib.sha1(cur).hexdigest(); cur_t = cur.decode("utf-8")
+            by, conflict, merged = None, False, False
+            if cur_v != base_version:
+                k = self.known.get(fid)
+                by = k["by"] if k and k["version"] == cur_v and k["by"] else None
+                out, c = self.merge3(base_text or "", text, cur_t)
+                if c:
+                    out, conflict = self.union(base_text or "", text, cur_t), True
+                merged = out != text
+                text = out
+            data = text.encode("utf-8")
+            if data != cur:
+                fd, tmp = tempfile.mkstemp(dir=p.parent, prefix=".edit-")
+                try:
+                    os.write(fd, data); os.close(fd)
+                    os.chmod(tmp, p.stat().st_mode & 0o777)
+                    os.replace(tmp, p)
+                except Exception:
+                    if os.path.exists(tmp): os.unlink(tmp)
+                    raise
+            ver = hashlib.sha1(data).hexdigest()
+            names = []
+            for uid in uids:
+                u = users.get(uid)
+                if not u or u["revoked"]:
+                    continue
+                names.append(self.nm(u, fid))
+                e = self.pending.setdefault((fid, uid), {"first": time.time(), "name": self.nm(u, fid), "comments": 0, "replies": 0, "suggestions": 0})
+                e["last"] = time.time()
+                if data != cur:
+                    self.note_threads(fid, cur_t, text, u)
+            self.known[fid] = {"version": ver, "by": ", ".join(names) or by, "at": review.now(), "external": False}
+        return {"version": ver, "text": text, "merged": merged, "conflict": conflict, "by": by, "external": merged and not by}
 
     def note_threads(self, fid, old, new, user):
         """Suggestion marks with an id get a thread record (who, when); marks that vanished without a decision are withdrawn."""
@@ -366,14 +485,14 @@ class Store:
         def fn(th):
             for i in created:
                 if i not in th:
-                    th[i] = {"id": i, "kind": "suggestion", "status": "open", "uid": user["id"], "author": user["name"], "created": review.now(),
+                    th[i] = {"id": i, "kind": "suggestion", "status": "open", "uid": user["id"], "author": self.nm(user, fid), "created": review.now(),
                              "quote": sg[i]["old"] or sg[i]["new"], "old": sg[i]["old"], "new": sg[i]["new"], "before": sg[i]["before"], "after": sg[i]["after"], "messages": []}
-                    e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": user["name"], "comments": 0, "replies": 0, "suggestions": 0})
+                    e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
                     e["suggestions"] += 1
             for i in gone:
                 if i in th and th[i]["status"] == "open":
                     th[i]["status"] = "withdrawn"; th[i]["closed"] = review.now()
-        self.threads.update(fid, fn, user["name"], f"{user['name']}: suggestions in {fid}")
+        self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: suggestions in {fid}")
 
     def title_of(self, fid):
         """First heading of the document (what people call it), else the file name."""
@@ -427,13 +546,17 @@ class Store:
         ident = {"GIT_AUTHOR_NAME": main["name"], "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local",
                  "GIT_COMMITTER_NAME": main["name"], "GIT_COMMITTER_EMAIL": f"{slug}@editor.osos.local"}
         git(v[0], *v[1], "add", "--", v[2], check=False)
+        if not named and git(v[0], *v[1], "diff", "--cached", "--quiet", "--", v[2], check=False).returncode == 0:
+            for k in keys:
+                self.pending.pop(k, None)
+            return None
         r = git(v[0], *v[1], "-c", "commit.gpgsign=false", "commit", "-q", "-m", msg, "--only", "--allow-empty", "--", v[2], env=ident, check=False)
         for k in keys:
             self.pending.pop(k, None)
         if r.returncode != 0 and "nothing to commit" not in (r.stdout + r.stderr) and "no changes added" not in (r.stdout + r.stderr):
             sys.stderr.write("commit failed: " + (r.stderr or r.stdout)[:200] + "\n")
             return None
-        return self.last_commit(label, p, anywhere=bool(named))
+        return self.hide_commit(label, self.last_commit(label, p, anywhere=bool(named)))
 
     def ticker(self):
         while True:
@@ -451,7 +574,10 @@ class Store:
         label, root, p = self.resolve(fid, user)
         v = self.vcs(label, p)
         r = git(v[0], *v[1], "log", "-n", "300", "--follow", "--format=%H%x1f%an%x1f%aI%x1f%s", "--", v[2], check=False)
-        return {"commits": self.parse_log(r.stdout)}
+        cs = self.parse_log(r.stdout)
+        for c in cs:
+            c["author"] = self.hide_author(label, c["author"]); c["subject"] = self.hide_names(label, c["subject"])
+        return {"commits": cs, "note": self.reveal_note(label)}
 
     def diff(self, fid, rev, user=None):
         label, root, p = self.resolve(fid, user)
@@ -462,7 +588,7 @@ class Store:
         head, _, patch = r.stdout.partition("\x1e")
         h, an, ad, body = (head.strip().split("\x1f") + ["", "", "", ""])[:4]
         i = patch.find("@@")
-        return {"hash": h, "author": an, "date": ad, "message": body.strip(), "patch": patch[i:] if i >= 0 else ""}
+        return {"hash": h, "author": self.hide_author(label, an), "date": ad, "message": self.hide_names(label, body.strip()), "patch": patch[i:] if i >= 0 else ""}
 
     def merge(self, fid, base, mine, user=None):
         label, root, p = self.resolve(fid, user)
@@ -487,7 +613,7 @@ class Store:
         text = (d.get("text") or "").strip()
         if len(text) > 2000:
             raise Api(413, "A message can have at most 2,000 characters")
-        me = {"uid": user["id"], "who": user["name"], "t": review.now()}
+        me = {"uid": user["id"], "who": self.nm(user, fid), "t": review.now()}
         counters = {"comments": 0, "replies": 0, "suggestions": 0}
 
         def fn(th):
@@ -495,7 +621,7 @@ class Store:
                 if not review.ID.match(tid) or tid[0] != "c" or tid in th or not text:
                     raise Api(400, "Bad comment")
                 q = (d.get("quote") or "")[:600]
-                th[tid] = {"id": tid, "kind": "comment", "status": "open", "uid": user["id"], "author": user["name"], "created": me["t"],
+                th[tid] = {"id": tid, "kind": "comment", "status": "open", "uid": user["id"], "author": self.nm(user, fid), "created": me["t"],
                            "quote": q, "before": (d.get("before") or "")[-40:], "after": (d.get("after") or "")[:40], "messages": [{**me, "text": text}]}
                 counters["comments"] = 1
                 return
@@ -518,7 +644,7 @@ class Store:
             elif act == "resolve":
                 if t["kind"] != "comment":
                     raise Api(400, "Suggestions are accepted or rejected")
-                t["status"] = "resolved"; t["closed_by"] = user["name"]; t["closed"] = me["t"]
+                t["status"] = "resolved"; t["closed_by"] = self.nm(user, fid); t["closed"] = me["t"]
             elif act == "reopen":
                 if t["status"] not in ("resolved",):
                     raise Api(400, "Nothing to reopen")
@@ -529,7 +655,7 @@ class Store:
                 st = d.get("status")
                 if st not in ("accepted", "rejected") or t["kind"] != "suggestion":
                     raise Api(400, "Bad decision")
-                t["status"] = st; t["closed_by"] = user["name"]; t["closed"] = me["t"]
+                t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = me["t"]
             elif act == "delete_message":
                 i = int(d.get("index", -1))
                 if i < 1 or i >= len(t["messages"]) or t["messages"][i]["uid"] != user["id"]:
@@ -537,9 +663,9 @@ class Store:
                 t["messages"].pop(i)
             else:
                 raise Api(400, "Unknown action")
-        self.threads.update(fid, fn, user["name"], f"{user['name']}: {act} {tid} in {fid}")
+        self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: {act} {tid} in {fid}")
         with self.lock:
-            e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": user["name"], "comments": 0, "replies": 0, "suggestions": 0})
+            e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             for k, n in counters.items(): e[k] += n
             e["last"] = time.time()
         commit = self.flush(fid, user["id"])
@@ -554,10 +680,10 @@ class Store:
             for tid, st in items:
                 t = th.get(tid)
                 if t and t["kind"] == "suggestion" and st in ("accepted", "rejected") and t["status"] == "open":
-                    t["status"] = st; t["closed_by"] = user["name"]; t["closed"] = review.now()
-        self.threads.update(fid, fn, user["name"], f"{user['name']}: {len(items)} suggestion decisions in {fid}")
+                    t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = review.now()
+        self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: {len(items)} suggestion decisions in {fid}")
         with self.lock:
-            e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": user["name"], "comments": 0, "replies": 0, "suggestions": 0})
+            e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             e["decided"] = e.get("decided", 0) + len(items); e["last"] = time.time()
         return {"threads": self.thread_list(fid, p.read_text("utf-8"))}
 
@@ -568,15 +694,17 @@ class Store:
             self.seen_t[k] = time.time()
             self.mark_seen(user, fid)   # while a document is open, what happens in it is seen (the "since" line starts from the last visit)
         with self.lock:
-            self.presence[user["id"]] = {"id": user["id"], "name": user["name"], "color": user["color"], "file": fid, "para": para,
+            self.presence[user["id"]] = {"id": user["id"], "name": self.nm(user, fid), "color": user["color"], "file": fid, "para": para,
                                          "section": (section or "")[:120], "t": time.time()}
 
-    def online(self):
+    def online(self, user):
+        """Who is here now: only people in documents of roots the caller may open (a guest of a blind project sees nothing of other roots)."""
         now = time.time()
         with self.lock:
             for k in [k for k, v in self.presence.items() if now - v["t"] > 30]:
                 del self.presence[k]
-            return [dict(v, age=int(now - v["t"])) for v in self.presence.values()]
+            return [dict(v, age=int(now - v["t"])) for v in self.presence.values()
+                    if v.get("file") and self.can_open(user, v["file"].partition("/")[0])]
 
     def poll(self, user, fid):
         label, root, p = self.resolve(fid, user)
@@ -586,7 +714,7 @@ class Store:
         if not k or k["version"] != ver:
             self.known[fid] = k = {"version": ver, "by": None, "at": review.now(), "external": True}
         return {"version": ver, "writer": {"name": k["by"], "at": k["at"], "external": k["external"]},
-                "threads": self.thread_list(fid, data.decode("utf-8")), "presence": self.online()}
+                "threads": self.thread_list(fid, data.decode("utf-8")), "presence": self.online(user)}
 
     def seen_load(self):
         try:
@@ -613,7 +741,7 @@ class Store:
             for m in t["messages"][1 if t["kind"] == "comment" else 0:]:
                 if m["t"] > last and m["uid"] != user["id"]:
                     n["replies"] += 1; hit = True; who.add(m["who"])
-            if t.get("closed") and t["closed"] > last and t.get("closed_by") != user["name"]:
+            if t.get("closed") and t["closed"] > last and t.get("closed_by") != self.nm(user, fid):
                 n["resolved"] += 1; hit = True; who.add(t["closed_by"])
             if hit: ids.append(t["id"])
         if not ids:
@@ -682,8 +810,16 @@ def make_handler(store, port, public_host):
             self.end_headers()
             self.wfile.write(body)
 
-        def remote(self):
+        def proxied(self):
             return bool(self.headers.get("X-Forwarded-For") or self.headers.get("X-Forwarded-Host")) or self.headers.get("Host", "") not in allowed_local
+
+        def internal(self):
+            """Calls from the live-typing service on this computer: shared secret, and never through the public proxy."""
+            if self.proxied() or not secrets.compare_digest(self.headers.get("X-Collab-Secret", ""), store.secret):
+                raise Api(403, "Not allowed")
+
+        def remote(self):
+            return os.environ.get("OSOS_EDITOR_FORCE_REMOTE") == "1" or bool(self.headers.get("X-Forwarded-For") or self.headers.get("X-Forwarded-Host")) or self.headers.get("Host", "") not in allowed_local
 
         def client(self):
             return (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[-1].strip()
@@ -721,6 +857,9 @@ def make_handler(store, port, public_host):
                     secure = "; Secure" if (self.headers.get("X-Forwarded-Proto") == "https" or pre) else ""
                     ck = f"osos_ed={cookie}; Path={pre or ''}/; HttpOnly; SameSite=Lax; Max-Age={auth.SESSION_DAYS*86400}{secure}"
                     return self.send(302, b"", "text/plain", [("Set-Cookie", ck), ("Location", (pre or "") + "/")])
+                if u.path in ("/api/collab/load", "/api/collab/disk"):
+                    self.internal(); q = {k: v[0] for k, v in parse_qs(u.query).items()}
+                    return self.send(200, store.collab_load(q.get("id")) if u.path.endswith("load") else store.collab_disk(q.get("id"), q.get("v")))
                 usr = self.user()
                 if not usr:
                     if not limits.ok(("ip", self.client()), 30):
@@ -730,7 +869,13 @@ def make_handler(store, port, public_host):
                     return self.notice("This is the private writing space. You need an invite link.")
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
                 if u.path == "/api/me":
-                    return self.send(200, {k: usr.get(k) for k in ("id", "name", "role", "color", "roots", "start")} | {"local": bool(usr.get("local"))})
+                    return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"name": store.nm_any(usr), "local": bool(usr.get("local")),
+                                                                                                                  "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l))})
+                if u.path == "/api/collab/auth":
+                    label, root, p = store.resolve(q.get("id"), usr)
+                    if usr["role"] != "author":
+                        raise Api(403, "Live typing is for authors")
+                    return self.send(200, {"uid": usr["id"], "name": store.nm(usr, q.get("id")), "color": usr["color"], "role": usr["role"], "port": store.collab_port})
                 if u.path == "/api/files":
                     return self.send(200, {"files": store.list(usr), "roots": [r for r in store.roots if store.can_open(usr, r)]})
                 if u.path == "/api/file":
@@ -771,8 +916,12 @@ def make_handler(store, port, public_host):
         def do_POST(self):
             try:
                 self.guard()
-                usr = self.user()
                 path = urlparse(self.path).path
+                if path == "/api/collab/write":
+                    self.internal()
+                    d = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", "0")), MAX_BYTES * 2)) or b"{}")
+                    return self.send(200, store.collab_write(d.get("id"), d.get("text", ""), d.get("base_version"), d.get("base_text"), d.get("uids") or []))
+                usr = self.user()
                 if not usr:
                     raise Api(401, "Not signed in")
                 origin = self.headers.get("Origin")
@@ -793,6 +942,17 @@ def make_handler(store, port, public_host):
                 if n > MAX_BYTES * 2:
                     raise Api(413, "Too large")
                 d = json.loads(self.rfile.read(n) or b"{}")
+                if path == "/api/guest":
+                    if usr["role"] != "author" or usr.get("guest"):
+                        raise Api(403, "Only the author can invite guests")
+                    if not limits.ok(("guest", usr["id"]), 20, 3600):
+                        raise Api(429, "Too many invitations in an hour")
+                    role = d.get("role") if d.get("role") in auth.ROLES else "reviewer"
+                    root = d.get("root")
+                    if root not in store.roots or not store.can_open(usr, root):
+                        raise Api(400, "Open a document first: a guest is invited to the project of the open document")
+                    uid, token = auth.create_guest(role, roots=[root], start=d.get("start"))
+                    return self.send(200, {"id": uid, "pseudonym": pseudonym.get(root, uid), "role": role, "root": root, "token": token})
                 if path != "/api/presence" and not limits.ok(("w", usr["id"]), 60):
                     raise Api(429, "Too many changes in a minute. Wait a few seconds.")
                 if path == "/api/presence":
@@ -819,6 +979,38 @@ def make_handler(store, port, public_host):
     return H
 
 
+stopping = threading.Event()
+
+
+def run_collab(store, port):
+    """The live-typing service (Node, in a container because this computer has no Node) is started and watched by this process,
+    so the editor's own systemd unit runs everything: no extra unit. Set "collab_start": false in config.json to run it yourself."""
+    name = f"osos-collab-{store.collab_port}"
+    # third-party npm code with host networking: it sees only its own code, its modules and the secret, as an ordinary user, read-only
+    cmd = (f"docker rm -f {name} >/dev/null 2>&1; exec docker run --rm --name {name} --network host --user {os.getuid()}:{os.getgid()} "
+           f"--read-only --cap-drop ALL --security-opt no-new-privileges --memory 1g --pids-limit 200 "
+           f"-v {HERE}/collab:/app/collab:ro -v {HERE}/node_modules:/app/node_modules:ro -v {store.secret_file}:/secret:ro "
+           f"-e PORT={store.collab_port} -e PY=http://127.0.0.1:{port} -w /app node:22-slim node collab/server.mjs")
+
+    def watch():
+        while True:
+            if stopping.is_set():
+                return
+            p = subprocess.Popen(["sg", "docker", "-c", cmd])
+            p.wait()
+            if stopping.is_set():
+                return
+            sys.stderr.write(f"live typing service stopped (exit {p.returncode}); restarting in 3 s\n"); sys.stderr.flush()
+            time.sleep(3)
+    threading.Thread(target=watch, daemon=True).start()
+    return name
+
+
+def stop_collab(name):
+    if name:
+        subprocess.run(["sg", "docker", "-c", f"docker stop -t 15 {name}"], capture_output=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int)
@@ -829,18 +1021,23 @@ def main():
     store = Store(cfg)
     srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(store, port, cfg.get("public_host", "ososcience.duckdns.org")))
     threading.Thread(target=store.ticker, daemon=True).start()
+    collab = run_collab(store, port) if cfg.get("collab_start", True) and (HERE / "collab" / "server.mjs").exists() else None
 
     def bye(*_):
-        try:
-            store.flush()
-        finally:
-            os._exit(0)
+        def down():   # in a thread so this process keeps answering while the live service makes its last writes
+            try:
+                stopping.set()
+                stop_collab(collab)
+                store.flush()
+            finally:
+                os._exit(0)
+        threading.Thread(target=down, daemon=True).start()
     signal.signal(signal.SIGTERM, bye)
     print(f"OSOS editor on http://127.0.0.1:{port}/  roots: {', '.join(f'{k}={v}' for k, v in store.roots.items())}", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
-        bye()
+        bye(); time.sleep(40)
 
 
 if __name__ == "__main__":

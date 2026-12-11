@@ -4,6 +4,11 @@
   tools/invite.py create --name "Name as shown on commits" --role author|reviewer [--roots "WLF paper"]
   tools/invite.py list
   tools/invite.py revoke USER_ID
+  tools/invite.py guest [--role reviewer|author] [--roots "WLF paper"] [--start FILE]   a guest with a random pseudonym
+  tools/invite.py reveal "WLF paper"      the project is published: names are shown instead of pseudonyms (logged; old saves keep pseudonyms)
+
+Double-blind projects ("blind_roots" in editor/config.json): everybody, the author too, is shown under a pseudonym; only
+this local command line (and editor/users.local.json, mode 600) knows who is who. `list` prints the mapping for the author.
 
 `create` writes the link ONLY into editor/invites.local.txt (git-ignored, mode 600) and prints just the user id.
 Tokens are stored hashed (editor/users.local.json); a lost link cannot be recovered: revoke and create a new one.
@@ -14,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "editor"))
-import auth  # noqa: E402
+import auth, pseudonym  # noqa: E402
 
 BASE = os.environ.get("OSOS_EDIT_URL", "https://ososcience.duckdns.org/edit")
 OUT = ROOT / "editor" / "invites.local.txt"
@@ -26,6 +31,8 @@ def main():
     c = sub.add_parser("create"); c.add_argument("--name", required=True); c.add_argument("--role", required=True, choices=auth.ROLES)
     c.add_argument("--start", help="document the link opens, e.g. 'WLF paper/wlf-paper-5-propaganda-analysis.md'")
     c.add_argument("--roots", help="comma-separated root labels a reviewer may open, e.g. 'WLF paper'")
+    g = sub.add_parser("guest"); g.add_argument("--role", default="reviewer", choices=auth.ROLES); g.add_argument("--roots", default="WLF paper"); g.add_argument("--start")
+    v = sub.add_parser("reveal"); v.add_argument("project")
     sub.add_parser("list")
     r = sub.add_parser("revoke"); r.add_argument("id")
     a = ap.parse_args()
@@ -39,9 +46,22 @@ def main():
             f.write(f"{uid}  {a.role:8}  {a.name}\n{BASE}/i/{token}\n\n")
         os.chmod(OUT, 0o600)
         print(f"created {uid} ({a.role}, {a.name}); link written to {OUT.relative_to(ROOT)}")
+    elif a.cmd == "guest":
+        roots = [x.strip() for x in a.roots.split(",")]
+        uid, token = auth.create_guest(a.role, roots, a.start)
+        pseud = pseudonym.get(roots[0], uid)
+        fd = os.open(OUT, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        with os.fdopen(fd, "a") as f:
+            f.write(f"{uid}  {a.role:8}  guest {pseud}\n{BASE}/i/{token}\n\n")
+        os.chmod(OUT, 0o600)
+        print(f"created guest {uid} ({a.role}, pseudonym {pseud}); link written to {OUT.relative_to(ROOT)}")
+    elif a.cmd == "reveal":
+        import blind
+        r = blind.reveal(a.project)
+        print(f"revealed {a.project}: {len(r['map'])} names; logged")
     elif a.cmd == "list":
         for u in auth.listing():
-            print(f"{u['id']}  {u['role']:8}  {'REVOKED' if u['revoked'] else 'active':7}  {u['name']}  roots={','.join(u['roots'])}  last_seen={u['last_seen'] or '-'}")
+            print(f"{u['id']}  {u['role']:8}  {'REVOKED' if u['revoked'] else 'active':7}  {u['name']}  as {', '.join(f'{p}: {pseudonym.peek(p, u["id"])}' for p in pseudonym._load() if pseudonym.peek(p, u["id"])) or '-'}  roots={','.join(u['roots'])}  last_seen={u['last_seen'] or '-'}")
     else:
         print("revoked" if auth.revoke(a.id) else "no such user")
 
