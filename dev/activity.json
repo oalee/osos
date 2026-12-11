@@ -702,8 +702,10 @@
  {
   "time": "2026-12-11T09:15:03+01:00",
   "who": "stream-F",
-  "status": "running",
-  "what": "audit done, fixes written, waiting for a build to re-measure"
+  "status": "closed",
+  "what": "audit done, fixes written, waiting for a build to re-measure",
+  "stale": true,
+  "ended": "2026-12-11T11:24:00+01:00"
  },
  {
   "time": "2026-12-11T09:16:06+01:00",
@@ -720,9 +722,11 @@
  {
   "time": "2026-12-11T09:18:41+01:00",
   "who": "builder-workbench-ux",
-  "status": "running",
+  "status": "closed",
   "ticket": "B0",
-  "what": "save test (tests/test_workbench_save.py): note-only persists; fails only on missing by/at (B1)"
+  "what": "save test (tests/test_workbench_save.py): note-only persists; fails only on missing by/at (B1)",
+  "stale": true,
+  "ended": "2026-12-11T11:24:00+01:00"
  },
  {
   "time": "2026-12-11T09:20:20+01:00",
@@ -740,9 +744,11 @@
  {
   "time": "2026-12-11T09:23:51+01:00",
   "who": "builder-workbench-ux",
-  "status": "running",
+  "status": "closed",
   "ticket": "B1",
-  "what": "identity from config, by/at + events.jsonl on every write, R-/I- ids, seen on server; tests/test_workbench_events.py"
+  "what": "identity from config, by/at + events.jsonl on every write, R-/I- ids, seen on server; tests/test_workbench_events.py",
+  "stale": true,
+  "ended": "2026-12-11T11:24:00+01:00"
  },
  {
   "time": "2026-12-11T09:25:08+01:00",
@@ -844,9 +850,11 @@
  {
   "time": "2026-12-11T09:30:09+01:00",
   "who": "builder-workbench-ux",
-  "status": "running",
+  "status": "closed",
   "ticket": "B2",
-  "what": "five areas, bottom bar, item addresses + redirects, Instruct sheet, service-worker shell, offline bar, first-visit message"
+  "what": "five areas, bottom bar, item addresses + redirects, Instruct sheet, service-worker shell, offline bar, first-visit message",
+  "stale": true,
+  "ended": "2026-12-11T11:33:27+01:00"
  },
  {
   "time": "2026-12-11T09:31:01+01:00",
@@ -896,9 +904,11 @@
  {
   "time": "2026-12-11T09:33:57+01:00",
   "who": "builder-workbench-ux",
-  "status": "running",
+  "status": "closed",
   "ticket": "B3",
-  "what": "one decision card for questions, AI decisions, compare items; Save-only writes; take back; drafts; tests"
+  "what": "one decision card for questions, AI decisions, compare items; Save-only writes; take back; drafts; tests",
+  "stale": true,
+  "ended": "2026-12-11T11:36:30+01:00"
  },
  {
   "time": "2026-12-11T09:35:13+01:00",
@@ -910,9 +920,11 @@
  {
   "time": "2026-12-11T09:36:39+01:00",
   "who": "builder-workbench-ux",
-  "status": "running",
+  "status": "closed",
   "ticket": "B4",
-  "what": "Now: Needs you, To review, Working now (one row per agent, quiet/stopped, Clear+Undo, Redirect/Ask to stop), Since you were here, messages group, Full history"
+  "what": "Now: Needs you, To review, Working now (one row per agent, quiet/stopped, Clear+Undo, Redirect/Ask to stop), Since you were here, messages group, Full history",
+  "stale": true,
+  "ended": "2026-12-11T11:36:46+01:00"
  },
  {
   "time": "2026-12-11T09:37:58+01:00",
@@ -947,16 +959,20 @@
  {
   "time": "2026-12-11T09:39:11+01:00",
   "who": "builder-workbench-ux",
-  "status": "running",
+  "status": "closed",
   "ticket": "B5",
-  "what": "Results: results model (R- ids), segments, stream/ticket grouping, result page, verdict with Undo, comparison table, 60 cap"
+  "what": "Results: results model (R- ids), segments, stream/ticket grouping, result page, verdict with Undo, comparison table, 60 cap",
+  "stale": true,
+  "ended": "2026-12-11T11:52:28+01:00"
  },
  {
   "time": "2026-12-11T09:40:30+01:00",
   "who": "builder-workbench-ux",
-  "status": "running",
+  "status": "closed",
   "ticket": "B6",
-  "what": "System: Open page, node pages (views, built on/used by, results, tickets, decisions, research), phone lists, links both ways"
+  "what": "System: Open page, node pages (views, built on/used by, results, tickets, decisions, research), phone lists, links both ways",
+  "stale": true,
+  "ended": "2026-12-11T11:52:28+01:00"
  },
  {
   "time": "2026-12-11T09:41:06+01:00",
@@ -1070,5 +1086,103 @@
   "who": "builder-h3",
   "status": "done",
   "what": "H3 editor bar/project/see-on-site/refusal page + startAfresh fix; tests pass; unit restarted"
+ },
+ {
+  "time": "2026-12-11T11:24:00+01:00",
+  "who": "night-2",
+  "status": "closed",
+  "what": "reading plan",
+  "ended": "2026-12-11T11:25:57+01:00"
+ },
+ {
+  "time": "2026-12-11T11:24:02+01:00",
+  "who": "night-6",
+  "status": "closed",
+  "what": "item 6 workbench S-05 S-06",
+  "ended": "2026-12-11T11:28:32+01:00"
+ },
+ {
+  "time": "2026-12-11T11:24:03+01:00",
+  "who": "night-4",
+  "status": "closed",
+  "what": "start: fast build, atomic swap, preview say",
+  "ended": "2026-12-11T11:26:12+01:00"
+ },
+ {
+  "time": "2026-12-11T11:24:03+01:00",
+  "who": "night-3",
+  "status": "running",
+  "what": "rehearsal + doubled-keys fix"
+ },
+ {
+  "time": "2026-12-11T11:24:14+01:00",
+  "who": "night-5",
+  "status": "closed",
+  "what": "sweep: orphans, repeated pages, facts typed twice (read-only)",
+  "ended": "2026-12-11T11:28:55+01:00"
+ },
+ {
+  "time": "2026-12-11T11:25:57+01:00",
+  "who": "night-2",
+  "status": "done",
+  "what": "item 2 coded (name from graph, Me too state, Farsi case chrome); waiting for build and shots"
+ },
+ {
+  "time": "2026-12-11T11:26:12+01:00",
+  "who": "night-4",
+  "status": "closed",
+  "what": "build-sites --only shell (7s) + staging.new swap + preview /say coded; full-build equivalence test running in scratch target",
+  "ended": "2026-12-11T11:33:27+01:00"
+ },
+ {
+  "time": "2026-12-11T11:28:32+01:00",
+  "who": "night-6",
+  "status": "done",
+  "what": "S-05 and S-06 pass: instruction->work, commit->ticket, six night results under To review; tests ok"
+ },
+ {
+  "time": "2026-12-11T11:28:55+01:00",
+  "who": "night-5",
+  "status": "done",
+  "what": "sweep: 317 orphans, 26 facts typed twice, file dev/handoff/sweep-2026-12-11.md"
+ },
+ {
+  "time": "2026-12-11T11:29:26+01:00",
+  "who": "night-5",
+  "status": "done",
+  "what": "sweep written: dev/handoff/sweep-2026-12-11.md (317 orphans, 22 facts typed twice, 0 verbatim case copies)"
+ },
+ {
+  "time": "2026-12-11T11:33:27+01:00",
+  "who": "night-4",
+  "status": "closed",
+  "what": "tested: fast 7s, full 2m18 diff-equal, failing hook, preview say on temp Caddy; waiting for go build",
+  "ended": "2026-12-11T11:33:51+01:00"
+ },
+ {
+  "time": "2026-12-11T11:33:51+01:00",
+  "who": "night-4",
+  "status": "closed",
+  "what": "go build: full build into staging via swap",
+  "ended": "2026-12-11T11:36:30+01:00"
+ },
+ {
+  "time": "2026-12-11T11:36:30+01:00",
+  "who": "night-4",
+  "status": "done",
+  "what": "fast build 7s, swap, preview scratch /say; shot b-preview-say-375"
+ },
+ {
+  "time": "2026-12-11T11:36:46+01:00",
+  "who": "night-2",
+  "status": "closed",
+  "what": "shots and fix round",
+  "ended": "2026-12-11T11:52:28+01:00"
+ },
+ {
+  "time": "2026-12-11T11:52:28+01:00",
+  "who": "night-2",
+  "status": "done",
+  "what": "item 2 fix round done; shots in dev/shots/2026-12-11/n2"
  }
 ]
