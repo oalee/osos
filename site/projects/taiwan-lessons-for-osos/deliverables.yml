@@ -1,0 +1,4 @@
+# Deliverables of this project: the source of truth (docs/PLAN-2026-12-11-DELIVERABLES.md).
+# The table on the project page is generated from this file by tools/deliverables.py render; do not edit it by hand.
+# 'approved' is written only by the dashboard for a person, together with a deliverable.approve event.
+[]

@@ -1,0 +1,95 @@
+# Deliverables of this project: the source of truth (docs/PLAN-2026-12-11-DELIVERABLES.md).
+# The table on the project page is generated from this file by tools/deliverables.py render; do not edit it by hand.
+# 'approved' is written only by the dashboard for a person, together with a deliverable.approve event.
+- id: F1
+  title: Voice comparison with licences
+  criterion: Every candidate voice has its licence read from the model card and a program check on the same script
+  due: null
+  glance: null
+  meets: []
+  test: null
+  status: building
+  status_note: done for 9 voices (AI draft)
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: F2
+  title: Native-speaker voice ratings
+  criterion: At least three native speakers rate intelligibility and naturalness from 1 to 5 for each short-listed
+    voice
+  due: null
+  glance: null
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: F3
+  title: Reviewed Farsi script
+  criterion: A native speaker corrects the translation and answers its open wording questions
+  due: null
+  glance: null
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: F4
+  title: One Farsi explainer video, published
+  criterion: Spoken Farsi, right-to-left captions, transcript, provenance file naming models and voice, marked as
+    AI-made
+  due: null
+  glance: null
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: F5
+  title: Name and number lexicon
+  criterion: Names, numbers and short vowels the voice gets wrong, fixed and checked by a native speaker
+  due: null
+  glance: null
+  meets: []
+  test: null
+  status: building
+  status_note: started, unreviewed
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: F6
+  title: Recipe
+  criterion: Anyone can make a Farsi video from the repository README
+  due: null
+  glance: null
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []

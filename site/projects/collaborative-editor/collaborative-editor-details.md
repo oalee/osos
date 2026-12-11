@@ -36,13 +36,17 @@ The question stays open ([Q-002](../../decisions.md#q-002)). Before a decision, 
 
 Months are counted from the restart of the comparison (M0, not set).
 
-| ID | Deliverable | Acceptance criterion | Due |
-|---|---|---|---|
-| D1 | Comparison report | Every criterion above tested or marked "not tested" with a reason, for all four editors; published in Git with screenshots | done in draft; final at M1 |
-| D2 | Completed tests | Two-person typing, reviewer comment, suggestion accept/reject, version restore and Farsi paragraph tested on each remaining candidate | M1 |
-| D3 | User test | At least 3 people without technical background do the review flow; time and problems recorded | M2 |
-| D4 | Decision record | A decision answering Q-002 with options, claims, counter-claims and who decided | M2 |
-| D5 | Git bridge prototype | The chosen editor's document saved into a project repository with history | M3 |
+<!-- deliverables:table -->
+| ID | Deliverable | Acceptance criterion | Due | Meets | Status |
+|---|---|---|---|---|---|
+| D1 | Comparison report | Every criterion above tested or marked "not tested" with a reason, for all four editors; published in Git with screenshots | done in draft; final at M1 | not linked yet | In progress, AI draft: done in draft |
+| D2 | Completed tests | Two-person typing, reviewer comment, suggestion accept/reject, version restore and Farsi paragraph tested on each remaining candidate | M1 | not linked yet | Planned |
+| D3 | User test | At least 3 people without technical background do the review flow; time and problems recorded | M2 | not linked yet | Planned |
+| D4 | Decision record | A decision answering Q-002 with options, claims, counter-claims and who decided | M2 | not linked yet | Planned |
+| D5 | Git bridge prototype | The chosen editor's document saved into a project repository with history | M3 | not linked yet | Planned |
+
+0 of 5 approved by a person.
+<!-- /deliverables -->
 
 ## Cost estimate
 

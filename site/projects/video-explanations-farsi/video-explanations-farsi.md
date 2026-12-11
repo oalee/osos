@@ -50,14 +50,18 @@ All of this is local test work from 2026-12-10 and 2026-12-11, described in `vid
 
 ## Deliverables
 
-| ID | Deliverable | Measure | Status |
-|---|---|---|---|
-| F1 | Voice comparison with licences | Every candidate voice has its licence read from the model card and a program check on the same script | done for 9 voices (AI draft) |
-| F2 | Native-speaker voice ratings | At least three native speakers rate intelligibility and naturalness from 1 to 5 for each short-listed voice | not started |
-| F3 | Reviewed Farsi script | A native speaker corrects the translation and answers its open wording questions | not started |
-| F4 | One Farsi explainer video, published | Spoken Farsi, right-to-left captions, transcript, provenance file naming models and voice, marked as AI-made | not published |
-| F5 | Name and number lexicon | Names, numbers and short vowels the voice gets wrong, fixed and checked by a native speaker | started, unreviewed |
-| F6 | Recipe | Anyone can make a Farsi video from the repository README | not started |
+<!-- deliverables:table -->
+| ID | Deliverable | Acceptance criterion | Meets | Status |
+|---|---|---|---|---|
+| F1 | Voice comparison with licences | Every candidate voice has its licence read from the model card and a program check on the same script | not linked yet | In progress, AI draft: done for 9 voices (AI draft) |
+| F2 | Native-speaker voice ratings | At least three native speakers rate intelligibility and naturalness from 1 to 5 for each short-listed voice | not linked yet | Planned |
+| F3 | Reviewed Farsi script | A native speaker corrects the translation and answers its open wording questions | not linked yet | Planned |
+| F4 | One Farsi explainer video, published | Spoken Farsi, right-to-left captions, transcript, provenance file naming models and voice, marked as AI-made | not linked yet | Planned |
+| F5 | Name and number lexicon | Names, numbers and short vowels the voice gets wrong, fixed and checked by a native speaker | not linked yet | In progress, AI draft: started, unreviewed |
+| F6 | Recipe | Anyone can make a Farsi video from the repository README | not linked yet | Planned |
+
+0 of 6 approved by a person.
+<!-- /deliverables -->
 
 Due dates are not set; the project has no start date for outside work yet.
 

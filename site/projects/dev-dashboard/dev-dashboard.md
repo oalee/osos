@@ -34,6 +34,12 @@ Today an AI agent stops whenever it needs a decision, and the work waits until t
 
 ## Deliverables
 
-- **D1** Local dashboard with overview, questions, instructions, tickets, roadmap, architecture and activity (in progress)
-- **D2** Used to build OSOS itself, with a record of which questions were asked and how long they waited
-- **D3** Own repository, setup guide and example configuration so any project can use it
+<!-- deliverables:table -->
+| ID | Deliverable | Acceptance criterion | Meets | Status |
+|---|---|---|---|---|
+| D1 | Local dashboard with overview, questions, instructions, tickets, roadmap, architecture and activity |  | not linked yet | In progress, AI draft |
+| D2 | Used to build OSOS itself, with a record of which questions were asked and how long they waited |  | not linked yet | Planned |
+| D3 | Own repository, setup guide and example configuration so any project can use it |  | not linked yet | Planned |
+
+0 of 3 approved by a person.
+<!-- /deliverables -->

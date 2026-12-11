@@ -1,0 +1,82 @@
+# Deliverables of this project: the source of truth (docs/PLAN-2026-12-11-DELIVERABLES.md).
+# The table on the project page is generated from this file by tools/deliverables.py render; do not edit it by hand.
+# 'approved' is written only by the dashboard for a person, together with a deliverable.approve event.
+- id: D1
+  title: Comparison report
+  criterion: Every criterion above tested or marked "not tested" with a reason, for all four editors; published
+    in Git with screenshots
+  due: done in draft; final at M1
+  glance: '**D1 Comparison report:** every criterion tested or marked "not tested", with screenshots (final at month
+    1)'
+  meets: []
+  test: null
+  status: building
+  status_note: done in draft
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D2
+  title: Completed tests
+  criterion: Two-person typing, reviewer comment, suggestion accept/reject, version restore and Farsi paragraph
+    tested on each remaining candidate
+  due: M1
+  glance: '**D2 Completed tests:** two-person typing, comments, suggestions, version restore and Farsi on each remaining
+    candidate (month 1)'
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D3
+  title: User test
+  criterion: At least 3 people without technical background do the review flow; time and problems recorded
+  due: M2
+  glance: '**D3 User test:** at least 3 people without technical background do the review flow (month 2)'
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D4
+  title: Decision record
+  criterion: A decision answering Q-002 with options, claims, counter-claims and who decided
+  due: M2
+  glance: '**D4 Decision record:** an answer to Q-002 with options, claims and counter-claims (month 2)'
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D5
+  title: Git bridge prototype
+  criterion: The chosen editor's document saved into a project repository with history
+  due: M3
+  glance: '**D5 Git bridge prototype:** the chosen editor''s document saved into a project repository (month 3)'
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []

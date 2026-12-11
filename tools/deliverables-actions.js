@@ -1,0 +1,58 @@
+/* Test & approve on the PREVIEW only (127.0.0.1 / localhost). On the live site this script returns at once:
+   the public sees the deliverables read-only. Buttons need the localhost write endpoint of the dashboard server
+   (/api/project_deliverables, /api/deliverable) and a verifier role answered by that server. Built by tools/deliverables.py. */
+(function () {
+  var h = location.hostname;
+  if (h !== '127.0.0.1' && h !== 'localhost') return;
+  var m = location.pathname.match(/\/projects\/([^\/]+)\//);
+  if (!m) return;
+  var slug = m[1], API = 'http://127.0.0.1:8090';
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+  function post(path, body) {
+    return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); });
+  }
+  function style() {
+    var s = el('style'); s.textContent =
+      '.deliv-actions{margin:.8rem 0 0;padding-top:.6rem;border-top:1px solid currentColor;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}' +
+      '.deliv-actions button{font:inherit;min-height:44px;padding:0 1rem;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer}' +
+      '.deliv-actions button.go{font-weight:600}.deliv-actions textarea{width:100%;min-height:4.5rem;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:.4rem}' +
+      '.deliv-actions .msg{flex:1 1 100%}.deliv-preview{font-size:.85rem;opacity:.75}';
+    document.head.appendChild(style.done = s);
+  }
+  fetch(API + '/api/project_deliverables?project=' + encodeURIComponent(slug))
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d || !d.can_verify) return;
+      style();
+      var by = {}; (d.items || []).forEach(function (i) { by[i.id] = i; });
+      document.querySelectorAll('.deliv-block').forEach(function (b) {
+        var t = (b.textContent.match(/\b([A-Z]\d+):/) || [])[1], it = by[t];
+        if (!it) return;
+        var box = el('div', 'deliv-actions'), msg = el('div', 'msg');
+        box.appendChild(el('div', 'msg deliv-preview', 'Local preview: you are the verifier. Buttons appear only here, never on the public site.'));
+        function done(txt, undo) {
+          box.innerHTML = ''; msg = el('div', 'msg', txt); box.appendChild(msg);
+          if (undo) { var u = el('button', '', 'Undo'); u.onclick = function () { run('/api/deliverable/undo', {}, 'Undone. The page updates at the next build.'); }; box.appendChild(u); }
+        }
+        function run(path, extra, ok, undo) {
+          var body = Object.assign({ project: slug, id: it.id }, extra);
+          post(path, body).then(function () { done(ok, undo); }).catch(function (e) { msg.textContent = 'Not saved: ' + e.message; });
+        }
+        if (it.status === 'ready') {
+          var a = el('button', 'go', 'Approve'), s = el('button', '', 'Request changes'), note = el('textarea'), send = el('button', 'go', 'Send back');
+          note.placeholder = 'What must change (required)'; note.hidden = send.hidden = true;
+          a.onclick = function () { run('/api/deliverable', { verdict: 'approve' }, 'Approved. The page shows it after the next build.', true); };
+          s.onclick = function () { note.hidden = send.hidden = false; note.focus(); };
+          send.onclick = function () { if (!note.value.trim()) { msg.textContent = 'A note is required.'; return; } run('/api/deliverable', { verdict: 'sendback', note: note.value }, 'Changes requested. The ticket is back on To do.', true); };
+          [a, s, note, send].forEach(function (x) { box.appendChild(x); });
+        } else if (it.can_undo) {
+          var u = el('button', '', 'Undo ' + (it.status === 'approved' ? 'approval' : 'request for changes'));
+          u.onclick = function () { run('/api/deliverable/undo', {}, 'Undone. The page updates at the next build.'); };
+          box.appendChild(u);
+        } else return;
+        box.appendChild(msg);
+        b.appendChild(box);
+      });
+    }).catch(function () { /* endpoint not running: read-only */ });
+})();

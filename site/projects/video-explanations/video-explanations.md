@@ -19,11 +19,13 @@ This is an open research proposal (CC-BY 4.0), drafted by AI. Anyone may read it
 
 ## Deliverables at a glance
 
+<!-- deliverables:glance -->
 - **D1 Test set and rubric:** 3 sources in 2 languages and a scoring rubric (month 1)
 - **D2 Open pipeline code:** at least 3 pipelines anyone can run from the README (month 2)
 - **D4 Video set and D5 report:** every pipeline on every source, with measured accuracy, cost and time (month 3)
 - **D6 Learning pilot:** at least 30 English-speaking participants, null results published (month 5)
 - **D7 Recommendation:** the default pipeline, as a decision record (month 6)
+<!-- /deliverables -->
 
 ## Read on
 

@@ -1,0 +1,48 @@
+# Deliverables of this project: the source of truth (docs/PLAN-2026-12-11-DELIVERABLES.md).
+# The table on the project page is generated from this file by tools/deliverables.py render; do not edit it by hand.
+# 'approved' is written only by the dashboard for a person, together with a deliverable.approve event.
+- id: D1
+  title: Local dashboard with overview, questions, instructions, tickets, roadmap, architecture and activity
+  criterion: ''
+  due: null
+  glance: null
+  meets: []
+  test: null
+  status: building
+  status_note: in progress
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D2
+  title: Used to build OSOS itself, with a record of which questions were asked and how long they waited
+  criterion: ''
+  due: null
+  glance: null
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D3
+  title: Own repository, setup guide and example configuration so any project can use it
+  criterion: ''
+  due: null
+  glance: null
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []

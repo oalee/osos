@@ -1,0 +1,115 @@
+# Deliverables of this project: the source of truth (docs/PLAN-2026-12-11-DELIVERABLES.md).
+# The table on the project page is generated from this file by tools/deliverables.py render; do not edit it by hand.
+# 'approved' is written only by the dashboard for a person, together with a deliverable.approve event.
+- id: D1
+  title: Test set and rubric
+  criterion: 3 sources in 2 languages with checked key-claim lists; rubric with the 8 criteria above and a scoring
+    scale; published in Git
+  due: M1
+  glance: '**D1 Test set and rubric:** 3 sources in 2 languages and a scoring rubric (month 1)'
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D2
+  title: Open pipeline code
+  criterion: At least 3 pipelines (target 5) in `osos/video-explanations` under an OSI licence; a person other than
+    the author makes a video from the README in under 30 minutes
+  due: M2
+  glance: '**D2 Open pipeline code:** at least 3 pipelines anyone can run from the README (month 2)'
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D3
+  title: Contribution guide for outside pipelines
+  criterion: Explains how to submit a pipeline or a hand-made video and how it is credited ([Q-014](../../decisions.md#q-014))
+  due: M2
+  glance: null
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D4
+  title: Video set
+  criterion: Each pipeline × 3 sources × 2 languages; every video 60 to 90 s with captions, transcript and a provenance
+    file
+  due: M3
+  glance: '**D4 Video set and D5 report:** every pipeline on every source, with measured accuracy, cost and time
+    (month 3)'
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D5
+  title: Accuracy and cost report
+  criterion: Sentence-level accuracy and measured cost and time per finished minute for every pipeline, compared
+    with this estimate
+  due: M3
+  glance: null
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D6
+  title: Learning pilot
+  criterion: Plan published before data; at least 30 participants for English and, if recruitable, 15 for Farsi;
+    results published including null results
+  due: M5
+  glance: '**D6 Learning pilot:** at least 30 English-speaking participants, null results published (month 5)'
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []
+- id: D7
+  title: Recommendation
+  criterion: A decision record naming the pipeline OSOS uses by default, with its claims and counter-claims; full
+    report under CC-BY 4.0
+  due: M6
+  glance: '**D7 Recommendation:** the default pipeline, as a decision record (month 6)'
+  meets: []
+  test: null
+  status: planned
+  status_note: null
+  delivered_by: []
+  evidence: []
+  tickets: []
+  results: []
+  approved: null
+  history: []

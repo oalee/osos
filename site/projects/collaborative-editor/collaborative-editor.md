@@ -19,11 +19,13 @@ This is an open research proposal (CC-BY 4.0), drafted by AI. Nothing here is fi
 
 ## Deliverables at a glance
 
+<!-- deliverables:glance -->
 - **D1 Comparison report:** every criterion tested or marked "not tested", with screenshots (final at month 1)
 - **D2 Completed tests:** two-person typing, comments, suggestions, version restore and Farsi on each remaining candidate (month 1)
 - **D3 User test:** at least 3 people without technical background do the review flow (month 2)
 - **D4 Decision record:** an answer to Q-002 with options, claims and counter-claims (month 2)
 - **D5 Git bridge prototype:** the chosen editor's document saved into a project repository (month 3)
+<!-- /deliverables -->
 
 ## Read on
 
