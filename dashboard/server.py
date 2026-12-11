@@ -182,6 +182,28 @@ def answer_question(d):
     return {"ok": True}
 
 
+def undo_answer(d):
+    """Take back the author's latest answer: the earlier answer comes back, or the question is open again."""
+    qid = clean_text(d.get("id"), "id", True)
+    header, data = read_questions()
+    q = next((x for x in data if x.get("id") == qid), None)
+    if q is None or not q.get("answer"):
+        raise BadRequest("nothing to undo")
+    hist = q.get("history") or []
+    last = hist[-1] if hist and hist[-1].get("replaced") else None
+    if last and last.get("by") == "author":
+        hist.pop()
+        q["answer"] = {"choice": last.get("choice", []), "note": last.get("note", ""), "by": "author", "date": last.get("date", "")}
+        q["status"] = "answered"
+    else:
+        if last:
+            hist.pop()
+        q.pop("answer", None)
+        q["status"] = "decided" if q.get("decision") else "open"
+    write_questions(header, data)
+    return {"ok": True}
+
+
 # ---- options (try & compare) ----
 ACTIONS = ("use", "more", "drop", "other", "undo")
 
@@ -680,6 +702,7 @@ ROUTES = {
     "/api/option": option_action,
     "/api/review": review,
     "/api/answer": answer_question,
+    "/api/answer/undo": undo_answer,
     "/api/instruction": add_instruction,
     "/api/instruction/status": set_instruction,
     "/api/ticket": set_ticket,

@@ -1031,7 +1031,12 @@ function dqCard(q) {
   const tiles = h("div", { class: "dtiles" }, (q.options || []).map(o => {
     const isChosen = chosen.includes(o.label), picked = dr.choice.includes(o.label);
     return h("button", { type: "button", class: "dopt" + (isChosen ? " chosen" : "") + (picked ? " pick" : ""), "aria-pressed": String(picked), onclick: () => {
-      if (q.multi) dr.choice = picked ? dr.choice.filter(x => x !== o.label) : [...dr.choice, o.label]; else dr.choice = picked ? [] : [o.label]; renderDecisions(); } },
+      if (q.multi) { dr.choice = picked ? dr.choice.filter(x => x !== o.label) : [...dr.choice, o.label]; renderDecisions(); return; }
+      if (isChosen) return;
+      /* one click saves (no separate Save step); Undo puts back what was there */
+      (async () => { try { msg.className = "msg"; msg.textContent = "Saving..."; await api("/api/answer", { id: q.id, choice: [o.label], note: dr.note });
+        delete state.drafts["d" + q.id]; await load(true); optToast("Saved: " + o.label, () => api("/api/answer/undo", { id: q.id }).then(() => load(true)).catch(e => alert(e.message)));
+      } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } })(); } },
       h("b", {}, o.label), o.recommended ? h("span", { class: "pill", style: "--c:var(--done);align-self:flex-start" }, "Recommended") : null, isChosen ? h("span", { class: "pill", style: "--c:var(--done);align-self:flex-start" }, "Chosen") : null, o.detail ? h("span", { class: "d" }, o.detail) : null);
   }));
   const hist = q.history || [];
@@ -1040,10 +1045,11 @@ function dqCard(q) {
   return h("div", { class: "card", style: "margin-bottom:16px" }, h("div", { class: "row" }, h("span", { class: "pill", style: "--c:var(--planned)" }, q.area || "General"), h("span", { class: "pill s-" + (kind === "needs" ? "prog" : kind === "you" ? "done" : "todo") }, who),
     h("span", { class: "muted small" }, q.id + (d && d.date ? " \u00b7 " + fmtD(T(d.date)) : ""))),
     h("h3", { style: "display:block;font-size:1.125rem;margin:8px 0 0" }, q.question), q.context ? h("p", { class: "muted small", style: "margin:4px 0 0" }, q.context) : null, tiles,
+    d && d.by === "author" && d.note ? h("p", { class: "fb", style: "margin:8px 0 0" }, h("b", {}, "Your note: "), d.note) : null,
     d && (d.reason || sources.length) ? h("details", { class: "why" }, h("summary", {}, "Why?"), h("p", { style: "margin:6px 0" }, d.reason || ""), sources.length ? h("ul", { class: "plain small" }, sources.map(s => h("li", {}, /^(https?:|doc:|docs\/)/.test(s) ? linkEl({ label: s, url: s }) : s))) : null) : null,
-    h("label", { class: "f", for: "dn-" + q.id, style: "margin-top:4px" }, d ? "Change it (optional note)" : "Note (optional)"), h("textarea", { id: "dn-" + q.id, maxlength: 5000, style: "min-height:56px", value: dr.note, oninput: e => dr.note = e.target.value }),
-    h("div", { class: "row", style: "margin-top:10px" }, h("button", { type: "button", class: "btn primary", disabled: !dr.choice.length && !dr.note, onclick: async () => {
-      try { msg.className = "msg"; await api("/api/answer", { id: q.id, choice: dr.choice, note: dr.note }); delete state.drafts["d" + q.id]; document.activeElement.blur(); await load(true); } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } } }, d ? "Change" : "Answer"), msg),
+    h("label", { class: "f", for: "dn-" + q.id, style: "margin-top:4px" }, d ? "Change it (optional note)" : "Note (optional)"), h("textarea", { id: "dn-" + q.id, maxlength: 5000, style: "min-height:56px", value: dr.note, oninput: e => { dr.note = e.target.value; const b = document.getElementById("dsave-" + q.id); if (b) b.disabled = q.multi ? (!dr.choice.length && !dr.note.trim()) : !dr.note.trim(); } }),
+    h("div", { class: "row", style: "margin-top:10px" }, h("button", { type: "button", id: "dsave-" + q.id, class: "btn primary", disabled: q.multi ? (!dr.choice.length && !dr.note) : !dr.note, onclick: async () => {
+      try { msg.className = "msg"; await api("/api/answer", { id: q.id, choice: q.multi ? dr.choice : (chosen.length ? chosen : []), note: dr.note }); delete state.drafts["d" + q.id]; document.activeElement.blur(); await load(true); } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } } }, q.multi ? (d ? "Change" : "Answer") : "Save note"), h("span", { class: "muted small" }, q.multi ? "" : "Click an option to answer; it saves at once."), msg),
     hist.length ? h("details", { class: "why", style: "margin-top:8px" }, h("summary", {}, `Earlier decisions (${hist.length})`), h("ul", { class: "hist plain" }, [...hist].reverse().map(x => h("li", {}, `${whoName(x.by)}: ${(x.choice || []).join("; ")}${x.note ? " \u2014 " + x.note : ""} (${fmtD(T(x.date))}, replaced ${fmtD(T(x.replaced))})`)))) : null);
 }
 function renderDecisions() {
