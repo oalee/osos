@@ -187,7 +187,7 @@ def run(built=None):
             c.err(w, "partial without a note that names the missing part")
         if f.get("status") in ("built", "partial") and not f.get("where"):
             c.err(w, f"{f.get('status')} without where")
-        if f.get("source") not in ("features-md", "research"):
+        if f.get("source") not in ("features-md", "research", "author"):
             c.err(w, f"source {f.get('source')!r}")
         if f.get("source") == "research" and not f.get("research"):
             c.err(w, "from research without a research link")

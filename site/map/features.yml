@@ -5,7 +5,7 @@
 #
 # Ids: F-001 to F-042 are F1 to F42 of docs/FEATURES.md, unchanged (`was`). An id is never reused or renumbered. A new id comes from
 #   `python3 tools/check_views_data.py --mint feature` (also: story, flow), not from counting by hand.
-# Fields: id; was; title; group (ids under `groups`); status (built | partial | planned | idea) with note; frozen (CRITIQUE-2026-12-11
+# Fields: id; was (features-md only); title; group (ids under `groups`); status (built | partial | planned | idea) with note; frozen (CRITIQUE-2026-12-11
 #   section 6); where (url = a path on the site, file = a path in this repository; live_only = exists only on the live server);
 #   infrastructures (ids in infrastructures.yml); roles (ids under `roles`); personas (ids in site/personas.yml);
 #   motivated_by (records in site/map/graph.yml, written scope/id); deliverables (project-slug/id in that project's deliverables.yml);
@@ -743,17 +743,17 @@ features:
     personas: [layman, academic]
     motivated_by: [osos/I-002]
     deliverables: []
-    source: features-md
+    source: author
   - id: F-054
     title: "Every record links to its source in Git and has two versions, plain and expert"
     group: find
     status: partial
     note: "The author (2026-12-11): a proposal links to its Git; everything has two versions (layman, expert) instead of a 'Changes' menu. Cases and tree topics have both; most records do not."
     frozen: false
-    where: []
+    where: [{url: "/en/projects/wlf-propaganda/"}, {url: "/en/tree/"}]
     infrastructures: [software, educational]
     roles: [visitor, learner, expert]
     personas: [layman, contributor, academic]
     motivated_by: [osos/D-001]
     deliverables: []
-    source: features-md
+    source: author
