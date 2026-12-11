@@ -108,6 +108,11 @@ records:
   - {id: D-024, scope: osos, kind: decision, audience: general, status: planned, title: "System architecture as connected layers"}
   - {id: I-014, scope: osos, kind: idea, audience: feature, status: proposed, title: "Watch ideas progress: a timeline over versions in the map"}
   - {id: I-015, scope: osos, kind: idea, audience: general, status: proposed, title: "Digital democracy research under dictatorships, with Iran as a case study"}
+  - {id: I-017, scope: osos, kind: idea, audience: general, status: proposed, title: "A tree of science through time, with videos at every branch"}
+  - {id: I-018, scope: osos, kind: idea, audience: general, status: proposed, title: "Documentaries that grow: 1 hour, then 2, then 10"}
+  - {id: I-019, scope: osos, kind: idea, audience: general, status: proposed, title: "Propaganda, told from the beginning"}
+  - {id: I-020, scope: osos, kind: idea, audience: general, status: proposed, title: "Learn X: the prerequisites come with it"}
+  - {id: D-025, scope: osos, kind: decision, audience: general, status: accepted, title: "Two video levels for now: one for everyone, one academic"}
   - {id: I-016, scope: osos, kind: idea, audience: general, status: proposed, title: "Fill the wiki with scientific knowledge from Wikipedia, so the map and education are populated"}
   - {id: P-001, scope: wlf-propaganda, kind: problem, audience: general, status: open, title: "The WLF tweet data are not labelled"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
@@ -171,6 +176,10 @@ links:
   - {from: osos/I-002, type: relates-to, to: osos/D-020}
   - {from: osos/I-003, type: depends-on, to: osos/Q-013}
   - {from: osos/I-004, type: depends-on, to: osos/Q-009}
+  - {from: osos/I-017, type: relates-to, to: osos/I-004}
+  - {from: osos/I-020, type: depends-on, to: osos/I-010}
+  - {from: osos/I-019, type: relates-to, to: osos/I-020}
+  - {from: osos/I-018, type: relates-to, to: osos/D-025}
   - {from: osos/I-005, type: addresses, to: osos/Q-011}
   - {from: osos/E-004, type: relates-to, to: osos/P-004}
   - {from: osos/E-005, type: relates-to, to: osos/P-001}

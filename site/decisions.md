@@ -538,6 +538,70 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Pages affected: [Wiki](wiki.md), the [map in OSOS Explorer](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-016)
   - Supersedes or revisits: relates to [I-006](#i-006) living knowledge and [D-024](#d-024) connected layers
 
+(i-017)=
+### I-017 · Idea · proposed (2026-12-11)
+
+**A tree of science through time, with videos at every branch**
+
+`osos/I-017` · audience: general · Science shown chronologically: how it began, the first theories we know, then branches (psychology, history, sociology…), each with its own timeline, ending at today's knowledge and experiments; showing when something was proposed, rejected and later accepted.
+
+- **Idea:** The author: "imagine the topic science, it could be viewed chronologically with videos … expand into different branches (psychology, history, sociology), and each branch also has its chronological tree, and at the end of branches is the latest scientific knowledge, or experiments, and this showed when something was proposed but denied and later accepted." (The author, 2026-12-11, verbatim in this conversation; saved as ideas, not to build yet.)
+- **Problem addressed:** Anyone, at any level, should be able to learn a subject: open science as access *and understanding*.
+- **Depends on:** The full vision (all knowledge, all levels, all languages) is not feasible now ([D-025](#d-025)); needs filled wiki and records ([I-016](#i-016)).
+- **Status history:**
+  - 2026-12-11 proposed by the author as an idea, not a build
+- **Links:**
+  - Implemented by: not implemented; saved as an idea
+  - Supersedes or revisits: Extends [I-004](#i-004) (a history of what we know, with certainty levels).
+
+(i-018)=
+### I-018 · Idea · proposed (2026-12-11)
+
+**Documentaries that grow: 1 hour, then 2, then 10**
+
+`osos/I-018` · audience: general · All videos on a topic together form a documentary series; you watch the first hour, then more episodes, each going deeper.
+
+- **Idea:** The author: "imagine all videos together would give you 1 hour documentary, or 2, or 10 (each adds, so you can first watch 1 h then 2 h then the rest episodes, each episode goes into more depth)." (The author, 2026-12-11, verbatim in this conversation; saved as ideas, not to build yet.)
+- **Problem addressed:** Anyone, at any level, should be able to learn a subject: open science as access *and understanding*.
+- **Depends on:** Video quality good enough to watch for an hour; [D-025](#d-025) keeps two levels for now.
+- **Status history:**
+  - 2026-12-11 proposed by the author as an idea, not a build
+- **Links:**
+  - Implemented by: not implemented; saved as an idea
+  - Supersedes or revisits: Relates to the depth ladder ([levels of depth](projects/levels-of-depth/levels-of-depth.md)).
+
+(i-019)=
+### I-019 · Idea · proposed (2026-12-11)
+
+**Propaganda, told from the beginning**
+
+`osos/I-019` · audience: general · A learning path for propaganda: definitions (several), first instances in history, what counts as propaganda, and above all how it works: Edward Bernays (Freud's nephew) bringing psychology into propaganda, how it taps human cognitive biases and fallacies and works below awareness, unless a person practises critical thinking, which leads to explaining critical thinking.
+
+- **Idea:** The author: "first explaining the definition, what it is, different definitions, and first instances in history and what accounts as propaganda and how it works (specially how it works, the story of Bernays, Freud's nephew, that brought psychology into propaganda, and how propaganda taps into cognitive errors of humans (fallacies) and works on an unconscious level, unless that person practises critical thinking." (The author, 2026-12-11, verbatim in this conversation; saved as ideas, not to build yet.)
+- **Problem addressed:** Anyone, at any level, should be able to learn a subject: open science as access *and understanding*.
+- **Depends on:** Sources for each claim (e.g. Bernays's own writing and historians of propaganda) before any script.
+- **Status history:**
+  - 2026-12-11 proposed by the author as an idea, not a build
+- **Links:**
+  - Implemented by: not implemented; saved as an idea
+  - Supersedes or revisits: Relates to the project [Explaining propaganda](projects/explaining-propaganda/explaining-propaganda.md) and the wiki pages propaganda, persuasion, cognitive biases, logical fallacies, critical thinking.
+
+(i-020)=
+### I-020 · Idea · proposed (2026-12-11)
+
+**Learn X: the prerequisites come with it**
+
+`osos/I-020` · audience: general · When someone wants to learn a subject, the platform loads what it builds on (its prerequisites) together with the subject, e.g. propaganda brings cognitive biases and critical thinking.
+
+- **Idea:** The author: "maybe UX is that you want to learn this, it loads prerequisites and gives you prerequisites + the subject." (The author, 2026-12-11, verbatim in this conversation; saved as ideas, not to build yet.)
+- **Problem addressed:** Anyone, at any level, should be able to learn a subject: open science as access *and understanding*.
+- **Depends on:** Prerequisite links in the wiki/map data; a check with real learners.
+- **Status history:**
+  - 2026-12-11 proposed by the author as an idea, not a build
+- **Links:**
+  - Implemented by: not implemented; saved as an idea
+  - Supersedes or revisits: Uses the map's broader/depends-on links ([I-010](#i-010) idea map).
+
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)
 
@@ -1047,6 +1111,23 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: not implemented yet
   - Pages affected: [home](index.md), every layer
   - Supersedes or revisits: relates to [D-023](#d-023), [D-020](#d-020)
+
+(d-025)=
+### D-025 · Decision · accepted (2026-12-11)
+
+**Two video levels for now: one for everyone, one academic**
+
+`osos/D-025` · audience: general · Videos come in two versions for now: a layman version anyone can follow, and a detailed academic presentation. The full vision (all human knowledge, every language, every level, personalised) is not feasible with current means.
+
+- **Claim:** The author: "the vision is too big, it wants to bring all human knowledge here, and accessibility for all languages, all levels, customised for each person. That is not feasible given current constraints at the moment, so a layman's video makes most sense, and perhaps 2, a layman, a detailed (academic presentation)."
+- **Options:** keep the five-step ladder with a video at every step; two video levels; one level.
+- **Reasons:** two levels cover the two audiences we have (the public and academics) at a cost one person can carry; how to teach visually must rest on learning-science research, with its limits stated.
+- **How decided:** stated by the author, 2026-12-11; the coordinator agreed and noted that eight synthetic-voice videos made the same day have not been heard by a person yet.
+- **Status history:**
+  - 2026-12-11 accepted (the author)
+- **Links:**
+  - Pages affected: [levels of depth](projects/levels-of-depth/levels-of-depth.md), the landing page
+  - Supersedes or revisits: narrows the video part of the depth ladder; ideas [I-017](#i-017) to [I-020](#i-020) are saved for later
 
 (project-osos-engineering)=
 ## OSOS engineering
