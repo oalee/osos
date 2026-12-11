@@ -7,6 +7,8 @@ Rules, per case and per audience version (plain = the part's own text; standard 
     [4.1%](#5.86)            paper paragraph 5.86 as numbered on /en/print/; the number must appear in that paragraph
     [262](src:taiwan-join)   project page site/projects/taiwan-join/taiwan-join.md; the number must appear on that page
     [135](finances:<project>) the ledger total
+- an optional "invite:" (a part, or its standard/expert version) is the sentence that invites a message; it shows only while the
+  message box is open, is not counted in the word limits, may hold at most 40 words, and its numbers must be anchored too;
 - no part's text starts with its title; forbidden word absent.
 case.fa.yml (Farsi): same parts as the English case, same links, the Latin-digit numbers anchored; no word limits.
 Usage: python3 tools/check_case.py [case.yml ...]   (no argument: every case)"""
@@ -101,6 +103,15 @@ def check(path):
             for label in extra:
                 if re.search(r'(?<![A-Za-z])\d', label): err(f"{tag}: number in label '{label}' has no anchor")
             if aud == 'plain' or True: print(f"  {p['id']:8} {aud:8} {n:3} words")
+    for p in parts:   # "invite": shown only while the message box is open (shell/case.js); not part of the word limits
+        for aud in ('plain', 'standard', 'expert'):
+            v = p if aud == 'plain' else p.get(aud)
+            inv = (v or {}).get('invite')
+            if inv is None: continue
+            tag = f"{name} part {p['id']} [{aud}] invite"
+            if not isinstance(inv, str) or not inv.strip(): err(f'{tag}: must be a sentence'); continue
+            if words(inv) > 40: err(f'{tag}: {words(inv)} words, max 40')
+            check_links(tag, inv)
     print(f'  total {total} words in the plain version (max {MAX_TOTAL}), {len(parts)} parts')
     if not fa and total > MAX_TOTAL: err(f'{name}: {total} words in total, max {MAX_TOTAL}')
     if 'pass' + 'word' in raw.lower(): err(f'{name}: forbidden word found')

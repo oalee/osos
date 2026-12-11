@@ -704,19 +704,37 @@ def write_case_pages(dist):
     All are the one template shell/case.html; case.js reads the project from the address."""
     tpl = open(os.path.join(ROOT, "shell/case.html"), encoding="utf-8").read()
     data = json.load(open(os.path.join(dist, "en/_app/content.json"), encoding="utf-8"))
-    def page(path, title, desc, lang="en"):
+    def inline(obj):
+        # the page's own data, so case.js can draw before content.json arrives; "</" and "<!--" cannot end the script early
+        j = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        return '<script type="application/json" id="case-data">%s</script>' % j
+    video = None
+    for o in (data.get("extras") or []) + data["items"]:
+        if o.get("id") == "wlf-explainer" and o.get("video"): video = o["video"]
+    def meta(c, no, lang):
+        need = any(p.get("video") == "wlf-propaganda-en" for p in c["parts"])
+        other = (c["project"] in data.get("cases_fa", {})) if lang == "en" else any(x["project"] == c["project"] for x in data["cases"])
+        return {"caseNo": no, "other": other, "video": video if need else None, "case": c}
+    def page(path, title, desc, lang="en", obj=None):
         t = re.sub(r"<title>.*?</title>", "<title>%s</title>" % html.escape(title), tpl, 1)
         t = re.sub(r'(<meta name="description" content=")[^"]*"', lambda m: m.group(1) + html.escape(desc, quote=True) + '"', t, 1)
         if lang == "fa":
             t = t.replace('<html lang="en">', '<html lang="fa" dir="rtl">', 1).replace('<body class="casepage">', '<body class="casepage" data-lang="fa">', 1)
             for a, b in FA_CHROME: t = t.replace(a, b, 1)
+        t = t.replace("<!--case-data-->", inline(obj) if obj is not None else "", 1)
+        # the two small files the first draw needs are written into the page: a phone asks for only a few files at once
+        for tag, kind in (('<link rel="stylesheet" href="/en/_app/paper.css">', "style"), ('<script src="/en/_app/say.js"></script>', "script")):
+            body = open(os.path.join(ROOT, "shell", "paper.css" if kind == "style" else "say.js"), encoding="utf-8").read()
+            if "</" + kind in body: continue
+            t = t.replace(tag, "<%s>%s</%s>" % (kind, body, kind), 1)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w", encoding="utf-8").write(t)
-    page(os.path.join(dist, "en/case/index.html"), "Cases · OSOS", "Real studies on OSOS, each from the problem to what was found, how we know, what comes next and what it cost.")
-    for c in data["cases"]:
-        page(os.path.join(dist, "en/case", c["project"], "index.html"), c["question"] + " · OSOS", c.get("description") or "One real study, from the problem to what was found, how we know, what comes next and what it cost, in %s short parts." % {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}.get(len(c["parts"]), str(len(c["parts"]))))
+    page(os.path.join(dist, "en/case/index.html"), "Cases · OSOS", "Real studies on OSOS, each from the problem to what was found, how we know, what comes next and what it cost.",
+         obj={"list": [{"project": c["project"], "question": c["question"], "n": len(c["parts"])} for c in data["cases"]]})
+    for no, c in enumerate(data["cases"]):
+        page(os.path.join(dist, "en/case", c["project"], "index.html"), c["question"] + " · OSOS", c.get("description") or "One real study, from the problem to what was found, how we know, what comes next and what it cost, in %s short parts." % {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}.get(len(c["parts"]), str(len(c["parts"]))), obj=meta(c, no, "en"))
     for slug, c in data.get("cases_fa", {}).items():
-        page(os.path.join(dist, "fa/case", slug, "index.html"), c["question"] + " · OSOS", c.get("description") or c["question"], "fa")
+        page(os.path.join(dist, "fa/case", slug, "index.html"), c["question"] + " · OSOS", c.get("description") or c["question"], "fa", obj=meta(c, [x["project"] for x in data["cases"]].index(slug) if slug in [x["project"] for x in data["cases"]] else 0, "fa"))
     fp = os.path.join(dist, "fa/index.html")      # the Farsi home links its own Farsi case, not the English variant page
     if os.path.exists(fp) and "wlf-propaganda" in data.get("cases_fa", {}):
         h = open(fp, encoding="utf-8").read()

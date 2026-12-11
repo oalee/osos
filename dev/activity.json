@@ -1111,8 +1111,10 @@
  {
   "time": "2026-12-11T11:24:03+01:00",
   "who": "night-3",
-  "status": "running",
-  "what": "rehearsal + doubled-keys fix"
+  "status": "closed",
+  "what": "rehearsal + doubled-keys fix",
+  "stale": true,
+  "ended": "2026-12-11T14:29:29+01:00"
  },
  {
   "time": "2026-12-11T11:24:14+01:00",
@@ -1184,5 +1186,18 @@
   "who": "night-2",
   "status": "done",
   "what": "item 2 fix round done; shots in dev/shots/2026-12-11/n2"
+ },
+ {
+  "time": "2026-12-11T14:29:29+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "what": "Brief 1: case draws before content.json",
+  "ended": "2026-12-11T14:35:57+01:00"
+ },
+ {
+  "time": "2026-12-11T14:35:57+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "what": "Brief 1: case draws before content.json (4G 3.24->1.41 s, 3G 11.65->4.94 s)"
  }
 ]

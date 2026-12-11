@@ -18,20 +18,20 @@ author:
   cost_eur: 233.87
 total:
   author_eur: 233.87
-  ai_cost_usd: 327.68
-  ai_cost_eur: 301.87
-  tokens: 930454324
-  requests: 6892
+  ai_cost_usd: 328.25
+  ai_cost_eur: 302.4
+  tokens: 932021304
+  requests: 6913
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 6892
-    tokens: 930454325
-    cost_usd: 327.68
+    requests: 6913
+    tokens: 932021305
+    cost_usd: 328.25
   tasks_yml:
-    requests: 6892
-    tokens: 930454324
-    cost_usd: 327.68
+    requests: 6913
+    tokens: 932021304
+    cost_usd: 328.25
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 434.3
@@ -75,6 +75,7 @@ reconciliation:
   - Fix end-of-night blockers 1 and 2
   - 'Haiku: versions bar, Explorer K4, Farsi H5'
   - Home, top bar, supervisor feedback
+  - 'Journey 1: commit to session to Costs'
   - Migrate variant A to /en/
   - 'Night 1: cold-reader phone rehearsal'
   - 'Night 2: one name, Me too, Farsi chrome'
@@ -110,16 +111,16 @@ projects:
 - tickets: 67
   author_minutes: 357.2
   author_eur: 192.45
-  tokens_total: 807064591
-  requests: 6130.8
-  cost_usd: 288.79
-  cost_eur: 266.04
+  tokens_total: 808631571
+  requests: 6151.8
+  cost_usd: 289.36
+  cost_eur: 266.57
   server_eur: null
-  total_eur_excl_server: 458.49
+  total_eur_excl_server: 459.02
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 266.04
+    ai_eur: 266.57
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 192.54
@@ -216,19 +217,19 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 5348
-    cache_write_5m: 9215139
+    input: 5376
+    cache_write_5m: 9265160
     cache_write_1h: 0
-    cache_read: 276074489
-    output: 2584720
-  tokens_total: 287879696
-  requests: 2615
-  cost_usd: 114.7204
-  cost_eur: 105.6844
-  cost_usd_direct: 114.7204
+    cache_read: 276608155
+    output: 2592910
+  tokens_total: 288471601
+  requests: 2629
+  cost_usd: 114.9808
+  cost_eur: 105.9242
+  cost_usd_direct: 114.9808
   cost_usd_coordinator_estimate: 0.0
   server_eur: null
-  agents: 68
+  agents: 69
   models:
   - claude-fable-5-2
   - claude-haiku-5-5
@@ -239,7 +240,7 @@ tasks:
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 105.6844
+    ai_eur: 105.9242
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 0.0
@@ -253,17 +254,17 @@ tasks:
   author_minutes: 82.4
   author_eur: 44.37
   tokens:
-    input: 548
+    input: 566
     cache_write_5m: 0
-    cache_write_1h: 550280
-    cache_read: 28286279
-    output: 136627
-  tokens_total: 28973734
-  requests: 214.0
-  cost_usd: 12.7942
-  cost_eur: 11.7865
+    cache_write_1h: 557048
+    cache_read: 29251536
+    output: 139659
+  tokens_total: 29948809
+  requests: 221.0
+  cost_usd: 13.1021
+  cost_eur: 12.0701
   cost_usd_direct: 0.0
-  cost_usd_coordinator_estimate: 12.7942
+  cost_usd_coordinator_estimate: 13.1021
   server_eur: null
   agents: 0
   models:
@@ -273,7 +274,7 @@ tasks:
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
-    ai_eur: 11.7865
+    ai_eur: 12.0701
     server_eur: null
   - payer: the author (own time, unpaid)
     time_eur: 44.3694

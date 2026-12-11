@@ -91,6 +91,7 @@ parts:
     title: Your turn
     text: >-
       Did we get something wrong? Have you seen a better way to make officials answer?
+    invite: >-
       Tell us; you do not need to be an expert. The author reads every message,
       and nothing shows on the site until it is approved.
     actions: [remark, something-wrong, build-on]
