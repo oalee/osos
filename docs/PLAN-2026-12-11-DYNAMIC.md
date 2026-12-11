@@ -147,3 +147,7 @@ Project slugs and existing record ids are not renamed. Texts on pages do not cha
 
 (1) The id form of R2: codes stop being readable in order; accepted, since people see titles? (2) May a manifest
 live only in the project's own repository, so a title change arrives at the next sync (a copy here = second source)?
+
+Decided by the coordinator (2026-12-11, author's rule: non-blocking decisions are made, not asked; the author may override):
+(1) yes, hash ids; people see titles, codes need not read in order. (2) yes, the manifest lives only in the project's
+own repository; the build reads it from the synced copy, never from a second hand-kept file.
