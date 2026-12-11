@@ -1,0 +1,62 @@
+# Topic file of the knowledge tree (format: ../tree.yml, section "model"; checked by tools/tree.py check).
+id: segmenting-and-testing
+title: "Segmenting and the testing effect"
+from_project: knowledge-tree-education-open-science
+field: educational-sciences
+broader: [multimedia-learning]
+grounds: [osos/D-026]
+wiki: null
+summary: "A lesson in parts that the learner starts herself, with a question after each part, is learned better than one long run that is only watched or read again."
+made_by: "AI: claude-fable-5-2"
+date: "2026-12-11"
+review: {layman: ai_draft, expert: checked_against_sources_by_ai}
+reviewed_by_person: null
+layman: |
+  Suppose a grandchild teaches you a new card game. It goes badly if she explains all the rules in one breath. It goes well if she explains one rule, waits until you say "go on", and now and then asks: "So what do you do when I play a king?"
+
+  These are two separate ideas, and both have been tested.
+
+  The first is segmenting: giving a lesson in parts, where the learner decides when the next part starts. In one study, students who could click to move through an explanation of lightning at their own speed were afterwards better at using what they had learned, though not better at repeating it. A later overview of studies on teaching videos found that lessons in parts paced by the learner helped. It also found that simply putting pauses into a video did not.
+
+  The second is the testing effect: trying to recall something strengthens the memory more than reading it again. Students read a short text. Some read it again; others wrote down what they remembered. Five minutes later, the ones who had read it again knew more. But two days later, and a week later, the ones who had tested themselves knew more. In another study, short tests between the parts of an online lecture meant that students' minds wandered less, they took more notes, and they learned more.
+
+  Limits: these studies were done with university students, with one text or one lecture, and the longest wait was a week.
+
+  OSOS uses both ideas: explanations come in short parts that you start yourself, and a question follows each part.
+expert: |
+  Two findings that OSOS decision D-026 rests on. They are separate: segmenting concerns who controls the pace and where a lesson is cut; the testing effect concerns retrieval after or between the parts. None of the abstracts read states an effect size.
+claims:
+  - id: C1
+    text: "Among the features found to improve learning from instructional video are breaking the lesson into segments paced by the learner and recording from both first- and third-person perspectives. Among those found not to help are inserting pauses throughout the video, the instructor's face on the screen, matching the instructor's gender to the learner's, and practice without feedback."
+    sources:
+      - {key: fiorella2018video, verdict: adjusted, read: "abstract (evidence check of 2026-12-11; read again on Semantic Scholar, 2026-12-11)", corrected: "This is the source for segments; it does not say that video 'helps most when it adds to teaching'."}
+    limits: "A commentary on the papers of one special issue, not an experiment or a meta-analysis."
+  - id: C2
+    text: "Letting learners control the pace of a narrated animation, before seeing it again at normal speed, improved transfer but not retention."
+    effect: "Size not stated in the abstract."
+    sources:
+      - {key: mayer2001click, verdict: adjusted, read: "abstract (Crossref or OpenAlex)", corrected: "It tests learner-controlled pacing, not short parts as such."}
+    limits: "Two experiments, one animation about lightning shown twice, immediate tests."
+  - id: C3
+    text: "Testing effect: after two days and after a week, students who had tested themselves on a prose passage remembered more than students who had re-read it; after five minutes, re-reading did better."
+    effect: "Size not stated in the abstract."
+    sources:
+      - {key: roediger2006testing, verdict: confirmed, read: "abstract (Crossref or OpenAlex)"}
+    limits: "Two experiments, prose passages, college students, tests up to one week later."
+  - id: C4
+    text: "Memory tests placed between the segments of an online lecture lowered mind-wandering, raised note-taking, improved learning and reduced test anxiety."
+    effect: "Size not stated in the abstract."
+    sources:
+      - {key: szpunar2013interpolated, verdict: confirmed, read: "abstract (Crossref or OpenAlex)"}
+    limits: "Two experiments, one online lecture, students."
+limits:
+  - "No source read gives a segment length in seconds or minutes; the evidence supports learner-paced parts and questions between them, not a number."
+  - "Pauses alone did not help (C1), so cutting a video is not the same as segmenting it under the learner's control."
+  - "The testing advantage appeared only after a delay; right after study, re-reading looked better (C3). A test given immediately can therefore mislead about what works."
+  - "University students, single lessons, at most one week: longer retention and other learners are not covered. Only abstracts were read."
+disputes:
+  - "No dispute is recorded from the sources read."
+not_checked: []
+needs:
+  - {topic: cognitive-load, status: proposed, proposed_by: "AI: claude-fable-5-2", reason: "The reason given for parts is the limited working memory described on the cognitive load page (OSOS decision D-026 makes the same step)."}
+history: []

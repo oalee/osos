@@ -1,0 +1,74 @@
+# Topic file of the knowledge tree (format: ../tree.yml, section "model"; checked by tools/tree.py check).
+id: multimedia-learning
+title: "Multimedia learning"
+from_project: knowledge-tree-education-open-science
+field: educational-sciences
+broader: [educational-sciences, psychology]
+grounds: [osos/D-012, osos/D-025, osos/D-026]
+wiki: wiki-multimedia-learning
+summary: "People learn from words and pictures together, and experiments show which ways of combining them help and which get in the way."
+made_by: "AI: claude-fable-5-2"
+date: "2026-12-11"
+review: {layman: ai_draft, expert: checked_against_sources_by_ai}
+reviewed_by_person: null
+layman: |
+  Imagine learning to bake bread from a cooking programme. You watch the hands knead the dough while a voice tells you what is happening. Your eyes take in the picture, your ears take in the words, and your mind joins the two. That is multimedia learning: learning from words and pictures together.
+
+  The difficulty is that the mind can hold only a little new material at one moment. Good teaching material does not waste that room. Researchers tested this with short lessons, for example an animation that explains how lightning forms:
+
+  - When the same words were spoken and also written on the screen, students learned less than with the voice and the picture alone.
+  - When interesting details that had nothing to do with the point were added to a science text, readers remembered fewer of the main ideas.
+  - A picture explained by a voice usually worked better than a picture explained by written text. This held mainly when the lesson ran at its own speed. When learners could go at their own speed, the advantage shrank or turned around.
+
+  Some limits. Most of these studies were short, were done with university students, and tested people right after the lesson. And help that works for a beginner can stop working, or even get in the way, for someone who already knows the subject.
+
+  OSOS uses these findings for its videos: a voice explains the picture, there is little text on the screen, and nothing is added only for decoration.
+expert: |
+  The cognitive theory of multimedia learning (Mayer and Moreno, 2003) assumes two channels, limited capacity in each, and active processing. The findings below come from short laboratory lessons; where a size is known from what was read, it is given, and where it is not, that is said.
+claims:
+  - id: C1
+    text: "The theory assumes separate systems for pictorial and verbal material (dual channel), a limit on how much each can process at one time (limited capacity), and that meaningful learning needs active processing, including building connections between the pictorial and the verbal. Overload occurs when the intended processing exceeds the available capacity; the paper examines five overload scenarios and offers one or two suggestions for each."
+    sources:
+      - {key: mayer2003nine, verdict: adjusted, read: "abstract (Crossref; read again on OpenAlex, 2026-12-11)", corrected: "A theory with the authors' own earlier experiments, not an independent test; it is not a list of 'multimedia principles'."}
+  - id: C2
+    text: "Redundancy: students who, besides the narration of an animation, also got on-screen text that summarised or repeated the narration scored lower on retention and on transfer."
+    effect: "Size not stated in the abstract."
+    sources:
+      - {key: mayer2001cognitive, verdict: confirmed, read: "abstract (Crossref or OpenAlex)"}
+    limits: "Four experiments, college students, a 140-second lesson on lightning, immediate tests."
+  - id: C3
+    text: "Coherence: readers of science passages with interesting but irrelevant additions recalled fewer main ideas and solved fewer transfer problems; highlighting, learning objectives or signalling did not remove the harm."
+    effect: "Size not stated in the abstract."
+    sources:
+      - {key: harp1998seductive, verdict: confirmed, read: "abstract (Crossref or OpenAlex)"}
+    limits: "Four experiments with text passages, not video; the mechanism offered is the priming of unsuitable schemas."
+  - id: C4
+    text: "Modality: across 43 effects, graphics with spoken text led to better learning than graphics with printed text. The effect is strong when the system sets the pace and shrinks or reverses when learners set their own pace."
+    effect: "Pooled size not retrieved."
+    sources:
+      - {key: ginns2005modality, verdict: adjusted, read: "secondary descriptions of the abstract (the publisher withholds it); confirm against the paper before relying on it", corrected: "Add 'under system pacing'; pacing is a moderator."}
+    limits: "Meta-analysis; the authors also note the extra cost of producing audio."
+  - id: C5
+    text: "Animation compared with still pictures: a meta-analysis of 26 studies (76 comparisons) found a medium-sized advantage for animation, larger when the animation shows the content itself rather than decorates, and for procedural-motor knowledge."
+    effect: "d about 0.37"
+    sources:
+      - {key: hoffler2007animation, verdict: adjusted, read: "publisher page summary and a citing review, not the abstract text", corrected: "Say 'medium', not 'modest'."}
+    limits: "Mostly short laboratory studies."
+  - id: C6
+    text: "Boundary: techniques that are highly effective with inexperienced learners can lose their effect or have negative consequences with more experienced learners (expertise reversal)."
+    sources:
+      - {key: kalyuga2003expertise, verdict: confirmed, read: "abstract (Crossref; read again on OpenAlex, 2026-12-11)"}
+    limits: "A literature review."
+limits:
+  - "Short lessons (one of 140 seconds), college students, tests right after the lesson: what remains after weeks, and with other learners, is not shown by these studies."
+  - "Samples from Western, educated, industrialised, rich and democratic societies are frequent outliers, and results vary across populations (Henrich, Heine and Norenzayan, 2010; confirmed from its abstract; a review across behavioural science, not specific to learning)."
+  - "Only abstracts were read, two of the six through secondary descriptions."
+disputes:
+  - "Animation: a narrative review argues that apparent advantages of animation often come from extra information or interactivity and not from motion, and that animations can be too fast or too complex to take in (Tversky, Morrison and Betrancourt, 2002; adjusted; read from secondary descriptions of the abstract). It is a caution against claim C5, not support for it."
+not_checked:
+  - {key: mayer2020multimedia, why: "book without an abstract in Crossref or OpenAlex; cannot be checked; no claim rests on it"}
+  - {key: mayer2021cambridge, why: "the handbook's abstract names no single principle; it is not cited for any claim (chapters were not read)"}
+  - {ref: "Rey (2012), meta-analysis of seductive details, https://doi.org/10.1016/j.edurev.2012.05.003", why: "abstract withheld by the publisher; cannot be checked; no claim rests on it"}
+needs:
+  - {topic: cognitive-load, status: proposed, proposed_by: "AI: claude-fable-5-2", reason: "The theory's limited-capacity assumption and its notion of overload (claim C1) are the subject of the cognitive load page."}
+history: []

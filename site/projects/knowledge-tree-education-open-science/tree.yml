@@ -1,0 +1,100 @@
+# The knowledge tree: data model, the short topic list of this branch, and the switch that keeps it on the preview.
+# Deliverable D1 of site/projects/knowledge-tree-education-open-science. Read by tools/tree.py (check, build).
+# Topic files: site/projects/<any project>/research/<topic-id>.yml. One tree for all projects: dist/api/tree.json.
+
+# The topic pages stay on the preview (/en/tree/...) until a person approves D2; then set live: true.
+# With live: true the build also puts the two versions on the existing wiki page of a topic (its "wiki:" field).
+live: false
+
+model:
+  note: "No new system: files in Git, read by one small tool. Fields follow section 4.1 of the Human knowledge tree proposal. A rejected link and a rejected idea are kept with the reason; nothing is deleted."
+  topic:
+    required:
+      id: "lower-case words joined by hyphens; unique across all projects; the file is research/<id>.yml"
+      title: "the page title"
+      from_project: "slug of the project that contributed the topic; must be the folder the file is in"
+      summary: "one sentence in our own words"
+      claims: "at least one claim (see claim)"
+    optional:
+      field: "the field it belongs to, e.g. educational-sciences, open-science"
+      broader: "at most two broader topics (topic ids of the tree or of the map)"
+      grounds: "records or decisions that rest on this topic, e.g. osos/D-026; this is how research feeds decisions"
+      wiki: "slug of an existing wiki page that this topic extends, e.g. wiki-cognitive-load"
+      layman: "the plain version: at most 300 words, one everyday example, paragraphs and '- ' lists"
+      expert: "one short opening paragraph of the expert version; the claims, limits and disputes follow it"
+      review: "state of each version: ai_draft, checked_against_sources_by_ai, reviewed_by_person"
+      reviewed_by_person: "who reviewed (a role or public name), or null; never an AI"
+      limits: "list: what the sources do not show"
+      disputes: "list: where sources disagree, each with its own source and verdict"
+      not_checked: "list of sources that could not be checked, each with why; no claim may rest on them"
+      needs: "prerequisite links (see prerequisite_link)"
+      history: "historical links (see historical_link)"
+      made_by: "who wrote the file, AI named as AI"
+      date: "YYYY-MM-DD"
+  claim:
+    id: "C1, C2, ... unique within the topic"
+    text: "one or two sentences in our own words"
+    effect: "effect size as the source states it, or the sentence that none was stated"
+    limits: "what the source says about sample, setting and design"
+    sources: "at least one source (see source)"
+  source:
+    key: "BibTeX key in site/references-*.bib or in a project's references.bib (the entry carries the DOI); or 'ref:' with a full reference and a stable address"
+    verdict: "confirmed (what was read supports the claim as written) | adjusted (true in part; 'corrected' says how the wording was changed) | cannot_be_checked (nothing could be read)"
+    read: "what was read: abstract, full text, secondary description, and where"
+    corrected: "for adjusted: what had to change"
+    rule: "a claim whose sources are all cannot_be_checked fails the check; write it under not_checked instead"
+  prerequisite_link:
+    topic: "the topic you need first"
+    status: "proposed | accepted | rejected"
+    proposed_by: "person, AI (named) or method"
+    reason: "one line"
+    decided_by: "required when accepted or rejected: who decided"
+    decided_reason: "required when accepted or rejected: one line"
+  historical_link:
+    relation: "came_before | developed_into | replaced_by | refuted_by"
+    from_idea: "the earlier idea"
+    to_idea: "the later idea"
+    status: "proposed | accepted | rejected"
+    source: "BibTeX key of the source that states the relation"
+    reason: "one line"
+  accepted_spellings: "The check also accepts, with a warning: 'topic' for id, 'statement' for a claim's text, 'checked' for a source's read, a source given as 'url' without a .bib entry, and a source check without a verdict (shown as 'read, but no verdict recorded'). Extra fields of a project (for example used_in_design) are kept in its file and ignored by the tree."
+  statuses: [proposed, accepted, rejected]
+  verdicts: [confirmed, adjusted, cannot_be_checked]
+  worked_example: "research/cognitive-load.yml (one topic with five claims, a proposed prerequisite link and a proposed historical link)"
+
+how_a_project_adds_a_topic: >
+  Any project can add to the tree. When a project decides something on the basis of research, it writes one file
+  site/projects/<its slug>/research/<topic-id>.yml with at least: id, title, from_project (its own slug), summary, and
+  one or more claims, each with a source (a BibTeX key from site/references-*.bib or the project's references.bib) and a
+  verdict that says what was actually read. It names the record that rests on the topic under grounds (for example
+  osos/D-026) and, if the reader needs another topic first, lists it under needs with status proposed. Then it runs
+  python3 tools/tree.py check. The next build puts the topic into api/tree.json and gives it a page at /en/tree/<id>/.
+  The two versions (layman, expert) can be added later; a topic without them is listed as claims only. Never write a
+  claim from memory: open the abstract or the text first, and say which.
+
+# The short topic list of this branch. written: true means a topic file exists (the tool checks this).
+# Topics without a file are planned only; "sources_in_hand" are BibTeX keys already checked on 2026-12-11.
+branch:
+  - {id: educational-sciences, title: "Educational sciences", broader: [social-sciences], written: false, page: wiki-educational-sciences, note: "broader topic; has a wiki page"}
+  - {id: multimedia-learning, title: "Multimedia learning", broader: [educational-sciences, psychology], written: true}
+  - {id: cognitive-load, title: "Cognitive load", broader: [educational-sciences, psychology], written: true}
+  - {id: segmenting-and-testing, title: "Segmenting and the testing effect", broader: [multimedia-learning], written: true}
+  - {id: video-in-learning, title: "Video in learning", broader: [multimedia-learning], written: true}
+  - {id: working-memory, title: "Working memory", broader: [psychology], written: false, sources_in_hand: [sweller2019architecture]}
+  - {id: worked-examples, title: "Worked examples", broader: [cognitive-load], written: false, sources_in_hand: [sweller1985worked]}
+  - {id: expertise-reversal, title: "Expertise reversal: help for beginners can hinder experts", broader: [cognitive-load], written: false, sources_in_hand: [kalyuga2003expertise]}
+  - {id: redundancy-and-modality, title: "Voice or text with a picture (redundancy and modality)", broader: [multimedia-learning], written: false, sources_in_hand: [mayer2001cognitive, ginns2005modality]}
+  - {id: seductive-details, title: "Interesting but irrelevant additions (coherence)", broader: [multimedia-learning], written: false, sources_in_hand: [harp1998seductive]}
+  - {id: animation-or-stills, title: "Animation or still pictures", broader: [multimedia-learning], written: false, sources_in_hand: [hoffler2007animation, tversky2002animation]}
+  - {id: narration-voice, title: "Human and synthetic voice in narration", broader: [video-in-learning], written: false, sources_in_hand: [mayer2003voice, craig2017voice]}
+  - {id: stories-in-science-communication, title: "Stories in science communication", broader: [science-communication], written: false, sources_in_hand: [dahlstrom2014narrative]}
+  - {id: who-was-studied, title: "Who was studied: findings from a narrow group of people", broader: [psychology], written: false, sources_in_hand: [henrich2010weird]}
+  - {id: open-science, title: "Open science and its five schools of thought", broader: [science], written: true}
+  - {id: democratic-school, title: "Democratic school of open science", broader: [open-science], written: false, sources_in_hand: [fecher2014open]}
+  - {id: public-school, title: "Public school of open science", broader: [open-science], written: false, sources_in_hand: [fecher2014open]}
+  - {id: pragmatic-school, title: "Pragmatic school of open science", broader: [open-science], written: false, sources_in_hand: [fecher2014open]}
+  - {id: infrastructure-school, title: "Infrastructure school of open science", broader: [open-science], written: false, sources_in_hand: [fecher2014open]}
+  - {id: measurement-school, title: "Measurement school of open science", broader: [open-science], written: false, sources_in_hand: [fecher2014open]}
+  - {id: open-access, title: "Open access", broader: [open-science], written: false, page: wiki-open-access, note: "has a wiki page; no source checked yet"}
+  - {id: open-data, title: "Open data", broader: [open-science], written: false, page: wiki-open-data, note: "has a wiki page; no source checked yet"}
+  - {id: citizen-science, title: "Citizen science", broader: [open-science], written: false, page: wiki-citizen-science, note: "has a wiki page; no source checked yet"}

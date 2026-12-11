@@ -2,50 +2,122 @@
 # The table on the project page is generated from this file by tools/deliverables.py render; do not edit it by hand.
 # 'approved' is written only by the dashboard for a person, together with a deliverable.approve event.
 - id: D1
-  title: "Short topic list and data model for the branch"
-  criterion: "A short list of the topics the OSOS videos rest on and the open science topics next to them, each with its broader topic, marking the three to five that this part writes; and a written data model (topic, claim, source, prerequisite link, historical link, with the statuses proposed, accepted, rejected) with one worked example, stored in the existing map and wiki with no new system"
+  title: Short topic list and data model for the branch
+  criterion: A short list of the topics the OSOS videos rest on and the open science topics next to them, each with
+    its broader topic, marking the three to five that this part writes; and a written data model (topic, claim,
+    source, prerequisite link, historical link, with the statuses proposed, accepted, rejected) with one worked
+    example, stored in the existing map and wiki with no new system
   due: null
   glance: null
   meets:
   - ref: requirement/democratic-open-science
-    part: "the structure that lets a reader find a topic and what comes before it"
-  test: {open: null, steps: [], minutes: null}
-  status: planned
-  status_note: "Not started"
-  delivered_by: []
-  evidence: []
+    part: the structure that lets a reader find a topic and what comes before it
+  test:
+    open: http://127.0.0.1:8094/en/tree/
+    steps:
+    - 'Read ''Topics written'' and ''Planned in this branch'': is this the right short list, and are the five written
+      ones the right five?'
+    - 'Read ''Data model'' and the worked example: do topic, claim, source, prerequisite link and historical link
+      carry the fields you want (statuses proposed, accepted, rejected)?'
+    - 'Read ''How a project adds a topic'': would another project know what to do? Topics from osos-ideas are already
+      listed.'
+    - 'Note: the data is YAML in the project (tree.yml, research/*.yml) and api/tree.json, not yet in the map, because
+      site/map/graph.yml was being edited by others.'
+    minutes: 8
+    label: Open the topic list and data model
+  status: ready
+  status_note: Not started
+  delivered_by:
+  - claude-fable-5-2
+  evidence:
+  - shot: site/projects/knowledge-tree-education-open-science/tree.yml
+  - shot: site/projects/knowledge-tree-education-open-science/research/cognitive-load.yml
+  - shot: tools/tree.py
+  - shot: dev/shots/2026-12-11/pm/tree/tree-index-375.png
   tickets: []
   results: []
   approved: null
-  history: []
+  history:
+  - at: '2026-12-11T20:29:08+01:00'
+    by: claude-fable-5-2
+    from: planned
+    to: building
+    note: ''
+    prev: null
+  - at: '2026-12-11T20:29:08+01:00'
+    by: claude-fable-5-2
+    from: building
+    to: ready
+    note: ''
+    prev: null
 - id: D2
-  title: "Three to five sample topic pages in two versions from checked sources"
-  criterion: "At least three pages (open science and its five schools; multimedia learning; cognitive load) and at most five (then also segmenting and the testing effect; video in learning), each with a plain and an expert version on one page; every claim in the expert version names its source and carries a check verdict (confirmed, adjusted, cannot be checked) and what was read; no claim rests on recall alone; every page is labelled as an AI draft with who checked what"
+  title: Three to five sample topic pages in two versions from checked sources
+  criterion: At least three pages (open science and its five schools; multimedia learning; cognitive load) and at
+    most five (then also segmenting and the testing effect; video in learning), each with a plain and an expert
+    version on one page; every claim in the expert version names its source and carries a check verdict (confirmed,
+    adjusted, cannot be checked) and what was read; no claim rests on recall alone; every page is labelled as an
+    AI draft with who checked what
   due: null
   glance: null
   meets:
   - ref: requirement/democratic-open-science
-    part: "explanations at two levels whose claims can be checked"
-  test: {open: null, steps: [], minutes: null}
-  status: planned
-  status_note: "Not started"
-  delivered_by: []
-  evidence: []
+    part: explanations at two levels whose claims can be checked
+  test:
+    open: http://127.0.0.1:8094/en/tree/cognitive-load/
+    steps:
+    - 'On your phone or a narrow window, read the plain version of Cognitive load: could a grandparent follow it?
+      Is the example right?'
+    - 'Press ''Reading: Plain'', choose Expert: every claim shows its source, the check verdict and what was read.
+      Pick two claims, open the DOI and compare with the abstract.'
+    - 'Do the same for at least two of: /en/tree/open-science/, /en/tree/multimedia-learning/, /en/tree/segmenting-and-testing/,
+      /en/tree/video-in-learning/.'
+    - 'Know the limits: an AI checked abstracts, not full texts; Ginns 2005, Tversky 2002 and the effect size of
+      Hoeffler 2007 rest on secondary descriptions; Fecher and Friesike was read in its 2013 working-paper version.'
+    - 'Decide: approve, or send back with the claim number that is wrong. The pages stay on the preview until tree.yml
+      says live: true.'
+    minutes: 20
+    label: Read one topic in both versions
+  status: ready
+  status_note: Not started
+  delivered_by:
+  - claude-fable-5-2
+  evidence:
+  - shot: site/projects/knowledge-tree-education-open-science/research/
+  - shot: dev/handoff/evidence-check-2026-12-11.md
+  - shot: dev/shots/2026-12-11/pm/tree/cognitive-load-layman-375.png
+  - shot: dev/shots/2026-12-11/pm/tree/cognitive-load-expert-375.png
   tickets: []
   results: []
   approved: null
-  history: []
+  history:
+  - at: '2026-12-11T20:29:08+01:00'
+    by: claude-fable-5-2
+    from: planned
+    to: building
+    note: ''
+    prev: null
+  - at: '2026-12-11T20:29:08+01:00'
+    by: claude-fable-5-2
+    from: building
+    to: ready
+    note: ''
+    prev: null
 - id: D3
-  title: "Prerequisite links among the sample topics"
-  criterion: "Every pair of the sample topics has been considered; each proposed 'you need this first' link is recorded with who proposed it and is accepted or rejected with a one-line reason; the plain version of each page lists its accepted prerequisites; the links show on the map"
+  title: Prerequisite links among the sample topics
+  criterion: Every pair of the sample topics has been considered; each proposed 'you need this first' link is recorded
+    with who proposed it and is accepted or rejected with a one-line reason; the plain version of each page lists
+    its accepted prerequisites; the links show on the map
   due: null
   glance: null
   meets:
   - ref: requirement/democratic-open-science
-    part: "what to read first"
-  test: {open: null, steps: [], minutes: null}
+    part: what to read first
+  test:
+    open: null
+    steps: []
+    minutes: null
   status: planned
-  status_note: "Not started"
+  status_note: Not started
   delivered_by: []
   evidence: []
   tickets: []
@@ -53,16 +125,22 @@
   approved: null
   history: []
 - id: D4
-  title: "A check with two real readers"
-  criterion: "Two people who are not the author and did not write the pages each read at least two plain versions on their own phone, unhelped, and then say in their own words what each topic is about and answer four questions written beforehand; the result is published per topic, failures included; at least one change to the pages or the method is recorded from what they said, or a written reason why none was needed"
+  title: A check with two real readers
+  criterion: Two people who are not the author and did not write the pages each read at least two plain versions
+    on their own phone, unhelped, and then say in their own words what each topic is about and answer four questions
+    written beforehand; the result is published per topic, failures included; at least one change to the pages or
+    the method is recorded from what they said, or a written reason why none was needed
   due: null
   glance: null
   meets:
   - ref: requirement/democratic-open-science
-    part: "a published check that people understand"
-  test: {open: null, steps: [], minutes: null}
+    part: a published check that people understand
+  test:
+    open: null
+    steps: []
+    minutes: null
   status: planned
-  status_note: "Not started"
+  status_note: Not started
   delivered_by: []
   evidence: []
   tickets: []

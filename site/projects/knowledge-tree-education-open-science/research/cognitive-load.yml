@@ -1,0 +1,62 @@
+# Topic file of the knowledge tree (format: ../tree.yml, section "model"; checked by tools/tree.py check).
+id: cognitive-load
+title: "Cognitive load"
+from_project: knowledge-tree-education-open-science
+field: educational-sciences
+broader: [educational-sciences, psychology]
+grounds: [osos/D-012, osos/D-026]
+wiki: wiki-cognitive-load
+summary: "New information must pass through a small working memory; teaching that fills it with the wrong work leaves too little for learning."
+made_by: "AI: claude-fable-5-2"
+date: "2026-12-11"
+review: {layman: ai_draft, expert: checked_against_sources_by_ai}
+reviewed_by_person: null
+layman: |
+  Someone reads you a new phone number. You can hold it in your head just long enough to write it down. If the person adds an address and a time before you have found a pen, something drops out.
+
+  That small space for holding new things is called working memory. Cognitive load is how full this space is while you learn. Everything new has to pass through it, it holds only a little, and it holds it only for a short time.
+
+  Things you already know well are different. Your own phone number takes no effort at all, because it sits in long-term memory, which has no such limit. Learning means moving things from the small space into the big store.
+
+  So good teaching does not fill the small space with needless work. In one set of studies, students learned algebra in two ways. Some had to solve every problem themselves. Others first studied problems that were already solved, step by step. The second group needed less time and then made fewer mistakes on problems of the same kind. On problems of a different kind they had no advantage.
+
+  There is a twist. Help that is good for a beginner can become useless, or even get in the way, for someone who already knows the subject. A cook with thirty years at the stove does not want every step of a recipe read out loud.
+
+  OSOS uses this for its explanations: one idea at a time, short parts, and nothing on the screen that does not help.
+expert: |
+  Cognitive load theory is an instructional design theory built on the relation between working memory and long-term memory. None of the abstracts read gives an effect size; the claims below are therefore about direction and conditions, not about size.
+claims:
+  - id: C1
+    text: "All novel information is first processed by a working memory that is limited in capacity and in duration, and is then stored in a long-term memory without such a limit; once information is stored there, the limits of working memory no longer apply to it."
+    sources:
+      - {key: sweller2019architecture, verdict: confirmed, read: "abstract (Crossref; read again on OpenAlex, 2026-12-11)"}
+  - id: C2
+    text: "Solving a problem by working backwards from the goal takes processing capacity that is then not available for building schemas, which is offered as the reason why conventional problem solving teaches poorly."
+    sources:
+      - {key: sweller1988load, verdict: adjusted, read: "abstract (Crossref or OpenAlex)", corrected: "The paper is about problem solving taking up capacity; it is not about worked examples and not a general statement on limited working memory."}
+    limits: "Experiments plus a computational model; problem-solving tasks."
+  - id: C3
+    text: "In algebra, studying worked examples took considerably less time than solving conventional problems, and later problems of the same structure were solved faster and with fewer mathematical errors."
+    sources:
+      - {key: sweller1985worked, verdict: confirmed, read: "abstract (Crossref; read again on OpenAlex, 2026-12-11)"}
+    limits: "Five experiments, algebra, novices (Year 9, Year 11 and university mathematics students in the first experiment); both gains held only for problems identical in structure to the examples."
+  - id: C4
+    text: "Instructional techniques that are highly effective with inexperienced learners can lose their effect, and can even have negative consequences, with more experienced learners (the expertise reversal effect)."
+    sources:
+      - {key: kalyuga2003expertise, verdict: confirmed, read: "abstract (Crossref; read again on OpenAlex, 2026-12-11)"}
+    limits: "A literature review, not one experiment."
+  - id: C5
+    text: "In the design of lessons from words and pictures, cognitive overload (the processing a lesson asks for exceeds the capacity the learner has) is treated as a central consideration."
+    sources:
+      - {key: mayer2003nine, verdict: adjusted, read: "abstract (Crossref; read again on OpenAlex, 2026-12-11)", corrected: "A theory paper with the authors' own earlier experiments; it names five overload situations and fixes for each, not a list of general principles."}
+limits:
+  - "No effect size is stated in any abstract read; sizes would have to come from the full texts or from meta-analyses that were not read."
+  - "The split into intrinsic, extraneous and germane load, which the Wikipedia summary on this page gives, appears in none of the abstracts read. It cannot be checked from what was read and is not claimed here."
+  - "Full texts were not read. The samples named in the abstracts are school and university students; whether the findings travel to other groups is not shown (Henrich, Heine and Norenzayan, 2010, confirmed from its abstract: such samples are frequent outliers)."
+disputes:
+  - "No dispute is recorded from the sources read. That is a limit of what was read, not a finding that the theory is undisputed."
+not_checked: []
+needs:
+  - {topic: working-memory, status: proposed, proposed_by: "AI: claude-fable-5-2", reason: "Claim C1 is stated in terms of working memory and long-term memory."}
+history:
+  - {relation: developed_into, from_idea: "Problem solving takes up capacity needed for learning (Sweller, 1988)", to_idea: "Cognitive load theory as reviewed after 20 more years (Sweller, van Merriënboer and Paas, 2019)", status: proposed, proposed_by: "AI: claude-fable-5-2", source: sweller2019architecture, reason: "The 2019 abstract says the theory was introduced in the 1980s and summarises the work since an extended analysis of 1998."}

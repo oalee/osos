@@ -12,3 +12,27 @@ files:
     made_by: 'AI: claude-fable-5-2'
     human_reviewed: false
     at: '2026-12-11'
+  tree.yml:
+    made_by: 'AI: claude-fable-5-2'
+    human_reviewed: false
+    at: '2026-12-11'
+  research/open-science.yml:
+    made_by: 'AI: claude-fable-5-2'
+    human_reviewed: false
+    at: '2026-12-11'
+  research/multimedia-learning.yml:
+    made_by: 'AI: claude-fable-5-2'
+    human_reviewed: false
+    at: '2026-12-11'
+  research/cognitive-load.yml:
+    made_by: 'AI: claude-fable-5-2'
+    human_reviewed: false
+    at: '2026-12-11'
+  research/segmenting-and-testing.yml:
+    made_by: 'AI: claude-fable-5-2'
+    human_reviewed: false
+    at: '2026-12-11'
+  research/video-in-learning.yml:
+    made_by: 'AI: claude-fable-5-2'
+    human_reviewed: false
+    at: '2026-12-11'

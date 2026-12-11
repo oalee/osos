@@ -27,6 +27,8 @@ cp -a "$STAGE/variants" "$REL/variants"
 # invited-replies pages stay on the preview until site/chipin.yml says live: true (plan 2026-12-11 questions 1 and 3)
 if ! grep -qE '^live: *true' "$ROOT/site/chipin.yml" 2>/dev/null; then rm -rf "$REL/html/en/field" "$REL/html/en/record" "$REL/html/en/_app/chipin.js" "$REL/html/en/_app/chipin.css"; fi
 if ! grep -qE '^ideas_live: *true' "$ROOT/site/chipin.yml" 2>/dev/null; then rm -f "$REL/html/api/ideas.json"; fi   # without api/ideas.json the Explorer's ideas view shows "not published yet"
+# knowledge tree pages stay on the preview until a person has approved them (tree.yml live: true)
+if ! grep -qE '^live: *true' "$ROOT/site/projects/knowledge-tree-education-open-science/tree.yml" 2>/dev/null; then rm -rf "$REL/html/en/tree" "$REL/html/api/tree.json"; fi
 
 # snapshot of exactly what goes live (+ version bar, /versions/ page and osos-versions.json inside the release)
 "$ROOT/tools/snapshot.sh" "$REL/html"

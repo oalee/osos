@@ -1,0 +1,68 @@
+# Topic file of the knowledge tree (format: ../tree.yml, section "model"; checked by tools/tree.py check).
+id: video-in-learning
+title: "Video in learning"
+from_project: knowledge-tree-education-open-science
+field: educational-sciences
+broader: [multimedia-learning]
+grounds: [osos/D-025, osos/D-026]
+wiki: null
+summary: "In trials with university students, video helped learning a little when it replaced other teaching and a lot when it was added to it."
+made_by: "AI: claude-fable-5-2"
+date: "2026-12-11"
+review: {layman: ai_draft, expert: checked_against_sources_by_ai}
+reviewed_by_person: null
+layman: |
+  You want to change the washer in a dripping tap. A neighbour shows you once. That evening you also watch a short video about it, and stop it whenever you need to look at your own tap. Most people would say the two together are better than either alone.
+
+  Researchers have tested this kind of question many times, mostly at universities. One group collected 105 fair tests, with 7,776 students in all. In a fair test, chance decides who gets the video and who gets something else, and afterwards both groups are tested on what they learned.
+
+  The result has two parts:
+
+  - When a video replaced other teaching, such as a lecture or a text, students learned a little more.
+  - When a video was added to the teaching that was already there, students learned a lot more.
+
+  So video seldom does harm and usually helps, and it helps most on top of other teaching, not in place of it.
+
+  What about length? A study of four large internet courses found that short videos held people's attention better than long ones. But this study measured watching, not learning. Nobody has shown from it that a short video teaches more.
+
+  Some things that sound useful did not help in the studies we checked, such as showing the teacher's face on the screen.
+
+  Limits: almost all of this was tested with university students. For children, for older people and for people learning on their own at home, we do not know yet.
+
+  OSOS takes this from it: how long a video should be is not settled, so OSOS does not fix a length and will test its videos with real people.
+expert: |
+  The strongest source in hand is one systematic review with a meta-analysis (Noetel et al., 2021). The frequently quoted finding on video length (Guo, Kim and Rubin, 2014) measures engagement, not learning, and must not be cited for learning.
+claims:
+  - id: C1
+    text: "In 105 randomised trials with a pooled sample of 7,776 college students, swapping video for existing teaching methods led to small improvements in learning, and adding video to existing teaching led to strong benefits."
+    effect: "Swap: g = 0.28. Add: g = 0.80 (multilevel random-effects meta-analysis)."
+    sources:
+      - {key: noetel2021video, verdict: confirmed, read: "abstract (Crossref; read again on OpenAlex, 2026-12-11)"}
+    limits: "Higher education only. The authors state that results may be subject to some experimental and publication biases. The abstract gives no confidence intervals and no result by video length."
+  - id: C2
+    text: "In 6.9 million video-watching sessions from four edX courses, shorter videos were much more engaging, as were informal talking-head videos and tablet drawings. Engagement was measured by how long students watched and whether they attempted the questions after the video."
+    effect: "No effect on learning was measured."
+    sources:
+      - {key: guo2014video, verdict: adjusted, read: "abstract (Crossref; read again on OpenAlex, 2026-12-11)", corrected: "It measures watch time and attempts at questions; 'watched to the end' and any claim about learning are not in the abstract."}
+    limits: "Observational data from four courses on one platform; engagement, not learning."
+  - id: C3
+    text: "Features reported not to improve learning from instructional video include the instructor's face on the screen, matching the instructor's gender to the learner's, pauses inserted throughout the video, and practice without feedback; learner-paced segments and recording from first- and third-person perspectives are reported to help."
+    sources:
+      - {key: fiorella2018video, verdict: adjusted, read: "abstract (evidence check of 2026-12-11; read again on Semantic Scholar, 2026-12-11)", corrected: "A commentary on one special issue; it does not compare video with other teaching."}
+    limits: "Commentary, not a meta-analysis."
+  - id: C4
+    text: "Guidance for instructors recommends managing cognitive load, supporting engagement and promoting active learning when teaching with video."
+    sources:
+      - {key: brame2016videos, verdict: adjusted, read: "abstract (Crossref or OpenAlex)", corrected: "An essay with advice, not a test; it does not show that video 'adds to teaching'."}
+    limits: "Essay, higher education."
+limits:
+  - "No source read supports a fixed video length; OSOS decision D-026 therefore sets none and treats 75 seconds as a hypothesis."
+  - "All four sources concern higher education or online courses for adults; samples from Western, educated, industrialised, rich and democratic societies are frequent outliers (Henrich, Heine and Norenzayan, 2010; confirmed from its abstract)."
+  - "The studies used lectures and course videos, not explainers of 30 to 75 seconds. Only abstracts were read."
+disputes:
+  - "Whether shorter videos teach better is open: the engagement finding (C2) is often quoted as if it were about learning. The sources read do not settle it."
+not_checked: []
+needs:
+  - {topic: multimedia-learning, status: proposed, proposed_by: "AI: claude-fable-5-2", reason: "A video is a lesson in words and pictures; the design findings on that page apply to it."}
+  - {topic: segmenting-and-testing, status: proposed, proposed_by: "AI: claude-fable-5-2", reason: "Claim C3 repeats the segmenting finding, which is explained there."}
+history: []

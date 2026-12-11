@@ -1,0 +1,62 @@
+# Topic file of the knowledge tree (format: ../tree.yml, section "model"; checked by tools/tree.py check).
+id: open-science
+title: "Open science and its five schools of thought"
+from_project: knowledge-tree-education-open-science
+field: open-science
+broader: [science]
+grounds: [requirement/democratic-open-science]
+wiki: wiki-open-science
+summary: "Open science is one name for several different wishes about how research should be opened; one review sorts them into five schools of thought."
+made_by: "AI: claude-fable-5-2"
+date: "2026-12-11"
+review: {layman: ai_draft, expert: checked_against_sources_by_ai}
+reviewed_by_person: null
+layman: |
+  Think of a village baker. She can sell her bread and keep the recipe secret. Or she can pin the recipe to the door, let the neighbours watch her bake, and listen when one of them says the oven is too hot. Open science is the second way, for research: the results, the data and the steps are shown, so that other people can read them, check them, repeat them and join in.
+
+  People want this for different reasons. Two researchers, Benedikt Fecher and Sascha Friesike, read what had been written about open science and found five groups of reasons. They call them schools of thought:
+
+  - Fair access (the democratic school): knowledge should be free for everyone to read, above all when the public paid for it.
+  - Working together (the pragmatic school): research goes better when researchers share their work and cooperate.
+  - Good tools (the infrastructure school): open research needs tools and platforms on the internet that researchers can use.
+  - Science for the public (the public school): people outside universities should be able to understand research and to take part in it.
+  - Fair measuring (the measurement school): the worth of a piece of research should be counted in new ways, not only the old ones.
+
+  The five groups overlap, and the authors say so themselves. They are a way of sorting a discussion, like sorting letters into five boxes. They are not a discovery about nature, and another reader could sort the same letters differently.
+
+  OSOS wants to serve two of these most: fair access, and science for the public.
+expert: |
+  Fecher and Friesike (2014) is a literature review that proposes a classification; it reports no measurements, so there are no effect sizes for this topic. The claims below are what the review says, in our words.
+claims:
+  - id: C1
+    text: "Open science is an umbrella term that covers many different assumptions about the future of how knowledge is created and spread; the authors do not offer one precise definition and say they do not promote one."
+    sources:
+      - {key: fecher2014open, verdict: confirmed, read: "abstract (OpenAlex) and the discussion section of the open working-paper version (RatSWD Working Paper 218, May 2013)"}
+  - id: C2
+    text: "From a literature review the authors propose five schools of thought: infrastructure (the technological architecture), public (the accessibility of knowledge creation), measurement (alternative impact measurement), democratic (access to knowledge) and pragmatic (collaborative research)."
+    sources:
+      - {key: fecher2014open, verdict: confirmed, read: "abstract (OpenAlex)"}
+  - id: C3
+    text: "Each school is described by a central assumption and an aim. Democratic: access to knowledge is unequally distributed; make knowledge freely available to everyone. Pragmatic: knowledge creation could be more efficient if scientists collaborated; open up the process of knowledge creation. Infrastructure: efficient research depends on the available tools and applications; create openly available platforms, tools and services. Public: science needs to be made accessible to the public; make science accessible for citizens. Measurement: scientific contributions need alternative impact measurements; develop an alternative metric system."
+    sources:
+      - {key: fecher2014open, verdict: confirmed, read: "Table 1 of the open working-paper version (RatSWD Working Paper 218, May 2013); the table of the published chapter was not compared"}
+  - id: C4
+    text: "The public school has two streams: access of non-experts to the research process (citizen science) and the comprehensibility of research results for a wider audience. The authors note that in the citizen science projects they cite, citizens mostly act as a volunteer workforce directed by professional scientists, not as partners."
+    sources:
+      - {key: fecher2014open, verdict: confirmed, read: "section on the public school of the open working-paper version (RatSWD Working Paper 218, May 2013)"}
+  - id: C5
+    text: "The democratic school argues that everyone should have the same right of access to knowledge, especially when it is state funded; it covers open access to publications and open data."
+    sources:
+      - {key: fecher2014open, verdict: confirmed, read: "section on the democratic school of the open working-paper version (RatSWD Working Paper 218, May 2013)"}
+limits:
+  - "A classification by two authors, not an empirical finding. They state that the schools are not clear-cut and that some share principles."
+  - "The review also draws on blogs and newspaper articles, not only on peer-reviewed work, and aims at a concise picture, not a complete list."
+  - "The literature is from before 2014; later developments are not covered."
+  - "What was read is the abstract and the open working-paper version of May 2013. The published chapter (2014, CC BY-NC) could not be opened by a program, so differences between the two versions are not ruled out. The sections on the pragmatic, infrastructure and measurement schools were not read beyond Table 1."
+disputes:
+  - "Other definitions exist (for example the UNESCO Recommendation of 2021, and Vicente-Saez and Martinez-Fuentes, 2018). They are in the OSOS bibliography but were not checked for this page, so nothing is claimed from them here."
+not_checked:
+  - {key: unesco2021recommendation, why: "not read for this page"}
+  - {key: vicentesaez2018open, why: "not read for this page"}
+needs: []
+history: []
