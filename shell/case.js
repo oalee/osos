@@ -5,6 +5,14 @@
   'use strict';
   var SITE = 'https://ososcience.duckdns.org', APP = '/en/_app/', FORGE = SITE + '/git/osos/wlf-propaganda';
   var wide = window.matchMedia('(min-width:1280px)');
+  var ADDR = /^\/(en|fa)\/case\/([\w-]+)\/?/.exec(location.pathname) || [], LANG = ADDR[1] || 'en', SLUG = ADDR[2] || '';
+  var AUDS = [['plain', 'Simple'], ['standard', 'Standard'], ['expert', 'Expert']], AUD = 'plain';
+  try { var sv = localStorage.getItem('osos.explain'); if (sv === 'standard' || sv === 'expert') AUD = sv; } catch (e) {}
+  var UI = {};   /* a case.fa.yml may carry "ui:" with the page's own words in its language */
+  var FA = { simpler: 'ساده‌تر', more: 'جزئیات بیشتر', found: 'یافته‌ها', metoo: 'من هم', say: 'درباره این چیزی بگویید', build: 'روی این بنا کنید', help: 'می‌توانم کمک کنم', remark: 'یک نکته بگویید', wrong: 'اشتباهی هست', back: 'بازگشت به پرونده', close: 'بستن', of: 'از',
+    draft: 'پیش‌نویس هوش مصنوعی؛ هنوز هیچ انسانی آن را بررسی نکرده است.' };   /* AI-written defaults for the page's own words; a case.fa.yml "ui:" overrides them */
+  function T(k, d) { return UI[k] || (LANG === 'fa' && FA[k]) || d; }
+  var ORD = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'], caseNo = 0;
   var data, C, items = {}, parts = [], current = 0, pushed = false, docCache = {}, katex = false;
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, attrs, kids) {
@@ -40,6 +48,7 @@
       if (m.index > last) out.push(t.slice(last, m.index));
       var u = m[2], a;
       if (u.charAt(0) === '#') a = el('a', { href: '#' + u.slice(1), 'class': 'num', title: 'Open paragraph ' + u.slice(1) + ' of the paper beside', text: m[1] });
+      else if (u.indexOf('src:') === 0) a = el('a', { href: '#doc:' + u.slice(4), 'class': 'num', title: 'Open the source page beside', text: m[1] });
       else if (u.indexOf('finances:') === 0) a = el('a', { href: '#cost', 'class': 'num', title: 'Open the cost beside', text: m[1] });
       else a = el('a', { href: u, text: m[1] });
       out.push(a); last = re.lastIndex;
@@ -48,13 +57,48 @@
     return out;
   }
 
+  /* the three audience versions of a part: plain (p.text), standard and expert (p.standard, p.expert: text, findings) */
+  function ver(p) { var v = (AUD !== 'plain' && p[AUD]) || {}; return { text: v.text || p.text, findings: v.findings || p.findings }; }
+  function hasVersions() { return parts.some(function (p) { return p.standard || p.expert; }); }
+  var COUNTWORD = { 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven' };
+  var ORDER = ['plain', 'standard', 'expert'];
+  /* a part offers "Simpler · More detail" only when its versions really differ; one stored value (osos.explain) for the whole page */
+  function differs(p) { var a = JSON.stringify([p.text, p.findings || null]); return ORDER.slice(1).some(function (k) { return p[k] && JSON.stringify([p[k].text || p.text, p[k].findings || p.findings || null]) !== a; }); }
+  function detailBar(p) {
+    if (!differs(p)) return null;
+    var i = ORDER.indexOf(AUD), bar = el('p', { 'class': 'detail' });
+    function btn(label, to, ok) {
+      if (!ok) return el('span', { 'class': 'off', text: label });
+      var b = el('button', { type: 'button', text: label }); b.onclick = function () { setAud(to, p); }; return b;
+    }
+    bar.appendChild(btn(T('simpler', 'Simpler'), ORDER[i - 1], i > 0));
+    bar.appendChild(el('span', { 'aria-hidden': 'true', text: ' · ' }));
+    bar.appendChild(btn(T('more', 'More detail'), ORDER[i + 1], i < 2 && !!p[ORDER[i + 1]]));
+    return bar;
+  }
+  function setAud(a, from) {
+    if (a === AUD) return;
+    AUD = a; try { localStorage.setItem('osos.explain', a); } catch (e) {}
+    var at = from || parts[current], y0 = document.getElementById(at.id).getBoundingClientRect().top;   /* the part you are reading stays where it is */
+    parts.forEach(function (p, i) {
+      var old = document.getElementById(p.id), nu = partEl(p, i);
+      var keep = old.querySelector('.say-box, form'); if (keep) nu.insertBefore(keep, nu.querySelector('.pfoot'));
+      old.parentNode.replaceChild(nu, old);
+    });
+    window.scrollBy(0, document.getElementById(at.id).getBoundingClientRect().top - y0);
+    var f = document.querySelector('#' + at.id + ' .detail button'); if (f) f.focus({ preventScroll: true });
+    spy();
+  }
+
   /* ---------- the page ---------- */
   function build() {
     var story = $('story'); story.textContent = '';
     var ai = (C.made_by || '').replace(/^AI:\s*/, '');
-    story.appendChild(el('p', { 'class': 'cmeta' }, ['First case · ', C.human_reviewed ? 'Checked by a person.' : 'AI draft by ' + ai + '; no person has checked it yet.']));
+    var label = C.label || (LANG === 'en' ? ORD[caseNo] + ' case' : '');
+    story.appendChild(el('p', { 'class': 'cmeta' }, [label ? label + ' · ' : '', C.human_reviewed ? T('checked', 'Checked by a person.') : T('draft', 'AI draft by ' + ai + '; no person has checked it yet.')]));
     story.appendChild(el('h1', { text: C.question }));
     parts.forEach(function (p, i) { story.appendChild(partEl(p, i)); });
+    $('crail').setAttribute('aria-label', 'The ' + (COUNTWORD[parts.length] || parts.length) + ' parts of the case');
     var rail = $('crail'), ol = el('ol');
     parts.forEach(function (p, i) {
       var a = el('a', { href: '#' + p.id }, [el('span', { 'class': 'dot', 'aria-hidden': 'true' }), el('span', { text: p.title })]);
@@ -67,9 +111,11 @@
   function partEl(p, i) {
     var sec = el('section', { 'class': 'part', id: p.id, 'aria-labelledby': 'h-' + p.id });
     sec.appendChild(el('h2', { id: 'h-' + p.id }, [el('span', { 'class': 'pn', text: String(i + 1) }), p.title]));
-    if (p.findings) sec.appendChild(el('p', { 'class': 'ainote vidnote' }, richText(p.text)));
+    var V = ver(p);
+    var db = detailBar(p); if (db) sec.appendChild(db);
+    if (p.findings) sec.appendChild(el('p', { 'class': 'ainote vidnote' }, richText(V.text)));
     if (p.video) {
-      var v = items['wlf-explainer'] && items['wlf-explainer'].video;
+      var v = p.video === 'wlf-propaganda-en' && items['wlf-explainer'] && items['wlf-explainer'].video;
       if (v) {
         sec.appendChild(player(v));
         var tr = el('details', { 'class': 'transcript' }, [el('summary', { text: 'Read the transcript' })]);
@@ -78,22 +124,22 @@
       }
     }
     if (p.findings) {
-      sec.appendChild(el('h3', { 'class': 'found', text: 'What it found' }));
+      sec.appendChild(el('h3', { 'class': 'found', text: T('found', 'What it found') }));
       var fo = el('ol', { 'class': 'findings' });
-      p.findings.forEach(function (f) { fo.appendChild(el('li', {}, richText(f))); });
+      V.findings.forEach(function (f) { fo.appendChild(el('li', {}, richText(f))); });
       sec.appendChild(fo);
     }
-    var txt = p.text, q = /^"([^"]+)"\s*([\s\S]*)$/.exec(txt);
+    var txt = V.text, q = /^"([^"]+)"\s*([\s\S]*)$/.exec(txt);
     if (q) { sec.appendChild(el('blockquote', { 'class': 'lead', text: '“' + q[1] + '”' })); txt = q[2]; }
     if (!p.findings) sec.appendChild(el('p', { 'class': 'ptext' }, richText(txt)));
     if (p.more) {
       var ul = el('ul', { 'class': 'doors' });
-      p.more.forEach(function (d) { ul.appendChild(doorLi(d.label, d.doc, d.anchor)); });
+      p.more.forEach(function (d) { ul.appendChild(doorLi(d.label, d.doc, d.anchor, d.url)); });
       sec.appendChild(ul);
     }
     if (p.doors) {
       var dl = el('ul', { 'class': 'doors' });
-      p.doors.forEach(function (d) { dl.appendChild(doorLi(d.label, d.doc)); });
+      p.doors.forEach(function (d) { dl.appendChild(doorLi(d.label, d.doc, null, d.url)); });
       sec.appendChild(dl);
     }
     if (p.ledger) {
@@ -108,12 +154,13 @@
       else { box.hidden = false; box._kind = kind; if (box.setKind) box.setKind(kind); }
       btns.forEach(function (b) { b.setAttribute('aria-expanded', !box.hidden && b === btn ? 'true' : 'false'); });
     }
-    var ACT = { 'me-too': ['remark', 'Me too'], 'build-on': ['build', 'Build on this'], 'i-can-help': ['build', 'I can help'], 'remark': ['remark', 'Make a remark'], 'something-wrong': ['wrong', 'Something is wrong'] };
+    var ACT = { 'me-too': ['remark', T('metoo', 'Me too')], 'build-on': ['build', T('build', 'Build on this')], 'i-can-help': ['build', T('help', 'I can help')], 'remark': ['remark', T('remark', 'Make a remark')], 'something-wrong': ['wrong', T('wrong', 'Something is wrong')] };
     var acts = (p.actions || []).filter(function (a) { return ACT[a]; });
     var three = acts.length >= 3;
     if (!three) acts.push('');   // the general button, last
     acts.forEach(function (a) {
-      var kind = a ? ACT[a][0] : 'remark', label = a ? ACT[a][1] : 'Say something about this';
+      if (a === 'me-too' && p.problem) { btns.push(problemLink(p.problem)); return; }   /* the problem page has the one counter */
+      var kind = a ? ACT[a][0] : 'remark', label = a ? ACT[a][1] : T('say', 'Say something about this');
       var b = el('button', { type: 'button', 'class': 'say' + (three ? ' act' : ''), 'aria-expanded': 'false', text: label });
       b.onclick = function () { openBox(kind, b); };
       btns.push(b);
@@ -126,12 +173,23 @@
     }
     btns.forEach(function (b) { foot.appendChild(b); });
     foot.appendChild(el('span', { 'class': 'plinks' }, [
-      el('a', { href: FORGE + '/commits/branch/main/paper/case.yml', target: '_blank', rel: 'noopener', text: 'History' }), ' · ',
-      el('a', { href: FORGE + '/src/branch/main/paper/case.yml', target: '_blank', rel: 'noopener', text: 'Source' })]));
+      el('a', { href: caseRepo('commits'), target: '_blank', rel: 'noopener', text: 'History' }), ' · ',
+      el('a', { href: caseRepo('src'), target: '_blank', rel: 'noopener', text: 'Source' })]));
     sec.appendChild(foot);
     return sec;
   }
-  function doorLi(label, doc, anchor) {
+  function problemLink(id) {
+    var cnt = el('span', { 'class': 'cnt' }), a = el('a', { href: '/en/problems/' + id + '/', 'class': 'say act problink', title: T('seeproblem', 'See this problem and who answers for it') }, [T('metoo', 'Me too'), cnt]);
+    fetch('/en/problems/' + id + '/').then(function (r) { return r.text(); }).then(function (t) {
+      var m = /data-count="(\d+)"/.exec(t); if (m) { cnt.textContent = ' · ' + m[1]; }
+    }).catch(function () {});
+    return a;
+  }
+  function caseRepo(kind) {   /* the first case keeps its file in the paper's own repository, the others in the OSOS repository */
+    return C.project === 'wlf-propaganda' ? FORGE + '/' + kind + '/branch/main/paper/case.yml' : SITE + '/git/osos/osos/' + kind + '/branch/main/' + C.file;
+  }
+  function doorLi(label, doc, anchor, url) {
+    if (url) return el('li', {}, [el('a', { href: url, 'class': 'doorb' }, [el('span', { text: label }), el('span', { 'class': 'chev', 'aria-hidden': 'true', text: '›' })])]);
     var h = '#doc:' + (DOC[doc] || doc) + (anchor ? ':' + anchor : '');
     return el('li', {}, [el('a', { href: h, 'class': 'doorb' }, [el('span', { text: label }), el('span', { 'class': 'chev', 'aria-hidden': 'true', text: '›' })])]);
   }
@@ -152,7 +210,7 @@
   }
   function setCurrent(i) {
     current = i;
-    $('cbtn').textContent = (i + 1) + ' of ' + parts.length + ' · ' + parts[i].title + ' ▾';
+    $('cbtn').textContent = (i + 1) + ' ' + T('of', 'of') + ' ' + parts.length + ' · ' + parts[i].title + ' ▾';
     Array.prototype.forEach.call($('crail').querySelectorAll('a'), function (a, k) { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
   function spy() {
@@ -174,7 +232,7 @@
   var panel, pbody, ptitle, lastFocus = null;
   function buildPanel() {
     panel = $('cpanel');
-    var back = el('button', { type: 'button', 'class': 'cback' }, [el('span', { 'class': 'cb-m', text: '‹ Back to the case' }), el('span', { 'class': 'cb-d', text: 'Close' })]);
+    var back = el('button', { type: 'button', 'class': 'cback' }, [el('span', { 'class': 'cb-m', text: (LANG === 'fa' ? '› ' : '‹ ') + T('back', 'Back to the case') }), el('span', { 'class': 'cb-d', text: T('close', 'Close') })]);
     back.onclick = function () { closePanel(false); };
     ptitle = el('h2', { 'class': 'cptitle' });
     pbody = el('div', { 'class': 'cpbody', tabindex: '-1' });
@@ -208,7 +266,7 @@
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || a.closest('#clist,#crail')) return;
     var h = a.getAttribute('href').slice(1);
-    want = a.classList.contains('num') && /^(\d|A)\.\d+$/.test(h) ? a.textContent : null;
+    want = a.classList.contains('num') && (/^(\d|A)\.\d+$/.test(h) || /^doc:/.test(h)) ? a.textContent : null;
     if (isDepth(h)) { e.preventDefault(); nav(h); }
   });
   function isDepth(h) { return /^(\d|A)\.\d+$/.test(h) || /^(doc:|cost$)/.test(h); }
@@ -393,6 +451,7 @@
     }
     var it = items[id]; if (!it) { closePanel(true); return; }
     if (it.doc) { showPaper(id, anchor ? 'd-' + id + '-' + anchor : null, it.title.split(':')[0]); return; }
+    var num = want; want = null;
     openUI(id === 'wlf-explainer' ? 'Plain explanation' : id === 'wlf-propaganda' ? 'Overview' : it.title);
     var box = el('div', { 'class': 'doc' }, [el('p', { 'class': 'ainote', text: 'Loading…' })]);
     pbody.appendChild(box);
@@ -400,14 +459,39 @@
       if (!box.isConnected) return;
       box.textContent = ''; box.appendChild(mdBox(t)); box.appendChild(links(it));
       if (anchor) setTimeout(function () { revealAnchor(box, 'md-' + anchor, true); }, 30);
+      else if (num) setTimeout(function () {   /* a number clicked in the case: mark the sentence that has it */
+        var hit = Array.prototype.filter.call(box.querySelectorAll('p,li'), function (n) { return n.textContent.indexOf(num) >= 0; })[0];
+        if (hit && markSentence(hit, num)) pbody.scrollTop = Math.max(0, hit.getBoundingClientRect().top - pbody.getBoundingClientRect().top + pbody.scrollTop - 12);
+      }, 30);
     }).catch(function () { box.textContent = 'This page could not be loaded. Open it on its own page: ' + it.site_url; });
+  }
+
+  /* ---------- /en/case/: the list of cases ---------- */
+  function listPage(d) {
+    var story = $('story'); story.textContent = '';
+    $('crail').hidden = true; document.body.classList.add('caselist');
+    story.appendChild(el('p', { 'class': 'cmeta', text: 'AI drafts, not reviewed by a person' }));
+    story.appendChild(el('h1', { text: 'Cases' }));
+    story.appendChild(el('p', { 'class': 'ptext', text: 'Each case is one real study or question, told in short parts: the problem, what was found, how we know, what comes next, what it cost.' }));
+    var ul = el('ul', { 'class': 'caselist-items' });
+    d.cases.forEach(function (c, i) {
+      var first = (c.parts[0].text || '').replace(/^"[^"]+"\s*/, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+      var a = el('a', { href: '/en/case/' + c.project + '/', 'class': 'doorb' }, [el('span', {}, [el('small', { text: ORD[i] + ' case · ' + c.parts.length + ' parts' }), el('strong', { text: c.question })]), el('span', { 'class': 'chev', 'aria-hidden': 'true', text: '›' })]);
+      ul.appendChild(el('li', {}, [a]));
+    });
+    story.appendChild(ul);
   }
 
   /* ---------- start ---------- */
   function start(d) {
-    data = d; C = d.case; parts = C.parts;
-    (d.extras || []).forEach(function (o) { items[o.id] = o; });
+    data = d;
+    (d.extras || []).concat(d.case_docs || []).forEach(function (o) { items[o.id] = o; });
     d.items.forEach(function (o) { items[o.id] = o; });
+    if (!SLUG) { listPage(d); return; }
+    caseNo = Math.max(0, d.cases.findIndex(function (c) { return c.project === SLUG; }));
+    C = LANG === 'fa' ? (d.cases_fa || {})[SLUG] : d.cases[caseNo];
+    if (!C) { $('story').textContent = 'This case does not exist.'; return; }
+    UI = C.ui || {}; parts = C.parts;
     build(); buildPanel();
     var h = location.hash.slice(1);
     if (h) {

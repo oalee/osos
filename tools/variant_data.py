@@ -10,7 +10,7 @@ and YAML files named in ITEMS.
   tools/variant_data.py --check [OUT]    build, then fail if any field of any item is empty
   tools/variant_data.py --check-only F   check an existing file F
 """
-import argparse, collections, datetime, json, os, re, subprocess, sys
+import argparse, collections, datetime, glob, html, json, os, re, subprocess, sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,6 +47,7 @@ ITEMS = [
 # the old 8-step thread (variants/thread.json) is replaced by it
 THREAD = json.load(open(os.path.join(ROOT, "variants/thread.json"), encoding="utf-8"))["steps"]   # only the archived variants a/b/c still read it; the shell does not
 CASE_FILE = "site/projects/wlf-propaganda/case.yml"
+AUDIENCES = ["plain", "standard", "expert"]
 DOOR_ITEMS = {"wlf-overview": "wlf-propaganda", "wlf-explainer": "wlf-explainer", "wlf-method": "wlf-method", "wlf-paper": "paper"}
 PROJ_REPO = os.path.join(os.path.dirname(ROOT), "osos-projects", "wlf-propaganda")   # the paper's own Git repository
 CHAPTERS = [("wlf-paper-1", "wlf-paper-1-introduction.md", "1 Introduction"),
@@ -475,6 +476,46 @@ def doc_item(cid, fname, label):
                 commits=commits_of(None, PROJ_REPO, "paper/" + fname, "wlf-propaganda"), parent="wlf-propaganda")
 
 
+def case_files():
+    """Every project with a case.yml; the first case (wlf-propaganda) stays first, the others follow by name."""
+    fs = sorted(glob.glob(os.path.join(ROOT, "site/projects/*/case.yml")))
+    rel = [os.path.relpath(f, ROOT) for f in fs]
+    return sorted(rel, key=lambda r: (r != CASE_FILE, r))
+
+
+def git_date(rel):
+    r = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%cs", "--", rel], capture_output=True, text=True)
+    return r.stdout.strip() or datetime.date.today().isoformat()
+
+
+def case_texts(case):
+    """All text strings of a case: part text, findings, and the standard/expert versions."""
+    for p in case.get("parts", []):
+        for v in [p] + [p.get(k) or {} for k in AUDIENCES[1:]]:
+            if v.get("text"): yield v["text"]
+            for f in v.get("findings", []) or []: yield f
+
+
+def referenced_docs(case):
+    out = []
+    for p in case.get("parts", []):
+        for d in p.get("doors", []) + p.get("more", []):
+            if d.get("doc"): out.append(d["doc"])
+    for t in case_texts(case):
+        out += re.findall(r"\]\(src:([\w-]+)\)", t)
+    return out
+
+
+def case_doc_item(slug):
+    """A project page (site/projects/<slug>/<slug>.md) that a case opens in its side panel."""
+    rel = "site/projects/%s/%s.md" % (slug, slug)
+    if not os.path.exists(os.path.join(ROOT, rel)): return None
+    front, body = read_md(rel)
+    m = re.search(r"^# (.*)$", body, re.M)
+    return dict(id=slug, title=m.group(1).strip() if m else slug, kind="page", file=rel, changed=git_date(rel),
+                site_url=SITE + "/en/" + slug + "/", commits=commits_of(rel))
+
+
 def git_date_proj(rel):
     r = subprocess.run(["git", "-C", PROJ_REPO, "log", "-1", "--format=%cs", "--", rel], capture_output=True, text=True)
     return r.stdout.strip() or datetime.date.today().isoformat()
@@ -507,12 +548,25 @@ def build():
                            dict(label="River of schools of thought", url="/en/history/river/")]
     fin = finances_item(titles); fin["commits"] = commits_of(fin["file"])
     docs = [doc_item(*c) for c in CHAPTERS]
-    case = yaml.safe_load(open(os.path.join(ROOT, CASE_FILE), encoding="utf-8"))
-    case["file"] = CASE_FILE
-    case["changed"] = git_date_proj("case.yml")
-    mf = os.path.join(ROOT, "site/messages", case.get("project", "") + ".yml")      # approved messages from readers (T4): date, part, kind, text, optional name
-    case["messages"] = (yaml.safe_load(open(mf, encoding="utf-8")) or []) if os.path.exists(mf) else []
-    return dict(extras=[fin] + docs, thread=THREAD, case=case, generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    cases, cases_fa, case_docs = [], {}, []
+    seen_docs = set(DOOR_ITEMS) | {i["id"] for i in items} | {e["id"] for e in [fin] + docs}
+    for rel in case_files():
+        case = yaml.safe_load(open(os.path.join(ROOT, rel), encoding="utf-8"))
+        slug = case.get("project", "")
+        case["file"] = rel
+        case["changed"] = git_date_proj("case.yml") if slug == "wlf-propaganda" else git_date(rel)
+        mf = os.path.join(ROOT, "site/messages", slug + ".yml")      # approved messages from readers (T4): date, part, kind, text, optional name
+        case["messages"] = (yaml.safe_load(open(mf, encoding="utf-8")) or []) if os.path.exists(mf) else []
+        cases.append(case)
+        fa = os.path.join(ROOT, os.path.dirname(rel), "case.fa.yml")
+        if os.path.exists(fa):
+            c = yaml.safe_load(open(fa, encoding="utf-8")); c["file"] = os.path.dirname(rel) + "/case.fa.yml"; c["messages"] = case["messages"]
+            cases_fa[slug] = c
+        for d in referenced_docs(case):
+            if d not in seen_docs:
+                seen_docs.add(d); it = case_doc_item(d)
+                if it: case_docs.append(it)
+    return dict(extras=[fin] + docs, thread=THREAD, case=cases[0], cases=cases, cases_fa=cases_fa, case_docs=case_docs, generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 note="Text copied from existing OSOS pages; AI drafts, not reviewed by a person. Built by tools/variant_data.py.",
                 items=items)
 
@@ -553,20 +607,23 @@ def check(data):
         if it.get("file") and not os.path.exists(os.path.join(ROOT, it["file"])):
             bad.append(f"{it['id']}: file {it['file']} does not exist")
     known = {i["id"] for i in items} | {i["id"] for i in data.get("extras", [])}
-    case = data.get("case") or {}
-    if len(case.get("parts", [])) != 7:
-        bad.append("case: expected 7 parts, found %d" % len(case.get("parts", [])))
-    for k in ("question", "project"):
-        if empty(case.get(k)):
-            bad.append("case: %s is empty" % k)
-    for p in case.get("parts", []):
-        for k in ("id", "title", "text"):
-            if empty(p.get(k)):
-                bad.append("case part %s: %s is empty" % (p.get("id"), k))
-        for d in p.get("doors", []) + p.get("more", []):
-            t = DOOR_ITEMS.get(d["doc"])
-            if t is None or (t != "paper" and t not in known):
-                bad.append("case part %s: door %s points to no item" % (p.get("id"), d["doc"]))
+    known |= {c["id"] for c in data.get("case_docs", [])}
+    for case in data.get("cases", []):
+        n = case.get("project")
+        if not 3 <= len(case.get("parts", [])) <= 7:
+            bad.append("case %s: expected 3 to 7 parts, found %d" % (n, len(case.get("parts", []))))
+        for k in ("question", "project"):
+            if empty(case.get(k)):
+                bad.append("case %s: %s is empty" % (n, k))
+        for p in case.get("parts", []):
+            for k in ("id", "title", "text"):
+                if empty(p.get(k)):
+                    bad.append("case %s part %s: %s is empty" % (n, p.get("id"), k))
+            for d in p.get("doors", []) + p.get("more", []):
+                if d.get("url"): continue
+                t = DOOR_ITEMS.get(d.get("doc"))
+                if (t is None and d.get("doc") not in known) or (t not in (None, "paper") and t not in known):
+                    bad.append("case %s part %s: door %s points to no item" % (n, p.get("id"), d.get("doc")))
     return bad
 
 
@@ -576,7 +633,7 @@ def write_sources(data, d):
     from strip_critic import strip
     import shutil
     shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
-    for it in data["items"] + data.get("extras", []):
+    for it in data["items"] + data.get("extras", []) + data.get("case_docs", []):
         p = os.path.join(ROOT, it["file"])
         txt = open(p, encoding="utf-8").read()
         if it["file"].endswith("graph.yml"):
@@ -589,12 +646,41 @@ def write_sources(data, d):
         open(os.path.join(d, it["id"] + ".txt"), "w", encoding="utf-8").write(txt)
 
 
+def write_case_pages(dist):
+    """/en/case/ (the list) and /en/case/<project>/ for every case; /fa/case/<project>/ where a case.fa.yml exists.
+    All are the one template shell/case.html; case.js reads the project from the address."""
+    tpl = open(os.path.join(ROOT, "shell/case.html"), encoding="utf-8").read()
+    data = json.load(open(os.path.join(dist, "en/_app/content.json"), encoding="utf-8"))
+    def page(path, title, desc, lang="en"):
+        t = re.sub(r"<title>.*?</title>", "<title>%s</title>" % html.escape(title), tpl, 1)
+        t = re.sub(r'(<meta name="description" content=")[^"]*"', lambda m: m.group(1) + html.escape(desc, quote=True) + '"', t, 1)
+        if lang == "fa":
+            t = t.replace('<html lang="en">', '<html lang="fa" dir="rtl">', 1).replace('<body class="casepage">', '<body class="casepage" data-lang="fa">', 1)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        open(path, "w", encoding="utf-8").write(t)
+    page(os.path.join(dist, "en/case/index.html"), "Cases · OSOS", "Real studies on OSOS, each from the problem to what was found, how we know, what comes next and what it cost.")
+    for c in data["cases"]:
+        page(os.path.join(dist, "en/case", c["project"], "index.html"), c["question"] + " · OSOS", c.get("description") or "One real study, from the problem to what was found, how we know, what comes next and what it cost, in %s short parts." % {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}.get(len(c["parts"]), str(len(c["parts"]))))
+    for slug, c in data.get("cases_fa", {}).items():
+        page(os.path.join(dist, "fa/case", slug, "index.html"), c["question"] + " · OSOS", c.get("description") or c["question"], "fa")
+    ip = os.path.join(dist, "en/index.html")      # home: one line under the first case, "More cases"
+    if os.path.exists(ip) and len(data["cases"]) > 1:
+        c2 = data["cases"][1]
+        line = '<p class="morecases">More cases: <a href="/en/case/%s/">%s</a> · <a href="/en/case/">All cases</a></p>' % (c2["project"], html.escape(c2["question"]))
+        h = open(ip, encoding="utf-8").read()
+        if "<!--more-cases-->" in h: open(ip, "w", encoding="utf-8").write(h.replace("<!--more-cases-->", line, 1))
+    print("case pages:", len(data["cases"]), "en,", len(data.get("cases_fa", {})), "fa")
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--case-pages", metavar="DIST")
     ap.add_argument("out", nargs="?", default=DEFAULT_OUT)
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--check-only", metavar="FILE")
     a = ap.parse_args()
+    if a.case_pages:
+        return write_case_pages(a.case_pages)
     if a.check_only:
         data = json.load(open(a.check_only, encoding="utf-8"))
     else:

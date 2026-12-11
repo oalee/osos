@@ -106,9 +106,10 @@ mv "$DIST/en/index.html" "$DIST/en/about-osos/index.html"
 sed -i "s|rel=\"canonical\" href=\"$SITE_URL/en/\"|rel=\"canonical\" href=\"$SITE_URL/en/about-osos/\"|" "$DIST/en/about-osos/index.html"
 cp "$ROOT/shell/index.html" "$DIST/en/index.html"
 cp "$ROOT/shell/shell.js" "$ROOT/shell/shell.css" "$ROOT/shell/case.js" "$ROOT/shell/say.js" "$DIST/en/_app/"
-mkdir -p "$DIST/en/case/wlf-propaganda"; cp "$ROOT/shell/case.html" "$DIST/en/case/wlf-propaganda/index.html"   # the case page (docs/CORE-EXPERIENCE.md T2): story from site/projects/wlf-propaganda/case.yml via content.json
+# the case page (docs/CORE-EXPERIENCE.md T2): story from site/projects/wlf-propaganda/case.yml via content.json
 cp "$ROOT/shell/topbar.js" "$DIST/assets/osos-topbar.js"; cp "$ROOT/shell/topbar.css" "$DIST/assets/osos-topbar.css"   # the one top bar of every page
 cp "$ROOT/site/_build/variants/content.json" "$DIST/en/_app/content.json"
+python3 "$ROOT/tools/variant_data.py" --case-pages "$DIST"   # /en/case/ (list), /en/case/<project>/ for every site/projects/*/case.yml, /fa/case/<project>/ where case.fa.yml exists
 rm -rf "$DIST/en/_app/src"; cp -r "$ROOT/site/_build/variants/src" "$DIST/en/_app/src"
 "$ROOT/variants/history/build-en.sh" "$DIST/en/history"
 # the paper chapters as HTML (math, tables, figures, references) for the shell: reader/src/lib/mdast.mjs on the MyST JSON; figures and KaTeX files go to /en/_app/
@@ -116,6 +117,11 @@ PAPER_COMMIT=$(git -C /home/al/claude/osos-projects/wlf-propaganda rev-parse --s
 OSOS_COMMIT=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)
 sg docker -c "docker run --rm --user 1000:1000 -e HOME=/tmp -e PAPER_COMMIT=$PAPER_COMMIT -e OSOS_COMMIT=$OSOS_COMMIT -v $ROOT:/osos -v $DIST:/dist -w /osos node:22-slim node tools/shell_docs.mjs /dist /dist/en/_app"
 python3 "$ROOT/tools/paper_blocks.py" /home/al/claude/osos-projects/wlf-propaganda/paper "$DIST/en/_app/doc" "$DIST/en/_app"   # paragraph number -> block number for the "Comment in the editor" links
+# paper.css / paper.js (stream F) are loaded by the case page; empty files when absent so the page never 404s
+for f in paper.css paper.js; do if [ -f "$ROOT/shell/$f" ]; then cp "$ROOT/shell/$f" "$DIST/en/_app/$f"; else : > "$DIST/en/_app/$f"; fi; done
+# build hooks: every tools/build_hooks/*.sh runs here with ROOT and DIST exported (after the shell and paper files exist, before the top bar is injected)
+export ROOT DIST
+for h in "$ROOT"/tools/build_hooks/*.sh; do [ -f "$h" ] || continue; echo "build hook: $h"; sh "$h" || echo "BUILD HOOK FAILED (non-fatal): $h"; done
 python3 "$ROOT/tools/inject_topbar.py" "$DIST"
 
 # 6. snapshot: keep this build as a frozen version of the whole platform (hard-linked, capped, prints disk use); /versions/
