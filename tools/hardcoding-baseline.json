@@ -1,0 +1,315 @@
+{
+ "build-sites.sh": {
+  "home": 4,
+  "host": 2,
+  "hostport": 2,
+  "slug": 7
+ },
+ "dashboard/server.py": {
+  "hostport": 1
+ },
+ "deploy/add-mcp-route.sh": {
+  "host": 3
+ },
+ "deploy/go-live.sh": {
+  "host": 2,
+  "hostport": 4
+ },
+ "deploy/run-preview-say.sh": {
+  "home": 2,
+  "hostport": 1
+ },
+ "deploy/run-site.sh": {
+  "hostport": 1
+ },
+ "editor/collab/server.mjs": {
+  "hostport": 2
+ },
+ "editor/server.py": {
+  "home": 1,
+  "host": 2,
+  "id": 1,
+  "slug": 4
+ },
+ "editor/test/access.js": {
+  "host": 1
+ },
+ "editor/test/dbg.js": {
+  "hostport": 1
+ },
+ "editor/test/e2e.js": {
+  "host": 1
+ },
+ "editor/test/live/run-stage1.py": {
+  "host": 1,
+  "hostport": 2
+ },
+ "editor/test/live/run.py": {
+  "host": 1,
+  "hostport": 2
+ },
+ "editor/test/overview.js": {
+  "hostport": 1
+ },
+ "editor/test/preview.js": {
+  "hostport": 1
+ },
+ "editor/test/roles.js": {
+  "hostport": 1
+ },
+ "editor/test/roundtrip.js": {
+  "hostport": 1
+ },
+ "mcp/server.py": {
+  "host": 1,
+  "id": 1,
+  "slug": 4
+ },
+ "mcp/test_server.py": {
+  "host": 4,
+  "hostport": 2,
+  "id": 1,
+  "slug": 8
+ },
+ "postbuild.py": {
+  "host": 2
+ },
+ "publish.sh": {
+  "home": 3,
+  "hostport": 2,
+  "id": 1,
+  "slug": 2
+ },
+ "reader/build.sh": {
+  "host": 2
+ },
+ "reader/scripts/shots.mjs": {
+  "hostport": 2,
+  "slug": 1
+ },
+ "reader/src/lib/data.mjs": {
+  "host": 1
+ },
+ "reader/src/lib/page.mjs": {
+  "host": 1
+ },
+ "reader/src/pages/[lang]/index.astro": {
+  "host": 1,
+  "slug": 5
+ },
+ "say/server.py": {
+  "home": 2
+ },
+ "shell/case.js": {
+  "host": 1,
+  "slug": 4
+ },
+ "shell/paper.js": {
+  "slug": 2
+ },
+ "shell/shell.js": {
+  "host": 1,
+  "slug": 15
+ },
+ "tests/perf_case.js": {
+  "hostport": 2,
+  "slug": 3
+ },
+ "tests/test_check_workbench.py": {
+  "id": 2
+ },
+ "tests/test_workbench_deliverables.py": {
+  "hostport": 3
+ },
+ "tests/test_workbench_save.py": {
+  "id": 5
+ },
+ "tests/test_workbench_trace.py": {
+  "id": 9
+ },
+ "tools/api.py": {
+  "home": 1,
+  "host": 3,
+  "hostport": 2,
+  "id": 2,
+  "slug": 1
+ },
+ "tools/build_version.sh": {
+  "home": 2,
+  "slug": 2
+ },
+ "tools/check_case.py": {
+  "slug": 3
+ },
+ "tools/check_project.py": {
+  "slug": 1
+ },
+ "tools/deliverables.py": {
+  "slug": 2
+ },
+ "tools/doors.py": {
+  "home": 1,
+  "slug": 6
+ },
+ "tools/finances.py": {
+  "home": 3
+ },
+ "tools/home_plots.py": {
+  "slug": 4
+ },
+ "tools/idea_map.py": {
+  "host": 3,
+  "id": 1
+ },
+ "tools/inject_topbar.py": {
+  "slug": 2
+ },
+ "tools/invite.py": {
+  "host": 2
+ },
+ "tools/llms_txt.py": {
+  "host": 1,
+  "slug": 7
+ },
+ "tools/mirror_projects.py": {
+  "home": 2,
+  "host": 1,
+  "hostport": 1,
+  "id": 2
+ },
+ "tools/new_project.py": {
+  "host": 1
+ },
+ "tools/paper_audit.py": {
+  "host": 1
+ },
+ "tools/paper_blocks.py": {
+  "slug": 1
+ },
+ "tools/problems.py": {
+  "slug": 1
+ },
+ "tools/promote_staging.sh": {
+  "hostport": 1
+ },
+ "tools/review_sheet.py": {
+  "home": 1,
+  "id": 1,
+  "slug": 9
+ },
+ "tools/shell_docs.mjs": {
+  "host": 1,
+  "slug": 2
+ },
+ "tools/simulate_guests.py": {
+  "id": 1,
+  "slug": 1
+ },
+ "tools/translate.py": {
+  "slug": 1
+ },
+ "tools/variant_data.py": {
+  "host": 1,
+  "slug": 49
+ },
+ "tools/versions.py": {
+  "home": 3,
+  "host": 1,
+  "slug": 5
+ },
+ "tools/wiki_langs.py": {
+  "host": 1
+ },
+ "tools/wiki_seed.py": {
+  "host": 3,
+  "slug": 9
+ },
+ "trial/polis/connector/export_polis.py": {
+  "hostport": 1
+ },
+ "trial/polis/connector/simulate_participants.py": {
+  "hostport": 1
+ },
+ "trial/reader/scripts/bench.sh": {
+  "home": 1
+ },
+ "trial/reader/scripts/dk.sh": {
+  "home": 2
+ },
+ "trial/reader/scripts/serve.sh": {
+  "home": 1,
+  "hostport": 1
+ },
+ "trial/reader/scripts/shots.mjs": {
+  "hostport": 1,
+  "slug": 1
+ },
+ "trial/reader/src/components/Search.astro": {
+  "host": 1
+ },
+ "trial/reader/src/lib/data.mjs": {
+  "host": 1
+ },
+ "trial/reader/src/pages/index.astro": {
+  "slug": 5
+ },
+ "variants/a/a.js": {
+  "host": 2,
+  "slug": 8
+ },
+ "variants/b/b.js": {
+  "host": 1,
+  "slug": 6
+ },
+ "variants/c/c.js": {
+  "host": 1
+ },
+ "variants/concepts/ask/app.js": {
+  "host": 1,
+  "slug": 1
+ },
+ "variants/concepts/notebook/app.js": {
+  "host": 1,
+  "slug": 4
+ },
+ "variants/concepts/square/app.js": {
+  "id": 4,
+  "slug": 10
+ },
+ "variants/history/build-en.sh": {
+  "host": 2,
+  "slug": 1
+ },
+ "variants/history/build_data.py": {
+  "host": 1,
+  "slug": 1
+ },
+ "variants/history/common.js": {
+  "host": 1
+ },
+ "variants/history/story/story.js": {
+  "slug": 1
+ },
+ "video/common/lib.sh": {
+  "slug": 1
+ },
+ "video/common/visuals4_tw.py": {
+  "slug": 1
+ },
+ "video/fa-voice-clips.sh": {
+  "id": 1
+ },
+ "video/fa-voice-pick.py": {
+  "id": 2
+ },
+ "video/p1-slides/run-osos.sh": {
+  "slug": 2
+ },
+ "video/p4-best/run-tw.sh": {
+  "slug": 1
+ },
+ "video/run-fa.sh": {
+  "id": 1,
+  "slug": 1
+ }
+}

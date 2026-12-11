@@ -57,6 +57,7 @@ else
 sg docker -c "docker build -q -t osos-i18n $ROOT/i18n" >/dev/null
 
 python3 "$ROOT/tools/ux-lint.py"   # UX rules: no tab-sets, figures with alt+caption, Basics pages short and plain
+python3 "$ROOT/tools/check_hardcoding.py" || echo "WARNING: hard-coding ratchet failed (non-fatal for now, see tools/check_hardcoding.py)"   # M0: instance literals in code may only fall
 
 # 0b. idea map: validate site/map/graph.yml against site/decisions.md (exit 1 stops the build), then generate
 #     graph.json and the short text page site/idea-map.md (the interactive map is OSOS Explorer, built in step 4c)
