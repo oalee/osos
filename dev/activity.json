@@ -1004,5 +1004,71 @@
   "who": "builder-k9fix",
   "status": "done",
   "what": "k9 fixes 1-5 done, not built"
+ },
+ {
+  "time": "2026-12-11T10:06:33+01:00",
+  "who": "stream-D",
+  "status": "done",
+  "what": "blocker 8 fixed on collab-stage2"
+ },
+ {
+  "time": "2026-12-11T10:21:08+01:00",
+  "who": "builder-h3",
+  "status": "closed",
+  "what": "start H3 + startAfresh",
+  "ended": "2026-12-11T10:21:10+01:00"
+ },
+ {
+  "time": "2026-12-11T10:21:10+01:00",
+  "who": "builder-h3",
+  "status": "closed",
+  "what": "start H3 + startAfresh",
+  "ended": "2026-12-11T10:37:20+01:00"
+ },
+ {
+  "time": "2026-12-11T10:21:11+01:00",
+  "who": "builder-staging",
+  "status": "closed",
+  "what": "starting staging build",
+  "ended": "2026-12-11T10:23:17+01:00"
+ },
+ {
+  "time": "2026-12-11T10:21:58+01:00",
+  "who": "builder-hk",
+  "status": "closed",
+  "what": "Connections A K7 versions bar, B K4 explorer doors, C H5 Farsi",
+  "ended": "2026-12-11T10:25:39+01:00"
+ },
+ {
+  "time": "2026-12-11T10:23:17+01:00",
+  "who": "builder-staging",
+  "status": "closed",
+  "what": "files edited; running first staging build",
+  "ended": "2026-12-11T10:31:26+01:00"
+ },
+ {
+  "time": "2026-12-11T10:25:39+01:00",
+  "who": "builder-hk",
+  "status": "done",
+  "what": "Connections A K7 versions top bar, B K4 explorer doors (source only, tsc ok), C H5 Farsi top bar and strip (scratch checked)"
+ },
+ {
+  "time": "2026-12-11T10:31:26+01:00",
+  "who": "builder-staging",
+  "status": "done",
+  "what": "build-sites builds into site/_build/staging (preview :8094); tools/promote_staging.sh flips live symlink atomically after snapshot; hook failures exit 1; tested zero-downtime"
+ },
+ {
+  "time": "2026-12-11T10:37:20+01:00",
+  "who": "builder-h3",
+  "status": "closed",
+  "what": "tests pass; restarting osos-editor",
+  "ended": "2026-12-11T10:45:45+01:00"
+ },
+ {
+  "time": "2026-12-11T10:45:45+01:00",
+  "who": "builder-h3",
+  "status": "done",
+  "what": "H3 editor bar/project/see-on-site/refusal page + startAfresh fix; tests pass; unit restarted"
  }
 ]
