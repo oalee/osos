@@ -15,7 +15,7 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 CFG = yaml.safe_load(open(os.path.join(ROOT, "site/ladder.yml"), encoding="utf-8"))
-SCRIPTS = os.path.join(ROOT, "site/projects/video-explanations/scripts")
+SCRIPTS = os.path.join(ROOT, CFG["scripts_dir"])   # where the video scripts live: data, not code
 VOUT = os.path.join(ROOT, "video/out")
 
 

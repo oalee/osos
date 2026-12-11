@@ -11,6 +11,7 @@ Stdlib + PyYAML."""
 import html, json, os, sys, yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ladder
+import deliverables
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPECIAL = {"qa": "questions"}   # project slugs whose page is not a project page file
@@ -68,7 +69,13 @@ def home_body(slug, e, all_, dist=None):
     if e.get("goal"):
         b.append(f'<p class="goal">{E(e["goal"])}</p>')
     rd = next((d for d in e["doors"] if d["id"] == "read" and d["state"] == "ok"), None)
-    if rd:   # the one next action
+    items = deliverables.load(slug)
+    todo = sum(1 for i in items if i["status"] in ("ready", "sent_back"))
+    if todo:   # the one next action: what is waiting to be checked comes first
+        b.append(f'<p class="lad-open"><a class="lad-btn" href="#deliverables">{todo} ready to test \u203a</a></p>')
+        if rd:
+            b.append(f'<p class="lad-also"><a href="{E(rd["url"])}">Read the plain explanation \u203a</a></p>')
+    elif rd:
         b.append(f'<p class="lad-open"><a class="lad-btn" href="{E(rd["url"])}">Read the plain explanation \u203a</a></p>')
     b.append("<!-- ladder --><!-- /ladder -->")   # the depth ladder of this project's package, filled by tools/ladder.py
     b.append('<h2 id="doors" class="sr">The seven doors</h2><ul class="doorlist">')

@@ -1,4 +1,5 @@
 # The depth ladder (docs/PLAN-2026-12-11-HOME.md section 7, DESIGN 11a). Data for tools/ladder.py: labels, level files, links.
+scripts_dir: site/projects/video-explanations/scripts   # the video pipeline project keeps the scripts the ladder reads
 # Nothing here is typed in code. Rung order is the order of this list. Landing wording overrides a rung only on the landing.
 platform_project: osos        # the project whose package the landing's ladder is built from
 words_per_minute: 200         # reading time = words / this
