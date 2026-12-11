@@ -1130,6 +1130,10 @@ def main():
         print("idea_map check: OK (%d nodes, %d links)" % (len(nodes), len(links)))
         print("  nodes by kind: " + ", ".join("%s %d" % (k, kinds.get(k, 0)) for k in NODE_KINDS))
         print("  links by type: " + ", ".join("%s %d" % (t, types.get(t, 0)) for t in LINK_TYPES))
+        about_from = {l["from"] for l in links if l["type"] == "about"}
+        rk = ("question", "problem", "issue", "idea", "decision", "exploration")
+        loose = [k for k, n in nodes.items() if n["kind"] in rk and k not in about_from]
+        print("  records without a topic: %d of %d (docs/PLAN-2026-12-11-CHIP-IN.md item 1)%s" % (len(loose), sum(1 for n in nodes.values() if n["kind"] in rk), ": " + ", ".join(loose[:8]) if loose else ""))
         print("  questions: %d, FAQ files: %d (%d entries)" % (len(qa[0]), len(qa[1]), sum(len(f.get("entries") or []) for f in qa[1].values())))
         return
     nodes, links = build_model(g, qa)
