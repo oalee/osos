@@ -1,0 +1,48 @@
+#!/bin/sh
+# Put the staging build on the live site. The ONLY place where the live site changes; ./publish.sh calls it after
+# the privacy gate, commit, push and build. Do not run it to "look at" a build: preview staging at http://127.0.0.1:8094.
+#
+# Layout under site/_build (Caddy mounts the whole folder read-only at /srv/_build and follows relative symlinks):
+#   staging/{html,variants}   written by build-sites.sh; never served publicly
+#   releases/<time>/{html,variants}   an immutable copy of staging that went live (the newest 3 are kept)
+#   live -> releases/<time>   THE switch: flipped with  ln -sfn + mv -T  (one atomic rename, no 404, no blank page)
+#   html -> live/html, variants -> live/variants   what Caddy, the MCP container and the tools read
+#   snapshots/<name>          frozen versions (/versions/); taken here, from the release that goes live
+# The first run converts the old real folders html/ and variants/ into symlinks with an atomic exchange
+# (renameat2 RENAME_EXCHANGE) and keeps the old content as releases/pre-staging (delete it by hand when not needed).
+# Env: OSOS_PUBLISH=1  (set by publish.sh) marks the snapshot "keep" so retention never prunes it.
+set -e
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+B="$ROOT/site/_build"; STAGE="$B/staging"
+LOCK="${OSOS_BUILD_LOCK:-$B/build.lock}"
+if [ -z "$OSOS_LOCKED" ]; then mkdir -p "$B"; OSOS_LOCKED=1 exec flock "$LOCK" "$0" "$@"; fi   # same lock as build-sites.sh
+
+[ -f "$STAGE/.build-ok" ] && [ -f "$STAGE/html/en/index.html" ] || { echo "promote: no finished staging build (run ./build-sites.sh; a failed build leaves no marker)" >&2; exit 1; }
+NAME="$(date +%Y%m%d-%H%M%S)"; REL="$B/releases/$NAME"
+mkdir -p "$B/releases" "$STAGE/variants"
+echo "promote: copying staging ($(cat "$STAGE/.build-ok")) to releases/$NAME"
+mkdir "$REL"
+cp -a "$STAGE/html" "$REL/html"
+cp -a "$STAGE/variants" "$REL/variants"
+
+# snapshot of exactly what goes live (+ version bar, /versions/ page and osos-versions.json inside the release)
+"$ROOT/tools/snapshot.sh" "$REL/html"
+
+# flip
+if [ ! -L "$B/live" ]; then ln -sfn "releases/$NAME" "$B/live"; else ln -sfn "releases/$NAME" "$B/live.tmp"; mv -T "$B/live.tmp" "$B/live"; fi
+for d in html variants; do
+  if [ -d "$B/$d" ] && [ ! -L "$B/$d" ]; then   # first run: real folder -> symlink, atomically
+    ln -sfn "live/$d" "$B/$d.tmp"
+    python3 - "$B/$d.tmp" "$B/$d" <<'PY'
+import ctypes, os, sys
+libc = ctypes.CDLL(None, use_errno=True)
+if libc.renameat2(-100, sys.argv[1].encode(), -100, sys.argv[2].encode(), 2) != 0:   # AT_FDCWD, RENAME_EXCHANGE
+    e = ctypes.get_errno(); sys.exit("promote: exchange failed: " + os.strerror(e))
+PY
+    mkdir -p "$B/releases/pre-staging"; mv "$B/$d.tmp" "$B/releases/pre-staging/$d"
+  elif [ ! -L "$B/$d" ]; then ln -sfn "live/$d" "$B/$d"; fi
+done
+echo "promote: live is now releases/$NAME"
+
+# keep the newest 3 timestamped releases
+ls -1d "$B"/releases/[0-9]*/ 2>/dev/null | sort | head -n -3 | while read -r old; do rm -rf "$old"; done

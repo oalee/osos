@@ -3,10 +3,10 @@
 
 Writes content.json with the 12 central items. All text is copied from existing
 pages (site/wiki, site/projects, site/qa, site/map/graph.yml); nothing is written
-here. Sources of data: site/_build/html/api/graph.json (neighbours), the Markdown
+here. Sources of data: site/_build/staging/html/api/graph.json (neighbours), the Markdown
 and YAML files named in ITEMS.
 
-  tools/variant_data.py [OUT]            write OUT (default site/_build/variants/content.json)
+  tools/variant_data.py [OUT]            write OUT (default site/_build/staging/variants/content.json)
   tools/variant_data.py --check [OUT]    build, then fail if any field of any item is empty
   tools/variant_data.py --check-only F   check an existing file F
 """
@@ -14,8 +14,8 @@ import argparse, collections, datetime, glob, html, json, os, re, subprocess, sy
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_OUT = os.path.join(ROOT, "site/_build/variants/content.json")
-GRAPH = os.path.join(ROOT, "site/_build/html/api/graph.json")
+DEFAULT_OUT = os.path.join(ROOT, "site/_build/staging/variants/content.json")
+GRAPH = os.path.join(ROOT, "site/_build/staging/html/api/graph.json")
 SITE = "https://ososcience.duckdns.org"
 
 P = "site/projects/"
@@ -268,7 +268,7 @@ def video_transcript():
 
 def finances_item(nodes_by_item):
     """The last step of the thread: the WLF project's public totals, copied from api/finances.json (never guessed)."""
-    f = os.path.join(ROOT, "site/_build/html/api/finances.json")
+    f = os.path.join(ROOT, "site/_build/staging/html/api/finances.json")
     d = json.load(open(f, encoding="utf-8"))
     p = next(x for x in d["projects"] if x["slug"] == FIN_PROJECT)
     cur = d["settings"]["currency"]
@@ -480,7 +480,7 @@ def doc_item(cid, fname, label):
 def live_costs(obj):
     """Cost links in a case, "[About 191 euros](finances:<project>)", get the ledger's current total at build time,
     so the case never disagrees with the Costs page as work goes on (the number in case.yml is only a placeholder)."""
-    f = os.path.join(ROOT, "site/_build/html/api/finances.json")
+    f = os.path.join(ROOT, "site/_build/staging/html/api/finances.json")
     if not os.path.exists(f): return obj
     tot = {x["slug"]: x["total"]["amount"] for x in json.load(open(f, encoding="utf-8")).get("projects", [])}
     pat = re.compile(r"\[([^\]]*?)(\d[\d,]*)([^\]\d]*)\]\(finances:([\w-]+)\)")

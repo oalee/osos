@@ -1,10 +1,10 @@
 #!/bin/sh
 # Build the OSOS reader (Astro) from the MyST output in $DIST and write it to $OUT, then index it with Pagefind.
-#   reader/build.sh [DIST] [OUT]      default DIST=site/_build/html, OUT=site/_build/reader-out
+#   reader/build.sh [DIST] [OUT]      default DIST=site/_build/staging/html, OUT=site/_build/reader-out
 # Called by build-sites.sh after the MyST builds and tools/api.py. Needs docker (node:22-slim); network for npm.
 set -e
 R="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(dirname "$R")"
-DIST="${1:-$ROOT/site/_build/html}"; OUT="${2:-$ROOT/site/_build/reader-out}"
+DIST="${1:-$ROOT/site/_build/staging/html}"; OUT="${2:-$ROOT/site/_build/reader-out}"
 rel() { python3 -c "import os,sys;print(os.path.relpath(sys.argv[1],sys.argv[2]))" "$1" "$ROOT"; }
 mkdir -p /tmp/osos-npm-cache; rm -rf "$OUT"
 sg docker -c "docker run --rm --sysctl net.ipv6.conf.all.disable_ipv6=1 --user 1000:1000 -e HOME=/tmp -e npm_config_cache=/tmp/.npm \

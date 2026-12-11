@@ -18,7 +18,7 @@ Node is not needed on the host; use Docker:
       -e HOME=/tmp -e npm_config_cache=/tmp/.npm -v "$PWD/site:/site" -w /site \
       node:22-slim npx -y mystmd build --html
 
-Output goes to `site/_build/html` (not committed).
+`./build-sites.sh` writes to `site/_build/staging` (not committed; preview at http://127.0.0.1:8094). Only `./publish.sh` (via `tools/promote_staging.sh`) changes the live site, `site/_build/html`.
 
 ## Licence
 

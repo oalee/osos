@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """OSOS read-only JSON API for OSOS Explorer (docs/DESIGN.md section 6a).
 
-  api.py [DIST]      write DIST/api/{graph,projects,records,status}.json and DIST/api/versions/  (DIST default: site/_build/html)
+  api.py [DIST]      write DIST/api/{graph,projects,records,status}.json and DIST/api/versions/  (DIST default: site/_build/staging/html)
   api.py --self-test run the privacy-filter checks
 
 Sources (all in Git, nothing else): site/map/graph.yml, site/decisions.md, site/explorations.md, project pages,
@@ -574,4 +574,4 @@ if __name__ == "__main__":
         self_test()
     else:
         args = [a for a in sys.argv[1:] if not a.startswith("-")]
-        build(args[0] if args else os.path.join(im.SITE, "_build", "html"))
+        build(args[0] if args else os.path.join(im.SITE, "_build", "staging", "html"))

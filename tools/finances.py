@@ -5,7 +5,7 @@
   finances.py tokens      count AI tokens per day x model x (main session | subagent) from Claude Code transcripts -> site/finances/ai-usage.yml
   finances.py tasks       cost per task (ticket): author time, AI tokens, who paid -> site/finances/tasks.yml (run after tokens)
   finances.py check       validate settings.yml and every ledger (exit 1 on a problem)
-  finances.py [DIST]      check, then write DIST/api/finances.json  (DIST default: site/_build/html)
+  finances.py [DIST]      check, then write DIST/api/finances.json  (DIST default: site/_build/staging/html)
   finances.py --self-test
 
 Data (all in Git, site/finances/): settings.yml (author_hourly_rate, currency; null = "not given yet"),
@@ -655,7 +655,7 @@ def main(argv):
         assert d["sessions"] == 2 and abs(d["hours"] - (1 + 0.5 + 0.5)) < 1e-9, d
         errs = []; check_entry({"date": "2026-01-01", "kind": "x"}, "t", errs); assert len(errs) >= 4
         print("finances: self-test ok"); return
-    dist = argv[0] if argv else os.path.join(ROOT, "site", "_build", "html")
+    dist = argv[0] if argv else os.path.join(ROOT, "site", "_build", "staging", "html")
     data = build_json()
     data["ai"] = ai_block()
     data["tasks"] = tasks_block()

@@ -350,7 +350,7 @@ def main(argv):
     if "--self-test" in argv:
         return self_test()
     args = [a for a in argv if not a.startswith("--")]
-    dist = args[0] if args else os.path.join(ROOT, "site/_build/html")
+    dist = args[0] if args else os.path.join(ROOT, "site/_build/staging/html")
     if "--check" not in argv:
         data = build(dist)
         os.makedirs(os.path.join(dist, "api"), exist_ok=True)

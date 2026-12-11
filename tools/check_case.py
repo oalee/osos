@@ -14,8 +14,8 @@ import sys, re, json, html, pathlib, glob, yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 import os
-PRINT = pathlib.Path(os.environ.get('CHECK_PRINT') or ROOT / 'site/_build/html/en/print/index.html')
-FIN = ROOT / 'site/_build/html/api/finances.json'
+PRINT = pathlib.Path(os.environ.get('CHECK_PRINT') or ROOT / 'site/_build/staging/html/en/print/index.html')
+FIN = ROOT / 'site/_build/staging/html/api/finances.json'
 MAX_TOTAL, PARTS_MIN, PARTS_MAX = 450, 3, 7
 LIMIT = {'plain': 70, 'standard': 110, 'expert': 160}
 LINK = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')

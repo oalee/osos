@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write <dist>/llms.txt in the llmstxt.org format (absolute URLs, one-line descriptions). Standard library only.
-Page titles and descriptions come from site/_build/html/en/<slug>.json when present, else from the fallbacks below."""
+Page titles and descriptions come from site/_build/staging/html/en/<slug>.json when present, else from the fallbacks below."""
 import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -95,4 +95,4 @@ def main(dist):
     print("llms.txt written")
 
 
-main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "site/_build/html"))
+main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "site/_build/staging/html"))

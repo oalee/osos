@@ -5,7 +5,11 @@
 #
 # Steps: 1 refresh generated pages and PO files   2 write English + Farsi work trees
 #        3 mystmd build of each (BASE_URL=/en, /fa)   4 merge + post-build (lang/dir/hreflang, switcher)
-#        5 provenance, assets, /learn/ redirect   6 restart the preview.
+#        5 provenance, assets, /learn/ redirect   6 version bar + /versions/ in staging, start the staging preview.
+# Building does NOT publish: everything is written to site/_build/staging (html/ and variants/), previewed at
+# http://127.0.0.1:8094 (local only). The live site changes only when ./publish.sh runs tools/promote_staging.sh
+# (privacy gate, commit and push first). A failing build hook makes this script exit 1 and no staging marker is written,
+# so a broken staging is never promoted.
 # FORGE_BASE: public base of the read-only Git record used in "history" links (default below).
 set -e
 # one build at a time: tools/build_version.sh takes the same lock (waits until the other one is done)
@@ -14,7 +18,9 @@ if [ -z "$OSOS_LOCKED" ]; then mkdir -p "$(dirname "$OSOS_BUILD_LOCK")"; OSOS_LO
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 export FORGE_BASE="${FORGE_BASE:-https://ososcience.duckdns.org/git}"
 export SITE_URL="${SITE_URL:-https://ososcience.duckdns.org}"   # public origin (hreflang, sitemaps, cross-language links)
-DIST="$ROOT/site/_build/html"
+STAGE="$ROOT/site/_build/staging"
+DIST="$STAGE/html"                 # build target (never the live folder site/_build/html, which is a symlink managed by tools/promote_staging.sh)
+VARIANTS="$STAGE/variants"
 WORK="$ROOT/site/_build/work"
 
 i18n() { # run a python script in the translation tooling image (po4a, gettext, polib)
@@ -51,8 +57,8 @@ myst "$WORK/en" /en
 myst "$WORK/fa" /fa
 
 # 4. merge under /en and /fa, then fix lang/dir/hreflang and add the language switcher
-rm -rf "$DIST"
-mkdir -p "$DIST"
+rm -rf "$STAGE"
+mkdir -p "$DIST" "$VARIANTS"
 cp -r "$WORK/en/_build/html" "$DIST/en"
 cp -r "$WORK/fa/_build/html" "$DIST/fa"
 python3 "$ROOT/postbuild.py" "$DIST"
@@ -98,10 +104,10 @@ cp -r "$ROOT/provenance/." "$DIST/provenance-files/"
 cp -r "$ROOT/learn/." "$DIST/learn/"
 
 # 5b. UX variants for side-by-side comparison (/variants/a|b|c/ and /variants/history/...)
-"$ROOT/variants/build.sh" "$ROOT/site/_build/variants" || echo "variants build failed (non-fatal)"
+"$ROOT/variants/build.sh" "$VARIANTS" || echo "variants build failed (non-fatal)"
 
 # 5c. explainer videos (rendered locally by video/*/run.sh; media is git-ignored) served at /variants/video/
-mkdir -p "$ROOT/site/_build/variants/video" && cp "$ROOT"/video/out/*.mp4 "$ROOT"/video/out/*.vtt "$ROOT/site/_build/variants/video/" 2>/dev/null || true
+mkdir -p "$VARIANTS/video" && cp "$ROOT"/video/out/*.mp4 "$ROOT"/video/out/*.vtt "$VARIANTS/video/" 2>/dev/null || true
 
 # 5d. the site shell (shell/, was variant A) is the home of /en/: the old reader home moves to /en/about-osos/ (/en/about/ stays the governance page);
 #     the shell app lives in /en/_app/ with its content (variants/build.sh wrote content.json + src/); history of ideas under /en/history/
@@ -112,9 +118,9 @@ cp "$ROOT/shell/index.html" "$DIST/en/index.html"
 cp "$ROOT/shell/shell.js" "$ROOT/shell/shell.css" "$ROOT/shell/case.js" "$ROOT/shell/say.js" "$DIST/en/_app/"
 # the case page (docs/CORE-EXPERIENCE.md T2): story from site/projects/wlf-propaganda/case.yml via content.json
 cp "$ROOT/shell/topbar.js" "$DIST/assets/osos-topbar.js"; cp "$ROOT/shell/topbar.css" "$DIST/assets/osos-topbar.css"   # the one top bar of every page
-cp "$ROOT/site/_build/variants/content.json" "$DIST/en/_app/content.json"
+cp "$VARIANTS/content.json" "$DIST/en/_app/content.json"
 python3 "$ROOT/tools/variant_data.py" --case-pages "$DIST"   # /en/case/ (list), /en/case/<project>/ for every site/projects/*/case.yml, /fa/case/<project>/ where case.fa.yml exists
-rm -rf "$DIST/en/_app/src"; cp -r "$ROOT/site/_build/variants/src" "$DIST/en/_app/src"
+rm -rf "$DIST/en/_app/src"; cp -r "$VARIANTS/src" "$DIST/en/_app/src"
 "$ROOT/variants/history/build-en.sh" "$DIST/en/history"
 # the paper chapters as HTML (math, tables, figures, references) for the shell: reader/src/lib/mdast.mjs on the MyST JSON; figures and KaTeX files go to /en/_app/
 PAPER_COMMIT=$(git -C /home/al/claude/osos-projects/wlf-propaganda rev-parse --short HEAD 2>/dev/null || echo unknown)
@@ -125,12 +131,24 @@ python3 "$ROOT/tools/paper_blocks.py" /home/al/claude/osos-projects/wlf-propagan
 for f in paper.css paper.js; do if [ -f "$ROOT/shell/$f" ]; then cp "$ROOT/shell/$f" "$DIST/en/_app/$f"; else : > "$DIST/en/_app/$f"; fi; done
 # build hooks: every tools/build_hooks/*.sh runs here with ROOT and DIST exported (after the shell and paper files exist, before the top bar is injected)
 export ROOT DIST
-for h in "$ROOT"/tools/build_hooks/*.sh; do [ -f "$h" ] || continue; echo "build hook: $h"; sh "$h" || echo "BUILD HOOK FAILED (non-fatal): $h"; done
+HOOK_FAILS=""
+for h in "$ROOT"/tools/build_hooks/*.sh; do [ -f "$h" ] || continue; echo "build hook: $h"; sh "$h" || { echo "BUILD HOOK FAILED: $h" >&2; HOOK_FAILS="$HOOK_FAILS $h"; }; done
 python3 "$ROOT/tools/inject_topbar.py" "$DIST"
 
-# 6. snapshot: keep this build as a frozen version of the whole platform (hard-linked, capped, prints disk use); /versions/
-"$ROOT/tools/snapshot.sh" "$DIST"
+# 6. version bar and the /versions/ page in staging (so the preview looks like live); the snapshot itself is taken by
+#    tools/promote_staging.sh from what goes live
+SNAP_PREVIEW=1 "$ROOT/tools/snapshot.sh" "$DIST"
 
-# 7. (re)start the site server only if it is not running; it reads the build folder live (deploy/run-site.sh to replace it)
+# 7. a failed hook means a broken staging: say so, write no marker, exit 1 (publish.sh stops here)
+if [ -n "$HOOK_FAILS" ]; then
+  echo "BUILD FAILED: these build hooks failed:" >&2; for h in $HOOK_FAILS; do echo "  $h" >&2; done
+  echo "staging is incomplete and will not be promoted; fix the hook and build again." >&2
+  exit 1
+fi
+date -u +%Y-%m-%dT%H:%M:%SZ > "$STAGE/.build-ok"   # tools/promote_staging.sh refuses a staging without this marker
+
+# 8. site servers: make sure the live one runs (it is NOT restarted or changed here) and start the local staging preview
 sg docker -c "docker start osos-site" >/dev/null 2>&1 || "$ROOT/deploy/run-site.sh"
-sg docker -c "docker restart osos-mcp" >/dev/null 2>&1 || true   # MCP server (deploy/run-mcp.sh); tolerant of absence
+sg docker -c "docker start osos-site-preview" >/dev/null 2>&1 || PREVIEW=1 "$ROOT/deploy/run-site.sh" >/dev/null   # osos-site-preview
+sg docker -c "docker start osos-mcp" >/dev/null 2>&1 || true   # MCP server (deploy/run-mcp.sh); reads the live folder
+echo "Staging built: preview at http://127.0.0.1:8094  (the live site is unchanged; only ./publish.sh goes live)"

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Usage: ./publish.sh "commit message" [--dry-run]
 # Commits all changes (refusing on privacy-grep hits), pushes to forge,
-# rebuilds the MyST site and restarts osos-site. With --dry-run: check + show only.
+# builds into staging (build-sites.sh; a failing build stops here) and then goes live through tools/promote_staging.sh. With --dry-run: check + show only.
 set -euo pipefail
 cd "$(dirname "$0")"
 MSG="${1:-}"; DRY="${2:-}"
@@ -57,4 +57,6 @@ PW=$(grep '^Password: ' test-accounts.txt | tail -1 | cut -d' ' -f2)
 git -c credential.helper= push "http://osos-admin:${PW}@127.0.0.1:3001/osos/osos.git" main
 # One public repository per project (projects/repos.yml); same privacy check; failure is not fatal.
 python3 tools/mirror_projects.py --run || echo "project mirrors: some failed (see above); main push succeeded" >&2
-OSOS_PUBLISH=1 /home/al/claude/osos/build-sites.sh
+# build into staging (stops here, set -e, when the build or a build hook fails), then the one step that changes the live site
+/home/al/claude/osos/build-sites.sh
+OSOS_PUBLISH=1 /home/al/claude/osos/tools/promote_staging.sh

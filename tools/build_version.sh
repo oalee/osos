@@ -3,7 +3,7 @@
 #   tools/build_version.sh <snapshot-name | git commit>     e.g. 2026-12-09-0347ea8  or  0347ea8
 # What it does: takes the build lock (waits if a live build runs), checks the commit out as a temporary `git worktree`
 # (and the paper repo at the commit nearest by date, as a second worktree), runs that commit's build-sites.sh there with
-# its output kept inside the worktree (the live site/_build/html is never touched; the Docker restarts and the
+# its output kept inside the worktree (the live site is never touched; the Docker restarts and the
 # snapshot step are cut out), copies the result to site/_build/snapshots/<name>/ (+ <name>.json, "keep": true so retention
 # leaves it alone), removes the worktrees, and regenerates /versions/ in the live build.
 # Limits: old commits are built with today's Docker images, node/mystmd (npx -y, unpinned) and the network; they may fail
@@ -51,11 +51,11 @@ fi
 # the build script of that commit, with: paper path -> paper worktree, no snapshot step, no container restarts
 B="$WT/build-sites.sh"
 [ -n "$PWT" ] && sed -i "s|$PAPER|$PWT|g" "$B"
-sed -i -e '/tools\/snapshot.sh/d' -e '/docker start osos-site/d' -e '/docker restart osos-mcp/d' -e '/flock "\$OSOS_BUILD_LOCK"/d' "$B"
+sed -i -e '/tools\/snapshot.sh/d' -e '/docker start osos-site/d' -e '/docker restart osos-mcp/d' -e '/SNAP_PREVIEW/d' -e '/osos-site-preview/d' -e '/flock "\$OSOS_BUILD_LOCK"/d' "$B"
 # the tools of that commit may expect git history for "history" links; the worktree has it
 echo "building $SHORT ($CDATE) in $WT ..."
 if ! OSOS_LOCKED=1 sh "$B"; then echo "build_version: the build of $SHORT FAILED with today's tools (see the output above); nothing stored" >&2; exit 1; fi
-OUT="$WT/site/_build/html"
+OUT="$WT/site/_build/staging/html"; [ -d "$OUT" ] || OUT="$WT/site/_build/html"   # new commits build into staging/html, old ones into html
 [ -f "$OUT/en/index.html" ] || { echo "build_version: build finished but $OUT/en/index.html is missing; nothing stored" >&2; exit 1; }
 cp "$ROOT/tools/osos-version-bar.js" "$OUT/osos-version-bar.js"
 python3 "$ROOT/tools/inject_bar.py" "$OUT"

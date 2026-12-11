@@ -1,4 +1,4 @@
-// Loads everything the reader needs from the build output of the MyST site (site/_build/html):
+// Loads everything the reader needs from the build output of the MyST site (site/_build/staging/html):
 //   {en,fa}/*.json   per-page mdast written by mystmd (content, references, prev/next)
 //   api/*.json       graph, records, projects, status (tools/api.py)
 //   nav.json, versions.json   page tree, records about a page, Git history (tools/nav_json.py, tools/versions.py)
@@ -8,7 +8,7 @@ import path from 'node:path';
 import { flatten, textOf, hooks } from './mdast.mjs';
 import yaml from 'js-yaml';
 
-const DIST = process.env.OSOS_DIST || path.resolve(process.cwd(), '../site/_build/html');
+const DIST = process.env.OSOS_DIST || path.resolve(process.cwd(), '../site/_build/staging/html');
 export const SITE = process.env.SITE_URL || 'https://ososcience.duckdns.org';
 const FORGE = (process.env.FORGE_BASE || SITE + '/git') + '/osos/osos/commits/branch/main/';
 export const EXPLORE = '/explore/';

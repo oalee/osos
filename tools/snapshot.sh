@@ -1,7 +1,9 @@
 #!/bin/sh
 # Freeze a build as a version of the whole platform: site/_build/snapshots/<name>/ (hard-linked against the previous snapshot,
 # so unchanged files take no space) and regenerate /versions/ and /osos-versions.json in the current build.
-#   tools/snapshot.sh [SRC]            SRC = built site folder (default site/_build/html)
+#   tools/snapshot.sh [SRC]            SRC = built site folder (default site/_build/staging/html); called by tools/promote_staging.sh
+#                                      on the release folder that is about to go live, so the snapshot is exactly what goes live.
+#      SNAP_PREVIEW=1   only add the version bar and the /versions/ page to SRC (for the staging preview); no snapshot
 # Env: SNAP_COMMIT, SNAP_DATE (YYYY-MM-DD), SNAP_MSG, SNAP_NOTE, SNAP_NAME  describe the version (default: from Git, now)
 #      SNAP_NO_INDEX=1  only add the snapshot (backfill)
 #      SNAP_KEEP=5      keep the newest N full copies (default 5); older folders are removed, their .json stays as a record
@@ -11,11 +13,12 @@
 # Served by deploy/site.Caddyfile when the cookie osos_version=<name> is set.
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SRC="${1:-$ROOT/site/_build/html}"
+SRC="${1:-$ROOT/site/_build/staging/html}"
 SNAPS="$ROOT/site/_build/snapshots"; WARN_GB="${SNAP_WARN_GB:-10}"; KEEP_N="${SNAP_KEEP:-5}"
 mkdir -p "$SNAPS"
-cp "$ROOT/tools/osos-version-bar.js" "$ROOT/site/_build/html/osos-version-bar.js"
+cp "$ROOT/tools/osos-version-bar.js" "$SRC/osos-version-bar.js"
 python3 "$ROOT/tools/inject_bar.py" "$SRC"
+if [ -n "$SNAP_PREVIEW" ]; then python3 "$ROOT/tools/versions_page.py" "$SNAPS" "$SRC"; exit 0; fi
 
 COMMIT="${SNAP_COMMIT:-$(git -C "$ROOT" rev-parse --short HEAD)}"
 DATE="${SNAP_DATE:-$(date +%Y-%m-%d)}"
@@ -41,7 +44,7 @@ json.dump({"name": os.environ["SNAP_NAME_USED"], "date": os.environ["SNAP_DATE"]
 PY
 echo "snapshot: $NAME"
 python3 "$ROOT/tools/snapshot_prune.py" "$SNAPS" "$KEEP_N"
-[ -n "$SNAP_NO_INDEX" ] || python3 "$ROOT/tools/versions_page.py" "$SNAPS" "$ROOT/site/_build/html"
+[ -n "$SNAP_NO_INDEX" ] || python3 "$ROOT/tools/versions_page.py" "$SNAPS" "$SRC"
 echo "snapshots disk use (hard links counted once):"; du -sh "$SNAPS"; du -sh "$SNAPS"/*/ | sed 's/^/  /'
 USED_KB=$(du -sk "$SNAPS" | cut -f1)
 [ "$USED_KB" -gt $((WARN_GB * 1024 * 1024)) ] && echo "WARNING: $SNAPS is over ${WARN_GB} GB; lower SNAP_KEEP or mark fewer snapshots keep" >&2 || true

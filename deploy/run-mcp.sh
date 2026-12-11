@@ -16,11 +16,12 @@ if D "docker inspect --type container osos-mcp" >/dev/null 2>&1; then
   D "docker rename osos-mcp $OLD"
 fi
 
+# html is a symlink to the live release (tools/promote_staging.sh): mount the parent folder so a swap is seen
 D "docker run -d --name osos-mcp --restart unless-stopped \
   -p 127.0.0.1:$PORT:8000 \
   --read-only --tmpfs /tmp:size=8m --cap-drop ALL --security-opt no-new-privileges --user 10001:10001 \
   --memory 256m --pids-limit 64 \
   -e TRUSTED_PROXIES=127.0.0.1,::1,$GW \
-  -v $ROOT/site/_build/html:/data:ro \
+  -e DATA_DIR=/build/html -v $ROOT/site/_build:/build:ro \
   osos-mcp"
 echo "osos-mcp running on http://127.0.0.1:$PORT/mcp"

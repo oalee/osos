@@ -5,7 +5,7 @@ Site pages live in /home/al/claude/osos (site/<path>); project #1 pages are sync
 /home/al/claude/osos-projects/wlf-propaganda (paper/<file>), so their history comes from that repository.
 Key = site-relative path of the page source ("roadmap.md", "projects/wlf-propaganda/wlf-paper.md").
 
-  python3 tools/versions.py [DIST]      (default site/_build/html)
+  python3 tools/versions.py [DIST]      (default site/_build/staging/html)
 """
 import json, os, subprocess, sys
 
@@ -55,4 +55,4 @@ def main(dist):
     print("versions.json: %d pages, %d versions" % (len(result), sum(len(v["versions"]) for v in result.values())))
 
 
-main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "site/_build/html"))
+main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "site/_build/staging/html"))

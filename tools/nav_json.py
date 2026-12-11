@@ -125,4 +125,4 @@ def main(dist):
     print("nav.json: %d pages, %d with records" % (len(nav), sum(1 for v in nav.values() if v["records"])))
 
 
-main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "site/_build/html"))
+main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "site/_build/staging/html"))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """OSOS public profiles: site/people/<id>.yml + the record -> DIST/api/people.json  (run after tools/api.py and tools/finances.py).
 
-  people.py [DIST]     default DIST site/_build/html. Reads DIST/api/finances.json and DIST/api/records.json.
+  people.py [DIST]     default DIST site/_build/staging/html. Reads DIST/api/finances.json and DIST/api/records.json.
 
 Generated from the record, not invented: commits per project repository (Git), pages (files in site/projects/<slug>/),
 records in the decision log by kind (graph), estimated hours (finances.json). Only `about` is written by the person.
@@ -28,7 +28,7 @@ def pages(slug):
 
 
 def main(argv):
-    dist = argv[0] if argv else os.path.join(ROOT, "site", "_build", "html")
+    dist = argv[0] if argv else os.path.join(ROOT, "site", "_build", "staging", "html")
     api = os.path.join(dist, "api")
     fj = json.load(open(os.path.join(api, "finances.json"))) if os.path.exists(os.path.join(api, "finances.json")) else {"projects": [], "settings": {}}
     rj = json.load(open(os.path.join(api, "records.json"))) if os.path.exists(os.path.join(api, "records.json")) else {"records": []}
