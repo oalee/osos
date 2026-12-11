@@ -673,6 +673,59 @@ def message_discard(d):
     return {"ok": True}
 
 
+def _append_rows(f, rows_new, head):
+    rows = (yaml.safe_load(f.read_text(encoding="utf-8")) or []) if f.exists() else []
+    rows += rows_new
+    atomic_write(f, head + yaml.dump(rows, Dumper=Dumper, allow_unicode=True, sort_keys=False, width=110))
+
+
+def _problem_row(m, text=None):
+    """one approved problem message as a row of site/messages/problems/<id>.yml (read by tools/problems.py at build time)"""
+    row = {"date": datetime.now().strftime("%Y-%m-%d"), "kind": m["kind"]}
+    if m["kind"] == "newproblem":
+        row["title"] = m.get("title", "")
+    if m.get("target"):
+        row["target"] = m["target"]
+    row["text"] = text if text is not None else m.get("text", "")
+    if m.get("name"):
+        row["name"] = m["name"]
+    return row
+
+
+PROBLEM_HEAD = "# Approved messages from readers about a problem (dashboard, Messages). Counts and views show on the problem page at the next build.\n"
+
+
+def _approve_problem_message(m, text=None):
+    if m.get("kind") == "newproblem":
+        f = ROOT / "site/messages/problems/_raised.yml"
+    else:
+        pid = m.get("part", "")
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,59}", pid) or not (ROOT / "site/problems" / (pid + ".yml")).is_file():
+            raise BadRequest("unknown problem")
+        f = ROOT / "site/messages/problems" / (pid + ".yml")
+    _append_rows(f, [_problem_row(m, text)], PROBLEM_HEAD)
+    _take_message(m["id"])
+    return {"ok": True}
+
+
+def message_approve_metoo(d):
+    """approve every waiting me-too of one problem at once"""
+    pid = str(d.get("part", ""))
+    with _SayLock():
+        hit = [m for m in read_messages() if m.get("project") == "problems" and m.get("kind") == "metoo" and m.get("part") == pid]
+    if not hit:
+        raise BadRequest("no me-too is waiting")
+    if not (ROOT / "site/problems" / (pid + ".yml")).is_file():
+        raise BadRequest("unknown problem")
+    _append_rows(ROOT / "site/messages/problems" / (pid + ".yml"), [_problem_row(m) for m in hit], PROBLEM_HEAD)
+    ids = {m["id"] for m in hit}
+    with _SayLock():
+        rows = read_messages()
+        atomic_write(say_path(), "".join(json.dumps(m, ensure_ascii=False) + "\n" for m in rows if m.get("id") not in ids))
+        os.chmod(say_path(), 0o600)
+    return {"ok": True, "n": len(hit)}
+
+
 def message_approve(d):
     mid = str(d.get("id", ""))
     text = clean_text(d.get("text", None), "text") if d.get("text") else None
@@ -681,6 +734,8 @@ def message_approve(d):
     if not hit:
         raise BadRequest("that message is no longer in the queue")
     m = hit[0]
+    if m.get("project") == "problems":
+        return _approve_problem_message(m, text)
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,59}", m.get("project", "")) or not (ROOT / "site/projects" / m["project"]).is_dir():
         raise BadRequest("unknown project")
     f = ROOT / "site/messages" / (m["project"] + ".yml")
@@ -697,6 +752,7 @@ def message_approve(d):
 
 ROUTES = {
     "/api/message/approve": message_approve,
+    "/api/message/approve-metoo": message_approve_metoo,
     "/api/message/discard": message_discard,
     "/api/project/new": new_project,
     "/api/option": option_action,
@@ -763,6 +819,14 @@ class Handler(BaseHTTPRequestHandler):
         host = (self.headers.get("Host") or "").split(":")[0]
         if host not in ("127.0.0.1", "localhost"):
             return self._json(403, {"error": "bad host"})
+        # Cross-site writes: a page on another site must not be able to post here (it could steer the agents).
+        origin = self.headers.get("Origin")
+        if origin is not None:
+            o = urllib.parse.urlsplit(origin)
+            if o.hostname not in ("127.0.0.1", "localhost"):   # any port: you may reach it through an SSH tunnel
+                return self._json(403, {"error": "bad origin"})
+        if (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
+            return self._json(415, {"error": "expected application/json"})
         try:
             n = int(self.headers.get("Content-Length") or 0)
             if n > 100000:
