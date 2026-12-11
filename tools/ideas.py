@@ -341,7 +341,7 @@ class Graph:
             if os.path.basename(f) in SKIP_FILES:
                 continue
             y = load(os.path.relpath(f, ROOT))
-            group_title = {x["id"]: x.get("title", x["id"]) for x in (y.get("groups") or []) if isinstance(x, dict) and "id" in x} if isinstance(y, dict) else {}
+            group_title = {x["id"]: x.get("title", x["id"]) for k_ in ("groups", "themes") for x in (y.get(k_) or []) if isinstance(x, dict) and "id" in x} if isinstance(y, dict) else {}
             for lst, rows in (y.items() if isinstance(y, dict) else []):
                 if lst not in K or not isinstance(rows, list):
                     continue
@@ -352,20 +352,25 @@ class Graph:
                     nid = "%s/%s" % (kind, x["id"])
                     kd = next((k_ for k_ in self.kinds if k_["id"] == kind), {})
                     fill = lambda tpl: re.sub(r"\{(\w+)\}", lambda mm: str(x.get(mm.group(1)) or ""), tpl) if tpl and all(x.get(w) for w in re.findall(r"\{(\w+)\}", tpl)) else ""
-                    text = fill(kd.get("sentence")) or next((x[k] for k in TEXT_KEYS[:-1] if isinstance(x.get(k), str) and x.get(k)), "")
+                    text = fill(kd.get("sentence")) or ("" if kd.get("sentence") == "" else next((x[k] for k in TEXT_KEYS[:-1] if isinstance(x.get(k), str) and x.get(k)), ""))
                     title = fill(kd.get("title")) or next((x[k] for k in TITLE_KEYS if x.get(k)), "")
                     if not title:
                         title, text = (text or str(x["id"])), ""
                     st = x.get("status") or x.get("state") or x.get("stage")
+                    kst = (self.cfg.get("kind_stages") or {}).get(kind) or {}          # words of this kind that mean a stage of their own (views.yml)
                     wh = x.get("where")
                     where = wh if isinstance(wh, dict) else next((w for w in wh if isinstance(w, dict) and w.get("url")), {}) if isinstance(wh, list) else {}
                     steps = [{k_: self.clean(str(s_.get(k_) or ""), 2, 240) for k_ in ("does", "sees", "works", "breaks") if s_.get(k_)} for s_ in (x.get("steps") or []) if isinstance(s_, dict)]
                     tools_ = [str(b.get("tool") or b.get("name") or "") for b in (x.get("built_from") or []) if isinstance(b, dict)]
-                    self.add(nid, kind, title, self.clean(text, 1, 300), stage=self.stage(st), status=str(st) if st else None, area=x.get("area") if "area/" + str(x.get("area")) in self.nodes else None,
+                    self.add(nid, kind, title, self.clean(text, 1, 300), stage=kst.get(st) or self.stage(st), status=str(st) if st else None, theme=group_title.get(x.get("theme")), made_by=x.get("made_by"), area=x.get("area") if "area/" + str(x.get("area")) in self.nodes else None,
                              try_url=next((c for c in [where.get("url")] + [x.get(k) for k in ("try", "try_url", "url", "open")] if str(c or "").startswith(("/", "https://"))), None),
-                             note=self.clean(x.get("status_note") or (x.get("note") if text else "") or "", 2, 260), group=group_title.get(x.get("group")), steps=steps[:10],
+                             note=self.clean(x.get("status_note") or (x.get("note") if text else "") or "", 2, 260), group=group_title.get(x.get("group") or x.get("theme")), steps=steps[:10],
                              file=os.path.relpath(f, ROOT), made_from=[t_ for t_ in tools_ if t_][:6], accept=self.clean(x.get("acceptance") or "", 2, 300))
                     self.alias.setdefault(str(x["id"]), nid)
+                    if x.get("was"):
+                        self.alias.setdefault(str(x["was"]), nid)                  # an old name (F8) stays valid
+                    if kind in default_by and author_id:
+                        self.nodes[nid]["by"] = author_id; self.link(nid, "by", author_id)
                     generic.append((nid, kind, x))
         for nid, kind, x in generic:
             for fld, v in x.items():
@@ -377,6 +382,15 @@ class Graph:
                 for one in vals:
                     one = one.get("id") or one.get("ref") if isinstance(one, dict) else one
                     to = self.resolve(one, (self.kind_of_word.get(fld, fld),))
+                    fm = ((next((k_ for k_ in self.kinds if k_["id"] == kind), {})).get("fields") or {}).get(fld)      # a field this kind reads as a named link (views.yml)
+                    if fm:
+                        if not to:
+                            errors.append("%s: %s %s does not resolve to a record" % (nid, fld, one))
+                        elif fm.get("reverse"):
+                            self.link(to, fm["type"], nid)
+                        else:
+                            self.link(nid, fm["type"], to)
+                        continue
                     if not to:
                         continue
                     if fld in ("by", "raised_by", "owner", "person"):
@@ -518,6 +532,30 @@ class Graph:
                 errors.append("%s: no serves link to a way or a goal (site/map/graph.yml)" % k)
             if not any(t == "part-of" and kd == "infrastructure" for t, kd in out_) and not (over.get(m.recs[k]["id"]) or {}).get("outside_platform"):
                 errors.append("%s: no part-of link to an infrastructure; add one or outside_platform: true in site/map/ideas.yml" % k)
+
+        # a decision rests on a principle, when the data has principles
+        if any(n["kind"] == "principle" for n in self.nodes.values()):
+            for k, r in m.recs.items():
+                if k in self.nodes and r["kind"] == "decision" and r["scope"] == "osos" and not any(a == k and t == "serves" and b in self.nodes and self.nodes[b]["kind"] == "principle" for a, t, b in self.edges):
+                    errors.append("%s: no principle; list it under `decisions:` of a principle in site/map/principles.yml" % k)
+
+        # who made each record: the header line "By ..." of its source file, or the record's own made_by; never guessed as a person
+        heads = {}
+        def made_by(f):
+            if f not in heads:
+                heads[f] = "AI: unknown"
+                try:
+                    if os.path.isfile(os.path.join(ROOT, f)):
+                        head = "".join(open(os.path.join(ROOT, f), encoding="utf-8").readlines()[:12])
+                        mm = re.search(r"^[#>*\s]*By ([^\n]+?),\s*\d{4}-\d\d-\d\d", head, re.M) or re.search(r"^[#>*\s]*By ([^\n.]+)", head, re.M)
+                        if mm:
+                            heads[f] = mm.group(1).strip()
+                except (OSError, UnicodeDecodeError):
+                    pass
+            return heads[f]
+        for n in self.nodes.values():
+            if n["kind"] not in ("person", "seat") and not n.get("made_by"):
+                n["made_by"] = made_by(n["file"]) if n.get("file") else "AI: unknown"
 
         self.edges = [e for e in self.edges if e[0] in self.nodes and e[2] in self.nodes]
         for n in self.nodes.values():

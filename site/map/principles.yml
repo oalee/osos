@@ -1,0 +1,14 @@
+# The nine principles of OSOS, as data. Source: docs/DESIGN.md sections 2 and 2a; the sentence is the first sentence of each, shortened to 140 characters.
+# By claude-sonnet-5-5 (AI), 2026-12-12. AI draft, not reviewed by a person.
+# `decisions` lists the decisions of site/decisions.md that rest on the principle (docs/BUILD-SPEC-2026-12-12.md Appendix B, an AI draft of the author's meaning);
+# a decision names exactly one. A principle with no decision says so on its page. tools/ideas.py --check fails on a decision that is in no list.
+principles:
+  - {id: reuse-first, title: "Reuse first, then fork, then build", sentence: "Prefer existing open tools and content; build something new only when nothing applies, and record why.", decisions: [D-002, D-005, D-010, D-024]}
+  - {id: everything-in-git, title: "Everything is in Git", sentence: "Every project has its own repository, so every revision of every artifact can be seen, compared and restored.", decisions: [D-006, D-009, D-013, D-019, D-020]}
+  - {id: transparency, title: "Maximum transparency", sentence: "Every AI-made item names the model and links the verbatim prompt.", decisions: [D-004, D-017, D-018]}
+  - {id: understandable, title: "Understandable by everyone", sentence: "Explanations start from the basics and go deeper on request; narrated video is the target format.", decisions: [D-001, D-007, D-008, D-011, D-012, D-015, D-021, D-022, D-025, D-026]}
+  - {id: honest-status, title: "Honest status", sentence: "Unfinished, untested and unverified things say so; nothing is called reviewed until a person has reviewed it.", decisions: []}
+  - {id: scale, title: "Built to scale", sentence: "Design for a million ideas: no global numbering, and things are found by search, topics and the graph.", decisions: [D-014, D-016, D-023]}
+  - {id: privacy, title: "Privacy and safety first", sentence: "Contributors can use a pseudonym, and a privacy gate blocks every publish that contains identifying data.", decisions: [D-003]}
+  - {id: verification, title: "Verification before real use", sentence: "AI drafts are useful but unreliable, so a verification process must exist before OSOS is used for real.", decisions: [D-027]}
+  - {id: nothing-hardcoded, title: "Nothing specific in code", sentence: "Code names kinds, never instances: ids, titles and paths come from data, the registry or configuration.", decisions: []}

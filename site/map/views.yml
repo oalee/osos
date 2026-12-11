@@ -11,6 +11,8 @@ kinds:
   - {id: problem, label: Problem, plural: Problems, hue: 12, mark: "!", from: [problem, issue, bug, bugs, problems]}
   - {id: question, label: Question, plural: Questions, hue: 35, mark: "?", from: [question, questions]}
   - {id: requirement, label: Requirement, plural: Requirements, hue: 280, mark: "R", from: [requirement, requirements, needs]}
+  - {id: request, label: "Asked for", plural: "Asked of the platform", hue: 300, mark: "A", from: [author_requirements], title: "{requirement}", sentence: "", fields: {features: {type: meets, reverse: true}, records: {type: meets, reverse: true}}}
+  - {id: principle, label: Principle, plural: Principles, hue: 120, mark: "P", from: [principles], fields: {decisions: {type: serves, reverse: true}}}
   - {id: decision, label: Decision, plural: Decisions, hue: 160, mark: "✓", from: [decision, decisions]}
   - {id: exploration, label: "Something tried", plural: "Things tried", hue: 50, mark: "~", from: [exploration, explorations]}
   - {id: proposal, label: Proposal, plural: Proposals, hue: 265, mark: "P", from: [proposals]}
@@ -66,6 +68,13 @@ stages:
   - {id: built, label: Built, statuses: [built, kept, done, implemented, approved, delivered, live]}
   - {id: solved, label: Solved, statuses: [resolved]}
   - {id: dropped, label: Dropped, statuses: [dropped, rejected, superseded, retired]}
+  - {id: met, label: Met, statuses: []}                       # the stages of a request; kind_stages below says which word of the file means which
+  - {id: partly, label: Partly, statuses: []}
+  - {id: not-yet, label: "Not yet", statuses: []}
+  - {id: built-differently, label: "Built differently", statuses: []}
+  - {id: replaced, label: Replaced, statuses: []}
+kind_stages:
+  request: {done: met, partial: partly, not_done: not-yet, misread: built-differently, superseded: replaced}
 track: [proposed, underway, decided, built]     # the steps drawn on a record; "open" and "dropped" are said in words
 raise_when_tried: {from: [proposed], to: underway}   # a proposed record that something was tried for, or that a proposal answers, is under way
 
@@ -100,4 +109,16 @@ seats:
 seat_states: {invited: "Invited, not yet joined", not_invited: "Seat kept, not invited yet"}
 
 # Records whose person is not written down take the author for these kinds; for other kinds the record's own text must say "the author".
-default_by_author: [idea]
+default_by_author: [idea, request]
+
+# The one header and bottom bar of every page (docs/UX-DESIGN.md section 2): four doors, then Add. Drawn by shell/topbar.js from the list
+# tools/inject_topbar.py puts in each page. `target` is a site path (the Farsi pages swap /en/ for /fa/ where the page has a mirror);
+# `match` lists the address prefixes (path, then #hash) where the door is the current one. Labels never change with the page.
+# Farsi words are an AI draft, not checked by a native speaker.
+doors:
+  - {id: people, label: People, label_fa: "افراد", target: "/explore/#/people", match: ["/explore/#/people", "/explore/#/ideas", "/explore/#/views", "/explore/#/me", "/en/people/"]}
+  - {id: platform, label: Platform, label_fa: "پلتفرم", target: "/en/projects/osos/", match: ["/en/projects/osos/", "/explore/#/osos"]}
+  - {id: projects, label: Projects, label_fa: "پروژه‌ها", target: "/en/projects/", match: ["/en/projects/", "/en/case/", "/en/problems/", "/explore/#/status"]}
+  - {id: knowledge, label: Knowledge, label_fa: "دانش", target: "/explore/#/v/knowledge", match: ["/explore/#/v/knowledge", "/en/wiki/", "/en/what-is-science/"]}
+add: {label: "Add", label_fa: "افزودن", target: "/en/contribute/"}
+status_link: {label: "Status of the data", label_fa: "وضعیت داده‌ها", target: "/explore/#/status"}   # the Explorer's Status route, linked from the footer
