@@ -312,7 +312,11 @@
   - label: Use the names in my note
     recommended: true
   - label: Keep "Author" and "Supervisor"
-  status: open
+  status: withdrawn
+  history:
+  - date: '2026-12-11'
+    by: author
+    change: 'replaced in chat: everyone in the writing platform gets a random pseudonym (double-blind) until the paper is published; guest users with random names for now'
 - id: A-020
   asked: '2026-12-11'
   area: Paper
