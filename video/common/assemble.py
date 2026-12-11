@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Assemble scenes + narration into one MP4 with captions (host ffmpeg).
-Usage: assemble.py <scenes.json> <voicedir> <visualdir> <png|webm> <out.mp4> [--no-burn]
+Usage: assemble.py <scenes.json> <voicedir> <visualdir> <png|webm|mp4> <out.mp4> [--no-burn]   (webm or mp4: clip{n}.<kind> plus clip{n}.json with "lead")
 Writes <out>.vtt next to the video (WebVTT timed from audio lengths)."""
 import json, subprocess, sys, re, os
 sc, vd, vis, kind, out = sys.argv[1:6]
@@ -12,7 +12,7 @@ if FA:   # Farsi: word counts for the timing map come from the spoken text (digi
     PRON = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pronounce-fa.json"), encoding="utf-8"))
 nwords = (lambda x: len(fa_text.speech(x, PRON).split())) if FA else (lambda x: len(x.split()))
 dur = json.load(open(f"{vd}/durations.json"))["durations"]
-PAD = 0.8
+PAD = float(os.environ.get("VIDEO_PAD", 0.8))   # pause after the voice of each scene (browser.py records with the same value)
 tmp = os.path.dirname(out) + "/.tmp_" + os.path.basename(out)[:-4]; os.makedirs(tmp, exist_ok=True)
 def run(*a): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *a], check=True)
 def ts(t): return "%02d:%02d:%02d.%03d" % (t // 3600, t % 3600 // 60, t % 60, int(t * 1000) % 1000)
@@ -27,8 +27,8 @@ for s in scenes:
             "-vf", "scale=1920:1080,format=yuv420p", "-af", "apad", "-t", f"{d:.2f}", "-c:v", "libx264", "-preset", "fast", "-c:a", "aac", "-ar", "44100", clip)
     else:
         lead = json.load(open(f"{vis}/clip{n}.json"))["lead"]
-        run("-ss", f"{lead:.2f}", "-i", f"{vis}/clip{n}.webm", "-i", f"{vd}/scene{n}.wav", "-vf", "scale=1920:1080,fps=25,format=yuv420p",
-            "-af", "apad", "-t", f"{d:.2f}", "-c:v", "libx264", "-preset", "fast", "-c:a", "aac", "-ar", "44100", clip)
+        run("-ss", f"{lead:.2f}", "-i", f"{vis}/clip{n}.{kind}", "-i", f"{vd}/scene{n}.wav", "-vf", "scale=1920:1080,fps=25,format=yuv420p",
+            "-af", "apad", "-t", f"{d:.2f}", "-c:v", "libx264", "-preset", "fast", "-crf", os.environ.get("VIDEO_CRF", "23"), "-c:a", "aac", "-ar", "44100", clip)
     parts.append(clip)
     sents = [x for x in re.split(r"(?<=[.?!؟])\s+", s["narration"]) if x]
     tot = sum(len(x) for x in sents); u = t

@@ -25,7 +25,7 @@ else:
     from kokoro_onnx import Kokoro
     k = Kokoro(f"{M}/kokoro-v1.0.onnx", f"{M}/voices-v1.0.bin")
     def synth(text, path):
-        s, sr = k.create(text, voice=voice, speed=1.0, lang="en-us" if not voice.startswith("b") else "en-gb")
+        s, sr = k.create(text, voice=voice, speed=float(os.environ.get("SPEED", 1.0)), lang="en-us" if not voice.startswith("b") else "en-gb")
         sf.write(path, s, sr)
 for s in data["scenes"]:
     p = f"{outdir}/scene{s['n']}.wav"

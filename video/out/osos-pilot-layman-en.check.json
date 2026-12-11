@@ -1,0 +1,60 @@
+{
+ "stem": "osos-pilot-layman-en",
+ "pass": true,
+ "wer": 0.003,
+ "scenes": [
+  {
+   "scene": 1,
+   "wer": 0.018
+  },
+  {
+   "scene": 2,
+   "wer": 0.0
+  },
+  {
+   "scene": 3,
+   "wer": 0.0
+  },
+  {
+   "scene": 4,
+   "wer": 0.0
+  },
+  {
+   "scene": 5,
+   "wer": 0.0
+  },
+  {
+   "scene": 6,
+   "wer": 0.0
+  },
+  {
+   "scene": 7,
+   "wer": 0.0
+  },
+  {
+   "scene": 8,
+   "wer": 0.017
+  },
+  {
+   "scene": 9,
+   "wer": 0.0
+  },
+  {
+   "scene": 10,
+   "wer": 0.0
+  },
+  {
+   "scene": 11,
+   "wer": 0.0
+  }
+ ],
+ "model": "faster-whisper small int8",
+ "gate": "total WER <= 5% and every scene WER <= 10% (our own threshold)",
+ "voice": "Kokoro af_heart",
+ "licence": "Apache-2.0",
+ "date": "2026-12-11",
+ "status": "ai-draft",
+ "reviewed_by": null,
+ "video_seconds": 221.8,
+ "words": 608
+}

@@ -1,0 +1,622 @@
+{
+ "stem": "osos-pilot-layman-fa",
+ "pass": true,
+ "cer": 0.063,
+ "wer": 0.205,
+ "scenes": [
+  {
+   "scene": 1,
+   "wer": 0.246,
+   "cer": 0.073
+  },
+  {
+   "scene": 2,
+   "wer": 0.157,
+   "cer": 0.042
+  },
+  {
+   "scene": 3,
+   "wer": 0.204,
+   "cer": 0.05
+  },
+  {
+   "scene": 4,
+   "wer": 0.151,
+   "cer": 0.043
+  },
+  {
+   "scene": 5,
+   "wer": 0.172,
+   "cer": 0.051
+  },
+  {
+   "scene": 6,
+   "wer": 0.131,
+   "cer": 0.047
+  },
+  {
+   "scene": 7,
+   "wer": 0.088,
+   "cer": 0.026
+  },
+  {
+   "scene": 8,
+   "wer": 0.253,
+   "cer": 0.076
+  },
+  {
+   "scene": 9,
+   "wer": 0.152,
+   "cer": 0.044
+  },
+  {
+   "scene": 10,
+   "wer": 0.244,
+   "cer": 0.075
+  },
+  {
+   "scene": 11,
+   "wer": 0.36,
+   "cer": 0.125
+  }
+ ],
+ "model": "faster-whisper medium int8",
+ "gate": "total CER <= 10% and every scene CER <= 15%",
+ "voice": "ganji_adabi",
+ "licence": "CC0",
+ "render_seconds": 264,
+ "date": "2026-12-11",
+ "status": "ai-draft",
+ "reviewed_by": "none",
+ "made_by": "AI: claude-fable-5-2, 2026-12-11, translated scene by scene from osos-pilot-layman-en.md (the English second draft)",
+ "source": "site/projects/video-explanations/scripts/osos-pilot-layman-en.md",
+ "source_commit": null,
+ "open_questions": [
+  "Register: plain written Farsi with everyday words, not full spoken (colloquial) forms such as «می‌گه», because the machine voices read written forms more reliably. A native speaker should say whether it sounds natural when read aloud.",
+  "«تحقیق» and «محقق» for research and researcher: chosen as the more everyday words; the two older Farsi scripts use «پژوهش» and «پژوهشگران».",
+  "«علم باز» for open science and «متن‌باز» for open source. Scene 10 adds a half-sentence the English does not have («یعنی نرم‌افزاری که همه می‌توانند درونش را ببینند»), because the rule here is: no borrowed term without an explanation.",
+  "Scene 2 adds a short gloss for data («یعنی عددها و اطلاعاتی که جمع شده»), for the same reason.",
+  "OSOS stays in Latin letters in the captions and is spoken as four letters (او اس او اس). Git is written «گیت».",
+  "«شفافیت» for transparency; «دستور پخت» for recipe; «ریحان» for basil.",
+  "Scene 11: «نوشتن در این سایت فعلاً فقط با دعوت ممکن است» avoids the word editor («ویرایشگر»)."
+ ],
+ "words_heard_wrongly": [
+  {
+   "scene": 1,
+   "script": "همسایه تان",
+   "heard": "همسایتان"
+  },
+  {
+   "scene": 1,
+   "script": "صبح ها",
+   "heard": "صبحا"
+  },
+  {
+   "scene": 1,
+   "script": "رشد",
+   "heard": "روشت"
+  },
+  {
+   "scene": 1,
+   "script": "درست",
+   "heard": "درسته"
+  },
+  {
+   "scene": 1,
+   "script": "سه",
+   "heard": "سک"
+  },
+  {
+   "scene": 1,
+   "script": "صبح ها",
+   "heard": "صبحا"
+  },
+  {
+   "scene": 1,
+   "script": "سه",
+   "heard": "سک"
+  },
+  {
+   "scene": 1,
+   "script": "عصرها",
+   "heard": "اسها"
+  },
+  {
+   "scene": 1,
+   "script": "چون",
+   "heard": "چان"
+  },
+  {
+   "scene": 1,
+   "script": "گفته",
+   "heard": "گفت"
+  },
+  {
+   "scene": 1,
+   "script": "خودتان آن",
+   "heard": "خودتن ان"
+  },
+  {
+   "scene": 2,
+   "script": "نتیجه",
+   "heard": "نتیج"
+  },
+  {
+   "scene": 2,
+   "script": "عدد",
+   "heard": "هدد"
+  },
+  {
+   "scene": 2,
+   "script": "عددها",
+   "heard": "عدت ها"
+  },
+  {
+   "scene": 2,
+   "script": "قفل",
+   "heard": "قفش"
+  },
+  {
+   "scene": 2,
+   "script": "آن",
+   "heard": "ان"
+  },
+  {
+   "scene": 2,
+   "script": "خواندن مقاله",
+   "heard": "خاندن مغال"
+  },
+  {
+   "scene": 2,
+   "script": "آن",
+   "heard": "ان"
+  },
+  {
+   "scene": 2,
+   "script": "بخوانند",
+   "heard": "بخانند"
+  },
+  {
+   "scene": 2,
+   "script": "سر",
+   "heard": "سرد"
+  },
+  {
+   "scene": 2,
+   "script": "می توانید",
+   "heard": "میتبانید"
+  },
+  {
+   "scene": 3,
+   "script": "ساختمان",
+   "heard": "ساختم آن"
+  },
+  {
+   "scene": 3,
+   "script": "بدهیم نه فقط نتیجه",
+   "heard": "بدهین نفقت نتیج"
+  },
+  {
+   "scene": 3,
+   "script": "بخوانند",
+   "heard": "بخانند"
+  },
+  {
+   "scene": 3,
+   "script": "شریک شوند",
+   "heard": "شریق شبند"
+  },
+  {
+   "scene": 3,
+   "script": "می بینیم",
+   "heard": "میبینی"
+  },
+  {
+   "scene": 4,
+   "script": "عمومی",
+   "heard": "امومی"
+  },
+  {
+   "scene": 4,
+   "script": "هایی",
+   "heard": "های"
+  },
+  {
+   "scene": 4,
+   "script": "نمی شناسید",
+   "heard": "نمیشنسید"
+  },
+  {
+   "scene": 4,
+   "script": "خواندنش رایگان",
+   "heard": "خاندن اشرایقان"
+  },
+  {
+   "scene": 4,
+   "script": "طوری",
+   "heard": "توری"
+  },
+  {
+   "scene": 4,
+   "script": "آن",
+   "heard": "ان"
+  },
+  {
+   "scene": 5,
+   "script": "دوم",
+   "heard": "دوهم"
+  },
+  {
+   "scene": 5,
+   "script": "باغچه",
+   "heard": "باخچهی"
+  },
+  {
+   "scene": 5,
+   "script": "عددها",
+   "heard": "عدتها"
+  },
+  {
+   "scene": 5,
+   "script": "کوچک",
+   "heard": "کوچه که"
+  },
+  {
+   "scene": 5,
+   "script": "تحقیق",
+   "heard": "تحقیر"
+  },
+  {
+   "scene": 5,
+   "script": "کسانی",
+   "heard": "تسانی"
+  },
+  {
+   "scene": 5,
+   "script": "بپرسند",
+   "heard": "به پرسند"
+  },
+  {
+   "scene": 5,
+   "script": "شریک شوند",
+   "heard": "شعیق شبند"
+  },
+  {
+   "scene": 6,
+   "script": "سوم تحقیق",
+   "heard": "سب وام تخدیق"
+  },
+  {
+   "scene": 6,
+   "script": "آشپز",
+   "heard": "آشبز"
+  },
+  {
+   "scene": 6,
+   "script": "کنند",
+   "heard": "کند"
+  },
+  {
+   "scene": 6,
+   "script": "می بیند",
+   "heard": "میریند"
+  },
+  {
+   "scene": 6,
+   "script": "غذا",
+   "heard": "قضا"
+  },
+  {
+   "scene": 7,
+   "script": "ابزار",
+   "heard": "عبزار"
+  },
+  {
+   "scene": 7,
+   "script": "می",
+   "heard": "نی"
+  },
+  {
+   "scene": 7,
+   "script": "ابزار",
+   "heard": "عبزار"
+  },
+  {
+   "scene": 7,
+   "script": "کند",
+   "heard": "کنند"
+  },
+  {
+   "scene": 7,
+   "script": "تازه ای",
+   "heard": "تازیی"
+  },
+  {
+   "scene": 8,
+   "script": "پنجم",
+   "heard": "هنجم"
+  },
+  {
+   "scene": 8,
+   "script": "بگوییم",
+   "heard": "بگویم"
+  },
+  {
+   "scene": 8,
+   "script": "تحقیق",
+   "heard": "تخته"
+  },
+  {
+   "scene": 8,
+   "script": "است",
+   "heard": "هست"
+  },
+  {
+   "scene": 8,
+   "script": "این است",
+   "heard": "اینست"
+  },
+  {
+   "scene": 8,
+   "script": "بشماریم مقاله",
+   "heard": "به شماریم مخالح"
+  },
+  {
+   "scene": 8,
+   "script": "برده اند",
+   "heard": "بردند"
+  },
+  {
+   "scene": 8,
+   "script": "هایش",
+   "heard": "های اش"
+  },
+  {
+   "scene": 8,
+   "script": "راه های",
+   "heard": "راهای"
+  },
+  {
+   "scene": 8,
+   "script": "تری است",
+   "heard": "تریست"
+  },
+  {
+   "scene": 8,
+   "script": "دیده",
+   "heard": "گیتی"
+  },
+  {
+   "scene": 9,
+   "script": "یک",
+   "heard": "ایک"
+  },
+  {
+   "scene": 9,
+   "script": "یعنی",
+   "heard": "گعنی"
+  },
+  {
+   "scene": 9,
+   "script": "آن داده",
+   "heard": "آنداد"
+  },
+  {
+   "scene": 9,
+   "script": "و",
+   "heard": "به"
+  },
+  {
+   "scene": 9,
+   "script": "خوردگی هایش را",
+   "heard": "خردگی های شران"
+  },
+  {
+   "scene": 9,
+   "script": "داشته",
+   "heard": "داشت"
+  },
+  {
+   "scene": 9,
+   "script": "غذا",
+   "heard": "قذا"
+  },
+  {
+   "scene": 10,
+   "script": "اس",
+   "heard": "اسه"
+  },
+  {
+   "scene": 10,
+   "script": "اس جایی",
+   "heard": "است جای"
+  },
+  {
+   "scene": 10,
+   "script": "سعی",
+   "heard": "سایم"
+  },
+  {
+   "scene": 10,
+   "script": "کند",
+   "heard": "کنند"
+  },
+  {
+   "scene": 10,
+   "script": "متن",
+   "heard": "مطن"
+  },
+  {
+   "scene": 10,
+   "script": "یعنی نرم افزاری",
+   "heard": "گعنی نرمفزاری"
+  },
+  {
+   "scene": 10,
+   "script": "درونش",
+   "heard": "در اونش"
+  },
+  {
+   "scene": 10,
+   "script": "نرم افزار",
+   "heard": "نرمفزار"
+  },
+  {
+   "scene": 10,
+   "script": "ابزاری",
+   "heard": "عبزاری"
+  },
+  {
+   "scene": 10,
+   "script": "نسخه",
+   "heard": "ی نزقه"
+  },
+  {
+   "scene": 10,
+   "script": "متن",
+   "heard": "مطن"
+  },
+  {
+   "scene": 10,
+   "script": "تغییر",
+   "heard": "ترهیر"
+  },
+  {
+   "scene": 10,
+   "script": "ابزار گیت",
+   "heard": "عبزار گید"
+  },
+  {
+   "scene": 10,
+   "script": "اس",
+   "heard": "اسه"
+  },
+  {
+   "scene": 10,
+   "script": "اس",
+   "heard": "اسه"
+  },
+  {
+   "scene": 10,
+   "script": "صفحه",
+   "heard": "صفه"
+  },
+  {
+   "scene": 10,
+   "script": "تصمیم",
+   "heard": "تسمیم"
+  },
+  {
+   "scene": 10,
+   "script": "تواند",
+   "heard": "تباند"
+  },
+  {
+   "scene": 10,
+   "script": "است",
+   "heard": "هست"
+  },
+  {
+   "scene": 10,
+   "script": "متن",
+   "heard": "مطن"
+  },
+  {
+   "scene": 10,
+   "script": "دو بار",
+   "heard": "دوباره"
+  },
+  {
+   "scene": 10,
+   "script": "بار",
+   "heard": "باره"
+  },
+  {
+   "scene": 11,
+   "script": "خب شما",
+   "heard": "خود شو ها"
+  },
+  {
+   "scene": 11,
+   "script": "می توانید",
+   "heard": "میتبانید"
+  },
+  {
+   "scene": 11,
+   "script": "بخوانید رایگان",
+   "heard": "بخانید ڈرایگان"
+  },
+  {
+   "scene": 11,
+   "script": "بگویید",
+   "heard": "بگوید"
+  },
+  {
+   "scene": 11,
+   "script": "است تغییری",
+   "heard": "هست ترهیری"
+  },
+  {
+   "scene": 11,
+   "script": "صفحه",
+   "heard": "صفه"
+  },
+  {
+   "scene": 11,
+   "script": "سایت است",
+   "heard": "ساید هست"
+  },
+  {
+   "scene": 11,
+   "script": "نکته",
+   "heard": "نکت"
+  },
+  {
+   "scene": 11,
+   "script": "بگوییم او اس او",
+   "heard": "بگویم oso"
+  },
+  {
+   "scene": 11,
+   "script": "آغاز راه است",
+   "heard": "آهاز را هست"
+  },
+  {
+   "scene": 11,
+   "script": "هوش",
+   "heard": "حوش"
+  },
+  {
+   "scene": 11,
+   "script": "نوشتن",
+   "heard": "نرشتن"
+  },
+  {
+   "scene": 11,
+   "script": "سایت فعلا",
+   "heard": "صاید فدن"
+  },
+  {
+   "scene": 11,
+   "script": "و",
+   "heard": "به"
+  },
+  {
+   "scene": 11,
+   "script": "صفحه",
+   "heard": "صفه"
+  },
+  {
+   "scene": 11,
+   "script": "نویس هوش مصنوعی",
+   "heard": "نمیس حوش مسنوعی"
+  },
+  {
+   "scene": 11,
+   "script": "صفحه نوشته",
+   "heard": "صفه نوشت"
+  }
+ ],
+ "video_seconds": 313.0,
+ "words": 705
+}
