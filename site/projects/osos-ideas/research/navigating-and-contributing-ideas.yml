@@ -1,0 +1,147 @@
+# Topic file of the knowledge tree (format: site/projects/knowledge-tree-education-open-science/tree.yml, section "model").
+# Research for docs/UX-DESIGN.md and docs/SYSTEM-DESIGN.md (2026-12-12). `used_in_design` is an extra field: what the design took and rejected.
+id: navigating-and-contributing-ideas
+title: 'Many ideas, one person, one product: how other platforms make them easy to find and to add to'
+from_project: osos-ideas
+field: design
+broader:
+- design
+- participation
+grounds:
+- osos/I-010
+- osos/I-013
+- osos/I-038
+summary: Platforms with many ideas show the links around one item, give each subject one entry page, and give an idea a public path with named
+  states from first talk to a written decision that stays on record.
+made_by: 'AI: claude-fable-5-2'
+date: '2026-12-12'
+review:
+  layman: ai_draft
+  expert: checked_against_sources_by_ai
+reviewed_by_person: null
+layman: 'Some tools hold thousands of notes or ideas. The ones people can use do three things.
+
+  They show one note with the notes linked to it, in both directions, not a picture of everything.
+
+  They give each subject one front page that leads readers in and invites them to help.
+
+  They give a new idea a clear road: talk about it first, then write it down as a proposal, then someone decides and says why.
+
+  An idea that is turned down stays visible with the reason, so nobody has to ask again.
+
+  '
+expert: 'Obsidian separates a global graph of all notes from a local graph that shows only the notes connected to the active note, with a depth
+  control, colour groups and filters; backlinks list every note that links to the active one, beside it or at its foot. Wikipedia portals
+  are "Main Pages" for a subject: meant for readers, while encouraging them to become editors, and supplemental to articles. Two long-running
+  proposal processes share one shape. Rust asks for discussion before a pull request, then a ten-day final comment period with a stated
+  disposition (merge, close or postpone); acceptance says nothing about priority, and every accepted RFC has an issue that tracks the work.
+  Python asks authors to vet an idea in public first, names nine statuses, keeps rejected proposals as a record and requires a section of
+  rejected ideas with reasons. Decidim gives each proposal an official answer with a status (not answered, evaluating, accepted, rejected)
+  and an explanation, and a vote threshold. GitHub Discussions separates open talk in categories (questions with a marked answer, polls,
+  announcements) from tracked work. The GOV.UK Design System asks people to look for an existing discussion and upvote it before opening
+  a new one, to bring evidence of user needs, and not to design or code first.
+
+  '
+claims:
+- id: C1
+  text: Obsidian's local graph shows only the notes connected to the active note, with a depth setting; the global graph shows all notes. Both can
+    colour groups of notes and hide notes with no links.
+  effect: None stated in what was read.
+  sources:
+  - ref: Obsidian Help. Graph view. https://obsidian.md/help/plugins/graph
+    verdict: confirmed
+    read: the help page, fetched 2026-12-12 through a tool that returns quoted extracts, not the raw page
+- id: C2
+  text: A backlink is a link from another note to the active note. Obsidian lists linked mentions and unlinked mentions of the active note in a
+    side tab or at the foot of the note.
+  effect: None stated in what was read.
+  sources:
+  - ref: Obsidian Help. Backlinks. https://obsidian.md/help/plugins/backlinks
+    verdict: confirmed
+    read: the help page, fetched 2026-12-12 through a tool that returns quoted extracts
+- id: C3
+  text: Wikipedia portals are pages meant to serve as "Main Pages" for a topic. They are meant primarily for readers while encouraging them to
+    become editors, are supplemental to the encyclopedia, and may be tied to one or more WikiProjects.
+  effect: None stated in what was read.
+  sources:
+  - ref: Wikipedia. Wikipedia:Portal. https://en.wikipedia.org/wiki/Wikipedia:Portal
+    verdict: confirmed
+    read: the project page, fetched 2026-12-12 through a tool that returns quoted extracts
+- id: C4
+  text: In the Rust RFC process an idea is discussed before a pull request; a team member then proposes a final comment period of ten calendar
+    days with a disposition (merge, close or postpone). An accepted RFC says nothing about the priority of the work, and every accepted RFC
+    has an issue that tracks its implementation.
+  effect: None stated in what was read.
+  sources:
+  - ref: Rust RFCs. README. https://raw.githubusercontent.com/rust-lang/rfcs/master/README.md
+    verdict: confirmed
+    read: the README, fetched 2026-12-12 through a tool that returns quoted extracts
+- id: C5
+  text: 'PEP 1 advises vetting an idea in public (the Ideas category of the Python forum) before writing a PEP, names nine statuses (Draft, Active,
+    Accepted, Provisional, Deferred, Rejected, Withdrawn, Final, Superseded), keeps rejected PEPs as a record, requires a "Rejected Ideas"
+    section with reasons, and gives the final say to the Steering Council.'
+  effect: None stated in what was read.
+  sources:
+  - ref: Python. PEP 1, PEP Purpose and Guidelines. https://peps.python.org/pep-0001/
+    verdict: confirmed
+    read: the PEP, fetched 2026-12-12 through a tool that returns quoted extracts
+- id: C6
+  text: 'In Decidim, administrators or valuators answer a proposal with a status (default: not answered, evaluating, accepted, rejected) and an
+    explanation; an answered proposal can no longer be edited; a threshold sets how many votes a proposal needs to count as accepted; an
+    accepted answer can carry a cost.'
+  effect: None stated in what was read.
+  sources:
+  - ref: Decidim documentation. Proposals. https://docs.decidim.org/en/develop/admin/components/proposals.html
+    verdict: confirmed
+    read: the admin page, fetched 2026-12-12 through a tool that returns quoted extracts
+  - ref: Decidim documentation. Proposal answers. https://docs.decidim.org/en/develop/admin/components/proposals/answers.html
+    verdict: adjusted
+    read: the admin page, fetched 2026-12-12; one table of the page came back garbled
+    corrected: The page does not say in so many words that the explanation is public; it is published with the answer.
+- id: C7
+  text: GitHub Discussions are for questions, information, announcements and conversation, in categories; an answer can be marked in a question
+    category, polls gauge opinion, and an open-ended issue can be converted into a discussion.
+  effect: None stated in what was read.
+  sources:
+  - ref: GitHub Docs. About discussions. https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions
+    verdict: confirmed
+    read: the docs page, fetched 2026-12-12 through a tool that returns quoted extracts
+- id: C8
+  text: The GOV.UK Design System asks a proposer to check first whether the idea is already discussed and to upvote it instead of opening a new
+    one, to show evidence of user needs, and not to design or code yet; the community sets priorities once a year.
+  effect: None stated in what was read.
+  sources:
+  - ref: GOV.UK Design System. Propose a component or pattern. https://design-system.service.gov.uk/community/propose-a-component-or-pattern/
+    verdict: confirmed
+    read: the community page, fetched 2026-12-12 through a tool that returns quoted extracts
+limits:
+- These are descriptions of how eight tools and processes work, written by their makers. None is a study that measured whether people find
+  ideas faster or contribute more. The design below is an argument from practice, not from evidence of effect.
+- Every page was read through a tool that returns extracts chosen by a small AI model; a quote can be cut short. No page was read in full.
+- All examples are in English and none was looked at on a phone.
+disputes: []
+not_checked:
+- ref: Roam Research (block references, bidirectional links)
+  why: no page was fetched; nothing is claimed about it
+- ref: Canny. Post statuses. https://help.canny.io/en/articles/673567-statuses
+  why: the page returned 404; nothing is claimed about Canny
+- ref: Fider. https://github.com/getfider/fider
+  why: only the README was read ("a feedback portal for feature requests and suggestions"); votes and statuses were not on the pages read
+- ref: Decidim. The step of the proposal wizard that compares with similar proposals; collaborative drafts
+  why: not on the pages read
+- ref: GitHub Docs. Creating an issue from a discussion
+  why: the page returned 404
+used_in_design:
+  taken:
+  - 'The record page lists links in both directions, grouped by the kind of link, and the picture never goes past one record and its neighbours (C1, C2).'
+  - 'One front page per subject: a person''s profile for the person, "OSOS itself" for the platform, each meant for readers and ending in a way to add (C3).'
+  - 'One road for an idea: talk, written proposal, last call with a date, decision with reasons; the states are named on the card (C4, C5, C6).'
+  - 'A declined or postponed proposal stays on record with its reasons, and a proposal lists what was considered and not chosen (C5).'
+  - 'Accepted is not built: an accepted proposal gets a feature or a project that tracks the work, and the card keeps the two apart (C4).'
+  - 'Before a new idea is sent, the form shows ideas with similar words and offers "add your voice to this one" (C8).'
+  - 'Talk and tracked work are kept apart: a comment is not a proposal, and one tap turns an idea into the start of a proposal (C7).'
+  rejected:
+  - 'A global graph of all records as a way in (C1 names it, the author rejected it twice, and the earlier topic browsing-connected-ideas argues against it).'
+  - 'Vote thresholds that accept a proposal by count (C6): with fewer than three real people a count means nothing and can be gamed by one person with several browsers.'
+  - 'Nine statuses (C5): too many words for a phone card. Six are kept.'
+  - 'A yearly priority round (C8): OSOS has no community yet to hold one.'
