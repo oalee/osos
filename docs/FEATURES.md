@@ -2,6 +2,14 @@
 
 By claude-fable-5-2 (AI), product lead, 2026-12-11. Not reviewed by a person. Asked by the author: "where can I start the project in the platform? ... that is a feature of the platform: make feature lists, user flows, user stories."
 
+**Superseded as the source (2026-12-11, later the same day).** The features, roles, stories and flows below now live as data, and the data is what the platform shows:
+- `site/map/features.yml`: the 42 features of section 1 as F-001 to F-042 (same numbers), the roles of section 2, and 10 features that research on similar platforms showed are missing (F-043 to F-052).
+- `site/map/stories.yml`: the 15 stories of section 3 as U-001 to U-015 and the flows of section 4 as FL-001 to FL-004, plus stories and flows for the three personas and the seven infrastructures.
+- `site/map/infrastructures.yml`: the seven infrastructures each feature belongs to. Research: `site/projects/osos/research/*.yml`.
+- `python3 tools/check_views_data.py` fails on any dangling link; `--mint feature|story|flow` gives the next id.
+
+Change the data files, not this page. This page stays as the record of the first map and for its reasoning (sections 4c and 5). Where the two differ, the data is right: on the cross-check F6 moved from IDEA to PLANNED (two projects with planned deliverables now exist) and the tools of F12 are now committed.
+
 **Read this first.**
 - This is a map of what exists and what does not. It orders nothing and builds nothing. The freeze in `CRITIQUE-2026-12-11.md` §6 stands; frozen items are marked ❄.
 - It breaks one line of that freeze ("new plan documents"). The author asked for it; it adds no plan, only a status of the existing ones.
