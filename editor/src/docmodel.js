@@ -10,6 +10,24 @@ export function splitFront(text) {
   return m ? { front: m[0], body: text.slice(m[0].length) } : { front: '', body: text };
 }
 
+/** The Markdown serialiser escapes [ ] _ * ~ in text. Pandoc citations ([@key], [@a; @b], [-@key], @key) must come back as written,
+ *  or the paper changes (and a reviewer's save is refused). Undo the escapes inside citations only. */
+const KEY = String.raw`@(?=\w)(?:[\w]|[:.#$%&+?<>~/-](?=\w)|\\[_*~])*`;
+const unesc = (x) => x.replace(/\\([_*~\[\]])/g, '$1');
+export function unescapeCitations(s) {
+  if (!s.includes('\\')) return s;
+  let out = '', i = 0, m;
+  const open = /\\\[(?=-?@)/g;
+  while ((m = open.exec(s))) {
+    const close = s.indexOf('\\]', open.lastIndex);
+    if (close < 0 || /\n/.test(s.slice(open.lastIndex, close)) || close - open.lastIndex > 400) continue;
+    out += s.slice(i, m.index) + '[' + unesc(s.slice(open.lastIndex, close)) + ']';
+    i = open.lastIndex = close + 2;
+  }
+  out += s.slice(i);
+  return out.replace(new RegExp('(?<![\\w\\\\])' + KEY, 'g'), unesc);
+}
+
 const encAttr = (s) => encodeURIComponent(s);
 const INLINE = /(`+)[^`]*?\1(?!`)|\{[A-Za-z0-9:_.-]+\}(`+)[^`\n]+?\2(?!`)|\[\]\((?:<[^>\n]*>|[^)\s]*)\)|(?<![\\$])\$(?!\$)[^$\n]*[^$\s\\\n]\$(?!\d)|\[\^[^\]\s]+\]|\\\([^\n]*?\\\)/g;
 

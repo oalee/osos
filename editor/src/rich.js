@@ -9,7 +9,7 @@ import TableHeader from '@tiptap/extension-table-header';
 import TableCell from '@tiptap/extension-table-cell';
 import { Markdown } from 'tiptap-markdown';
 import { Plugin, TextSelection } from '@tiptap/pm/state';
-import { splitFront, protect, expand, splitBlocks, reconcile, joinPieces } from './docmodel.js';
+import { splitFront, protect, expand, splitBlocks, reconcile, joinPieces, unescapeCitations } from './docmodel.js';
 import { COMMENT_SEP, cleanComment, ID_RE, newId } from './critic.js';
 const idsOf = (t) => (t || '').split(COMMENT_SEP).filter((x) => ID_RE.test(x));
 import { renderRaw, sanitize, setLabels } from './render.js';
@@ -176,7 +176,7 @@ export function createRich(el, { onChange, onSelect, reviewer = () => false }) {
   const blockStrings = () => {
     const doc = editor.state.doc, out = [];
     doc.forEach((child) => out.push(
-      serializer().serialize(editor.schema.topNodeType.create(null, child)).replace(/\s+$/, '')
+      unescapeCitations(serializer().serialize(editor.schema.topNodeType.create(null, child)).replace(/\s+$/, ''))
         .replace(/\{--((?:(?!--\}).)*)--\}\{\+\+((?:(?!\+\+\}).)*)\+\+\}/gs, '{~~$1~>$2~~}')));
     return out;
   };

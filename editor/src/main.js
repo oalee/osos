@@ -298,7 +298,13 @@ async function sendDraft(text) {
       if (!t2) return toast('The text moved. Select it again.', 'warn');
       source.silent = false; source.replace(t2, source.view.state.selection.main.head);
     }
+    S.refused = false;
     await flushSave();
+    if (S.refused) {   // the server did not take the text with the mark: say so, and take the mark out again
+      removeMark(d.id); S.dirty = false;
+      status('Not sent: the server refused the change. Your comment was not saved.');
+      return;
+    }
     await act({ action: 'new', tid: d.id, quote: d.quote, before: d.before, after: d.after, text });
     await act({ action: 'flush' });
     status('Comment sent');
@@ -989,6 +995,7 @@ async function start() {
   const target = S.files.some((f) => f.id === h) ? h : (S.me.start && S.files.some((f) => f.id === S.me.start) ? S.me.start : null);
   if (target) openFile(target);
   else if (S.reviewer && S.files.length === 1) openFile(S.files[0].id);
+  else document.body.classList.remove('nofiles');   // no file to open: on a phone show the list instead of an empty page
 }
 start().catch((e) => toast(e.message, 'err'));
 document.addEventListener('selectionchange', cursorTick);
