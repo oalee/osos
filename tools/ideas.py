@@ -570,9 +570,25 @@ class Graph:
                 "kinds": [{k: v for k, v in x.items() if k != "from"} for x in self.kinds],
                 "relations": [{k: r.get(k) for k in ("type", "out", "in", "tone")} for r in self.rels], "any_link": any_,
                 "stages": stages, "track": self.cfg.get("track") or [], "views": self.cfg.get("views") or [], "home": self.cfg.get("home"),
-                "filters": self.cfg.get("filters") or [], "open_writing": bool(ow.get("live" if self.live else "preview")),
+                "filters": self.cfg.get("filters") or [], "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
+                "group_rule": self.cfg.get("group_rule") or {}, "threads": self.cfg.get("threads") or {}, "ladder": self.cfg.get("ladder") or [], "open_writing": bool(ow.get("live" if self.live else "preview")),
                 "git": self.git(g), "nodes": list(self.nodes.values()), "edges": [list(e) for e in self.edges],
                 "personas": [{k: p.get(k) for k in ("id", "label", "level", "language", "surfaces", "may")} for p in personas]}
+
+
+def fold_people(data, api):
+    """the facts of api/people.json (written by tools/people.py before this tool) go into the person record: one profile, not two"""
+    try:
+        src = {p["id"]: p for p in json.load(open(os.path.join(api, "people.json"), encoding="utf-8")).get("people", [])}
+    except (OSError, ValueError):
+        return
+    for n in data["nodes"]:
+        if n["kind"] != "person" or not n.get("file"):
+            continue
+        p = src.get(os.path.basename(n["file"])[:-4])
+        if p:
+            n["work"] = [{"title": x.get("title"), "home": x.get("home"), "costs": x.get("costs") if p.get("finances") else None, "commits": x.get("commits"),
+                          "hours": x.get("hours_estimate")} for x in p.get("projects") or []]
 
 
 def main(argv):
@@ -595,6 +611,7 @@ def main(argv):
         return
     api = os.path.join(dist, "api")
     os.makedirs(api, exist_ok=True)
+    fold_people(data, api)
     json.dump(data, open(os.path.join(api, "graph-views.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("ideas: wrote %s/graph-views.json: %s" % (api, summary))
 

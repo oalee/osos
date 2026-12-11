@@ -94,6 +94,36 @@ views:
   - {id: knowledge, title: "Knowledge tree", sentence: "What is known, from the trunk to the newest branch, with sources.", kinds: [research, topic], visual: tree, root: science}
 home: people            # the view the Ideas tab opens
 
+# The profile page (docs/UX-DESIGN.md section 3): sections drawn top to bottom, each a list of tiles (one group each). `group_by`: area | theme | kind;
+# `route` is the word in the address of a group (#/people/<person>/<route>/<group>). `parts` replaces the three-part bar for a section.
+# `counts` is the line under a person's name: the words are in the singular and the plural.
+profile:
+  counts:
+    - {kind: idea, one: idea, many: ideas}
+    - {kind: request, one: ask, many: asks}
+    - {kind: question, one: question, many: questions}
+    - {kind: exploration, one: thing tried, many: things tried}
+    - {kind: decision, one: decision, many: decisions}
+    - {kind: problem, one: problem, many: problems}
+  sections:
+    - {id: lead, type: lead, title: "Put first"}
+    - {id: area, type: groups, title: "Ideas by area", kinds: [idea], group_by: area, route: area}
+    - {id: theme, type: groups, title: "Asked of the platform", kinds: [request], group_by: theme, route: theme,
+       parts: [{label: Met, stages: [met]}, {label: "Partly or built differently", stages: [partly, built-differently]}, {label: "Not yet", stages: [not-yet]}]}
+    - {id: kind, type: groups, title: "Also raised", kinds: [question, exploration, decision, problem], group_by: kind, route: kind, compact: true}
+    - {id: work, type: work, title: Work}
+# The three-part bar of a tile: which stages count as which part (widths by count; a part with records is at least 8 px wide).
+stage_parts:
+  - {label: Built, stages: [built, solved, met]}
+  - {label: "Under way or decided", stages: [underway, decided, planned, partly, built-differently]}
+  - {label: "Proposed or open", stages: [proposed, open, not-yet]}
+# The group rule (docs/UX-DESIGN.md section 2): a group shows every record up to `limit`; above it, the records are split by the next of these facets.
+group_rule: {limit: 24, then: [area, infrastructure, stage, year]}
+# Thread order in a group: a record sits under the record it came from or needs. `parent` says which end of the link is the record above: `from` or `to`.
+threads:
+  depth: 3
+  links: [{type: led-to, label: "Came from", parent: from}, {type: depends-on, label: Needs, parent: to}]
+
 # "Show only what is connected to …": the kinds a reader may filter by, and how many links away still counts.
 filters:
   - {kind: person, label: "A person", depth: 1}

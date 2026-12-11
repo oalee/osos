@@ -1,0 +1,163 @@
+import { useEffect, useState } from "preact/hooks";
+import { href } from "./router";
+
+// What every screen of the Explorer shares: the record graph (api/graph-views.json), its types, and the small parts drawn the same way everywhere.
+// One graph of typed records, seen through views (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8). Reads /api/graph-views.json (tools/ideas.py).
+// Every screen is the same picture: one thing in the middle, at most nine things around it, tap to move on. Nothing here names a record, a kind,
+// a view or a person: kinds, link words, stages, views and filters all come from the file.
+export interface N {
+  id: string; kind: string; title: string; sentence: string; stage?: string; area?: string; by?: string; why?: string[];
+  history?: { date: string; text: string }[]; url?: string; try_url?: string; file?: string; repo?: string; lead?: string[]; author?: boolean; vision?: string; state?: string;
+  claims?: { text: string; limits?: string; sources: { ref: string; verdict: string }[] }[]; layman?: string[]; expert?: string[]; limits?: string[];
+  moments?: { text: string; status: string; how: string }[]; content?: string; planned?: boolean; group?: string; accept?: string; made_from?: string[];
+  steps?: { does?: string; sees?: string; works?: string; breaks?: string }[]; comments?: { by: string; date: string; text: string }[]; note?: string; review?: string; guest?: boolean; theme?: string; work?: { title: string; home?: string; costs?: string | null; commits?: number; hours?: number }[];
+}
+export interface Kind { id: string; label: string; plural: string; hue: number; mark: string }
+export interface Rel { type: string; out: string; in: string; tone: string }
+export interface ViewDef { id: string; title: string; sentence: string; kinds?: string[]; area?: string; group_by?: string; visual?: string; root?: string }
+export interface GV {
+  kinds: Kind[]; relations: Rel[]; any_link: { out: string; in: string; tone: string }; stages: { id: string; label: string }[]; track: string[];
+  views: ViewDef[]; home: string; profile: Profile; stage_parts: Part[]; group_rule: { limit: number; then: string[] }; threads: { depth: number; links: { type: string; label: string; parent: string }[] }; ladder: Rung[]; filters: { kind: string; label: string; depth: number }[]; open_writing: boolean; git: { base: string; repo: string } | null; nodes: N[]; edges: [string, string, string][];
+}
+export interface Part { label: string; stages: string[] }
+export interface Section { id: string; type: string; title: string; kinds?: string[]; group_by?: string; route?: string; compact?: boolean; parts?: Part[] }
+export interface Profile { counts: { kind: string; one: string; many: string }[]; sections: Section[] }
+export interface Rung { id: string; title: string; question: string; kinds: string[]; group_by?: string; only?: string; route?: string }
+export interface Nb { id: string; type: string; out: boolean }
+export interface G extends GV { by: Map<string, N>; adj: Map<string, Nb[]>; kind: Map<string, Kind>; rel: Map<string, Rel>; relOrder: Map<string, number>; stage: Map<string, string> }
+export interface Invite { pseudonym: string; question?: { text?: string } }
+export interface Item { key: string; to: string; title: string; kind?: string; rel?: string; tone?: string; chip?: string; dashed?: boolean; sub?: string }      // no counts on a card: a card says what a thing is, not how many
+export const RING = 8;               // things around the centre; a ninth place is "More"
+export const QUIET = new Set(["in-area", "about", "by"]);
+export const HUBBED = new Set(["in-area", "by"]);       // said in the centre card, so not drawn again around it   // links that are said in the centre or last, never first
+export const KEY = "osos.chipin";
+
+let cache: Promise<G | null> | null = null;
+export function loadViews(): Promise<G | null> {
+  return cache ?? (cache = fetch("/api/graph-views.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d: GV | null) => {
+    if (!d) return null;
+    const by = new Map(d.nodes.map((n) => [n.id, n] as [string, N])), adj = new Map<string, Nb[]>();
+    for (const [a, t, b] of d.edges) {
+      if (!by.has(a) || !by.has(b)) continue;
+      (adj.get(a) ?? adj.set(a, []).get(a)!).push({ id: b, type: t, out: true });
+      (adj.get(b) ?? adj.set(b, []).get(b)!).push({ id: a, type: t, out: false });
+    }
+    return { ...d, by, adj, kind: new Map(d.kinds.map((k) => [k.id, k] as [string, Kind])), rel: new Map(d.relations.map((r) => [r.type, r] as [string, Rel])),
+      relOrder: new Map(d.relations.map((r, i) => [r.type, i] as [string, number])), stage: new Map(d.stages.map((s) => [s.id, s.label] as [string, string])) };
+  }).catch(() => null));
+}
+
+export function useInvite(): Invite | null {
+  const [inv, setInv] = useState<Invite | null>(null);
+  useEffect(() => {
+    let tok = "";
+    try {
+      const m = /[?&]i=([A-Za-z0-9_-]{16,80})/.exec(location.search);
+      if (m) { tok = m[1]; sessionStorage.setItem(KEY, tok); history.replaceState(null, "", location.pathname + location.hash); }
+      else tok = sessionStorage.getItem(KEY) || "";
+    } catch { /* no storage: read without the greeting */ }
+    if (!tok) return;
+    fetch("/say?invite=" + encodeURIComponent(tok), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.invite) setInv(j.invite); }).catch(() => {});
+  }, []);
+  return inv;
+}
+
+export function useWide(): boolean {
+  const q = "(min-width: 900px)";
+  const [w, setW] = useState(() => window.matchMedia(q).matches);
+  useEffect(() => { const m = window.matchMedia(q), f = () => setW(m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
+  return w;
+}
+
+// ---- marks and chips ----
+export function Mark({ g, kind, dashed, big }: { g: G; kind?: string; dashed?: boolean; big?: boolean }) {
+  const k = kind ? g.kind.get(kind) : undefined;
+  return <span class={"mark" + (dashed ? " dashed" : "") + (big ? " big" : "")} style={{ "--h": String(k?.hue ?? 210) }} aria-hidden="true">{k?.mark ?? "·"}</span>;
+}
+
+export function Track({ g, n }: { g: G; n: N }) {
+  if (!n.stage) return null;
+  const i = g.track.indexOf(n.stage), label = g.stage.get(n.stage) ?? n.stage;
+  if (i < 0) return <p class="stnow"><span class={"pill st-" + n.stage}>{label}</span></p>;
+  return (
+    <ol class="track" aria-label={"Where it stands: " + label}>
+      {g.track.map((s, j) => <li class={j < i ? "done" : j === i ? "now" : ""} aria-current={j === i ? "step" : undefined}><span>{g.stage.get(s) ?? s}</span></li>)}
+    </ol>
+  );
+}
+
+// ---- what is around a record, in the order of a trail ----
+export function neighbours(g: G, id: string): (Nb & { n: N; label: string; tone: string })[] {
+  const seen = new Set<string>(), out: (Nb & { n: N; label: string; tone: string })[] = [];
+  const rows = (g.adj.get(id) ?? []).slice().sort((a, b) => (g.relOrder.get(a.type) ?? 99) - (g.relOrder.get(b.type) ?? 99));
+  for (const nb of rows) {
+    const n = g.by.get(nb.id);
+    if (!n || seen.has(nb.id) || nb.type === "by") continue;
+    seen.add(nb.id);
+    const r = g.rel.get(nb.type) ?? { ...g.any_link, type: nb.type };
+    out.push({ ...nb, n, label: nb.out ? r.out : r.in, tone: r.tone });
+  }
+  return out;
+}
+
+// ---- one way to say where a thing is, and one way to group things (docs/UX-DESIGN.md sections 2 and 3) ----
+export const step = (via: string[], here: string) => [...via.filter((s) => s !== here), here].slice(-6).join(",");
+export const toRec = (n: N, via: string[], here: string) => href(n.kind === "person" ? "/people/" + n.id.slice(7) : "/r/" + n.id, { via: step(via, here) });
+export const slugOf = (id: string) => id.slice(id.indexOf("/") + 1);
+export const recDate = (n: N) => (n.history ?? []).reduce((a, h) => (h.date && (!a || h.date < a) ? h.date : a), "");
+
+export interface Group { key: string; title: string; sentence: string; recs: N[] }
+const FIXED = new Set(["area", "theme", "kind", "stage", "year"]);
+// Records in groups. area, theme, kind, stage and year read a field; any other word is a kind of record, and a record goes into each group of that kind it is linked to.
+export function groupRecords(g: G, by: string, recs: N[], kindOrder: string[] = []): Group[] {
+  const m = new Map<string, N[]>(), put = (k: string, n: N) => { (m.get(k) ?? m.set(k, []).get(k)!).push(n); };
+  for (const n of recs) {
+    if (by === "area") put(n.area ?? "-", n);
+    else if (by === "theme") put(n.theme ?? "-", n);
+    else if (by === "kind") put(n.kind, n);
+    else if (by === "stage") put(n.stage ?? "-", n);
+    else if (by === "year") put(recDate(n).slice(0, 4) || "-", n);
+    else {
+      const hit = (g.adj.get(n.id) ?? []).filter((x) => g.by.get(x.id)?.kind === by && x.type !== "by").map((x) => x.id);
+      if (hit.length) new Set(hit).forEach((h) => put(h, n)); else put("-", n);
+    }
+  }
+  const title = (k: string) => by === "area" ? g.by.get("area/" + k)?.title ?? "No area yet" : by === "stage" ? g.stage.get(k) ?? "Not said" : by === "kind" ? g.kind.get(k)?.plural ?? k
+    : by === "year" ? (k === "-" ? "No date" : k) : by === "theme" ? (k === "-" ? "Others" : k) : g.by.get(k)?.title ?? "Others";
+  const sentence = (k: string) => (by === "area" ? g.by.get("area/" + k)?.sentence : !FIXED.has(by) ? g.by.get(k)?.sentence : "") ?? "";
+  const order = by === "stage" ? g.stages.map((s) => s.id) : by === "area" ? g.nodes.filter((n) => n.kind === "area").map((n) => n.id.slice(5)) : by === "kind" ? kindOrder
+    : by === "year" ? [...m.keys()].sort() : !FIXED.has(by) ? g.nodes.filter((n) => n.kind === by).map((n) => n.id) : [];
+  const rank = (k: string) => { const i = order.indexOf(k); return i < 0 ? 999 : i; };
+  return [...m.entries()].sort((a, b) => (order.length ? rank(a[0]) - rank(b[0]) : b[1].length - a[1].length) || a[0].localeCompare(b[0])).map(([key, rs]) => ({ key, title: title(key), sentence: sentence(key), recs: rs }));
+}
+
+export const partOf = (parts: Part[], stage?: string) => parts.findIndex((p) => stage !== undefined && p.stages.includes(stage));
+export function partCounts(parts: Part[], recs: N[]): number[] {
+  const c = parts.map(() => 0);
+  for (const n of recs) { const i = partOf(parts, n.stage); if (i >= 0) c[i]++; }
+  return c;
+}
+
+// a group of the profile or the ladder from its address: the records, the title, the way back
+export interface Where { key: string; title: string; sentence: string; recs: N[]; parts: Part[]; back: { label: string; to: string }[]; by: string; keyOf: Map<string, string>; titleOf: Map<string, string> }
+
+export const personOf = (g: G, slug: string) => g.by.get("person/" + slug);
+export const personRecs = (g: G, p: N, sec: Section) => g.nodes.filter((n) => n.by === p.id && (sec.kinds ?? []).includes(n.kind));
+export const sectionGroups = (g: G, p: N, sec: Section) => groupRecords(g, sec.group_by ?? "kind", personRecs(g, p, sec), sec.kinds);
+export const partsOf = (g: G, sec?: { parts?: Part[] }) => sec?.parts ?? g.stage_parts;
+export const groupTo = (base: string, route: string, key: string) => "/" + base + "/" + route + "/" + encodeURIComponent(key);
+
+export function whereIs(g: G, path: string): Where | null {
+  const [head, slug, route, ...k] = path.split("/");
+  const key = decodeURIComponent(k.join("/"));
+  if (head === "people") {
+    const p = personOf(g, slug), sec = g.profile.sections.find((s) => s.type === "groups" && s.route === route);
+    if (!p || !sec) return null;
+    const groups = sectionGroups(g, p, sec), grp = groups.find((x) => x.key === key);
+    if (!grp) return null;
+    const keyOf = new Map<string, string>(), titleOf = new Map<string, string>();
+    for (const x of groups) { titleOf.set(x.key, x.title); for (const r of x.recs) if (!keyOf.has(r.id)) keyOf.set(r.id, x.key); }
+    return { key: grp.key, title: grp.title, sentence: grp.sentence, recs: grp.recs, parts: partsOf(g, sec), back: [{ label: p.title, to: "/people/" + slug }], by: sec.group_by ?? "kind", keyOf, titleOf };
+  }
+  return null;
+}

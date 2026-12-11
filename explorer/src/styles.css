@@ -509,3 +509,78 @@ details.filters { border: 0; background: none; padding: 0; margin: 0; }
 .ideas.wide .pic.ring .hub { max-height: 68%; }
 .ideas.wide .pic.ring .how3 .hl > span { -webkit-line-clamp: 1; }
 .ideas.wide .s-you { grid-column: 1 / -1; max-width: 44rem; border-top: 1px solid var(--border); padding-top: 0.8rem; margin-top: 0.4rem; }
+
+/* ---- profile, tiles and the group screen (docs/UX-DESIGN.md sections 3 and 4) ---- */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ideas { --t-why: #c2571a; }
+.av { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; flex: none; }
+.av.big { width: 56px; height: 56px; font-size: 1.15rem; }
+.counts { margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.phead { display: flex; gap: 0.9rem; align-items: flex-start; margin: 0.4rem 0 0.4rem; flex-wrap: wrap; }
+.phead > div { flex: 1 1 14rem; min-width: 0; }
+.phead .lead { margin: 0.2rem 0 0; }
+.phead p { margin-bottom: 0.2rem; }
+.psec { margin-top: 1.1rem; }
+.psec > h2 { margin: 0 0 0.45rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 650; }
+.pcards { display: grid; gap: 0.6rem; margin-top: 0.8rem; }
+.pcard { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.8rem; min-height: 64px; padding: 0.7rem 0.9rem; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; color: var(--text); text-decoration: none; box-shadow: var(--shadow); }
+a.pcard:hover, a.pcard:focus-visible { background: var(--accent-soft); }
+.pcard.empty { border-style: dashed; box-shadow: none; background: transparent; }
+.pcard.empty .av { background: transparent; border: 2px dashed var(--muted); }
+.pcard .pn { display: flex; flex-direction: column; flex: 1 1 10rem; min-width: 0; }
+.pcard .counts { flex-basis: 100%; margin: 0; padding-left: calc(44px + 0.8rem); }
+.lead-row { display: flex; gap: 0.6rem; overflow-x: auto; padding: 0.1rem 0 0.5rem; scroll-snap-type: x proximity; margin: 0 -1rem; padding-inline: 1rem; }
+.lead-row li { flex: 0 0 min(15rem, 72%); scroll-snap-align: start; display: flex; }
+.lead-row .card { flex: 1; }
+.card { display: flex; flex-direction: column; gap: 0.3rem; min-height: 44px; padding: 0.55rem 0.7rem; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; color: var(--text); text-decoration: none; }
+.card:hover, .card:focus-visible { background: var(--accent-soft); box-shadow: var(--shadow); }
+.ctt { font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
+.card .chipw { align-self: flex-start; font-size: 0.74rem; color: var(--muted); }
+.tiles { display: grid; gap: 0.6rem; }
+.tile { position: relative; display: flex; flex-direction: column; gap: 0.35rem; padding: 0.7rem 0.85rem 0.65rem; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; color: var(--text); text-decoration: none; box-shadow: var(--shadow); }
+.tile:hover, .tile:focus-visible { background: var(--accent-soft); }
+.tile .th { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
+.tile .tn { font-weight: 700; }
+.tile .tc { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pbar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+.pbar .part { min-width: 8px; background: #7a8494; }
+.part-0 { background: var(--t-made, #2f8f62) !important; }
+.part-1 { background: var(--t-tried, #a07a1c) !important; }
+.part-2 { background: var(--t-related, #2a7fc0) !important; }
+.tile .tw { display: none; position: absolute; left: 0.85rem; right: 0.85rem; top: 2.1rem; z-index: 2; padding: 0.25rem 0.5rem; font-size: 0.78rem; background: var(--text); color: var(--bg); border-radius: 6px; }
+.tile:focus-visible .tw { display: block; }
+.tile .tt { display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.9rem; }
+.tile .ti { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .tm { color: var(--muted); font-size: 0.82rem; }
+.tile .tl { font-size: 0.8rem; color: var(--t-related, #2a7fc0); }
+.tile .tl i { font-style: normal; }
+.tiles.compact { grid-template-columns: 1fr 1fr; }
+.tile.compact { padding: 0.55rem 0.7rem; gap: 0.3rem; min-height: 44px; }
+.tile.compact .tn { font-size: 0.9rem; }
+.work li { display: flex; flex-direction: column; padding: 0.4rem 0; border-top: 1px solid var(--border); }
+.ghead { margin: 0.2rem 0 0.9rem; }
+.ghead .gbar { max-width: 24rem; }
+.threads { display: block; }
+.thread { break-inside: avoid; margin: 0 0 0.9rem; }
+.thread ul { display: flex; flex-direction: column; gap: 0.35rem; }
+.tc { position: relative; }
+.tc.d1 { margin-left: 1.4rem; } .tc.d2 { margin-left: 2.8rem; }
+.tc.child::before { content: ""; position: absolute; left: -0.9rem; top: -0.45rem; bottom: calc(100% - 1.2rem); width: 0.9rem; border-left: 2px solid var(--tone, var(--border)); border-bottom: 2px solid var(--tone, var(--border)); border-radius: 0 0 0 8px; height: 1.65rem; bottom: auto; }
+.tc .tlab { display: block; font-size: 0.72rem; font-weight: 700; color: var(--tone); margin: 0 0 0.1rem 0.2rem; }
+.tc.child .card { border-color: var(--tone, var(--border)); }
+.tc .away { display: block; margin: 0.15rem 0 0 0.3rem; font-size: 0.8rem; color: var(--t-related, #2a7fc0); }
+.pcards, .tiles { padding: 0; }
+.ideas.wide .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ideas.wide .tiles.compact { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ideas.wide .pcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ideas.wide .threads { column-count: 3; column-gap: 1.4rem; }
+.ideas.wide .lead-row { flex-wrap: wrap; overflow: visible; margin: 0; padding-inline: 0; }
+.ideas.wide .lead-row li { flex: 0 0 calc(25% - 0.45rem); }
+.ideas.wide .phead { align-items: center; }
+.tiles { grid-template-columns: minmax(0, 1fr); }
+.tiles.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tile, .pcard, .lead-row { min-width: 0; }
+.pcards { grid-template-columns: minmax(0, 1fr); }
+.tc .away { text-decoration: none; padding: 0.25rem 0; }
+.work a { display: inline-flex; align-items: center; min-height: 44px; }
+.work li { min-height: 44px; justify-content: center; }

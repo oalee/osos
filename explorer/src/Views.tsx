@@ -5,110 +5,38 @@ import type { Route } from "./router";
 import { OpenRow } from "./OpenRow";
 import { StoryLines, Strip, useTalk } from "./Discussion";
 import type { Around } from "./Discussion";
+import { HUBBED, Mark, QUIET, RING, Track, loadViews, neighbours, step, toRec, useInvite, useWide, whereIs } from "./common";
+import type { G, Invite, Item, N, ViewDef } from "./common";
+import { GroupScreen } from "./Group";
+import { People, Profile } from "./Profile";
 
-// One graph of typed records, seen through views (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8). Reads /api/graph-views.json (tools/ideas.py).
-// Every screen is the same picture: one thing in the middle, at most nine things around it, tap to move on. Nothing here names a record, a kind,
-// a view or a person: kinds, link words, stages, views and filters all come from the file.
-export interface N {
-  id: string; kind: string; title: string; sentence: string; stage?: string; area?: string; by?: string; why?: string[];
-  history?: { date: string; text: string }[]; url?: string; try_url?: string; file?: string; repo?: string; lead?: string[]; author?: boolean; vision?: string; state?: string;
-  claims?: { text: string; limits?: string; sources: { ref: string; verdict: string }[] }[]; layman?: string[]; expert?: string[]; limits?: string[];
-  moments?: { text: string; status: string; how: string }[]; content?: string; planned?: boolean; group?: string; accept?: string; made_from?: string[];
-  steps?: { does?: string; sees?: string; works?: string; breaks?: string }[]; comments?: { by: string; date: string; text: string }[]; note?: string; review?: string; guest?: boolean;
-}
-interface Kind { id: string; label: string; plural: string; hue: number; mark: string }
-interface Rel { type: string; out: string; in: string; tone: string }
-interface ViewDef { id: string; title: string; sentence: string; kinds?: string[]; area?: string; group_by?: string; visual?: string; root?: string }
-interface GV {
-  kinds: Kind[]; relations: Rel[]; any_link: { out: string; in: string; tone: string }; stages: { id: string; label: string }[]; track: string[];
-  views: ViewDef[]; home: string; filters: { kind: string; label: string; depth: number }[]; open_writing: boolean; git: { base: string; repo: string } | null; nodes: N[]; edges: [string, string, string][];
-}
-interface Nb { id: string; type: string; out: boolean }
-interface G extends GV { by: Map<string, N>; adj: Map<string, Nb[]>; kind: Map<string, Kind>; rel: Map<string, Rel>; relOrder: Map<string, number>; stage: Map<string, string> }
-interface Invite { pseudonym: string; question?: { text?: string } }
-interface Item { key: string; to: string; title: string; kind?: string; rel?: string; tone?: string; chip?: string; dashed?: boolean; sub?: string }      // no counts on a card: a card says what a thing is, not how many
 
-const RING = 8;               // things around the centre; a ninth place is "More"
-const QUIET = new Set(["in-area", "about", "by"]);
-const HUBBED = new Set(["in-area", "by"]);       // said in the centre card, so not drawn again around it   // links that are said in the centre or last, never first
-const KEY = "osos.chipin";
 
-let cache: Promise<G | null> | null = null;
-export function loadViews(): Promise<G | null> {
-  return cache ?? (cache = fetch("/api/graph-views.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d: GV | null) => {
-    if (!d) return null;
-    const by = new Map(d.nodes.map((n) => [n.id, n] as [string, N])), adj = new Map<string, Nb[]>();
-    for (const [a, t, b] of d.edges) {
-      if (!by.has(a) || !by.has(b)) continue;
-      (adj.get(a) ?? adj.set(a, []).get(a)!).push({ id: b, type: t, out: true });
-      (adj.get(b) ?? adj.set(b, []).get(b)!).push({ id: a, type: t, out: false });
-    }
-    return { ...d, by, adj, kind: new Map(d.kinds.map((k) => [k.id, k] as [string, Kind])), rel: new Map(d.relations.map((r) => [r.type, r] as [string, Rel])),
-      relOrder: new Map(d.relations.map((r, i) => [r.type, i] as [string, number])), stage: new Map(d.stages.map((s) => [s.id, s.label] as [string, string])) };
-  }).catch(() => null));
-}
-
-function useInvite(): Invite | null {
-  const [inv, setInv] = useState<Invite | null>(null);
-  useEffect(() => {
-    let tok = "";
-    try {
-      const m = /[?&]i=([A-Za-z0-9_-]{16,80})/.exec(location.search);
-      if (m) { tok = m[1]; sessionStorage.setItem(KEY, tok); history.replaceState(null, "", location.pathname + location.hash); }
-      else tok = sessionStorage.getItem(KEY) || "";
-    } catch { /* no storage: read without the greeting */ }
-    if (!tok) return;
-    fetch("/say?invite=" + encodeURIComponent(tok), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.invite) setInv(j.invite); }).catch(() => {});
-  }, []);
-  return inv;
-}
-
-function useWide(): boolean {
-  const q = "(min-width: 900px)";
-  const [w, setW] = useState(() => window.matchMedia(q).matches);
-  useEffect(() => { const m = window.matchMedia(q), f = () => setW(m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
-  return w;
-}
 
 // ---- the trail: where you came from, kept in the address ----
 const stopsOf = (r: Route) => (r.params.get("via") || "").split(",").filter(Boolean);
-const routeOf = (stop: string) => (stop.startsWith("v:") ? (stop === "v:" ? "/views" : "/v/" + stop.slice(2)) : stop.startsWith("person/") ? "/people/" + stop.slice(7) : "/r/" + stop);
+const routeOf = (stop: string) => (stop.startsWith("g:") ? "/" + stop.slice(2) : stop.startsWith("v:") ? (stop === "v:" ? "/people" : "/v/" + stop.slice(2)) : stop.startsWith("person/") ? "/people/" + stop.slice(7) : "/r/" + stop);
 function stopName(g: G, stop: string): string {
-  if (stop === "v:") return "All views";
+  if (stop.startsWith("g:")) return whereIs(g, stop.slice(2))?.title ?? "Back";
+  if (stop === "v:") return "People";
   if (stop.startsWith("v:")) { const [v, grp] = stop.slice(2).split("/"); const vd = g.views.find((x) => x.id === v); return grp ? groupTitle(g, vd?.group_by, decodeURIComponent(grp)) : vd?.title ?? v; }
   return g.by.get(stop)?.title ?? stop;
 }
 
 function Trail({ g, via, here }: { g: G; via: string[]; here: string }) {
   const stops = via.filter((s) => s !== here);
-  if (!stops.length && here === "v:") return null;
+  if (!stops.length) return null;
   const shown = stops.slice(-3);
   const off = stops.length - shown.length;
   return (
     <nav class="trail" aria-label="Where you came from">
-      {stops[0] !== "v:" && here !== "v:" && <><a href={href("/views")}>All views</a><i>›</i></>}
       {off > 0 && <><span class="muted">…</span><i>›</i></>}
       {shown.map((s, i) => <><a href={href(routeOf(s), { via: stops.slice(0, off + i).join(",") || null })}>{stopName(g, s)}</a><i>›</i></>)}
     </nav>
   );
 }
 
-// ---- marks and chips ----
-function Mark({ g, kind, dashed, big }: { g: G; kind?: string; dashed?: boolean; big?: boolean }) {
-  const k = kind ? g.kind.get(kind) : undefined;
-  return <span class={"mark" + (dashed ? " dashed" : "") + (big ? " big" : "")} style={{ "--h": String(k?.hue ?? 210) }} aria-hidden="true">{k?.mark ?? "·"}</span>;
-}
 
-function Track({ g, n }: { g: G; n: N }) {
-  if (!n.stage) return null;
-  const i = g.track.indexOf(n.stage), label = g.stage.get(n.stage) ?? n.stage;
-  if (i < 0) return <p class="stnow"><span class={"pill st-" + n.stage}>{label}</span></p>;
-  return (
-    <ol class="track" aria-label={"Where it stands: " + label}>
-      {g.track.map((s, j) => <li class={j < i ? "done" : j === i ? "now" : ""} aria-current={j === i ? "step" : undefined}><span>{g.stage.get(s) ?? s}</span></li>)}
-    </ol>
-  );
-}
 
 // ---- the picture: a centre and what is around it ----
 function Picture({ g, hub, items, wide, tall }: { g: G; hub: ComponentChildren; items: Item[]; wide: boolean; tall?: boolean }) {
@@ -140,19 +68,6 @@ function Picture({ g, hub, items, wide, tall }: { g: G; hub: ComponentChildren; 
   );
 }
 
-// ---- what is around a record, in the order of a trail ----
-function neighbours(g: G, id: string): (Nb & { n: N; label: string; tone: string })[] {
-  const seen = new Set<string>(), out: (Nb & { n: N; label: string; tone: string })[] = [];
-  const rows = (g.adj.get(id) ?? []).slice().sort((a, b) => (g.relOrder.get(a.type) ?? 99) - (g.relOrder.get(b.type) ?? 99));
-  for (const nb of rows) {
-    const n = g.by.get(nb.id);
-    if (!n || seen.has(nb.id) || nb.type === "by") continue;
-    seen.add(nb.id);
-    const r = g.rel.get(nb.type) ?? { ...g.any_link, type: nb.type };
-    out.push({ ...nb, n, label: nb.out ? r.out : r.in, tone: r.tone });
-  }
-  return out;
-}
 const rest = (total: number, pg: number) => { const r = total - (pg + 1) * RING; return r > 1 ? r : 0; };   // a "More" place is never spent on one last thing
 
 function reach(g: G, from: string, depth: number): Set<string> {
@@ -204,7 +119,9 @@ export function Views({ route }: { route: Route }) {
   useEffect(() => {
     if (!g || !(route.path.startsWith("/v/ideas") || route.path.startsWith("/ideas/"))) return;
     const who = g.nodes.find((n) => n.kind === "person" && n.author) ?? g.nodes.find((n) => n.kind === "person");
-    if (who) go("/people/" + who.id.slice(7), {}, true);
+    if (!who) return;
+    const ps = route.path.split("/").filter(Boolean), area = ps[0] === "v" ? ps[2] : ps[1];
+    go("/people/" + who.id.slice(7) + (area && g.by.has("area/" + area) ? "/area/" + area : ""), {}, true);
   }, [g, route.path]);
   if (g === undefined) return <p class="muted pad" role="status">Loading…</p>;
   if (g === null) return <div class="page ideas"><h1>Ideas</h1><p class="lead">The ideas are not published yet.</p></div>;
@@ -216,14 +133,22 @@ export function Views({ route }: { route: Route }) {
   let body;
   if (p.startsWith("/r/")) body = rec(decodeURIComponent(p.slice(3)));
   else if (p.startsWith("/idea/")) body = rec(decodeURIComponent(p.slice(6)));
-  else if (p.startsWith("/people/")) body = rec("person/" + decodeURIComponent(p.slice(8).split("/")[0]));
-  else if (p === "/views") body = <Hub {...ctx} />;
+  else if (p === "/people") body = <People g={g} inv={inv} />;
+  else if (p.startsWith("/people/")) {
+    const parts = p.slice(8).split("/"), who = g.by.get("person/" + decodeURIComponent(parts[0]));
+    const w = parts.length > 2 ? whereIs(g, "people/" + p.slice(8)) : null;
+    if (!who) body = <Missing />;
+    else if (parts.length === 1) body = <Profile g={g} p={who} via={via} inv={inv} />;
+    else if (w) body = <GroupScreen g={g} w={w} via={via} here={"g:" + p.slice(1)} />;
+    else body = <Missing />;
+  }
+  else if (p === "/views") body = <People g={g} inv={inv} />;
   else {
     const parts = p.startsWith("/v/") ? p.slice(3).split("/") : p.startsWith("/ideas/") ? ["ideas", p.slice(7)] : [g.home];
     const v = g.views.find((x) => x.id === parts[0]);
     if (!v) body = <Missing />;
     else if (v.visual === "tree") body = <Tree {...ctx} v={v} at={parts[1] ? decodeURIComponent(parts.slice(1).join("/")) : null} learn={route.params.get("learn")} />;
-    else if (v.visual === "seats") { const who = g.nodes.find((n) => n.kind === "person" && n.author) ?? g.nodes.find((n) => n.kind === "person"); body = who ? <Record {...ctx} n={who} /> : <Missing />; }
+    else if (v.visual === "seats") body = <People g={g} inv={inv} />;
     else body = <ViewScreen {...ctx} v={v} group={parts[1] ? decodeURIComponent(parts.slice(1).join("/")) : null} />;
   }
   return <div class={"page ideas" + (wide ? " wide" : "")}>{body}</div>;
@@ -235,8 +160,6 @@ function Missing() {
   return <><h1>Not found</h1><p class="lead">There is no such page here.</p><a class="btn" href={href("/people")}>Back to the people</a></>;
 }
 
-const step = (via: string[], here: string) => [...via.filter((s) => s !== here), here].slice(-6).join(",");
-const toRec = (n: N, via: string[], here: string) => href(n.kind === "person" ? "/people/" + n.id.slice(7) : "/r/" + n.id, { via: step(via, here) });
 
 function Next({ to, title }: { to?: string; title?: string }) {
   return to && title ? <p class="next"><a class="btn" href={to}>Next: {title}</a></p> : null;
@@ -470,7 +393,6 @@ function Tree({ g, wide, pg, v, at }: Ctx & { v: ViewDef; at: string | null; lea
   return (
     <>
       <nav class="trail" aria-label="The path from the trunk">
-        <a href={href("/views")}>All views</a><i>›</i>
         {path.length > 2 && <><span class="muted">…</span><i>›</i></>}
         {path.slice(-2).map((x) => <><a href={to(x)}>{x.title}</a><i>›</i></>)}
       </nav>
