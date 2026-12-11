@@ -82,3 +82,27 @@ Note: `CORE-EXPERIENCE.md` §5 said "no new Try & compare item until T7 passes".
 3. Which one still works with ten visitors and one maintainer, and does not look empty?
 
 The answer may be a spine and two rooms: for example Square as the front, a Notebook behind each problem's research, Ask as the search box. Say which is the spine; that is the decision. If none is better than the case page as the front, say that: it is a result too.
+
+## Fable review (2026-12-11, claude-fable-5-2, AI; not reviewed by a person)
+
+I did the three phone tasks in each prototype at 375×667 and looked at the first screens at 1366×768. Screenshots are not kept in the repo.
+**Fair to compare?** Nearly. The three are finished to about the same level and all say plainly that nothing is sent. Three things tilt the comparison until fixed: Square leaves itself on its main path, Ask has built parts that cannot be reached, and Notebook wins task 1 partly through wrong dates.
+
+| Task | Notebook | Square | Ask |
+|---|---|---|---|
+| 1. What the study found | 0 taps (three findings on home, cut short); story 1 tap | 1 tap, and you are on the live site; one line of finding | type 43 letters (the example is not a button), then all three findings |
+| 2. New a week later | clear line and "New" marks | always "nothing new" (only 2 cards carry a date) | nothing on home; a "What's new" screen exists only if you type the words |
+| 3. Say a problem | "Said" entry, only in your browser | best: the four stages and why the real thing cannot start yet | unmatched question page with "Me too"; honest and thin |
+
+**Fixes that most affect fairness**
+- Notebook: (1) the three "Found" entries carry the case page's edit date (11 Dec) and "AI claude-sonnet-5-5", so it reads as if an AI found them today, and they count as new; date and credit them as the study's. (2) The opened entry repeats its row; add "built on / led to" and the source link. (3) Do not cut findings with "…" on home.
+- Square: (1) the one real problem card opens the live site page, with no way back; link it to the built page `#/p/truth-about-iran-online`. (2) The finished study is not listed under "being done", only two unstarted proposals; add the case with its cost. (3) "5 things being done" counts four topic definitions; count only work.
+- Ask: (1) "Who disagrees?" is built but has no button; "What's new" has no link; the example question is not tappable. (2) On the study answer, "Simpler" and "More detail" show general definitions of propaganda, harder than the answer; use the case's own text or say there is none. (3) "What happened with Uber in Taiwan?" ends in "nobody has answered" while the first near item is a claim that answers it.
+
+**Misleading or overclaiming**
+- Ask says "checked claims" four times; its own claim page says "review by a person: not recorded". No claim in the data is checked. This document made the same error in section C: read "claims with a source".
+- Square's heading "in people's own words": no card was written by an outside person; the first is an AI draft, the others a map record and two project questions.
+- Notebook cannot show a quiet week: every entry is from 9 to 11 December. "43 new entries" after a week includes your own "Said" note.
+- All three go blank while the site is rebuilding (the data files return 404 for a moment). Do not compare during a build.
+
+**Provisional recommendation (Fable's view; the author decides).** Spine: **Notebook**, with the case pinned on top as "Story so far". Rooms: **Square** as each notebook's "open problem" and "raise a problem" page; **Ask** as the search box above the notebooks. Reason: Notebook is the only one that is full with ten visitors and one maintainer, because the work itself fills it, and it is the only place where people and AI visibly build. Square as a front today shows four cards, none from outside, no owner, no date and no way to receive a message (A-018, A-021); it becomes the front on the day real problems arrive. Ask without AI is a search box over 53 claims. The risk is the one section A names: a changelog. So a first visit should open on the story, not on "What moved". This differs from the example in "How the author compares them" (Square as the front). T7 has not been run; it can overturn this.
