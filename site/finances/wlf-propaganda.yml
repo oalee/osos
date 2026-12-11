@@ -2,7 +2,7 @@
 # One line per cost per month. amount: null means "not given yet" (never guess). kind: subscription | server | hours | other.
 # Hours are NOT written here: tools/finances.py estimates them from Git history into wlf-propaganda.hours.yml.
 project: wlf-propaganda
-title: Woman Life Freedom propaganda research
+title: Propaganda on Twitter around Woman Life Freedom   # must equal the project title in site/map/graph.yml
 page: wlf-overview
 entries:
   - {date: "2026-12-01", kind: subscription, item: "Claude subscription (counted once under the OSOS platform)", amount: 0, currency: EUR, period: month, source: "The shared subscription is counted in the OSOS platform ledger, not twice", estimate: false, paid_by: [{payer: "the author", share: 1}]}

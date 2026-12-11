@@ -14,7 +14,7 @@
   var AUDS = [['plain', 'Simple'], ['standard', 'Standard'], ['expert', 'Expert']], AUD = 'plain';
   try { var sv = localStorage.getItem('osos.explain'); if (sv === 'standard' || sv === 'expert') AUD = sv; } catch (e) {}
   var UI = {};   /* a case.fa.yml may carry "ui:" with the page's own words in its language */
-  var FA = { simpler: 'ساده‌تر', more: 'جزئیات بیشتر', found: 'یافته‌ها', metoo: 'من هم', say: 'درباره این چیزی بگویید', build: 'روی این بنا کنید', help: 'می‌توانم کمک کنم', remark: 'یک نکته بگویید', wrong: 'اشتباهی هست', back: 'بازگشت به پرونده', close: 'بستن', of: 'از',
+  var FA = { simpler: 'ساده‌تر', more: 'جزئیات بیشتر', found: 'یافته‌ها', metoo: 'من هم', youmetoo: 'گفتید من هم', metoodone: 'دریافت شد. یک انسان آن را تأیید می‌کند و شمار پس از ساخت بعدی تغییر می‌کند.', lvl_plain: 'ساده', lvl_standard: 'استاندارد', lvl_expert: 'تخصصی', lvl: 'سطح خواندن:', first: 'اولین نفر باشید', say: 'درباره این چیزی بگویید', build: 'روی این بنا کنید', help: 'می‌توانم کمک کنم', remark: 'یک نکته بگویید', wrong: 'اشتباهی هست', back: 'بازگشت به پرونده', close: 'بستن', of: 'از',
     draft: 'پیش‌نویس هوش مصنوعی؛ هنوز هیچ انسانی آن را بررسی نکرده است.' };   /* AI-written defaults for the page's own words; a case.fa.yml "ui:" overrides them */
   function T(k, d) { return UI[k] || (LANG === 'fa' && FA[k]) || d; }
   var ORD = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'], caseNo = 0;
@@ -41,7 +41,7 @@
     var vid = el('video', { preload: 'none', playsinline: 'playsinline', poster: v.poster, 'aria-label': v.title });
     vid.appendChild(el('source', { src: v.src, type: 'video/mp4' }));
     vid.appendChild(el('track', { kind: 'captions', src: v.vtt, srclang: 'en', label: 'English', 'default': 'default' }));
-    var btn = el('button', { type: 'button', 'class': 'playbtn', 'aria-label': 'Play the video, about 2 minutes, with captions' }, [el('span', { 'aria-hidden': 'true' })]);
+    var btn = el('button', { type: 'button', 'class': 'playbtn', 'aria-label': T('play', 'Play the video, about 2 minutes, with captions') }, [el('span', { 'aria-hidden': 'true' })]);
     btn.onclick = function () { vid.controls = true; btn.hidden = true; var p = vid.play(); if (p && p.catch) p.catch(function () {}); };
     return el('div', { 'class': 'player' }, [vid, btn]);
   }
@@ -79,6 +79,7 @@
     bar.appendChild(btn(T('simpler', 'Simpler'), ORDER[i - 1], i > 0));
     bar.appendChild(el('span', { 'aria-hidden': 'true', text: ' · ' }));
     bar.appendChild(btn(T('more', 'More detail'), ORDER[i + 1], i < 2 && !!p[ORDER[i + 1]]));
+    bar.appendChild(el('span', { 'class': 'lvl', text: '  ' + T('lvl', 'Reading level:') + ' ' + T('lvl_' + AUD, { plain: 'Simple', standard: 'Standard', expert: 'Expert' }[AUD]) }));
     return bar;
   }
   function setAud(a, from) {
@@ -100,10 +101,12 @@
     var story = $('story'); story.textContent = '';
     var ai = (C.made_by || '').replace(/^AI:\s*/, '');
     var label = C.label || (LANG === 'en' ? ORD[caseNo] + ' case' : '');
-    story.appendChild(el('p', { 'class': 'cmeta' }, [label ? label + ' · ' : '', C.human_reviewed ? T('checked', 'Checked by a person.') : T('draft', 'AI draft by ' + ai + '; no person has checked it yet.')]));
+    var other = LANG === 'fa' ? (data.cases || []).some(function (c) { return c.project === SLUG; }) : !!(data.cases_fa || {})[SLUG];
+    story.appendChild(el('p', { 'class': 'cmeta' }, [label ? label + ' · ' : '', C.human_reviewed ? T('checked', 'Checked by a person.') : T('draft', 'AI draft by ' + ai + '; no person has checked it yet.'),
+      other ? ' · ' : null, other ? (LANG === 'fa' ? el('a', { href: '/en/case/' + SLUG + '/', lang: 'en', dir: 'ltr', text: 'English' }) : el('a', { href: '/fa/case/' + SLUG + '/', lang: 'fa', dir: 'rtl', text: 'فارسی' })) : null]));
     story.appendChild(el('h1', { text: C.question }));
     parts.forEach(function (p, i) { story.appendChild(partEl(p, i)); });
-    $('crail').setAttribute('aria-label', 'The ' + (COUNTWORD[parts.length] || parts.length) + ' parts of the case');
+    $('crail').setAttribute('aria-label', (UI.railLabel && UI.railLabel.replace('{n}', parts.length)) || ('The ' + (COUNTWORD[parts.length] || parts.length) + ' parts of the case'));
     var rail = $('crail'), ol = el('ol');
     parts.forEach(function (p, i) {
       var a = el('a', { href: '#' + p.id }, [el('span', { 'class': 'dot', 'aria-hidden': 'true' }), el('span', { text: p.title })]);
@@ -113,6 +116,14 @@
     rail.appendChild(ol);
     buildBar();
   }
+  function hasVideo(p) { return p.video === 'wlf-propaganda-en' && items['wlf-explainer'] && items['wlf-explainer'].video; }
+  var CLOSED = null;   /* true once /say has said it is closed: then only Me too and one notice at the end invite a message */
+  function quiet(sec, i) {
+    if (!CLOSED) return;
+    var last = i === parts.length - 1;
+    Array.prototype.forEach.call(sec.querySelectorAll('.pfoot button.say:not(.metoo)'), function (b) { b.hidden = true; });
+    if (last && !sec.querySelector('.sayoff')) sec.insertBefore(el('p', { 'class': 'sayoff', role: 'status', text: window.OSOSsay.off() }), sec.querySelector('.pfoot'));
+  }
   function partEl(p, i) {
     var sec = el('section', { 'class': 'part', id: p.id, 'aria-labelledby': 'h-' + p.id });
     sec.appendChild(el('h2', { id: 'h-' + p.id }, [el('span', { 'class': 'pn', text: String(i + 1) }), p.title]));
@@ -120,10 +131,10 @@
     var db = detailBar(p); if (db) sec.appendChild(db);
     if (p.findings) sec.appendChild(el('p', { 'class': 'ainote vidnote' }, richText(V.text)));
     if (p.video) {
-      var v = p.video === 'wlf-propaganda-en' && items['wlf-explainer'] && items['wlf-explainer'].video;
+      var v = hasVideo(p);
       if (v) {
         sec.appendChild(player(v));
-        var tr = el('details', { 'class': 'transcript' }, [el('summary', { text: 'Read the transcript' })]);
+        var tr = el('details', { 'class': 'transcript' }, [el('summary', { text: T('transcript', 'Read the transcript') })]);
         v.transcript.split(/\n\s*\n/).forEach(function (t) { tr.appendChild(el('p', { text: t })); });
         sec.appendChild(tr);
       }
@@ -149,7 +160,7 @@
       sec.appendChild(dl);
     }
     if (p.ledger) {
-      var cb = el('a', { href: '#cost', 'class': 'doorb', text: 'See what the cost is made of' });
+      var cb = el('a', { href: '#cost', 'class': 'doorb', text: T('costlink', 'See what the cost is made of') });
       sec.appendChild(el('p', { 'class': 'plain' }, [cb]));
     }
     var foot = el('div', { 'class': 'pfoot' });
@@ -165,7 +176,7 @@
     var three = acts.length >= 3;
     if (!three) acts.push('');   // the general button, last
     acts.forEach(function (a) {
-      if (a === 'me-too' && p.problem) { btns.push(problemLink(p.problem)); return; }   /* the problem page has the one counter */
+      if (a === 'me-too' && p.problem) { btns.push(meToo(p.problem, sec)); return; }   /* the problem page has the one counter; this button counts the same way */
       var kind = a ? ACT[a][0] : 'remark', label = a ? ACT[a][1] : T('say', 'Say something about this');
       var b = el('button', { type: 'button', 'class': 'say' + (three ? ' act' : ''), 'aria-expanded': 'false', text: label });
       b.onclick = function () { openBox(kind, b); };
@@ -173,26 +184,50 @@
     });
     var ms = (C.messages || []).filter(function (m) { return m.part === p.id; });
     if (ms.length) {
-      var ul = el('ul', { 'class': 'msgs', 'aria-label': 'Messages from readers' });
-      ms.forEach(function (m) { ul.appendChild(el('li', {}, [el('span', { 'class': 'mwho', text: (m.name || 'A reader') + ' · ' + m.date + ' · ' + ({ wrong: 'Something is wrong', build: 'Wants to build on this' }[m.kind] || 'A remark') }), m.text])); });
+      var ul = el('ul', { 'class': 'msgs', 'aria-label': T('msgs', 'Messages from readers') });
+      ms.forEach(function (m) { ul.appendChild(el('li', {}, [el('span', { 'class': 'mwho', text: (m.name || T('reader', 'A reader')) + ' · ' + m.date + ' · ' + ({ wrong: T('wrong', 'Something is wrong'), build: T('wantbuild', 'Wants to build on this') }[m.kind] || T('aremark', 'A remark')) }), m.text])); });
       sec.appendChild(ul);
     }
     btns.forEach(function (b) { foot.appendChild(b); });
     if (doorOn('history')) foot.appendChild(el('span', { 'class': 'plinks' }, [
-      el('a', { href: caseRepo('commits'), target: '_blank', rel: 'noopener', text: 'History' }), ' · ',
-      el('a', { href: caseRepo('src'), target: '_blank', rel: 'noopener', text: 'Source' })]));
+      el('a', { href: caseRepo('commits'), target: '_blank', rel: 'noopener', text: T('history', 'History') }), ' · ',
+      el('a', { href: caseRepo('src'), target: '_blank', rel: 'noopener', text: T('source', 'Source') })]));
     sec.appendChild(foot);
+    quiet(sec, i);
     return sec;
   }
-  function problemLink(id) {
-    var cnt = el('span', { 'class': 'cnt' }), a = el('a', { href: '/en/problems/' + id + '/', 'class': 'say act problink', title: T('seeproblem', 'See this problem and who answers for it') }, [T('metoo', 'Me too'), cnt]);
-    fetch('/en/problems/' + id + '/').then(function (r) { return r.text(); }).then(function (t) {
-      var m = /data-count="(\d+)"/.exec(t); if (m) { cnt.textContent = ' · ' + m[1]; }
+  function meToo(id, sec) {
+    /* the same state and words as the problem page's own button ("Me too · be the first", "Me too · 3", "You said me too"),
+       and it does not leave the case: it sends the one message the problem page sends, or says the box is closed */
+    var key = 'osos.metoo.' + id, done = false; try { done = localStorage.getItem(key) === '1'; } catch (e) {}
+    var lab = el('span', { text: T('metoo', 'Me too') }), cnt = el('span', { 'class': 'cnt' });
+    var b = el('button', { type: 'button', 'class': 'say act metoo', 'aria-pressed': 'false' }, [lab, cnt]);
+    var note = null;
+    function say(t, cls) {
+      if (!note) { note = el('p', { 'class': cls, role: 'status' }); sec.insertBefore(note, sec.querySelector('.pfoot')); }
+      note.className = cls; note.textContent = t;
+    }
+    function mark() { b.setAttribute('aria-pressed', 'true'); b.disabled = true; lab.textContent = T('youmetoo', 'You said me too'); cnt.textContent = ''; }
+    if (done) mark();
+    else fetch('/en/problems/' + id + '/').then(function (r) { return r.text(); }).then(function (t) {
+      var m = /data-count="(\d+)"/.exec(t); if (m) cnt.textContent = ' \u00b7 ' + (+m[1] ? m[1] : T('first', 'be the first'));
     }).catch(function () {});
-    return a;
+    b.onclick = function () {
+      window.OSOSsay.probe(function (on) {
+        if (!on) { say(window.OSOSsay.off(), 'sayoff'); return; }
+        b.disabled = true;
+        fetch('/say', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project: 'problems', part: id, kind: 'metoo', text: '' }) })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return [r.status, j]; }); })
+          .then(function (a) {
+            if (a[0] === 200 && a[1].ok) { try { localStorage.setItem(key, '1'); } catch (e) {} mark(); say(T('metoodone', 'Received. A person approves it, and the count changes after the next build.'), 'ainote'); }
+            else { b.disabled = false; say(a[1].error || window.OSOSsay.fail(), 'sayoff'); }
+          }).catch(function () { b.disabled = false; say(window.OSOSsay.fail(), 'sayoff'); });
+      });
+    };
+    return b;
   }
   function caseRepo(kind) {   /* the first case keeps its file in the paper's own repository, the others in the OSOS repository */
-    return C.project === 'wlf-propaganda' ? FORGE + '/' + kind + '/branch/main/paper/case.yml' : SITE + '/git/osos/osos/' + kind + '/branch/main/' + C.file;
+    return C.project === 'wlf-propaganda' ? FORGE + '/' + kind + '/branch/main/paper/case' + (LANG === 'fa' ? '.fa' : '') + '.yml' : SITE + '/git/osos/osos/' + kind + '/branch/main/' + C.file;
   }
   function doorLi(label, doc, anchor, url) {
     if (url) return el('li', {}, [el('a', { href: url, 'class': 'doorb' }, [el('span', { text: label }), el('span', { 'class': 'chev', 'aria-hidden': 'true', text: '›' })])]);
@@ -249,7 +284,7 @@
   function openUI(title) {
     ptitle.textContent = title; panel.hidden = false;
     document.body.classList.add('panel-open');
-    pbody.scrollTop = 0; pbody.textContent = '';
+    pbody.scrollTop = 0; pbody.textContent = ''; pbody.classList.remove('rtlsheet'); ptitle.classList.remove('rtlsheet');
     if (!lastFocus) lastFocus = document.activeElement;
   }
   function closePanel(silent) {
@@ -290,22 +325,23 @@
   }
   function links(it) {
     var b = el('div', { 'class': 'btns cpfoot' });
-    b.appendChild(el('a', { href: it.site_url, text: 'Open this page on its own' }));
+    b.appendChild(el('a', { href: it.site_url, text: T('openalone', 'Open this page on its own') }));
     if (doorOn('history')) b.appendChild(el('a', { href: (/^wlf-(paper|method|data)/.test(it.id) ? FORGE : SITE + '/git/osos/osos') + '/commits/branch/main/' + (/^wlf-(paper|method|data)/.test(it.id) ? 'paper/' + it.file.split('/').pop() : it.file), target: '_blank', rel: 'noopener', text: 'History' }));
     return b;
   }
 
   function showCost() {
     var f = items.finances && items.finances.finance;
-    openUI('What it cost');
-    if (!f) { pbody.appendChild(el('p', { text: 'The cost figures could not be loaded.' })); return; }
+    openUI(T('costtitle', 'What it cost'));
+    if (LANG === 'fa' && UI.costtitle) { pbody.classList.add('rtlsheet'); ptitle.classList.add('rtlsheet'); }
+    if (!f) { pbody.appendChild(el('p', { text: T('costfail', 'The cost figures could not be loaded.') })); return; }
     pbody.appendChild(el('p', { 'class': 'bignum' }, [f.total_amount.toFixed(2) + ' ' + f.currency]));
-    pbody.appendChild(el('p', { text: 'Counted on this platform since December 2026, for this project only: ' + f.total_hours.toFixed(1) + ' hours of the author and AI agents. The 2023 thesis work is not counted.' }));
+    pbody.appendChild(el('p', { text: UI.costcount ? UI.costcount.replace('{h}', f.total_hours.toFixed(1)) : 'Counted on this platform since December 2026, for this project only: ' + f.total_hours.toFixed(1) + ' hours of the author and AI agents. The 2023 thesis work is not counted.' }));
     var dl = el('dl', { 'class': 'fin' });
-    [['Paid by', f.payers.join('; ')], ['Not given yet', f.unknown + ' cost' + (f.unknown === 1 ? '' : 's') + ', never guessed']].forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
+    [[T('paidby', 'Paid by'), UI.payers || f.payers.join('; ')], [T('notgiven', 'Not given yet'), UI.unknown ? UI.unknown.replace('{n}', f.unknown) : f.unknown + ' cost' + (f.unknown === 1 ? '' : 's') + ', never guessed']].forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
     pbody.appendChild(dl);
-    pbody.appendChild(el('p', { 'class': 'ainote', text: f.estimate_note + ' Data of ' + f.generated_at.slice(0, 10) + '.' }));
-    pbody.appendChild(el('div', { 'class': 'btns' }, [el('a', { href: (door('costs') && door('costs').url) || f.ledger_url, text: 'Costs of this project' }), el('a', { href: f.per_task_url, text: 'Cost per task' }), DP ? el('a', { href: DP.home, text: 'Project home' }) : null]));
+    pbody.appendChild(el('p', { 'class': 'ainote', text: (UI.estimate || f.estimate_note) + ' ' + T('dataof', 'Data of') + ' ' + '\u2066' + f.generated_at.slice(0, 10) + '\u2069.' }));
+    pbody.appendChild(el('div', { 'class': 'btns' }, [el('a', { href: (door('costs') && door('costs').url) || f.ledger_url, text: T('costsof', 'Costs of this project') }), el('a', { href: f.per_task_url, text: T('pertask', 'Cost per task') }), DP ? el('a', { href: DP.home, text: T('projhome', 'Project home') }) : null]));
   }
 
   function loadKatex() {
@@ -416,7 +452,7 @@
 
   /* idea pages written in Markdown (the plain explanation, the overview): read from the source file */
   function inline(s) {
-    s = esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(])\*([^*]+)\*/g, '$1<em>$2</em>');
+    s = esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(])\*([^*]+)\*/g, '$1<em>$2</em>');
     return s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, t, u) {
       var base = u.replace(/#.*$/, '').split('/').pop().replace(/\.md$/, ''), tgt = DOC[base];
       if (/^https?:/.test(u)) return '<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>';
@@ -492,6 +528,22 @@
     story.appendChild(ul);
   }
 
+  /* The project strip (assets/osos-doors.js) draws the project's title from /api/doors.json, which has only the English one.
+     Until doors.json carries a Farsi title, the Farsi case swaps it for the case file's own "project_title" (AI draft). */
+  function nameStrip(from, to) {
+    function swap() {
+      var any = false;
+      Array.prototype.forEach.call(document.querySelectorAll('.os-name, .os-sheetbtn b, #os-sheet a'), function (n) {
+        if (n.textContent.indexOf(from) >= 0) { n.textContent = n.textContent.split(from).join(to); any = true; }
+      });
+      return any;
+    }
+    swap();
+    var mo = new MutationObserver(function () { swap(); });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    setTimeout(function () { mo.disconnect(); }, 8000);
+  }
+
   /* ---------- start ---------- */
   function start(d) {
     data = d;
@@ -501,8 +553,11 @@
     caseNo = Math.max(0, d.cases.findIndex(function (c) { return c.project === SLUG; }));
     C = LANG === 'fa' ? (d.cases_fa || {})[SLUG] : d.cases[caseNo];
     if (!C) { $('story').textContent = 'This case does not exist.'; return; }
-    UI = C.ui || {}; parts = C.parts;
+    UI = C.ui || {};
+    parts = C.parts.filter(function (p) { return !p.video || hasVideo(p); });   /* a part that only promises a video is left out where there is none */
+    if (LANG === 'fa' && C.project_title && DP && DP.title) nameStrip(DP.title, C.project_title);
     build(); buildPanel();
+    window.OSOSsay.probe(function (on) { if (!on) { CLOSED = true; parts.forEach(function (p, i) { quiet(document.getElementById(p.id), i); }); } });
     var h = location.hash.slice(1);
     if (h) {
       if (isDepth(h)) show(h);

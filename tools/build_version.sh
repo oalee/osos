@@ -15,7 +15,7 @@ ARG="${1:?usage: build_version.sh <snapshot-name|commit>}"
 PAPER="${PAPER_REPO:-/home/al/claude/osos-projects/wlf-propaganda}"
 SNAPS="$ROOT/site/_build/snapshots"
 LOCK="${OSOS_BUILD_LOCK:-$ROOT/site/_build/build.lock}"
-if [ -z "$OSOS_LOCKED" ]; then mkdir -p "$(dirname "$LOCK")"; OSOS_LOCKED=1 exec flock "$LOCK" "$0" "$@"; fi
+if [ -z "$OSOS_LOCKED" ]; then mkdir -p "$(dirname "$LOCK")"; OSOS_LOCKED=1 exec flock -o "$LOCK" "$0" "$@"; fi
 
 if [ -f "$SNAPS/$ARG.json" ]; then
   NAME="$ARG"; COMMIT="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['commit'])" "$SNAPS/$ARG.json")"

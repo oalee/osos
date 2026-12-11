@@ -6,6 +6,18 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = os.environ.get("SITE_URL", "https://ososcience.duckdns.org").rstrip("/")
 
+def _project_title(slug):
+    """The one project name: its title in site/map/graph.yml."""
+    try:
+        import yaml
+        for x in yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8")).get("projects", []):
+            if x.get("slug") == slug: return x.get("title") or slug
+    except Exception:
+        pass
+    return slug
+
+WLF = _project_title("wlf-propaganda")
+
 SECTIONS = [
     ("Start here", [
         ("en/", "OSOS home: what the platform is and where to begin"),
@@ -23,12 +35,12 @@ SECTIONS = [
         ("en/projects/", "All projects"),
         ("en/osos-overview/", "OSOS, the platform: overview"),
         ("en/osos-paper/", "OSOS: paper"),
-        ("en/wlf-overview/", "Woman Life Freedom propaganda research: overview"),
-        ("en/wlf-explainer/", "Woman Life Freedom propaganda: plain-language explainer"),
-        ("en/wlf-paper/", "Woman Life Freedom propaganda: full paper (draft, revised in the open)"),
-        ("en/wlf-method/", "Woman Life Freedom propaganda: method"),
-        ("en/wlf-data/", "Woman Life Freedom propaganda: data and code"),
-        ("en/wlf-process-log/", "Woman Life Freedom propaganda: process log"),
+        ("en/wlf-overview/", WLF + ": overview"),
+        ("en/wlf-explainer/", WLF + ": plain-language explainer"),
+        ("en/wlf-paper/", WLF + ": full paper (draft, revised in the open)"),
+        ("en/wlf-method/", WLF + ": method"),
+        ("en/wlf-data/", WLF + ": data and code"),
+        ("en/wlf-process-log/", WLF + ": process log"),
         ("en/wlf-research-methodology/", "Proposal: research methodology for the WLF dataset"),
         ("en/wlf-labelling/", "Proposal: label the WLF tweet dataset"),
         ("en/digital-democracy-iran/", "Proposal: digital democracy under dictatorship, Iran"),

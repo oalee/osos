@@ -454,6 +454,15 @@ def commits_of(file, repo=None, repo_path=None, forge=None):
     return out
 
 
+def project_title(pid):
+    """The one name of a project: its title in site/map/graph.yml (never a typed copy)."""
+    try:
+        for x in yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8")).get("projects", []):
+            if x.get("slug") == pid: return x.get("title") or pid
+    except OSError: pass
+    return pid
+
+
 def doc_item(cid, fname, label):
     rel = "site/projects/wlf-propaganda/" + fname
     front, body = read_md(rel)
@@ -470,8 +479,8 @@ def doc_item(cid, fname, label):
     return dict(id=cid, title=h1 or label, kind="paper", sentence=lead or (h1 or label), paragraph=para or lead or label, doc=doc,
                 ai_note=ai, sections=[dict(heading=h1 or label, text=lead or label, file=rel)],
                 sources=[dict(title="This page on the site, with figures and tables", url=wp)],
-                neighbours=[dict(id="wlf-propaganda", title="Woman Life Freedom propaganda research", type="part-of", direction="out", kind="project", in_set=True, url="", item="wlf-propaganda")],
-                projects=[dict(id="wlf-propaganda", title="Woman Life Freedom propaganda research", distance=0, url=SITE + "/en/wlf-overview/")],
+                neighbours=[dict(id="wlf-propaganda", title=project_title("wlf-propaganda"), type="part-of", direction="out", kind="project", in_set=True, url="", item="wlf-propaganda")],
+                projects=[dict(id="wlf-propaganda", title=project_title("wlf-propaganda"), distance=0, url=SITE + "/en/wlf-overview/")],
                 file=rel, changed=git_date_proj("paper/" + fname), site_url=wp, graph_id="wlf-propaganda",
                 commits=commits_of(None, PROJ_REPO, "paper/" + fname, "wlf-propaganda"), parent="wlf-propaganda")
 
@@ -482,13 +491,20 @@ def live_costs(obj):
     so the case never disagrees with the Costs page as work goes on (the number in case.yml is only a placeholder)."""
     f = os.path.join(ROOT, "site/_build/staging/html/api/finances.json")
     if not os.path.exists(f): return obj
-    tot = {x["slug"]: x["total"]["amount"] for x in json.load(open(f, encoding="utf-8")).get("projects", [])}
+    projs = json.load(open(f, encoding="utf-8")).get("projects", [])
+    tot = {x["slug"]: x["total"]["amount"] for x in projs}
+    hrs = {x["slug"]: x["total"]["hours"] for x in projs}
+    hpat = re.compile(r"((?:about|About|حدود) )(six|seven|five|four|eight|[\d.]+|شش|هفت|پنج|چهار|هشت)( hours| ساعت)")
     pat = re.compile(r"\[([^\]]*?)(\d[\d,]*)([^\]\d]*)\]\(finances:([\w-]+)\)")
     def fix(m):
         t = tot.get(m.group(4))
         return m.group(0) if t is None else "[%s%d%s](finances:%s)" % (m.group(1), round(t), m.group(3), m.group(4))
     def walk(o):
-        if isinstance(o, str): return pat.sub(fix, o)
+        if isinstance(o, str):
+            o = pat.sub(fix, o)
+            m = re.search(r"\(finances:([\w-]+)\)", o)   # "about six hours" in the same text comes from the ledger too (7.2 h on the cost sheet)
+            if m and hrs.get(m.group(1)): o = hpat.sub(lambda h: "%s%.1f%s" % (h.group(1), hrs[m.group(1)], h.group(3)), o, 1)
+            return o
         if isinstance(o, list): return [walk(x) for x in o]
         if isinstance(o, dict): return {k: walk(v) for k, v in o.items()}
         return o
@@ -664,6 +680,23 @@ def write_sources(data, d):
         open(os.path.join(d, it["id"] + ".txt"), "w", encoding="utf-8").write(txt)
 
 
+# The fixed words of shell/case.html on the Farsi case page. AI draft (claude-sonnet-5-5), not reviewed by a native speaker.
+FA_CHROME = [
+    ('Loading the case…', 'در حال بارگذاری پرونده…'),
+    ('aria-label="The seven parts of the case"', 'aria-label="هفت بخش پرونده"'),
+    ('aria-label="More depth"', 'aria-label="جزئیات بیشتر"'),
+    ('aria-label="All parts of the site"', 'aria-label="همهٔ بخش‌های سایت"'),
+    ('<a href="/en/projects/">Projects</a>', '<a href="/en/projects/">پروژه‌ها</a>'),
+    ('<a href="/en/problems/">Problems</a>', '<a href="/en/problems/">مسئله‌ها</a>'),
+    ('<a href="/en/finances/">Costs</a>', '<a href="/en/finances/">هزینه‌ها</a>'),
+    ('<a href="/en/about-osos/">About OSOS</a>', '<a href="/en/about-osos/">دربارهٔ اوسوس</a>'),
+    ('<a href="/git/osos/osos">Code</a>', '<a href="/git/osos/osos">کد</a>'),
+    ('AI drafts, not reviewed by a person', 'پیش‌نویس‌های هوش مصنوعی؛ هیچ انسانی بررسی‌شان نکرده است'),
+    ('This page needs JavaScript. The same study is on the <a href="/en/wlf-overview/">project page</a>.', 'این صفحه به جاوااسکریپت نیاز دارد. همین پژوهش در <a href="/en/wlf-overview/">صفحهٔ پروژه</a> هم هست.'),
+]
+FA_FIRST_CASE = 'نخستین پرونده: از یک مسئله تا یک مقاله ›'   # AI draft, not reviewed by a native speaker
+
+
 def write_case_pages(dist):
     """/en/case/ (the list) and /en/case/<project>/ for every case; /fa/case/<project>/ where a case.fa.yml exists.
     All are the one template shell/case.html; case.js reads the project from the address."""
@@ -674,6 +707,7 @@ def write_case_pages(dist):
         t = re.sub(r'(<meta name="description" content=")[^"]*"', lambda m: m.group(1) + html.escape(desc, quote=True) + '"', t, 1)
         if lang == "fa":
             t = t.replace('<html lang="en">', '<html lang="fa" dir="rtl">', 1).replace('<body class="casepage">', '<body class="casepage" data-lang="fa">', 1)
+            for a, b in FA_CHROME: t = t.replace(a, b, 1)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w", encoding="utf-8").write(t)
     page(os.path.join(dist, "en/case/index.html"), "Cases · OSOS", "Real studies on OSOS, each from the problem to what was found, how we know, what comes next and what it cost.")
@@ -681,6 +715,12 @@ def write_case_pages(dist):
         page(os.path.join(dist, "en/case", c["project"], "index.html"), c["question"] + " · OSOS", c.get("description") or "One real study, from the problem to what was found, how we know, what comes next and what it cost, in %s short parts." % {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}.get(len(c["parts"]), str(len(c["parts"]))))
     for slug, c in data.get("cases_fa", {}).items():
         page(os.path.join(dist, "fa/case", slug, "index.html"), c["question"] + " · OSOS", c.get("description") or c["question"], "fa")
+    fp = os.path.join(dist, "fa/index.html")      # the Farsi home links its own Farsi case, not the English variant page
+    if os.path.exists(fp) and "wlf-propaganda" in data.get("cases_fa", {}):
+        h = open(fp, encoding="utf-8").read()
+        h2 = re.sub(r'<a class="first-case" lang="en" dir="ltr" href="[^"]*"([^>]*)>[^<]*</a>',
+                    lambda m: '<a class="first-case" href="/fa/case/wlf-propaganda/"%s>%s</a>' % (m.group(1), FA_FIRST_CASE), h, 1)
+        if h2 != h: open(fp, "w", encoding="utf-8").write(h2)
     ip = os.path.join(dist, "en/index.html")      # home: one line under the first case, "More cases"
     if os.path.exists(ip) and len(data["cases"]) > 1:
         c2 = data["cases"][1]

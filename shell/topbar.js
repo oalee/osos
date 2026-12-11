@@ -16,23 +16,35 @@
     return e;
   }
   var root = document.documentElement;
+  /* /api/doors.json is asked for by this bar, by the project strip and by the case page: ask the network once per page */
+  if (!window.__doorsOnce) {
+    window.__doorsOnce = true;
+    var nf = window.fetch, dj = null;
+    window.fetch = function (u, o) {
+      if (typeof u === 'string' && u === '/api/doors.json' && !o) { dj = dj || nf.call(window, u); return dj.then(function (r) { return r.clone(); }); }
+      return nf.apply(this, arguments);
+    };
+  }
+  /* Words of the bar on the Farsi pages. AI draft (claude-sonnet-5-5), not reviewed by a native speaker. */
+  var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', projects: 'پروژه‌ها', problems: 'مسئله‌ها', map: 'نقشه', light: 'روشن', dark: 'تاریک' };
+  function W(k, d) { return ROOT === '/fa' ? FAW[k] : d; }
 
   /* ---------- the bar ---------- */
-  var input = el('input', { type: 'search', placeholder: 'Search ideas and projects', 'aria-label': 'Search ideas and projects', autocomplete: 'off', id: 'ob-q' });
+  var input = el('input', { type: 'search', placeholder: W('search', 'Search ideas and projects'), 'aria-label': W('search', 'Search ideas and projects'), autocomplete: 'off', id: 'ob-q' });
   var results = el('ul', { 'class': 'ob-results', id: 'ob-results', hidden: 'hidden' });
-  var themeBtn = el('button', { 'class': 'ob-btn', type: 'button', 'aria-label': 'Switch between light and dark', id: 'ob-theme', text: 'Theme' });
-  var brand = el('a', { 'class': 'ob-brand', href: ROOT + '/', id: 'ob-brand', 'aria-label': 'OSOS, home', text: 'OSOS' });
-  var projects = el('a', { 'class': 'ob-btn', href: '/en/projects/', id: 'ob-projects', text: 'Projects' });
-  var problems = el('a', { 'class': 'ob-btn', href: '/en/problems/', id: 'ob-problems', text: 'Problems' });
+  var themeBtn = el('button', { 'class': 'ob-btn', type: 'button', 'aria-label': W('theme', 'Switch between light and dark'), id: 'ob-theme', text: W('themeBtn', 'Theme') });
+  var brand = el('a', { 'class': 'ob-brand', href: ROOT + '/', id: 'ob-brand', 'aria-label': W('home', 'OSOS, home'), text: 'OSOS' });
+  var projects = el('a', { 'class': 'ob-btn', href: '/en/projects/', id: 'ob-projects', text: W('projects', 'Projects') });
+  var problems = el('a', { 'class': 'ob-btn', href: '/en/problems/', id: 'ob-problems', text: W('problems', 'Problems') });
   var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand,
     el('div', { 'class': 'ob-search', role: 'search' }, [input, results]),
-    projects, problems, el('a', { 'class': 'ob-btn', href: '/explore/#/map', text: 'Map' }), themeBtn]);
+    projects, problems, el('a', { 'class': 'ob-btn', href: '/explore/#/map', text: W('map', 'Map') }), themeBtn]);
   function put() { document.body.insertBefore(bar, document.body.firstChild); }
   if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
 
   /* ---------- theme ---------- */
   function effective() { var t = root.getAttribute('data-theme'); return t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
-  function label() { themeBtn.textContent = effective() === 'dark' ? 'Light' : 'Dark'; }
+  function label() { themeBtn.textContent = effective() === 'dark' ? W('light', 'Light') : W('dark', 'Dark'); }
   function setTheme(t) {
     root.setAttribute('data-theme', t); label();
     try { localStorage.setItem('osos.theme', t); localStorage.setItem('osos-theme', t); } catch (e) {}

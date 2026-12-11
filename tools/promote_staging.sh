@@ -15,7 +15,7 @@ set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 B="$ROOT/site/_build"; STAGE="$B/staging"
 LOCK="${OSOS_BUILD_LOCK:-$B/build.lock}"
-if [ -z "$OSOS_LOCKED" ]; then mkdir -p "$B"; OSOS_LOCKED=1 exec flock "$LOCK" "$0" "$@"; fi   # same lock as build-sites.sh
+if [ -z "$OSOS_LOCKED" ]; then mkdir -p "$B"; OSOS_LOCKED=1 exec flock -o "$LOCK" "$0" "$@"; fi   # same lock as build-sites.sh
 
 [ -f "$STAGE/.build-ok" ] && [ -f "$STAGE/html/en/index.html" ] || { echo "promote: no finished staging build (run ./build-sites.sh; a failed build leaves no marker)" >&2; exit 1; }
 NAME="$(date +%Y%m%d-%H%M%S)"; REL="$B/releases/$NAME"

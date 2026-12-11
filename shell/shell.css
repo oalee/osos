@@ -443,3 +443,10 @@ body.caselist .crail{display:none!important}
 .problink .cnt{margin-inline-start:.35em}
 .morecases{margin:10px 0 0;font-size:14px;color:var(--muted);max-width:560px}
 [dir=rtl] .cpbody{direction:ltr;text-align:left}[dir=rtl] .cptitle{direction:ltr;text-align:left}
+
+/* round 2: reading-level marker, Farsi cost sheet, closed-box notice */
+.detail .lvl{margin-inline-start:.4em;font-weight:600;color:var(--text)}
+[dir=rtl] .cpbody.rtlsheet,[dir=rtl] .cptitle.rtlsheet{direction:rtl;text-align:right}
+.metoo .cnt{margin-inline-start:.35em}
+.cmeta a[lang]{font-weight:600}
+.pfoot button[hidden]{display:none!important}

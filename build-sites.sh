@@ -22,7 +22,7 @@
 set -e
 # one build at a time: tools/build_version.sh takes the same lock (waits until the other one is done)
 OSOS_BUILD_LOCK="${OSOS_BUILD_LOCK:-$(cd "$(dirname "$0")" && pwd)/site/_build/build.lock}"
-if [ -z "$OSOS_LOCKED" ]; then mkdir -p "$(dirname "$OSOS_BUILD_LOCK")"; OSOS_LOCKED=1 exec flock "$OSOS_BUILD_LOCK" "$0" "$@"; fi
+if [ -z "$OSOS_LOCKED" ]; then mkdir -p "$(dirname "$OSOS_BUILD_LOCK")"; OSOS_LOCKED=1 exec flock -o "$OSOS_BUILD_LOCK" "$0" "$@"; fi
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 ONLY=""
 case "${1:-}" in
