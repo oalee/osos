@@ -35,6 +35,7 @@ Each project below opens its home: the seven doors (Case, Read, Write, Problems,
   - [Alignment Assemblies on AI](/en/projects/taiwan-alignment-assemblies/)
   - [What OSOS can learn from Taiwan](/en/projects/taiwan-lessons-for-osos/)
 - [Video explanations with AI](/en/projects/video-explanations/)
+  - [Farsi video explanations](/en/projects/video-explanations-farsi/)
 - [Collaborative writing and review editor](/en/projects/collaborative-editor/)
 - [Explaining propaganda](/en/projects/explaining-propaganda/)
 - [Research methodology for the WLF dataset](proposals/wlf-research-methodology.md)

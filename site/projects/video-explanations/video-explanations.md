@@ -42,6 +42,8 @@ Key claims (AI drafts, each with a source and counter-claims in the [details](vi
 
 **Related projects:** supports [OSOS](../osos/osos-overview.md), [Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md) and [Explaining propaganda](../explaining-propaganda/explaining-propaganda.md).
 
+**Subprojects:** [Farsi video explanations](../video-explanations-farsi/video-explanations-farsi.md), the Farsi voices, script and captions.
+
 **Next:** [Propose an idea or a project](../../start-a-project.md)
 
 <!-- provenance-footer -->

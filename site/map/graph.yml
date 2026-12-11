@@ -33,6 +33,7 @@ projects:
   - {slug: taiwan-alignment-assemblies, page: "projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md", title: "Alignment Assemblies on AI", status: active, repo: osos/taiwan-alignment-assemblies, goal: "Taiwan's citizen deliberations on AI from 2023, including a national online assembly of 447 randomly invited people in March 2024 and its policy use.", topics: ["deliberative-polling", "artificial-intelligence", "deliberative-democracy", "taiwan"], nested_in: taiwan-digital-democracy}
   - {slug: taiwan-lessons-for-osos, page: "projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md", title: "What OSOS can learn from Taiwan", status: active, repo: osos/taiwan-lessons-for-osos, goal: "What transfers from Taiwan's digital democracy to the OSOS democratic layer, what does not, and the safety limits for participants who need anonymity.", topics: ["digital-democracy", "deliberative-democracy", "platform", "taiwan"], nested_in: taiwan-digital-democracy}
   - {slug: localization-farsi, page: "projects/localization-farsi/localization-farsi.md", title: "Localization (Farsi first)", status: active, repo: null, goal: "Explain the same case in Farsi, to test video generation and the explanations feature. Goal: the first case (Persian Twitter during Woman Life Freedom) as a Farsi page in three audience versions, a Farsi video, and a listening page where a native speaker can judge the voices. Everything Farsi here i", topics: ["localization", "farsi", "video"]}
+  - {slug: video-explanations-farsi, page: "projects/video-explanations-farsi/video-explanations-farsi.md", title: "Farsi video explanations", status: active, repo: osos/video-explanations-farsi, goal: "Persian speakers need the explainers in Farsi, spoken. Voices, pronunciation, right-to-left captions and listening tests with native speakers; research and tests so far, nothing published in Farsi audio.", topics: ["video", "farsi", "localization", "text-to-speech"], nested_in: video-explanations}
 project_links:
   - {from: dev-dashboard, type: supports, to: osos}
   - {from: qa, type: supports, to: osos}
@@ -43,6 +44,8 @@ project_links:
   - {from: video-explanations, type: supports, to: osos}
   - {from: video-explanations, type: supports, to: wlf-propaganda}
   - {from: video-explanations, type: supports, to: explaining-propaganda}
+  - {from: video-explanations-farsi, type: part-of, to: video-explanations}
+  - {from: video-explanations-farsi, type: relates-to, to: localization-farsi}
   - {from: taiwan-vtaiwan, type: part-of, to: taiwan-digital-democracy}
   - {from: taiwan-polis, type: part-of, to: taiwan-digital-democracy}
   - {from: taiwan-join, type: part-of, to: taiwan-digital-democracy}

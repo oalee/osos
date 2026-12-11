@@ -114,6 +114,9 @@ project:
         - title: "Localization (Farsi first)"
           hidden: true
           file: projects/localization-farsi/localization-farsi.md
+        - title: "Farsi video explanations"
+          hidden: true
+          file: projects/video-explanations-farsi/video-explanations-farsi.md
         - title: "Proposals"
           hidden: true
           children:

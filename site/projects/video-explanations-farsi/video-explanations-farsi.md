@@ -1,0 +1,79 @@
+---
+title: "Farsi video explanations"
+project:
+  slug: video-explanations-farsi
+  status: active
+  kind: subproject
+  part_of: video-explanations
+  topics:
+    - video
+    - farsi
+    - localization
+    - text-to-speech
+  opened: 2026-12-11
+  opened_by: "the author"
+  reviewed: false
+---
+
+# Farsi video explanations
+
+Persian speakers should be able to watch and hear the OSOS explainers in Farsi, spoken by a voice they find clear and natural. This project builds and tests the Farsi side of the [video explanations](../video-explanations/video-explanations.md) pipeline: the translated script, the voice, the right-to-left captions and the listening tests with native speakers.
+
+**Status:** active, research and tests only. **Nothing has been published in Farsi audio.** · **Opened:** 2026-12-11 · **Slug:** `video-explanations-farsi` · **Repository:** [osos/video-explanations-farsi](https://ososcience.duckdns.org/git/osos/video-explanations-farsi) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=video-explanations-farsi)
+
+**Part of** [Video explanations with AI](../video-explanations/video-explanations.md). **Related:** [Localization (Farsi first)](../localization-farsi/localization-farsi.md), which keeps the Farsi text of the site and the case.
+
+:::{note}
+**AI draft, not reviewed.** Everything Farsi here was checked by programs and by looking at frames. Nobody has listened to the voices or read the translation as a native speaker. This page is in English only; Farsi text for this project will come from a native speaker.
+:::
+
+## The problem
+
+Many people who need these explanations speak Persian and will not read long English text. Text-to-speech in Farsi is much less developed than in English: open voices are few, they sound synthetic, they guess short vowels that the Persian script leaves out, they stumble on names and numbers, and several have unclear or non-commercial licences. Nobody on OSOS knows yet which voice is good enough ([Q-016](../../decisions.md#q-016)).
+
+## What exists already
+
+All of this is local test work from 2026-12-10 and 2026-12-11, described in `video/RESULTS.md`. The Farsi files are in the repository of this project.
+
+- **A Farsi narration script**, an AI draft translation of the six-scene explainer on propaganda around Woman Life Freedom (`video/scripts-fa/`), with its open wording questions listed at the top.
+- **A Farsi video made from it** (3 minutes), with right-to-left captions in the Vazirmatn font (SIL OFL). The video files are local and not published.
+- **Voices tried, with their licences and a program check** (Whisper transcribes the audio and the character error rate is measured; this shows that a machine understood it, not that it sounds good):
+  - Piper `ganji_adabi` (CC0): recommended for now, character error rate about 6 to 8 percent on the full script, slow and flat.
+  - Piper `ganji` (CC0): second choice. Piper `gyro`: best numbers but its licence is unclear, so not for publishing. Piper `reza_ibrahim`: unsafe licence chain. Piper `amir`: dropped, worst sample. Piper `magnoliasis`: no licence.
+  - `alifthi` persian-TTS (CC-BY-4.0, seven speakers): clean licence, slightly worse numbers, worth a listen.
+  - Meta MMS-TTS Farsi: non-commercial licence, a test only.
+  - MOSS-TTS-Nano-Persian (Apache-2.0): runs but drops long sentences (character error rate 65 percent on a test), not usable as it is. Chatterbox Persian: not run.
+- **Pronunciation helpers**: numbers turned into spoken words, respelling of a few names, and vowel marks for 17 words that the check heard wrongly. The gain was small and within noise.
+- **Pace**: slowed-down speech made the video 3:44; a faster setting gives 3:00. Which one is clear enough is not decided.
+- **A listening page** (local, marked as a test) where every voice reads the same sentences, then names and numbers, with one line to answer per item.
+- **Captions** in the WebVTT format opened right to left in Chromium. Not tried in Safari, Firefox or phone players.
+
+## Deliverables
+
+| ID | Deliverable | Measure | Status |
+|---|---|---|---|
+| F1 | Voice comparison with licences | Every candidate voice has its licence read from the model card and a program check on the same script | done for 9 voices (AI draft) |
+| F2 | Native-speaker voice ratings | At least three native speakers rate intelligibility and naturalness from 1 to 5 for each short-listed voice | not started |
+| F3 | Reviewed Farsi script | A native speaker corrects the translation and answers its open wording questions | not started |
+| F4 | One Farsi explainer video, published | Spoken Farsi, right-to-left captions, transcript, provenance file naming models and voice, marked as AI-made | not published |
+| F5 | Name and number lexicon | Names, numbers and short vowels the voice gets wrong, fixed and checked by a native speaker | started, unreviewed |
+| F6 | Recipe | Anyone can make a Farsi video from the repository README | not started |
+
+Due dates are not set; the project has no start date for outside work yet.
+
+## Open questions
+
+- Which voice sounds acceptable to a native listener, and is a Piper voice good enough at all? Only people can judge this ([Q-016](../../decisions.md#q-016)).
+- Is the faster pace (3:00) clear enough, or too fast?
+- Are the names (Lippmann, Bernays, Mahsa Amini, MEK) and the numbers pronounced well?
+- Is the translation right in meaning and tone, for example the wording of "Guidance Patrol" and "hashtag"?
+- Does a better open voice exist, or is a paid service worth its cost and licence?
+- Do the captions read well in real players?
+
+## Needed from you
+
+A native Farsi speaker to listen and read. Until then everything stays marked "AI draft, needs a native speaker's review".
+
+## Finances
+
+No money has been recorded for this project yet. The [ledger](../../finances/) has an empty entry with amounts not given; nothing is guessed.
