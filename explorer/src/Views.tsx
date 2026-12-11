@@ -3,6 +3,8 @@ import type { ComponentChildren } from "preact";
 import { href } from "./router";
 import type { Route } from "./router";
 import { OpenRow } from "./OpenRow";
+import { StoryLines, Strip, useTalk } from "./Discussion";
+import type { Around } from "./Discussion";
 
 // One graph of typed records, seen through views (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8). Reads /api/graph-views.json (tools/ideas.py).
 // Every screen is the same picture: one thing in the middle, at most nine things around it, tap to move on. Nothing here names a record, a kind,
@@ -24,7 +26,7 @@ interface GV {
 interface Nb { id: string; type: string; out: boolean }
 interface G extends GV { by: Map<string, N>; adj: Map<string, Nb[]>; kind: Map<string, Kind>; rel: Map<string, Rel>; relOrder: Map<string, number>; stage: Map<string, string> }
 interface Invite { pseudonym: string; question?: { text?: string } }
-interface Item { key: string; to: string; title: string; kind?: string; rel?: string; tone?: string; chip?: string; more?: number; dashed?: boolean; count?: number; sub?: string }
+interface Item { key: string; to: string; title: string; kind?: string; rel?: string; tone?: string; chip?: string; dashed?: boolean; sub?: string }      // no counts on a card: a card says what a thing is, not how many
 
 const RING = 8;               // things around the centre; a ninth place is "More"
 const QUIET = new Set(["in-area", "about", "by"]);
@@ -109,15 +111,13 @@ function Track({ g, n }: { g: G; n: N }) {
 }
 
 // ---- the picture: a centre and what is around it ----
-function Picture({ g, hub, items, wide }: { g: G; hub: ComponentChildren; items: Item[]; wide: boolean }) {
+function Picture({ g, hub, items, wide, tall }: { g: G; hub: ComponentChildren; items: Item[]; wide: boolean; tall?: boolean }) {
   const node = (it: Item, style?: Record<string, string>) => (
     <a class={"nd tone-" + (it.tone ?? "related") + (it.dashed ? " dashed" : "")} href={it.to} style={style}>
       {it.rel && <span class="rel">{it.rel}</span>}
       <span class="ndt"><Mark g={g} kind={it.kind} dashed={it.dashed} />{it.title}</span>
       {it.sub && <span class="sub">{it.sub}</span>}
-      {(it.chip || it.more || it.count != null) && (
-        <span class="ndm">{it.count != null && <b>{it.count}</b>}{it.chip && <span class="chipw">{it.chip}</span>}{it.more ? <span class="more">{it.more} {it.more === 1 ? "link" : "links"}</span> : null}</span>
-      )}
+      {it.chip && <span class="ndm"><span class="chipw">{it.chip}</span></span>}
     </a>
   );
   if (!wide || items.length < 2) {
@@ -130,7 +130,7 @@ function Picture({ g, hub, items, wide }: { g: G; hub: ComponentChildren; items:
   }
   const n = items.length, pos = items.map((_, i) => { const a = -Math.PI / 2 + ((i + 0.5) / n) * 2 * Math.PI; return [50 + 39 * Math.cos(a), 50 + 40 * Math.sin(a)]; });
   return (
-    <div class="pic ring" style={{ height: n > 6 ? "640px" : "560px" }}>
+    <div class="pic ring" style={{ height: (n > 6 ? 640 : 560) + (tall ? 90 : 0) + "px" }}>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {items.map((it, i) => <line class={"tone-" + (it.tone ?? "related")} x1="50" y1="50" x2={pos[i][0]} y2={pos[i][1]} vector-effect="non-scaling-stroke" />)}
       </svg>
@@ -154,7 +154,6 @@ function neighbours(g: G, id: string): (Nb & { n: N; label: string; tone: string
   return out;
 }
 const rest = (total: number, pg: number) => { const r = total - (pg + 1) * RING; return r > 1 ? r : 0; };   // a "More" place is never spent on one last thing
-const degree = (g: G, id: string) => new Set((g.adj.get(id) ?? []).filter((x) => !QUIET.has(x.type)).map((x) => x.id)).size;
 
 function reach(g: G, from: string, depth: number): Set<string> {
   const seen = new Set([from]); let edge = [from];
@@ -251,9 +250,9 @@ function Filter({ g, flt, path }: { g: G; flt: string | null; path: string }) {
 }
 
 function Hub({ g, via, wide, flt, only }: Ctx) {
-  const rows = g.views.map((v) => ({ v, n: v.visual === "seats" ? g.nodes.filter((x) => x.kind === "person").length : viewRecords(g, v, only).length })).filter((x) => x.n > 0);
+  const rows = g.views.map((v) => ({ v, n: v.visual === "seats" ? g.nodes.filter((x) => x.kind === "person").length : viewRecords(g, v, only).length })).filter((x) => x.n > 0);     // a view with nothing in it is not offered
   const who = flt ? g.by.get(flt) : null;
-  const items: Item[] = rows.slice(0, RING + 2).map(({ v, n }) => ({ key: v.id, to: href(v.visual === "seats" ? "/ideas" : "/v/" + v.id, { for: v.visual === "seats" ? null : flt, via: "v:" }), title: v.title, kind: v.visual === "seats" ? "person" : v.kinds?.[0], count: n, tone: "needs" }));
+  const items: Item[] = rows.slice(0, RING + 2).map(({ v }) => ({ key: v.id, to: href(v.visual === "seats" ? "/ideas" : "/v/" + v.id, { for: v.visual === "seats" ? null : flt, via: "v:" }), title: v.title, kind: v.visual === "seats" ? "person" : v.kinds?.[0], tone: "needs" }));
   return (
     <>
       <Trail g={g} via={via} here="v:" />
@@ -268,8 +267,7 @@ function Hub({ g, via, wide, flt, only }: Ctx) {
 }
 
 function StageBar({ g, groups }: { g: G; groups: [string, N[]][] }) {
-  const total = groups.reduce((s, x) => s + x[1].length, 0) || 1;
-  return <div class="sbar" aria-hidden="true">{groups.map(([k, rows]) => <span class={"st-" + k} style={{ flexGrow: String(rows.length) }} title={(g.stage.get(k) ?? k) + ": " + rows.length}><b>{Math.round((100 * rows.length) / total) >= 8 ? rows.length : ""}</b></span>)}</div>;
+  return <div class="sbar" aria-hidden="true">{groups.map(([k, rows]) => <span class={"st-" + k} style={{ flexGrow: String(rows.length) }} title={g.stage.get(k) ?? k} />)}</div>;
 }
 
 function ViewScreen({ g, via, wide, flt, only, pg, v, group }: Ctx & { v: ViewDef; group: string | null }) {
@@ -281,11 +279,10 @@ function ViewScreen({ g, via, wide, flt, only, pg, v, group }: Ctx & { v: ViewDe
     const rows = (group ? groups.find((x) => x[0] === group)?.[1] : recs) ?? [];
     if (group) { title = groupTitle(g, v.group_by, group); lead = (v.group_by === "area" ? g.by.get("area/" + group)?.sentence : "") || v.title; }
     more = rest(rows.length, pg);
-    items = rows.slice(pg * RING, pg * RING + RING + (more ? 0 : 1)).map((n) => ({ key: n.id, to: toRec(n, via, here), title: n.title, kind: n.kind, chip: v.group_by === "stage" ? undefined : n.stage ? g.stage.get(n.stage) : undefined, more: degree(g, n.id) || undefined, tone: "related" }));
-    if (more > 0) items.push({ key: "more", to: href(path, { for: flt, via: via.join(",") || null, pg: String(pg + 1) }), title: "More", count: more, tone: "needs", dashed: true });
-    lead = rows.length + " " + (rows.length === 1 ? "record" : "records") + (lead ? " · " + lead : "");
+    items = rows.slice(pg * RING, pg * RING + RING + (more ? 0 : 1)).map((n) => ({ key: n.id, to: toRec(n, via, here), title: n.title, kind: n.kind, chip: v.group_by === "stage" ? undefined : n.stage ? g.stage.get(n.stage) : undefined, tone: "related" }));
+    if (more > 0) items.push({ key: "more", to: href(path, { for: flt, via: via.join(",") || null, pg: String(pg + 1) }), title: "More", tone: "needs", dashed: true });
   } else {
-    items = groups.slice(0, RING + 1).map(([k, rows]) => ({ key: k, to: href("/v/" + v.id + "/" + encodeURIComponent(k), { for: flt, via: step(via, here) }), title: groupTitle(g, v.group_by, k), kind: v.group_by === "area" ? "area" : v.group_by === "kind" ? k : v.kinds?.[0], count: rows.length, tone: "needs" }));
+    items = groups.slice(0, RING + 1).map(([k]) => ({ key: k, to: href("/v/" + v.id + "/" + encodeURIComponent(k), { for: flt, via: step(via, here) }), title: groupTitle(g, v.group_by, k), kind: v.group_by === "area" ? "area" : v.group_by === "kind" ? k : v.kinds?.[0], tone: "needs" }));
   }
   return (
     <>
@@ -319,24 +316,27 @@ function Record({ g, via, wide, pg, inv, n }: Ctx & { n: N }) {
   const person = n.kind === "person", seat = n.kind === "seat";
   const all = neighbours(g, n.id);
   const lead = (n.lead ?? []).map((id) => g.by.get(id)).filter(Boolean) as N[];
-  const raised = person ? (g.adj.get(n.id) ?? []).filter((x) => x.type === "by" && !x.out).length : 0;
   const who = n.by ? g.by.get(n.by) : null;
   const vision = n.vision ? g.by.get(n.vision) : null;
   let items: Item[];
   if (person && lead.length) {
-    items = lead.slice(0, RING).map((x) => ({ key: x.id, to: toRec(x, via, n.id), title: x.title, kind: x.kind, chip: x.stage ? g.stage.get(x.stage) : undefined, more: degree(g, x.id) || undefined, tone: "why" }));
-    items.push({ key: "all", to: href("/views", { for: n.id, via: step(via, n.id) }), title: "Everything " + n.title + " raised", count: raised, tone: "needs", dashed: true });
+    items = lead.slice(0, RING).map((x) => ({ key: x.id, to: toRec(x, via, n.id), title: x.title, kind: x.kind, chip: x.stage ? g.stage.get(x.stage) : undefined, tone: "why" }));
+    items.push({ key: "all", to: href("/views", { for: n.id, via: step(via, n.id) }), title: "Everything " + n.title + " raised", tone: "needs", dashed: true });
   } else {
     const flip = n.kind === "area" || person || seat;   // an area, a person or a seat is itself the centre of those links
     const loud = all.filter((x) => !QUIET.has(x.type)), quiet = all.filter((x) => QUIET.has(x.type) && (flip ? !(person && x.type === "by") : !HUBBED.has(x.type)));
     const rows = [...loud, ...quiet], more = rest(rows.length, pg);
-    items = rows.slice(pg * RING, pg * RING + RING + (more ? 0 : 1)).map((x) => ({ key: x.id, to: toRec(x.n, via, n.id), title: x.n.title, kind: x.n.kind, rel: x.label, tone: x.tone, chip: x.n.stage ? g.stage.get(x.n.stage) : undefined, more: Math.max(0, degree(g, x.id) - 1) || undefined, dashed: x.n.kind === "seat" }));
-    if (more > 0) items.push({ key: "more", to: href(person ? "/people/" + n.id.slice(7) : "/r/" + n.id, { via: via.join(",") || null, pg: String(pg + 1) }), title: "More links", count: more, tone: "needs", dashed: true });
+    items = rows.slice(pg * RING, pg * RING + RING + (more ? 0 : 1)).map((x) => ({ key: x.id, to: toRec(x.n, via, n.id), title: x.n.title, kind: x.n.kind, rel: x.label, tone: x.tone, chip: x.n.stage ? g.stage.get(x.n.stage) : undefined, dashed: x.n.kind === "seat" }));
+    if (more > 0) items.push({ key: "more", to: href(person ? "/people/" + n.id.slice(7) : "/r/" + n.id, { via: via.join(",") || null, pg: String(pg + 1) }), title: "More links", tone: "needs", dashed: true });
   }
   const seenBefore = new Set([...via, n.id]);
   const nx = items.find((it) => it.key !== "more" && it.key !== "all" && !seenBefore.has(it.key));
   const k = g.kind.get(n.kind);
   const q = person && n.author ? inv?.question?.text : undefined;
+  const found = useTalk(n.id);           // the discussion behind this record, when the public record holds one
+  const around: Around = { title: (id) => g.by.get(id)?.title, sentence: (id) => g.by.get(id)?.sentence, to: (id) => (g.by.has(id) ? toRec(g.by.get(id)!, via, n.id) : undefined), page: n.url, git: g.git?.base };
+  const openRow = !person && !seat && n.kind !== "area" && <OpenRow n={n} kindLabel={(k?.label ?? "record").toLowerCase()} open={g.open_writing} mode={n.kind === "problem" || n.kind === "question" ? "asks" : "idea"} />;
+  const came = found && <Strip talk={found.talk} talks={found.talks} around={around}>{openRow}</Strip>;      // the strip ends in the comment row
   const detail = (
     <div class="detail">
       {q && <section><h2>{n.title} asks you</h2><p>{q}</p></section>}
@@ -346,8 +346,8 @@ function Record({ g, via, wide, pg, inv, n }: Ctx & { n: N }) {
       {n.accept && <section><h2>Done when</h2><p>{n.accept}</p></section>}
       {(n.made_from?.length ?? 0) > 0 && <section><h2>Made from</h2><p>{n.made_from!.join(" · ")}</p></section>}
       <Knowledge g={g} n={n} via={via} />
-      {(n.history?.length ?? 0) > 0 && <section><h2>Its story so far</h2><ol class="hist">{n.history!.map((h) => <li><time>{h.date}</time><span>{h.text.charAt(0).toUpperCase() + h.text.slice(1)}</span></li>)}</ol></section>}
-      {!person && !seat && n.kind !== "area" && <OpenRow n={n} kindLabel={(k?.label ?? "record").toLowerCase()} open={g.open_writing} mode={n.kind === "problem" || n.kind === "question" ? "asks" : "idea"} />}
+      {!found && (n.history?.length ?? 0) > 0 && <section><h2>Its story so far</h2><ol class="hist">{n.history!.map((h) => <li><time>{h.date}</time><span>{h.text.charAt(0).toUpperCase() + h.text.slice(1)}</span></li>)}</ol></section>}
+      {found ? !wide && came : openRow}
       <Links g={g} n={n} />
     </div>
   );
@@ -357,7 +357,7 @@ function Record({ g, via, wide, pg, inv, n }: Ctx & { n: N }) {
       {(person || seat) && <Seats g={g} via={via} here={n.id} inv={inv} />}
       <div class={wide ? "cols" : ""}>
         <div>
-          <Picture g={g} wide={wide} items={items} hub={<>
+          <Picture g={g} wide={wide} items={items} tall={!!found} hub={<>
             <p class="kind"><Mark g={g} kind={n.kind} dashed={seat} />{k?.label}{n.group ? " · " + n.group : ""}{n.area && g.by.get("area/" + n.area) ? <> · <a href={toRec(g.by.get("area/" + n.area)!, via, n.id)}>{g.by.get("area/" + n.area)!.title}</a></> : null}</p>
             <h1>{n.title}</h1>
             {person && <p class="muted small">The real name is not stored.</p>}
@@ -366,12 +366,14 @@ function Record({ g, via, wide, pg, inv, n }: Ctx & { n: N }) {
             {vision && <p class="vis"><b>{vision.title}.</b> {vision.sentence}</p>}
             {who && <p class="byl">By <a href={toRec(who, via, n.id)}>{who.title}</a></p>}
             <Track g={g} n={n} />
+            {found && <StoryLines talk={found.talk} around={around} />}
           </>} />
           {pg > 0 && <p><a href={href(person ? "/people/" + n.id.slice(7) : "/r/" + n.id, { via: via.join(",") || null, pg: pg > 1 ? String(pg - 1) : null })}>‹ Earlier links</a></p>}
           <Next to={nx?.to} title={nx?.title} />
         </div>
         {detail}
       </div>
+      {wide && came}
     </>
   );
 }
@@ -450,10 +452,10 @@ function Tree({ g, wide, pg, v, at }: Ctx & { v: ViewDef; at: string | null; lea
   const more = rest(rows.length, pg);
   const items: Item[] = rows.slice(pg * RING, pg * RING + RING + (more ? 0 : 1)).map((x) => {
     const w = written(x.id), sub = kids(x.id);
-    return { key: x.id, to: to(x), title: x.title, kind: w ? (x.kind === "research" || x.content ? "research" : "topic") : undefined, dashed: !w, tone: w ? "made" : "needs", count: w || undefined,
-      chip: w ? (w === 1 ? "written topic" : "written topics") : "not written yet", sub: wide && sub.length ? sub.slice(0, 3).map((k) => k.title).join(" · ") + (sub.length > 3 ? " …" : "") : undefined };
+    return { key: x.id, to: to(x), title: x.title, kind: w ? (x.kind === "research" || x.content ? "research" : "topic") : undefined, dashed: !w, tone: w ? "made" : "needs",
+      chip: w ? "written" : "not written yet", sub: wide && sub.length ? sub.slice(0, 3).map((k) => k.title).join(" · ") + (sub.length > 3 ? " …" : "") : undefined };
   });
-  if (more > 0) items.push({ key: "more", to: href("/v/" + v.id + "/" + n.id, { pg: String(pg + 1) }), title: "More branches", count: more, tone: "needs", dashed: true });
+  if (more > 0) items.push({ key: "more", to: href("/v/" + v.id + "/" + n.id, { pg: String(pg + 1) }), title: "More branches", tone: "needs", dashed: true });
   const first: N[] = []; { const seen = new Set<string>([body.id, n.id]); const walk = (id: string) => { for (const x of g.adj.get(id) ?? []) if (x.type === "prerequisite" && x.out && !seen.has(x.id)) { seen.add(x.id); const t = g.by.get(x.id)!; walk(t.content ?? t.id); walk(t.id); first.push(t); } }; walk(body.id); if (body.id !== n.id) walk(n.id); }
   const ql = q.trim().toLowerCase();
   const found = ql.length > 1 ? g.nodes.filter((x) => (x.kind === "topic" || x.kind === "research") && x.title.toLowerCase().includes(ql)).sort((a, b) => written(b.id) - written(a.id)).slice(0, 5) : [];
@@ -473,7 +475,7 @@ function Tree({ g, wide, pg, v, at }: Ctx & { v: ViewDef; at: string | null; lea
             <h1>{n.title}</h1>
             {(body.sentence || n.sentence) && <p class="lead">{body.sentence || n.sentence}</p>}
             {!w && <p class="muted">Not written yet. {n.note && n.note !== "Not written yet." ? n.note.replace("Not written yet. ", "") + " " : ""}You can propose it or offer to write it below.</p>}
-            {w > 0 && !has && <p class="muted small">{w} written {w === 1 ? "topic" : "topics"} on this branch. Faint branches are not written yet.</p>}
+            {w > 0 && !has && <p class="muted small">Faint branches are not written yet.</p>}
             {first.length > 0 && <div class="first"><b>First understand</b><ol>{first.map((x) => <li><a href={to(x)}>{x.title}</a>{written(x.id) ? "" : <span class="muted"> · not written yet</span>}</li>)}</ol></div>}
             {n.id === root.id && (
               <label class="flt"><span>I want to learn</span>

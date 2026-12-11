@@ -5,7 +5,8 @@
   discussions.py --check    build it in memory, run the privacy checks, compare with the file; exit 1 if it is stale or a check fails
   discussions.py --all      every record of site/decisions.md, not only the ideas
   discussions.py --report   print the coverage counts only
-  discussions.py --json DIST   also write DIST/api/discussions.json (the same data), for a view to fetch; DIST is a built site
+  discussions.py --json DIST   also write DIST/api/discussions.json (the same data), for a view to fetch, and DIST/provenance-files/direction.html
+                               (the public log as a readable page; each message is a place a step links to); DIST is a built site
 
 For each idea record the trail is a list of steps in time order, each with the stage it belongs to on the visual trail:
   said        a message of the author in the public instructions log (provenance/direction.md), a quote in the record, a prompt to an AI worker
@@ -83,6 +84,40 @@ def match(quote, text):
     if all(p in t for p in parts):
         return "exact"
     return "edited" if kept(quote, text) >= 0.75 else "differs"
+
+
+def anchor(ts):
+    """the id of a message on the readable log page"""
+    return "t-" + ts.replace(":", "-")
+
+
+def log_page():
+    """the public log as one readable page, a place to land on for every message (same words as the file, nothing added)"""
+    import html
+    rows = []
+    for m in re.finditer(r"^\*\*(%s)\*\*\n\n((?:>.*\n?)+)" % TS, read(LOG), re.M):
+        said = "\n".join(l[1:].strip() for l in m.group(2).strip().split("\n")).strip()
+        rows.append('<article id="%s"%s><time>%s</time><p>%s</p></article>' % (anchor(m.group(1)), ' class="omitted"' if said == OMITTED else "", m.group(1).replace("T", " "),
+                                                                             "Left out: private." if said == OMITTED else html.escape(said).replace("\n", "<br>")))
+    return LOG_PAGE.replace("ROWS", "\n".join(rows))
+
+
+LOG_PAGE = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The author's instructions, word for word · OSOS</title>
+<style>
+:root{color-scheme:light dark;--bg:#fafafb;--s:#fff;--t:#1c2230;--m:#596273;--b:#e1e4ea;--a:#0b6e6e;--as:#e3f3f2}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--s:#171b23;--t:#e6e8ec;--m:#9aa3b2;--b:#272d38;--a:#5cc8c8;--as:#14302f}}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,sans-serif}main{max-width:44rem;margin:0 auto;padding:1rem 1rem 4rem}
+h1{font-size:1.4rem;line-height:1.2}a{color:var(--a)}.lead{color:var(--m)}
+article{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:.6rem .8rem;margin:.6rem 0;scroll-margin-top:5rem}
+article:target{border-color:var(--a);background:var(--as);box-shadow:0 0 0 2px var(--a)}
+time{display:block;font-size:.78rem;color:var(--m)}p{margin:.2rem 0 0;overflow-wrap:anywhere}.omitted p{color:var(--m);font-style:italic}
+</style></head><body><main>
+<h1>The author's instructions, word for word</h1>
+<p class="lead">Every message the author typed to the AI coordinator while building OSOS, in order, spelling kept. Messages about the author's private life, and political statements that name their targets, are left out and marked. <a href="direction.md">The same text as a file</a></p>
+ROWS
+</main></body></html>
+"""
 
 
 def kept(quote, text):
@@ -163,7 +198,7 @@ class Trail:
                 continue
             seen_ts.add(ts)
             full = self.log.get(ts)
-            st = {"type": "message", "at": ts, "by": "author", "quote": quote, "source": {"kind": "log", "file": LOG, "at": ts}}
+            st = {"type": "message", "at": ts, "by": "author", "quote": quote, "source": {"kind": "log", "file": LOG, "at": ts, "anchor": anchor(ts)}}
             if full:
                 st["said_in_full"] = full
                 st["quote_matches_log"] = match(quote, full)
@@ -173,11 +208,11 @@ class Trail:
         for ts in re.findall(r"/%s\)\s*\((%s)\)" % (re.escape(LOG), TS), sec):                     # a time cited without a quote
             if ts not in seen_ts and ts in self.log:
                 seen_ts.add(ts)
-                steps.append({"type": "message", "at": ts, "by": "author", "said_in_full": self.log[ts], "source": {"kind": "log", "file": LOG, "at": ts}})
+                steps.append({"type": "message", "at": ts, "by": "author", "said_in_full": self.log[ts], "source": {"kind": "log", "file": LOG, "at": ts, "anchor": anchor(ts)}})
 
         # said: the author's words quoted in the record with no time in the log (already public as part of the record)
         quoted = {norm(s.get("quote", "")) for s in steps}
-        for m in re.finditer(r"[Tt]he author[^\"\n]{0,80}\"([^\"]{12,})\"(?!\s*\(\[)", sec):
+        for m in re.finditer(r"[Tt]he author[^\"\n]{0,80}\"([^\"\n]{12,})\"(?!\s*\(\[)", sec):
             q = m.group(1)
             if norm(q) in quoted:
                 continue
@@ -190,7 +225,7 @@ class Trail:
             if hit and hit in seen_ts:
                 continue
             st = {"type": "message" if hit else "quote", "at": hit or head["date"], "by": "author", "quote": q,
-                  "source": {"kind": "log", "file": LOG, "at": hit} if hit else {"kind": "record", "file": "site/decisions.md", "record": ref}}
+                  "source": {"kind": "log", "file": LOG, "at": hit, "anchor": anchor(hit)} if hit else {"kind": "record", "file": "site/decisions.md", "record": ref}}
             if hit:
                 seen_ts.add(hit); st["said_in_full"] = self.log[hit]; st["quote_matches_log"] = how; st["found_by"] = "search of the log (the record gives no time)"
             else:
@@ -299,21 +334,24 @@ class Trail:
         return steps
 
     def story(self, i, steps):
-        """three plain sentences put together from the steps; never a summary of a private conversation"""
+        """three short lines put together from the steps, with no counts and no record numbers; never a summary of a private conversation"""
         by = lambda *t: [s for s in steps if s["type"] in t]
         said, hidden = by("message", "quote"), by("private")
         if said:
-            a = "The author said it on %s%s." % (said[0]["at"][:10], ", in %d messages" % len(said) if len(said) > 1 else "")
+            a = "The author, %s." % said[0]["at"][:10] + (" Part of the talk is not public." if hidden else "")
         elif hidden:
-            a = "The author raised it on %s in a conversation that is not public." % hidden[0]["at"][:10]
+            a = "The author, %s, in a conversation that is not public." % hidden[0]["at"][:10]
         else:
-            a = "The record does not say who first said it."
+            a = "Not on record."
         ch = by("challenge", "tried", "comment")
-        b = ("%d %s challenged it: %s." % (len(ch), "thing" if len(ch) == 1 else "things", "; ".join(s["text"].rstrip(".") for s in ch[:3] if s.get("text")) or "see the trail")) if ch else "Nothing on record has challenged it yet."
-        dec, built = by("change", "decision"), by("commit")
-        c = ("Last change, %s: %s" % (dec[-1]["at"][:10], dec[-1]["text"].rstrip(".") + ".")) if dec else "No change is recorded."
-        if built:
-            c += " %d %s in Git." % (len(built), "commit" if len(built) == 1 else "commits")
+        if ch:
+            c0 = ch[0]
+            lead = {"challenge": "An open question", "tried": "Something tried", "comment": "A reader"}[c0["type"]]
+            b = "%s: %s%s" % (lead, (c0.get("text") or c0.get("quote") or "").rstrip(".?") + ("?" if (c0.get("text") or "").endswith("?") else "."), " More below." if len(ch) > 1 else "")
+        else:
+            b = "Nothing on record yet."
+        dec = by("change", "decision")
+        c = ("%s: %s." % (dec[-1]["at"][:10], re.sub(r"\s*\((?:commit [0-9a-f]{7,40}|the author's instructions of [\d-]+)\)", "", dec[-1]["text"]).rstrip("."))) if dec else "No change is recorded."
         return {"said": a, "challenged": b, "changed": c, "state": "generated"}
 
     def build(self):
@@ -335,7 +373,7 @@ class Trail:
             cov["comments"] += sum(1 for s in steps if s["type"] == "comment")
             cov["no_author_words"] += not any(s["type"] in ("message", "quote") for s in steps)
         days = sorted({ts[:10] for ts in self.log})
-        return {"version": 1, "log": {"file": LOG, "times": len(self.log), "first_day": days[0] if days else None, "last_day": days[-1] if days else None},
+        return {"version": 1, "log": {"file": LOG, "page": "/provenance-files/direction.html", "times": len(self.log), "first_day": days[0] if days else None, "last_day": days[-1] if days else None},
                 "stages": list(STAGES), "coverage": cov, "discussions": out}
 
 
@@ -385,6 +423,9 @@ def main(argv):
         os.makedirs(os.path.join(dist, "api"), exist_ok=True)
         with open(os.path.join(dist, "api", "discussions.json"), "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+        os.makedirs(os.path.join(dist, "provenance-files"), exist_ok=True)
+        with open(os.path.join(dist, "provenance-files", "direction.html"), "w", encoding="utf-8") as f:      # the page the steps link to
+            f.write(log_page())
     print(line + " -> " + OUT)
 
 

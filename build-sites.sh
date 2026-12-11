@@ -103,6 +103,7 @@ python3 "$ROOT/tools/finances.py" tasks || echo "per-task costs failed (non-fata
 python3 "$ROOT/tools/finances.py" "$DIST"
 python3 "$ROOT/tools/people.py" "$DIST"          # after api.py and finances.py
 python3 "$ROOT/tools/ideas.py" "$DIST"           # api/graph-views.json: one graph of typed records for the Explorer views (stops the build on an idea without area or sentence)
+python3 "$ROOT/tools/discussions.py" --json "$DIST"   # api/discussions.json: the discussion behind each idea, public words only, and the readable log page its steps link to
 mkdir -p /tmp/osos-npm-cache
 sg docker -c "docker run --rm --sysctl net.ipv6.conf.all.disable_ipv6=1 --user 1000:1000 -e HOME=/tmp -e npm_config_cache=/tmp/.npm -v /tmp/osos-npm-cache:/tmp/.npm -v $ROOT/explorer:/app -w /app node:22-slim sh -c 'npm ci --no-audit --no-fund && npm run build'"
 rm -rf "$DIST/explore"

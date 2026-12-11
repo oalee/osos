@@ -5,6 +5,7 @@
 version: 1
 log:
   file: provenance/direction.md
+  page: /provenance-files/direction.html
   times: 185
   first_day: '2026-12-09'
   last_day: '2026-12-11'
@@ -15,25 +16,25 @@ stages:
 - recorded
 coverage:
   ideas: 52
-  steps: 197
+  steps: 196
   in_log: 31
   quote_exact: 6
   quote_edited: 26
-  quote_not_in_log: 10
+  quote_not_in_log: 9
   private_pending: 13
   challenged: 5
   with_commits: 33
   comments: 0
-  no_author_words: 11
+  no_author_words: 12
 discussions:
 - id: osos/I-002
   title: A visible history for every page and record
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: partly built: a version list in the page bar (646b557). 1 commit in Git.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: partly built: a version list in the page bar (646b557).'
     state: generated
   stages:
     said: 2
@@ -51,6 +52,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T16:58:50'
+      anchor: t-2026-12-09T16-58-50
     said_in_full: like i think instead of having the category intended artifacts for (child, etc) whats the methodoloy? this was arbitrary created. Now I want to, be able to change that, we need to first
       with a methodlogy find our target groups, by sampling the population, but how? well there are already studies probably doing that, something like Gen Z, and a grandma (low tech), child (brought up
       with tech), middle age-old low tech, but at some point how many can u create? or shoudlnt it be a simple easy , mid, -?, expert, researcher in the field. ideal we want i think all, but practically,
@@ -112,9 +114,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-09.
-    challenged: '1 thing challenged it: How is OSOS governed democratically?.'
-    changed: 'Last change, 2026-12-09: extended by I-007.'
+    said: The author, 2026-12-09.
+    challenged: 'An open question: How is OSOS governed democratically?'
+    changed: '2026-12-09: extended by I-007.'
     state: generated
   stages:
     said: 1
@@ -144,6 +146,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T12:41:43'
+      anchor: t-2026-12-09T12-41-43
     said_in_full: also in vision to include deliberative democracy like pol.is, so read vision from our previous docs to see if something its missed
     quote_matches_log: exact
     stage: said
@@ -191,9 +194,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: extended by I-006.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: extended by I-006.'
     state: generated
   stages:
     said: 1
@@ -211,6 +214,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T12:45:36'
+      anchor: t-2026-12-09T12-45-36
     said_in_full: like i can imagine cscientific progress will be here transparent, and u can see when humanity has new arguments and critisim, and when it was accepted, and like whats the consensus and
       how many people agree with claims (like for claimate change for example), it kinda shows, then, how humanity knows science changes, and what we know, is subject to change (Maybe a metric like how
       certain we are?)
@@ -247,9 +251,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: proposed from the author''s instruction.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: proposed from the author''s instruction.'
     state: generated
   stages:
     said: 2
@@ -267,6 +271,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T17:07:10'
+      anchor: t-2026-12-09T17-07-10
     said_in_full: HMM, also there is not verification process yet, its ok for dev, but for actual yeah it needs, because of AI slop, and well, bugs. ANyway. We walk the to bring all schools of open science
       together (deliverbales and actionable, so measurable, demcratic, acess to knoweldge in terms everyone understads (THATS LIKE THE BIG CXHALLENGE HERE TO make sure everyone undersands, pragmantic, collaborative
       research, and the infrastrcture open source (updatable papers, version history)
@@ -301,9 +306,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: made the centre of the vision (commit 77ec95b). 1 commit in Git.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: made the centre of the vision.'
     state: generated
   stages:
     said: 1
@@ -321,6 +326,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T17:09:09'
+      anchor: t-2026-12-09T17-09-09
     said_in_full: i think maybe ur missing things in our vision and roadmaps and things, like in this platform, in the vision, when there is scientific community here, you can see history of papers, when
       claims changes, when ccounter claimed ar gued and addressed, and when those, well some, got accepted as. SO papers live, and we have the latest knowqlege of human kind, so and it just trnasparnely
       shows, like how the community does, like even like gaza, it shows wqhat are the arguments, counter argoumetns, howm many reserachers accepts , etc, what are their disccisions, statistics (like is
@@ -368,9 +374,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author raised it on 2026-12-09 in a conversation that is not public.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)). 1 commit in Git.'
+    said: The author, 2026-12-09, in a conversation that is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)).'
     state: generated
   stages:
     said: 1
@@ -418,9 +424,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author raised it on 2026-12-09 in a conversation that is not public.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)).'
+    said: The author, 2026-12-09, in a conversation that is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)).'
     state: generated
   stages:
     said: 1
@@ -455,9 +461,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author raised it on 2026-12-09 in a conversation that is not public.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)).'
+    said: The author, 2026-12-09, in a conversation that is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)).'
     state: generated
   stages:
     said: 1
@@ -492,9 +498,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author raised it on 2026-12-09 in a conversation that is not public.
-    challenged: '2 things challenged it: Static idea maps drawn with Graphviz; Explorer map layout: force layout, then project hubs, then semantic zoom.'
-    changed: 'Last change, 2026-12-09: Idea map from a graph file in Git.'
+    said: The author, 2026-12-09, in a conversation that is not public.
+    challenged: 'Something tried: Static idea maps drawn with Graphviz. More below.'
+    changed: '2026-12-09: Idea map from a graph file in Git.'
     state: generated
   stages:
     said: 1
@@ -580,34 +586,18 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)); listed under "Later" in the design
-      document.'
+    said: The author, 2026-12-09, in a conversation that is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)); listed under "Later" in the design document.'
     state: generated
   stages:
-    said: 2
+    said: 1
     challenged: 0
     decided: 1
     recorded: 0
   pending: 1
   steps:
   - n: 1
-    type: quote
-    at: '2026-12-09'
-    by: author
-    quote: " ([design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 10). Why a host: Not recorded.\n- **Depends on:** [D-018](#d-018) (open finances in\
-      \ Git first).\n- **Status history:**\n  - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)));\
-      \ listed under "
-    source:
-      kind: record
-      file: site/decisions.md
-      record: osos/I-011
-    quote_matches_log: not in log
-    stage: said
-    consent: public
-    turning: true
-  - n: 2
     type: private
     at: '2026-12-09'
     by: author
@@ -616,8 +606,8 @@ discussions:
     consent: pending
     note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
     stage: said
-    turning: false
-  - n: 3
+    turning: true
+  - n: 2
     type: change
     at: '2026-12-09'
     text: proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)); listed under "Later" in the design document
@@ -633,10 +623,10 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author raised it on 2026-12-09 in a conversation that is not public.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)); listed as the deliberation layer
-      in the design document, section 1a. 1 commit in Git.'
+    said: The author, 2026-12-09, in a conversation that is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)); listed as the deliberation layer in the design
+      document, section 1a.'
     state: generated
   stages:
     said: 1
@@ -696,10 +686,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)); template written on start a project.
-      1 commit in Git.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: proposed by the author (the author''s instructions of 2026-12-09 (evening; the verbatim text is not yet in the instructions log)); template written on start a project.'
     state: generated
   stages:
     said: 1
@@ -718,6 +707,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T20:42:27'
+      anchor: t-2026-12-09T20-42-27
     said_in_full: like why i cant click on project proposal? fil em up, avideo explanation ai, deliverable pipelines to create videos using AI, free open source, with tokens (API key) and the deliverable
       is like to r&d, so test different things, processes, that from the paper, we generate videos. Testint TOKENs requires money, so in the proposal there is cost estimates, and deliverables. this should
       habe a idea page. ALso a platform is to create ideas/ propasals, even for normal people, so easy ui no experts. So it should have deets like maybe with citatoins, backings, arguments, qustions, a
@@ -755,9 +745,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09).'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: proposed by the author.'
     state: generated
   stages:
     said: 1
@@ -775,6 +765,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T20:54:07'
+      anchor: t-2026-12-09T20-54-07
     said_in_full: the retired dead ones are removed, but in Version selection can show previous
     quote_matches_log: exact
     found_by: search of the log (the record gives no time)
@@ -797,9 +788,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: proposed by the author (the author''s instructions of 2026-12-09).'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: proposed by the author.'
     state: generated
   stages:
     said: 1
@@ -829,6 +820,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T20:50:30'
+      anchor: t-2026-12-09T20-50-30
     said_in_full: so in ideas fill more, ltos more, liek science, scientific methods, theory, educational sciences, kinda bringing all thje discriplions in the graph. also for the graph map, have like auto
       no technical Qs, technical Qs are also visible if want, like with library used this technical not here, here only idea. propsals can be connected here, to an idea/problem. the WLF is in like computional
       scicial sciences, comptionatal propaganda (which connects to propaganda). So the citatoin tree kinda what gets connected. I could then have apropsoal to label data, cost x, as part of a methodolgy
@@ -854,9 +846,9 @@ discussions:
   kind: idea
   state: proposed; queued with a cost analysis
   story:
-    said: The author said it on 2026-12-09.
-    challenged: '1 thing challenged it: A wiki seed of main scientific topics from Wikipedia.'
-    changed: 'Last change, 2026-12-09: proposed by the author; queued with a cost analysis; showcase seed written (the author''s instructions of 2026-12-09). 1 commit in Git.'
+    said: The author, 2026-12-09.
+    challenged: 'Something tried: A wiki seed of main scientific topics from Wikipedia.'
+    changed: '2026-12-09: proposed by the author; queued with a cost analysis; showcase seed written.'
     state: generated
   stages:
     said: 1
@@ -875,6 +867,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T21:51:35'
+      anchor: t-2026-12-09T21-51-35
     said_in_full: i want in the platform to be like one part ish wiki, and fill everytrhing scientic frim wiki there so map would be populated and also ideas/educations (but like queue those with cost analys,
       jsut do a few main subjects like we talked before)
     quote_matches_log: edited
@@ -923,9 +916,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: proposed by the author as an idea, not a build.'
+    said: The author, 2026-12-11.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: proposed by the author as an idea, not a build.'
     state: generated
   stages:
     said: 1
@@ -944,6 +937,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-11T17:08:54'
+      anchor: t-2026-12-11T17-08-54
     said_in_full: so you'redoing too much biased on my prompt, i can be wrong too, and sometimes, it makes sense to critizie, for example, well the vision is that sciences becomes open, maening accessible,
       meaning anyone no matter their level can learn any subject. imagine the topic science, it could be viewed cronoligically with videos (connected to content, science), that how this started, first scientific
       theories that we know, and like expand into different branches (psychology, history sociology), and each branch also has its chronological tree, and at the end of branches, is the latest scientific
@@ -977,9 +971,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: proposed by the author as an idea, not a build.'
+    said: The author, 2026-12-11.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: proposed by the author as an idea, not a build.'
     state: generated
   stages:
     said: 1
@@ -997,6 +991,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-11T17:08:54'
+      anchor: t-2026-12-11T17-08-54
     said_in_full: so you'redoing too much biased on my prompt, i can be wrong too, and sometimes, it makes sense to critizie, for example, well the vision is that sciences becomes open, maening accessible,
       meaning anyone no matter their level can learn any subject. imagine the topic science, it could be viewed cronoligically with videos (connected to content, science), that how this started, first scientific
       theories that we know, and like expand into different branches (psychology, history sociology), and each branch also has its chronological tree, and at the end of branches, is the latest scientific
@@ -1030,9 +1025,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: proposed by the author as an idea, not a build.'
+    said: The author, 2026-12-11.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: proposed by the author as an idea, not a build.'
     state: generated
   stages:
     said: 1
@@ -1052,6 +1047,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-11T17:08:54'
+      anchor: t-2026-12-11T17-08-54
     said_in_full: so you'redoing too much biased on my prompt, i can be wrong too, and sometimes, it makes sense to critizie, for example, well the vision is that sciences becomes open, maening accessible,
       meaning anyone no matter their level can learn any subject. imagine the topic science, it could be viewed cronoligically with videos (connected to content, science), that how this started, first scientific
       theories that we know, and like expand into different branches (psychology, history sociology), and each branch also has its chronological tree, and at the end of branches, is the latest scientific
@@ -1085,9 +1081,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: proposed by the author as an idea, not a build.'
+    said: The author, 2026-12-11.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: proposed by the author as an idea, not a build.'
     state: generated
   stages:
     said: 1
@@ -1125,10 +1121,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-11.
-    challenged: '5 things challenged it: how are users kept safe from surveillance?; how are people who share a problem counted without identities and without fake accounts?; how is discussion kept from
-      manipulation (state trolls, brigading) with no central moderator to trust?.'
-    changed: 'Last change, 2026-12-11: proposed by the author as an idea, not a build. 3 commits in Git.'
+    said: The author, 2026-12-11.
+    challenged: 'An open question: how are users kept safe from surveillance? More below.'
+    changed: '2026-12-11: proposed by the author as an idea, not a build.'
     state: generated
   stages:
     said: 1
@@ -1269,9 +1264,9 @@ discussions:
   kind: idea
   state: built
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person).'
     state: generated
   stages:
     said: 1
@@ -1289,6 +1284,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T13:19:40'
+      anchor: t-2026-12-09T13-19-40
     said_in_full: like everything connected too, this version is translated, with  this AI model, or this is generated with this AI model with this prompt. MAXIMUM TRANSPARENCY
     quote_matches_log: exact
     found_by: search of the log (the record gives no time)
@@ -1335,9 +1331,9 @@ discussions:
   kind: idea
   state: explored
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: explored, partly built.'
     state: generated
   stages:
     said: 1
@@ -1356,6 +1352,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T18:25:52'
+      anchor: t-2026-12-09T18-25-52
     said_in_full: well why is localizatoi like mixed? it wanst mixed before! dont waste tokens! the platform itself is the implementatoin of the open sicence the five schools of thoughts, the idea is to
       impl,ement that, it does addess all, it implements that. Instead of starting that its a platfomr that uses open souce whatever (thats a technical note bruh), its a platform, that is open itself in
       the platform, and if erros are found, people can update it, yk
@@ -1404,9 +1401,9 @@ discussions:
   kind: idea
   state: explored
   story:
-    said: The author said it on 2026-12-10.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    said: The author, 2026-12-10.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: explored, partly built.'
     state: generated
   stages:
     said: 1
@@ -1425,6 +1422,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-10T17:03:59'
+      anchor: t-2026-12-10T17-03-59
     said_in_full: so ideally this is accessible for all, given all their preferences, and what works for them, like for techies that like overleaf, an overleaf like UI, for social scienities, google docs
       like? not necessarily limited to those but maybe we can start with those? all platforms are connected to the same data yk git version controlled everything open. ALso starting with basics what is
       science doesnt makes sense. In like explaining an idea, if u want more details it goes over there! the MAP, well, this is too much and not good anymore, it was better when nothing was there that it
@@ -1474,9 +1472,9 @@ discussions:
   kind: idea
   state: explored
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: explored, partly built.'
     state: generated
   stages:
     said: 1
@@ -1496,6 +1494,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T21:09:45'
+      anchor: t-2026-12-09T21-09-45
     said_in_full: the idea map should by default just show high level. like good visualizaiton (interactive), and then a technical propsoal attach to it. so this map kinda shows all science, so imagine
       all discplines and topics, like there is social sicences, democracy, digital democarcy, each have different things like delibrative democracy, digital democracy also has different papers like could
       have case studies, taiwan is great for case study. Ideally we imagine all knoweldegg and sceince is in platfom, but we practically just add main topics, to show case, like in democracy there is Q
@@ -1549,9 +1548,9 @@ discussions:
   kind: idea
   state: built
   story:
-    said: The author said it on 2026-12-10.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    said: The author, 2026-12-10.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person).'
     state: generated
   stages:
     said: 1
@@ -1570,6 +1569,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-10T17:11:43'
+      anchor: t-2026-12-10T17-11-43
     said_in_full: liek hard coded steps are horrible overnight even wrong, i want u to work all overnight and dont stop, Use fable to decide if in doubt, make more options and od more options to try, but
       make sure everything is version controlled (even the platform itself, i should be able to easily change the version to see previous versions, not just the text the whole patform, ideally, changes
       of ui, algo, stuff) why r U lyinh the UX is terrible. UGHHHH what did i say
@@ -1618,9 +1618,9 @@ discussions:
   kind: idea
   state: explored
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: explored, partly built.'
     state: generated
   stages:
     said: 1
@@ -1638,6 +1638,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T23:09:12'
+      anchor: t-2026-12-09T23-09-12
     said_in_full: maybe it makes sense to have the myst as like the documentation platform? maybe it also needs to get connected (the software dev part and maybe idea dev to soemthing like jira? well for
       collaborative working something like that is needed no?)
     quote_matches_log: edited
@@ -1685,9 +1686,9 @@ discussions:
   kind: idea
   state: explored
   story:
-    said: The author said it on 2026-12-10.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    said: The author, 2026-12-10. Part of the talk is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: explored, partly built.'
     state: generated
   stages:
     said: 2
@@ -1759,9 +1760,9 @@ discussions:
   kind: idea
   state: built
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    said: The author, 2026-12-11.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person).'
     state: generated
   stages:
     said: 1
@@ -1779,6 +1780,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-11T08:03:22'
+      anchor: t-2026-12-11T08-03-22
     said_in_full: also like we wanted mutliple versions of the text, so non tech too, layman, etc. simulate user creation with guest users for now (Random name). So in the collaborative writing platform,
       everyone getrs a randomized name for double blidness, until the paper is published in a publication publicly. The paper changes later, that was my thesis, it needs transformation, but later stage,
       for now, maybe just make it in the style we want (explaiantion) of thesis paper come later. for testing video generation and the feature of explanations, do farsi tooo (localization project, case
@@ -1828,9 +1830,9 @@ discussions:
   kind: idea
   state: built
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    said: The author, 2026-12-11. Part of the talk is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person).'
     state: generated
   stages:
     said: 2
@@ -1903,9 +1905,9 @@ discussions:
   kind: idea
   state: built
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    said: The author, 2026-12-11.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person).'
     state: generated
   stages:
     said: 1
@@ -1924,6 +1926,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-11T15:16:19'
+      anchor: t-2026-12-11T15-16-19
     said_in_full: thats a feature of the platform, like if someone makes a propsal, someone funds it the nthey deliver needs to be verifeid etc and maybe changes requested, and always there could be the
       consutation process etc
     quote_matches_log: edited
@@ -1971,10 +1974,9 @@ discussions:
   kind: idea
   state: explored
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: a first rule in software: a deliverable cannot be started while the project''s proposal lists funders and none has pledged, committed or paid. Tested; not yet shown
-      on a page. 1 commit in Git.'
+    said: The author, 2026-12-11. Part of the talk is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: a first rule in software: a deliverable cannot be started while the project''s proposal lists funders and none has pledged, committed or paid. Tested; not yet shown on a page.'
     state: generated
   stages:
     said: 2
@@ -2058,9 +2060,9 @@ discussions:
   kind: idea
   state: explored
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    said: The author, 2026-12-11.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: explored, partly built.'
     state: generated
   stages:
     said: 1
@@ -2078,6 +2080,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-11T17:20:40'
+      anchor: t-2026-12-11T17-20-40
     said_in_full: so where can i like in the platform start the project? Now for sake of efficieny just start, but that is a feature of the platform (do make feature lists! user flows, user stories)
     quote_matches_log: edited
     found_by: search of the log (the record gives no time)
@@ -2124,9 +2127,9 @@ discussions:
   kind: idea
   state: explored
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    said: The author, 2026-12-11.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: explored, partly built.'
     state: generated
   stages:
     said: 1
@@ -2144,6 +2147,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-11T17:23:48'
+      anchor: t-2026-12-11T17-23-48
     said_in_full: dude start with osos platform not the paper, so the educational video in the project, one requriement is that it is generated from spicifc text that is in teh platform, that I can or others
       propose changes (So i should be able to compeltely write the script word by word. ALso in the osos video its stupid that u tell about the project!!!!!!! U shoiuld tell about ope nscience, transparency,
       collaborative, education, the measurement etc..... its so bad. yaeh i dont think thats enough to even a layman, it needs longer
@@ -2192,9 +2196,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built. 1 commit in Git.'
+    said: The author, 2026-12-11.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built.'
     state: generated
   stages:
     said: 1
@@ -2212,6 +2216,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-11T17:15:33'
+      anchor: t-2026-12-11T17-15-33
     said_in_full: so those would be social media post artifact types and should be multiple :D so IG/TikTok, we want like UTube?
     quote_matches_log: edited
     found_by: search of the log (the record gives no time)
@@ -2258,9 +2263,9 @@ discussions:
   kind: idea
   state: explored
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    said: The author, 2026-12-11.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: explored, partly built.'
     state: generated
   stages:
     said: 1
@@ -2279,6 +2284,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-11T17:14:06'
+      anchor: t-2026-12-11T17-14-06
     said_in_full: then also explore, how can i now share this, to another person, so they can give me also ideas, comments, suggestions? like on creation of ideas itself, the disccions i am having, other
       people can also chip in the discisson, bring ideas, identifiy problems, good critisicm and correction is the base. So now imagin this UX too, to someone that knows about digital democracy, has tech
       knowledge, or someone that is a pyscholoist, and has pyschologyh knowledge, can come and if they find decisn problems, or problems, or ideas, than share, and ofc, they should be able to see like my
@@ -2328,9 +2334,9 @@ discussions:
   kind: idea
   state: explored
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    said: The author, 2026-12-11.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: explored, partly built.'
     state: generated
   stages:
     said: 1
@@ -2348,6 +2354,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-11T18:00:25'
+      anchor: t-2026-12-11T18-00-25
     said_in_full: no myst is not good to see my ideas, dude i neew and everytone need to have a profile, (shared accors platforms we have, connected to same content like git or the overleaf or the docs
       or the idea bank/box), so they can see my idea about different things, and go in depth, like in the platform, or other ieads connected to science civic tech etc digita ldemocracy, also she can add
       her ideas to the platforms, projects, probosals, and we can discuss somewhere, maybe mastadon instance or forum (or both but for different usages, yes). So platform of ideas too is a project. Like
@@ -2398,9 +2405,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-10.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built. 1 commit in Git.'
+    said: The author, 2026-12-10. Part of the talk is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built.'
     state: generated
   stages:
     said: 2
@@ -2472,9 +2479,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built. 1 commit in Git.'
+    said: The author, 2026-12-11. Part of the talk is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built.'
     state: generated
   stages:
     said: 2
@@ -2546,9 +2553,9 @@ discussions:
   kind: idea
   state: built
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person).'
     state: generated
   stages:
     said: 1
@@ -2566,6 +2573,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T23:02:09'
+      anchor: t-2026-12-09T23-02-09
     said_in_full: also have black and white theme always both
     quote_matches_log: exact
     found_by: search of the log (the record gives no time)
@@ -2612,9 +2620,9 @@ discussions:
   kind: idea
   state: explored
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: explored, partly built. 1 commit in Git.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: explored, partly built.'
     state: generated
   stages:
     said: 1
@@ -2632,6 +2640,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T22:43:04'
+      anchor: t-2026-12-09T22-43-04
     said_in_full: yes i want public edidint in browser
     quote_matches_log: edited
     found_by: search of the log (the record gives no time)
@@ -2678,9 +2687,9 @@ discussions:
   kind: idea
   state: built
   story:
-    said: The author said it on 2026-12-10.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    said: The author, 2026-12-10. Part of the talk is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person).'
     state: generated
   stages:
     said: 2
@@ -2752,9 +2761,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built. 1 commit in Git.'
+    said: The author, 2026-12-11. Part of the talk is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built.'
     state: generated
   stages:
     said: 2
@@ -2825,9 +2834,9 @@ discussions:
   kind: idea
   state: built
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person). 1 commit in Git.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: built (AI-made, not reviewed by a person).'
     state: generated
   stages:
     said: 1
@@ -2845,6 +2854,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T16:47:17'
+      anchor: t-2026-12-09T16-47-17
     said_in_full: do proper analysis with a proper good model to think and verify the small model decisions before small models do a task
     quote_matches_log: exact
     found_by: search of the log (the record gives no time)
@@ -2890,9 +2900,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author said it on 2026-12-11.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built. The rate is marked as a placeholder. 1 commit in Git.'
+    said: The author, 2026-12-11.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea; state judged from the repository: saved as an idea, not built. The rate is marked as a placeholder.'
     state: generated
   stages:
     said: 1
@@ -2911,6 +2921,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-11T19:29:35'
+      anchor: t-2026-12-11T19-29-35
     said_in_full: read my propmts again, only mt input, and do revaluate everything. i will push githubv later. dude placeholder like salary doesnt need to be exat for a MVP for this things... the design,
       the ux, ui, thsose matter not small detail what is my salary just a number, the system supports whwat? then yhes this desing problem of how much needsa a method, research how much salary should be
       given what i am doing, role, deliver, seniority/experience/etc, whatever, that would need work for later, or something simple now later better, so when others come they can like work on this idea
@@ -2960,10 +2971,10 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The record does not say who first said it.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea when the 2023 repository was added as project Digital democracy for Iran: open science research (2023); state judged from the repository: not implemented
-      for a charter; OSOS keeps every page and record in Git with a visible history.'
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea when the 2023 repository was added as project Digital democracy for Iran: open science research (2023); state judged from the repository: not implemented for
+      a charter; OSOS keeps every page and record in Git with a visible history.'
     state: generated
   stages:
     said: 0
@@ -3000,10 +3011,10 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The record does not say who first said it.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea when the 2023 repository was added as project Digital democracy for Iran: open science research (2023); state judged from the repository: not implemented
-      as proposed; OSOS has a first read-only questions-and-answers slice (project qa) that does not read social media.'
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea when the 2023 repository was added as project Digital democracy for Iran: open science research (2023); state judged from the repository: not implemented as
+      proposed; OSOS has a first read-only questions-and-answers slice (project qa) that does not read social media.'
     state: generated
   stages:
     said: 0
@@ -3040,10 +3051,10 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The record does not say who first said it.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea when the 2023 repository was added as project Digital democracy for Iran: open science research (2023); state judged from the repository: partly
-      built as the OSOS platform since 2026-12 (pages in Git with history, records, an editor on trial); discussions and Pol.is are not built.'
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea when the 2023 repository was added as project Digital democracy for Iran: open science research (2023); state judged from the repository: partly built as the
+      OSOS platform since 2026-12 (pages in Git with history, records, an editor on trial); discussions and Pol.is are not built.'
     state: generated
   stages:
     said: 0
@@ -3080,10 +3091,10 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The record does not say who first said it.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea when the 2023 repository was added as project Digital democracy for Iran: open science research (2023); state judged from the repository: partly
-      built: pages in audience versions and the project Levels of depth; no version for children exists.'
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea when the 2023 repository was added as project Digital democracy for Iran: open science research (2023); state judged from the repository: partly built: pages
+      in audience versions and the project Levels of depth; no version for children exists.'
     state: generated
   stages:
     said: 0
@@ -3120,10 +3131,10 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The record does not say who first said it.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-11: recorded as an idea when the 2023 repository was added as project Digital democracy for Iran: open science research (2023); state judged from the repository: not implemented;
-      outside what OSOS builds; kept for the history of ideas.'
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-11: recorded as an idea when the 2023 repository was added as project Digital democracy for Iran: open science research (2023); state judged from the repository: not implemented; outside
+      what OSOS builds; kept for the history of ideas.'
     state: generated
   stages:
     said: 0
@@ -3160,9 +3171,9 @@ discussions:
   kind: decision
   state: accepted for the next build; not yet implemented
   story:
-    said: The author said it on 2026-12-09.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: One public Git repository per project.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: One public Git repository per project.'
     state: generated
   stages:
     said: 1
@@ -3180,6 +3191,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T17:07:10'
+      anchor: t-2026-12-09T17-07-10
     said_in_full: HMM, also there is not verification process yet, its ok for dev, but for actual yeah it needs, because of AI slop, and well, bugs. ANyway. We walk the to bring all schools of open science
       together (deliverbales and actionable, so measurable, demcratic, acess to knoweldge in terms everyone understads (THATS LIKE THE BIG CXHALLENGE HERE TO make sure everyone undersands, pragmantic, collaborative
       research, and the infrastrcture open source (updatable papers, version history)
@@ -3216,9 +3228,9 @@ discussions:
   kind: decision
   state: accepted for the next build; not yet implemented
   story:
-    said: The author said it on 2026-12-09, in 2 messages.
-    challenged: Nothing on record has challenged it yet.
-    changed: 'Last change, 2026-12-09: accepted for the next build; not yet implemented. 2 commits in Git.'
+    said: The author, 2026-12-09.
+    challenged: Nothing on record yet.
+    changed: '2026-12-09: accepted for the next build; not yet implemented.'
     state: generated
   stages:
     said: 2
@@ -3236,6 +3248,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T13:25:18'
+      anchor: t-2026-12-09T13-25-18
     said_in_full: farsi crashes, also idk startingv iwth each idea 6 level? NO START WITH OPEN SCIENCE AND OPEN SOURCE, TRANSPARNECY, ACCESIBLITY THE IDEAAA NOT DEETAILS OF IMPL
     quote_matches_log: edited
     stage: said
@@ -3250,6 +3263,7 @@ discussions:
       kind: log
       file: provenance/direction.md
       at: '2026-12-09T17:07:10'
+      anchor: t-2026-12-09T17-07-10
     said_in_full: HMM, also there is not verification process yet, its ok for dev, but for actual yeah it needs, because of AI slop, and well, bugs. ANyway. We walk the to bring all schools of open science
       together (deliverbales and actionable, so measurable, demcratic, acess to knoweldge in terms everyone understads (THATS LIKE THE BIG CXHALLENGE HERE TO make sure everyone undersands, pragmantic, collaborative
       research, and the infrastrcture open source (updatable papers, version history)
@@ -3297,9 +3311,9 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The record does not say who first said it.
-    challenged: '1 thing challenged it: A read-only MCP server for AI assistants.'
-    changed: 'Last change, 2026-12-09: first read-only version built (baf5c6b); not yet publicly routed. 1 commit in Git.'
+    said: Not on record.
+    challenged: 'Something tried: A read-only MCP server for AI assistants.'
+    changed: '2026-12-09: first read-only version built (baf5c6b); not yet publicly routed.'
     state: generated
   stages:
     said: 1
