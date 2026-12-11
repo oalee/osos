@@ -127,14 +127,14 @@ a{color:var(--ac)}.note{border-left:3px solid var(--ln);padding-left:1em;margin-
 <div class="bar"><a href="/">OSOS</a><span aria-hidden="true">&rsaquo;</span><span>Propaganda on Twitter around Woman Life Freedom</span></div>
 <main>
 <h1>This is the writing space for invited reviewers</h1>
-<p>The editor is where people write, comment and suggest changes together, and see each other type. Every change is kept, and nothing is lost.</p>
+<p>The editor is where people write, comment and suggest changes together, and see each other type. Every change is kept in the history.</p>
 <p>It is <b>invite only</b> while the paper is in double-blind review: each person gets a personal link, and in the paper's project everybody, including the author, appears under a random name.</p>
 <p id="back" class="back"></p>
 <div class="links">
 <a href="/en/projects/wlf-propaganda/">&lsaquo; Project home</a>
 <a id="read" href="/en/case/wlf-propaganda/">Read the paper</a>
 </div>
-<p class="note"><b>How to ask for access.</b> Write to the author and ask for a personal link. A message box on the project page opens soon; until then, ask the person who told you about the paper.</p>
+<p class="note"><b>How to ask for access.</b> A message box on the project page opens soon; until then, ask the person who told you about the paper.</p>
 </main>
 <script>
 (function(){try{

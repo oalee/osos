@@ -15,7 +15,7 @@
   var SEC_FA = { 'Costs': 'هزینه‌ها', 'People': 'افراد', 'History of ideas': 'تاریخچه ایده‌ها', 'Print': 'چاپ', 'Map': 'نقشه',
     'Versions': 'نسخه‌ها', 'Projects': 'پروژه‌ها', 'Problems': 'مسئله‌ها' };
   function key(p) { return FA ? p.replace(/^\/fa\//, '/en/') : p; }   /* doors.json speaks /en/ */
-  function fa(u) { return FA && u ? u.replace(/^\/en\//, '/fa/') : u; }
+  function fa(u) { return FA && u && !/^\/en\/(projects|problems)\//.test(u) ? u.replace(/^\/en\//, '/fa/') : u; }   /* project homes and problems exist only in English so far */
   function dl(d) { return FA && DOOR_FA[d.id] ? DOOR_FA[d.id] : d.label; }
   function tr(s) { return FA && SEC_FA[s] ? SEC_FA[s] : s; }
   function el(tag, attrs, kids) {

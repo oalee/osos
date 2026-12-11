@@ -22,8 +22,8 @@
   var results = el('ul', { 'class': 'ob-results', id: 'ob-results', hidden: 'hidden' });
   var themeBtn = el('button', { 'class': 'ob-btn', type: 'button', 'aria-label': 'Switch between light and dark', id: 'ob-theme', text: 'Theme' });
   var brand = el('a', { 'class': 'ob-brand', href: ROOT + '/', id: 'ob-brand', 'aria-label': 'OSOS, home', text: 'OSOS' });
-  var projects = el('a', { 'class': 'ob-btn', href: ROOT + '/projects/', id: 'ob-projects', text: 'Projects' });
-  var problems = el('a', { 'class': 'ob-btn', href: ROOT + '/problems/', id: 'ob-problems', text: 'Problems' });
+  var projects = el('a', { 'class': 'ob-btn', href: '/en/projects/', id: 'ob-projects', text: 'Projects' });
+  var problems = el('a', { 'class': 'ob-btn', href: '/en/problems/', id: 'ob-problems', text: 'Problems' });
   var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand,
     el('div', { 'class': 'ob-search', role: 'search' }, [input, results]),
     projects, problems, el('a', { 'class': 'ob-btn', href: '/explore/#/map', text: 'Map' }), themeBtn]);
