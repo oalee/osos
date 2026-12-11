@@ -59,6 +59,16 @@ The author wants **public editing in the browser** ("yes i want public editing i
 6. **Privacy and safety first.** Contributors can use a pseudonym. A privacy gate blocks every publish that contains identifying data.
 7. **Verification before real use.** AI drafts are useful but unreliable. Before OSOS is used for real, a verification process must exist (open question: osos/Q-011).
 
+## 2a. Nothing specific in code (author, 2026-12-11: "ids shouldn't be hardcoded... dynamic, scalability")
+
+Spec and migration: `docs/PLAN-2026-12-11-DYNAMIC.md`. Not built yet; the rules bind new work now.
+
+- **Code names kinds, never instances.** No program contains a project slug, a record or document id, a title, a machine path, a port or the site's host name. These come from data, the registry or `osos.env`. `tools/check_hardcoding.py` fails the build on a new one (allow-list with a reason per line).
+- **Ids are minted by a tool, never typed.** `<kind>-<short hash>`, meaningful only inside its project (`<project>/<id>`); no counters, nothing numbered across projects. People see titles; a code appears only in an address. Existing ids stay valid as they are, and an id that changes stays as an alias that resolves and redirects.
+- **A project describes itself.** Its package carries `project.yml` (documents, case, videos, build steps, mirror paths, finance overrides). `projects/registry.yml` says only where each package is. The build loops over the registry; adding a project changes no code.
+- **A list on a page is a query plus a limit**, over the registry, the graph or generated `api/*.json`, with a way to the rest. Labels and translations are keyed by id, never by English text. One fact has one source; every other copy is generated.
+- **Addresses that work today keep working**, as the same page or a redirect.
+
 ## 3. Projects
 
 A project is a unit of work with its own Git repository. Projects are **peers linked by typed relations**, not a tree. A project is nested (`part-of`) only when it truly cannot exist outside its parent.
@@ -89,7 +99,7 @@ Current projects:
 Records are how the platform thinks in public.
 
 - **Kinds:** question, problem, idea, decision.
-- **Identifier:** scoped to a project: `<project-slug>/<kind letter>-<n>`, for example `osos/D-012`. Numbers are sequential only within one project and kind, and never reused. Existing IDs (D-001 …) are read as `osos/D-001`.
+- **Identifier:** scoped to a project: `<project-slug>/<kind letter>-<n>`, for example `osos/D-012`. Numbers are sequential only within one project and kind, and never reused. Existing IDs (D-001 …) are read as `osos/D-001`. New records get a minted id instead of the next number (section 2a).
 - **Audience:** `general` or `technical`. Technical records appear only inside their project's engineering section, never site-wide.
 - **Every decision must show how it was made**, not only that it was accepted:
   - **Decision:** the claim, in one sentence.
