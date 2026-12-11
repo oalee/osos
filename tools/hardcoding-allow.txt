@@ -1,2 +1,2 @@
 # path (prefix or glob)  pattern (regex or *)  reason
-editor/test/uxpass*.js  *  one-off UX walk scripts by the reviewer: a test names the page and the local preview it walks
+editor/test/ux*.js  *  one-off UX walk scripts by the reviewer: a test names the page and the local preview it walks
