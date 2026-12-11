@@ -9,6 +9,11 @@
     if (g.scrollHeight <= g.clientHeight + 2) { if (b) b.hidden = true; }
     else { if (b) b.onclick = toggle; g.onclick = toggle; g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-expanded', 'false'); g.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }; }
   }
+  var xp = document.getElementById('st-xp');   // the story's one switch (terms and sources): remembered on this device
+  if (xp) {
+    try { xp.checked = localStorage.getItem('osos.terms') === '1'; } catch (e) {}
+    xp.onchange = function () { try { localStorage.setItem('osos.terms', xp.checked ? '1' : '0'); } catch (e) {} };
+  }
   var host = document.getElementById('saybox');
   if (host && window.OSOSsay) { host.textContent = ''; host.appendChild(window.OSOSsay.form({ project: slug, part: 'home', nofocus: true })); }
 })();

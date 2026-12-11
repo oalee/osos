@@ -14,6 +14,7 @@ import glob, html, json, os, sys, yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ladder
 import deliverables
+import project_story
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPECIAL = {"qa": "questions"}   # project slugs whose page is not a project page file
@@ -73,17 +74,24 @@ def home_body(slug, e, all_, dist=None):
     rd = next((d for d in e["doors"] if d["id"] == "read" and d["state"] == "ok"), None)
     items = deliverables.load(slug)
     todo = sum(1 for i in items if i["status"] in ("ready", "sent_back"))
+    story = project_story.render(slug, dist)   # the project's own story (story.yml in its package), if it has one
+    btn = False
     if todo:   # the one next action: what is waiting to be checked comes first
         b.append(f'<p class="lad-open"><a class="lad-btn" href="#deliverables">{todo} ready to test \u203a</a></p>')
-        if rd:
+        if rd and not story:
             b.append(f'<p class="lad-also"><a href="{E(rd["url"])}">Read the plain explanation \u203a</a></p>')
-    elif rd:
+            btn = True
+    elif rd and not story:
         b.append(f'<p class="lad-open"><a class="lad-btn" href="{E(rd["url"])}">Read the plain explanation \u203a</a></p>')
-    b.append("<!-- ladder --><!-- /ladder -->")   # the depth ladder of this project's package, filled by tools/ladder.py
-    b.append('<h2 id="doors" class="sr">The seven doors</h2><ul class="doorlist">')
+        btn = True
+    if story:   # the page itself is the plain explanation: the idea, the story, then the depth behind it (no step printed twice)
+        b.append("<!-- ladder idea nogo --><!-- /ladder -->" + story + "<!-- ladder paper technical --><!-- /ladder -->")
+    else:
+        b.append("<!-- ladder --><!-- /ladder -->")   # the depth ladder of this project's package, filled by tools/ladder.py
+    b.append('<h2 id="doors" class="sr">More of this project</h2><ul class="doorlist">')
     shown = ladder.technical_door_ids(slug, e["doors"], dist)   # Code, History, Costs are in the technical record: one link each
     for d in e["doors"]:
-        if d["state"] != "ok" or (rd and d is rd) or d["id"] in shown:   # the next-action button above is the Read door
+        if d["state"] != "ok" or (btn and d is rd) or d["id"] in shown:   # the next-action button above is the Read door
             continue
         if d["state"] == "ok":
             b.append(f'<li><a class="door" href="{E(d["url"])}" data-door="{d["id"]}"><span class="dn">{E(d["label"])}</span><span class="df">{E(d.get("fact", ""))}</span><span class="go" aria-hidden="true">›</span></a></li>')
@@ -103,6 +111,8 @@ def home_body(slug, e, all_, dist=None):
     more = []
     for d in e["doors"]:
         for a in d.get("also") or []:
+            if a["label"].startswith("/"):   # an address is not a label: machine files are linked from the technical record
+                continue
             more.append(f'<li><a href="{E(a["url"])}">{E(a["label"])}</a> <span class="muted">({E(d["label"])})</span></li>')
     if more:
         b.append('<h2>More</h2><ul class="plain">' + "".join(more) + "</ul>")

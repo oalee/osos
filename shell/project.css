@@ -34,3 +34,125 @@ a.door:hover{border-color:var(--accent);background:var(--accent-bg)}
 /* summary in full (UX pass 2026-12-11); missing parts are one quiet line */
 .ph .goal{display:block;-webkit-line-clamp:unset;overflow:visible;cursor:auto}
 .ph .notyet{font-size:14px;color:var(--muted);margin:6px 0 0}
+
+/* The project's story (tools/project_story.py, story.yml): short numbered sections, one small picture each. Phone first.
+   .xp = the terms and sources, shown only when the page's one switch is on (a checkbox: works without JavaScript). */
+.story{margin:6px 0 10px}
+.story .xp{display:none}
+body:has(#st-xp:checked) .story .xp{display:block}
+.st-sw{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.st-sw label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.st-sw input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.st-trail{list-style:none;counter-reset:tr;margin:0 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 0}
+.st-trail li{counter-increment:tr;position:relative;text-align:center}
+.st-trail li::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:2px solid var(--line)}
+.st-trail li:nth-child(4n+1)::before{left:50%}.st-trail li:nth-child(4n)::before,.st-trail li:last-child::before{right:50%}
+.st-trail a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;font-size:13px;line-height:1.2;color:var(--text);text-decoration:none;padding:2px 2px 4px}
+.st-trail a::before{content:counter(tr);display:block;width:26px;height:26px;line-height:24px;border-radius:50%;border:1px solid var(--accent);background:var(--bg);color:var(--accent);font-weight:600;font-size:13px}
+.st-trail a:hover::before{background:var(--accent-bg)}
+@media (min-width:600px){.st-trail{grid-template-columns:repeat(8,minmax(0,1fr))}.st-trail li:nth-child(n)::before{left:0;right:0}.st-trail li:first-child::before{left:50%}.st-trail li:last-child::before{right:50%}}
+.st-sec{margin:26px 0 0;padding:16px 0 0;border-top:1px solid var(--line);scroll-margin-top:68px}
+@media (max-width:760px){.st-sec{scroll-margin-top:108px}}
+.st-lab{margin:0 0 2px;font-size:14px;color:var(--muted)}
+.st-lab span{display:inline-block;width:22px;height:22px;line-height:20px;text-align:center;border-radius:50%;border:1px solid var(--line);font-size:12.5px;margin-right:4px}
+.ph .st-sec h2{font-size:21px;line-height:1.25;margin:0 0 8px}
+.st-sec p{margin:0 0 10px;font-size:16.5px;line-height:1.5}
+.st-sec h3{font-size:17px;line-height:1.3;margin:0 0 4px}
+.st-sec .st-big{font-size:clamp(21px,5.6vw,27px);line-height:1.28;font-weight:600;border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:6px 0 12px}
+.st-q{margin:12px 0 10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.st-q p{margin:0 0 4px;font-size:16.5px}
+.st-q footer{font-size:13px;color:var(--muted)}
+.st-x{margin:10px 0 0;padding:2px 0 2px 12px;border-left:3px double var(--line)}
+.st-sec .st-x p{font-size:15px;line-height:1.5}
+.st-sec .st-src{color:var(--muted);font-size:14px}
+.st-sec .st-term{font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.st-links{margin:0!important}
+.st-go{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;font-weight:600;font-size:15.5px}
+.st-go::after{content:"\203A";margin-left:5px}
+.st-chip{display:inline-block;font-size:13px;line-height:20px;border-radius:999px;padding:0 10px;border:1px solid var(--accent);color:var(--text)}
+.st-chip.st-built{background:var(--accent-bg)}
+.st-chip.st-partial{border-style:dashed}
+.st-chip.st-planned,.st-chip.st-idea{border-color:var(--line);color:var(--muted)}
+.st-cn{font-size:14px;color:var(--muted)}
+/* contrast: the same steps in every row; lit where the row shows them */
+.st-con{margin:4px 0 12px;display:grid;gap:10px}
+.st-row{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px}
+.st-row ol{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.st-row li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:4px 6px;border-radius:8px;font-size:13.5px;line-height:1.2}
+.st-row li.on{background:var(--accent-bg);border:1px solid var(--accent);font-weight:600}
+.st-row li.off{border:1px dashed var(--line);color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px);opacity:.75}
+.st-sec .st-rt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px}
+.st-rt span,.st-sec .st-rn{font-size:14px;color:var(--muted)}
+.st-sec .st-rn{margin:0}
+.st-con .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:600px){.st-row ol{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* pairs: what is asked -> what is done here */
+.st-pairs{list-style:none;counter-reset:pr;margin:6px 0 0;padding:0}
+.st-pairs>li{counter-increment:pr;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px 4px;margin:0 0 10px}
+.st-pairs h3::before{content:counter(pr);display:inline-block;width:24px;height:24px;line-height:22px;text-align:center;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-size:13px;margin-right:8px;vertical-align:1px}
+.st-pair{display:grid;gap:0;margin:8px 0 6px}
+.st-pair p{font-size:15.5px;margin:0}
+.st-pair b{font-size:13.5px;font-weight:600;color:var(--muted);margin-right:4px}
+.st-here{position:relative;margin-top:24px!important}
+.st-here::before{content:"\2193";position:absolute;top:-25px;left:0;color:var(--accent);font-size:18px;line-height:22px}
+.st-sec .st-state{margin:0}
+@media (min-width:600px){.st-pair{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 44px}.st-here{margin-top:0!important}.st-here::before{content:"\2192";top:18px;left:-32px}.st-pair b{display:block}}
+/* flow: numbered steps joined by one line */
+.st-flow{list-style:none;counter-reset:fl;margin:8px 0 6px;padding:0}
+.st-flow li{counter-increment:fl;position:relative;padding:0 0 12px 44px}
+.st-flow li::before{content:counter(fl);position:absolute;left:0;top:0;width:30px;height:30px;line-height:28px;text-align:center;border-radius:50%;border:1px solid var(--accent);background:var(--accent-bg);font-weight:600;font-size:14px;z-index:1}
+.st-flow li::after{content:"";position:absolute;left:15px;top:30px;bottom:0;border-left:2px solid var(--line)}
+.st-flow li:last-child::after{display:none}
+.st-flow h3{padding-top:4px}
+.st-flow p{margin:0 0 2px;font-size:15.5px}
+/* ideas: the vision, its areas, the ideas put first */
+.st-tree{margin:8px 0 4px}
+.st-sec .st-root{display:inline-block;margin:0;padding:6px 14px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-bg);font-size:15.5px}
+.st-areas,.st-ideas{list-style:none;margin:0;padding:0}
+.st-areas{margin-left:18px;border-left:2px solid var(--accent);padding-top:12px}
+.st-areas>li{position:relative;padding:0 0 14px 20px}
+.st-areas>li::before{content:"";position:absolute;left:0;top:11px;width:14px;border-top:2px solid var(--accent)}
+.st-areas>li:last-child{padding-bottom:0}
+.st-areas>li:last-child::after{content:"";position:absolute;left:-2px;top:13px;bottom:0;border-left:2px solid var(--bg)}
+.st-sec .st-area{margin:0 0 6px;font-size:16px;line-height:1.35}
+.st-area .st-as{display:block;font-size:14px;color:var(--muted)}
+.st-area .st-cnt{font-size:13px;color:var(--muted);margin-left:8px;white-space:nowrap}
+.st-dots{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}
+.st-dots i{width:8px;height:8px;border-radius:50%;border:1px solid var(--accent)}
+.st-dots i.on{background:var(--accent)}
+.st-ideas{border-left:1px solid var(--line);margin-left:4px}
+.st-ideas li{position:relative;padding:0 0 6px 16px}
+.st-ideas li::before{content:"";position:absolute;left:0;top:22px;width:12px;border-top:1px solid var(--line)}
+.st-ideas a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:15.5px;line-height:1.3}
+.st-ideas a:hover{border-color:var(--accent);background:var(--accent-bg)}
+.st-it{font-weight:600}
+.st-is{font-size:13px;color:var(--muted);white-space:nowrap}
+.st-is::after{content:" \203A"}
+.st-foot{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin-top:6px!important}
+/* standing: one square per feature */
+.st-sec .st-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:0 0 10px}
+.st-key span{display:inline-flex;align-items:center;gap:6px}
+.st-sq{display:inline-block;width:16px;height:16px;border-radius:3px;border:1.5px solid var(--accent);flex:none}
+.st-sq.st-built{background:var(--accent)}
+.st-sq.st-partial{background:linear-gradient(135deg,var(--accent) 50%,transparent 50%)}
+.st-sq.st-idea{border-style:dotted;border-color:var(--muted)}
+.st-stand{list-style:none;margin:0 0 12px;padding:0}
+.st-stand li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.st-g{grid-column:1 / -1;font-size:15.5px;font-weight:600}
+.st-sqs{display:flex;flex-wrap:wrap;gap:4px}
+.st-n{font-size:14px;color:var(--muted);white-space:nowrap}
+@media (min-width:600px){.st-stand li{grid-template-columns:260px minmax(0,1fr) auto}.st-g{grid-column:auto}}
+.st-notes{list-style:none;margin:0 0 6px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;background:var(--panel)}
+.st-notes li{font-size:15.5px;line-height:1.45;margin:0 0 4px}
+.st-notes li:last-child{margin:0}
+/* ways to take part */
+.st-ways{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.st-ways a{display:flex;flex-direction:column;gap:2px;height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);text-decoration:none}
+.st-ways a:hover{border-color:var(--accent);background:var(--accent-bg)}
+.st-w{font-size:14px;color:var(--muted)}
+.st-wt{font-size:16px;font-weight:600;line-height:1.35}
+.st-wl{color:var(--accent);font-weight:600;font-size:15.5px;margin-top:auto;padding-top:6px}
+@media (min-width:600px){.st-ways{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.st-q footer a,.st-src a{display:inline-block;padding:13px 0;margin:-13px 0}
+.st-sec .st-src{line-height:2.1}
+.st-dots{flex-wrap:wrap;max-width:150px}

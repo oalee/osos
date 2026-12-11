@@ -317,7 +317,7 @@ def go_fragment(slug, dist, landing, kind):
     return ""
 
 
-def build_rungs(slug, dist, landing=False, only=None, raw=False):
+def build_rungs(slug, dist, landing=False, only=None, raw=False, nogo=False):
     pub = published()
     pdir = os.path.join(ROOT, "site/projects", slug)
     try:
@@ -343,6 +343,7 @@ def build_rungs(slug, dist, landing=False, only=None, raw=False):
     if raw:
         return made
     out = []
+    drawn = [i for i, m in enumerate(made) if only is None or m[0]["kind"] in only]
     for i, (r, L, body) in enumerate(made):
         if only is not None and r["kind"] not in only:
             continue
@@ -354,7 +355,7 @@ def build_rungs(slug, dist, landing=False, only=None, raw=False):
             h.insert(2, player(vids[0], "Watch · " + vids[0]["len"] if vids[0]["len"] else "Watch"))
         elif vids:
             h.insert(2, series(vids, [], "Videos"))
-        g = go_html(made, i)
+        g = "" if nogo and i == drawn[-1] else go_html(made, i)   # 'nogo': the page continues with its own content after this fragment
         if g and not L.get("go_separate"):
             h.append(g)
         h.append("</section>")
@@ -362,8 +363,8 @@ def build_rungs(slug, dist, landing=False, only=None, raw=False):
     return out
 
 
-def fragment(slug, dist, landing=False, kinds=None):
-    rungs = build_rungs(slug, dist, landing, kinds)
+def fragment(slug, dist, landing=False, kinds=None, nogo=False):
+    rungs = build_rungs(slug, dist, landing, kinds, nogo=nogo)
     if not rungs:
         return ""
     miss = ""
@@ -391,7 +392,9 @@ def fill(page, slug, dist, landing):
 
     def rep(m):
         kinds = m.group("k").split() or None
-        f = fragment(slug, dist, landing, kinds)
+        nogo = bool(kinds) and "nogo" in kinds      # <!-- ladder idea nogo -->: no 'Go deeper' after the last rung of this fragment
+        kinds = [k for k in kinds if k != "nogo"] if kinds else None
+        f = fragment(slug, dist, landing, kinds, nogo)
         return "<!-- ladder%s-->%s<!-- /ladder -->" % (m.group("k") if m.group("k").startswith(" ") else " ", f)
     new = MARK.sub(rep, src)
 

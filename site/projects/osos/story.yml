@@ -1,0 +1,143 @@
+# The story of this project, shown on its page (/en/projects/<slug>/) between the 30-second idea and the paper.
+# Design: docs/PLAN-2026-12-11-OSOS-PAGE.md. Research behind the order: research/explaining-open-science.md.
+# Rendered by tools/project_story.py; any project may have a story.yml. Each section has a `kind`:
+#   statement, contrast, text, pairs, flow, ideas, standing, ways.  `expert:` text shows only with the page's switch.
+# AI draft (claude-fable-5-2, 2026-12-11), not reviewed by a person. Quotes are the author's logged words
+# (provenance/direction.md) with spelling tidied and nothing else changed; the author can rewrite every line here.
+made_by: "AI draft, not reviewed by a person"
+switch: "Show the terms and sources"
+quote_source: {label: "the author's instructions, as logged", url: /provenance-files/direction.md}
+sections:
+  - id: vision
+    label: Vision
+    kind: statement
+    title: "What OSOS is for"
+    statement: "Anyone, whatever their background, can find knowledge, understand it, check it and add to it."
+    text: "OSOS is a place to try ways of getting there, and to keep only the ways that real people understood."
+    quote: {text: "Goal is accessible knowledge, so we do R&D and try different ways to make that happen, with great UX.", date: "2026-12-09"}
+    expert: "OSOS stands for Open Source Open Science. It is research and development on science communication, run as an open-source project: each way of explaining (plain text, narrated video, depth on request, maps) is a hypothesis with a measure. None has been tested with readers yet."
+
+  - id: why
+    label: Why
+    kind: contrast
+    title: "Today you get the result, not the work"
+    text: "Research goes through many steps. Most of the time a reader is shown only the last one."
+    steps: ["The question", "The data", "How it was worked out", "What reviewers said", "The result", "What it cost"]
+    rows:
+      - {title: "Closed science", shows: ["The result"], note: "You are asked to trust it."}
+      - {title: "Open science", shows: all, note: "You can check it, and help fix it."}
+    after: "When the work is hidden, a mistake can stay hidden too. When it is open, anyone who finds one can point at the exact place."
+    expert: "This is the usual argument for open science: findings that cannot be inspected cannot be checked or reproduced. UNESCO's Recommendation on Open Science (2021) lists transparency, scrutiny, critique and reproducibility among its guiding principles. Two studies with members of the public found more trust in research that shares its materials, data and code (Rosman et al. 2022; Song et al. 2022); the first adds that the openness has to be visible to count."
+    sources:
+      - {label: "UNESCO Recommendation on Open Science (2021)", url: "https://doi.org/10.54677/MNMH8546"}
+      - {label: "Rosman et al. 2022", url: "https://doi.org/10.1177/09636625221100686"}
+      - {label: "Song et al. 2022", url: "https://doi.org/10.1093/joc/jqac017"}
+
+  - id: motivation
+    label: Motivation
+    kind: text
+    title: "Being allowed to read is not the same as understanding"
+    text: "Much research is free to download now. Most people still cannot read it: the words are for specialists. So OSOS starts every idea in the simplest words and goes deeper only when you ask."
+    quote: {text: "That's the big challenge here: to make sure everyone understands.", date: "2026-12-09"}
+    expert: "Technical terms lower understanding and interest even when each term is defined (Bullock et al. 2019; Shulman et al. 2020), and help written for beginners gets in the way of experts (the expertise reversal effect; Kalyuga et al. 2003). That is why this page keeps the terms behind one switch instead of mixing them into the plain text."
+    sources:
+      - {label: "Bullock et al. 2019", url: "https://doi.org/10.1177/0963662519865687"}
+      - {label: "Shulman et al. 2020", url: "https://doi.org/10.1177/0261927X20902177"}
+      - {label: "Kalyuga et al. 2003", url: "https://doi.org/10.1207/S15326985EP3801_4"}
+      - {label: "The research note behind this page", url: "/git/osos/osos/src/branch/main/site/projects/osos/research/explaining-open-science.md"}
+
+  - id: asks
+    label: Open science
+    kind: pairs
+    title: "Five things open science asks for, and what OSOS does about each"
+    text: "Open science means doing research so that everyone can see it, use it and join in. People who study it describe five things it asks for."
+    left: "Open science asks"
+    right: "On OSOS"
+    items:
+      - title: "Everyone can read it and understand it"
+        term: "Democratic school"
+        asks: "Knowledge should be open to everyone, not only to people who pay or who studied the subject."
+        here: "Everything is free to read, with no account. Each idea starts in the simplest words and goes deeper step by step."
+        state: partial
+        state_note: "No reader has been tested yet"
+        links: [{label: "One study, explained", url: /en/case/wlf-propaganda/}, {label: "Wiki", url: /en/wiki/}]
+      - title: "People do research together"
+        term: "Pragmatic school"
+        asks: "Research gets better when people work on it together."
+        here: "Authors and reviewers write and comment on the same paper in a shared editor, under random names until it is published."
+        state: built
+        state_note: "By invitation"
+        links: [{label: "The shared editor", url: /en/projects/collaborative-editor/}]
+      - title: "Open tools that keep every version"
+        term: "Infrastructure school"
+        asks: "Research needs open tools that anyone can use and inspect."
+        here: "Every project keeps its full history. A paper can be updated, and every earlier version stays."
+        state: built
+        links: [{label: "Files and history", url: /git/osos/osos}, {label: "Earlier versions of the site", url: /versions/}]
+      - title: "Anyone can take part"
+        term: "Public school"
+        asks: "Science should be open to citizens, not only to researchers."
+        here: "The open problems and questions are public, and anyone may suggest a project."
+        state: partial
+        state_note: "Sending is not open on the live site"
+        links: [{label: "Problems", url: /en/problems/}, {label: "Suggest a project", url: /en/start-a-project/}]
+      - title: "You can see what it achieved and what it cost"
+        term: "Measurement school"
+        asks: "There should be new, open ways to show what research is worth."
+        here: "Every project lists results that a person can check, and its costs are public."
+        state: partial
+        state_note: "No result has been approved by a person yet"
+        links: [{label: "Projects", url: /en/projects/}, {label: "Costs", url: /en/finances/}]
+    expert: "These are the five schools of thought in Fecher and Friesike (2014), \"Open Science: One Term, Five Schools of Thought\". The wording of each ask is ours. The schools are a map of the debate, not a standard; UNESCO (2021) groups the same ground under values and guiding principles."
+    sources:
+      - {label: "Fecher and Friesike 2014", url: "https://doi.org/10.1007/978-3-319-00026-8_2"}
+      - {label: "Each of the five at more length", url: /en/open-source-open-science/}
+
+  - id: method
+    label: Method
+    kind: flow
+    title: "How: research done the way open software is built"
+    text: "Open source means the tools and files are open: anyone can copy them and see every change. Open science means the research is open. OSOS puts the two together."
+    steps:
+      - {title: "Everything is a file in the open", term: "Git repository", line: "Pages, papers, data and the code of this site.", link: {label: "All files", url: /git/osos/osos}}
+      - {title: "Every change is kept", term: "Version history", line: "Nothing is overwritten. You can go back to any day.", link: {label: "The history", url: /git/osos/osos/commits/branch/main}}
+      - {title: "Every decision is written down", term: "Decision log", line: "With the reason, and with what was tried and dropped.", link: {label: "Decisions", url: /en/decisions/}}
+      - {title: "Two levels of the same work", term: "Plain and expert versions", line: "Plain words first. The full paper is behind them.", link: {label: "The paper about OSOS", url: /en/osos-paper/}}
+      - {title: "AI says what it made", term: "Provenance", line: "Most pages here are written by AI. Each one names the model and the instruction.", link: {label: "Who made what", url: /en/provenance/}}
+      - {title: "A person checks before it counts", term: "Acceptance by a named person", line: "A result is done only when a person tried it and said so. So far no result has been approved.", link: {label: "What is waiting", url: /en/projects/}}
+    quote: {text: "Maximum transparency.", date: "2026-12-09"}
+    expert: "The method reuses existing open-source tools (Git, a static site generator, a collaborative editor) instead of building new ones. Review in the editor is double-blind. The limits are real: one author, one machine, and AI drafts whose sources have been found wrong before; a check of 24 AI-summarised sources confirmed 10."
+
+  - id: ideas
+    label: Ideas
+    kind: ideas
+    title: "The ideas behind it"
+    text: "OSOS grew out of ideas, and each one is on record: who put it forward, why, and where it stands. A filled dot is an idea its author put first; those are named here. Tap one to follow it."
+    all: {label: "All ideas, by person", url: "/explore/#/ideas"}
+    idea_url: "/explore/#/idea/{id}"
+    count: "{n} ideas"
+    count_one: "1 idea"
+    lead_by: "Put first by {name}"
+
+  - id: standing
+    label: Where it stands
+    kind: standing
+    title: "Where it stands today"
+    text: "One square is one thing the platform should do, grouped by what you would want from it."
+    source: docs/FEATURES.md
+    name_column: Feature
+    state_column: Status
+    full: {label: "The whole list, with what is missing", url: /git/osos/osos/src/branch/main/docs/FEATURES.md}
+    notes:
+      - "Nobody except the author has used any of it yet."
+      - "Every page is an AI draft. None has been reviewed by a person."
+      - "It runs on one machine, and it is shared with a few known people only."
+
+  - id: take-part
+    label: Take part
+    kind: ways
+    title: "Your turn"
+    items:
+      - {who: "If you want to read", what: "Follow one real study, in five minutes.", link: {label: "Open the study", url: /en/case/wlf-propaganda/}}
+      - {who: "If you want to check", what: "Read the paper about OSOS and say what is wrong.", link: {label: "Open the paper", url: /en/osos-paper/}}
+      - {who: "If you want to build", what: "Take the files, use them, change them.", link: {label: "Open the files", url: /git/osos/osos}}
