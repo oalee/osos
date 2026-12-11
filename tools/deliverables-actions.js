@@ -6,7 +6,7 @@
   if (h !== '127.0.0.1' && h !== 'localhost') return;
   var m = location.pathname.match(/\/projects\/([^\/]+)\//);
   if (!m) return;
-  var slug = m[1], API = 'http://127.0.0.1:8090';
+  var slug = m[1], API = (function () { try { return localStorage.getItem('osos.delivApi') || 'http://127.0.0.1:8090'; } catch (e) { return 'http://127.0.0.1:8090'; } })();
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
   function post(path, body) {
     return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -27,12 +27,12 @@
       style();
       var by = {}; (d.items || []).forEach(function (i) { by[i.id] = i; });
       document.querySelectorAll('.deliv-block').forEach(function (b) {
-        var t = (b.textContent.match(/\b([A-Z]\d+):/) || [])[1], it = by[t];
+        var t = b.getAttribute('data-id'), it = by[t];
         if (!it) return;
         var box = el('div', 'deliv-actions'), msg = el('div', 'msg');
         box.appendChild(el('div', 'msg deliv-preview', 'Local preview: you are the verifier. Buttons appear only here, never on the public site.'));
         function done(txt, undo) {
-          box.innerHTML = ''; msg = el('div', 'msg', txt); box.appendChild(msg);
+          box.innerHTML = ''; var st = b.querySelector('.dst'); if (st) st.textContent = txt; msg = el('div', 'msg', txt); box.appendChild(msg);
           if (undo) { var u = el('button', '', 'Undo'); u.onclick = function () { run('/api/deliverable/undo', {}, 'Undone. The page updates at the next build.'); }; box.appendChild(u); }
         }
         function run(path, extra, ok, undo) {

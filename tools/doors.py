@@ -95,7 +95,9 @@ def build(dist):
     props = {p["slug"]: p for p in g.get("proposals", [])}
     api = os.path.join(dist, "api")
     pj = {p["slug"]: p for p in (jload(os.path.join(api, "projects.json"), {}) or {}).get("projects", [])}
-    fin = {p["slug"]: p for p in (jload(os.path.join(api, "finances.json"), {}) or {}).get("projects", [])}
+    _fj = jload(os.path.join(api, "finances.json"), {}) or {}
+    fin = {p["slug"]: p for p in _fj.get("projects", [])}
+    taskfin = {p["project"]: p for p in (_fj.get("tasks") or {}).get("projects", [])}
     ppl = (jload(os.path.join(api, "people.json"), {}) or {}).get("people", [])
     problems = []
     for f in sorted(glob.glob(os.path.join(ROOT, "site/problems/*.yml"))):
@@ -165,9 +167,9 @@ def build(dist):
         f = fin.get(slug)
         if f:
             t = f.get("total") or {}
-            amt = t.get("amount")
+            amt = (taskfin.get(slug) or {}).get("total_eur_excl_server")   # the one cost number: tasks.projects (never the Git-history hours)
             cur = "EUR"
-            fact = ("%s %s so far (estimate)" % (format(round(amt), ","), cur)) if amt is not None else "no figure yet"
+            fact = ("%s %s spent so far (estimate)" % (format(round(amt), ","), cur)) if amt is not None else "not measured yet"
             if t.get("unknown"):
                 fact += ", %s not given" % plural(t["unknown"], "line")
             doors.append(dict(id="costs", url="/en/finances/#fin-%s" % slug, state="ok", fact=fact))

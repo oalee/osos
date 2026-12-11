@@ -266,6 +266,50 @@ def render_glance(items):
     return "".join("- " + i["glance"] + "\n" for i in items if i["glance"])
 
 
+
+def render_home_section(slug):
+    """plain HTML section for /en/projects/<slug>/ (the project home): all deliverables, test steps for the ones that can be tried"""
+    import html as H
+    e = H.escape
+    items = load(slug)
+    if not items:
+        return ""
+    a, m = counts(items)
+    direct, ind = answers(slug), answers(slug, "answers_indirectly")
+    o = ['<section id="deliverables" class="deliv"><h2>Deliverables</h2>']
+    if direct:
+        o.append('<p class="dmeets"><b>Meets:</b> ' + e(" \u00b7 ".join(record_title(r, slug) for r, _ in direct))
+                 + (". <b>Also helps against:</b> " + e(" \u00b7 ".join(record_title(r, slug) for r, _ in ind)) if ind else "") + ".</p>")
+    o.append(f'<p class="dcount">{a} of {m} approved by a person.</p>')
+    for i in items:
+        t = i["test"] or {}
+        o.append(f'<article class="deliv-block" id="deliverable-{e(i["id"])}" data-id="{e(i["id"])}" data-status="{i["status"]}">')
+        o.append(f'<h3><span class="did">{e(i["id"])}</span> {e(i["title"])}</h3>')
+        o.append(f'<p class="dst">{e(status_text(i))}</p>')
+        if i["criterion"]:
+            o.append(f'<p><b>Criterion:</b> {e(i["criterion"])}</p>')
+        o.append(f'<p><b>Meets:</b> {e(meets_text(i))}' + (f' <span class="muted">Due: {e(i["due"])}</span>' if i["due"] else "") + "</p>")
+        if i["status"] in ("ready", "sent_back", "approved") and t:
+            link = f'<a class="dtry" href="{e(t["open"])}">Test it</a>' if t["open"].startswith(("http", "/")) else f'<code>{e(t["open"])}</code>'
+            o.append(f'<p><b>Test it</b> (about {t["minutes"]} minutes): {link}</p><ol>' + "".join(f"<li>{e(s)}</li>" for s in t["steps"]) + "</ol>")
+            if i["evidence"]:
+                ev = evidence_text(i["evidence"]).replace("`", "")
+                o.append(f'<p><b>Evidence:</b> {e(ev)}</p>')
+        if i["delivered_by"]:
+            o.append("<p><b>Delivered by:</b> " + e(", ".join(x + (" (person)" if x in persons() else " (AI agent)") for x in i["delivered_by"])) + "</p>")
+        if i["status"] == "sent_back" and i["history"]:
+            o.append("<p><b>Changes requested:</b> " + e(i["history"][-1].get("note") or "") + "</p>")
+        o.append("</article>")
+    o.append("</section>")
+    return "\n".join(o)
+
+
+CSS = ("<style>.deliv{margin:1.5rem 0}.deliv-block{border:1px solid currentColor;border-radius:8px;padding:.2rem 1rem .6rem;margin:.8rem 0}"
+       ".deliv-block h3{margin:.6rem 0 .2rem;font-size:1.05rem}.deliv .did{font-weight:700;margin-right:.3rem}.deliv .dst{font-style:italic;margin:.1rem 0 .5rem}"
+       ".deliv-block[data-status=ready]{border-width:2px}.deliv .dtry{display:inline-block;min-height:44px;line-height:44px}.deliv ol{margin:.3rem 0 .5rem 1.2rem}"
+       ".deliv .muted{opacity:.7}</style>")
+
+
 def page_files(slug):
     d = os.path.join(PROJECTS, slug)
     return [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith(".md")]
@@ -553,13 +597,19 @@ def cmd_build(dist):
     tag = '<script defer src="/_deliv/actions.js"></script>'
     n = 0
     for s in slugs():
-        for lang in ("en",):
-            p = os.path.join(dist, lang, "projects", s, "index.html")
-            if os.path.exists(p) and any("deliverables:table" in open(f).read() for f in page_files(s)):
-                t = open(p, encoding="utf-8").read()
-                if tag not in t:
-                    open(p, "w", encoding="utf-8").write(t.replace("</body>", tag + "</body>", 1))
-                    n += 1
+        sec = render_home_section(s)
+        p = os.path.join(dist, "en", "projects", s, "index.html")
+        if not sec or not os.path.exists(p):
+            continue
+        t = open(p, encoding="utf-8").read()
+        t = re.sub(r'<section id="deliverables".*?</section>\n?', "", t, flags=re.S)
+        t = t.replace("<h2>Connected projects</h2>", sec + "\n<h2>Connected projects</h2>", 1) if "<h2>Connected projects</h2>" else t
+        if "</head>" in t and CSS not in t:
+            t = t.replace("</head>", CSS + "</head>", 1)
+        if tag not in t:
+            t = t.replace("</body>", tag + "</body>", 1)
+        open(p, "w", encoding="utf-8").write(t)
+        n += 1
     print(f"deliverables: {len(slugs())} projects, actions script on {n} pages")
     return 0
 

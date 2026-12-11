@@ -283,19 +283,23 @@ def finances_item(nodes_by_item):
     tk = os.path.join(ROOT, "site/finances/tasks.yml")
     tp = next((x for x in (yaml.safe_load(open(tk, encoding="utf-8")).get("projects") or []) if x["project"] == FIN_PROJECT), None) if os.path.exists(tk) else None
     fee = next((l["amount"] for q in d["projects"] for l in q["lines"] if l["kind"] == "subscription" and l["amount"]), None)
-    fin = dict(project=p["title"], currency=cur, ai_covered_amount=(tp or {}).get("ai_covered_eur"), subscription_month=fee, total_amount=t["amount"], total_hours=t["hours"], month=m["month"],
-               month_amount=m["amount"], month_hours=m["hours"], unknown=t["unknown"], payers=payers, lines=paid,
-               rate=d["settings"]["author_hourly_rate"], estimate_note="Hours are estimates from Git history; the amount is hours times the rate.",
+    # The one cost number (docs/PLAN-2026-12-11-PROJECTS.md section 4): money spent = tasks.yml projects[].total_eur_excl_server
+    # (author's active time x rate + subscription fee + AI billed per token). The Git-history hours are activity, never money.
+    if tp is None: raise SystemExit("variant_data: no tasks.yml entry for %s, so the one cost number is missing" % FIN_PROJECT)
+    spent = tp["total_eur_excl_server"]; active_h = tp["author_minutes"] / 60
+    fin = dict(project=p["title"], currency=cur, ai_covered_amount=(tp or {}).get("ai_covered_eur"), subscription_month=fee, total_amount=spent, total_hours=active_h, month=m["month"],
+               month_amount=spent, month_hours=active_h, unknown=t["unknown"], payers=payers, lines=paid,
+               rate=d["settings"]["author_hourly_rate"], estimate_note="Money spent is the author's active time at the hourly rate plus the AI subscription fee; hours are estimated from the times of the author's own messages.",
                generated_at=d["generated_at"],
                ledger_url=SITE + "/en/finances/#fin-" + FIN_PROJECT, per_task_url=SITE + "/en/finances/#per-task")
     # the number is shown once (in the box below); the words say what it is and what it is not
-    sentence = "What it has cost to put this study on OSOS so far: the author's time plus AI work, counted from the record of changes. It is not the cost of the original 2023 study. Paid by %s." % "; ".join(payers)
-    para = ("The hours are counted from the Git history at %.2f %s an hour, since December 2026 when the work moved to this platform; the thesis work before that is not counted. %d cost%s not given yet; nothing is guessed."
+    sentence = "What it has cost to put this study on OSOS so far: the author's active time and the AI subscription fee. It is not the cost of the original 2023 study. Paid by %s." % "; ".join(payers)
+    para = ("The author's active time is counted from the times of his own messages, at %.2f %s an hour, since December 2026 when the work moved to this platform; the thesis work before that is not counted. AI work covered by the flat subscription is not added. %d cost%s not given yet; nothing is guessed."
             % (fin["rate"], cur, t["unknown"], "" if t["unknown"] == 1 else "s"))
     return dict(
         id="finances", title="What it costs", kind="finances", sentence=sentence, paragraph=para,
         ai_note="Numbers copied from the public finances API (%s). Estimates are marked as estimates." % d["generated_at"][:10],
-        sections=[dict(heading="Where each number comes from", text=clean(d["method"]), file="site/finances/%s.hours.yml" % FIN_PROJECT),
+        sections=[dict(heading="Where each number comes from", text=clean(d["tasks"]["method"]), file="site/finances/tasks.yml"),
                   dict(heading="Lines in this project's ledger", text="\n".join("- " + x for x in paid), file="site/finances/%s.yml" % FIN_PROJECT)],
         sources=[dict(title="Public finances page, this project's ledger", url=fin["ledger_url"]),
                  dict(title="Cost per task", url=fin["per_task_url"]), dict(title="finances.json (the data)", url=SITE + "/api/finances.json")],
@@ -499,8 +503,9 @@ def live_costs(obj):
     f = os.path.join(DIST_DIR, "api/finances.json")
     if not os.path.exists(f): return obj
     projs = json.load(open(f, encoding="utf-8")).get("projects", [])
-    tot = {x["slug"]: x["total"]["amount"] for x in projs}
-    hrs = {x["slug"]: x["total"]["hours"] for x in projs}
+    tp = {x["project"]: x for x in (json.load(open(f, encoding="utf-8")).get("tasks") or {}).get("projects", [])}   # the one cost number (tasks.yml method)
+    tot = {k: x["total_eur_excl_server"] for k, x in tp.items()}
+    hrs = {k: x["author_minutes"] / 60 for k, x in tp.items()}   # "hours" in a case = the author's active hours
     hpat = re.compile(r"((?:about|About|حدود) )(six|seven|five|four|eight|[\d.]+|شش|هفت|پنج|چهار|هشت)( hours| ساعت)")
     pat = re.compile(r"\[([^\]]*?)(\d[\d,]*)([^\]\d]*)\]\(finances:([\w-]+)\)")
     def fix(m):
@@ -510,7 +515,9 @@ def live_costs(obj):
         if isinstance(o, str):
             o = pat.sub(fix, o)
             m = re.search(r"\(finances:([\w-]+)\)", o)   # "about six hours" in the same text comes from the ledger too (7.2 h on the cost sheet)
-            if m and hrs.get(m.group(1)): o = hpat.sub(lambda h: "%s%.1f%s" % (h.group(1), hrs[m.group(1)], h.group(3)), o, 1)
+            if m and hrs.get(m.group(1)):
+                v = hrs[m.group(1)]
+                o = hpat.sub(lambda h: ("%s%d minutes" % (h.group(1), round(v * 60))) if v < 1 else "%s%.1f%s" % (h.group(1), v, h.group(3)), o, 1)
             return o
         if isinstance(o, list): return [walk(x) for x in o]
         if isinstance(o, dict): return {k: walk(v) for k, v in o.items()}

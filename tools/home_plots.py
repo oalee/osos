@@ -3,7 +3,8 @@
 Usage: home_plots.py <built en/index.html> <api/finances.json>
   open science  : entries by kind in site/decisions.md (headings "### Q-001 · Question · open"; all dated 2026-12-09, so by kind, not over time)
   open source   : commits per day from `git log` of this repository
-  OSOS          : author time + subscription fee per project from finances.json (total.amount; AI use is NOT added)
+  OSOS          : money spent per project = tasks.projects[].total_eur_excl_server in finances.json (author's active time + subscription fee
+                  + AI billed per token; AI covered by the fee is NOT added; Git-history hours are activity, never money)
 Science has no real data on the platform, so it gets no plot. A missing source leaves its plot out."""
 import html, json, re, subprocess, sys, collections, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -65,14 +66,14 @@ def commits():
 def costs():
     try: d = json.load(open(fin, encoding="utf-8"))
     except Exception: return ""
-    names = {"osos": "OSOS platform", "wlf-propaganda": "Propaganda study", "video-explanations-farsi": "Farsi videos"}
+    names = {"osos": "OSOS platform", "wlf-propaganda": "Propaganda study", "video-explanations": "Videos", "collaborative-editor": "Editor", "dev-dashboard": "AI workbench"}
     cur = d.get("settings", {}).get("currency", "EUR")
-    rows = [(names.get(p["slug"], p["title"]), p["total"]["amount"]) for p in d["projects"]]
+    rows = [(names.get(p["project"], p["title"]), p["total_eur_excl_server"]) for p in (d.get("tasks") or {}).get("projects", []) if p.get("total_eur_excl_server") is not None]
     if not rows: return ""
     rows.sort(key=lambda r: -r[1])
-    body, aria = hbars(rows, cur, "no figure yet")
-    return fig("Author time plus subscription fee per project: " + ", ".join(aria), body,
-               f"Cost so far per project, {cur}: author time and the subscription fee. AI use is not added.", 2 + len(rows) * 19)
+    body, aria = hbars(rows, cur, "not measured yet")
+    return fig("Money spent so far per project: " + ", ".join(aria), body,
+               f"Money spent so far per project, {cur}: the author's active time and the subscription fee. AI use covered by the fee is not added. Server: not given yet.", 2 + len(rows) * 19)
 
 h = open(page, encoding="utf-8").read()
 for key, fn in (("open-science", decisions), ("open-source", commits), ("osos", costs)):
