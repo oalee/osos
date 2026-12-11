@@ -1569,20 +1569,67 @@ function renderActivity() {
         h("h4", { style: "margin:14px 0 4px" }, "Last commits"), (D.commit_info || []).length ? h("ul", { class: "plain small commits" }, D.commit_info.map(commitLi)) : h("p", { class: "muted" }, "No Git history found.")))));
 }
 
+/* ---- replies from invited guests on a record (docs/PLAN-2026-12-11-CHIP-IN.md): approve, approve and answer, discard; answer later; Undo ---- */
+const REPLY_KIND = { wrong: "Something is wrong", missing: "Something is missing", agree: "I agree" };
+const OUTCOMES = ["Adopt", "Partly adopt", "Set aside", "Reject"];
+let LASTREPLY = null;
+function outcomePicker(onPick, label) {
+  const reason = h("textarea", { rows: 2, maxlength: 2000, placeholder: "Why? (shown with your answer)", style: "width:100%;margin-top:8px" }), msg = h("span", { class: "msg", role: "status" });
+  let pick = "";
+  const btns = OUTCOMES.map(o => h("button", { class: "btn small", type: "button", "aria-pressed": "false", style: "min-height:44px", onclick: () => { pick = o; btns.forEach(b => b.setAttribute("aria-pressed", String(b.textContent === o))); } }, o));
+  return h("div", { style: "margin-top:10px" }, h("div", { class: "row", role: "group", "aria-label": "Your answer" }, btns), reason,
+    h("div", { class: "row", style: "margin-top:8px" }, h("button", { class: "btn primary", type: "button", style: "min-height:44px", onclick: () => { if (!pick) { msg.className = "msg err"; msg.textContent = "Pick one of the four words."; return; } if (reason.value.trim().length < 2) { msg.className = "msg err"; msg.textContent = "Write a short reason."; return; } onPick(pick, reason.value.trim(), msg); } }, label), msg));
+}
+function renderReplies(v, rs) {
+  if (LASTREPLY) {
+    const u = h("button", { class: "btn small", type: "button", style: "min-height:44px", onclick: async () => { try { await api("/api/message/undo-reply", { id: LASTREPLY.id }); LASTREPLY = null; await load(true); } catch (e) { u.textContent = e.message; } } }, "Undo");
+    v.append(h("div", { class: "card", role: "status", style: "margin-bottom:12px" }, h("div", { class: "row" }, h("span", {}, "Approved: " + LASTREPLY.title + (LASTREPLY.answered ? " \u00b7 answered" : "")), u)));
+  }
+  const due = D.reply_due || [];
+  if (due.length) {
+    v.append(h("h4", { style: "margin:14px 0 6px" }, "Approved, waiting for your answer", h("span", { class: "badge", style: "margin-left:8px" }, String(due.length))));
+    due.slice(0, 10).forEach(r => {
+      const slot = h("div", {}), open = h("button", { class: "btn small", type: "button", style: "min-height:44px", onclick: () => { open.hidden = true; slot.append(outcomePicker(async (outcome, reason, msg) => { try { await api("/api/message/answer-reply", { id: r.id, record: r.record, outcome, reason }); await load(true); } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } }, "Send answer")); } }, "Answer");
+      v.append(h("div", { class: "card", style: "margin-bottom:12px" }, h("p", { style: "font-weight:700;margin:0" }, r.record_title || "A record"), h("p", { class: "muted small", style: "margin:2px 0 6px" }, r.pseudonym + " \u00b7 " + (REPLY_KIND[r.kind] || r.kind)),
+        h("p", { style: "white-space:pre-wrap;margin:6px 0" }, r.text), r.proposed ? h("p", { style: "white-space:pre-wrap;margin:6px 0" }, h("span", { class: "muted small" }, "Suggested instead: "), r.proposed) : null, open, slot));
+    });
+    if (due.length > 10) v.append(h("p", { class: "muted small" }, (due.length - 10) + " more not shown here."));
+  }
+  if (!rs.length) return;
+  v.append(h("h4", { style: "margin:14px 0 6px" }, "Replies to read", h("span", { class: "badge", style: "margin-left:8px" }, String(rs.length))));
+  rs.slice(0, 10).forEach(m => {
+    const msg = h("span", { class: "msg", role: "status" }), slot = h("div", {});
+    const fail = e => { msg.className = "msg err"; msg.textContent = e.message; };
+    const approve = async (extra) => { try { msg.className = "msg"; msg.textContent = "Saving..."; await api("/api/message/approve", Object.assign({ id: m.id }, extra || {})); LASTREPLY = { id: m.id, title: m.record_title || "a record", answered: !!(extra && extra.outcome) }; await load(true); } catch (e) { fail(e); } };
+    const discard = h("button", { class: "btn small", type: "button", style: "min-height:44px", onclick: () => {
+      discard.hidden = true; const why = h("input", { type: "text", maxlength: 200, placeholder: "Why? (private, only you see it)", style: "width:100%;margin-top:8px" });
+      slot.replaceChildren(h("div", {}, why, h("div", { class: "row", style: "margin-top:8px" }, h("button", { class: "btn small", type: "button", style: "min-height:44px", onclick: async () => { try { await api("/api/message/discard", { id: m.id, reason: why.value }); await load(true); } catch (e) { fail(e); } } }, "Discard it"))));
+    } }, "Discard");
+    const ans = h("button", { class: "btn small", type: "button", style: "min-height:44px", onclick: () => { ans.hidden = true; slot.replaceChildren(outcomePicker((outcome, reason) => approve({ outcome, reason }), "Approve and send answer")); } }, "Approve and answer");
+    v.append(h("div", { class: "card", style: "margin-bottom:12px" },
+      h("p", { style: "font-weight:700;margin:0" }, m.record_title || "A record"), h("p", { class: "muted small", style: "margin:2px 0 6px" }, (m.pseudonym || "A guest") + " \u00b7 " + (REPLY_KIND[m.kind] || m.kind) + " \u00b7 " + m.time),
+      m.text ? h("p", { style: "white-space:pre-wrap;margin:6px 0" }, m.text) : null, m.proposed ? h("p", { style: "white-space:pre-wrap;margin:6px 0" }, h("span", { class: "muted small" }, "Suggested instead: "), m.proposed) : null,
+      h("div", { class: "row", style: "margin-top:8px" }, h("button", { class: "btn primary", type: "button", style: "min-height:44px", onclick: () => approve() }, "Approve"), ans, discard, msg), slot));
+  });
+  if (rs.length > 10) v.append(h("p", { class: "muted small" }, (rs.length - 10) + " more waiting."));
+}
 /* ---- messages from readers (private queue; Approve writes to Git, Discard deletes) ---- */
 const KIND_LBL = { remark: "A remark", wrong: "Something is wrong", build: "Wants to build on this", metoo: "Me too", view: "A view on a problem", buildon: "Wants to build on a proposal", newproblem: "A new problem" };
 function renderMessages() {
-  const v = clear($("#v-messages")), ms = [...(D.messages || [])].reverse();
+  const v = clear($("#v-messages")); let ms = [...(D.messages || [])].reverse();
   if (!(D.plugins || {}).messages) return;   /* a plugin: off unless the config names a message queue */
   v.append(h("h3", { class: "ph3", style: "margin-top:24px" }, "Messages to approve", h("span", { class: "badge" + (ms.length ? "" : " zero") }, String(ms.length))),
     h("p", { class: "muted small", style: "margin:0 0 10px" }, "Sent from the boxes on the site. They wait here, private, until you approve one; Approve saves it in Git and it shows at the next build. Discard deletes it."));
-  if (!ms.length) { v.append(h("p", { class: "muted" }, "No message waiting.")); return; }
+  if (!ms.length && !(D.reply_due || []).length && !LASTREPLY) { v.append(h("p", { class: "muted" }, "No message waiting.")); return; }
   const mt = {}; const mts = {}; ms.forEach(m => { if (m.kind === "metoo") { mt[m.part] = (mt[m.part] || 0) + 1; if (m.simulated) mts[m.part] = (mts[m.part] || 0) + 1; } });
   Object.keys(mt).forEach(part => {
     const msg = h("span", { class: "msg", role: "status" });
     v.append(h("div", { class: "card", style: "margin-bottom:12px" }, h("div", { class: "row" }, h("span", { class: "pill s-prog" }, "Me too"), h("span", { class: "muted small" }, mt[part] + " waiting" + (mts[part] ? " (" + mts[part] + " SIMULATED guests)" : "") + " \u00b7 problem: " + part)),
       h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn small", type: "button", onclick: async () => { try { msg.className = "msg"; msg.textContent = "Saving..."; await api("/api/message/approve-metoo", { part }); await load(true); } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } } }, "Approve all " + mt[part]), msg)));
   });
+  renderReplies(v, ms.filter(m => m.project === "reply"));
+  ms = ms.filter(m => m.project !== "reply");
+  if (!ms.length) return;
   ms.filter(m => m.kind !== "metoo").forEach(m => {
     const msg = h("span", { class: "msg", role: "status" });
     const act = async (what) => { try { msg.className = "msg"; msg.textContent = "Saving..."; await api("/api/message/" + what, { id: m.id }); await load(true); } catch (e) { msg.className = "msg err"; msg.textContent = e.message; } };

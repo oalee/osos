@@ -1056,7 +1056,8 @@ def status():
         "commits": git_log(),
         "commit_info": cinfo,
         "costs": read_costs(),
-        "messages": read_messages(),
+        "messages": read_messages_view(),
+        "reply_due": reply_due(),
         "project_deliverables": deliverables_summary(),
     }
 
@@ -1159,9 +1160,133 @@ def _msg_brief(m):
     return {"id": m.get("id"), "kind": m.get("kind"), "part": m.get("part"), "text": (m.get("text") or "")[:200]}
 
 
+# ---- replies on records from invited guests (docs/PLAN-2026-12-11-CHIP-IN.md item 5; message project "reply") ----
+REPLY_OUTCOMES = ("Adopt", "Partly adopt", "Set aside", "Reject")
+REPLY_HEAD = "# Approved replies of invited guests on a record (dashboard, Messages). One row per reply; the guest is shown by pseudonym only. Changes are new commits.\n"
+
+
+def _record_titles():
+    """'<scope>/<id>' -> plain title, from the idea map"""
+    g = yaml.safe_load((ROOT / "site/map/graph.yml").read_text(encoding="utf-8")) or {}
+    return {"%s/%s" % (r["scope"], r["id"]): r["title"] for r in (g.get("records") or []) + (g.get("explorations") or [])}
+
+
+def read_messages_view():
+    """the queue as the Messages view shows it: a reply carries its record's title (the invite id stays private to the server)"""
+    ms = read_messages()
+    if any(m.get("project") == "reply" for m in ms):
+        titles = _record_titles()
+        for m in ms:
+            if m.get("project") == "reply":
+                m["record_title"] = titles.get(m.get("part"), "")
+    return ms
+
+
+def _record_file(rec):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,59}/[A-Za-z0-9][A-Za-z0-9._-]{0,59}", rec or ""):
+        raise BadRequest("bad record")
+    if rec not in _record_titles():
+        raise BadRequest("unknown record")
+    return msg_dir() / "records" / (rec.replace("/", "-").lower() + ".yml")
+
+
+def _undo_path():
+    return Path(str(say_path()) + ".undo.jsonl")
+
+
+def reply_due():
+    """approved replies still waiting for the author's answer (not 'I agree')"""
+    if say_path() is None or not (msg_dir() / "records").is_dir():
+        return []
+    titles, out = _record_titles(), []
+    for f in sorted((msg_dir() / "records").glob("*.yml")):
+        for r in yaml.safe_load(f.read_text(encoding="utf-8")) or []:
+            if r.get("kind") in ("wrong", "missing") and not r.get("answer"):
+                out.append({"id": r.get("id"), "record": r.get("record"), "record_title": titles.get(r.get("record"), ""), "kind": r.get("kind"),
+                            "text": r.get("text", ""), "proposed": r.get("proposed", ""), "pseudonym": r.get("pseudonym", "")})
+    return out
+
+
+def _answer_of(d):
+    outcome = str(d.get("outcome") or "")
+    if not outcome:
+        return None
+    if outcome not in REPLY_OUTCOMES:
+        raise BadRequest("the answer is one of: " + ", ".join(REPLY_OUTCOMES))
+    return {"outcome": outcome, "reason": clean_text(d.get("reason"), "reason", True), "date": datetime.now().strftime("%Y-%m-%d")}
+
+
+def _approve_reply(m, d):
+    ans = _answer_of(d)
+    f = _record_file(m.get("part"))
+    row = {"id": m["id"], "record": m["part"], "version": m.get("version", ""), "kind": m["kind"], "text": m.get("text", "")}
+    if m.get("proposed"):
+        row["proposed"] = m["proposed"]
+    row["pseudonym"] = m.get("pseudonym", "")
+    row["date"] = datetime.now().strftime("%Y-%m-%d")
+    if ans:
+        row["answer"] = ans
+    f.parent.mkdir(parents=True, exist_ok=True)
+    with flock(f):
+        _append_rows(f, [row], REPLY_HEAD)
+    with _SayLock():                                         # keep the message privately so Undo can put it back
+        fd = os.open(str(_undo_path()), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+        with os.fdopen(fd, "a", encoding="utf-8") as u:
+            u.write(json.dumps(m, ensure_ascii=False) + "\n")
+    _take_message(m["id"])
+    event("message.approve-reply", m["id"], {"record": m["part"], "kind": m["kind"]}, {"file": f.name, "answered": bool(ans)})
+    return {"ok": True, "reply": m["id"]}
+
+
+def message_undo_reply(d):
+    """take an approved reply back out of Git's working copy and into the queue"""
+    need_messages()
+    rid = str(d.get("id", ""))
+    with _SayLock():
+        saved = [json.loads(l) for l in _undo_path().read_text(encoding="utf-8").splitlines() if l.strip()] if _undo_path().exists() else []
+    hit = [m for m in saved if m.get("id") == rid]
+    if not hit:
+        raise BadRequest("that reply can no longer be taken back")
+    f = _record_file(hit[0].get("part"))
+    with flock(f):
+        rows = [r for r in (yaml.safe_load(f.read_text(encoding="utf-8")) or []) if r.get("id") != rid]
+        if rows:
+            atomic_write(f, REPLY_HEAD + yaml.dump(rows, Dumper=Dumper, allow_unicode=True, sort_keys=False, width=110))
+        else:
+            f.unlink()
+    with _SayLock():
+        fd = os.open(str(say_path()), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+        with os.fdopen(fd, "a", encoding="utf-8") as q:
+            q.write(json.dumps(hit[0], ensure_ascii=False) + "\n")
+        atomic_write(_undo_path(), "".join(json.dumps(m, ensure_ascii=False) + "\n" for m in saved if m.get("id") != rid))
+    event("message.undo-reply", rid, None, None)
+    return {"ok": True}
+
+
+def message_answer_reply(d):
+    """the author's answer to an approved reply: one of the four outcome words and a reason, saved on its row"""
+    need_messages()
+    f, rid = _record_file(str(d.get("record", ""))), str(d.get("id", ""))
+    ans = _answer_of({"outcome": d.get("outcome") or "x", "reason": d.get("reason")})
+    with flock(f):
+        rows = yaml.safe_load(f.read_text(encoding="utf-8")) or []
+        hit = [r for r in rows if r.get("id") == rid]
+        if not hit:
+            raise BadRequest("no such reply")
+        hit[0]["answer"] = ans
+        atomic_write(f, REPLY_HEAD + yaml.dump(rows, Dumper=Dumper, allow_unicode=True, sort_keys=False, width=110))
+    event("message.answer-reply", rid, None, {"outcome": ans["outcome"]})
+    return {"ok": True}
+
+
 def message_discard(d):
     need_messages()
     m = _take_message(str(d.get("id", "")))
+    if m.get("project") == "reply" and d.get("reason"):      # the reason stays private, next to the queue (never in Git)
+        with _SayLock():
+            fd = os.open(str(say_path()) + ".discarded.jsonl", os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+            with os.fdopen(fd, "a", encoding="utf-8") as u:
+                u.write(json.dumps({"discarded": datetime.now().strftime("%Y-%m-%d"), "reason": clean_text(d.get("reason"), "reason"), "message": m}, ensure_ascii=False) + "\n")
     event("message.discard", m.get("id"), _msg_brief(m), None)
     return {"ok": True}
 
@@ -1242,6 +1367,8 @@ def message_approve(d):
     if not hit:
         raise BadRequest("that message is no longer in the queue")
     m = hit[0]
+    if m.get("project") == "reply":
+        return _approve_reply(m, d)
     if m.get("project") == "problems":
         return _approve_problem_message(m, text)
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,59}", m.get("project", "")) or not (projects_dir() / m["project"]).is_dir():
@@ -1401,6 +1528,8 @@ ROUTES = {
     "/api/message/approve": message_approve,
     "/api/message/approve-metoo": message_approve_metoo,
     "/api/message/discard": message_discard,
+    "/api/message/undo-reply": message_undo_reply,
+    "/api/message/answer-reply": message_answer_reply,
     "/api/project/new": new_project,
     "/api/option": option_action,
     "/api/review": review,
