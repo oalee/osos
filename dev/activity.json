@@ -1718,5 +1718,60 @@
   "who": "claude-sonnet-5-5",
   "status": "done",
   "what": "Chip-in items 1 to 5: 54 records tagged (by: ai), field pages + record pages + reply box (invite-only, preview only), dashboard Messages for replies; phone shots in dev/shots/2026-12-11/pm/chipin/"
+ },
+ {
+  "time": "2026-12-11T18:53:39+01:00",
+  "who": "claude",
+  "status": "closed",
+  "ticket": "I-021",
+  "what": "Moshkelat problems exploration",
+  "ended": "2026-12-11T18:55:26+01:00"
+ },
+ {
+  "time": "2026-12-11T18:55:02+01:00",
+  "who": "builder-profile",
+  "status": "done",
+  "what": "Author profile page + chipin --profile (preview only)"
+ },
+ {
+  "time": "2026-12-11T18:55:26+01:00",
+  "who": "claude",
+  "status": "done",
+  "ticket": "I-021",
+  "what": "Moshkelat problems Q-017..Q-021 written, staging built"
+ },
+ {
+  "time": "2026-12-11T19:01:02+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Plan: profiles + ideas UX + forum (PLAN-2026-12-11-PROFILES-IDEAS)",
+  "ended": "2026-12-11T19:08:13+01:00"
+ },
+ {
+  "time": "2026-12-11T19:05:46+01:00",
+  "who": "al",
+  "status": "done",
+  "what": "chose None is good enough for Farsi voice for the videos"
+ },
+ {
+  "time": "2026-12-11T19:08:13+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Plan PROFILES-IDEAS + project osos-ideas (proposal, 7 deliverables); nothing built",
+  "link": "docs/PLAN-2026-12-11-PROFILES-IDEAS.md"
+ },
+ {
+  "time": "2026-12-11T19:12:07+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "running",
+  "ticket": "ideas-2",
+  "what": "Item 2 done: personas.yml, areas, ideas.yml, tools/ideas.py -> api/ideas.json; now Explorer ideas view (item 3)"
+ },
+ {
+  "time": "2026-12-11T19:14:42+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "ticket": "ideas-3",
+  "what": "Items 2+3 built: personas/areas/ideas data, api/ideas.json, Explorer ideas view; shots in dev/shots/2026-12-11/pm/ideas; preview http://127.0.0.1:8094/explore/#/ideas"
  }
 ]

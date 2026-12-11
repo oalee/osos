@@ -1,3 +1,6 @@
 # Invited replies on records (docs/PLAN-2026-12-11-CHIP-IN.md). live: false keeps the field pages, record pages and their script
 # out of every published release (tools/promote_staging.sh). Set true only after the author answers plan questions 1 and 3.
 live: false
+# The read-only ideas view (Explorer #/ideas, api/ideas.json) under the author's pseudonym: public since 2026-12-11 (the author:
+# "make it public anon"). Replies stay off until live: true above.
+ideas_live: true

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 20:35+0000\n"
+"POT-Creation-Date: 2026-12-11 17:29+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -2762,6 +2762,238 @@ msgid ""
 msgstr ""
 "جایگزین یا بازبینی‌کننده: مرتبط با دانش زنده‌ی [I-006](#i-006) و لایه‌های "
 "متصلِ [D-024](#d-024)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-007 · Idea · proposed (2026-12-09)"
+msgid "I-017 · Idea · proposed (2026-12-11)"
+msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**A tree of science through time, with videos at every branch**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-017` · audience: general · Science shown chronologically: how it "
+"began, the first theories we know, then branches (psychology, history, "
+"sociology…), each with its own timeline, ending at today's knowledge and "
+"experiments; showing when something was proposed, rejected and later "
+"accepted."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"imagine the topic science, it could be viewed "
+"chronologically with videos … expand into different branches (psychology, "
+"history, sociology), and each branch also has its chronological tree, and at"
+" the end of branches is the latest scientific knowledge, or experiments, and"
+" this showed when something was proposed but denied and later accepted.\" "
+"(The author, 2026-12-11, verbatim in this conversation; saved as ideas, not "
+"to build yet.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Anyone, at any level, should be able to learn a "
+"subject: open science as access *and understanding*."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** The full vision (all knowledge, all levels, all languages) "
+"is not feasible now ([D-025](#d-025)); needs filled wiki and records "
+"([I-016](#i-016))."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "2026-12-09 decided by the author; applies to the next build"
+msgid "2026-12-11 proposed by the author as an idea, not a build"
+msgstr "2026-12-09 توسط نویسنده تصمیم گرفته شد؛ برای ساخت بعدی اعمال می‌شود"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Implemented by: not implemented yet"
+msgid "Implemented by: not implemented; saved as an idea"
+msgstr "پیاده‌سازی: هنوز پیاده نشده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Supersedes or revisits: extends [I-004](#i-004)"
+msgid ""
+"Supersedes or revisits: Extends [I-004](#i-004) (a history of what we know, "
+"with certainty levels)."
+msgstr "جایگزین یا بازبینی‌کننده: [I-004](#i-004) را گسترش می‌دهد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-008 · Idea · proposed (2026-12-09)"
+msgid "I-018 · Idea · proposed (2026-12-11)"
+msgstr "I-008 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Documentaries that grow: 1 hour, then 2, then 10**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-018` · audience: general · All videos on a topic together form a "
+"documentary series; you watch the first hour, then more episodes, each going"
+" deeper."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"imagine all videos together would give you 1 hour "
+"documentary, or 2, or 10 (each adds, so you can first watch 1 h then 2 h "
+"then the rest episodes, each episode goes into more depth).\" (The author, "
+"2026-12-11, verbatim in this conversation; saved as ideas, not to build "
+"yet.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** Video quality good enough to watch for an hour; "
+"[D-025](#d-025) keeps two levels for now."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: Relates to the depth ladder ([levels of "
+"depth](projects/levels-of-depth/levels-of-depth.md))."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-009 · Idea · proposed (2026-12-09)"
+msgid "I-019 · Idea · proposed (2026-12-11)"
+msgstr "I-009 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Propaganda, told from the beginning**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-019` · audience: general · A learning path for propaganda: "
+"definitions (several), first instances in history, what counts as "
+"propaganda, and above all how it works: Edward Bernays (Freud's nephew) "
+"bringing psychology into propaganda, how it taps human cognitive biases and "
+"fallacies and works below awareness, unless a person practises critical "
+"thinking, which leads to explaining critical thinking."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"first explaining the definition, what it is, "
+"different definitions, and first instances in history and what accounts as "
+"propaganda and how it works (specially how it works, the story of Bernays, "
+"Freud's nephew, that brought psychology into propaganda, and how propaganda "
+"taps into cognitive errors of humans (fallacies) and works on an unconscious"
+" level, unless that person practises critical thinking.\" (The author, "
+"2026-12-11, verbatim in this conversation; saved as ideas, not to build "
+"yet.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** Sources for each claim (e.g. Bernays's own writing and "
+"historians of propaganda) before any script."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: Relates to the project [Explaining "
+"propaganda](projects/explaining-propaganda/explaining-propaganda.md) and the"
+" wiki pages propaganda, persuasion, cognitive biases, logical fallacies, "
+"critical thinking."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-020 · Idea · proposed (2026-12-11)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Learn X: the prerequisites come with it**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-020` · audience: general · When someone wants to learn a subject, "
+"the platform loads what it builds on (its prerequisites) together with the "
+"subject, e.g. propaganda brings cognitive biases and critical thinking."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"maybe UX is that you want to learn this, it loads "
+"prerequisites and gives you prerequisites + the subject.\" (The author, "
+"2026-12-11, verbatim in this conversation; saved as ideas, not to build "
+"yet.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** Prerequisite links in the wiki/map data; a check with real "
+"learners."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Supersedes or revisits: designs [I-010](#i-010)"
+msgid ""
+"Supersedes or revisits: Uses the map's broader/depends-on links "
+"([I-010](#i-010) idea map)."
+msgstr "جایگزین یا بازبینی‌کننده: [I-010](#i-010) را طراحی می‌کند"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
@@ -6351,6 +6583,230 @@ msgstr "صفحه‌های تحت تأثیر: [صفحه‌ی اصلی](index.md)�
 #: decisions.md
 msgid "Supersedes or revisits: relates to [D-023](#d-023), [D-020](#d-020)"
 msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [D-023](#d-023)، [D-020](#d-020)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "D-023 · Decision · accepted (2026-12-09)"
+msgid "D-025 · Decision · accepted (2026-12-11)"
+msgstr "D-023 · تصمیم · پذیرفته شده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Two video levels for now: one for everyone, one academic**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/D-025` · audience: general · Videos come in two versions for now: a "
+"layman version anyone can follow, and a detailed academic presentation. The "
+"full vision (all human knowledge, every language, every level, personalised)"
+" is not feasible with current means."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Claim:** The author: \"the vision is too big, it wants to bring all human "
+"knowledge here, and accessibility for all languages, all levels, customised "
+"for each person. That is not feasible given current constraints at the "
+"moment, so a layman's video makes most sense, and perhaps 2, a layman, a "
+"detailed (academic presentation).\""
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Options:** keep the five-step ladder with a video at every step; two video"
+" levels; one level."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Reasons:** two levels cover the two audiences we have (the public and "
+"academics) at a cost one person can carry; how to teach visually must rest "
+"on learning-science research, with its limits stated."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**How decided:** stated by the author, 2026-12-11; the coordinator agreed "
+"and noted that eight synthetic-voice videos made the same day have not been "
+"heard by a person yet."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "2026-12-09T16:39:10 asked by the author"
+msgid "2026-12-11 accepted (the author)"
+msgstr "2026-12-09T16:39:10 نویسنده خواست"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Pages affected: [levels of depth](projects/levels-of-depth/levels-of-"
+"depth.md), the landing page"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: narrows the video part of the depth ladder; ideas "
+"[I-017](#i-017) to [I-020](#i-020) are saved for later"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "D-023 · Decision · accepted (2026-12-09)"
+msgid "D-026 · Decision · accepted (2026-12-11)"
+msgstr "D-023 · تصمیم · پذیرفته شده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Video length follows content, in learner-controlled segments, judged by a "
+"real-people understanding test; 75 s is a hypothesis**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/D-026` · audience: general · A video is as long as its content needs. "
+"It is cut into short segments that the learner starts, stops and repeats "
+"herself. Whether a video works is decided by a test in which real people "
+"show they understood, not by its length. The 75 seconds planned for the "
+"layman explanation is a hypothesis to test, not a rule."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Claim:** No fixed length (30 s, 75 s or any other) is set for OSOS videos."
+" The evidence we checked on 2026-12-11 does not support a length rule; it "
+"supports segments under the learner's control and questions between them."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Options:** a fixed short length for every video; length by content with "
+"learner-controlled segments, judged by an understanding test; no rule."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Reasons** (sources as checked in `dev/handoff/evidence-"
+"check-2026-12-11.md`; abstracts, not full texts):"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Shorter videos held attention longer in four edX courses, measured by watch "
+"time and attempts at the questions after the video. This is attention, not "
+"learning (Guo, Kim and Rubin, 2014, "
+"https://doi.org/10.1145/2556325.2566239)."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"New information passes through a working memory that is limited in capacity "
+"and duration, which is a reason to give content in parts, not a reason for a"
+" given number of seconds (Sweller, van Merriënboer and Paas, 2019, "
+"https://doi.org/10.1007/s10648-019-09465-5)."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Lessons broken into segments that the learner paces helped; this is a "
+"commentary on a special issue, not one experiment (Fiorella and Mayer, 2018,"
+" https://doi.org/10.1016/j.chb.2018.07.015)."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Memory tests placed between the segments of an online lecture lowered mind-"
+"wandering and improved learning, in two experiments with students (Szpunar, "
+"Khan and Schacter, 2013, https://doi.org/10.1073/pnas.1221764110)."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Across 105 randomised trials with university students, video gave a small "
+"gain when it replaced other teaching (g = 0.28) and a large one when added "
+"to it (g = 0.80); the authors note possible publication bias. The review "
+"supports video as such and says nothing that fixes a length (Noetel et al., "
+"2021, https://doi.org/10.3102/0034654321990713)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Limits:** mostly university students in Western countries; the studies "
+"used lectures and courses, not 30 to 75 second explainers; no person outside"
+" the project has watched an OSOS video yet, so this decision is itself "
+"untested."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**How decided:** proposed by the product lead (claude-fable-5-2, AI) from "
+"the evidence check and the critique of 2026-12-11 "
+"(`docs/CRITIQUE-2026-12-11.md`, section 1), on the author's instruction of "
+"2026-12-11 to record it. Not reviewed by a person beyond that instruction."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "2026-12-09T17:07:10 proposed from the author's instruction"
+msgid "2026-12-11 accepted (recorded on the author's instruction)"
+msgstr "2026-12-09T17:07:10 از دستور نویسنده پیشنهاد شد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Pages affected: [video explanations](projects/video-explanations/video-"
+#| "explanations.md)"
+msgid ""
+"Pages affected: [video explanations](projects/video-explanations/video-"
+"explanations.md), [levels of depth](projects/levels-of-depth/levels-of-"
+"depth.md), the landing page"
+msgstr ""
+"صفحه‌های تحت تأثیر: [توضیح‌های ویدیویی](projects/video-explanations/video-"
+"explanations.md)"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: refines [D-025](#d-025) (two video levels); replaces"
+" \"about 75 s\" in `docs/PLAN-2026-12-11-VIDEO-QUALITY.md` as a target with "
+"a hypothesis; the test is item 2 of the critique's next two weeks"
+msgstr ""
 
 #. type: Plain text
 #: decisions.md

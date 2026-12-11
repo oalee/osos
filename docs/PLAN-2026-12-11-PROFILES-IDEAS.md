@@ -21,7 +21,7 @@ Checked today: Forgejo 9.0.3 already serves OpenID Connect discovery and uses 37
 
 ## 1. Accounts and profiles
 
-**Round one (now):** one invite link per person = one random name (`tools/chipin.py`, `editor/pseudonym.py`), valid for replies and, when the author grants it, the editor. **Target:** a Forgejo account made by the author with one command; sign-up stays closed. User name = the random name. No real name, no phone; the e-mail field holds a placeholder and the mailer is off. First password sent in the messenger the author already uses with that person, changed at first login; passkey or authenticator app offered. Who is behind a name is written in no file.
+**Round one (now):** one invite link per person = one random name (`tools/chipin.py`, `editor/pseudonym.py`), valid for replies and, when the author grants it, the editor. **Target:** a Forgejo account made by the author with one command; sign-up stays closed. User name = the random name. No real name, no phone; the e-mail field holds a placeholder and the mailer is off. First sign-in secret sent in the messenger the author already uses with that person, changed at first login; passkey or authenticator app offered. Who is behind a name is written in no file.
 
 **A profile shows** (at most 10 rows a list, then "All N"; empty lists are not drawn): the random name and "the real name is not stored"; an optional "About" the person writes; up to seven **lead ideas** the person picks (`lead:` in `site/people/<id>.yml`); then ideas by area · proposals and projects with their role · approved replies · for an author, papers. Never: real name, e-mail, last seen, time of day, place, rankings. Each list can be hidden by its owner (`show:`). `data/profile.yml` is folded into `site/people/`: one source.
 
@@ -100,7 +100,7 @@ Every item passes the UX gate (`UX-PASS-2026-12-11.md` §4). Items 1 to 3 need n
 | 5 | **OSOS page opening** (needs the OSOS proposal, with the author's words) | the author reads it aloud and changes no sentence of his own |
 | 6 | **Reply, add an idea, propose**, live for invited links; the author's approve and answer step | **the expert**, with only her link, adds an idea, criticism or proposal in 15 minutes; the author answers in one of four words |
 | 7 | **Supervisor's link** to the method chapter (works today) | **the supervisor** leaves her first comment; nothing lost |
-| 8 | **Safe base for accounts:** Forgejo on a supported release, threat model, no address logging; then the **single login** for say and ideas | the expert signs in with a password she set and sees the same name as on her link |
+| 8 | **Safe base for accounts:** Forgejo on a supported release, threat model, no address logging; then the **single login** for say and ideas | the expert signs in with a secret she chose and sees the same name as on her link |
 | 9 | **Discussion threads** in Forgejo issues, inside the ideas view | the expert and the author exchange three replies under one idea without opening Forgejo; signed out, the thread is not visible |
 | 10 | **Editor joins the login** | the expert opens a document with the same login; the supervisor's old link still works |
 
@@ -132,6 +132,6 @@ A rehearsal comes before each real person: an agent that has not read this plan 
 
 - **A person at risk** (any persona in Iran, now or later): the server is a home address under a free dynamic name; a seized device shows she visited; one name links everything she does; writing style identifies. Hence: no e-mail or phone, short sessions, sign out everywhere, dates not times, the three-way choice (name, no name, private) on anything public, every screen usable in Tor Browser without WebGL. The threat model (item 8) decides whether such a person gets an account at all.
 - **The provider is a single point:** if Forgejo is broken into, every tool is. Supported release, two-factor for the author, sign-up closed.
-- **One maintainer:** this adds login code in two services and one public route, no container. If item 8 takes more than two sessions, stay on invite links. The author becomes the password desk and the only approver; "Waiting for you" must stay short.
+- **One maintainer:** this adds login code in two services and one public route, no container. If item 8 takes more than two sessions, stay on invite links. The author becomes the sign-in help desk and the only approver; "Waiting for you" must stay short.
 - **AI Farsi nobody checked** reaches the one reader who cannot be asked twice. The native check is a gate, not a courtesy.
 - **Building for people who are not here.** Items 4, 6 and 7 are where a real person can stop this plan.

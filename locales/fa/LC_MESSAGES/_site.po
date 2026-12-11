@@ -249,6 +249,14 @@ msgstr ""
 msgid "Levels of depth: from 30 seconds to the paper"
 msgstr ""
 
+#. myst.yml
+msgid "Human knowledge tree"
+msgstr ""
+
+#. myst.yml
+msgid "Knowledge tree: education science and open science"
+msgstr ""
+
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid "Ideas & decisions"
 #~ msgstr "ایده‌ها و تصمیم‌ها"

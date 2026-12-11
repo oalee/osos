@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 15:35+0000\n"
+"POT-Creation-Date: 2026-12-11 17:28+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -320,7 +320,24 @@ msgstr ""
 #: projects/video-explanations/video-explanations-details.md
 #, no-wrap
 msgid ""
-"0 of 7 approved by a person.\n"
+"| D8 | Every video is generated from a platform text | Each video is "
+"generated from a specific text on the platform (its script page under "
+"`scripts/`). The author can rewrite that text word by word and anyone can "
+"propose changes to it; a changed text gives a changed video (voice, captions"
+" and scene pictures) without hand-written code per video |  | Education "
+"(narrated video explanations) | In progress, AI draft: requirement from the "
+"author, 2026-12-11. Narration partly built: the voice and captions are "
+"generated from the Narration lines of the script page, and the editor "
+"already opens that page. Scene pictures are still hand-coded per video "
+"(`video/common/visuals4_*.py`), so a rewritten word changes the voice but "
+"not the picture |\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/video-explanations/video-explanations-details.md
+#, no-wrap
+msgid ""
+"0 of 8 approved by a person.\n"
 "<!-- /deliverables -->\n"
 msgstr ""
 
