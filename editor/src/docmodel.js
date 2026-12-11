@@ -192,7 +192,7 @@ function patchRemovals(S, nOld0, nNew0) {
     if (kept[j]) { j++; continue; }
     let e = j; while (e < n && !kept[e]) e++;
     const run = nOld.slice(j, e);
-    if (!MARKUP.test(run)) return null;
+    if (!/^(?:\{==|==\}|\{>>[\s\S]*?<<\})+$/.test(run)) return null;   // only comment marks are removed here; suggestions are accepted or rejected by the normal path
     for (const m of run.matchAll(/\{>>[\s\S]*?<<\}/g)) notes.push(m[0]);
     any = true; j = e;
   }
