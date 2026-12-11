@@ -81,15 +81,38 @@
   meets:
   - ref: goal/accessible-knowledge
     part: in spoken Persian
-  test: null
-  status: planned
+  test:
+    open: file:///home/al/claude/osos/video/out/osos-0-idea-fa.mp4
+    steps:
+    - Play video/out/osos-0-idea-fa.mp4 (30 s) and osos-1-five-schools-fa.mp4 (1:30) locally in a browser or player;
+      captions are burned in, right to left, with the label 'machine translation and voice, not reviewed' at the
+      foot
+    - 'Open video/out/osos-0-idea-fa.check.json: it names the voice (ganji_adabi, CC0), the speech-check numbers,
+      status ai-draft, reviewed_by none and the open wording questions'
+    - 'Note: these are local files only; by plan they are not published (not in video/publish.txt) until a native
+      speaker has reviewed them'
+    minutes: 5
+  status: ready
   status_note: null
-  delivered_by: []
-  evidence: []
+  delivered_by:
+  - claude-sonnet-5-5
+  evidence:
+  - shot: commit 'Farsi V0 and V1 from the English cards' and 'One command renders a ladder video in Farsi'
+  - shot: video/out/osos-0-idea-fa.mp4 .vtt .jpg .check.json; video/out/osos-1-five-schools-fa.mp4 .vtt .jpg .check.json
+      (mp4 git-ignored, re-make with video/run-fa.sh <stem>)
+  - shot: dev/shots/2026-12-11/farsi/v0-fa-scene1-3.png, v0-fa-t10.png, v0-fa-poster-375.png, v1-fa-scene2,3,6.png,
+      v1-fa-t40.png
+  - shot: CER 6.6% (V0) and 7.9% (V1), gate 10%; video/RESULTS.md
   tickets: []
   results: []
   approved: null
-  history: []
+  history:
+  - at: '2026-12-11T16:34:17+01:00'
+    by: claude-sonnet-5-5
+    from: planned
+    to: ready
+    note: ''
+    prev: null
 - id: F5
   title: Name and number lexicon
   criterion: Names, numbers and short vowels the voice gets wrong, fixed and checked by a native speaker
