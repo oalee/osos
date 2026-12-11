@@ -224,7 +224,7 @@ def page(d, projs, bugs):
                      ('<span class="muted">%d person%s want to build on this</span>' % (n, "" if n == 1 else "s")) if n else "",
                      e(pr["slug"]), e(pr["slug"]), e(pr["slug"]),
                      ('<a href="/git/%s">Code</a>' % e(g["repo"])) if g.get("repo") and not (pinfo or {}).get("blind") else ""))
-    o.append('<p class="ainote">Status and cost come from the project's idea map. Costs are estimates.</p></section>')
+    o.append('<p class="ainote">Status and cost come from the project idea map. Costs are estimates.</p></section>')
     o.append('<section class="card2" aria-labelledby="h-facts"><h2 id="h-facts">What we know</h2><ul class="facts">%s</ul></section>' % "".join(
         '<li>%s <a class="srcl" href="%s">%s</a></li>' % (e(f["text"]), e(f["source"]["url"]), e(f["source"]["label"])) for f in d["facts"]))
     o.append('<section class="card2" aria-labelledby="h-views"><h2 id="h-views">What people said</h2>')
