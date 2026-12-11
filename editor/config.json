@@ -17,5 +17,8 @@
     "WLF paper"
   ],
   "review_dir": "/home/al/claude/osos-review",
-  "public_host": "ososcience.duckdns.org"
+  "public_host": "ososcience.duckdns.org",
+  "blind_roots": [
+    "WLF paper"
+  ]
 }
