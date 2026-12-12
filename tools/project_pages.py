@@ -10,7 +10,7 @@
                                   (run after tools/doors.py; the hook tools/build_hooks/zz-doors.sh does both).
 The home is plain HTML (works without JavaScript): head, the seven doors, connected projects, more, the Say box.
 Stdlib + PyYAML."""
-import glob, html, json, os, re, sys, yaml
+import glob, html, json, os, re, shutil, sys, yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ladder
 import deliverables
@@ -135,11 +135,7 @@ def homes(dist):
 
 
 # ---- the finder: /en/projects/ (docs/PLAN-2026-12-11-PROJECTS.md). Rows are data; the page names kinds, never instances.
-PAGE = 10        # rows shown at once, then "Ten more"
-WAYS = 7         # problems and topics listed as ways in
-PARTS = 10       # parts shown under a parent row
-NEEDS = [("funding", "Proposals looking for funding"), ("view", "Open for your view"),
-         ("check", "Ready to be checked by a person"), ("approved", "Approved lately")]
+PARTS = 24       # parts shown in a parent card (the group rule), then a link to the project's page
 
 
 def state_of(graph_status, has_proposal, items, funded):
@@ -284,7 +280,7 @@ def build_rows(dist=None):
                             if kind == "project" else None),
                      "by": ((doors.get(slug) or {}).get("who") or [{}])[0].get("name"),
                      "src": next((d.get("url") for d in (doors.get(slug) or {}).get("doors", []) if d["id"] == "code" and d["state"] == "ok"), None),
-                     "x": title.lower(), "y": " ".join([g_goal.get(slug, ""), " ".join(ttitle.get(t, t) for t in topics)]).lower()})
+                     "g": cut(g_goal.get(slug, "")), "x": title.lower(), "y": " ".join([g_goal.get(slug, ""), " ".join(ttitle.get(t, t) for t in topics)]).lower()})
     g_goal = {p["slug"]: p.get("goal") or "" for p in g["projects"]}
     for p in g["projects"]:
         slug = p["slug"]
@@ -326,95 +322,247 @@ def lead_card(rows, lang="en"):
             "steps": v.get("lead_steps") or [], "by": r["by"], "src": r["src"]}
 
 
-def ways(rows, ptitle, ttitle):
-    """the three ways in as small lists of entries: problems (most recent activity), topics (most projects)"""
-    newest, count = {}, {}
-    for r in rows:
-        if r["p"]:
-            continue
-        for m in set(r["m"]):
-            count[m] = count.get(m, 0) + 1
-            newest[m] = max(newest.get(m, ""), r["d"])
-    pr = []
-    for kind, folder in (("problem", "problems"), ("requirement", "requirements")):
-        for f in sorted(glob.glob(os.path.join(ROOT, "site", folder, "*.yml"))):
-            ref = kind + "/" + os.path.splitext(os.path.basename(f))[0]
-            pr.append(ref)
-    goals = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8")).get("goals") or []
-    pr += ["goal/" + x["id"] for x in goals]
-    for ref in pr:
-        ptitle.setdefault(ref, deliverables.record_title(ref))
-    pr.sort(key=lambda r: (newest.get(r, ""), count.get(r, 0)), reverse=True)
-    tc = {}
-    for r in rows:
-        for t in r["tp"]:
-            tc[t] = tc.get(t, 0) + 1
-    tp = sorted(tc, key=lambda t: (-tc[t], ttitle.get(t, t)))[:WAYS]
-    return ([{"ref": r, "t": ptitle[r], "n": count.get(r, 0)} for r in pr[:WAYS]],
-            [{"id": t, "t": ttitle.get(t, t), "n": tc[t]} for t in tp])
+# ---- the page (design 3.2, 3.3): lead card, switch, chips, cards in groups. Plain HTML; pages for each switch/chip combination are
+# written beside it (view/<group>-<needs>/), so every link works without JavaScript; the script swaps them in place and keeps ?group=&needs=.
+CAP = 24           # the group rule of docs/UX-DESIGN.md: a group shows up to 24 cards, above that it splits by state
+GROUPS = ("kind", "problem")
+NEEDS_KINDS = ("funding", "check", "view")
+STEP_OF = {"Idea": 0, "Proposal": 1, "In progress": 2, "In delivery": 2, "Ready to check": 3, "Changes requested": 3, "Done": 4}
+STATE_KEY = {"Idea": "idea", "Proposal": "proposal", "In progress": "progress", "In delivery": "progress", "Ready to check": "check",
+             "Changes requested": "changes", "Done": "done", "Paused": "paused"}
+
+STR = {
+ "en": {"title": "Projects", "tag": "Research done in the open, and the platform it is done on.", "find": "Find a project", "ph": "A name or a topic",
+        "case": "Case study", "bykind": "By kind", "byproblem": "By problem", "needs": "Needs:", "all": "All",
+        "n_funding": "funding", "n_check": "a person to check", "n_view": "your view",
+        "research": "Research", "platform": "Building OSOS", "noprob": "Problem not written yet", "kind_none": "Other",
+        "answers": "Answers:", "spent": "Spent", "asked": "Asked", "funded": "Funded", "none": "none", "notwritten": "not written",
+        "notmeasured": "not measured yet", "committed": "committed", "estimate": "estimate", "parts1": "1 part", "parts": "{n} parts",
+        "allparts": "All parts on the project’s page ›", "open": "Open the project ›", "source": "Source", "norepo": "No repository yet",
+        "approved": "{k} of {n} approved", "last": "Last change", "more": "More detail", "simple": "Simple", "start": "Start a project",
+        "idea": "Have an idea?", "foot": "Made from the project records, which are AI drafts not yet reviewed by a person.",
+        "dataprivate": "", "fig": "Figure", "stateof": "State", "empty": "Nothing matches yet.", "results": "Projects found", "andmore": "And {n} more: type in the search field to find them.",
+        "st_idea": "Idea", "st_proposal": "Proposal", "st_progress": "In progress", "st_check": "Check", "st_done": "Done", "st_paused": "Paused", "st_changes": "Changes asked",
+        "step_idea": "Idea", "step_proposal": "Proposal", "step_progress": "In progress", "step_check": "Check", "step_done": "Done",
+        "journey": "Where it is", "note": ""},
+ "fa": {"title": "پروژه‌ها", "tag": "پژوهش باز، و پلتفرمی که روی آن انجام می‌شود.",
+        "find": "جستجوی پروژه", "ph": "یک نام یا موضوع",
+        "case": "مطالعهٔ موردی", "bykind": "بر اساس نوع", "byproblem": "بر اساس مسئله",
+        "needs": "نیاز دارد:", "all": "همه",
+        "n_funding": "بودجه", "n_check": "یک نفر برای بررسی", "n_view": "نظر شما",
+        "research": "پژوهش", "platform": "ساختن OSOS", "noprob": "مسئله هنوز نوشته نشده", "kind_none": "دیگر",
+        "answers": "پاسخ به:", "spent": "هزینه‌شده", "asked": "خواسته‌شده", "funded": "تأمین‌شده", "none": "هیچ", "notwritten": "نوشته نشده",
+        "notmeasured": "هنوز اندازه‌گیری نشده", "committed": "تعهدشده", "estimate": "برآورد", "parts1": "۱ بخش", "parts": "{n} بخش",
+        "allparts": "همهٔ بخش‌ها در صفحهٔ پروژه ›", "open": "باز کردن پروژه ›", "source": "منبع", "norepo": "هنوز مخزنی نیست",
+        "approved": "{k} از {n} تأییدشده", "last": "آخرین تغییر", "more": "جزئیات بیشتر", "simple": "ساده", "start": "شروع یک پروژه",
+        "idea": "ایده‌ای دارید؟", "foot": "از رکوردهای پروژه ساخته شده؛ پیش‌نویس هوش مصنوعی است و هنوز کسی آن را بررسی نکرده.",
+        "dataprivate": "", "fig": "نمودار", "stateof": "وضعیت", "empty": "هیچ موردی پیدا نشد.", "results": "پروژه‌های پیداشده", "andmore": "{n} مورد دیگر: در نوار جستجو بنویسید.",
+        "st_idea": "ایده", "st_proposal": "پیشنهاد", "st_progress": "در حال انجام", "st_check": "بررسی", "st_done": "انجام‌شده", "st_paused": "متوقف", "st_changes": "تغییر خواسته شده",
+        "step_idea": "ایده", "step_proposal": "پیشنهاد", "step_progress": "در حال انجام", "step_check": "بررسی", "step_done": "انجام",
+        "journey": "کجا ایستاده",
+        "note": "این صفحه هنوز کاملاً ترجمه نشده: نام و توضیح پروژه‌ها انگلیسی است. ترجمهٔ هوش مصنوعی، بررسی‌نشده."},
+}
+STEPS = ("idea", "proposal", "progress", "check", "done")
 
 
-def row_html(r, parts=()):
-    ans = (f'answers <a class="pa" href="?meets={E(r["ar"])}" data-meets="{E(r["ar"])}">{E(r["a"])}</a>' if r["a"]
-           else '<span class="pnone">problem not written yet</span>')
-    bits = [ans, f'<span class="ps">{E(r["st"])}</span>']
+def step_of(state):
+    return STEP_OF.get(next((k for k in STEP_OF if state.startswith(k)), ""), 0)
+
+
+def state_key(state):
+    return STATE_KEY.get(next((k for k in STATE_KEY if state.startswith(k)), "Idea"), "idea")
+
+
+def track_html(state, t):
+    """the five-step track (ticket P2): marks are characters, the current step is named, Paused greys it; mirrors under dir=rtl"""
+    paused = state.startswith("Paused")
+    now = step_of(state) if not paused else 2
+    done_all = state.startswith("Done")
+    lis = "".join(f'<li class="{"done" if (i < now or done_all) else "now" if i == now else ""}"><span>{E(t["step_" + k])}</span></li>' for i, k in enumerate(STEPS))
+    sw = t["st_paused"] if paused else t["st_done"] if done_all else None   # a current step names itself; Paused and Done name the state
+    return (f'<div class="pc-st"><ol class="trk{" paused" if paused else ""}" aria-hidden="true">{lis}</ol>'
+            + (f'<span class="pc-sw">{E(sw)}</span>' if sw else "") + f'<span class="sr">{E(t["stateof"])}: {E(sw or t["step_" + STEPS[now]])}</span></div>')
+
+
+def cut(text, n=140):
+    text = " ".join((text or "").split())
+    if len(text) <= n:
+        return text
+    return text[:n].rsplit(" ", 1)[0].rstrip(",;:. ") + "…"
+
+
+def eur(x):
+    return "€" + (format(round(x), ",") if x >= 1 else "0")
+
+
+def money_line(r, t, slug_ledger=True):
+    m = r["mo"] or {}
+    sp = m.get("s")
+    spent = (f'<a href="/en/finances/#fin-{E(r["s"])}">{eur(sp)}</a>' if sp is not None else E(t["notmeasured"]))
+    a = m.get("a")
+    asked = (f'{eur(a[0])} – {eur(a[1])} ({E(t["estimate"])})' if a else E(t["notwritten"]))
+    fu = f'{m.get("f")} {E(t["committed"])}' if m.get("f") else E(t["none"])
+    return f'{E(t["spent"])} {spent} · {E(t["asked"])}: {asked} · {E(t["funded"])}: {fu}'
+
+
+def card_html(r, t, kids=(), kind_label=False, goals=None):
+    """one project card (design 3.3). Simple shows title, sentence, track, needs, parts; More detail (class pdetail) adds the rest."""
+    h = [f'<li class="pcard" data-x="{E(r["x"] + " " + (r.get("g") or "").lower())}" data-n="{" ".join(sorted({n["k"] for n in r["n"]}))}">']
+    if kind_label and r["f"]:
+        h.append(f'<span class="pc-kind">{E(t[r["f"]])}</span>')
+    h.append(f'<h3 class="pc-t"><a href="{E(r["u"])}">{E(r["t"])}</a></h3>')
+    if r.get("g"):
+        h.append(f'<p class="pc-one">{E(r["g"])}</p>')
+    h.append(track_html(r["st"], t))
     if r["n"]:
-        bits.append("needs " + " and ".join(E(n["t"]) for n in dict((n["t"], n) for n in r["n"]).values()))
-    h = f'<li class="pr"><a class="pt" href="{E(r["u"])}">{E(r["t"])}</a><span class="pm">' + "".join(f"<span>{b}</span>" for b in bits) + "</span>"
-    if parts:
-        h += (f'<details class="pparts"><summary>{len(parts)} {"part" if len(parts) == 1 else "parts"} \u203a</summary><ul class="pl">'
-              + "".join(f'<li class="pr pp"><a class="pt" href="{E(x["u"])}">{E(x["t"])}</a><span class="pm"><span class="ps">{E(x["st"])}</span></span></li>' for x in parts[:PARTS])
-              + (f'<li class="pall"><a href="{E(r["u"])}">All parts on the project\u2019s page \u203a</a></li>' if len(parts) > PARTS else "")
-              + "</ul></details>")
-    return h + "</li>"
+        names = []
+        for n in r["n"]:
+            nm = t.get("n_" + n["k"]) if n["k"] in NEEDS_KINDS else None
+            names.append(E(n["t"] if n["k"] == "check" and n["t"][0].isdigit() and t is STR["en"] else (nm or n["t"])))
+        h.append(f'<p class="pc-meta"><b>{E(t["needs"])}</b> {", ".join(dict.fromkeys(names))}</p>')
+    if r["a"]:
+        h.append(f'<p class="pc-meta pdetail">{E(t["answers"])} {E(r["a"])}</p>')
+    else:
+        h.append(f'<p class="pc-meta pdetail">{E(t["noprob"])}</p>')
+    h.append(f'<p class="pc-meta pdetail">{money_line(r, t)}</p>')
+    if kids:
+        n = len(kids)
+        h.append(f'<details class="pc-parts"><summary>{E(t["parts1"] if n == 1 else t["parts"].format(n=n))}</summary><ul class="pc-kids">'
+                 + "".join(f'<li class="pcard pcard-s"><h4 class="pc-t"><a href="{E(k["u"])}">{E(k["t"])}</a></h4>'
+                           f'<span class="pc-meta">{E(t["st_" + state_key(k["st"])])}</span></li>' for k in kids[:PARTS])
+                 + (f'<li class="pc-all"><a href="{E(r["u"])}">{E(t["allparts"])}</a></li>' if n > PARTS else "") + "</ul></details>")
+    foot = []
+    det = []
+    if r["d"]:
+        det.append(f'{E(t["last"])} {E(r["d"])}')
+    if r["dl"][1]:
+        det.append(E(t["approved"].format(k=r["dl"][0], n=r["dl"][1])))
+    foot.append(f'<span class="pdetail">{" · ".join(det)}</span>')
+    who = (E(r["by"]) + " · ") if r.get("by") else ""
+    foot.append(f'<span class="pc-in">{who}' + (f'<a href="{E(r["src"])}">{E(t["source"])}</a>' if r.get("src") else f'<span>{E(t["norepo"])}</span>') + "</span>")
+    h.append('<div class="pc-foot">' + "".join(foot) + "</div></li>")
+    return "".join(h)
 
 
-def default_rows(rows):
+def vurl(lang, group, needs):
+    return f"/{lang}/projects/" + ("" if (group, needs) == ("kind", "") else f"view/{group}-{needs or 'all'}/")
+
+
+def problem_link(ref):
+    kind, _, rid = (ref or "").partition("/")
+    return f"/en/problems/{rid}/" if kind == "problem" else None
+
+
+def group_blocks(top, kids, t, group, ptitle):
+    """[(heading html, [cards])] for the chosen grouping. A group over CAP splits by state; each part shows CAP cards."""
+    def cards(rs, label):
+        return [card_html(r, t, kids.get(r["s"], []), kind_label=label) for r in rs]
+    blocks = []
+    if group == "kind":
+        for fam in FAMILIES:
+            rs = [r for r in top if r["f"] == fam]
+            if rs:
+                blocks.append((E(t[fam]), rs, False))
+        rest = [r for r in top if r["f"] not in FAMILIES]
+        if rest:
+            blocks.append((E(t["kind_none"]), rest, False))
+    else:
+        order = {}
+        for r in top:
+            order.setdefault(r["ar"] or "", []).append(r)
+        for ref in sorted((k for k in order if k), key=lambda k: (-len(order[k]), ptitle.get(k, k))):
+            u = problem_link(ref)
+            hd = f'<a href="{E(u)}">{E(ptitle.get(ref, ref))}</a>' if u else E(ptitle.get(ref, ref))
+            blocks.append((hd, order[ref], True))
+        if "" in order:
+            blocks.append((E(t["noprob"]), order[""], True))
+    out = []
+    for hd, rs, lab in blocks:
+        if len(rs) <= CAP:
+            out.append((hd, cards(rs, lab), 0))
+            continue
+        by = {}
+        for r in rs:
+            by.setdefault(state_key(r["st"]), []).append(r)
+        for k in ("progress", "check", "changes", "proposal", "idea", "paused", "done"):
+            sub = by.get(k) or []
+            if sub:
+                sub.sort(key=lambda r: (r["d"], r["t"]), reverse=True)
+                out.append((f'{hd} · {E(t["st_" + k])}', cards(sub[:CAP], lab), max(0, len(sub) - CAP)))
+    return out
+
+
+def lead_html(lead, t, lang):
+    if not lead:
+        return ""
+    steps = "".join(f'<li class="{E(s.get("state") or "next")}"><span>{E(s["t"])}</span></li>' for s in lead["steps"])
+    fig = lead["figure"]
+    figure = (f'<figure class="pl-fig"><img src="{E(fig["url"])}" alt="{E(fig["alt"] or "")}" loading="lazy">'
+              f'<figcaption>{E(fig["caption"] or "")} <span>{E(fig["source"] or "")}</span></figcaption></figure>') if fig else ""
+    watch = lead.get("watch")
+    return (f'<section class="plead" aria-labelledby="pl-h"><p class="pc-kind">{E(t["case"])}' + (f' · {E(lead["line"])}' if lead.get("line") else "") + '</p>'
+            f'<h2 id="pl-h"><a href="{E(lead["url"])}">{E(lead["title"])}</a></h2>'
+            f'<ol class="pl-steps" aria-label="{E(t["journey"])}">{steps}</ol>{figure}'
+            f'<p class="pl-data">{E(lead["data"] or "")} {E(lead["open"] or "")}</p>'
+            + (f'<p class="pc-meta"><b>{E(t["needs"])}</b> {E(lead["needs"])}</p>' if lead.get("needs") else "")
+            + '<p class="pl-btns">' + (f'<a class="pbtn" href="{E(watch["url"])}">▶ {E(watch["label"])}</a>' if watch else "")
+            + f'<a class="pbtn pbtn-main" href="{E(lead["url"])}">{E(t["open"])}</a></p>'
+            + f'<p class="pc-meta pl-by">{E(lead["by"] or "")}' + (f' · <a href="{E(lead["src"])}">{E(t["source"])}</a>' if lead.get("src") else "") + '</p></section>')
+
+
+def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
+    t = STR[lang]
+    ptitle = ptitle or {}
+    proj = [r for r in rows if r["k"] == "project"]
     kids = {}
-    for r in rows:
+    for r in proj:
         if r["p"]:
             kids.setdefault(r["p"], []).append(r)
-    top = sorted((r for r in rows if not r["p"]), key=lambda r: (r["d"], r["t"]), reverse=True)
-    return top, kids
-
-
-def index_page(rows, pways, tways):
-    top, kids = default_rows(rows)
-    shown = top[:PAGE]
-    lis = "".join(row_html(r, sorted(kids.get(r["s"], []), key=lambda x: x["t"])) for r in shown)
-    more = (f'<p class="pmore"><button type="button" id="pj-more">Ten more</button></p>' if len(top) > PAGE else "")
-    prob = "".join(f'<li><a href="?meets={E(x["ref"])}" data-meets="{E(x["ref"])}">{E(x["t"])}</a> <span class="pc">{x["n"]} {"project" if x["n"] == 1 else "projects"}</span></li>' for x in pways)
-    needs = "".join(f'<li><a href="?needs={k}" data-needs="{k}">{E(t)}</a></li>' for k, t in NEEDS)
-    tops = "".join(f'<li><a href="?topic={E(x["id"])}" data-topic="{E(x["id"])}">{E(x["t"])}</a> <span class="pc">{x["n"]} {"project" if x["n"] == 1 else "projects"}</span></li>' for x in tways)
+    for v in kids.values():
+        v.sort(key=lambda x: x["t"])
+    top = [r for r in proj if not r["p"] and not r["lead"]]
+    if needs:
+        top = [r for r in top if any(n["k"] == needs for n in r["n"])]
+    top.sort(key=lambda r: (r["d"], r["t"]), reverse=True)
+    blocks = "".join(f'<section class="pgrp"><h2>{hd}</h2><ul class="pgrid">{"".join(cs)}</ul>'
+                     + (f'<p class="pc-meta">{E(t["andmore"].format(n=more))}</p>' if more else "") + "</section>" for hd, cs, more in group_blocks(top, kids, t, group, ptitle))
+    if not blocks:
+        blocks = f'<p class="pc-meta">{E(t["empty"])}</p>'
+    sw = "".join(f'<a class="pchip2" href="{vurl(lang, g, needs)}" data-g="{g}" data-n="{needs}"' + (' aria-current="true"' if g == group else "") + f'>{E(t["by" + g])}</a>' for g in GROUPS)
+    ch = (f'<a class="pchip2" href="{vurl(lang, group, "")}" data-g="{group}" data-n=""' + (' aria-current="true"' if not needs else "") + f'>{E(t["all"])}</a>'
+          + "".join(f'<a class="pchip2" href="{vurl(lang, group, k)}" data-g="{group}" data-n="{k}"' + (' aria-current="true"' if needs == k else "") + f'>{E(t["n_" + k])}</a>' for k in NEEDS_KINDS))
+    rtl = ' dir="rtl"' if lang == "fa" else ""
+    note = f'<p class="pc-meta pj-note" lang="fa">{E(t["note"])}</p>' if t["note"] else ""
+    alt = {"en": "fa", "fa": "en"}[lang]
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}"{rtl}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects · OSOS</title>
-<meta name="description" content="Each project shows the problem it answers, what it delivers, and whether a person has checked it yet. So far no project has been checked by anyone outside the team.">
+<title>{E(t["title"])} · OSOS</title>
+<meta name="description" content="{E(t["tag"])}">
+<link rel="alternate" hreflang="{alt}" href="/{alt}/projects/">
 <link rel="stylesheet" href="/en/_app/shell.css">
+<link rel="stylesheet" href="/en/_app/pcards.css">
 <link rel="stylesheet" href="/en/_app/projects.css">
 <script>(function(){{try{{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}}catch(e){{}}document.documentElement.className+=' js';}})();</script>
 </head>
 <body class="projhome pjfind">
 <link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>
-<main class="ph pj" id="main" data-rows="/api/projects-rows.json">
-<h1>Projects</h1>
-<p class="lead">Each project shows the problem it answers, what it delivers, and whether a person has checked it yet. So far no project has been checked by anyone outside the team.</p>
-<form class="needjs pfind" role="search" onsubmit="return false"><label for="pj-q">Find a project</label>
-<input id="pj-q" type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="A problem, a topic or a name"></form>
-<div class="needjs pways">
-<section><h2>By the problem it answers</h2><ul>{prob}</ul></section>
-<section><h2>By what is needed now</h2><ul>{needs}</ul></section>
-<section><h2>By topic</h2><ul>{tops}</ul></section>
+<main class="ph pj pcx" id="main" data-lang="{lang}" data-rows="/api/projects-rows.json" data-group="{group}" data-needs="{needs}">
+<div class="pj-head"><div><h1>{E(t["title"])}</h1>
+<p class="lead">{E(t["tag"])}</p></div>
+<form class="needjs pfind" role="search" onsubmit="return false"><label for="pj-q">{E(t["find"])}</label>
+<input id="pj-q" type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="{E(t["ph"])}"></form></div>
+{note}
+{lead_html(lead, t, lang)}
+<div id="pj-body">
+<div class="pj-ctl"><div class="pj-sw" role="group">{sw}</div><div class="pj-chips" role="group" aria-label="{E(t["needs"])}"><span class="pc-meta">{E(t["needs"])}</span>{ch}</div>
+<button type="button" class="needjs pchip2" id="pj-detail" data-more="{E(t["more"])}" data-simple="{E(t["simple"])}">{E(t["more"])}</button></div>
+<div id="pj-groups" aria-live="polite">{blocks}</div>
 </div>
-<section aria-live="polite"><h2 id="pj-title">All projects</h2>
-<p class="pchip" id="pj-chip" hidden></p>
-<ul class="pl" id="pj-rows">{lis}</ul>
-<p class="pnone" id="pj-empty" hidden>Nothing matches yet. <a href="/en/start-a-project/">Start a project</a></p>
-{more}</section>
-<p class="pfoot">Made from the project records, which are AI drafts not yet reviewed by a person. Have an idea? <a href="/en/start-a-project/">Start a project</a></p>
+<div id="pj-found" hidden><h2>{E(t["results"])}</h2><ul class="pgrid" id="pj-found-list"></ul><p class="pc-meta" id="pj-empty" hidden>{E(t["empty"])}</p></div>
+<p class="pfoot"><a class="pbtn" href="/en/start-a-project/">+ {E(t["start"])}</a> {E(t["idea"])}<br>{E(t["foot"])}</p>
 </main>
 <script src="/en/_app/projects.js"></script>
 </body>
@@ -424,14 +572,27 @@ def index_page(rows, pways, tways):
 
 def index(dist):
     rows, ptitle, ttitle = build_rows(dist)
-    pways, tways = ways(rows, ptitle, ttitle)
     os.makedirs(os.path.join(dist, "api"), exist_ok=True)
-    json.dump({"rows": rows, "problems": ptitle, "topics": ttitle, "page": PAGE, "parts": PARTS},
+    json.dump({"rows": rows, "problems": ptitle, "topics": ttitle, "page": CAP, "parts": PARTS},
               open(os.path.join(dist, "api/projects-rows.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump({"lead": lead_card(rows)}, open(os.path.join(dist, "api/projects-lead.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)   # the landing's case card (ticket P1)
-    os.makedirs(os.path.join(dist, "en/projects"), exist_ok=True)
-    open(os.path.join(dist, "en/projects/index.html"), "w", encoding="utf-8").write(index_page(rows, pways, tways))
-    print("projects page:", len(rows), "rows,", sum(1 for r in rows if not r["p"]), "top level")
+    n = 0
+    for lang in ("en", "fa"):
+        lead = lead_card(rows, lang)
+        if lead and lead["figure"]:   # the figure is served from the project's own folder (the page's source is the paper's figures/)
+            src = os.path.join(ROOT, "site/projects", lead["slug"], "figures", os.path.basename(lead["figure"]["url"]))
+            dst = os.path.join(dist, "en/projects", lead["slug"], "figures", os.path.basename(src))
+            if os.path.exists(src):
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copyfile(src, dst)
+        for group in GROUPS:
+            for needs in ("",) + NEEDS_KINDS:
+                path = vurl(lang, group, needs)
+                d = os.path.join(dist, path.lstrip("/"))
+                os.makedirs(d, exist_ok=True)
+                open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(index_page(rows, lead, group, needs, lang, ptitle))
+                n += 1
+    print("projects page:", len(rows), "rows,", sum(1 for r in rows if not r["p"]), "top level;", n, "pages (2 languages, switch and chips)")
 
 
 if __name__ == "__main__":

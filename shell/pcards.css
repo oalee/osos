@@ -47,6 +47,7 @@ a.pchip2{color:var(--pc-accent)}
 .trk li.now{color:var(--pc-text);font-weight:650}
 .trk li.now span{margin-inline-start:2px}
 .trk li:not(.now) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.trk.paused li span{display:none}
 .trk.paused li::before{color:var(--pc-muted)}
 .trk.paused li.now::before{content:"\2016"}
 /* the line between marks, drawn on the li so the list stays valid HTML */
@@ -55,3 +56,4 @@ a.pchip2{color:var(--pc-accent)}
 .trk li.done:not(:last-child)::after{background:var(--pc-accent)}
 .trk.paused li::after{background:var(--pc-border)!important}
 @media (forced-colors:active){.trk li::after{background:CanvasText}}
+.pcx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

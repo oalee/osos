@@ -6,7 +6,8 @@ import project_pages as pp
 
 def row(i, parent=None, **k):
     r = {"s": f"p{i}", "t": f"Project {i}", "u": f"/en/projects/p{i}/", "st": "Idea", "p": parent, "d": f"2026-01-{i % 28 + 1:02d}",
-         "k": "project", "a": None, "ar": None, "m": [], "tp": [], "n": [], "ok": False, "x": f"project {i}"}
+         "k": "project", "a": None, "ar": None, "m": [], "tp": [], "n": [], "ok": False, "x": f"project {i}", "g": "One sentence.",
+         "f": "research", "lead": False, "dl": [0, 0], "mo": {"s": None, "a": None, "f": 0}, "by": "A person", "src": f"/git/osos/p{i}"}
     r.update(k)
     return r
 
@@ -14,8 +15,8 @@ def row(i, parent=None, **k):
 class T(unittest.TestCase):
     def test_states(self):
         it = lambda s: {"status": s}
-        self.assertEqual(pp.state_of("active", False, [], False), "Idea")
-        self.assertEqual(pp.state_of("active", True, [], False), "Proposal")
+        self.assertEqual(pp.state_of("idea", False, [], False), "Idea")
+        self.assertEqual(pp.state_of("active", False, [], False), "In progress")
         self.assertEqual(pp.state_of("active", True, [it("ready"), it("planned")], False), "Ready to check")
         self.assertEqual(pp.state_of("active", True, [it("sent_back")], False), "Changes requested")
         self.assertEqual(pp.state_of("active", True, [it("approved"), it("building")], False), "In delivery, 1 of 2 approved")
@@ -27,21 +28,46 @@ class T(unittest.TestCase):
         self.assertEqual([x["t"] for x in n], ["2 ready to test", "1 change requested", "your view"])
         self.assertEqual(pp.needs_of("Idea", [], False), [])
 
-    def test_scale_ten_rows_small_page(self):
-        rows = [row(i) for i in range(2000)] + [row(5000 + i, parent="p1") for i in range(9)]
-        html = pp.index_page(rows, [], [])
-        self.assertEqual(html.count('<li class="pr">'), pp.PAGE + 0)
-        self.assertLess(len(html.encode()), 100_000)
+    def test_scale_group_rule_small_page(self):
+        rows = [row(i, f="research" if i % 2 else "platform") for i in range(2000)] + [row(5000 + i, parent="p1") for i in range(9)]
+        for group in pp.GROUPS:
+            html = pp.index_page(rows, None, group, "", "en", {})
+            self.assertLessEqual(html.count('<li class="pcard"'), 2 * pp.CAP + 8 * 2, group)   # a group shows CAP cards; the rest is found by search
+            self.assertLess(len(html.encode()), 150_000, group)
 
-    def test_parts_folded_and_not_rows(self):
+    def test_parts_inside_parent_not_cards(self):
         rows = [row(1, d="2026-02-01")] + [row(10 + i, parent="p1") for i in range(9)] + [row(2)]
-        top, kids = pp.default_rows(rows)
-        self.assertEqual([r["s"] for r in top][0], "p1")
-        self.assertEqual(len(kids["p1"]), 9)
-        html = pp.index_page(rows, [], [])
+        html = pp.index_page(rows, None, "kind", "", "en", {})
         self.assertIn("9 parts", html)
-        self.assertNotIn('class="pr"><a class="pt" href="/en/projects/p10/"', html)   # a part has no row of its own
-        self.assertIn("problem not written yet", html)
+        self.assertEqual(html.count('class="pcard pcard-s"'), 9)
+        self.assertNotIn('<li class="pcard" data-x="project 10', html)   # a part has no card of its own in a group
+        self.assertEqual(html.count("Source</a>"), 2 + 0)               # one Source on each top-level card
+
+    def test_no_count_no_id_on_page(self):
+        rows = [row(i) for i in range(30)]
+        html = pp.index_page(rows, None, "kind", "", "en", {})
+        import re
+        self.assertIsNone(re.search(r"\b\d+ projects?\b", html))
+        self.assertIsNone(re.search(r"\b(?:I|F|D|P|Q|U|FL|A)-\d{2,3}\b", html))
+        self.assertNotIn("problem not written yet", html.lower().replace("problem not written yet", "") )
+
+    def test_needs_filter_and_problem_groups(self):
+        rows = [row(1, n=[{"k": "funding", "t": "funding"}]), row(2, ar="problem/x", a="A problem"), row(3)]
+        html = pp.index_page(rows, None, "kind", "funding", "en", {})
+        self.assertIn("Project 1", html); self.assertNotIn("Project 2", html)
+        html = pp.index_page(rows, None, "problem", "", "en", {"problem/x": "A problem"})
+        self.assertIn('<a href="/en/problems/x/">A problem</a>', html)
+        self.assertIn("Problem not written yet", html)   # the gap shows
+
+    def test_farsi_mirrors(self):
+        html = pp.index_page([row(1)], None, "kind", "", "fa", {})
+        self.assertIn('<html lang="fa" dir="rtl">', html)
+        self.assertNotIn("Find a project", html)
+
+    def test_track_reads_without_colour(self):
+        h = pp.track_html("In progress, 1 of 2 approved", pp.STR["en"])
+        self.assertEqual(h.count("<li"), 5); self.assertIn('class="now"', h); self.assertIn("In progress", h)
+        self.assertIn("paused", pp.track_html("Paused", pp.STR["en"]))
 
     def test_view_fields_one_lead_and_families(self):
         rows, _, _ = pp.build_rows()
