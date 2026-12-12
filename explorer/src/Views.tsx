@@ -9,6 +9,7 @@ import { HUBBED, Mark, QUIET, RING, Track, loadViews, neighbours, rungIndex, ste
 import type { G, Invite, Item, Nb, N, ViewDef } from "./common";
 import { Ladder, RungScreen } from "./Ladder";
 import { GroupScreen } from "./Group";
+import { Add, Me, Talk, YourTurn } from "./Add";
 import { People, Profile } from "./Profile";
 
 
@@ -96,13 +97,15 @@ export function Views({ route }: { route: Route }) {
   let body;
   if (p.startsWith("/r/")) body = rec(decodeURIComponent(p.slice(3)));
   else if (p.startsWith("/idea/")) body = rec(decodeURIComponent(p.slice(6)));
+  else if (p === "/add" || p.startsWith("/add/")) body = <Add key={p + "?" + route.params.toString()} g={g} kind={p.slice(5)} params={route.params} />;
+  else if (p === "/me") body = <Me />;
   else if (p === "/people" || p === "/views") body = <People g={g} inv={inv} />;
   else if (p.startsWith("/people/")) {
     const parts = p.slice(8).split("/"), who = g.by.get("person/" + decodeURIComponent(parts[0]));
     const w = parts.length > 2 ? whereIs(g, "people/" + p.slice(8)) : null;
     if (!who) body = <Missing />;
-    else if (parts.length === 1) body = <Profile g={g} p={who} via={via} inv={inv} />;
-    else if (w) body = <GroupScreen g={g} w={w} via={via} here={"g:" + p.slice(1)} />;
+    else if (parts.length === 1) body = <Profile g={g} p={who} via={via} inv={inv} add={<a class="btn addto" href={href("/add")}>+ Add to this</a>} />;
+    else if (w) body = <GroupScreen g={g} w={w} via={via} here={"g:" + p.slice(1)} add={w.by === "area" ? <a class="btn addto" href={href("/add/idea", { area: w.key })}>+ Add to this</a> : undefined} />;
     else body = <Missing />;
   } else if (p === "/osos") body = <Ladder g={g} />;
   else if (p.startsWith("/osos/")) {
@@ -163,11 +166,12 @@ function Record({ g, via, wide, inv, n }: Ctx & { n: N }) {
   const k = g.kind.get(n.kind);
   const found = useTalk(n.id);           // the discussion behind this record, when the public record holds one
   const around: Around = { title: (id) => g.by.get(id)?.title, sentence: (id) => g.by.get(id)?.sentence, to: (id) => (g.by.has(id) ? toRec(g.by.get(id)!, via, n.id) : undefined), page: n.url, git: g.git?.base };
-  const openRow = !seat && n.kind !== "area" && <OpenRow n={n} kindLabel={(k?.label ?? "record").toLowerCase()} open={g.open_writing} mode={n.kind === "problem" || n.kind === "question" ? "asks" : "idea"} />;
-  const came_ = found && <Strip talk={found.talk} talks={found.talks} around={around}>{openRow}</Strip>;      // the strip ends in the comment row
+  const writable = !seat && n.kind !== "area";
+  const came_ = found && <Strip talk={found.talk} talks={found.talks} around={around} />;      // the strip ends in the comment row
   const q = undefined as string | undefined;
   const detail = (
     <div class="detail">
+      {writable && <YourTurn n={n} />}
       {q && <section><h2>{n.title} asks you</h2><p>{q}</p></section>}
       {(n.why?.length ?? 0) > 0 && <section><h2>The reason given</h2>{n.why!.map((w) => <p class="quote">{w}</p>)}</section>}
       {(n.steps?.length ?? 0) > 0 && <section><h2>Step by step</h2><ol class="steps">{n.steps!.map((st) => <li class={"w-" + (st.works ?? "untested")}><b>{st.does}</b>{st.sees && <span>Sees: {st.sees}</span>}{st.breaks && <span class="brk">Stops here: {st.breaks}</span>}<em>{WORKS[st.works ?? ""] ?? st.works}</em></li>)}</ol></section>}
@@ -176,7 +180,8 @@ function Record({ g, via, wide, inv, n }: Ctx & { n: N }) {
       {(n.made_from?.length ?? 0) > 0 && <section><h2>Made from</h2><p>{n.made_from!.join(" · ")}</p></section>}
       <Knowledge g={g} n={n} via={via} />
       {!found && (n.history?.length ?? 0) > 0 && <section><h2>Its story so far</h2><ol class="hist">{n.history!.map((h) => <li><time>{h.date}</time><span>{h.text.charAt(0).toUpperCase() + h.text.slice(1)}</span></li>)}</ol></section>}
-      {found ? !wide && came_ : openRow}
+      {found && !wide ? came_ : null}
+      {writable && <Talk n={n} />}
       <Links g={g} n={n} />
     </div>
   );
@@ -184,7 +189,7 @@ function Record({ g, via, wide, inv, n }: Ctx & { n: N }) {
     <>
       <Trail g={g} via={via} here={n.id} />
       <div class={wide ? "cols" : ""}>
-        <div>
+        <div class={writable ? "has-yt" : ""}>
           <div class="pic"><div class="hub">
             <p class="kind"><Mark g={g} kind={n.kind} dashed={seat} />{k?.label}{n.group ? " · " + n.group : ""}{n.area && g.by.get("area/" + n.area) ? <> · <a href={toRec(g.by.get("area/" + n.area)!, via, n.id)}>{g.by.get("area/" + n.area)!.title}</a></> : null}</p>
             <h1>{n.title}</h1>

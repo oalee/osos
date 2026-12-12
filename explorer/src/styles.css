@@ -607,3 +607,48 @@ a.pcard:hover, a.pcard:focus-visible { background: var(--accent-soft); }
 .ncards .nd { min-width: 0; }
 .nrow .gap { color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .card .bare, .tc .bare { display: block; margin: 0.1rem 0 0 0.3rem; font-size: 0.8rem; color: var(--muted); font-style: italic; }
+.card .byname { font-size: 0.74rem; color: var(--muted); }
+
+/* ---- Add and the Your turn bar ---- */
+.addto { display: inline-block !important; width: auto; margin-top: 0.6rem; padding: 0.7rem 1.1rem !important; text-decoration: none; }
+.phead .addto { margin-top: 0; }
+.yt { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.75rem; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.yt .ytl { font-size: 0.85rem; color: var(--muted); }
+.yt .btn { flex: 1; display: block; min-height: 48px; margin: 0; padding: 0.75rem 0.5rem; text-align: center; text-decoration: none; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 650; }
+.yt .btn.alt { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.yt p { margin: 0; }
+@media (max-width: 899px) {
+  .yt { position: fixed; left: 0; right: 0; bottom: calc(60px + env(safe-area-inset-bottom, 0px)); z-index: 900; border-width: 1px 0 0; border-radius: 0; }
+  .page.ideas:has(.yt) { padding-bottom: 8rem; }
+}
+@media (min-width: 900px) {
+  .yt { position: sticky; top: 4.5rem; flex-direction: column; align-items: stretch; border-radius: 14px; margin-bottom: 1rem; }
+  .yt .ytl { font-size: 1rem; color: var(--text); font-weight: 650; }
+}
+.addp { max-width: 40rem; padding-bottom: 6rem; }
+.choices { display: grid; gap: 0.6rem; margin-top: 0.8rem; }
+.choice { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; min-height: 64px; padding: 0.8rem 1rem; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); cursor: pointer; }
+.choice:hover, .choice:focus-visible { background: var(--accent-soft); }
+.addf h2 { margin: 0.6rem 0 0.8rem; font-size: 1.15rem; }
+.chips { border: 0; padding: 0; margin: 0 0 0.9rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chips legend { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; padding: 0; }
+.chip { min-height: 44px; padding: 0.4rem 0.8rem; font: inherit; font-size: 0.9rem; color: var(--text); background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.pick { margin-bottom: 0.9rem; }
+.pick .picked { display: block; margin-top: 0.25rem; font-weight: 500; }
+.hits { display: grid; gap: 0.25rem; margin-top: 0.3rem; }
+.hits button { width: 100%; min-height: 44px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.4rem 0.6rem; cursor: pointer; }
+.like { margin: 0 0 0.9rem; padding: 0.6rem 0.8rem; border: 1.5px solid var(--t-related, #2a7fc0); border-radius: 12px; background: var(--surface); }
+.like p { margin: 0 0 0.4rem; }
+.like li { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.25rem 0; }
+.addf .acts { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.addf .acts .btn { display: inline-block; width: auto; padding: 0.7rem 1.4rem; border: 0; cursor: pointer; font: inherit; font-weight: 650; }
+.addf .acts .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.addp .acts { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.addp .acts .btn { display: inline-block; width: auto; min-height: 44px; padding: 0.6rem 1.2rem; cursor: pointer; font: inherit; border-radius: 10px; }
+.addp .btn.alt { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.addp .ghost { min-height: 44px; padding: 0.5rem 0.9rem; font: inherit; color: var(--text); background: transparent; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.mine li { padding: 0.5rem 0; border-top: 1px solid var(--border); }
+.pick label { display: block; font-size: 0.85rem; font-weight: 600; }
+.pick input { display: block; width: 100%; margin-top: 0.25rem; padding: 0.55rem 0.7rem; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-height: 44px; }
+.like .ghost { white-space: nowrap; flex: none; }

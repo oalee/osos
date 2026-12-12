@@ -465,16 +465,28 @@ class Graph:
         con = load("site/map/contributions.yml")
         for c in con.get("records") or []:
             kind = K.get(c.get("kind"), "idea")
+            if kind == "feature":                  # a feature asked for by a reader is an idea on the platform ladder until someone builds it
+                kind = "idea"
             pid = "person/" + slug(c.get("by") or "")
             if c.get("by") and pid not in self.nodes:
                 self.add(pid, "person", c["by"], "", guest=True)
             nid = "open/" + str(c["id"])
+            parent = str(c.get("parent") or "")
+            area = c.get("area") or (parent.split("/", 1)[1] if parent.startswith("area/") else None)
             self.add(nid, kind, c.get("title", ""), c.get("text", "")[:300], stage=self.stage("proposed") if kind != "topic" else None, planned=True if kind == "topic" else None, by=pid if c.get("by") else None,
-                     history=[{"date": str(c.get("date", ""))[:10], "text": "Sent by a reader and approved"}])
+                     area=area if area and "area/" + area in self.nodes else None, history=[{"date": str(c.get("date", ""))[:10], "text": "Sent by a reader and approved"}])
             if c.get("by"):
                 self.link(nid, "by", pid)
-            if c.get("parent"):
-                self._later.append((nid, self.rel_of_word.get(c.get("link") or "relates-to", "relates-to"), c["parent"]))
+            if c.get("persona") and "persona/" + c["persona"] in self.nodes:
+                self.link(nid, "for", "persona/" + c["persona"])
+            if parent.startswith("area/"):
+                continue                            # the area is the place, not a link
+            if parent.startswith("infrastructure/"):
+                self._later.append((nid, "part-of", parent))
+            elif parent and c.get("link") == "builds-on":
+                self._later.append((parent, "led-to", nid))     # "came from": the new idea sits under the one it builds on
+            elif parent:
+                self._later.append((nid, self.rel_of_word.get(c.get("link") or "relates-to", "relates-to"), parent))
         comments = {}
         for c in con.get("comments") or []:
             to = self.resolve(c.get("parent"))

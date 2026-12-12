@@ -34,7 +34,7 @@ export function threadsOf(g: G, recs: N[]): Entry[][] {
   return out;
 }
 
-interface Ctx { g: G; via: string[]; here: string; keyOf: Map<string, string>; titleOf: Map<string, string>; mine: string; bare?: { kind: string; text: string } }
+interface Ctx { g: G; via: string[]; here: string; keyOf: Map<string, string>; titleOf: Map<string, string>; mine: string; owner?: string; bare?: { kind: string; text: string } }
 // an idea linked into another group ends with a chip that says where
 function away(c: Ctx, n: N): { to: string; text: string } | null {
   for (const nb of c.g.adj.get(n.id) ?? []) {
@@ -54,6 +54,7 @@ function Card({ c, e }: { c: Ctx; e: Entry }) {
       <a class="card" href={toRec(n, c.via, c.here)}>
         <span class="ctt"><Mark g={g} kind={n.kind} />{n.title}</span>
         {n.stage && <span class="chipw">{g.stage.get(n.stage) ?? n.stage}</span>}
+        {c.owner && n.by && n.by !== c.owner && <span class="byname">by {g.by.get(n.by)?.title}</span>}
       </a>
       {c.bare && !(g.adj.get(n.id) ?? []).some((x) => g.by.get(x.id)?.kind === c.bare!.kind) && <span class="bare">{c.bare.text}</span>}
       {out && <a class="away" href={out.to}><span aria-hidden="true">→ </span>{out.text}</a>}
@@ -72,7 +73,7 @@ export function Back({ items }: { items: { label: string; to: string }[] }) {
 // above the limit a group splits by the next facet that makes more than one part: no "More" page
 export function GroupScreen({ g, w, via, here, add, bare }: { g: G; w: Where; via: string[]; here: string; add?: ComponentChildren; bare?: { kind: string; text: string } }) {
   const rule = g.group_rule ?? { limit: 24, then: [] };
-  const c: Ctx = { g, via, here, keyOf: w.keyOf, titleOf: w.titleOf, mine: w.key, bare };
+  const c: Ctx = { g, via, here, keyOf: w.keyOf, titleOf: w.titleOf, mine: w.key, owner: w.owner, bare };
   let parts: Group[] | null = null;
   if (w.recs.length > rule.limit) for (const f of rule.then) if (f !== w.by) { const x = groupRecords(g, f, w.recs); if (x.length > 1) { parts = x; break; } }
   return (

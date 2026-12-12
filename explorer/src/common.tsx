@@ -20,7 +20,7 @@ export interface GV {
   views: ViewDef[]; home: string; profile: Profile; stage_parts: Part[]; group_rule: { limit: number; then: string[] }; threads: { depth: number; links: { type: string; label: string; parent: string }[] }; ladder: Rung[]; ladder_page: { title: string; sentence: string }; filters: { kind: string; label: string; depth: number }[]; open_writing: boolean; git: { base: string; repo: string } | null; nodes: N[]; edges: [string, string, string][];
 }
 export interface Part { label: string; stages: string[] }
-export interface Section { id: string; type: string; title: string; kinds?: string[]; group_by?: string; route?: string; compact?: boolean; parts?: Part[] }
+export interface Section { id: string; type: string; title: string; kinds?: string[]; group_by?: string; route?: string; compact?: boolean; others?: boolean; parts?: Part[] }
 export interface Profile { counts: { kind: string; one: string; many: string }[]; sections: Section[] }
 export interface Rung { id: string; rank: number; title: string; question: string; kinds: string[]; group_by?: string; only?: string; other?: string; bare?: { kind: string; text: string } }
 export interface Nb { id: string; type: string; out: boolean }
@@ -139,10 +139,10 @@ export function partCounts(parts: Part[], recs: N[]): number[] {
 }
 
 // a group of the profile or the ladder from its address: the records, the title, the way back
-export interface Where { key: string; title: string; sentence: string; recs: N[]; parts: Part[]; back: { label: string; to: string }[]; by: string; keyOf: Map<string, string>; titleOf: Map<string, string> }
+export interface Where { owner?: string; key: string; title: string; sentence: string; recs: N[]; parts: Part[]; back: { label: string; to: string }[]; by: string; keyOf: Map<string, string>; titleOf: Map<string, string> }
 
 export const personOf = (g: G, slug: string) => g.by.get("person/" + slug);
-export const personRecs = (g: G, p: N, sec: Section) => g.nodes.filter((n) => n.by === p.id && (sec.kinds ?? []).includes(n.kind));
+export const personRecs = (g: G, p: N, sec: Section) => g.nodes.filter((n) => (sec.kinds ?? []).includes(n.kind) && (n.by === p.id || (sec.others && n.by && n.by !== p.id && g.by.get(n.by)?.guest)));
 export const sectionGroups = (g: G, p: N, sec: Section) => groupRecords(g, sec.group_by ?? "kind", personRecs(g, p, sec), sec.kinds);
 export const partsOf = (g: G, sec?: { parts?: Part[] }) => sec?.parts ?? g.stage_parts;
 export const groupTo = (base: string, route: string, key: string) => "/" + base + "/" + route + "/" + encodeURIComponent(key);
@@ -163,7 +163,7 @@ export function whereIs(g: G, path: string): Where | null {
     if (!grp) return null;
     const keyOf = new Map<string, string>(), titleOf = new Map<string, string>();
     for (const x of groups) { titleOf.set(x.key, x.title); for (const r of x.recs) if (!keyOf.has(r.id)) keyOf.set(r.id, x.key); }
-    return { key: grp.key, title: grp.title, sentence: grp.sentence, recs: grp.recs, parts: partsOf(g, sec), back: [{ label: p.title, to: "/people/" + slug }], by: sec.group_by ?? "kind", keyOf, titleOf };
+    return { owner: p.id, key: grp.key, title: grp.title, sentence: grp.sentence, recs: grp.recs, parts: partsOf(g, sec), back: [{ label: p.title, to: "/people/" + slug }], by: sec.group_by ?? "kind", keyOf, titleOf };
   }
   if (head === "osos") {
     const r = g.ladder.find((x) => x.id === slug);

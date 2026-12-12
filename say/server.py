@@ -11,7 +11,8 @@ POST /say with project "reply": a reply on a record, ONLY with a valid invite to
                          text, proposed?, version?, invite}. No valid invite: 403 and nothing is stored. kind "undo" (part = message id) takes
                          the guest's own waiting reply back out of the queue.
 POST /say with project "open": writing that is open to everyone, no invite (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8): {project:"open",
-                         part:"<record id>", kind: comment|idea|feature|topic|offer, text, title? (idea, feature), link?: answers|relates-to, pen?}. "pen" is a random
+                         part:"<record id>" (an idea or feature may name an area/<id> or infrastructure/<id> instead), kind: comment|idea|feature|topic|offer, text,
+                         title? (idea, feature), link?: answers|relates-to|builds-on, area? and persona? (idea, feature), pen?}. "pen" is a random
                          token the reader's browser keeps; the public name is derived from it ("Quiet Heron 4821"), so one reader keeps one name
                          with no account. The answer gives id, pseudonym and pen. kind "undo" (part = message id, same pen) takes it back.
                          Only when site/chipin.yml open_writing says so for this site (--site preview|live); else 403 and nothing is stored.
@@ -34,7 +35,7 @@ INVITES = None            # private invites file (tools/chipin.py); default: inv
 REPLY_KINDS = {"wrong", "missing", "agree"}
 OPEN_KINDS = {"comment", "idea", "feature", "topic", "offer"}
 OPEN_TITLED = {"idea", "feature", "topic"}
-OPEN_LINKS = {"answers", "relates-to", "branch"}
+OPEN_LINKS = {"answers", "relates-to", "branch", "builds-on"}
 OPEN_PART = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$")
 PEN = re.compile(r"^[A-Za-z0-9_-]{16,80}$")
 SITE = "live"             # which switch of site/chipin.yml open_writing this server obeys (--site)
@@ -77,7 +78,7 @@ def waiting_of(pen_hash):
             except ValueError:
                 continue
             if m.get("project") == "open" and m.get("pen") == pen_hash:
-                out.append({"id": m.get("id"), "part": m.get("part"), "kind": m.get("kind"), "title": m.get("title", ""), "text": m.get("text", "")[:200]})
+                out.append({"id": m.get("id"), "part": m.get("part"), "kind": m.get("kind"), "title": m.get("title", ""), "text": m.get("text", "")[:200], "area": m.get("area", ""), "persona": m.get("persona", "")})
     except OSError:
         pass
     return out[-50:]
@@ -333,6 +334,11 @@ class H(BaseHTTPRequestHandler):
         if kind in OPEN_TITLED:
             msg["title"] = title
             msg["link"] = link if link in OPEN_LINKS else "relates-to"
+        if kind in ("idea", "feature"):       # the area an idea belongs to, and the kind of user a feature is for (ids from site/map/areas.yml and site/personas.yml)
+            for f in ("area", "persona"):
+                v = clean(d.get(f, ""), 40)
+                if SLUG.match(v):
+                    msg[f] = v
         if not store(msg):
             return self.send(503, {"error": "The box is full for now. Please try again later."})
         self.send(200, {"ok": True, "id": msg["id"], "pseudonym": msg["pseudonym"], "pen": pen})

@@ -3,7 +3,7 @@
 
   open_queue.py list                 what waits: id, kind, the record it is on, the public name, the words
   open_queue.py approve ID           move it to site/map/contributions.yml (public, under the reader's generated name); a comment is attached
-                                     to its record, an idea or feature becomes a record linked to it. Rebuild with tools/ideas.py to show it.
+                                     to its record, an idea or feature becomes a record linked to it (carrying its area and kind of user). Rebuild with tools/ideas.py to show it.
   open_queue.py decline ID           remove it from the queue; nothing is published
   --pending FILE                     the queue (default: the preview queue; or env OSOS_SAY_PENDING)
 
@@ -55,8 +55,12 @@ def main(argv):
                 text = ("I can write this. " if m["kind"] == "offer" else "") + m.get("text", "")
                 data.setdefault("comments", []).append({"id": m["id"], "parent": m["part"], "by": m.get("pseudonym", ""), "date": m.get("time", "")[:10], "text": text.strip()})
             else:
-                data.setdefault("records", []).append({"id": m["id"], "kind": m["kind"], "title": m.get("title", ""), "text": m.get("text", ""), "by": m.get("pseudonym", ""),
-                                                       "date": m.get("time", "")[:10], "parent": m["part"], "link": m.get("link", "relates-to")})
+                rec = {"id": m["id"], "kind": m["kind"], "title": m.get("title", ""), "text": m.get("text", ""), "by": m.get("pseudonym", ""),
+                       "date": m.get("time", "")[:10], "parent": m["part"], "link": m.get("link", "relates-to")}
+                for f in ("area", "persona"):          # where the idea belongs and, for a feature, the kind of user it is for
+                    if m.get(f):
+                        rec[f] = m[f]
+                data.setdefault("records", []).append(rec)
             with open(OUT, "w", encoding="utf-8") as f:
                 f.write(HEAD + yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=160))
         keep = [r for r in rows if r is not m]
