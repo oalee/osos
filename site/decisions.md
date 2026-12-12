@@ -1314,6 +1314,22 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: not implemented; saved as an idea
   - Supersedes or revisits: relates to the project [Farsi video explanations](projects/video-explanations-farsi/video-explanations-farsi.md)
 
+(i-056)=
+### I-056 · Idea · proposed (2026-12-12)
+
+**Profiles on the open social web (a small ActivityPub server)**
+
+`osos/I-056` · audience: general · People's profiles, with their ideas, could live on an OSOS server that speaks ActivityPub, the protocol behind Mastodon, so anyone on Mastodon can follow a researcher's ideas and reply.
+
+- **Idea:** The author: maybe People could be a Mastodon server, where my profile has my ideas (the author's instructions of 2026-12-12, put into plain English).
+- **Problem addressed:** profiles and discussion on OSOS reach only people who visit the site; researchers already talk on the open social web.
+- **Coordinator's notes:** a full Mastodon server runs several services with a database and a cache and is heavy to host and moderate. A one-binary server such as GoToSocial uses about 100 to 250 MB of memory for a single user and suits about 1 to 30 users on SQLite (its documentation, https://docs.gotosocial.org/en/latest/getting_started/). Open questions: moderation, legal duties of running a social server, the rule that live writing is not served from a home connection (D-038), and the safety of people in Iran whose posts federate to other servers. A first step could be one-way: each OSOS profile publishes its ideas as a feed others can follow, with no accounts or replies on our side. Saved as an idea; nothing is built.
+- **Status history:**
+  - 2026-12-12 recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+- **Links:**
+  - Implemented by: not implemented; saved as an idea
+  - Supersedes or revisits: relates to [I-052](#i-052) (collaboration measure) and [I-053](#i-053) (profiles of historical scientists)
+
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)
 
