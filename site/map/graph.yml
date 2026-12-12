@@ -181,6 +181,7 @@ records:
   - {id: I-051, scope: osos, kind: idea, audience: general, status: proposed, title: "Hand decisions on OSOS from the steward to the community, by a proposal anyone can comment on"}
   - {id: I-052, scope: osos, kind: idea, audience: general, status: proposed, title: "A collaboration measure for every person: how much each one contributed, shown on their profile"}
   - {id: I-053, scope: osos, kind: idea, audience: general, status: proposed, title: "Historical scientists on the platform: a profile for each, with their ideas, placed in the tree of knowledge"}
+  - {id: I-054, scope: osos, kind: idea, audience: general, status: proposed, title: "The thesis becomes papers; its future work becomes proposals"}
   - {id: P-001, scope: wlf-propaganda, kind: problem, audience: general, status: open, title: "The WLF tweet data are not labelled"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
   - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
@@ -703,6 +704,9 @@ links:
   - {from: osos/I-053, type: relates-to, to: osos/I-017}
   - {from: osos/I-052, type: serves, to: way/w-5, by: ai}
   - {from: osos/I-053, type: serves, to: way/w-4, by: ai}
+  - {from: osos/I-054, type: relates-to, to: osos/I-019}
+  - {from: osos/I-054, type: about, to: wlf-propaganda, by: ai}
+  - {from: osos/I-054, type: serves, to: way/w-3, by: ai}
   - {from: osos/I-051, type: serves, to: way/w-6, by: ai}
 # goal and ways (docs/UX.md sections 0 and 8.3): the goal is what we want; each way is a hypothesis about how to reach it,
 # with a measure. status: untested, testing, supported, not-supported. "supported" needs `evidence` (a test result with

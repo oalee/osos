@@ -670,6 +670,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Depends on:** Sources for each claim (e.g. Bernays's own writing and historians of propaganda) before any script.
 - **Status history:**
   - 2026-12-11 proposed by the author as an idea, not a build
+  - 2026-12-12 the author asked to build it, videos first: basics before the case. A ladder of short layman videos: (1) how the unconscious works and the thinking errors everyone makes, with examples; (2) how Freud's ideas were used to steer crowds, the story of his nephew Edward Bernays in politics and then advertising; (3) how propaganda uses both; then the Woman Life Freedom case. Facts are being checked against sources before any script (AI draft; not confirmed by a person)
 - **Links:**
   - Implemented by: not implemented; saved as an idea
   - Supersedes or revisits: Relates to the project [Explaining propaganda](projects/explaining-propaganda/explaining-propaganda.md) and the wiki pages propaganda, persuasion, cognitive biases, logical fallacies, critical thinking.
@@ -1280,6 +1281,22 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Links:**
   - Implemented by: not implemented; saved as an idea
   - Supersedes or revisits: relates to [I-017](#i-017) (a tree of science through time)
+
+(i-054)=
+### I-054 · Idea · proposed (2026-12-12)
+
+**The thesis becomes papers; its future work becomes proposals**
+
+`osos/I-054` · audience: general · The Woman Life Freedom thesis is split into papers that can each be published, and every item of its future work becomes an idea or a proposal on the platform, with deliverables and a cost.
+
+- **Idea:** The author: for the paper, things need to change: the video and everything else. The thesis needs to become papers, and its future work needs to become ideas and proposals (the author's instructions of 2026-12-12, put into plain English).
+- **Problem addressed:** a thesis is one long text for examiners; papers and proposals are what others can read, check, fund and continue.
+- **Coordinator's notes:** the first step the author named is the videos that explain the basics ([I-019](#i-019)). How to split the thesis is not decided; the method changes the author listed come first, and findings must be re-run before a paper claims them. Saved as an idea; nothing is built.
+- **Status history:**
+  - 2026-12-12 recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+- **Links:**
+  - Implemented by: not implemented; saved as an idea
+  - Supersedes or revisits: relates to [I-019](#i-019) (the explaining videos) and [D-033](#d-033) (the research project page)
 
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)

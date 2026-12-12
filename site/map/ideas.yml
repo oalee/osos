@@ -39,6 +39,7 @@ ideas:
   I-051: {title: "The community decides, not one steward", sentence: "Move decisions on OSOS from one steward to the people who take part, in steps, by an open proposal.", area: participation, infrastructures: [democratic]}
   I-052: {title: "How much each person collaborated", sentence: "Each person's profile shows how much they contributed to each piece of work: collaboration measured with money, credit and deliverables.", area: funding, infrastructures: [collaborative-problem-solving]}
   I-053: {title: "Historical scientists with profiles", sentence: "Scientists of the past each get a profile with their ideas, so you meet them in the tree of knowledge and see whose work a topic builds on.", area: education, infrastructures: [educational]}
+  I-054: {title: "The thesis becomes papers", sentence: "Split the Woman Life Freedom thesis into papers others can check, and turn its future work into proposals.", area: science, infrastructures: [collaborative-problem-solving]}
   I-008: {area: digital-democracy, infrastructures: [democratic], came_from: [I-046]}
   I-011: {area: funding, infrastructures: [collaborative-problem-solving]}
   I-031: {area: funding, infrastructures: [collaborative-problem-solving]}
