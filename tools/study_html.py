@@ -14,6 +14,7 @@ import study as S
 
 E = html.escape
 ROOT = S.ROOT
+SOURCE_WORDS = ((yaml.safe_load(open(os.path.join(ROOT, "site/map/views.yml"), encoding="utf-8")) or {}).get("source_words") or {}).get("en") or {}   # the words of the links, in data
 
 RELEASE_WORDS = {"private": "Private, never published", "public_totals": "Public totals", "public": "Public"}
 RELATES = {"what": "Answers: what the propaganda was", "shape": "Answers: how it seemed to shape the conversation (a link seen in the data, not a proven cause)"}
@@ -155,6 +156,14 @@ def findings(slug, s, ctx):
     lead = notice(s["findings"], "These sentences were written by an AI from the 2023 thesis, and the method is being revised, so they may change. "
                   "Each card says how it relates to the question: what the propaganda was, or how it seemed to shape the conversation.")
     return section("answer", "The answer so far", '<ul class="fgrid">' + "".join(cards) + "</ul>", lead=lead)
+
+
+def publishable_count(n, min_group=10):
+    """A per-group count for the page: None (leave it out) below min_group accounts, else rounded to the nearest 5.
+    Headline totals and shares are not passed through here: they stay exact."""
+    if n is None or n < (min_group or 10):
+        return None
+    return int(5 * round(n / 5 + 1e-9))
 
 
 # ---- the dataset card (4.4) -----------------------------------------------------------------------------------------------------
@@ -363,5 +372,6 @@ def page(slug, e, all_, dist, s, ctx):
     secs = [x for x in secs if x[2]]
     b = [head(slug, e, s, ctx), nav([(i, t) for i, t, _ in secs])] + [x for _, _, x in secs]
     b.append(f'<p class="aid2"><a href="/explore/#/map?focus={E(slug)}">See what this is connected to</a></p>')
+    b.append(f'<p class="aid2"><a href="/explore/#/r/{E(slug)}">{E(SOURCE_WORDS.get("connections", ""))}</a></p>')
     b.append('<h2>Say something about this project</h2><div id="saybox"><p class="ainote">Writing to the author opens soon; for now the author reads every message by hand.</p></div>')
     return '<div class="pcx study">' + "\n".join(b) + "</div>"

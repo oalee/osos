@@ -169,6 +169,7 @@ def home_body(slug, e, all_, dist=None):
     if grey:    # missing parts collapse into one quiet line, never a list of apologies
         b.append(f'<p class="notyet">Not yet: {E(", ".join(grey))}.</p>')
     b.append(f'<p class="aid2"><a href="/explore/#/map?focus={E(slug)}">See on the map</a></p>')
+    b.append(f'<p class="aid2"><a href="/explore/#/r/{E(slug)}">{E(sw.get("connections", ""))}</a></p>')
     rel = e.get("related") or []
     if rel:
         b.append('<h2>Connected projects</h2><ul class="plain">')

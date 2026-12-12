@@ -31,7 +31,7 @@ class T(unittest.TestCase):
     def test_built_page_has_no_post_or_handle(self):
         t = body(PAGE)
         self.check_text(t)
-        self.assertIn("Minimum group size: not set yet", t)
+        self.assertIn("Minimum group size: 10", t)
         self.assertIn("not stated yet", t)
         self.assertIn('href="/en/tree/documenting-sensitive-datasets/"', t)
 
@@ -45,6 +45,15 @@ class T(unittest.TestCase):
         self.assertEqual(t.count('class="ptile"'), 2)
         s["dataset"]["min_group_size"] = 11   # once the author sets a number the card shows it
         self.assertIn("Minimum group size: 11", study_html.dataset(s, {}))
+
+    def test_small_groups_dropped_and_rounded(self):
+        f = study_html.publishable_count
+        self.assertIsNone(f(9))
+        self.assertEqual(f(10), 10)
+        self.assertEqual(f(12), 10)
+        self.assertEqual(f(13), 15)
+        self.assertEqual(f(19234), 19235)
+        self.assertEqual(study.load("wlf-propaganda")["dataset"]["min_group_size"], 10) if study.load("wlf-propaganda") else None
 
     def test_pipeline_runs_and_shelf(self):
         s = study.load("wlf-propaganda")

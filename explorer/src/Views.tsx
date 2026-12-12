@@ -15,7 +15,7 @@ import { People, Profile } from "./Profile";
 import { Outline } from "./Outline";
 import { Preview } from "./Preview";
 import { ProposalBody, ProposalFacts } from "./Proposal";
-import { GraphView, Workspace } from "./Workspace";
+import { GraphView, Workspace, isFa } from "./Workspace";
 
 
 
@@ -235,7 +235,7 @@ function Record({ g, via, wide, inv, n, ver, ws }: Ctx & { n: N }) {
       {n.accept && <section><h2>Done when</h2><p>{n.accept}</p></section>}
       {(n.made_from?.length ?? 0) > 0 && <section><h2>Made from</h2><p>{n.made_from!.join(" · ")}</p></section>}
       <Knowledge g={g} n={n.content ? g.by.get(n.content) ?? n : n} via={via} ver={ver} />
-      {!found && (n.history?.length ?? 0) > 0 && <section><h2>Its story so far</h2><ol class="hist">{n.history!.map((h) => <li><time>{h.date}</time><span>{h.text.charAt(0).toUpperCase() + h.text.slice(1)}</span></li>)}</ol></section>}
+      {(n.history?.length ?? 0) > 0 && <History g={g} h={n.history!} />}
       {found && !wide ? came_ : null}
       {writable && <Challenged g={g} n={n} />}
       {writable && <Talk n={n} />}
@@ -277,6 +277,18 @@ function Record({ g, via, wide, inv, n, ver, ws }: Ctx & { n: N }) {
 
 // the links that wait for the keeper of this record (a idea built on it, not yet answered), drawn dashed with their words; the keeper answers here when this browser's pen name is hers;
 // a link answered "Not linked" is folded with its reason and stays on the other record's own page
+// The record's own dated history, newest first; five show, the rest open under one button (docs/ANSWERS-2026-12-12.md, Q4).
+function History({ g, h }: { g: G; h: { date: string; text: string }[] }) {
+  const sw = (isFa() ? g.source_words_fa : g.source_words) ?? g.source_words ?? {};
+  const rows = h.map((x, i) => ({ x, i })).sort((a, b) => (b.x.date || "").localeCompare(a.x.date || "") || a.i - b.i).map((r) => r.x);
+  const li = (x: { date: string; text: string }) => <li><time>{x.date}</time><span>{x.text.charAt(0).toUpperCase() + x.text.slice(1)}</span></li>;
+  const rest = rows.slice(5);
+  return <section class="histsec"><h2>{sw.history ?? "History"}</h2>
+    <ol class="hist">{rows.slice(0, 5).map(li)}</ol>
+    {rest.length > 0 && <details class="histmore"><summary>{(sw.history_more ?? "Show {n} older").replace("{n}", String(rest.length))}</summary><ol class="hist">{rest.map(li)}</ol></details>}
+  </section>;
+}
+
 function WaitingLinks({ g, n, via }: { g: G; n: N; via: string[] }) {
   const w = g.wait_words ?? {}, [s, reload] = useStatus();
   const [no, setNo] = useState<string | null>(null), [why, setWhy] = useState(""), [err, setErr] = useState("");

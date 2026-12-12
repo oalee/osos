@@ -225,7 +225,7 @@ msgstr ""
 #: proposals/digital-democracy-iran.md
 msgid "**C4** Pol.is is open source (AGPL-3.0), so it can be self-hosted."
 msgstr ""
-"**C4** Pol.is منبع باز است (AGPL-3.0)، پس می‌توان آن را روی سرور خود نصب "
+"**C4** Pol.is متن‌باز است (AGPL-3.0)، پس می‌توان آن را روی سرور خود نصب "
 "کرد."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,

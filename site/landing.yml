@@ -84,7 +84,7 @@ v3:
         name: "Open science"
         sub: "the work is open, not only the result"
         title: "Open science: you can see the work"
-        areas: [platform]
+        areas: [platform, science]
         school: "Transparency is not one of the five schools of thought of the paper. It runs through all of them."
         asks: "The work is open, not only the result. Transparency runs through all of it: you can see the work, every change and who decided."
         here: "Every page links to its source and its history. Decisions are written down in public."

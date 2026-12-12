@@ -36,7 +36,7 @@ msgid ""
 "accessibility. The [basics](what-is-science.md) explain these values. In "
 "short:"
 msgstr ""
-"اوسوس بر علم باز، منبع باز، شفافیت کامل و دسترس‌پذیری بنا شده است. این "
+"اوسوس بر علم باز، متن‌باز، شفافیت کامل و دسترس‌پذیری بنا شده است. این "
 "ارزش‌ها در [مبانی](what-is-science.md) توضیح داده شده‌اند. به‌اختصار:"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
@@ -47,7 +47,7 @@ msgid ""
 "**Open science and open source.** Knowledge, code and data are free to read "
 "and reuse, and the tools are open and can be self-hosted."
 msgstr ""
-"**علم باز و منبع باز.** دانش، کد و داده آزادانه خواندنی و قابل استفاده‌ی "
+"**علم باز و متن‌باز.** دانش، کد و داده آزادانه خواندنی و قابل استفاده‌ی "
 "دوباره‌اند، و ابزارها باز هستند و می‌توان روی سرور خود نصب‌شان کرد."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;

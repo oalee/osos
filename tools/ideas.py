@@ -864,7 +864,9 @@ def project_repo_problems():
         s = pr.get("slug")
         if not pr.get("repo"):
             out.append("project %s has no repo in site/map/graph.yml (every project has a Git repository)" % s)
-        elif s not in r and pr["repo"] not in ("osos/osos", "osos/wlf-propaganda"):
+        elif s not in r and pr["repo"] not in ("osos/osos", "osos/wlf-propaganda") and not (
+                pr.get("nested_in") and pr["repo"] == "osos/" + pr["nested_in"] and pr["nested_in"] in r):
+            # a part with nested_in lives inside its parent's repository (its paths are listed under the parent)
             out.append("project %s is not in projects/repos.yml, so no repository is made for it" % s)
     return out
 

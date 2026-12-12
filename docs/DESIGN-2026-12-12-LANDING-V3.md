@@ -231,7 +231,7 @@ is shown once on the page.
 | Participation | Collaboration | partly: there is no area for researchers working together, so this school borrows |
 | The platform | Open tools, and the middle (transparency) | good |
 | Money and credit, plus "How much each person collaborated" | Measurement | as the author decided |
-| Science | nowhere | fits no school: its ideas (certainty levels, verification, living knowledge) are about the method of science, not about one school. They are reached through "See the ideas and who has them". |
+| Science ("How science works") | the middle: runs through all five | cross-cutting: its ideas (certainty levels, verification, living knowledge) are about how knowledge is checked, which every school assumes, so it sits with the platform in the middle. Decision from docs/ANSWERS-2026-12-12.md Q3 (AI default). |
 
 ## 9. Principles as data: the principle, how OSOS does it, and why
 

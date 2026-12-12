@@ -19,7 +19,7 @@ msgstr ""
 #: index.md
 #, no-wrap
 msgid "OSOS: Open Source Open Science"
-msgstr "اوسوس: منبع باز، علم باز"
+msgstr "OSOS: علم باز، متن‌باز"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -280,7 +280,7 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #, no-wrap
 #~ msgid "Open source and radical transparency"
-#~ msgstr "منبع باز و شفافیت کامل"
+#~ msgstr "متن‌باز و شفافیت کامل"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)

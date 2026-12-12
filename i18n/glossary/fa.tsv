@@ -1,7 +1,7 @@
 # English TAB Farsi. Source: existing PO translations (about, start-a-project, how-it-works), reader/src/i18n/fa.json. Used by tools/translate.py.
 OSOS	اوسوس
 open science	علم باز
-open source	منبع باز
+open source	متن‌باز
 science	علم
 scientist	دانشمند
 researcher	پژوهشگر

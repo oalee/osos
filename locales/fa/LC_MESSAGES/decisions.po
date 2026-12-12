@@ -6825,7 +6825,7 @@ msgid ""
 "**Decision:** OSOS starts as a neutral open source, open science platform "
 "built from existing tools. The platform itself is the first project."
 msgstr ""
-"**تصمیم:** اوسوس به‌عنوان یک بستر خنثی، منبع باز و علم باز که از ابزارهای "
+"**تصمیم:** اوسوس به‌عنوان یک بستر خنثی، متن‌باز و علم باز که از ابزارهای "
 "موجود ساخته می‌شود شروع می‌شود. خود بستر نخستین پروژه است."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
@@ -9057,7 +9057,7 @@ msgstr ""
 #, no-wrap
 msgid ""
 "**Explain from the basics: science, open science, open source, then both**\n"
-msgstr "**از مبانی توضیح بده: علم، علم باز، منبع باز، سپس هر دو**\n"
+msgstr "**از مبانی توضیح بده: علم، علم باز، متن‌باز، سپس هر دو**\n"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -9079,7 +9079,7 @@ msgid ""
 "OSOS. Every project's \"Before you read\" path starts there."
 msgstr ""
 "**تصمیم:** مسیر مبانی از اینکه علم چیست شروع می‌شود (ادعاها، شواهد، تردید، "
-"اصلاح)، سپس علم باز، سپس منبع باز، سپس چرایی هر دو: اوسوس. مسیر «پیش از "
+"اصلاح)، سپس علم باز، سپس متن‌باز، سپس چرایی هر دو: اوسوس. مسیر «پیش از "
 "خواندن» هر پروژه از همان‌جا شروع می‌شود."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
