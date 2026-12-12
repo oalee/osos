@@ -16,7 +16,7 @@ projects:
       alt: "Bar chart of Twitter accounts created per month, 2022 to 2023"
       caption: "Accounts created per month after 2022."
       source: "From the paper, chapter 4"
-    lead_data: "About 1 billion posts by about 465,000 accounts, kept private."
+    lead_data: "About 1 billion posts by about 465,000 accounts collected, kept private; not all were analysed."
     lead_open: "No post has a human label yet."
     lead_needs: "people who read Persian to label posts; someone to check the method"
     lead_watch: {label: "Watch the video", url: "/en/case/wlf-propaganda/#watch"}
