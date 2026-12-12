@@ -52,6 +52,7 @@ if [ -n "$ONLY" ]; then
     echo "build-sites --only shell: $STAGE has no complete base build (.base-ok); run ./build-sites.sh once without --only." >&2; exit 1; }
   rm -f "$STAGE/.build-ok"      # until this run has finished, staging must not be promoted
   rsync -a --delete --exclude _build /home/al/claude/osos-projects/wlf-propaganda/paper/ "$ROOT/site/projects/wlf-propaganda/"   # case.yml etc. (step 1)
+  rsync -a --delete /home/al/claude/osos-projects/wlf-propaganda/study/ "$ROOT/site/projects/wlf-propaganda/study/"   # the study data the project page draws (P5)
 else
 # 0. tooling image (cached after the first run)
 sg docker -c "docker build -q -t osos-i18n $ROOT/i18n" >/dev/null
@@ -66,6 +67,7 @@ python3 "$ROOT/tools/idea_map.py"
 
 # 1. project pages come from each project's own repository; PO files follow the English pages
 rsync -a --delete --exclude _build /home/al/claude/osos-projects/wlf-propaganda/paper/ "$ROOT/site/projects/wlf-propaganda/"
+rsync -a --delete /home/al/claude/osos-projects/wlf-propaganda/study/ "$ROOT/site/projects/wlf-propaganda/study/"   # the study data the project page draws (P5)
 i18n i18n/i18n.py update            # new/changed English sentences become untranslated/fuzzy in locales/*
 i18n check-translations.py          # statistics page site/translations.md and site/provenance.md
 i18n i18n/i18n.py lint              # English -> PO -> English must be lossless

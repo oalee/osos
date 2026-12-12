@@ -114,6 +114,10 @@ def check(slug, strict=False):
         if not [m for m in it["meets"] if m.get("ref") in allowed]:
             res["errors"].append(f"Deliverable {it['id']}: no `meets` ref inside the proposal's answers")
     res["errors"] += D.check(slug)
+    import study   # a research project's study/ folder (design 4.x, ticket P5): schema, release classes, quotes, numbers, nothing private
+    st = study.load(slug)
+    if st is not None:
+        res["errors"] += ["study/: " + x for x in study.check(st)]
     res["answers"] = [r for r, _ in direct]
     res["answers_indirectly"] = [r for r, _ in indirect]
     res["deliverables"] = {"total": len(D.load(slug)), "approved": D.counts(D.load(slug))[0]}
