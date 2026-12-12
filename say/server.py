@@ -21,6 +21,9 @@ GET  /say?mine=PEN       {"ok": true, "open": bool, "waiting": [{id, part, kind,
                          problem (title; part = the record it is about, or "new"), solution (title; part = the problem), reason (side for|against|depends,
                          source?; part = the solution, idea or proposal), metoo (no words; part = the problem), answer (state, reason; part = a record the
                          pen owns, target? = the contribution answered), report (code; part = the contribution). Each kind has its own switch.
+GET /say?mine=PEN also gives "outcomes" (what the reviewer did: state seen|published|returned|not-published, a reason code and note, never the words),
+                         "returned" (a returned draft, to open again in the form), "review_days" and "paused_until" (docs/DESIGN-2026-12-12-CONTRIBUTE.md
+                         section 5.1, ticket W2). Outcomes live in outcomes.jsonl beside the queue (chmod 600, same backup folder), 90 days.
 Binds to 127.0.0.1 only; the site's Caddy would forward /say here once the author has said yes (not yet).
 
 PRIVACY: messages wait in a private queue file OUTSIDE every Git repository (chmod 600). Nothing is published until the
@@ -145,7 +148,77 @@ def pen_name(pen):
     return "%s %s %04d" % (pseudonym.ADJ[h[0] % len(pseudonym.ADJ)], pseudonym.ANIMAL[h[1] % len(pseudonym.ANIMAL)], int.from_bytes(h[2:4], "big") % 10000)
 
 
-def waiting_of(pen_hash):
+OUTCOME_DAYS = 90
+OUTCOME_STATES = {"published", "returned", "not-published"}
+
+
+def outcomes_path(pending=None):
+    return os.path.join(os.path.dirname(pending or PENDING), "outcomes.jsonl")
+
+
+def add_outcome(pending, pen_hash, mid, kind, part, state, code="", note="", ref=""):
+    """one line per thing the reviewer did, with NO words of the sender; the caller holds the queue lock"""
+    row = {"id": mid, "pen": pen_hash, "kind": kind, "part": part, "state": state, "code": code, "note": note, "ref": ref,
+           "date": datetime.now().strftime("%Y-%m-%d")}
+    fd = os.open(outcomes_path(pending), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+    with os.fdopen(fd, "a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    os.chmod(outcomes_path(pending), 0o600)
+
+
+def old_date(d, today=None):
+    try:
+        return (datetime.strptime(str(d)[:10], "%Y-%m-%d") - (today or datetime.now())).days < -OUTCOME_DAYS
+    except ValueError:
+        return True
+
+
+def prune(pending=None, today=None):
+    """drop outcomes, and returned drafts, older than 90 days"""
+    pending = pending or PENDING
+    lock = open(pending + ".lock", "a")
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    try:
+        for path, dated in ((outcomes_path(pending), lambda m: m.get("date")), (pending, lambda m: m.get("returned_on"))):
+            try:
+                rows = [l for l in open(path, encoding="utf-8") if l.strip()]
+            except OSError:
+                continue
+            keep = []
+            for l in rows:
+                try:
+                    m = json.loads(l)
+                except ValueError:
+                    keep.append(l); continue
+                if dated(m) and old_date(dated(m), today):
+                    continue
+                keep.append(l)
+            if len(keep) != len(rows):
+                fd = os.open(path + ".tmp", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+                with os.fdopen(fd, "w", encoding="utf-8") as f:
+                    f.writelines(keep)
+                os.replace(path + ".tmp", path)
+    finally:
+        fcntl.flock(lock, fcntl.LOCK_UN); lock.close()
+
+
+def outcomes_of(pen_hash):
+    out = []
+    try:
+        for line in open(outcomes_path(), encoding="utf-8"):
+            try:
+                m = json.loads(line)
+            except ValueError:
+                continue
+            if m.get("pen") == pen_hash:
+                out.append({k: m.get(k, "") for k in ("id", "kind", "part", "state", "code", "note", "ref", "date")})
+    except OSError:
+        pass
+    return out[-50:]
+
+
+def waiting_of(pen_hash, returned=False):
+    """what this pen sent that waits for review (returned=True: the drafts the reviewer sent back instead)"""
     out = []
     try:
         for line in open(PENDING, encoding="utf-8"):
@@ -153,11 +226,39 @@ def waiting_of(pen_hash):
                 m = json.loads(line)
             except ValueError:
                 continue
-            if m.get("project") == "open" and m.get("pen") == pen_hash:
-                out.append({"id": m.get("id"), "part": m.get("part"), "kind": m.get("kind"), "title": m.get("title", ""), "text": m.get("text", "")[:200], "area": m.get("area", ""), "persona": m.get("persona", "")})
+            if m.get("project") == "open" and m.get("pen") == pen_hash and bool(m.get("returned")) == returned:
+                row = {"id": m.get("id"), "part": m.get("part"), "kind": m.get("kind"), "title": m.get("title", ""), "text": m.get("text", "")[:(2000 if returned else 200)], "area": m.get("area", ""), "persona": m.get("persona", "")}
+                if returned:
+                    row.update({k: m[k] for k in ("link", "source", "side", "field", "base", "old", "new") if k in m}); row["note"] = m["returned"]
+                else:
+                    row["seen"] = bool(m.get("seen"))
+                out.append(row)
     except OSError:
         pass
     return out[-50:]
+
+
+def chipin_value(key):
+    try:
+        txt = open(CHIPIN or os.path.join(ROOT, "site", "chipin.yml"), encoding="utf-8").read()
+    except OSError:
+        return ""
+    m = re.search(r"^%s:[ \t]*[\"']?([^\"'\n#]*)" % re.escape(key), txt, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def paused_until():
+    """the day writing opens again, when the reviewer is away (site/chipin.yml paused_until, YYYY-MM-DD), else ''"""
+    v = chipin_value("paused_until")
+    try:
+        return v if datetime.strptime(v, "%Y-%m-%d").date() > datetime.now().date() else ""
+    except ValueError:
+        return ""
+
+
+def review_days():
+    v = chipin_value("review_days")
+    return int(v) if v.isdigit() else 0
 
 
 def take_back_open(mid, pen_hash):
@@ -308,8 +409,11 @@ class H(BaseHTTPRequestHandler):
                                                               "question": inv.get("question") or {}, "id": inv.get("id", "")}})
             mm = re.search(r"(?:^|&)mine=([A-Za-z0-9_-]{16,80})(?:&|$)", q)
             if mm and not limited("g" + self.addr(), 60):
-                return self.send(200, {"ok": True, "open": open_on(), "kinds": sorted(open_kinds()), "name": pen_name(mm.group(1)), "waiting": waiting_of(token_hash(mm.group(1)))})
-            return self.send(200, {"ok": True, "open": open_on(), "kinds": sorted(open_kinds())})
+                prune()
+                return self.send(200, {"ok": True, "open": open_on(), "kinds": sorted(open_kinds()), "name": pen_name(mm.group(1)), "waiting": waiting_of(token_hash(mm.group(1))),
+                                              "returned": waiting_of(token_hash(mm.group(1)), True), "outcomes": outcomes_of(token_hash(mm.group(1))),
+                                              "review_days": review_days(), "paused_until": paused_until()})
+            return self.send(200, {"ok": True, "open": open_on(), "kinds": sorted(open_kinds()), "review_days": review_days(), "paused_until": paused_until()})
         self.send(404, {"error": "not found"})
 
     def do_POST(self):
@@ -403,6 +507,8 @@ class H(BaseHTTPRequestHandler):
             return self.send(400, {"error": "That could not be read."})
         if kind not in kinds:
             return self.send(403, {"error": "This kind of writing is not open yet."})
+        if paused_until():
+            return self.send(503, {"error": "Writing is paused until %s. Please keep your draft." % paused_until(), "paused_until": paused_until()})
         text, title, link = clean(d.get("text", ""), MAX_TEXT), clean(d.get("title", ""), 140), clean(d.get("link", ""), 20)
         name = pen_name(pen)
         extra = {}

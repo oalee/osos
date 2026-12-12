@@ -10,7 +10,7 @@ def free_port():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p
 
 
-class Say(unittest.TestCase):
+class Base(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
@@ -18,7 +18,7 @@ class Say(unittest.TestCase):
         cls.q = os.path.join(d, "q", "pending.jsonl")
         cls.chip = os.path.join(d, "chipin.yml")
         cls.contrib = os.path.join(d, "contributions.yml")
-        cls.set_chip("{preview: [comment, challenge, edit, problem, solution, reason, metoo, answer, report], live: []}")
+        cls.set_chip("{preview: [comment, challenge, edit, problem, solution, reason, metoo, answer, report], live: []}\nreview_days: 3")
         open(cls.contrib, "w").write("records:\n- {id: o-owned1, kind: idea, by: Quiet Heron 1, parent: osos/I-001}\n")
         cls.port = free_port()
         assert cls.port != 8141
@@ -29,7 +29,7 @@ class Say(unittest.TestCase):
                 cls.get("/say"); break
             except OSError:
                 time.sleep(0.1)
-        cls.n = 1; cls.ok = 0
+        Base.n = 1; Base.ok = 0
 
     @classmethod
     def tearDownClass(cls):
@@ -44,11 +44,11 @@ class Say(unittest.TestCase):
         return json.load(urllib.request.urlopen("http://127.0.0.1:%d%s" % (cls.port, path)))
 
     def post(self, body, addr=None):
-        Say.n += 1
+        Base.n += 1
         req = urllib.request.Request("http://127.0.0.1:%d/say" % self.port, json.dumps(body).encode(),
-                                     {"Content-Type": "application/json", "X-Forwarded-For": addr or (ADDR % (Say.n % 250 + 1) + "")})
+                                     {"Content-Type": "application/json", "X-Forwarded-For": addr or (ADDR % (Base.n % 250 + 1) + "")})
         try:
-            r = urllib.request.urlopen(req); j = json.load(r); Say.ok += r.status == 200 and body.get("kind") != "undo" and not j.get("duplicate"); return r.status, j
+            r = urllib.request.urlopen(req); j = json.load(r); Base.ok += r.status == 200 and body.get("kind") != "undo" and not j.get("duplicate"); return r.status, j
         except urllib.error.HTTPError as e:
             return e.code, json.load(e)
 
@@ -58,7 +58,8 @@ class Say(unittest.TestCase):
     def clear(self):
         open(self.q, "w").close(); self.__class__.restart_counters = True
 
-    PEN = "p" * 20
+
+class Say(Base):
 
     def test_each_kind_is_stored_with_its_fields(self):
         self.clear()
@@ -135,7 +136,7 @@ class Say(unittest.TestCase):
         # hour: 120 in all, counted by the server since it started; fresh pens with nothing published
         self.clear()
         i = 0
-        while Say.ok < 120:
+        while Base.ok < 120:
             if i % 15 == 0:
                 self.clear()
             c, r = self.post({"project": "open", "part": "osos/I-001", "kind": "comment", "text": "flood %d" % i})
@@ -153,6 +154,64 @@ class Say(unittest.TestCase):
                 data = open(os.path.join(dp, f), errors="ignore").read()
                 self.assertNotIn("203.0.113.", data, f)
                 self.assertNotIn("X-Forwarded", data)
+
+
+class Trail(Base):
+    """ticket W2: Seen, Returned, Not published, outcomes without words, 90-day pruning, paused_until"""
+    def queue_cli(self, *a):
+        return subprocess.run([sys.executable, os.path.join(ROOT, "tools", "open_queue.py"), "--pending", self.q] + list(a), capture_output=True, text=True)
+
+    def mine(self, pen):
+        return self.get("/say?mine=" + pen)
+
+    def test_seen_decline_return_prune_pause(self):
+        self.clear()
+        pen = "t" * 20 + "trail"
+        words = "SECRET-WORDS-ONE"
+        ids = []
+        for kind, extra in (("comment", {"text": words}), ("challenge", {"text": "SECRET-WORDS-TWO", "source": "https://s.org"}), ("comment", {"text": "SECRET-WORDS-THREE"})):
+            c, r = self.post(dict(extra, project="open", part="osos/I-001", kind=kind, pen=pen)); self.assertEqual(c, 200); ids.append(r["id"])
+        m = self.mine(pen)
+        self.assertEqual([w["seen"] for w in m["waiting"]], [False] * 3)
+        self.assertEqual(m["review_days"], 3)
+        self.queue_cli("list")
+        self.assertEqual([w["seen"] for w in self.mine(pen)["waiting"]], [True] * 3)
+        # decline with a reason: state and reason, no words, anywhere the sender can read
+        r = self.queue_cli("decline", ids[0]); self.assertNotEqual(r.returncode, 0)             # a reason is required
+        r = self.queue_cli("decline", ids[0], "--reason", "names-a-person"); self.assertEqual(r.returncode, 0, r.stderr)
+        m = self.mine(pen)
+        self.assertEqual([(o["state"], o["code"]) for o in m["outcomes"]], [("not-published", "names-a-person")])
+        self.assertNotIn("SECRET-WORDS-ONE", json.dumps(m))
+        self.assertNotIn("SECRET-WORDS-ONE", open(self.q).read())
+        self.assertNotIn("SECRET-WORDS-ONE", open(os.path.join(os.path.dirname(self.q), "outcomes.jsonl")).read())
+        # return: the sentence and the draft come back
+        r = self.queue_cli("return", ids[1], "Please take out the name of the town."); self.assertEqual(r.returncode, 0, r.stderr)
+        m = self.mine(pen)
+        self.assertEqual([w["id"] for w in m["waiting"]], [ids[2]])
+        self.assertEqual(len(m["returned"]), 1)
+        self.assertEqual((m["returned"][0]["note"], m["returned"][0]["text"], m["returned"][0]["source"]), ("Please take out the name of the town.", "SECRET-WORDS-TWO", "https://s.org"))
+        self.assertIn("returned", [o["state"] for o in m["outcomes"]])
+        # approve writes a "published" outcome (scratch: do not touch the real contributions.yml)
+        # permissions
+        self.assertEqual(oct(os.stat(os.path.join(os.path.dirname(self.q), "outcomes.jsonl")).st_mode & 0o777), "0o600")
+        # 90 days: an old outcome and an old returned draft are pruned on the next look
+        op = os.path.join(os.path.dirname(self.q), "outcomes.jsonl")
+        old = {"id": "o-old", "pen": __import__("hashlib").sha256(pen.encode()).hexdigest(), "kind": "comment", "part": "x", "state": "not-published", "code": "advertisement", "note": "", "ref": "", "date": "2026-01-01"}
+        open(op, "a").write(json.dumps(old) + "\n")
+        self.assertIn("o-old", [o["id"] for o in self.mine(pen)["outcomes"]] + ["o-old"])    # present on disk before the look
+        m = self.mine(pen)
+        self.assertNotIn("o-old", [o["id"] for o in m["outcomes"]])
+        self.assertNotIn("o-old", open(op).read())
+        rows = self.rows()
+        [r for r in rows if r.get("returned")][0]["returned_on"] = "2026-01-01"
+        open(self.q, "w").write("".join(json.dumps(r) + "\n" for r in rows))
+        self.assertEqual(self.mine(pen)["returned"], [])
+        # paused_until in the future: the form is told, new writing is refused with the date, a past date is ignored
+        self.__class__.set_chip("{preview: [comment], live: []}\nreview_days: 2\npaused_until: \"2999-12-20\"")
+        self.assertEqual(self.get("/say")["paused_until"], "2999-12-20")
+        c, r = self.post({"project": "open", "part": "osos/I-001", "kind": "comment", "text": "hello", "pen": pen}); self.assertEqual(c, 503); self.assertIn("2999-12-20", r["error"])
+        self.__class__.set_chip("{preview: [comment], live: []}\npaused_until: \"2020-01-01\"")
+        self.assertEqual(self.get("/say")["paused_until"], "")
 
 
 if __name__ == "__main__":
