@@ -779,7 +779,7 @@ links:
   - {from: osos/I-050, type: serves, to: goal/accessible-knowledge, by: ai}
 
 goals:
-  - {id: accessible-knowledge, title: "Accessible knowledge", statement: "Anyone, whatever their background, can find knowledge, understand it, check it and add to it.", measure: "People understand: the D-001 comprehension tasks (docs/UX.md section 6.1); not measured yet"}
+  - {id: accessible-knowledge, title: "Accessible knowledge", statement: "Anyone, whatever their background, can find knowledge, understand it, check it and add to it.", measure: "People understand: the D-001 comprehension tasks (docs/UX.md section 6.1); not measured yet", made_by: "AI: claude-fable-5-2", review: {statement: ai_draft}, human_reviewed: false, reviewed_by: null, at: "2026-12-12", note: "The statement is an AI draft of the author's meaning; the author is to confirm or rewrite it. The landing shows it as the first sentence."}
 ways:
   - {id: w-1, label: "W-1", title: "Plain wiki with a reader setting", hypothesis: "If a reader gets a plain article first and can change length and difficulty on the same page, she understands the topic.", measure: "At least 80% of readers get 3 of 4 tasks right (D-001); changing the setting and back takes 20 seconds", status: untested, note: "Built as a trial; not tested with people."}
   - {id: w-2, label: "W-2", title: "Narrated video", hypothesis: "If an explanation is also a short narrated video, people who do not read long text learn as much or more.", measure: "Quiz before and after, compared with reading the same text (the video-explanations proposal, RQ1)", status: untested, note: "A proposal; nothing is built."}
