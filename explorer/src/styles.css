@@ -820,7 +820,7 @@ span.otog { cursor: default; }
 .tsec { margin-top: 0.35rem; }
 .trow a:hover, .tsecb:hover { background: var(--accent-soft); }
 .trow a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
-.titem.empty > .trow a { color: var(--muted); }
+.titem.unw > .trow a { color: var(--muted); }
 .ws1 .trow a, .ws1 .tsecb, .ws1 .lgrp a, .ws1 .navfound a { padding-block: 0.6rem; } .ws1 .ttog { min-height: 44px; width: 2rem; }
 
 /* quick switcher */
@@ -862,3 +862,4 @@ span.otog { cursor: default; }
 .fg-card.fg-tip { left: 6px; right: 6px; bottom: 6px; max-width: none; }
 .gmain .fg-card.fg-tip { bottom: 46px; inset-inline-start: 8px; inset-inline-end: auto; max-width: 24rem; }
 .ws .fullp .btn { display: inline-block; width: auto; min-height: 38px; padding: 0.4rem 0.9rem; font-size: 0.9rem; }
+.ws .mark { margin-right: 0; margin-inline-end: 0.35rem; }

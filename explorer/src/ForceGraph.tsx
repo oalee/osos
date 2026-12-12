@@ -69,7 +69,7 @@ export function ForceGraph({ nodes, links, lit, settings, big, onOpen, label, wo
     // nodes
     for (const p of s.ps) {
       const lit_ = on(p.id), r = Math.max(2.5, p.r * Math.min(1.6, Math.max(0.55, k)));
-      ctx.globalAlpha = lit_ ? 1 : 0.18;
+      ctx.globalAlpha = lit_ ? 1 : 0.3;
       ctx.beginPath(); ctx.arc(X(p), Y(p), r, 0, 6.2832); ctx.fillStyle = p.d.color; ctx.fill();
       ctx.lineWidth = 2; ctx.strokeStyle = s.col.bg; ctx.stroke();                 // a ring in the surface colour keeps touching nodes apart
       if (p.d.centre || p === hov || (s.lit && lit_ && !hov)) { ctx.beginPath(); ctx.arc(X(p), Y(p), r + 3, 0, 6.2832); ctx.lineWidth = 2; ctx.strokeStyle = s.col.text; ctx.stroke(); }
@@ -79,10 +79,11 @@ export function ForceGraph({ nodes, links, lit, settings, big, onOpen, label, wo
     // it does not cover one already drawn: the open note first, then the lit ones, then the most linked.
     ctx.textAlign = "center"; ctx.textBaseline = "top";
     const boxes: number[][] = [];
+    let rank = 0;
     for (const p of s.order) {
-      const strong = p.d.centre || p === hov;
+      const strong = p.d.centre || p === hov, top = rank++ < 14;                 // the most linked few are always named, so a picture seen from afar still has words
       const special = strong || (hov ? on(p.id) : !!s.lit && s.lit.has(p.id) && s.lit.size <= 40);
-      const a = special ? 1 : !on(p.id) ? 0 : s.big ? 1 : Math.min(1, Math.max(0, (k * (1 + p.r / 10) - s.fade) / 0.5));
+      const a = special ? 1 : !on(p.id) ? 0 : s.big || (top && !hov && !s.lit) ? 1 : Math.min(1, Math.max(0, (k * (1 + p.r / 10) - s.fade) / 0.5));
       if (a <= 0.02) continue;
       const x = X(p), r = Math.max(2.5, p.r * Math.min(1.6, Math.max(0.55, k))), y0 = Y(p) + r + 4;
       if (x < -80 || x > s.w + 80 || y0 < -40 || y0 > s.h + 10) continue;
@@ -242,7 +243,7 @@ export function ForceGraph({ nodes, links, lit, settings, big, onOpen, label, wo
 
   return (
     <div class={"fg" + (big ? " fg-big" : "")} ref={wrap}>
-      <canvas ref={cv} role="img" aria-label={label} tabIndex={0} onKeyDown={key as unknown as (e: Event) => void} />
+      <canvas ref={cv} dir="ltr" role="img" aria-label={label} tabIndex={0} onKeyDown={key as unknown as (e: Event) => void} />
       <div class="fg-zoom" dir="ltr">
         <button type="button" aria-label={words.zoomIn} title={words.zoomIn} onClick={() => zoom(1.3)}>+</button>
         <button type="button" aria-label={words.zoomOut} title={words.zoomOut} onClick={() => zoom(1 / 1.3)}>−</button>

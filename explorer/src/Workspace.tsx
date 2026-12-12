@@ -232,7 +232,7 @@ function Navigator({ g, cur }: { g: G; cur?: N }) {
     const key = path + "/" + t.id, isOpen = open.has(key), tab = focus === key || (!focus && key === first) ? 0 : -1;
     const lens = t.n ? lensOf(g, t.n.kind) : undefined, written = !!t.n && !!lens && isWritten(g, t.n);
     return (
-      <li role="treeitem" aria-level={level} aria-expanded={t.kids ? isOpen : undefined} data-key={key} class={"titem" + (t.muted ? " empty" : "") + (level === 1 ? " tsec" : "")}>
+      <li role="treeitem" aria-level={level} aria-expanded={t.kids ? isOpen : undefined} data-key={key} class={"titem" + (t.muted ? " unw" : "") + (level === 1 ? " tsec" : "")}>
         <div class="trow">
           {t.kids ? <button type="button" class="ttog" tabIndex={-1} aria-hidden="true" onClick={() => flip(key)}>{isOpen ? "▾" : "▸"}</button> : <span class="ttog" aria-hidden="true" />}
           {t.n ? <a href={to(t.n)} data-ft={key} tabIndex={tab} aria-current={curIds.includes(t.n.id) ? "page" : undefined} onFocus={() => setFocus(key)}>
