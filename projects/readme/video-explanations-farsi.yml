@@ -1,0 +1,26 @@
+what: >
+  The Farsi side of the video explanations: the translated script, the spoken voice, right-to-left captions and listening tests with native
+  speakers. This repository is a fork of osos/video-explanations: it holds the same pipeline and adds the Farsi project pages and the voice
+  work. Everything Farsi is an AI draft that no native speaker has reviewed, and nothing Farsi is published as audio yet.
+contents:
+  - video/scripts-fa/: "the Farsi scripts (AI translation, needs a native speaker)"
+  - video/common/: "text helpers for Farsi (numbers to words, pronunciation lists) and the voice and alignment code, with the English pipeline code"
+  - video/fa-voice.yml: "the voice, pace and dictionary used for every Farsi video, with licences"
+  - video/voice-audition/: "voice comparison material and the listening items"
+  - video/fonts/: "the Vazirmatn font (SIL OFL 1.1), embedded in the videos"
+  - site/projects/video-explanations-farsi/: "the project pages"
+run:
+  - "Same requirements as the English project (Linux, Docker, `ffmpeg`, Python 3; the first run builds the Docker images and downloads voice models, no GPU). Run from the repository root."
+  - text: "Render a Farsi video from a script in `video/scripts-fa/` (here the idea of OSOS in one minute):"
+    cmd: |
+      video/run-fa.sh osos-0-idea
+  - text: "Result: `video/out/osos-0-idea-fa.mp4`, a `.vtt` track, a poster and `osos-0-idea-fa.check.json`. The run stops if the speech check fails (character error rate over 10%, or a scene over 15%). Other entry points:"
+    cmd: |
+      video/p4-best/run-osos.sh fa    # the pilot explainer in Farsi
+      video/p4-best/run-fa.sh         # the propaganda explainer in Farsi
+  - "To change the voice, edit `video/fa-voice.yml` (only voices that may be published are listed)."
+docs:
+  - {label: "Voice choice and measurements, 2026-12-12", file: docs/VOICE-FA-2026-12-12.md}
+  - {label: "Plan: Farsi video", file: docs/PLAN-2026-12-11-FARSI-VIDEO.md}
+  - {label: "Project pages", file: site/projects/video-explanations-farsi/video-explanations-farsi.md}
+  - {label: "Video pipelines (the parent project)", file: video/README.md}

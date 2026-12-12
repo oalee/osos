@@ -1,0 +1,26 @@
+what: >
+  Research into which open pipeline makes narrated explainer videos that people actually learn from. Three pipelines (slides plus voice,
+  animated scenes, karaoke captions) and a fourth, best-of-both, turn one Markdown script into a two-minute video. All of it runs locally on a
+  CPU with open-source tools and no API keys. The author must still watch and listen: the automatic speech check is only a proxy.
+contents:
+  - video/: "the pipelines (p1-slides, p2-animated, p3-karaoke, p4-best), shared code in common/, Dockerfiles in docker/, results in RESULTS.md"
+  - site/projects/video-explanations/: "the project pages (idea, proposal, details, records) and the scripts in scripts/"
+  - site/finances/video-explanations.yml: "what the project cost so far"
+run:
+  - "Needs Linux, Docker, `ffmpeg` and Python 3 on the host. The first run builds two Docker images (about 3 GB) and downloads voice models (about 0.9 GB) into `~/claude/osos-video-cache/` (override with `OSOS_VIDEO_CACHE`). No GPU is needed. Commands are run from the repository root."
+  - text: "The best pipeline (P4), English, on the short explainer \"What is OSOS and why\":"
+    cmd: |
+      video/p4-best/run-osos.sh en
+  - text: "Result: `video/out/osos-pilot-layman-en.mp4`, a `.vtt` caption file and a speech-check report. The run fails, and writes no video, if the check is over its threshold. The other scripts of the project are rendered the same way:"
+    cmd: |
+      video/p4-best/run.sh            # the propaganda explainer, Kokoro voice
+      video/p1-slides/run.sh          # P1, slides and a Piper voice
+      video/p2-animated/run.sh        # P2, animated scenes
+      video/p3-karaoke/run.sh         # P3, word-by-word captions
+  - "Scripts are plain Markdown in `site/projects/video-explanations/scripts/`. Voice licences and the comparison of the pipelines are in `video/README.md` and `video/RESULTS.md`."
+docs:
+  - {label: "Video pipelines: commands, requirements, licences", file: video/README.md}
+  - {label: "Results of the comparison", file: video/RESULTS.md}
+  - {label: "Project proposal and details", file: site/projects/video-explanations/video-explanations.md}
+  - {label: "Design of the video page", file: docs/DESIGN-2026-12-12-VIDEO-PAGE.md}
+  - {label: "Plan: video quality", file: docs/PLAN-2026-12-11-VIDEO-QUALITY.md}

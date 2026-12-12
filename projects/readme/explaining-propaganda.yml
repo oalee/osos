@@ -1,0 +1,18 @@
+what: >
+  Plain explanations of how propaganda works, written for the propaganda paper to build on: what it is, how it reaches people without their
+  noticing, and the main techniques. It is a research and writing project; the explanations are also the scripts of a short video series.
+contents:
+  - site/projects/explaining-propaganda/: "the project page, explanation, details and proposal, references.bib, deliverables.yml"
+  - site/projects/explaining-propaganda/research/: "the facts the video series is checked against"
+run:
+  - "Nothing to install to read it: the pages are plain Markdown files, readable here on the forge or in any text editor. Start with the page named after the project."
+  - text: "To see them as the finished website, or to check them with the project tools, clone the main repository (this repository has only the files of the case study):"
+    cmd: |
+      git clone https://ososcience.duckdns.org/git/osos/osos.git
+      cd osos
+      python3 tools/check_project.py explaining-propaganda   # needs Python 3 and PyYAML; lists which parts of the package exist
+  - "To build the whole site you need Docker; the command is in the README of the main repository. It is a full build, so it takes a while."
+docs:
+  - {label: "Plain explanation", file: site/projects/explaining-propaganda/explaining-propaganda-explanation.md}
+  - {label: "Details", file: site/projects/explaining-propaganda/explaining-propaganda-details.md}
+  - {label: "Design: propaganda video series", file: docs/DESIGN-2026-12-12-PROPAGANDA-SERIES.md}

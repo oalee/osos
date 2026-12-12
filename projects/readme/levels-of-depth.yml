@@ -1,0 +1,17 @@
+what: >
+  Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then one step deeper and harder at a time, down to the paper and the
+  technical record. Going deeper is one click and is never required. This is a proposal; nothing is built yet.
+contents:
+  - site/projects/levels-of-depth/: "the idea, one-minute version, explanation, details, proposal, records, references and deliverables"
+run:
+  - "Nothing to install to read it: the pages are plain Markdown files, readable here on the forge or in any text editor. Start with the page named after the project."
+  - text: "To see them as the finished website, or to check them with the project tools, clone the main repository (this repository has only the files of the case study):"
+    cmd: |
+      git clone https://ososcience.duckdns.org/git/osos/osos.git
+      cd osos
+      python3 tools/check_project.py levels-of-depth   # needs Python 3 and PyYAML; lists which parts of the package exist
+  - "To build the whole site you need Docker; the command is in the README of the main repository. It is a full build, so it takes a while."
+docs:
+  - {label: "The idea", file: site/projects/levels-of-depth/levels-of-depth-idea.md}
+  - {label: "Proposal", file: site/projects/levels-of-depth/levels-of-depth-proposal.md}
+  - {label: "Core experience", file: docs/CORE-EXPERIENCE.md}

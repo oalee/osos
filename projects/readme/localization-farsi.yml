@@ -1,0 +1,17 @@
+what: >
+  Explaining the same case in Farsi, to test video generation and the explanations feature: the first case (Persian Twitter during Woman Life
+  Freedom) as a Farsi page in three audience versions, a Farsi video, and a listening page where a native speaker can judge the voices.
+  Everything Farsi is an AI draft that needs a native speaker's review.
+contents:
+  - site/projects/localization-farsi/: "the project page, the proposal and the deliverables"
+  - i18n/glossary/fa.tsv: "the English to Farsi glossary used for the site translation (tab-separated)"
+run:
+  - "Text-only project. Read the project page and open the glossary in any spreadsheet or text editor. To translate the site pages with the tools, clone the main repository, where the translation tools live:"
+  - cmd: |
+      git clone https://ososcience.duckdns.org/git/osos/osos.git
+      cd osos
+      pip install polib pyyaml
+      python3 check-translations.py   # checks the Farsi message files against the English pages
+docs:
+  - {label: "How the site is translated", file: docs/TRANSLATING.md}
+  - {label: "Farsi video project", url: /en/projects/video-explanations-farsi/}

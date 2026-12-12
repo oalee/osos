@@ -1,0 +1,18 @@
+what: >
+  A proposal for a revised, checkable method for the Woman Life Freedom tweet dataset: robust groups, human-labelled tweets, and no output
+  that can identify anyone. It sets out the steps, the costs and the ethics checks before any work starts.
+contents:
+  - site/proposals/wlf-research-methodology.md: "the proposal"
+  - site/proposals/wlf-research-methodology-explanation.md: "the plain-language version"
+  - site/proposals/wlf-research-methodology-details.md: "costs, steps and sources"
+run:
+  - "Nothing to install to read it: the pages are plain Markdown files, readable here on the forge or in any text editor. Start with the page named after the project."
+  - text: "To see them as the finished website, or to check them with the project tools, clone the main repository (this repository has only the files of the case study):"
+    cmd: |
+      git clone https://ososcience.duckdns.org/git/osos/osos.git
+      cd osos
+      python3 tools/ideas.py --check   # needs Python 3 and PyYAML; checks the records and links of the whole site
+  - "To build the whole site you need Docker; the command is in the README of the main repository. It is a full build, so it takes a while."
+docs:
+  - {label: "The paper this serves (propaganda on Twitter)", url: /en/projects/wlf-propaganda/}
+  - {label: "Plan: proposals", file: docs/PLAN-2026-12-11-DELIVERABLES.md}

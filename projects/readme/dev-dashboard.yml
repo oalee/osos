@@ -1,0 +1,23 @@
+what: >
+  Software that helps people use AI to build software: the agent keeps working while a person answers questions and sets direction from one
+  local dashboard. Plan, tickets, architecture, options to compare and activity are plain YAML, JSON, CSV and Markdown files that agents and
+  people both read and write. Python standard library plus PyYAML; one HTML page.
+contents:
+  - dashboard/: "the server (server.py), the page (index.html), demo/ with a complete small data set, schemas/ (JSON Schema), config.example.json"
+  - dev/: "the data of this repository's own workbench: log.py, architecture.yml, instructions.md"
+  - site/projects/dev-dashboard/: "the project pages"
+run:
+  - text: "Try it with the demo data (Python 3 and PyYAML; open http://127.0.0.1:8137):"
+    cmd: |
+      pip install pyyaml
+      cd dashboard
+      python3 server.py demo/config.json
+  - text: "Check a set of data files (from the repository root; prints `file:line: path: message` per problem, exit code 1 on errors):"
+    cmd: |
+      python3 tools/check_workbench.py --data-dir dashboard/demo
+  - "For your own project copy `dashboard/config.example.json` to `config.json`, edit title, port and paths, and run `python3 server.py config.json`. It is a local tool with no sign-in: never expose its port to a network. Details: `dashboard/README.md` in the main repository."
+docs:
+  - {label: "Workbench README (configuration, data files)", file: dashboard/README.md}
+  - {label: "Workbench UX", file: docs/WORKBENCH-UX.md}
+  - {label: "Workbench review", file: docs/WORKBENCH-REVIEW.md}
+  - {label: "Project page", file: site/projects/dev-dashboard/dev-dashboard.md}

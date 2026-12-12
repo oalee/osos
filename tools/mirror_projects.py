@@ -6,11 +6,14 @@ Which paths belong to which project: projects/repos.yml. Each project is assembl
 Git does not ignore), plus a generated README.md and the licence files, in a working clone under
 /home/al/claude/osos-mirrors/<slug>. A commit is made only when the content changed ("Mirror of osos/osos <sha>:
 <main commit subject>") and pushed to osos/<slug>. Missing repositories are created through the Forgejo API.
+A project with `fork_of: <slug>` in repos.yml is a real Forgejo fork of that project's repository (the forge shows "forked
+from osos/<slug>"): created by fork when missing, its content is the parent's paths plus its own, and it is pushed with
+--force-with-lease (only fork repositories). README text per project: projects/readme/<slug>.yml (what, contents, run, docs).
 The privacy check of publish.sh (same patterns, from the same private word list) runs on every project first; a hit
 refuses that project. The admin credential is read from the same file publish.sh uses and handed to Git only through
 the environment (credential helper); it is never printed, logged or written. Exit code 0 unless a project failed.
 """
-import fnmatch, json, os, re, shutil, subprocess, sys, base64, urllib.request, urllib.error
+import fnmatch, json, os, re, shutil, subprocess, sys, time, base64, urllib.request, urllib.error
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -79,6 +82,15 @@ def collect(spec):
     return sorted(out)
 
 
+def collect_all(slug, repos):
+    """Files of a project; for a fork (fork_of) the parent's files plus its own."""
+    spec = repos[slug]
+    out = set(collect(spec))
+    if spec.get("fork_of"):
+        out |= set(collect_all(spec["fork_of"], repos))
+    return sorted(out)
+
+
 def info(slug, graph):
     for p in graph.get("projects") or []:
         if p["slug"] == slug:
@@ -112,24 +124,77 @@ def doors_line(slug):
     return "**Doors:** " + " · ".join(parts) + " · " + home
 
 
-def readme(slug, i, sha, subject):
+def one_line(t, n=170):
+    t = " ".join((t or "").split())
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+
+
+def parts_of(slug, graph, repos):
+    return [(p["slug"], p["title"], p.get("goal")) for p in graph.get("projects") or []
+            if p.get("nested_in") == slug and p["slug"] not in repos and p.get("repo") == "osos/" + slug]
+
+
+def readme_data(slug):
+    p = os.path.join(ROOT, "projects", "readme", slug + ".yml")
+    return (yaml.safe_load(open(p, encoding="utf-8")) or {}) if os.path.exists(p) else {}
+
+
+def doc_link(d, have):
+    """One docs line. file: a path in the main repository (relative link when this repository holds it); url: a path on the live site."""
+    if d.get("file"):
+        f = d["file"]
+        href = f if f in have else "%s/git/osos/osos/src/branch/main/%s" % (PUBLIC, f)
+    else:
+        href = d["url"] if d["url"].startswith("http") else PUBLIC + d["url"]
+    return "- [%s](%s)" % (d["label"], href)
+
+
+def readme(slug, i, sha, subject, parent=None, have=(), parts=()):
     kind = "proposal" if i["kind"] == "proposal" else "project"
-    return """%s
+    d = readme_data(slug)
+    fork = ("- **Fork of:** [osos/%s](%s/git/osos/%s)\n" % (parent, PUBLIC, parent)) if parent else ""
+    out = """%s
 
 # %s
 
 %s
 
 - **Status:** %s (%s of the OSOS platform)
-- **Live page:** %s
+%s- **Live page:** %s
 - **Main repository:** %s/git/osos/osos (this repository is a read-only mirror of the files that belong to this %s)
 - **This repository:** %s/git/osos/%s
+""" % (doors_line(slug), i["title"], i["summary"], i["status"], kind, fork, live_url(slug, i), PUBLIC, kind, PUBLIC, slug)
+    if d.get("what"):
+        out += "\n## What it is\n\n%s\n" % d["what"].strip()
+    if d.get("contents"):
+        out += "\n## What is in this repository\n\n" + "".join("- `%s`: %s\n" % (k, v) for c in d["contents"] for k, v in c.items())
+    if parts:   # projects that live inside this repository (nested_in, no repository of their own): one line and a folder link each
+        out += "\n## Parts in this repository\n\n" + "".join("- [%s](site/projects/%s/): %s\n" % (t, sl, one_line(g)) for sl, t, g in parts)
+    if d.get("run"):
+        out += "\n## How to run or use it\n\n"
+        for r in d["run"]:
+            if isinstance(r, str):
+                out += r.strip() + "\n\n"
+            else:
+                if r.get("text"):
+                    out += r["text"].strip() + "\n\n"
+                if r.get("cmd"):
+                    out += "".join("    %s\n" % l for l in r["cmd"].strip().splitlines()) + "\n"
+        out = out.rstrip("\n") + "\n"
+    docs = [doc_link(x, have) for x in d.get("docs") or []]
+    docs.append("- [Project page on the live site](%s)" % live_url(slug, i))
+    out += "\n## Docs\n\n" + "\n".join(docs) + "\n"
+    out += """
+## How to contribute
+
+- **Suggest a change:** open the [project home](%s/en/projects/%s/) on the live site and use its suggestion box; the authors answer each suggestion and the reason is kept on record. More ways to help: [how to take part](%s/en/contribute/).
+- **Change files:** this repository is generated, so changes are made in the main repository, [osos/osos](%s/git/osos/osos), and copied here at every publish. Do not edit here.
 
 Text and figures are CC BY 4.0, code is MIT; see `LICENSE`, `LICENSE-CC-BY-4.0.txt` and `LICENSE-MIT.txt`.
-Do not edit here: changes are made in osos/osos and copied over at every publish.
 
 %s Mirrored from osos/osos %s: %s
-""" % (doors_line(slug), i["title"], i["summary"], i["status"], kind, live_url(slug, i), PUBLIC, kind, PUBLIC, slug, MARK, sha, subject)
+""" % (PUBLIC, slug, PUBLIC, PUBLIC, MARK, sha, subject)
+    return out
 
 
 def privacy(files):
@@ -180,13 +245,14 @@ def gitenv(pw):
 HELPER = 'credential.helper=!f() { echo username=%s; echo "pass""word=$OSOS_MIRROR_PW"; }; f' % ADMIN
 
 
-def mirror(slug, spec, graph, head, dry, pw):
+def mirror(slug, spec, graph, head, dry, pw, repos):
     i = info(slug, graph)
-    rels = collect(spec)
+    parent = spec.get("fork_of")
+    rels = collect_all(slug, repos)
     if not rels:
         raise RuntimeError("no files match the paths of %s" % slug)
     files = {r: subprocess.run(["git", "show", "HEAD:" + r], cwd=ROOT, capture_output=True, check=True).stdout for r in rels}
-    files["README.md"] = readme(slug, i, head[0], head[1]).encode()
+    files["README.md"] = readme(slug, i, head[0], head[1], parent, set(rels), parts_of(slug, graph, repos)).encode()
     for lic in LICENSES:
         files[lic] = open(os.path.join(ROOT, lic), "rb").read()
     hits = privacy(files)
@@ -205,7 +271,18 @@ def mirror(slug, spec, graph, head, dry, pw):
     env = gitenv(pw)
     code, _ = api("GET", "/api/v1/repos/%s/%s" % (ORG, slug))
     created = False
-    if code == 404:
+    if code == 404 and parent:
+        # a real Forgejo fork of osos/<parent> under another name in the same organisation (tested 2026-12-12: allowed)
+        c, b = api("POST", "/api/v1/repos/%s/%s/forks" % (ORG, parent), {"name": slug, "organization": ORG}, pw)
+        if c not in (200, 201, 202):
+            raise RuntimeError("fork create failed: HTTP %s" % c)
+        created = True
+        for _ in range(30):   # the fork copies the parent's Git data in the background
+            time.sleep(1)
+            if api("GET", "/api/v1/repos/%s/%s" % (ORG, slug))[0] == 200 and \
+               not json.loads(api("GET", "/api/v1/repos/%s/%s" % (ORG, slug))[1]).get("empty"):
+                break
+    elif code == 404:
         c, b = api("POST", "/api/v1/orgs/%s/repos" % ORG, {"name": slug, "description": (i["summary"] or i["title"])[:250],
                    "private": False, "default_branch": "main", "auto_init": False}, pw)
         if c not in (200, 201):
@@ -213,7 +290,9 @@ def mirror(slug, spec, graph, head, dry, pw):
         created = True
     elif code != 200:
         raise RuntimeError("repo lookup failed: HTTP %s" % code)
-    c, _ = api("PATCH", "/api/v1/repos/%s/%s" % (ORG, slug), {"website": live_url(slug, i), "description": (i["summary"] or i["title"])[:250]}, pw)
+    desc = ("Fork of osos/%s. " % parent if parent else "") + (i["summary"] or i["title"])
+    desc = desc[:250]
+    c, _ = api("PATCH", "/api/v1/repos/%s/%s" % (ORG, slug), {"website": live_url(slug, i), "description": desc}, pw)
     wd = os.path.join(MIRRORS, slug)
     url = "%s/%s/%s.git" % (FORGE, ORG, slug)
     G = ["git", "-c", "credential.helper=", "-c", HELPER, "-c", "user.name=osos-mirror", "-c", "user.email=osos-mirror@localhost"]
@@ -250,7 +329,7 @@ def mirror(slug, spec, graph, head, dry, pw):
             return "unchanged"
     if changed or not ahead:
         sh("git", "-c", "user.name=osos-mirror", "-c", "user.email=osos-mirror@localhost", "commit", "-q", "-m", "Mirror of osos/osos %s: %s" % head, cwd=wd)
-    r = subprocess.run(G + ["push", "-q", "origin", "main"], cwd=wd, env=env, capture_output=True, text=True)
+    r = subprocess.run(G + ["push", "-q"] + (["--force-with-lease"] if parent else []) + ["origin", "main"], cwd=wd, env=env, capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError("push failed: %s" % (r.stderr.replace(pw, "***")[:200]))
     return ("created+pushed" if created else "pushed") + " (%d files)" % len(files)
@@ -278,11 +357,11 @@ def main():
         if only and slug not in only:
             continue
         try:
-            res = mirror(slug, spec, graph, head, dry, pw)
+            res = mirror(slug, spec, graph, head, dry, pw, repos)
         except Exception as e:
             failed += 1
             res = "FAILED: %s" % " ".join(str(e).replace(pw or "\0", "***").split())[:160]
-        if not dry:
+        if not dry or res.startswith("FAILED"):
             print("mirror %-26s %s  %s/git/%s/%s" % (slug, res, PUBLIC, ORG, slug))
     return 1 if failed else 0
 

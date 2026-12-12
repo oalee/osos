@@ -1,0 +1,20 @@
+what: >
+  A case study of how Taiwan's government and civic hackers let citizens shape decisions online since 2014, with what worked, what is disputed
+  and what OSOS can learn. It has one folder per part (nine parts), all in this one repository. Every page is an AI draft, not reviewed by a
+  person.
+contents:
+  - site/projects/taiwan-digital-democracy/: "the main page, proposal, deliverables and case.yml"
+  - site/projects/taiwan-<part>/: "one folder per part, each with its page and deliverables.yml (listed below)"
+  - docs/VTAIWAN-FOR-OSOS.md: "what OSOS can take from vTaiwan"
+run:
+  - "Nothing to install to read it: the pages are plain Markdown files, readable here on the forge or in any text editor. Start with the page named after the project."
+  - text: "To see them as the finished website, or to check them with the project tools, clone the main repository (this one has only the files):"
+    cmd: |
+      git clone https://ososcience.duckdns.org/git/osos/osos.git
+      cd osos
+      python3 tools/check_project.py taiwan-digital-democracy   # needs Python 3 and PyYAML; lists which parts of the package exist
+  - "To build the whole site you need Docker; the command is in the README of the main repository. It is a full build, so it takes a while."
+docs:
+  - {label: "What OSOS can take from vTaiwan", file: docs/VTAIWAN-FOR-OSOS.md}
+  - {label: "Main case page", file: site/projects/taiwan-digital-democracy/taiwan-digital-democracy.md}
+  - {label: "Digital democracy under dictatorship (proposal)", url: /en/proposals/digital-democracy-iran/}

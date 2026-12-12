@@ -1,0 +1,16 @@
+what: >
+  Questions anyone can ask, answered from sourced claims and checked by a person. This is a first read-only slice: nine seed questions and an
+  FAQ, each answer built from claims with a source URL and a quote. All answers are AI drafts until a person checks them.
+contents:
+  - site/qa/qa/: "one YAML file per question (title, short answer, claims with source and quote, status)"
+  - site/qa/faq/: "the frequently asked questions, curated from the questions"
+  - site/projects/qa/: "the project proposal"
+run:
+  - "Read a question file directly; each is plain YAML. To check that every source still answers and still contains its quote, clone the main repository and run the checker (needs the network and PyYAML; the last run found 2 of 15 URLs with a problem):"
+  - cmd: |
+      git clone https://ososcience.duckdns.org/git/osos/osos.git
+      cd osos
+      python3 tools/qa_sources.py
+docs:
+  - {label: "Design of questions, answers and FAQ", file: docs/QA.md}
+  - {label: "Questions on the live site", url: /en/questions/}

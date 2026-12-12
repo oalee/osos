@@ -1,0 +1,18 @@
+what: >
+  Research to find an editor where people write, review and comment together, and a small working editor built from the findings. It shows
+  a Source view and a Rich text view of Markdown files, supports comments and suggestions in CriticMarkup, and every save is a Git commit.
+contents:
+  - editor/: "the editor: server.py (Python, standard library only), auth.py, review.py, collab/ (live co-editing), src/ (browser code), test/"
+  - site/projects/collaborative-editor/: "the research pages, proposal and deliverables"
+run:
+  - "Needs Python 3 and `git`; Node (or Docker) only to bundle the browser code. The bundle `editor/static/app.js` is not stored in Git, so build it once after checkout:"
+  - cmd: |
+      sh editor/build.sh
+  - text: "Then start the server. It listens on 127.0.0.1 only and never pushes; it only commits to the local repository:"
+  - cmd: |
+      python3 editor/server.py --port 8130 --config editor/config.json
+  - "`editor/config.json` is local and not mirrored: it names the repositories the editor may open. Access is by personal invite link (`editor/auth.py`); a request straight to 127.0.0.1 is the person at that computer. `python3 editor/server.py --help` lists the options."
+docs:
+  - {label: "Collaboration UX design", file: docs/COLLAB-UX.md}
+  - {label: "Review of stage 2", file: docs/REVIEW-COLLAB-STAGE2.md}
+  - {label: "Research page and proposal", file: site/projects/collaborative-editor/collaborative-editor.md}

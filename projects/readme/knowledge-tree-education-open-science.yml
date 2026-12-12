@@ -1,0 +1,17 @@
+what: >
+  The first, small part of the human knowledge tree: a topic list and data model for two fields (education science and open science), three
+  to five sample topic pages in two versions written only from checked sources, the prerequisite links among them, and a check with two real
+  readers.
+contents:
+  - site/projects/knowledge-tree-education-open-science/tree.yml: "the topic list and prerequisite links (the data model)"
+  - site/projects/knowledge-tree-education-open-science/research/: "one YAML file per source topic (cognitive load, multimedia learning, ...)"
+  - site/projects/knowledge-tree-education-open-science/: "the project pages, references and deliverables"
+run:
+  - "Read `tree.yml` and the research files; they are plain YAML. To validate them, clone the main repository (needs Python 3 and PyYAML):"
+  - cmd: |
+      git clone https://ososcience.duckdns.org/git/osos/osos.git
+      cd osos
+      python3 tools/tree.py check   # validates every research file against the data model
+docs:
+  - {label: "Parent project: human knowledge tree", url: /en/projects/human-knowledge-tree/}
+  - {label: "Project page", file: site/projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md}

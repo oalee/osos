@@ -1,0 +1,15 @@
+what: >
+  One place to see a person's ideas, go in depth (idea, reasons, related ideas, discussion, proposals) and add your own, with one profile and
+  one login shared by the Git host, the editor, the documents and the idea bank. It is built from tools OSOS already runs.
+contents:
+  - site/projects/osos-ideas/: "the idea, proposal, details, records, references and deliverables"
+  - site/projects/osos-ideas/research/: "how other tools handle linked notes, idea maps and people directories (one YAML file each)"
+run:
+  - "Mostly text so far: read the project pages and research files. The idea bank itself is checked from the main repository (Python 3 and PyYAML):"
+  - cmd: |
+      git clone https://ososcience.duckdns.org/git/osos/osos.git
+      cd osos
+      python3 tools/ideas.py --check
+docs:
+  - {label: "Plan: profiles and ideas", file: docs/PLAN-2026-12-11-PROFILES-IDEAS.md}
+  - {label: "Connections design", file: docs/DESIGN-2026-12-12-CONNECTIONS.md}

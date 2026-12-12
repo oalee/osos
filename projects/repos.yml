@@ -25,27 +25,10 @@ digital-democracy-iran:
   paths: ["site/proposals/digital-democracy-iran*.md"]
 wiki-import:
   paths: [site/proposals/wiki-import/]
-# Taiwan's digital democracy case study (opened 2026-12-10): the main project and its nine parts, one repository each.
+# Taiwan's digital democracy case study (opened 2026-12-10): the main project and its nine parts in ONE repository, each part in its own folder
+# (author, 2026-12-12: too many separate Taiwan projects). Parts have no entry of their own; their old repositories are archived.
 taiwan-digital-democracy:
-  paths: [site/projects/taiwan-digital-democracy/]
-taiwan-vtaiwan:
-  paths: [site/projects/taiwan-vtaiwan/]
-taiwan-polis:
-  paths: [site/projects/taiwan-polis/]
-taiwan-join:
-  paths: [site/projects/taiwan-join/]
-taiwan-g0v:
-  paths: [site/projects/taiwan-g0v/]
-taiwan-mask-map:
-  paths: [site/projects/taiwan-mask-map/]
-taiwan-1922-sms:
-  paths: [site/projects/taiwan-1922-sms/]
-taiwan-cofacts:
-  paths: [site/projects/taiwan-cofacts/]
-taiwan-alignment-assemblies:
-  paths: [site/projects/taiwan-alignment-assemblies/]
-taiwan-lessons-for-osos:
-  paths: [site/projects/taiwan-lessons-for-osos/, docs/VTAIWAN-FOR-OSOS.md]
+  paths: [site/projects/taiwan-digital-democracy/, site/projects/taiwan-vtaiwan/, site/projects/taiwan-polis/, site/projects/taiwan-join/, site/projects/taiwan-g0v/, site/projects/taiwan-mask-map/, site/projects/taiwan-1922-sms/, site/projects/taiwan-cofacts/, site/projects/taiwan-alignment-assemblies/, site/projects/taiwan-lessons-for-osos/, docs/VTAIWAN-FOR-OSOS.md]
 localization-farsi:
   paths: [site/projects/localization-farsi/, i18n/glossary/]
 # Farsi part of the video project (opened 2026-12-11): scripts, voices, pronunciation, right-to-left captions.
