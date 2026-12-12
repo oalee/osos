@@ -129,6 +129,11 @@ records:
   - {id: D-025, scope: osos, kind: decision, audience: general, status: accepted, title: "Two video levels for now: one for everyone, one academic"}
   - {id: D-026, scope: osos, kind: decision, audience: general, status: accepted, title: "Video length follows content, in learner-controlled segments, judged by a real-people understanding test; 75 s is a hypothesis"}
   - {id: D-027, scope: osos, kind: decision, audience: general, status: accepted, title: "Decisions rest on research; the research becomes knowledge-tree topics"}
+  # D-028 to D-031: proposed by an AI (claude-fable-5-2) on 2026-12-12 from docs/DESIGN-2026-12-12-CONNECTIONS.md; they wait for the author
+  - {id: D-028, scope: osos, kind: decision, audience: feature, status: proposed, title: "Connections are shown around one thing: links both ways, a small picture, a preview; no picture of everything as a way in"}
+  - {id: D-029, scope: osos, kind: decision, audience: feature, status: proposed, title: "People are reached through the work; the People screen changes shape as people join, and never ranks them"}
+  - {id: D-030, scope: osos, kind: decision, audience: general, status: proposed, title: "The home page opens with the vision, then why, how, the ideas, and how to join"}
+  - {id: D-031, scope: osos, kind: decision, audience: feature, status: proposed, title: "The knowledge tree is an outline first; a topic page shows its links like any record, with what to learn first"}
   # D-032 to D-034: proposed by an AI (claude-fable-5-2) on 2026-12-12 from docs/DESIGN-2026-12-12-PROJECTS.md; they wait for the author
   - {id: D-032, scope: osos, kind: decision, audience: feature, status: proposed, title: "Projects stays one page; it leads with one case study and shows the rest as cards, parts inside their parent"}
   - {id: D-033, scope: osos, kind: decision, audience: general, status: proposed, title: "A research project page is a frame for the author's study: whose words, which version, what is unfinished"}
@@ -598,6 +603,23 @@ links:
   - {from: human-knowledge-tree, type: relates-to, to: osos/D-027}
   - {from: osos/D-027, type: about, to: topic/educational-sciences, by: ai}
   - {from: osos/D-027, type: about, to: topic/knowledge-graphs, by: ai}
+  - {from: osos/D-028, type: relates-to, to: osos/D-023}
+  - {from: osos/D-028, type: relates-to, to: osos/D-027}
+  - {from: osos/D-028, type: relates-to, to: osos/I-010}
+  - {from: osos/D-028, type: about, to: topic/design, by: ai}
+  - {from: osos/D-028, type: about, to: topic/knowledge-graphs, by: ai}
+  - {from: osos/D-029, type: relates-to, to: osos/D-027}
+  - {from: osos/D-029, type: relates-to, to: osos/D-003}
+  - {from: osos/D-029, type: about, to: topic/design, by: ai}
+  - {from: osos/D-029, type: about, to: topic/participation, by: ai}
+  - {from: osos/D-030, type: relates-to, to: osos/D-022}
+  - {from: osos/D-030, type: relates-to, to: osos/I-030}
+  - {from: osos/D-030, type: about, to: topic/design, by: ai}
+  - {from: osos/D-031, type: relates-to, to: osos/D-027}
+  - {from: osos/D-031, type: relates-to, to: osos/I-017}
+  - {from: osos/D-031, type: relates-to, to: osos/I-020}
+  - {from: osos/D-031, type: about, to: topic/knowledge-graphs, by: ai}
+  - {from: osos/D-031, type: about, to: topic/educational-sciences, by: ai}
   - {from: osos/D-032, type: relates-to, to: osos/D-014}
   - {from: osos/D-032, type: relates-to, to: osos/D-023}
   - {from: osos/D-032, type: relates-to, to: osos/D-027}

@@ -1801,6 +1801,88 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Pages affected: [human knowledge tree](projects/human-knowledge-tree/human-knowledge-tree.md), [knowledge tree: education science and open science](projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md)
   - Supersedes or revisits: relates to [I-017](#i-017) (a tree of science through time) and [D-026](#d-026) (video length, the first such decision)
 
+(d-028)=
+### D-028 · Decision · proposed (2026-12-12)
+
+**Connections are shown around one thing: links both ways, a small picture, a preview; no picture of everything as a way in**
+
+`osos/D-028` · audience: feature · Every record and every topic shows what it is linked to in both directions, grouped by what the link means. A small picture shows the thing with what is one step around it. On a wide screen a link shows a short preview before it is opened. A picture of all records is not a door.
+
+- **Claim:** What makes a tool like Obsidian good for connecting ideas is the link read from both ends, the small picture around one note and the preview. Its picture of everything is the part its own users call decoration.
+- **Options:** a picture of all records as the way in; the Obsidian layout copied as it is (dots, hover, a side panel); links in both directions with a picture of one step, built for a phone and for a reader who did not write the records.
+- **Reasons** (sources as checked in the topic [linked notes and local graphs](projects/osos-ideas/research/linked-notes-and-local-graphs.yml), 2026-12-12):
+  - People have difficulty following paths in pictures of more than 50 to 100 dots (Yoghourdjian et al., 2020, https://arxiv.org/abs/2008.07944). OSOS has 604 records; two steps from a record reach 122 at the median.
+  - Users on Obsidian's forum call the picture of everything decorative and report crowding at two steps (https://forum.obsidian.md/t/whats-the-point-of-the-graph-view-how-are-you-using-it/71316).
+  - A phone cannot hover (https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover); content shown on hover has to meet WCAG 1.4.13.
+  - OSOS links have a type; grouped by meaning (Why, What came of it, Linked) they say more than a flat list of backlinks.
+  - Our own sketch: twelve labelled dots overlap in a picture 343 pixels wide, so the picture on a phone uses boxes in a column, not dots.
+- **Limits:** no source tested lay readers, Farsi or a phone. The picture is built and shown to the author before it is kept; if it adds nothing to the grouped rows it is dropped.
+- **How decided:** proposed by the design lead (claude-fable-5-2, AI) on 2026-12-12 after the author said that Obsidian's way of connecting ideas is good. Waits for the author. Design: `docs/DESIGN-2026-12-12-CONNECTIONS.md`, part A.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft; not confirmed by a person)
+- **Links:**
+  - Pages affected: the record page, the Explorer
+  - Supersedes or revisits: refines [D-023](#d-023) (the Explorer); rests on [D-027](#d-027); relates to [I-010](#i-010)
+
+(d-029)=
+### D-029 · Decision · proposed (2026-12-12)
+
+**People are reached through the work; the People screen changes shape as people join, and never ranks them**
+
+`osos/D-029` · audience: feature · With few people the People screen shows a card each. With many it becomes a search and groups by subject, loaded a part at a time. People are never put in order by a count, and no time of last visit is shown.
+
+- **Claim:** A card for every person cannot grow. No large platform that was checked shows everyone on one screen.
+- **Options:** keep the cards and add pages; a table sorted by activity, as forums do; groups by subject with a search, and the person named on every piece of work.
+- **Reasons** (sources as checked in the topic [showing many people](projects/osos-ideas/research/people-directories-at-scale.yml), 2026-12-12):
+  - GitHub shows the top 100 contributors and offers the same as a table; a Discourse forum pages its directory 50 at a time over 70,229 rows; Decidim documents profiles reached from a contribution and no list of everyone; Wikipedia's readers reach writers through page history.
+  - Ranking by a count and badges make taking part a race and show who is most active. People here may write under a pen name for their safety. This reason is ours (the principle of privacy and safety), not a research result.
+- **Limits:** OSOS has one person. The many-people shape can only be tried with made-up people on the preview; the made-up people never reach a public file.
+- **How decided:** proposed by the design lead (claude-fable-5-2, AI) on 2026-12-12 after the author said the People screen looks as if it cannot grow. Waits for the author. Design: `docs/DESIGN-2026-12-12-CONNECTIONS.md`, part B.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft; not confirmed by a person)
+- **Links:**
+  - Pages affected: the People screen, the profile
+  - Supersedes or revisits: rests on [D-027](#d-027); relates to [D-003](#d-003)
+
+(d-030)=
+### D-030 · Decision · proposed (2026-12-12)
+
+**The home page opens with the vision, then why, how, the ideas, and how to join**
+
+`osos/D-030` · audience: general · The first words on the home page are what OSOS is for. Then, each on about one phone screen: why it is needed, how OSOS works, the ideas as a picture to enter, and how to take part. The plain version is the page; each part has one door to the expert version.
+
+- **Claim:** A visitor should know what OSOS wants before she is told what science is. The vision is in the records but not on the home page.
+- **Options:** keep the page as it is, with a link to the vision; put the vision first and keep everything below it; put the vision first and move the lists (the technical record, the five readings, the paper) behind the doors that already hold them.
+- **Reasons:** the author asked that opening OSOS shows the vision, the why, the method and the ideas in a visual way, not as lists or documents; the home page was 3,871 pixels long on a phone on 2026-12-12 and its link to the vision sat about 1,000 pixels down; the lists it carries are already behind the Platform, Projects and Knowledge doors. No research was done for this decision.
+- **Limits:** the vision sentence is an AI draft of the author's meaning and has to be confirmed or rewritten by the author. The videos are AI drafts that no person has watched ([D-026](#d-026)).
+- **How decided:** proposed by the design lead (claude-fable-5-2, AI) on 2026-12-12 on the author's question whether the vision should be on the landing page. Waits for the author. Design: `docs/DESIGN-2026-12-12-CONNECTIONS.md`, part C.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft; not confirmed by a person)
+- **Links:**
+  - Pages affected: the landing page in English and Farsi
+  - Supersedes or revisits: refines [D-022](#d-022) (explain from the basics: the basics stay, one step later); relates to [I-030](#i-030)
+
+(d-031)=
+### D-031 · Decision · proposed (2026-12-12)
+
+**The knowledge tree is an outline first; a topic page shows its links like any record, with what to learn first**
+
+`osos/D-031` · audience: feature · Knowledge opens as an outline of subjects that can be seen as a whole, with what is written marked. A topic has one page: plain words first, then what it is part of, what is inside it, what to learn first, what it opens, and which projects and decisions use it. Ideas and knowledge share the same link rows, picture and preview; they do not share the overview.
+
+- **Claim:** The knowledge view fails because the reader cannot see where anything is written: on 2026-12-12 six of the nine first branches were empty and the written topics sat two to five steps from the trunk. A web of links in place of the outline would make this worse for beginners.
+- **Options:** keep one branch at a time; replace the tree with an Obsidian-like web; an outline for the overview and the shared connection parts on the topic page.
+- **Reasons** (sources as checked in the topic [a tree or a web](projects/osos-ideas/research/hierarchy-and-links-for-learners.yml), 2026-12-12):
+  - Learners new to a subject understood more and felt less lost with a tree-shaped map than with a web-shaped one; for those who knew the subject it made little difference (Amadieu et al., 2009, https://doi.org/10.1016/j.learninstruc.2009.02.005; one experiment, 24 adults).
+  - Knowledge is not a strict tree: 50 of 127 subjects here have more than one parent, and Wikipedia allows a category several parents. So the outline shows a subject under each parent.
+  - Prerequisite links tell what a learner is ready for next (knowledge space theory, read in a secondary description). This is the data behind [I-020](#i-020).
+- **Limits:** one small experiment carries the main reason. All five prerequisite links are AI proposals that no person has accepted.
+- **How decided:** proposed by the design lead (claude-fable-5-2, AI) on 2026-12-12 after the author said the knowledge tree does not work and asked whether it needs the same way of linking as ideas. Waits for the author. Design: `docs/DESIGN-2026-12-12-CONNECTIONS.md`, part K.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft; not confirmed by a person)
+- **Links:**
+  - Pages affected: the Knowledge view of the Explorer
+  - Supersedes or revisits: rests on [D-027](#d-027); relates to [I-017](#i-017) and [I-020](#i-020)
+
 (d-032)=
 ### D-032 · Decision · proposed (2026-12-12)
 
