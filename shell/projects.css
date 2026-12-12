@@ -75,3 +75,6 @@ body.pjfind{padding-bottom:24px}
   .plead>.pc-kind{grid-area:kind}.plead>h2{grid-area:title}.plead>.pl-steps{grid-area:steps}.plead>.pl-fig{grid-area:fig;align-self:center}
   .plead>.pl-data{grid-area:data}.plead>.pc-meta:not(.pl-by){grid-area:needs}.plead>.pl-btns{grid-area:btns}.plead>.pl-by{grid-area:by}
 }
+.prob .pgrid{grid-template-columns:1fr!important}
+.prob .pcard{padding:14px 16px}
+.prob .pgrid{padding:0!important;margin:0!important;list-style:none}

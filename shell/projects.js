@@ -10,11 +10,10 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* Simple / More detail: the same stored value as the story page (plain = Simple) */
-  var det = document.getElementById('pj-detail');
-  function setMore(on) { main.classList.toggle('more', on); if (det) { det.textContent = on ? det.getAttribute('data-simple') : det.getAttribute('data-more'); det.setAttribute('aria-pressed', on ? 'true' : 'false'); } }
+  function setMore(on) { var det = document.getElementById('pj-detail'); main.classList.toggle('more', on); if (det) { det.textContent = on ? det.getAttribute('data-simple') : det.getAttribute('data-more'); det.setAttribute('aria-pressed', on ? 'true' : 'false'); } }
   var stored = null; try { stored = localStorage.getItem('osos.explain'); } catch (e) {}
   setMore(stored === 'standard' || stored === 'expert');
-  if (det) det.addEventListener('click', function () { var on = !main.classList.contains('more'); setMore(on); try { localStorage.setItem('osos.explain', on ? 'standard' : 'plain'); } catch (e) {} });
+  document.addEventListener('click', function (e) { if (!(e.target.closest && e.target.closest('#pj-detail'))) return; var on = !main.classList.contains('more'); setMore(on); try { localStorage.setItem('osos.explain', on ? 'standard' : 'plain'); } catch (e) {} });
 
   /* switch and chips: fetch the page of that combination, swap the body, keep the query in the address */
   function pageUrl(g, n) { return base + (g === 'kind' && !n ? '' : 'view/' + g + '-' + (n || 'all') + '/'); }

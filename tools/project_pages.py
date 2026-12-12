@@ -270,7 +270,7 @@ def build_rows(dist=None):
         tp = sorted({a for t in topics for a in tops.get(t, ())})
         tp = [t for t in tp if t not in umbrella] or tp
         rows.append({"s": slug, "t": title, "u": url, "st": st, "p": parent, "d": last or "", "k": kind,
-                     "a": deliverables.record_title(first) if first else None, "ar": first, "m": meets, "tp": tp,
+                     "a": deliverables.record_title(first) if first else None, "ar": first, "m": meets, "ad": [a for a, _ in ans if a], "tp": tp,
                      "n": needs_of(st, items, bool((fm.get("consultation") or {}).get("open"))),
                      "ok": any(i["status"] == "approved" for i in items) or st == "Done",
                      "f": family_of(slug) if kind == "project" else None, "lead": bool((view.get(slug) or {}).get("lead")) and kind == "project",
@@ -294,7 +294,7 @@ def build_rows(dist=None):
         pg = os.path.join(ROOT, "site", p.get("page") or "")
         fm = deliverables.front_matter(pg)
         g_goal[slug] = p.get("summary") or ""
-        make(slug, p["title"], p.get("status"), fm, [], "/" + os.path.splitext(os.path.basename(p["page"]))[0] + "/",
+        make(slug, p["title"], p.get("status"), fm, [], "/en/" + os.path.splitext(os.path.basename(p["page"]))[0] + "/",
              None, p.get("about") or [], None, "proposal", True)
     for r in rows:
         r["y"] += " " + " ".join((ptitle.get(m) or "").lower() for m in r["m"])
@@ -421,7 +421,8 @@ def card_html(r, t, kids=(), kind_label=False, goals=None):
             names.append(E(n["t"] if n["k"] == "check" and n["t"][0].isdigit() and t is STR["en"] else (nm or n["t"])))
         h.append(f'<p class="pc-meta"><b>{E(t["needs"])}</b> {", ".join(dict.fromkeys(names))}</p>')
     if r["a"]:
-        h.append(f'<p class="pc-meta pdetail">{E(t["answers"])} {E(r["a"])}</p>')
+        pl = problem_link(r["ar"])
+        h.append(f'<p class="pc-meta pdetail">{E(t["answers"])} ' + (f'<a class="pc-ans" href="{E(pl)}">{E(r["a"])}</a>' if pl else E(r["a"])) + "</p>")
     else:
         h.append(f'<p class="pc-meta pdetail">{E(t["noprob"])}</p>')
     h.append(f'<p class="pc-meta pdetail">{money_line(r, t)}</p>')

@@ -146,7 +146,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%(title)s · OSOS</title>
 <meta name="description" content="%(desc)s">
-<link rel="stylesheet" href="/en/_app/shell.css"><link rel="stylesheet" href="/en/_app/problem.css">
+<link rel="stylesheet" href="/en/_app/shell.css"><link rel="stylesheet" href="/en/_app/problem.css"><link rel="stylesheet" href="/en/_app/pcards.css"><link rel="stylesheet" href="/en/_app/projects.css">
 <script>(function(){try{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
 </head>
 <body class="problempage">
@@ -180,7 +180,24 @@ def stage_strip(cur):
 KIND_WORD = {"view": "A view", "buildon": "Wants to build on this"}
 
 
-def page(d, projs, bugs):
+def answer_cards(d, rows):
+    """the same card as on the Projects page (project_pages.card_html) for the projects and proposals that answer this problem (ticket P4)"""
+    import project_pages as pp
+    mine = {x['slug'] for x in d.get('proposals') or []}
+    hit = [r for r in rows if ('problem/' + d['id']) in (r.get('ad') or []) or (r['k'] == 'proposal' and r['s'] in mine)]
+    hit = [r for r in hit if not r['p']]
+    if not hit:
+        return ''
+    kids = {}
+    for r in rows:
+        if r['p']:
+            kids.setdefault(r['p'], []).append(r)
+    t = pp.STR['en']
+    return ('<section class="card2 pcx" aria-labelledby="h-ans"><h2 id="h-ans">Projects that answer this</h2><ul class="pgrid">' +
+            ''.join(pp.card_html(r, t, sorted(kids.get(r['s'], []), key=lambda k: k['t'])) for r in hit) + '</ul></section>')
+
+
+def page(d, projs, bugs, rows=()):
     pid = d["id"]
     ms = messages(pid)
     metoo = sum(1 for m in ms if m["kind"] == "metoo")
@@ -210,6 +227,7 @@ def page(d, projs, bugs):
              '<p class="ainote">An owner and a date come first: this is the rule vTaiwan used (<a href="/en/case/taiwan-digital-democracy/">the Taiwan case</a>). Nobody has promised a date yet.</p></section>' % (
                  e(own["role"][0].upper() + own["role"][1:]), e(named), e(d["answer_by"]),
                  "".join("<li>%s</li>" % e(x) for x in d["outcomes"])))
+    o.append(answer_cards(d, rows))
     o.append('<section class="card2" aria-labelledby="h-props"><h2 id="h-props">Proposals that address it</h2>')
     for pr in d["proposals"]:
         g = projs[pr["slug"]]
@@ -279,6 +297,8 @@ def build(dist):
         sys.exit(1)
     projs, bugs = graph()
     ds = [d for _, d in problems()]
+    import project_pages as pp
+    rows = pp.build_rows(dist)[0]
     out = os.path.join(dist, "en/problems")
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
@@ -287,7 +307,7 @@ def build(dist):
     for d in ds:
         os.makedirs(os.path.join(out, d["id"]))
         with open(os.path.join(out, d["id"], "index.html"), "w", encoding="utf-8") as f:
-            f.write(page(d, projs, bugs))
+            f.write(page(d, projs, bugs, rows))
     counts = {}
     for d in ds:
         ms = messages(d["id"])
@@ -296,7 +316,7 @@ def build(dist):
     with open(os.path.join(out, "counts.json"), "w", encoding="utf-8") as f:
         json.dump(counts, f, ensure_ascii=False, indent=1)
     app = os.path.join(dist, "en/_app")
-    for fn in ("problem.js", "problem.css"):
+    for fn in ("problem.js", "problem.css", "pcards.css", "projects.css"):
         shutil.copy(os.path.join(ROOT, "shell", fn), os.path.join(app, fn))
     print("problems: built %d problem page(s) + index" % len(ds))
 

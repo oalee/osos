@@ -59,6 +59,13 @@ class T(unittest.TestCase):
         self.assertIn('<a href="/en/problems/x/">A problem</a>', html)
         self.assertIn("Problem not written yet", html)   # the gap shows
 
+    def test_problem_page_uses_the_same_card(self):
+        import problems
+        rows = [row(1, ad=["problem/x"], ar="problem/x", a="A problem"), row(2, ad=[]), row(3, k="proposal", s="prop", u="/en/prop/", f=None, mo=None)]
+        h = problems.answer_cards({"id": "x", "proposals": [{"slug": "prop"}]}, rows)
+        self.assertIn("Project 1", h); self.assertNotIn("Project 2", h); self.assertIn("/en/prop/", h)
+        self.assertIn('href="/en/problems/x/"', h)   # the card links back to the problem
+
     def test_farsi_mirrors(self):
         html = pp.index_page([row(1)], None, "kind", "", "fa", {})
         self.assertIn('<html lang="fa" dir="rtl">', html)
