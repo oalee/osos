@@ -2303,6 +2303,7 @@ Records about how the OSOS platform is built: editors, hosting, build tools and 
 - **Status history:**
   - 2026-12-09T13:26:32 decided
   - 2026-12-09 extended by [D-017](#d-017) (every project)
+  - 2026-12-12 the author: the history of the thesis writing and of the code will be added to the project's repository, so that researchers can see how the work was done. This replaces "the history before 2026-12-09 stays private until the paper is published". Before it goes public, the history is checked for personal names and emails in commit metadata, secrets, raw tweets, usernames and local paths (AI draft; not confirmed by a person)
 - **Links:**
   - Source: [author's instructions](/provenance/direction.md) (2026-12-09T13:26:32); [prompt 10-create-project-1-git-repository: Create project #1 Git repository](/provenance/prompts/10-create-project-1-git-repository.md); [process log](projects/osos/osos-process-log.md)
   - Implemented by: [commits mentioning D-006](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006); [c5a08ec](https://ososcience.duckdns.org/git/osos/osos/commit/c5a08ec)
