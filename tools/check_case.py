@@ -9,6 +9,8 @@ Rules, per case and per audience version (plain = the part's own text; standard 
     [135](finances:<project>) the ledger total
 - an optional "invite:" (a part, or its standard/expert version) is the sentence that invites a message; it shows only while the
   message box is open, is not counted in the word limits, may hold at most 40 words, and its numbers must be anchored too;
+- with a study/findings.yml beside the case (docs/DESIGN-2026-12-12-PROJECTS.md P6): a number linked to a paper paragraph must be at a paragraph
+  of a finding the part lists in `uses_findings`; an id that is not in findings.yml fails
 - no part's text starts with its title; forbidden word absent.
 case.fa.yml (Farsi): same parts as the English case, same links, the Latin-digit numbers anchored; no word limits.
 Usage: python3 tools/check_case.py [case.yml ...]   (no argument: every case)"""
@@ -50,7 +52,7 @@ def versions(p):
         if v: out.append((a, v.get('text', ''), v.get('findings', []) or []))
     return out
 
-def check_links(tag, text):
+def check_links(tag, text, allowed=None):
     stripped = LINK.sub(' ', text)
     for m in re.finditer(r'\S*\d\S*', stripped):
         tok = m.group(0).strip('.,;:()"\'')
@@ -59,6 +61,7 @@ def check_links(tag, text):
         nums = [n.rstrip('.,') for n in re.findall(r'\d[\d.,]*%?', label)]
         if url.startswith('#'):
             a = url[1:]
+            if allowed is not None and nums and a not in allowed: err(f"{tag}: number '{label}' links to paragraph {a}, which no finding the part lists (uses_findings) rests on")
             if not paras: err(f'{tag}: {PRINT} missing, cannot check paper anchor {a} (build the site first)'); continue
             if a not in paras: err(f"{tag}: anchor {a} not found in the paper"); continue
             for n in nums:
@@ -82,6 +85,12 @@ def check(path):
     fa = path.name == 'case.fa.yml'
     raw = path.read_text(encoding='utf8')
     data = yaml.safe_load(raw); parts = data['parts']
+    fnd = {f['id']: f for f in (yaml.safe_load((path.parent / 'study' / 'findings.yml').read_text(encoding='utf8')) if (path.parent / 'study' / 'findings.yml').exists() else None) or []}   # study/findings.yml (P6)
+    def allowed_of(p):
+        if not fnd or fa: return None   # no study folder: the old rule only; the Farsi case repeats the English links
+        for u in p.get('uses_findings') or []:
+            if u not in fnd: err(f"{name} part {p['id']}: uses_findings names {u}, which is not in study/findings.yml")
+        return {str(x) for u in p.get('uses_findings') or [] if u in fnd for x in [fnd[u].get('paper'), *(fnd[u].get('also_paper') or [])]}
     print(name)
     if not PARTS_MIN <= len(parts) <= PARTS_MAX: err(f'{name}: {len(parts)} parts, expected {PARTS_MIN} to {PARTS_MAX}')
     ids = [p['id'] for p in parts]
@@ -99,7 +108,7 @@ def check(path):
             if not fa and n > LIMIT[aud]: err(f"{tag}: {n} words, max {LIMIT[aud]}")
             norm = lambda x: re.sub(r'[^a-z0-9 ]', '', plain(x).lower()).strip()
             if not fa and norm(t).startswith(norm(p['title'])): err(f"{tag}: text starts with its title")
-            check_links(tag, ' '.join([t] + fl))
+            check_links(tag, ' '.join([t] + fl), allowed_of(p))
             for label in extra:
                 if re.search(r'(?<![A-Za-z])\d', label): err(f"{tag}: number in label '{label}' has no anchor")
             if aud == 'plain' or True: print(f"  {p['id']:8} {aud:8} {n:3} words")

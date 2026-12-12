@@ -51,7 +51,10 @@ def load(path):
         r = _yaml(p) or {}
         s["runs"][r.get("id") or os.path.basename(p)[:-4]] = r
     cl = os.path.join(d, "CHANGELOG.md")
-    s["changelog"] = open(cl, encoding="utf-8").read() if os.path.exists(cl) else ""
+    s["changelog"] = ""
+    if os.path.exists(cl):
+        with open(cl, encoding="utf-8") as f:
+            s["changelog"] = f.read()
     return s
 
 
@@ -145,7 +148,8 @@ def paragraphs(dist=None):
     p = os.environ.get("CHECK_PRINT") or os.path.join(dist, "en/print/index.html")
     out = {}
     if os.path.exists(p):
-        raw = open(p, encoding="utf-8").read()
+        with open(p, encoding="utf-8") as f:
+            raw = f.read()
         for m in re.finditer(r'<p[^>]*data-pn="([A\d]+\.\d+)"[^>]*>(.*?)</p>', raw, re.S):
             out[m.group(1)] = html.unescape(re.sub(r"<[^>]+>", "", m.group(2)))
     return out
@@ -176,7 +180,8 @@ def page_text(d, name):
     for base in (os.path.dirname(d), os.path.join(os.path.dirname(d), "paper")):
         p = os.path.join(base, name + ".md")
         if os.path.exists(p):
-            return open(p, encoding="utf-8").read()
+            with open(p, encoding="utf-8") as f:
+                return f.read()
     return None
 
 
@@ -393,7 +398,8 @@ def check(s, paras=None):
     for p in sorted(glob.glob(os.path.join(d, "**", "*"), recursive=True)):
         if not os.path.isfile(p):
             continue
-        txt = open(p, encoding="utf-8").read()
+        with open(p, encoding="utf-8") as fh:
+            txt = fh.read()
         rel = os.path.relpath(p, d)
         if "@" in txt:
             e(f"{rel}: contains @ (a handle or an address)")
