@@ -18,7 +18,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RELEASES = ("private", "public_totals", "public")
 CHECKS = ("unchecked", "accurate", "not_accurate")
 JOURNEY = ("done", "now", "next")
-FILES = ("journey.yml", "dataset.yml", "method.yml", "findings.yml", "paper.yml", "help.yml")
+CHECK_KINDS = ("context", "error", "possible-error", "proof-needed")
+FILES = ("journey.yml", "dataset.yml", "method.yml", "findings.yml", "paper.yml", "help.yml", "checks.yml")
 PERSIAN = re.compile("[؀-ۿ]")
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
@@ -364,6 +365,29 @@ def check(s, paras=None):
             e(f"help.yml {c.get('id')}: needs who, ask and source")
     for x in (s["paper"], s["help"]):
         author_check("paper.yml/help.yml", x)
+
+    # checks.yml (optional): what must be corrected or proven before the paper
+    ck = s.get("checks")
+    if ck:
+        author_check("checks.yml", ck)
+        seen = set()
+        for c in ck.get("checks") or []:
+            i = c.get("id")
+            if i in seen:
+                e(f"checks.yml {i}: duplicate id")
+            seen.add(i)
+            if c.get("kind") not in CHECK_KINDS:
+                e(f"checks.yml {i}: kind must be one of {CHECK_KINDS}")
+            if c.get("state") not in ("open", "settled"):
+                e(f"checks.yml {i}: state must be open or settled")
+            for k in ("text", "appears", "settle", "source"):
+                if not c.get(k):
+                    e(f"checks.yml {i}: needs {k}")
+            lt = c.get("latex") or {}
+            if not (lt.get("file") and lt.get("lines") and lt.get("commit")):
+                e(f"checks.yml {i}: latex needs file, lines and commit")
+            if "fixed_by" not in c:
+                e(f"checks.yml {i}: fixed_by must be there (empty until a commit fixes it)")
 
     # journey
     js = j.get("steps") or []

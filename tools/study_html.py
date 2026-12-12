@@ -296,6 +296,36 @@ def help_(s, ctx):
     return section("help", "How to help", f'<ul class="fgrid">{"".join(cards)}</ul>', lead=notice([s["help"]], "The asks are taken from the method page, the paper and the two proposals."))
 
 
+CHECK_KIND_WORDS = {"context": "Context, nothing to settle", "error": "Known wrong", "possible-error": "Suspected error", "proof-needed": "Needs proof"}
+
+
+def forge_link(ctx, lt):
+    """the thesis source place as a link to the forge file at that commit: /git/osos/wlf-propaganda/src/commit/<hash>/<file>#L<a>-L<b>"""
+    base = (ctx.get("src") or "/git/osos/wlf-propaganda").rstrip("/")
+    a, _, b = str(lt["lines"]).partition("-")
+    frag = f"#L{a}-L{b}" if b else f"#L{a}"
+    return f'<a href="{E(base)}/src/commit/{E(lt["commit"])}/{E(lt["file"])}{frag}">{E(lt["file"])}, lines {E(str(lt["lines"]))} (commit {E(lt["commit"])})</a>'
+
+
+def checks(s, ctx):
+    ck = s.get("checks")
+    if not ck or not ck.get("checks"):
+        return ""
+    cards = []
+    for c in ck["checks"]:
+        fixed = f'<p class="pc-meta">Fixed by commit {E(c["fixed_by"])}</p>' if c.get("fixed_by") else ""
+        cards.append(f'<li class="pcard" id="check-{E(c["id"])}"><h3 class="pc-t">{chip(CHECK_KIND_WORDS[c["kind"]])} {chip(c["state"].capitalize())}</h3>'
+                     f'<p class="pc-one">{E(c["text"])}</p>'
+                     f'<p class="pc-meta">Where it appears: {E(c["appears"])}</p>'
+                     f'<p class="pc-meta">What would settle it: {E(c["settle"])}</p>'
+                     f'<p class="pc-meta">Raised by: {E(c["source"])}</p>'
+                     f'<p class="pc-meta">Thesis source: {forge_link(ctx, c["latex"])}</p>{fixed}</li>')
+    co = ck.get("coming") or {}
+    coming = f'<h3 class="sub">{E(co["title"])}</h3><p class="pc-meta">{E(co["text"])}</p>' if co.get("title") else ""
+    return section("checks", "To correct or prove", f'<ul class="fgrid">{"".join(cards)}</ul>' + coming,
+                   lead=notice([ck], "What the author or the AI found that must be corrected, or proven, before the paper. Where the converted chapters and the LaTeX disagree, the LaTeX is the source."))
+
+
 def money(s, ctx):
     m = ctx.get("money")
     if not m:
@@ -328,7 +358,7 @@ def sources(e, s, ctx):
 def page(slug, e, all_, dist, s, ctx):
     secs = [("journey", "Journey", journey(s)), ("answer", "The answer so far", findings(slug, s, ctx)), ("dataset", "Dataset", dataset(s, ctx)),
             ("method", "Method", pipeline(s, ctx)), ("runs", "Runs", runs(s, ctx)), ("paper", "Paper", paper(s, ctx)),
-            ("explained", "Explained", explained(s, ctx)), ("help", "Help", help_(s, ctx)), ("money", "Money", money(s, ctx)),
+            ("explained", "Explained", explained(s, ctx)), ("help", "Help", help_(s, ctx)), ("checks", "To correct or prove", checks(s, ctx)), ("money", "Money", money(s, ctx)),
             ("sources", "Sources", sources(e, s, ctx))]
     secs = [x for x in secs if x[2]]
     b = [head(slug, e, s, ctx), nav([(i, t) for i, t, _ in secs])] + [x for _, _, x in secs]

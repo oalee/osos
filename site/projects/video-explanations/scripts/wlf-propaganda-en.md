@@ -35,9 +35,9 @@ built_from:
 - **Source:** wlf-explainer.md ("What happened online?").
 
 ## Scene 4: What we did
-- **Narration:** We looked at tweets that used three Persian phrases from the movement. Then we collected everything those users had tweeted. In the end: about 465 thousand people and about one billion tweets. A computer grouped people by the hashtags they used. We sorted the hashtags by the side they point to: the Islamic Republic, the Monarchy, or the MEK, an opposition group. Together these three groups were only about eight percent of the users. The rest were not placed in any group.
-- **On-screen:** 465 thousand users, one billion tweets
-- **Visual idea:** The user count, then four bars on one 0 to 100 percent scale: three small coloured bars and one long grey bar, the rest (92.2 percent).
+- **Narration:** We looked at tweets that used three Persian phrases from the movement. Then we collected everything those users had tweeted. In the end the collection held about 465 thousand people and about one billion tweets. Not all of those tweets were analysed. A computer grouped people by the hashtags they used. We sorted the hashtags by the side they point to: the Islamic Republic, the Monarchy, or the MEK, an opposition group. Together these three groups were only about eight percent of the users. The rest were not placed in any group.
+- **On-screen:** 465 thousand users, about one billion tweets collected (not all analysed)
+- **Visual idea:** The user count, with the words "collected, not all analysed", then four bars on one 0 to 100 percent scale: three small coloured bars and one long grey bar, the rest (92.2 percent).
 - **Source:** wlf-explainer.md ("What did the study look at, and how?" and "What did it find?"; the rest is 100 minus 4.1, 3.5 and 0.2).
 
 ## Scene 5: What we found
@@ -47,7 +47,7 @@ built_from:
 - **Source:** wlf-explainer.md ("What did it find?").
 
 ## Scene 6: Be careful, and what you can do
-- **Narration:** Be careful with these results. They come from one platform, one method, and data that stops in April 2023. Other studies of foreign trolls on Twitter found that few people saw them, and that views did not change. Experts still argue about how much propaganda changes minds. But short videos that explain the tricks have helped people spot them. So now you know a few: slogans, repetition, and us against them. Next time, ask: who wants me to feel this?
+- **Narration:** Be careful with these results. They come from one platform, one method, and data that stops in April 2023. People use hashtags for many reasons, so some are placed in the wrong group, and the study shows what happened, not what caused it. Other studies of foreign trolls on Twitter found that few people saw them, and that views did not change. Experts still argue about how much propaganda changes minds. But short videos that explain the tricks have helped people spot them. So now you know a few: slogans, repetition, and us against them. Next time, ask: who wants me to feel this?
 - **On-screen:** Ask: who wants me to feel this?
 - **Visual idea:** The question large and centred. Below it a small line: Read the full study at the link.
 - **Source:** wlf-explainer.md ("What are the limits?"); propaganda.yml (events bail2020, eady2023, roozenbeek2022; now.text).
