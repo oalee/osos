@@ -1,0 +1,163 @@
+# Topic file of the knowledge tree (format: site/projects/knowledge-tree-education-open-science/tree.yml, section "model").
+# Research for the Projects view and the WLF case study (docs/DESIGN-2026-12-12-PROJECTS.md section 2). `used_in_design` is an extra field: what the design took and rejected.
+# How sources were checked: each page was fetched on 2026-12-12 and read through a tool that returns a summary with short quotes,
+# not the raw page; `checked:` names the page. One exception: the AoIR guideline was downloaded as a PDF and the named passages were read as text.
+topic: documenting-sensitive-datasets
+title: 'Showing a dataset that cannot be published'
+from_project: osos
+field: open-science
+broader:
+- open-science
+- research-ethics
+grounds:
+- osos/D-033
+- osos/D-034
+summary: A dataset that must stay private can still be described in full, and other people can still work with it when their code is run for them and only checked totals come back.
+made_by: 'AI: claude-fable-5-2'
+date: '2026-12-12'
+review:
+  layman: ai_draft
+  expert: checked_against_sources_by_ai
+reviewed_by_person: null
+layman: 'Some research data cannot be given out. It may hold what real people wrote, and showing it could put them in danger.
+
+  This does not mean the data must be a secret box. The researcher can still say what is in it, how it was gathered, what is missing and what it should not be used for. A short page with these answers is called a datasheet or a dataset card.
+
+  Example: a hospital study. You may never see a patient''s file, but you can read how many patients there were, which years, and what was left out.
+
+  Other people can even run their own questions on such data. They send a program; it runs where the data is; a person checks the result; only totals come back, and very small totals are hidden, because a count of two or three can point at a person.
+
+  Quoting a person''s exact words is also a risk: anyone can paste the sentence into a search box and find who wrote it.
+
+  '
+expert: 'Documentation standards for datasets (datasheets, dataset cards) ask for motivation, composition, collection process and recommended
+
+  uses, independent of whether the data are released; FAIR principle A2 states that metadata stay accessible when the data are not. For
+
+  social-media research the AoIR guidelines scale the duty of protection with the vulnerability of subjects, name politically sensitive
+
+  research explicitly, and note that verbatim quotes can identify a person through a string search. The platform''s own terms restrict
+
+  redistribution of content to identifiers, with volume caps. A working model for analysis without release exists in health research
+
+  (OpenSAFELY): code is written outside, executed against the data by the service, and only output-checked aggregates leave, with counts
+
+  of seven or fewer redacted and the rest rounded. Only documentation pages and one guideline text were read, not evaluations of these practices.
+
+  '
+claims:
+- id: C1
+  statement: A datasheet accompanies a dataset and documents its motivation, composition, collection process and recommended uses, so that makers and users of the
+    data communicate better.
+  effect: None stated in what was read.
+  limits: A proposal, written for machine-learning datasets; the abstract reports no test of its effect.
+  sources:
+  - key: arxiv-org-abs-1803-09010
+    url: https://arxiv.org/abs/1803.09010
+    ref: 'Gebru, Morgenstern, Vecchione, Wortman Vaughan, Wallach, Daumé III and Crawford (2021). Datasheets for datasets. Communications of the ACM. https://arxiv.org/abs/1803.09010'
+    verdict: confirmed
+    checked: abstract on arXiv, 2026-12-12
+- id: C2
+  statement: On a large public hub the dataset card is the README file of the dataset's repository, shown as its main page; it carries licence, language and size as
+    structured fields and is the place to state potential biases and how the data should be used.
+  effect: None stated in what was read.
+  limits: The operator's own documentation; it says what a card may hold, not how often cards are complete.
+  sources:
+  - key: huggingface-co-docs-hub-datasets-cards
+    url: https://huggingface.co/docs/hub/datasets-cards
+    ref: 'Hugging Face (n.d.). Dataset cards. Hub documentation. https://huggingface.co/docs/hub/datasets-cards'
+    verdict: confirmed
+    checked: full page, 2026-12-12
+- id: C3
+  statement: The FAIR principles ask that metadata remain accessible even when the data are no longer available, and allow access to go through authentication and
+    authorisation where needed.
+  effect: None stated in what was read.
+  limits: Principles, not evidence.
+  sources:
+  - key: gofair-foundation-fair-principles
+    url: https://www.gofair.foundation/fair-principles/
+    ref: 'GO FAIR Foundation (n.d.). FAIR principles, A1.2 and A2. https://www.gofair.foundation/fair-principles/'
+    verdict: confirmed
+    checked: the two principles on the page, 2026-12-12
+- id: C4
+  statement: Internet research ethics guidelines hold that the more vulnerable the subjects, the greater the duty to protect them, and list politically sensitive
+    research among the cases that need specific care.
+  effect: None stated in what was read.
+  limits: A guideline approved by a scholarly association; it gives questions to ask, not rules.
+  sources:
+  - key: aoir-org-reports-ethics3-pdf
+    url: https://aoir.org/reports/ethics3.pdf
+    ref: 'franzke, Bechmann, Zimmer, Ess and the Association of Internet Researchers (2019). Internet Research: Ethical Guidelines 3.0, section 3.2.5. https://aoir.org/reports/ethics3.pdf'
+    verdict: confirmed
+    checked: sections 3.2.4 to 3.2.5 and the passages on de-identification in the full text, 2026-12-12
+- id: C5
+  statement: An exact quote can make its writer identifiable through a string search, and current techniques can only de-identify data, not perfectly anonymise them;
+    transformed quotes or composites are named as ways to lower the risk.
+  effect: None stated in what was read.
+  limits: The same guideline; it gives no measure of how often quotes are traced.
+  sources:
+  - key: aoir-org-reports-ethics3-pdf
+    url: https://aoir.org/reports/ethics3.pdf
+    ref: 'franzke, Bechmann, Zimmer, Ess and the Association of Internet Researchers (2019). Internet Research: Ethical Guidelines 3.0. https://aoir.org/reports/ethics3.pdf'
+    verdict: confirmed
+    checked: the passages on informed consent at the dissemination stage (with footnote 11) and on de-identification in the full text, 2026-12-12
+- id: C6
+  statement: The platform's developer policy restricts redistribution of its content to third parties to post and user identifiers, caps identifiers at 1,500,000 per
+    recipient in 30 days without written permission, and lets academic researchers share identifiers for non-commercial research only.
+  effect: None stated in what was read.
+  limits: The policy as published on the day it was read; it changes, and it governs data obtained through the interface, while this dataset was scraped. No legal
+    reading is offered here.
+  sources:
+  - key: docs-x-com-developer-terms-policy
+    url: https://docs.x.com/developer-terms/policy
+    ref: 'X Corp. (n.d.). Developer policy, section Content redistribution. https://docs.x.com/developer-terms/policy'
+    verdict: confirmed
+    checked: the section Content redistribution, 2026-12-12
+- id: C7
+  statement: In one running service for health records, researchers write analysis code away from the data, the service runs it, and researchers see only aggregated
+    outputs; outputs leave after output checkers review them.
+  effect: None stated in what was read.
+  limits: The operator's own documentation, for health records in England with paid staff as checkers.
+  sources:
+  - key: docs-opensafely-org-security-levels
+    url: https://docs.opensafely.org/security-levels/
+    ref: 'Bennett Institute for Applied Data Science (n.d.). OpenSAFELY documentation: Security levels. https://docs.opensafely.org/security-levels/'
+    verdict: confirmed
+    checked: full page, 2026-12-12
+- id: C8
+  statement: The same service requires counts of seven or fewer, and rates built on them, to be redacted, and the remaining counts to be rounded to the nearest five.
+  effect: None stated in what was read.
+  limits: A threshold chosen for clinical data; it is not a rule for political data, where the harm of being singled out differs.
+  sources:
+  - key: docs-opensafely-org-outputs-sdc
+    url: https://docs.opensafely.org/outputs/sdc/
+    ref: 'Bennett Institute for Applied Data Science (n.d.). OpenSAFELY documentation: Statistical disclosure control. https://docs.opensafely.org/outputs/sdc/'
+    verdict: confirmed
+    checked: full page, 2026-12-12
+limits:
+- Pages were read through a fetch tool that returns a summary with short quotes, not the raw page; wording details of a source may have been lost.
+- Documentation pages and one guideline were read. No study was read that tests whether datasheets or cards change how data are used.
+- No source is about Persian-language data or about data from a protest movement.
+- The disclosure threshold comes from health data. What a safe group size is for political affiliation was not found in any source read.
+disputes: []
+not_checked:
+- ref: 'Kaggle. Datasets documentation. https://www.kaggle.com/docs/datasets'
+  why: the page returned only its title to the fetch on 2026-12-12; nothing about its usability score or card sections could be read, so nothing rests on it
+- ref: 'Pushkarna, Zaldivar and Kjartansson (2022). Data cards: purposeful and transparent dataset documentation for responsible AI. https://doi.org/10.1145/3531146.3533231'
+  why: not fetched
+- ref: 'Williams, Burnap and Sloan (2017). Towards an ethical framework for publishing Twitter data in social research. Sociology. https://doi.org/10.1177/0038038517708140'
+  why: not fetched; it is the nearest study of what users expect when their posts are quoted
+used_in_design:
+  taken:
+  - 'A dataset card on the project page with the datasheet questions in plain words: why it was made, what is in it, how it was gathered, what is missing, what it
+    must not be used for (C1, C2).'
+  - The card is complete although the data are private; it says where the data are, who holds them and how a result can be asked for (C3).
+  - 'A row "Never published, and why" as part of the card, not a footnote (C4, C6).'
+  - Only group-level numbers that are already in the paper are shown; a minimum group size is written as a number in the release policy (C8).
+  - 'Code-to-data is shown as a planned step with its three parts: send code, it is run for you, a person checks what comes back (C7).'
+  - The twenty quoted posts in the paper's appendix are flagged to the author as a risk to decide on, because quotes can be searched (C5).
+  rejected:
+  - 'Publishing post identifiers for others to fetch again: the cap is three orders of magnitude below the size of the data, and a list of identifiers of people in
+    a protest movement is itself a risk (C4, C6).'
+  - 'A sample of raw posts "for illustration": the same risk as the appendix (C5).'
+  - 'Copying the health threshold of seven: the number must be chosen by the author for this data (C8, limits).'

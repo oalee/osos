@@ -1,0 +1,108 @@
+# Topic file of the knowledge tree (format: site/projects/knowledge-tree-education-open-science/tree.yml, section "model").
+# Research for docs/DESIGN-2026-12-12-CONNECTIONS.md, part K (2026-12-12). `used_in_design` is an extra field: what the design took and rejected.
+# Every page was fetched on 2026-12-12; nothing here is from memory.
+id: hierarchy-and-links-for-learners
+title: 'A tree or a web? How the shape of a map of knowledge affects beginners'
+from_project: osos-ideas
+field: educational-sciences
+broader:
+- educational-sciences
+- knowledge-graphs
+grounds:
+- osos/D-031
+- osos/I-020
+- osos/I-017
+summary: Beginners got lost more and understood less with a web-shaped map than with a tree-shaped one; real bodies of knowledge are not
+  strict trees; and what a learner is ready to learn next can be read from prerequisite links.
+made_by: 'AI: claude-fable-5-2'
+date: '2026-12-12'
+review:
+  layman: ai_draft
+  expert: checked_against_sources_by_ai
+reviewed_by_person: null
+layman: 'Imagine two maps of a museum. One shows the floors, the halls on each floor and the rooms in each hall. The other shows every room with lines to every room that has something in common with it.
+
+  In one small study, people who were new to a subject found their way better with the first kind of map and understood more. People who already knew the subject managed with both.
+
+  But knowledge does not fit one tree. Statistics belongs to mathematics and is used in psychology. A big encyclopedia lets a subject sit under several headings for this reason.
+
+  There is a third kind of link: what you need to know first. If a page says "learn this first", the site can tell you what you are ready for next.
+
+  So a good map of knowledge is a tree first, shows the other places a subject belongs, and marks what comes before what.
+
+  '
+expert: 'Amadieu et al. (2009) compared a hierarchical and a network concept map as the navigation of a hypertext with 24 adults: learners
+
+  with low prior knowledge gained more conceptual knowledge and felt less disoriented with the hierarchical map; for learners with high
+
+  prior knowledge the structure made no difference to disorientation or conceptual knowledge; both groups invested less mental effort in
+
+  processing the hierarchical map. Wikipedia''s category system is described by its own guideline as tree-like, with a category allowed
+
+  more than one parent. Knowledge space theory (Doignon and Falmagne 1985) models a domain as feasible states ordered by prerequisites;
+
+  the topics a learner can add next are the "outer fringe" of her state. GRADE rates certainty of evidence on four levels (high,
+
+  moderate, low, very low).
+
+  '
+claims:
+- id: C1
+  text: With a tree-shaped map as the way through a set of linked pages, learners who knew little about the subject gained more
+    conceptual knowledge and felt less lost than with a web-shaped map. For learners who knew the subject, the shape made no difference to
+    feeling lost or to conceptual knowledge. Both groups needed less mental effort to process the tree-shaped map.
+  effect: Directions as stated in the abstract; no effect size was read.
+  limits: One experiment with 24 adults; one subject; a desktop hypertext of 2009.
+  sources:
+  - ref: Amadieu, van Gog, Paas, Tricot and Mariné (2009). Effects of prior knowledge and concept-map structure on disorientation, cognitive load, and learning. Learning and Instruction 19(5). https://doi.org/10.1016/j.learninstruc.2009.02.005
+    verdict: confirmed
+    read: abstract in the repository of Erasmus University (https://repub.eur.nl/pub/15345), fetched 2026-12-12
+- id: C2
+  text: Wikipedia's categories form a tree-like hierarchy in which a category can have more than one parent, so it is not a strict tree.
+  effect: None; this is an editing guideline.
+  sources:
+  - ref: Wikipedia, Wikipedia:Categorization. https://en.wikipedia.org/wiki/Wikipedia:Categorization
+    verdict: confirmed
+    read: the first 100,000 characters of the guideline, fetched 2026-12-12
+- id: C3
+  text: A field of knowledge can be modelled as the sets of topics a person can know together, ordered by which topic must be learned
+    before which. The topics a learner is ready to learn next are called the outer fringe of what she knows. The tutoring system ALEKS is
+    built on this.
+  effect: None stated.
+  limits: A mathematical model and its use in a product, as an encyclopedia describes them. No evidence of learning gains was read.
+  sources:
+  - ref: Wikipedia, Knowledge space (describing Doignon and Falmagne 1985, Spaces for the assessment of knowledge, https://doi.org/10.1016/S0020-7373(85)80031-6). https://en.wikipedia.org/wiki/Knowledge_space
+    verdict: adjusted
+    read: 'secondary description: the encyclopedia article, fetched 2026-12-12; the 1985 paper was not read'
+    corrected: Worded only as far as the secondary description goes.
+- id: C4
+  text: GRADE, a system for rating how certain a body of evidence is, uses four levels (high, moderate, low, very low). Its working
+    group says more than 120 organisations use or endorse it.
+  effect: None stated.
+  limits: The count is the working group's own. The definitions of the four levels were not read; GRADE was made for health evidence.
+  sources:
+  - ref: GRADE Working Group. https://www.gradeworkinggroup.org/
+    verdict: confirmed
+    read: the home page, fetched 2026-12-12
+limits:
+- One small experiment carries the main claim (C1). It should be read as a direction, not as a settled result.
+- 'An earlier OSOS topic (browsing-connected-ideas, C4) reports a study in which a graph and a hierarchy helped in different ways in search; the two do not contradict each other, but neither tested a tree of knowledge with lay readers in Farsi.'
+- 'Our own numbers (2026-12-12, from api/graph-views.json and api/tree.json): 115 subjects and 19 written topics; 50 of 127 have more than one parent; the written topics sit two to five steps from the trunk; 5 prerequisite links, all proposed by an AI and none accepted by a person.'
+disputes: []
+not_checked:
+- ref: Guyatt et al. (2008). GRADE, an emerging consensus on rating quality of evidence and strength of recommendations. BMJ. https://doi.org/10.1136/bmj.39489.470347.AD
+  why: the journal page refused the fetch (403) and the index pages carried no abstract on 2026-12-12
+- ref: 'Conklin (1987). Hypertext: an introduction and survey. Computer. https://doi.org/10.1109/MC.1987.1663693'
+  why: only the Crossref record was seen; nothing was read
+- ref: Kalyuga, Ayres, Chandler and Sweller (2003). The expertise reversal effect. Educational Psychologist. https://doi.org/10.1207/S15326985EP3801_4
+  why: only the Crossref record was seen; nothing was read
+used_in_design:
+  taken:
+  - The plain way into knowledge is a hierarchy that can be seen as a whole and opened step by step; the web of cross-links is on the topic page (C1).
+  - A subject with several parents is shown under each, with "also under" on its page (C2).
+  - Prerequisite links become "Learn first" and "You are ready for" on a topic, and a reading path in order (C3).
+  - Certainty is shown in a few named words on every card, taken from what was checked, not as a number (C4, in spirit).
+  rejected:
+  - 'An Obsidian-like web as the first screen of the tree: it is the shape on which beginners felt lost (C1).'
+  - 'One branch at a time with no overview: the reader cannot see where anything is written.'
+  - 'GRADE labels as such: they are defined for health evidence and need a trained rater; we show what was done (read in full, abstract only, checked by a person), which is true and needs no rater.'

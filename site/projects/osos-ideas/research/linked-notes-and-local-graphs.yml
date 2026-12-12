@@ -1,0 +1,180 @@
+# Topic file of the knowledge tree (format: site/projects/knowledge-tree-education-open-science/tree.yml, section "model").
+# Research for docs/DESIGN-2026-12-12-CONNECTIONS.md (2026-12-12). `used_in_design` is an extra field: what the design took and rejected.
+# Every page was fetched on 2026-12-12 and the passages were extracted from the fetched page by a tool; nothing here is from memory.
+id: linked-notes-and-local-graphs
+title: 'Linked notes: what Obsidian does for connecting ideas, and where it stops working'
+from_project: osos-ideas
+field: design
+broader:
+- design
+- knowledge-graphs
+grounds:
+- osos/D-028
+- osos/I-010
+summary: Links read in both directions, a small picture around one note and a preview on hover help a writer connect ideas; the picture
+  of everything turns into a tangle as notes grow, and hover does not exist on a phone.
+made_by: 'AI: claude-fable-5-2'
+date: '2026-12-12'
+review:
+  layman: ai_draft
+  expert: checked_against_sources_by_ai
+reviewed_by_person: null
+layman: 'Obsidian is a program for keeping notes. People like it because notes are joined to each other.
+
+  When you open a note, it shows which other notes point to it. It can draw a small picture of that note with the notes around it.
+
+  When you rest the mouse on a link, a small window shows what is behind it, so you need not leave the page.
+
+  It can also draw every note you have in one picture. That looks nice with fifty notes. With thousands it is a ball of wool: people who use it say they look at it and then close it.
+
+  Think of a city map. A map of your own street helps you find the baker. A map of the whole country does not.
+
+  Two more things matter for a public website. A phone has no mouse, so the small window does not appear. And a visitor did not write the notes, so a picture of all of them reminds her of nothing.
+
+  '
+expert: 'Obsidian''s connection features are four core plugins: Backlinks (linked and unlinked mentions, optionally shown at the foot of the
+
+  note), Graph view (global, and local around the active note with a depth slider, filters, colour groups and a time-lapse), Page preview
+
+  (on hover) and Canvas (free placement of cards with labelled lines, stored as JSON Canvas). Its own forum carries repeated reports that the
+
+  global graph is decorative and that the local graph crowds at depth 2; a team member puts the practical limit of the graph at about
+
+  25,000 files. A controlled study found that people have difficulty following paths in node-link diagrams above 50 nodes at high
+
+  density and above 100 at low density. Wikipedia''s hover previews were kept after A/B tests with a disable rate near 0.01 percent;
+
+  hover is not available as a primary input on most phones, and WCAG 2.2 sets three conditions for content shown on hover or focus.
+
+  '
+claims:
+- id: C1
+  text: Obsidian shows links in both directions. For the open note it lists the notes that link to it (linked mentions) and the places
+    where its name occurs without a link (unlinked mentions), in a side tab or at the foot of the note.
+  effect: None stated; this is product documentation.
+  limits: Describes what the product does, not whether it helps.
+  sources:
+  - ref: Obsidian Help, Backlinks. https://obsidian.md/help/plugins/backlinks
+    verdict: confirmed
+    read: the help page, fetched 2026-12-12
+- id: C2
+  text: Obsidian has a graph of all notes and a local graph of the notes connected to the open note. The local graph has a depth slider;
+    each level adds the notes connected to those of the level before. Both can be filtered by search, tags, attachments and orphans, and
+    coloured by groups.
+  effect: None stated; this is product documentation.
+  limits: Describes what the product does, not whether it helps.
+  sources:
+  - ref: Obsidian Help, Graph view. https://obsidian.md/help/plugins/graph
+    verdict: confirmed
+    read: the help page, fetched 2026-12-12
+- id: C3
+  text: Obsidian shows the content of a linked note when the pointer rests on the link. The help page says nothing about touch or phones.
+  effect: None stated; this is product documentation.
+  sources:
+  - ref: Obsidian Help, Page preview. https://obsidian.md/help/plugins/page-preview
+    verdict: confirmed
+    read: the help page, fetched 2026-12-12
+- id: C4
+  text: Canvas is a free surface where the writer places notes, text cards, media and web pages by hand, joins them with labelled, coloured
+    lines and groups them. It is saved in an open format, JSON Canvas.
+  effect: None stated; this is product documentation.
+  sources:
+  - ref: Obsidian Help, Canvas. https://obsidian.md/help/plugins/canvas
+    verdict: confirmed
+    read: the help page, fetched 2026-12-12
+- id: C5
+  text: Users on Obsidian's own forum repeatedly call the graph of all notes decorative. Some find the local graph useful now and then; one
+    reports that it is already crowded at depth 2, and that the global picture cannot be read because positions change on every load.
+  effect: None; these are opinions of a few forum users.
+  limits: A forum thread (2023 to 2024), self-selected posters, no measurement. It shows that the complaint exists, not how common it is.
+  sources:
+  - ref: Obsidian Forum, "What's the point of the graph view? (How are you using it?)", 2023 to 2024. https://forum.obsidian.md/t/whats-the-point-of-the-graph-view-how-are-you-using-it/71316
+    verdict: confirmed
+    read: the thread, fetched 2026-12-12; six posts were extracted with their dates
+- id: C6
+  text: The graph view slows down as notes grow. A user with 130,000 notes reported that the global graph froze and the local graph froze
+    at depth 1; an Obsidian team member answered that this is a current limitation and that more than about 25,000 files is not practical.
+  effect: None stated.
+  limits: One report and one answer (September and October 2025). This is about speed, not about whether a reader can understand the picture.
+  sources:
+  - ref: Obsidian Forum, "Obsidian Graph view doesnt work for a large Vault", 2025. https://forum.obsidian.md/t/obsidian-graph-view-doesnt-work-for-a-large-vault/106287
+    verdict: confirmed
+    read: the thread, fetched 2026-12-12
+- id: C7
+  text: In an experiment with graphs of 25 to 175 nodes, people had significant difficulty finding the shortest path in dense node-link
+    diagrams with more than 50 nodes and in sparse ones with more than 100.
+  effect: The thresholds as stated in the abstract; no effect size was read.
+  limits: One task (shortest path), abstract graphs, a desktop screen. Not ideas, not lay readers, not a phone.
+  sources:
+  - ref: 'Yoghourdjian, Yang, Dwyer, Lawrence, Wybrow and Marriott (2020). Scalability of network visualisation from a cognitive load perspective. IEEE TVCG (InfoVis 2020). https://arxiv.org/abs/2008.07944'
+    verdict: confirmed
+    read: abstract on arXiv, fetched 2026-12-12
+- id: C8
+  text: Wikipedia shows a short preview of an article when the pointer rests on a link. In tests on the English and German Wikipedias in
+    2017 and 2018 about 0.01 percent of readers switched it off; page views fell while readers interacted with more distinct pages. A
+    tap preview in the Android app raised the links clicked per page by 20 percent.
+  effect: Disable rate about 0.01 percent; 20 percent more links clicked per page in the Android app.
+  limits: Figures reported by the team that built the feature, on its own project page. The page describes no preview for the mobile website.
+  sources:
+  - ref: MediaWiki, Page Previews. https://www.mediawiki.org/wiki/Page_Previews
+    verdict: confirmed
+    read: the project page, fetched 2026-12-12
+- id: C9
+  text: On many phones the main way of pointing cannot hover, or only through an inconvenient long press. A feature that exists only on
+    hover does not exist for those readers.
+  effect: None; this is a definition in a web standard reference.
+  sources:
+  - ref: MDN Web Docs, the hover media feature. https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover
+    verdict: confirmed
+    read: the first 100,000 characters of the page, fetched 2026-12-12
+- id: C10
+  text: Content that appears on hover or keyboard focus must be dismissible without moving the pointer, must stay while the pointer is
+    over it, and must stay until the reader dismisses it or moves away (WCAG 2.2, criterion 1.4.13, level AA).
+  effect: None; this is a standard.
+  sources:
+  - ref: W3C, Understanding Success Criterion 1.4.13, Content on Hover or Focus. https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html
+    verdict: confirmed
+    read: the page, fetched 2026-12-12
+- id: C11
+  text: Wikipedia has had a list of the pages that link to a page since long before these tools ("What links here"). It is in the Tools
+    menu, shows 50 at a time sorted by page creation, and does not find places where the name occurs without a link.
+  effect: None stated.
+  limits: Describes the feature, not how many readers use it.
+  sources:
+  - ref: Wikipedia, Help:What links here. https://en.wikipedia.org/wiki/Help:What_links_here
+    verdict: confirmed
+    read: the help page, fetched 2026-12-12
+limits:
+- Product pages say what a tool does, not that it helps. No study of Obsidian with readers was found or read.
+- The forum evidence is a handful of posts. The one experiment (C7) used abstract graphs and one task.
+- Nothing here was tested in Farsi or with a right-to-left layout.
+- 'Our own numbers (the record graph on 2026-12-12: 604 records, 2,204 links; a record has 5 links at the median and 14 at the ninth decile; two steps
+  from a record reach 122 records at the median) are counted from api/graph-views.json, not from a source.'
+- 'Our own sketch (dev/prototypes/connections/, shots in dev/shots/2026-12-12/connections/): twelve labelled dots in a 343 pixel wide picture overlap. This is one
+  sketch, not a test with readers.'
+disputes:
+- text: Whether the picture of all notes is useful. Some forum users defend it for finding clusters and orphans; others call it decoration.
+  sources:
+  - ref: Obsidian Forum, "What's the point of the graph view? (How are you using it?)". https://forum.obsidian.md/t/whats-the-point-of-the-graph-view-how-are-you-using-it/71316
+    verdict: confirmed
+    read: the thread, fetched 2026-12-12
+not_checked:
+- ref: Obsidian Help, Use the mobile app. https://obsidian.md/help/mobile
+  why: fetched 2026-12-12; it says nothing about the graph, previews or backlinks on a phone, so no claim rests on it
+- ref: Obsidian Help, Customize your site (Publish). https://obsidian.md/help/publish/customize
+  why: fetched 2026-12-12; it confirms only that the graph and the table of contents can be switched off on a published site; hover preview and backlinks are not described there
+- ref: 'Yoghourdjian et al. (2018). Exploring the limits of complexity: a survey of empirical studies on graph visualisation. Visual Informatics. https://doi.org/10.1016/j.visinf.2018.12.006'
+  why: only a search summary was seen; nothing was read
+used_in_design:
+  taken:
+  - Links are read in both directions on every record and every topic, grouped by what they mean (C1, C11). OSOS links have a type; Obsidian's have none, so our groups say more than its flat list.
+  - A picture of one thing and what is around it, one step deep (C2, C5, C7). On a wide screen as boxes with words around the centre; on a phone as a spine above and below the centre.
+  - A preview on hover and on keyboard focus, built to WCAG 1.4.13 (C8, C10).
+  - Places where a title occurs without a link become suggestions for the people who keep the records, not for readers (C1).
+  rejected:
+  - 'A picture of everything as a way in: past 50 to 100 dots people cannot follow paths (C7), its own users call it decoration (C5), and a visitor did not write the notes.'
+  - 'Depth 2 by default: two steps from a record reach 122 records at the median in our graph, and users report crowding at depth 2 (C5).'
+  - 'Dots with labels on a phone: twelve labels overlap at 343 pixels in our sketch.'
+  - 'Preview on a phone by long press or by a first tap: hover does not exist there (C9) and a first tap that only previews adds a tap to every step.'
+  - 'A free canvas (C4): it is a writing surface arranged by hand by one author; OSOS has no second author yet. JSON Canvas stays a possible export.'
+  - 'A force layout that moves on every load (C5): positions are computed from the link types, so a thing stays where it was.'

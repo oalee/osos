@@ -1,0 +1,193 @@
+# Topic file of the knowledge tree (format: site/projects/knowledge-tree-education-open-science/tree.yml, section "model").
+# Research for the Projects view and the WLF case study (docs/DESIGN-2026-12-12-PROJECTS.md sections 2 and 6). `used_in_design` is an extra field.
+# How sources were checked: each page was fetched on 2026-12-12 and read through a tool that returns a summary with short quotes,
+# not the raw page; `checked:` names the page. One exception: the AoIR guideline was downloaded as a PDF and the named passages were read as text.
+topic: versioned-research-artifacts
+title: 'Keeping the versions, runs and outputs of a research project'
+from_project: osos
+field: open-science
+broader:
+- open-science
+- replication
+grounds:
+- osos/D-032
+- osos/D-033
+- osos/D-034
+summary: A result can be trusted and redone when the code, the environment and the outputs that produced it are kept together, versioned, and later frozen under a permanent identifier.
+made_by: 'AI: claude-fable-5-2'
+date: '2026-12-12'
+review:
+  layman: ai_draft
+  expert: checked_against_sources_by_ai
+reviewed_by_person: null
+layman: 'A research result is the end of a chain: data, then a program, then tables and pictures, then a sentence in a paper.
+
+  If the program changes, the sentence may no longer be true. So careful projects keep the whole chain in one folder: the data or its description, the code, a note of which software versions were used, and the outputs.
+
+  Example: a recipe. "The cake was good" only helps if you also keep the recipe, the oven setting and the date you baked it. Change the recipe, and you must bake and taste again.
+
+  Each time the work reaches a stable point, a copy is frozen and gets a permanent address, so that others can point at exactly that copy years later.
+
+  A code website alone is not such a frozen copy, because its owner can change or delete it.
+
+  '
+expert: 'The Turing Way defines a research compendium as the collection of all digital parts of a project, with data, methods and output
+
+  separated and the computational environment specified, and distinguishes reproducible (same data, same analysis) from replicable and
+
+  robust results. For large files it lists Git LFS (centralised), git-annex, DataLad and DVC and warns that each raises the entry cost
+
+  for newcomers. A forge release attaches files and notes to a Git tag. An archive such as Zenodo freezes files per version, gives each
+
+  version a DOI and the series a concept DOI, and keeps metadata public when files are restricted. Artifact badges separate "available"
+
+  (in an archival repository with an identifier; a forge alone does not count) from "functional" and "reusable". A general project
+
+  platform with nested components, OSF Projects, is being wound down by its operator, which argues for plain files in Git over a
+
+  platform-specific structure. Documentation was read, not studies of effect.
+
+  '
+claims:
+- id: C1
+  statement: A research compendium is the collection of all digital parts of a research project, including data, code and texts; its files follow a conventional folder
+    structure, data, methods and output are kept apart, and the computational environment is specified.
+  effect: None stated in what was read.
+  limits: A community handbook; it gives a recommended layout, not a test of it.
+  sources:
+  - key: book-the-turing-way-org-reproducible-research-co
+    url: https://book.the-turing-way.org/reproducible-research/compendia
+    ref: 'The Turing Way Community (n.d.). Research compendia. The Turing Way handbook. https://book.the-turing-way.org/reproducible-research/compendia'
+    verdict: confirmed
+    checked: full page, 2026-12-12
+- id: C2
+  statement: A result is reproducible when the same analysis on the same data gives the same answer, replicable when the same analysis on different data gives
+    qualitatively similar answers, and robust when different analyses of the same data answer the question the same way.
+  effect: None stated in what was read.
+  limits: One handbook's definitions; other bodies use the words reproducible and replicable the other way round (see disputes).
+  sources:
+  - key: book-the-turing-way-org-reproducible-research-ov
+    url: https://book.the-turing-way.org/reproducible-research/overview/overview-definitions
+    ref: 'The Turing Way Community (n.d.). Definitions. The Turing Way handbook. https://book.the-turing-way.org/reproducible-research/overview/overview-definitions'
+    verdict: confirmed
+    checked: full page, 2026-12-12
+- id: C3
+  statement: Several tools version large files beside Git (Git LFS, git-annex, DataLad, DVC); Git LFS depends on one central server, and all of them make a
+    repository harder to use for newcomers.
+  effect: None stated in what was read.
+  limits: The handbook compares the tools in prose and names no preferred one.
+  sources:
+  - key: book-the-turing-way-org-reproducible-research-vc
+    url: https://book.the-turing-way.org/reproducible-research/vcs/vcs-data
+    ref: 'The Turing Way Community (n.d.). Version control for data. The Turing Way handbook. https://book.the-turing-way.org/reproducible-research/vcs/vcs-data'
+    verdict: confirmed
+    checked: full page, 2026-12-12
+- id: C4
+  statement: On the forge OSOS runs, a release is a Git tag with release notes and attached files; the attached files are not part of Git and are kept in the
+    server's own storage.
+  effect: None stated in what was read.
+  limits: The page names no size limit for attached files; the limit is a setting of each server and was not looked up for ours.
+  sources:
+  - key: forgejo-org-docs-latest-user-repository-releases
+    url: https://forgejo.org/docs/latest/user/repository/releases/
+    ref: 'Forgejo (n.d.). Tags and releases. User guide. https://forgejo.org/docs/latest/user/repository/releases/'
+    verdict: confirmed
+    checked: full page, 2026-12-12
+  - key: forgejo-org-docs-latest-admin-setup-storage
+    url: https://forgejo.org/docs/latest/admin/setup/storage/
+    ref: 'Forgejo (n.d.). Storage settings. Administrator guide. https://forgejo.org/docs/latest/admin/setup/storage/'
+    verdict: confirmed
+    checked: full page, 2026-12-12
+- id: C5
+  statement: In the Zenodo archive the files of a published record cannot be changed; a change of files is a new version with its own DOI, a concept DOI stands for all
+    versions, the metadata of every record are public, and access to the files can be restricted.
+  effect: None stated in what was read.
+  limits: The operator's own help pages.
+  sources:
+  - key: help-zenodo-org-docs-deposit-about-records
+    url: https://help.zenodo.org/docs/deposit/about-records/
+    ref: 'Zenodo (n.d.). About records. Help. https://help.zenodo.org/docs/deposit/about-records/'
+    verdict: confirmed
+    checked: full page, 2026-12-12
+  - key: zenodo-org-help-versioning
+    url: https://zenodo.org/help/versioning
+    ref: 'Zenodo (n.d.). DOI versioning. Help. https://zenodo.org/help/versioning'
+    verdict: confirmed
+    checked: full page, 2026-12-12
+- id: C6
+  statement: The automatic route from a code host to that archive (a new DOI at every release) is offered for public repositories on GitHub.
+  effect: None stated in what was read.
+  limits: GitHub's documentation; it says nothing about other forges, so for a self-hosted forge the upload is by hand or through a mirror.
+  sources:
+  - key: docs-github-com-en-repositories-archiving-a-gith
+    url: https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content
+    ref: 'GitHub (n.d.). Referencing and citing content. GitHub Docs. https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content'
+    verdict: confirmed
+    checked: full page, 2026-12-12
+- id: C7
+  statement: Artifact badges of a computing society keep three things apart; "available" means the artifacts are in a publicly accessible archival repository with a
+    DOI or link and a unique identifier, "functional" means documented, consistent, complete and exercisable, "reusable" adds careful documentation and structure;
+    a code-hosting site alone is not treated as archival by the conference page read.
+  effect: None stated in what was read.
+  sources:
+  - key: conf-researchr-org-track-icse-2025-icse-2025-art
+    url: https://conf.researchr.org/track/icse-2025/icse-2025-artifact-evaluation
+    ref: 'ICSE 2025 Artifact Evaluation track, quoting ACM Artifact Review and Badging version 1.1. https://conf.researchr.org/track/icse-2025/icse-2025-artifact-evaluation'
+    verdict: adjusted
+    checked: 'secondary description: the conference call, first 100,000 characters, 2026-12-12; the ACM policy page itself refused the fetch (HTTP 403)'
+    corrected: Worded as the conference call states the badges; the ACM policy text was not read, so the wording may differ from it.
+- id: C8
+  statement: A general research-project platform lets a project hold nested components, each with its own contributors, files, add-ons and privacy setting.
+  effect: None stated in what was read.
+  limits: The operator's help page, first part only.
+  sources:
+  - key: help-osf-io-article-253-create-components
+    url: https://help.osf.io/article/253-create-components
+    ref: 'Center for Open Science (n.d.). Create components. OSF support. https://help.osf.io/article/253-create-components'
+    verdict: confirmed
+    checked: first 100,000 characters of the page, 2026-12-12
+- id: C9
+  statement: A university library reports that the operator of that platform announced on 11 August 2026 that it will stop supporting projects; no new projects or
+    components after 16 November 2026, and all projects read-only after 19 February 2027, with links and DOIs kept.
+  effect: None stated in what was read.
+  sources:
+  - key: libraries-mit-edu-data-management-store-osf
+    url: https://libraries.mit.edu/data-management/store/osf/
+    ref: 'MIT Libraries (2026). Open Science Framework (OSF). Data management. https://libraries.mit.edu/data-management/store/osf/'
+    verdict: adjusted
+    checked: 'secondary description: the library page, 2026-12-12; the operator''s own announcement was not read'
+    corrected: Stated as a library's report, with its dates; not confirmed at the source.
+limits:
+- Pages were read through a fetch tool that returns a summary with short quotes, not the raw page; wording details of a source may have been lost.
+- Help pages and a handbook were read, not studies of whether these practices lead to results that are redone more often.
+- Nothing read tells how to give a DOI to a repository on a self-hosted forge other than uploading a copy.
+- No source covers a pipeline whose input data can never be shared; the nearest practice is in the topic documenting-sensitive-datasets.
+disputes:
+- text: The words reproducible and replicable are used in opposite senses by different bodies; a search result states that the computing society swapped its two
+    definitions in 2020 to match a standards body.
+  sources:
+  - key: acm-org-publications-badging-terms
+    url: https://www.acm.org/publications/badging-terms
+    ref: 'Association for Computing Machinery (2020). New changes to badging terminology. https://www.acm.org/publications/badging-terms'
+    verdict: cannot_be_checked
+    checked: search-result summary only, 2026-12-12; the page was not read
+not_checked:
+- ref: 'Association for Computing Machinery (2020). Artifact review and badging, version 1.1. https://www.acm.org/publications/policies/artifact-review-and-badging-current'
+  why: HTTP 403 on three addresses of the publisher on 2026-12-12; claim C7 rests on a conference page that quotes it
+- ref: 'Software Heritage. Save and reference research software. https://www.softwareheritage.org/save-and-reference-research-software/'
+  why: the fetch failed on a certificate error; whether its "save code now" accepts our forge is not known
+- ref: 'Kaggle. Datasets documentation. https://www.kaggle.com/docs/datasets'
+  why: the page returned only its title
+used_in_design:
+  taken:
+  - 'The project repository is the compendium: paper, method, code, environment file, outputs and run notes in fixed folders (C1).'
+  - 'Every run writes a small note: date, method version, code commit, environment, what it produced. A finding names the run it came from (C1, C2).'
+  - 'Small public outputs live in Git; bigger ones are attached to a release of the run. No large-file tool now (C3, C4).'
+  - 'A frozen copy with a DOI is made at paper submission, by hand, not at every change (C5, C6).'
+  - 'The page uses plain words for the three states and claims none of them early: "public", "runs for someone else", "redone by someone else" (C2, C7).'
+  - 'Sub-projects are shown inside their parent, each still a project of its own with its own repository (C8).'
+  - 'Plain files in our own Git, because a hosted project platform can be switched off (C9).'
+  rejected:
+  - 'Git LFS or DataLad now: one more thing to install and to back up, for outputs that are small tables and figures (C3).'
+  - 'A DOI for every run: a new permanent record per run would freeze drafts that the author says will change (C5).'
+  - 'Showing badge pictures: a badge is given by reviewers, not taken by the author (C7).'

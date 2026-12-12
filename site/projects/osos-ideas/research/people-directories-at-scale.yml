@@ -1,0 +1,121 @@
+# Topic file of the knowledge tree (format: site/projects/knowledge-tree-education-open-science/tree.yml, section "model").
+# Research for docs/DESIGN-2026-12-12-CONNECTIONS.md (2026-12-12). `used_in_design` is an extra field: what the design took and rejected.
+# Every page was fetched on 2026-12-12; nothing here is from memory.
+id: people-directories-at-scale
+title: 'Showing many people: how large platforms list contributors'
+from_project: osos-ideas
+field: design
+broader:
+- design
+- participation
+grounds:
+- osos/D-029
+summary: No large platform that was checked shows all its people as one wall of cards; they cut the list off, page it, sort it by a
+  count, or have no list and let readers reach a person through the work.
+made_by: 'AI: claude-fable-5-2'
+date: '2026-12-12'
+review:
+  layman: ai_draft
+  expert: checked_against_sources_by_ai
+reviewed_by_person: null
+layman: 'A village can hang a photo of every member on one wall. A city cannot.
+
+  Big websites solve this in different ways. A code site shows only the hundred people who did most. A forum shows fifty at a time and puts those with the most likes on top. An encyclopedia with millions of writers has no wall at all: under every article you can see who wrote it, and from there you reach the writer.
+
+  The last way fits a place where the work matters more than the person: you meet people through what they made.
+
+  Putting people in order by a number has a price. It turns taking part into a race, and it tells a watcher who is most active.
+
+  '
+expert: 'GitHub''s contributor graph shows the top 100 contributors by commits and offers the same data as a table. Discourse''s user
+
+  directory is a paged table (50 rows a page) with a period filter, sorted by default by likes received, recomputed about daily; on the
+
+  project''s own forum it held 70,229 rows on 2026-12-12. Decidim documents a public profile per participant (activity, follows, followers,
+
+  optional badges) reached from the participant''s name on a contribution, and no directory. English Wikipedia has about 55.9 million
+
+  accounts of which about 250,000 were active; readers reach contributors through page history and page statistics. Polis sorts
+
+  participants into opinion groups by an algorithm and shows the groups, not a list of people.
+
+  '
+claims:
+- id: C1
+  text: GitHub shows the top 100 contributors of a repository, counted by commits without merge and empty commits, and offers the picture
+    as a table and as a download.
+  effect: None stated; this is product documentation.
+  sources:
+  - ref: GitHub Docs, Viewing a project's contributors. https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-a-projects-contributors
+    verdict: confirmed
+    read: the documentation page, fetched 2026-12-12
+- id: C2
+  text: The Discourse user directory is a table loaded 50 rows at a time with a period filter and columns for likes received and given,
+    topics, posts, topics entered, posts read, days visited and solutions. On the Discourse project's own forum it held 70,229 rows on
+    2026-12-12 and had last been recomputed that night.
+  effect: None stated.
+  limits: Read from the public data of one forum, not from documentation; the documentation pages refused an automatic fetch. That the default order is by likes received is how the first page came back for the requested order, not a documented default.
+  sources:
+  - ref: Discourse Meta, public directory data. https://meta.discourse.org/directory_items.json?period=weekly&order=likes_received
+    verdict: adjusted
+    read: the JSON answer, fetched 2026-12-12 (fields of a row, rows per page, total rows, last update)
+    corrected: Worded as an observation of one forum on one day; no claim about the default order or about other forums.
+- id: C3
+  text: Decidim gives every participant a public profile with tabs for activity, follows, followers and, when switched on, badges and
+    groups. The documentation reaches a profile from the name or picture on a contribution and describes no list of all participants.
+  effect: None stated; this is product documentation.
+  limits: That a page is not documented does not prove that it does not exist in the software.
+  sources:
+  - ref: Decidim Documentation, My public profile. https://docs.decidim.org/en/develop/admin/features/participant_actions/my_public_profile
+    verdict: confirmed
+    read: the documentation page, fetched 2026-12-12
+- id: C4
+  text: Decidim's badges are described by its own documentation as a gamification mechanism to raise engagement, with five levels each;
+    for example the followers badge at 1, 15, 30, 60 and 100 followers.
+  effect: None stated; the page gives no evidence that badges raise engagement.
+  sources:
+  - ref: Decidim Documentation, Badges. https://docs.decidim.org/en/develop/admin/features/social_features/badges
+    verdict: confirmed
+    read: the documentation page, fetched 2026-12-12
+- id: C5
+  text: English Wikipedia had about 55.9 million registered accounts and about 250,000 active ones on 2026-12-12. A reader finds who
+    wrote a page through its history, and the page statistics tool lists the people who edited it from most to fewest edits.
+  effect: None stated.
+  sources:
+  - ref: English Wikipedia, site statistics from its public interface. https://en.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json
+    verdict: confirmed
+    read: the JSON answer, fetched 2026-12-12 (users 55,878,740; activeusers 250,699)
+  - ref: Wikipedia, Help:Page history. https://en.wikipedia.org/wiki/Help:Page_history
+    verdict: confirmed
+    read: the help page, fetched 2026-12-12
+- id: C6
+  text: Polis sorts participants into clusters of like-minded people by an algorithm and reports what each group and all groups agree
+    on. Its project site says it can engage up to hundreds of thousands of participants.
+  effect: None stated.
+  limits: The capacity figure is the project's own statement. Whether participants are anonymous was not stated on the pages read.
+  sources:
+  - ref: The Computational Democracy Project, Polis. https://compdemocracy.org/Polis/
+    verdict: confirmed
+    read: the page, fetched 2026-12-12
+  - ref: The Computational Democracy Project, Group informed consensus. https://compdemocracy.org/group-informed-consensus/
+    verdict: confirmed
+    read: the page, fetched 2026-12-12
+limits:
+- These are descriptions of what platforms do, read from their own pages. None is a study of what readers understand or want.
+- No source was read on the effect of rankings or badges on participation or on safety; the choice against rankings in the design rests on the OSOS principle of privacy and safety, not on research.
+- OSOS had one person on 2026-12-12. Nothing about many people can be tested with real people yet.
+disputes: []
+not_checked:
+- ref: Discourse Meta, User directory feedback. https://meta.discourse.org/t/user-directory-feedback/26550
+  why: the server refused the fetch (403) on 2026-12-12
+- ref: Discourse Meta, User page metrics. https://meta.discourse.org/t/user-page-metrics/354906
+  why: the server refused the fetch (403) on 2026-12-12; only a search summary was seen
+used_in_design:
+  taken:
+  - Reach a person through the work first; every card names who raised it (C3, C5).
+  - Above a small number, the People screen is a search and groups by subject, loaded a page at a time, with a table-like plain list as the equal of any picture (C1, C2).
+  - Groups of people by what they work on, not one list (C6, in spirit only).
+  rejected:
+  - 'A wall of cards for everyone: no platform checked does it.'
+  - 'Order by a count, top lists and badges (C1, C2, C4): they make taking part a race and show a watcher who is most active; people here may write under a pen name for their safety.'
+  - 'A "last seen" time: the month of the last public contribution is already in Git; anything finer adds risk and no use.'

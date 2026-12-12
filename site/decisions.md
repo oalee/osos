@@ -1801,6 +1801,76 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Pages affected: [human knowledge tree](projects/human-knowledge-tree/human-knowledge-tree.md), [knowledge tree: education science and open science](projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md)
   - Supersedes or revisits: relates to [I-017](#i-017) (a tree of science through time) and [D-026](#d-026) (video length, the first such decision)
 
+(d-032)=
+### D-032 · Decision · proposed (2026-12-12)
+
+**Projects stays one page; it leads with one case study and shows the rest as cards, parts inside their parent**
+
+`osos/D-032` · audience: feature · The Projects page keeps its address and is still one generated page in English and Farsi. Under the title it shows one case study as a wide card, then every other project as a card in two kinds, research and building OSOS. A project that is part of another shows inside its parent. It does not move into the Explorer.
+
+- **Claim:** The page was ordered by last change and opened with three lists of ways in, so no project led and the one finished piece of research stood fifth. The order and the content were wrong, not the address.
+- **Options:** move Projects into the Explorer as a fourth app screen; keep the page and its lists and only restyle the rows; keep the page, lead with one case study, show cards in two kinds with one switch (by kind, by problem) and one row of "needs" chips.
+- **Reasons** (sources as checked in the topic [keeping the versions, runs and outputs of a research project](projects/osos/research/versioned-research-artifacts.yml), 2026-12-12):
+  - On the preview at 375 pixels the first project name comes after 1,255 pixels; all ten rows say "needs your view"; six of the seven "problems" are the asks of open science.
+  - One finder was the result of the plan of 2026-12-11; an app screen beside pages at `/en/projects/<slug>/` would make two again.
+  - The page has a Farsi version and reads without JavaScript today; the Explorer has neither yet.
+  - A project platform with nested parts shows a part as a sub-project of its parent with its own files and people (OSF components, https://help.osf.io/article/253-create-components).
+  - Which project leads, and which kind a project is, are fields in the data, so no project is named in code.
+- **Limits:** most projects have no proposal, no written problem and no ledger, so most cards will say so. No reader has been watched using the page.
+- **How decided:** proposed by the design lead (claude-fable-5-2, AI) on 2026-12-12 after the author said the Projects page does not look right and that the propaganda study should be the case study. Waits for the author. Design: `docs/DESIGN-2026-12-12-PROJECTS.md`, section 3.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft; not confirmed by a person)
+- **Links:**
+  - Pages affected: [projects](projects.md), the problem pages
+  - Supersedes or revisits: changes the page of `docs/PLAN-2026-12-11-PROJECTS.md` and keeps its one-finder rule; relates to [D-014](#d-014), [D-023](#d-023); rests on [D-027](#d-027)
+
+(d-033)=
+### D-033 · Decision · proposed (2026-12-12)
+
+**A research project page is a frame for the author's study: whose words, which version, what is unfinished**
+
+`osos/D-033` · audience: general · The page of a research project shows the study in the author's own structure: the way from thesis to paper, the answer so far as single findings, the dataset as a card, the method as steps in progress, the runs and what is saved. Every block says whose words it is. An AI summary is marked until the author has checked it. Every finding names the method version and the run it came from, and is marked for re-checking when either changes.
+
+- **Claim:** The author: the project will change, and the AI's simplification is not necessarily accurate; refining the method, the computations and saving the artifacts are still to be done (our wording of his message of 2026-12-12).
+- **Options:** keep the project page as a list of doors and the story page as the answer; rewrite the summaries more carefully; make the page a frame that shows the state of each part, quotes the author's text for the method, and computes which findings need re-checking.
+- **Reasons** (sources as checked in the topic [showing a dataset that cannot be published](projects/osos/research/documenting-sensitive-datasets.yml), 2026-12-12):
+  - The explainer, the story and the video were written by AI from the 2023 thesis; no person has checked them, and the method page lists eight planned changes.
+  - A dataset is documented by its motivation, composition, collection process and recommended uses (Gebru et al., 2021, https://arxiv.org/abs/1803.09010), and its description stays open when the data do not (FAIR A2, https://www.gofair.foundation/fair-principles/).
+  - The more vulnerable the people in the data, the greater the duty to protect them; an exact quote can be found by a search (AoIR Internet Research Ethics 3.0, https://aoir.org/reports/ethics3.pdf).
+  - A sentence that rests on a computation is only as current as the last run of that computation, so the page has to know which run that was.
+- **Limits:** The first content of the frame is again an AI draft from the paper; it is marked as such until the author checks each entry. Appendix D of the paper quotes twenty posts, which the release policy excludes; that is the author's decision and is not changed by this record.
+- **How decided:** proposed by the design lead (claude-fable-5-2, AI) on 2026-12-12 from the author's two messages of that day. Waits for the author. Design: `docs/DESIGN-2026-12-12-PROJECTS.md`, section 4.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft; not confirmed by a person)
+- **Links:**
+  - Pages affected: [Woman Life Freedom propaganda](projects/wlf-propaganda/wlf-overview.md), every research project page
+  - Supersedes or revisits: rests on [D-027](#d-027); relates to [D-017](#d-017), [D-004](#d-004) and the problem [the WLF tweet data are not labelled](#wlf-propaganda-p-001)
+
+(d-034)=
+### D-034 · Decision · proposed (2026-12-12)
+
+**The project repository holds the study: run notes and small outputs in Git, a permanent copy at submission, private data never leaves**
+
+`osos/D-034` · audience: technical · A research project keeps its paper, method, code, environment file, run notes and small public outputs in fixed folders of its own repository. A larger public output is attached to a release of that run. One frozen copy with a DOI is made in a research archive when the paper is submitted. Posts, account names and per-account tables are never published; other people's code may later be run on them for totals. No large-file tool is added now.
+
+- **Claim:** The computations of 2023 left no record of which code, settings and environment produced which figure. The revision should not repeat that, and should not need new infrastructure to avoid it.
+- **Options:** nothing until the paper is done; Git LFS, DataLad or DVC from the start; a DOI for every run; plain files in Git with one small note per run, releases for larger outputs, and one archive copy at submission.
+- **Reasons** (sources as checked in the topics [keeping the versions, runs and outputs of a research project](projects/osos/research/versioned-research-artifacts.yml) and [showing a dataset that cannot be published](projects/osos/research/documenting-sensitive-datasets.yml), 2026-12-12):
+  - A research compendium keeps data, methods and output apart in a conventional folder structure and states the computational environment (The Turing Way, https://book.the-turing-way.org/reproducible-research/compendia).
+  - Large-file tools raise the entry cost for newcomers, and Git LFS depends on one central server (The Turing Way, https://book.the-turing-way.org/reproducible-research/vcs/vcs-data). The public outputs here are tables and figures.
+  - A release on the Git host is a tag with notes and attached files (https://forgejo.org/docs/latest/user/repository/releases/).
+  - In Zenodo the files of a version cannot be changed, each version has a DOI and the series a concept DOI (https://zenodo.org/help/versioning); the automatic route from a code host is for GitHub (https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content), so the copy is uploaded by hand.
+  - A code host alone is not treated as an archive by an artifact evaluation track that quotes the ACM badges (https://conf.researchr.org/track/icse-2025/icse-2025-artifact-evaluation).
+  - The platform's terms allow passing on identifiers only, 1,500,000 per recipient in 30 days (https://docs.x.com/developer-terms/policy); the data hold about a billion posts.
+  - A running service lets researchers send code and see only checked totals, with small counts removed (OpenSAFELY, https://docs.opensafely.org/security-levels/ and https://docs.opensafely.org/outputs/sdc/).
+- **Limits:** The ACM policy page could not be read (HTTP 403); its wording is taken from a conference page. The minimum group size is not set; the health example of seven is not a rule for political data. Running other people's code on the data needs a person to check every output and is not built.
+- **How decided:** proposed by the design lead (claude-fable-5-2, AI) on 2026-12-12. Waits for the author. Design: `docs/DESIGN-2026-12-12-PROJECTS.md`, section 6.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft; not confirmed by a person)
+- **Links:**
+  - Pages affected: [Data and code](projects/wlf-propaganda/wlf-data.md), [Method](projects/wlf-propaganda/wlf-method.md)
+  - Supersedes or revisits: applies [D-017](#d-017) (a repository per project) to research outputs; rests on [D-027](#d-027)
+
 (project-osos-engineering)=
 ## OSOS engineering
 
