@@ -15,6 +15,7 @@ import { People, Profile } from "./Profile";
 import { Outline } from "./Outline";
 import { Preview } from "./Preview";
 import { ProposalBody, ProposalFacts } from "./Proposal";
+import { GraphView, Workspace } from "./Workspace";
 
 
 
@@ -75,19 +76,22 @@ export function Views({ route }: { route: Route }) {
   if (g === undefined) return <p class="muted pad" role="status">Loading…</p>;
   if (g === null) return <div class="page ideas"><h1>Ideas</h1><p class="lead">The ideas are not published yet.</p></div>;
   const p = route.path, via = stopsOf(route);
-  const ctx = { g, via, wide, inv, pg: 0, ver: route.params.get("v") };
-  const rec = (id: string) => (g.by.has(id) ? <Record {...ctx} n={g.by.get(id)!} /> : <Missing />);
+  const ctx = { g, via, wide: false, inv, pg: 0, ver: route.params.get("v"), ws: true };
+  // a record opens as a note in the workspace: the navigator on one side, its local graph and its links on the other (D-041)
+  const rec = (id: string) => (g.by.has(id) ? <Workspace g={g} n={g.by.get(id)!}><Record {...ctx} n={g.by.get(id)!} /></Workspace> : <Missing />);
+  let ws = false;
   // one page per topic: the written version of a topic is shown on the topic's own page
   const home = (id: string) => { const n = g.by.get(id); const t = n && g.nodes.find((x) => x.content === n.id); return t?.id; };
   let body;
   const one = p.startsWith("/r/") ? decodeURIComponent(p.slice(3)) : "";
   if (one && home(one)) { setTimeout(() => go("/r/" + home(one), Object.fromEntries(route.params), true), 0); body = <p class="muted pad" role="status">Loading…</p>; }
-  else if (p.startsWith("/r/")) body = rec(one);
-  else if (p.startsWith("/idea/")) body = rec(decodeURIComponent(p.slice(6)));
+  else if (p.startsWith("/r/")) { body = rec(one); ws = g.by.has(one); }
+  else if (p.startsWith("/idea/")) { body = rec(decodeURIComponent(p.slice(6))); ws = g.by.has(decodeURIComponent(p.slice(6))); }
+  else if (p === "/graph" || p === "/map") { body = <GraphView g={g} params={route.params} />; ws = true; }
   else if (p === "/add/proposal") body = <Propose key={route.params.toString()} g={g} params={route.params} />;
   else if (p === "/add" || p.startsWith("/add/")) body = <Add key={p + "?" + route.params.toString()} g={g} kind={p.slice(5)} params={route.params} />;
   else if (p === "/me") body = <Me />;
-  else if (p === "/knowledge") body = <Outline g={g} />;
+  else if (p === "/knowledge") { body = <Workspace g={g} lensKinds={g.lenses?.[0]?.kinds}><Outline g={g} /></Workspace>; ws = true; }
   else if (p === "/people" || p === "/views") body = <><DoorTrail path={p} /><People g={g} inv={inv} /></>;
   else if (p.startsWith("/people/")) {
     const parts = p.slice(8).split("/"), who = g.by.get("person/" + decodeURIComponent(parts[0]));
@@ -101,10 +105,10 @@ export function Views({ route }: { route: Route }) {
     const parts = p.slice(6).split("/"), r = g.ladder.find((x) => x.id === parts[0]), w = r ? whereIs(g, "osos/" + p.slice(6)) : null;
     body = r && w ? (parts.length === 1 ? <RungScreen g={g} r={r} via={via} w={w} /> : <GroupScreen g={g} w={w} via={via} here={"g:" + p.slice(1)} bare={r.bare} />) : <Missing />;
   } else body = <><DoorTrail path={p} /><People g={g} inv={inv} /></>;
-  return <div class={"page ideas" + (wide ? " wide" : "")}>{body}<Preview g={g} /></div>;
+  return <div class={"page ideas" + (ws ? " ws-page" : wide ? " wide" : "")}>{body}<Preview g={g} /></div>;
 }
 
-interface Ctx { g: G; via: string[]; wide: boolean; pg: number; inv: Invite | null; ver: string | null }
+interface Ctx { g: G; via: string[]; wide: boolean; pg: number; inv: Invite | null; ver: string | null; ws?: boolean }
 
 function Missing() {
   return <><h1>Not found</h1><p class="lead">There is no such page here.</p><a class="btn" href={href("/people")}>Back to the people</a></>;
@@ -198,7 +202,7 @@ function KnowledgeTrail({ g, n, lens, via }: { g: G; n: N; lens: NonNullable<Ret
   return <nav class="trail" aria-label="Where you are"><a href={href("/knowledge")}>{lens.words.up}</a><i>›</i>{chain.length > 3 && <><span class="muted">…</span><i>›</i></>}{shown.map((x) => <><a href={toRec(x, ["t:"], "t:")}>{x.title}</a><i>›</i></>)}</nav>;
 }
 
-function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
+function Record({ g, via, wide, inv, n, ver, ws }: Ctx & { n: N }) {
   const lens = lensOf(g, n.kind);
   const seat = n.kind === "seat", flip = isHub(g, n.kind);       // a place (an area, an infrastructure) lists everything linked to it in rows
   const every = neighbours(g, n.id);
@@ -240,7 +244,7 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
   );
   return (
     <>
-      {lens ? <KnowledgeTrail g={g} n={n} lens={lens} via={via} /> : <Trail g={g} via={via} here={n.id} />}
+      {lens ? <KnowledgeTrail g={g} n={n} lens={lens} via={via} /> : ws ? null : <Trail g={g} via={via} here={n.id} />}
       <div class={wide ? "cols" : ""}>
         <div class={writable ? "has-yt" : ""}>
           {lens ? <LensRows g={g} n={n} via={via} lens={lens} at="above" spine rows={rowsAbove} /> : <NRow g={g} title="Why" spine="down" rows={why} via={via} here={n.id} empty={mine > 0 ? (
@@ -257,9 +261,10 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
             {n.path ? <Path g={g} n={n} /> : <Track g={g} n={n} />}
             <DecidedBy g={g} n={n} via={via} />
             {found && <StoryLines talk={found.talk} around={around} />}
+            {ws && n.url && <p class="fullp"><a class="btn" href={n.url}>Open the full page</a></p>}
           </div></div>
-          {lens ? <LensRows g={g} n={n} via={via} lens={lens} at="below" spine rows={rowsBelow} /> : <NRow g={g} title="What came of it" spine="up" rows={came} via={via} here={n.id} extra={<WaitingLinks g={g} n={n} via={via} />} />}
-          <NRow g={g} title="Linked" rows={lens ? linked.filter((x) => !used.has(x.n.id) && x.type !== "branch" && x.type !== "from-project" && x.n.id !== n.content) : linked} via={via} here={n.id} />
+          {lens ? <LensRows g={g} n={n} via={via} lens={lens} at="below" spine rows={rowsBelow} /> : <NRow g={g} title="What came of it" spine="up" rows={came} via={via} here={n.id} extra={Object.keys(g.waiting_links ?? {}).some((k) => k.startsWith(n.id + "|")) ? <WaitingLinks g={g} n={n} via={via} /> : undefined} />}
+          {!ws && <NRow g={g} title="Linked" rows={lens ? linked.filter((x) => !used.has(x.n.id) && x.type !== "branch" && x.type !== "from-project" && x.n.id !== n.content) : linked} via={via} here={n.id} />}
           <Chips g={g} rows={chips} via={via} here={n.id} />
           <ProposalBody g={g} n={n} via={via} />
         </div>

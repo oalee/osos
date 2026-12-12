@@ -10,14 +10,12 @@
     "dev": "vite"
   },
   "dependencies": {
-    "graphology": "0.26.0",
-    "graphology-layout-forceatlas2": "0.10.1",
-    "preact": "10.29.8",
-    "sigma": "3.0.3"
+    "d3-force": "3.0.0",
+    "preact": "10.29.8"
   },
   "devDependencies": {
     "@preact/preset-vite": "2.10.6",
-    "graphology-types": "0.24.8",
+    "@types/d3-force": "3.0.10",
     "typescript": "5.9.3",
     "vite": "6.4.6"
   }

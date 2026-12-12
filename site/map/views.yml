@@ -370,3 +370,53 @@ doors:
   - {id: knowledge, label: Knowledge, label_fa: "دانش", target: "/explore/#/knowledge", match: ["/explore/#/knowledge", "/explore/#/v/knowledge", "/explore/#/r/topic/", "/explore/#/r/research/", "/en/wiki/", "/en/what-is-science/"]}
 add: {label: "Add", label_fa: "افزودن", target: "/explore/#/add"}
 status_link: {label: "Status of the data", label_fa: "وضعیت داده‌ها", target: "/explore/#/status"}   # the Explorer's Status route, linked from the footer
+
+# The workspace (docs/DESIGN-2026-12-12-WORKSPACE.md, D-041): a record opens as a note between a navigator and its local graph with its links.
+# `navigator` lists the trees of the left pane: `groups` puts the records of `kinds` under each record of kind `parents` they name in `field`;
+# `linked` lists the records of kind `parents` that carry `where` (its value is the label) with what is linked to each; `tree` follows one link
+# type between records of `kinds` (a lens marks what is written). `graph` is what the graph view shows when it is first opened.
+# Farsi words are an AI draft, not checked by a native speaker; the records themselves are in English.
+workspace:
+  navigator:
+    - {id: ideas, title: "Ideas by area", title_fa: "ایده‌ها بر پایه حوزه", type: groups, parents: area, field: area, kinds: [idea, problem, question, proposal]}
+    - {id: schools, title: "Schools of open science", title_fa: "مکتب‌های علم باز", type: linked, parents: principle, where: school}
+    - {id: projects, title: "Projects", title_fa: "پروژه‌ها", type: tree, kinds: [project], link: part-of}
+    - {id: knowledge, title: "Knowledge", title_fa: "دانش", type: tree, kinds: [topic, research], link: branch, lens: knowledge}
+  graph:
+    kinds: [idea, problem, question, project]      # the first picture: a few dozen things, not everything
+    color: area                                    # area | kind
+    hidden_links: [by]                             # who raised a record is said on the record, never drawn as a line
+    local_limit: 60                                # the most nodes the local graph draws at two steps
+  words_fa:
+    note: "یادداشت"
+    graph: "گراف"
+    links: "پیوندها"
+    navigator: "فهرست"
+    graph_view: "نمای گراف"
+    find: "یافتن یادداشت"
+    back: "عقب"
+    forward: "جلو"
+    linked_here: "پیوند به اینجا"
+    outgoing: "پیوندهای خروجی"
+    local_graph: "گراف محلی"
+    depth: "عمق"
+    search: "جستجو"
+    open: "باز کردن"
+    close: "بستن"
+    filters: "فیلترها"
+    kinds: "انواع"
+    area: "حوزه"
+    project: "پروژه"
+    all: "همه"
+    color_by: "رنگ بر پایه"
+    kind: "نوع"
+    orphans: "نمایش بی‌پیوندها"
+    forces: "نیروها"
+    repel: "دافعه"
+    distance: "فاصله پیوند"
+    labels: "نمایش برچسب‌ها"
+    reset: "بازنشانی"
+    as_list: "همین به صورت فهرست"
+    open_graph: "باز کردن در نمای گراف"
+    none: "هنوز پیوندی ندارد"
+

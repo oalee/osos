@@ -40,7 +40,7 @@ principles:
     assumption: "The access to knowledge is unequally distributed"
     title: "Access"
     sentence: "Knowledge is free for everyone to read and to understand: explanations start from the basics and go deeper on request."
-    decisions: [D-001, D-007, D-008, D-011, D-012, D-015, D-021, D-022, D-025, D-026, D-028, D-030, D-031, D-032]
+    decisions: [D-001, D-007, D-008, D-011, D-012, D-015, D-021, D-022, D-025, D-026, D-028, D-030, D-031, D-032, D-041]
     implementations:
       - {ref: D-022, name: "Explain from the basics, by video", why: "Every reading path starts with what science is, so nobody needs earlier knowledge to begin."}
       - {ref: F-054, name: "Two versions, plain and expert", why: "Every record has a plain version and an expert version, so each reader gets the depth they can follow."}

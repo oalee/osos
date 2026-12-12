@@ -2133,6 +2133,29 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Pages affected: every decision and proposal card, the Platform page
   - Supersedes or revisits: a first, partial answer to [Q-012](#q-012); relates to [I-008](#i-008), [I-039](#i-039), [I-051](#i-051) and [D-039](#d-039)
 
+(d-041)=
+### D-041 · Decision · proposed (2026-12-12)
+
+**A record opens as a note in a workspace: a navigator, the note, its local graph and its links; the whole graph is a view with filters**
+
+`osos/D-041` · audience: feature · An idea, a topic or a project opens as a note. On a wide screen a navigator is on one side and, on the other, a picture of what the note is linked to with the lists "Linked here" and "Outgoing links". On a phone these are tabs, the note first. A graph view shows the whole graph, opened on a small part of it, with filters, colours and a search. This changes D-028: there is now a picture of everything, as a view, not as the way in.
+
+- **Claim:** The author asked twice for the way Obsidian lets a reader explore ideas, and found that rows of cards around one record do not feel like exploring. What was missing is what D-028 left out on purpose: a place for every note (the navigator), a picture that can be moved and walked, and the whole graph to look around in.
+- **Options:** keep D-028 (rows, a picture on trial, no picture of everything); copy Obsidian as it is; build its workspace but keep what OSOS needs that Obsidian does not have: link types as headings, words on the picture, a phone layout of one pane at a time, lists that say the same as every picture, and a first view of the whole graph that is small.
+- **Reasons** (Obsidian's help pages read on 2026-12-12: https://obsidian.md/help/plugins/graph, https://obsidian.md/help/plugins/backlinks, https://obsidian.md/help/plugins/outgoing-links, https://obsidian.md/help/plugins/quick-switcher, https://obsidian.md/help/tabs, https://obsidian.md/help/plugins/page-preview, https://obsidian.md/help/sidebar):
+  - The author is the reader this was built for first, and the author's judgement after seeing D-028 built is evidence that D-028's sources did not have.
+  - People have difficulty following paths in pictures of more than 50 to 100 dots (Yoghourdjian et al., 2020, https://arxiv.org/abs/2008.07944). So the graph view opens on ideas, problems, questions and projects only, hides records with no link in the picture, shows names as the reader zooms in, and lights up one neighbourhood on hover. All records can be switched on by the reader.
+  - A phone cannot hover and has no room for three panes (https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover; Obsidian's own sidebars are closed on a phone). So a phone shows one pane, and a tap on a node shows a card with "Open".
+  - A canvas cannot be read by a screen reader. Every picture has the same content as links next to it: the two link lists for the local graph, a list of the records shown for the graph view.
+  - Positions come from a force layout, as in Obsidian. They start from the same places on every load, but they are not fixed by link type as D-028 wanted; a note keeps its place while the reader walks.
+- **Limits:** not tested with a reader other than the author, with a screen reader, or by a Farsi speaker. Eight area colours cannot all be told apart by people with colour blindness; the legend, the names and the list carry the same information. The records are in English; in Farsi only the frame is translated (an AI draft). Opening two notes side by side is left to browser tabs. Unlinked mentions are not shown to readers (as in D-028). The old map and its timeline of versions are removed; its address opens the graph view.
+- **How decided:** proposed by the designer and builder of the workspace (claude-fable-5-2, AI) on 2026-12-12 after the author asked a second time for Obsidian's way of exploring. Built on the preview only. Waits for the author. Design: `docs/DESIGN-2026-12-12-WORKSPACE.md`.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft; not confirmed by a person)
+- **Links:**
+  - Pages affected: the record page, the Knowledge page, the Explorer
+  - Supersedes or revisits: revises [D-028](#d-028) (no picture of everything; a picture on trial) and [D-031](#d-031) (the topic page keeps its content and gains the workspace); relates to [D-032](#d-032) (the Projects page stays as it is)
+
 (project-osos-engineering)=
 ## OSOS engineering
 

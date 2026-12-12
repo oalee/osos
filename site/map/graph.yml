@@ -145,6 +145,8 @@ records:
   - {id: D-038, scope: osos, kind: decision, audience: general, status: proposed, title: "Writing opens on the live site only when a written checklist is met, and then in three steps; nothing a reader writes is public before a person has read it"}
   - {id: D-039, scope: osos, kind: decision, audience: feature, status: proposed, title: "Every idea has a person; a proposal is a structured record; one path from idea to checked deliverables is shown on the idea itself"}
   - {id: D-040, scope: osos, kind: decision, audience: general, status: proposed, title: "The steward decides for now; who decides is written on every decision and can be changed by a proposal"}
+  # D-041: proposed by an AI (claude-fable-5-2) on 2026-12-12 from docs/DESIGN-2026-12-12-WORKSPACE.md; it waits for the author
+  - {id: D-041, scope: osos, kind: decision, audience: feature, status: proposed, title: "A record opens as a note in a workspace: a navigator, the note, its local graph and its links; the whole graph is a view with filters"}
   - {id: I-021, scope: osos, kind: idea, audience: general, status: proposed, title: "Moshkelat: raise a problem, see who shares it, and carry it to a funded project"}
   - {id: I-016, scope: osos, kind: idea, audience: general, status: proposed, title: "Fill the wiki with scientific knowledge from Wikipedia, so the map and education are populated"}
   - {id: I-022, scope: osos, kind: idea, audience: feature, status: resolved, title: "Every page says which AI made it, and from which prompt"}
@@ -625,6 +627,10 @@ links:
   - {from: osos/D-030, type: relates-to, to: osos/D-022}
   - {from: osos/D-030, type: relates-to, to: osos/I-030}
   - {from: osos/D-030, type: about, to: topic/design, by: ai}
+  - {from: osos/D-041, type: supersedes, to: osos/D-028}
+  - {from: osos/D-041, type: relates-to, to: osos/D-031}
+  - {from: osos/D-041, type: relates-to, to: osos/D-032}
+  - {from: osos/D-041, type: about, to: topic/knowledge-graphs, by: ai}
   - {from: osos/D-031, type: relates-to, to: osos/D-027}
   - {from: osos/D-031, type: relates-to, to: osos/I-017}
   - {from: osos/D-031, type: relates-to, to: osos/I-020}
