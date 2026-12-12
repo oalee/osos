@@ -190,8 +190,10 @@ are generated copies (`python3 tools/landing_v3.py --shell`), used only if the g
 From the top:
 
 1. The name, "OSOS: Open Source Open Science".
-2. The vision, one line: the sentence of the objective record (`site/map/graph.yml`, goals), read at build. In Farsi the
-   translation in `site/landing.yml` is shown only while it still matches that sentence; otherwise the English sentence, marked.
+2. The vision: the sentence of the objective record (`site/map/graph.yml`, goals), read at build. A sentence of the form
+   "head: part; part; part" is set as the head and one short line per part (learn; bring ideas and problems and discuss
+   them; research together), each a link to where that happens (Knowledge, People, Projects; `vision_links`). In Farsi the
+   translation in `site/landing.yml` is shown only while it still matches that sentence; otherwise the English, marked.
 3. The plain opening the author liked, unchanged, and the video beside it (under it on a phone). The video is on the first
    screen in both languages.
 4. One picture. "Open science" in the middle; around it the five things people mean by it, each with its drawing, a plain
@@ -253,6 +255,10 @@ What changed in the data:
   Reproducibility. "Understandable by everyone" is now "Access" (same id).
 - Every decision still stands under exactly one principle. Which one is an AI draft of the author's meaning.
 - The `why` sentences are drafted only from the records they point at. AI drafts.
+- Contributions are transparent too (the author, 2026-12-12): under transparency, "Every contribution leaves a trail" (who made
+  it, when, what happened to it, shown on the person's profile); under measurement, the idea "How much each person
+  collaborated", marked as an idea that is not built, with the reason that the open record is what such a measure would
+  be built from.
 
 Checks (`tools/ideas.py --check`):
 
