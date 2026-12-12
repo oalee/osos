@@ -15,6 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ladder
 import deliverables
 import project_story
+import study
+import study_html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPECIAL = {"qa": "questions"}   # project slugs whose page is not a project page file
@@ -55,7 +57,30 @@ def redirects(dist):
     print("project addresses:", len(made)); [print("  " + m) for m in made]
 
 
+def study_context(slug, e, dist):
+    """what the study page needs from the rest of the site: the question, the lead line, the video part, the person, the problem, the Git source"""
+    ctx = {}
+    cf = os.path.join(ROOT, "site/projects", slug, "case.yml")
+    case = (yaml.safe_load(open(cf, encoding="utf-8")) or {}) if os.path.exists(cf) else {}
+    ctx["question"] = case.get("question")
+    ctx["line"] = (view_fields().get(slug) or {}).get("lead_line")
+    vid = next((p["id"] for p in case.get("parts") or [] if p.get("video")), None)
+    if vid:
+        ctx["watch"] = f"/en/case/{slug}/#{vid}"
+    name, link = who_of(people_of(dist) if dist else {}, e)
+    if name:
+        ctx["by"] = f'<a href="{E(link)}">{E(name)}</a>' if link else E(name)
+    ans = deliverables.answers(slug)
+    if ans and problem_link(ans[0][0]):
+        ctx["answers"] = (deliverables.record_title(ans[0][0]), problem_link(ans[0][0]))
+    ctx["src"] = next((d["url"] for d in e["doors"] if d["id"] == "code" and d["state"] == "ok"), None)
+    return ctx
+
+
 def home_body(slug, e, all_, dist=None):
+    st = study.load(slug)   # a project with a study/ folder gets the study page (docs/DESIGN-2026-12-12-PROJECTS.md section 4)
+    if st is not None:
+        return study_html.page(slug, e, all_, dist, st, study_context(slug, e, dist))
     b = []
     b.append(f'<p class="crumb"><a href="/en/projects/">‹ Projects</a><span class="t"> › {E(e["title"])}</span></p>')
     b.append(f'<h1>{E(e["title"])}</h1>')
@@ -341,10 +366,16 @@ def lead_card(rows, lang="en"):
             if q:
                 break
     fig = v.get("lead_figure") or {}
+    st = study.load(r["s"])
+    steps = v.get("lead_steps") or []
+    if st is not None and st.get("journey"):   # the journey is data (study/journey.yml): the first step, the current one and the last (three at most)
+        js = st["journey"]["steps"]
+        pick = [js[0], next((x for x in js if x["state"] == "now"), js[0]), js[-1]]
+        steps = [{"t": x["title"], "state": x["state"]} for i, x in enumerate(pick) if x not in pick[:i]]
     return {"slug": r["s"], "url": r["u"], "title": q or r["t"], "line": v.get("lead_line"), "state": r["st"],
             "figure": ({"url": f"/en/projects/{r['s']}/figures/{fig['file']}", **{k: fig.get(k) for k in ("alt", "caption", "source")}} if fig.get("file") else None),
             "data": v.get("lead_data"), "open": v.get("lead_open"), "needs": v.get("lead_needs"), "watch": v.get("lead_watch"),
-            "steps": v.get("lead_steps") or [], "by": r["by"], "bu": r.get("bu"), "src": r["src"]}
+            "steps": steps, "by": r["by"], "bu": r.get("bu"), "src": r["src"]}
 
 
 # ---- the page (design 3.2, 3.3): lead card, switch, chips, cards in groups. Plain HTML; pages for each switch/chip combination are

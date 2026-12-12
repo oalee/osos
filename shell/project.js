@@ -17,3 +17,16 @@
   var host = document.getElementById('saybox');
   if (host && window.OSOSsay) { host.textContent = ''; host.appendChild(window.OSOSsay.form({ project: slug, part: 'home', nofocus: true })); }
 })();
+
+/* The study page (tools/study_html.py): Simple / More detail, the reader's stored setting shared with the story page and the Projects page
+   (osos.explain: plain = Simple). Without this script every block shows. */
+(function () {
+  'use strict';
+  var st = document.querySelector('.study'); if (!st) return;
+  st.classList.add('js');
+  var btn = document.getElementById('pj-detail');
+  function set(on) { st.classList.toggle('more', on); if (btn) { btn.textContent = on ? btn.getAttribute('data-simple') : btn.getAttribute('data-more'); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); } }
+  var v = null; try { v = localStorage.getItem('osos.explain'); } catch (e) {}
+  set(v === 'standard' || v === 'expert');
+  if (btn) btn.addEventListener('click', function () { var on = !st.classList.contains('more'); set(on); try { localStorage.setItem('osos.explain', on ? 'standard' : 'plain'); } catch (e) {} });
+})();

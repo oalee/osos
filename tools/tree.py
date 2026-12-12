@@ -271,7 +271,8 @@ def record_href(ref):
 
 
 def ul(items):
-    return "<ul>" + "".join("<li>%s</li>" % E(i) for i in items) + "</ul>" if items else ""
+    """a list of sentences; an entry may also be {text, sources}: the sentence is shown (its sources are in the topic file)"""
+    return "<ul>" + "".join("<li>%s</li>" % E(i["text"] if isinstance(i, dict) else i) for i in items) + "</ul>" if items else ""
 
 
 def topic_title(tid, topics, tree):
