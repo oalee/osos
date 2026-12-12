@@ -1,12 +1,11 @@
 # The views of the Explorer: one graph of typed records, seen in different ways (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8).
-# Read by tools/ideas.py, which writes api/graph-views.json. Nothing here is named in code: kinds, links, stages, views, filters and seats are data.
+# Read by tools/ideas.py, which writes api/graph-views.json. Nothing here is named in code: kinds, links, stages, views, and filters are data.
 # AI draft of the words, not reviewed by a person.
 
 # Kinds of record. `from` lists the kind words used in the sources (site/map/graph.yml records, the list names of site/map/*.yml files).
 # `hue` colours the mark; `mark` is the one letter or sign drawn in it.
 kinds:
   - {id: person, label: Person, plural: People, hue: 200, mark: "●", hub: true}
-  - {id: seat, label: "Open seat", plural: "Open seats", hue: 200, mark: "○", hub: true}
   - {id: idea, label: Idea, plural: Ideas, hue: 215, mark: "i", from: [idea, ideas]}
   - {id: problem, label: Problem, plural: Problems, hue: 12, mark: "!", from: [problem, issue, bug, bugs, problems]}
   - {id: question, label: Question, plural: Questions, hue: 35, mark: "?", from: [question, questions]}
@@ -97,12 +96,12 @@ track: [proposed, underway, decided, built]     # the steps drawn on a record; "
 raise_when_tried: {from: [proposed], to: underway}   # a proposed record that something was tried for, or that a proposal answers, is under way
 
 # The views. `kinds`: which records; `area`: only records of that area; `group_by`: area | stage | kind | persona | project | none;
-# `visual`: seats (people on top, their ideas around them) | ring (groups around the centre) | track (stages in a row with counts) |
+# `visual`: profiles (a list of user profiles; one person opens straight to the profile) | ring (groups around the centre) | track (stages in a row with counts) |
 # tree (the knowledge tree: one branch at a time, from `root`, the path from the trunk on top).
 # A view with no records is not drawn. Postponed on 2026-12-11 (flow before more views): a Design view (decisions, ideas and tries of the design area,
 # grouped by kind) and a view of decisions and things tried by stage; both are one line each here when wanted.
 views:
-  - {id: people, title: People, sentence: "Who is here, and what each person brought.", visual: seats}
+  - {id: people, title: People, sentence: "Who is here, and what each person brought.", visual: profiles}
   - {id: ideas, title: Ideas, sentence: "Every idea, by the area it belongs to.", kinds: [idea], group_by: area, visual: ring}
   - {id: problems, title: "Problems and questions", sentence: "What is wrong or not yet known, and what answers it.", kinds: [problem, question], group_by: stage, visual: track}
   - {id: projects, title: "Proposals and projects", sentence: "What someone offered to do, and what is being done.", kinds: [proposal, project], group_by: stage, visual: track}
@@ -124,6 +123,47 @@ profile:
     - {id: proposals, type: groups, title: "Proposals", kinds: [proposal], group_by: stage, route: proposals, compact: true}   # a proposal shows on the page of the idea's person and of its drafter
     - {id: kind, type: groups, title: "Also raised", kinds: [question, exploration, decision, problem], group_by: kind, route: kind, compact: true}
     - {id: work, type: work, title: Work}
+# The profile of a person, as a note in the workspace (explorer/src/Profile.tsx). Every word is here, in English and Farsi; the page draws
+# a section only when the person has records for it. `decisions_shown`: how many decisions are listed before "Show all".
+profile_page:
+  decisions_shown: 6
+  words:
+    en:
+      ideas: "Ideas"
+      ideas_note: "Ideas this person raised, by the area they belong to."
+      projects: "Projects"
+      decisions: "Decisions as steward"
+      decisions_note: "Decisions this person made for the platform."
+      work: "Contributions"
+      changes: "saved changes"
+      hours: "about {n} hours"
+      measure: "Collaboration measure: planned (I-052)"
+      show_all: "Show all {n}"
+      people: "People"
+      people_note: "Each person who has joined, and what they brought."
+      n_ideas: "{n} ideas"
+      n_decisions: "{n} decisions"
+      n_projects: "{n} projects"
+      pen_name: "A pen name. The real name is not stored."
+      more_ideas: "Ideas"
+    fa:
+      ideas: "ایده‌ها"
+      ideas_note: "ایده‌هایی که این فرد مطرح کرده، به تفکیک حوزه."
+      projects: "پروژه‌ها"
+      decisions: "تصمیم‌ها در نقش نگهبان"
+      decisions_note: "تصمیم‌هایی که این فرد برای پلتفرم گرفته است."
+      work: "مشارکت‌ها"
+      changes: "تغییر ذخیره‌شده"
+      hours: "حدود {n} ساعت"
+      measure: "سنجش همکاری: برنامه‌ریزی‌شده (I-052)"
+      show_all: "نمایش هر {n}"
+      people: "افراد"
+      people_note: "هر کسی که پیوسته است و آنچه آورده است."
+      n_ideas: "{n} ایده"
+      n_decisions: "{n} تصمیم"
+      n_projects: "{n} پروژه"
+      pen_name: "یک نام مستعار. نام واقعی ذخیره نمی‌شود."
+      more_ideas: "ایده‌ها"
 # The three-part bar of a tile: which stages count as which part (widths by count; a part with records is at least 8 px wide).
 stage_parts:
   - {label: Built, stages: [built, solved, met]}
@@ -155,13 +195,6 @@ filters:
   - {kind: infrastructure, label: "An infrastructure", depth: 2}
   - {kind: persona, label: "A kind of user", depth: 2}
   - {kind: goal, label: "An objective", depth: 3}
-
-# Seats for people who are not here yet. No name, ever: a label for the kind of person, and whether the author has sent the invitation.
-# A seat goes when a file in site/people/ carries `seat: <id>`.
-seats:
-  - {id: expert, persona: contributor, label: "A digital-democracy expert", areas: [digital-democracy, civic-tech, participation], invited: false}
-  - {id: supervisor, persona: academic, label: "A thesis supervisor", areas: [science], invited: false}
-seat_states: {invited: "Invited, not yet joined", not_invited: "Seat kept, not invited yet"}
 
 # "Your turn" (docs/DESIGN-2026-12-12-CONTRIBUTE.md 3.2): which acts a record offers. `bar` are the two shown at once, `more` what the ⋯ sheet lists; which list a record gets depends on its kind
 # (`by_kind`, else `default`). An act with `ready: false` is not built yet and is not drawn; flipping it here turns it on with no code change. `to` is a screen of the Explorer; `action: metoo` sends at once.

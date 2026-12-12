@@ -97,7 +97,7 @@ export function Views({ route }: { route: Route }) {
     const parts = p.slice(8).split("/"), who = g.by.get("person/" + decodeURIComponent(parts[0]));
     const w = parts.length > 2 ? whereIs(g, "people/" + p.slice(8)) : null;
     if (!who) body = <Missing />;
-    else if (parts.length === 1) body = <Profile g={g} p={who} via={via} inv={inv} add={<a class="btn addto" href={href("/add")}>+ Add to this</a>} />;
+    else if (parts.length === 1) { body = <Workspace g={g} n={who}><Profile g={g} p={who} via={via} inv={inv} add={<a class="btn addto" href={href("/add")}>+ Add to this</a>} /></Workspace>; ws = true; }
     else if (w) body = <GroupScreen g={g} w={w} via={via} here={"g:" + p.slice(1)} add={w.by === "area" ? <a class="btn addto" href={href("/add/idea", { area: w.key })}>+ Add to this</a> : undefined} />;
     else body = <Missing />;
   } else if (p === "/osos") body = <><DoorTrail path={p} /><Ladder g={g} /></>;
@@ -204,7 +204,7 @@ function KnowledgeTrail({ g, n, lens, via }: { g: G; n: N; lens: NonNullable<Ret
 
 function Record({ g, via, wide, inv, n, ver, ws }: Ctx & { n: N }) {
   const lens = lensOf(g, n.kind);
-  const seat = n.kind === "seat", flip = isHub(g, n.kind);       // a place (an area, an infrastructure) lists everything linked to it in rows
+  const flip = isHub(g, n.kind);       // a place (an area, an infrastructure) lists everything linked to it in rows
   const every = neighbours(g, n.id);
   const rowsAbove = lens ? lensRows(g, n, lens, "above") : [], rowsBelow = lens ? lensRows(g, n, lens, "below") : [];
   const used = new Set<string>([...rowsAbove, ...rowsBelow].flatMap((x) => x.hit.map((h) => h.n.id)));
@@ -222,7 +222,7 @@ function Record({ g, via, wide, inv, n, ver, ws }: Ctx & { n: N }) {
   const k = g.kind.get(n.kind);
   const found = useTalk(n.id);           // the discussion behind this record, when the public record holds one
   const around: Around = { title: (id) => g.by.get(id)?.title, sentence: (id) => g.by.get(id)?.sentence, to: (id) => (g.by.has(id) ? toRec(g.by.get(id)!, via, n.id) : undefined), page: n.url, git: g.git?.base };
-  const writable = !seat && n.kind !== "area";
+  const writable = n.kind !== "area";
   const came_ = found && <Strip talk={found.talk} talks={found.talks} around={around} />;      // the strip ends in the comment row
   const q = undefined as string | undefined;
   const detail = (
@@ -251,9 +251,8 @@ function Record({ g, via, wide, inv, n, ver, ws }: Ctx & { n: N }) {
             <p class="gap">Not linked to a reason yet. <button type="button" class="ghost" onClick={() => window.dispatchEvent(new CustomEvent("osos-add", { detail: { mode: "comment", on: n.id, text: "A reason for this: " } }))}>Suggest one</button></p>
           ) : undefined} />}
           <div class="pic"><div class="hub">
-            <p class="kind"><Mark g={g} kind={n.kind} dashed={seat} />{k?.label}{n.group ? " · " + n.group : ""}{n.contested && <span class="contested">{String(g.challenge_words?.contested ?? "Contested")}</span>}</p>
+            <p class="kind"><Mark g={g} kind={n.kind} />{k?.label}{n.group ? " · " + n.group : ""}{n.contested && <span class="contested">{String(g.challenge_words?.contested ?? "Contested")}</span>}</p>
             <h1>{n.title}</h1>
-            {seat && <p class="lead">{n.state}. Their ideas will appear here when they join; nothing is shown for them until then.</p>}
             {n.sentence && <p class="lead">{n.sentence}</p>}
             {vision && <p class="vis"><b>{vision.title}.</b> {vision.sentence}</p>}
             {lens && <TopicHead g={g} n={n} lens={lens} via={via} />}

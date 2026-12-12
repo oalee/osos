@@ -7,7 +7,7 @@
   ideas.py --check           the same checks, no file
 
 Everything is read from files; no record, kind, view or person is named here:
-  site/map/views.yml          kinds, link words, stages, views, filters, seats
+  site/map/views.yml          kinds, link words, stages, views, filters
   site/map/graph.yml          records, links, projects, proposals, goals, ways, topics, explorations, bugs, case studies
   site/map/*.yml (others)     any further file of lists (features, stories, flows, infrastructures ...): each list item becomes a record of the
                               kind that lists the list's name in views.yml; any field whose value names another record becomes a link
@@ -214,11 +214,11 @@ class Graph:
             if not os.path.isdir(os.path.join(ROOT, "locales", p["language"])) and p["language"] != "en":
                 errors.append("persona %s: language %r has no folder in locales/" % (p["id"], p["language"]))
 
-        # people (public names only) and seats
+        # people (public names only)
         people_src = []
         for f in sorted(glob.glob(os.path.join(ROOT, "site", "people", "*.yml"))):
             y = load(os.path.relpath(f, ROOT)); y.setdefault("id", os.path.basename(f)[:-4]); people_src.append(y)
-        author_name, author_id, taken = field.profile_name(), None, set()
+        author_name, author_id = field.profile_name(), None
         leads = [k for y in people_src for k in (y.get("lead") or [])]
         for k in leads:
             if k not in m.recs:
@@ -236,20 +236,8 @@ class Graph:
             self.alias["person/" + y["id"]] = pid
             if y.get("author"):
                 author_id = pid
-            if y.get("seat"):
-                taken.add(y["seat"])
-            self.add(pid, "person", name, (y.get("about") or "") if sh.get("about", True) else "", author=bool(y.get("author")), vision=y.get("vision"), file="site/people/%s.yml" % y["id"],
+            self.add(pid, "person", name, (y.get("about") or "") if sh.get("about", True) else "", author=bool(y.get("author")), vision=y.get("vision"), role=y.get("role"), about_fa=(y.get("about_fa") or "") if sh.get("about", True) else "", file="site/people/%s.yml" % y["id"],
                      lead=[k for k in (y.get("lead") or []) if k in m.recs][:8], _projects=(y.get("projects") or []) if sh.get("projects", True) else [])
-        states = self.cfg.get("seat_states") or {}
-        for s in self.cfg.get("seats") or []:
-            if s["id"] in taken:
-                continue
-            n = self.add("seat/" + s["id"], "seat", s["label"], "", state=states.get("invited" if s.get("invited") else "not_invited", ""), persona=s.get("persona"))
-            for a in s.get("areas") or []:
-                if "area/" + a in self.nodes:
-                    self.link(n["id"], "in-area", "area/" + a)
-            if s.get("persona") and "persona/" + s["persona"] in self.nodes:
-                self.link(n["id"], "for", "persona/" + s["persona"])
 
         # topics
         for t, v in m.topics.items():
@@ -816,7 +804,7 @@ class Graph:
                     pass
             return heads[f]
         for n in self.nodes.values():
-            if n["kind"] not in ("person", "seat") and not n.get("made_by"):
+            if n["kind"] not in ("person",) and not n.get("made_by"):
                 n["made_by"] = made_by(n["file"]) if n.get("file") else "AI: unknown"
 
         self.edges = [e for e in self.edges if e[0] in self.nodes and e[2] in self.nodes]
@@ -833,7 +821,7 @@ class Graph:
                 "relations": [{k: r.get(k) for k in ("type", "out", "in", "tone")} for r in self.rels], "any_link": any_,
                 "stages": stages, "track": self.cfg.get("track") or [], "views": self.cfg.get("views") or [], "home": self.cfg.get("home"),
                 "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "proposal_words": self.cfg.get("proposal_words") or {}, "source_words": (self.cfg.get("source_words") or {}).get("en") or {}, "source_words_fa": (self.cfg.get("source_words") or {}).get("fa") or {}, "waiting_links": self.waits, "wait_words": self.cfg.get("wait_words") or {}, "challenge_words": self.cfg.get("challenge_words") or {}, "turn": self.cfg.get("turn") or {}, "add_choices": self.cfg.get("add_choices") or {}, "decides": {k: v for k, v in (self.cfg.get("decides") or {}).items() if k in ("more", "conflict")}, "propose_form": self.cfg.get("propose_form") or {}, "path": {k: v for k, v in (self.cfg.get("path") or {}).items() if k != "kinds"} | {"kinds": (self.cfg.get("path") or {}).get("kinds") or []}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
-                "group_rule": self.cfg.get("group_rule") or {}, "threads": self.cfg.get("threads") or {}, "ladder": self.cfg.get("ladder") or [], "lenses": self.cfg.get("lenses") or [], "ladder_page": self.cfg.get("ladder_page") or {}, "workspace": self.cfg.get("workspace") or {}, "open_writing": bool(ow.get("live" if self.live else "preview")),
+                "group_rule": self.cfg.get("group_rule") or {}, "threads": self.cfg.get("threads") or {}, "ladder": self.cfg.get("ladder") or [], "lenses": self.cfg.get("lenses") or [], "ladder_page": self.cfg.get("ladder_page") or {}, "workspace": self.cfg.get("workspace") or {}, "profile_page": self.cfg.get("profile_page") or {}, "open_writing": bool(ow.get("live" if self.live else "preview")),
                 "git": self.git(g), "nodes": list(self.nodes.values()), "edges": [list(e) for e in self.edges],
                 "personas": [{k: p.get(k) for k in ("id", "label", "level", "language", "surfaces", "may")} for p in personas]}
 

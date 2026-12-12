@@ -355,12 +355,8 @@ details.filters { border: 0; background: none; padding: 0; margin: 0; }
 .trail i { font-style: normal; color: var(--muted); flex: none; padding: 0 0.3rem; }
 .trail a:first-child { flex: none; }
 
-.seats { display: flex; gap: 0.5rem; margin: 0 0 0.75rem; }
 .seats > * { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.5rem 0.25rem; min-height: 44px; border-radius: 12px; text-decoration: none; color: var(--text); font-size: 0.8rem; line-height: 1.2; text-align: center; border: 1px solid transparent; }
 .seats [aria-current="page"] { background: var(--surface); border-color: var(--border); box-shadow: var(--shadow); }
-.seats .av { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; flex: none; }
-.seats .empty .av { background: transparent; border: 2px dashed var(--muted); }
-.seats .you .av { background: var(--accent-soft); color: var(--accent); border: 2px solid var(--accent); }
 .seats .sn small { display: block; color: var(--muted); font-size: 0.72rem; margin-top: 0.1rem; }
 .ideas.wide .seats > * { flex: 0 1 15rem; flex-direction: row; text-align: left; padding: 0.5rem 0.75rem; font-size: 0.9rem; }
 
@@ -522,8 +518,6 @@ details.filters { border: 0; background: none; padding: 0; margin: 0; }
 .pcards { display: grid; gap: 0.6rem; margin-top: 0.8rem; }
 .pcard { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.8rem; min-height: 64px; padding: 0.7rem 0.9rem; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; color: var(--text); text-decoration: none; box-shadow: var(--shadow); }
 a.pcard:hover, a.pcard:focus-visible { background: var(--accent-soft); }
-.pcard.empty { border-style: dashed; box-shadow: none; background: transparent; }
-.pcard.empty .av { background: transparent; border: 2px dashed var(--muted); }
 .pcard .pn { display: flex; flex-direction: column; flex: 1 1 10rem; min-width: 0; }
 .pcard .counts { flex-basis: 100%; margin: 0; padding-left: calc(44px + 0.8rem); }
 .lead-row { display: flex; gap: 0.6rem; overflow-x: auto; padding: 0.1rem 0 0.5rem; scroll-snap-type: x proximity; margin: 0 -1rem; padding-inline: 1rem; }
@@ -865,3 +859,28 @@ span.otog { cursor: default; }
 .histmore { margin-top: 0.4rem; }
 .histmore > summary { cursor: pointer; min-height: 34px; display: inline-flex; align-items: center; font-size: 0.9rem; color: var(--accent); }
 .hist time { margin-inline-end: 0.7em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* the profile of a person, as a note (Profile.tsx) */
+.profile .phead { align-items: center; padding-bottom: 0.9rem; border-bottom: 1px solid var(--border); margin-bottom: 0.4rem; }
+.profile .phead h1 { margin: 0; }
+.profile .pcount { margin: 0.35rem 0 0; }
+.pgroup { margin-top: 0.8rem; }
+.pgroup h3 { margin: 0 0 0.2rem; font-size: 0.95rem; }
+.pgroup h3 a { text-decoration: none; }
+.plist { list-style: none; margin: 0; padding: 0; }
+.plist li { padding: 0.3rem 0; border-top: 1px solid var(--border); line-height: 1.35; }
+.plist a { display: inline-block; min-height: 24px; }
+.pmore summary { cursor: pointer; padding: 0.6rem 0; min-height: 44px; color: var(--accent); }
+.pprojects { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.pprojects .card { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.7rem 0.9rem; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; text-decoration: none; color: var(--text); }
+.pmeasure { margin-top: 1.6rem; padding-top: 0.8rem; border-top: 1px solid var(--border); }
+.pcard .counts { flex-basis: 100%; }
+@media (max-width: 700px) { .plist a { min-height: 44px; display: flex; align-items: center; } .plist li { padding: 0; } }
+.profile .phead { align-items: flex-start; }
+.profile .phead h1 { margin-top: 0.1rem; }
+.profile .phead .addto { margin-left: auto; }
+.plist a, .pgroup h3 a { color: var(--text); text-decoration: none; }
+.plist a:hover, .plist a:focus-visible, .pgroup h3 a:hover { text-decoration: underline; color: var(--accent); }
+.pgroup h3 a { color: var(--accent); }
+.pgroup h3 { text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.8rem; }
+@media (max-width: 700px) { .profile .phead .addto { margin-left: 0; } }

@@ -5,7 +5,8 @@ id: maintainer
 display_name: "OSOS maintainer"
 pseudonym: false          # true for a person who works under a pseudonym (planned for Iranian contributors)
 role: "R&D"
-about: null               # the person writes this; empty means "not written yet"
+about: "Started OSOS and keeps it going: the platform, and a paper on propaganda on Twitter around the Woman Life Freedom movement."   # AI draft from the projects below, for the person to rewrite
+about_fa: "OSOS را آغاز کرده و ادامه می‌دهد: خود پلتفرم و مقاله‌ای درباره تبلیغات در توییتر پیرامون جنبش زن، زندگی، آزادی."
 projects: [osos, wlf-propaganda]
 show: {role: true, about: true, projects: true, commits: true, pages: true, records: true, hours: true, finances: true}
 # The idea bank (site/map/ideas.yml): `author: true` takes the public name from data/profile.yml (the stable random pseudonym; never a real name).
