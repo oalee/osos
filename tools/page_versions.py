@@ -108,7 +108,7 @@ def norm(b):
 
 
 def refs(html):
-    return set(re.findall(r'(?:href|src)="/([^"#?]+)"', html))
+    return set(re.findall(r'(?:href|src|data-[\w-]+)="/([^"#?]+)"', html))
 
 
 def collect(page, root, assets=None, rename=None):
@@ -120,6 +120,15 @@ def collect(page, root, assets=None, rename=None):
         for base in (root, assets):
             if base and os.path.isfile(os.path.join(base, rel)):
                 return open(os.path.join(base, rel), "rb").read()
+    skip = tuple(page.get("own_exclude") or [])
+    for o in own:   # an own entry ending in "/" is a whole folder (an app's bundle and its data), minus own_exclude
+        if o.endswith("/"):
+            base = os.path.join(root, o)
+            for dp, _, fs in os.walk(base):
+                for f in fs:
+                    rel = os.path.relpath(os.path.join(dp, f), root)
+                    if not rel.startswith(skip) and not os.path.islink(os.path.join(dp, f)):
+                        files[rel] = open(os.path.join(dp, f), "rb").read()
     htmls = [o for o in own if o.endswith(".html")]
     for dest in htmls:
         src = next((k for k, v in (rename or {}).items() if v == dest), dest)
@@ -149,8 +158,8 @@ def stored_html(page, vid, kind, text, W, present):
     base = "/v/%s/%s" % (page["key"], vid)
     lang = lang_of(text)
     # the page's own files now come from the copy
-    for o in page.get("own") or []:
-        if not o.endswith(".html") and o in present:
+    for o in sorted(present):
+        if not o.endswith(".html"):
             text = text.replace('"/%s"' % o, '"%s/%s"' % (base, o))
     # the other language of this page is the other copy, not the live page
     def alt(m):
@@ -158,7 +167,7 @@ def stored_html(page, vid, kind, text, W, present):
         for lg in L.LANGS:
             for a in page["addresses"].get(lg) or []:
                 if 'hreflang="%s"' % lg in tag and 'href="%s"' % a in tag:
-                    tag = tag.replace('href="%s"' % a, 'href="%s/%s/"' % (base, lg))
+                    tag = tag.replace('href="%s"' % a, 'href="%s%s"' % (base, a))
         return tag
     text = re.sub(r'<link\b[^>]*rel="alternate"[^>]*>', alt, text)
     # title prefix, noindex, canonical to the live page, the marker the version bar reads
@@ -177,22 +186,75 @@ def stored_html(page, vid, kind, text, W, present):
     return text
 
 
+POOL = {}
+
+
+def pool():
+    """sha256 -> path of the files in the newest stored version of every page: an unchanged file is a hard link to it, not a new copy"""
+    if not POOL and os.path.isdir(L.STORE):
+        for k in os.listdir(L.STORE):
+            rs = L.releases(k)
+            vs = [r["id"] for r in rs[-1:]] if rs else []
+            vs += [x for x in os.listdir(os.path.join(L.STORE, k)) if os.path.isdir(os.path.join(L.STORE, k, x)) and x not in vs][:2]
+            for v in vs:
+                for dp, _, fs in os.walk(os.path.join(L.STORE, k, v)):
+                    for f in fs:
+                        fp = os.path.join(dp, f)
+                        if os.path.getsize(fp) >= 1024 and not f.endswith(".html"):
+                            POOL.setdefault(L.sha256(open(fp, "rb").read()), fp)
+    return POOL
+
+
+def data_dirs(page, files):
+    """the folders of an app's data (no HTML inside): scripts that fetch "/api/..." must fetch from the copy"""
+    out = []
+    for o in page.get("own") or []:
+        if o.endswith("/") and not any(f.endswith(".html") for f in files if f.startswith(o)):
+            out.append(o.rstrip("/"))
+    return out
+
+
 def store(page, vid, kind, files, meta, W):
     d = os.path.join(L.STORE, page["key"], vid)
     tmp = d + ".tmp"
     shutil.rmtree(tmp, ignore_errors=True)
+    pl = pool()
+    dd = data_dirs(page, files)
     for rel, b in files.items():
         out = os.path.join(tmp, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         if rel.endswith(".html"):
             b = stored_html(page, vid, kind, b.decode("utf-8", "surrogateescape"), W, set(files)).encode("utf-8", "surrogateescape")
+        elif rel.endswith(".js") and dd:
+            s = b.decode("utf-8", "surrogateescape")
+            for x in dd:
+                for q in ('"', "'", "`"):
+                    s = s.replace("%s/%s/" % (q, x), "%s/v/%s/%s/%s/" % (q, page["key"], vid, x))
+            b = s.encode("utf-8", "surrogateescape")
+        h = L.sha256(b) if len(b) >= 1024 and not rel.endswith(".html") else None
+        if h and h in pl and os.path.exists(pl[h]):
+            os.link(pl[h], out)
+            continue
         open(out, "wb").write(b)
+        if h:
+            pl[h] = out.replace(tmp, d, 1)
     # /v/<page>/<version>/ : a small page that sends the reader to the right language
-    chooser = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">'
-               '<title>%s</title><script>(function(){var l="en";try{l=localStorage.getItem("osos-lang")==="fa"?"fa":"en"}catch(e){}location.replace("/v/%s/%s/"+l+"/")})()</script></head>'
-               '<body>%s<script src="/osos-version-bar.js" defer></script></body></html>') % (
-        L.tr(page["title"], "en"), page["key"], vid,
-        " ".join('<p><a href="/v/%s/%s/%s/" lang="%s">%s</a></p>' % (page["key"], vid, lg, lg, L.tr(page["title"], lg)) for lg in L.LANGS))
+    base = "/v/%s/%s" % (page["key"], vid)
+    entry = next((f for f in sorted(files) if f.endswith(".html") and f.split("/")[0] not in L.LANGS), None)
+    if entry:   # an app page: one address, its own language switch
+        a0 = page["addresses"]["en"][0]
+        app = base + "/" + entry.rsplit("index.html", 1)[0] + ("#" + a0.split("#", 1)[1] if "#" in a0 else "")
+        chooser = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>%s</title>'
+                   '<script>location.replace("%s")</script></head><body><p><a href="%s">%s</a></p><script src="/osos-version-bar.js" defer></script></body></html>') % (
+            L.tr(page["title"], "en"), app, app, L.tr(page["title"], "en"))
+    else:       # a page in one or two languages: the chooser sends the reader to the right one
+        adr = {lg: base + (page["addresses"].get(lg) or [""])[0] for lg in L.LANGS
+               if (page["addresses"].get(lg) or [""])[0].strip("/").split("/") and any(f.startswith(lg + "/") for f in files)}
+        chooser = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                   '<title>%s</title><script>(function(){var a=%s,l="en";try{l=localStorage.getItem("osos-lang")==="fa"?"fa":"en"}catch(e){}location.replace(a[l]||a.en||a.fa)})()</script></head>'
+                   '<body>%s<script src="/osos-version-bar.js" defer></script></body></html>') % (
+            L.tr(page["title"], "en"), json.dumps(adr),
+            " ".join('<p><a href="%s" lang="%s">%s</a></p>' % (u, lg, L.tr(page["title"], lg)) for lg, u in adr.items()))
     open(os.path.join(tmp, "index.html"), "w", encoding="utf-8").write(chooser)
     json.dump(meta, open(os.path.join(tmp, "meta.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     shutil.rmtree(d, ignore_errors=True)
@@ -242,6 +304,25 @@ def freeze_release(page, root, date, commit, created, snap, W, dry):
     return vid
 
 
+MAX_AUTO = 5   # stored releases per page that nobody labelled; labelled (named in site/versions.yml) and experiments stay
+
+
+def prune(page, dry=False, keep=MAX_AUTO):
+    """free old unlabelled releases of a page automatically (the author, 2026-12-13: free old things, do not ask)"""
+    named = {e["id"] for e in L.entries() if e["page"] == page["key"]}
+    rs = L.releases(page["key"])
+    auto = [r for r in rs if r["id"] not in named]
+    drop = auto[:-keep] if len(auto) > keep else []
+    for r in drop:
+        print("  %s: %s %s" % (page["key"], "would remove" if dry else "removed old release", r["id"]))
+        if not dry:
+            shutil.rmtree(os.path.join(L.STORE, page["key"], r["id"]), ignore_errors=True)
+    if drop and not dry:
+        gone = {r["id"] for r in drop}
+        json.dump([r for r in rs if r["id"] not in gone], open(os.path.join(L.STORE, page["key"], "releases.json"), "w", encoding="utf-8"), indent=1)
+    return len(drop)
+
+
 def freeze(a):
     W = L.words()
     pgs = [p for p in L.pages() if p.get("own") and (not a.page or p["key"] == a.page)]
@@ -276,6 +357,7 @@ def freeze(a):
                     seq.append(v); last = h
             for v in seq[-a.keep:]:
                 freeze_release(p, v["dir"], v["date"], v["commit"], v["created"], v["name"], W, a.dry_run)
+            prune(p, a.dry_run)
         return 0
     root = a.src or os.path.join(L.BUILD, "staging", "html")
     date = os.environ.get("SNAP_DATE") or time.strftime("%Y-%m-%d")
@@ -284,6 +366,7 @@ def freeze(a):
         r = freeze_release(p, root, date, commit, int(time.time()), None, W, a.dry_run)
         if r == "same":
             print("  %s: unchanged, nothing stored" % p["key"])
+        prune(p, a.dry_run)
     return 0
 
 
@@ -294,7 +377,7 @@ def main():
     f = sp.add_parser("freeze")
     f.add_argument("--from", dest="src"); f.add_argument("--page"); f.add_argument("--id"); f.add_argument("--rename", action="append")
     f.add_argument("--assets"); f.add_argument("--kind", default="release"); f.add_argument("--backfill", action="store_true")
-    f.add_argument("--keep", type=int, default=10); f.add_argument("--snaps", action="append"); f.add_argument("--dry-run", action="store_true")
+    f.add_argument("--keep", type=int, default=MAX_AUTO); f.add_argument("--snaps", action="append"); f.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     if a.cmd == "check":
         return check(a.no_build or not os.path.isdir(L.BUILD))

@@ -77,6 +77,60 @@ class Registry(unittest.TestCase):
         self.assertEqual(rej["tags"], ["experiment", "rejected"])
 
 
+APP = {"key": "a", "kind": "app", "title": {"en": "A", "fa": "ا"}, "addresses": {"en": ["/explore/#/a"], "fa": []},
+       "own": ["explore/", "api/"], "own_exclude": ["api/versions/"]}
+
+
+def appsite(d, data="{}" * 600):
+    os.makedirs(os.path.join(d, "explore/assets"), exist_ok=True)
+    os.makedirs(os.path.join(d, "api/versions/x"), exist_ok=True)
+    open(os.path.join(d, "explore/index.html"), "w").write('<html lang="en"><head><title>E</title><script src="/explore/assets/i.js"></script></head><body></body></html>')
+    open(os.path.join(d, "explore/assets/i.js"), "w").write('fetch("/api/"+e);fetch("/api/g.json")')
+    open(os.path.join(d, "api/g.json"), "w").write(data)
+    open(os.path.join(d, "api/versions/x/big.json"), "w").write("x" * 5000)
+
+
+class Apps(unittest.TestCase):
+    def test_folder_is_collected_without_the_excluded_part(self):
+        with tempfile.TemporaryDirectory() as d:
+            appsite(d)
+            self.assertEqual(sorted(P.collect(APP, d)), ["api/g.json", "explore/assets/i.js", "explore/index.html"])
+
+    def test_app_copy_loads_its_own_data_and_unchanged_files_are_hard_linked(self):
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as store:
+            appsite(d)
+            old, old_pool = L.STORE, dict(P.POOL)
+            L.STORE = store; P.POOL.clear()
+            try:
+                for vid in ("v1", "v2"):
+                    P.store(APP, vid, "release", P.collect(APP, d), {}, L.words())
+                js = open(os.path.join(store, "a/v2/explore/assets/i.js")).read()
+                self.assertIn('"/v/a/v2/api/"', js); self.assertIn('"/v/a/v2/api/g.json"', js); self.assertNotIn('"/api/', js)
+                self.assertIn('src="/v/a/v2/explore/assets/i.js"', open(os.path.join(store, "a/v2/explore/index.html")).read())
+                self.assertEqual(os.stat(os.path.join(store, "a/v1/api/g.json")).st_ino, os.stat(os.path.join(store, "a/v2/api/g.json")).st_ino)
+                self.assertIn("#/a", open(os.path.join(store, "a/v2/index.html")).read())
+            finally:
+                L.STORE = old; P.POOL.clear(); P.POOL.update(old_pool)
+
+    def test_prune_keeps_five_unlabelled_and_every_labelled(self):
+        with tempfile.TemporaryDirectory() as store:
+            old = L.STORE; L.STORE = store
+            try:
+                os.makedirs(os.path.join(store, "landing"))
+                rs = [{"id": "r%d" % i, "date": "2026-12-%02d" % i, "created": i, "hash": str(i), "commit": "c"} for i in range(1, 10)]
+                for r in rs: os.makedirs(os.path.join(store, "landing", r["id"]))
+                import json
+                json.dump(rs, open(os.path.join(store, "landing/releases.json"), "w"))
+                named = {e["id"] for e in L.entries() if e["page"] == "landing"}
+                P.prune({"key": "landing"})
+                left = [r["id"] for r in L.releases("landing")]
+                self.assertEqual(left, ["r5", "r6", "r7", "r8", "r9"])
+                self.assertFalse(os.path.exists(os.path.join(store, "landing/r1")))
+                self.assertTrue(named)   # the labelled landing versions are never in the list the pruner drops
+            finally:
+                L.STORE = old
+
+
 class Dashboard(unittest.TestCase):
     W = L.words()
 

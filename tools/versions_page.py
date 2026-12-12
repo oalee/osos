@@ -70,11 +70,13 @@ def model(W):
             i["date"] = str(i["date"])
             i["tags"] = tags_of(i)
             urls = None
+            addr = lambda lg: (p["addresses"].get(lg) or p["addresses"].get("en") or [None])[0]
             if i["state"] == "live":
-                urls = {lg: (p["addresses"].get(lg) or [None])[0] for lg in L.LANGS}
+                urls = {lg: addr(lg) for lg in L.LANGS}
                 i["since"] = live_since
-            elif i.get("stored", True) and os.path.isdir(os.path.join(L.STORE, p["key"], i["id"])) and p["kind"] == "page":
-                urls = {lg: "/v/%s/%s/%s/" % (p["key"], i["id"], lg) for lg in L.LANGS}
+            elif i.get("stored", True) and os.path.isdir(os.path.join(L.STORE, p["key"], i["id"])) and p["kind"] in ("page", "app"):
+                # the live address under the version's folder: /v/<page>/<version>/en/, /v/<page>/<version>/explore/#/people ...
+                urls = {lg: "/v/%s/%s%s" % (p["key"], i["id"], addr(lg)) for lg in L.LANGS}
             i["urls"] = urls
             if i.get("decision"):
                 i["decision_slug"] = dashboard_slug(i["decision"])

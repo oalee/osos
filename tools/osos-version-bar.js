@@ -46,7 +46,7 @@
     var title = it ? W(it.title) : pm[2];
     var pre = it && it.kind === 'experiment' ? W(words.title_prefix && words.title_prefix.experiment) : W(words.title_prefix && words.title_prefix.previous);
     show(W(words.bar && words.bar.viewing) + ' ' + pre + title + (tags ? ' · ' + tags : '') + ' · ' + W(words.bar && words.bar.not_live),
-      { href: live.split('#')[0] }, it && it.kind === 'experiment' ? '#4b2fa0' : '#7a3e00');
+      { href: live }, it && it.kind === 'experiment' ? '#4b2fa0' : '#7a3e00');
   }
   function go() {
     fetch('/osos-versions.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {

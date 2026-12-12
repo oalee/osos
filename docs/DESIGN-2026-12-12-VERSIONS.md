@@ -301,3 +301,35 @@ five-block experiment and back, a bar says where they are at every step, and `/e
 - **V9. Rollback** command. **V10. History tab:** graph JSON (no author names), SVG summary, "Show every commit", cards, keyboard.
 - **V11. Branch experiments:** `tools/experiment.sh start|build|approve|reject <id>`. **V12. When writing opens:** reasons for
   and against on a dashboard item through `say/`; the last-call date.
+
+## 10. What V7 and V8 built, and what it cost (measured 2026-12-13)
+
+Every page of `site/pages.yml` now has its own files, so every page has versions: Landing, People, Platform, Projects, Knowledge,
+Ideas and the Video pages. Nothing depends on MyST: the store works on the built HTML, scripts and data only.
+
+- **Ordinary pages** (Projects, Video pages): the HTML, its page style and script, and the data file the page reads
+  (`api/projects-rows.json`). Under 150 KB a version.
+- **App pages** (People, Platform, Knowledge, Ideas: one Explorer app, four pages): the script bundle, the style, the HTML and
+  `api/*.json` are stored per version under `/v/<page>/<version>/explore/` and `/v/<page>/<version>/api/`. The bundle's
+  `"/api/..."` addresses are rewritten to the copy, so each version reads its own data (checked in a browser: no request goes to the
+  live `/api/`, except the top bar's own `doors.json`, which stays live on purpose). `api/versions/` (15 MB, the per-publish history
+  that the app does not read) is left out.
+- **Hard links.** A stored file of 1 KB or more whose content is already in the newest stored version of any page is a hard link,
+  not a copy. The four app pages share one set of data files, and so do successive versions. Only the rewritten bundle (150 KB)
+  and the HTML are always new.
+- **Retention.** At most 5 unlabelled releases per page; a version named in `site/versions.yml` and every experiment stay. The
+  freezer prunes automatically after each freeze (`page_versions.py prune`), without asking.
+
+| Stored per version | Measured |
+|---|---|
+| Ordinary page (Projects, Video pages, Landing) | 50 to 130 KB |
+| App page, data unchanged since the last stored version | about 150 KB (the bundle with the copy's data address) |
+| App page, all data files changed | about 2.3 MB |
+| Four app pages x 5 versions each (20 versions) | 12.8 MB in all, about 0.65 MB a version |
+| Whole page store now (7 pages, 5 versions each, plus the landing's named ones) | 14 MB |
+
+So the "15 to 45 MB each" guessed in section 6 is wrong: with `api/versions/` left out and unchanged files linked, an app version
+costs 0.15 to 2.3 MB. Seeded from the five snapshots that still exist (12 December); older whole-site copies are gone, so
+earlier history exists only for the landing. Project records and ladders now exist for Landing, Platform (OSOS platform),
+Knowledge (Human knowledge tree) and Ideas (OSOS ideas). **Follow-up:** People, Projects and Video pages have no project record
+yet; each needs a Git repository and a README (rule: every project has Git).
