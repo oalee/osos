@@ -132,8 +132,13 @@ videos:
       en: "What science is for, what is closed today, the five things people mean by open science, the word that ties them together, and what OSOS is."
       fa: "علم برای چیست، امروز چه چیزی بسته است، پنج معنای علم باز، کلمه‌ای که آن‌ها را به هم وصل می‌کند، و OSOS چیست."
     versions:
-      - n: 2
+      - n: 3
         state: current
+        date: 2026-12-12
+        commit: c050e81
+        what: {en: "Same text; the Farsi voice is livelier (more melody, a short pause between sentences), the author's placeholder until a better voice is found.", fa: "همان متن؛ صدای فارسی سرزنده‌تر است (آهنگ بیشتر، مکثی کوتاه میان جمله‌ها)، جایگزین موقت تا صدای بهتری پیدا شود."}
+      - n: 2
+        state: replaced
         date: 2026-12-12
         commit: af34428
         what: {en: "Open science first, with everyday examples and no project of ours. 11 scenes. English and Farsi.", fa: "اول علم باز، با مثال‌های روزمره و بدون پروژهٔ خود ما. ۱۱ صحنه. انگلیسی و فارسی."}
