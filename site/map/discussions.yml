@@ -128,8 +128,8 @@ discussions:
   - n: 1
     type: change
     at: '2023-03-23'
-    text: 'first proposed in the author''s public 2023 repository os-digital-democracy-iran: the paper presents Pol.is as a place where people deliberate and reach consensus, and proposes using it (project
-      Digital democracy for Iran: open science research (2023); date from its Git history)'
+    text: 'first proposed in the author''s public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub): the paper presents Pol.is as a place where people deliberate and reach
+      consensus, and proposes using it (project Digital democracy for Iran: open science research (2023); date from its Git history)'
     source:
       kind: record
       file: site/decisions.md
@@ -638,8 +638,8 @@ discussions:
   - n: 1
     type: change
     at: '2023-03-30'
-    text: 'first proposed in the author''s public 2023 repository os-digital-democracy-iran: the proposed writing platform links each text to questions and to discussions on Pol.is (project Digital democracy
-      for Iran: open science research (2023); date from its Git history)'
+    text: 'first proposed in the author''s public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub): the proposed writing platform links each text to questions and to discussions
+      on Pol.is (project Digital democracy for Iran: open science research (2023); date from its Git history)'
     source:
       kind: record
       file: site/decisions.md
@@ -802,8 +802,8 @@ discussions:
   - n: 1
     type: change
     at: '2023-03-23'
-    text: 'first proposed in the author''s public 2023 repository os-digital-democracy-iran: the first version of the paper asks how digital democracy can serve the people of Iran under a "totalitarian
-      regime" and after it (project Digital democracy for Iran: open science research (2023); date from its Git history)'
+    text: 'first proposed in the author''s public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub): the first version of the paper asks how digital democracy can serve
+      the people of Iran under a "totalitarian regime" and after it (project Digital democracy for Iran: open science research (2023); date from its Git history)'
     source:
       kind: record
       file: site/decisions.md
@@ -2986,7 +2986,7 @@ discussions:
   - n: 1
     type: change
     at: '2023-03-30'
-    text: first proposed in the author's public 2023 repository os-digital-democracy-iran (date from its Git history)
+    text: first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub) (date from its Git history)
     source:
       kind: record
       file: site/decisions.md
@@ -3026,7 +3026,7 @@ discussions:
   - n: 1
     type: change
     at: '2023-03-30'
-    text: first proposed in the author's public 2023 repository os-digital-democracy-iran (date from its Git history)
+    text: first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub) (date from its Git history)
     source:
       kind: record
       file: site/decisions.md
@@ -3066,7 +3066,7 @@ discussions:
   - n: 1
     type: change
     at: '2023-03-30'
-    text: first proposed in the author's public 2023 repository os-digital-democracy-iran (date from its Git history)
+    text: first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub) (date from its Git history)
     source:
       kind: record
       file: site/decisions.md
@@ -3106,7 +3106,7 @@ discussions:
   - n: 1
     type: change
     at: '2023-03-23'
-    text: first proposed in the author's public 2023 repository os-digital-democracy-iran (date from its Git history)
+    text: first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub) (date from its Git history)
     source:
       kind: record
       file: site/decisions.md
@@ -3146,7 +3146,7 @@ discussions:
   - n: 1
     type: change
     at: '2023-03-23'
-    text: first proposed in the author's public 2023 repository os-digital-democracy-iran (date from its Git history)
+    text: first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub) (date from its Git history)
     source:
       kind: record
       file: site/decisions.md

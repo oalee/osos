@@ -493,6 +493,27 @@
    "url": "https://ososcience.duckdns.org/en/osos-ideas/"
   },
   {
+   "id": "digital-democracy-iran-2023",
+   "type": "project",
+   "kind": "project",
+   "scope": "digital-democracy-iran-2023",
+   "audience": "general",
+   "status": "paused",
+   "title": "Digital democracy for Iran: open science research (2023)",
+   "repo": null,
+   "goal": "The author's 2023 research project, kept in a public GitHub repository: an unfinished paper that asks how digital tools can give the people of Iran democratic processes under a dictatorship and after it. It proposes writing charters in the open, answering public questions systematically, and an open",
+   "topics": [
+    "digital-democracy",
+    "deliberative-democracy",
+    "civic-tech",
+    "open-science",
+    "iranian-studies"
+   ],
+   "page": "projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md",
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/digital-democracy-iran-2023/"
+  },
+  {
    "id": "osos/Q-001",
    "type": "record",
    "kind": "question",
@@ -1225,6 +1246,18 @@
    "url": "https://ososcience.duckdns.org/en/records/osos/D-026/"
   },
   {
+   "id": "osos/D-027",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "accepted",
+   "title": "Decisions rest on research; the research becomes knowledge-tree topics",
+   "anchor": "d-027",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-027/"
+  },
+  {
    "id": "osos/I-021",
    "type": "record",
    "kind": "idea",
@@ -1247,6 +1280,354 @@
    "anchor": "i-016",
    "level": 3,
    "url": "https://ososcience.duckdns.org/en/records/osos/I-016/"
+  },
+  {
+   "id": "osos/I-022",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "resolved",
+   "title": "Every page says which AI made it, and from which prompt",
+   "anchor": "i-022",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-022/"
+  },
+  {
+   "id": "osos/I-023",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "The platform is an implementation of the five schools of open science",
+   "anchor": "i-023",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-023/"
+  },
+  {
+   "id": "osos/I-024",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "The same work through the interface each person prefers",
+   "anchor": "i-024",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-024/"
+  },
+  {
+   "id": "osos/I-025",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Report a bug in science or in an argument",
+   "anchor": "i-025",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-025/"
+  },
+  {
+   "id": "osos/I-026",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "resolved",
+   "title": "The whole platform has versions, not only its text",
+   "anchor": "i-026",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-026/"
+  },
+  {
+   "id": "osos/I-027",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "proposed",
+   "title": "A shared task board for developing software and ideas together",
+   "anchor": "i-027",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-027/"
+  },
+  {
+   "id": "osos/I-028",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "proposed",
+   "title": "A public CV for each contributor, with an anonymous form",
+   "anchor": "i-028",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-028/"
+  },
+  {
+   "id": "osos/I-029",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "resolved",
+   "title": "Random names: double-blind writing and guest voices",
+   "anchor": "i-029",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-029/"
+  },
+  {
+   "id": "osos/I-030",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "resolved",
+   "title": "A landing page that links each principle to the tool that provides it",
+   "anchor": "i-030",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-030/"
+  },
+  {
+   "id": "osos/I-031",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "resolved",
+   "title": "A funded project is done only when a person has verified what was delivered",
+   "anchor": "i-031",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-031/"
+  },
+  {
+   "id": "osos/I-032",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Pay to start: a proposal waits until someone funds it, in whole or in part",
+   "anchor": "i-032",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-032/"
+  },
+  {
+   "id": "osos/I-033",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "proposed",
+   "title": "Start a project from inside the platform",
+   "anchor": "i-033",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-033/"
+  },
+  {
+   "id": "osos/I-034",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "proposed",
+   "title": "Videos are made from a script on the platform that anyone can propose changes to",
+   "anchor": "i-034",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-034/"
+  },
+  {
+   "id": "osos/I-035",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Social media posts as a kind of explanation",
+   "anchor": "i-035",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-035/"
+  },
+  {
+   "id": "osos/I-036",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Chip in: share the thinking with one person and let them add to it",
+   "anchor": "i-036",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-036/"
+  },
+  {
+   "id": "osos/I-037",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Two places to talk: a forum and a Mastodon instance",
+   "anchor": "i-037",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-037/"
+  },
+  {
+   "id": "osos/I-038",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "proposed",
+   "title": "Start from an idea, and build on someone else's",
+   "anchor": "i-038",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-038/"
+  },
+  {
+   "id": "osos/I-039",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Choose a default now; let tests or the community change it later",
+   "anchor": "i-039",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-039/"
+  },
+  {
+   "id": "osos/I-040",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "resolved",
+   "title": "Light and dark theme, always both",
+   "anchor": "i-040",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-040/"
+  },
+  {
+   "id": "osos/I-041",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "proposed",
+   "title": "Public editing in the browser",
+   "anchor": "i-041",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-041/"
+  },
+  {
+   "id": "osos/I-042",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "resolved",
+   "title": "Every task is measured: time, AI tokens and who paid",
+   "anchor": "i-042",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-042/"
+  },
+  {
+   "id": "osos/I-043",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "A budget of AI work, spent on the projects that matter most for the goal",
+   "anchor": "i-043",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-043/"
+  },
+  {
+   "id": "osos/I-044",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "resolved",
+   "title": "A stronger AI model plans and checks before a cheaper model builds",
+   "anchor": "i-044",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-044/"
+  },
+  {
+   "id": "osos/I-045",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "A fair, open method to decide pay for contributions",
+   "anchor": "i-045",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-045/"
+  },
+  {
+   "id": "osos/I-046",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Write charters and other democratic texts in the open, with every revision visible",
+   "anchor": "i-046",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-046/"
+  },
+  {
+   "id": "osos/I-047",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Collect the public's questions and criticism, and answer them in one place",
+   "anchor": "i-047",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-047/"
+  },
+  {
+   "id": "osos/I-048",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "A collaborative writing platform: a wiki joined with Git, with questions, discussions and Pol.is",
+   "anchor": "i-048",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-048/"
+  },
+  {
+   "id": "osos/I-049",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Every text at rising levels of difficulty, down to a version for children",
+   "anchor": "i-049",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-049/"
+  },
+  {
+   "id": "osos/I-050",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Trial zones for new technology: relax a rule in one place for a year, measure, then decide",
+   "anchor": "i-050",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-050/"
   },
   {
    "id": "wlf-propaganda/P-001",
@@ -5737,6 +6118,21 @@
    "to": "osos"
   },
   {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "osos"
+  },
+  {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "human-knowledge-tree"
+  },
+  {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "levels-of-depth"
+  },
+  {
    "from": "taiwan-digital-democracy",
    "type": "about",
    "to": "topic/digital-democracy"
@@ -7397,6 +7793,1009 @@
    "from": "osos/E-017",
    "type": "about",
    "to": "topic/knowledge-graphs",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-022",
+   "type": "relates-to",
+   "to": "osos/I-005"
+  },
+  {
+   "from": "osos/I-022",
+   "type": "relates-to",
+   "to": "osos/D-020"
+  },
+  {
+   "from": "osos/I-022",
+   "type": "about",
+   "to": "topic/platform",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-022",
+   "type": "about",
+   "to": "topic/artificial-intelligence",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-023",
+   "type": "relates-to",
+   "to": "osos/D-022"
+  },
+  {
+   "from": "osos/I-023",
+   "type": "relates-to",
+   "to": "osos/D-004"
+  },
+  {
+   "from": "osos/I-023",
+   "type": "about",
+   "to": "topic/open-science",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-023",
+   "type": "about",
+   "to": "topic/science",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-024",
+   "type": "relates-to",
+   "to": "osos/D-024"
+  },
+  {
+   "from": "osos/I-024",
+   "type": "relates-to",
+   "to": "osos/Q-002"
+  },
+  {
+   "from": "osos/I-024",
+   "type": "relates-to",
+   "to": "osos/D-002"
+  },
+  {
+   "from": "osos/I-024",
+   "type": "about",
+   "to": "topic/design",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-025",
+   "type": "relates-to",
+   "to": "osos/I-006"
+  },
+  {
+   "from": "osos/I-025",
+   "type": "relates-to",
+   "to": "osos/I-004"
+  },
+  {
+   "from": "osos/I-025",
+   "type": "about",
+   "to": "topic/argumentation",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-025",
+   "type": "about",
+   "to": "topic/evidence",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-025",
+   "type": "about",
+   "to": "topic/science",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-026",
+   "type": "relates-to",
+   "to": "osos/I-002"
+  },
+  {
+   "from": "osos/I-026",
+   "type": "relates-to",
+   "to": "osos/I-014"
+  },
+  {
+   "from": "osos/I-026",
+   "type": "about",
+   "to": "topic/version-control",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-026",
+   "type": "about",
+   "to": "topic/platform",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-027",
+   "type": "relates-to",
+   "to": "osos/D-020"
+  },
+  {
+   "from": "osos/I-027",
+   "type": "relates-to",
+   "to": "dev-dashboard"
+  },
+  {
+   "from": "osos/I-027",
+   "type": "about",
+   "to": "topic/platform",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-028",
+   "type": "relates-to",
+   "to": "osos/D-018"
+  },
+  {
+   "from": "osos/I-028",
+   "type": "relates-to",
+   "to": "osos/Q-007"
+  },
+  {
+   "from": "osos/I-028",
+   "type": "about",
+   "to": "topic/platform",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-029",
+   "type": "relates-to",
+   "to": "osos/Q-007"
+  },
+  {
+   "from": "osos/I-029",
+   "type": "relates-to",
+   "to": "osos/Q-004"
+  },
+  {
+   "from": "osos/I-029",
+   "type": "relates-to",
+   "to": "osos/D-002"
+  },
+  {
+   "from": "osos/I-029",
+   "type": "about",
+   "to": "topic/peer-review",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-029",
+   "type": "about",
+   "to": "topic/open-science",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-030",
+   "type": "relates-to",
+   "to": "osos/D-015"
+  },
+  {
+   "from": "osos/I-030",
+   "type": "relates-to",
+   "to": "osos/D-024"
+  },
+  {
+   "from": "osos/I-030",
+   "type": "relates-to",
+   "to": "osos/I-023"
+  },
+  {
+   "from": "osos/I-030",
+   "type": "about",
+   "to": "topic/design",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-031",
+   "type": "depends-on",
+   "to": "osos/D-017"
+  },
+  {
+   "from": "osos/I-031",
+   "type": "relates-to",
+   "to": "osos/I-013"
+  },
+  {
+   "from": "osos/I-031",
+   "type": "relates-to",
+   "to": "osos/I-005"
+  },
+  {
+   "from": "osos/I-031",
+   "type": "relates-to",
+   "to": "osos/I-021"
+  },
+  {
+   "from": "osos/I-031",
+   "type": "about",
+   "to": "topic/participation",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-032",
+   "type": "relates-to",
+   "to": "osos/I-011"
+  },
+  {
+   "from": "osos/I-032",
+   "type": "relates-to",
+   "to": "osos/D-018"
+  },
+  {
+   "from": "osos/I-032",
+   "type": "relates-to",
+   "to": "osos/D-017"
+  },
+  {
+   "from": "osos/I-032",
+   "type": "relates-to",
+   "to": "human-knowledge-tree"
+  },
+  {
+   "from": "osos/I-032",
+   "type": "about",
+   "to": "topic/platform",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-033",
+   "type": "relates-to",
+   "to": "osos/I-013"
+  },
+  {
+   "from": "osos/I-033",
+   "type": "relates-to",
+   "to": "osos/D-017"
+  },
+  {
+   "from": "osos/I-033",
+   "type": "depends-on",
+   "to": "osos/Q-013"
+  },
+  {
+   "from": "osos/I-033",
+   "type": "about",
+   "to": "topic/participation",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-034",
+   "type": "relates-to",
+   "to": "osos/D-026"
+  },
+  {
+   "from": "osos/I-034",
+   "type": "relates-to",
+   "to": "osos/Q-014"
+  },
+  {
+   "from": "osos/I-034",
+   "type": "relates-to",
+   "to": "video-explanations"
+  },
+  {
+   "from": "osos/I-034",
+   "type": "about",
+   "to": "topic/multimedia-learning",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-034",
+   "type": "about",
+   "to": "topic/science-communication",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-035",
+   "type": "relates-to",
+   "to": "osos/I-018"
+  },
+  {
+   "from": "osos/I-035",
+   "type": "relates-to",
+   "to": "osos/D-025"
+  },
+  {
+   "from": "osos/I-035",
+   "type": "about",
+   "to": "topic/science-communication",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-035",
+   "type": "about",
+   "to": "topic/multimedia-learning",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-036",
+   "type": "addresses",
+   "to": "osos/Q-013"
+  },
+  {
+   "from": "osos/I-036",
+   "type": "relates-to",
+   "to": "osos/I-012"
+  },
+  {
+   "from": "osos/I-036",
+   "type": "relates-to",
+   "to": "osos/I-013"
+  },
+  {
+   "from": "osos/I-036",
+   "type": "about",
+   "to": "topic/participation",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-037",
+   "type": "relates-to",
+   "to": "osos/I-012"
+  },
+  {
+   "from": "osos/I-037",
+   "type": "relates-to",
+   "to": "osos/I-009"
+  },
+  {
+   "from": "osos/I-037",
+   "type": "relates-to",
+   "to": "osos-ideas"
+  },
+  {
+   "from": "osos/I-037",
+   "type": "about",
+   "to": "topic/participation",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-038",
+   "type": "relates-to",
+   "to": "osos/I-013"
+  },
+  {
+   "from": "osos/I-038",
+   "type": "relates-to",
+   "to": "osos/I-002"
+  },
+  {
+   "from": "osos/I-038",
+   "type": "relates-to",
+   "to": "osos/I-036"
+  },
+  {
+   "from": "osos/I-038",
+   "type": "about",
+   "to": "topic/participation",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-039",
+   "type": "relates-to",
+   "to": "osos/Q-012"
+  },
+  {
+   "from": "osos/I-039",
+   "type": "relates-to",
+   "to": "osos/Q-016"
+  },
+  {
+   "from": "osos/I-039",
+   "type": "about",
+   "to": "topic/participation",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-040",
+   "type": "relates-to",
+   "to": "osos/D-015"
+  },
+  {
+   "from": "osos/I-040",
+   "type": "about",
+   "to": "topic/design",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-041",
+   "type": "relates-to",
+   "to": "osos/Q-002"
+  },
+  {
+   "from": "osos/I-041",
+   "type": "depends-on",
+   "to": "osos/Q-013"
+  },
+  {
+   "from": "osos/I-041",
+   "type": "relates-to",
+   "to": "osos/D-003"
+  },
+  {
+   "from": "osos/I-041",
+   "type": "about",
+   "to": "topic/participation",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-042",
+   "type": "depends-on",
+   "to": "osos/D-018"
+  },
+  {
+   "from": "osos/I-042",
+   "type": "about",
+   "to": "topic/platform",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-043",
+   "type": "relates-to",
+   "to": "osos/I-042"
+  },
+  {
+   "from": "osos/I-043",
+   "type": "relates-to",
+   "to": "osos/D-018"
+  },
+  {
+   "from": "osos/I-043",
+   "type": "relates-to",
+   "to": "dev-dashboard"
+  },
+  {
+   "from": "osos/I-043",
+   "type": "about",
+   "to": "topic/platform",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-043",
+   "type": "about",
+   "to": "topic/artificial-intelligence",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-044",
+   "type": "relates-to",
+   "to": "osos/I-005"
+  },
+  {
+   "from": "osos/I-044",
+   "type": "relates-to",
+   "to": "osos/I-022"
+  },
+  {
+   "from": "osos/I-044",
+   "type": "about",
+   "to": "topic/artificial-intelligence",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-044",
+   "type": "about",
+   "to": "topic/platform",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-045",
+   "type": "depends-on",
+   "to": "osos/I-042"
+  },
+  {
+   "from": "osos/I-045",
+   "type": "relates-to",
+   "to": "osos/D-018"
+  },
+  {
+   "from": "osos/I-045",
+   "type": "relates-to",
+   "to": "osos/I-032"
+  },
+  {
+   "from": "osos/I-045",
+   "type": "relates-to",
+   "to": "osos/I-028"
+  },
+  {
+   "from": "osos/I-045",
+   "type": "relates-to",
+   "to": "osos/Q-015"
+  },
+  {
+   "from": "osos/I-045",
+   "type": "about",
+   "to": "topic/platform",
+   "by": "ai"
+  },
+  {
+   "from": "osos/D-027",
+   "type": "relates-to",
+   "to": "osos/I-017"
+  },
+  {
+   "from": "osos/D-027",
+   "type": "relates-to",
+   "to": "osos/D-026"
+  },
+  {
+   "from": "human-knowledge-tree",
+   "type": "relates-to",
+   "to": "osos/D-027"
+  },
+  {
+   "from": "osos/D-027",
+   "type": "about",
+   "to": "topic/educational-sciences",
+   "by": "ai"
+  },
+  {
+   "from": "osos/D-027",
+   "type": "about",
+   "to": "topic/knowledge-graphs",
+   "by": "ai"
+  },
+  {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "osos/I-015"
+  },
+  {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "osos/I-021"
+  },
+  {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "osos/I-012"
+  },
+  {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "osos/I-003"
+  },
+  {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "osos/I-008"
+  },
+  {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "osos/I-046"
+  },
+  {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "osos/I-047"
+  },
+  {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "osos/I-048"
+  },
+  {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "osos/I-049"
+  },
+  {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "osos/I-050"
+  },
+  {
+   "from": "digital-democracy-iran-2023",
+   "type": "relates-to",
+   "to": "proposal/digital-democracy-iran"
+  },
+  {
+   "from": "osos/I-046",
+   "type": "relates-to",
+   "to": "osos/I-002"
+  },
+  {
+   "from": "osos/I-046",
+   "type": "relates-to",
+   "to": "osos/I-015"
+  },
+  {
+   "from": "osos/I-046",
+   "type": "about",
+   "to": "topic/digital-democracy",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-046",
+   "type": "about",
+   "to": "topic/deliberative-democracy",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-047",
+   "type": "relates-to",
+   "to": "osos/I-012"
+  },
+  {
+   "from": "osos/I-047",
+   "type": "relates-to",
+   "to": "osos/I-015"
+  },
+  {
+   "from": "osos/I-047",
+   "type": "about",
+   "to": "topic/participation",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-047",
+   "type": "about",
+   "to": "topic/civic-tech",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-048",
+   "type": "relates-to",
+   "to": "osos/D-004"
+  },
+  {
+   "from": "osos/I-048",
+   "type": "relates-to",
+   "to": "osos/I-023"
+  },
+  {
+   "from": "osos/I-048",
+   "type": "relates-to",
+   "to": "osos/I-049"
+  },
+  {
+   "from": "osos/I-048",
+   "type": "about",
+   "to": "topic/platform",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-048",
+   "type": "about",
+   "to": "topic/open-science",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-049",
+   "type": "relates-to",
+   "to": "osos/D-001"
+  },
+  {
+   "from": "osos/I-049",
+   "type": "relates-to",
+   "to": "osos/D-007"
+  },
+  {
+   "from": "osos/I-049",
+   "type": "relates-to",
+   "to": "osos/D-022"
+  },
+  {
+   "from": "osos/I-049",
+   "type": "about",
+   "to": "topic/education",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-049",
+   "type": "about",
+   "to": "topic/open-science",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-050",
+   "type": "relates-to",
+   "to": "osos/I-015"
+  },
+  {
+   "from": "osos/I-050",
+   "type": "relates-to",
+   "to": "osos/I-039"
+  },
+  {
+   "from": "osos/I-050",
+   "type": "about",
+   "to": "topic/civic-tech",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-050",
+   "type": "about",
+   "to": "topic/digital-democracy",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-001",
+   "type": "serves",
+   "to": "way/w-8",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-026",
+   "type": "serves",
+   "to": "way/w-5",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-002",
+   "type": "serves",
+   "to": "way/w-5",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-027",
+   "type": "serves",
+   "to": "way/w-9",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-028",
+   "type": "serves",
+   "to": "way/w-9",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-004",
+   "type": "serves",
+   "to": "way/w-5",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-029",
+   "type": "serves",
+   "to": "way/w-9",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-005",
+   "type": "serves",
+   "to": "way/w-9",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-030",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-006",
+   "type": "serves",
+   "to": "way/w-5",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-031",
+   "type": "serves",
+   "to": "way/w-10",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-007",
+   "type": "serves",
+   "to": "way/w-6",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-032",
+   "type": "serves",
+   "to": "way/w-10",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-008",
+   "type": "serves",
+   "to": "way/w-9",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-033",
+   "type": "serves",
+   "to": "way/w-10",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-009",
+   "type": "serves",
+   "to": "way/w-6",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-034",
+   "type": "serves",
+   "to": "way/w-2",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-010",
+   "type": "serves",
+   "to": "way/w-4",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-035",
+   "type": "serves",
+   "to": "way/w-2",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-011",
+   "type": "serves",
+   "to": "way/w-10",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-036",
+   "type": "serves",
+   "to": "way/w-9",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-037",
+   "type": "serves",
+   "to": "way/w-6",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-038",
+   "type": "serves",
+   "to": "way/w-10",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-014",
+   "type": "serves",
+   "to": "way/w-4",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-039",
+   "type": "serves",
+   "to": "way/w-6",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-015",
+   "type": "serves",
+   "to": "way/w-6",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-040",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-016",
+   "type": "serves",
+   "to": "way/w-1",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-041",
+   "type": "serves",
+   "to": "way/w-9",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-017",
+   "type": "serves",
+   "to": "way/w-4",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-042",
+   "type": "serves",
+   "to": "way/w-5",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-018",
+   "type": "serves",
+   "to": "way/w-2",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-043",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-019",
+   "type": "serves",
+   "to": "way/w-3",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-044",
+   "type": "serves",
+   "to": "way/w-9",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-020",
+   "type": "serves",
+   "to": "way/w-3",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-045",
+   "type": "serves",
+   "to": "way/w-6",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-021",
+   "type": "serves",
+   "to": "way/w-10",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-046",
+   "type": "serves",
+   "to": "way/w-9",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-022",
+   "type": "serves",
+   "to": "way/w-5",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-047",
+   "type": "serves",
+   "to": "way/w-6",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-023",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-048",
+   "type": "serves",
+   "to": "way/w-9",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-024",
+   "type": "serves",
+   "to": "way/w-8",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-049",
+   "type": "serves",
+   "to": "way/w-1",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-025",
+   "type": "serves",
+   "to": "way/w-5",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-050",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
    "by": "ai"
   },
   {
@@ -9647,38 +11046,38 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
+    "dev-dashboard",
+    "digital-democracy-iran-2023",
     "human-knowledge-tree",
+    "osos-ideas",
     "taiwan-lessons-for-osos",
     "taiwan-polis",
     "video-explanations",
     "osos/I-021",
+    "osos/I-012",
+    "osos/I-015",
+    "osos/D-024",
+    "osos/Q-013",
     "osos/D-011",
     "osos/D-023",
-    "osos/D-024",
     "osos/I-003",
     "osos/I-016",
     "osos/D-007",
-    "osos/I-012",
-    "osos/Q-013",
-    "osos/I-010",
-    "osos/I-015",
-    "osos/D-001",
-    "osos/D-013",
-    "osos/I-007",
-    "osos/Q-011",
-    "osos/D-014",
-    "osos/D-017",
+    "osos/D-018",
     "osos/I-002",
-    "osos/I-004",
-    "osos/I-006",
-    "osos/I-008",
     "osos/I-013",
-    "osos/I-017",
-    "osos/I-020",
-    "osos/Q-012",
-    "osos/D-003"
+    "osos/D-017",
+    "osos/I-010",
+    "osos/I-049",
+    "osos/D-001",
+    "osos/I-004",
+    "osos/I-005",
+    "osos/I-006",
+    "osos/I-007",
+    "osos/I-008",
+    "osos/I-017"
    ],
-   "total": 65
+   "total": 98
   },
   {
    "key": "questions",
@@ -9689,13 +11088,13 @@
     "osos/Q-013",
     "osos/Q-011",
     "osos/Q-012",
-    "osos/Q-001",
+    "osos/Q-007",
     "osos/Q-014",
     "osos/Q-016",
-    "osos/Q-007",
-    "osos/Q-009",
+    "osos/Q-001",
     "osos/Q-015",
     "osos/Q-004",
+    "osos/Q-009",
     "osos/Q-005",
     "osos/Q-003",
     "osos/Q-010",
@@ -9706,18 +11105,18 @@
     "osos/Q-021",
     "video-explanations",
     "osos/I-021",
+    "osos/I-012",
     "osos/I-003",
     "osos/I-016",
     "osos/D-007",
-    "osos/I-012",
+    "osos/D-018",
+    "osos/I-013",
     "osos/D-001",
-    "osos/I-007",
     "osos/I-004",
-    "osos/I-006",
-    "osos/I-008",
-    "osos/I-013"
+    "osos/I-005",
+    "osos/I-006"
    ],
-   "total": 33
+   "total": 41
   },
   {
    "key": "problems",
@@ -9738,37 +11137,37 @@
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "osos/I-021",
+    "osos/I-012",
+    "osos/I-015",
     "osos/I-003",
     "osos/I-016",
-    "osos/I-012",
-    "osos/I-010",
-    "osos/I-015",
-    "osos/I-007",
     "osos/I-002",
-    "osos/I-004",
-    "osos/I-006",
-    "osos/I-008",
     "osos/I-013",
+    "osos/I-010",
+    "osos/I-049",
+    "osos/I-004",
+    "osos/I-005",
+    "osos/I-006",
+    "osos/I-007",
+    "osos/I-008",
     "osos/I-017",
-    "osos/I-020",
-    "osos/I-001",
+    "osos/I-023",
+    "osos/I-032",
+    "osos/I-045",
+    "osos/I-048",
     "osos/I-009",
     "osos/I-014",
-    "osos/I-005",
-    "osos/I-011",
-    "osos/I-018",
-    "osos/I-019",
-    "proposal/digital-democracy-iran",
-    "proposal/wiki-import",
-    "osos/D-023",
-    "osos/D-024",
-    "osos/Q-013",
-    "taiwan-lessons-for-osos",
-    "osos/D-013",
-    "osos/Q-011",
-    "human-knowledge-tree"
+    "osos/I-020",
+    "osos/I-022",
+    "osos/I-025",
+    "osos/I-029",
+    "osos/I-031",
+    "osos/I-034",
+    "osos/I-036",
+    "osos/I-043",
+    "osos/I-046"
    ],
-   "total": 42
+   "total": 89
   },
   {
    "key": "decisions",
@@ -9776,38 +11175,38 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
+    "osos/D-024",
     "osos/D-011",
     "osos/D-023",
-    "osos/D-024",
     "osos/D-007",
-    "osos/D-001",
-    "osos/D-013",
-    "osos/D-014",
-    "osos/D-017",
-    "osos/D-003",
-    "osos/D-004",
-    "osos/D-015",
     "osos/D-018",
-    "osos/D-021",
-    "osos/D-025",
-    "osos/D-012",
+    "osos/D-017",
+    "osos/D-001",
+    "osos/D-004",
+    "osos/D-013",
+    "osos/D-015",
+    "osos/D-003",
+    "osos/D-014",
     "osos/D-020",
+    "osos/D-025",
     "osos/D-026",
-    "osos/D-019",
+    "osos/D-027",
+    "osos/D-021",
     "osos/D-022",
     "osos/D-002",
+    "osos/D-012",
+    "osos/D-019",
     "osos/D-016",
-    "osos/I-016",
     "osos/I-012",
     "osos/Q-013",
-    "osos/I-010",
+    "osos/I-016",
     "osos/I-002",
     "osos/I-013",
-    "osos/I-014",
-    "osos/Q-001",
-    "osos/I-011"
+    "human-knowledge-tree",
+    "osos/I-010",
+    "osos/I-049"
    ],
-   "total": 32
+   "total": 54
   },
   {
    "key": "project-osos",
@@ -9818,35 +11217,35 @@
     "osos",
     "collaborative-editor",
     "dev-dashboard",
+    "digital-democracy-iran-2023",
     "osos-ideas",
     "qa",
     "taiwan-lessons-for-osos",
     "video-explanations",
     "osos/I-021",
+    "osos/I-012",
+    "osos/I-015",
+    "osos/D-024",
+    "osos/Q-013",
     "osos/D-011",
     "osos/D-023",
-    "osos/D-024",
     "osos/I-003",
     "osos/I-016",
     "osos/D-007",
-    "osos/I-012",
-    "osos/Q-013",
-    "osos/I-010",
-    "osos/I-015",
-    "osos/Q-002",
-    "osos/D-001",
-    "osos/D-013",
-    "osos/I-007",
-    "osos/Q-011",
-    "osos/D-006",
-    "osos/D-008",
-    "osos/D-014",
-    "osos/D-017",
+    "osos/D-018",
     "osos/I-002",
+    "osos/I-013",
+    "osos/Q-002",
+    "osos/D-017",
+    "osos/I-010",
+    "osos/I-049",
+    "osos/D-001",
     "osos/I-004",
-    "osos/I-006"
+    "osos/I-005",
+    "osos/I-006",
+    "osos/I-007"
    ],
-   "total": 83
+   "total": 114
   },
   {
    "key": "project-wlf-propaganda",
@@ -9899,9 +11298,10 @@
     "osos",
     "video-explanations-farsi",
     "wlf-propaganda",
+    "osos/I-034",
     "osos/Q-016"
    ],
-   "total": 6
+   "total": 7
   },
   {
    "key": "project-dev-dashboard",
@@ -9910,9 +11310,11 @@
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "dev-dashboard",
-    "osos"
+    "osos",
+    "osos/I-043",
+    "osos/I-027"
    ],
-   "total": 2
+   "total": 4
   },
   {
    "key": "project-qa",
@@ -10077,9 +11479,10 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
-    "levels-of-depth"
+    "levels-of-depth",
+    "digital-democracy-iran-2023"
    ],
-   "total": 1
+   "total": 2
   },
   {
    "key": "project-human-knowledge-tree",
@@ -10088,13 +11491,16 @@
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "human-knowledge-tree",
+    "digital-democracy-iran-2023",
     "knowledge-tree-education-open-science",
     "osos/I-016",
     "osos/I-004",
     "osos/I-017",
-    "osos/I-020"
+    "osos/I-032",
+    "osos/I-020",
+    "osos/D-027"
    ],
-   "total": 6
+   "total": 9
   },
   {
    "key": "project-knowledge-tree-education-open-science",
@@ -10114,9 +11520,34 @@
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "osos-ideas",
-    "osos"
+    "osos",
+    "osos/I-037"
    ],
-   "total": 2
+   "total": 3
+  },
+  {
+   "key": "project-digital-democracy-iran-2023",
+   "title": "Digital democracy for Iran: open science research (2023)",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "digital-democracy-iran-2023",
+    "human-knowledge-tree",
+    "levels-of-depth",
+    "osos",
+    "proposal/digital-democracy-iran",
+    "osos/I-021",
+    "osos/I-012",
+    "osos/I-015",
+    "osos/I-003",
+    "osos/I-049",
+    "osos/I-008",
+    "osos/I-048",
+    "osos/I-046",
+    "osos/I-047",
+    "osos/I-050"
+   ],
+   "total": 15
   },
   {
    "key": "topics",
@@ -10125,24 +11556,26 @@
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
     "topic/science",
-    "topic/humanities",
     "topic/education",
+    "topic/humanities",
     "topic/open-science",
-    "topic/knowledge-graphs",
     "topic/digital-democracy",
+    "topic/knowledge-graphs",
     "topic/computer-science",
-    "topic/social-media",
     "topic/deliberative-democracy",
+    "topic/platform",
+    "topic/social-media",
+    "topic/participation",
     "topic/social-sciences",
     "topic/communication-studies",
     "topic/open-source",
-    "topic/plain-language",
     "topic/peer-review",
+    "topic/plain-language",
+    "topic/artificial-intelligence",
     "topic/natural-language-processing",
+    "topic/version-control",
     "topic/psychology",
     "topic/scientific-method",
-    "topic/version-control",
-    "topic/artificial-intelligence",
     "topic/democracy",
     "topic/disinformation",
     "topic/information-retrieval",
@@ -10151,9 +11584,7 @@
     "topic/iranian-studies",
     "topic/natural-sciences",
     "topic/philosophy",
-    "topic/privacy",
-    "topic/digital-authoritarianism",
-    "topic/formal-sciences"
+    "topic/privacy"
    ],
    "total": 106
   },
@@ -10170,31 +11601,31 @@
     "wlf-propaganda",
     "topic/open-science",
     "osos",
-    "topic/knowledge-graphs",
     "topic/digital-democracy",
+    "topic/knowledge-graphs",
+    "topic/science-communication",
+    "digital-democracy-iran-2023",
     "topic/computational-propaganda",
     "topic/deliberative-democracy",
-    "topic/science-communication",
+    "osos/I-015",
     "topic/plain-language",
-    "topic/persuasion",
+    "way/w-6",
     "osos/I-016",
+    "topic/persuasion",
+    "way/w-5",
     "topic/data-annotation",
     "topic/large-language-models",
-    "taiwan-lessons-for-osos",
-    "osos/I-015",
     "way/w-1",
+    "taiwan-lessons-for-osos",
     "case/iran",
     "topic/iranian-studies",
     "topic/privacy",
     "osos/E-015",
     "topic/digital-authoritarianism",
     "topic/inter-annotator-agreement",
-    "topic/social-network-analysis",
-    "way/w-6",
-    "claim/claude-prices-2026-12",
-    "topic/internet-research-ethics"
+    "topic/social-network-analysis"
    ],
-   "total": 57
+   "total": 58
   },
   {
    "key": "works",

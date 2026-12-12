@@ -4,7 +4,7 @@
 project: osos
 attribution: "All of this work is counted for project osos unless clearly otherwise."
 source: "Claude Code session transcripts (main sessions and subagents), usage fields only"
-generated: "2026-12-11"
+generated: "2026-12-12"
 rows:
   - {"date": "2026-12-06", "model": "claude-opus-5-5", "source": "main", "role": "coordinator", "billing": "subscription", "requests": 29, "input": 92, "cache_write_5m": 0, "cache_write_1h": 99965, "cache_read": 1446988, "output": 15411, "cost_usd": 1.3977}
   - {"date": "2026-12-09", "model": "claude-fable-5-2", "source": "subagent", "role": "reviewer", "billing": "subscription", "requests": 43, "input": 92, "cache_write_5m": 259891, "cache_write_1h": 0, "cache_read": 4404948, "output": 103561, "cost_usd": 7.6231}
@@ -17,7 +17,10 @@ rows:
   - {"date": "2026-12-10", "model": "claude-opus-5-5", "source": "main", "role": "coordinator", "billing": "subscription", "requests": 484, "input": 1200, "cache_write_5m": 0, "cache_write_1h": 835535, "cache_read": 90027200, "output": 281941, "cost_usd": 30.3333}
   - {"date": "2026-12-10", "model": "claude-opus-5-5", "source": "subagent", "role": "builder", "billing": "subscription", "requests": 103, "input": 212, "cache_write_5m": 351545, "cache_write_1h": 0, "cache_read": 12189346, "output": 104400, "cost_usd": 6.2844}
   - {"date": "2026-12-10", "model": "claude-sonnet-5-5", "source": "subagent", "role": "builder", "billing": "subscription", "requests": 1879, "input": 3888, "cache_write_5m": 6193017, "cache_write_1h": 0, "cache_read": 227886009, "output": 2165947, "cost_usd": 59.9384}
-  - {"date": "2026-12-11", "model": "claude-fable-5-2", "source": "subagent", "role": "reviewer", "billing": "subscription", "requests": 781, "input": 1600, "cache_write_5m": 4479572, "cache_write_1h": 0, "cache_read": 56817751, "output": 923317, "cost_usd": 93.1048}
+  - {"date": "2026-12-11", "model": "claude-fable-5-2", "source": "subagent", "role": "reviewer", "billing": "subscription", "requests": 1321, "input": 2724, "cache_write_5m": 7197504, "cache_write_1h": 0, "cache_read": 122571650, "output": 1734501, "cost_usd": 165.8912}
   - {"date": "2026-12-11", "model": "claude-haiku-5-5", "source": "subagent", "role": "builder", "billing": "subscription", "requests": 160, "input": 320, "cache_write_5m": 412635, "cache_write_1h": 0, "cache_read": 14522121, "output": 148239, "cost_usd": 0.7635}
-  - {"date": "2026-12-11", "model": "claude-opus-5-5", "source": "main", "role": "coordinator", "billing": "subscription", "requests": 778, "input": 1988, "cache_write_5m": 0, "cache_write_1h": 1175147, "cache_read": 162552054, "output": 402278, "cost_usd": 49.9651}
-  - {"date": "2026-12-11", "model": "claude-sonnet-5-5", "source": "subagent", "role": "builder", "billing": "subscription", "requests": 2400, "input": 4930, "cache_write_5m": 7022176, "cache_write_1h": 0, "cache_read": 246891656, "output": 2009743, "cost_usd": 62.3519}
+  - {"date": "2026-12-11", "model": "claude-opus-5-5", "source": "main", "role": "coordinator", "billing": "subscription", "requests": 875, "input": 2248, "cache_write_5m": 0, "cache_write_1h": 1280143, "cache_read": 186600134, "output": 461893, "cost_usd": 56.808}
+  - {"date": "2026-12-11", "model": "claude-sonnet-5-5", "source": "subagent", "role": "builder", "billing": "subscription", "requests": 2421, "input": 4972, "cache_write_5m": 7090786, "cache_write_1h": 0, "cache_read": 247880813, "output": 2015570, "cost_usd": 62.6807}
+  - {"date": "2026-12-12", "model": "claude-fable-5-2", "source": "subagent", "role": "reviewer", "billing": "subscription", "requests": 37, "input": 74, "cache_write_5m": 161568, "cache_write_1h": 0, "cache_read": 3435889, "output": 58435, "cost_usd": 4.6408}
+  - {"date": "2026-12-12", "model": "claude-opus-5-5", "source": "main", "role": "coordinator", "billing": "subscription", "requests": 22, "input": 54, "cache_write_5m": 0, "cache_write_1h": 313180, "cache_read": 6671173, "output": 14182, "cost_usd": 4.1235}
+  - {"date": "2026-12-12", "model": "claude-sonnet-5-5", "source": "subagent", "role": "builder", "billing": "subscription", "requests": 265, "input": 540, "cache_write_5m": 626481, "cache_write_1h": 0, "cache_read": 36551660, "output": 193258, "cost_usd": 7.155}

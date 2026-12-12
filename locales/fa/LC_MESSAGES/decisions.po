@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 18:23+0000\n"
+"POT-Creation-Date: 2026-12-12 00:11+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -1873,6 +1873,17 @@ msgstr ""
 "**وابسته به:** افرادی که بتوانند مشارکت کنند (ثبت‌نام بسته است، "
 "[Q-013](#q-013))."
 
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2023-03-23 first proposed in the author's public 2023 repository os-digital-"
+"democracy-iran (the original 2023 repository on GitHub): the paper presents "
+"Pol.is as a place where people deliberate and reach consensus, and proposes "
+"using it (project [Digital democracy for Iran: open science research "
+"(2023)](projects/digital-democracy-iran-2023/digital-democracy-"
+"iran-2023.md); date from its Git history)"
+msgstr ""
+
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Bullet: '  - '
@@ -1902,12 +1913,13 @@ msgstr ""
 msgid "Pages affected: [vision](vision.md), [roadmap](roadmap.md)"
 msgstr "صفحه‌های مرتبط: [چشم‌انداز](vision.md), [نقشه‌ی راه](roadmap.md)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
 #. type: Bullet: '  - '
 #: decisions.md
-msgid "Supersedes or revisits: extended by [I-007](#i-007)"
-msgstr "جایگزین یا بازبینی‌کننده: با [I-007](#i-007) گسترش یافته"
+msgid ""
+"Supersedes or revisits: extended by [I-007](#i-007); first proposed in 2023 "
+"in project [Digital democracy for Iran: open science research "
+"(2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md)"
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
@@ -2653,6 +2665,17 @@ msgstr ""
 "**وابسته به:** افرادی که بتوانند مشارکت کنند ([Q-013](#q-013))؛ رکوردهایی که"
 " در همه‌ی لایه‌ها یک هویت دارند ([D-024](#d-024))."
 
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2023-03-30 first proposed in the author's public 2023 repository os-digital-"
+"democracy-iran (the original 2023 repository on GitHub): the proposed "
+"writing platform links each text to questions and to discussions on Pol.is "
+"(project [Digital democracy for Iran: open science research "
+"(2023)](projects/digital-democracy-iran-2023/digital-democracy-"
+"iran-2023.md); date from its Git history)"
+msgstr ""
+
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Bullet: '  - '
@@ -2683,6 +2706,14 @@ msgstr ""
 "منبع: دستورهای نویسنده در 2026-12-09 (عصر)؛ [سند "
 "طراحی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md)،"
 " بخش ۱a"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: extends [I-003](#i-003); first proposed in 2023 in "
+"project [Digital democracy for Iran: open science research "
+"(2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md)"
+msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -2996,6 +3027,17 @@ msgid ""
 msgstr ""
 "**وابسته به:** ثبت نشده. طرح پیشنهادی ایمنی شرکت‌کنندگان را پیش‌شرط می‌نامد."
 
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2023-03-23 first proposed in the author's public 2023 repository os-digital-"
+"democracy-iran (the original 2023 repository on GitHub): the first version "
+"of the paper asks how digital democracy can serve the people of Iran under a"
+" \"totalitarian regime\" and after it (project [Digital democracy for Iran: "
+"open science research (2023)](projects/digital-democracy-iran-2023/digital-"
+"democracy-iran-2023.md); date from its Git history)"
+msgstr ""
+
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Bullet: '  - '
@@ -3006,6 +3048,14 @@ msgid ""
 msgstr ""
 "صفحه‌های تحت تأثیر: [دموکراسی دیجیتال زیر دیکتاتوری](proposals/digital-"
 "democracy-iran.md)"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: relates to [I-007](#i-007); first proposed in 2023 "
+"in project [Digital democracy for Iran: open science research "
+"(2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md)"
+msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -3461,6 +3511,2242 @@ msgid ""
 msgstr ""
 "جایگزین یا بازبینی‌کننده: مرتبط با [I-003](#i-003)، [I-007](#i-007)، "
 "[I-008](#i-008)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-002 · Idea · proposed (2026-12-09)"
+msgid "I-022 · Idea · built (2026-12-09)"
+msgstr "I-002 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Every page says which AI made it, and from which prompt**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-022` · audience: feature · Every page and translation names the AI "
+"model that made it and the prompt it was made from. A reader can always see "
+"what a person wrote, what an AI wrote, and whether a person checked it."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"like everything connected too, this version is "
+"translated with this AI model, or this is generated with this AI model with "
+"this prompt. MAXIMUM TRANSPARENCY\" (The author, 2026-12-09; typos "
+"corrected. Recorded on 2026-12-11 from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** AI-written text reads like fact; without its origin a"
+" reader cannot judge it."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** A verification process ([Q-011](#q-011)) to make \"reviewed "
+"by a person\" mean something."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "2026-12-09T17:09:09 proposed by the author"
+msgid "2026-12-09 proposed by the author"
+msgstr "2026-12-09T17:09:09 توسط نویسنده پیشنهاد شد"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2026-12-11 recorded as an idea; state judged from the repository: built (AI-"
+"made, not reviewed by a person)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: the `provenance` block in each page's front matter, the "
+"prompts in `provenance/prompts/` and the [provenance page](provenance.md); "
+"no page is reviewed by a person yet"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: relates to [I-006](#i-006) living knowledge and "
+#| "[D-024](#d-024) connected layers"
+msgid ""
+"Supersedes or revisits: relates to [I-005](#i-005) verification and "
+"[D-020](#d-020) the living design document"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: مرتبط با دانش زنده‌ی [I-006](#i-006) و لایه‌های "
+"متصلِ [D-024](#d-024)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-003 · Idea · proposed (2026-12-09)"
+msgid "I-023 · Idea · explored (2026-12-09)"
+msgstr "I-003 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**The platform is an implementation of the five schools of open science**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-023` · audience: general · OSOS is built to carry out all five "
+"schools of open science, and is open itself, so anyone can correct it. The "
+"schools (after Fecher and Friesike) are: democratic, pragmatic, "
+"infrastructure, public and measurement."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"the platform itself is the implementation of the "
+"open science, the five schools of thought, the idea is to implement that, it"
+" does address all … it's a platform that is open itself in the platform, and"
+" if errors are found, people can update it\" (The author, 2026-12-09; typos "
+"corrected. Recorded on 2026-12-11 from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Open science is usually taken up one part at a time "
+"(open access, or open data); no single place tries all of it."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid "**Why it matters:** Not recorded."
+msgid "**Depends on:** Not recorded."
+msgstr "**چرا اهمیت دارد:** ثبت نشده."
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2026-12-11 recorded as an idea; state judged from the repository: explored, "
+"partly built"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: the page [What is open science](what-is-open-science.md) and"
+" the landing page name the schools; five videos about the schools were made "
+"and withdrawn on 2026-12-11 (`docs/PLAN-2026-12-11-VIDEO-QUALITY.md`); which"
+" feature serves which school is not checked by a person"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: relates to [D-023](#d-023), [D-020](#d-020)"
+msgid ""
+"Supersedes or revisits: relates to [D-022](#d-022) explain from the basics "
+"and [D-004](#d-004) platform first"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [D-023](#d-023)، [D-020](#d-020)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-024 · Idea · explored (2026-12-10)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**The same work through the interface each person prefers**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-024` · audience: general · One body of work in Git, reached through "
+"the interface each person is used to. For example an Overleaf-like editor "
+"for technical writers, a Google Docs-like one for social scientists, a wiki "
+"for readers, Git for programmers. Every person is a user; they differ in "
+"which interface and which dimension of the platform they see."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"so ideally this is accessible for all, given all "
+"their preferences, and what works for them, like for techies that like "
+"Overleaf, an Overleaf-like UI, for social scientists, Google Docs-like? not "
+"necessarily limited to those but maybe we can start with those? all "
+"platforms are connected to the same data, Git version controlled, everything"
+" open\" (The author, 2026-12-10; typos corrected. Recorded on 2026-12-11 "
+"from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** One interface fits one kind of person; the others "
+"stay out."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "**Depends on:** [I-004](#i-004); a community of researchers; an answer to "
+#| "[Q-009](#q-009)."
+msgid ""
+"**Depends on:** [D-024](#d-024) connected layers; the editor question "
+"[Q-002](#q-002)."
+msgstr ""
+"**وابسته به:** [I-004](#i-004)؛ جامعه‌ای از پژوهشگران؛ پاسخی برای "
+"[Q-009](#q-009)."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "2026-12-09T17:09:09 proposed by the author"
+msgid "2026-12-10 proposed by the author"
+msgstr "2026-12-09T17:09:09 توسط نویسنده پیشنهاد شد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Source: the author's instructions of 2026-12-09"
+msgid "Source: the author's instructions of 2026-12-10"
+msgstr "منبع: دستورهای نویسنده در 2026-12-09"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: partly: the editor has a rich-text view and a source view on"
+" the same Markdown file (`editor/`); the reading site, the Explorer and the "
+"Git host show the same repositories. No Google Docs-like mode"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: extends [I-002](#i-002); relates to [D-023](#d-023)"
+msgid ""
+"Supersedes or revisits: extends [D-024](#d-024); relates to [Q-002](#q-002) "
+"and [D-002](#d-002)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: [I-002](#i-002) را گسترش می‌دهد؛ مرتبط با "
+"[D-023](#d-023)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-005 · Idea · proposed (2026-12-09)"
+msgid "I-025 · Idea · explored (2026-12-09)"
+msgstr "I-005 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Report a bug in science or in an argument**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-025` · audience: general · Anyone can file a bug against a claim or "
+"an argument, as programmers do against software. The bug is linked to the "
+"claim it weakens and to proposed fixes. The author's example: a bug in "
+"democracy is that people can be manipulated (propaganda works); candidate "
+"fixes are digital democracy that spreads checked facts, and teaching "
+"critical thinking."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"like in democracy there is a question, or raising or"
+" finding a bug (bug as in software, but a bug in the science or the "
+"argument, the claim), like a bug against democracy: well, people can be "
+"manipulated (propaganda works); a solution would be digital democracy, such "
+"that we disseminate truth (scientific facts), and solutions for this such as"
+" teaching critical thinking to people, which connects to education and "
+"democracy\" (The author, 2026-12-09; typos corrected. Recorded on 2026-12-11"
+" from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Criticism of a claim is scattered over papers and "
+"replies; there is no one place where a weakness is stated, linked and "
+"answered."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** Claims as records ([I-006](#i-006)); a verification process "
+"([Q-011](#q-011))."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: partly: the map has node kinds `bug` and `claim` "
+"(`site/map/graph.yml`, design document section 5a) with a few examples; "
+"nobody outside can file one"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: relates to [I-006](#i-006) living knowledge and "
+#| "[D-024](#d-024) connected layers"
+msgid ""
+"Supersedes or revisits: relates to [I-006](#i-006) living knowledge and "
+"[I-004](#i-004)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: مرتبط با دانش زنده‌ی [I-006](#i-006) و لایه‌های "
+"متصلِ [D-024](#d-024)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-026 · Idea · built (2026-12-10)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**The whole platform has versions, not only its text**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/I-014` · audience: feature · Step through earlier versions of the map "
+#| "and see what was added, changed or retired."
+msgid ""
+"`osos/I-026` · audience: feature · Any earlier version of the whole site can"
+" be opened: its pages, its interface and its behaviour."
+msgstr ""
+"`osos/I-014` · مخاطب: قابلیت · نسخه‌های قبلی نقشه را مرور کن و ببین چه چیزی "
+"افزوده، تغییر یا بازنشسته شده است."
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"make sure everything is version controlled (even the"
+" platform itself, I should be able to easily change the version to see "
+"previous versions, not just the text, the whole platform, ideally, changes "
+"of UI, algo, stuff)\" (The author, 2026-12-10; typos corrected. Recorded on "
+"2026-12-11 from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** A text history does not show how the platform itself "
+"looked and behaved when a decision was made."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid "**Depends on:** [I-007](#i-007) (deliberation research)."
+msgid "**Depends on:** [D-006](#d-006) Git as the record."
+msgstr "**وابسته به:** [I-007](#i-007) (پژوهش مشورت)."
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: a frozen copy of the site is kept at each publish and a "
+"version bar switches between them (`tools/build_version.sh`, `tools/osos-"
+"version-bar.js`); the services (editor, say) are not frozen"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: extends [I-002](#i-002); relates to [D-023](#d-023)"
+msgid ""
+"Supersedes or revisits: extends [I-002](#i-002); relates to [I-014](#i-014)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: [I-002](#i-002) را گسترش می‌دهد؛ مرتبط با "
+"[D-023](#d-023)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-007 · Idea · proposed (2026-12-09)"
+msgid "I-027 · Idea · explored (2026-12-09)"
+msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**A shared task board for developing software and ideas together**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-027` · audience: feature · A board of tasks, like Jira, connected to"
+" the platform, so several people can develop software and ideas together."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"maybe it also needs to get connected (the software "
+"dev part and maybe idea dev) to something like Jira? well for collaborative "
+"working something like that is needed, no?\" (The author, 2026-12-09; typos "
+"corrected. Recorded on 2026-12-11 from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** With several contributors nobody can see who is doing"
+" what, or what is waiting."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid "**Depends on:** Git history for every page ([D-006](#d-006))."
+msgid "**Depends on:** Accounts for contributors ([Q-007](#q-007))."
+msgstr "**وابسته به:** تاریخچه‌ی Git برای هر صفحه ([D-006](#d-006))."
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: partly: the [AI dev workbench](projects/dev-dashboard/dev-"
+"dashboard.md) has tickets, a queue and results for one user; the author "
+"wants it collaborative later. No shared board exists"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Supersedes or revisits: related to [D-020](#d-020)"
+msgid "Supersedes or revisits: relates to [D-020](#d-020)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [D-020](#d-020)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-008 · Idea · proposed (2026-12-09)"
+msgid "I-028 · Idea · explored (2026-12-10)"
+msgstr "I-008 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**A public CV for each contributor, with an anonymous form**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-028` · audience: feature · Each contributor has a public page that "
+"says who did the work and at what rate, under a pseudonym if needed. The "
+"page is linked from the open finances. People who cannot safely use their "
+"name get an anonymised form."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"ideally I think we can connect that I can have like "
+"a public CV too (… anonymised; oh well, let's start with public and then "
+"think about this later)\" (The author, 2026-12-10; typos corrected. Recorded"
+" on 2026-12-11 from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Open finances name an hourly rate; a reader needs to "
+"know whose work it pays for, without forcing anyone to be identified."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: resolves [P-007](#p-007); revisits [D-013](#d-013)"
+msgid ""
+"**Depends on:** The identity question [Q-007](#q-007); open finances "
+"[D-018](#d-018)."
+msgstr ""
+"جایگزین یا بازبینی‌کننده: [P-007](#p-007) را حل می‌کند؛ [D-013](#d-013) را "
+"بازبینی می‌کند"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: partly: one maintainer page under a pseudonym "
+"(`site/people/maintainer.yml`, `tools/people.py`)"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [D-003](#d-003), [Q-002](#q-002)"
+msgid "Supersedes or revisits: relates to [D-018](#d-018) and [Q-007](#q-007)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [D-003](#d-003)، [Q-002](#q-002)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-009 · Idea · proposed (2026-12-09)"
+msgid "I-029 · Idea · built (2026-12-11)"
+msgstr "I-009 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Random names: double-blind writing and guest voices**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-029` · audience: feature · Everyone in the editor writes under a "
+"random name until the paper is published; guests get random names too. The "
+"link between a name and a person is kept private."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"in the collaborative writing platform, everyone gets"
+" a randomized name for double blindness, until the paper is published in a "
+"publication publicly\" (The author, 2026-12-11; typos corrected. Recorded on"
+" 2026-12-11 from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Names bias review, and a public Git history would "
+"expose reviewers who did not agree to be named."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** The identity question [Q-007](#q-007); the authorship rule "
+"[Q-004](#q-004) for what happens at publication."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "2026-12-09T12:41:43 proposed by the author"
+msgid "2026-12-11 proposed by the author"
+msgstr "2026-12-09T12:41:43 توسط نویسنده پیشنهاد شد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Source: the author's instructions of 2026-12-09"
+msgid "Source: the author's instructions of 2026-12-11"
+msgstr "منبع: دستورهای نویسنده در 2026-12-09"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: `editor/pseudonym.py` and `editor/blind.py` (invited users "
+"only); guest names in the say service. Not tested with a real reviewer"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [I-003](#i-003), [I-007](#i-007), "
+#| "[I-008](#i-008)"
+msgid ""
+"Supersedes or revisits: relates to [Q-007](#q-007), [Q-004](#q-004) and "
+"[D-002](#d-002)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: مرتبط با [I-003](#i-003)، [I-007](#i-007)، "
+"[I-008](#i-008)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-030 · Idea · built (2026-12-11)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**A landing page that links each principle to the tool that provides it**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-030` · audience: feature · The landing page explains open source "
+"open science and links each principle to the tool that provides it. For "
+"example \"open source\" opens the Git host. Plots show the state of the "
+"platform where a picture says more than text."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"better with like links to the platform in landing, "
+"like open source -> Git, etc … also maybe plots here would be nice … maybe "
+"the landing page should explain open source open science and the schools of "
+"thought defined in the paper, and how we provide it, linked to features and "
+"platforms\" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11"
+" from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** A visitor reads principles but cannot see where they "
+"are real."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid "**Depends on:** [D-018](#d-018) (open finances in Git first)."
+msgid "**Depends on:** [D-024](#d-024) connected layers."
+msgstr "**وابسته به:** [D-018](#d-018) (ابتدا مالی باز در Git)."
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: the \"doors\" on the landing page (`tools/doors.py`, "
+"`assets/osos-doors.js`) and its plots (`tools/home_plots.py`); AI-made, not "
+"reviewed by a person"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: relates to [D-023](#d-023), [D-020](#d-020)"
+msgid ""
+"Supersedes or revisits: relates to [D-015](#d-015), [D-024](#d-024) and "
+"[I-023](#i-023)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [D-023](#d-023)، [D-020](#d-020)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-031 · Idea · built (2026-12-11)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**A funded project is done only when a person has verified what was "
+"delivered**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-031` · audience: general · A proposal answers a problem, someone "
+"funds it, the work is delivered, and a person verifies it or asks for "
+"changes. Consultation with the public stays open at every step."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"that's a feature of the platform, like if someone "
+"makes a proposal, someone funds it, then they deliver, it needs to be "
+"verified etc, and maybe changes requested, and always there could be the "
+"consultation process\" (The author, 2026-12-11; typos corrected. Recorded on"
+" 2026-12-11 from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Funded work is often reported as done by the people "
+"who did it; nobody else tries the result."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "**Every project has its own Git repository, proposal and measurable "
+#| "deliverables**\n"
+msgid ""
+"**Depends on:** [D-017](#d-017) every project has a proposal and measurable "
+"deliverables."
+msgstr ""
+"**هر پروژه مخزن Git، طرح پیشنهادی و خروجی‌های قابل‌سنجش خودش را دارد**\n"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: `deliverables.yml` per project, `tools/deliverables.py`, and"
+" Approve / Request changes on the local preview "
+"(`docs/PLAN-2026-12-11-DELIVERABLES.md`). So far the proposer, funder and "
+"verifier are the same person, and the record says so"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [I-003](#i-003), [I-007](#i-007), "
+#| "[I-008](#i-008)"
+msgid ""
+"Supersedes or revisits: extends [D-017](#d-017); relates to [I-013](#i-013),"
+" [I-005](#i-005) and [I-021](#i-021)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: مرتبط با [I-003](#i-003)، [I-007](#i-007)، "
+"[I-008](#i-008)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-032 · Idea · explored (2026-12-11)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Pay to start: a proposal waits until someone funds it, in whole or in "
+"part**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-032` · audience: general · A proposal can wait, paused, and start "
+"when a funder pays; a funder can also pay for one small part only. The small"
+" part runs as a sub-project. A project record shows its funder."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"make a proposal in the project that it can be done, "
+"but pause; if I pay the cost it gets going … the project is kind of paid a "
+"little (not full, so I can start with a few samples and pay for that "
+"subproject, so you can in a project make a subproject)\" (The author, "
+"2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's "
+"instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Large projects never start because nobody can pay for"
+" all of it at once."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "**Depends on:** People who can take part ([Q-013](#q-013)); the records "
+#| "having one identity across layers ([D-024](#d-024))."
+msgid ""
+"**Depends on:** A way to take money ([I-011](#i-011)); open finances "
+"([D-018](#d-018))."
+msgstr ""
+"**وابسته به:** افرادی که بتوانند مشارکت کنند ([Q-013](#q-013))؛ رکوردهایی که"
+" در همه‌ی لایه‌ها یک هویت دارند ([D-024](#d-024))."
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2026-12-11 a first rule in software: a deliverable cannot be started while "
+"the project's proposal lists funders and none has pledged, committed or "
+"paid. Tested; not yet shown on a page"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: `tools/deliverables.py` (`start` reads the `funding:` list "
+"of the proposal); and by hand, once: the [human knowledge "
+"tree](projects/human-knowledge-tree/human-knowledge-tree.md) is paused and "
+"its first part is a sub-project paid by the author. Pledges are records "
+"only; no payment is processed"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: revisited by [Q-001](#q-001), [D-001](#d-001); see "
+#| "[D-011](#d-011)"
+msgid ""
+"Supersedes or revisits: relates to [I-011](#i-011), [D-018](#d-018) and "
+"[D-017](#d-017)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: با [Q-001](#q-001)، [D-001](#d-001) بازبینی شد؛ "
+"ببینید [D-011](#d-011)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-007 · Idea · proposed (2026-12-09)"
+msgid "I-033 · Idea · explored (2026-12-11)"
+msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Start a project from inside the platform**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/D-017` · audience: general · No project exists without a repository, a"
+#| " proposal and deliverables with a measure and a due date."
+msgid ""
+"`osos/I-033` · audience: feature · A person starts a project on the platform"
+" itself and gets its repository, proposal and deliverables list."
+msgstr ""
+"`osos/D-017` · مخاطب: عمومی · هیچ پروژه‌ای بدون مخزن، طرح پیشنهادی و "
+"خروجی‌هایی با معیار و سررسید وجود ندارد."
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"so where can I, like in the platform, start the "
+"project? Now for the sake of efficiency just start, but that is a feature of"
+" the platform\" (The author, 2026-12-11; typos corrected. Recorded on "
+"2026-12-11 from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Today only someone with access to the server can "
+"create a project."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "**Depends on:** [I-003](#i-003); [Q-013](#q-013) (people need a way in)."
+msgid ""
+"**Depends on:** Accounts ([Q-007](#q-007), [Q-013](#q-013)); the guided "
+"proposal form ([I-013](#i-013))."
+msgstr ""
+"**وابسته به:** [I-003](#i-003)؛ [Q-013](#q-013) (مردم به راه ورود نیاز "
+"دارند)."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Implemented by: template only ([start a project](start-a-project.md), "
+#| "`docs/proposal-template.md`); form not implemented"
+msgid ""
+"Implemented by: partly: the page [Start a project](start-a-project.md) and a"
+" command-line tool (`tools/new_project.py`); no form on the web"
+msgstr ""
+"پیاده‌سازی با: فقط الگو ([شروع یک پروژه](start-a-project.md)، "
+"`docs/proposal-template.md`)؛ فرم پیاده‌سازی نشده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: relates to [D-023](#d-023), [D-020](#d-020)"
+msgid "Supersedes or revisits: relates to [I-013](#i-013) and [D-017](#d-017)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [D-023](#d-023)، [D-020](#d-020)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-007 · Idea · proposed (2026-12-09)"
+msgid "I-034 · Idea · explored (2026-12-11)"
+msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Videos are made from a script on the platform that anyone can propose "
+"changes to**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-034` · audience: feature · Each video is generated from a script "
+"kept as text on the platform, which anyone can read and propose changes to. "
+"The author can write the script word by word; the video is made again from "
+"the changed text."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"one requirement is that it is generated from "
+"specific text that is in the platform, that I or others can propose changes "
+"to (so I should be able to completely write the script word by word)\" (The "
+"author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the "
+"author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** A video cannot be corrected like text; an error in it"
+" stays unless the source of the video is open."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "**Depends on:** People who can take part (sign-up is closed, "
+#| "[Q-013](#q-013))."
+msgid ""
+"**Depends on:** A working video pipeline; a way to propose changes "
+"([Q-013](#q-013))."
+msgstr ""
+"**وابسته به:** افرادی که بتوانند مشارکت کنند (ثبت‌نام بسته است، "
+"[Q-013](#q-013))."
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: partly: scripts are files in the [video "
+"explanations](projects/video-explanations/video-explanations.md) project and"
+" the pipeline builds videos from them; proposing a change on the page is not"
+" built"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [P-005](#p-005), [Q-014](#q-014)"
+msgid "Supersedes or revisits: relates to [D-026](#d-026) and [Q-014](#q-014)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [P-005](#p-005)، [Q-014](#q-014)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-007 · Idea · proposed (2026-12-09)"
+msgid "I-035 · Idea · proposed (2026-12-11)"
+msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Social media posts as a kind of explanation**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-035` · audience: general · Short posts and clips made for social "
+"media are one more form an explanation can take, in several formats. Short "
+"vertical clips for Instagram and TikTok; longer videos on a YouTube-like "
+"place."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"so those would be social media post artifact types "
+"and should be multiple, so IG/TikTok; we want like YouTube?\" (The author, "
+"2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's "
+"instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Most people will never open the site; they meet "
+"knowledge where they already are."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** Videos a person has judged good enough ([D-026](#d-026)); a "
+"decision to go public."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "2026-12-09 decided by the author; applies to the next build"
+msgid ""
+"2026-12-11 recorded as an idea; state judged from the repository: saved as "
+"an idea, not built"
+msgstr "2026-12-09 توسط نویسنده تصمیم گرفته شد؛ برای ساخت بعدی اعمال می‌شود"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: not implemented; going public is frozen in "
+"`docs/PLAN-2026-12-11-PROFILES-IDEAS.md`"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: relates to [D-023](#d-023), [D-020](#d-020)"
+msgid "Supersedes or revisits: relates to [I-018](#i-018) and [D-025](#d-025)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [D-023](#d-023)، [D-020](#d-020)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-007 · Idea · proposed (2026-12-09)"
+msgid "I-036 · Idea · explored (2026-12-11)"
+msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Chip in: share the thinking with one person and let them add to it**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-036` · audience: general · An invited person sees the ideas, what "
+"was explored and what was rejected, and adds ideas, problems and criticism. "
+"It must stay possible for a person to find their way: no clutter."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"how can I now share this to another person, so they "
+"can give me also ideas, comments, suggestions? like on creation of ideas "
+"itself, the discussions I am having, other people can also chip in the "
+"discussion, bring ideas, identify problems; good criticism and correction is"
+" the base … But also, humanly possible to navigate (not 100000x clutter), so"
+" easy to chip in and get into the platform\" (The author, 2026-12-11; typos "
+"corrected. Recorded on 2026-12-11 from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** The ideas were developed by one person talking to an "
+"AI; nobody else could see them or correct them."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid "**Depends on:** A graph file in Git ([D-013](#d-013))."
+msgid ""
+"**Depends on:** A safe way to write without open sign-up ([Q-013](#q-013))."
+msgstr "**وابسته به:** یک فایل گراف در Git ([D-013](#d-013))."
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: partly: `site/chipin.yml`, `tools/chipin.py` and the say "
+"service, on the preview only (`docs/PLAN-2026-12-11-CHIP-IN.md`); replies "
+"are off (`live: false`) until the author agrees"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: addressed by [D-023](#d-023); revisits "
+#| "[D-013](#d-013)"
+msgid ""
+"Supersedes or revisits: addresses [Q-013](#q-013); relates to "
+"[I-012](#i-012) and [I-013](#i-013)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: با [D-023](#d-023) رسیدگی شد؛ [D-013](#d-013) را "
+"بازبینی می‌کند"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-007 · Idea · proposed (2026-12-09)"
+msgid "I-037 · Idea · explored (2026-12-11)"
+msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Two places to talk: a forum and a Mastodon instance**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-037` · audience: general · Discussion happens in a forum and on a "
+"Mastodon instance, each used for a different purpose."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"we can discuss somewhere, maybe a Mastodon instance "
+"or a forum (or both, but for different usages, yes)\" (The author, "
+"2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's "
+"instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Ideas on the platform have no place where people talk"
+" about them."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** One login for all tools (project [OSOS ideas](projects/osos-"
+"ideas/osos-ideas.md))."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: compared in `docs/PLAN-2026-12-11-PROFILES-IDEAS.md`: a "
+"thread per idea in the Git host's issues was chosen for now; a forum service"
+" and Mastodon are frozen. Nothing is built"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [I-004](#i-004), [I-006](#i-006)"
+msgid "Supersedes or revisits: relates to [I-012](#i-012) and [I-009](#i-009)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [I-004](#i-004)، [I-006](#i-006)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-008 · Idea · proposed (2026-12-09)"
+msgid "I-038 · Idea · proposed (2026-12-10)"
+msgstr "I-008 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Start from an idea, and build on someone else's**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-038` · audience: feature · A person can start with only an idea, "
+"build on another person's idea, or suggest a change to it. No proposal or "
+"plan is needed first."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"it also should be possible to just start with an "
+"idea, and you can build upon other ideas, suggest changes\" (The author, "
+"2026-12-10; typos corrected. Recorded on 2026-12-11 from the author's "
+"instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Asking for a full proposal keeps out people who have "
+"one good thought."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid "**Depends on:** Git history for every page ([D-006](#d-006))."
+msgid ""
+"**Depends on:** Accounts or guest names ([Q-013](#q-013)); a history for "
+"every record ([I-002](#i-002))."
+msgstr "**وابسته به:** تاریخچه‌ی Git برای هر صفحه ([D-006](#d-006))."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Implemented by: not implemented yet"
+msgid ""
+"Implemented by: not implemented; the link type between ideas exists in the "
+"map"
+msgstr "پیاده‌سازی: هنوز پیاده نشده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [I-003](#i-003), [I-007](#i-007), "
+#| "[I-008](#i-008)"
+msgid ""
+"Supersedes or revisits: relates to [I-013](#i-013), [I-002](#i-002) and "
+"[I-036](#i-036)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: مرتبط با [I-003](#i-003)، [I-007](#i-007)، "
+"[I-008](#i-008)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-009 · Idea · proposed (2026-12-09)"
+msgid "I-039 · Idea · proposed (2026-12-11)"
+msgstr "I-009 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Choose a default now; let tests or the community change it later**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-039` · audience: general · When a choice is unclear, pick one "
+"default now and let an A/B test or a community decision change it later. The"
+" author said this about the Farsi narration voice."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"for now select one, but it should be changeable "
+"later based on A/B testing or community decision\" (The author, 2026-12-11; "
+"typos corrected. Recorded on 2026-12-11 from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Waiting for the perfect choice stops the work; a "
+"fixed choice by one person is not democratic."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "**Depends on:** People who can take part (sign-up is closed, "
+#| "[Q-013](#q-013))."
+msgid ""
+"**Depends on:** Enough users for a test; a way to decide together "
+"([Q-012](#q-012))."
+msgstr ""
+"**وابسته به:** افرادی که بتوانند مشارکت کنند (ثبت‌نام بسته است، "
+"[Q-013](#q-013))."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Implemented by: not implemented yet"
+msgid "Implemented by: not implemented"
+msgstr "پیاده‌سازی: هنوز پیاده نشده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [Q-015](#q-015), [I-011](#i-011)"
+msgid "Supersedes or revisits: relates to [Q-012](#q-012) and [Q-016](#q-016)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [Q-015](#q-015)، [I-011](#i-011)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-040 · Idea · built (2026-12-09)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Light and dark theme, always both**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/I-002` · audience: feature · Every page and every record has a "
+#| "visible, selectable history."
+msgid ""
+"`osos/I-040` · audience: feature · Every page and tool works in a light and "
+"a dark theme."
+msgstr ""
+"`osos/I-002` · مخاطب: قابلیت · هر صفحه و هر رکورد تاریخچه‌ای دیدنی و "
+"قابل‌انتخاب دارد."
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"also have black and white theme always both\" (The "
+"author, 2026-12-09; typos corrected. Recorded on 2026-12-11 from the "
+"author's instructions.)"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid "**Why it matters:** Not recorded."
+msgid "**Problem addressed:** Not recorded."
+msgstr "**چرا اهمیت دارد:** ثبت نشده."
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: the reading site, the Explorer and the workbench have both "
+"themes; not every page was checked by a person"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Supersedes or revisits: relates to [D-017](#d-017)"
+msgid "Supersedes or revisits: relates to [D-015](#d-015)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [D-017](#d-017)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-011 · Idea · proposed (2026-12-09)"
+msgid "I-041 · Idea · explored (2026-12-09)"
+msgstr "I-011 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Public editing in the browser**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/I-002` · audience: feature · Every page and every record has a "
+#| "visible, selectable history."
+msgid ""
+"`osos/I-041` · audience: feature · Anyone can edit a page in the browser, as"
+" on a wiki, with every change kept in Git."
+msgstr ""
+"`osos/I-002` · مخاطب: قابلیت · هر صفحه و هر رکورد تاریخچه‌ای دیدنی و "
+"قابل‌انتخاب دارد."
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"yes I want public editing in browser\" (The author, "
+"2026-12-09; typos corrected. Recorded on 2026-12-11 from the author's "
+"instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Correcting a page today needs Git or an invitation."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** Protection against spam and abuse; [Q-013](#q-013); "
+"verification ([Q-011](#q-011))."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: partly: a browser editor exists for invited people only "
+"(`editor/`); MediaWiki was tried for the wiki layer (exploration E-016). "
+"Public editing is closed"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [I-003](#i-003), [I-007](#i-007), "
+#| "[I-008](#i-008)"
+msgid ""
+"Supersedes or revisits: relates to [Q-002](#q-002), [Q-013](#q-013) and "
+"[D-003](#d-003)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: مرتبط با [I-003](#i-003)، [I-007](#i-007)، "
+"[I-008](#i-008)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-002 · Idea · proposed (2026-12-09)"
+msgid "I-042 · Idea · built (2026-12-10)"
+msgstr "I-002 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Every task is measured: time, AI tokens and who paid**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-042` · audience: general · Each task records the time spent, the AI "
+"tokens used and who paid, so every cost can be traced to work. AI use is "
+"shown twice: what the tokens would cost at list price, and what was really "
+"paid (a flat subscription)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"the idea is task: everything is measured, so "
+"finances is transparent, it cost for me, the token cost (covered by "
+"subscription etc) … we need to separate token costs using API vs using "
+"subscription (so flat rate: this is token raw cost but covered by that, so "
+"only the subscription cost)\" (The author, 2026-12-10; typos corrected. "
+"Recorded on 2026-12-11 from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** A total per project does not show what each piece of "
+"work cost."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid "**Depends on:** [D-018](#d-018) (open finances in Git first)."
+msgid "**Depends on:** [D-018](#d-018) open finances per project."
+msgstr "**وابسته به:** [D-018](#d-018) (ابتدا مالی باز در Git)."
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: `site/finances/tasks.yml`, `ai-usage.yml` and "
+"`tools/finances.py`; the hours are entered by hand and not checked by a "
+"second person"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Supersedes or revisits: extends [D-006](#d-006)"
+msgid "Supersedes or revisits: extends [D-018](#d-018)"
+msgstr "جایگزین یا بازبینی‌کننده: [D-006](#d-006) را گسترش می‌دهد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-007 · Idea · proposed (2026-12-09)"
+msgid "I-043 · Idea · proposed (2026-12-11)"
+msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**A budget of AI work, spent on the projects that matter most for the "
+"goal**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-043` · audience: general · The AI work available is a budget, spent "
+"first on the projects that matter most for the goal. Projects keep moving; "
+"none is left idle while budget remains."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"always keep projects moving, invest in those that "
+"matter most for our goal and spend the resources; we have these many "
+"resources (tokens) that you can spend, spend wisely for the platform\" (The "
+"author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the "
+"author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Agents work on what is next in a list, not on what "
+"matters most."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "**Depends on:** Costs per task ([I-042](#i-042)); stated goals."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: not implemented as a rule in software; the vision document "
+"sets token rules by hand"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [D-009](#d-009), [D-018](#d-018)"
+msgid "Supersedes or revisits: relates to [I-042](#i-042) and [D-018](#d-018)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [D-009](#d-009)، [D-018](#d-018)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-004 · Idea · proposed (2026-12-09)"
+msgid "I-044 · Idea · built (2026-12-09)"
+msgstr "I-004 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**A stronger AI model plans and checks before a cheaper model builds**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-044` · audience: general · A stronger AI model analyses and reviews "
+"the plan before cheaper models do the work, and checks the result. The "
+"strongest model is kept for the highest-level work."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"do proper analysis with a proper good model to think"
+" and verify the small model decisions before small models do a task\" (The "
+"author, 2026-12-09; typos corrected. Recorded on 2026-12-11 from the "
+"author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Cheap models make confident mistakes; the cost of the"
+" mistake is higher than the cost of a check."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: a working practice, not software: the roles are written in "
+"`docs/VISION.md`, section 8"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [I-004](#i-004), [I-006](#i-006)"
+msgid "Supersedes or revisits: relates to [I-005](#i-005) and [I-022](#i-022)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [I-004](#i-004)، [I-006](#i-006)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-007 · Idea · proposed (2026-12-09)"
+msgid "I-045 · Idea · proposed (2026-12-11)"
+msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**A fair, open method to decide pay for contributions**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-045` · audience: general · A fair, open method decides what a "
+"contribution is paid. It looks at role, deliverables, seniority and "
+"experience, and it rests on research. The rate used today is a placeholder."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"a placeholder like the salary doesn't need to be "
+"exact for an MVP ... this design problem of how much needs a method: "
+"research how much salary should be given for what I am doing, role, "
+"deliverables, seniority, experience ... that would need work for later, or "
+"something simple now, later better, so when others come they can work on "
+"this idea too\" (The author, 2026-12-11; typos corrected. Recorded on "
+"2026-12-11 from the author's instructions.)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** The cost pages turn hours into money with one rate. "
+"That rate is a placeholder: a round contract figure the author gave so that "
+"costs can be counted (`site/finances/settings.yml`, `rate_basis: "
+"placeholder`). It was not derived by any method, and nothing says what "
+"another contributor would be paid."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Simple for now:** one flat placeholder rate for the author's time, marked "
+"as a placeholder on the finances page. No work waits on making it exact."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Better later (not designed):** a method that anyone can read and "
+"criticise. Questions it must answer: what is paid (time, a deliverable, or "
+"both); how role, seniority and experience count; how the country a person "
+"lives in counts; who decides and how a rate is disputed; how AI work is "
+"counted next to a person's work. Sources to study first: published open "
+"salary formulas of companies that work in the open, collective pay scales "
+"for research staff, and how open-source funding platforms pay maintainers. "
+"None of these has been read yet."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** Costs per task ([I-042](#i-042)); open finances per project "
+"([D-018](#d-018))."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2026-12-11 recorded as an idea; state judged from the repository: saved as "
+"an idea, not built. The rate is marked as a placeholder."
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Implemented by: not implemented yet"
+msgid ""
+"Implemented by: not implemented. The placeholder is in "
+"`site/finances/settings.yml`"
+msgstr "پیاده‌سازی: هنوز پیاده نشده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [I-003](#i-003), [I-007](#i-007), "
+#| "[I-008](#i-008)"
+msgid ""
+"Supersedes or revisits: relates to [I-042](#i-042), [I-032](#i-032), "
+"[I-028](#i-028), [D-018](#d-018) and the open question [Q-015](#q-015)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: مرتبط با [I-003](#i-003)، [I-007](#i-007)، "
+"[I-008](#i-008)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-006 · Idea · proposed (2026-12-09)"
+msgid "I-046 · Idea · proposed (2023-03-30)"
+msgstr "I-006 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Write charters and other democratic texts in the open, with every revision"
+" visible**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-046` · audience: general · A charter or other founding text is "
+"written like open-source software: everyone can see each revision and how "
+"people worked on it."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** From the 2023 repository, the first of three approaches: \"Open-"
+"sourcing democratic work\" such as a charter, \"to enhance transparency and "
+"openly showcase revisions and collaboration processes\". Recorded by the AI "
+"coordinator from the repository's text."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** People are asked to support a charter without seeing "
+"who changed what, or why. The 2023 text says open writing would raise "
+"participation and trust."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid "**Depends on:** Git history for every page ([D-006](#d-006))."
+msgid ""
+"**Depends on:** Not recorded. A public history for every text "
+"([I-002](#i-002))."
+msgstr "**وابسته به:** تاریخچه‌ی Git برای هر صفحه ([D-006](#d-006))."
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2023-03-30 first proposed in the author's public 2023 repository os-digital-"
+"democracy-iran (the original 2023 repository on GitHub) (date from its Git "
+"history)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2026-12-11 recorded as an idea when the 2023 repository was added as project"
+" [Digital democracy for Iran: open science research "
+"(2023)](projects/digital-democracy-iran-2023/digital-democracy-"
+"iran-2023.md); state judged from the repository: not implemented for a "
+"charter; OSOS keeps every page and record in Git with a visible history"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Source: the author's public 2023 repository os-digital-democracy-iran (the "
+"original 2023 repository on GitHub); nothing was copied from it"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: not implemented for a charter; OSOS keeps every page and "
+"record in Git with a visible history"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: relates to [I-008](#i-008) (a constitution in legal "
+"and plain language: I-008 is about the two forms of such a text, this idea "
+"about writing it in the open), [I-002](#i-002) and [I-015](#i-015)"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-007 · Idea · proposed (2026-12-09)"
+msgid "I-047 · Idea · proposed (2023-03-30)"
+msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Collect the public's questions and criticism, and answer them in one "
+"place**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-047` · audience: general · Questions and well-reasoned criticism "
+"that people post in public are collected and answered in one open place."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** From the 2023 repository, the second approach: an organisation "
+"analyses public opinion on social media, takes up well-reasoned criticism "
+"written by users, and publishes questions and answers; \"a systematic "
+"question-answering and discussion platform\" would improve this. The first "
+"version of the paper (2023-03-23) already names a question-and-answer "
+"platform \"to address the concerns of the Iranian people\". The repository "
+"names users and organisations; OSOS records do not repeat names of private "
+"persons."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Public criticism of a political proposal is scattered"
+" over social media and gets no answer that others can find."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** Not recorded. Reading public posts raises questions of "
+"consent and safety that the 2023 text does not treat."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2026-12-11 recorded as an idea when the 2023 repository was added as project"
+" [Digital democracy for Iran: open science research "
+"(2023)](projects/digital-democracy-iran-2023/digital-democracy-"
+"iran-2023.md); state judged from the repository: not implemented as "
+"proposed; OSOS has a first read-only questions-and-answers slice (project "
+"`qa`) that does not read social media"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: not implemented as proposed; OSOS has a first read-only "
+"questions-and-answers slice (project `qa`) that does not read social media"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: relates to [I-021](#i-021) (Moshkelat starts from "
+"the problems people raise and adds matching, proposals and funding; this is "
+"its earlier, smaller form), [I-012](#i-012), [I-015](#i-015) and the project"
+" Questions and answers (`qa`)"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-008 · Idea · proposed (2026-12-09)"
+msgid "I-048 · Idea · proposed (2023-03-30)"
+msgstr "I-008 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**A collaborative writing platform: a wiki joined with Git, with questions, "
+"discussions and Pol.is**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-048` · audience: general · An open-source, open-science writing "
+"platform, like a wiki joined with Git, where each text has questions and "
+"discussions."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** From the 2023 repository, the third approach: \"an open-source, "
+"open-science, democratic collaborative writing platform that systematically "
+"engages the public through Q&A and discussions\"; wiki-like; people read the"
+" latest articles, plans and research, ask questions and discuss; \"a merge "
+"of wiki interface with GitHub, with links to questions, and discussions with"
+" pol.is\". The paper's method section is titled \"Open Source Open Science "
+"Methodology\" (2023-03-23). This is the earliest written form of OSOS."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Research and plans that concern the public are "
+"written where the public cannot read the latest version, ask, or discuss."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '- '
+#: decisions.md
+#, fuzzy
+#| msgid "**Why it matters:** Not recorded."
+msgid "**Depends on:** Not recorded in 2023."
+msgstr "**چرا اهمیت دارد:** ثبت نشده."
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2026-12-11 recorded as an idea when the 2023 repository was added as project"
+" [Digital democracy for Iran: open science research "
+"(2023)](projects/digital-democracy-iran-2023/digital-democracy-"
+"iran-2023.md); state judged from the repository: partly built as the OSOS "
+"platform since 2026-12 (pages in Git with history, records, an editor on "
+"trial); discussions and Pol.is are not built"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: partly built as the OSOS platform since 2026-12 (pages in "
+"Git with history, records, an editor on trial); discussions and Pol.is are "
+"not built"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: relates to [D-004](#d-004) (platform first), "
+"[I-003](#i-003), [I-012](#i-012), [I-002](#i-002), [I-023](#i-023) and "
+"[I-049](#i-049); the OSOS platform (project `osos`) is what became of it"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-009 · Idea · proposed (2026-12-09)"
+msgid "I-049 · Idea · proposed (2023-03-23)"
+msgstr "I-009 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Every text at rising levels of difficulty, down to a version for "
+"children**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-049` · audience: general · Each article is offered at rising levels "
+"of difficulty, so that anyone, children included, can understand it."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** From the 2023 repository: knowledge is shared \"at various levels "
+"of complexity, ranging from academic publications to online articles and "
+"videos with a more accessible language\", for people of any education, "
+"\"including children\" (paper, 2023-03-23); on the platform, \"articles "
+"should be presented in increasing complexity levels for accessibility, "
+"including children\" (2023-03-30)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Research that is open to read is still not understood"
+" by most people."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2023-03-23 first proposed in the author's public 2023 repository os-digital-"
+"democracy-iran (the original 2023 repository on GitHub) (date from its Git "
+"history)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2026-12-11 recorded as an idea when the 2023 repository was added as project"
+" [Digital democracy for Iran: open science research "
+"(2023)](projects/digital-democracy-iran-2023/digital-democracy-"
+"iran-2023.md); state judged from the repository: partly built: pages in "
+"audience versions and the project Levels of depth; no version for children "
+"exists"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Implemented by: partly built: pages in audience versions and the project "
+"Levels of depth; no version for children exists"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: relates to [D-001](#d-001) (interim audience "
+"levels), [D-007](#d-007), [D-022](#d-022), [I-048](#i-048) and the project "
+"Levels of depth (`levels-of-depth`), which took the idea up in 2026"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-050 · Idea · proposed (2023-03-23)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Trial zones for new technology: relax a rule in one place for a year, "
+"measure, then decide**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-050` · audience: general · A city tests a new technology for one "
+"year under relaxed rules, and the law changes only after the effects are "
+"known."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** From the 2023 repository (section \"Smart Cities\"): the paper "
+"describes a sandbox in Taiwan in which rules are relaxed for a one-year "
+"trial and the effects are watched, and proposes that a future Iran set up "
+"such zones fitted to its regions. The description of Taiwan's system was not"
+" checked against a source on 2026-12-11."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** Law lags behind technology; changing the law before "
+"effects are known, or never, are both costly."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Depends on:** Not recorded. A government willing to do it; not something "
+"OSOS can do."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2026-12-11 recorded as an idea when the 2023 repository was added as project"
+" [Digital democracy for Iran: open science research "
+"(2023)](projects/digital-democracy-iran-2023/digital-democracy-"
+"iran-2023.md); state judged from the repository: not implemented; outside "
+"what OSOS builds; kept for the history of ideas"
+msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Implemented by: not implemented yet"
+msgid ""
+"Implemented by: not implemented; outside what OSOS builds; kept for the "
+"history of ideas"
+msgstr "پیاده‌سازی: هنوز پیاده نشده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: relates to [I-006](#i-006) living knowledge and "
+#| "[D-024](#d-024) connected layers"
+msgid ""
+"Supersedes or revisits: relates to [I-015](#i-015) and [I-039](#i-039) "
+"(choose a default now, let tests change it later)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: مرتبط با دانش زنده‌ی [I-006](#i-006) و لایه‌های "
+"متصلِ [D-024](#d-024)"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###
@@ -7275,6 +9561,96 @@ msgid ""
 "a hypothesis; the test is item 2 of the critique's next two weeks"
 msgstr ""
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "D-023 · Decision · accepted (2026-12-09)"
+msgid "D-027 · Decision · accepted (2026-12-11)"
+msgstr "D-023 · تصمیم · پذیرفته شده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Decisions rest on research; the research becomes knowledge-tree topics**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/D-027` · audience: general · Before OSOS acts on something the author "
+"has only described, it looks up the research, acts on what the research "
+"supports, and writes what it found into the knowledge tree as topics. So the"
+" tree grows with every project."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Claim:** The author: \"now that I described only, maybe I didn't think of "
+"everything; do research, and do action based on research, and doing so, "
+"populate the knowledge database tree, so that as time goes it gets bigger "
+"and bigger given the projects there.\""
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Options:** act on the author's description alone; research first and keep "
+"the findings in plans and hand-off notes; research first and write the "
+"findings into the knowledge tree as topics with sources."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Reasons:** one person's description can miss things; research that stays "
+"in a plan is lost to readers and is done again later; topics in the tree can"
+" be read, cited and corrected by anyone."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Limits:** research by an AI from abstracts is not a review of the "
+"literature. A topic written this way is an AI draft until a person has "
+"checked it against its sources ([Q-011](#q-011))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**How decided:** stated by the author, 2026-12-11. The first decision made "
+"this way was the video length ([D-026](#d-026)): its evidence check came "
+"first, and its sources belong in the tree's education-science part."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Pages affected: [human knowledge tree](projects/human-knowledge-tree/human-"
+"knowledge-tree.md), [knowledge tree: education science and open "
+"science](projects/knowledge-tree-education-open-science/knowledge-tree-"
+"education-open-science.md)"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: relates to [I-006](#i-006) living knowledge and "
+#| "[D-024](#d-024) connected layers"
+msgid ""
+"Supersedes or revisits: relates to [I-017](#i-017) (a tree of science "
+"through time) and [D-026](#d-026) (video length, the first such decision)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: مرتبط با دانش زنده‌ی [I-006](#i-006) و لایه‌های "
+"متصلِ [D-024](#d-024)"
+
 #. type: Plain text
 #: decisions.md
 msgid "(project-osos-engineering)="
@@ -9494,6 +11870,11 @@ msgid ""
 msgstr ""
 "صفحه‌های تحت تأثیر: [روش](projects/wlf-propaganda/wlf-method.md)، [داده و "
 "کد](projects/wlf-propaganda/wlf-data.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid "Supersedes or revisits: extended by [I-007](#i-007)"
+#~ msgstr "جایگزین یا بازبینی‌کننده: با [I-007](#i-007) گسترش یافته"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid ""

@@ -261,6 +261,10 @@ msgstr ""
 msgid "OSOS ideas: a shared idea bank with profiles"
 msgstr ""
 
+#. myst.yml
+msgid "Digital democracy for Iran: open science research (2023)"
+msgstr ""
+
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid "Ideas & decisions"
 #~ msgstr "ایده‌ها و تصمیم‌ها"

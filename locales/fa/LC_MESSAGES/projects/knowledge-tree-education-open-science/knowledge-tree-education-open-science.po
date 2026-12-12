@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 18:23+0000\n"
+"POT-Creation-Date: 2026-12-12 00:11+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -62,11 +62,12 @@ msgstr ""
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
 #, no-wrap
 msgid ""
-"**Status:** active, nothing written yet · **Funding:** the author (own time "
-"and money), committed · **Opened:** 2026-12-11 · **Slug:** `knowledge-tree-"
-"education-open-science` · **Repository:** [osos/knowledge-tree-education-"
-"open-science](https://ososcience.duckdns.org/git/osos/knowledge-tree-"
-"education-open-science) · [Show in "
+"**Status:** active; the topic list, the data model and five sample topics "
+"are drafted and wait for the author's check · **Funding:** the author (own "
+"time and money), committed · **Opened:** 2026-12-11 · **Slug:** `knowledge-"
+"tree-education-open-science` · **Repository:** [osos/knowledge-tree-"
+"education-open-science](https://ososcience.duckdns.org/git/osos/knowledge-"
+"tree-education-open-science) · [Show in "
 "map](https://ososcience.duckdns.org/explore/#/map?focus=knowledge-tree-"
 "education-open-science)\n"
 msgstr ""
@@ -84,8 +85,9 @@ msgstr ""
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
 #, no-wrap
 msgid ""
-"**AI draft (claude-fable-5-2), not reviewed by a person.** The topic pages "
-"do not exist yet.\n"
+"**AI draft (claude-fable-5-2), not reviewed by a person.** Five sample "
+"topics are drafted and are on the preview only until a person has approved "
+"them.\n"
 msgstr ""
 
 #. type: Title ##
@@ -113,6 +115,31 @@ msgstr ""
 #. type: Title ##
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
 #, no-wrap
+msgid "How a project adds a topic"
+msgstr ""
+
+#. type: Plain text
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+#, no-wrap
+msgid ""
+"Any OSOS project can add to the tree. When a project decides something on "
+"the basis of research, it writes one file `site/projects/<its "
+"slug>/research/<topic-id>.yml` with at least an id, a title, `from_project` "
+"(its own slug), a one-sentence summary, and one or more claims, each with a "
+"source (a BibTeX key) and a verdict that says what was actually read: "
+"confirmed, adjusted or cannot be checked. Under `grounds` it names the "
+"record that rests on the topic (for example `osos/D-026`), and under `needs`"
+" the topics a reader needs first, with the status proposed. `python3 "
+"tools/tree.py check` validates the file, and the next build collects all "
+"projects' topics into one tree (`api/tree.json`) and gives each a page. The "
+"fields are described in `tree.yml` in this project; `research/cognitive-"
+"load.yml` is the worked example. No claim is written from memory: open the "
+"abstract or the text first, and say which.\n"
+msgstr ""
+
+#. type: Title ##
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+#, no-wrap
 msgid "Deliverables"
 msgstr ""
 
@@ -133,7 +160,8 @@ msgid ""
 "historical link, with the statuses proposed, accepted, rejected) with one "
 "worked example, stored in the existing map and wiki with no new system | "
 "Open science, everyone understands (the structure that lets a reader find a "
-"topic and what comes before it) | Planned (Not started) |\n"
+"topic and what comes before it) | Ready to test, AI draft, not checked by a "
+"person |\n"
 msgstr ""
 
 #. type: Plain text
@@ -148,7 +176,8 @@ msgid ""
 "a check verdict (confirmed, adjusted, cannot be checked) and what was read; "
 "no claim rests on recall alone; every page is labelled as an AI draft with "
 "who checked what | Open science, everyone understands (explanations at two "
-"levels whose claims can be checked) | Planned (Not started) |\n"
+"levels whose claims can be checked) | Ready to test, AI draft, not checked "
+"by a person |\n"
 msgstr ""
 
 #. type: Plain text
@@ -179,8 +208,174 @@ msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+msgid "0 of 4 approved by a person."
+msgstr ""
+
+#. type: Plain text
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+msgid "D1: Short topic list and data model for the branch"
+msgstr ""
+
+#. type: Plain text
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+#, no-wrap
+msgid "**Status:** Ready to test, AI draft, not checked by a person\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
 #, no-wrap
 msgid ""
-"0 of 4 approved by a person.\n"
-"<!-- /deliverables -->\n"
+"**Meets:** Open science, everyone understands (the structure that lets a "
+"reader find a topic and what comes before it)\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+#, no-wrap
+msgid ""
+"**Criterion:** A short list of the topics the OSOS videos rest on and the "
+"open science topics next to them, each with its broader topic, marking the "
+"three to five that this part writes; and a written data model (topic, claim,"
+" source, prerequisite link, historical link, with the statuses proposed, "
+"accepted, rejected) with one worked example, stored in the existing map and "
+"wiki with no new system\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+#, no-wrap
+msgid ""
+"**Test it** (about 8 minutes): in the workbench on the author's computer "
+"(not on the public site)\n"
+msgstr ""
+
+#. type: Bullet: '1. '
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+msgid ""
+"Read 'Topics written' and 'Planned in this branch': is this the right short "
+"list, and are the five written ones the right five?"
+msgstr ""
+
+#. type: Bullet: '2. '
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+msgid ""
+"Read 'Data model' and the worked example: do topic, claim, source, "
+"prerequisite link and historical link carry the fields you want (statuses "
+"proposed, accepted, rejected)?"
+msgstr ""
+
+#. type: Bullet: '3. '
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+msgid ""
+"Read 'How a project adds a topic': would another project know what to do? "
+"Topics from osos-ideas are already listed."
+msgstr ""
+
+#. type: Bullet: '4. '
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+msgid ""
+"Note: the data is YAML in the project (tree.yml, research/*.yml) and "
+"api/tree.json, not yet in the map, because site/map/graph.yml was being "
+"edited by others."
+msgstr ""
+
+#. type: Plain text
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+#, no-wrap
+msgid ""
+"**Evidence:** screenshot `site/projects/knowledge-tree-education-open-"
+"science/tree.yml`, screenshot `site/projects/knowledge-tree-education-open-"
+"science/research/cognitive-load.yml`, screenshot `tools/tree.py`, screenshot"
+" `dev/shots/2026-12-11/pm/tree/tree-index-375.png`\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+#, no-wrap
+msgid "**Delivered by:** claude-fable-5-2 (AI agent)\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+msgid ""
+"D2: Three to five sample topic pages in two versions from checked sources"
+msgstr ""
+
+#. type: Plain text
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+#, no-wrap
+msgid ""
+"**Meets:** Open science, everyone understands (explanations at two levels "
+"whose claims can be checked)\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+#, no-wrap
+msgid ""
+"**Criterion:** At least three pages (open science and its five schools; "
+"multimedia learning; cognitive load) and at most five (then also segmenting "
+"and the testing effect; video in learning), each with a plain and an expert "
+"version on one page; every claim in the expert version names its source and "
+"carries a check verdict (confirmed, adjusted, cannot be checked) and what "
+"was read; no claim rests on recall alone; every page is labelled as an AI "
+"draft with who checked what\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+#, no-wrap
+msgid ""
+"**Test it** (about 20 minutes): in the workbench on the author's computer "
+"(not on the public site)\n"
+msgstr ""
+
+#. type: Bullet: '1. '
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+msgid ""
+"On your phone or a narrow window, read the plain version of Cognitive load: "
+"could a grandparent follow it? Is the example right?"
+msgstr ""
+
+#. type: Bullet: '2. '
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+msgid ""
+"Press 'Reading: Plain', choose Expert: every claim shows its source, the "
+"check verdict and what was read. Pick two claims, open the DOI and compare "
+"with the abstract."
+msgstr ""
+
+#. type: Bullet: '3. '
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+msgid ""
+"Do the same for at least two of: /en/tree/open-science/, "
+"/en/tree/multimedia-learning/, /en/tree/segmenting-and-testing/, "
+"/en/tree/video-in-learning/."
+msgstr ""
+
+#. type: Bullet: '4. '
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+msgid ""
+"Know the limits: an AI checked abstracts, not full texts; Ginns 2005, "
+"Tversky 2002 and the effect size of Hoeffler 2007 rest on secondary "
+"descriptions; Fecher and Friesike was read in its 2013 working-paper "
+"version."
+msgstr ""
+
+#. type: Bullet: '5. '
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+msgid ""
+"Decide: approve, or send back with the claim number that is wrong. The pages"
+" stay on the preview until tree.yml says live: true."
+msgstr ""
+
+#. type: Plain text
+#: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
+#, no-wrap
+msgid ""
+"**Evidence:** screenshot `site/projects/knowledge-tree-education-open-"
+"science/research/`, screenshot `dev/handoff/evidence-check-2026-12-11.md`, "
+"screenshot `dev/shots/2026-12-11/pm/tree/cognitive-load-layman-375.png`, "
+"screenshot `dev/shots/2026-12-11/pm/tree/cognitive-load-expert-375.png`\n"
 msgstr ""
