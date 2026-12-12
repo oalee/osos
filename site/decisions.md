@@ -1298,6 +1298,22 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: not implemented; saved as an idea
   - Supersedes or revisits: relates to [I-019](#i-019) (the explaining videos) and [D-033](#d-033) (the research project page)
 
+(i-055)=
+### I-055 · Idea · proposed (2026-12-12)
+
+**Our own Farsi voice: an open recording, then a model trained on it**
+
+`osos/I-055` · audience: general · None of the Farsi voices tested sounds good enough, so OSOS records one consenting Farsi narrator, publishes the recordings as an open dataset, and fine-tunes an open voice model on them.
+
+- **Idea:** The author: none of the Farsi voices is good; maybe we need to make our own model (the author's instructions of 2026-12-12, put into plain English).
+- **Problem addressed:** the Farsi videos sound flat; the audience includes people who only understand spoken Farsi.
+- **Coordinator's notes:** training from nothing is not needed: fine-tuning an existing model is reported to work with about 30 minutes to 4 hours of clean speech from one person for StyleTTS2 (a blog report), and about 10 hours were used for F5-TTS in a new language (one paper). The narrator signs a release under the site's licence and chooses whether to be named. Paid voices have not been heard yet and are cheaper to try first. Saved as an idea; nothing is built.
+- **Status history:**
+  - 2026-12-12 recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+- **Links:**
+  - Implemented by: not implemented; saved as an idea
+  - Supersedes or revisits: relates to the project [Farsi video explanations](projects/video-explanations-farsi/video-explanations-farsi.md)
+
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)
 
