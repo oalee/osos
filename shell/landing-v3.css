@@ -147,3 +147,11 @@ html[lang=fa] .v3-lead,html[lang=fa] .v3-vision{line-height:1.75}
 html[lang=fa] .v3-ctext p,html[lang=fa] .v3-door span{line-height:1.75}
 html[lang=fa] .wh-n,html[lang=fa] .wh-s{line-height:1.45}
 @media (prefers-reduced-motion:no-preference){.wh-tab{transition:background-color .15s,border-color .15s}}
+/* phone: the video comes right under the opening text; the small print and the way to the why follow it */
+@media (max-width:899px){
+  .v3-top{gap:0}
+  .v3-text{display:contents}
+  .v3-video{order:1;margin:4px 0 6px}
+  .v3-ai,.v3-why{order:2}
+  .v3-vision li a{min-height:36px}
+}

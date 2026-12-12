@@ -3,7 +3,8 @@
 list /en/video/. Each page: the video with captions and its versions, the pipeline as a picture (six steps, only the script is
 written by people), the text scene by scene with "Suggest a change" (say/ door, kind edit), what it is connected to, more detail.
 
-  video_pages.py DIST      DIST is the built html folder (site/_build/staging/html); the videos are in DIST/../variants/video/
+  video_pages.py DIST [OUT]   DIST is the built html folder (site/_build/staging/html); the videos are in DIST/../variants/video/.
+                              OUT (default DIST) is where the pages are written: a scratch folder while the page is being designed.
 
 Everything shown comes from data: site/projects/<project>/videos.yml (videos, versions, pipelines, every word of the page), the
 script files (scripts_dir of site/ladder.yml), video/out/<stem>.check.json, video/fa-voice.yml, video/publish.txt, the captions,
@@ -96,8 +97,8 @@ def scene_starts(cues, scenes):
 
 
 class Site:
-    def __init__(self, dist):
-        self.dist = dist
+    def __init__(self, dist, out=None):
+        self.dist, self.out = dist, out or dist     # read the built site from dist, write the pages to out
         self.vid = os.path.join(os.path.dirname(os.path.abspath(dist)), "variants", "video")
         ladder = yaml.safe_load(open(os.path.join(ROOT, "site/ladder.yml"), encoding="utf-8"))
         self.scripts_dir = ladder["scripts_dir"]
@@ -154,7 +155,7 @@ class Site:
     def facts(self, v, lang, sc):
         stem = (v.get("stems") or {}).get(lang)
         f = {"stem": stem or "", "script_path": self.script_path(v["scripts"][lang]), "scenes": len(sc["scenes"]),
-             "words": sum(len(s["narration"].split()) for s in sc["scenes"]), "check": None, "shown": False, "starts": {}}
+             "words": sum(len(s["narration"].split()) for s in sc["scenes"]), "check": None, "shown": False, "starts": {}, "stale": False}
         log = [l.split("|", 2) for l in git("log", "--format=%h|%ad|%s", "--date=short", "--", f["script_path"]).splitlines() if l.count("|") >= 2]
         f["log"] = log
         f["base"] = log[0][0] if log else ""
@@ -485,7 +486,7 @@ class Site:
         W = lambda k, **kw: self.w(lang, k, **kw)
         sc = scripts[lang]
         f = self.facts(v, lang, sc)
-        outdir = os.path.join(self.dist, lang, "video", v["id"])
+        outdir = os.path.join(self.out, lang, "video", v["id"])
         os.makedirs(outdir, exist_ok=True)
         for old in glob.glob(os.path.join(outdir, "scene-*.jpg")):
             os.remove(old)
@@ -538,8 +539,8 @@ class Site:
                          (" · " + E(r["length"])) if r["length"] else "", (' · <a href="%s" lang="fa" hreflang="fa">%s</a>' % (fa["url"], E(W("lang_fa")))) if fa else ""))
         main = '<main class="vp-main" id="main"><header class="vp-head"><h1>%s</h1><p class="vp-lead">%s</p></header><ul class="vp-index">%s</ul></main>\n</body>\n</html>\n' % (
             E(W("videos")), E(W("index_lead")), items)
-        os.makedirs(os.path.join(self.dist, "en", "video"), exist_ok=True)
-        open(os.path.join(self.dist, "en", "video", "index.html"), "w", encoding="utf-8").write(self.head("en", W("videos"), W("index_lead"), self.url("en"), []) + main)
+        os.makedirs(os.path.join(self.out, "en", "video"), exist_ok=True)
+        open(os.path.join(self.out, "en", "video", "index.html"), "w", encoding="utf-8").write(self.head("en", W("videos"), W("index_lead"), self.url("en"), []) + main)
 
     def build(self):
         rows, bad = [], []
@@ -551,10 +552,11 @@ class Site:
             except Exception as e:   # one unreadable video never stops the others
                 bad.append("%s: %s: %s" % (v.get("id"), type(e).__name__, e))
         self.index(rows)
-        json.dump({"videos": rows}, open(os.path.join(self.dist, "api", "videos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        os.makedirs(os.path.join(self.out, "api"), exist_ok=True)
+        json.dump({"videos": rows}, open(os.path.join(self.out, "api", "videos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
         print("video pages: %d written (%s)%s" % (len(rows), ", ".join(sorted({r["id"] for r in rows})), "; LEFT OUT: " + "; ".join(bad) if bad else ""))
         return not bad
 
 
 if __name__ == "__main__":
-    sys.exit(0 if Site(sys.argv[1]).build() else 1)
+    sys.exit(0 if Site(*sys.argv[1:3]).build() else 1)

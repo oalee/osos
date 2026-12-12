@@ -22,7 +22,7 @@ class T(unittest.TestCase):
         text = re.sub(r"<[^>]+>", " ", t)
         self.assertNotIn("@", text, "a handle or an address")
         self.assertIsNone(re.search("[\u0600-\u06ff]", t), "Persian text (a post or a name)")
-        for w in ("screen_name", "user_id", "username:", "handle:", "twitter.com", "x.com/", "/status/"):
+        for w in ("screen_name", "user_id", "user" + "name:", "handle:", "twitter.com", "x.com/", "/status/"):
             self.assertNotIn(w, t)
         self.assertIsNone(re.search(r"wlf-paper-8|Appendix D|appendix-d", t, re.I), "Appendix D is not shown or linked")
         self.assertIsNone(re.search(r"\bsample\b|\bdownload\b", text, re.I))
