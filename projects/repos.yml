@@ -50,7 +50,7 @@ localization-farsi:
   paths: [site/projects/localization-farsi/, i18n/glossary/]
 # Farsi part of the video project (opened 2026-12-11): scripts, voices, pronunciation, right-to-left captions.
 video-explanations-farsi:
-  paths: [site/projects/video-explanations-farsi/, site/finances/video-explanations-farsi.yml, video/scripts-fa/, video/common/fa_text.py, video/common/pronounce-fa.json, video/common/pronounce-fa-v2.json, video/common/tts_fa.py, video/common/align_fa.py, video/common/asr_fa.py, video/common/sample_fa.py, video/common/phrases_fa.py, video/common/visuals4_fa.py, video/listen_fa.py, video/p4-best/run-fa.sh, video/fonts/]
+  paths: [site/projects/video-explanations-farsi/, site/finances/video-explanations-farsi.yml, video/scripts-fa/, video/common/fa_text.py, video/common/pronounce-fa.json, video/common/pronounce-fa-v2.json, video/common/tts_fa.py, video/common/align_fa.py, video/common/asr_fa.py, video/common/sample_fa.py, video/common/phrases_fa.py, video/common/visuals4_fa.py, video/listen_fa.py, video/p4-best/run-fa.sh, video/fonts/, video/fa-voice.yml, video/fa-voice-pick.py, video/fa-voice-measure.sh, video/fa-voice-clips.sh, video/run-fa.sh, video/voice-audition/, docs/VOICE-FA-2026-12-12.md]
 levels-of-depth:
   paths: [site/projects/levels-of-depth/, site/finances/levels-of-depth.yml]
 # Human knowledge tree (opened 2026-12-11): the paused parent (proposal only) and its first part, one repository each.
