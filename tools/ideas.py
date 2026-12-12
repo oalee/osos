@@ -832,7 +832,7 @@ class Graph:
                 "kinds": [{k: v for k, v in x.items() if k != "from"} for x in self.kinds],
                 "relations": [{k: r.get(k) for k in ("type", "out", "in", "tone")} for r in self.rels], "any_link": any_,
                 "stages": stages, "track": self.cfg.get("track") or [], "views": self.cfg.get("views") or [], "home": self.cfg.get("home"),
-                "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "proposal_words": self.cfg.get("proposal_words") or {}, "source_words": (self.cfg.get("source_words") or {}).get("en") or {}, "waiting_links": self.waits, "wait_words": self.cfg.get("wait_words") or {}, "challenge_words": self.cfg.get("challenge_words") or {}, "turn": self.cfg.get("turn") or {}, "add_choices": self.cfg.get("add_choices") or {}, "decides": {k: v for k, v in (self.cfg.get("decides") or {}).items() if k in ("more", "conflict")}, "propose_form": self.cfg.get("propose_form") or {}, "path": {k: v for k, v in (self.cfg.get("path") or {}).items() if k != "kinds"} | {"kinds": (self.cfg.get("path") or {}).get("kinds") or []}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
+                "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "proposal_words": self.cfg.get("proposal_words") or {}, "source_words": (self.cfg.get("source_words") or {}).get("en") or {}, "source_words_fa": (self.cfg.get("source_words") or {}).get("fa") or {}, "waiting_links": self.waits, "wait_words": self.cfg.get("wait_words") or {}, "challenge_words": self.cfg.get("challenge_words") or {}, "turn": self.cfg.get("turn") or {}, "add_choices": self.cfg.get("add_choices") or {}, "decides": {k: v for k, v in (self.cfg.get("decides") or {}).items() if k in ("more", "conflict")}, "propose_form": self.cfg.get("propose_form") or {}, "path": {k: v for k, v in (self.cfg.get("path") or {}).items() if k != "kinds"} | {"kinds": (self.cfg.get("path") or {}).get("kinds") or []}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
                 "group_rule": self.cfg.get("group_rule") or {}, "threads": self.cfg.get("threads") or {}, "ladder": self.cfg.get("ladder") or [], "lenses": self.cfg.get("lenses") or [], "ladder_page": self.cfg.get("ladder_page") or {}, "workspace": self.cfg.get("workspace") or {}, "open_writing": bool(ow.get("live" if self.live else "preview")),
                 "git": self.git(g), "nodes": list(self.nodes.values()), "edges": [list(e) for e in self.edges],
                 "personas": [{k: p.get(k) for k in ("id", "label", "level", "language", "surfaces", "may")} for p in personas]}
@@ -853,12 +853,29 @@ def fold_people(data, api):
                           "hours": x.get("hours_estimate")} for x in p.get("projects") or []]
 
 
+def project_repo_problems():
+    """every project has its own Git repository (the author, 2026-12-12: "all projects need to have Git; make them when you make a project"):
+    a repo in site/map/graph.yml and its paths in projects/repos.yml, from which tools/mirror_projects.py creates and fills it at publish"""
+    import yaml
+    g = yaml.safe_load(open(os.path.join(ROOT, "site", "map", "graph.yml"), encoding="utf-8"))
+    r = yaml.safe_load(open(os.path.join(ROOT, "projects", "repos.yml"), encoding="utf-8")) or {}
+    out = []
+    for pr in g.get("projects") or []:
+        s = pr.get("slug")
+        if not pr.get("repo"):
+            out.append("project %s has no repo in site/map/graph.yml (every project has a Git repository)" % s)
+        elif s not in r and pr["repo"] not in ("osos/osos", "osos/wlf-propaganda"):
+            out.append("project %s is not in projects/repos.yml, so no repository is made for it" % s)
+    return out
+
+
 def main(argv):
     check, live = "--check" in argv, "--live" in argv
     rest = [a for a in argv if not a.startswith("--")]
     dist = rest[0] if rest else os.path.join(ROOT, "site", "_build", "staging", "html")
     errors = []
     data = Graph(errors, live).build()
+    errors += project_repo_problems()
     if errors:
         print("ideas: %d problem(s):" % len(errors), file=sys.stderr)
         for x in errors:
