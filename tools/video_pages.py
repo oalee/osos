@@ -136,6 +136,10 @@ class Site:
     def num(self, lang, x):
         return str(x).translate(FA_DIGITS) if lang == "fa" else str(x)
 
+    def date(self, lang, d):
+        """a date for the page; in Farsi with slashes, so the right-to-left line keeps year, month, day in order"""
+        return self.num(lang, str(d).replace("-", "/")) if lang == "fa" else str(d)
+
     def tr(self, lang, o):
         """a {en:, fa:} pair from the data as text"""
         if isinstance(o, dict):
@@ -231,16 +235,18 @@ class Site:
         c, cur = f["check"], v["versions"][0]
         reviewed = str(sc["fm"].get("status", "")).lower().startswith("reviewed")
         gone = cur["state"] in ("withdrawn", "rejected")
+        by = (c or {}).get("reviewed_by")
+        by = by if by and str(by).strip().lower() not in ("none", "null", "no", "nobody") else None    # a person's name, or nothing
         if sid == "script":
             return [(W("reviewed"), "ok") if reviewed else (W("st_draft"), "warn")]
         if gone and sid != "published":
-            return [(W("state_" + cur["state"], date=self.num(lang, cur["date"])), "plain")]
+            return [(W("state_" + cur["state"], date=self.date(lang, cur["date"])), "plain")]
         if sid == "voice":
-            return [(W("st_not_heard"), "warn")] if not (c or {}).get("reviewed_by") else [(W("reviewed"), "ok")]
+            return [(W("reviewed"), "ok")] if by else [(W("st_not_heard"), "warn")]
         if sid == "pictures":
-            return [(W("st_not_seen"), "warn")] if not (c or {}).get("reviewed_by") else [(W("reviewed"), "ok")]
+            return [(W("reviewed"), "ok")] if by else [(W("st_not_seen"), "warn")]
         if sid == "render":
-            out = [(W("st_made", date=self.num(lang, f.get("date") or cur["date"])), "plain")]
+            out = [(W("st_made", date=self.date(lang, f.get("date") or cur["date"])), "plain")]
             return out + ([(W("stale"), "warn")] if f["stale"] else [])
         if sid == "check":
             if not c:
@@ -275,26 +281,26 @@ class Site:
                 acts = '<p class="vp-acts"><a class="vp-btn vp-primary" href="#script">%s</a> <a class="vp-quiet" href="%s/_edit/main/%s">%s</a></p>' % (
                     E(W("edit_here")), E(self.forge), E(f["script_path"]), E(W("edit_author")))
             nodes.append(
-                '<li class="vp-step %s"><h3><button type="button" class="vp-node" id="vp-b%d" aria-controls="vp-p%d" aria-expanded="true">'
+                '<li class="vp-step %s" style="--i:%d"><h3><button type="button" class="vp-node" id="vp-b%d" aria-controls="vp-p%d" aria-expanded="true">'
                 '<span class="vp-who">%s</span><span class="vp-nhead">%s<span class="vp-num">%s</span> <span class="vp-name">%s</span></span>'
                 '<span class="vp-tool">%s</span>%s<span class="vp-more" aria-hidden="true"></span></button></h3>'
                 '<div class="vp-panel" id="vp-p%d" role="region" aria-labelledby="vp-b%d"><dl>%s</dl>%s</div></li>'
-                % ("vp-people" if people else "vp-machine", i, i, E(W("pipe_people") if people else W("pipe_machine")), icon(sid),
+                % ("vp-people" if people else "vp-machine", i, i, i, E(W("pipe_people") if people else W("pipe_machine")), icon(sid),
                    self.num(lang, i), E(W("step_" + sid)), E(tool), chips, i, i, rows, acts))
-        return ('<section class="vp-sec" id="pipeline" aria-labelledby="vp-pipe-h"><h2 id="vp-pipe-h">%s</h2><p class="vp-lead">%s</p>'
+        return ('<section class="vp-sec" id="pipeline" aria-labelledby="vp-pipe-h" style="--n:%d"><h2 id="vp-pipe-h">%s</h2><p class="vp-lead">%s</p>'
                 '<ul class="vp-legend" aria-hidden="true"><li class="vp-lg-people">%s</li><li class="vp-lg-machine">%s</li></ul>'
-                '<ol class="vp-flow" style="--n:%d">%s</ol><p class="vp-rule">%s</p></section>'
-                % (E(W("pipe_h")), E(W("pipe_lead")), E(W("pipe_people")), E(W("pipe_machine")), len(nodes), "".join(nodes), E(W("pipe_rule"))))
+                '<ol class="vp-flow">%s</ol><p class="vp-rule">%s</p></section>'
+                % (len(nodes), E(W("pipe_h")), E(W("pipe_lead")), E(W("pipe_people")), E(W("pipe_machine")), "".join(nodes), E(W("pipe_rule"))))
 
     def versions(self, lang, v, f):
         W = lambda k, **kw: self.w(lang, k, **kw)
         items = []
         for ver in v["versions"]:
             st = ver["state"]
-            state = W("state_" + st, date=self.num(lang, ver.get("date", "")))
+            state = W("state_" + st, date=self.date(lang, ver.get("date", "")))
             line = '<strong>%s</strong> <span class="vp-state vp-st-%s">%s</span>' % (E(W("version", n=self.num(lang, ver["n"]))), st, E(state))
             if st in ("current", "replaced") and ver.get("date"):
-                line += ' <span class="vp-date">%s</span>' % E(self.num(lang, ver["date"]))
+                line += ' <span class="vp-date">%s</span>' % E(self.date(lang, ver["date"]))
             body = '<span class="vp-what">%s</span>' % E(self.tr(lang, ver.get("what")))
             why = ver.get("why")
             if why:
@@ -426,7 +432,7 @@ class Site:
         for i, p in enumerate(sc["paras"]):
             m = re.match(r"\*\*(.+?)\*\*\s*(.*)$", p)
             if i == 0 or not m:
-                title, body = (W("more_about") if i == 0 else W("more_pipeline") if "more_pipeline" in self.d["words"]["en"] else W("more_about")), p
+                title, body = W("more_about" if i == 0 else "more_pipeline"), p
             else:
                 title, body = re.split(r"[:.]", m.group(1))[0].strip(), (m.group(1).partition(":")[2].strip() + " " + m.group(2)).strip() if ":" in m.group(1) else m.group(2)
             out += '<details><summary%s>%s</summary><p%s>%s</p></details>' % (en if (i and m) else "", E(title), en, md_inline(body))
@@ -500,7 +506,7 @@ class Site:
             t = read_script(os.path.join(ROOT, self.script_path(o["scripts"][ol])))["title"]
             st = o["versions"][0]["state"]
             others.append('<li><a href="%s"%s>%s</a>%s</li>' % (self.url(ol, o["id"]), ' lang="en" dir="ltr"' if ol != lang else "", E(t),
-                          (' <span class="vp-note">%s</span>' % E(W("state_" + st, date=self.num(lang, o["versions"][0].get("date", ""))))) if st != "current" else ""))
+                          (' <span class="vp-note">%s</span>' % E(W("state_" + st, date=self.date(lang, o["versions"][0].get("date", ""))))) if st != "current" else ""))
         pr = self.nodes.get(self.d["project"]) or {}
         reviewed = str(sc["fm"].get("status", "")).lower().startswith("reviewed")
         badge = '<p class="vp-badge%s">%s%s</p>' % (" vp-ok" if reviewed else "", E(W("reviewed") if reviewed else W("draft_long")),
