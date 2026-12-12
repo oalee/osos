@@ -45,6 +45,7 @@ v3:
     vision_links: ["/explore/#/knowledge", "/explore/#/people", "/en/projects/"]
     lead: "Science is how we find out what is true. Most of the time we only get the result, not the work behind it. Open science means the work is open too: everyone can see it, check it and add to it. OSOS is a place to do science this way."
     why: {text: "Why it matters, and how OSOS works", href: /en/projects/osos/}
+    script_link: "The text this video is made from: read it, see how it is made, suggest a change"
     ask: "Open science asks"
     here: "On OSOS"
     plain: "Plain words"
@@ -173,6 +174,7 @@ v3:
     vision: {of: "The open scientific knowledge base of humanity: a place where anyone can learn about anything, whatever they already know; bring ideas and problems and discuss them; and do research together, in the open.", text: "پایگاه دانشِ علمیِ بازِ بشر: جایی که هر کسی می‌تواند دربارهٔ هر چیزی یاد بگیرد، با هر اندازه دانشی که از پیش دارد؛ ایده‌ها و مسئله‌هایش را بیاورد و درباره‌شان گفت‌وگو کند؛ و با دیگران، جلوی چشم همه، تحقیق کند."}
     ai: "ترجمهٔ هوش مصنوعی؛ هنوز هیچ فارسی‌زبانی آن را بازبینی نکرده است."
     why: {text: "چرا مهم است و OSOS چطور کار می‌کند (به انگلیسی)", href: /en/projects/osos/}
+    script_link: "متنی که این ویدیو از آن ساخته شده: آن را بخوانید، ببینید چطور ساخته می‌شود، تغییری پیشنهاد کنید"   # AI translation, not checked
     ask: "علم باز می‌خواهد"
     here: "در OSOS"
     plain: "ساده"

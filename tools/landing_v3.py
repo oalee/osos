@@ -171,7 +171,7 @@ def body(t, video, times, G):
             '<section class="v3-x" id="open-science" aria-labelledby="x-h"><h2 id="x-h">%s</h2><p class="v3-hint">%s</p>'
             '<div class="wh">%s%s</div>%s%s</section>') % (
         t["h1"], vision(G, t), t["lead"], ai, E(t["why"]["href"]), E(t["why"]["text"]), "&lsaquo;" if t["dir"] == "rtl" else "&rsaquo;",
-        t["_lang"], video, E(t["x_h"]), E(t["x_hint"]), pic, pn, more(G, t), foot)
+        t["_lang"], video + script_link(t), E(t["x_h"]), E(t["x_hint"]), pic, pn, more(G, t), foot)
 
 
 def doors(t, root, dist):
@@ -229,9 +229,19 @@ def page(lang, t, body_html, doors_html):
            honest=t["honest"], foot=E(t["foot_note"]), notelang=' lang="en" dir="ltr"' if fa else "")
 
 
+def script_link(t):
+    """the line under the video that opens its page: the text it is made from, the pipeline, suggest a change (tools/video_pages.py)"""
+    stem = t.get("_stem")
+    if not stem or not t.get("script_link"):
+        return ""
+    base = re.sub(r"-(%s)$" % re.escape(t["_lang"]), "", stem)
+    return '<p class="v3-script"><a href="/%s/video/%s/">%s</a></p>' % (t["_lang"], E(base), E(t["script_link"]))
+
+
 def render(root, dist, cfg, lang, video="", stem=None, vid_dir=None, G=None):
     t = dict(cfg["v3"][lang]); t["_lang"] = lang; t["_areas"] = cfg["v3"]["en"]["schools"]; t["_vision_links"] = cfg["v3"]["en"].get("vision_links")
     t["schools"] = [dict(s) for s in t["schools"]]
+    t["_stem"] = stem
     times = scene_times(vid_dir, stem) if stem and vid_dir else []
     return page(lang, t, body(t, video, times, G), doors(t, root, dist) if dist else "")
 
