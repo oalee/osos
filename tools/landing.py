@@ -73,7 +73,7 @@ def graph():
         return None
 
 
-def vision_and_areas(text):
+def vision_and_areas(text, lang="en"):
     """Blocks 1 and 4 of the landing: the sentence of the objective record (the one `serves` target of the ways, the only `goal`) and
     the areas of the ideas, each with two idea titles, from the graph of this build. Nothing here names an id or an area: the first
     record of kind `goal` and every record of kind `area` are read. Without a graph the fallback text in the page stays."""
@@ -82,7 +82,11 @@ def vision_and_areas(text):
         return text
     nodes = g["nodes"]; by = {n["id"]: n for n in nodes}
     goal = next((n for n in nodes if n["kind"] == "goal"), None)
-    if goal and goal.get("sentence"):
+    fa = lang == "fa"   # the records are English only: the Farsi page keeps its own (AI-translated) vision sentence, and the titles it
+    # draws from the records are marked English (lang="en") so no English sentence passes for Farsi
+    L = (lambda t: '<span lang="en" dir="ltr">%s</span>' % E(t)) if fa else E
+    c = CFG.get("areas", {}).get(lang, {})
+    if goal and goal.get("sentence") and not fa:
         text = re.sub(r"(<!-- landing-vision -->).*?(<!-- /landing-vision -->)", lambda m: m.group(1) + E(goal["sentence"]) + m.group(2), text, flags=re.S)
     who = next((n for n in nodes if n["kind"] == "person" and n.get("author")), None) or next((n for n in nodes if n["kind"] == "person"), None)
     track = g.get("track") or []
@@ -94,14 +98,28 @@ def vision_and_areas(text):
         if not ideas or not who:
             continue
         tiles.append('<li><a href="/explore/#/people/%s/area/%s"><strong>%s</strong>%s</a></li>' % (
-            E(who["id"].split("/", 1)[1]), E(key), E(a["title"]), "".join("<span>%s</span>" % E(i["title"]) for i in ideas)))
+            E(who["id"].split("/", 1)[1]), E(key), L(a["title"]), "".join("<span>%s</span>" % L(i["title"]) for i in ideas)))
     if tiles and goal:
         hub = ('<div class="l2-hub"><svg viewBox="0 0 3 3" preserveAspectRatio="none" aria-hidden="true">%s</svg>'
                '<p class="l2-centre"><a href="/explore/#/r/%s"><strong>%s</strong></a></p><ul class="l2-areas">%s</ul></div>') % (
             "".join('<line x1="1.5" y1="1.5" x2="%s" y2="%s"/>' % c for c in [(.5, .5), (1.5, .5), (2.5, .5), (.5, 1.5), (2.5, 1.5), (.5, 2.5), (1.5, 2.5), (2.5, 2.5)][:len(tiles)]),
-            E(goal["id"]), E(goal["title"]), "".join(tiles))
+            E(goal["id"]), E(c.get("centre") or goal["title"]) if fa else E(goal["title"]), "".join(tiles))
         text = re.sub(r"(<!-- landing-areas -->).*?(<!-- /landing-areas -->)", lambda m: m.group(1) + hub + m.group(2), text, flags=re.S)
     return text
+
+
+def case_card(text, lang):
+    """the Why block's case card in Farsi: the study's question from its Farsi case file (site/projects/<lead>/case.<lang>.yml), the lead project
+    from api/projects-lead.json; the card is left empty (and hidden by CSS) when either is missing"""
+    try:
+        slug = json.load(open(os.path.join(DIST, "api", "projects-lead.json"), encoding="utf-8"))["lead"]["slug"]
+        q = (yaml.safe_load(open(os.path.join(ROOT, "site/projects", slug, "case.%s.yml" % lang), encoding="utf-8")) or {}).get("question")
+    except (OSError, KeyError, TypeError):
+        return text
+    if not q:
+        return text
+    card = '<a class="casebtn" href="/%s/case/%s/"><strong>%s</strong><span>%s</span></a>' % (lang, E(slug), E(q), E(CFG["areas"][lang]["case_caption"]))
+    return re.sub(r"(<!-- landing-case -->).*?(<!-- /landing-case -->)", lambda m: m.group(1) + card + m.group(2), text, flags=re.S)
 
 
 # English: the page was copied from shell/index.html by the build
@@ -119,6 +137,7 @@ if os.path.isdir(fa_dir):
         os.makedirs(os.path.join(fa_dir, "about-osos"), exist_ok=True)
         shutil.move(fa, os.path.join(fa_dir, "about-osos", "index.html"))
     new, used = fill(open(os.path.join(ROOT, "shell/index.fa.html"), encoding="utf-8").read())
+    new = case_card(vision_and_areas(new, "fa"), "fa")
     open(fa, "w", encoding="utf-8").write(new)
     print("landing: fa video", used)
 

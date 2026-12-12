@@ -88,3 +88,16 @@ html[lang=fa] .l2-bar a{margin-right:0;margin-left:6px}
   .l2-five li{flex:0 0 78%;scroll-snap-align:start}
   .l2-block{margin-bottom:22px}
 }
+
+/* Landing v3 in Farsi (right to left): the bar on the why list, the picture of the ideas, titles marked English */
+html[lang=fa] .l2-why li{padding:6px 14px 6px 0;border-left:0;border-right:3px solid var(--accent)}
+html[lang=fa] .l2-areas [lang=en]{display:block;text-align:right;unicode-bidi:isolate}
+/* the titles are English and long: one idea under each area keeps the block short */
+html[lang=fa] .l2-areas a>span:nth-of-type(n+2){display:none}
+html[lang=fa] .l2-areas a{text-align:start}
+html[lang=fa] .l2-centre a{unicode-bidi:plaintext}
+html[lang=fa] .l2-door{text-align:start}
+html[lang=fa] .l2v3 .hero h1{line-height:1.55}
+html[lang=fa] .l2-block h2,html[lang=fa] .l2-block h3{line-height:1.6}
+html[lang=fa] .l2-block p,html[lang=fa] .l2-five p{line-height:1.7}
+html[lang=fa] .l2-res,html[lang=fa] .l2-ai{line-height:1.7}

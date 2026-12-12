@@ -23,3 +23,9 @@ video:
     minute: "۱ دقیقه"
     minutes: "{n} دقیقه"
     persian_digits: true
+# The landing's picture of the ideas and the case card in Farsi (AI translation, not checked by a native speaker). The area and idea titles come
+# from the records and are English; the page marks them. `centre` is the word in the middle of the picture.
+areas:
+  fa:
+    centre: "دانش در دسترس"
+    case_caption: "یک پژوهش واقعی، در هفت بخش کوتاه"
