@@ -15,7 +15,7 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 4353 sentences translated (4247 of them AI drafts not yet reviewed by a person, 106 reviewed), 192 fuzzy, 1868 untranslated.
+Whole language: 4353 sentences translated (4247 of them AI drafts not yet reviewed by a person, 106 reviewed), 196 fuzzy, 1879 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
@@ -157,7 +157,7 @@ Whole language: 4353 sentences translated (4247 of them AI drafts not yet review
 | [wiki/wiki-theory.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-theory.po) | 15 / 0 / 0 | 14 | 1 |
 | [wiki/wiki-version-control.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-version-control.po) | 16 / 0 / 0 | 15 | 1 |
 | [wiki/wiki-woman-life-freedom.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-woman-life-freedom.po) | 17 / 0 / 0 | 16 | 1 |
-| [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 780 / 161 / 395 | 777 | 3 |
+| [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 780 / 165 / 406 | 777 | 3 |
 | [explorations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/explorations.po) | 236 / 0 / 0 | 236 | 0 |
 | [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/vision.po) | 48 / 0 / 0 | 47 | 1 |
 | [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 50 / 0 / 0 | 50 | 0 |
@@ -294,6 +294,7 @@ Derived from the design document. How they are made: see the media README (`proj
 | [projects/video-explanations/video-explanations-idea.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/video-explanations/video-explanations-idea.md) | (not recorded) |  | no |
 | [projects/video-explanations/video-explanations-records.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/video-explanations/video-explanations-records.md) | (not recorded) |  | no |
 | [projects/video-explanations/video-explanations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/video-explanations/video-explanations.md) | AI: claude-opus-5-5 | [prompt 35](/provenance/prompts/35-opus-write-real-project-proposals.md) | no |
+| [projects/wlf-propaganda/study/CHANGELOG.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/wlf-propaganda/study/CHANGELOG.md) | (not recorded) |  | no |
 | [projects/wlf-propaganda/wlf-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/wlf-propaganda/wlf-data.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) | no |
 | [projects/wlf-propaganda/wlf-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/wlf-propaganda/wlf-explainer.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 31](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) | no |
 | [projects/wlf-propaganda/wlf-method.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/wlf-propaganda/wlf-method.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) | no |

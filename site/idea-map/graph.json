@@ -1798,6 +1798,30 @@
    "url": "https://ososcience.duckdns.org/en/records/osos/I-051/"
   },
   {
+   "id": "osos/I-052",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "A collaboration measure for every person: how much each one contributed, shown on their profile",
+   "anchor": "i-052",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-052/"
+  },
+  {
+   "id": "osos/I-053",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Historical scientists on the platform: a profile for each, with their ideas, placed in the tree of knowledge",
+   "anchor": "i-053",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-053/"
+  },
+  {
    "id": "wlf-propaganda/P-001",
    "type": "record",
    "kind": "problem",
@@ -4646,10 +4670,10 @@
    "audience": "general",
    "status": "not-measured",
    "title": "Accessible knowledge",
-   "summary": "Anyone, whatever their background, can find knowledge, understand it, check it and add to it.",
+   "summary": "The open scientific knowledge base of humanity: a place where anyone can learn about anything, whatever they already know; bring ideas and problems and discuss them; and do research together, in the open.",
    "hypothesis": null,
    "measure": "People understand: the D-001 comprehension tasks (docs/UX.md section 6.1); not measured yet",
-   "note": "The statement is an AI draft of the author's meaning; the author is to confirm or rewrite it. The landing shows it as the first sentence.",
+   "note": "The statement follows the author's own description of the vision (2026-12-12), put into plain English by an AI; the author is to confirm or rewrite it.",
    "label": null,
    "evidence": null,
    "level": 1,
@@ -8928,6 +8952,33 @@
    "by": "ai"
   },
   {
+   "from": "osos/I-052",
+   "type": "relates-to",
+   "to": "osos/I-045"
+  },
+  {
+   "from": "osos/I-052",
+   "type": "relates-to",
+   "to": "osos/I-051"
+  },
+  {
+   "from": "osos/I-053",
+   "type": "relates-to",
+   "to": "osos/I-017"
+  },
+  {
+   "from": "osos/I-052",
+   "type": "serves",
+   "to": "way/w-5",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-053",
+   "type": "serves",
+   "to": "way/w-4",
+   "by": "ai"
+  },
+  {
    "from": "osos/I-051",
    "type": "serves",
    "to": "way/w-6",
@@ -11665,11 +11716,11 @@
     "osos/D-039",
     "osos/I-008",
     "osos/I-010",
-    "osos/D-035",
     "osos/I-017",
-    "osos/I-032"
+    "osos/I-045",
+    "osos/D-035"
    ],
-   "total": 112
+   "total": 114
   },
   {
    "key": "questions",
@@ -11706,7 +11757,7 @@
     "osos/D-036",
     "osos/I-008",
     "osos/I-045",
-    "osos/D-001"
+    "osos/I-051"
    ],
    "total": 45
   },
@@ -11738,9 +11789,10 @@
     "osos/I-008",
     "osos/I-010",
     "osos/I-017",
-    "osos/I-032",
     "osos/I-045",
+    "osos/I-032",
     "osos/I-049",
+    "osos/I-051",
     "osos/I-004",
     "osos/I-005",
     "osos/I-006",
@@ -11754,12 +11806,11 @@
     "osos/I-034",
     "osos/I-039",
     "osos/I-048",
-    "osos/I-051",
     "osos/I-009",
     "osos/I-022",
     "osos/I-030"
    ],
-   "total": 99
+   "total": 101
   },
   {
    "key": "decisions",
@@ -11833,11 +11884,11 @@
     "osos/D-039",
     "osos/I-008",
     "osos/I-010",
-    "osos/Q-002",
-    "osos/D-035",
-    "osos/I-017"
+    "osos/I-017",
+    "osos/I-045",
+    "osos/Q-002"
    ],
-   "total": 129
+   "total": 131
   },
   {
    "key": "project-wlf-propaganda",
@@ -12203,9 +12254,9 @@
     "osos/I-015",
     "topic/plain-language",
     "way/w-6",
+    "way/w-5",
     "osos/I-016",
     "topic/persuasion",
-    "way/w-5",
     "topic/data-annotation",
     "topic/large-language-models",
     "way/w-1",

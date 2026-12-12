@@ -15,17 +15,17 @@ stages:
 - decided
 - recorded
 coverage:
-  ideas: 53
-  steps: 198
+  ideas: 55
+  steps: 209
   in_log: 31
   quote_exact: 6
   quote_edited: 26
   quote_not_in_log: 10
-  private_pending: 13
+  private_pending: 15
   challenged: 5
-  with_commits: 33
+  with_commits: 36
   comments: 0
-  no_author_words: 12
+  no_author_words: 14
 discussions:
 - id: osos/I-002
   title: A visible history for every page and record
@@ -3179,7 +3179,7 @@ discussions:
     said: 1
     challenged: 0
     decided: 1
-    recorded: 0
+    recorded: 1
   pending: 0
   steps:
   - n: 1
@@ -3206,6 +3206,165 @@ discussions:
     stage: decided
     consent: public
     turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-12'
+    commit: fc23488
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'W11: who decides as data: site/map/places.yml, the rule in force when each decision was made, ''Decided by: the OSOS steward, for now'' with the link to I-051 on every decision and proposal,
+      check on a place with no rule, tests'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-052
+  title: How much each person collaborated
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-12, in a conversation that is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-12: recorded as an idea from the author''s direction (AI draft; not confirmed by a person).'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 3
+  pending: 1
+  steps:
+  - n: 1
+    type: private
+    at: '2026-12-12'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-12'
+    text: recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-052
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-12'
+    commit: 755e49d
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Vision in the author's words (put into plain English); I-052 and I-053 quote the author in plain English, not verbatim
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-12'
+    commit: 8b13fd8
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'I-052, I-053: sentences within 140 characters'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-12'
+    commit: baec51c
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Ideas I-052 (a collaboration measure for every person) and I-053 (historical scientists with profiles, in the tree of knowledge), from the author's direction
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-053
+  title: Historical scientists with profiles
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-12, in a conversation that is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-12: recorded as an idea from the author''s direction (AI draft; not confirmed by a person).'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 3
+  pending: 1
+  steps:
+  - n: 1
+    type: private
+    at: '2026-12-12'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-12'
+    text: recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-053
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-12'
+    commit: 755e49d
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Vision in the author's words (put into plain English); I-052 and I-053 quote the author in plain English, not verbatim
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-12'
+    commit: 8b13fd8
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'I-052, I-053: sentences within 140 characters'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-12'
+    commit: baec51c
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Ideas I-052 (a collaboration measure for every person) and I-053 (historical scientists with profiles, in the tree of knowledge), from the author's direction
+    stage: recorded
+    consent: public
+    turning: false
 - id: osos/D-017
   title: 'Every project in the open: proposal, deliverables, costs'
   kind: decision
