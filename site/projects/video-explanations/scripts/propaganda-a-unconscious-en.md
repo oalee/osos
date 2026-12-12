@@ -4,7 +4,7 @@ lang: en
 series: propaganda-basics
 part: 1
 audience: "regular people, no background needed"
-length: "11 scenes, about 730 words; about 4 and a half minutes at the pilot's voice speed. The measured length of the preview render is in video/out/propaganda-a-unconscious-en-preview.check.json"
+length: "11 scenes, 816 words; the listening preview of 2026-12-12 runs 4 minutes 48 seconds, measured in video/out/propaganda-a-unconscious-en-preview.check.json"
 status: "ai-draft"
 made_by: "AI: claude-fable-5-2 (first draft, 2026-12-12)"
 built_from:
