@@ -220,7 +220,7 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
   const q = undefined as string | undefined;
   const detail = (
     <div class="detail">
-      {writable && <YourTurn n={n} />}
+      {writable && <YourTurn g={g} n={n} />}
       {q && <section><h2>{n.title} asks you</h2><p>{q}</p></section>}
       {(n.why?.length ?? 0) > 0 && <section><h2>The reason given</h2>{n.why!.map((w) => <p class="quote">{w}</p>)}</section>}
       {(n.steps?.length ?? 0) > 0 && <section><h2>Step by step</h2><ol class="steps">{n.steps!.map((st) => <li class={"w-" + (st.works ?? "untested")}><b>{st.does}</b>{st.sees && <span>Sees: {st.sees}</span>}{st.breaks && <span class="brk">Stops here: {st.breaks}</span>}<em>{WORKS[st.works ?? ""] ?? st.works}</em></li>)}</ol></section>}
@@ -230,6 +230,7 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
       <Knowledge g={g} n={n.content ? g.by.get(n.content) ?? n : n} via={via} ver={ver} />
       {!found && (n.history?.length ?? 0) > 0 && <section><h2>Its story so far</h2><ol class="hist">{n.history!.map((h) => <li><time>{h.date}</time><span>{h.text.charAt(0).toUpperCase() + h.text.slice(1)}</span></li>)}</ol></section>}
       {found && !wide ? came_ : null}
+      {writable && <Challenged g={g} n={n} />}
       {writable && <Talk n={n} />}
       <Links g={g} n={n} />
     </div>
@@ -243,7 +244,7 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
             <p class="gap">Not linked to a reason yet. <button type="button" class="ghost" onClick={() => window.dispatchEvent(new CustomEvent("osos-add", { detail: { mode: "comment", on: n.id, text: "A reason for this: " } }))}>Suggest one</button></p>
           ) : undefined} />}
           <div class="pic"><div class="hub">
-            <p class="kind"><Mark g={g} kind={n.kind} dashed={seat} />{k?.label}{n.group ? " · " + n.group : ""}</p>
+            <p class="kind"><Mark g={g} kind={n.kind} dashed={seat} />{k?.label}{n.group ? " · " + n.group : ""}{n.contested && <span class="contested">{String(g.challenge_words?.contested ?? "Contested")}</span>}</p>
             <h1>{n.title}</h1>
             {seat && <p class="lead">{n.state}. Their ideas will appear here when they join; nothing is shown for them until then.</p>}
             {n.sentence && <p class="lead">{n.sentence}</p>}
@@ -263,6 +264,29 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
       </div>
       {wide && came_}
     </>
+  );
+}
+
+// the challenges on a record: each with its reason, whether it has a source, and the keeper's answer under it; an answer never removes it (older ones fold after the newest three)
+function Challenged({ g, n }: { g: G; n: N }) {
+  const w = g.challenge_words ?? {}, rows = n.challenges ?? [];
+  const [all, setAll] = useState(false);
+  if (!rows.length) return null;
+  const shown = all ? rows : rows.slice(-3);
+  const st = (w.states ?? {}) as Record<string, string>;
+  return (
+    <section class="chals" aria-labelledby={"ch-" + n.id}>
+      <h2 id={"ch-" + n.id}>{String(w.title ?? "Challenged")}</h2>
+      {rows.length > shown.length && <p><button type="button" class="ghost" onClick={() => setAll(true)}>{String(w.folded)} ({rows.length - shown.length})</button></p>}
+      {shown.map((c) => (
+        <div class={"chal" + (c.answer ? "" : " open")}>
+          <p class="small"><span aria-hidden="true">! </span><b>{c.by}</b> · {c.date} · {c.source ? String(w.with_source) : String(w.no_source)} · <b>{c.answer ? String(w.answered) : String(w.open)}</b></p>
+          <p>{c.text}</p>
+          {c.source && <p class="small muted">{/^https?:\/\//.test(c.source) ? <a href={c.source}>{c.source}</a> : c.source}</p>}
+          {c.answer && <p class="ans small"><b>{st[c.answer.state] ?? c.answer.state}{c.answer.reason ? ": " + c.answer.reason : ""}</b> · {c.answer.by}, {c.answer.date}</p>}
+        </div>
+      ))}
+    </section>
   );
 }
 

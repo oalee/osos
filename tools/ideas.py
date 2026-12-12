@@ -529,12 +529,22 @@ class Graph:
             elif parent:
                 self._later.append((nid, self.rel_of_word.get(c.get("link") or "relates-to", "relates-to"), parent))
         comments = {}
+        challenges = {}
+        author_name = (self.nodes.get(author_id) or {}).get("title", "") if author_id else ""
         for c in con.get("comments") or []:
             to = self.resolve(c.get("parent"))
-            if to:
+            if to and c.get("challenge"):            # a challenge: under "Challenged" on the card; the record is "Contested" until the keeper answers (docs/DESIGN-2026-12-12-CONTRIBUTE.md 3.3)
+                ans = c.get("answer") or {}
+                challenges.setdefault(to, []).append({k_: v_ for k_, v_ in {"id": c.get("id"), "by": c.get("by", ""), "date": str(c.get("date", ""))[:10], "text": c.get("text", ""), "source": c.get("source"), "sub": c.get("sub"),
+                    "answer": {"state": ans.get("state"), "by": ans.get("by") or author_name, "date": str(ans.get("date", ""))[:10], "reason": ans.get("reason", "")} if ans.get("state") else None}.items() if v_ not in (None, "")})
+            elif to:
                 comments.setdefault(to, []).append({k_: v_ for k_, v_ in {"by": c.get("by", ""), "date": str(c.get("date", ""))[:10], "text": c.get("text", ""), "sub": c.get("sub")}.items() if v_ not in (None, "")})
         for to, rows in comments.items():
             self.nodes[to]["comments"] = rows[-10:]
+        for to, rows in challenges.items():
+            self.nodes[to]["challenges"] = rows[-30:]
+            if any("answer" not in r_ for r_ in rows):
+                self.nodes[to]["contested"] = True
 
         # graph links between whatever exists
         for l in g.get("links") or []:
@@ -758,7 +768,7 @@ class Graph:
                 "kinds": [{k: v for k, v in x.items() if k != "from"} for x in self.kinds],
                 "relations": [{k: r.get(k) for k in ("type", "out", "in", "tone")} for r in self.rels], "any_link": any_,
                 "stages": stages, "track": self.cfg.get("track") or [], "views": self.cfg.get("views") or [], "home": self.cfg.get("home"),
-                "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "proposal_words": self.cfg.get("proposal_words") or {}, "decides": {k: v for k, v in (self.cfg.get("decides") or {}).items() if k in ("more", "conflict")}, "propose_form": self.cfg.get("propose_form") or {}, "path": {k: v for k, v in (self.cfg.get("path") or {}).items() if k != "kinds"} | {"kinds": (self.cfg.get("path") or {}).get("kinds") or []}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
+                "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "proposal_words": self.cfg.get("proposal_words") or {}, "challenge_words": self.cfg.get("challenge_words") or {}, "turn": self.cfg.get("turn") or {}, "add_choices": self.cfg.get("add_choices") or {}, "decides": {k: v for k, v in (self.cfg.get("decides") or {}).items() if k in ("more", "conflict")}, "propose_form": self.cfg.get("propose_form") or {}, "path": {k: v for k, v in (self.cfg.get("path") or {}).items() if k != "kinds"} | {"kinds": (self.cfg.get("path") or {}).get("kinds") or []}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
                 "group_rule": self.cfg.get("group_rule") or {}, "threads": self.cfg.get("threads") or {}, "ladder": self.cfg.get("ladder") or [], "lenses": self.cfg.get("lenses") or [], "ladder_page": self.cfg.get("ladder_page") or {}, "open_writing": bool(ow.get("live" if self.live else "preview")),
                 "git": self.git(g), "nodes": list(self.nodes.values()), "edges": [list(e) for e in self.edges],
                 "personas": [{k: p.get(k) for k in ("id", "label", "level", "language", "surfaces", "may")} for p in personas]}

@@ -163,6 +163,55 @@ seats:
   - {id: supervisor, persona: academic, label: "A thesis supervisor", areas: [science], invited: false}
 seat_states: {invited: "Invited, not yet joined", not_invited: "Seat kept, not invited yet"}
 
+# "Your turn" (docs/DESIGN-2026-12-12-CONTRIBUTE.md 3.2): which acts a record offers. `bar` are the two shown at once, `more` what the ⋯ sheet lists; which list a record gets depends on its kind
+# (`by_kind`, else `default`). An act with `ready: false` is not built yet and is not drawn; flipping it here turns it on with no code change. `to` is a screen of the Explorer; `action: metoo` sends at once.
+turn:
+  acts:
+    comment: {label: Comment, hint: "Say something about this", to: /add/comment, ready: true}
+    build: {label: "Build on this", hint: "Add an idea that comes from this one", to: /add/idea, ready: true}
+    challenge: {label: "Challenge it", hint: "Say what is wrong or missing, with what backs it", to: /add/challenge, ready: true}
+    edit: {label: "Suggest an edit", hint: "Change the words; the owner decides", to: /add/edit, ready: false}
+    problem: {label: "Raise a problem", hint: "Say what does not work or what is not known", to: /add/problem, ready: true}
+    proposal: {label: "Draft a proposal", hint: "Nine plain questions, one at a time", to: /add/proposal, ready: true, kinds: [idea]}
+    solution: {label: "Offer a solution", hint: "Say how this problem could be answered", to: /add/solution, ready: true}
+    metoo: {label: "I have this too", hint: "No words needed", action: metoo, ready: true}
+    reason: {label: "Give a reason", hint: "For, against or it depends, with a source", to: /add/reason, ready: false}
+    offer: {label: "I can do part of this", hint: "Say which part", to: /add/offer, ready: true}
+    follow: {label: "Follow this", hint: "Kept in this browser", to: /me, ready: false}
+  default: idea
+  by_kind:
+    idea: {bar: [comment, build], more: [challenge, edit, problem, proposal, follow]}
+    feature: {bar: [comment, build], more: [challenge, edit, problem, follow]}
+    decision: {bar: [comment, build], more: [challenge, edit, problem, follow]}
+    principle: {bar: [comment, build], more: [challenge, edit, problem, follow]}
+    problem: {bar: [metoo, solution], more: [comment, edit, follow]}
+    question: {bar: [metoo, solution], more: [comment, edit, follow]}
+    solution: {bar: [reason, comment], more: [edit, problem, follow]}
+    proposal: {bar: [reason, comment], more: [offer, edit, problem, follow]}
+    topic: {bar: [comment, challenge], more: [edit, follow]}
+    research: {bar: [comment, challenge], more: [edit, follow]}
+    deliverable: {bar: [comment, challenge], more: [edit, follow]}
+# The first question of the header's "+ Add" with nothing in view (docs/DESIGN-2026-12-12-CONTRIBUTE.md 3.2): at most four choices.
+add_choices:
+  question: "What do you want to add?"
+  items:
+    - {id: idea, label: "An idea", hint: "One sentence, in the area it belongs to.", to: /add/idea}
+    - {id: problem, label: "A problem", hint: "What does not work, or is not known.", to: /add/problem}
+    - {id: feature, label: "A feature for OSOS", hint: "As a kind of user, I want something, so that.", to: /add/feature}
+    - {id: comment, label: "A comment on something", hint: "Then search for the record.", to: /add/comment}
+
+# A challenge on a record (docs/DESIGN-2026-12-12-CONTRIBUTE.md 3.3): published with or without a source (the reviewer does not judge evidence); the record is "Contested" while one is unanswered.
+challenge_words:
+  title: "Challenged"
+  contested: "Contested"
+  with_source: "with a source"
+  no_source: "no source given"
+  open: "Open challenge"
+  answered: "Answered"
+  nothing: "Nothing on record yet."
+  states: {changed: "Changed the record", answered: "Answered", not-changed: "Not changed, because"}
+  folded: "Show older challenges"
+
 # Who decides, in words (site/map/places.yml holds who, how and under which rule). `line` is said on a decision and on a proposal in its comments; `waiting` on an idea
 # or draft that is not at that step yet. Moving a place from steward to consent changes one block in places.yml, and these lines follow.
 decides:

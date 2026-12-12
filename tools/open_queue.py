@@ -7,6 +7,8 @@
   open_queue.py decline ID --reason CODE   remove it from the queue (the words are deleted); nothing is published; the sender sees "not published"
                                      and CODE. Codes: names-a-person could-identify-you advertisement insult-or-threat off-record already-said
   open_queue.py return ID "sentence" send it back: the sender sees the sentence and the draft opens again in the form (kept 90 days)
+  open_queue.py answer CONTRIBUTION-ID --state STATE [--reason "..."]   the keeper's answer to a published contribution (a challenge, an idea built on this one): sets answer: {state, date, reason}
+                                     on its row in site/map/contributions.yml; states: changed answered not-changed linked not-linked merged not-merged. A no needs a reason. Nothing is deleted.
   open_queue.py seen ID              mark it Seen (list does this for everything it shows)
   open_queue.py approve ID  on a proposal: writes site/proposals/<slug>.yml, a record drafted by the sender's pen name (tools/proposals.py checks it); the idea keeps its credit
   --pending FILE                     the queue (default: the preview queue; or env OSOS_SAY_PENDING)
@@ -22,7 +24,7 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from say import server as say     # outcomes file and reason codes: one definition, shared with the service
-APPROVABLE = {"comment", "offer", "idea", "feature", "topic", "proposal"}   # the other kinds (challenge, edit, ...) get their approval in ticket W3 and later
+APPROVABLE = {"comment", "offer", "idea", "feature", "topic", "proposal", "challenge"}   # the other kinds (challenge, edit, ...) get their approval in ticket W3 and later
 OUT = os.path.join(ROOT, "site", "map", "contributions.yml")
 HEAD = ("# Approved writing from readers (tools/open_queue.py approve). Public. `by` is the name generated for the reader; no real name, no address.\n"
         "# Read by tools/ideas.py: a record becomes an idea or feature linked to its parent, a comment is shown under its parent.\n")
@@ -66,6 +68,29 @@ def approve_proposal(m, rows, write):
     print("approved: %s -> site/proposals/%s.yml" % (m["id"], slug))
 
 
+ANSWERS = {"changed", "answered", "not-changed", "linked", "not-linked", "merged", "not-merged"}
+
+
+def answer_row(args, state, reason, argv):
+    """the keeper's answer: written on the public row (comments or records) of site/map/contributions.yml; the row stays, with the answer and its reason"""
+    if len(args) < 2 or state not in ANSWERS:
+        sys.exit("usage: open_queue.py answer CONTRIBUTION-ID --state " + "|".join(sorted(ANSWERS)) + ' [--reason "..."]')
+    if state.startswith("not-") and len(reason.strip()) < 2:
+        sys.exit("a no needs a reason (--reason)")
+    try:
+        data = yaml.safe_load(open(OUT, encoding="utf-8")) or {}
+    except OSError:
+        sys.exit("no contributions yet")
+    for lst in ("comments", "records"):
+        for r in data.get(lst) or []:
+            if str(r.get("id")) == args[1]:
+                r["answer"] = {"state": state, "date": datetime.now().strftime("%Y-%m-%d"), "reason": reason.strip()}
+                with open(OUT, "w", encoding="utf-8") as f:
+                    f.write(HEAD + yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=160))
+                print("answered: %s %s" % (args[1], state)); return
+    sys.exit("no such published contribution: " + args[1])
+
+
 def main(argv):
     args = [a for a in argv if not a.startswith("--")]
     reason = ""
@@ -74,6 +99,11 @@ def main(argv):
     pending = os.environ.get("OSOS_SAY_PENDING") or os.path.join(ROOT, "site", "_build", "say-scratch", "pending.jsonl")
     if "--pending" in argv:
         pending = argv[argv.index("--pending") + 1]; args.remove(pending)
+    state = ""
+    if "--state" in argv:
+        state = argv[argv.index("--state") + 1]; args.remove(state)
+    if args and args[0] == "answer":
+        return answer_row(args, state, reason, argv)
     if not args or args[0] not in ("list", "approve", "decline", "return", "seen") or (args[0] != "list" and len(args) < 2) or (args[0] == "return" and len(args) < 3):
         sys.exit(__doc__)
     lock = open(pending + ".lock", "a")
@@ -135,9 +165,13 @@ def main(argv):
                 data = yaml.safe_load(open(OUT, encoding="utf-8")) or {}
             except OSError:
                 data = {}
-            if m["kind"] in ("comment", "offer"):
+            if m["kind"] in ("comment", "offer", "challenge"):
                 text = ("I can write this. " if m["kind"] == "offer" else "") + m.get("text", "")
                 row = {"id": m["id"], "parent": m["part"], "by": m.get("pseudonym", ""), "date": m.get("time", "")[:10], "text": text.strip()}
+                if m["kind"] == "challenge":
+                    row["challenge"] = True
+                    if m.get("source"):
+                        row["source"] = m["source"]
                 if m.get("sub"):
                     row["sub"] = m["sub"]          # the part of the record it is about, e.g. deliverable-4
                 data.setdefault("comments", []).append(row)

@@ -718,3 +718,17 @@ span.otog { cursor: default; }
 .addf .check input { width: 1.4rem; height: 1.4rem; margin-top: 0.2rem; } .addf .rows { border: 0; padding: 0; margin: 0; } .addf .rows legend { font-weight: 650; }
 
 .decby { margin: 0.4rem 0 0.2rem; font-size: 0.9rem; } .decby p { margin: 0 0 0.15rem; }
+
+/* the Your-turn sheet (the ⋯ of the bar) and its side list */
+.ytside { display: none; list-style: none; margin: 0.4rem 0 0; padding: 0; } .ytside li a, .ytside li button { display: flex; align-items: center; min-height: 44px; }
+.yt .more { min-width: 48px; padding-inline: 0.7rem; flex: 0 0 auto; } .ytnote { display: none; margin: 0.5rem 0 0; }
+.sheet { position: fixed; inset: 0; z-index: 60; background: rgba(10, 14, 22, 0.5); display: flex; align-items: flex-end; }
+.sheetbox { background: var(--surface); width: 100%; max-height: 80vh; overflow: auto; border-radius: 16px 16px 0 0; padding: 0.8rem 1rem 1.2rem; box-shadow: var(--shadow); }
+.sheetbox ul { list-style: none; padding: 0; margin: 0; } .sheeth { display: flex; justify-content: space-between; align-items: center; margin: 0 0 0.4rem; } .sheeth .ghost { min-width: 44px; }
+.sheetrow { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; width: 100%; text-align: start; min-height: 56px; padding: 0.6rem 0.2rem; background: transparent; border: 0; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; font: inherit; }
+.contested { display: inline-block; margin-inline-start: 0.5rem; padding: 0.05rem 0.5rem; border: 1px solid #b4540a; border-radius: 999px; font-size: 0.75rem; font-weight: 650; color: #8a3d00; } :root[data-theme="dark"] .contested { color: #f0a35c; border-color: #f0a35c; }
+.chal { border-inline-start: 3px solid #b4540a; padding: 0.2rem 0 0.2rem 0.8rem; margin: 0.6rem 0; } :root[data-theme="dark"] .chal { border-color: #f0a35c; }
+.chal.open { border-inline-start-style: dashed; } .chal .ans { margin: 0.3rem 0 0 0.8rem; padding-inline-start: 0.7rem; border-inline-start: 2px solid var(--border); }
+
+@media (min-width: 900px) { .ytside { display: block; } .yt .more { display: none; } .ytnote { display: block; } .yt .btn { flex: none; } }
+@media (max-width: 899px) { .sheet { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); } .sheetbox { max-height: calc(100vh - 140px); } }

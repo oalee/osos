@@ -295,7 +295,7 @@ class Trail:
         # challenged: approved writing from readers, and approved replies of invited guests
         for c in self.comments:
             if str(c.get("parent", "")).split("/")[-1] == i:
-                steps.append({"type": "comment", "at": str(c.get("date") or ""), "by": "reader", "by_name": c.get("by", ""), "quote": c.get("text", ""),
+                steps.append({"type": "challenge" if c.get("challenge") else "comment", "at": str(c.get("date") or ""), "by": "reader", "by_name": c.get("by", ""), "quote": c.get("text", ""),
                               "source": {"kind": "contribution", "file": "site/map/contributions.yml", "id": c.get("id")}})
         for r in self.reader_records:
             if str(r.get("parent", "")).split("/")[-1] == i:

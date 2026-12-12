@@ -1,4 +1,4 @@
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { G, N } from "./common";
 import { Mark, slugOf } from "./common";
 import { href } from "./router";
@@ -8,14 +8,14 @@ import { href } from "./router";
 export const PEN = "osos.pen", DRAFT = "osos.draft";
 export const pen = () => { try { return localStorage.getItem(PEN) || ""; } catch { return ""; } };
 interface Mine { id: string; part: string; kind: string; title: string; text: string }
-interface Status { open: boolean; name: string; waiting: Mine[] }
+interface Status { open: boolean; name: string; waiting: Mine[]; review_days?: number }
 
 let status: Promise<Status | null> | null = null;
 export function loadStatus(fresh = false): Promise<Status | null> {
   if (fresh || !status) {
     const p = pen();
     status = fetch("/say" + (p ? "?mine=" + encodeURIComponent(p) : ""), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))
-      .then((j) => (j && j.ok ? { open: !!j.open, name: j.name || "", waiting: j.waiting || [] } : null)).catch(() => null);
+      .then((j) => (j && j.ok ? { open: !!j.open, name: j.name || "", waiting: j.waiting || [], review_days: j.review_days } : null)).catch(() => null);
   }
   return status;
 }
@@ -27,23 +27,48 @@ export function useStatus(): [Status | null | undefined, () => void] {
 }
 export const post = (body: object) => fetch("/say", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json().then((j) => ({ ok: r.ok, j })));
 
-// the bar at the foot of a record: fixed at the bottom on a phone, a panel at the side on a wide screen
-export function YourTurn({ n }: { n: N }) {
+// the bar at the foot of a record: fixed at the bottom on a phone, a panel at the side on a wide screen. Which acts it offers is data (views.yml `turn:`): two in the bar, the rest behind ⋯
+export function YourTurn({ g, n }: { g: G; n: N }) {
   const [s] = useStatus();
-  if (s === undefined) return null;
+  const [more, setMore] = useState(false), [msg, setMsg] = useState("");
+  const opener = useRef<HTMLButtonElement>(null);
+  const turn = g.turn;
+  const set = turn ? (turn.by_kind[n.kind] ?? turn.by_kind[turn.default]) : null;
+  const ready = (ids: string[]) => ids.map((id) => ({ id, ...turn!.acts[id] })).filter((x) => x.ready !== false && x.label && (!x.kinds || x.kinds.includes(n.kind)));
+  useEffect(() => { if (!more) return; const k = (e: KeyboardEvent) => { if (e.key === "Escape") { setMore(false); opener.current?.focus(); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [more]);
+  if (s === undefined || !turn || !set) return null;
+  const bar = ready(set.bar), rest = ready(set.more);
+  const act = (x: Act) => {
+    if (x.action === "metoo") { post({ project: "open", pen: pen(), part: n.id, kind: "metoo" }).then(({ ok, j }) => { if (ok) { try { localStorage.setItem(PEN, j.pen); } catch { /* no storage */ } } setMsg(ok ? "Sent. A person reads it before it shows." : j.error || "That could not be sent."); setMore(false); }); }
+  };
+  const btn = (x: Act, cls: string) => x.action ? <button type="button" class={"btn " + cls} onClick={() => act(x)}>{x.label}</button> : <a class={"btn " + cls} href={href(x.to!, { on: n.id })}>{x.label}</a>;
   return (
     <aside class="yt" aria-label="Your turn">
       {s && s.open ? (
         <>
           <b class="ytl">Your turn</b>
-          <a class="btn" href={href("/add/comment", { on: n.id })}>Comment</a>
-          <a class="btn alt" href={href("/add/idea", { on: n.id })}>Build on this</a>
-          {n.kind === "idea" && <a class="btn alt" href={href("/add/proposal", { on: n.id })}>Draft a proposal</a>}
+          {bar.map((x, i) => btn(x, i ? "alt" : ""))}
+          {rest.length > 0 && <button type="button" class="btn alt more" ref={opener} aria-haspopup="dialog" aria-expanded={more} aria-label="More ways to take part" onClick={() => setMore(true)}>⋯</button>}
+          <ul class="ytside" aria-label="More ways to take part">{rest.map((x) => <li>{x.action ? <button type="button" class="lk" onClick={() => act(x)}>{x.label}</button> : <a href={href(x.to!, { on: n.id })}>{x.label}</a>}</li>)}</ul>
+          {msg && <p class="small" role="status">{msg}</p>}
+          <p class="muted small ytnote">A person reads everything before it shows{s.review_days ? ", usually within " + s.review_days + " days" : ""}.</p>
+          {more && (
+            <div class="sheet" role="dialog" aria-modal="true" aria-label="What do you want to do?">
+              <div class="sheetbox">
+                <p class="sheeth"><b>What do you want to do?</b><button type="button" class="ghost" autoFocus aria-label="Close" onClick={() => { setMore(false); opener.current?.focus(); }}>✕</button></p>
+                <ul>{rest.slice(0, 5).map((x) => (
+                  <li>{x.action ? <button type="button" class="sheetrow" onClick={() => act(x)}><b>{x.label}</b><span class="muted small">{x.hint}</span></button>
+                    : <a class="sheetrow" href={href(x.to!, { on: n.id })}><b>{x.label}</b><span class="muted small">{x.hint}</span></a>}</li>
+                ))}</ul>
+              </div>
+            </div>
+          )}
         </>
       ) : <p class="muted small">Writing opens soon.</p>}
     </aside>
   );
 }
+interface Act { id: string; label: string; hint?: string; to?: string; action?: string; ready?: boolean; kinds?: string[] }
 
 // approved comments of a record, and what this browser sent that still waits
 export function Talk({ n }: { n: N }) {
@@ -98,21 +123,21 @@ function Pick({ g, label, value, set, optional }: { g: G; label: string; value: 
   );
 }
 
-type Kind = "comment" | "idea" | "feature";
-interface Form { kind: Kind; on: string; area: string; builds: string; title: string; text: string; why: string; persona: string; infra: string; mood: string }
-const EMPTY: Form = { kind: "comment", on: "", area: "", builds: "", title: "", text: "", why: "", persona: "", infra: "", mood: "" };
-const MOODS = [{ id: "wrong", label: "This is wrong", say: "I think this is wrong. " }, { id: "missing", label: "Something is missing", say: "Something is missing here. " }, { id: "agree", label: "I agree", say: "I agree. " }];
+type Kind = "comment" | "idea" | "feature" | "challenge" | "problem" | "solution" | "offer";
+const KINDS: Kind[] = ["comment", "idea", "feature", "challenge", "problem", "solution", "offer"];
+interface Form { kind: Kind; on: string; sub: string; area: string; builds: string; title: string; text: string; why: string; source: string; persona: string; infra: string }
+const EMPTY: Form = { kind: "comment", on: "", sub: "", area: "", builds: "", title: "", text: "", why: "", source: "", persona: "", infra: "" };
+const HEAD: Record<Kind, string> = { comment: "Comment", idea: "An idea", feature: "A feature for OSOS", challenge: "Challenge", problem: "Raise a problem", solution: "Offer a solution", offer: "I can do part of this" };
 
 export function Add({ g, kind, params }: { g: G; kind: string; params: URLSearchParams }) {
   const [s, reload] = useStatus();
   const [f, setF] = useState<Form>(() => {
     let d: Partial<Form> = {};
     try { d = JSON.parse(localStorage.getItem(DRAFT) || "{}"); } catch { /* no draft */ }
-    const k = (["comment", "idea", "feature"].includes(kind) ? kind : d.kind || "") as Kind | "";
+    const k = (KINDS.includes(kind as Kind) ? kind : d.kind || "") as Kind | "";
     const start = { ...EMPTY, ...(k && d.kind === k ? d : {}), kind: (k || "comment") as Kind };
-    for (const key of ["on", "area", "text"] as const) { const v = params.get(key); if (v) start[key] = v; }
-    if (params.get("on") && start.kind === "idea") start.builds = params.get("on")!;
-    if (params.get("on") && start.kind === "idea") start.on = "";
+    for (const key of ["on", "area", "text", "sub"] as const) { const v = params.get(key); if (v) start[key] = v; }
+    if (params.get("on") && start.kind === "idea") { start.builds = params.get("on")!; start.on = ""; }
     return start;
   });
   const [chosen, setChosen] = useState(!!kind);
@@ -120,19 +145,27 @@ export function Add({ g, kind, params }: { g: G; kind: string; params: URLSearch
   const set = (p: Partial<Form>) => { const n = { ...f, ...p }; setF(n); try { localStorage.setItem(DRAFT, JSON.stringify(n)); } catch { /* no storage: the draft lasts until the page closes */ } };
   useEffect(() => { setChosen(!!kind); }, [kind]);
   const areas = g.nodes.filter((n) => n.kind === "area"), personas = g.nodes.filter((n) => n.kind === "persona"), infras = g.nodes.filter((n) => n.kind === "infrastructure");
-  const text = f.kind === "idea" ? f.title : f.kind === "feature" ? f.title + " " + f.text : "";
-  const like = f.kind === "comment" ? [] : similar(g, text, f.builds);
+  const text = f.kind === "idea" || f.kind === "problem" || f.kind === "solution" ? f.title : f.kind === "feature" ? f.title + " " + f.text : "";
+  const like = f.kind === "comment" || f.kind === "challenge" || f.kind === "offer" ? [] : similar(g, text, f.builds || f.on);
   const on = f.on ? g.by.get(f.on) : null;
+  const said = f.kind === "challenge" && on ? (on.challenges ?? []).slice(-3) : [];      // so she adds, and does not repeat
   const ok = s?.open === true;
-  const choose = (k: Kind) => { set({ kind: k }); history.replaceState(null, "", location.pathname + location.search + href("/add/" + k, { on: params.get("on"), area: params.get("area") })); setChosen(true); };
+  const choose = (k: string) => { if (KINDS.includes(k as Kind)) set({ kind: k as Kind }); history.replaceState(null, "", location.pathname + location.search + href("/add/" + k, { on: params.get("on"), area: params.get("area") })); setChosen(true); };
 
   const send = (e: Event) => {
     e.preventDefault(); setErr("");
     let body: Record<string, string>;
-    if (f.kind === "comment") {
+    if (f.kind === "comment" || f.kind === "offer") {
       if (!f.on) return setErr("Choose the record your comment is on.");
-      const say = MOODS.find((m) => m.id === f.mood)?.say ?? "";
-      body = { part: f.on, kind: "comment", text: (say + f.text).trim() };
+      body = { part: f.on, kind: f.kind, text: f.text.trim(), ...(f.sub ? { sub: f.sub } : {}) };
+    } else if (f.kind === "challenge") {
+      if (!f.on) return setErr("Choose the record you are challenging.");
+      body = { part: f.on, kind: "challenge", text: f.text.trim(), source: f.source.trim(), ...(f.sub ? { sub: f.sub } : {}) };
+    } else if (f.kind === "problem") {
+      body = { part: f.on || "new", kind: "problem", title: f.title, text: f.text };
+    } else if (f.kind === "solution") {
+      if (!f.on) return setErr("Choose the problem this answers.");
+      body = { part: f.on, kind: "solution", title: f.title, text: f.text };
     } else if (f.kind === "idea") {
       const area = f.area || (f.builds ? g.by.get(f.builds)?.area ?? "" : "");
       if (!area) return setErr("Choose the area it belongs to.");
@@ -152,24 +185,46 @@ export function Add({ g, kind, params }: { g: G; kind: string; params: URLSearch
   };
 
   if (sent) return <Sent g={g} sent={sent} back={sent.back} />;
+  const ch = g.add_choices;
   return (
     <div class="addp">
-      <h1>Add</h1>
+      <h1>{chosen ? HEAD[f.kind] : "Add"}</h1>
       {s !== undefined && !ok && <p class="notice small" role="status">Writing opens soon. You can write now; your draft is kept in this browser.</p>}
       {!chosen ? (
-        <ul class="choices">
-          {([["comment", "Comment", "On a record: say what is wrong, missing, or that you agree."], ["idea", "An idea", "One sentence, in the area it belongs to."], ["feature", "A feature for OSOS", "As a kind of user, I want something, so that."]] as [Kind, string, string][])
-            .map(([k, t, d]) => <li><button type="button" class="choice" onClick={() => choose(k)}><b>{t}</b><span class="muted small">{d}</span></button></li>)}
-        </ul>
+        <>
+          <p class="lead">{ch?.question ?? "What do you want to add?"}</p>
+          <ul class="choices">
+            {(ch?.items ?? []).map((x) => <li><button type="button" class="choice" onClick={() => choose(x.id)}><b>{x.label}</b><span class="muted small">{x.hint}</span></button></li>)}
+          </ul>
+        </>
       ) : (
         <form class="say addf" onSubmit={send}>
-          <h2>{f.kind === "comment" ? "Comment" : f.kind === "idea" ? "An idea" : "A feature for OSOS"}</h2>
-          {f.kind === "comment" && (
+          {(f.kind === "comment" || f.kind === "offer" || f.kind === "challenge" || f.kind === "solution" || (f.kind === "problem" && f.on)) && (
             <>
-              <Pick g={g} label="On which record" value={f.on} set={(id) => set({ on: id })} />
+              <Pick g={g} label={f.kind === "solution" ? "The problem it answers" : f.kind === "problem" ? "About which record" : "On which record"} value={f.on} set={(id) => set({ on: id })} optional={f.kind === "problem"} />
               {on && <p class="muted small">{on.sentence}</p>}
-              <Chips label="Optional" items={MOODS} value={f.mood as string} set={(v) => set({ mood: f.mood === v ? "" : v })} />
-              <label>Your comment<textarea rows={4} maxLength={2000} required value={f.text} onInput={(e) => set({ text: (e.target as HTMLTextAreaElement).value })} /></label>
+              {f.sub && <p class="muted small">About: {f.sub.replace(/^deliverable-/, "deliverable ")}</p>}
+            </>
+          )}
+          {f.kind === "problem" && !f.on && <Pick g={g} label="About which record" value={f.on} set={(id) => set({ on: id })} optional />}
+          {f.kind === "comment" && <label>Your comment<textarea rows={4} maxLength={2000} required value={f.text} onInput={(e) => set({ text: (e.target as HTMLTextAreaElement).value })} /></label>}
+          {f.kind === "offer" && <label>Which part you can do<textarea rows={4} maxLength={2000} required value={f.text} onInput={(e) => set({ text: (e.target as HTMLTextAreaElement).value })} /></label>}
+          {f.kind === "challenge" && (
+            <>
+              <label>What is wrong or missing?<textarea rows={5} maxLength={2000} required value={f.text} onInput={(e) => set({ text: (e.target as HTMLTextAreaElement).value })} /></label>
+              <label>What backs this? (you may skip)<input type="text" maxLength={300} value={f.source} placeholder="a link, a number, a paper, where you saw it" onInput={(e) => set({ source: (e.target as HTMLInputElement).value })} /></label>
+              {said.length > 0 && (
+                <div class="like" role="region" aria-label="Already said on this record">
+                  <p><b>Already said on this record</b></p>
+                  <ul>{said.map((c) => <li><span class="small">“{c.text.length > 110 ? c.text.slice(0, 110) + "…" : c.text}”</span></li>)}</ul>
+                </div>
+              )}
+            </>
+          )}
+          {(f.kind === "problem" || f.kind === "solution") && (
+            <>
+              <label>{f.kind === "problem" ? "The problem in one sentence" : "Your solution in one sentence"}<input type="text" maxLength={140} minLength={4} required value={f.title} onInput={(e) => set({ title: (e.target as HTMLInputElement).value })} /></label>
+              <label>{f.kind === "problem" ? "Who is affected, and how? (optional)" : "How would it work? (optional)"}<textarea rows={3} maxLength={2000} value={f.text} onInput={(e) => set({ text: (e.target as HTMLTextAreaElement).value })} /></label>
             </>
           )}
           {f.kind === "idea" && (
@@ -190,11 +245,11 @@ export function Add({ g, kind, params }: { g: G; kind: string; params: URLSearch
           )}
           {like.length > 0 && (
             <div class="like" role="region" aria-label="Similar records">
-              <p><b>Is it one of these?</b> Add your voice instead.</p>
-              <ul>{like.map((n) => <li><span><Mark g={g} kind={n.kind} />{n.title}</span> <button type="button" class="ghost" onClick={() => { set({ kind: "comment", on: n.id, mood: "agree", text: "" }); }}>I agree</button></li>)}</ul>
+              <p><b>Is it one of these?</b> Say it there instead.</p>
+              <ul>{like.map((n) => <li><span><Mark g={g} kind={n.kind} />{n.title}</span> <button type="button" class="ghost" onClick={() => { set({ kind: "comment", on: n.id, text: "" }); }}>Comment there</button></li>)}</ul>
             </div>
           )}
-          <p class="muted small">{s?.name ? "You write as " + s.name + ". " : "You get a made-up name; no account, and your address is not stored. "}A person reads it first; it is public once approved.</p>
+          <p class="muted small">{s?.name ? "You write as " + s.name + ". " : "You get a made-up name; no account, and your address is not stored. "}A person reads it before it shows{s?.review_days ? ", usually within " + s.review_days + " days" : ""}. It is public once approved.</p>
           {err && <p class="err" role="alert">{err}</p>}
           <p class="acts"><button type="submit" class="btn" disabled={busy || !ok}>{ok ? "Send for review" : "Writing opens soon"}</button><a class="ghost" href={f.on ? href("/r/" + f.on) : "#/people"} onClick={() => { /* the draft stays */ }}>Cancel</a></p>
         </form>
