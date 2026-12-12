@@ -17,14 +17,8 @@ dev-dashboard:
   exclude: ["dashboard/config.json", "dashboard/plan.csv"]
 qa:
   paths: [site/qa/]
-wlf-research-methodology:
-  paths: ["site/proposals/wlf-research-methodology*.md"]
-wlf-labelling:
-  paths: ["site/proposals/wlf-labelling*.md"]
-digital-democracy-iran:
-  paths: ["site/proposals/digital-democracy-iran*.md"]
-wiki-import:
-  paths: [site/proposals/wiki-import/]
+# Proposals (wlf-research-methodology, wlf-labelling, digital-democracy-iran, wiki-import) have no repository of their own since 2026-12-12:
+# they are files in osos/osos (site/proposals/); a proposal gets a repository when it becomes a project (the author: too many repositories).
 # Taiwan's digital democracy case study (opened 2026-12-10): the main project and its nine parts in ONE repository, each part in its own folder
 # (author, 2026-12-12: too many separate Taiwan projects). Parts have no entry of their own; their old repositories are archived.
 taiwan-digital-democracy:
