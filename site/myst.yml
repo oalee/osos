@@ -10,6 +10,7 @@ project:
   bibliography:
     - projects/wlf-propaganda/references.bib
     - references-openscience.bib
+    - projects/explaining-propaganda/references.bib
   toc:
     - file: index.md
     - title: "Basics"
@@ -81,6 +82,7 @@ project:
           children:
             - file: projects/explaining-propaganda/explaining-propaganda-explanation.md
             - file: projects/explaining-propaganda/explaining-propaganda-details.md
+            - file: projects/explaining-propaganda/research/video-series-facts.md
         - title: "Taiwan's digital democracy (case study)"
           hidden: true
           file: projects/taiwan-digital-democracy/taiwan-digital-democracy.md
