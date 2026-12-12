@@ -5,7 +5,7 @@ import type { Route } from "./router";
 import { OpenRow } from "./OpenRow";
 import { StoryLines, Strip, useTalk } from "./Discussion";
 import type { Around } from "./Discussion";
-import { HUBBED, Mark, QUIET, RING, Track, loadViews, neighbours, rungIndex, step, toRec, useInvite, useWide, whereIs } from "./common";
+import { Mark, isHub, QUIET, RING, Track, loadViews, neighbours, rungIndex, step, toRec, useInvite, useWide, whereIs } from "./common";
 import type { G, Invite, Item, Nb, N, ViewDef } from "./common";
 import { Ladder, RungScreen } from "./Ladder";
 import { GroupScreen } from "./Group";
@@ -23,6 +23,16 @@ function stopName(g: G, stop: string): string {
   if (stop === "v:") return "People";
   if (stop.startsWith("v:")) return g.views.find((x) => x.id === stop.slice(2))?.title ?? stop;
   return g.by.get(stop)?.title ?? stop;
+}
+
+// the door a top screen belongs to, from the doors the page was given (site/map/views.yml, written into each page by tools/inject_topbar.py): "OSOS › People"
+interface NavDoor { label: string; match: string[] }
+function DoorTrail({ path }: { path: string }) {
+  const doors = ((window as unknown as { OSOS_NAV?: { doors?: NavDoor[] } }).OSOS_NAV?.doors ?? []);
+  const here = "/explore/#" + path;
+  const d = doors.find((x) => (x.match ?? []).some((m) => m.startsWith("/explore/#") && here.startsWith(m)));
+  if (!d) return null;
+  return <nav class="trail" aria-label="Where you are"><a href="/en/">OSOS</a><i>›</i><span class="here" aria-current="page">{d.label}</span></nav>;
 }
 
 function Trail({ g, via, here }: { g: G; via: string[]; here: string }) {
@@ -99,7 +109,7 @@ export function Views({ route }: { route: Route }) {
   else if (p.startsWith("/idea/")) body = rec(decodeURIComponent(p.slice(6)));
   else if (p === "/add" || p.startsWith("/add/")) body = <Add key={p + "?" + route.params.toString()} g={g} kind={p.slice(5)} params={route.params} />;
   else if (p === "/me") body = <Me />;
-  else if (p === "/people" || p === "/views") body = <People g={g} inv={inv} />;
+  else if (p === "/people" || p === "/views") body = <><DoorTrail path={p} /><People g={g} inv={inv} /></>;
   else if (p.startsWith("/people/")) {
     const parts = p.slice(8).split("/"), who = g.by.get("person/" + decodeURIComponent(parts[0]));
     const w = parts.length > 2 ? whereIs(g, "people/" + p.slice(8)) : null;
@@ -107,7 +117,7 @@ export function Views({ route }: { route: Route }) {
     else if (parts.length === 1) body = <Profile g={g} p={who} via={via} inv={inv} add={<a class="btn addto" href={href("/add")}>+ Add to this</a>} />;
     else if (w) body = <GroupScreen g={g} w={w} via={via} here={"g:" + p.slice(1)} add={w.by === "area" ? <a class="btn addto" href={href("/add/idea", { area: w.key })}>+ Add to this</a> : undefined} />;
     else body = <Missing />;
-  } else if (p === "/osos") body = <Ladder g={g} />;
+  } else if (p === "/osos") body = <><DoorTrail path={p} /><Ladder g={g} /></>;
   else if (p.startsWith("/osos/")) {
     const parts = p.slice(6).split("/"), r = g.ladder.find((x) => x.id === parts[0]), w = r ? whereIs(g, "osos/" + p.slice(6)) : null;
     body = r && w ? (parts.length === 1 ? <RungScreen g={g} r={r} via={via} w={w} /> : <GroupScreen g={g} w={w} via={via} here={"g:" + p.slice(1)} bare={r.bare} />) : <Missing />;
@@ -130,13 +140,13 @@ function Missing() {
 
 // the neighbours of a record in three rows (docs/UX-DESIGN.md section 5): Why is what sits on a rung above it, What came of it what sits below, Linked the rest
 const SHOWN = 9;
-function NRow({ g, title, rows, via, here, empty }: { g: G; title: string; rows: (Nb & { n: N; label: string; tone: string })[]; via: string[]; here: string; empty?: ComponentChildren }) {
+function NRow({ g, title, rows, via, here, empty, spine }: { g: G; title: string; rows: (Nb & { n: N; label: string; tone: string })[]; via: string[]; here: string; empty?: ComponentChildren; spine?: "up" | "down" }) {
   const [all, setAll] = useState(false);
   useEffect(() => setAll(false), [here]);
   if (!rows.length && !empty) return null;
   const shown = all ? rows : rows.slice(0, SHOWN);
   return (
-    <section class="nrow" aria-labelledby={"n-" + title.replace(/\W/g, "")}>
+    <section class={"nrow" + (spine ? " spine-" + spine : "")} style={spine ? { "--tone": "var(--t-" + (rows[0]?.tone ?? "related") + ")" } : undefined} aria-labelledby={"n-" + title.replace(/\W/g, "")}>
       <h2 id={"n-" + title.replace(/\W/g, "")}>{title}</h2>
       {!rows.length && empty}
       <div class="ncards">
@@ -148,14 +158,16 @@ function NRow({ g, title, rows, via, here, empty }: { g: G; title: string; rows:
           </a>
         ))}
       </div>
-      {rows.length > SHOWN && !all && <p><button type="button" class="ghost" onClick={() => setAll(true)}>Show all {rows.length}</button></p>}
+      {rows.length > SHOWN && !all && <p><button type="button" class="ghost" onClick={() => setAll(true)}>Show more</button></p>}
     </section>
   );
 }
 
 function Record({ g, via, wide, inv, n }: Ctx & { n: N }) {
-  const seat = n.kind === "seat", flip = n.kind === "area" || seat;
-  const all = neighbours(g, n.id).filter((x) => (flip ? true : !HUBBED.has(x.type)));
+  const seat = n.kind === "seat", flip = isHub(g, n.kind);       // a place (an area, an infrastructure) lists everything linked to it in rows
+  const every = neighbours(g, n.id);
+  const all = every.filter((x) => flip || !isHub(g, x.n.kind));
+  const chips = flip ? [] : every.filter((x) => isHub(g, x.n.kind));
   const mine = rungIndex(g, n.kind);
   const lvl = (x: { n: N }) => (mine < 0 ? -1 : rungIndex(g, x.n.kind));
   const loud = all.filter((x) => !QUIET.has(x.type)), quiet = all.filter((x) => QUIET.has(x.type));
@@ -190,8 +202,11 @@ function Record({ g, via, wide, inv, n }: Ctx & { n: N }) {
       <Trail g={g} via={via} here={n.id} />
       <div class={wide ? "cols" : ""}>
         <div class={writable ? "has-yt" : ""}>
+          <NRow g={g} title="Why" spine="down" rows={why} via={via} here={n.id} empty={mine > 0 ? (
+            <p class="gap">Not linked to a reason yet. <button type="button" class="ghost" onClick={() => window.dispatchEvent(new CustomEvent("osos-add", { detail: { mode: "comment", on: n.id, text: "A reason for this: " } }))}>Suggest one</button></p>
+          ) : undefined} />
           <div class="pic"><div class="hub">
-            <p class="kind"><Mark g={g} kind={n.kind} dashed={seat} />{k?.label}{n.group ? " · " + n.group : ""}{n.area && g.by.get("area/" + n.area) ? <> · <a href={toRec(g.by.get("area/" + n.area)!, via, n.id)}>{g.by.get("area/" + n.area)!.title}</a></> : null}</p>
+            <p class="kind"><Mark g={g} kind={n.kind} dashed={seat} />{k?.label}{n.group ? " · " + n.group : ""}</p>
             <h1>{n.title}</h1>
             {seat && <p class="lead">{n.state}. Their ideas will appear here when they join; nothing is shown for them until then.</p>}
             {n.sentence && <p class="lead">{n.sentence}</p>}
@@ -200,16 +215,26 @@ function Record({ g, via, wide, inv, n }: Ctx & { n: N }) {
             <Track g={g} n={n} />
             {found && <StoryLines talk={found.talk} around={around} />}
           </div></div>
-          <NRow g={g} title="Why" rows={why} via={via} here={n.id} empty={mine > 0 ? (
-            <p class="gap">Not linked to a reason yet. <button type="button" class="ghost" onClick={() => window.dispatchEvent(new CustomEvent("osos-add", { detail: { mode: "comment", on: n.id, text: "A reason for this: " } }))}>Suggest one</button></p>
-          ) : undefined} />
-          <NRow g={g} title="What came of it" rows={came} via={via} here={n.id} />
+          <NRow g={g} title="What came of it" spine="up" rows={came} via={via} here={n.id} />
           <NRow g={g} title="Linked" rows={linked} via={via} here={n.id} />
+          <Chips g={g} rows={chips} via={via} here={n.id} />
         </div>
         {detail}
       </div>
       {wide && came_}
     </>
+  );
+}
+
+// the places a record belongs to (an area, an infrastructure, a kind of user) as one line of chips: each with the word of its link
+function Chips({ g, rows, via, here }: { g: G; rows: { n: N; label: string }[]; via: string[]; here: string }) {
+  if (!rows.length) return null;
+  const by = new Map<string, N[]>();
+  for (const x of rows) (by.get(x.label) ?? by.set(x.label, []).get(x.label)!).push(x.n);
+  return (
+    <p class="chiprow" aria-label="Places this belongs to">
+      {[...by].map(([label, ns]) => <span class="chipgrp"><b>{label}</b>{ns.map((m) => <a class="chip" href={toRec(m, via, here)}><Mark g={g} kind={m.kind} />{m.title}</a>)}</span>)}
+    </p>
   );
 }
 

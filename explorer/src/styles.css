@@ -652,3 +652,18 @@ a.pcard:hover, a.pcard:focus-visible { background: var(--accent-soft); }
 .pick label { display: block; font-size: 0.85rem; font-weight: 600; }
 .pick input { display: block; width: 100%; margin-top: 0.25rem; padding: 0.55rem 0.7rem; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-height: 44px; }
 .like .ghost { white-space: nowrap; flex: none; }
+
+/* the spine (C1): Why above the record, What came of it below, joined to the card by a line in the colour of the row */
+.nrow.spine-down { margin: 0 0 0; padding-bottom: 20px; position: relative; }
+.nrow.spine-up { margin: 0; padding-top: 20px; position: relative; }
+.nrow.spine-down::after, .nrow.spine-up::before { content: ""; position: absolute; inset-inline-start: calc(50% - 1px); width: 2px; height: 20px; background: var(--tone, var(--border)); }
+.nrow.spine-down::after { bottom: 0; } .nrow.spine-up::before { top: 0; }
+.nrow.spine-down + .pic, .pic + .nrow.spine-up { margin-top: 0; }
+.nrow.spine-down .gap { margin: 0; }
+/* the places a record belongs to, one line of chips */
+.chiprow { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; margin: 1rem 0 0; font-size: 0.88rem; }
+.chipgrp { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.chipgrp > b { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.chiprow .chip { text-decoration: none; padding: 0.2rem 0.7rem; min-height: 44px; }
+.chiprow .chip:hover, .chiprow .chip:focus-visible { background: var(--accent-soft); }
+.trail .here { color: var(--muted); padding: 0.7rem 0.15rem; }

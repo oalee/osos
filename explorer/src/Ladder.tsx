@@ -1,5 +1,5 @@
 import type { G, N, Rung } from "./common";
-import { partCounts, rungGroups, rungRecs, groupTo } from "./common";
+import { rungGroups, rungRecs, groupTo } from "./common";
 import { GroupScreen, Back, threadsOf } from "./Group";
 import { StageParts, Tile, keysOf, linkedWith } from "./Tile";
 import { href } from "./router";
@@ -7,12 +7,6 @@ import type { Where } from "./common";
 
 // S7 the platform ladder and S8 a rung (docs/UX-DESIGN.md section 4). The rungs, their questions and their groups come from `ladder:` in site/map/views.yml.
 const first3 = (recs: N[]) => recs.slice(0, 3);
-
-function words(g: G, r: Rung, recs: N[]): string {
-  const by = r.kinds.map((k) => { const n = recs.filter((x) => x.kind === k).length; return n ? n + " " + (n === 1 ? g.kind.get(k)?.label : g.kind.get(k)?.plural)?.toLowerCase() : ""; }).filter(Boolean).join(", ");
-  const done = partCounts(g.stage_parts, recs)[0];
-  return by + (done ? ", " + done + " " + g.stage_parts[0].label.toLowerCase() : "");
-}
 
 export function Ladder({ g }: { g: G }) {
   const page = g.ladder_page;
@@ -28,7 +22,6 @@ export function Ladder({ g }: { g: G }) {
               <span class="lq">{r.question}</span>
               <a class="rung" href={href("/osos/" + r.id)}>
                 <span class="rn">{r.title}</span>
-                <span class="rw">{words(g, r, recs)}</span>
                 <StageParts parts={g.stage_parts} recs={recs} />
                 <span class="rt">{first3(recs).map((n) => <span class="ti">{n.title}</span>)}</span>
               </a>

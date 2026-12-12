@@ -12,7 +12,7 @@ export interface N {
   moments?: { text: string; status: string; how: string }[]; content?: string; planned?: boolean; group?: string; accept?: string; made_from?: string[];
   steps?: { does?: string; sees?: string; works?: string; breaks?: string }[]; comments?: { by: string; date: string; text: string }[]; note?: string; review?: string; guest?: boolean; theme?: string; work?: { title: string; home?: string; costs?: string | null; commits?: number; hours?: number }[];
 }
-export interface Kind { id: string; label: string; plural: string; hue: number; mark: string }
+export interface Kind { id: string; label: string; plural: string; hue: number; mark: string; hub?: boolean }
 export interface Rel { type: string; out: string; in: string; tone: string }
 export interface ViewDef { id: string; title: string; sentence: string; kinds?: string[]; area?: string; group_by?: string; visual?: string; root?: string }
 export interface GV {
@@ -21,7 +21,7 @@ export interface GV {
 }
 export interface Part { label: string; stages: string[] }
 export interface Section { id: string; type: string; title: string; kinds?: string[]; group_by?: string; route?: string; compact?: boolean; others?: boolean; parts?: Part[] }
-export interface Profile { counts: { kind: string; one: string; many: string }[]; sections: Section[] }
+export interface Profile { sections: Section[] }
 export interface Rung { id: string; rank: number; title: string; question: string; kinds: string[]; group_by?: string; only?: string; other?: string; bare?: { kind: string; text: string } }
 export interface Nb { id: string; type: string; out: boolean }
 export interface G extends GV { by: Map<string, N>; adj: Map<string, Nb[]>; kind: Map<string, Kind>; rel: Map<string, Rel>; relOrder: Map<string, number>; stage: Map<string, string> }
@@ -29,7 +29,8 @@ export interface Invite { pseudonym: string; question?: { text?: string } }
 export interface Item { key: string; to: string; title: string; kind?: string; rel?: string; tone?: string; chip?: string; dashed?: boolean; sub?: string }      // no counts on a card: a card says what a thing is, not how many
 export const RING = 8;               // things around the centre; a ninth place is "More"
 export const QUIET = new Set(["in-area", "about", "by"]);
-export const HUBBED = new Set(["in-area", "by"]);       // said in the centre card, so not drawn again around it   // links that are said in the centre or last, never first
+export const HUBBED = new Set(["in-area", "by"]);   // (kept for older callers; the record page now reads `hub: true` on a kind)
+export const isHub = (g: G, kind: string) => !!g.kind.get(kind)?.hub;       // said in the centre card, so not drawn again around it   // links that are said in the centre or last, never first
 export const KEY = "osos.chipin";
 
 let cache: Promise<G | null> | null = null;

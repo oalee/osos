@@ -5,8 +5,8 @@
 # Kinds of record. `from` lists the kind words used in the sources (site/map/graph.yml records, the list names of site/map/*.yml files).
 # `hue` colours the mark; `mark` is the one letter or sign drawn in it.
 kinds:
-  - {id: person, label: Person, plural: People, hue: 200, mark: "●"}
-  - {id: seat, label: "Open seat", plural: "Open seats", hue: 200, mark: "○"}
+  - {id: person, label: Person, plural: People, hue: 200, mark: "●", hub: true}
+  - {id: seat, label: "Open seat", plural: "Open seats", hue: 200, mark: "○", hub: true}
   - {id: idea, label: Idea, plural: Ideas, hue: 215, mark: "i", from: [idea, ideas]}
   - {id: problem, label: Problem, plural: Problems, hue: 12, mark: "!", from: [problem, issue, bug, bugs, problems]}
   - {id: question, label: Question, plural: Questions, hue: 35, mark: "?", from: [question, questions]}
@@ -21,14 +21,16 @@ kinds:
   - {id: feature, label: Feature, plural: Features, hue: 230, mark: "F", from: [feature, features]}
   - {id: story, label: "User story", plural: "User stories", hue: 320, mark: "S", from: [story, stories, user-story], title: "I want {want}", sentence: "So that {so_that}"}
   - {id: flow, label: "User flow", plural: "User flows", hue: 300, mark: "→", from: [flow, flows]}
-  - {id: infrastructure, label: Infrastructure, plural: Infrastructures, hue: 100, mark: "▦", from: [infrastructure, infrastructures]}
+  - {id: infrastructure, label: Infrastructure, plural: Infrastructures, hue: 100, mark: "▦", from: [infrastructure, infrastructures], hub: true}
   - {id: goal, label: Objective, plural: Objectives, hue: 345, mark: "★", from: [goals]}
   - {id: way, label: "Way to get there", plural: "Ways to get there", hue: 75, mark: "W", from: [ways]}
-  - {id: persona, label: "Kind of user", plural: "Kinds of user", hue: 330, mark: "U", from: [personas]}
-  - {id: area, label: Area, plural: Areas, hue: 190, mark: "◆"}
+  - {id: persona, label: "Kind of user", plural: "Kinds of user", hue: 330, mark: "U", from: [personas], hub: true}
+  - {id: area, label: Area, plural: Areas, hue: 190, mark: "◆", hub: true}
   - {id: topic, label: Topic, plural: Topics, hue: 250, mark: "T", from: [topics]}
   - {id: research, label: Research, plural: Research, hue: 245, mark: "§"}
   - {id: case, label: "Case study", plural: "Case studies", hue: 20, mark: "C", from: [case_studies]}
+
+# `hub: true` on a kind: a place, not a neighbour. A record linked to many others (the author, an area, an infrastructure) sits in the chip line of a record page, not in its rows.
 
 # Links, in the order a trail reads them. `out` is said from the record that carries the link, `in` from the other end.
 # `same` lists other words for the same link in the sources (`reversed`: words that mean the link the other way round). `tone` is one of five line colours: why, needs, related, tried, made.
@@ -96,15 +98,8 @@ home: people            # the view the Ideas tab opens
 
 # The profile page (docs/UX-DESIGN.md section 3): sections drawn top to bottom, each a list of tiles (one group each). `group_by`: area | theme | kind;
 # `route` is the word in the address of a group (#/people/<person>/<route>/<group>). `parts` replaces the three-part bar for a section.
-# `others`: also draw the records of this kind that readers added (by someone else). `counts` is the line under a person's name: the words are in the singular and the plural.
+# `others`: also draw the records of this kind that readers added (by someone else).
 profile:
-  counts:
-    - {kind: idea, one: idea, many: ideas}
-    - {kind: request, one: ask, many: asks}
-    - {kind: question, one: question, many: questions}
-    - {kind: exploration, one: thing tried, many: things tried}
-    - {kind: decision, one: decision, many: decisions}
-    - {kind: problem, one: problem, many: problems}
   sections:
     - {id: lead, type: lead, title: "Put first"}
     - {id: area, type: groups, title: "Ideas by area", kinds: [idea], group_by: area, route: area, others: true}   # others: what approved readers added to the area is drawn here too, with their name

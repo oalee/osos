@@ -7,13 +7,6 @@ import { Tile, keysOf, linkedWith } from "./Tile";
 // S2 People and S3 Profile (docs/UX-DESIGN.md section 3). The sections come from `profile:` in site/map/views.yml; nothing here names a kind, an area or a person.
 const initials = (s: string) => s.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
-// "50 ideas · 103 asks · ...": the counts line of a person, from the words of `profile.counts`
-export function CountsLine({ g, p }: { g: G; p: N }) {
-  const mine = g.nodes.filter((n) => n.by === p.id);
-  const parts = g.profile.counts.map((c) => { const k = mine.filter((n) => n.kind === c.kind).length; return k ? k + " " + (k === 1 ? c.one : c.many) : ""; }).filter(Boolean);
-  return parts.length ? <p class="counts">{parts.join(" · ")}</p> : null;
-}
-
 export function People({ g, inv }: { g: G; inv: Invite | null }) {
   const people = g.nodes.filter((n) => n.kind === "person" && !n.guest), seats = g.nodes.filter((n) => n.kind === "seat");
   const view = g.views.find((v) => v.visual === "seats");
@@ -26,7 +19,6 @@ export function People({ g, inv }: { g: G; inv: Invite | null }) {
           <li><a class="pcard" href={toRec(p, [], "")}>
             <span class="av">{initials(p.title)}</span>
             <span class="pn"><b>{p.title}</b>{p.vision && g.by.get(p.vision) ? <span class="muted small">{g.by.get(p.vision)!.sentence}</span> : null}</span>
-            <CountsLine g={g} p={p} />
           </a></li>
         ))}
         {inv && <li><span class="pcard you"><span class="av">{initials(inv.pseudonym)}</span><span class="pn"><b>You · {inv.pseudonym}</b></span></span></li>}
@@ -61,7 +53,6 @@ export function Profile({ g, p, via, inv, add }: { g: G; p: N; via: string[]; in
           <h1>{p.title}</h1>
           <p class="muted small">A pen name. The real name is not stored.</p>
           {vision && <p class="lead">{vision.sentence}</p>}
-          <CountsLine g={g} p={p} />
         </div>
         {add}
       </header>

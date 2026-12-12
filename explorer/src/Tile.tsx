@@ -32,7 +32,7 @@ export function StageParts({ parts, recs }: { parts: Part[]; recs: N[] }) {
   if (!c.some(Boolean)) return null;
   return (
     <>
-      <span class="pbar" aria-hidden="true">{parts.map((p, i) => c[i] > 0 && <span class={"part part-" + i} style={{ flexGrow: String(c[i]) }} title={p.label + ": " + c[i]} />)}</span>
+      <span class="pbar" aria-hidden="true">{parts.map((p, i) => c[i] > 0 && <span class={"part part-" + i} style={{ flexGrow: String(c[i]) }} title={p.label} />)}</span>
       <span class="vh">{sum(parts, c)}.</span>
     </>
   );
@@ -42,14 +42,12 @@ interface TileProps { g: G; grp: Group; to: string; parts: Part[]; lead?: string
 export function Tile({ g, grp, to, parts, lead = [], link, compact }: TileProps) {
   const rank = (n: N) => { const i = lead.indexOf(n.id); return i < 0 ? 99 : i; };
   const first = grp.recs.slice().sort((a, b) => rank(a) - rank(b)).slice(0, 3), more = grp.recs.length - first.length;
-  const c = partCounts(parts, grp.recs);
   return (
     <a class={"tile" + (compact ? " compact" : "")} href={to}>
-      <span class="th"><span class="tn">{grp.title}</span><span class="tc" aria-label={grp.recs.length + " in this group"}>{grp.recs.length}</span></span>
+      <span class="th"><span class="tn">{grp.title}</span></span>
       <StageParts parts={parts} recs={grp.recs} />
-      <span class="tw" aria-hidden="true">{sum(parts, c)}</span>
       {!compact && <span class="tt">{first.map((n) => <span class="ti">{n.title}</span>)}{more > 0 && <span class="tm">+{more} more</span>}</span>}
-      {!compact && link && <span class="tl"><i aria-hidden="true">~</i> Linked with {link.title} {link.n}</span>}
+      {!compact && link && <span class="tl"><i aria-hidden="true">~</i> Linked with {link.title}</span>}
     </a>
   );
 }
