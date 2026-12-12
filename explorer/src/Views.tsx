@@ -5,8 +5,9 @@ import type { Route } from "./router";
 import { OpenRow } from "./OpenRow";
 import { StoryLines, Strip, useTalk } from "./Discussion";
 import type { Around } from "./Discussion";
-import { HUBBED, Mark, QUIET, RING, Track, loadViews, neighbours, step, toRec, useInvite, useWide, whereIs } from "./common";
-import type { G, Invite, Item, N, ViewDef } from "./common";
+import { HUBBED, Mark, QUIET, RING, Track, loadViews, neighbours, rungIndex, step, toRec, useInvite, useWide, whereIs } from "./common";
+import type { G, Invite, Item, Nb, N, ViewDef } from "./common";
+import { Ladder, RungScreen } from "./Ladder";
 import { GroupScreen } from "./Group";
 import { People, Profile } from "./Profile";
 
@@ -19,7 +20,7 @@ const routeOf = (stop: string) => (stop.startsWith("g:") ? "/" + stop.slice(2) :
 function stopName(g: G, stop: string): string {
   if (stop.startsWith("g:")) return whereIs(g, stop.slice(2))?.title ?? "Back";
   if (stop === "v:") return "People";
-  if (stop.startsWith("v:")) { const [v, grp] = stop.slice(2).split("/"); const vd = g.views.find((x) => x.id === v); return grp ? groupTitle(g, vd?.group_by, decodeURIComponent(grp)) : vd?.title ?? v; }
+  if (stop.startsWith("v:")) return g.views.find((x) => x.id === stop.slice(2))?.title ?? stop;
   return g.by.get(stop)?.title ?? stop;
 }
 
@@ -70,70 +71,32 @@ function Picture({ g, hub, items, wide, tall }: { g: G; hub: ComponentChildren; 
 
 const rest = (total: number, pg: number) => { const r = total - (pg + 1) * RING; return r > 1 ? r : 0; };   // a "More" place is never spent on one last thing
 
-function reach(g: G, from: string, depth: number): Set<string> {
-  const seen = new Set([from]); let edge = [from];
-  for (let d = 0; d < depth; d++) {
-    const next: string[] = [];
-    for (const id of edge) for (const nb of g.adj.get(id) ?? []) {
-      if (seen.has(nb.id) || (nb.type !== "by" && QUIET.has(nb.type))) continue;
-      seen.add(nb.id); next.push(nb.id);
-    }
-    edge = next;
-  }
-  return seen;
-}
-
-function groupTitle(g: G, by: string | undefined, key: string): string {
-  if (by === "area") return g.by.get("area/" + key)?.title ?? "No area yet";
-  if (by === "stage") return g.stage.get(key) ?? "Not said";
-  if (by === "kind") return g.kind.get(key)?.plural ?? key;
-  return g.by.get(key)?.title ?? (key === "-" ? "Others" : key);
-}
-
-function viewRecords(g: G, v: ViewDef, only: Set<string> | null): N[] {
-  const kinds = new Set(v.kinds ?? []);
-  return g.nodes.filter((n) => kinds.has(n.kind) && (!v.area || n.area === v.area) && (!only || only.has(n.id)));
-}
-function groupsOf(g: G, v: ViewDef, recs: N[]): [string, N[]][] {
-  const m = new Map<string, N[]>(), put = (k: string, n: N) => { (m.get(k) ?? m.set(k, []).get(k)!).push(n); };
-  for (const n of recs) {
-    if (v.group_by === "area") put(n.area ?? "-", n);
-    else if (v.group_by === "stage") put(n.stage ?? "-", n);
-    else if (v.group_by === "kind") put(n.kind, n);
-    else if (v.group_by === "persona" || v.group_by === "project") {
-      const hit = [...reach(g, n.id, 1)].filter((x) => g.by.get(x)?.kind === v.group_by);
-      if (hit.length) hit.forEach((h) => put(h, n)); else put("-", n);
-    } else put("-", n);
-  }
-  const order = v.group_by === "stage" ? g.stages.map((s) => s.id) : v.group_by === "area" ? g.nodes.filter((n) => n.kind === "area").map((n) => n.id.slice(5)) : [];
-  return [...m.entries()].sort((a, b) => (order.length ? (order.indexOf(a[0]) + 99) % 99 - (order.indexOf(b[0]) + 99) % 99 : b[1].length - a[1].length));
-}
-
 // ---- screens ----
 export function Views({ route }: { route: Route }) {
   const [g, setG] = useState<G | null | undefined>(undefined);
   const inv = useInvite(), wide = useWide();
   useEffect(() => { loadViews().then(setG); }, []);
-  useEffect(() => { window.scrollTo(0, 0); }, [route.path, route.params.get("pg")]);
-  // old addresses: an area of the ideas view is now the author's profile (the group screen comes with the profile rebuild)
+  useEffect(() => { window.scrollTo(0, 0); }, [route.path]);
+  // old addresses go to the nearest new screen: the ideas of an area are the author's group, any other old view is the platform
   useEffect(() => {
-    if (!g || !(route.path.startsWith("/v/ideas") || route.path.startsWith("/ideas/"))) return;
+    if (!g || !(route.path.startsWith("/v/") || route.path.startsWith("/ideas/"))) return;
+    const ps = route.path.split("/").filter(Boolean), id = ps[0] === "v" ? ps[1] : "ideas", vd = g.views.find((x) => x.id === id);
+    if (vd?.visual === "tree") return;
     const who = g.nodes.find((n) => n.kind === "person" && n.author) ?? g.nodes.find((n) => n.kind === "person");
-    if (!who) return;
-    const ps = route.path.split("/").filter(Boolean), area = ps[0] === "v" ? ps[2] : ps[1];
-    go("/people/" + who.id.slice(7) + (area && g.by.has("area/" + area) ? "/area/" + area : ""), {}, true);
+    const area = ps[0] === "v" ? ps[2] : ps[1];
+    if (id === "ideas" && who) go("/people/" + who.id.slice(7) + (area && g.by.has("area/" + area) ? "/area/" + area : ""), {}, true);
+    else go(g.ladder.some((r) => r.id === id) ? "/osos/" + id : "/osos", {}, true);
   }, [g, route.path]);
+  useEffect(() => { const t = setTimeout(() => { const h = document.querySelector("main h1"); if (h?.textContent) document.title = h.textContent + " · OSOS"; }, 60); return () => clearTimeout(t); }, [g, route.path]);
   if (g === undefined) return <p class="muted pad" role="status">Loading…</p>;
   if (g === null) return <div class="page ideas"><h1>Ideas</h1><p class="lead">The ideas are not published yet.</p></div>;
-  const p = route.path, via = stopsOf(route), flt = route.params.get("for"), pg = Math.max(0, +(route.params.get("pg") ?? 0) || 0);
-  const ff = flt ? g.filters.find((x) => x.kind === g.by.get(flt)?.kind) : null;
-  const only = flt && ff ? reach(g, flt, ff.depth) : null;
-  const ctx = { g, via, wide, flt, only, pg, inv };
+  const p = route.path, via = stopsOf(route);
+  const ctx = { g, via, wide, inv, pg: 0 };
   const rec = (id: string) => (g.by.has(id) ? <Record {...ctx} n={g.by.get(id)!} /> : <Missing />);
   let body;
   if (p.startsWith("/r/")) body = rec(decodeURIComponent(p.slice(3)));
   else if (p.startsWith("/idea/")) body = rec(decodeURIComponent(p.slice(6)));
-  else if (p === "/people") body = <People g={g} inv={inv} />;
+  else if (p === "/people" || p === "/views") body = <People g={g} inv={inv} />;
   else if (p.startsWith("/people/")) {
     const parts = p.slice(8).split("/"), who = g.by.get("person/" + decodeURIComponent(parts[0]));
     const w = parts.length > 2 ? whereIs(g, "people/" + p.slice(8)) : null;
@@ -141,168 +104,106 @@ export function Views({ route }: { route: Route }) {
     else if (parts.length === 1) body = <Profile g={g} p={who} via={via} inv={inv} />;
     else if (w) body = <GroupScreen g={g} w={w} via={via} here={"g:" + p.slice(1)} />;
     else body = <Missing />;
-  }
-  else if (p === "/views") body = <People g={g} inv={inv} />;
-  else {
-    const parts = p.startsWith("/v/") ? p.slice(3).split("/") : p.startsWith("/ideas/") ? ["ideas", p.slice(7)] : [g.home];
+  } else if (p === "/osos") body = <Ladder g={g} />;
+  else if (p.startsWith("/osos/")) {
+    const parts = p.slice(6).split("/"), r = g.ladder.find((x) => x.id === parts[0]), w = r ? whereIs(g, "osos/" + p.slice(6)) : null;
+    body = r && w ? (parts.length === 1 ? <RungScreen g={g} r={r} via={via} w={w} /> : <GroupScreen g={g} w={w} via={via} here={"g:" + p.slice(1)} bare={r.bare} />) : <Missing />;
+  } else {
+    const parts = p.startsWith("/v/") ? p.slice(3).split("/") : [g.home];
     const v = g.views.find((x) => x.id === parts[0]);
     if (!v) body = <Missing />;
     else if (v.visual === "tree") body = <Tree {...ctx} v={v} at={parts[1] ? decodeURIComponent(parts.slice(1).join("/")) : null} learn={route.params.get("learn")} />;
-    else if (v.visual === "seats") body = <People g={g} inv={inv} />;
-    else body = <ViewScreen {...ctx} v={v} group={parts[1] ? decodeURIComponent(parts.slice(1).join("/")) : null} />;
+    else body = <People g={g} inv={inv} />;
   }
   return <div class={"page ideas" + (wide ? " wide" : "")}>{body}</div>;
 }
 
-interface Ctx { g: G; via: string[]; wide: boolean; flt: string | null; only: Set<string> | null; pg: number; inv: Invite | null }
+interface Ctx { g: G; via: string[]; wide: boolean; pg: number; inv: Invite | null }
 
 function Missing() {
   return <><h1>Not found</h1><p class="lead">There is no such page here.</p><a class="btn" href={href("/people")}>Back to the people</a></>;
 }
 
 
-function Next({ to, title }: { to?: string; title?: string }) {
-  return to && title ? <p class="next"><a class="btn" href={to}>Next: {title}</a></p> : null;
-}
-
-function Filter({ g, flt, path }: { g: G; flt: string | null; path: string }) {
-  const groups = g.filters.map((f) => ({ f, rows: g.nodes.filter((n) => n.kind === f.kind && !n.guest) })).filter((x) => x.rows.length);
-  if (!groups.length) return null;
+// the neighbours of a record in three rows (docs/UX-DESIGN.md section 5): Why is what sits on a rung above it, What came of it what sits below, Linked the rest
+const SHOWN = 9;
+function NRow({ g, title, rows, via, here, empty }: { g: G; title: string; rows: (Nb & { n: N; label: string; tone: string })[]; via: string[]; here: string; empty?: ComponentChildren }) {
+  const [all, setAll] = useState(false);
+  useEffect(() => setAll(false), [here]);
+  if (!rows.length && !empty) return null;
+  const shown = all ? rows : rows.slice(0, SHOWN);
   return (
-    <label class="flt"><span>Show what is connected to</span>
-      <select value={flt ?? ""} onChange={(e) => { location.hash = href(path, { for: (e.target as HTMLSelectElement).value || null }); }}>
-        <option value="">everything</option>
-        {groups.map((x) => <optgroup label={x.f.label}>{x.rows.slice(0, 10).map((n) => <option value={n.id}>{n.title}</option>)}</optgroup>)}
-      </select>
-    </label>
+    <section class="nrow" aria-labelledby={"n-" + title.replace(/\W/g, "")}>
+      <h2 id={"n-" + title.replace(/\W/g, "")}>{title}</h2>
+      {!rows.length && empty}
+      <div class="ncards">
+        {shown.map((x) => (
+          <a class={"nd tone-" + x.tone} href={toRec(x.n, via, here)}>
+            <span class="rel">{x.label}</span>
+            <span class="ndt"><Mark g={g} kind={x.n.kind} />{x.n.title}</span>
+            {x.n.stage && <span class="ndm"><span class="chipw">{g.stage.get(x.n.stage) ?? x.n.stage}</span></span>}
+          </a>
+        ))}
+      </div>
+      {rows.length > SHOWN && !all && <p><button type="button" class="ghost" onClick={() => setAll(true)}>Show all {rows.length}</button></p>}
+    </section>
   );
 }
 
-function Hub({ g, via, wide, flt, only }: Ctx) {
-  const rows = g.views.map((v) => ({ v, n: v.visual === "seats" ? g.nodes.filter((x) => x.kind === "person").length : viewRecords(g, v, only).length })).filter((x) => x.n > 0);     // a view with nothing in it is not offered
-  const who = flt ? g.by.get(flt) : null;
-  const items: Item[] = rows.slice(0, RING + 2).map(({ v }) => ({ key: v.id, to: href(v.visual === "seats" ? "/people" : "/v/" + v.id, { for: v.visual === "seats" ? null : flt, via: "v:" }), title: v.title, kind: v.visual === "seats" ? "person" : v.kinds?.[0], tone: "needs" }));
-  return (
-    <>
-      <Trail g={g} via={via} here="v:" />
-      <Picture g={g} wide={wide} items={items} hub={<>
-        <h1>{who ? who.title + ": everything connected" : "Everything, seen in different ways"}</h1>
-        <p class="lead">One set of connected records. Each view shows the same records from another side.</p>
-        <Filter g={g} flt={flt} path="/views" />
-      </>} />
-      <Next to={items[0]?.to} title={items[0]?.title} />
-    </>
-  );
-}
-
-function StageBar({ g, groups }: { g: G; groups: [string, N[]][] }) {
-  return <div class="sbar" aria-hidden="true">{groups.map(([k, rows]) => <span class={"st-" + k} style={{ flexGrow: String(rows.length) }} title={g.stage.get(k) ?? k} />)}</div>;
-}
-
-function ViewScreen({ g, via, wide, flt, only, pg, v, group }: Ctx & { v: ViewDef; group: string | null }) {
-  const recs = viewRecords(g, v, only), groups = groupsOf(g, v, recs), flat = v.group_by === "none" || !v.group_by || groups.length === 1;
-  const here = "v:" + v.id + (group ? "/" + encodeURIComponent(group) : ""), path = "/v/" + v.id + (group ? "/" + encodeURIComponent(group) : "");
-  const who = flt ? g.by.get(flt) : null;
-  let items: Item[], title = v.title, lead = v.sentence, more = 0;
-  if (group || flat) {
-    const rows = (group ? groups.find((x) => x[0] === group)?.[1] : recs) ?? [];
-    if (group) { title = groupTitle(g, v.group_by, group); lead = (v.group_by === "area" ? g.by.get("area/" + group)?.sentence : "") || v.title; }
-    more = rest(rows.length, pg);
-    items = rows.slice(pg * RING, pg * RING + RING + (more ? 0 : 1)).map((n) => ({ key: n.id, to: toRec(n, via, here), title: n.title, kind: n.kind, chip: v.group_by === "stage" ? undefined : n.stage ? g.stage.get(n.stage) : undefined, tone: "related" }));
-    if (more > 0) items.push({ key: "more", to: href(path, { for: flt, via: via.join(",") || null, pg: String(pg + 1) }), title: "More", tone: "needs", dashed: true });
-  } else {
-    items = groups.slice(0, RING + 1).map(([k]) => ({ key: k, to: href("/v/" + v.id + "/" + encodeURIComponent(k), { for: flt, via: step(via, here) }), title: groupTitle(g, v.group_by, k), kind: v.group_by === "area" ? "area" : v.group_by === "kind" ? k : v.kinds?.[0], tone: "needs" }));
-  }
-  return (
-    <>
-      <Trail g={g} via={via} here={here} />
-      <Picture g={g} wide={wide} items={items} hub={<>
-        <h1>{title}</h1>
-        <p class="lead">{lead}{who ? " Only what is connected to " + who.title + "." : ""}</p>
-        {!group && !flat && v.visual === "track" && <StageBar g={g} groups={groups} />}
-        {!group && <Filter g={g} flt={flt} path={path} />}
-        {recs.length === 0 && <p class="muted">Nothing here is connected to {who?.title ?? "that"}.</p>}
-      </>} />
-      {pg > 0 && <p><a href={href(path, { for: flt, via: via.join(",") || null, pg: pg > 1 ? String(pg - 1) : null })}>‹ Earlier ones</a></p>}
-      <Next to={items[0]?.to} title={items[0]?.title} />
-    </>
-  );
-}
-
-function Seats({ g, via, here, inv }: { g: G; via: string[]; here: string; inv: Invite | null }) {
-  const people = g.nodes.filter((n) => n.kind === "person" && !n.guest), seats = g.nodes.filter((n) => n.kind === "seat");
-  const ini = (s: string) => s.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-  return (
-    <nav class="seats" aria-label="People">
-      {people.map((n) => <a href={href("/people/" + n.id.slice(7))} aria-current={n.id === here ? "page" : undefined}><span class="av">{ini(n.title)}</span><span class="sn">{n.title}</span></a>)}
-      {inv && <span class="you"><span class="av">{ini(inv.pseudonym)}</span><span class="sn">You · {inv.pseudonym}</span></span>}
-      {seats.map((n) => <a class="empty" href={href("/r/" + n.id, { via: step(via, here) })} aria-current={n.id === here ? "page" : undefined}><span class="av" /><span class="sn">{n.title}<small>{n.state}</small></span></a>)}
-    </nav>
-  );
-}
-
-function Record({ g, via, wide, pg, inv, n }: Ctx & { n: N }) {
-  const person = n.kind === "person", seat = n.kind === "seat";
-  const all = neighbours(g, n.id);
-  const lead = (n.lead ?? []).map((id) => g.by.get(id)).filter(Boolean) as N[];
+function Record({ g, via, wide, inv, n }: Ctx & { n: N }) {
+  const seat = n.kind === "seat", flip = n.kind === "area" || seat;
+  const all = neighbours(g, n.id).filter((x) => (flip ? true : !HUBBED.has(x.type)));
+  const mine = rungIndex(g, n.kind);
+  const lvl = (x: { n: N }) => (mine < 0 ? -1 : rungIndex(g, x.n.kind));
+  const loud = all.filter((x) => !QUIET.has(x.type)), quiet = all.filter((x) => QUIET.has(x.type));
+  const why = loud.filter((x) => lvl(x) >= 0 && lvl(x) < mine), came = loud.filter((x) => lvl(x) > mine);
+  const linked = [...loud.filter((x) => !(lvl(x) >= 0 && lvl(x) !== mine)), ...quiet];
   const who = n.by ? g.by.get(n.by) : null;
   const vision = n.vision ? g.by.get(n.vision) : null;
-  let items: Item[];
-  if (person && lead.length) {
-    items = lead.slice(0, RING).map((x) => ({ key: x.id, to: toRec(x, via, n.id), title: x.title, kind: x.kind, chip: x.stage ? g.stage.get(x.stage) : undefined, tone: "why" }));
-    items.push({ key: "all", to: href("/views", { for: n.id, via: step(via, n.id) }), title: "Everything " + n.title + " raised", tone: "needs", dashed: true });
-  } else {
-    const flip = n.kind === "area" || person || seat;   // an area, a person or a seat is itself the centre of those links
-    const loud = all.filter((x) => !QUIET.has(x.type)), quiet = all.filter((x) => QUIET.has(x.type) && (flip ? !(person && x.type === "by") : !HUBBED.has(x.type)));
-    const rows = [...loud, ...quiet], more = rest(rows.length, pg);
-    items = rows.slice(pg * RING, pg * RING + RING + (more ? 0 : 1)).map((x) => ({ key: x.id, to: toRec(x.n, via, n.id), title: x.n.title, kind: x.n.kind, rel: x.label, tone: x.tone, chip: x.n.stage ? g.stage.get(x.n.stage) : undefined, dashed: x.n.kind === "seat" }));
-    if (more > 0) items.push({ key: "more", to: href(person ? "/people/" + n.id.slice(7) : "/r/" + n.id, { via: via.join(",") || null, pg: String(pg + 1) }), title: "More links", tone: "needs", dashed: true });
-  }
-  const seenBefore = new Set([...via, n.id]);
-  const nx = items.find((it) => it.key !== "more" && it.key !== "all" && !seenBefore.has(it.key));
   const k = g.kind.get(n.kind);
-  const q = person && n.author ? inv?.question?.text : undefined;
   const found = useTalk(n.id);           // the discussion behind this record, when the public record holds one
   const around: Around = { title: (id) => g.by.get(id)?.title, sentence: (id) => g.by.get(id)?.sentence, to: (id) => (g.by.has(id) ? toRec(g.by.get(id)!, via, n.id) : undefined), page: n.url, git: g.git?.base };
-  const openRow = !person && !seat && n.kind !== "area" && <OpenRow n={n} kindLabel={(k?.label ?? "record").toLowerCase()} open={g.open_writing} mode={n.kind === "problem" || n.kind === "question" ? "asks" : "idea"} />;
-  const came = found && <Strip talk={found.talk} talks={found.talks} around={around}>{openRow}</Strip>;      // the strip ends in the comment row
+  const openRow = !seat && n.kind !== "area" && <OpenRow n={n} kindLabel={(k?.label ?? "record").toLowerCase()} open={g.open_writing} mode={n.kind === "problem" || n.kind === "question" ? "asks" : "idea"} />;
+  const came_ = found && <Strip talk={found.talk} talks={found.talks} around={around}>{openRow}</Strip>;      // the strip ends in the comment row
+  const q = undefined as string | undefined;
   const detail = (
     <div class="detail">
       {q && <section><h2>{n.title} asks you</h2><p>{q}</p></section>}
-      {(n.why?.length ?? 0) > 0 && <section><h2>Why</h2>{n.why!.map((w) => <p class="quote">{w}</p>)}</section>}
+      {(n.why?.length ?? 0) > 0 && <section><h2>The reason given</h2>{n.why!.map((w) => <p class="quote">{w}</p>)}</section>}
       {(n.steps?.length ?? 0) > 0 && <section><h2>Step by step</h2><ol class="steps">{n.steps!.map((st) => <li class={"w-" + (st.works ?? "untested")}><b>{st.does}</b>{st.sees && <span>Sees: {st.sees}</span>}{st.breaks && <span class="brk">Stops here: {st.breaks}</span>}<em>{WORKS[st.works ?? ""] ?? st.works}</em></li>)}</ol></section>}
       {n.note && <section><h2>Where it stands today</h2><p>{n.note}</p></section>}
       {n.accept && <section><h2>Done when</h2><p>{n.accept}</p></section>}
       {(n.made_from?.length ?? 0) > 0 && <section><h2>Made from</h2><p>{n.made_from!.join(" · ")}</p></section>}
       <Knowledge g={g} n={n} via={via} />
       {!found && (n.history?.length ?? 0) > 0 && <section><h2>Its story so far</h2><ol class="hist">{n.history!.map((h) => <li><time>{h.date}</time><span>{h.text.charAt(0).toUpperCase() + h.text.slice(1)}</span></li>)}</ol></section>}
-      {found ? !wide && came : openRow}
+      {found ? !wide && came_ : openRow}
       <Links g={g} n={n} />
     </div>
   );
   return (
     <>
       <Trail g={g} via={via} here={n.id} />
-      {(person || seat) && <Seats g={g} via={via} here={n.id} inv={inv} />}
       <div class={wide ? "cols" : ""}>
         <div>
-          <Picture g={g} wide={wide} items={items} tall={!!found} hub={<>
+          <div class="pic"><div class="hub">
             <p class="kind"><Mark g={g} kind={n.kind} dashed={seat} />{k?.label}{n.group ? " · " + n.group : ""}{n.area && g.by.get("area/" + n.area) ? <> · <a href={toRec(g.by.get("area/" + n.area)!, via, n.id)}>{g.by.get("area/" + n.area)!.title}</a></> : null}</p>
             <h1>{n.title}</h1>
-            {person && <p class="muted small">The real name is not stored.</p>}
             {seat && <p class="lead">{n.state}. Their ideas will appear here when they join; nothing is shown for them until then.</p>}
             {n.sentence && <p class="lead">{n.sentence}</p>}
             {vision && <p class="vis"><b>{vision.title}.</b> {vision.sentence}</p>}
             {who && <p class="byl">By <a href={toRec(who, via, n.id)}>{who.title}</a></p>}
             <Track g={g} n={n} />
             {found && <StoryLines talk={found.talk} around={around} />}
-          </>} />
-          {pg > 0 && <p><a href={href(person ? "/people/" + n.id.slice(7) : "/r/" + n.id, { via: via.join(",") || null, pg: pg > 1 ? String(pg - 1) : null })}>‹ Earlier links</a></p>}
-          <Next to={nx?.to} title={nx?.title} />
+          </div></div>
+          <NRow g={g} title="Why" rows={why} via={via} here={n.id} empty={mine > 0 ? (
+            <p class="gap">Not linked to a reason yet. <button type="button" class="ghost" onClick={() => window.dispatchEvent(new CustomEvent("osos-add", { detail: { mode: "comment", on: n.id, text: "A reason for this: " } }))}>Suggest one</button></p>
+          ) : undefined} />
+          <NRow g={g} title="What came of it" rows={came} via={via} here={n.id} />
+          <NRow g={g} title="Linked" rows={linked} via={via} here={n.id} />
         </div>
         {detail}
       </div>
-      {wide && came}
+      {wide && came_}
     </>
   );
 }
@@ -414,7 +315,6 @@ function Tree({ g, wide, pg, v, at }: Ctx & { v: ViewDef; at: string | null; lea
             {ql.length > 1 && !found.length && <p class="muted small">No topic with that name yet. You can propose it below.</p>}
           </>} />
           {pg > 0 && <p><a href={href("/v/" + v.id + "/" + n.id, { pg: pg > 1 ? String(pg - 1) : null })}>‹ Earlier branches</a></p>}
-          {!has && <Next to={items.find((i) => !i.dashed)?.to} title={items.find((i) => !i.dashed)?.title} />}
         </div>
         <div class="detail">
           <Knowledge g={g} n={body} via={[]} />

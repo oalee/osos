@@ -584,3 +584,26 @@ a.pcard:hover, a.pcard:focus-visible { background: var(--accent-soft); }
 .tc .away { text-decoration: none; padding: 0.25rem 0; }
 .work a { display: inline-flex; align-items: center; min-height: 44px; }
 .work li { min-height: 44px; justify-content: center; }
+
+/* ---- the platform ladder and the rows of a record ---- */
+.ladder { position: relative; display: flex; flex-direction: column; gap: 0.9rem; margin: 1rem 0 0; padding: 0 0 0 0.9rem; border-left: 3px solid var(--border); }
+.ladder li { position: relative; display: flex; flex-direction: column; gap: 0.25rem; }
+.ladder li::before { content: ""; position: absolute; left: -0.9rem; top: 1.7rem; width: 0.9rem; border-top: 3px solid var(--border); }
+.lq { font-size: 0.82rem; color: var(--muted); font-style: italic; padding-left: 0.2rem; }
+.rung { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.7rem 0.9rem; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; color: var(--text); text-decoration: none; box-shadow: var(--shadow); min-width: 0; }
+.rung:hover, .rung:focus-visible { background: var(--accent-soft); }
+.rung .rn { font-weight: 700; font-size: 1.05rem; }
+.rung .rw { font-size: 0.88rem; color: var(--muted); }
+.rung .rt { display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.88rem; min-width: 0; }
+.rung .ti { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ideas.wide .rung { display: grid; grid-template-columns: 14rem minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 1.4rem; align-items: center; }
+.ideas.wide .rung .rn, .ideas.wide .rung .rw { grid-column: 1; }
+.ideas.wide .rung .pbar { grid-column: 2; grid-row: 1 / span 2; }
+.ideas.wide .rung .rt { grid-column: 3; grid-row: 1 / span 2; }
+.nrow { margin-top: 1rem; }
+.nrow > h2 { margin: 0 0 0.45rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 650; }
+.ncards { display: grid; gap: 0.5rem; grid-template-columns: minmax(0, 1fr); }
+.ideas.wide .ncards { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.ncards .nd { min-width: 0; }
+.nrow .gap { color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.card .bare, .tc .bare { display: block; margin: 0.1rem 0 0 0.3rem; font-size: 0.8rem; color: var(--muted); font-style: italic; }

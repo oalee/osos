@@ -124,6 +124,19 @@ threads:
   depth: 3
   links: [{type: led-to, label: "Came from", parent: from}, {type: depends-on, label: Needs, parent: to}]
 
+# The platform ladder (docs/UX-DESIGN.md section 4): rungs from the reason down to the offer, drawn in this order. `rank` is the order of a life: reason, rule, decision, idea,
+# proposal, feature. A record's Why row holds its links to a record of lower rank, What came of it the links to higher rank. `kinds`: the records of the rung; `group_by`: the tiles of the rung (area, theme, kind, stage, year, or a kind of record the
+# records are linked to); no group_by means the rung is one group; `only`: keep records linked to a record of that kind; `other`: the word for records that fit no group;
+# `bare`: a record of this rung with no link to a record of that kind shows the text on its card.
+ladder_page: {title: Platform, sentence: "OSOS itself, from the reason it exists down to what someone offers to build. Tap a rung."}
+ladder:
+  - {id: vision, rank: 0, title: Vision, question: "Why does OSOS exist?", kinds: [goal, way, requirement], group_by: topic, other: "The objective and the ways to get there"}
+  - {id: principles, rank: 1, title: Principles, question: "What rules does it keep?", kinds: [principle], bare: {kind: decision, text: "No decision rests on this yet"}}
+  - {id: decisions, rank: 2, title: "Design decisions", question: "What was decided, and why?", kinds: [decision], group_by: principle}
+  - {id: features, rank: 5, title: Features, question: "What does it do today?", kinds: [feature], group_by: infrastructure}
+  - {id: ideas, rank: 3, title: Ideas, question: "What is proposed?", kinds: [idea], group_by: infrastructure, only: infrastructure}
+  - {id: proposals, rank: 4, title: Proposals, question: "What does someone offer to do?", kinds: [proposal], group_by: stage}
+
 # "Show only what is connected to …": the kinds a reader may filter by, and how many links away still counts.
 filters:
   - {kind: person, label: "A person", depth: 1}
@@ -147,7 +160,7 @@ default_by_author: [idea, request]
 # Farsi words are an AI draft, not checked by a native speaker.
 doors:
   - {id: people, label: People, label_fa: "افراد", target: "/explore/#/people", match: ["/explore/#/people", "/explore/#/ideas", "/explore/#/views", "/explore/#/me", "/en/people/"]}
-  - {id: platform, label: Platform, label_fa: "پلتفرم", target: "/en/projects/osos/", match: ["/en/projects/osos/", "/explore/#/osos"]}
+  - {id: platform, label: Platform, label_fa: "پلتفرم", target: "/explore/#/osos", match: ["/explore/#/osos", "/en/projects/osos/"]}
   - {id: projects, label: Projects, label_fa: "پروژه‌ها", target: "/en/projects/", match: ["/en/projects/", "/en/case/", "/en/problems/", "/explore/#/status"]}
   - {id: knowledge, label: Knowledge, label_fa: "دانش", target: "/explore/#/v/knowledge", match: ["/explore/#/v/knowledge", "/en/wiki/", "/en/what-is-science/"]}
 add: {label: "Add", label_fa: "افزودن", target: "/en/contribute/"}

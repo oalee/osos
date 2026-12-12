@@ -17,12 +17,12 @@ export interface Rel { type: string; out: string; in: string; tone: string }
 export interface ViewDef { id: string; title: string; sentence: string; kinds?: string[]; area?: string; group_by?: string; visual?: string; root?: string }
 export interface GV {
   kinds: Kind[]; relations: Rel[]; any_link: { out: string; in: string; tone: string }; stages: { id: string; label: string }[]; track: string[];
-  views: ViewDef[]; home: string; profile: Profile; stage_parts: Part[]; group_rule: { limit: number; then: string[] }; threads: { depth: number; links: { type: string; label: string; parent: string }[] }; ladder: Rung[]; filters: { kind: string; label: string; depth: number }[]; open_writing: boolean; git: { base: string; repo: string } | null; nodes: N[]; edges: [string, string, string][];
+  views: ViewDef[]; home: string; profile: Profile; stage_parts: Part[]; group_rule: { limit: number; then: string[] }; threads: { depth: number; links: { type: string; label: string; parent: string }[] }; ladder: Rung[]; ladder_page: { title: string; sentence: string }; filters: { kind: string; label: string; depth: number }[]; open_writing: boolean; git: { base: string; repo: string } | null; nodes: N[]; edges: [string, string, string][];
 }
 export interface Part { label: string; stages: string[] }
 export interface Section { id: string; type: string; title: string; kinds?: string[]; group_by?: string; route?: string; compact?: boolean; parts?: Part[] }
 export interface Profile { counts: { kind: string; one: string; many: string }[]; sections: Section[] }
-export interface Rung { id: string; title: string; question: string; kinds: string[]; group_by?: string; only?: string; route?: string }
+export interface Rung { id: string; rank: number; title: string; question: string; kinds: string[]; group_by?: string; only?: string; other?: string; bare?: { kind: string; text: string } }
 export interface Nb { id: string; type: string; out: boolean }
 export interface G extends GV { by: Map<string, N>; adj: Map<string, Nb[]>; kind: Map<string, Kind>; rel: Map<string, Rel>; relOrder: Map<string, number>; stage: Map<string, string> }
 export interface Invite { pseudonym: string; question?: { text?: string } }
@@ -109,7 +109,7 @@ export const recDate = (n: N) => (n.history ?? []).reduce((a, h) => (h.date && (
 export interface Group { key: string; title: string; sentence: string; recs: N[] }
 const FIXED = new Set(["area", "theme", "kind", "stage", "year"]);
 // Records in groups. area, theme, kind, stage and year read a field; any other word is a kind of record, and a record goes into each group of that kind it is linked to.
-export function groupRecords(g: G, by: string, recs: N[], kindOrder: string[] = []): Group[] {
+export function groupRecords(g: G, by: string, recs: N[], kindOrder: string[] = [], other = "Others"): Group[] {
   const m = new Map<string, N[]>(), put = (k: string, n: N) => { (m.get(k) ?? m.set(k, []).get(k)!).push(n); };
   for (const n of recs) {
     if (by === "area") put(n.area ?? "-", n);
@@ -123,7 +123,7 @@ export function groupRecords(g: G, by: string, recs: N[], kindOrder: string[] = 
     }
   }
   const title = (k: string) => by === "area" ? g.by.get("area/" + k)?.title ?? "No area yet" : by === "stage" ? g.stage.get(k) ?? "Not said" : by === "kind" ? g.kind.get(k)?.plural ?? k
-    : by === "year" ? (k === "-" ? "No date" : k) : by === "theme" ? (k === "-" ? "Others" : k) : g.by.get(k)?.title ?? "Others";
+    : by === "year" ? (k === "-" ? "No date" : k) : by === "theme" ? (k === "-" ? other : k) : k === "-" ? other : g.by.get(k)?.title ?? other;
   const sentence = (k: string) => (by === "area" ? g.by.get("area/" + k)?.sentence : !FIXED.has(by) ? g.by.get(k)?.sentence : "") ?? "";
   const order = by === "stage" ? g.stages.map((s) => s.id) : by === "area" ? g.nodes.filter((n) => n.kind === "area").map((n) => n.id.slice(5)) : by === "kind" ? kindOrder
     : by === "year" ? [...m.keys()].sort() : !FIXED.has(by) ? g.nodes.filter((n) => n.kind === by).map((n) => n.id) : [];
@@ -147,6 +147,12 @@ export const sectionGroups = (g: G, p: N, sec: Section) => groupRecords(g, sec.g
 export const partsOf = (g: G, sec?: { parts?: Part[] }) => sec?.parts ?? g.stage_parts;
 export const groupTo = (base: string, route: string, key: string) => "/" + base + "/" + route + "/" + encodeURIComponent(key);
 
+// the records of a rung of the platform ladder, and its groups
+export const rungRecs = (g: G, r: Rung) => g.nodes.filter((n) => r.kinds.includes(n.kind) && (!r.only || (g.adj.get(n.id) ?? []).some((x) => g.by.get(x.id)?.kind === r.only)));
+export const rungGroups = (g: G, r: Rung) => (r.group_by ? groupRecords(g, r.group_by, rungRecs(g, r), r.kinds, r.other) : []);
+// where a kind of record sits on the ladder: the index of its rung, or -1 when it is not on it
+export const rungIndex = (g: G, kind: string) => g.ladder.find((r) => r.kinds.includes(kind))?.rank ?? -1;
+
 export function whereIs(g: G, path: string): Where | null {
   const [head, slug, route, ...k] = path.split("/");
   const key = decodeURIComponent(k.join("/"));
@@ -158,6 +164,17 @@ export function whereIs(g: G, path: string): Where | null {
     const keyOf = new Map<string, string>(), titleOf = new Map<string, string>();
     for (const x of groups) { titleOf.set(x.key, x.title); for (const r of x.recs) if (!keyOf.has(r.id)) keyOf.set(r.id, x.key); }
     return { key: grp.key, title: grp.title, sentence: grp.sentence, recs: grp.recs, parts: partsOf(g, sec), back: [{ label: p.title, to: "/people/" + slug }], by: sec.group_by ?? "kind", keyOf, titleOf };
+  }
+  if (head === "osos") {
+    const r = g.ladder.find((x) => x.id === slug);
+    if (!r) return null;
+    const groups = rungGroups(g, r), keyOf = new Map<string, string>(), titleOf = new Map<string, string>();
+    for (const x of groups) { titleOf.set(x.key, x.title); for (const y of x.recs) if (!keyOf.has(y.id)) keyOf.set(y.id, x.key); }
+    const back = [{ label: g.ladder_page.title, to: "/osos" }], by = r.group_by ?? "";
+    if (!route) return { key: "", title: r.title, sentence: r.question, recs: rungRecs(g, r), parts: g.stage_parts, back, by, keyOf, titleOf };
+    const grp = groups.find((x) => x.key === decodeURIComponent(route));
+    if (!grp) return null;
+    return { key: grp.key, title: grp.title, sentence: grp.sentence, recs: grp.recs, parts: g.stage_parts, back: [...back, { label: r.title, to: "/osos/" + r.id }], by, keyOf, titleOf };
   }
   return null;
 }
