@@ -56,3 +56,7 @@ a.pchip2{color:var(--pc-accent)}
 .trk.paused li::after{background:var(--pc-border)!important}
 @media (forced-colors:active){.trk li::after{background:CanvasText}}
 .pcx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the "Source code" button in a project page's header (tools/project_pages.py home_body): a clear button, History beside it as the quieter link */
+.srcrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0 4px}
+.srcrow .lad-btn,.srcrow .lad-next{display:inline-flex;align-items:center;justify-content:center}

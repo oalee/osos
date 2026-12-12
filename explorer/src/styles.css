@@ -857,7 +857,7 @@ span.otog { cursor: default; }
 .ws1 .ws-bar .find kbd { display: none; } .ws1 .ws-bar { padding-inline: 0.4rem; gap: 0.15rem; } .ws1 .ws-bar .vt { padding-inline: 0.5rem; }
 .ws3 .yt { flex-wrap: wrap; gap: 0.5rem 0.75rem; padding: 0.7rem 0.9rem; } .ws3 .yt .btn { padding-inline: 1.3rem; }
 .ws3 .ytside { display: flex; gap: 0 1.1rem; margin: 0; white-space: nowrap; } .ws3 .ytnote { flex-basis: 100%; margin: 0; }
-.ws .fullp { margin: 0.7rem 0 0; } .ws .fullp .btn { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.ws .fullp { margin: 0.7rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; } .ws .fullp .btn { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
 @media (max-width: 700px) { .ws-bar .find kbd { display: none; } .ws-bar { padding-inline: 0.4rem; gap: 0.15rem; } .ws-bar .vt { padding-inline: 0.5rem; } }
 .fg-card.fg-tip { left: 6px; right: 6px; bottom: 6px; max-width: none; }
 .gmain .fg-card.fg-tip { bottom: 46px; inset-inline-start: 8px; inset-inline-end: auto; max-width: 24rem; }

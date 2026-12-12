@@ -311,6 +311,11 @@ propose_form:
   send: "Send for review"
   sent: "Sent for review. A person reads it first; it is public as a Draft once approved."
 
+# The words of the "Source code" button: the Explorer note, the project page and the video page read these (tools/ideas.py, tools/project_pages.py, tools/video_pages.py).
+source_words:
+  en: {button: "Source code", none: "No repository yet", history: "History"}
+  fa: {button: "کد منبع", none: "هنوز مخزنی نیست", history: "تاریخچه"}
+
 # The words of a proposal page (tools/proposals.py draws its fields, the Explorer draws these words).
 proposal_words:
   reading: "Reading"

@@ -261,7 +261,7 @@ function Record({ g, via, wide, inv, n, ver, ws }: Ctx & { n: N }) {
             {n.path ? <Path g={g} n={n} /> : <Track g={g} n={n} />}
             <DecidedBy g={g} n={n} via={via} />
             {found && <StoryLines talk={found.talk} around={around} />}
-            {ws && n.url && <p class="fullp"><a class="btn" href={n.url}>Open the full page</a></p>}
+            {ws && (n.url || n.kind === "project") && <p class="fullp">{n.url && <a class="btn" href={n.url}>Open the full page</a>}{n.kind === "project" && (repoUrl(g, n) ? <a class="btn" href={repoUrl(g, n)!}>{g.source_words?.button}</a> : <span class="muted small">{g.source_words?.none}</span>)}</p>}
           </div></div>
           {lens ? <LensRows g={g} n={n} via={via} lens={lens} at="below" spine rows={rowsBelow} /> : <NRow g={g} title="What came of it" spine="up" rows={came} via={via} here={n.id} extra={Object.keys(g.waiting_links ?? {}).some((k) => k.startsWith(n.id + "|")) ? <WaitingLinks g={g} n={n} via={via} /> : undefined} />}
           {!ws && <NRow g={g} title="Linked" rows={lens ? linked.filter((x) => !used.has(x.n.id) && x.type !== "branch" && x.type !== "from-project" && x.n.id !== n.content) : linked} via={via} here={n.id} />}
@@ -392,6 +392,7 @@ const WORKS: Record_<string> = { yes: "Works", part: "Works in part", no: "Does 
 type Record_<T> = { [k: string]: T };
 
 // the same foot on every record: try it, the full page, and its source in the public Git record (made from the record's own file)
+const repoUrl = (g: G, n: N) => (n.repo && g.git ? g.git.base + "/" + n.repo : null);
 function Links({ g, n }: { g: G; n: N }) {
   const src = g.git && (n.repo ? g.git.base + "/" + n.repo : n.file ? g.git.base + "/" + g.git.repo + "/src/branch/main/" + n.file : null);
   if (!n.url && !n.try_url && !src) return null;

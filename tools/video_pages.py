@@ -105,6 +105,9 @@ class Site:
         self.data_path = os.path.join(os.path.dirname(self.scripts_dir), "videos.yml")
         self.d = yaml.safe_load(open(os.path.join(ROOT, self.data_path), encoding="utf-8"))
         self.forge = self.d["forge"].rstrip("/")
+        gy = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8")) or {}
+        self.graph_projects = [x for x in (gy.get("projects") or []) if isinstance(x, dict)]
+        self.source_words = (yaml.safe_load(open(os.path.join(ROOT, "site/map/views.yml"), encoding="utf-8")) or {}).get("source_words") or {}
         self.site_url = os.environ.get("SITE_URL", "").rstrip("/")
         pub = os.path.join(ROOT, "video/publish.txt")
         self.published = {l.strip() for l in open(pub, encoding="utf-8") if l.strip() and not l.lstrip().startswith("#")} if os.path.exists(pub) else set()
@@ -508,6 +511,10 @@ class Site:
             others.append('<li><a href="%s"%s>%s</a>%s</li>' % (self.url(ol, o["id"]), ' lang="en" dir="ltr"' if ol != lang else "", E(t),
                           (' <span class="vp-note">%s</span>' % E(W("state_" + st, date=self.date(lang, o["versions"][0].get("date", ""))))) if st != "current" else ""))
         pr = self.nodes.get(self.d["project"]) or {}
+        repo = next((x.get("repo") for x in self.graph_projects if x.get("slug") == self.d["project"]), None)
+        sw = self.source_words.get(lang) or self.source_words.get("en") or {}
+        srcbtn = ('<p class="vp-acts vp-repo"><a class="vp-btn" href="%s/%s">%s</a></p>' % (E(self.forge.rsplit("/git/", 1)[0] + "/git"), E(repo), E(sw.get("button", "")))
+                  if repo else '<p class="vp-note">%s</p>' % E(sw.get("none", "")))
         reviewed = str(sc["fm"].get("status", "")).lower().startswith("reviewed")
         badge = '<p class="vp-badge%s">%s%s</p>' % (" vp-ok" if reviewed else "", E(W("reviewed") if reviewed else W("draft_long")),
                                                    (" " + E(W("fa_note"))) if lang == "fa" and not reviewed else "")
@@ -518,10 +525,10 @@ class Site:
                 "base": f["base"], "mine": "/explore/#/me",
                 "w": {k: W(k) for k in ("sg_label", "sg_why", "sg_diff", "sg_none", "sg_send", "sg_cancel", "sg_checking", "sg_closed", "sg_sent", "sg_mine", "sg_fail", "sg_same")}}
         data["w"]["sg_open"] = W("sg_open", days=self.num(lang, self.review_days))
-        main = ('<main class="vp-main" id="main">%s<header class="vp-head"><h1>%s</h1>%s%s</header>'
+        main = ('<main class="vp-main" id="main">%s<header class="vp-head"><h1>%s</h1>%s%s%s</header>'
                 '<div class="vp-top"><div class="vp-watch">%s</div>%s</div>%s%s%s%s</main>\n'
                 '<script type="application/json" id="vp-data">%s</script>\n<script src="/en/_app/video.js" defer></script>\n</body>\n</html>\n'
-                % (crumbs, E(sc["title"]), badge, self.switches(lang, v, langs), self.player(lang, v, f, sc), self.versions(lang, v, f),
+                % (crumbs, E(sc["title"]), badge, srcbtn, self.switches(lang, v, langs), self.player(lang, v, f, sc), self.versions(lang, v, f),
                    self.pipeline(lang, v, f, sc), self.scenes(lang, v, f, sc, scripts.get("en"), have), self.connected(lang, v, f, sc, others),
                    self.more(lang, v, f, sc), json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
         alts = [(l, self.site_url + self.url(l, v["id"])) for l in langs]

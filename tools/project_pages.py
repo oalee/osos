@@ -133,6 +133,11 @@ def home_body(slug, e, all_, dist=None):
         else:
             meta.append("<span>Who: " + ", ".join(f'<a href="/en/people/{E(w["id"])}/">{E(w.get("name") or w["id"])}</a>' + (f' ({E(w["role"])})' if w.get("role") else "") for w in e["who"]) + "</span>")
     b.append('<p class="meta">' + " ".join(meta) + "</p>")
+    sw = (yaml.safe_load(open(os.path.join(ROOT, "site/map/views.yml"), encoding="utf-8")) or {}).get("source_words", {}).get("en", {})
+    src = next((d["url"] for d in e["doors"] if d["id"] == "code" and d["state"] == "ok"), None)
+    hist = next((d["url"] for d in e["doors"] if d["id"] == "history" and d["state"] == "ok"), None)
+    b.append('<p class="srcrow">' + (f'<a class="lad-btn srcbtn" href="{E(src)}">{E(sw.get("button", ""))}</a>' if src else "" if e.get("blind") else f'<span class="pc-meta">{E(sw.get("none", ""))}</span>')
+             + (f' <a class="lad-next srcalt" href="{E(hist)}">{E(sw.get("history", ""))}</a>' if hist else "") + "</p>")
     if e.get("goal"):
         b.append(f'<p class="goal">{E(e["goal"])}</p>')
     rd = next((d for d in e["doors"] if d["id"] == "read" and d["state"] == "ok"), None)
