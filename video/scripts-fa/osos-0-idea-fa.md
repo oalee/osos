@@ -11,7 +11,7 @@ source_commit: e2d5003
 questions:
   - "«از کجا می‌دانی؟» for «how do you know?»: chose the everyday spoken form, not «چگونه می‌دانید؟»"
   - "«پژوهشگران» for «researchers»: chose it over «محقق‌ها»"
-  - "«علم باز» and «منبع باز» for Open Science and Open Source: the usual Persian terms; the English name is spoken after it in letters"
+  - "«علم باز» and «متن‌باز» for Open Science and Open Source: the usual Persian terms; the English name is spoken after it in letters"
   - "OSOS is written in Latin letters and spoken as four letters (او اس او اس); a Persian spelling may be better"
 ---
 
@@ -32,7 +32,7 @@ questions:
 - **Source:** docs/PLAN-2026-12-11-HOME.md
 
 ## Scene 3: OSOS
-- **Narration:** OSOS جایی است که پژوهشگران همهٔ کار خود را نشان می_دهند. هر کس می_تواند آن را بخواند، بررسی کند و در درست کردن اشتباه_ها کمک کند. این یعنی منبع باز، علم باز.
+- **Narration:** OSOS جایی است که پژوهشگران همهٔ کار خود را نشان می_دهند. هر کس می_تواند آن را بخواند، بررسی کند و در درست کردن اشتباه_ها کمک کند. این یعنی متن‌باز، علم باز.
 - **On-screen:** OSOS: همهٔ کار، در فضای باز
 - **Visual idea:** chips: بخوانید | بررسی کنید | در درست کردن اشتباه_ها کمک کنید
 - **Source:** docs/PLAN-2026-12-11-HOME.md
