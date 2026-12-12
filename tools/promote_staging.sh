@@ -29,8 +29,8 @@ if ! grep -qE '^live: *true' "$ROOT/site/chipin.yml" 2>/dev/null; then rm -rf "$
 # the Explorer views read api/graph-views.json; without it the Ideas tab is not drawn. The live copy is written again with the live switches (open writing)
 rm -f "$REL/html/api/ideas.json"
 if grep -qE '^ideas_live: *true' "$ROOT/site/chipin.yml" 2>/dev/null; then python3 "$ROOT/tools/ideas.py" "$REL/html" --live; else rm -f "$REL/html/api/graph-views.json"; fi
-# knowledge tree pages stay on the preview until a person has approved them (tree.yml live: true)
-if ! grep -qE '^live: *true' "$ROOT/site/projects/knowledge-tree-education-open-science/tree.yml" 2>/dev/null; then rm -rf "$REL/html/en/tree" "$REL/html/api/tree.json"; fi
+# the page-based tree (/en/tree/) is not the tree UX (the author, 2026-12-11): those pages stay off live; the data (api/tree.json) feeds the Explorer Knowledge view
+if ! grep -qE '^live: *true' "$ROOT/site/projects/knowledge-tree-education-open-science/tree.yml" 2>/dev/null; then rm -rf "$REL/html/en/tree"; fi
 
 # snapshot of exactly what goes live (+ version bar, /versions/ page and osos-versions.json inside the release)
 "$ROOT/tools/snapshot.sh" "$REL/html"
