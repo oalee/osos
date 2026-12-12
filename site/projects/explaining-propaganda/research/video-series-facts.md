@@ -132,6 +132,11 @@ Source: [Kihlstrom 1987, Science 237, 1445–1452, DOI 10.1126/science.3629249](
 Evidence: "Contemporary research in cognitive psychology reveals the impact of nonconscious mental structures and processes on the individual's conscious experience, thought, and action." The article names automatised skills, subliminal perception, implicit memory and hypnosis.
 Limits: it is a review from 1987; the subliminal part is limited (see the myth on Vicary below).
 
+**A3b. Some of Freud's broad ideas are supported by later research, in a changed form.**
+Source: [Westen 1998, Psychological Bulletin 124, 333–371, DOI 10.1037/0033-2909.124.3.333](https://doi.org/10.1037/0033-2909.124.3.333) (summary via search; [full text PDF](https://jonathanshedler.com/wp-content/uploads/2019/12/Westen-1998-Scientific-Legacy-of-Sigmund-Freud.pdf) not opened); critique in [Kihlstrom, "Is Freud really dead?"](https://www.ocf.berkeley.edu/~jfkihlstrom/freuddead.htm). Fetched 2026-12-12.
+Evidence: Westen argues Freud's theories are outdated as a whole, but several of his propositions, among them unconscious thinking, feeling and motives, are supported by later research in cognitive, social, developmental and personality psychology.
+Limits: Kihlstrom replies that the unconscious found in laboratory studies "bears no resemblance" to the psychoanalytic one, so this does not show Freud's version was right. Safe wording: "not established" is not "all wrong"; some broad ideas survived, changed. Added after the author's remark of 2026-12-12 ("not established doesn't mean it's all wrong").
+
 **A4. People often cannot report why they did something.**
 Source: [Nisbett and Wilson 1977, Psychological Review 84, 231–259, DOI 10.1037/0033-295X.84.3.231](https://doi.org/10.1037/0033-295X.84.3.231). Fetched 2026-12-12.
 Evidence: "there may be little or no direct introspective access to higher order cognitive processes"; people's reports "are based on a priori, implicit causal theories".
