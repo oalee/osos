@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 18:23+0000\n"
+"POT-Creation-Date: 2026-12-11 18:26+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -32,13 +32,12 @@ msgstr ""
 
 #. type: Title #
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "OSOS ideas: a shared idea bank with profiles"
 msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text
 msgid ""
 "One place to see a person's ideas, go in depth (the idea, the reasons, "
 "related ideas, the discussion, proposals) and add your own, with one profile"
@@ -48,7 +47,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** proposal, nothing built · **Funding:** the author (own time and "
 "the existing subscription), committed · **Opened:** 2026-12-11 · **Slug:** "
@@ -57,13 +56,13 @@ msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "**Part of** [OSOS, the platform](../osos/osos-overview.md).\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**AI draft (claude-fable-5-2), not reviewed by a person.** This is a "
 "proposal. The profile and field pages that exist are on the preview only.\n"
@@ -71,13 +70,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What is wanted and why"
 msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text
 msgid ""
 "The author, 2026-12-11: the pages are \"not good to see my ideas\". He and "
 "everyone need a profile, shared across the tools and connected to the same "
@@ -90,25 +88,24 @@ msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text
 msgid "The plan is in [the proposal](osos-ideas-proposal.md)."
 msgstr ""
 
 #. type: Title ##
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Deliverables"
 msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| ID | Deliverable | Acceptance criterion | Meets | Status |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D1 | Personas and ideas as data | A personas file gives each persona its "
 "level, language, first screen, surfaces, rights and success measure, and an "
@@ -122,7 +119,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D2 | Ideas view, read only, with profiles | In the Explorer on a phone: a "
 "first screen for a visitor and one for the author, browsing by area, one "
@@ -135,7 +132,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D3 | Layman screen in Farsi, tested with one layman | The plain "
 "explanation of OSOS as about 60 Farsi words and a Farsi layman video, made "
@@ -149,7 +146,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D4 | OSOS project page opens with vision, why, motivation, method, ideas |"
 " The five blocks are generated from the project's own proposal, the goal "
@@ -162,7 +159,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D5 | An invited person adds an idea, a criticism or a proposal | With only"
 " a personal link, on the live site, an invited contributor sends a reply, an"
@@ -175,7 +172,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D6 | One account across the tools | After the Git host is on a supported "
 "release, backed up off the machine and covered by a threat model the author "
@@ -188,7 +185,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| D7 | Discussion threads under an idea | Signed-in members reply to each "
 "other under an idea inside the ideas view, stored as one thread per idea in "
@@ -200,7 +197,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "0 of 7 approved by a person.\n"
 "<!-- /deliverables -->\n"

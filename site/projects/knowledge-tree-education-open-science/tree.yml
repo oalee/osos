@@ -4,7 +4,7 @@
 
 # The topic pages stay on the preview (/en/tree/...) until a person approves D2; then set live: true.
 # With live: true the build also puts the two versions on the existing wiki page of a topic (its "wiki:" field).
-live: false
+live: false   # MyST pages are not the tree UX (the author, 2026-12-11); the tree is an Explorer view
 
 model:
   note: "No new system: files in Git, read by one small tool. Fields follow section 4.1 of the Human knowledge tree proposal. A rejected link and a rejected idea are kept with the reason; nothing is deleted."

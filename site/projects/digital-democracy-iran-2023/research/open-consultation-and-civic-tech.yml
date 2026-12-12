@@ -1,5 +1,5 @@
 # Topic file of the knowledge tree (format: site/projects/knowledge-tree-education-open-science/tree.yml, section "model").
-# Written from the references of the author's 2023 paper (https://github.com/oalee/os-digital-democracy-iran) after they were verified on 2026-12-11.
+# Written from the references of the author's 2023 paper (the original 2023 repository on GitHub) after they were verified on 2026-12-11.
 # Only abstracts were read. The 2023 paper itself is not used as a source for any claim.
 id: open-consultation-and-civic-tech
 title: 'Open consultation and civic technology: vTaiwan, and what the research covers'

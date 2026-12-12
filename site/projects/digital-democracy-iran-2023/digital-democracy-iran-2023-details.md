@@ -8,7 +8,7 @@ title: "Digital democracy for Iran: open science research (2023): details"
 
 ## The repository
 
-- Address: [https://github.com/oalee/os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran). Public. Licence: CC0 1.0 Universal, for the whole repository and again inside the `latex` folder.
+- Address: the original 2023 repository on GitHub (the original 2023 repository on GitHub). Public. Licence: CC0 1.0 Universal, for the whole repository and again inside the `latex` folder.
 - Files: `README.md`, `contributing.md`, `code-of-conduct.md`, `latex/os-research.tex`, `latex/ref.bib`, `os-research.pdf`.
 - History: 13 commits by one author, from 2023-03-23 to 2023-04-04 (`git log --reverse --format=%ad` on a full clone, 2026-12-11).
 

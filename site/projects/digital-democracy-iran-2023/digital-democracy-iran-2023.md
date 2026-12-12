@@ -19,7 +19,7 @@ project:
 
 The author's research project of 2023, kept in a public GitHub repository. It is an unfinished paper that asks how digital tools can give the people of Iran democratic processes, both under a dictatorship and after it. It is where the idea of OSOS was first written down.
 
-**Status:** paused: no change since 2023-04-04 · **Started:** 2023-03-23 · **Added to OSOS:** 2026-12-11 · **Slug:** `digital-democracy-iran-2023` · **Source:** [github.com/oalee/os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=digital-democracy-iran-2023)
+**Status:** paused: no change since 2023-04-04 · **Started:** 2023-03-23 · **Added to OSOS:** 2026-12-11 · **Slug:** `digital-democracy-iran-2023` · **Source:** github.com/the author/os-digital-democracy-iran (the original 2023 repository on GitHub) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=digital-democracy-iran-2023)
 
 :::{note}
 **AI draft (claude-fable-5-2), not reviewed by a person.** This page describes an earlier project of the author. It was written on 2026-12-11 from the repository as it is on GitHub (13 commits, 2023-03-23 to 2023-04-04). Nothing in the 2023 repository was changed.
@@ -29,7 +29,7 @@ The author's research project of 2023, kept in a public GitHub repository. It is
 
 - A repository with a paper in LaTeX (about 6,000 words), a bibliography of 33 entries, a contribution guide and a code of conduct. Licence: CC0 1.0 (public domain dedication).
 - The paper is a draft. It has an abstract, four research questions, background sections, related work (Pol.is, vTaiwan, Taiwan's Public Digital Innovation Space), a method, and an answer to the first research question only.
-- Read it at the source: [the paper as PDF](https://github.com/oalee/os-digital-democracy-iran/blob/main/os-research.pdf), [the LaTeX source](https://github.com/oalee/os-digital-democracy-iran/blob/main/latex/os-research.tex), [the README](https://github.com/oalee/os-digital-democracy-iran/blob/main/README.md). OSOS links to these files and does not copy them.
+- Read it at the source: the paper as PDF (the original 2023 repository on GitHub), the LaTeX source (the original 2023 repository on GitHub), the README (the original 2023 repository on GitHub). OSOS links to these files and does not copy them.
 
 ## The three approaches it proposes
 

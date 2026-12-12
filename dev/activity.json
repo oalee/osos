@@ -1763,9 +1763,11 @@
  {
   "time": "2026-12-11T19:12:07+01:00",
   "who": "claude-sonnet-5-5",
-  "status": "running",
+  "status": "closed",
   "ticket": "ideas-2",
-  "what": "Item 2 done: personas.yml, areas, ideas.yml, tools/ideas.py -> api/ideas.json; now Explorer ideas view (item 3)"
+  "what": "Item 2 done: personas.yml, areas, ideas.yml, tools/ideas.py -> api/ideas.json; now Explorer ideas view (item 3)",
+  "stale": true,
+  "ended": "2026-12-11T21:13:06+01:00"
  },
  {
   "time": "2026-12-11T19:14:42+01:00",
@@ -1773,5 +1775,310 @@
   "status": "done",
   "ticket": "ideas-3",
   "what": "Items 2+3 built: personas/areas/ideas data, api/ideas.json, Explorer ideas view; shots in dev/shots/2026-12-11/pm/ideas; preview http://127.0.0.1:8094/explore/#/ideas"
+ },
+ {
+  "time": "2026-12-11T20:18:51+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Ideas UX v2: people-first, visual trail; design + build on preview",
+  "ended": "2026-12-11T20:19:10+01:00"
+ },
+ {
+  "time": "2026-12-11T20:19:10+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Harvest the author's ideas into the idea bank (site/decisions.md, site/map/graph.yml)",
+  "ended": "2026-12-11T20:19:35+01:00"
+ },
+ {
+  "time": "2026-12-11T20:19:33+01:00",
+  "who": "claude-fable-5-2-osospage",
+  "status": "closed",
+  "what": "OSOS project page: vision, why, five schools, method, ideas visual, status",
+  "ended": "2026-12-11T20:30:29+01:00"
+ },
+ {
+  "time": "2026-12-11T20:19:35+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Knowledge tree subproject: deliver D1 (topic list + data model YAML) and D2 (sample topic pages, two versions)",
+  "ended": "2026-12-11T20:24:01+01:00"
+ },
+ {
+  "time": "2026-12-11T20:24:01+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "OSOS layman video EN+FA: redraw visuals, render, speech gates, review page",
+  "ended": "2026-12-11T20:25:16+01:00"
+ },
+ {
+  "time": "2026-12-11T20:24:03+01:00",
+  "who": "claude-fable-5-2-views-data",
+  "status": "closed",
+  "what": "Views data: infrastructures/features/stories YAML + research + validator",
+  "ended": "2026-12-11T20:33:45+01:00"
+ },
+ {
+  "time": "2026-12-11T20:25:16+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Idea bank harvest: 23 new idea records I-022 to I-044 and decision D-027 in site/decisions.md and site/map/graph.yml; private items for the author in osos-private/ideas-pending.md"
+ },
+ {
+  "time": "2026-12-11T20:27:13+01:00",
+  "who": "fable-critic",
+  "status": "closed",
+  "what": "Critique B, vision metric (tools/vision_score.py), infrastructure gaps",
+  "ended": "2026-12-11T20:37:19+01:00"
+ },
+ {
+  "time": "2026-12-11T20:30:02+01:00",
+  "who": "fable-reeval",
+  "status": "closed",
+  "what": "Re-evaluation: extract the author's own messages, list requirements with status, write the public synthesis",
+  "ended": "2026-12-11T20:40:18+01:00"
+ },
+ {
+  "time": "2026-12-11T20:30:22+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Knowledge tree D1+D2 ready for the author's check: tree.yml (model, 23 branch topics), 5 topics in two versions, tools/tree.py collects all projects' research topics into api/tree.json (15 topics, 3 projects); preview only",
+  "link": "http://127.0.0.1:8094/en/tree/"
+ },
+ {
+  "time": "2026-12-11T20:30:29+01:00",
+  "who": "claude-fable-5-2-osospage",
+  "status": "done",
+  "what": "OSOS project page with story, research note and UX self-check (preview only)",
+  "link": "/en/projects/osos/"
+ },
+ {
+  "time": "2026-12-11T20:33:45+01:00",
+  "who": "claude-fable-5-2-views-data",
+  "status": "done",
+  "what": "Views data: 7 infrastructures, 52 features, 34 stories, 7 flows, 8 research topics, validator tools/check_views_data.py (0 errors)"
+ },
+ {
+  "time": "2026-12-11T20:37:19+01:00",
+  "who": "fable-critic",
+  "status": "done",
+  "what": "Critique B (docs/CRITIQUE-2026-12-11-B.md); vision score 17.7/100 (tools/vision_score.py, api/vision.json at every build); backup with restore check ran; threat model draft for the author to sign"
+ },
+ {
+  "time": "2026-12-11T20:37:53+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Forgejo upgrade from 9.0.3 (infra gap 3, CRITIQUE-2026-12-11-B)",
+  "ended": "2026-12-11T20:40:55+01:00"
+ },
+ {
+  "time": "2026-12-11T20:40:18+01:00",
+  "who": "fable-reeval",
+  "status": "done",
+  "what": "Re-evaluation from the author's own messages: 103 requirements with status (docs/REEVALUATION-2026-12-11.md, site/map/requirements-author.yml); pay rate marked placeholder; idea I-045; pay-to-start rule in tools/deliverables.py; commit 8ac91fb, not published",
+  "link": "docs/REEVALUATION-2026-12-11.md"
+ },
+ {
+  "time": "2026-12-11T20:40:55+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Landing v2: one opening (the idea), Farsi landing, less chrome on phone",
+  "ended": "2026-12-11T20:46:51+01:00"
+ },
+ {
+  "time": "2026-12-11T20:46:51+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Forgejo 9.0.3 -> 15.0.13 LTS in six checked steps, no rollback; backup + rollback in docs/FORGEJO-UPGRADE-2026-12-11.md",
+  "link": "docs/FORGEJO-UPGRADE-2026-12-11.md"
+ },
+ {
+  "time": "2026-12-11T20:46:54+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Discussions behind ideas: research, plan, data extractor (site/map/discussions.yml)",
+  "ended": "2026-12-11T20:49:23+01:00"
+ },
+ {
+  "time": "2026-12-11T20:49:23+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Views v2 on the preview: people-first picture views over one typed graph, knowledge tree view, open writing held for review; needs the preview say service restarted with --site preview",
+  "link": "http://127.0.0.1:8094/explore/#/ideas"
+ },
+ {
+  "time": "2026-12-11T20:50:32+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Import 2023 'Digital democracy for Iran' repo as project + idea history + refs",
+  "ended": "2026-12-11T20:50:38+01:00"
+ },
+ {
+  "time": "2026-12-11T20:50:38+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Landing v2 on the preview: one opening, Farsi mirror at /fa/, 52 px phone bar with language switch, Changes menu replaced by Source in Git",
+  "link": "docs/PLAN-2026-12-11-LANDING-V2.md"
+ },
+ {
+  "time": "2026-12-11T20:56:38+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Discussions behind ideas: research topic, plan (docs/PLAN-2026-12-11-DISCUSSIONS.md), F-055, tools/discussions.py -> site/map/discussions.yml (47 records, 205 steps; private chats pending, no words)"
+ },
+ {
+  "time": "2026-12-11T20:57:10+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Direction log up to date (redacted) and the discussion strip in the Explorer",
+  "ended": "2026-12-11T20:59:30+01:00"
+ },
+ {
+  "time": "2026-12-11T20:59:30+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Imported 2023 'Digital democracy for Iran' as project digital-democracy-iran-2023; ideas I-046..I-050 (2023), I-015/I-003/I-012 extended; 30/33 refs verified; 2 tree topics. Not mirrored (names and contact details in the original)"
+ },
+ {
+  "time": "2026-12-11T21:07:53+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Direction log up to 2026-12-11 (75 added, 8 marked private) and the discussion strip in the Explorer, staging only",
+  "link": "http://127.0.0.1:8094/explore/#/r/osos/I-016"
+ },
+ {
+  "time": "2026-12-11T21:13:06+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "System design + UX design + unified navigation (shell + Explorer)",
+  "stale": true,
+  "ended": "2026-12-12T00:21:25+01:00"
+ },
+ {
+  "time": "2026-12-11T21:13:14+01:00",
+  "who": "al",
+  "status": "done",
+  "what": "chose Piper ganji_adabi for Farsi voice for the videos"
+ },
+ {
+  "time": "2026-12-11T21:14:08+01:00",
+  "who": "al",
+  "status": "done",
+  "what": "chose None is good enough for Farsi voice for the videos"
+ },
+ {
+  "time": "2026-12-11T21:14:13+01:00",
+  "who": "al",
+  "status": "done",
+  "what": "chose Piper ganji_adabi for Farsi voice for the videos"
+ },
+ {
+  "time": "2026-12-12T00:21:25+01:00",
+  "who": "video",
+  "status": "closed",
+  "what": "OSOS layman video: commit, 3 refine rounds EN+FA, landing",
+  "ended": "2026-12-12T01:00:45+01:00"
+ },
+ {
+  "time": "2026-12-12T00:21:30+01:00",
+  "who": "claude-fable-5-2",
+  "status": "closed",
+  "what": "Design pass: diagnose idea visualisation, research, SYSTEM-DESIGN, UX-DESIGN, build spec",
+  "ended": "2026-12-12T00:33:35+01:00"
+ },
+ {
+  "time": "2026-12-12T00:33:35+01:00",
+  "who": "claude-fable-5-2",
+  "status": "done",
+  "what": "Design pass done: docs/SYSTEM-DESIGN.md, docs/UX-DESIGN.md, docs/BUILD-SPEC-2026-12-12.md (12 tickets), research topic navigating-and-contributing-ideas, shots in dev/shots/2026-12-12/design",
+  "link": "docs/UX-DESIGN.md"
+ },
+ {
+  "time": "2026-12-12T00:34:07+01:00",
+  "who": "builder-t1t2",
+  "status": "closed",
+  "ticket": "T1",
+  "what": "T1 and T2 data",
+  "ended": "2026-12-12T00:36:06+01:00"
+ },
+ {
+  "time": "2026-12-12T00:35:05+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "ticket": "T4",
+  "what": "T4: one header, one profile (topbar doors, explorer routes, people redirect)",
+  "ended": "2026-12-12T00:41:54+01:00"
+ },
+ {
+  "time": "2026-12-12T00:36:06+01:00",
+  "who": "builder-t1t2",
+  "status": "done",
+  "ticket": "T1",
+  "what": "T1 committed"
+ },
+ {
+  "time": "2026-12-12T00:36:06+01:00",
+  "who": "builder-t1t2",
+  "status": "closed",
+  "ticket": "T2",
+  "what": "T2 asks principles",
+  "ended": "2026-12-12T00:37:46+01:00"
+ },
+ {
+  "time": "2026-12-12T00:37:46+01:00",
+  "who": "builder-t1t2",
+  "status": "done",
+  "ticket": "T2",
+  "what": "T2 committed"
+ },
+ {
+  "time": "2026-12-12T00:41:54+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "ticket": "T4",
+  "what": "T4 done: doors header and dock, explorer routes, profile redirect; shots dev/shots/2026-12-12/t4"
+ },
+ {
+  "time": "2026-12-12T00:42:48+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "ticket": "T3",
+  "what": "Builder: profile v2 and group screen (T3), then T5, T6",
+  "ended": "2026-12-12T00:48:33+01:00"
+ },
+ {
+  "time": "2026-12-12T00:48:33+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "ticket": "T3",
+  "what": "T3 profile v2 and group screen committed"
+ },
+ {
+  "time": "2026-12-12T01:00:45+01:00",
+  "who": "video",
+  "status": "done",
+  "what": "OSOS layman video: 3 EN rounds, FA tightened (4:47), both on landing staging"
+ },
+ {
+  "time": "2026-12-12T01:00:57+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "ticket": "T5",
+  "what": "T5 ladder committed"
+ },
+ {
+  "time": "2026-12-12T01:00:57+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "closed",
+  "ticket": "T6",
+  "what": "Add sheet, Your turn bar",
+  "ended": "2026-12-12T01:10:10+01:00"
+ },
+ {
+  "time": "2026-12-12T01:10:10+01:00",
+  "who": "claude-sonnet-5-5",
+  "status": "done",
+  "ticket": "T6",
+  "what": "T6 Add and Your turn committed"
  }
 ]

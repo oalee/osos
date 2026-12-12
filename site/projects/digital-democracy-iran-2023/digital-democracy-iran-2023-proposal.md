@@ -23,7 +23,7 @@ consultation:
 
 # Proposal (a summary of the 2023 paper): digital democracy for the people of Iran
 
-**AI draft (claude-fable-5-2), written on 2026-12-11. Not reviewed by a person.** This page summarises what the author proposed in 2023 in the repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran). It is not a new proposal and asks for no money. The current proposal on the same question is [Digital democracy under dictatorship: Iran as a case study](../../proposals/digital-democracy-iran.md).
+**AI draft (claude-fable-5-2), written on 2026-12-11. Not reviewed by a person.** This page summarises what the author proposed in 2023 in the repository os-digital-democracy-iran (the original 2023 repository on GitHub). It is not a new proposal and asks for no money. The current proposal on the same question is [Digital democracy under dictatorship: Iran as a case study](../../proposals/digital-democracy-iran.md).
 
 ## The problem and the requirement it answers
 

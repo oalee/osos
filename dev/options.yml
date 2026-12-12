@@ -527,7 +527,7 @@
   title: Farsi voice for the videos
   goal: Play each voice, then pick one. Only voices that may be published are offered. Until you pick, the videos use Voice 1.
   status: picked
-  current: {option: none, by: al, at: '2026-12-11T19:05:46+01:00'}
+  current: {option: ganji_adabi, by: al, at: '2026-12-11T21:14:13+01:00'}
   listen: Pick the Farsi voice · 2 minutes
   approve: video-explanations-farsi/F1
   text_fa: 'کسی به شما می‌گوید: «این درست است.» شما می‌پرسید: «از کجا می‌دانی؟» اغلب نمی‌توانید پاسخ را ببینید. نتیجه را می‌بینید، اما کاری را که پشت آن است نه. OSOS جایی است که پژوهشگران همهٔ کار خود را نشان می‌دهند. هر کس می‌تواند آن را بخواند، بررسی کند و در درست کردن اشتباه‌ها کمک کند. این یعنی منبع باز، علم باز.'
@@ -550,3 +550,28 @@
         current: {option: ganji_adabi, by: fable, reason: 'Default so nothing waits (docs/PLAN-2026-12-11-FARSI-VIDEO.md, section 3).'}
         status: exploring
     - {date: '2026-12-11 19:05', at: '2026-12-11T19:05:47+01:00', by: al, action: other, note: '3 can be ok, but not good enough for educational content, this 3 is sleepy like idk'}
+    - date: 2026-12-11 21:13
+      at: '2026-12-11T21:13:14+01:00'
+      by: al
+      action: use
+      option: ganji_adabi
+      prev:
+        current: {option: none, by: al, at: '2026-12-11T19:05:46+01:00'}
+        status: picked
+    - date: 2026-12-11 21:14
+      at: '2026-12-11T21:14:08+01:00'
+      by: al
+      action: use
+      option: none
+      prev:
+        current: {option: ganji_adabi, by: al, at: '2026-12-11T21:13:14+01:00'}
+        status: picked
+    - {date: '2026-12-11 21:14', at: '2026-12-11T21:14:09+01:00', by: al, action: other, note: 'not good simply, we need to up the method do mor research'}
+    - date: 2026-12-11 21:14
+      at: '2026-12-11T21:14:13+01:00'
+      by: al
+      action: use
+      option: ganji_adabi
+      prev:
+        current: {option: none, by: al, at: '2026-12-11T21:14:08+01:00'}
+        status: picked

@@ -378,7 +378,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Problem addressed:** Public taking part in science and in the platform. The author gave no further reason in the record.
 - **Depends on:** People who can take part (sign-up is closed, [Q-013](#q-013)).
 - **Status history:**
-  - 2023-03-23 first proposed in the author's public 2023 repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran): the paper presents Pol.is as a place where people deliberate and reach consensus, and proposes using it (project [Digital democracy for Iran: open science research (2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md); date from its Git history)
+  - 2023-03-23 first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub): the paper presents Pol.is as a place where people deliberate and reach consensus, and proposes using it (project [Digital democracy for Iran: open science research (2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md); date from its Git history)
   - 2026-12-09T12:41:43 proposed by the author
   - 2026-12-09 extended by [I-007](#i-007)
 - **Links:**
@@ -545,7 +545,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Problem addressed:** People affected by a problem or an idea have no place on OSOS to be heard ([Q-013](#q-013)); governance needs a way to find agreement ([Q-012](#q-012)). Further reasoning: Not recorded.
 - **Depends on:** People who can take part ([Q-013](#q-013)); the records having one identity across layers ([D-024](#d-024)).
 - **Status history:**
-  - 2023-03-30 first proposed in the author's public 2023 repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran): the proposed writing platform links each text to questions and to discussions on Pol.is (project [Digital democracy for Iran: open science research (2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md); date from its Git history)
+  - 2023-03-30 first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub): the proposed writing platform links each text to questions and to discussions on Pol.is (project [Digital democracy for Iran: open science research (2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md); date from its Git history)
   - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md))); listed as the deliberation layer in the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 1a
 - **Links:**
   - Source: the author's instructions of 2026-12-09 (evening); [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 1a
@@ -600,7 +600,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Problem addressed:** Not recorded. It applies the research of [I-007](#i-007) to a setting where taking part can be dangerous.
 - **Depends on:** Not recorded. The proposal names participant safety as a precondition.
 - **Status history:**
-  - 2023-03-23 first proposed in the author's public 2023 repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran): the first version of the paper asks how digital democracy can serve the people of Iran under a "totalitarian regime" and after it (project [Digital democracy for Iran: open science research (2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md); date from its Git history)
+  - 2023-03-23 first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub): the first version of the paper asks how digital democracy can serve the people of Iran under a "totalitarian regime" and after it (project [Digital democracy for Iran: open science research (2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md); date from its Git history)
   - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09)
 - **Links:**
   - Source: the author's instructions of 2026-12-09
@@ -1154,10 +1154,10 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Problem addressed:** People are asked to support a charter without seeing who changed what, or why. The 2023 text says open writing would raise participation and trust.
 - **Depends on:** Not recorded. A public history for every text ([I-002](#i-002)).
 - **Status history:**
-  - 2023-03-30 first proposed in the author's public 2023 repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran) (date from its Git history)
+  - 2023-03-30 first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub) (date from its Git history)
   - 2026-12-11 recorded as an idea when the 2023 repository was added as project [Digital democracy for Iran: open science research (2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md); state judged from the repository: not implemented for a charter; OSOS keeps every page and record in Git with a visible history
 - **Links:**
-  - Source: the author's public 2023 repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran); nothing was copied from it
+  - Source: the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub); nothing was copied from it
   - Implemented by: not implemented for a charter; OSOS keeps every page and record in Git with a visible history
   - Supersedes or revisits: relates to [I-008](#i-008) (a constitution in legal and plain language: I-008 is about the two forms of such a text, this idea about writing it in the open), [I-002](#i-002) and [I-015](#i-015)
 
@@ -1172,10 +1172,10 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Problem addressed:** Public criticism of a political proposal is scattered over social media and gets no answer that others can find.
 - **Depends on:** Not recorded. Reading public posts raises questions of consent and safety that the 2023 text does not treat.
 - **Status history:**
-  - 2023-03-30 first proposed in the author's public 2023 repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran) (date from its Git history)
+  - 2023-03-30 first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub) (date from its Git history)
   - 2026-12-11 recorded as an idea when the 2023 repository was added as project [Digital democracy for Iran: open science research (2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md); state judged from the repository: not implemented as proposed; OSOS has a first read-only questions-and-answers slice (project `qa`) that does not read social media
 - **Links:**
-  - Source: the author's public 2023 repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran); nothing was copied from it
+  - Source: the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub); nothing was copied from it
   - Implemented by: not implemented as proposed; OSOS has a first read-only questions-and-answers slice (project `qa`) that does not read social media
   - Supersedes or revisits: relates to [I-021](#i-021) (Moshkelat starts from the problems people raise and adds matching, proposals and funding; this is its earlier, smaller form), [I-012](#i-012), [I-015](#i-015) and the project Questions and answers (`qa`)
 
@@ -1190,10 +1190,10 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Problem addressed:** Research and plans that concern the public are written where the public cannot read the latest version, ask, or discuss.
 - **Depends on:** Not recorded in 2023.
 - **Status history:**
-  - 2023-03-30 first proposed in the author's public 2023 repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran) (date from its Git history)
+  - 2023-03-30 first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub) (date from its Git history)
   - 2026-12-11 recorded as an idea when the 2023 repository was added as project [Digital democracy for Iran: open science research (2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md); state judged from the repository: partly built as the OSOS platform since 2026-12 (pages in Git with history, records, an editor on trial); discussions and Pol.is are not built
 - **Links:**
-  - Source: the author's public 2023 repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran); nothing was copied from it
+  - Source: the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub); nothing was copied from it
   - Implemented by: partly built as the OSOS platform since 2026-12 (pages in Git with history, records, an editor on trial); discussions and Pol.is are not built
   - Supersedes or revisits: relates to [D-004](#d-004) (platform first), [I-003](#i-003), [I-012](#i-012), [I-002](#i-002), [I-023](#i-023) and [I-049](#i-049); the OSOS platform (project `osos`) is what became of it
 
@@ -1208,10 +1208,10 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Problem addressed:** Research that is open to read is still not understood by most people.
 - **Depends on:** Not recorded in 2023.
 - **Status history:**
-  - 2023-03-23 first proposed in the author's public 2023 repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran) (date from its Git history)
+  - 2023-03-23 first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub) (date from its Git history)
   - 2026-12-11 recorded as an idea when the 2023 repository was added as project [Digital democracy for Iran: open science research (2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md); state judged from the repository: partly built: pages in audience versions and the project Levels of depth; no version for children exists
 - **Links:**
-  - Source: the author's public 2023 repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran); nothing was copied from it
+  - Source: the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub); nothing was copied from it
   - Implemented by: partly built: pages in audience versions and the project Levels of depth; no version for children exists
   - Supersedes or revisits: relates to [D-001](#d-001) (interim audience levels), [D-007](#d-007), [D-022](#d-022), [I-048](#i-048) and the project Levels of depth (`levels-of-depth`), which took the idea up in 2026
 
@@ -1226,10 +1226,10 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Problem addressed:** Law lags behind technology; changing the law before effects are known, or never, are both costly.
 - **Depends on:** Not recorded. A government willing to do it; not something OSOS can do.
 - **Status history:**
-  - 2023-03-23 first proposed in the author's public 2023 repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran) (date from its Git history)
+  - 2023-03-23 first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub) (date from its Git history)
   - 2026-12-11 recorded as an idea when the 2023 repository was added as project [Digital democracy for Iran: open science research (2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md); state judged from the repository: not implemented; outside what OSOS builds; kept for the history of ideas
 - **Links:**
-  - Source: the author's public 2023 repository [os-digital-democracy-iran](https://github.com/oalee/os-digital-democracy-iran); nothing was copied from it
+  - Source: the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub); nothing was copied from it
   - Implemented by: not implemented; outside what OSOS builds; kept for the history of ideas
   - Supersedes or revisits: relates to [I-015](#i-015) and [I-039](#i-039) (choose a default now, let tests change it later)
 

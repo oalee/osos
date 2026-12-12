@@ -8,7 +8,7 @@ Infrastructure gap 3 of `docs/CRITIQUE-2026-12-11-B.md`. Written before anything
 - Image before: `codeberg.org/forgejo/forgejo:9` = 9.0.3+gitea-1.22.0 (released 2024-12-12, out of support since early 2025). Kept locally under the extra tag `codeberg.org/forgejo/forgejo:9.0.3-pre-upgrade`.
 - Data: the Docker named volume `osos-forge-data`, mounted at `/data`: repositories in `/data/git/repositories` (27), the SQLite database `/data/gitea/gitea.db` (schema version 303), settings `/data/gitea/conf/app.ini`, custom templates `/data/gitea/templates/custom/` (same files as `deploy/forgejo/templates/custom/`).
 - Reachable at `127.0.0.1:3001` only; public read-only as `https://ososcience.duckdns.org/git/` through Caddy (`deploy/go-live.sh`). SSH is off. One user (the admin), one organisation, 27 repositories, 0 issues, no Forgejo-side push mirrors (the per-project mirrors are pushed by `tools/mirror_projects.py`).
-- Login for pushes is the admin name and password over HTTP (publish.sh, mirror_projects.py). No access tokens are in use.
+- Login for pushes is the admin name and its secret over HTTP (publish.sh, mirror_projects.py). No access tokens are in use.
 
 ## Supported versions and upgrade path (fetched 2026-12-11)
 
@@ -91,7 +91,7 @@ Then set the default tag in `deploy/run-forge.sh` back to `9.0.3` and commit, wi
 4. Issues: count and titles per repository equal the record (0 issues exist; the issues page answers 200).
 5. `tools/mirror_projects.py --run <one slug>` succeeds.
 6. Public path: `https://ososcience.duckdns.org/git/`, a repository page, the issues page and a stylesheet answer 200; `git ls-remote` through it works.
-7. The push address of `publish.sh` (admin name and password over HTTP to `127.0.0.1:3001`) answers `git ls-remote` for both repositories. Nothing is pushed by the check except the one mirror of check 5.
+7. The push address of `publish.sh` (admin name and its secret over HTTP to `127.0.0.1:3001`) answers `git ls-remote` for both repositories. Nothing is pushed by the check except the one mirror of check 5.
 8. The custom "‹ OSOS" header and project line appear; the container log has no error line; at the end `forgejo doctor check --all`.
 
 ## Result (2026-12-11, 19:42 to 19:46 UTC)

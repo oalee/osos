@@ -92,7 +92,7 @@ reader --POST /say {project: open, part, kind, title, text, link, pen}--> privat
 | 2 | Invited | A personal link (`tools/chipin.py`) | Reply on records, use the editor |
 | 3 | Account | Forgejo account, one name across site, editor and Git | Own a project, approve, decide. Planned, not in this pass |
 
-- A pen name has no password and cannot be recovered on another device. The page says so in one line and offers "Copy my key".
+- A pen name has no login secret and cannot be recovered on another device. The page says so in one line and offers "Copy my key".
 - Level 1 moves to level 3 by pasting the key once after sign-up; the contributions keep their name.
 - Real names are never stored. `site/people/<id>.yml` holds the public name and what the person chose to show.
 - One person, one profile: the Explorer profile. `/en/people/<id>/` redirects to it.
