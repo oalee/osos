@@ -7,6 +7,8 @@ import versions_lib as L  # noqa: E402
 import page_versions as P  # noqa: E402
 import dashboard_export as D  # noqa: E402
 import versions_page as VP  # noqa: E402
+import versions_compare as C  # noqa: E402
+import versions_history as H  # noqa: E402
 
 PAGE = {"key": "t", "title": {"en": "T", "fa": "ت"}, "addresses": {"en": ["/en/"], "fa": ["/fa/"]},
         "own": ["en/index.html", "fa/index.html", "en/_app/t.css", "en/_app/unused.css"]}
@@ -129,6 +131,62 @@ class Apps(unittest.TestCase):
                 self.assertTrue(named)   # the labelled landing versions are never in the list the pruner drops
             finally:
                 L.STORE = old
+
+
+class Compare(unittest.TestCase):
+    W = L.words()
+
+    def test_compare_page_has_two_panes_tabs_swap_and_diff_in_both_languages(self):
+        for lang in L.LANGS:
+            out = C.render(lang, self.W, VP.CSS)
+            for need in ('id="pane-a"', 'id="pane-b"', 'id="swap"', 'id="cmp-diff"', 'data-v="diff"', 'id="sync"', "/osos-versions.json"):
+                self.assertIn(need, out)
+            self.assertIn('dir="rtl"' if lang == "fa" else 'dir="ltr"', out)
+            self.assertIn('content="noindex"', out)
+        self.assertIn(L.tr(self.W["compare"]["h1"], "fa"), C.render("fa", self.W, VP.CSS))
+
+    def test_diff_marks_are_not_only_colour(self):
+        self.assertIn("'+'", C.JS); self.assertTrue("\u2212" in C.JS or "\\u2212" in C.JS); self.assertIn("aria-hidden", C.JS)
+
+    def test_any_stored_version_or_experiment_has_a_compare_link_on_the_versions_page(self):
+        pgs = VP.model(self.W)
+        landing = next(p for p in pgs if p["key"] == "landing")
+        rows = [VP.item_html(i, self.W, "en") for i in landing["items"] if i["urls"]]
+        exp = next(r for r in rows if "five-blocks" in r)
+        self.assertIn("/versions/compare/?page=landing&amp;a=live&amp;b=five-blocks", exp)
+        self.assertNotIn("compare/?page=landing&amp;a=live&amp;b=live", "".join(rows))
+        self.assertIn("/fa/versions/compare/", VP.item_html(landing["items"][2], self.W, "fa") if landing["items"][2]["urls"] else "/fa/versions/compare/")
+
+    def test_dashboard_waiting_item_with_a_page_version_links_to_compare(self):
+        it = {"id": "O-950", "title": "T", "goal": "G", "status": "exploring", "version": "landing/five-blocks", "options": []}
+        D.TITLES[it["id"]] = it["title"]
+        out = D.build("en", [it], self.W, {"landing/five-blocks": "/v/landing/five-blocks/"})
+        self.assertIn("/versions/compare/?page=landing&amp;a=live&amp;b=five-blocks", out)
+
+
+class History(unittest.TestCase):
+    def test_subjects_are_plain(self):
+        w = ["secretword"]
+        self.assertEqual(H.plain("Idea I-056: profiles on the open web. AI draft, not reviewed by a person.", w), "Idea profiles on the open web")
+        self.assertEqual(H.plain("Publish 2026-12-12 (7): the workspace. AI draft, not reviewed by a person.", w), "The workspace")
+        self.assertEqual(H.plain("Moved /home/al/x to y", w), "Moved to y")
+        self.assertEqual(H.plain("About SecretWord here", w), "")
+        self.assertEqual(H.plain("Versions for every page (V7, V8): own files", w), "Versions for every page: own files")
+
+    def test_panel_is_a_line_of_cards_without_names_or_addresses(self):
+        out = H.panel(L.words(), "en", 30)
+        self.assertIn('id="hist"', out); self.assertIn('class="gr"', out); self.assertIn("Show every commit", out)
+        self.assertNotRegex(out, r"[\w.]+@[\w.]+\.\w+"); self.assertNotIn("/home/", out); self.assertNotIn("Author", out)
+        self.assertIn('data-core="1"', out)
+
+    def test_model_reads_no_author(self):
+        for c in H.model(5):
+            self.assertEqual(set(c), {"hash", "short", "date", "text", "merge", "side", "published", "labelled", "pages", "versions"})
+
+    def test_history_page_has_tabs_and_both_languages(self):
+        for lang in L.LANGS:
+            out = VP.render(lang, L.words(), VP.model(L.words()), [], H.panel(L.words(), lang, 10))
+            self.assertIn('data-tab="history"', out); self.assertIn('id="tab-history"', out)
 
 
 class Dashboard(unittest.TestCase):

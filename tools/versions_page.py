@@ -7,6 +7,7 @@ Per page the groups run: Live, Awaiting approval, open Experiments, Approved, Re
 import html, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import versions_lib as L
+import versions_history
 
 E = lambda s: html.escape(str(s), quote=True)
 GROUP = {"live": 0, "awaiting": 1, "open": 2, "approved": 3, "rejected": 4, "previous": 5}
@@ -156,10 +157,9 @@ def page_block(pg, W, lang):
 
 
 def scrub(message):
-    """a commit message without internal ids and paths"""
-    import re
-    s = re.sub(r"\b(?:[A-Z]{1,2}-\d{2,3}|V\d{1,2})\b[:,]?\s*", "", message)
-    return re.sub(r"(?:/home|/tmp|/srv)/\S+", "", s).strip()
+    """a commit message in plain words: no internal ids, no paths (the same rule as the History tab)"""
+    import versions_history
+    return versions_history.plain(message, versions_history.privacy_words()) or message.split(":")[0][:60]
 
 
 def whole_site(vs, W, lang):
@@ -179,7 +179,7 @@ def whole_site(vs, W, lang):
         E(L.tr(P["show_every"], lang)), lang, E(L.tr(P["stay_today"], lang)), rows)
 
 
-CSS = """body{font:17px/1.55 system-ui,sans-serif;margin:0;color:#1d2330;background:#fff}
+CSS = versions_history.CSS + """body{font:17px/1.55 system-ui,sans-serif;margin:0;color:#1d2330;background:#fff}
 main{max-width:50rem;margin:0 auto;padding:1rem 1.2rem 3rem}h1{margin:.6rem 0}h2{margin:2rem 0 .4rem;border-bottom:1px solid #cfd5df;padding-bottom:.2rem}h3{margin:.3rem 0;font-size:1.05rem}
 ul{list-style:none;padding:0}li.v{border:1px solid #cfd5df;border-radius:10px;padding:.7rem 1rem;margin:.6rem 0}li.v p{margin:.25rem 0}
 .vtags{display:flex;gap:.4rem;flex-wrap:wrap}.tag{font:600 .78rem/1 system-ui;padding:.25rem .55rem;border-radius:999px;border:1.5px solid currentColor;display:inline-block}
@@ -205,7 +205,7 @@ var chips=document.querySelectorAll('.chips button');chips.forEach(function(c){c
  document.querySelectorAll('.pgblock').forEach(function(s){var li=s.querySelectorAll('li.v[data-tags]');if(li.length)s.hidden=!Array.prototype.some.call(li,function(x){return!x.hidden})})})});"""
 
 
-def render(lang, W, pgs, vs):
+def render(lang, W, pgs, vs, history=""):
     P = W["page"]
     other = "fa" if lang == "en" else "en"
     used = [t for t in W["tags"] if any(t in i["tags"] for pg in pgs for i in pg["items"])]
@@ -218,11 +218,13 @@ def render(lang, W, pgs, vs):
             '<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>'
             '<link rel="stylesheet" href="/assets/osos-doors.css"><script src="/assets/osos-doors.js"></script><style>%s</style></head><body><main>'
             '<h1>%s</h1><p>%s</p><div class="steward"><p>%s <a href="/%s/dashboard/">%s</a></p></div>'
-            '<div class="chips" role="group" aria-label="%s">%s</div>%s%s'
-            '<script>var LANGROOT="/%s/";%s</script><script src="/osos-version-bar.js" defer></script></main></body></html>') % (
+            '<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="list" aria-selected="true">%s</button><button type="button" role="tab" data-tab="history" aria-selected="false">%s</button></div>'
+            '<section id="tab-list"><div class="chips" role="group" aria-label="%s">%s</div>%s%s</section>%s'
+            '<script>var LANGROOT="/%s/";%s</script><script>%s</script><script src="/osos-version-bar.js" defer></script></main></body></html>') % (
         lang, "rtl" if lang == "fa" else "ltr", E(L.tr(P["title"], lang)), CSS, E(L.tr(P["h1"], lang)), E(L.tr(P["intro"], lang)),
-        E(L.tr(P["steward_line"], lang)), lang, E(L.tr(P["dashboard_link"], lang)), E(L.tr(P["filter"], lang)), chips,
-        "".join(page_block(pg, W, lang) for pg in pgs), whole_site(vs, W, lang), lang, JS)
+        E(L.tr(P["steward_line"], lang)), lang, E(L.tr(P["dashboard_link"], lang)), E(L.tr(P["tab_list"], lang)), E(L.tr(P["tab_history"], lang)),
+        E(L.tr(P["filter"], lang)), chips,
+        "".join(page_block(pg, W, lang) for pg in pgs), whole_site(vs, W, lang), history, lang, JS, versions_history.JS)
 
 
 def main(snaps, dist):
@@ -231,7 +233,7 @@ def main(snaps, dist):
     vs = snapshots(snaps)
     for lang, rel in (("en", "versions"), ("fa", "fa/versions")):
         os.makedirs(os.path.join(dist, rel), exist_ok=True)
-        open(os.path.join(dist, rel, "index.html"), "w", encoding="utf-8").write(render(lang, W, pgs, vs))
+        open(os.path.join(dist, rel, "index.html"), "w", encoding="utf-8").write(render(lang, W, pgs, vs, versions_history.panel(W, lang)))
     import versions_compare
     versions_compare.write(dist, W, CSS)
     data = {"versions": vs, "pages": pgs, "words": {k: W[k] for k in ("tags", "bar", "control", "title_prefix", "timeline")}}

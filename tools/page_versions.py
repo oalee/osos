@@ -86,7 +86,7 @@ def check(no_build):
             err("versions.yml: page %s has %d live entries (one is needed)" % (k, n))
     for k in {e["page"] for e in L.entries() if e.get("page") in pg} - set(lives):
         err("versions.yml: page %s has versions but no live entry" % k)
-    for need in ("tags", "bar", "control", "page", "dashboard", "ladder"):
+    for need in ("tags", "bar", "control", "page", "dashboard", "ladder", "compare", "history", "timeline"):
         if need not in W:
             err("versions-words.yml: %s is missing" % need)
     if not no_build:
