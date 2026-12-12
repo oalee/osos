@@ -87,6 +87,7 @@ body:has(.ob-foot) footer.bar .sitenav{display:none}
 #osos-bar .ob-vh{margin:0 0 6px;font-weight:700}
 #osos-bar .ob-vlist{list-style:none;margin:0;padding:0}
 #osos-bar .ob-vlist li>*{display:grid;grid-template-columns:1.2em 1fr;gap:0 6px;padding:8px 6px;border-radius:8px;color:var(--ob-text);text-decoration:none;min-height:44px;align-content:center}
+#osos-bar .ob-vlist li{display:flex;align-items:center;gap:4px}#osos-bar .ob-vlist li>:first-child{flex:1;min-width:0}#osos-bar .ob-vlist li>.ob-vcmp{display:block;flex:0 0 auto;grid-template-columns:none;padding:6px 10px;min-height:44px;line-height:32px;font-size:.85em;color:var(--ob-accent,#0b6e6e);text-decoration:underline}
 #osos-bar .ob-vlist a:hover{background:var(--ob-accent-bg)}
 #osos-bar .ob-vlist [aria-current]{background:var(--ob-accent-bg)}
 #osos-bar .ob-vt{font-weight:600}

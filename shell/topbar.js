@@ -129,7 +129,13 @@
           el('span', { 'class': 'ob-vt', text: (it.title[lg] || it.title.en) }), el('span', { 'class': 'ob-vtag', text: tags })];
         if (here) inner.push(el('span', { 'class': 'ob-vhere', text: vw('control.here') }));
         var node = u && !here ? el('a', { href: u }, inner) : el('span', here ? { 'aria-current': 'page' } : {}, inner);
-        ul.appendChild(el('li', {}, [node]));
+        var row = [node];
+        if (u && !here) {   /* Compare: this version against the one you are looking at (live on a live page) */
+          var qa = at.id === 'live' || (pg.items.filter(function (x) { return x.id === at.id; })[0] || {}).state === 'live' ? 'live' : at.id;
+          var qb = it.state === 'live' ? 'live' : it.id;
+          row.push(el('a', { 'class': 'ob-vcmp', href: pre + '/versions/compare/?page=' + encodeURIComponent(pg.key) + '&a=' + encodeURIComponent(qa) + '&b=' + encodeURIComponent(qb), text: vw('bar.compare') }));
+        }
+        ul.appendChild(el('li', {}, row));
       });
       versSheet.appendChild(ul);
       if (pg.items.length <= 1) versSheet.appendChild(el('p', { 'class': 'ob-vnone', text: vw('control.none') }));

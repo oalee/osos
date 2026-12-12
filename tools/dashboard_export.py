@@ -127,7 +127,9 @@ def render_item(it, kind, lang, W, versions):
         s += '<p class="m">%s</p>' % E(" ".join(meta))
     v = it.get("version")
     if v and v in versions:
-        s += '<p><a href="%s">%s</a></p>' % (E(versions[v]), E(L.tr(D["try"], lang)))
+        pg, vid = v.split("/", 1)
+        s += '<p><a href="%s">%s</a> · <a href="%s/versions/compare/?page=%s&amp;a=live&amp;b=%s">%s</a></p>' % (
+            E(versions[v]), E(L.tr(D["try"], lang)), "/fa" if lang == "fa" else "", E(pg), E(vid), E(L.tr(W["page"]["compare_live"], lang)))
     return s + "</li>"
 
 

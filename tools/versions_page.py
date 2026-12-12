@@ -128,6 +128,9 @@ def item_html(it, W, lang, here=None):
         acts.append('<a class="btn" href="%s">%s</a>' % (E(it["urls"][lang] or it["urls"]["en"]), E(L.tr(P["page_link"] if it["state"] == "live" else P["try"], lang))))
     elif it["state"] != "live":
         acts.append('<span class="off">%s</span>' % E(L.tr(P["not_stored"], lang)))
+    if it.get("urls") and it["state"] != "live" and it.get("page"):
+        pre = "/fa" if lang == "fa" else ""
+        acts.append('<a href="%s/versions/compare/?page=%s&amp;a=live&amp;b=%s">%s</a>' % (pre, E(it["page"]), E(it["id"]), E(L.tr(P["compare_live"], lang))))
     if it.get("decision_slug"):
         acts.append('<a href="/%s/dashboard/#%s">%s</a>' % (lang, E(it["decision_slug"]), E(L.tr(P["decision_link"], lang))))
     c = it.get("commits") or {}
@@ -152,6 +155,13 @@ def page_block(pg, W, lang):
     return s + "</section>"
 
 
+def scrub(message):
+    """a commit message without internal ids and paths"""
+    import re
+    s = re.sub(r"\b(?:[A-Z]{1,2}-\d{2,3}|V\d{1,2})\b[:,]?\s*", "", message)
+    return re.sub(r"(?:/home|/tmp|/srv)/\S+", "", s).strip()
+
+
 def whole_site(vs, W, lang):
     P = W["page"]
     rows = ""
@@ -162,7 +172,7 @@ def whole_site(vs, W, lang):
                if v["stored"] else '<div class="off">%s<code class="local" hidden>tools/build_version.sh %s</code></div>' % (E(L.tr(P["rebuild"], lang)), E(v["name"])))
         rows += '<li class="v%s" data-pub="%d"><div><span class="tag t-previous">%s</span> <b>%s</b>%s<br><span lang="en" dir="ltr">%s</span>%s</div>%s</li>\n' % (
             "" if pub else " every", int(pub), E(L.tr(W["tags"]["live" if i == 0 else "previous"], lang)), E(v["date"]),
-            " <em>%s</em>" % E(L.tr(P["latest"], lang)) if i == 0 else "", E(v["message"]), note, act)
+            " <em>%s</em>" % E(L.tr(P["latest"], lang)) if i == 0 else "", E(scrub(v["message"])), note, act)
     return ('<section class="pgblock" id="p-site" aria-labelledby="h-site"><h2 id="h-site">%s</h2><p>%s</p>'
             '<p><button class="chip" id="every" data-a="%s" data-b="%s">%s</button> <a class="btn" href="/%s/" id="today">%s</a></p><ul id="sitelist">\n%s</ul></section>') % (
         E(L.tr(P["whole_h"], lang)), E(L.tr(P["whole_intro"], lang)), E(L.tr(P["show_every"], lang)), E(L.tr(P["hide_every"], lang)),
@@ -222,7 +232,9 @@ def main(snaps, dist):
     for lang, rel in (("en", "versions"), ("fa", "fa/versions")):
         os.makedirs(os.path.join(dist, rel), exist_ok=True)
         open(os.path.join(dist, rel, "index.html"), "w", encoding="utf-8").write(render(lang, W, pgs, vs))
-    data = {"versions": vs, "pages": pgs, "words": {k: W[k] for k in ("tags", "bar", "control", "title_prefix")}}
+    import versions_compare
+    versions_compare.write(dist, W, CSS)
+    data = {"versions": vs, "pages": pgs, "words": {k: W[k] for k in ("tags", "bar", "control", "title_prefix", "timeline")}}
     json.dump(data, open(os.path.join(dist, "osos-versions.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)
     print("versions page: %d pages, %d whole-site versions (%d stored)" % (len(pgs), len(vs), sum(v["stored"] for v in vs)))
 
