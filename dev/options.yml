@@ -575,3 +575,385 @@
       prev:
         current: {option: none, by: al, at: '2026-12-11T21:14:08+01:00'}
         status: picked
+
+# ---- added 2026-12-12 by the AI coordinator for the author to decide (nothing below was decided by a person) ----
+- id: O-018
+  area: Content
+  title: 'Propaganda series: three plain-language scripts and the preview of part A'
+  title_fa: 'مجموعهٔ تبلیغات: سه فیلم‌نامهٔ ساده و پیش‌نمایش بخش الف'
+  goal: Decide whether the three scripts and the preview of part A go on to the voice and video stage.
+  goal_fa: تصمیم بگیرید که سه فیلم‌نامه و پیش‌نمایش بخش الف به مرحلهٔ صدا و ویدیو بروند یا نه.
+  status: exploring
+  date: '2026-12-12'
+  added_by: &id001
+    kind: ai
+    name: the AI coordinator
+    note: Added by the AI coordinator for the author to decide. Nothing here was decided by a person.
+  options:
+  - id: approve
+    name: Approve the proposal
+    name_fa: تأیید پیشنهاد
+    summary: Go on with the three scripts and part A as they are.
+    summary_fa: با سه فیلم‌نامه و بخش الف همین‌گونه ادامه دهید.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+  - id: keep
+    name: Keep things as they are
+    name_fa: بدون تغییر ماندن
+    summary: Hold the series and change the scripts first.
+    summary_fa: مجموعه متوقف شود و ابتدا فیلم‌نامه‌ها تغییر کنند.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+  - id: later
+    name: Not yet
+    name_fa: هنوز نه
+    summary: Not yet. Leave it open.
+    summary_fa: هنوز نه. باز بماند.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+- id: O-019
+  area: Content
+  title: 'Farsi voice: the audition of 12 December, beside the current pick'
+  title_fa: 'صدای فارسی: آزمون صدای ۱۲ دسامبر در کنار گزینهٔ فعلی'
+  goal: Choose the Farsi voice for the videos now that more voices were heard.
+  goal_fa: اکنون که صدای بیشتری شنیده شد، صدای فارسی ویدیوها را انتخاب کنید.
+  status: exploring
+  date: '2026-12-12'
+  added_by: *id001
+  options:
+  - id: approve
+    name: Approve the proposal
+    name_fa: تأیید پیشنهاد
+    summary: Switch to a voice from the audition, after listening to it.
+    summary_fa: پس از شنیدن، به یکی از صداهای آزمون تغییر دهید.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+  - id: keep
+    name: Keep things as they are
+    name_fa: بدون تغییر ماندن
+    summary: Keep the current pick.
+    summary_fa: گزینهٔ فعلی بماند.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+  - id: later
+    name: Not yet
+    name_fa: هنوز نه
+    summary: Not yet. Leave it open.
+    summary_fa: هنوز نه. باز بماند.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+- id: O-020
+  area: Content
+  title: Causal words in the thesis
+  title_fa: واژه‌های علّی در پایان‌نامه
+  goal: Ten sentences say or imply a cause the data cannot show; the proposal changes the wording.
+  goal_fa: ده جمله علتی را بیان یا القا می‌کنند که داده‌ها نمی‌توانند نشان دهند؛ پیشنهاد، واژه‌ها را تغییر می‌دهد.
+  status: exploring
+  date: '2026-12-12'
+  added_by: *id001
+  options:
+  - id: approve
+    name: Approve the proposal
+    name_fa: تأیید پیشنهاد
+    summary: Change the ten sentences as proposed.
+    summary_fa: ده جمله را طبق پیشنهاد تغییر دهید.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+  - id: keep
+    name: Keep things as they are
+    name_fa: بدون تغییر ماندن
+    summary: Leave the sentences as written.
+    summary_fa: جمله‌ها همان‌طور که نوشته شده‌اند بمانند.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+  - id: later
+    name: Not yet
+    name_fa: هنوز نه
+    summary: Not yet. Leave it open.
+    summary_fa: هنوز نه. باز بماند.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+  publish: title-only
+- id: O-021
+  area: Content
+  title: 'Principles: wrong and weak assignments, and the vision''s title'
+  title_fa: 'اصول: انتساب‌های نادرست و ضعیف، و عنوان چشم‌انداز'
+  goal: Some records are filed under the wrong principle, some weakly, and the vision's title does not match its sentence.
+  goal_fa: برخی رکوردها زیر اصل نادرست یا ضعیف ثبت شده‌اند و عنوان چشم‌انداز با جمله‌اش نمی‌خواند.
+  status: exploring
+  date: '2026-12-12'
+  added_by: *id001
+  options:
+  - id: approve
+    name: Approve the proposal
+    name_fa: تأیید پیشنهاد
+    summary: Fix the assignments, merge two principles and retitle the vision as proposed.
+    summary_fa: انتساب‌ها اصلاح، دو اصل ادغام و عنوان چشم‌انداز طبق پیشنهاد عوض شود.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+  - id: keep
+    name: Keep things as they are
+    name_fa: بدون تغییر ماندن
+    summary: Keep the principles and the title as they are.
+    summary_fa: اصول و عنوان بدون تغییر بمانند.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+  - id: later
+    name: Not yet
+    name_fa: هنوز نه
+    summary: Not yet. Leave it open.
+    summary_fa: هنوز نه. باز بماند.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+- id: O-022
+  area: Content
+  title: 'Appendix D of the paper: how the quoted posts are handled'
+  title_fa: 'پیوست د مقاله: برخورد با پست‌های نقل‌شده'
+  goal: The appendix quotes posts in full. Replace them with a paraphrase, remove them, or use a composite.
+  goal_fa: پیوست پست‌ها را کامل نقل می‌کند. آن‌ها را با بازنویسی جایگزین کنید، حذف کنید یا از ترکیبی استفاده کنید.
+  status: exploring
+  date: '2026-12-12'
+  added_by: *id001
+  options:
+  - id: approve
+    name: Approve the proposal
+    name_fa: تأیید پیشنهاد
+    summary: Replace the quotes with a paraphrase.
+    summary_fa: نقل‌قول‌ها با بازنویسی جایگزین شوند.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+  - id: keep
+    name: Keep things as they are
+    name_fa: بدون تغییر ماندن
+    summary: Keep the quotes as they are.
+    summary_fa: نقل‌قول‌ها بمانند.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+  - id: later
+    name: Not yet
+    name_fa: هنوز نه
+    summary: Not yet. Leave it open.
+    summary_fa: هنوز نه. باز بماند.
+    pros: []
+    cons: []
+    state: ready
+    url: null
+    screenshot: null
+  publish: title-only
+- id: O-023
+  area: Answers of 2026-12-12
+  title: Small groups in published numbers of the study
+  title_fa: گروه‌های کوچک در عددهای منتشرشدهٔ مطالعه
+  goal: No published number rests on fewer than 10 accounts; counts are rounded to the nearest 5.
+  goal_fa: هیچ عدد منتشرشده‌ای بر کمتر از ۱۰ حساب تکیه نمی‌کند؛ شمارش‌ها به نزدیک‌ترین ۵ گرد می‌شوند.
+  status: exploring
+  date: '2026-12-12'
+  applied_default: true
+  added_by: *id001
+  current:
+    option: applied
+    by: claude-opus-5-5
+    at: '2026-12-12T20:23:00+01:00'
+  options:
+  - id: applied
+    name: As applied by the AI
+    name_fa: همان‌طور که هوش مصنوعی اعمال کرد
+    summary: The study page drops counts below the minimum group size and rounds the rest to 5.
+    summary_fa: صفحهٔ مطالعه شمارش‌های کمتر از حداقل گروه را حذف و بقیه را به ۵ گرد می‌کند.
+    pros: []
+    cons: []
+    state: picked
+    url: null
+    screenshot: null
+  - id: other
+    name: Change it
+    name_fa: تغییر دادن
+    summary: Overrule the default; the work is changed to match.
+    summary_fa: پیش‌فرض رد شود؛ کار مطابق آن تغییر می‌کند.
+    pros: []
+    cons: []
+    state: idea
+    url: null
+    screenshot: null
+- id: O-024
+  area: Answers of 2026-12-12
+  title: The Farsi term for open source
+  title_fa: معادل فارسی «open source»
+  goal: Use one Farsi term across the site.
+  goal_fa: یک معادل فارسی در سراسر سایت به کار رود.
+  status: exploring
+  date: '2026-12-12'
+  applied_default: true
+  added_by: *id001
+  current:
+    option: applied
+    by: claude-opus-5-5
+    at: '2026-12-12T20:23:00+01:00'
+  options:
+  - id: applied
+    name: As applied by the AI
+    name_fa: همان‌طور که هوش مصنوعی اعمال کرد
+    summary: The Farsi site text uses «متن‌باز» everywhere, explained once in plain words.
+    summary_fa: متن فارسی سایت در همه‌جا «متن‌باز» را به کار می‌برد و یک بار به زبان ساده توضیح می‌دهد.
+    pros: []
+    cons: []
+    state: picked
+    url: null
+    screenshot: null
+  - id: other
+    name: Change it
+    name_fa: تغییر دادن
+    summary: Overrule the default; the work is changed to match.
+    summary_fa: پیش‌فرض رد شود؛ کار مطابق آن تغییر می‌کند.
+    pros: []
+    cons: []
+    state: idea
+    url: null
+    screenshot: null
+- id: O-025
+  area: Answers of 2026-12-12
+  title: The Science area of the idea picture
+  title_fa: حوزهٔ علم در تصویر ایده‌ها
+  goal: Where the Science area sits among the five schools.
+  goal_fa: جایگاه حوزهٔ علم در میان پنج مکتب.
+  status: exploring
+  date: '2026-12-12'
+  applied_default: true
+  added_by: *id001
+  current:
+    option: applied
+    by: claude-opus-5-5
+    at: '2026-12-12T20:23:00+01:00'
+  options:
+  - id: applied
+    name: As applied by the AI
+    name_fa: همان‌طور که هوش مصنوعی اعمال کرد
+    summary: Science is cross-cutting and sits in the middle of the picture; the area is renamed and economics moved under funding.
+    summary_fa: علم فراگیر است و در مرکز تصویر قرار می‌گیرد؛ نام حوزه تغییر کرده و اقتصاد زیر تأمین مالی رفته است.
+    pros: []
+    cons: []
+    state: picked
+    url: null
+    screenshot: null
+  - id: other
+    name: Change it
+    name_fa: تغییر دادن
+    summary: Overrule the default; the work is changed to match.
+    summary_fa: پیش‌فرض رد شود؛ کار مطابق آن تغییر می‌کند.
+    pros: []
+    cons: []
+    state: idea
+    url: null
+    screenshot: null
+- id: O-026
+  area: Answers of 2026-12-12
+  title: A history list in the Explorer, not a timeline
+  title_fa: فهرست تاریخچه در اکسپلورر، نه خط زمان
+  goal: How the history of a note is shown.
+  goal_fa: تاریخچهٔ یک یادداشت چگونه نمایش داده شود.
+  status: exploring
+  date: '2026-12-12'
+  applied_default: true
+  added_by: *id001
+  current:
+    option: applied
+    by: claude-opus-5-5
+    at: '2026-12-12T20:23:00+01:00'
+  options:
+  - id: applied
+    name: As applied by the AI
+    name_fa: همان‌طور که هوش مصنوعی اعمال کرد
+    summary: A dated history list, newest first, five shown, instead of the old map timeline.
+    summary_fa: فهرست تاریخ‌دار تاریخچه، تازه‌ترین نخست، پنج مورد، به‌جای خط زمان قدیمی نقشه.
+    pros: []
+    cons: []
+    state: picked
+    url: null
+    screenshot: null
+  - id: other
+    name: Change it
+    name_fa: تغییر دادن
+    summary: Overrule the default; the work is changed to match.
+    summary_fa: پیش‌فرض رد شود؛ کار مطابق آن تغییر می‌کند.
+    pros: []
+    cons: []
+    state: idea
+    url: null
+    screenshot: null
+- id: O-027
+  area: Answers of 2026-12-12
+  title: Explore its connections on project pages
+  title_fa: کاوش پیوندهای آن در صفحه‌های پروژه
+  goal: How a static project page reaches the workspace.
+  goal_fa: صفحهٔ ایستای پروژه چگونه به فضای کار می‌رسد.
+  status: exploring
+  date: '2026-12-12'
+  applied_default: true
+  added_by: *id001
+  current:
+    option: applied
+    by: claude-opus-5-5
+    at: '2026-12-12T20:23:00+01:00'
+  options:
+  - id: applied
+    name: As applied by the AI
+    name_fa: همان‌طور که هوش مصنوعی اعمال کرد
+    summary: Static project pages carry an Explore its connections link.
+    summary_fa: صفحه‌های ایستای پروژه پیوند «کاوش پیوندهای آن» را دارند.
+    pros: []
+    cons: []
+    state: picked
+    url: null
+    screenshot: null
+  - id: other
+    name: Change it
+    name_fa: تغییر دادن
+    summary: Overrule the default; the work is changed to match.
+    summary_fa: پیش‌فرض رد شود؛ کار مطابق آن تغییر می‌کند.
+    pros: []
+    cons: []
+    state: idea
+    url: null
+    screenshot: null

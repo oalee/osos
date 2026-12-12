@@ -1,0 +1,58 @@
+# The versions of the main pages that are written by hand: the live one, previous ones worth naming, and experiments (docs/DESIGN-2026-12-12-VERSIONS.md
+# sections 1 and 7). Releases that nobody named are added by the freezer (site/_build/pages/<page>/releases.json) and listed as "Previous".
+# AI draft, not reviewed by a person. Farsi words: AI draft, not reviewed by a native speaker.
+# page      key in site/pages.yml          id    with page the address /v/<page>/<id>/  (live: the normal address)
+# kind      release | experiment           state live, previous | open, awaiting, approved, rejected
+# stored    false when the version is not kept on disk (it can be rebuilt from Git); default true for anything but live
+# decided   {by, date, reason {en, fa}}   copied from the dashboard item (`decision`) when there is one; the item's id is never printed
+# commits   {from, tip, merged, ended}     for the links to Git
+# dashboard_live: false keeps /en/dashboard/ and /fa/dashboard/ out of a release (tools/promote_staging.sh) until the coordinator has read the list of printed
+# fields (python3 tools/dashboard_export.py --fields) and the author has seen the page. Set it to true to publish the read-only view.
+dashboard_live: false
+versions:
+  - page: landing
+    id: live
+    kind: release
+    state: live
+    title: {en: The picture of open science, fa: تصویر علم باز}
+    what: {en: "Open science in the middle, its six named parts around it, the vision above and the video beside it.", fa: "علم باز در مرکز، شش بخش نام‌دار آن پیرامونش، چشم‌انداز بالای آن و ویدیو در کنار آن."}
+    changed: {en: "This is what everyone gets at the normal address.", fa: "این همان چیزی است که همه در نشانی معمول می‌بینند."}
+    date: 2026-12-12
+    by: {kind: ai, name: claude-opus-5-5}
+    commits: {tip: 430c9db}
+
+  - page: landing
+    id: 2026-12-12-84521c1
+    kind: release
+    state: previous
+    title: {en: The landing before the picture, fa: صفحهٔ آغازین پیش از تصویر}
+    what: {en: "The home page as published on 12 December, before the picture: the vision, why it is needed, what open science asks, the ideas by area and how to join.", fa: "صفحهٔ آغازین چنان که ۱۲ دسامبر، پیش از آن تصویر، منتشر شد: چشم‌انداز، دلیل نیاز، آنچه علم باز می‌خواهد، ایده‌ها بر پایهٔ حوزه و راه پیوستن."}
+    changed: {en: "Five text blocks one after the other. The live page replaces them with one picture of open science and its parts.", fa: "پنج بلوک متنی پشت سر هم. صفحهٔ زنده آن‌ها را با یک تصویر از علم باز و بخش‌هایش جایگزین می‌کند."}
+    date: 2026-12-12
+    by: {kind: ai, name: claude-sonnet-5-5}
+    commits: {tip: 83ee491}
+
+  - page: landing
+    id: five-blocks
+    kind: experiment
+    state: rejected
+    title: {en: The landing page in five blocks, fa: صفحهٔ آغازین در پنج بلوک}
+    what: {en: "A home page of five blocks: the vision, why, how, the ideas as a hub picture, and how to join.", fa: "یک صفحهٔ آغازین با پنج بلوک: چشم‌انداز، چرایی، چگونگی، ایده‌ها به‌شکل تصویر مرکزی و راه پیوستن."}
+    changed: {en: "The four lists leave the page; the vision and the areas are read from the records when it is built.", fa: "چهار فهرست از صفحه حذف می‌شوند؛ چشم‌انداز و حوزه‌ها هنگام ساخت از رکوردها خوانده می‌شوند."}
+    date: 2026-12-12
+    by: {kind: ai, name: claude-sonnet-5-5}
+    decided: {by: the author, date: 2026-12-12, reason: {en: "The previous version was better.", fa: "نسخهٔ قبلی بهتر بود."}}
+    commits: {from: 5798567, tip: ac4696e, ended: 83ee491}
+
+  - page: landing
+    id: v3-previews
+    kind: experiment
+    state: rejected
+    stored: false
+    title: {en: "Landing previews B and C: Closed and Open, and the video part by part", fa: "پیش‌نمایش‌های B و C صفحهٔ آغازین: بسته و باز، و ویدیو بخش‌به‌بخش"}
+    what: {en: "Two of three preview variants of the home page, built next to the picture of open science.", fa: "دو پیش‌نمایش از سه پیش‌نمایش صفحهٔ آغازین، ساخته‌شده در کنار تصویر علم باز."}
+    changed: {en: "B shows closed and open science side by side; C walks through the video part by part.", fa: "B علم بسته و علم باز را کنار هم نشان می‌دهد؛ C ویدیو را بخش‌به‌بخش مرور می‌کند."}
+    date: 2026-12-12
+    by: {kind: ai, name: claude-sonnet-5-5}
+    decided: {by: the author, date: 2026-12-12, reason: {en: "The picture (A) was chosen.", fa: "تصویر (A) انتخاب شد."}}
+    commits: {tip: 4156b64}

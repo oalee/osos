@@ -32,8 +32,13 @@ if grep -qE '^ideas_live: *true' "$ROOT/site/chipin.yml" 2>/dev/null; then pytho
 # the page-based tree (/en/tree/) is not the tree UX (the author, 2026-12-11): those pages stay off live; the data (api/tree.json) feeds the Explorer Knowledge view
 if ! grep -qE '^live: *true' "$ROOT/site/projects/knowledge-tree-education-open-science/tree.yml" 2>/dev/null; then rm -rf "$REL/html/en/tree"; fi
 
+# the read-only view of the dashboard (/en/dashboard/, /fa/dashboard/) goes live only when site/versions.yml says dashboard_live: true
+if ! grep -qE '^dashboard_live: *true' "$ROOT/site/versions.yml" 2>/dev/null; then rm -rf "$REL/html/en/dashboard" "$REL/html/fa/dashboard"; fi
+
 # snapshot of exactly what goes live (+ version bar, /versions/ page and osos-versions.json inside the release)
 "$ROOT/tools/snapshot.sh" "$REL/html"
+# per-page versions (site/_build/pages): store each main page whose own files changed since its newest stored version. A failure never stops a publish.
+python3 "$ROOT/tools/page_versions.py" freeze --from "$REL/html" || echo "promote: page freeze failed (not fatal; run tools/page_versions.py freeze by hand)" >&2
 
 # flip
 if [ ! -L "$B/live" ]; then ln -sfn "releases/$NAME" "$B/live"; else ln -sfn "releases/$NAME" "$B/live.tmp"; mv -T "$B/live.tmp" "$B/live"; fi

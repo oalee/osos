@@ -179,6 +179,7 @@ python3 "$ROOT/tools/inject_topbar.py" "$DIST"
 # 6. version bar and the /versions/ page in staging (so the preview looks like live); the snapshot itself is taken by
 #    tools/promote_staging.sh from what goes live
 SNAP_PREVIEW=1 "$ROOT/tools/snapshot.sh" "$DIST"
+python3 "$ROOT/tools/dashboard_export.py" "$DIST" || echo "WARNING: dashboard export failed (non-fatal)"   # read-only view of what waits for the steward (V5); live only with dashboard_live in site/versions.yml
 
 # 7. a failed hook means a broken staging: say so, write no marker, exit 1 (publish.sh stops here)
 if [ -n "$HOOK_FAILS" ]; then

@@ -1,0 +1,34 @@
+# Caddy rules for page versions (docs/DESIGN-2026-12-12-VERSIONS.md section 2, ticket V2). NOT applied: the coordinator merges this
+# into deploy/site.Caddyfile and reloads the site container. Three changes, all inside  http://:{$SITE_PORT:8091} { ... }.
+#
+# 1. Next to the other matchers (above "@mcp"), add the matcher for stored page versions:
+#
+#	@pagev path /v /v/*
+#
+# 2. Add these two paths to the existing @always matcher, so the Versions page and the dashboard export always come from the current
+#    build, also while a whole-site version is chosen by cookie (the whole line replaces the old one):
+#
+#	@always path /versions /versions/* /fa/versions /fa/versions/* /en/dashboard /en/dashboard/* /fa/dashboard /fa/dashboard/* /osos-version-bar.js /osos-versions.json
+#
+# 3. Add this block BEFORE "handle @ver" (a handle that comes first wins, and /v/... must not be read from a snapshot). It serves
+#    site/_build/pages/<page>/<version>/ at /v/<page>/<version>/ and tells search engines not to index it:
+#
+	handle @pagev {
+		header X-Robots-Tag "noindex"
+		root * /srv/_build/pages
+		uri strip_prefix /v
+		file_server
+	}
+#
+# 4. Whole-site versions served by cookie keep the live address, so they get the same header. Replace the existing "handle @ver" block by:
+#
+	handle @ver {
+		header X-Robots-Tag "noindex"
+		root * /srv/_build/snapshots/{http.regexp.ver.1}
+		file_server
+	}
+#
+# /srv/_build is the whole site/_build folder (read-only), so /srv/_build/pages needs no new mount. The folder is written by
+# tools/page_versions.py freeze (called by tools/promote_staging.sh) and is not part of a release, so a publish never copies it.
+# Test after the reload:  curl -sI http://127.0.0.1:8091/v/landing/five-blocks/en/ | grep -i -e '^HTTP' -e robots
+# (expect 200 and X-Robots-Tag: noindex), and open /versions/ and /fa/versions/.

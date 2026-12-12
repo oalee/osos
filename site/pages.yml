@@ -1,0 +1,66 @@
+# The main pages of the platform, the unit of a version (docs/DESIGN-2026-12-12-VERSIONS.md section 2). AI draft, not reviewed by a person.
+# key       the name used by site/versions.yml, the address /v/<key>/<version>/ and the topbar control
+# order     the order on the Versions page (the topbar's doors first, then the rest; the whole site last)
+# kind      page = static pages that can be stored as they are; app = needs a script bundle and data, offered as whole-site versions only until V8
+# title     the name of the page in each language (these are words: they are read from here, never written in code)
+# addresses the live addresses, one list per language. A "#..." part is the app's route and does not change the file.
+# own       files that belong to the page alone (paths under the built site folder). They are stored in each version and their addresses
+#           rewritten to the copy. Everything else (top bar, version bar, shared styles and scripts, videos) stays live, on purpose.
+# project   the slug of the page's project record in site/map/graph.yml: its status is the page's ladder (Proposed, Under way, Decided, Built); the
+#           page's versions are that project's history. Only the landing has one in this slice; Knowledge, Projects and People are to follow (V7).
+# lang_root the folder of each language inside a stored version: /v/<key>/<version>/<lang>/
+pages:
+  - key: landing
+    order: 1
+    project: landing-page
+    kind: page
+    title: {en: Landing page, fa: صفحهٔ آغازین}
+    addresses: {en: ["/en/"], fa: ["/fa/"]}
+    own:
+      - en/index.html
+      - fa/index.html
+      - en/_app/landing-v3.css
+      - en/_app/landing-v3.js
+      - en/_app/landing.css
+  - key: people
+    order: 2
+    kind: app
+    title: {en: People, fa: افراد}
+    addresses: {en: ["/explore/#/people"], fa: []}
+    own: []
+  - key: platform
+    order: 3
+    kind: app
+    title: {en: Platform, fa: پلتفرم}
+    addresses: {en: ["/explore/#/osos"], fa: []}
+    own: []
+  - key: projects
+    order: 4
+    kind: page
+    title: {en: Projects, fa: پروژه‌ها}
+    addresses: {en: ["/en/projects/"], fa: ["/fa/projects/"]}
+    own: []
+  - key: knowledge
+    order: 5
+    kind: app
+    title: {en: Knowledge, fa: دانش}
+    addresses: {en: ["/explore/#/knowledge"], fa: []}
+    own: []
+  - key: ideas
+    order: 6
+    kind: app
+    title: {en: Ideas, fa: ایده‌ها}
+    addresses: {en: ["/explore/#/ideas"], fa: []}
+    own: []
+  - key: video
+    order: 7
+    kind: page
+    title: {en: Video pages, fa: صفحه‌های ویدیو}
+    addresses: {en: ["/en/video/"], fa: []}
+    own: []
+  - key: site
+    order: 99
+    kind: whole
+    title: {en: Whole site, fa: کل سایت}
+    addresses: {en: ["/en/"], fa: ["/fa/"]}
+    own: []

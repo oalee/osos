@@ -26,7 +26,7 @@
     };
   }
   /* Words of the bar on the Farsi pages. AI draft (claude-sonnet-5-5), not reviewed by a native speaker. */
-  var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', doors: 'بخش‌های اوسوس', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت' };
+  var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', doors: 'بخش‌های اوسوس', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت', versions: 'نسخه‌ها' };
   /* All parts of OSOS: the one list (the landing no longer repeats it). */
   var PARTS = [
     ['Basics', 'Science, open science, open source, in four short pages', '/en/what-is-science/'],
@@ -85,8 +85,73 @@
   var doorNav = el('nav', { 'class': 'ob-doors', 'aria-label': W('doors', 'Sections of OSOS') }, topDoors);
   var dock = el('nav', { 'class': 'ob-dock', id: 'ob-dock', 'aria-label': W('doors', 'Sections of OSOS') },
     dockDoors.slice(0, 2).concat(addDock ? [addDock] : [], dockDoors.slice(2)));
+  /* Versions (docs/DESIGN-2026-12-12-VERSIONS.md section 3): the versions of THIS page, read from /osos-versions.json when the control is
+     opened. Without JavaScript it is a plain link to the Versions page. The words come from the data (site/versions-words.yml). */
+  var versBtn = el('a', { 'class': 'ob-btn ob-vers', id: 'ob-vers', href: (ROOT === '/fa' ? '/fa' : '') + '/versions/', 'aria-expanded': 'false', 'aria-controls': 'ob-versheet' },
+    [el('span', { 'class': 'ob-ic', 'aria-hidden': 'true', text: '\u29D6' }), el('span', { 'class': 'ob-tx', text: W('versions', 'Versions') })]);
+  var versSheet = el('div', { id: 'ob-versheet', 'class': 'ob-versheet', role: 'region', 'aria-label': W('versions', 'Versions'), hidden: 'hidden' });
+  var versData = null;
+  function vw(path, fill) {   /* a word of the versions data, in this page's language */
+    var n = versData && versData.words, k = path.split('.');
+    for (var i = 0; n && i < k.length; i++) n = n[k[i]];
+    var t = (n && (n[ROOT.slice(1)] || n.en)) || '';
+    for (var f in (fill || {})) t = t.replace('{' + f + '}', fill[f]);
+    return t;
+  }
+  function versPage() {   /* which page of site/pages.yml this address is, and which of its versions this is */
+    var m = location.pathname.match(/^\/v\/([^/]+)\/([^/]+)\//), best = null, bl = -1;
+    if (m) return { key: m[1], id: m[2] };
+    var lp = location.pathname.slice(-1) === '/' || /\.\w+$/.test(location.pathname) ? location.pathname : location.pathname + '/';
+    (versData.pages || []).forEach(function (p) {
+      ['en', 'fa'].forEach(function (lg) {
+        (p.addresses[lg] || []).forEach(function (a) {
+          var h = a.indexOf('#'), path = h < 0 ? a : a.slice(0, h), hash = h < 0 ? '' : a.slice(h);
+          if (path === lp && (!hash || location.hash.indexOf(hash) === 0) && a.length > bl && p.kind !== 'whole') { best = p.key; bl = a.length; }
+        });
+      });
+    });
+    return best ? { key: best, id: 'live' } : null;
+  }
+  function drawVers() {
+    versSheet.textContent = '';
+    var at = versPage(), pg = at && (versData.pages || []).filter(function (p) { return p.key === at.key; })[0];
+    var lg = ROOT.slice(1), pre = lg === 'fa' ? '/fa' : '';
+    var close = el('button', { 'class': 'ob-vclose', type: 'button', text: vw('control.close') });
+    close.onclick = function () { closeVers(true); };
+    versSheet.appendChild(close);
+    if (pg) {
+      versSheet.appendChild(el('p', { 'class': 'ob-vh', text: vw('control.of_page', { x: pg.title[lg] || pg.title.en }) }));
+      var ul = el('ul', { 'class': 'ob-vlist' });
+      pg.items.forEach(function (it) {
+        var here = it.id === at.id, u = it.urls && (it.urls[lg] || it.urls.en);
+        var tags = it.tags.map(function (t) { return vw('tags.' + t); }).join(' \u00B7 ');
+        var inner = [el('span', { 'class': 'ob-vdot', 'aria-hidden': 'true', text: here ? '\u25CF' : '\u25CB' }),
+          el('span', { 'class': 'ob-vt', text: (it.title[lg] || it.title.en) }), el('span', { 'class': 'ob-vtag', text: tags })];
+        if (here) inner.push(el('span', { 'class': 'ob-vhere', text: vw('control.here') }));
+        var node = u && !here ? el('a', { href: u }, inner) : el('span', here ? { 'aria-current': 'page' } : {}, inner);
+        ul.appendChild(el('li', {}, [node]));
+      });
+      versSheet.appendChild(ul);
+      if (pg.items.length <= 1) versSheet.appendChild(el('p', { 'class': 'ob-vnone', text: vw('control.none') }));
+    }
+    versSheet.appendChild(el('p', { 'class': 'ob-vlinks' }, [
+      el('a', { href: pre + '/versions/#p-site', text: vw('control.whole_site') }), el('a', { href: pre + '/versions/', text: vw('control.all') + ' \u2192' })]));
+  }
+  function closeVers(back) { versSheet.hidden = true; versBtn.setAttribute('aria-expanded', 'false'); if (back) versBtn.focus(); }
+  versBtn.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    if (!versSheet.hidden) { closeVers(); return; }
+    versSheet.hidden = false; versBtn.setAttribute('aria-expanded', 'true');
+    if (versData) { drawVers(); return; }
+    versSheet.textContent = '\u2026';
+    fetch('/osos-versions.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { versData = d; drawVers(); },
+      function () { location.href = versBtn.getAttribute('href'); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !versSheet.hidden) closeVers(true); });
+  document.addEventListener('click', function (e) { if (!versSheet.hidden && !versSheet.contains(e.target) && !versBtn.contains(e.target)) closeVers(); });
   var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand, doorNav, searchBtn,
-    el('div', { 'class': 'ob-search', role: 'search' }, [input, results])].concat(addTop ? [addTop] : [], langBtn ? [langBtn] : [], [themeBtn]));
+    el('div', { 'class': 'ob-search', role: 'search' }, [input, results])].concat(addTop ? [addTop] : [], [versBtn], langBtn ? [langBtn] : [], [themeBtn, versSheet]));
   mark();
   /* the foot of every page: the other parts of the site and the Explorer's Status page */
   var foot = el('footer', { 'class': 'ob-foot', 'aria-label': W('parts', 'All parts') });
