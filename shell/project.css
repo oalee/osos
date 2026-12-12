@@ -228,3 +228,35 @@ html[dir=rtl] .study .sdet{text-align:start}
 .notset{color:var(--pc-warn);font-style:italic}
 .rref{font-size:.8rem;margin-inline-start:6px}
 .drow .schip{font-size:.72rem;min-height:20px;margin-inline-start:4px}
+
+/* pipeline, runs, shelf (P9). 375: vertical list joined by a line. 900 and up: one row inside the section, scrolling sideways there only. */
+.mline{margin:0 0 10px;font-size:.92rem;color:var(--pc-muted)}
+.pipe{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.step{position:relative}
+.snum{position:absolute;inset-inline-end:12px;top:10px;font-size:.8rem;color:var(--pc-muted);font-variant-numeric:tabular-nums}
+.pipe .step .pc-t{padding-inline-end:22px}
+.squote{margin:2px 0;padding:6px 10px;border-inline-start:3px solid var(--pc-border);font-size:.9rem;line-height:1.4;color:var(--pc-text)}
+.squote footer{margin-top:4px;font-size:.8rem;color:var(--pc-muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rev-changing{color:var(--pc-warn);font-weight:650}
+.plan{margin:0;padding-inline-start:0;list-style:none;font-size:.85rem;color:var(--pc-muted)}
+.plan li{margin:3px 0}.pnum{display:inline-block;min-width:1.3em;font-weight:650;color:var(--pc-text)}
+.prod{margin:0;padding:0;list-style:none;font-size:.85rem;display:flex;flex-direction:column;gap:4px}
+.prod .schip{font-size:.72rem;min-height:20px;margin-inline-start:4px}
+.rel-private{border-color:var(--pc-warn);color:var(--pc-warn)}
+.rel-public,.rel-public_totals{border-color:var(--pc-accent)}
+@media (min-width:900px){
+ .pipe{flex-direction:row;overflow-x:auto;align-items:stretch;padding-bottom:10px;scroll-snap-type:x proximity}
+ .pipe .step{flex:0 0 250px;scroll-snap-align:start}
+}
+.sub{font-size:1.02rem;margin:16px 0 6px}
+.runlist,.shelfgrid,.repro{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.shelfgrid{grid-template-columns:1fr}
+@media (min-width:600px){.shelfgrid{grid-template-columns:1fr 1fr}.repro{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.shelfgrid{grid-template-columns:repeat(3,1fr)}}
+.shelf b{font-size:1rem}.shelf span{font-size:.85rem}
+.norec{margin:0}
+.rdl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0 0;font-size:.85rem}.rdl dt{color:var(--pc-muted)}.rdl dd{margin:0}
+.repro li{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--pc-border);border-radius:14px;background:var(--pc-surface)}
+.repro .unlit{color:var(--pc-muted);border-style:dashed}
+.repro .lit{border-color:var(--pc-accent);background:var(--pc-soft)}
+.repro span{font-size:.85rem}.rstate{font-weight:650}

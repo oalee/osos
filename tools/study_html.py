@@ -175,6 +175,62 @@ def dataset(s, ctx):
     return section("dataset", "The dataset", body, lead=E(lead))
 
 
+# ---- method: the pipeline (4.5) and runs and what is saved (4.6) ------------------------------------------------------------------
+
+def pipeline(s, ctx):
+    m = s["method"]
+    total, done = S.planned_counts(s)
+    vs = m["versions"]
+    nxt = next((v for v in vs[1:] if v["state"] == "in_preparation"), None)
+    line = f'Method: {E(version_label(s, vs[0]["id"]))}'
+    if nxt:
+        line += f' \u00b7 {E(nxt["title"])} (version {E(nxt["id"][1:])}) in preparation: {total} planned changes, {done} done'
+    if ctx.get("src"):
+        line += f' \u00b7 <a href="{E(ctx["src"])}/src/branch/main/study/CHANGELOG.md">Change log</a>'
+    changes = {c["n"]: c for c in m["planned_changes"]}
+    cards = []
+    for i, st in enumerate(m["steps"], 1):
+        _, rkey, rwords = S.step_status(st, s)
+        q = st["quote"]
+        planned = "".join(f'<li><span class="pnum">{n}</span> {E(changes[n]["text"])}'
+                          + (' <b>(done)</b>' if changes[n].get("state") == "done" else "") + "</li>" for n in st.get("planned") or [])
+        code = (f'<code>{E(st["code"])}</code>' if st.get("code") else "not published yet")
+        prod = "".join(f'<li>{E(x["what"])} {chip(RELEASE_WORDS[x["release"]], "rel-" + x["release"])}</li>' for x in st["produces"])
+        qlink = f'/en/{E(q["from"])}/#{E(q["anchor"])}'
+        cards.append(
+            f'<li class="pcard step" id="s-{E(st["id"])}"><span class="snum">{i}</span><h3 class="pc-t">{E(st["title"])}</h3>'
+            f'<p class="pc-meta sdetail">{E(st["technical"])}</p>'
+            f'<blockquote class="squote">\u201c{E(q["text"])}\u201d<footer><a href="{qlink}">From the method page \u203a</a> {whose_chip(st)}</footer></blockquote>'
+            f'<p class="pc-meta"><b>In the thesis:</b> done in 2023</p>'
+            f'<p class="pc-meta"><b>In the revision:</b> <span class="rev rev-{rkey}">{E(rwords)}</span></p>'
+            + (f'<ul class="plan">{planned}</ul>' if planned else "")
+            + f'<p class="pc-meta"><b>Code:</b> {code}</p><ul class="prod">{prod}</ul></li>')
+    return section("method", "Method", f'<p class="mline">{line}</p><ol class="pipe">{"".join(cards)}</ol>',
+                   lead=E("The step names, the grouping into eight steps and which planned change touches which step are a draft by an AI. The author has not checked them."))
+
+
+def runs(s, ctx):
+    cards = []
+    for rid, r in sorted(s["runs"].items(), key=lambda kv: str(kv[1].get("date")), reverse=True):
+        rows = [("Method", version_label(s, r["method"])),
+                ("Steps", ", ".join(next((x["title"] for x in s["method"]["steps"] if x["id"] == sid), sid) for sid in r.get("steps") or [])),
+                ("Code", r.get("code") or "not recorded"), ("Environment", r.get("environment") or "not recorded"),
+                ("Produced", ", ".join(o.get("path") or "a private output" for o in r.get("outputs") or []) or "nothing recorded"),
+                ("Run by", r.get("ran_by") or "not recorded")]
+        kept = "" if r.get("record_kept") else f'<p class="norec"><b>No run record was kept.</b> {E((r.get("notes") or "").replace("No run record was kept. ", ""))}</p>'
+        cards.append(f'<li class="pcard run"><h3 class="pc-t">{E(r.get("title") or rid)}</h3><p class="pc-meta">{E(str(r.get("date") or ""))}</p>{kept}'
+                     '<dl class="rdl sdetail">' + "".join(f"<dt>{E(k)}</dt><dd>{E(v)}</dd>" for k, v in rows) + "</dl></li>")
+    shelf = "".join(f'<li class="ptile shelf"><b>{E(x["title"])}</b><span>{E(x["there"])}</span><span class="notset">{E(x["missing"])}</span></li>'
+                    for x in s["method"]["shelf"])
+    steps = "".join(f'<li class="{"lit" if x.get("reached") else "unlit"}"><b>{E(x["title"])}</b><span>{E(x["means"])}</span>'
+                    f'<span class="rstate">{"Reached" if x.get("reached") else "Not yet"}</span></li>' for x in s["method"]["reproducibility"])
+    body = (f'<h3 class="sub">Runs, newest first</h3><ul class="runlist">{"".join(cards)}</ul>'
+            f'<h3 class="sub">What is saved</h3><ul class="shelfgrid">{shelf}</ul>'
+            f'<h3 class="sub">How far the study can be reproduced</h3><ol class="repro">{steps}</ol>'
+            '<p class="pc-meta">No badge pictures: a badge is given by reviewers.</p>')
+    return section("runs", "Runs and what is saved", body)
+
+
 # ---- the page -----------------------------------------------------------------------------------------------------------------
 
 def old_doors(e):
@@ -188,7 +244,8 @@ def old_doors(e):
 
 
 def page(slug, e, all_, dist, s, ctx):
-    secs = [("journey", "Journey", journey(s)), ("answer", "The answer so far", findings(slug, s, ctx)), ("dataset", "Dataset", dataset(s, ctx))]
+    secs = [("journey", "Journey", journey(s)), ("answer", "The answer so far", findings(slug, s, ctx)), ("dataset", "Dataset", dataset(s, ctx)),
+            ("method", "Method", pipeline(s, ctx)), ("runs", "Runs", runs(s, ctx))]
     b = [head(slug, e, s, ctx), nav([(i, t) for i, t, _ in secs])] + [x for _, _, x in secs]
     b.append(old_doors(e))
     b.append(f'<p class="aid2"><a href="/explore/#/map?focus={E(slug)}">See what this is connected to</a></p>')

@@ -46,6 +46,18 @@ class T(unittest.TestCase):
         s["dataset"]["min_group_size"] = 11   # once the author sets a number the card shows it
         self.assertIn("Minimum group size: 11", study_html.dataset(s, {}))
 
+    def test_pipeline_runs_and_shelf(self):
+        s = study.load("wlf-propaganda")
+        if s is None:
+            self.skipTest("no study folder")
+        t = study_html.pipeline(s, {}) + study_html.runs(s, {})
+        self.check_text(t)
+        self.assertEqual(t.count('class="pcard step"'), 8)
+        self.assertEqual(t.count('class="ptile shelf"'), 6)
+        self.assertEqual(t.count('<li class="unlit">'), 3)
+        self.assertNotIn('class="lit"', t)
+        self.assertIn("No run record was kept.", t)
+
     def test_card_blocks_say_whose_words(self):
         s = study.load("wlf-propaganda")
         if s is None:

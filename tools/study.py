@@ -287,6 +287,15 @@ def check(s, paras=None):
             para_text(tag, r)
         author_check(tag, st)
 
+    if len(m.get("shelf") or []) != 6:
+        e("method.yml: the shelf has six kinds (code, environment, intermediate outputs, models, figures, tables)")
+    for x in m.get("shelf") or []:
+        if not (x.get("id") and x.get("title") and x.get("there") and x.get("missing")):
+            e(f"method.yml shelf {x.get('id')}: needs title, there, missing")
+    if [x.get("id") for x in m.get("reproducibility") or []] != ["public", "runs", "redone"]:
+        e("method.yml: reproducibility must list public, runs, redone, in that order")
+    if "{ch}" not in str(m.get("paper_link", "")) or "{n}" not in str(m.get("paper_link", "")):
+        e("method.yml: paper_link must hold {ch} and {n}")
     # runs
     for rid, r in s["runs"].items():
         tag = f"runs/{rid}"
