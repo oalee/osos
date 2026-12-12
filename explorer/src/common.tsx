@@ -9,7 +9,7 @@ export interface N {
   id: string; kind: string; title: string; sentence: string; stage?: string; area?: string; by?: string; why?: string[];
   history?: { date: string; text: string }[]; url?: string; try_url?: string; file?: string; repo?: string; lead?: string[]; author?: boolean; vision?: string; state?: string;
   claims?: { text: string; limits?: string; sources: { ref: string; verdict: string }[] }[]; layman?: string[]; expert?: string[]; limits?: string[];
-  moments?: { text: string; status: string; how: string }[]; content?: string; planned?: boolean; group?: string; accept?: string; made_from?: string[];
+  proposed_needs?: string[]; moments?: { text: string; status: string; how: string }[]; content?: string; planned?: boolean; group?: string; accept?: string; made_from?: string[];
   steps?: { does?: string; sees?: string; works?: string; breaks?: string }[]; comments?: { by: string; date: string; text: string }[]; note?: string; review?: string; guest?: boolean; theme?: string; work?: { title: string; home?: string; costs?: string | null; commits?: number; hours?: number }[];
 }
 export interface Kind { id: string; label: string; plural: string; hue: number; mark: string; hub?: boolean }
@@ -17,8 +17,10 @@ export interface Rel { type: string; out: string; in: string; tone: string }
 export interface ViewDef { id: string; title: string; sentence: string; kinds?: string[]; area?: string; group_by?: string; visual?: string; root?: string }
 export interface GV {
   kinds: Kind[]; relations: Rel[]; any_link: { out: string; in: string; tone: string }; stages: { id: string; label: string }[]; track: string[];
-  views: ViewDef[]; home: string; profile: Profile; stage_parts: Part[]; group_rule: { limit: number; then: string[] }; threads: { depth: number; links: { type: string; label: string; parent: string }[] }; ladder: Rung[]; ladder_page: { title: string; sentence: string }; filters: { kind: string; label: string; depth: number }[]; open_writing: boolean; git: { base: string; repo: string } | null; nodes: N[]; edges: [string, string, string][];
+  views: ViewDef[]; home: string; profile: Profile; stage_parts: Part[]; group_rule: { limit: number; then: string[] }; threads: { depth: number; links: { type: string; label: string; parent: string }[] }; ladder: Rung[]; lenses: Lens[]; ladder_page: { title: string; sentence: string }; filters: { kind: string; label: string; depth: number }[]; open_writing: boolean; git: { base: string; repo: string } | null; nodes: N[]; edges: [string, string, string][];
 }
+export interface LensRow { id: string; title: string; at: "above" | "below"; links: { type: string; out: boolean }[]; written?: boolean; proposals?: boolean; note?: string }
+export interface Lens { id: string; kinds: string[]; written_when: { kind: string; field: string }; words: Record<string, string>; rows: LensRow[] }
 export interface Part { label: string; stages: string[] }
 export interface Section { id: string; type: string; title: string; kinds?: string[]; group_by?: string; route?: string; compact?: boolean; others?: boolean; parts?: Part[] }
 export interface Profile { sections: Section[] }
@@ -179,3 +181,7 @@ export function whereIs(g: G, path: string): Where | null {
   }
   return null;
 }
+
+// ---- lenses (site/map/views.yml `lenses:`): which rows a kind of record shows, and what "written" means for it ----
+export const lensOf = (g: G, kind: string) => g.lenses?.find((l) => l.kinds.includes(kind));
+export const isWritten = (g: G, n: N): boolean => { const w = lensOf(g, n.kind)?.written_when; return !!w && (n.kind === w.kind || !!(n as unknown as Record<string, unknown>)[w.field]); };

@@ -32,6 +32,22 @@ kinds:
 
 # `hub: true` on a kind: a place, not a neighbour. A record linked to many others (the author, an area, an infrastructure) sits in the chip line of a record page, not in its rows.
 
+# Lenses: the rows of a record page for a set of kinds, in the order they are drawn. `at: above` sits over the record (a reason), `at: below` under it.
+# `links` are link types, `out: true` = the record carries the link. `written: true|false` keeps only written (or not yet written) neighbours;
+# `written_when` says what makes a record "written". `proposals: true` marks neighbours whose link nobody has confirmed (`proposed_needs` on the record).
+lenses:
+  - id: knowledge
+    kinds: [topic, research]
+    written_when: {kind: research, field: content}
+    words: {also_under: "Also under", from_project: "From project", proposal: "Proposed by an AI, not yet confirmed by a person", unwritten: "Not written yet", expert: "The expert version, with every source and what was checked", plain: "In plain words", up: "Knowledge"}
+    rows:
+      - {id: part-of, title: "Part of", at: above, links: [{type: branch, out: true}]}
+      - {id: written-inside, title: "Written topics inside it", at: below, links: [{type: branch, out: false}], written: true}
+      - {id: subjects-inside, title: "Subjects inside it", at: below, links: [{type: branch, out: false}], written: false}
+      - {id: learn-first, title: "Learn first", at: below, links: [{type: prerequisite, out: true}], proposals: true}
+      - {id: ready-for, title: "You are ready for", at: below, links: [{type: prerequisite, out: false}], proposals: true}
+      - {id: used-by, title: "Used by", at: below, links: [{type: about, out: false}], note: "OSOS decided or built this because of it."}
+
 # Links, in the order a trail reads them. `out` is said from the record that carries the link, `in` from the other end.
 # `same` lists other words for the same link in the sources (`reversed`: words that mean the link the other way round). `tone` is one of five line colours: why, needs, related, tried, made.
 relations:

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { go, href } from "./router";
-import { Mark } from "./common";
+import { Mark, isWritten as writtenIn } from "./common";
 import type { G, N } from "./common";
 
 // K1: the knowledge as an outline you can see as a whole (docs/DESIGN-2026-12-12-CONNECTIONS.md section 5.2).
@@ -9,10 +9,10 @@ import type { G, N } from "./common";
 // a topic is written when it carries `content` or is itself a piece of research.
 
 const VIA = "t:";
-const isWritten = (n: N) => n.kind === "research" || !!n.content;
 
 interface Tree { kids: (id: string) => N[]; written: (id: string) => boolean; ups: (id: string) => string[] }
 function useTree(g: G): Tree {
+  const isWritten = (n: N) => writtenIn(g, n);
   return useMemo(() => {
     const kid = new Map<string, N[]>(), up = new Map<string, string[]>();
     for (const [a, t, b] of g.edges) {
@@ -39,11 +39,13 @@ function useTree(g: G): Tree {
 const to = (n: N) => href("/r/" + n.id, { via: VIA });
 
 export function Outline({ g }: { g: G }) {
+  const lens = g.lenses[0];
   const t = useTree(g);
-  const roots = useMemo(() => g.nodes.filter((n) => n.kind === "topic" && !t.ups(n.id).length).sort((a, b) => Number(t.written(b.id)) - Number(t.written(a.id)) || a.title.localeCompare(b.title)), [g, t]);
+  const isWritten = (n: N) => writtenIn(g, n);
+  const roots = useMemo(() => g.nodes.filter((n) => n.kind === lens.kinds[0] && !t.ups(n.id).length).sort((a, b) => Number(t.written(b.id)) - Number(t.written(a.id)) || a.title.localeCompare(b.title)), [g, t]);
   const writtenNodes = useMemo(() => {
     const content = new Set(g.nodes.filter((n) => n.content).map((n) => n.content!));
-    return g.nodes.filter((n) => (n.kind === "topic" && n.content) || (n.kind === "research" && !content.has(n.id) && t.ups(n.id).length)).sort((a, b) => a.title.localeCompare(b.title));
+    return g.nodes.filter((n) => !!n.content || (isWritten(n) && !content.has(n.id) && t.ups(n.id).length)).sort((a, b) => a.title.localeCompare(b.title));
   }, [g, t]);
   // open at the start: the first level only; the rest opens in place, and the cards above are the short way to what is written
   const start = useMemo(() => {
@@ -69,7 +71,7 @@ export function Outline({ g }: { g: G }) {
   const flip = (key: string, on?: boolean) => setOpen((o) => { const s = new Set(o); const v = on ?? !s.has(key); if (v) s.add(key); else s.delete(key); return s; });
 
   const ql = q.trim().toLowerCase();
-  const found = ql.length > 1 ? g.nodes.filter((x) => (x.kind === "topic" || x.kind === "research") && x.title.toLowerCase().includes(ql)).sort((a, b) => Number(t.written(b.id)) - Number(t.written(a.id)) || a.title.localeCompare(b.title)).slice(0, 8) : [];
+  const found = ql.length > 1 ? g.nodes.filter((x) => lens.kinds.includes(x.kind) && x.title.toLowerCase().includes(ql)).sort((a, b) => Number(t.written(b.id)) - Number(t.written(a.id)) || a.title.localeCompare(b.title)).slice(0, 8) : [];
 
   const onKey = (e: KeyboardEvent) => {
     const el = (e.target as HTMLElement).closest("[data-ft]") as HTMLElement | null;
@@ -96,7 +98,7 @@ export function Outline({ g }: { g: G }) {
         <div class="orow">
           {kids.length ? <button type="button" class="otog" tabIndex={-1} aria-hidden="true" onClick={() => flip(key)}><span aria-hidden="true">{isOpen ? "▾" : "▸"}</span></button> : <span class="otog" aria-hidden="true">·</span>}
           <a href={to(n)} data-ft={key} tabIndex={cur === key || (!cur && key === "/" + (roots[0]?.id ?? "")) ? 0 : -1} onFocus={() => setCur(key)}>
-            <Mark g={g} kind={own ? "research" : n.kind} dashed={!w} />{n.title}</a>
+            <Mark g={g} kind={own ? lens.written_when.kind : n.kind} dashed={!w} />{n.title}</a>
           <span class="obadge">{own ? "written" : w ? "some written" : "not written yet"}</span>
         </div>
         {isOpen && kids.length > 0 && (
@@ -140,7 +142,7 @@ export function Outline({ g }: { g: G }) {
       {writtenNodes.length > 0 && (
         <section class="psec" aria-labelledby="k-written">
           <h2 id="k-written">Written so far</h2>
-          <ul class="lead-row wrapped">{(allCards ? writtenNodes : writtenNodes.slice(0, 8)).map((n) => <li><a class="card" href={to(n)}><span class="ctt"><Mark g={g} kind="research" />{n.title}</span><span class="chipw">{n.sentence.length > 90 ? n.sentence.slice(0, 88).replace(/\s+\S*$/, "") + "…" : n.sentence}</span></a></li>)}</ul>
+          <ul class="lead-row wrapped">{(allCards ? writtenNodes : writtenNodes.slice(0, 8)).map((n) => <li><a class="card" href={to(n)}><span class="ctt"><Mark g={g} kind={lens.written_when.kind} />{n.title}</span><span class="chipw">{n.sentence.length > 90 ? n.sentence.slice(0, 88).replace(/\s+\S*$/, "") + "…" : n.sentence}</span></a></li>)}</ul>
           {writtenNodes.length > 8 && !allCards && <p><button type="button" class="ghost" onClick={() => setAllCards(true)}>Show more written topics</button></p>}
         </section>
       )}

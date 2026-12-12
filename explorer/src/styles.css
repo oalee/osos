@@ -682,3 +682,4 @@ span.otog { cursor: default; }
 .found { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.4rem 0 0; }
 .orow a, .ofold { overflow-wrap: anywhere; } .orow { min-width: 0; } .obadge { max-width: 7rem; text-align: end; }
 .lead-row.wrapped { flex-wrap: wrap; overflow: visible; margin: 0; padding-inline: 0; } .lead-row.wrapped li { flex: 1 1 15rem; }
+.topichead { display: flex; flex-wrap: wrap; gap: 0.1rem 1.2rem; }

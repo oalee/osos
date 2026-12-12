@@ -5,8 +5,8 @@ import type { Route } from "./router";
 import { OpenRow } from "./OpenRow";
 import { StoryLines, Strip, useTalk } from "./Discussion";
 import type { Around } from "./Discussion";
-import { Mark, isHub, QUIET, Track, loadViews, neighbours, rungIndex, step, toRec, useInvite, useWide, whereIs } from "./common";
-import type { G, Invite, Item, Nb, N, ViewDef } from "./common";
+import { Mark, isHub, isWritten, lensOf, QUIET, Track, loadViews, neighbours, rungIndex, step, toRec, useInvite, useWide, whereIs } from "./common";
+import type { G, Invite, Nb, N, LensRow } from "./common";
 import { Ladder, RungScreen } from "./Ladder";
 import { GroupScreen } from "./Group";
 import { Add, Me, Talk, YourTurn } from "./Add";
@@ -72,10 +72,14 @@ export function Views({ route }: { route: Route }) {
   if (g === undefined) return <p class="muted pad" role="status">Loading…</p>;
   if (g === null) return <div class="page ideas"><h1>Ideas</h1><p class="lead">The ideas are not published yet.</p></div>;
   const p = route.path, via = stopsOf(route);
-  const ctx = { g, via, wide, inv, pg: 0 };
+  const ctx = { g, via, wide, inv, pg: 0, ver: route.params.get("v") };
   const rec = (id: string) => (g.by.has(id) ? <Record {...ctx} n={g.by.get(id)!} /> : <Missing />);
+  // one page per topic: the written version of a topic is shown on the topic's own page
+  const home = (id: string) => { const n = g.by.get(id); const t = n && g.nodes.find((x) => x.content === n.id); return t?.id; };
   let body;
-  if (p.startsWith("/r/")) body = rec(decodeURIComponent(p.slice(3)));
+  const one = p.startsWith("/r/") ? decodeURIComponent(p.slice(3)) : "";
+  if (one && home(one)) { setTimeout(() => go("/r/" + home(one), Object.fromEntries(route.params), true), 0); body = <p class="muted pad" role="status">Loading…</p>; }
+  else if (p.startsWith("/r/")) body = rec(one);
   else if (p.startsWith("/idea/")) body = rec(decodeURIComponent(p.slice(6)));
   else if (p === "/add" || p.startsWith("/add/")) body = <Add key={p + "?" + route.params.toString()} g={g} kind={p.slice(5)} params={route.params} />;
   else if (p === "/me") body = <Me />;
@@ -96,7 +100,7 @@ export function Views({ route }: { route: Route }) {
   return <div class={"page ideas" + (wide ? " wide" : "")}>{body}</div>;
 }
 
-interface Ctx { g: G; via: string[]; wide: boolean; pg: number; inv: Invite | null }
+interface Ctx { g: G; via: string[]; wide: boolean; pg: number; inv: Invite | null; ver: string | null }
 
 function Missing() {
   return <><h1>Not found</h1><p class="lead">There is no such page here.</p><a class="btn" href={href("/people")}>Back to the people</a></>;
@@ -128,9 +132,72 @@ function NRow({ g, title, rows, via, here, empty, spine }: { g: G; title: string
   );
 }
 
-function Record({ g, via, wide, inv, n }: Ctx & { n: N }) {
+// the rows of a lens (views.yml): what a topic is part of, what is inside it, what to learn first, what it is used by
+function lensRows(g: G, n: N, lens: NonNullable<ReturnType<typeof lensOf>>, at: "above" | "below") {
+  const body = n.content ? g.by.get(n.content) : null, ids = [n.id, ...(body ? [body.id] : [])];
+  const all = ids.flatMap((id) => neighbours(g, id)).filter((x) => !ids.includes(x.n.id));
+  return lens.rows.filter((r) => r.at === at).map((r: LensRow) => {
+    const hit = all.filter((x) => r.links.some((l) => l.type === x.type && l.out === x.out) && (r.written === undefined || isWritten(g, x.n) === r.written));
+    const seen = new Set<string>();
+    return { r, hit: hit.filter((x) => (seen.has(x.n.id) ? false : (seen.add(x.n.id), true))) };
+  }).filter((x) => x.hit.length);
+}
+function LensRow({ g, n, via, lens, r, hit, cls }: { g: G; n: N; via: string[]; lens: NonNullable<ReturnType<typeof lensOf>>; r: LensRow; hit: ReturnType<typeof neighbours>; cls: string }) {
+  const [all, setAll] = useState(false);
+  const body = n.content ? g.by.get(n.content) : null;
+  return (
+        <section class={"nrow" + cls} aria-labelledby={"l-" + r.id}>
+          <h2 id={"l-" + r.id}>{r.title}</h2>
+          {r.proposals && <p class="muted small">{lens.words.proposal}</p>}
+          {r.note && <p class="muted small">{r.note}</p>}
+          <div class="ncards">
+            {(all ? hit : hit.slice(0, SHOWN)).map((x) => {
+              const prop = r.proposals && (x.out ? n.proposed_needs?.includes(x.n.id) || body?.proposed_needs?.includes(x.n.id) : x.n.proposed_needs?.includes(n.id));
+              const own = lens.kinds.includes(x.n.kind), done = own && isWritten(g, x.n);
+              return (
+                <a class={"nd tone-" + x.tone + (prop ? " dashed" : "")} href={toRec(x.n, via, n.id)}>
+                  <span class="ndt"><Mark g={g} kind={done ? lens.written_when.kind : x.n.kind} dashed={own && !done} />{x.n.title}</span>
+                  <span class="ndm"><span class="chipw">{[own && !done && (r.written === false || r.proposals) ? lens.words.unwritten : "", prop ? lens.words.proposal.split(",")[0] : ""].filter(Boolean).join(" · ")}</span></span>
+                </a>
+              );
+            })}
+          </div>
+          {hit.length > SHOWN && !all && <p><button type="button" class="ghost" onClick={() => setAll(true)}>Show more</button></p>}
+        </section>
+  );
+}
+function LensRows({ g, n, via, lens, rows, spine, at }: { g: G; n: N; via: string[]; lens: NonNullable<ReturnType<typeof lensOf>>; rows: ReturnType<typeof lensRows>; spine?: boolean; at: "above" | "below" }) {
+  return <>{rows.map(({ r, hit }, i) => <LensRow g={g} n={n} via={via} lens={lens} r={r} hit={hit} cls={spine && i === 0 ? (at === "above" ? " spine-down" : " spine-up") : ""} />)}</>;
+}
+
+// "Also under" the other parents of a subject, and the project the knowledge came from
+function TopicHead({ g, n, lens, via }: { g: G; n: N; lens: NonNullable<ReturnType<typeof lensOf>>; via: string[] }) {
+  const ids = [n.id, ...(n.content ? [n.content] : [])];
+  const ups = [...new Set(ids.flatMap((id) => (g.adj.get(id) ?? []).filter((x) => x.type === "branch" && x.out).map((x) => x.id)))].map((id) => g.by.get(id)!).filter(Boolean);
+  const main = ups.find((u) => via.includes(u.id)) ?? ups[0], others = ups.filter((u) => u !== main);
+  const proj = ids.flatMap((id) => (g.adj.get(id) ?? []).filter((x) => x.type === "from-project" && x.out)).map((x) => g.by.get(x.id)).filter(Boolean) as N[];
+  if (!others.length && !proj.length) return null;
+  return (
+    <p class="small muted topichead">
+      {others.length > 0 && <span>{lens.words.also_under}: {others.map((u, i) => <>{i ? ", " : ""}<a href={toRec(u, ["t:"], "t:")}>{u.title}</a></>)}</span>}
+      {proj.length > 0 && <span>{lens.words.from_project}: {proj.map((u, i) => <>{i ? ", " : ""}<a href={toRec(u, ["t:"], "t:")}>{u.title}</a></>)}</span>}
+    </p>
+  );
+}
+
+function KnowledgeTrail({ g, n, lens, via }: { g: G; n: N; lens: NonNullable<ReturnType<typeof lensOf>>; via: string[] }) {
+  const up = (id: string) => g.adj.get(id)?.filter((x) => x.type === "branch" && x.out).map((x) => x.id) ?? [];
+  const chain: N[] = []; { let cur = n.id; const seen = new Set([cur]); for (;;) { const ups = up(cur).filter((u) => !seen.has(u)); const pick = ups.find((u) => via.includes(u)) ?? ups[0]; if (!pick) break; seen.add(pick); chain.unshift(g.by.get(pick)!); cur = pick; } }
+  const shown = chain.slice(-3);
+  return <nav class="trail" aria-label="Where you are"><a href={href("/knowledge")}>{lens.words.up}</a><i>›</i>{chain.length > 3 && <><span class="muted">…</span><i>›</i></>}{shown.map((x) => <><a href={toRec(x, ["t:"], "t:")}>{x.title}</a><i>›</i></>)}</nav>;
+}
+
+function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
+  const lens = lensOf(g, n.kind);
   const seat = n.kind === "seat", flip = isHub(g, n.kind);       // a place (an area, an infrastructure) lists everything linked to it in rows
   const every = neighbours(g, n.id);
+  const rowsAbove = lens ? lensRows(g, n, lens, "above") : [], rowsBelow = lens ? lensRows(g, n, lens, "below") : [];
+  const used = new Set<string>([...rowsAbove, ...rowsBelow].flatMap((x) => x.hit.map((h) => h.n.id)));
   const all = every.filter((x) => flip || !isHub(g, x.n.kind));
   const chips = flip ? [] : every.filter((x) => isHub(g, x.n.kind));
   const mine = rungIndex(g, n.kind);
@@ -155,7 +222,7 @@ function Record({ g, via, wide, inv, n }: Ctx & { n: N }) {
       {n.note && <section><h2>Where it stands today</h2><p>{n.note}</p></section>}
       {n.accept && <section><h2>Done when</h2><p>{n.accept}</p></section>}
       {(n.made_from?.length ?? 0) > 0 && <section><h2>Made from</h2><p>{n.made_from!.join(" · ")}</p></section>}
-      <Knowledge g={g} n={n} via={via} />
+      <Knowledge g={g} n={n.content ? g.by.get(n.content) ?? n : n} via={via} ver={ver} />
       {!found && (n.history?.length ?? 0) > 0 && <section><h2>Its story so far</h2><ol class="hist">{n.history!.map((h) => <li><time>{h.date}</time><span>{h.text.charAt(0).toUpperCase() + h.text.slice(1)}</span></li>)}</ol></section>}
       {found && !wide ? came_ : null}
       {writable && <Talk n={n} />}
@@ -164,24 +231,25 @@ function Record({ g, via, wide, inv, n }: Ctx & { n: N }) {
   );
   return (
     <>
-      <Trail g={g} via={via} here={n.id} />
+      {lens ? <KnowledgeTrail g={g} n={n} lens={lens} via={via} /> : <Trail g={g} via={via} here={n.id} />}
       <div class={wide ? "cols" : ""}>
         <div class={writable ? "has-yt" : ""}>
-          <NRow g={g} title="Why" spine="down" rows={why} via={via} here={n.id} empty={mine > 0 ? (
+          {lens ? <LensRows g={g} n={n} via={via} lens={lens} at="above" spine rows={rowsAbove} /> : <NRow g={g} title="Why" spine="down" rows={why} via={via} here={n.id} empty={mine > 0 ? (
             <p class="gap">Not linked to a reason yet. <button type="button" class="ghost" onClick={() => window.dispatchEvent(new CustomEvent("osos-add", { detail: { mode: "comment", on: n.id, text: "A reason for this: " } }))}>Suggest one</button></p>
-          ) : undefined} />
+          ) : undefined} />}
           <div class="pic"><div class="hub">
             <p class="kind"><Mark g={g} kind={n.kind} dashed={seat} />{k?.label}{n.group ? " · " + n.group : ""}</p>
             <h1>{n.title}</h1>
             {seat && <p class="lead">{n.state}. Their ideas will appear here when they join; nothing is shown for them until then.</p>}
             {n.sentence && <p class="lead">{n.sentence}</p>}
             {vision && <p class="vis"><b>{vision.title}.</b> {vision.sentence}</p>}
+            {lens && <TopicHead g={g} n={n} lens={lens} via={via} />}
             {who && <p class="byl">By <a href={toRec(who, via, n.id)}>{who.title}</a></p>}
             <Track g={g} n={n} />
             {found && <StoryLines talk={found.talk} around={around} />}
           </div></div>
-          <NRow g={g} title="What came of it" spine="up" rows={came} via={via} here={n.id} />
-          <NRow g={g} title="Linked" rows={linked} via={via} here={n.id} />
+          {lens ? <LensRows g={g} n={n} via={via} lens={lens} at="below" spine rows={rowsBelow} /> : <NRow g={g} title="What came of it" spine="up" rows={came} via={via} here={n.id} />}
+          <NRow g={g} title="Linked" rows={lens ? linked.filter((x) => !used.has(x.n.id) && x.type !== "branch" && x.type !== "from-project" && x.n.id !== n.content) : linked} via={via} here={n.id} />
           <Chips g={g} rows={chips} via={via} here={n.id} />
         </div>
         {detail}
@@ -214,12 +282,14 @@ function Links({ g, n }: { g: G; n: N }) {
 }
 
 // ---- the written knowledge of a topic: plain words first, then the claims with their sources ----
-function Knowledge({ g, n, via }: { g: G; n: N; via: string[] }) {
-  const [deep, setDeep] = useState(false);
-  useEffect(() => setDeep(false), [n.id]);
+const SETTING = "osos.explain";   // the reader's Simple / More detail setting, the same one the story and project pages keep
+function Knowledge({ g, n, via, ver }: { g: G; n: N; via: string[]; ver?: string | null }) {
+  const more = () => { try { const v = localStorage.getItem(SETTING); return v === "standard" || v === "expert"; } catch { return false; } };
+  const [deep, setDeepState] = useState(ver ? ver === "expert" : more());
+  useEffect(() => setDeepState(ver ? ver === "expert" : more()), [n.id, ver]);
+  const setDeep = (on: boolean) => { setDeepState(on); go(location.hash.replace(/^#/, "").split("?")[0], { ...Object.fromEntries(new URLSearchParams(location.hash.split("?")[1] ?? "")), v: on ? "expert" : "plain" }, true); };
   if (!n.layman?.length && !n.claims?.length) return null;
   const both = (n.layman?.length ?? 0) > 0 && (n.claims?.length ?? 0) > 0;
-  const used = neighbours(g, n.id).filter((x) => x.type === "from-project" || x.type === "about");
   return (
     <>
       {both && (
@@ -244,7 +314,6 @@ function Knowledge({ g, n, via }: { g: G; n: N; via: string[] }) {
         </section>
       )}
       {(n.moments?.length ?? 0) > 0 && <section><h2>Key moments</h2><ol class="hist">{n.moments!.map((h) => <li><time>{h.how}{h.status ? " · " + h.status : ""}</time><span>{h.text}</span></li>)}</ol></section>}
-      {used.length > 0 && <section><h2>Used by</h2><p class="small links">{used.slice(0, 8).map((x) => <a href={toRec(x.n, via, n.id)}>{x.n.title}</a>)}</p></section>}
     </>
   );
 }
