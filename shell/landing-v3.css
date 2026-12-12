@@ -1,0 +1,165 @@
+/* Landing V3 preview variants (tools/landing_v3.py, docs/DESIGN-2026-12-12-LANDING-V3.md). Loaded after shell.css and ladder.css.
+   Phone first (375), then 900 and up. Light and dark through the site's variables plus the drawing colours below. */
+.v3{--a-ink:#22262e;--a-blue:#2c5aa0;--a-green:#23805a;--a-amber:#b98210;--a-red:#b5402f;--a-soft:#8b93a5;--a-tint:#d5dff0;--a-paper:#fff;--a-amberbg:#f4e3b5;--a-plate:#eef2f8;
+  max-width:1160px;margin:0 auto;padding:14px 16px 28px;box-sizing:border-box}
+[data-theme=dark] .v3{--a-ink:#e8e6e1;--a-blue:#7fb0ea;--a-green:#5fc79a;--a-amber:#e0b04a;--a-red:#ec7c6a;--a-soft:#7c8696;--a-tint:#2c3a4d;--a-paper:#161a1e;--a-amberbg:#4a3d1c;--a-plate:#1f262e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .v3{--a-ink:#e8e6e1;--a-blue:#7fb0ea;--a-green:#5fc79a;--a-amber:#e0b04a;--a-red:#ec7c6a;--a-soft:#7c8696;--a-tint:#2c3a4d;--a-paper:#161a1e;--a-amberbg:#4a3d1c;--a-plate:#1f262e}}
+
+/* the drawings (tools/landing_art.py) */
+.art{display:block;width:100%;height:auto}
+.art [class*="s-"]{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.art .s-ink{stroke:var(--a-ink)}.art .s-blue{stroke:var(--a-blue)}.art .s-green{stroke:var(--a-green)}.art .s-amber{stroke:var(--a-amber)}.art .s-red{stroke:var(--a-red)}
+.art .s-soft{stroke:var(--a-soft)}.art .s-tint{stroke:var(--a-tint)}.art .s-paper{stroke:var(--a-paper)}
+.art .f-ink{fill:var(--a-ink)}.art .f-blue{fill:var(--a-blue)}.art .f-green{fill:var(--a-green)}.art .f-amber{fill:var(--a-amber)}.art .f-red{fill:var(--a-red)}
+.art .f-soft{fill:var(--a-soft)}.art .f-tint{fill:var(--a-tint)}.art .f-amberbg{fill:var(--a-amberbg)}
+.art .pg{fill:var(--a-paper)}.art .sw3{stroke-width:3}
+.art .veil{fill:var(--a-plate);opacity:.93}
+html[dir=rtl] .art-flip{transform:scaleX(-1)}
+html[dir=rtl] .art-flip .nf{transform-box:fill-box;transform-origin:center;transform:scaleX(-1)}
+.v3-plate{background:var(--a-plate);border-radius:12px;padding:8px}
+
+/* the opening: the name, the idea in plain words, one quiet way to the why and the how, the video */
+.v3 h1{font-size:23px;line-height:1.25;margin:0 0 8px;font-weight:700}
+.v3-lead{font-size:17.5px;line-height:1.5;margin:0 0 6px;max-width:34em}
+.v3-ai{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 4px}
+.v3-why{margin:0}.v3-why a{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-weight:600;font-size:15.5px}
+.v3-top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0 0 22px}
+.v3-video .lad-video{margin:0;max-width:none}
+.v3-video .lad-player{margin:0}
+.v3 h2{font-size:21px;line-height:1.3;margin:0;font-weight:700}
+.v3-x{margin:0 0 26px;scroll-margin-top:68px}
+.v3-hint{margin:4px 0 10px;color:var(--muted);font-size:15px}
+.v3-depth{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:14.5px;color:var(--muted);cursor:pointer}
+.v3-depth input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.xd{display:none}
+.v3:has(.v3-detail:checked) .xd{display:block}
+.v3-foot{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:10px 0 0}
+.v3-source{font-size:13.5px;line-height:1.5;color:var(--muted);margin:0;max-width:46em;flex:1 1 300px}
+
+/* one school: drawing, title, asks, here, where to see it */
+.v3-card{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.v3-ct{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:700}
+.v3-school{font-size:14px;color:var(--muted);margin:0 0 6px}
+.v3-ctext p,.b-text p{font-size:16px;line-height:1.5;margin:0 0 8px}
+.v3-ask b,.v3-here b{font-weight:700}
+.v3-here{border-inline-start:3px solid var(--a-green);padding-inline-start:10px}
+.v3-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0!important}
+.v3-link,.v3-watch{display:inline-flex;align-items:center;gap:6px;min-height:44px;box-sizing:border-box;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--accent);font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.v3-link:hover,.v3-watch:hover,.v3-link:focus-visible,.v3-watch:focus-visible{border-color:var(--accent);background:var(--accent-bg)}
+.v3-watch{color:var(--text)}.v3-watch>span:first-child{color:var(--accent);font-size:12px}
+.v3-clock{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* where next: three doors by what the visitor wants, then the quiet lines */
+.v3-next h2{margin:0 0 10px}
+.v3-doors{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.v3-door{display:flex;flex-direction:column;gap:3px;height:100%;box-sizing:border-box;min-height:44px;padding:12px 16px;border:1.5px solid var(--accent);border-radius:12px;background:var(--panel);text-decoration:none;color:var(--text)}
+.v3-door strong{color:var(--accent);font-size:17px;line-height:1.35}
+.v3-door span{font-size:15px;line-height:1.45}
+.v3-door:hover,.v3-door:focus-visible{background:var(--accent-bg)}
+.v3-quiet,.v3-honest{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 4px}
+.v3-quiet a{display:inline-block;padding:10px 0}
+.v3-bar .note{display:inline}
+
+/* ---------- A: the picture. The study in the middle, the five around it ---------- */
+.wh{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.wh-tabs{position:relative;width:100%;max-width:460px;aspect-ratio:1/.95;margin:0 auto}
+.wh-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.wh-lines line{stroke:var(--line);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.wh-tab{position:absolute;z-index:1;width:27.5%;translate:-50% -50%;margin:0;padding:5px 4px 6px;border:2px solid var(--line);border-radius:14px;background:var(--a-plate);color:var(--text);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+html[dir=rtl] .wh-tab{translate:50% -50%}
+.wh-l{font-size:12.5px;line-height:1.25;font-weight:600;text-align:center}
+.wh-tab:hover{border-color:var(--accent)}
+.wh-tab[aria-selected=true]{border-color:var(--accent);background:var(--accent-bg);box-shadow:0 0 0 3px var(--accent-bg)}
+.wh-tab:focus-visible,.cs-tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wh-see{width:33%;inset-inline-start:50%;top:50%}
+.wh-read{inset-inline-start:50%;top:14%}
+.wh-part{inset-inline-start:84.2%;top:38.9%}
+.wh-together{inset-inline-start:71.2%;top:81%}
+.wh-tools{inset-inline-start:28.8%;top:81%}
+.wh-value{inset-inline-start:15.8%;top:38.9%}
+.wh-panel{scroll-margin-top:68px}
+.wh-panel:focus-visible,.cs-panel:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.wh-panel .v3-plate{max-width:330px}
+.wh-panel+.wh-panel:not([hidden]){margin-top:22px}
+
+/* ---------- B: the same study done two ways ---------- */
+.b-switch{border:0;margin:6px 0 8px;padding:3px;display:inline-flex;background:var(--a-plate);border-radius:999px;border:1px solid var(--line)}
+.b-switch legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.b-switch label{position:relative;cursor:pointer}
+.b-switch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.b-switch span{display:flex;align-items:center;justify-content:center;min-width:104px;min-height:44px;padding:0 18px;border-radius:999px;font-size:16.5px;font-weight:700;color:var(--muted)}
+.b-switch input:checked+span{background:var(--accent);color:var(--bg)}
+.b-switch input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.b-hint{margin:0 0 10px;font-size:15.5px;line-height:1.5;color:var(--muted);min-height:3em}
+.bx:has(#b-open:checked) .bc,.bx:has(#b-closed:checked) .bo{display:none!important}
+.bx .v3-plate>span{display:block}
+.b-closed{border-inline-start:3px solid var(--a-red);padding-inline-start:10px}
+.b-see{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.b-see .v3-plate{max-width:420px}
+.b-track{list-style:none;margin:0;padding:0;position:relative}
+.b-st{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.b-st .v3-plate{padding:5px}
+.b-st .v3-ct{font-size:17.5px}
+.b-text p{font-size:15.5px}
+.bx{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.bx>.v3-text{order:1;margin:0 0 14px}.b-stage{order:2;scroll-margin-top:68px;margin:0 0 6px}.b-x{order:3}.v3-vband{order:4}
+.v3-go{margin:0}
+.v3-go a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15.5px}
+.v3-vband{margin:0 0 26px;scroll-margin-top:68px}
+.b-st .v3-row{margin-top:6px!important}
+
+/* ---------- C: the video with its parts ---------- */
+.c-top{margin-bottom:10px}
+.c-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.cs-tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 8px;margin:0 -2px;scrollbar-width:thin}
+.cs-tab{flex:0 0 96px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 4px 6px;border:2px solid var(--line);border-radius:12px;background:var(--a-plate);color:var(--text);font:inherit;cursor:pointer}
+.cs-l{font-size:12.5px;line-height:1.25;font-weight:600;text-align:center}
+.cs-tab:hover{border-color:var(--accent)}
+.cs-tab[aria-selected=true]{border-color:var(--accent);background:var(--accent-bg)}
+.cs-panel .v3-plate{max-width:330px}
+.cs-panel+.cs-panel:not([hidden]){margin-top:22px}
+
+@media (min-width:900px){
+  .v3{padding:22px 24px 40px}
+  .v3 h1{font-size:30px;margin-bottom:12px}
+  .v3-lead{font-size:20px}
+  .v3-top{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:36px;align-items:center;margin-bottom:34px}
+  .v3 h2{font-size:24px}
+  .v3-doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .v3-x{margin-bottom:36px}
+  .wh{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:44px;align-items:center}
+  .wh-l{font-size:14px}
+  .wh-panel .v3-plate{max-width:360px}
+  .v3-ct{font-size:22px}
+  .v3-ctext p{font-size:17px}
+  /* B: the words and the switch on one side, the study itself on the other; then the five steps in a row */
+  .bx{grid-template-columns:minmax(0,1fr) minmax(0,580px);grid-template-rows:auto 1fr;gap:0 40px}
+  .bx>.v3-text{grid-column:1;grid-row:1;margin:0 0 16px}
+  .v3-vband{grid-column:1;grid-row:2;margin:0 0 30px;max-width:440px}
+  .b-stage{grid-column:2;grid-row:1/3;align-self:start;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px 20px 18px;margin:0 0 30px}
+  .b-x{grid-column:1/-1;grid-row:3}
+  .bx .v3-go{display:none}
+  .b-see{grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+  .b-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+  .b-track::before{content:"";position:absolute;inset-inline:8%;top:70px;border-top:3px solid var(--line)}
+  .b-st{display:block;border:0;padding:0;position:relative}
+  .b-st .v3-plate{margin:0 0 10px;padding:8px}
+  .b-text p{font-size:15px}
+  /* C: the video large, the chosen part beside it, the parts in one row under both */
+  .c-top{grid-template-columns:minmax(0,1fr)}
+  .c-top .v3-lead{max-width:44em}
+  .c-stage{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px 32px;align-items:start}
+  .c-stage .v3-video{grid-column:1;grid-row:1}
+  .cs-panels{grid-column:2;grid-row:1}
+  .cs-tabs{grid-column:1/-1;grid-row:2;overflow:visible;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+  .cs-tab{flex:none}
+  .cs-l{font-size:14px}
+  .cs-panel .v3-plate{max-width:230px}
+}
+/* Farsi */
+html[lang=fa] .v3{font-family:Vazirmatn,Tahoma,system-ui,sans-serif}
+html[lang=fa] .v3 h1,html[lang=fa] .v3 h2,html[lang=fa] .v3-ct{line-height:1.55}
+html[lang=fa] .v3-lead{line-height:1.75}
+html[lang=fa] .v3-ctext p,html[lang=fa] .b-text p,html[lang=fa] .v3-door span,html[lang=fa] .b-hint{line-height:1.75}
+html[lang=fa] .wh-l,html[lang=fa] .cs-l{line-height:1.5}
+@media (prefers-reduced-motion:no-preference){.wh-tab,.cs-tab,.b-switch span{transition:background-color .15s,border-color .15s}}

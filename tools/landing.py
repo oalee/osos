@@ -143,3 +143,12 @@ if os.path.isdir(fa_dir):
 
 os.makedirs(os.path.join(DIST, "en/_app"), exist_ok=True)
 shutil.copy(os.path.join(ROOT, "shell/landing.css"), os.path.join(DIST, "en/_app/landing.css"))
+
+# Landing V3 preview variants (/en/landing-a/ … /fa/landing-c/; docs/DESIGN-2026-12-12-LANDING-V3.md). Not the home page. A fault here
+# never fails the build of the real landing: it is reported and the variants are left out.
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import landing_v3
+    print("landing v3 previews:", " ".join(landing_v3.build(ROOT, DIST, CFG, block, VID)))
+except Exception as e:   # noqa: BLE001
+    print("landing v3 previews NOT built:", repr(e))
