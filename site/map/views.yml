@@ -383,7 +383,7 @@ workspace:
     - {id: projects, title: "Projects", title_fa: "پروژه‌ها", type: tree, kinds: [project], link: part-of}
     - {id: knowledge, title: "Knowledge", title_fa: "دانش", type: tree, kinds: [topic, research], link: branch, lens: knowledge}
   graph:
-    kinds: [idea, problem, question, project]      # the first picture: a few dozen things, not everything
+    kinds: [project, idea, problem, proposal]      # the first picture: a few dozen things, not everything
     color: area                                    # area | kind
     hidden_links: [by]                             # who raised a record is said on the record, never drawn as a line
     local_limit: 60                                # the most nodes the local graph draws at two steps
