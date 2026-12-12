@@ -78,3 +78,20 @@ body.pjfind{padding-bottom:24px}
 .prob .pgrid{grid-template-columns:1fr!important}
 .prob .pcard{padding:14px 16px}
 .prob .pgrid{padding:0!important;margin:0!important;list-style:none}
+
+/* topic groups (site/map/projects-view.yml): title and sentence, the main card, then the parts as compact rows */
+.pgroup{margin:0 0 28px;padding-bottom:6px}
+.pgroup>h2{margin:0 0 2px;font-size:1.3rem}
+.pg-line{margin:0 0 10px!important;color:var(--pc-muted)}
+.pgroup .plead{margin:6px 0 8px}
+.pg-main{margin:0}
+.pg-parts{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0 0!important;padding-inline-start:14px!important;border-inline-start:3px solid var(--pc-border)}
+.prow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;padding:8px 12px;background:var(--pc-surface);border:1px solid var(--pc-border);border-radius:10px;min-width:0}
+.prow .pr-h{grid-column:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;min-width:0}
+.prow .pr-t{font-weight:650;color:var(--pc-accent);text-decoration:none;min-height:24px;overflow-wrap:anywhere}
+.prow .pr-t:hover{text-decoration:underline}
+.prow .pr-st{grid-column:2;grid-row:1;font-size:.8rem;color:var(--pc-muted);white-space:nowrap}
+.prow .pr-tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--pc-border);border-radius:999px;padding:0 8px;color:var(--pc-muted)}
+.prow .pr-one{grid-column:1/-1;font-size:.88rem;line-height:1.4;color:var(--pc-muted)}
+.partof{margin:2px 0 8px;font-size:.95rem}
+@media (min-width:760px){.pg-parts{grid-template-columns:1fr 1fr}}

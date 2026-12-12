@@ -198,7 +198,8 @@ def homes(dist):
         d = os.path.join(dist, "en/projects", slug)
         os.makedirs(d, exist_ok=True)
         page = (tpl.replace("{{TITLE}}", E(e["title"])).replace("{{SLUG}}", E(slug))
-                .replace("{{DESC}}", E((e.get("goal") or "")[:200])).replace("{{BODY}}", home_body(slug, e, doors["projects"], dist)))
+                .replace("{{DESC}}", E((e.get("goal") or "")[:200])).replace("{{BODY}}", re.sub(r"(<p class=\"crumb\">.*?</p>)", lambda m: m.group(1) + part_of_html(slug, doors["projects"]),
+                                                                                       home_body(slug, e, doors["projects"], dist), count=1, flags=re.S)))
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
         n += 1
     print("project homes:", n)
@@ -270,6 +271,42 @@ def view_fields():
         return (yaml.safe_load(open(f, encoding="utf-8")) or {}).get("projects") or {}
     except OSError:
         return {}
+
+
+def view_file():
+    try:
+        return yaml.safe_load(open(os.path.join(ROOT, "site/map/projects-view.yml"), encoding="utf-8")) or {}
+    except OSError:
+        return {}
+
+
+def view_groups():
+    """the groups of the Projects page from site/map/projects-view.yml: [{id, title, line, main, folded, parts: [(slug, tag dict or None)]}]"""
+    out = []
+    for gr in view_file().get("groups") or []:
+        parts = [(x, None) if isinstance(x, str) else (x["project"], x.get("tag")) for x in gr.get("parts") or []]
+        out.append({**gr, "parts": parts})
+    return out
+
+
+def main_of(slug, groups=None, nested=None):
+    """(group, main slug) of a project that is a part of a group's main project (listed, or nested in it); None for a main project or an ungrouped one"""
+    for gr in groups if groups is not None else view_groups():
+        if slug != gr["main"] and (slug in [x for x, _ in gr["parts"]] or (nested or {}).get(slug) == gr["main"]):
+            return gr
+    return None
+
+
+def part_of_html(slug, projects, lang="en"):
+    """'Part of <main>' line for the page of a part (the words are in projects-view.yml)"""
+    g = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8"))
+    nested = {p["slug"]: p.get("nested_in") for p in g["projects"]}
+    gr = main_of(slug, None, nested)
+    if not gr or gr["main"] not in projects:
+        return ""
+    w = (view_file().get("words") or {}).get("part_of") or {}
+    m = projects[gr["main"]]
+    return f'<p class="partof pc-meta">{E(w.get(lang) or w.get("en") or "")} <a href="{E(m["home"])}">{E(m["title"])}</a></p>'
 
 
 def euro_range(texts):
@@ -507,7 +544,7 @@ def money_line(r, t, slug_ledger=True):
     return f'{E(t["spent"])} {spent} · {E(t["asked"])}: {asked} · {E(t["funded"])}: {fu}'
 
 
-def card_html(r, t, kids=(), kind_label=False, goals=None):
+def card_html(r, t, kids=(), kind_label=False, goals=None, folded=None):
     """one project card (design 3.3). Simple shows title, sentence, track, needs, parts; More detail (class pdetail) adds the rest."""
     h = [f'<li class="pcard" data-x="{E(r["x"] + " " + (r.get("g") or "").lower())}" data-n="{" ".join(sorted({n["k"] for n in r["n"]}))}">']
     if kind_label and r["f"]:
@@ -530,7 +567,7 @@ def card_html(r, t, kids=(), kind_label=False, goals=None):
     h.append(f'<p class="pc-meta pdetail">{money_line(r, t)}</p>')
     if kids:
         n = len(kids)
-        h.append(f'<details class="pc-parts"><summary>{E(t["parts1"] if n == 1 else t["parts"].format(n=n))}</summary><ul class="pc-kids">'
+        h.append(f'<details class="pc-parts"><summary>{E(folded.format(n=n) if folded else t["parts1"] if n == 1 else t["parts"].format(n=n))}</summary><ul class="pc-kids">'
                  + "".join(f'<li class="pcard pcard-s"><h4 class="pc-t"><a href="{E(k["u"])}">{E(k["t"])}</a></h4>'
                            f'<span class="pc-meta">{E(t["st_" + state_key(k["st"])])}</span></li>' for k in kids[:PARTS])
                  + (f'<li class="pc-all"><a href="{E(r["u"])}">{E(t["allparts"])}</a></li>' if n > PARTS else "") + "</ul></details>")
@@ -595,6 +632,42 @@ def group_blocks(top, kids, t, group, ptitle):
     return out
 
 
+def part_row(r, t, tag=None):
+    """a part of a group: one compact row (name, one line, tag, status, link); a proposal has the same row"""
+    return (f'<li class="prow"><span class="pr-h"><a class="pr-t" href="{E(r["u"])}">{E(r["t"])}</a>'
+            + (f'<span class="pr-tag">{E(tag)}</span>' if tag else "") + "</span>"
+            + f'<span class="pr-st">{E(t["st_" + state_key(r["st"])])}</span>'
+            + (f'<span class="pr-one">{E(cut(r.get("g"), 110))}</span>' if r.get("g") else "") + "</li>")
+
+
+def project_groups(top, proj, kids, rows, t, lang, lead, needs):
+    """(html of the topic groups, slugs they hold): one section per group of projects-view.yml, main card first, its parts as rows.
+    A group whose main project is not in the rows is skipped; a main that does not have the chosen need is skipped unless a part has it."""
+    by = {r["s"]: r for r in rows}
+    out, used = [], set()
+    for gr in view_groups():
+        main = by.get(gr["main"])
+        if not main or main["k"] != "project":
+            continue
+        members = [(by[x], tag) for x, tag in gr["parts"] if x in by]
+        used |= {gr["main"]} | {r["s"] for r, _ in members}
+        if needs and not any(any(n["k"] == needs for n in r["n"]) for r in [main] + [m for m, _ in members]):
+            continue
+        listed = {r["s"] for r, _ in members}
+        folded = [k for k in kids.get(gr["main"], []) if k["s"] not in listed]
+        used |= {k["s"] for k in folded}
+        tr = lambda d: (d or {}).get(lang) or (d or {}).get("en") or ""
+        head = f'<h2 id="pg-{E(gr["id"])}">{E(tr(gr["title"]))}</h2><p class="pc-one pg-line">{E(tr(gr["line"]))}</p>'
+        card = lead_html(lead, t, lang) if (lead and lead["slug"] == gr["main"]) else \
+            f'<ul class="pgrid pg-main">{card_html(main, t, folded, False, None, tr(gr.get("folded")) or None)}</ul>'
+        plist = (f'<ul class="pg-parts" aria-label="{E(tr((view_file().get("words") or {}).get("parts")))}">'
+                 + "".join(part_row(r, t, tr(tag) if tag else None) for r, tag in members) + "</ul>") if members else ""
+        out.append((gr, f'<section class="pgrp pgroup" aria-labelledby="pg-{E(gr["id"])}">{head}{card}{plist}</section>'))
+    # the group of the lead project comes first: the lead leads the page
+    out.sort(key=lambda x: 0 if (lead and lead["slug"] == x[0]["main"]) else 1)
+    return "".join(h for _, h in out), used
+
+
 def lead_html(lead, t, lang):
     if not lead:
         return ""
@@ -627,9 +700,16 @@ def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
     if needs:
         top = [r for r in top if any(n["k"] == needs for n in r["n"])]
     top.sort(key=lambda r: (r["d"], r["t"]), reverse=True)
-    blocks = "".join(f'<section class="pgrp"><h2>{hd}</h2><ul class="pgrid">{"".join(cs)}</ul>'
+    lead_top = ""
+    topic_groups = ""
+    if group == "kind":   # the default view: the groups of projects-view.yml (a main project, its parts); any project in no group follows in its kind
+        topic_groups, used = project_groups(top, proj, kids, rows, t, lang, lead, needs)
+        top = [r for r in top if r["s"] not in used]
+    else:
+        lead_top = lead_html(lead, t, lang)
+    blocks = topic_groups + "".join(f'<section class="pgrp"><h2>{hd}</h2><ul class="pgrid">{"".join(cs)}</ul>'
                      + (f'<p class="pc-meta">{E(t["andmore"].format(n=more))}</p>' if more else "") + "</section>" for hd, cs, more in group_blocks(top, kids, t, group, ptitle))
-    if not blocks:
+    if not blocks and not lead_top:
         blocks = f'<p class="pc-meta">{E(t["empty"])}</p>'
     sw = "".join(f'<a class="pchip2" href="{vurl(lang, g, needs)}" data-g="{g}" data-n="{needs}"' + (' aria-current="true"' if g == group else "") + f'>{E(t["by" + g])}</a>' for g in GROUPS)
     ch = (f'<a class="pchip2" href="{vurl(lang, group, "")}" data-g="{group}" data-n=""' + (' aria-current="true"' if not needs else "") + f'>{E(t["all"])}</a>'
@@ -658,11 +738,10 @@ def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
 <form class="needjs pfind" role="search" onsubmit="return false"><label for="pj-q">{E(t["find"])}</label>
 <input id="pj-q" type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="{E(t["ph"])}"></form></div>
 {note}
-{lead_html(lead, t, lang)}
 <div id="pj-body">
 <div class="pj-ctl"><div class="pj-sw" role="group">{sw}</div><div class="pj-chips" role="group" aria-label="{E(t["needs"])}"><span class="pc-meta">{E(t["needs"])}</span>{ch}</div>
 <button type="button" class="needjs pchip2" id="pj-detail" data-more="{E(t["more"])}" data-simple="{E(t["simple"])}">{E(t["more"])}</button></div>
-<div id="pj-groups" aria-live="polite">{blocks}</div>
+<div id="pj-groups" aria-live="polite">{lead_top}{blocks}</div>
 </div>
 <div id="pj-found" hidden><h2>{E(t["results"])}</h2><ul class="pgrid" id="pj-found-list"></ul><p class="pc-meta" id="pj-empty" hidden>{E(t["empty"])}</p></div>
 <p class="pfoot"><a class="pbtn" href="/en/start-a-project/">+ {E(t["start"])}</a> {E(t["idea"])}<br>{E(t["foot"])}</p>

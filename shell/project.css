@@ -272,3 +272,5 @@ html[dir=rtl] .study .sdet{text-align:start}
 .srcs{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0}
 .study .qwas{margin:0 0 4px;font-size:.88rem;color:var(--pc-muted)}
 .fnd .rel{font-style:italic}
+.ph .partof{font-size:14px;color:var(--muted);margin:2px 0 6px}
+.ph .partof a{color:var(--accent,inherit);font-weight:600}

@@ -136,6 +136,31 @@ def projects_view(c, g):
     for s, p in slugs.items():
         if not p.get("nested_in") and (v.get(s) or {}).get("family") not in ("research", "platform"):
             c.err(f, f"{s}: a project that is not a part needs family: research or platform")
+    groups = load(f).get("groups") or []
+    seen = {}
+    for gr in groups:
+        w = f"{f} group {gr.get('id')}"
+        for k in ("title", "line"):
+            for lang in ("en", "fa"):
+                if not (gr.get(k) or {}).get(lang):
+                    c.err(w, f"missing {k}.{lang}")
+        members = [gr.get("main")] + [x if isinstance(x, str) else x.get("project") for x in gr.get("parts") or []]
+        props = {q["slug"] for q in g.get("proposals") or []}
+        for m in members:
+            if m not in slugs and m not in props:
+                c.err(w, f"{m!r} is not a project or proposal in graph.yml")
+            if m in seen:
+                c.err(w, f"{m!r} is already in group {seen[m]}")
+            seen[m] = gr.get("id")
+        if gr.get("main") not in slugs:
+            c.err(w, "main must be a project")
+        elif slugs[gr["main"]].get("nested_in"):
+            c.err(w, f"main {gr['main']} is nested in another project")
+    for s_, p in slugs.items():
+        if not p.get("nested_in") and s_ not in seen:
+            c.err(f, f"{s_}: a project that is not a part is in no group")
+        if p.get("nested_in") and s_ not in seen and p["nested_in"] not in seen:
+            c.err(f, f"{s_}: nested in {p['nested_in']}, which is in no group")
     for s in leads:
         fig = v[s].get("lead_figure") or {}
         if fig and not os.path.exists(os.path.join(ROOT, "site/projects", s, "figures", fig.get("file") or "-")):

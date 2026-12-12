@@ -90,6 +90,30 @@ class T(unittest.TestCase):
         self.assertTrue(lead and lead["title"] and lead["figure"] and lead["data"])
         self.assertNotIn("1,006", str(lead))   # round numbers only on the lead card
 
+    def test_groups_from_data(self):
+        rows, ptitle, _ = pp.build_rows()
+        html = pp.index_page(rows, pp.lead_card(rows), "kind", "", "en", ptitle)
+        gs = pp.view_groups()
+        self.assertEqual(len(gs), 5)
+        self.assertEqual(html.count('class="pgrp pgroup"'), 5)
+        for gr in gs:
+            self.assertIn(f'id="pg-{gr["id"]}"', html)
+        self.assertIn("9 case studies", html)
+        self.assertIn(">fork<", html)
+        fa = pp.index_page(rows, pp.lead_card(rows, "fa"), "kind", "", "fa", ptitle)
+        self.assertIn("پلتفرم OSOS", fa)
+        by = {r["s"]: r for r in rows}
+        self.assertEqual(by["localization-farsi"]["p"], "video-explanations")
+        # the filter views still render
+        self.assertIn("pl-steps", pp.index_page(rows, pp.lead_card(rows), "problem", "", "en", ptitle))
+        self.assertIn("pgroup", pp.index_page(rows, pp.lead_card(rows), "kind", "check", "en", ptitle))
+
+    def test_part_of_line(self):
+        gr = [{"main": "a", "parts": [("c", None)]}]
+        self.assertTrue(pp.main_of("c", gr))
+        self.assertIsNone(pp.main_of("a", gr))
+        self.assertTrue(pp.main_of("b", gr, {"b": "a"}))
+
     def test_no_hand_typed_instances(self):
         src = open(pp.__file__, encoding="utf-8").read().split("# ---- the finder")[1]
         for bad in ("taiwan", "wlf", "video-explanations", "propaganda"):
