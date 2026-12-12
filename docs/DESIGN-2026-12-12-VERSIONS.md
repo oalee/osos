@@ -257,20 +257,16 @@ did decide them; otherwise Waiting, marked as an AI default.
 
 ## 8. Pushback
 
-1. **Extend, do not rebuild.** `/versions/`, the cookie switch and the bar exist and are public. No parallel page.
-2. **Fix retention first** (V0). The folder grows by more than a gigabyte a day on a disk that is 87% full.
-3. **Live and approved have drifted apart.** The workspace and the Projects grouping are live while their decisions are
-   "proposed". The page will say "Live · Awaiting approval", which is honest and uncomfortable. The fix is the process:
-   do not publish what awaits approval.
-4. **Suggestions are not versions.** The author's dashboard decision already separates them; the design follows it.
-5. **A public dashboard is the riskiest part.** `dev/options.yml` was written as a private working file (account name, raw
-   notes). Hence the allow-list, `reason_public`, and the privacy gate. Every existing item needs one read before the first export.
-6. **Page versions with a live shell can look slightly wrong** when the shell changes. Accepted; the alternative costs 190 MB a
+1. **Extend, do not rebuild**: `/versions/`, the cookie switch and the bar exist and are public. **Fix retention first** (V0).
+2. **Live and approved have drifted apart.** The workspace and the Projects grouping are live while their decisions are
+   "proposed". The page will say "Live · Awaiting approval". The fix is the process: do not publish what awaits approval.
+3. **The public dashboard is the riskiest part.** `dev/options.yml` was written as a private working file (account name, raw
+   notes). Hence the allow-list, `reason_public` and the privacy gate; every existing item needs one read before the first export.
+4. **Page versions with a live shell can look slightly wrong** when the shell changes. Accepted: the alternative costs 190 MB a
    version or traps visitors. App pages do not fit the page model cheaply and come later.
-7. **Remembered choices are off by default.** A visitor who forgets a stored choice would take an old page for the site.
-8. **The graph is a second tab, not the way in.** A commit graph loses everyone but developers; the summary line is the layman's view.
-9. **Not every experiment should be a branch** (section 5).
-10. **The first slice doubled** with page versions, the live switch and the public dashboard. It is still one page (Landing) end to end.
+5. **Remembered choices are off by default**: a visitor who forgets a stored choice would take an old page for the site.
+6. **The graph is a second tab, not the way in**, and **not every experiment should be a branch** (section 5).
+7. **The first slice doubled** with page versions, the live switch and the public dashboard. It is still one page end to end.
 
 ## 9. Tickets for a Sonnet builder
 
@@ -300,11 +296,8 @@ five-block experiment and back, a bar says where they are at every step, and `/e
 
 **Later**
 
-- **V6. Compare** page and the script that takes each entry's screenshots.
-- **V7. The other ordinary pages** (Projects, People, Platform, video pages): own files in `pages.yml`, back-fill, seed rows.
-  "Keep this version for this page on this device".
-- **V8. App pages** (Explorer, Knowledge) as page versions with their bundle and data; measure the size first.
-- **V9. Rollback** command, tested on the preview layout.
-- **V10. History tab:** the graph JSON (no author names), the SVG summary, "Show every commit", cards, keyboard.
-- **V11. Branch experiments:** `tools/experiment.sh start|build|approve|reject <id>` (worktree, build, merge or tag).
-- **V12. When writing opens:** reasons for and against on a dashboard item through `say/`; the last-call date.
+- **V6. Compare** page and the screenshot script. **V7. The other ordinary pages** (Projects, People, Platform, video pages) and
+  "Keep this version for this page on this device". **V8. App pages** (Explorer, Knowledge) with bundle and data; measure first.
+- **V9. Rollback** command. **V10. History tab:** graph JSON (no author names), SVG summary, "Show every commit", cards, keyboard.
+- **V11. Branch experiments:** `tools/experiment.sh start|build|approve|reject <id>`. **V12. When writing opens:** reasons for
+  and against on a dashboard item through `say/`; the last-call date.
