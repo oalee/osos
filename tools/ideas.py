@@ -623,6 +623,48 @@ class Graph:
                         words["checked"] = W.get("checked", "").format(done=len(done), total=len(dl))
                 n["path"] = {"reached": reached, "at": reached[-1], "words": {a: b for a, b in words.items() if b}, "drafts": props}
 
+        # who decides (site/map/places.yml, words in views.yml `decides:`): every decision carries the rule that applied when it was made; every proposal and every idea with a draft says who would decide
+        dcfg = self.cfg.get("decides") or {}
+        places = {pl_["id"]: pl_ for pl_ in (load("site/map/places.yml").get("places") or []) if isinstance(pl_, dict) and pl_.get("id")}
+        for pid_, pl_ in places.items():
+            dd = pl_.get("decides") or {}
+            if not dd.get("rule"):
+                errors.append("place %s: decides.rule is missing (the record that says who decides)" % pid_)
+            elif self.resolve(dd["rule"]) is None:
+                errors.append("place %s: decides.rule %s is not a record" % (pid_, dd["rule"]))
+            if dd.get("change") and self.resolve(dd["change"]) is None:
+                errors.append("place %s: decides.change %s is not a record" % (pid_, dd["change"]))
+            if dd.get("role") not in (dcfg.get("roles") or {}):
+                errors.append("place %s: role %r has no words in views.yml decides.roles" % (pid_, dd.get("role")))
+        def era(place, date):
+            dd = place["decides"]
+            if not date or str(date) >= str(dd.get("since")):
+                return dd
+            return next((b for b in place.get("before") or [] if str(date) <= str(b.get("until"))), place.get("before", [dd])[0] if place.get("before") else dd)
+        def decider(place, date, waiting, lc=None):
+            e_ = era(place, date)
+            role = (dcfg.get("roles") or {}).get(e_.get("role"), {})
+            fill = {"who": role.get("who", ""), "date": datetime.date.fromisoformat(str(lc)[:10]).strftime("%-d %b") if lc else "", "days": e_.get("last_call_days", "")}
+            rule = self.resolve(place["decides"].get("rule") or ""); change = self.resolve(place["decides"].get("change") or "")
+            out_ = {"role": e_.get("role"), "line": (role.get("waiting") if waiting else role.get("line") or "").format(**fill), "rule": rule, "link": change or rule,
+                    "by": [self.alias.get("person/" + str(x), None) for x in e_.get("by") or []]}
+            proc = (dcfg.get("processes") or {}).get(e_.get("process"))
+            if proc:
+                out_["process"] = proc.format(days=e_.get("last_call_days", ""), rule=(self.nodes.get(rule) or {}).get("title", ""))
+            return out_
+        for k, n in self.nodes.items():
+            if not places:
+                break
+            place = places.get((n.get("proposal") or {}).get("offered_to") or "osos")
+            if n["kind"] == "decision":
+                date = (n.get("history") or [{}])[0].get("date")
+                n["decided"] = {**decider(place, date, False), "date": date}
+                n["decider"] = n["decided"]
+            elif n["kind"] == "proposal" or (n.get("path") and "draft" in n["path"]["reached"]):
+                opened = n["kind"] == "proposal" and (n.get("proposal") or {}).get("opened") and (n.get("proposal") or {}).get("opened")
+                dec = [d for d in self.edges if d[1] == "answers" and d[2] == k and self.nodes.get(d[0], {}).get("kind") == "decision"]
+                n["decider"] = decider(place, None, not (opened or dec), (n.get("proposal") or {}).get("last_call_until"))
+
         # where each record came from (docs/DESIGN-2026-12-12-CONTRIBUTE.md 7.1): lifted from the discussion steps and the first line of the status history, never typed again.
         # {date, where: log | repository | conversation-not-public | record | site, link?, year?}; a record with none says so on its page.
         pl = self.cfg.get("person_line") or {}
@@ -716,7 +758,7 @@ class Graph:
                 "kinds": [{k: v for k, v in x.items() if k != "from"} for x in self.kinds],
                 "relations": [{k: r.get(k) for k in ("type", "out", "in", "tone")} for r in self.rels], "any_link": any_,
                 "stages": stages, "track": self.cfg.get("track") or [], "views": self.cfg.get("views") or [], "home": self.cfg.get("home"),
-                "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "proposal_words": self.cfg.get("proposal_words") or {}, "propose_form": self.cfg.get("propose_form") or {}, "path": {k: v for k, v in (self.cfg.get("path") or {}).items() if k != "kinds"} | {"kinds": (self.cfg.get("path") or {}).get("kinds") or []}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
+                "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "proposal_words": self.cfg.get("proposal_words") or {}, "decides": {k: v for k, v in (self.cfg.get("decides") or {}).items() if k in ("more", "conflict")}, "propose_form": self.cfg.get("propose_form") or {}, "path": {k: v for k, v in (self.cfg.get("path") or {}).items() if k != "kinds"} | {"kinds": (self.cfg.get("path") or {}).get("kinds") or []}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
                 "group_rule": self.cfg.get("group_rule") or {}, "threads": self.cfg.get("threads") or {}, "ladder": self.cfg.get("ladder") or [], "lenses": self.cfg.get("lenses") or [], "ladder_page": self.cfg.get("ladder_page") or {}, "open_writing": bool(ow.get("live" if self.live else "preview")),
                 "git": self.git(g), "nodes": list(self.nodes.values()), "edges": [list(e) for e in self.edges],
                 "personas": [{k: p.get(k) for k in ("id", "label", "level", "language", "surfaces", "may")} for p in personas]}

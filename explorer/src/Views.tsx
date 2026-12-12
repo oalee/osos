@@ -251,6 +251,7 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
             {lens && <TopicHead g={g} n={n} lens={lens} via={via} />}
             <PersonLine g={g} n={n} who={who} via={via} />
             {n.path ? <Path g={g} n={n} /> : <Track g={g} n={n} />}
+            <DecidedBy g={g} n={n} via={via} />
             {found && <StoryLines talk={found.talk} around={around} />}
           </div></div>
           {lens ? <LensRows g={g} n={n} via={via} lens={lens} at="below" spine rows={rowsBelow} /> : <NRow g={g} title="What came of it" spine="up" rows={came} via={via} here={n.id} />}
@@ -262,6 +263,19 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
       </div>
       {wide && came_}
     </>
+  );
+}
+
+// who decides, read from data (site/map/places.yml): the line, the sentence about the process, and the link to where the rule and its change are
+function DecidedBy({ g, n, via }: { g: G; n: N; via: string[] }) {
+  const d = n.decider;
+  if (!d || !d.line) return null;
+  const to = d.link ? g.by.get(d.link) : null;
+  return (
+    <div class="decby">
+      <p><b>{d.line}</b>{to && <> <a href={toRec(to, via, n.id)} aria-label={g.decides?.more}>{g.decides?.more} <span aria-hidden="true">▸</span></a></>}</p>
+      {d.process && <p class="muted small">{d.process}</p>}
+    </div>
   );
 }
 
@@ -285,7 +299,7 @@ function PersonLine({ g, n, who, via }: { g: G; n: N; who?: N | null; via: strin
       </p>}
       {full && rows.length > 0 && (
         <p class="origin muted small">{rows.map((o, i) => (
-          <>{i ? " · " : ""}{o.where === "site" ? "" : (i === 0 ? pl!.first : pl!.again) + " "}<time dateTime={o.date}>{DAY(o.date)}</time>{" "}
+          <>{i ? " · " : ""}{o.where === "site" ? "" : o.where === "record" ? "recorded " : (i === 0 ? pl!.first : pl!.again) + " "}<time dateTime={o.date}>{DAY(o.date)}</time>{" "}
             {o.link ? <a href={o.link}>{word(o)}</a> : word(o)}</>))}
         </p>
       )}

@@ -1,0 +1,18 @@
+# Who decides, as data (docs/DESIGN-2026-12-12-CONTRIBUTE.md section 8). An idea belongs to its person and is offered to a place; the place owns the proposal's path and the decision.
+# `decides` is the rule in force now; `before` lists the rules of earlier periods, so an old decision keeps the role it was made under.
+# role: steward | consent | council | deliberation (the words and sentences of each are in site/map/views.yml `decides:`).
+# `by` are the people (the ids of site/people/*.yml); `rule` is the record that says so; `change` is the open proposal to change it.
+# tools/ideas.py fails on a place with no decides.rule. AI draft of the setup; the author has not confirmed D-040.
+places:
+  - id: osos
+    title: "The OSOS platform"
+    decides:
+      role: steward
+      by: [maintainer]
+      process: steward-last-call
+      last_call_days: 10
+      rule: osos/D-040
+      change: osos/I-051
+      since: 2026-12-12
+    before:
+      - {role: steward, by: [maintainer], process: none-written, until: 2026-12-11}   # before D-040 nothing said how a decision was made; the author decided
