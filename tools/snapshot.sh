@@ -8,7 +8,7 @@
 #      SNAP_NO_INDEX=1  only add the snapshot (backfill)
 #      SNAP_KEEP=5      keep the newest N full copies (default 5); older folders are removed, their .json stays as a record
 #                       and the version can be rebuilt from Git with tools/build_version.sh
-#      SNAP_KEEP_THIS=1 mark this snapshot "keep": true (never pruned); publish.sh sets it through OSOS_PUBLISH=1
+#      SNAP_KEEP_THIS=1 mark this snapshot "keep": true (never pruned). Publishes are pruned like any other (the author, 2026-12-12: free old copies automatically)
 #      SNAP_WARN_GB     print a warning when the snapshots folder is bigger than this (default 10); never stops the build
 # Served by deploy/site.Caddyfile when the cookie osos_version=<name> is set.
 set -e
@@ -39,7 +39,7 @@ import json, os, sys, time
 d = os.path.join(sys.argv[1], os.environ["SNAP_NAME_USED"])
 json.dump({"name": os.environ["SNAP_NAME_USED"], "date": os.environ["SNAP_DATE"], "commit": os.environ["SNAP_COMMIT"],
            "message": os.environ["SNAP_MSG"], "note": os.environ.get("SNAP_NOTE", ""), "created": int(time.time()),
-           "keep": bool(os.environ.get("SNAP_KEEP_THIS") or os.environ.get("OSOS_PUBLISH"))},
+           "keep": bool(os.environ.get("SNAP_KEEP_THIS"))},
           open(os.path.join(d, "..", os.environ["SNAP_NAME_USED"] + ".json"), "w"), indent=1)
 PY
 echo "snapshot: $NAME"

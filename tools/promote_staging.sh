@@ -10,7 +10,7 @@
 #   snapshots/<name>          frozen versions (/versions/); taken here, from the release that goes live
 # The first run converts the old real folders html/ and variants/ into symlinks with an atomic exchange
 # (renameat2 RENAME_EXCHANGE) and keeps the old content as releases/pre-staging (delete it by hand when not needed).
-# Env: OSOS_PUBLISH=1  (set by publish.sh) marks the snapshot "keep" so retention never prunes it.
+# Env: OSOS_PUBLISH=1  (set by publish.sh). Snapshots are pruned to the newest 5 automatically (tools/snapshot.sh, SNAP_KEEP).
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 B="$ROOT/site/_build"; STAGE="$B/staging"
