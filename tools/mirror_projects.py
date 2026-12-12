@@ -271,6 +271,12 @@ def mirror(slug, spec, graph, head, dry, pw, repos):
     env = gitenv(pw)
     code, _ = api("GET", "/api/v1/repos/%s/%s" % (ORG, slug))
     created = False
+    if code == 200 and parent and not json.loads(api("GET", "/api/v1/repos/%s/%s" % (ORG, slug))[1]).get("fork"):
+        # a generated mirror made before the project became a fork (repos.yml fork_of): delete it and its working clone, then fork
+        if api("DELETE", "/api/v1/repos/%s/%s" % (ORG, slug), None, pw)[0] != 204:
+            raise RuntimeError("could not delete the old non-fork mirror of %s" % slug)
+        shutil.rmtree(os.path.join(MIRRORS, slug), ignore_errors=True)
+        code = 404
     if code == 404 and parent:
         # a real Forgejo fork of osos/<parent> under another name in the same organisation (tested 2026-12-12: allowed)
         c, b = api("POST", "/api/v1/repos/%s/%s/forks" % (ORG, parent), {"name": slug, "organization": ORG}, pw)
