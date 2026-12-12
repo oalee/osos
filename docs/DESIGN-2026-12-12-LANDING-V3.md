@@ -2,11 +2,17 @@
 
 2026-12-12. AI draft (claude-fable-5-2), not reviewed by a person. Nothing here is the home page yet: the author chooses.
 
-The author's words that this answers:
+**Status (later the same day): variant A was chosen and revised into the home page. Sections 1 to 7 are the record of the three
+variants; sections 8 to 10 describe what is built now.** B and C are no longer built (they are in Git history, commit 4156b64).
 
-- on the five-block landing: "its terrible. prev version of landing page was even better lol"
-- on the "Open science asks → Here" rows: "like list is not good UX for what open sciecne wnats"
-- "also add visuals? like one is transarency, one is collaborative, one is education, etc"
+What the author said that this answers (in proper English, not word for word):
+
+- on the five-block landing: it is terrible; the previous version of the landing page was even better
+- on the "Open science asks → Here" rows: a list is not good UX for what open science wants
+- add visuals: one for transparency, one for collaboration, one for education, and so on
+- the landing page should show the different schools of thought that we are connecting, with images
+- the middle is open science, and accessible knowledge is one part of it; the ideas by area are acceptable as part of that
+- do not remove the video: it belongs on the landing page
 
 ## 1. Critique
 
@@ -167,9 +173,7 @@ drawings already exist). C is worth returning to when a person has watched and a
 - Not checked: playing the video. The test browser cannot play this video format, so "Watch this part" and the following
   of parts in C were not seen running. Not checked with a screen reader. The Farsi is an AI translation, not read by a
   native speaker. No real visitor has seen any of this.
-- The preview pages are marked "noindex" and say "Design preview, not the home page" in the foot. They are built by the
-  landing's build hook, so a publish would put them on the live site at their own paths. Remove the two losing variants
-  (or the call at the end of `tools/landing.py`) before the next publish.
+- The preview pages were removed when A was chosen: the build no longer writes them and deletes any left in staging.
 
 ## 7. Files
 
@@ -177,3 +181,96 @@ drawings already exist). C is worth returning to when a person has watched and a
 - `tools/landing_art.py`: the drawings
 - `tools/landing_v3.py`: the three pages; called at the end of `tools/landing.py`
 - `shell/landing-v3.css`, `shell/landing-v3.js`
+
+## 8. The home page as built (variant A, revised)
+
+Source: `site/landing.yml` (block `v3`) → `tools/landing_v3.py` → `/en/` and `/fa/`. `shell/index.html` and `shell/index.fa.html`
+are generated copies (`python3 tools/landing_v3.py --shell`), used only if the generator fails in a build.
+
+From the top:
+
+1. The name, "OSOS: Open Source Open Science".
+2. The vision, one line: the sentence of the objective record (`site/map/graph.yml`, goals), read at build. In Farsi the
+   translation in `site/landing.yml` is shown only while it still matches that sentence; otherwise the English sentence, marked.
+3. The plain opening the author liked, unchanged, and the video beside it (under it on a phone). The video is on the first
+   screen in both languages.
+4. One picture. "Open science" in the middle; around it the five things people mean by it, each with its drawing, a plain
+   name and a few words, and a line to the middle:
+   Access (knowledge free for everyone), The public (science for and with the public), Collaboration (research done
+   together), Open tools (shared, open to inspect), Measurement (fair credit).
+   Choosing one shows: what open science asks there; how OSOS does it, as two to four implementations each with the reason
+   it answers the principle and a link to its record; where to see it; its part of the video; then two ideas for it and a
+   link to all ideas of its areas. The middle itself can be chosen: it says that transparency runs through all of them.
+5. "More principles OSOS keeps" and "How we build": closed by default, read from the principle records.
+6. "More detail": the formal name of each school and the paper's central assumption in the paper's words.
+7. Three doors: one real study (its question is read from the case file), the ideas and who has them, add your idea.
+
+Corrections made on the way, and why:
+
+- The ring is the paper's five schools, exactly. An earlier revision had six nodes with "Citizen science" as its own school;
+  the author doubted it and was right: in Fecher and Friesike (2014, Table 1) citizen science is a tool of the Public school.
+- Transparency is not one of the paper's schools. It is in the middle, in plain words, and More detail says so.
+- The author puts education with access (the democratic school). The paper puts explaining science to the public under the
+  Public school. The page follows the author and says the difference in More detail.
+- No label on the page needs the paper to be understood: "the five", "school" and "Here" were removed from the plain view.
+- The paper's central assumptions are quoted in `site/map/principles.yml` as the coordinating AI read them from the
+  open-access PDF on 2026-12-12. The fetch tool used for this document was turned away by the publisher's sign-in page,
+  so these quotes were not checked a second time here.
+
+### Idea areas and where they stand
+
+The mapping is data (`areas:` and `ideas:` in `site/landing.yml`), not code. An area may stand under two entries; an idea
+is shown once on the page.
+
+| Idea area (`site/map/areas.yml`) | Shown under | Fit |
+|---|---|---|
+| Education, Design | Access | good: explaining and ease of use |
+| Participation, Civic tech, Digital democracy | The public | good |
+| Participation | Collaboration | partly: there is no area for researchers working together, so this school borrows |
+| The platform | Open tools, and the middle (transparency) | good |
+| Money and credit, plus "How much each person collaborated" | Measurement | as the author decided |
+| Science | nowhere | fits no school: its ideas (certainty levels, verification, living knowledge) are about the method of science, not about one school. They are reached through "See the ideas and who has them". |
+
+## 9. Principles as data: the principle, how OSOS does it, and why
+
+The author's model: a principle has the principle itself, implementation ideas (like Git), and why each implementation
+answers what the principle wants; the schools of thought are principles, and there are more.
+
+`site/map/principles.yml` now holds, for each principle:
+
+- `title`, `sentence`: what it wants
+- `ring`: `school` (one of the paper's five, with `school` and the paper's `assumption`), `tie` (transparency, what runs
+  through them), `more` (reproducibility, honest status, privacy and safety, verification), or `rule` (how we build:
+  reuse first, built to scale, nothing specific in code; these are engineering rules, not principles of open science)
+- `implementations`: `{ref, name, why}`; `ref` is a decision, an idea or a feature
+- `decisions`: the decisions that rest on it
+
+What changed in the data:
+
+- "Everything is in Git" is no longer a principle. It is an implementation of transparency and of reproducibility; its
+  decisions moved there. The old id still resolves (`was:`).
+- Four principles are new: Science for and with the public, Collaboration, Open tools, Measurement, and one more,
+  Reproducibility. "Understandable by everyone" is now "Access" (same id).
+- Every decision still stands under exactly one principle. Which one is an AI draft of the author's meaning.
+- The `why` sentences are drafted only from the records they point at. AI drafts.
+
+Checks (`tools/ideas.py --check`):
+
+- kept: a platform decision under no principle fails
+- new: a decision under two `decisions:` lists fails (it can serve a second principle as an implementation, with a why)
+- new: an implementation whose `ref` is no record, or that has no `why`, fails
+
+`tools/ideas.py --check` and `tools/check_views_data.py` pass. In the graph a principle now carries `ring`, `school`,
+`assumption` and `implementations`, and each implementation adds a "serves" link from its record to the principle. One
+visible effect in the Explorer: on the Platform ladder, a decision that implements a second principle appears in both
+groups. The Explorer itself was not rebuilt or looked at for this; that needs a look before publishing.
+
+## 10. What was checked for the home page, and what was not
+
+- Looked at 375 and 1366, light and dark, English and Farsi; shots and two sheets in `dev/shots/2026-12-12/landing-v3/`
+  (`home-*.png`, `home-sheet-375.png`, `home-sheet-1366.png`).
+- The video element, its poster and its file are on both pages and the files are served. Playing was not seen: the test
+  browser cannot play this video format. So "Watch this part" is untested in a real browser.
+- Not checked: a screen reader; the Farsi by a native speaker; any real visitor.
+- On a phone the page is longer than the three variants were (the implementations and ideas add to each panel), though
+  still shorter than the previous home page.

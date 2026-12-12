@@ -1,14 +1,125 @@
-# The nine principles of OSOS, as data. Source: docs/DESIGN.md sections 2 and 2a; the sentence is the first sentence of each, shortened to 140 characters.
-# By claude-sonnet-5-5 (AI), 2026-12-12. AI draft, not reviewed by a person.
-# `decisions` lists the decisions of site/decisions.md that rest on the principle (docs/BUILD-SPEC-2026-12-12.md Appendix B, an AI draft of the author's meaning);
-# a decision names exactly one. A principle with no decision says so on its page. tools/ideas.py --check fails on a decision that is in no list.
+# The principles of OSOS, as data. A principle has three parts (the author, 2026-12-12: "there is the principle itself, and there is
+# implementation idea (like Git) and why it addresses what the principle wants. Principles are like the schools of thought and more"):
+#   1. the principle itself: `title` and `sentence`, what it wants;
+#   2. `implementations`: how OSOS does it. `ref` is a decision, an idea or a feature; `name` is the short name shown;
+#   3. `why`: one plain sentence, why that implementation answers the principle.
+# `ring` says what kind of principle it is:
+#   school  one of the five schools of open science of Fecher and Friesike (2014, Table 1), the ring of the picture on the home page.
+#           `school` is its name in that paper and `assumption` the paper's central assumption, word for word (read from the
+#           open-access PDF on 2026-12-12 by the coordinating AI; doi:10.1007/978-3-319-00026-8_2).
+#   tie     what the five schools share: shown in the middle of the picture, and said plainly not to be one of the paper's schools
+#   more    a principle of open science that is not one of those schools
+#   rule    how we build: an engineering rule, not a principle of open science
+# `decisions` lists the decisions of site/decisions.md that rest on the principle: every decision of the platform stands in exactly one
+# list (tools/ideas.py --check fails on a decision in no list or in two). An implementation may point at a decision of another list:
+# one decision can serve several principles, and it says why for each. tools/ideas.py --check fails on an implementation without a
+# `why` or with a `ref` that is no record.
+# `was` keeps an old id valid: "Everything is in Git" was a principle until 2026-12-12; it is an implementation of transparency and of
+# reproducibility, and its decisions moved to those two.
+# Source of the sentences: docs/DESIGN.md sections 2 and 2a. The `why` sentences are drafted only from the decision, idea and feature
+# records they point at. Which decision rests on which principle is an AI draft of the author's meaning.
+# By claude-sonnet-5-5 (AI) and claude-fable-5-2 (AI), 2026-12-12. AI draft, not reviewed by a person.
 principles:
-  - {id: reuse-first, title: "Reuse first, then fork, then build", sentence: "Prefer existing open tools and content; build something new only when nothing applies, and record why.", decisions: [D-002, D-005, D-010, D-024]}
-  - {id: everything-in-git, title: "Everything is in Git", sentence: "Every project has its own repository, so every revision of every artifact can be seen, compared and restored.", decisions: [D-006, D-009, D-013, D-019, D-020, D-037, D-034]}
-  - {id: transparency, title: "Maximum transparency", sentence: "Every AI-made item names the model and links the verbatim prompt.", decisions: [D-004, D-017, D-018, D-039]}
-  - {id: understandable, title: "Understandable by everyone", sentence: "Explanations start from the basics and go deeper on request; narrated video is the target format.", decisions: [D-001, D-007, D-008, D-011, D-012, D-015, D-021, D-022, D-025, D-026, D-028, D-030, D-031, D-032]}
-  - {id: honest-status, title: "Honest status", sentence: "Unfinished, untested and unverified things say so; nothing is called reviewed until a person has reviewed it.", decisions: [D-035, D-040, D-033]}
-  - {id: scale, title: "Built to scale", sentence: "Design for a million ideas: no global numbering, and things are found by search, topics and the graph.", decisions: [D-014, D-016, D-023]}
-  - {id: privacy, title: "Privacy and safety first", sentence: "Contributors can use a pseudonym, and a privacy gate blocks every publish that contains identifying data.", decisions: [D-003, D-029, D-038]}
-  - {id: verification, title: "Verification before real use", sentence: "AI drafts are useful but unreliable, so a verification process must exist before OSOS is used for real.", decisions: [D-027, D-036]}
-  - {id: nothing-hardcoded, title: "Nothing specific in code", sentence: "Code names kinds, never instances: ids, titles and paths come from data, the registry or configuration.", decisions: []}
+  # ---- what the five schools share (the middle of the picture on the home page)
+  - id: transparency
+    was: everything-in-git
+    ring: tie
+    title: "Transparency"
+    sentence: "You can see the work itself, every change made to it, and who decided what and why."
+    decisions: [D-004, D-006, D-009, D-013, D-017, D-019, D-020, D-039]
+    implementations:
+      - {ref: D-006, name: "Git for every project", why: "Every project's history is public in its own repository, so anyone can see each change and compare versions."}
+      - {ref: I-022, name: "Every AI-made page names its model and prompt", why: "Every page says which AI made it and from which prompt, so you know where the words come from."}
+      - {ref: D-035, name: "Every contribution leaves a trail", why: "Every contribution is recorded with who made it, when, and what happened to it (sent, published, linked, or declined with a reason), and it shows on that person's profile, so you can see not only the result but who did which part of the work."}
+      - {ref: D-039, name: "Every idea names its person", why: "Every idea, problem and solution shows who raised it, with the date and where it came from, so you can see who said what."}
+  # ---- the five schools (the ring of the picture). The author puts education with access, in the democratic school; the paper puts
+  #      explaining science to the public ("Science PR, Science Blogging") in the public school.
+  - id: understandable
+    ring: school
+    school: "Democratic school"
+    assumption: "The access to knowledge is unequally distributed"
+    title: "Access"
+    sentence: "Knowledge is free for everyone to read and to understand: explanations start from the basics and go deeper on request."
+    decisions: [D-001, D-007, D-008, D-011, D-012, D-015, D-021, D-022, D-025, D-026, D-028, D-030, D-031, D-032]
+    implementations:
+      - {ref: D-022, name: "Explain from the basics, by video", why: "Every reading path starts with what science is, so nobody needs earlier knowledge to begin."}
+      - {ref: F-054, name: "Two versions, plain and expert", why: "Every record has a plain version and an expert version, so each reader gets the depth they can follow."}
+      - {ref: D-008, name: "English and Farsi from one source", why: "Translations are files beside the English source, so the same page can be read in Farsi at the same address."}
+  - id: public
+    ring: school
+    school: "Public school"
+    assumption: "Science needs to be made accessible to the public"
+    title: "Science for and with the public"
+    sentence: "Science is made accessible to citizens, and citizens can take part in it (citizen science is one way)."
+    decisions: [D-003, D-035]
+    implementations:
+      - {ref: D-035, name: "One way to contribute to any record", why: "On any record a reader can comment, challenge it, build on it, suggest an edit, raise a problem or answer, so anyone can add to the work."}
+      - {ref: D-003, name: "No developer account needed", why: "Reviewers sign in with email or ORCID, never GitHub, so taking part does not need a programmer's account."}
+  - id: collaboration
+    ring: school
+    school: "Pragmatic school"
+    assumption: "Knowledge-creation could be more efficient if scientists worked together"
+    title: "Collaboration"
+    sentence: "Research gets better when people work on it together."
+    decisions: [D-002, D-010, D-037]
+    implementations:
+      - {ref: D-002, name: "Comments inside the writing editor", why: "Reviewers comment where they read the draft, not in a separate tool, so authors and reviewers work on the same text."}
+      - {ref: D-037, name: "Suggest an edit", why: "A reader changes the words in place, the owner answers and the suggester is credited, so a text can be improved by someone other than its author."}
+  - id: open-infrastructure
+    ring: school
+    school: "Infrastructure school"
+    assumption: "Efficient research depends on the available tools and applications"
+    title: "Open tools"
+    sentence: "Research needs open tools that anyone can use, inspect and build on."
+    decisions: [D-024]
+    implementations:
+      - {ref: D-024, name: "One system, many ways in", why: "Wiki, Git, writing, education, exploration and deliberation are linked by one identity per item, so tools are joined instead of rebuilt."}
+      - {ref: D-009, name: "A public, read-only Git record", why: "The finished site and the Git history are public, so anyone can inspect them and build on them."}
+  - id: measurement
+    ring: school
+    school: "Measurement school"
+    assumption: "Scientific contributions today need alternative impact measurements"
+    title: "Measurement"
+    sentence: "There are open ways to show what research achieved, what it cost, and who did how much of it."
+    decisions: [D-018, D-036]
+    implementations:
+      - {ref: D-017, name: "Deliverables with a measure", why: "No project exists without deliverables that have a measure and a due date, so what it achieved can be checked."}
+      - {ref: D-018, name: "Open finances per project", why: "Every cost is public per project in a ledger in Git, so what the work cost can be checked."}
+      - {ref: I-052, name: "How much each person collaborated (an idea, not built)", why: "The open record of every contribution is what a measure of each person's share of the work would be built from."}
+      - {ref: D-036, name: "Reasons and sources, never a score", why: "Support is shown as reasons and sources, not as a score, so worth is not reduced to one number."}
+  # ---- more principles of open science
+  - id: reproducibility
+    ring: more
+    title: "Reproducibility"
+    sentence: "Anyone can run the work again: the method, the code and the notes of each run are kept with the study."
+    decisions: [D-034]
+    implementations:
+      - {ref: D-034, name: "The project repository holds the study", why: "A research project keeps its paper, method, code, environment file and run notes in its own repository, so the study can be run again."}
+      - {ref: D-006, name: "Git for every project", why: "Every project's history is public in its own repository, so the exact version behind a result can be found."}
+  - id: honest-status
+    ring: more
+    title: "Honest status"
+    sentence: "Unfinished, untested and unverified things say so; nothing is called reviewed until a person has reviewed it."
+    decisions: [D-040, D-033]
+    implementations:
+      - {ref: D-033, name: "A project page says what is unfinished", why: "The page of a research project shows whose words it holds, which version, and what is unfinished, so a draft is never taken for a result."}
+      - {ref: D-040, name: "Who decides is written down", why: "Who decides is written on every decision and can be changed by a proposal, so authority is stated, not assumed."}
+  - id: privacy
+    ring: more
+    title: "Privacy and safety first"
+    sentence: "Contributors can use a pseudonym, and a privacy gate blocks every publish that contains identifying data."
+    decisions: [D-029, D-038]
+    implementations:
+      - {ref: D-038, name: "Nothing is public before a person has read it", why: "Writing opens on the live site only when a written checklist is met, and nothing a reader writes is public before a person has read it."}
+      - {ref: D-029, name: "People are never ranked", why: "People are reached through the work and the People screen never ranks them, so taking part does not expose anyone to a contest."}
+  - id: verification
+    ring: more
+    title: "Verification before real use"
+    sentence: "AI drafts are useful but unreliable, so a verification process must exist before OSOS is used for real."
+    decisions: [D-027]
+    implementations:
+      - {ref: D-027, name: "Decisions rest on research", why: "Before OSOS acts on something only described, it looks up the research and acts on what the research supports."}
+  # ---- how we build (engineering rules, not principles of open science)
+  - {id: reuse-first, ring: rule, title: "Reuse first, then fork, then build", sentence: "Prefer existing open tools and content; build something new only when nothing applies, and record why.", decisions: [D-005]}
+  - {id: scale, ring: rule, title: "Built to scale", sentence: "Design for a million ideas: no global numbering, and things are found by search, topics and the graph.", decisions: [D-014, D-016, D-023]}
+  - {id: nothing-hardcoded, ring: rule, title: "Nothing specific in code", sentence: "Code names kinds, never instances: ids, titles and paths come from data, the registry or configuration.", decisions: []}

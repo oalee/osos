@@ -412,8 +412,28 @@ class Graph:
                         self.nodes[nid]["by"] = author_id; self.link(nid, "by", author_id)
                     generic.append((nid, kind, x))
         for nid, kind, x in generic:
+            # a principle (site/map/principles.yml): its ring (school, more, rule), its name in the source, and how OSOS does it:
+            # each implementation points at a record and says why it answers the principle; a decision under two principles' `decisions` is an error
+            if x.get("ring"):
+                self.nodes[nid]["ring"] = str(x["ring"])
+            for k_ in ("school", "assumption"):
+                if x.get(k_):
+                    self.nodes[nid][k_] = str(x[k_])
+            if isinstance(x.get("implementations"), list):
+                impl = []
+                for i_ in x["implementations"]:
+                    to = self.resolve(str((i_ or {}).get("ref") or ""), ("feature", "idea", "decision")) if isinstance(i_, dict) else None
+                    if not to:
+                        errors.append("%s: implementation %s does not resolve to a record" % (nid, (i_ or {}).get("ref") if isinstance(i_, dict) else i_))
+                    elif not str(i_.get("why") or "").strip():
+                        errors.append("%s: implementation %s has no `why` (one sentence: why it answers the principle)" % (nid, i_.get("ref")))
+                    else:
+                        impl.append({"id": to, "name": self.clean(str(i_.get("name") or self.nodes[to]["title"]), 1, 120), "why": self.clean(str(i_["why"]), 2, 300)})
+                        self.link(to, "serves", nid)
+                if impl:
+                    self.nodes[nid]["implementations"] = impl
             for fld, v in x.items():
-                if fld in ("id",) + TITLE_KEYS + TEXT_KEYS or fld in ("status", "state", "stage", "area", "note", "status_note", "group", "where", "built_from", "was", "acceptance", "want", "so_that", "roles", "as", "source", "frozen"):
+                if fld in ("id",) + TITLE_KEYS + TEXT_KEYS or fld in ("status", "state", "stage", "area", "note", "status_note", "group", "where", "built_from", "was", "acceptance", "want", "so_that", "roles", "as", "source", "frozen", "ring", "school", "assumption", "implementations"):
                     continue
                 vals = v if isinstance(v, list) else [v]
                 if fld == "steps":
@@ -771,6 +791,15 @@ class Graph:
             for k, r in m.recs.items():
                 if k in self.nodes and r["kind"] == "decision" and r["scope"] == "osos" and not any(a == k and t == "serves" and b in self.nodes and self.nodes[b]["kind"] == "principle" for a, t, b in self.edges):
                     errors.append("%s: no principle; list it under `decisions:` of a principle in site/map/principles.yml" % k)
+            # ... and under exactly one `decisions:` list (it may serve other principles as an implementation, with a why)
+            seen_ = {}
+            for f_ in sorted(glob.glob(os.path.join(ROOT, "site", "map", "*.yml"))):
+                y_ = load(os.path.relpath(f_, ROOT)) if os.path.basename(f_) not in SKIP_FILES else None
+                for p_ in ((y_ or {}).get("principles") or []) if isinstance(y_, dict) else []:
+                    for d_ in (p_.get("decisions") or []) if isinstance(p_, dict) else []:
+                        if d_ in seen_:
+                            errors.append("%s: listed under `decisions:` of two principles (%s and %s); keep one, and name it under `implementations:` of the other with a why" % (d_, seen_[d_], p_.get("id")))
+                        seen_[d_] = p_.get("id")
 
         # who made each record: the header line "By ..." of its source file, or the record's own made_by; never guessed as a person
         heads = {}
