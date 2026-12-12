@@ -10,16 +10,18 @@ export interface N {
   history?: { date: string; text: string }[]; url?: string; try_url?: string; file?: string; repo?: string; lead?: string[]; author?: boolean; vision?: string; state?: string;
   claims?: { text: string; limits?: string; sources: { ref: string; verdict: string }[] }[]; layman?: string[]; expert?: string[]; limits?: string[];
   proposed_needs?: string[]; moments?: { text: string; status: string; how: string }[]; content?: string; planned?: boolean; group?: string; accept?: string; made_from?: string[];
-  by_how?: string; proposal?: unknown; cost?: string; made_by?: string; origin?: { date: string; where: string; link?: string; year?: string }[]; steps?: { does?: string; sees?: string; works?: string; breaks?: string }[]; comments?: { by: string; date: string; text: string }[]; note?: string; review?: string; guest?: boolean; theme?: string; work?: { title: string; home?: string; costs?: string | null; commits?: number; hours?: number }[];
+  by_how?: string; idea_by?: string; drafted_by?: string; credit?: string[]; path?: { reached: string[]; at: string; words: Record<string, string>; drafts: string[] }; proposal?: unknown; cost?: string; made_by?: string; origin?: { date: string; where: string; link?: string; year?: string }[]; steps?: { does?: string; sees?: string; works?: string; breaks?: string }[]; comments?: { by: string; date: string; text: string; sub?: string }[]; note?: string; review?: string; guest?: boolean; theme?: string; work?: { title: string; home?: string; costs?: string | null; commits?: number; hours?: number }[];
 }
 export interface Kind { id: string; label: string; plural: string; hue: number; mark: string; hub?: boolean }
 export interface Rel { type: string; out: string; in: string; tone: string }
 export interface ViewDef { id: string; title: string; sentence: string; kinds?: string[]; area?: string; group_by?: string; visual?: string; root?: string }
 export interface GV {
   kinds: Kind[]; relations: Rel[]; any_link: { out: string; in: string; tone: string }; stages: { id: string; label: string }[]; track: string[];
-  views: ViewDef[]; home: string; profile: Profile; stage_parts: Part[]; group_rule: { limit: number; then: string[] }; threads: { depth: number; links: { type: string; label: string; parent: string }[] }; ladder: Rung[]; lenses: Lens[]; ladder_page: { title: string; sentence: string }; filters: { kind: string; label: string; depth: number }[]; open_writing: boolean; person_line?: PersonLine; proposal_words?: Record<string, string>; git: { base: string; repo: string } | null; nodes: N[]; edges: [string, string, string][];
+  views: ViewDef[]; home: string; profile: Profile; stage_parts: Part[]; group_rule: { limit: number; then: string[] }; threads: { depth: number; links: { type: string; label: string; parent: string }[] }; ladder: Rung[]; lenses: Lens[]; ladder_page: { title: string; sentence: string }; filters: { kind: string; label: string; depth: number }[]; open_writing: boolean; person_line?: PersonLine; proposal_words?: Record<string, string>; propose_form?: ProposeForm; path?: PathCfg; git: { base: string; repo: string } | null; nodes: N[]; edges: [string, string, string][];
 }
 export interface PersonLine { kinds: string[]; kept_kinds: string[]; by: string; kept: string; first: string; again: string; none: string; where: Record<string, string>; ai: string }
+export interface PathCfg { kinds: string[]; steps: { id: string; label: string; track: string }[]; words: Record<string, string | string[]> }
+export interface ProposeForm { title: string; for: string; name_label: string; name_hint: string; intro: string; questions: { field: string; label: string; example: string }[]; deliverables: Record<string, string>; at_risk: string; fund: string; licence: string; save: string; step: string; next: string; back: string; send: string; sent: string }
 export interface LensRow { id: string; title: string; at: "above" | "below"; links: { type: string; out: boolean }[]; written?: boolean; proposals?: boolean; note?: string }
 export interface Lens { id: string; kinds: string[]; written_when: { kind: string; field: string }; words: Record<string, string>; rows: LensRow[] }
 export interface Part { label: string; stages: string[] }
@@ -90,6 +92,21 @@ export function Track({ g, n }: { g: G; n: N }) {
   );
 }
 
+// the path of an idea, a solution or a proposal: six steps, each one entered by something that exists (views.yml `path:`); the words sit under the step it has reached
+export function Path({ g, n }: { g: G; n: N }) {
+  const p = n.path, cfg = g.path;
+  if (!p || !cfg) return null;
+  const at = cfg.steps.findIndex((s) => s.id === p.at);
+  return (
+    <div class="path">
+      <ol class="track path-steps" aria-label={String(cfg.words.aria ?? "Path")}>
+        {cfg.steps.map((s, j) => <li class={p.reached.includes(s.id) ? (j === at ? "now" : "done") : ""} aria-current={j === at ? "step" : undefined}><span>{s.label}{p.reached.includes(s.id) ? <i class="vh">, reached</i> : <i class="vh">, not yet</i>}</span></li>)}
+      </ol>
+      <p class="small pathw">{cfg.steps.filter((s) => p.words[s.id] && p.reached.includes(s.id)).map((s) => <span><b>{s.label}:</b> {p.words[s.id]}</span>)}</p>
+    </div>
+  );
+}
+
 // ---- what is around a record, in the order of a trail ----
 export function neighbours(g: G, id: string): (Nb & { n: N; label: string; tone: string })[] {
   const seen = new Set<string>(), out: (Nb & { n: N; label: string; tone: string })[] = [];
@@ -146,7 +163,7 @@ export function partCounts(parts: Part[], recs: N[]): number[] {
 export interface Where { owner?: string; key: string; title: string; sentence: string; recs: N[]; parts: Part[]; back: { label: string; to: string }[]; by: string; keyOf: Map<string, string>; titleOf: Map<string, string> }
 
 export const personOf = (g: G, slug: string) => g.by.get("person/" + slug);
-export const personRecs = (g: G, p: N, sec: Section) => g.nodes.filter((n) => (sec.kinds ?? []).includes(n.kind) && (n.by === p.id || (sec.others && n.by && n.by !== p.id && g.by.get(n.by)?.guest)));
+export const personRecs = (g: G, p: N, sec: Section) => g.nodes.filter((n) => (sec.kinds ?? []).includes(n.kind) && (n.by === p.id || !!n.credit?.includes(p.id) || (sec.others && n.by && n.by !== p.id && g.by.get(n.by)?.guest)));
 export const sectionGroups = (g: G, p: N, sec: Section) => groupRecords(g, sec.group_by ?? "kind", personRecs(g, p, sec), sec.kinds);
 export const partsOf = (g: G, sec?: { parts?: Part[] }) => sec?.parts ?? g.stage_parts;
 export const groupTo = (base: string, route: string, key: string) => "/" + base + "/" + route + "/" + encodeURIComponent(key);

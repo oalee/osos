@@ -1,6 +1,7 @@
 # A proposal as a record (docs/DESIGN-2026-12-12-CONTRIBUTE.md 7.3). The three pages digital-democracy-iran.md, -explanation.md and -details.md are drawn from this file
 # by tools/proposals.py render; edit this file, not the pages. Typed by hand from those pages on 2026-12-12: no new fact. AI draft, not reviewed by a person.
 slug: digital-democracy-iran
+pages: true                       # drawn as three pages (tools/proposals.py render)
 title: "Digital democracy under dictatorship: Iran as a case study"
 status: idea                      # idea: written as a proposal, not started
 offered_to: osos                  # the place that decides (site/map/places.yml); the steward, for now

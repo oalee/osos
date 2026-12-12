@@ -6,10 +6,10 @@ live: false
 ideas_live: true
 # Writing open to everyone, with no invite (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8; docs/DESIGN-2026-12-12-CONTRIBUTE.md section 10).
 # Everything waits in the private queue until it is approved (tools/open_queue.py). One list of open kinds per site: preview is the staging site,
-# live the public one. Kinds: comment idea feature topic offer challenge edit problem solution reason metoo answer report.
+# live the public one. Kinds: comment idea feature topic offer challenge edit problem solution reason metoo answer report proposal.
 # `live: []` keeps every kind closed; opening one is a deliberate edit by the author, after the go list of section 10. (`true` still means every kind.)
 # The say service reads this at each request (say/server.py --site preview|live), so a change needs no restart.
-open_writing: {preview: [comment, idea, feature, topic, offer, challenge, edit, problem, solution, reason, metoo, answer, report], live: []}
+open_writing: {preview: [comment, idea, feature, topic, offer, challenge, edit, problem, solution, reason, metoo, answer, report, proposal], live: []}
 # How long a person takes to read what is sent (the form promises it), and, when the reviewer is away, the first day writing is open again.
 review_days: 3
 paused_until: ""

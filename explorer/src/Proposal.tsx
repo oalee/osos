@@ -2,6 +2,7 @@ import { useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import type { G, N } from "./common";
 import { toRec } from "./common";
+import { href } from "./router";
 
 // A proposal drawn from its record (site/proposals/<slug>.yml, tools/proposals.py; docs/DESIGN-2026-12-12-CONTRIBUTE.md 7.3 and 7.5).
 // Every number arrives already written out by the tool; nothing here computes money or names a proposal.
@@ -30,6 +31,22 @@ export function Md({ t }: { t: string }) {
 }
 
 const euro = (s: string) => s;
+
+// the facts on a proposal's card under "What came of it": credit is split, the money is the proposal's own three numbers, the safety case is said when it is missing
+export function ProposalFacts({ g, n }: { g: G; n: N }) {
+  const p = n.proposal as Prop | undefined, w = g.path?.words ?? {};
+  if (!p) return null;
+  const idea = n.idea_by ? g.by.get(n.idea_by) : null, drafter = n.drafted_by ? g.by.get(n.drafted_by) : null;
+  return (
+    <span class="pfacts">
+      {idea && <span>{w.idea_by} {idea.title} · {drafter ? w.drafted_by + " " + drafter.title : w.drafted_ai + " " + idea.title}</span>}
+      <span>{p.deliverables.length} {w.deliverables}{p.months ? " · " + p.months + " " + w.months : ""}</span>
+      {p.cost.asked && <span>{w.asked}: {p.cost.asked}{p.cost.not_estimated.length ? " (" + p.cost.not_estimated.length + " items not estimated)" : ""}</span>}
+      <span>{w.funded}: {p.funding.state === "unfunded" ? g.proposal_words?.none ?? "none" : p.funding.funded}</span>
+      {p.safety.needed && !p.safety.reviewed && <span class="warn"><span aria-hidden="true">⚠ </span>{w.safety_missing}</span>}
+    </span>
+  );
+}
 export function ProposalBody({ g, n, via }: { g: G; n: N; via: string[] }) {
   const p = n.proposal as Prop | undefined;
   const [deep, setDeep] = useState(false);
@@ -57,7 +74,12 @@ export function ProposalBody({ g, n, via }: { g: G; n: N; via: string[] }) {
       <section aria-labelledby={"dl-" + n.id}>
         <h2 id={"dl-" + n.id}>{pl.deliverables ?? "Deliverables"} ({p.deliverables.length})</h2>
         <ol class="deliv">{p.deliverables.map((d) => (
-          <li id={"deliverable-" + d.id}><b>{d.title}</b><span class="dn">{pl.done_when ?? "Done when"}: {d.criterion}</span><span class="due">{d.due}</span></li>
+          <li id={"deliverable-" + d.id}><b>{d.title}</b><span class="dn">{pl.done_when ?? "Done when"}: {d.criterion}</span><span class="due">{d.due}</span>
+            {(n.comments ?? []).filter((c) => c.sub === "deliverable-" + d.id).map((c) => <span class="rowcm small"><b>{c.by}</b> <time class="muted">{c.date}</time>: {c.text}</span>)}
+            <details class="rowact"><summary aria-label={"More on " + d.title}>⋯</summary>
+              <a href={href("/add/comment", { on: n.id, sub: "deliverable-" + d.id })}>Comment</a>
+              <a href={href("/add/challenge", { on: n.id, sub: "deliverable-" + d.id })}>Challenge this row</a>
+            </details></li>
         ))}</ol>
       </section>
       <section aria-labelledby={"co-" + n.id}>
@@ -75,6 +97,11 @@ export function ProposalBody({ g, n, via }: { g: G; n: N; via: string[] }) {
         <details><summary>{pl.open_questions ?? "Open questions"} ({p.open_questions.length})</summary><ul class="claims">{p.open_questions.map((q) => <li>{q}</li>)}</ul></details>
         <details><summary>{pl.rests_on ?? "What this rests on"} ({p.claims.length} {pl.claims ?? "claims, AI drafts"})</summary>
           <ul class="claims">{p.claims.map((c) => <li><b>{c.id}</b> {g.by.has(c.ref) ? <a href={toRec(g.by.get(c.ref)!, via, n.id)}>{c.text}</a> : c.text}</li>)}</ul></details>
+      </section>
+      <section class="fund" aria-labelledby={"fd-" + n.id}>
+        <h2 id={"fd-" + n.id}>{g.path?.words.fund_row}</h2>
+        <p class="small">{g.path?.words.fund_why} {(g.path?.words.fund_links as string[] | undefined)?.map((r, i) => g.by.has(r) ? <>{i ? ", " : ""}<a href={toRec(g.by.get(r)!, via, n.id)}>{r.split("/")[1]}</a></> : null)}</p>
+        <p><a class="btn alt" href={href("/add/offer", { on: n.id })}>{g.path?.words.part_do}</a></p>
       </section>
       {idea && <p class="small muted">{pl.answers ?? "Answers the idea"}: <a href={toRec(idea, via, n.id)}>{idea.title}</a></p>}
     </div>

@@ -107,6 +107,12 @@ class Graph:
         s = re.sub(r"\s*\(?\b[A-Z]{2}-\d{2,4}\b\)?", "", s)
         return field.shorten(re.sub(r"\s+([,.;])", r"\1", s), n, limit)
 
+    def stage_label(self, stage_id):
+        for s_ in self.cfg.get("stages") or []:
+            if s_["id"] == stage_id:
+                return s_["label"]
+        return self.extra_stages.get(stage_id, "")
+
     def stage(self, status):
         w = str(status or "").strip().lower().split(" ")[0]
         if not w:
@@ -271,12 +277,24 @@ class Graph:
         for slug_, y in prec.items():
             errors.extend(prop_tool.check(slug_, y))
             node = self.nodes.get("proposal/" + slug_)
+            if not node and y.get("drafted_by") and (y.get("answers") or {}).get("idea"):
+                # drafted by a reader through the door: the record is the only source; the pen name becomes a guest person
+                pid_ = "person/" + slug(y["drafted_by"])
+                if pid_ not in self.nodes:
+                    self.add(pid_, "person", y["drafted_by"], "", guest=True)
+                node = self.add("proposal/" + slug_, K.get("proposals", "proposal"), y["title"], field.shorten((y.get("goal") or {}).get("plain", ""), 1, 300), stage=self.stage("proposed"), status="draft",
+                                by=pid_, made_by=y.get("made_by"), file="site/proposals/%s.yml" % slug_, history=[{"date": str(y.get("date", ""))[:10], "text": "Sent by a reader and approved"}] if y.get("date") else None)
+                self.link(node["id"], "by", pid_)
+                self._later.append((node["id"], "answers", y["answers"]["idea"]))
+                node["drafted_by"] = pid_
             if not node:
                 errors.append("proposal %s has a record but is not in site/map/graph.yml" % slug_); continue
             gp = next((q for q in g.get("proposals") or [] if q["slug"] == slug_), {})
             if gp.get("cost") and gp["cost"] != prop_tool.cost_string(y):
                 errors.append("proposal %s: cost in site/map/graph.yml differs from the record: %r" % (slug_, prop_tool.cost_string(y)))
             node["proposal"] = prop_tool.for_explorer(y)
+            if y.get("made_by"):
+                node["made_by"] = y["made_by"]
             node["cost"] = prop_tool.cost_string(y)
         for p in g.get("proposals") or []:
             pid = "proposal/" + p["slug"]
@@ -514,7 +532,7 @@ class Graph:
         for c in con.get("comments") or []:
             to = self.resolve(c.get("parent"))
             if to:
-                comments.setdefault(to, []).append({"by": c.get("by", ""), "date": str(c.get("date", ""))[:10], "text": c.get("text", "")})
+                comments.setdefault(to, []).append({k_: v_ for k_, v_ in {"by": c.get("by", ""), "date": str(c.get("date", ""))[:10], "text": c.get("text", ""), "sub": c.get("sub")}.items() if v_ not in (None, "")})
         for to, rows in comments.items():
             self.nodes[to]["comments"] = rows[-10:]
 
@@ -546,6 +564,64 @@ class Graph:
             n = self.nodes.get(b)
             if n and n.get("stage") in (rule.get("from") or []) and ((t == "tested") or (t == "answers" and self.nodes[a]["kind"] == "proposal")):
                 n["stage"] = rule["to"]
+
+        # the credit of a proposal is split: the idea's person keeps the idea, the drafter keeps the draft (docs/DESIGN-2026-12-12-CONTRIBUTE.md 7.4)
+        idea_of = {}
+        for a, t, b in self.edges:
+            if t == "answers" and a in self.nodes and b in self.nodes and self.nodes[a]["kind"] == "proposal" and self.nodes[b]["kind"] in ("idea", "solution"):
+                idea_of.setdefault(a, b)
+        for pid_, iid in idea_of.items():
+            pn, idn = self.nodes[pid_], self.nodes[iid]
+            if idn.get("by"):
+                pn["idea_by"] = idn["by"]
+            pn["credit"] = [x for x in (idn.get("by"), pn.get("drafted_by")) if x]
+        # the path of an idea (views.yml `path:`): six steps, each entered by something that exists, never typed (docs/DESIGN-2026-12-12-CONTRIBUTE.md 7.2)
+        pcfg = self.cfg.get("path") or {}
+        if pcfg:
+            W = pcfg.get("words") or {}
+            decisions_of = {}
+            for a, t, b in self.edges:
+                if t == "answers" and a in self.nodes and self.nodes[a]["kind"] == "decision":
+                    decisions_of.setdefault(b, []).append(a)
+            for k, n in list(self.nodes.items()):
+                if n["kind"] not in (pcfg.get("kinds") or []):
+                    continue
+                iid = k if n["kind"] != "proposal" else idea_of.get(k)
+                if not iid:
+                    continue
+                props = [p_ for p_, i_ in idea_of.items() if i_ == iid]
+                recs_ = [self.nodes[p_].get("proposal") or {} for p_ in props]
+                reached, words = ["idea"], {}
+                who = self.nodes.get(self.nodes[iid].get("by") or "", {}).get("title", "")
+                words["idea"] = W.get("idea", "").format(name=who) if who else ""
+                if props:
+                    reached.append("draft")
+                    names = [self.nodes[self.nodes[p_]["drafted_by"]]["title"] for p_ in props if self.nodes[p_].get("drafted_by") in self.nodes]
+                    if len(props) > 1:
+                        words["draft"] = W.get("drafts", "").format(n=len(props))
+                    elif names:
+                        words["draft"] = W.get("draft", "").format(name=names[0])
+                    else:
+                        ai_ = "AI" in self.nodes[props[0]].get("made_by", "") or "claude" in self.nodes[props[0]].get("made_by", "")
+                        words["draft"] = W.get("draft_by_ai", "") if ai_ else W.get("draft", "").format(name="?")
+                if any(r_.get("opened") for r_ in recs_):
+                    reached.append("comments")
+                    lc = next((r_["last_call_until"] for r_ in recs_ if r_.get("last_call_until")), None)
+                    words["comments"] = W.get("last_call", "").format(date=datetime.date.fromisoformat(str(lc)[:10]).strftime("%-d %b %Y")) if lc else W.get("comments", "")
+                dec = [d_ for p_ in props for d_ in decisions_of.get(p_, [])]
+                if dec:
+                    reached.append("decided")
+                    words["decided"] = self.stage_label(self.nodes[dec[0]].get("stage")) or W.get("decided", "")
+                proj = next((r_["becomes"] for r_ in recs_ if r_.get("becomes") and r_["becomes"] in self.nodes), None)
+                if dec and proj:
+                    reached.append("project")
+                    words["project"] = W.get("project", "")
+                    dl = [self.nodes[b] for a, t, b in self.edges if a == proj and t == "delivers" and b in self.nodes]
+                    done = [x for x in dl if x.get("stage") == "built"]
+                    if done:
+                        reached.append("checked")
+                        words["checked"] = W.get("checked", "").format(done=len(done), total=len(dl))
+                n["path"] = {"reached": reached, "at": reached[-1], "words": {a: b for a, b in words.items() if b}, "drafts": props}
 
         # where each record came from (docs/DESIGN-2026-12-12-CONTRIBUTE.md 7.1): lifted from the discussion steps and the first line of the status history, never typed again.
         # {date, where: log | repository | conversation-not-public | record | site, link?, year?}; a record with none says so on its page.
@@ -640,7 +716,7 @@ class Graph:
                 "kinds": [{k: v for k, v in x.items() if k != "from"} for x in self.kinds],
                 "relations": [{k: r.get(k) for k in ("type", "out", "in", "tone")} for r in self.rels], "any_link": any_,
                 "stages": stages, "track": self.cfg.get("track") or [], "views": self.cfg.get("views") or [], "home": self.cfg.get("home"),
-                "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "proposal_words": self.cfg.get("proposal_words") or {}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
+                "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "proposal_words": self.cfg.get("proposal_words") or {}, "propose_form": self.cfg.get("propose_form") or {}, "path": {k: v for k, v in (self.cfg.get("path") or {}).items() if k != "kinds"} | {"kinds": (self.cfg.get("path") or {}).get("kinds") or []}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
                 "group_rule": self.cfg.get("group_rule") or {}, "threads": self.cfg.get("threads") or {}, "ladder": self.cfg.get("ladder") or [], "lenses": self.cfg.get("lenses") or [], "ladder_page": self.cfg.get("ladder_page") or {}, "open_writing": bool(ow.get("live" if self.live else "preview")),
                 "git": self.git(g), "nodes": list(self.nodes.values()), "edges": [list(e) for e in self.edges],
                 "personas": [{k: p.get(k) for k in ("id", "label", "level", "language", "surfaces", "may")} for p in personas]}

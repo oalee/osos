@@ -62,6 +62,8 @@ def cost_string(p):
 
 def check(slug, p):
     e = []
+    if p.get("by") == "AI" or str(p.get("drafted_by") or "").lower().startswith("ai"):
+        e.append("%s: an AI is never the person who drafted (made_by says it)" % slug)
     if not (p.get("answers") or {}).get("idea"):
         e.append("%s: no answers.idea" % slug)
     for d in p.get("deliverables") or []:
@@ -196,7 +198,7 @@ def for_explorer(p):
     c, s, f = p["cost"], p["safety"], p["funding"]
     t = totals(c)
     rows = []
-    for ref in c["page_order"]:
+    for ref in c.get("page_order") or []:
         k, i = ref.split(":"); r = (c["time"] if k == "time" else c["money"])[int(i)]
         if k == "time":
             lo, hi = valued(r)
@@ -208,10 +210,10 @@ def for_explorer(p):
         "becomes": p.get("becomes"), "drafted_by": p.get("drafted_by"), "reviewed_by_person": bool(p.get("reviewed_by_person")),
         "deliverables": [{"id": d["id"], "title": d["title"], "criterion": d["criterion"], "due": d["due"], "status": d["status"]} for d in p["deliverables"]],
         "months": (p.get("timeline") or {}).get("months"), "start": (p.get("timeline") or {}).get("start"),
-        "cost": {"note": c.get("note"), "rows": rows, "not_estimated": [x["item"] for x in c["not_estimated"]], "asked": "%s to %s" % (total_line(t, 0), total_line(t, 1))},
+        "cost": {"note": c.get("note"), "rows": rows, "not_estimated": [x["item"] for x in c["not_estimated"]], "asked": ("%s to %s" % (total_line(t, 0), total_line(t, 1))) if t else ""},
         "funding": {"state": f["state"], "funded": f.get("funded") or 0, "spent": f.get("spent") or 0, "funders": f.get("funders") or [], "note": f.get("note", "")},
-        "safety": {"needed": s["needed"], "reviewed": bool(s.get("reviewed")), "intro": s["intro"], "rules": [r["title"] + " " + r["text"] for r in s["rules"]], "threats": len(s["threat_model"])},
-        "open_questions": p["open_questions"], "claims": [{"id": x["id"], "text": x["short"], "ref": x["ref"]} for x in p["claims"]],
+        "safety": {"needed": s["needed"], "reviewed": bool(s.get("reviewed")), "intro": s.get("intro", ""), "rules": [r["title"] + " " + r["text"] for r in s.get("rules") or []], "threats": len(s.get("threat_model") or [])},
+        "open_questions": p.get("open_questions") or [], "claims": [{"id": x["id"], "text": x["short"], "ref": x["ref"]} for x in p.get("claims") or []],
         "questions": p.get("questions") or [], "methods": p.get("methods") or [],
     }
 
@@ -240,7 +242,7 @@ def main(argv):
         only = [a for a in argv[1:] if not a.startswith("--")]
         stale = []
         for slug, p in allp.items():
-            if only and slug not in only:
+            if (only and slug not in only) or not p.get("pages"):       # only a record marked `pages: true` is drawn as three pages; others live in the Explorer
                 continue
             for name, text in pages(slug, p).items():
                 f = os.path.join(DIR, name)

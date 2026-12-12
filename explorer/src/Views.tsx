@@ -5,15 +5,16 @@ import type { Route } from "./router";
 import { OpenRow } from "./OpenRow";
 import { StoryLines, Strip, useTalk } from "./Discussion";
 import type { Around } from "./Discussion";
-import { Mark, isHub, isWritten, lensOf, QUIET, Track, loadViews, neighbours, rungIndex, step, toRec, useInvite, useWide, whereIs } from "./common";
+import { Mark, Path, isHub, isWritten, lensOf, QUIET, Track, loadViews, neighbours, rungIndex, step, toRec, useInvite, useWide, whereIs } from "./common";
 import type { G, Invite, Nb, N, LensRow } from "./common";
 import { Ladder, RungScreen } from "./Ladder";
 import { GroupScreen } from "./Group";
 import { Add, Me, Talk, YourTurn } from "./Add";
+import { Propose } from "./Propose";
 import { People, Profile } from "./Profile";
 import { Outline } from "./Outline";
 import { Preview } from "./Preview";
-import { ProposalBody } from "./Proposal";
+import { ProposalBody, ProposalFacts } from "./Proposal";
 
 
 
@@ -83,6 +84,7 @@ export function Views({ route }: { route: Route }) {
   if (one && home(one)) { setTimeout(() => go("/r/" + home(one), Object.fromEntries(route.params), true), 0); body = <p class="muted pad" role="status">Loading…</p>; }
   else if (p.startsWith("/r/")) body = rec(one);
   else if (p.startsWith("/idea/")) body = rec(decodeURIComponent(p.slice(6)));
+  else if (p === "/add/proposal") body = <Propose key={route.params.toString()} g={g} params={route.params} />;
   else if (p === "/add" || p.startsWith("/add/")) body = <Add key={p + "?" + route.params.toString()} g={g} kind={p.slice(5)} params={route.params} />;
   else if (p === "/me") body = <Me />;
   else if (p === "/knowledge") body = <Outline g={g} />;
@@ -125,7 +127,8 @@ function NRow({ g, title, rows, via, here, empty, spine }: { g: G; title: string
           <a class={"nd tone-" + x.tone} href={toRec(x.n, via, here)}>
             <span class="rel">{x.label}</span>
             <span class="ndt"><Mark g={g} kind={x.n.kind} />{x.n.title}</span>
-            {x.n.stage && <span class="ndm"><span class="chipw">{g.stage.get(x.n.stage) ?? x.n.stage}</span></span>}
+            {x.n.stage && <span class="ndm"><span class="chipw">{x.n.kind === "proposal" && x.n.proposal ? (g.path?.words.draft_label ?? "Draft") : g.stage.get(x.n.stage) ?? x.n.stage}</span></span>}
+            {x.n.kind === "proposal" && x.n.proposal ? <ProposalFacts g={g} n={x.n} /> : null}
           </a>
         ))}
       </div>
@@ -247,7 +250,7 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
             {vision && <p class="vis"><b>{vision.title}.</b> {vision.sentence}</p>}
             {lens && <TopicHead g={g} n={n} lens={lens} via={via} />}
             <PersonLine g={g} n={n} who={who} via={via} />
-            <Track g={g} n={n} />
+            {n.path ? <Path g={g} n={n} /> : <Track g={g} n={n} />}
             {found && <StoryLines talk={found.talk} around={around} />}
           </div></div>
           {lens ? <LensRows g={g} n={n} via={via} lens={lens} at="below" spine rows={rowsBelow} /> : <NRow g={g} title="What came of it" spine="up" rows={came} via={via} here={n.id} />}
@@ -266,16 +269,20 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
 const DAY = (d: string) => (/^\d{4}-\d\d-\d\d/.test(d) ? new Date(d.slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : d);
 function PersonLine({ g, n, who, via }: { g: G; n: N; who?: N | null; via: string[] }) {
   const pl = g.person_line, full = !!pl && pl.kinds.includes(n.kind);
-  if (!who && !full) return null;
+  if (!who && !full && !n.idea_by) return null;
   const word = (o: NonNullable<N["origin"]>[number]) => (pl?.where[o.where] ?? "").replace("{year}", o.year ?? "");
   const rows = n.origin ?? [];
   const ai = full && /AI/.test(n.made_by ?? "") ? n.made_by!.replace(/\s*\(AI\)|^AI:\s*/g, "").trim() : "";
   return (
     <div class="byl">
-      <p>
+      {n.kind === "proposal" && n.idea_by ? (
+        <p>{g.path?.words.idea_by} <a href={toRec(g.by.get(n.idea_by)!, via, n.id)}>{g.by.get(n.idea_by)?.title}</a>{" · "}
+          {n.drafted_by && g.by.get(n.drafted_by) ? <>{g.path?.words.drafted_by} <a href={toRec(g.by.get(n.drafted_by)!, via, n.id)}>{g.by.get(n.drafted_by)!.title}</a></>
+            : <>{g.path?.words.drafted_ai} {g.by.get(n.idea_by)?.title}</>}</p>
+      ) : <p>
         {who && <>{n.by_how === "kept" ? pl?.kept ?? "Kept by" : pl?.by ?? "By"} <a href={toRec(who, via, n.id)}>{who.title}</a></>}
         {full && rows.length === 0 && <>{who ? " · " : ""}<span class="muted">{pl!.none}</span></>}
-      </p>
+      </p>}
       {full && rows.length > 0 && (
         <p class="origin muted small">{rows.map((o, i) => (
           <>{i ? " · " : ""}{o.where === "site" ? "" : (i === 0 ? pl!.first : pl!.again) + " "}<time dateTime={o.date}>{DAY(o.date)}</time>{" "}

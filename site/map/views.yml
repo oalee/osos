@@ -121,6 +121,7 @@ profile:
     - {id: area, type: groups, title: "Ideas by area", kinds: [idea], group_by: area, route: area, others: true}   # others: what approved readers added to the area is drawn here too, with their name
     - {id: theme, type: groups, title: "Asked of the platform", kinds: [request], group_by: theme, route: theme,
        parts: [{label: Met, stages: [met]}, {label: "Partly or built differently", stages: [partly, built-differently]}, {label: "Not yet", stages: [not-yet]}]}
+    - {id: proposals, type: groups, title: "Proposals", kinds: [proposal], group_by: stage, route: proposals, compact: true}   # a proposal shows on the page of the idea's person and of its drafter
     - {id: kind, type: groups, title: "Also raised", kinds: [question, exploration, decision, problem], group_by: kind, route: kind, compact: true}
     - {id: work, type: work, title: Work}
 # The three-part bar of a tile: which stages count as which part (widths by count; a part with records is at least 8 px wide).
@@ -161,6 +162,74 @@ seats:
   - {id: expert, persona: contributor, label: "A digital-democracy expert", areas: [digital-democracy, civic-tech, participation], invited: false}
   - {id: supervisor, persona: academic, label: "A thesis supervisor", areas: [science], invited: false}
 seat_states: {invited: "Invited, not yet joined", not_invited: "Seat kept, not invited yet"}
+
+# The path on an idea, a solution and a proposal (docs/DESIGN-2026-12-12-CONTRIBUTE.md 7.2): six steps, each entered by something that exists in the graph.
+# `track` says which mark of the Projects card each step is (Idea, Proposal, In progress, Done); the same three numbers (asked, funded, spent) are used.
+path:
+  kinds: [idea, solution, proposal]
+  steps:
+    - {id: idea, label: Idea, track: idea}
+    - {id: draft, label: Draft, track: proposal}
+    - {id: comments, label: Comments, track: proposal}
+    - {id: decided, label: Decided, track: proposal}
+    - {id: project, label: Project, track: in-progress}
+    - {id: checked, label: Checked, track: done}
+  words:
+    aria: "The path of this idea"
+    idea: "Raised by {name}"
+    draft: "Draft proposal by {name}"
+    drafts: "{n} drafts"
+    ai: "an AI"
+    draft_by_ai: "Draft proposal, written by an AI, not checked by a person"
+    comments: "Open for comments"
+    last_call: "Last call until {date}"
+    decided: "Decided"
+    project: "Not funded yet"
+    checked: "{done} of {total} deliverables checked"
+    none_yet: "No proposal yet. Anyone may draft one."
+    idea_by: "Idea by"
+    drafted_by: "drafted by"
+    drafted_ai: "drafted by an AI for"
+    proposal_state: "Proposal"
+    draft_label: "Draft"
+    asked: "Asked"
+    funded: "Funded"
+    fund_row: "Fund this: not open yet"
+    fund_why: "OSOS cannot take money until it has a fiscal host and a fair method for pay."
+    fund_links: [osos/I-011, osos/I-032, osos/I-045, osos/Q-021]
+    part_do: "I can do part of this"
+    safety_missing: "Safety case: not written"
+    deliverables: "deliverables"
+    months: "months"
+
+# The "Draft a proposal" form: the nine questions of docs/proposal-template.md in its own words, one per screen on a phone. `field` is the key the door stores
+# (say/server.py PROPOSAL_FIELDS); `example` is the template's example, shown as a hint. Deliverables are rows: what, how will we know it is done, by when.
+propose_form:
+  title: "Draft a proposal"
+  for: "For the idea"
+  name_label: "Title"
+  name_hint: "A short name. Example: \"Narrated videos that explain science papers\""
+  intro: "Short, honest answers are better than long ones. Leave a question empty or write \"I don't know\" if you are not sure; that is a useful answer too. The idea keeps its person; you are named as the one who drafted this."
+  questions:
+    - {field: problem, label: "What problem do you see?", example: "Most people never read research papers because they are too hard to understand."}
+    - {field: why, label: "Why does it matter? Who is affected?", example: "People make decisions about health and politics without the evidence; researchers' work goes unused."}
+    - {field: want, label: "What do you want to do?", example: "Test three ways of turning a paper into a 90-second narrated video with AI."}
+    - {field: show, label: "What would show it worked?", example: "Something you can count or check. Example: viewers answer 4 of 5 questions correctly after watching, compared with 2 of 5 before."}
+    - {field: cost, label: "What will it cost?", example: "Money, time, equipment. A rough range is fine. Example: about $300 to $2,000 for AI services, plus 10 hours a week of my time for 6 months."}
+    - {field: sources, label: "What backs this up? (sources)", example: "Links to studies, articles, data or examples."}
+    - {field: risks, label: "What could go wrong?", example: "Risks and how you would handle them. Example: the AI may invent facts, so a person checks every sentence against the paper."}
+    - {field: questions, label: "What questions are open?", example: "What you do not know yet. Example: which computer voice sounds natural in Farsi?"}
+    - {field: connects, label: "How does it connect to other ideas or projects? (optional)", example: "Example: it would help the Woman Life Freedom propaganda project explain its results."}
+  deliverables: {label: "What will be delivered", what: "What", check: "How will we know it is done", due: "By when", add: "Add a deliverable", remove: "Remove", hint: "Each deliverable needs a way to check it."}
+  at_risk: "Could this put anyone at risk (for example people who live under a regime)?"
+  fund: "No amount, no pledge: OSOS cannot take money yet."
+  licence: "Published under CC-BY 4.0. By sending this you agree that it can be published with credit to your pen name."
+  save: "Your draft is kept in this browser until you send it."
+  step: "Question {n} of {total}"
+  next: "Next"
+  back: "Back"
+  send: "Send for review"
+  sent: "Sent for review. A person reads it first; it is public as a Draft once approved."
 
 # The words of a proposal page (tools/proposals.py draws its fields, the Explorer draws these words).
 proposal_words:

@@ -5,8 +5,8 @@ import { href } from "./router";
 
 // The Add screen (docs/UX-DESIGN.md section 6, first three choices): comment, an idea, a feature for OSOS. Everything goes through the /say service into the
 // private queue; nothing shows in public before a person has read it. A draft is kept in this browser until it is sent, so a reload or a closed service loses nothing.
-const PEN = "osos.pen", DRAFT = "osos.draft";
-const pen = () => { try { return localStorage.getItem(PEN) || ""; } catch { return ""; } };
+export const PEN = "osos.pen", DRAFT = "osos.draft";
+export const pen = () => { try { return localStorage.getItem(PEN) || ""; } catch { return ""; } };
 interface Mine { id: string; part: string; kind: string; title: string; text: string }
 interface Status { open: boolean; name: string; waiting: Mine[] }
 
@@ -25,7 +25,7 @@ export function useStatus(): [Status | null | undefined, () => void] {
   useEffect(() => load(), []);
   return [s, () => load(true)];
 }
-const post = (body: object) => fetch("/say", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json().then((j) => ({ ok: r.ok, j })));
+export const post = (body: object) => fetch("/say", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json().then((j) => ({ ok: r.ok, j })));
 
 // the bar at the foot of a record: fixed at the bottom on a phone, a panel at the side on a wide screen
 export function YourTurn({ n }: { n: N }) {
@@ -38,6 +38,7 @@ export function YourTurn({ n }: { n: N }) {
           <b class="ytl">Your turn</b>
           <a class="btn" href={href("/add/comment", { on: n.id })}>Comment</a>
           <a class="btn alt" href={href("/add/idea", { on: n.id })}>Build on this</a>
+          {n.kind === "idea" && <a class="btn alt" href={href("/add/proposal", { on: n.id })}>Draft a proposal</a>}
         </>
       ) : <p class="muted small">Writing opens soon.</p>}
     </aside>

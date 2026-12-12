@@ -8,6 +8,7 @@
                                      and CODE. Codes: names-a-person could-identify-you advertisement insult-or-threat off-record already-said
   open_queue.py return ID "sentence" send it back: the sender sees the sentence and the draft opens again in the form (kept 90 days)
   open_queue.py seen ID              mark it Seen (list does this for everything it shows)
+  open_queue.py approve ID  on a proposal: writes site/proposals/<slug>.yml, a record drafted by the sender's pen name (tools/proposals.py checks it); the idea keeps its credit
   --pending FILE                     the queue (default: the preview queue; or env OSOS_SAY_PENDING)
 
 What the sender can see about these steps is in outcomes.jsonl beside the queue (private, chmod 600, no words; docs/DESIGN-2026-12-12-CONTRIBUTE.md 5.1).
@@ -21,10 +22,48 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from say import server as say     # outcomes file and reason codes: one definition, shared with the service
-APPROVABLE = {"comment", "offer", "idea", "feature", "topic"}   # the other kinds (challenge, edit, ...) get their approval in ticket W3 and later
+APPROVABLE = {"comment", "offer", "idea", "feature", "topic", "proposal"}   # the other kinds (challenge, edit, ...) get their approval in ticket W3 and later
 OUT = os.path.join(ROOT, "site", "map", "contributions.yml")
 HEAD = ("# Approved writing from readers (tools/open_queue.py approve). Public. `by` is the name generated for the reader; no real name, no address.\n"
         "# Read by tools/ideas.py: a record becomes an idea or feature linked to its parent, a comment is shown under its parent.\n")
+
+
+PROPOSALS = os.environ.get("OSOS_PROPOSALS") or os.path.join(ROOT, "site", "proposals")
+
+
+def approve_proposal(m, rows, write):
+    """a proposal drafted through the door becomes site/proposals/<slug>.yml (docs/DESIGN-2026-12-12-CONTRIBUTE.md 7.3, 7.4): a draft, by the pen name, not reviewed by a person"""
+    import re as _re
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import proposals as prop
+    f = m.get("fields") or {}
+    slug = _re.sub(r"[^a-z0-9]+", "-", m.get("title", "").lower()).strip("-")[:50] or "proposal"
+    slug = (slug + "-" + m["id"][-4:]) if os.path.exists(os.path.join(PROPOSALS, slug + ".yml")) else slug
+    rowsd = []
+    for i, d in enumerate(m.get("deliverables") or [], 1):
+        crit = d.get("criterion") or f.get("show", "")
+        if not crit:
+            sys.exit("deliverable %d has no way to check it: return the draft with a sentence (open_queue.py return)" % i)
+        rowsd.append({"id": i, "title": d["title"], "criterion": crit, "due": d.get("due") or "not said", "status": "not started"})
+    cost_words = f.get("cost", "").strip()
+    rec = {"slug": slug, "title": m.get("title", ""), "status": "draft", "offered_to": "osos", "answers": {"idea": m["part"], "problem": None}, "related": [], "made_by": "a reader, through the site",
+           "drafted_by": m.get("pseudonym", ""), "reviewed_by_person": False, "opened": None, "last_call_until": None, "becomes": None, "date": m.get("time", "")[:10],
+           "goal": {"plain": f.get("want") or f.get("problem", ""), "expert": " ".join(x for x in (f.get("problem"), f.get("why")) if x)},
+           "method": {"plain": f.get("want", ""), "expert": f.get("show", "")},
+           "deliverables": rowsd, "timeline": {"months": None, "start": None},
+           "cost": {"note": "the sender's words, not an estimate", "money": [], "time": [], "not_estimated": [{"item": ("The sender's cost: " + cost_words) if cost_words else "All of it", "source": "the sender's words"}]},
+           "funding": {"state": "unfunded", "asked": {}, "funded": 0, "spent": 0, "funders": [], "note": "Fund this: not open yet."},
+           "safety": {"needed": bool(m.get("at_risk")), "reviewed": False, "reviewed_by": [], "intro": "The sender says people could be put at risk. No data are collected until a safety case is written and reviewed." if m.get("at_risk") else "The sender did not say that anyone could be put at risk."},
+           "risks": [], "open_questions": [x.strip() for x in f.get("questions", "").split("\n") if x.strip()], "claims": [],
+           "sender_words": {k: f.get(k, "") for k in ("risks", "sources", "connects")}}
+    errs = prop.check(slug, rec)
+    if errs:
+        sys.exit("the proposal does not pass the check: " + "; ".join(errs))
+    os.makedirs(PROPOSALS, exist_ok=True)
+    with open(os.path.join(PROPOSALS, slug + ".yml"), "w", encoding="utf-8") as fh:
+        fh.write("# A proposal drafted by a reader through the door and approved by a person (tools/open_queue.py). Public. AI-free: the words are the sender's.\n" + yaml.safe_dump(rec, sort_keys=False, allow_unicode=True, width=160))
+    write([r for r in rows if r is not m])
+    print("approved: %s -> site/proposals/%s.yml" % (m["id"], slug))
 
 
 def main(argv):
@@ -90,13 +129,18 @@ def main(argv):
             if m["kind"] not in APPROVABLE:
                 sys.exit("approving a %s is not built yet (ticket W3)" % m["kind"])
             say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], "published", ref=m["id"])
+            if m["kind"] == "proposal":
+                return approve_proposal(m, rows, write)
             try:
                 data = yaml.safe_load(open(OUT, encoding="utf-8")) or {}
             except OSError:
                 data = {}
             if m["kind"] in ("comment", "offer"):
                 text = ("I can write this. " if m["kind"] == "offer" else "") + m.get("text", "")
-                data.setdefault("comments", []).append({"id": m["id"], "parent": m["part"], "by": m.get("pseudonym", ""), "date": m.get("time", "")[:10], "text": text.strip()})
+                row = {"id": m["id"], "parent": m["part"], "by": m.get("pseudonym", ""), "date": m.get("time", "")[:10], "text": text.strip()}
+                if m.get("sub"):
+                    row["sub"] = m["sub"]          # the part of the record it is about, e.g. deliverable-4
+                data.setdefault("comments", []).append(row)
             else:
                 rec = {"id": m["id"], "kind": m["kind"], "title": m.get("title", ""), "text": m.get("text", ""), "by": m.get("pseudonym", ""),
                        "date": m.get("time", "")[:10], "parent": m["part"], "link": m.get("link", "relates-to")}

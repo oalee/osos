@@ -703,3 +703,16 @@ span.otog { cursor: default; }
 .deliv .dn { grid-column: 1; font-size: 0.9rem; color: var(--muted); } .deliv .due { grid-row: 1; grid-column: 2; font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
 .costrows { list-style: none; padding: 0; margin: 0 0 0.6rem; } .costrows li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
 .costrows .cs { display: block; margin-top: 0.15rem; word-break: break-word; }
+
+/* the path of an idea, the facts on a proposal card, rows that take comments, the fund row */
+.path .pathw { display: flex; flex-direction: column; gap: 0.1rem; margin: 0.2rem 0 0.5rem; } .path .pathw span { display: block; }
+.path-steps li { position: relative; }
+.pfacts { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; } .pfacts > span { display: block; }
+.pfacts .warn { color: #8a3d00; font-weight: 600; } :root[data-theme="dark"] .pfacts .warn { color: #f0a35c; }
+.rowact { grid-column: 1 / -1; } .rowact summary { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; cursor: pointer; list-style: none; font-size: 1.2rem; border-radius: 10px; }
+.rowact[open] { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; } .rowact a { display: inline-flex; min-height: 44px; align-items: center; }
+.rowcm { grid-column: 1 / -1; display: block; border-inline-start: 3px solid var(--border); padding-inline-start: 0.6rem; margin-top: 0.3rem; }
+.fund { border: 1px dashed var(--border); border-radius: 12px; padding: 0.7rem 1rem !important; }
+.btn.alt { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.addf .drow { border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem; margin: 0.6rem 0; } .addf .check { display: flex; gap: 0.6rem; align-items: flex-start; min-height: 44px; }
+.addf .check input { width: 1.4rem; height: 1.4rem; margin-top: 0.2rem; } .addf .rows { border: 0; padding: 0; margin: 0; } .addf .rows legend { font-weight: 650; }

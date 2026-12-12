@@ -41,13 +41,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 PENDING = "/home/al/claude/osos-say/pending.jsonl"
 INVITES = None            # private invites file (tools/chipin.py); default: invites.json next to the queue
 REPLY_KINDS = {"wrong", "missing", "agree"}
-OPEN_KINDS = {"comment", "idea", "feature", "topic", "offer", "challenge", "edit", "problem", "solution", "reason", "metoo", "answer", "report"}
+OPEN_KINDS = {"comment", "idea", "feature", "topic", "offer", "challenge", "edit", "problem", "solution", "reason", "metoo", "answer", "report", "proposal"}
 OPEN_TITLED = {"idea", "feature", "topic", "problem", "solution"}
 SIDES = {"for", "against", "depends"}
 ANSWER_STATES = {"merged", "merged-with-changes", "linked", "answered", "not-merged", "not-linked", "declined"}
 ANSWER_NEEDS_REASON = {"not-merged", "not-linked", "declined"}
 REPORT_CODES = {"names-a-person", "could-identify-you", "advertisement", "insult-or-threat", "off-record", "already-said"}
 MAX_REASON, MAX_EDIT = 500, 4000
+PROPOSAL_FIELDS = ("problem", "why", "want", "show", "cost", "sources", "risks", "questions", "connects")   # the nine questions of docs/proposal-template.md, in its order
+MAX_PROPOSAL_FIELD = 6000
 MAX_EDIT_BODY = 24576     # an edit carries two texts of up to 4000 characters; every other kind stays within MAX_BODY
 PER_PEN_DAY, PER_HOUR = 30, 120
 CHIPIN = None             # path of the chipin.yml to obey (--chipin); default site/chipin.yml
@@ -431,7 +433,7 @@ class H(BaseHTTPRequestHandler):
                 raise ValueError
         except ValueError:
             return self.send(400, {"error": "That could not be read."})
-        if n > MAX_BODY and clean(d.get("kind", ""), 20) != "edit":
+        if n > MAX_BODY and clean(d.get("kind", ""), 20) not in ("edit", "proposal"):
             return self.send(413, {"error": "That message is too long."})
         if limited(self.addr()):
             return self.send(429, {"error": "Too many messages in a minute. Please wait a little and send again."})
@@ -466,6 +468,9 @@ class H(BaseHTTPRequestHandler):
             return self.send(400, {"error": "Please write a few words."})
         msg = {"id": os.urandom(6).hex(), "time": now.strftime("%Y-%m-%d %H:%M"), "project": project, "part": part,
                "kind": kind, "text": text, "name": name}
+        sub = clean(d.get("sub", ""), 40)                  # the part of a record a comment or challenge is about (a deliverable row, a block of a study)
+        if sub and re.match(r"^[A-Za-z0-9._#:-]+$", sub) and kind in ("comment", "challenge", "reason"):
+            msg["sub"] = sub
         msg.update(extra)
         if not store(msg):
             return self.send(503, {"error": "The box is full for now. Please try again later."})
@@ -535,6 +540,19 @@ class H(BaseHTTPRequestHandler):
                 return self.send(400, {"error": "Please change some words."})
             text = text[:200]                              # the one line of why
             extra.update({"field": fld, "base": base, "old": old, "new": new})
+        elif kind == "proposal":
+            # a draft proposal for an idea (part): title, the nine answers, deliverables as rows (what, how will we know, by when)
+            if len(title) < 4:
+                return self.send(400, {"error": "Please give the proposal a short name."})
+            fields = {f: clean(d.get(f, ""), MAX_PROPOSAL_FIELD) for f in PROPOSAL_FIELDS}
+            rows = []
+            for r in (d.get("deliverables") or [])[:12]:
+                if isinstance(r, dict) and clean(r.get("title", ""), 140):
+                    rows.append({"title": clean(r.get("title", ""), 140), "criterion": clean(r.get("criterion", ""), 300), "due": clean(r.get("due", ""), 40)})
+            if not fields["want"] and not fields["problem"]:
+                return self.send(400, {"error": "Please say what you want to do, or what problem you see."})
+            text = ""
+            extra.update({"fields": fields, "deliverables": rows, "at_risk": bool(d.get("at_risk"))})
         elif kind == "metoo":
             text = ""                                      # a me-too carries no words
             if any(m["part"] == part and m["kind"] == "metoo" for m in waiting_of(ph)):
@@ -567,6 +585,8 @@ class H(BaseHTTPRequestHandler):
             return self.send(429, {"error": "Writing is slowed for an hour. Please keep your draft and try again later."})
         msg = {"id": "o-" + os.urandom(6).hex(), "time": now.strftime("%Y-%m-%d"), "project": "open", "part": part, "kind": kind,
                "text": text, "name": "", "pseudonym": name, "pen": ph}
+        if kind == "proposal":
+            msg["title"] = title
         if kind in OPEN_TITLED:
             msg["title"] = title
             msg["link"] = link if link in OPEN_LINKS else ("answers" if kind == "solution" else "relates-to")
