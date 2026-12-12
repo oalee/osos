@@ -1,7 +1,7 @@
 {
  "stem": "propaganda-a-unconscious-en-preview",
  "pass": true,
- "wer": 0.034,
+ "wer": 0.033,
  "scenes": [
   {
    "scene": 1,
@@ -52,10 +52,10 @@
  "gate": "total WER <= 5% and every scene WER <= 10% (our own threshold)",
  "voice": "Kokoro af_heart",
  "licence": "Apache-2.0",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "status": "ai-draft",
  "reviewed_by": null,
  "preview": true,
- "video_seconds": 288.3,
- "words": 816
+ "video_seconds": 299.6,
+ "words": 845
 }

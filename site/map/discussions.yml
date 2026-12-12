@@ -15,17 +15,17 @@ stages:
 - decided
 - recorded
 coverage:
-  ideas: 56
-  steps: 215
+  ideas: 58
+  steps: 222
   in_log: 31
   quote_exact: 6
   quote_edited: 26
   quote_not_in_log: 10
-  private_pending: 16
+  private_pending: 18
   challenged: 5
-  with_commits: 38
+  with_commits: 40
   comments: 0
-  no_author_words: 15
+  no_author_words: 17
 discussions:
 - id: osos/I-002
   title: A visible history for every page and record
@@ -1035,7 +1035,7 @@ discussions:
     said: 1
     challenged: 0
     decided: 2
-    recorded: 1
+    recorded: 2
   pending: 0
   steps:
   - n: 1
@@ -1092,6 +1092,19 @@ discussions:
     consent: public
     turning: false
   - n: 4
+    type: commit
+    at: '2026-12-12'
+    commit: 127ef4b
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Propaganda, from the beginning (I-019): design note and three layman scripts (the mind''s shortcuts; Bernays; how propaganda uses the shortcuts, with the fake-member trick as the central scene),
+      listed on the video pages as drafts'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 5
     type: commit
     at: '2026-12-12'
     commit: 72cf10e
@@ -3453,6 +3466,104 @@ discussions:
       why: names the record
     text: 'Ideas: I-054 the thesis becomes papers and its future work becomes proposals; I-019 status: the author asked to build the explaining videos first, basics before the case. AI draft, not reviewed
       by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-055
+  title: Our own Farsi voice
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-12, in a conversation that is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-12: recorded as an idea from the author''s direction (AI draft; not confirmed by a person).'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: private
+    at: '2026-12-12'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-12'
+    text: recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-055
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-12'
+    commit: c9e0a9b
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea I-055: our own Farsi voice, from an open recording of one consenting narrator. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-056
+  title: Profiles on the open social web
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-12, in a conversation that is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-12: recorded as an idea from the author''s direction (AI draft; not confirmed by a person).'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 1
+  pending: 1
+  steps:
+  - n: 1
+    type: private
+    at: '2026-12-12'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-12'
+    text: recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-056
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-12'
+    commit: dfe287f
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea I-056: profiles on the open social web (a small ActivityPub server), with hosting, moderation and safety notes. AI draft, not reviewed by a person.'
     stage: recorded
     consent: public
     turning: false

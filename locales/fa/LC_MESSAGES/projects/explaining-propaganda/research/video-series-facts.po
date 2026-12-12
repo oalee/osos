@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-12 19:04+0000\n"
+"POT-Creation-Date: 2026-12-12 19:56+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -20,13 +20,13 @@ msgstr ""
 
 #. type: Title #
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Fact sheet for the video series on propaganda"
 msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**This page collects checked facts, with sources and limits, for three "
 "explainer videos that come before the [Woman Life Freedom propaganda "
@@ -39,7 +39,6 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "AI draft, not reviewed by a person. Read each source before a script relies "
 "on it. Items marked **NOT VERIFIED** were found only in a search summary or "
@@ -48,19 +47,19 @@ msgstr ""
 
 #. type: Title ##
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "The three videos"
 msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| Video | Working title | One-line aim |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| V-A | How your unconscious works and how it misleads you | Fast automatic "
 "thinking, slow deliberate thinking, and a few well-tested errors, with "
@@ -69,7 +68,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| V-B | From Freud to Bernays | How an advertising and public relations man "
 "borrowed fashionable psychology, and what historians say about how much it "
@@ -78,7 +77,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| V-C | How propaganda taps the unconscious and cognitive errors | Which "
 "known errors a technique may exploit, using the techniques named in the WLF "
@@ -87,7 +86,6 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "How to read an entry: **Fact** is one plain sentence. **Source** has the "
 "link and DOI. **Evidence** is a quote (in quotation marks) or a close "
@@ -96,13 +94,13 @@ msgstr ""
 
 #. type: Title ##
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "V-B: From Freud to Bernays"
 msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B1. Edward Bernays was born in Vienna on 22 November 1891 and died on 9 March 1995, aged 103.**\n"
 "Source: [Wikipedia, Edward Bernays](https://en.wikipedia.org/wiki/Edward_Bernays) (cites the New York Times obituary); years confirmed by [Jansen 2013](https://ijoc.org/index.php/ijoc/article/download/1955/907), \"Edward L. Bernays (1891–1995)\". Fetched 2026-12-12.\n"
@@ -112,7 +110,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B2. Sigmund Freud was Bernays's uncle twice over: Bernays's mother Anna was Freud's sister, and his father Eli was the brother of Freud's wife Martha.**\n"
 "Source: [Wikipedia, Edward Bernays](https://en.wikipedia.org/wiki/Edward_Bernays). Fetched 2026-12-12.\n"
@@ -122,7 +120,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B3. Bernays made a point of advertising the family link to Freud.**\n"
 "Source: [Jansen 2013](https://ijoc.org/index.php/ijoc/article/download/1955/907), International Journal of Communication 7, 1094–1111. Fetched 2026-12-12.\n"
@@ -132,7 +130,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B4. In his book *Propaganda* (1928) Bernays openly describes steering the public as an \"invisible government\".**\n"
 "Source: [Bernays, *Propaganda* (1928), Project Gutenberg ebook 78634](https://www.gutenberg.org/ebooks/78634), published by Horace Liveright. Fetched 2026-12-12.\n"
@@ -142,7 +140,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B5. In the same book Bernays himself says the science is weak.**\n"
 "Source: same text, chapter \"The Psychology of Public Relations\". Fetched 2026-12-12.\n"
@@ -152,7 +150,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B6. Freud is named once as a source in *Propaganda*, but the book leans first on crowd-psychology writers.**\n"
 "Source: same text. Fetched 2026-12-12.\n"
@@ -162,7 +160,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B7. Lippmann's *Public Opinion* (1922) was the main model for Bernays's *Crystallizing Public Opinion* (1923), and Jansen argues Bernays reversed Lippmann's argument.**\n"
 "Source: [Jansen 2013](https://ijoc.org/index.php/ijoc/article/download/1955/907). Fetched 2026-12-12.\n"
@@ -172,7 +170,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B8. Bernays wrote three well-known texts: *Crystallizing Public Opinion* (1923), *Propaganda* (1928) and \"The Engineering of Consent\" (1947).**\n"
 "Source: [Crystallizing Public Opinion, Gutenberg 61364](https://www.gutenberg.org/ebooks/61364) (Boni and Liveright; fetched, and its first chapter opens \"A new phrase has come into the language--counsel on public relations\"); [Propaganda, Gutenberg 78634](https://www.gutenberg.org/ebooks/78634); [Bernays 1947, DOI 10.1177/000271624725000116](https://doi.org/10.1177/000271624725000116) (Crossref: *The ANNALS of the American Academy of Political and Social Science* 250, 113–120, March 1947). Fetched 2026-12-12.\n"
@@ -181,7 +179,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B9. The United States set up its wartime propaganda body, the Committee on Public Information (CPI), in April 1917 under George Creel.**\n"
 "Source: [Office of the Historian, State Department, editorial note](https://history.state.gov/historicaldocuments/frus1917-72PubDip/d1). Fetched 2026-12-12.\n"
@@ -191,7 +189,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B10. Bernays worked for the CPI and was part of Creel's group at the Paris peace talks in 1919.**\n"
 "Source: [Jansen 2013](https://ijoc.org/index.php/ijoc/article/download/1955/907). Fetched 2026-12-12.\n"
@@ -201,7 +199,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B11. In 1920 an American edition of Freud's lectures was published with the copyright in Bernays's name.**\n"
 "Source: [Freud, *A General Introduction to Psychoanalysis* (Boni and Liveright, 1920), Gutenberg 38219](https://www.gutenberg.org/ebooks/38219). Fetched 2026-12-12.\n"
@@ -211,7 +209,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B12. On 31 March 1929 (Easter Sunday) women lit cigarettes in New York's Easter parade, a stunt Bernays staged for the tobacco company that made Lucky Strike.**\n"
 "Source: [Wikipedia, Torches of Freedom](https://en.wikipedia.org/wiki/Torches_of_Freedom), citing a New York Times photo caption of 1 April 1929, \"Group of Girls Puff at Cigarettes as a Gesture of 'Freedom'\". Fetched 2026-12-12.\n"
@@ -221,7 +219,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B13. Historians doubt that the 1929 stunt did what Bernays said it did.**\n"
 "Source: [Murphree 2015, American Journalism 32(3), 258–281](https://aquila.usm.edu/fac_pubs/18673) (abstract page). Fetched 2026-12-12.\n"
@@ -231,7 +229,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B14. Several scholars say Bernays inflated his own role.**\n"
 "Source: [Jansen 2013](https://ijoc.org/index.php/ijoc/article/download/1955/907); [Tye in Cabinet magazine](https://cabinetmagazine.org/issues/23/tye.php). Fetched 2026-12-12.\n"
@@ -241,7 +239,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B15. Bernays did work for United Fruit before the 1954 coup in Guatemala, but historians do not say he caused it.**\n"
 "Source: [Johnstone 2025, chapter in *Spinning the World*, DOI 10.1017/9781009567831.008](https://doi.org/10.1017/9781009567831.008) (summary page); [Tye in Cabinet](https://cabinetmagazine.org/issues/23/tye.php). Fetched 2026-12-12.\n"
@@ -251,7 +249,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B16. The order of events: government first, then business, then politics again.**\n"
 "Source: built from B8 to B15. Fetched 2026-12-12.\n"
@@ -261,7 +259,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**B17. Adam Curtis's BBC series *The Century of the Self* (2002) is built on Bernays and Freud.**\n"
 "Source: [Wikipedia, The Century of the Self](https://en.wikipedia.org/wiki/The_Century_of_the_Self). Fetched 2026-12-12.\n"
@@ -271,13 +269,13 @@ msgstr ""
 
 #. type: Title ##
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "V-A: How your unconscious works and how it misleads you"
 msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**A1. Freud's theories are not established science today.**\n"
 "Source: [Grünbaum 1986, précis in Behavioral and Brain Sciences, DOI 10.1017/S0140525X00022287](https://doi.org/10.1017/S0140525X00022287) (title and journal confirmed by Crossref); [Wikipedia, Criticism of psychoanalysis](https://en.wikipedia.org/wiki/Criticism_of_psychoanalysis). Fetched 2026-12-12.\n"
@@ -287,7 +285,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**A2. Some parts of the psychodynamic tradition have evidence in therapy.**\n"
 "Source: [Shedler 2010, American Psychologist 65, 98–109, DOI 10.1037/a0018378](https://doi.org/10.1037/a0018378) (abstract via OpenAlex). Fetched 2026-12-12.\n"
@@ -297,7 +295,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**A3. Modern psychology does find a \"cognitive unconscious\", but it is not Freud's.**\n"
 "Source: [Kihlstrom 1987, Science 237, 1445–1452, DOI 10.1126/science.3629249](https://doi.org/10.1126/science.3629249). Fetched 2026-12-12.\n"
@@ -307,7 +305,17 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
+msgid ""
+"**A3b. Some of Freud's broad ideas are supported by later research, in a changed form.**\n"
+"Source: [Westen 1998, Psychological Bulletin 124, 333–371, DOI 10.1037/0033-2909.124.3.333](https://doi.org/10.1037/0033-2909.124.3.333) (summary via search; [full text PDF](https://jonathanshedler.com/wp-content/uploads/2019/12/Westen-1998-Scientific-Legacy-of-Sigmund-Freud.pdf) not opened); critique in [Kihlstrom, \"Is Freud really dead?\"](https://www.ocf.berkeley.edu/~jfkihlstrom/freuddead.htm). Fetched 2026-12-12.\n"
+"Evidence: Westen argues Freud's theories are outdated as a whole, but several of his propositions, among them unconscious thinking, feeling and motives, are supported by later research in cognitive, social, developmental and personality psychology.\n"
+"Limits: Kihlstrom replies that the unconscious found in laboratory studies \"bears no resemblance\" to the psychoanalytic one, so this does not show Freud's version was right. Safe wording: \"not established\" is not \"all wrong\"; some broad ideas survived, changed. Added after the author's remark of 2026-12-12 (\"not established doesn't mean it's all wrong\").\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
 msgid ""
 "**A4. People often cannot report why they did something.**\n"
 "Source: [Nisbett and Wilson 1977, Psychological Review 84, 231–259, DOI 10.1037/0033-295X.84.3.231](https://doi.org/10.1037/0033-295X.84.3.231). Fetched 2026-12-12.\n"
@@ -317,7 +325,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**A5. A lot of everyday action runs without conscious control.**\n"
 "Source: [Bargh and Morsella 2008, Perspectives on Psychological Science 3, 73–79, DOI 10.1111/j.1745-6916.2008.00064.x](https://doi.org/10.1111/j.1745-6916.2008.00064.x). Fetched 2026-12-12.\n"
@@ -327,7 +335,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**A6. \"Dual-process\" theories split thinking into fast automatic (Type 1) and slow effortful (Type 2) processes.**\n"
 "Source: [Evans and Stanovich 2013, DOI 10.1177/1745691612460685](https://doi.org/10.1177/1745691612460685); Kahneman's book *Thinking, Fast and Slow* (2011, ISBN 9780374275631). Fetched 2026-12-12.\n"
@@ -337,7 +345,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**A7. The \"two systems\" picture is criticised.**\n"
 "Source: [Melnikoff and Bargh 2018, Trends in Cognitive Sciences 22, 280–293, DOI 10.1016/j.tics.2018.02.001](https://doi.org/10.1016/j.tics.2018.02.001) (title confirmed via Crossref). Fetched 2026-12-12.\n"
@@ -347,7 +355,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**A8. Quick mental shortcuts (\"heuristics\") are mostly useful but cause predictable errors.**\n"
 "Source: [Tversky and Kahneman 1974, Science 185, 1124–1131, DOI 10.1126/science.185.4157.1124](https://doi.org/10.1126/science.185.4157.1124). Fetched 2026-12-12.\n"
@@ -357,7 +365,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**A9. Many \"subtle cue\" priming studies failed to replicate.**\n"
 "Source: [Chivers 2019, Nature 576, 200–202, DOI 10.1038/d41586-019-03755-2](https://doi.org/10.1038/d41586-019-03755-2); [Doyen et al. 2012, PLoS ONE 7, e29081, DOI 10.1371/journal.pone.0029081](https://doi.org/10.1371/journal.pone.0029081); [Klein et al. 2014, Many Labs 1, DOI 10.1027/1864-9335/a000178](https://doi.org/10.1027/1864-9335/a000178). Fetched 2026-12-12.\n"
@@ -367,13 +375,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "V-C: How propaganda taps the unconscious and cognitive errors"
 msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "The list below is the shortlist of eight. Replication status is stated for "
 "each."
@@ -381,7 +388,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**C1. Illusory truth (repetition makes a statement feel truer).**\n"
 "Source: [Hasher, Goldstein and Toppino 1977, DOI 10.1016/S0022-5371(77)80012-1](https://doi.org/10.1016/S0022-5371(77)80012-1); [Dechêne et al. 2010 meta-analysis, DOI 10.1177/1088868309352251](https://doi.org/10.1177/1088868309352251); [Fazio et al. 2015, DOI 10.1037/xge0000098](https://doi.org/10.1037/xge0000098). Fetched 2026-12-12.\n"
@@ -392,7 +399,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**C2. Anchoring (an early number pulls your estimate toward it).**\n"
 "Source: [Tversky and Kahneman 1974](https://doi.org/10.1126/science.185.4157.1124); [Many Labs 1](https://doi.org/10.1027/1864-9335/a000178); [Many Labs 2 preprint text](https://uni-potsdam.de/fileadmin/projects/krahe-sozialpsychologie/images/pdf/ML2.manuscript.pdf) and [published paper, DOI 10.1177/2515245918810225](https://doi.org/10.1177/2515245918810225). Fetched 2026-12-12.\n"
@@ -403,7 +410,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**C3. Framing (the same facts, worded differently, change choices).**\n"
 "Source: [Tversky and Kahneman 1981, DOI 10.1126/science.7455683](https://doi.org/10.1126/science.7455683); [Many Labs 2](https://doi.org/10.1177/2515245918810225). Fetched 2026-12-12.\n"
@@ -414,7 +421,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**C4. Availability (what comes to mind easily seems common or likely).**\n"
 "Source: [Tversky and Kahneman 1973, Cognitive Psychology 5, 207–232, DOI 10.1016/0010-0285(73)90033-9](https://doi.org/10.1016/0010-0285(73)90033-9); [Tversky and Kahneman 1974](https://doi.org/10.1126/science.185.4157.1124). Fetched 2026-12-12.\n"
@@ -425,7 +432,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**C5. Social proof and conformity (the bandwagon).**\n"
 "Source: [Asch 1956, DOI 10.1037/h0093718](https://doi.org/10.1037/h0093718); [Bond and Smith 1996, Psychological Bulletin 119, 111–137, DOI 10.1037/0033-2909.119.1.111](https://doi.org/10.1037/0033-2909.119.1.111); summary of Asch's numbers from [Wikipedia, Asch conformity experiments](https://en.wikipedia.org/wiki/Asch_conformity_experiments). Fetched 2026-12-12.\n"
@@ -436,7 +443,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**C6. In-group bias (we favour our own group, even a trivial one).**\n"
 "Source: [Tajfel et al. 1971, European Journal of Social Psychology 1, 149–178, DOI 10.1002/ejsp.2420010202](https://doi.org/10.1002/ejsp.2420010202). Fetched 2026-12-12.\n"
@@ -447,7 +454,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**C7. Confirmation bias and motivated reasoning.**\n"
 "Source: [Lord, Ross and Lepper 1979, DOI 10.1037/0022-3514.37.11.2098](https://doi.org/10.1037/0022-3514.37.11.2098); [Kunda 1990, DOI 10.1037/0033-2909.108.3.480](https://doi.org/10.1037/0033-2909.108.3.480); [Nickerson 1998, DOI 10.1037/1089-2680.2.2.175](https://doi.org/10.1037/1089-2680.2.2.175). Fetched 2026-12-12.\n"
@@ -458,7 +465,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**C8. Strong emotion, especially anger and fear, makes content spread.**\n"
 "Source: [Berger and Milkman 2012, DOI 10.1509/jmr.10.0353](https://doi.org/10.1509/jmr.10.0353); [Brady et al. 2017, PNAS 114, 7313–7318, DOI 10.1073/pnas.1618923114](https://doi.org/10.1073/pnas.1618923114); [Vosoughi et al. 2018, Science 359, 1146–1151, DOI 10.1126/science.aap9559](https://doi.org/10.1126/science.aap9559). Fetched 2026-12-12.\n"
@@ -469,7 +476,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**C9. The WLF paper names techniques; each can be linked to an error above as a hypothesis, not a finding.**\n"
 "Source: [WLF paper, chapter 5](../../wlf-propaganda/wlf-paper-5-propaganda-analysis.md) in this repository. Fetched 2026-12-12.\n"
@@ -480,7 +487,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**C10. Persuasion is often weaker than assumed.**\n"
 "Source: [Mercier 2017, Review of General Psychology 21, 103–122, DOI 10.1037/gpr0000111](https://doi.org/10.1037/gpr0000111); [Mercier 2020, *Not Born Yesterday*, DOI 10.1515/9780691198842](https://doi.org/10.1515/9780691198842); [Kalla and Broockman 2018, APSR 112, 148–166, DOI 10.1017/S0003055417000363](https://doi.org/10.1017/S0003055417000363); [Stafford 2024](https://tomstafford.substack.com/p/propaganda-is-dangerous-but-not-because). Fetched 2026-12-12.\n"
@@ -490,7 +497,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**C11. Short \"prebunking\" videos helped people recognise manipulation techniques.**\n"
 "Source: [Roozenbeek et al. 2022, Science Advances 8, DOI 10.1126/sciadv.abo6254](https://doi.org/10.1126/sciadv.abo6254). Fetched 2026-12-12.\n"
@@ -498,15 +505,71 @@ msgid ""
 "Limits: already cited in the [project details](../explaining-propaganda-details.md) (claim C4). It measured recognition and sharing choices soon after viewing, not lasting change in beliefs or votes.\n"
 msgstr ""
 
+#. type: Title ###
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid "Added for the impersonation scene (V-C scene 7)"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+msgid ""
+"The four entries below were added on 2026-12-12 by a second AI (claude-"
+"fable-5-2) for one teaching scene the author asked for: someone poses as a "
+"member of a group and says extreme things, so that others come to think the "
+"whole group cannot be reasoned with. The scene shows a mechanism. **Nothing "
+"below shows that a given account, or any account in the WLF data, is an "
+"impersonator.**"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**C12. A state-linked office has run fake pages posing as opposite groups of another country's citizens, and called both to the same street at the same hour.**\n"
+"Source: [US Senate Select Committee on Intelligence, *Russian Active Measures Campaigns and Interference in the 2016 U.S. Election*, Senate Report 116-290, Volume 2 (Russia's use of social media), pages 46 to 47](https://www.govinfo.gov/content/pkg/CRPT-116srpt290/pdf/CRPT-116srpt290.pdf) (ordered to be printed 10 November 2020; pages 118 to 119 of the combined PDF). Fetched 2026-12-12; the PDF is a scan, so the two pages were read as page images, not searched as text.\n"
+"Evidence: the Internet Research Agency (IRA) operatives \"created fake online personas with a specific, readily discernible social agendas in order to attract similarly minded Facebook users\" and \"then used divisive content to anger and enrage the curated audience\". On Houston: \"IRA influence operatives used the Facebook page, 'Heart of Texas' to promote a protest in opposition to Islam, to occur in front of the Islamic Da'wah Center in Houston, Texas ... slated for noon, May 21, 2016. Simultaneously, IRA operatives used the IRA's 'United Muslims for America' Facebook page ... to promote a second event, to be held at the same time, at exactly the same Islamic Da'wah Center\". \"The total cost for the IRA's campaign to advertise and promote the concomitant events was $200, and the entire operation was conducted from the confines of the IRA's headquarters in Saint Petersburg.\" The report quotes the researcher John Kelly on the intent: \"kind of like arming two sides in a civil war so you can get them to fight themselves\".\n"
+"Limits: this documents fake pages on two opposite sides that set real people against each other. It is the same family of trick as the author's example (posing as a member of a group in order to divide), but it is **not** a documented case of posing as a group in order to make that group look crazy; I did not look for or verify such a case. The report is a committee's finding from platform data and testimony, not a court judgment. That the two crowds ended in \"confrontation and verbal attacks\" is given in the report on the word of the Texas Tribune. The words were read from a low-resolution page image; check the wording against the page before it is shown on screen. The intelligence.senate.gov copy of the report returned an error (403); the govinfo copy is the same report. Platform takedown reports about Iran-linked accounts were **not checked** and are not used.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**C13. In online political talk, hostile people are a small group that is more visible than it is offline.**\n"
+"Source: [Bor and Petersen 2022, American Political Science Review 116(1), 1–18, DOI 10.1017/S0003055421000885](https://doi.org/10.1017/S0003055421000885) (abstract via OpenAlex). Fetched 2026-12-12.\n"
+"Evidence: eight studies, total N = 8,434: \"hostile political discussions are the result of status-driven individuals who are drawn to politics and are equally hostile both online and offline\", and \"initial evidence that online discussions feel more hostile, in part, because the behavior of such individuals is more visible online than offline.\"\n"
+"Limits: abstract only. The authors call the visibility result \"initial evidence\". Surveys and experiments in a few countries (not Iran). It is about hostility, not about fake accounts. With C8 (anger and moral words spread further) it supports \"the loudest and angriest are seen more than their number\", not a size for it.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**C14. People badly overestimate how much of a political group fits its stereotype, and seeing the real numbers makes the group look less extreme.**\n"
+"Source: [Ahler and Sood 2018, The Journal of Politics 80(3), 964–981, DOI 10.1086/697253](https://doi.org/10.1086/697253) (abstract via OpenAlex). Fetched 2026-12-12.\n"
+"Evidence: \"people think that 32% of Democrats are LGBT (vs. 6% in reality) and 38% of Republicans earn over $250,000 per year (vs. 2% in reality)\"; \"When provided information about the out-party's actual composition, partisans come to see its supporters as less extreme and feel less socially distant from them.\"\n"
+"Limits: abstract only. United States, two parties, and about who is *in* a party, not about how its loudest online members behave. It is the nearest verified support for \"we judge a whole group by a striking few\"; it does not test that step with online posts. No replication checked.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**C15. People think the other political side despises them about twice as much as it really does, and that belief goes with wanting distance from them.**\n"
+"Source: [Moore-Berg, Ankori-Karlinsky, Hameiri and Bruneau 2020, PNAS 117(26), 14864–14872, DOI 10.1073/pnas.2001263117](https://doi.org/10.1073/pnas.2001263117) (abstract via OpenAlex and Crossref). Fetched 2026-12-12.\n"
+"Evidence: a representative sample (n = 1,056) and a second sample followed over time (n = 2,707): Democrats and Republicans \"think that the levels of prejudice and dehumanization held by the outgroup party are approximately twice as strong as actually reported\"; these exaggerated beliefs \"are independently associated with the desire for social distance from members of the outgroup party\".\n"
+"Limits: abstract only. United States. The link to wanting distance is an association, not a tested cause. It is about \"they despise us\", which is close to, but not the same as, \"they cannot be reasoned with\"; no source was verified for that exact belief. A related paper (Lees and Cikara 2020, Nature Human Behaviour, DOI 10.1038/s41562-019-0766-4) was found by title only, **NOT VERIFIED**.\n"
+msgstr ""
+
 #. type: Title ##
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Do not say"
 msgstr ""
 
 #. type: Bullet: '1. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"A 1957 experiment showed hidden 'Eat popcorn' flashes boosted sales.\"**"
 " It did not happen. James Vicary announced in September 1957 that flashing "
@@ -522,7 +585,6 @@ msgstr ""
 
 #. type: Bullet: '2. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"Tiny hidden cues make people behave differently, and science has shown "
 "it.\"** Social-priming results mostly failed to replicate (A9). Avoid money-"
@@ -533,7 +595,6 @@ msgstr ""
 
 #. type: Bullet: '3. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"Torches of Freedom made women smoke.\"** The stunt was real and staged. "
 "How much it mattered is doubted (B13). Say what Bernays claimed and what "
@@ -542,7 +603,6 @@ msgstr ""
 
 #. type: Bullet: '4. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"Bernays caused the Guatemala coup.\"** Historians credit him with "
 "shaping opinion for a company (B15), not with causing a CIA-backed coup."
@@ -550,7 +610,6 @@ msgstr ""
 
 #. type: Bullet: '5. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"Bernays invented public relations / propaganda.\"** Jansen mentions Ivy "
 "Lee as \"the other 'father of public relations'\". Propaganda as a practice "
@@ -560,7 +619,6 @@ msgstr ""
 
 #. type: Bullet: '6. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"Freud proved the unconscious / Freud's theories are science.\"** The "
 "modern \"cognitive unconscious\" (A3) is a different, experimental idea. "
@@ -569,7 +627,6 @@ msgstr ""
 
 #. type: Bullet: '7. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"System 1 is the emotional unconscious brain, System 2 is the rational "
 "conscious brain.\"** That is a cartoon. The two-type split is itself "
@@ -578,7 +635,6 @@ msgstr ""
 
 #. type: Bullet: '8. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"Propaganda gets inside your head and makes you do what others want.\"** "
 "The best evidence says persuasion often fails (C10). The stronger claim is "
@@ -588,7 +644,6 @@ msgstr ""
 
 #. type: Bullet: '9. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"Facts and intelligence protect you.\"** Knowing the right answer did not"
 " stop illusory truth in the lab (C1); but the evidence also does not support"
@@ -598,7 +653,6 @@ msgstr ""
 
 #. type: Bullet: '10. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"Asch showed that people mostly go along.\"** About a quarter never "
 "conformed, and most trials were answered correctly (C5)."
@@ -606,13 +660,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Pushback for the author"
 msgstr ""
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "The author wants critique, not agreement. These are the places where the "
 "framing in `osos/I-019` needs care."
@@ -620,7 +673,6 @@ msgstr ""
 
 #. type: Bullet: '1. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"Bernays, Freud's nephew, brought psychology into propaganda.\"** The "
 "family link is real (B2). The causal claim is weak. Bernays's 1928 text "
@@ -634,7 +686,6 @@ msgstr ""
 
 #. type: Bullet: '2. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"Freud's theories applied to direct the masses.\"** Freud's own theories "
 "are not established, and the effects of this application are not measured. "
@@ -645,7 +696,6 @@ msgstr ""
 
 #. type: Bullet: '3. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"Propaganda makes us do what others want.\"** This is the hypodermic-"
 "needle idea that research on persuasion has mostly moved away from (C10). "
@@ -656,7 +706,6 @@ msgstr ""
 
 #. type: Bullet: '4. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"Works on an unconscious level unless a person practises critical "
 "thinking.\"** Two problems. Many of the best-known unconscious effects "
@@ -669,7 +718,6 @@ msgstr ""
 
 #. type: Bullet: '5. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**The Century of the Self.** It is a persuasive documentary with a strong "
 "thesis. I found no scholarly review in my searches (B17). Do not let the "
@@ -679,7 +727,6 @@ msgstr ""
 
 #. type: Bullet: '6. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**Order of the three videos.** V-C is where the risk lies: linking WLF "
 "techniques to cognitive errors is a hypothesis built by us, not a result of "
@@ -688,7 +735,6 @@ msgstr ""
 
 #. type: Bullet: '7. '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "**\"Cognitive errors\" as a word.** Several of the shortcuts are useful most"
 " of the time (A8). \"Errors\" fits only in specific settings. \"Mental "
@@ -697,13 +743,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What I could not verify"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "The Smithsonian article on the CPI and the Amos and Haglund 2000 paper "
 "returned errors; Britannica and the NPR page about Bernays were not "
@@ -712,7 +757,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "Tye's 1998 biography and Wikipedia's use of it (Brill, CPI Latin-American "
 "office, Freud royalties, Fifth Avenue details) were not checked at the book."
@@ -720,7 +764,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "The Advertising Age 1962 interview with Vicary was not opened; only a "
 "secondary page quotes it."
@@ -728,7 +771,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "Replication of availability (C4), in-group bias (C6) and the emotion effects"
 " (C8) was not checked."
@@ -736,7 +778,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid ""
 "Kahneman's own text, Grünbaum's précis and Melnikoff and Bargh's abstract "
 "were not read; only titles and metadata were confirmed."
@@ -744,6 +785,5 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/research/video-series-facts.md
-#, markdown-text
 msgid "No peer-reviewed critique of Curtis's series was found (B17)."
 msgstr ""

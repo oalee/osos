@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 16:05+0000\n"
+"POT-Creation-Date: 2026-12-12 19:56+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -122,8 +122,8 @@ msgid ""
 "seconds, one per school, each showing the real part of OSOS on screen, with "
 "captions and the same words as text on the page; made with the Video "
 "explanations pipeline; a person has listened to each | Open science, "
-"everyone understands (narrated video at the 5-minute rung) | Ready to test, "
-"AI draft, not checked by a person |\n"
+"everyone understands (narrated video at the 5-minute rung) | Approved by the"
+" author on 2026-12-12 |\n"
 msgstr ""
 
 #. type: Plain text
@@ -134,8 +134,8 @@ msgid ""
 "ladder, built from the project's own package (idea, 1 minute, 5 minutes, "
 "details, paper, records, code); no project name or id is written in the "
 "code; a project with a missing level shows the levels it has | Open science,"
-" everyone understands (the same depth ladder for every project) | Ready to "
-"test, AI draft, not checked by a person |\n"
+" everyone understands (the same depth ladder for every project) | Approved "
+"by the author on 2026-12-12 |\n"
 msgstr ""
 
 #. type: Plain text
@@ -152,7 +152,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/levels-of-depth/levels-of-depth.md
-msgid "0 of 4 approved by a person."
+msgid "2 of 4 approved by a person."
 msgstr ""
 
 #. type: Plain text
@@ -218,6 +218,12 @@ msgstr ""
 #. type: Plain text
 #: projects/levels-of-depth/levels-of-depth.md
 msgid "D2: One short video per school of open science"
+msgstr ""
+
+#. type: Plain text
+#: projects/levels-of-depth/levels-of-depth.md
+#, no-wrap
+msgid "**Status:** Approved by the author on 2026-12-12\n"
 msgstr ""
 
 #. type: Plain text

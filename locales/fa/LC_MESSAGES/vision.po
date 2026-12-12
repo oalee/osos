@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:15+0000\n"
+"POT-Creation-Date: 2026-12-12 19:57+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -310,8 +310,8 @@ msgid ""
 "| **Infrastructure** | Open tools | Open-source tools; papers stay updatable"
 " with a full version history | Exists in early form |\n"
 msgstr ""
-"| **زیرساخت** | ابزارهای باز | ابزارهای متن‌باز؛ مقاله‌ها با تاریخچه‌ی کامل"
-" نسخه قابل‌به‌روزرسانی می‌مانند | به شکل اولیه وجود دارد |\n"
+"| **زیرساخت** | ابزارهای باز | ابزارهای متن‌باز؛ مقاله‌ها با تاریخچه‌ی کامل "
+"نسخه قابل‌به‌روزرسانی می‌مانند | به شکل اولیه وجود دارد |\n"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -504,8 +504,8 @@ msgid ""
 "**Independent.** Built from open-source tools anyone can self-host, with the"
 " code, rules and money in public."
 msgstr ""
-"**مستقل.** با ابزارهای متن‌بازی ساخته شده که هر کس می‌تواند روی سرور خود "
-"نصب کند، و کد، قواعد و پول عمومی هستند."
+"**مستقل.** با ابزارهای متن‌بازی ساخته شده که هر کس می‌تواند روی سرور خود نصب"
+" کند، و کد، قواعد و پول عمومی هستند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

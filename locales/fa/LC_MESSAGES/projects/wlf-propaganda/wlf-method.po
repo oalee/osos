@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-12 19:04+0000\n"
+"POT-Creation-Date: 2026-12-12 19:56+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -75,8 +75,9 @@ msgstr ""
 #: projects/wlf-propaganda/wlf-method.md
 msgid ""
 "Its main analysis is a time analysis of the discourse. It uses n-grams (word"
-" combinations of 2, 3 and 4 words) with IDF weighting, to show the main "
-"discourse of each group over time and which events made it peak."
+" combinations of one to four words, as the thesis says) with IDF weighting, "
+"to show the main discourse of each group over time and which events made it "
+"peak."
 msgstr ""
 
 #. type: Plain text

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-12 00:11+0000\n"
+"POT-Creation-Date: 2026-12-12 19:56+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -160,8 +160,7 @@ msgid ""
 "historical link, with the statuses proposed, accepted, rejected) with one "
 "worked example, stored in the existing map and wiki with no new system | "
 "Open science, everyone understands (the structure that lets a reader find a "
-"topic and what comes before it) | Ready to test, AI draft, not checked by a "
-"person |\n"
+"topic and what comes before it) | Approved by the author on 2026-12-12 |\n"
 msgstr ""
 
 #. type: Plain text
@@ -176,8 +175,8 @@ msgid ""
 "a check verdict (confirmed, adjusted, cannot be checked) and what was read; "
 "no claim rests on recall alone; every page is labelled as an AI draft with "
 "who checked what | Open science, everyone understands (explanations at two "
-"levels whose claims can be checked) | Ready to test, AI draft, not checked "
-"by a person |\n"
+"levels whose claims can be checked) | Approved by the author on 2026-12-12 "
+"|\n"
 msgstr ""
 
 #. type: Plain text
@@ -208,7 +207,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-msgid "0 of 4 approved by a person."
+msgid "2 of 4 approved by a person."
 msgstr ""
 
 #. type: Plain text
@@ -219,7 +218,7 @@ msgstr ""
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
 #, no-wrap
-msgid "**Status:** Ready to test, AI draft, not checked by a person\n"
+msgid "**Status:** Approved by the author on 2026-12-12\n"
 msgstr ""
 
 #. type: Plain text

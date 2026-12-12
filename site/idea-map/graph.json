@@ -174,6 +174,21 @@
    "url": "https://ososcience.duckdns.org/en/projects/"
   },
   {
+   "id": "landing-page",
+   "type": "project",
+   "kind": "project",
+   "scope": "landing-page",
+   "audience": "general",
+   "status": "active",
+   "title": "The landing page",
+   "repo": "osos/osos",
+   "goal": "The first page a visitor sees: what OSOS is, in plain words, with the picture of open science. Its live version, older versions and experiments are listed on the Versions page; an experiment waits for the author's approval in the dev dashboard.",
+   "topics": [],
+   "page": null,
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/projects/"
+  },
+  {
    "id": "taiwan-digital-democracy",
    "type": "project",
    "kind": "project",
@@ -202,7 +217,7 @@
    "audience": "general",
    "status": "active",
    "title": "vTaiwan and its four stages",
-   "repo": "osos/taiwan-vtaiwan",
+   "repo": "osos/taiwan-digital-democracy",
    "goal": "How vTaiwan took a policy question through proposal, opinion, reflection and legislation; its cases (Uber, fintech sandbox, online alcohol sales), outcomes, decline after 2018 and volunteer revival.",
    "topics": [
     "digital-democracy",
@@ -222,7 +237,7 @@
    "audience": "general",
    "status": "active",
    "title": "Pol.is and opinion mapping",
-   "repo": "osos/taiwan-polis",
+   "repo": "osos/taiwan-digital-democracy",
    "goal": "How Pol.is maps agree/disagree votes on short statements into opinion groups and common ground, as used in Taiwan, with its limits and newer AI summaries.",
    "topics": [
     "polis",
@@ -242,7 +257,7 @@
    "audience": "general",
    "status": "active",
    "title": "Join, participation officers and the Presidential Hackathon",
-   "repo": "osos/taiwan-join",
+   "repo": "osos/taiwan-digital-democracy",
    "goal": "Taiwan's government participation platform: petitions that need a signature threshold to get a public answer (reported as 5,000 in 60 days, not confirmed at the source), the participation officers inside ministries, and the Presidential Hackathon.",
    "topics": [
     "digital-democracy",
@@ -262,7 +277,7 @@
    "audience": "general",
    "status": "active",
    "title": "g0v civic tech",
-   "repo": "osos/taiwan-g0v",
+   "repo": "osos/taiwan-digital-democracy",
    "goal": "The volunteer community that rebuilds government information as open websites and built many of Taiwan's participation tools.",
    "topics": [
     "civic-tech",
@@ -282,7 +297,7 @@
    "audience": "general",
    "status": "active",
    "title": "COVID mask map and open data",
-   "repo": "osos/taiwan-mask-map",
+   "repo": "osos/taiwan-digital-democracy",
    "goal": "Mask rationing in Taiwan in 2020: pharmacy stock published as open data, over 100 apps built on it within weeks, and the eMask preorder system.",
    "topics": [
     "open-data",
@@ -302,7 +317,7 @@
    "audience": "general",
    "status": "active",
    "title": "1922 SMS contact tracing",
-   "repo": "osos/taiwan-1922-sms",
+   "repo": "osos/taiwan-digital-democracy",
    "goal": "Check-in by text message in Taiwan from 2021: how it was designed to collect little data, and the dispute about police access.",
    "topics": [
     "privacy",
@@ -322,7 +337,7 @@
    "audience": "general",
    "status": "active",
    "title": "Cofacts and humour over rumour",
-   "repo": "osos/taiwan-cofacts",
+   "repo": "osos/taiwan-digital-democracy",
    "goal": "A crowd fact-checking chatbot on LINE, and the government's fast, funny corrections of rumours instead of takedowns.",
    "topics": [
     "disinformation",
@@ -342,7 +357,7 @@
    "audience": "general",
    "status": "active",
    "title": "Alignment Assemblies on AI",
-   "repo": "osos/taiwan-alignment-assemblies",
+   "repo": "osos/taiwan-digital-democracy",
    "goal": "Taiwan's citizen deliberations on AI from 2023, including a national online assembly of 447 randomly invited people in March 2024 and its policy use.",
    "topics": [
     "deliberative-polling",
@@ -362,7 +377,7 @@
    "audience": "general",
    "status": "active",
    "title": "What OSOS can learn from Taiwan",
-   "repo": "osos/taiwan-lessons-for-osos",
+   "repo": "osos/taiwan-digital-democracy",
    "goal": "What transfers from Taiwan's digital democracy to the OSOS democratic layer, what does not, and the safety limits for participants who need anonymity.",
    "topics": [
     "digital-democracy",
@@ -382,7 +397,7 @@
    "audience": "general",
    "status": "active",
    "title": "Localization (Farsi first)",
-   "repo": null,
+   "repo": "osos/localization-farsi",
    "goal": "Explain the same case in Farsi, to test video generation and the explanations feature. Goal: the first case (Persian Twitter during Woman Life Freedom) as a Farsi page in three audience versions, a Farsi video, and a listening page where a native speaker can judge the voices. Everything Farsi here i",
    "topics": [
     "localization",
@@ -421,7 +436,7 @@
    "audience": "general",
    "status": "proposal",
    "title": "Levels of depth: from 30 seconds to the paper",
-   "repo": null,
+   "repo": "osos/levels-of-depth",
    "goal": "Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then one step deeper and harder at a time, down to the paper and the technical record. Going deeper is one click and is never required. The author asked for this on 2026-12-11.",
    "topics": [
     "education",
@@ -481,7 +496,7 @@
    "audience": "general",
    "status": "proposal",
    "title": "OSOS ideas: a shared idea bank with profiles",
-   "repo": null,
+   "repo": "osos/osos-ideas",
    "goal": "One place to see a person's ideas, go in depth (idea, reasons, related ideas, discussion, proposals) and add your own, with one profile and one login shared by the Git host, the editor, the documents and the idea bank. It is built from tools OSOS already runs.",
    "topics": [
     "open-science",
@@ -500,7 +515,7 @@
    "audience": "general",
    "status": "paused",
    "title": "Digital democracy for Iran: open science research (2023)",
-   "repo": null,
+   "repo": "osos/digital-democracy-iran-2023",
    "goal": "The author's 2023 research project, kept in a public GitHub repository: an unfinished paper that asks how digital tools can give the people of Iran democratic processes under a dictatorship and after it. It proposes writing charters in the open, answering public questions systematically, and an open",
    "topics": [
     "digital-democracy",
@@ -1844,6 +1859,30 @@
    "anchor": "i-054",
    "level": 3,
    "url": "https://ososcience.duckdns.org/en/records/osos/I-054/"
+  },
+  {
+   "id": "osos/I-055",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Our own Farsi voice: an open recording, then a model trained on it",
+   "anchor": "i-055",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-055/"
+  },
+  {
+   "id": "osos/I-056",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Profiles on the open social web (a small ActivityPub server)",
+   "anchor": "i-056",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-056/"
   },
   {
    "id": "wlf-propaganda/P-001",
@@ -9040,6 +9079,28 @@
    "by": "ai"
   },
   {
+   "from": "osos/I-055",
+   "type": "relates-to",
+   "to": "video-explanations-farsi"
+  },
+  {
+   "from": "osos/I-055",
+   "type": "serves",
+   "to": "way/w-3",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-056",
+   "type": "relates-to",
+   "to": "osos/I-052"
+  },
+  {
+   "from": "osos/I-056",
+   "type": "serves",
+   "to": "way/w-4",
+   "by": "ai"
+  },
+  {
    "from": "osos/I-051",
    "type": "serves",
    "to": "way/w-6",
@@ -11757,6 +11818,7 @@
     "taiwan-lessons-for-osos",
     "taiwan-polis",
     "video-explanations",
+    "video-explanations-farsi",
     "wlf-propaganda",
     "osos/I-021",
     "osos/D-027",
@@ -11778,10 +11840,9 @@
     "osos/I-008",
     "osos/I-010",
     "osos/I-017",
-    "osos/I-045",
-    "osos/D-035"
+    "osos/I-045"
    ],
-   "total": 116
+   "total": 119
   },
   {
    "key": "questions",
@@ -11871,7 +11932,7 @@
     "osos/I-022",
     "osos/I-030"
    ],
-   "total": 103
+   "total": 106
   },
   {
    "key": "decisions",
@@ -11949,7 +12010,7 @@
     "osos/I-045",
     "osos/Q-002"
    ],
-   "total": 133
+   "total": 136
   },
   {
    "key": "project-wlf-propaganda",
@@ -12032,6 +12093,16 @@
     "osos"
    ],
    "total": 2
+  },
+  {
+   "key": "project-landing-page",
+   "title": "The landing page",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "landing-page"
+   ],
+   "total": 1
   },
   {
    "key": "project-taiwan-digital-democracy",
@@ -12175,9 +12246,10 @@
    "nodes": [
     "video-explanations-farsi",
     "localization-farsi",
-    "video-explanations"
+    "video-explanations",
+    "osos/I-055"
    ],
-   "total": 3
+   "total": 4
   },
   {
    "key": "project-levels-of-depth",

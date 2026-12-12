@@ -109,7 +109,8 @@ msgstr ""
 "دانش](wiki/wiki-knowledge-graphs.md) · [مدل‌های زبانی بزرگ](wiki/wiki-large-"
 "language-models.md) · [منطق](wiki/wiki-logic.md) · [یادگیری "
 "ماشین](wiki/wiki-machine-learning.md) · [ریاضیات](wiki/wiki-mathematics.md) "
-"· [پردازش زبان طبیعی](wiki/wiki-natural-language-processing.md) · [متن‌باز](wiki/wiki-open-source.md) · [Pol.is](wiki/wiki-polis.md) · "
+"· [پردازش زبان طبیعی](wiki/wiki-natural-language-processing.md) · "
+"[متن‌باز](wiki/wiki-open-source.md) · [Pol.is](wiki/wiki-polis.md) · "
 "[آمار](wiki/wiki-statistics.md) · [کنترل نسخه](wiki/wiki-version-control.md)"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,

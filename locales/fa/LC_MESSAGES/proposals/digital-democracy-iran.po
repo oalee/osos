@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:15+0000\n"
+"POT-Creation-Date: 2026-12-12 19:56+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -225,8 +225,7 @@ msgstr ""
 #: proposals/digital-democracy-iran.md
 msgid "**C4** Pol.is is open source (AGPL-3.0), so it can be self-hosted."
 msgstr ""
-"**C4** Pol.is متن‌باز است (AGPL-3.0)، پس می‌توان آن را روی سرور خود نصب "
-"کرد."
+"**C4** Pol.is متن‌باز است (AGPL-3.0)، پس می‌توان آن را روی سرور خود نصب کرد."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
