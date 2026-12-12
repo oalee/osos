@@ -306,10 +306,10 @@ def mirror(slug, spec, graph, head, dry, pw, repos):
         os.makedirs(wd, exist_ok=True)
         sh("git", "init", "-q", "-b", "main", cwd=wd)
         sh("git", "remote", "add", "origin", url, cwd=wd)
-        if not created:
-            r = subprocess.run(G + ["fetch", "-q", "origin", "main"], cwd=wd, env=env, capture_output=True, text=True)
+        if not created or parent:   # a new fork already holds its parent's history: build on top of it
+            r = subprocess.run(G + ["fetch", "-q", "origin", "main:refs/remotes/origin/main"], cwd=wd, env=env, capture_output=True, text=True)
             if r.returncode == 0:
-                sh("git", "reset", "-q", "--hard", "FETCH_HEAD", cwd=wd)
+                sh("git", "reset", "-q", "--hard", "refs/remotes/origin/main", cwd=wd)
     # replace the working tree by the project content
     for e in os.listdir(wd):
         if e != ".git":
