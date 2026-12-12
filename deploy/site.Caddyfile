@@ -16,9 +16,10 @@ http://:{$SITE_PORT:8091} {
 	header -Server
 
 	@ver header_regexp ver Cookie osos_version=([0-9][0-9A-Za-z_-]*)
+	@pagev path /v /v/*
 	@mcp path /mcp /mcp/*
 	@variants path /variants /variants/*
-	@always path /versions /versions/* /osos-version-bar.js /osos-versions.json
+	@always path /versions /versions/* /fa/versions /fa/versions/* /en/dashboard /en/dashboard/* /fa/dashboard /fa/dashboard/* /osos-version-bar.js /osos-versions.json
 
 	# collaborative writing editor (editor/server.py, 127.0.0.1:8130; systemd --user unit osos-editor). Only people with a personal
 	# invite link get in (the server shows a one-line notice to everyone else). caddy:2-alpine has no rate_limit module, so the
@@ -64,7 +65,14 @@ http://:{$SITE_PORT:8091} {
 		root * /srv/_build/{$SITE_HTML:html}
 		file_server
 	}
+	handle @pagev {
+		header X-Robots-Tag "noindex"
+		root * /srv/_build/pages
+		uri strip_prefix /v
+		file_server
+	}
 	handle @ver {
+		header X-Robots-Tag "noindex"
 		root * /srv/_build/snapshots/{http.regexp.ver.1}
 		file_server
 	}

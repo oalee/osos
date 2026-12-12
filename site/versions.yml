@@ -8,7 +8,7 @@
 # commits   {from, tip, merged, ended}     for the links to Git
 # dashboard_live: false keeps /en/dashboard/ and /fa/dashboard/ out of a release (tools/promote_staging.sh) until the coordinator has read the list of printed
 # fields (python3 tools/dashboard_export.py --fields) and the author has seen the page. Set it to true to publish the read-only view.
-dashboard_live: false
+dashboard_live: true
 versions:
   - page: landing
     id: live
