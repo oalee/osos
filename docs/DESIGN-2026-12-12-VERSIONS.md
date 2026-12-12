@@ -1,338 +1,310 @@
-# Versions: switching between live, previous versions, experiments and suggestions
+# Versions: switching each page between live, previous versions and experiments
 
 2026-12-12. AI draft (claude-fable-5-2), not reviewed by a person. Design only: nothing here is built or published.
 
 What the author asked (in proper English, not word for word):
 
-- On the platform I want to select different versions: the experiments you run, and a few older versions. Then I can switch, for
-  example, the landing page to a previous version, or to the suggestions you made that need my approval. Each must be clearly
-  tagged: experiment, what it is, and so on.
+- I want to select different versions on the platform: the experiments you run, and a few older versions. I can switch, for
+  example, the landing page to a previous version, or to a suggestion that needs my approval. Each is clearly tagged.
+- Versions work page by page (Knowledge, Projects, Landing, People, Platform, Ideas, the video pages), and can be mixed: the
+  previous landing with the live Projects page. Whole-site versions stay as one option.
+- The selection is on the live site too, for everyone, not only in the preview.
+- Approvals stay in the dev dashboard, on my machine. The live site gets a read-only view of what is waiting and what was decided.
 - Even the Git history can be displayed as a graph.
 
 ## 0. What exists, and what was measured today
 
-- `tools/promote_staging.sh` copies staging to `site/_build/releases/<time>` (newest 3 kept) and flips the `live` symlink.
-  `tools/snapshot.sh` freezes the same build as `snapshots/<name>/` with a `<name>.json` record (date, commit, message, keep).
-- `/versions/` already lists every snapshot record and has a "View the site as it was" button. It sets the cookie
-  `osos_version=<name>`; Caddy then serves the whole site from that snapshot, and `osos-version-bar.js` shows a brown bar with
-  "back to today". `tools/build_version.sh <commit>` rebuilds any commit into a snapshot on the author's machine.
-- `/variants/a|b|c/` (option O-001, closed) is the only path-served experiment. Landing V3's B and C previews were removed from the build.
-- `dev/options.yml` plus the dev dashboard ("Try & compare") is where the author picks between options today.
-- **Measured:** 59 snapshot records, 22 stored in full, 3.8 GB. Each stored copy costs 170 to 193 MB. Releases: 846 MB
-  (3 x 210 MB, plus `pre-staging` 215 MB). The disk is 87% full, 40 GB free.
-- **Two faults found** (tickets V0a, V0b): the hard-link saving in `snapshot.sh` does not work (the newest snapshot has 4,942
-  files and none is linked to the previous one; likely cause, not verified: `rsync -a --link-dest` only links when the modification
-  time also matches, and every build writes new times). And all 22 stored copies are marked `keep`, so nothing is ever pruned.
-  There were 18 publishes in two days: at that rate the folder grows by about 1.7 GB a day.
-
-So the request is mostly an extension of what exists: the whole-site switch is there. What is missing is experiments and
-suggestions as first-class entries, tags, a switch per page, compare, approval, and a list a layman can read (59 rows of commit
-messages is not that).
+- `promote_staging.sh` copies staging to `releases/<time>` (newest 3 kept) and flips the `live` symlink. `snapshot.sh` freezes
+  the same build as `snapshots/<name>/` plus a `<name>.json` record (date, commit, message, keep).
+- `/versions/` lists every record. "View the site as it was" sets the cookie `osos_version`; Caddy then serves the whole site
+  from that snapshot and `osos-version-bar.js` shows a bar with "back to today". This is already public.
+  `build_version.sh <commit>` rebuilds any commit into a snapshot on the author's machine.
+- `/variants/a|b|c/` (option O-001, closed) is the only experiment served under a path.
+- `dev/options.yml` and the dev dashboard (`dashboard/server.py`, local, no sign-in) are where the author picks today.
+- **Measured.** Snapshots: 59 records, 22 stored, 3.8 GB, 170 to 193 MB each. Releases: 846 MB. Disk 87% full, 40 GB free.
+  One page is small: the landing is 44 KB of HTML per language plus its own CSS and JS; Projects is 560 KB.
+- **Two faults** (ticket V0). The hard-link saving in `snapshot.sh` does not work: the newest snapshot has 4,942 files and none
+  is linked to the one before (likely cause, not verified: `rsync -a --link-dest` links only when modification times match).
+  And all 22 stored copies are marked `keep`, so nothing is pruned. With 18 publishes in two days that is about 1.7 GB a day.
 
 ## 1. What a version is
 
-One entry in one registry. Two fields carry the meaning, so the six tags never contradict each other:
+**The unit is a page** (or a feature that is one page). The whole site is one more "page" in the same list.
 
-| `kind` | Meaning | `state` values |
+| `kind` | Meaning | `state` |
 |---|---|---|
-| `release` | The whole site as it went live at one time (a snapshot) | `live`, `previous` |
-| `experiment` | A variant of one page or one feature, built to be tried | `open`, `awaiting`, `approved`, `rejected` |
-| `suggestion` | A proposed change to words, data or media, with no page of its own (a wording fix, a voice, a script) | `awaiting`, `approved`, `rejected` |
+| `release` | a page, or the whole site, as it was live at one time | `live`, `previous` |
+| `experiment` | a variant of a page, built to be tried | `open`, `awaiting`, `approved`, `rejected` |
 
-Tags shown (always a word, never colour alone):
+A proposed change with no page of its own (a wording fix, a voice, a script) is **not a version**. It is a decision waiting in the
+dashboard (section 4). This keeps the switcher to things one can switch to.
 
-| Tag | When | Colour role |
-|---|---|---|
-| **Live** | the release the public sees now; also an experiment that was approved and published | green |
-| **Previous** | an older release | grey |
-| **Experiment** | every entry of kind `experiment`, in any state (the tag stays after a decision) | amber |
-| **Awaiting your approval** | state `awaiting`. Public pages say "Awaiting the steward's approval" | blue |
-| **Approved** | the steward said yes. It is not live until the next publish; then it also gets **Live** | green outline |
-| **Rejected** | the steward said no. The reason is shown; the entry stays as a record | red outline |
+Tags, always a word and never colour alone. An experiment shows two, for example "Experiment · Rejected":
 
-An experiment therefore shows two tags, for example "Experiment · Awaiting your approval". "Approved" and "Live" are separate
-on purpose: approval is a decision, publishing is a step with its own gate.
+| Tag | When |
+|---|---|
+| **Live** | what the public gets at the page's normal address |
+| **Previous** | an older release of the page or site |
+| **Experiment** | every entry of kind `experiment`, in any state; the tag stays after the decision |
+| **Awaiting the steward's approval** | state `awaiting`; "Awaiting your approval" in the local dashboard. A link to its dashboard entry, not a button |
+| **Approved** | the steward said yes. It becomes **Live** only at the next publish: deciding and publishing are two steps |
+| **Rejected** | the steward said no; the reason is shown and the entry stays as a record |
 
-Fields of an entry (`site/versions.yml`):
+Fields of an entry in `site/versions.yml` (experiments are written by hand; releases are added by the build):
 
 ```yaml
-- id: landing-five-blocks            # slug; used in the address /try/<id>/
-  kind: experiment                   # release | experiment | suggestion
-  group: Landing page                # the page or feature it belongs to; the Versions page groups by this
+- page: landing                  # a key of site/pages.yml
+  id: five-blocks                # with page, the address /v/landing/five-blocks/
+  kind: experiment
   title: The landing page in five blocks
   what: One plain sentence saying what it is.
   changed: One or two plain sentences saying what differs from live.
-  by: {kind: ai, name: claude-sonnet-5-5}      # or {kind: person, name: the author}
+  by: {kind: ai, name: claude-sonnet-5-5}            # or {kind: person, name: the author}
   date: 2026-12-12
-  state: rejected                    # see the table above
-  decided: {by: the author, date: 2026-12-12, reason: "It is terrible; the previous version was better."}
-  try: /try/landing-five-blocks/     # or snapshot: <name> (whole-site switch), or media: <file>, or none
-  live_page: /en/                    # the live page it is a variant of; drives the bar and Compare
-  commits: {from: 5798567, tip: ac4696e, merged: null, ended: 83ee491}   # short hashes; drives the links and the graph
-  shots: {desktop: versions/landing-five-blocks-1366.png, phone: versions/landing-five-blocks-375.png}
-  public: true                       # false = listed and served on the preview site only
-  option: null                       # an id in dev/options.yml when the decision is recorded there (never shown publicly)
+  state: rejected
+  decided: {by: the author, date: 2026-12-12, reason: "The previous version was better."}   # copied from the dashboard
+  decision: O-018                # the dashboard item; never printed; becomes a link to /en/dashboard/#<slug>
+  commits: {from: 5798567, tip: ac4696e, merged: null, ended: 83ee491}   # links and the graph
+  shots: {desktop: ..., phone: ...}
+  public: true                   # false = preview site only
 ```
 
-Releases are not typed by hand: the build reads `snapshots/*.json` and adds them. An entry may add `label:` to a snapshot to
-name a milestone ("Before the workspace"); only labelled and published releases are shown by default.
+## 2. Where versions live and how they are served (static, no writing)
 
-## 2. Where it lives and how it is served
+**Pages.** `site/pages.yml` names the main pages: key, title, the addresses that make it up (English and Farsi), and its own
+files (for the landing: `en/index.html`, `fa/index.html`, `_app/landing-v3.css`, `_app/landing-v3.js`, its pictures).
 
-**Registry.** `site/versions.yml` in Git: the single list. `tools/versions.py` (replaces `versions_page.py`) reads it together
-with `snapshots/*.json` and `git log`, checks it (every `try` path exists, every commit resolves, every non-release entry has
-`what`, `changed`, `by`, `date`, and screenshots when `kind: experiment`), and writes `/versions/index.html`,
-`/osos-versions.json` (the same file as today, extended, so the bar keeps working) and `/api/versions-graph.json`.
+**Per-page store.** `site/_build/pages/<page>/<version>/`, served at **`/v/<page>/<version>/`** (one Caddy rule; outside
+`releases/` so it is not copied at every publish, and never taken from inside an old snapshot).
 
-**Three ways an entry is served**, chosen by how much it touches:
+- *Releases of a page:* at promote, `tools/page_versions.py freeze` hashes each page's files (build stamps removed). Only when
+  the hash differs from the newest stored version does it store a new one, named `<date>-<commit>`. A page that did not change
+  costs nothing. The first run back-fills from the stored snapshots, so each page starts with its real previous versions.
+- *Experiments:* the same tool takes a folder or a build (`freeze --from <dir> --id five-blocks`). The source is a commit on
+  main that adds the variant, or a branch (section 5).
 
-| Serve | For | Cost | Compare |
-|---|---|---|---|
-| `try: /try/<id>/` built into the main build | one page or a small set of pages (landing variants, a Projects grouping) | about nothing | two live panes |
-| `snapshot: <name>`, whole site by cookie (exists) | a previous release; an experiment that changes shared parts (the workspace, the topbar) | 170 to 210 MB each | screenshots |
-| `media:` or text only | a voice, a video, a wording fix | the file | before and after text, or the player |
+**Assets: the page carries its own files, the shell stays live.**
 
-`/try/` is added to Caddy's "always from the current build" list beside `/versions/`, so an experiment page never comes from
-inside an old snapshot. Every `/try/` page carries `noindex`, a canonical link to its live page, the word "Experiment:" at the
-start of its `<title>`, and is left out of the sitemap, the search index and the MCP data. `/variants/a|b|c/` keeps its address
-and is listed with `try: /variants/a/`.
+- Copied into the version, and their addresses rewritten to the copy: the page's HTML, its own CSS and JS, its pictures.
+- Left live, never copied: the topbar and version bar (`/assets/osos-topbar.*`, `/osos-version-bar.js`), so the control and the
+  bar work the same on every version and a fix reaches all of them; and large shared media (the videos).
+- Risk, accepted and stated: an old page meets today's topbar. The topbar is small and self-contained, so this is the safe side;
+  the opposite (old shell, no Versions control) would trap a visitor in an old version.
+- App pages are the exception. The Explorer workspace and the Knowledge reader need a script bundle and data (`api/*.json`,
+  15 MB). Their versions carry both, and cost megabytes, not kilobytes. Until V8 they are offered as whole-site versions only.
 
-**Is every experiment a branch?** As the source, ideally yes; as the way it is served, not always. See section 4 for the
-workflow cost. The rule proposed:
+**Mixing.** Links inside a stored page point to the normal addresses, so the rest of the site stays live: opening the previous
+landing and clicking Projects gives the live Projects page. Nothing is remembered by default; the address says what you see, so
+a shared link shows the same to everyone. For the author's use, the bar has "Keep this version for this page on this device":
+the choice is stored in the browser (`localStorage`, one entry per page), and the topbar script on the live page then sends
+that browser to the chosen version. The bar still shows on every such page, and "Back to live" clears the choice.
 
-- An experiment that only adds pages under `/try/<id>/` is committed to main as today (cheap, no merge). The registry records
-  its first and last commit.
-- An experiment that changes pages people already use is made on a branch `exp/<id>` in a `git worktree`, and built with
-  `tools/build_version.sh exp/<id>` into a snapshot named `exp-<id>`. It is tried with the cookie switch.
+**Whole site.** Unchanged: the cookie switch to a snapshot, listed under the page "Whole site".
 
-**How an experiment becomes live (the approve step in Git).** Two commits, both by the steward's action:
-
-1. *Decision:* one commit that changes only `site/versions.yml`: `state: approved` and the `decided` block.
-2. *Change:* for a branch, `git merge --no-ff exp/<id>` into main (the merge commit is what the graph draws as "merged back").
-   For a `/try/` experiment, a commit that moves the variant onto the live address. Then the normal `./publish.sh` (privacy
-   gate, build, promote). After that publish, the build marks the entry **Live**, and the old live page becomes reachable as
-   a **Previous** release.
-
-Rejected: one decision commit with the reason. A branch gets the tag `rejected/<id>` at its tip and is then deleted, so the
-commits stay reachable and the graph can still draw the branch that ends.
-
-**Rolling live back.** The switch exists: `live` is a symlink, flipped atomically. What is missing is a command, since only the
-newest 3 releases are kept and a snapshot holds `html` but not `variants`. Ticket V7: `tools/promote_staging.sh --rollback
-<release or snapshot name>` makes a new release folder from the stored copy and flips to it. A rollback does not change Git, so
-the next publish would bring the change back: the rollback must be followed by a revert commit on main. The Versions page shows
-the command to the author on the preview only (as `/versions/` already does for rebuilds); there is no public trigger.
+**On the live site, for everyone.** `/v/…` and the snapshots are plain files, so the switch works with writing off. Every
+non-live view has: the bar, which cannot be dismissed; "Experiment:" or "Previous version:" at the start of `<title>`;
+`<meta name="robots" content="noindex">`; `<link rel="canonical">` to the live page; no entry in the sitemap, the search index or
+the MCP data. Snapshots served by cookie keep the live address, so they get a `X-Robots-Tag: noindex` header from Caddy when the
+cookie is set. Entries with `public: false` are not copied to the live store.
 
 ## 3. The UX
 
-**Topbar control.** A small "Versions" item in the topbar on every page (in `osos-topbar.js`, so all page types get it). It
-opens a short menu, not a page:
+**Topbar control.** "Versions" in the topbar of every page (`osos-topbar.js`; stays live, see above). The script finds the page
+key from the address (live address or `/v/<page>/…`) and reads `/osos-versions.json`:
 
 ```
-Versions of this page                      (only when the page has entries)
-  ● Live                                   you are here
-  ○ Previous: before the picture           Previous
-  ○ The landing page in five blocks        Experiment · Rejected
-Whole site
-  ○ As it was on 11 December               Previous
-All versions →
+Versions of this page: Landing
+  ● Live                                       you are here
+  ○ Before the picture · 11 December           Previous
+  ○ The landing page in five blocks            Experiment · Rejected
+  ○ The video part by part                     Experiment · Awaiting the steward's approval
+Whole site as it was…            All versions →
 ```
 
-At 375 px the control is an item in the existing topbar menu, and the list opens as a sheet. When the page has an entry that
-awaits approval, the control shows a dot and the words "1 awaiting" on the preview site only.
+At 375 px it is an item in the existing menu and opens as a sheet. With JavaScript off it is a link to `/versions/`. A page
+with no other version shows "Live · no other versions yet" and the two links.
 
-**The bar on a non-live view.** One bar, the existing `osos-version-bar.js`, extended; it cannot be dismissed:
-
-```
-You are viewing: Experiment: The landing page in five blocks · Rejected · not the live site     [Back to live] [Compare] [All versions]
-```
-
-The bar's colour follows the tag, and the words say the same. For a whole-site snapshot it keeps today's text ("You are viewing
-the site as it was on …"). On the preview site, an entry awaiting approval adds two buttons: [Approve] [Reject] (see below).
-
-**Compare.** `/versions/compare/?a=live&b=<id>`. The top shows the two names with their tags and the `changed` sentence.
-
-- When both sides have a path address: two panes side by side, each an iframe at the same width, with a 375 / 1366 width switch
-  and "open alone" links. On a phone the panes become two tabs (A | B), not two columns.
-- When one side is a whole-site snapshot (the cookie applies to the whole browser, so two panes cannot show two versions): the
-  stored screenshots side by side, phone and desktop, with "Switch to this version" under each.
-- For text suggestions: before and after as two columns with the changed words marked, and the file and line named.
-
-The stored screenshots also satisfy the rule that the author sees screenshots before a first-impression change is published.
-
-**The Versions page** (`/versions/`), two tabs: **List** and **History**.
-
-*List.* Grouped by `group` (Landing page, Projects page, Explorer, Core experience, Videos, Paper and study, Whole site). In each
-group: Live first, then Awaiting, then open Experiments, then Approved, Rejected, Previous. Each row: tags, title, the `what`
-sentence, "Changed: …", "Made by … (AI) · date", the decision and its reason, a screenshot thumbnail, and the actions Try,
-Compare, "The change in Git". The "Whole site" group shows published and labelled releases only; "Show every build" opens the
-rest (today's 59 rows). Filter chips for the six tags. No ids, no counts.
-
-*History (the graph).* A picture of how the platform got here, readable without knowing Git:
+**The bar on any non-live view** (the existing script, extended):
 
 ```
-  ●  12 Dec  Live: the workspace for ideas, knowledge and projects            [Live]
-  │
-  ●──╮  Landing page: the picture of open science                             [Experiment · Approved]  merged back
-  │  ○
+You are viewing: Experiment: The landing page in five blocks · Rejected · not the live site   [Back to live] [Compare] [All versions]
+```
+
+**Compare.** `/versions/compare/?page=landing&a=live&b=five-blocks`: the two names with tags and the `changed` sentence; two
+panes side by side at the same width, with a 375 / 1366 switch; on a phone two tabs, not two columns. Whole-site snapshots
+cannot be shown in two live panes (one cookie per browser), so they are compared by stored screenshots. The screenshots also
+serve the rule that the author sees a first-impression change before it is published.
+
+**The Versions page** (`/versions/`), tabs **List** and **History**.
+
+*List.* One block per page, in the topbar's order, then "Whole site". In each: Live, Awaiting, open Experiments, Approved,
+Rejected, Previous. A row has the tags, title, `what`, "Changed: …", "Made by … (AI) · date", the decision and reason, a
+thumbnail, and Try, Compare, "The change in Git". "Whole site" shows published and labelled releases; "Show every build" opens
+the other records. Filter chips for the tags. No ids, no counts.
+
+*History, the graph.*
+
+```
+  ●  12 Dec  Published: the workspace for ideas, knowledge and projects      Live
+  ●──╮  Landing: the picture of open science                                 Experiment · Approved   (returns to the line)
   ●──╯
-  │
-  ●──╮  The landing page in five blocks                                       [Experiment · Rejected]  ends
-  │  ✕
-  ●  11 Dec  Published                                                        [Previous]
+  ●──✕  Landing: five blocks                                                 Experiment · Rejected   (ends)
+  ●  11 Dec  Published                                                       Previous
 ```
 
-- One main line, time running down, newest at the top (the same on a phone; no sideways scrolling). Releases are filled points
-  on the line; frozen versions that can be opened have a ring. An experiment leaves the line at its first commit and either
-  returns (approved and merged) or stops at a cross (rejected). Suggestions are small diamonds beside the line.
-- Default view: releases and experiments only, a few dozen points. A switch, "Show every commit", adds all commits as small
-  points with their subject line. A click on a point opens a card: the entry's row from the List, with Try and "The change in Git".
-- Under the picture, "The same as a list" is the List tab: the picture is never the only way to the content. Keyboard: arrow
-  keys move between points. No animation.
-- **Where:** on the static Versions page, not in the Explorer workspace. The workspace is for ideas, knowledge and projects, and
-  `docs/ANSWERS-2026-12-12.md` (answer 4) records that the old map's commit timeline was judged to miss the point there. This is
-  a different question (how the platform changed), asked in a different place. It needs no d3: the history is almost a straight
-  line (407 commits, 3 merges), so the summary is an SVG written at build time and "every commit" is a short script that draws
-  the same shapes from JSON. If the author later wants it inside the workspace, the JSON is already there.
-- **Data:** `/api/versions-graph.json`, written at build by `tools/versions.py` from `git log --first-parent main` (hash, date,
-  subject, parents: **no author names or e-mail addresses**), the snapshot records (which commits are releases) and the registry
-  (which commits start and end an experiment).
+- One line, time running down, newest first, also on a phone. Releases are points on the line; a ring means "stored, can be
+  opened". An experiment leaves the line and returns (approved and merged) or ends at a cross (rejected). A filter by page.
+- **For a layman:** releases and experiments only, each with words. A switch, "Show every commit", adds every commit as a small
+  point with its subject. A click opens a card: the List row, with Try and "The change in Git". The List is the text equivalent;
+  arrow keys move between points; no animation.
+- **Where:** the static Versions page, not the Explorer workspace. The workspace is for ideas, knowledge and projects, and
+  answer 4 in `docs/ANSWERS-2026-12-12.md` records that the old map's commit timeline was judged to miss the point there. No d3
+  is needed: the history is nearly a straight line (407 commits, 3 merges), so the summary is an SVG written at build, and the
+  commit view is a short script drawing the same shapes. If it is wanted in the workspace later, the JSON is ready.
+- **Data:** `/api/versions-graph.json`, written at build from `git log --first-parent` (hash, date, subject, parents; **no author
+  names or e-mail addresses**), the snapshot records and the registry.
 
-**How the author approves while live writing is off. Choice: the decision is a commit, and the dev dashboard is the button.**
+## 4. Approval: in the dev dashboard only, with a public read-only view
 
-- The dashboard gets a list "Waiting for you", read from `site/versions.yml`: screenshots, Try, Compare, then Approve, Reject or
-  Not yet, with a reason (required for Reject). The dashboard runs on the author's machine, so the click is the steward's
-  (D-040). It writes `state` and `decided` and makes one commit that touches only `site/versions.yml`.
-- On the preview site (127.0.0.1:8094) the bar's Approve and Reject buttons call the same dashboard endpoint. On the public
-  site the buttons do not exist; it is static.
-- Not the `say/` service: it accepts anonymous messages and cannot know that a message comes from the steward.
-- Entries with `option:` set (the Farsi voice, O-017) are decided in `dev/options.yml` as today; the registry reads the state
-  from there. One decision is never stored in two places.
-- **When writing opens:** readers can leave a reason for or against on an experiment through `say/` (moderated like every other
-  contribution, shown under the entry). That is input. The decision stays a commit by whoever D-040 names; when D-040 changes
-  to consent, the last-call period and objections are shown on the entry. The registry gains `last_call:`; nothing else changes.
+**The author's decision.** Approve and reject happen in the local dev dashboard, in the `dev/options.yml` pattern. The switcher
+has no approve buttons anywhere; a pending entry links to its dashboard item.
 
-**What the public sees. Position: public and labelled, with exceptions.** OSOS says it shows all the work, and a rejected
-variant with its reason is exactly that. So experiments on the site's own pages are public once the author has seen them. But:
+- Every pending approval is one item in `dev/options.yml` (the choices are the real alternatives, or "approve", "reject", "not
+  yet"). The dashboard writes the pick as it does now. A version's `state` and `decided` are read from its item at build, so no
+  decision is stored twice. New field on an item: `version: landing/five-blocks`.
+- Not the `say/` service: it takes anonymous messages and cannot know one comes from the steward (D-040).
+- **When writing opens:** readers add reasons for or against through `say/`, moderated, shown under the item. The decision
+  stays with whoever D-040 names; if that becomes consent, the item shows the last-call date. Nothing else changes.
 
-- **Default `public: false` for anything awaiting approval.** Public by default would publish first-impression changes before
-  the author has seen them, which breaks a standing rule. The author sets `public: true` when approving or rejecting, or earlier
-  if he wants readers to see a choice in progress.
-- **Never public before approval:** media not cleared for publication (the propaganda preview video, audition voices whose
-  licence forbids it), and suggestions whose "before" must not be repeated. The Appendix D paraphrase is the clear case: a
-  before-and-after view would publish the original posts again, which is the thing the suggestion removes.
-- Protection against mistaking an experiment for the site: the bar that cannot be dismissed, "Experiment:" in the title,
-  `noindex` and a canonical link, no entry in the sitemap, search or MCP data, and the address under `/try/`.
+**The public view is feasible, as a separate static export.** The dashboard page itself cannot be published: it is one local
+application that calls its own write API and mixes in tickets, questions, costs and instructions. But its data is YAML, so
+`tools/dashboard_export.py` writes a static page at build: **`/en/dashboard/`** and `/fa/dashboard/`, linked from Versions and Platform.
 
-## 4. Experiments as real Git branches: needed for the graph? and the cost
+- First line: "Only the steward decides, on his own machine. This page shows what is waiting and what was decided. Nothing here
+  can be clicked to decide."
+- Two lists: **Waiting** and **Decided** (newest first). Per item: title, the goal sentence, the choices (name, summary, pros,
+  cons), which choice work proceeds on meanwhile and that it is an AI default, who made it (AI model or person), the date; once
+  decided: the choice, the date, "the author", and a reason. Links: Try and Compare when the item has a public version.
+- **Shown only by allow-list** (a new field is hidden until added to the list). **Hidden:** item ids, the account name on
+  picks (printed as "the author"), raw feedback notes (unedited words; only an edited `reason_public` is printed), local paths
+  and `127.0.0.1` addresses, audio and video not cleared for publication, and every other dashboard file (tickets, questions,
+  instructions, activity, costs, events). `publish: title-only` on an item prints the title and state alone; `publish: false`
+  leaves it out. The privacy gate runs on the written page.
+- Listing an item is not publishing its content: a pending first-impression change is listed with words, and its Try link and
+  screenshots appear once the author has seen them (`public: true`).
 
-**Not needed for the graph.** The registry's `commits` block (from, tip, merged or ended) is enough to draw a branch that splits
-and returns or ends, also for experiments that were committed to main in sequence, which is every experiment so far. Past
-experiments cannot be turned into branches without rewriting public history, so the registry has to be the source for them anyway.
+## 5. Git: how an experiment becomes live, rollback, and branches
 
-**Worth it for some experiments, not all.** Today several agents commit to main in one working folder. Moving every experiment
-to a branch costs: one `git worktree` per experiment; a full build per branch (and 170 to 210 MB when stored); merge conflicts
-in generated files (`locales/*.po`, `site/finances/*.yml` are changed by almost every run); the privacy gate on every branch
-pushed, since the repository is public; and a rule for who merges. The gain is real when an experiment changes pages in use:
-main stays publishable, and "reject" is deleting a branch instead of a revert commit (the five-block landing needed 83ee491 to
-undo it). Hence the rule in section 2: branch when it touches shared pages, main under `/try/` when it only adds pages.
+**Becoming live.** (1) The author picks "approve" in the dashboard: one commit to `dev/options.yml`. (2) The change: for a
+branch, `git merge --no-ff exp/<id>` into main; for a variant on main, a commit that moves it to the page's live address. (3)
+The normal `./publish.sh`. At that promote the freezer stores the old page as **Previous** and the entry shows **Live**.
+Rejected: the pick with its reason; a branch gets the tag `rejected/<id>` and is deleted, so the graph can still draw it.
 
-## 5. Retention and disk
+**Rolling back.** One page: a revert commit, then publish (the previous version stays viewable meanwhile at `/v/…`). The whole
+site: the switch exists (the `live` symlink) but not the command, since only 3 releases are kept and a snapshot has no
+`variants/`. Ticket V9: `promote_staging.sh --rollback <name>`. A rollback does not change Git, so a revert must follow or the
+next publish brings the change back. Shown to the author on the preview only; no public trigger.
 
-| What | Keep in full | Cost at 190 MB each |
+**Real branches: not needed for the graph, worth it for some experiments.** The registry's `commits` block draws a branch that
+splits and returns or ends, also for experiments committed to main in sequence (every one so far; they cannot become branches
+without rewriting public history). Moving all work to branches would cost: a `git worktree` per experiment, a build per branch,
+merge conflicts in generated files that nearly every run touches (`locales/*.po`, `site/finances/*.yml`), the privacy gate on
+every pushed branch, and a rule for who merges. Rule proposed: a variant that only adds files stays on main; an experiment that
+changes a page in use goes on `exp/<id>`, so main stays publishable and rejecting is deleting a branch (the five-block landing
+needed the revert 83ee491).
+
+## 6. Retention and disk
+
+| What is kept viewable on the live site | Number | Cost |
 |---|---|---|
-| Releases (`releases/`) | newest 3, as now (this is the fast rollback) | 0.6 GB |
-| Published snapshots | the newest 5; then one per week; after two months one per month | about 2 GB in the first year |
-| Labelled milestones | all, at most 6 at a time | 1.1 GB |
-| Experiment builds (`exp-<id>`) | at most 3 at a time; open and awaiting only | 0.6 GB |
-| Decided experiments | screenshots and the record only; `/try/` pages stay (small); a full build is deleted | about 1 MB each |
-| Everything else | the `.json` record; rebuildable with `build_version.sh` | nothing |
+| Page versions, ordinary pages | 10 per page, plus every experiment | under 1 MB each; 7 pages x 10 is under 70 MB |
+| Page versions, app pages (Explorer, Knowledge) | 5 per page | about 15 to 45 MB each until unchanged files are shared; measure in V8 |
+| Whole-site versions | newest 3 published, 1 per week for two months, then 1 per month, up to 6 labelled | 170 to 210 MB each: N cost N x 0.19 GB; about 10 is 2 GB |
+| Whole-site experiment builds | 2 at a time, while open | 0.4 GB |
+| Releases for rollback | newest 3, as now | 0.6 GB |
 
-Target: under 4.5 GB, warning at 4 GB (today's warning is at 10 GB). If the hard-link fault is fixed, unchanged files cost
-nothing and the same budget holds several times more; the numbers above assume it is not. `keep` stops meaning "published" (that
-is why nothing is pruned) and means "labelled by hand". Applying this today removes about 12 of 22 stored copies, about 2 GB.
-`releases/pre-staging` (215 MB) can be deleted by hand; that is the author's call.
+Target under 3.5 GB (3.8 GB plus 0.85 GB now), warning at 4 GB (now 10). Everything else keeps its record and is rebuildable
+from Git. Page versions make most whole-site copies unnecessary: that is the main saving. `keep` stops meaning "published" and
+means "labelled by hand". If the hard-link fault is fixed, unchanged files cost nothing and the budget holds several times more.
 
-## 6. Seed list for day one
+## 7. Seed list for day one
 
-| Group | Entry | Kind · state | Served | Public |
-|---|---|---|---|---|
-| Landing page | The picture of open science (Landing V3, 430c9db) | release part · Live | `/en/` | yes |
-| Landing page | The landing before the picture | Previous | snapshot from before 5798567 | yes |
-| Landing page | Five blocks (5798567, ac4696e; undone by 83ee491) | Experiment · Rejected, reason quoted | `/try/landing-five-blocks/` from `dev/landing-rejected-2026-12-12/` | yes |
-| Landing page | V3 previews B (Closed/Open) and C (the video part by part), 4156b64 | Experiment · Rejected (A was chosen) | screenshots; rebuildable | yes |
-| Explorer | The workspace like Obsidian's (98c30fb; D-041 is "proposed") | Experiment · Awaiting your approval, although it is live: see pushback 3 | live address; previous = snapshot before 36721e5 | yes |
-| Projects page | Five topic groups (75fa31f) | Experiment · Awaiting your approval | live address; previous = snapshot | yes |
-| Core experience | Variants A side by side, B map, C workbench (O-001, closed) | Experiment · A Approved as the base, B and C Rejected | `/variants/a|b|c/` | yes |
-| Videos | Propaganda series: three layman scripts and the preview of part A (127ef4b) | Suggestion · Awaiting | scripts as text; the video on the preview only | no |
-| Videos | Farsi voice: the audition of 2026-12-12 (88cd488); current pick in O-017 | Suggestion · Awaiting | `video/voice-audition/2026-12-12/` player, preview only | no |
-| Paper and study | Causal words in the thesis: ten sentences, before and after (answer 6) | Suggestion · Awaiting | before and after text | no (the author's own text) |
-| Paper and study | The page's title question, "shape" reworded (answer 6) | Suggestion · Awaiting | before and after text | no |
-| Principles | Three wrong and four weak principle assignments; merge two principles (answer 7) | Suggestion · Awaiting | before and after text | no |
-| Principles | The vision's title and sentence (answer 7) | Suggestion · Awaiting | before and after text | no |
-| Paper and study | Appendix D: the quoted posts replaced by paraphrase (or removed, or a composite) | Suggestion · Awaiting | "after" only | no |
-| Whole site | Published releases of 9 to 12 December (labelled ones) | Previous | snapshot switch | yes |
+**Versions** (`site/versions.yml`):
 
-The coordinator checks this list against what it holds before V1 is built; the entries applied "as defaults" in 18f6be5 (the
-Farsi term, the Science area) are listed as Approved only if the author did approve them, otherwise as Awaiting.
+| Page | Entry | Tags | Served |
+|---|---|---|---|
+| Landing | The picture of open science (430c9db) | Live | `/en/` |
+| Landing | The landing before the picture | Previous | `/v/landing/…` from the snapshot before 5798567 |
+| Landing | Five blocks (5798567, ac4696e; undone by 83ee491) | Experiment · Rejected, reason given | `/v/landing/five-blocks/` from `dev/landing-rejected-2026-12-12/` |
+| Landing | V3 previews B (Closed/Open) and C (the video part by part), 4156b64 | Experiment · Rejected (A was chosen) | screenshots; rebuildable |
+| Ideas / Explore | The workspace like Obsidian's (98c30fb; D-041 is "proposed") | Live · Awaiting approval | live; previous = whole site before 36721e5 |
+| Projects | Five topic groups (75fa31f) | Live · Awaiting approval | live; previous Projects page from a snapshot |
+| Core experience | A side by side, B map, C workbench (O-001) | Experiment · A Approved as base, B and C Rejected | `/variants/a|b|c/` |
+| Whole site | Labelled published releases, 9 to 12 December | Previous | cookie switch |
 
-## 7. Pushback
+**Waiting in the dashboard** (items in `dev/options.yml`, shown on `/en/dashboard/`; not versions):
 
-1. **Do not build a second system.** `/versions/`, the cookie switch and the bar exist. This design extends them; the builder
-   must not write a parallel page.
-2. **Fix retention before adding experiment builds** (V0a, V0b). Otherwise every stored experiment adds 190 MB to a folder that
-   already grows by more than a gigabyte a day on a disk that is 87% full.
-3. **"Live" and "approved" have drifted apart.** The workspace and the Projects grouping are live, but their decisions are
-   "proposed" and nobody approved them on screenshots. The registry will show that honestly ("Live · Awaiting your approval").
-   That is uncomfortable and correct; the better fix is the process, not the label: awaiting entries should not be published.
-4. **Six tags on one axis would contradict each other** ("Experiment" or "Rejected"?). Hence kind plus state, two tags shown.
-5. **Suggestions are not versions of the site.** A voice or a wording fix has no page to switch to. They are listed because the
-   author wants one place for everything waiting for him, but they are tried as before-and-after text or a player, and their
-   decision stays where it is recorded now.
-6. **Whole-site compare in two live panes is not possible with the cookie switch.** Serving snapshots under a path would break
-   their absolute links. Screenshots are the honest answer for now.
-7. **The graph must not become the main way in.** It is a second tab with the list beside it. A commit graph impresses
-   developers and loses everyone else; the summarised line with words on every point is the layman's view.
-8. **Not every experiment should be a branch** (section 4).
+| Item | Public view |
+|---|---|
+| Propaganda series: three layman scripts and the preview of part A (127ef4b) | listed; scripts as text; the video stays on the preview |
+| Farsi voice: the audition of 2026-12-12 (88cd488), beside the current pick O-017 | listed; clips only for voices that may be published |
+| Causal words in the thesis: ten sentences, before and after; the page's title question (answer 6) | listed, title only until the author agrees (his own text) |
+| Principles: three wrong and four weak assignments, merging two principles, the vision's title (answer 7) | listed with before and after |
+| Appendix D: the quoted posts replaced by paraphrase, removed, or a composite | title only. A before-and-after would publish the posts again |
 
-## 8. Tickets for a Sonnet builder
+The coordinator checks both lists against what it holds. Answers applied "as defaults" in 18f6be5 are Decided only if the author
+did decide them; otherwise Waiting, marked as an AI default.
 
-Rules for every ticket: preview only, no publish; screenshots at 375 and 1366, light and dark, English and Farsi, shown to the
-author first; no internal ids or counts on public pages; commit only the files named.
+## 8. Pushback
 
-**Before the first slice**
+1. **Extend, do not rebuild.** `/versions/`, the cookie switch and the bar exist and are public. No parallel page.
+2. **Fix retention first** (V0). The folder grows by more than a gigabyte a day on a disk that is 87% full.
+3. **Live and approved have drifted apart.** The workspace and the Projects grouping are live while their decisions are
+   "proposed". The page will say "Live · Awaiting approval", which is honest and uncomfortable. The fix is the process:
+   do not publish what awaits approval.
+4. **Suggestions are not versions.** The author's dashboard decision already separates them; the design follows it.
+5. **A public dashboard is the riskiest part.** `dev/options.yml` was written as a private working file (account name, raw
+   notes). Hence the allow-list, `reason_public`, and the privacy gate. Every existing item needs one read before the first export.
+6. **Page versions with a live shell can look slightly wrong** when the shell changes. Accepted; the alternative costs 190 MB a
+   version or traps visitors. App pages do not fit the page model cheaply and come later.
+7. **Remembered choices are off by default.** A visitor who forgets a stored choice would take an old page for the site.
+8. **The graph is a second tab, not the way in.** A commit graph loses everyone but developers; the summary line is the layman's view.
+9. **Not every experiment should be a branch** (section 5).
+10. **The first slice doubled** with page versions, the live switch and the public dashboard. It is still one page (Landing) end to end.
 
-- **V0a. Retention.** `snapshot.sh` and `snapshot_prune.py`: `keep` means labelled by hand; apply the table in section 5;
-  warning at 4 GB. Dry run first (`--dry-run` prints what would go); the author confirms before anything is deleted.
-- **V0b. Hard links.** Find why `--link-dest` links nothing (test: two builds of the same commit must share nearly all files);
-  fix; report the saving. Do not rewrite existing snapshots.
+## 9. Tickets for a Sonnet builder
 
-**First slice (V1 to V4): the landing page with live, previous and one experiment**
+Every ticket: preview first, no publish; screenshots at 375 and 1366, light and dark, English and Farsi, shown to the author;
+no internal ids or counts on public pages; commit only the files named.
 
-- **V1. Registry and checker.** `site/versions.yml` with the Landing page rows of section 6 and the labelled releases.
-  `tools/versions.py --check` enforces the field rules of section 2. Done when a missing `what` or a dead `try` path fails the build.
-- **V2. Versions page, List tab.** `tools/versions.py` writes `/versions/index.html` and the extended `/osos-versions.json` and
-  replaces `versions_page.py` in `snapshot.sh` and `build_version.sh`. Groups, tags, filter chips, "Show every build". The old
-  button and the cookie switch keep working. Farsi page included, RTL.
-- **V3. The experiment page and the bar.** Build `dev/landing-rejected-2026-12-12/` into `/try/landing-five-blocks/` (EN, FA)
-  with `noindex`, canonical and the title prefix; check that it needs nothing outside its folder. Add `/try/` to Caddy's
-  always-current list. Extend `osos-version-bar.js`: the text of section 3 for `/try/` pages and for snapshots, the tag
-  colours, Back to live, All versions. Compare is a link that V5 fills; hide it until then.
-- **V4. Topbar control.** "Versions" in `osos-topbar.js`: the menu of section 3, fed by `/osos-versions.json`, "Versions of
-  this page" matched on `live_page`. Sheet at 375. Works with JavaScript off as a plain link to `/versions/`.
+**First slice: the Landing page, on the live site**
 
-Done for the slice: from `/en/` the author opens Versions, switches to the previous landing (snapshot), to the five-block
-experiment, and back to live, and at every step a bar says where he is.
+- **V0. Retention and hard links.** Find why `--link-dest` links nothing and fix it (two builds of one commit must share nearly
+  all files). `keep` = labelled by hand; the table in section 6; warning at 4 GB. `--dry-run` first; the author confirms deletions.
+- **V1. Registry and pages.** `site/pages.yml` (all main pages; own files filled for Landing) and `site/versions.yml` with the
+  Landing rows of section 7. `tools/versions.py --check`: required fields, every address exists, every commit resolves.
+- **V2. Page store.** `tools/page_versions.py freeze` (hash, store on change, rewrite own-asset addresses, add title prefix,
+  `noindex`, canonical), called from `promote_staging.sh`; back-fill Landing from the stored snapshots; the five-block
+  experiment from `dev/landing-rejected-2026-12-12/`. Caddy: `/v/*` from `_build/pages`; `X-Robots-Tag: noindex` when the
+  version cookie is set. Done when a stored landing opens with no request to a missing file.
+- **V3. Versions page, List tab.** `tools/versions.py` writes `/versions/` (EN, FA) and the extended `/osos-versions.json`, and
+  replaces `versions_page.py`. Blocks per page, tags, chips, "Show every build". The cookie switch keeps working.
+- **V4. Bar and topbar control.** The bar text and tag colours of section 3 on `/v/` pages and snapshots; "Versions" in the
+  topbar with the menu for the current page; sheet at 375; plain link without JavaScript. Compare hidden until V6.
+- **V5. Public dashboard, read-only.** `tools/dashboard_export.py`: allow-list, `publish`, `reason_public`, `/en/dashboard/` and
+  `/fa/dashboard/`, the first line of section 4, the privacy gate on the output. Pending versions link to their item. The
+  builder lists every field it prints for each existing item; the coordinator reads that list before the page is shown.
 
-**Later slices**
+Done for the slice: on the live site anyone opens Versions on the landing, switches to the previous landing and to the
+five-block experiment and back, a bar says where they are at every step, and `/en/dashboard/` shows what waits for the author.
 
-- **V5. Compare.** `/versions/compare/`: two panes for path entries, screenshots for snapshots, before and after for text.
-  A script that takes the screenshots for an entry into `site/assets/versions/`.
-- **V6. Approval.** Dashboard list "Waiting for you" and the endpoint that writes `state` and `decided` and commits only
-  `site/versions.yml`; the bar's Approve and Reject on the preview; `public: false` entries left out of the live release in
-  `promote_staging.sh`. Then the remaining rows of section 6, after the coordinator has checked them.
-- **V7. Rollback.** `promote_staging.sh --rollback <name>`, with the reminder to revert in Git; tested on the preview layout.
-- **V8. History tab.** `/api/versions-graph.json` (no author names), the SVG summary at build, the "Show every commit" switch,
-  cards, keyboard, the list as the equivalent.
-- **V9. Branch experiments.** `tools/experiment.sh start|build|approve|reject <id>`: worktree, `build_version.sh exp/<id>`,
-  the merge or the `rejected/<id>` tag, the registry commits filled in. The privacy gate runs before a branch is pushed.
-- **V10. When writing opens.** Reasons for and against on an entry through `say/`; `last_call:` shown.
+**Later**
+
+- **V6. Compare** page and the script that takes each entry's screenshots.
+- **V7. The other ordinary pages** (Projects, People, Platform, video pages): own files in `pages.yml`, back-fill, seed rows.
+  "Keep this version for this page on this device".
+- **V8. App pages** (Explorer, Knowledge) as page versions with their bundle and data; measure the size first.
+- **V9. Rollback** command, tested on the preview layout.
+- **V10. History tab:** the graph JSON (no author names), the SVG summary, "Show every commit", cards, keyboard.
+- **V11. Branch experiments:** `tools/experiment.sh start|build|approve|reject <id>` (worktree, build, merge or tag).
+- **V12. When writing opens:** reasons for and against on a dashboard item through `say/`; the last-call date.
