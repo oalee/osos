@@ -24,6 +24,9 @@
 .pc-meta{font-size:.85rem;line-height:1.4;color:var(--pc-muted)}
 .pc-meta b{font-weight:600;color:var(--pc-text)}
 .pc-kind{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--pc-muted);font-weight:600}
+/* the parts line and the foot sit at the card's bottom edge, so the free space of a tall row is one gap above them, the same in every card */
+.pcard>.pc-parts{margin-top:auto}
+.pcard>.pc-parts~.pc-foot{margin-top:0}
 .pc-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:4px;font-size:.85rem;color:var(--pc-muted)}
 .pc-foot a{min-height:24px;display:inline-block}
 
@@ -44,10 +47,6 @@ a.pchip2{color:var(--pc-accent)}
 .trk li::before{content:"\25CB";font-size:.95rem}
 .trk li.done::before{content:"\25CF";color:var(--pc-accent)}
 .trk li.now::before{content:"\25C9";color:var(--pc-accent);font-size:1.1rem}
-.trk li.now{color:var(--pc-text);font-weight:650}
-.trk li.now span{margin-inline-start:2px}
-.trk li:not(.now) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.trk.paused li span{display:none}
 .trk.paused li::before{color:var(--pc-muted)}
 .trk.paused li.now::before{content:"\2016"}
 /* the line between marks, drawn on the li so the list stays valid HTML */

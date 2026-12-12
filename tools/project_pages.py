@@ -220,11 +220,36 @@ def spent_by_project(dist):
     return out
 
 
+def people_of(dist):
+    """{id of site/people/<id>.yml: (public name, Explorer profile link)} from the graph the Explorer's profile reads
+    (DIST/api/graph-views.json, written by tools/ideas.py); empty when that file is not there yet"""
+    try:
+        g = json.load(open(os.path.join(dist, "api/graph-views.json"), encoding="utf-8"))
+    except (OSError, TypeError, ValueError):
+        return {}
+    return {os.path.basename(n["file"])[:-4]: (n["title"], "/explore/#/people/" + n["id"].split("/", 1)[1])
+            for n in g.get("nodes", []) if n.get("kind") == "person" and n.get("file")}
+
+
+def who_of(people, door):
+    """(name, profile link) of the first person of a project's doors; the Explorer's name and link when it knows the person"""
+    w = ((door or {}).get("who") or [{}])[0]
+    return people.get(w.get("id")) or (w.get("name"), None)
+
+
+def by_line(r):
+    """the person line: a name linked to the profile when the Explorer has one, else the plain name from the doors"""
+    if r.get("by") and r.get("bu"):
+        return f'<a href="{E(r["bu"])}">{E(r["by"])}</a>'
+    return E(r["by"]) if r.get("by") else ""
+
+
 def build_rows(dist=None):
     g = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8"))
     doors = {}
     if dist and os.path.exists(os.path.join(dist, "api/doors.json")):
         doors = json.load(open(os.path.join(dist, "api/doors.json"), encoding="utf-8"))["projects"]
+    people = people_of(dist) if dist else {}
     tops = top_topics(g.get("topics") or [])
     umbrella = {b for t in g.get("topics") or [] if t.get("level") == 1 for b in t.get("broader") or []
                 if any(x["id"] == b and x.get("level") == 1 for x in g["topics"])}   # a level-1 topic that holds other level-1 topics
@@ -278,7 +303,7 @@ def build_rows(dist=None):
                      "mo": ({"s": spent.get(slug), "a": euro_range([q.get("cost") for q in proposals_of(slug)]),
                              "f": sum(1 for f in fm.get("funding") or [] if (f or {}).get("state") in ("committed", "paid"))}
                             if kind == "project" else None),
-                     "by": ((doors.get(slug) or {}).get("who") or [{}])[0].get("name"),
+                     "by": who_of(people, doors.get(slug))[0], "bu": who_of(people, doors.get(slug))[1],
                      "src": next((d.get("url") for d in (doors.get(slug) or {}).get("doors", []) if d["id"] == "code" and d["state"] == "ok"), None),
                      "g": cut(g_goal.get(slug, "")), "x": title.lower(), "y": " ".join([g_goal.get(slug, ""), " ".join(ttitle.get(t, t) for t in topics)]).lower()})
     g_goal = {p["slug"]: p.get("goal") or "" for p in g["projects"]}
@@ -319,7 +344,7 @@ def lead_card(rows, lang="en"):
     return {"slug": r["s"], "url": r["u"], "title": q or r["t"], "line": v.get("lead_line"), "state": r["st"],
             "figure": ({"url": f"/en/projects/{r['s']}/figures/{fig['file']}", **{k: fig.get(k) for k in ("alt", "caption", "source")}} if fig.get("file") else None),
             "data": v.get("lead_data"), "open": v.get("lead_open"), "needs": v.get("lead_needs"), "watch": v.get("lead_watch"),
-            "steps": v.get("lead_steps") or [], "by": r["by"], "src": r["src"]}
+            "steps": v.get("lead_steps") or [], "by": r["by"], "bu": r.get("bu"), "src": r["src"]}
 
 
 # ---- the page (design 3.2, 3.3): lead card, switch, chips, cards in groups. Plain HTML; pages for each switch/chip combination are
@@ -374,14 +399,15 @@ def state_key(state):
 
 
 def track_html(state, t):
-    """the five-step track (ticket P2): marks are characters, the current step is named, Paused greys it; mirrors under dir=rtl"""
+    """the five-step track (ticket P2): marks are characters; the state is named once, in words, after the marks. Paused greys the marks.
+    The marks carry no text, so the word is in the page once; a screen reader gets the same word from the group's label. Mirrors under dir=rtl"""
     paused = state.startswith("Paused")
     now = step_of(state) if not paused else 2
     done_all = state.startswith("Done")
-    lis = "".join(f'<li class="{"done" if (i < now or done_all) else "now" if i == now else ""}"><span>{E(t["step_" + k])}</span></li>' for i, k in enumerate(STEPS))
-    sw = t["st_paused"] if paused else t["st_done"] if done_all else None   # a current step names itself; Paused and Done name the state
-    return (f'<div class="pc-st"><ol class="trk{" paused" if paused else ""}" aria-hidden="true">{lis}</ol>'
-            + (f'<span class="pc-sw">{E(sw)}</span>' if sw else "") + f'<span class="sr">{E(t["stateof"])}: {E(sw or t["step_" + STEPS[now]])}</span></div>')
+    lis = "".join(f'<li class="{"done" if (i < now or done_all) else "now" if i == now else ""}"></li>' for i, k in enumerate(STEPS))
+    word = t["st_paused"] if paused else t["st_done"] if done_all else t["step_" + STEPS[now]]
+    return (f'<div class="pc-st" role="img" aria-label="{E(t["stateof"])}: {E(word)}"><ol class="trk{" paused" if paused else ""}" aria-hidden="true">{lis}</ol>'
+            f'<span class="pc-sw" aria-hidden="true">{E(word)}</span></div>')
 
 
 def cut(text, n=140):
@@ -439,7 +465,7 @@ def card_html(r, t, kids=(), kind_label=False, goals=None):
     if r["dl"][1]:
         det.append(E(t["approved"].format(k=r["dl"][0], n=r["dl"][1])))
     foot.append(f'<span class="pdetail">{" · ".join(det)}</span>')
-    who = (E(r["by"]) + " · ") if r.get("by") else ""
+    who = (by_line(r) + " · ") if r.get("by") else ""
     foot.append(f'<span class="pc-in">{who}' + (f'<a href="{E(r["src"])}">{E(t["source"])}</a>' if r.get("src") else f'<span>{E(t["norepo"])}</span>') + "</span>")
     h.append('<div class="pc-foot">' + "".join(foot) + "</div></li>")
     return "".join(h)
@@ -508,7 +534,7 @@ def lead_html(lead, t, lang):
             + (f'<p class="pc-meta"><b>{E(t["needs"])}</b> {E(lead["needs"])}</p>' if lead.get("needs") else "")
             + '<p class="pl-btns">' + (f'<a class="pbtn" href="{E(watch["url"])}">▶ {E(watch["label"])}</a>' if watch else "")
             + f'<a class="pbtn pbtn-main" href="{E(lead["url"])}">{E(t["open"])}</a></p>'
-            + f'<p class="pc-meta pl-by">{E(lead["by"] or "")}' + (f' · <a href="{E(lead["src"])}">{E(t["source"])}</a>' if lead.get("src") else "") + '</p></section>')
+            + f'<p class="pc-meta pl-by">{by_line(lead)}' + (f' · <a href="{E(lead["src"])}">{E(t["source"])}</a>' if lead.get("src") else "") + '</p></section>')
 
 
 def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
