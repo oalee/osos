@@ -5,7 +5,7 @@
   doors.py --check DIST    only check an existing DIST/api/doors.json against the build in DIST
   doors.py --self-test
 
-Doors, always in this order and with these words: Case, Read, Write, Problems, Costs, History, Code.
+Doors, always in this order and with these words: The story, Read, Write, Problems, Costs, History, Code.
 A door a project does not have is state "grey" with a reason, never missing, so every project has the same shape.
 doors.json:  {projects: {slug: {title, status, goal, blind, home, doors: [{id,label,url,fact,state,reason?,also?}], who, last, related}},
               index: {"/en/path/": slug, ...}, anchors: {"/en/finances/#fin-slug": slug}, repos: {"/git/osos/slug": slug}}
@@ -20,7 +20,7 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTSIDE = "/home/al/claude/osos-projects"
-DOORS = [("case", "Case"), ("read", "Read"), ("write", "Write"), ("problems", "Problems"),
+DOORS = [("case", "The story"), ("read", "Read"), ("write", "Write"), ("problems", "Problems"),
          ("costs", "Costs"), ("history", "History"), ("code", "Code")]
 SPECIAL_PAGE = {"qa": "questions"}     # project slugs whose page is not a project page file
 EDITOR_PROJECTS = {"wlf-propaganda"}   # projects whose paper is in the collaborative editor (/edit/)

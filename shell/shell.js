@@ -229,7 +229,7 @@
     if (n.item && n.item !== '-') openFrom(colIndex, n.item);
     else if (n.url) window.open(n.url, '_blank', 'noopener');
   }
-  function kindLabel(k) { return { finances: 'Costs', project: 'Project', proposal: 'Proposal', idea: 'Idea', problem: 'Problem', case: 'Case', explainer: 'Explainer', paper: 'Paper' }[k] || k; }
+  function kindLabel(k) { return { finances: 'Costs', project: 'Project', proposal: 'Proposal', idea: 'Idea', problem: 'Problem', case: 'The story', explainer: 'Explainer', paper: 'Paper' }[k] || k; }
   function shortTitle(o) { return { 'wlf-propaganda': 'WLF paper', 'wlf-explainer': 'WLF explainer', 'manipulation': 'The problem: manipulation', 'wlf-research-methodology': 'Proposal: methodology', 'wlf-labelling': 'Next: labelling', 'digital-democracy-iran': 'Proposal: Iran' }[o.id] || (o.title.length > 34 ? o.title.slice(0, 32) + '…' : o.title); }
 
   function stepIndex(id) { var k = -1; data.thread.forEach(function (s, n) { if (k < 0 && s.item === id) k = n; }); return k; }

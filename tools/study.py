@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RELEASES = ("private", "public_totals", "public")
 CHECKS = ("unchecked", "accurate", "not_accurate")
 JOURNEY = ("done", "now", "next")
-FILES = ("journey.yml", "dataset.yml", "method.yml", "findings.yml")
+FILES = ("journey.yml", "dataset.yml", "method.yml", "findings.yml", "paper.yml", "help.yml")
 PERSIAN = re.compile("[؀-ۿ]")
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
@@ -342,6 +342,26 @@ def check(s, paras=None):
                 if not has_number(n, pt):
                     e(f"{tag}: number {n} is not in paragraph {f['paper']}")
         author_check(tag, f)
+
+    # paper chapters and help cards
+    ch = s["paper"].get("chapters") or []
+    if [c.get("n") for c in ch] != list(range(1, 9)):
+        e("paper.yml: eight chapters, numbered 1 to 8")
+    for c in ch:
+        if c.get("state") not in ("as_converted", "being_revised", "revised_v1"):
+            e(f"paper.yml chapter {c.get('n')}: state must be as_converted, being_revised or revised_v1")
+        if not os.path.exists(os.path.join(os.path.dirname(d), c.get("page", "-") + ".md")) and not os.path.exists(os.path.join(os.path.dirname(d), "paper", c.get("page", "-") + ".md")):
+            e(f"paper.yml chapter {c.get('n')}: no page {c.get('page')}")
+    hc = s["help"].get("cards") or []
+    if len(hc) != 6:
+        e("help.yml: six cards")
+    for c in hc:
+        if c.get("kind") not in ("remark", "wrong", "build"):
+            e(f"help.yml {c.get('id')}: kind must be remark, wrong or build")
+        if not (c.get("who") and c.get("ask") and c.get("source")):
+            e(f"help.yml {c.get('id')}: needs who, ask and source")
+    for x in (s["paper"], s["help"]):
+        author_check("paper.yml/help.yml", x)
 
     # journey
     js = j.get("steps") or []

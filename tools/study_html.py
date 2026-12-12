@@ -233,21 +233,92 @@ def runs(s, ctx):
 
 # ---- the page -----------------------------------------------------------------------------------------------------------------
 
-def old_doors(e):
-    """the doors that the sections above do not replace yet, as the old home listed them"""
+# ---- paper, explained, help, money, sources (4.7 to 4.9, 3.6) ----------------------------------------------------------------------
+
+CHAPTER_STATE = {"as_converted": "As converted from the thesis", "being_revised": "Being revised", "revised_v1": "Revised for version 1"}
+
+
+def paper(s, ctx):
+    pp = s["paper"]
+    chips = []
+    for c in pp["chapters"]:
+        links = []
+        if c.get("linked") is False:
+            links.append('<span class="pc-meta">The link is held back until the author has decided what the appendices show.</span>')
+        else:
+            links.append(f'<a href="/en/{E(c["page"])}/">Read</a>')
+            if ctx.get("src"):
+                links.append(f'<a href="{E(ctx["src"])}/commits/branch/main/paper/{E(c["page"])}.md">History</a>')
+            links.append(f'<a href="/edit/#{E("WLF%20paper/" + c["page"] + ".md")}" rel="noopener" title="Only for invited reviewers">Comment in the editor</a>')
+        chips.append(f'<li class="pcard chap"><h3 class="pc-t">{c["n"]}. {E(c["title"])}</h3>{chip(CHAPTER_STATE[c["state"]])}'
+                     f'<p class="clinks pc-meta">{" \u00b7 ".join(links)}</p></li>')
+    body = f'<ol class="chapgrid">{"".join(chips)}</ol><p class="pc-meta">{E(pp.get("latex_sentence") or "")}</p>'
+    return section("paper", "The paper", body, lead=E("From the paper: the author's text, as converted from the 2023 thesis."))
+
+
+def explained(s, ctx):
+    st = S.finding_states(s)
+    tiles = []
+    for t in ctx.get("explained") or []:
+        used = t.get("findings") or []
+        extra = []
+        if any(st.get(i, ("",))[0] == "recheck" for i in used):
+            extra.append(chip("Rests on findings that are being re-checked", "st-recheck"))
+        elif used and all(st.get(i, ("",))[0] == "thesis" for i in used):
+            extra.append(chip("Made from the 2023 thesis"))
+        tiles.append(f'<li class="pcard xt"><h3 class="pc-t"><a href="{E(t["href"])}">{E(t["title"])}</a></h3><p class="pc-meta">{E(t["note"])}</p>'
+                     f'<p class="fchips">{chip(S.AI_UNCHECKED, "w-unchecked")} {"".join(extra)}</p></li>')
+    if not tiles:
+        return ""
+    return section("explained", "The study explained", f'<ul class="fgrid">{"".join(tiles)}</ul>')
+
+
+def help_(s, ctx):
+    cards = []
+    for c in s["help"]["cards"]:
+        links = "".join(f'<a href="{E(l["href"])}">{E(l["label"])}</a> ' for l in c.get("links") or [])
+        cards.append(f'<li class="pcard hc"><h3 class="pc-t">{E(c["who"])}</h3><p class="pc-one">{E(c["ask"])}</p>'
+                     f'<p class="pc-meta sdetail">Where this comes from: {E(c["source"])}</p><p class="pc-meta">{links}</p>'
+                     f'<p><a class="sbtn hbtn" href="#saybox" data-kind="{E(c["kind"])}" data-part="help-{E(c["id"])}">Tell the author</a></p></li>')
+    return section("help", "How to help", f'<ul class="fgrid">{"".join(cards)}</ul>')
+
+
+def money(s, ctx):
+    m = ctx.get("money")
+    if not m:
+        return ""
+    body = (f'<div class="dtiles m3"><div class="ptile"><b>{m["spent"]}</b><span>Spent on OSOS so far</span></div>'
+            f'<div class="ptile"><b>{m["asked"]}</b><span>Asked, by the two proposals</span></div>'
+            f'<div class="ptile"><b>{m["funded"]}</b><span>Funded</span></div></div>'
+            '<p class="thesisnot"><b>The 2023 thesis work is not counted.</b> This is the time spent on this project on OSOS since December 2026.</p>')
+    return section("money", "Money and time", body)
+
+
+def sources(e, s, ctx):
+    src = ctx.get("src")
     li = []
-    for d in e["doors"]:
-        if d["state"] == "ok":
-            li.append(f'<li><a class="door" href="{E(d["url"])}" data-door="{d["id"]}"><span class="dn">{E(d["label"])}</span>'
-                      f'<span class="df">{E(d.get("fact", ""))}</span><span class="go" aria-hidden="true">›</span></a></li>')
-    return section("more", "More of this project", '<ul class="doorlist">' + "".join(li) + "</ul>")
+    if src:
+        li += [f'<li><a href="{E(src)}">The repository</a></li>', f'<li><a href="{E(src)}/commits/branch/main">History of every change</a></li>',
+               f'<li><a href="{E(src)}/src/branch/main/LICENSE">Licences</a></li>', f'<li><a href="{E(src)}/src/branch/main/PROVENANCE.md">What an AI made, what a person wrote</a></li>',
+               f'<li><a href="{E(src)}/src/branch/main/LOG.md">The process log</a></li>']
+    if s["journey"].get("doi"):
+        li.append(f'<li><b>How to cite:</b> <a href="https://doi.org/{E(s["journey"]["doi"])}">{E(s["journey"]["doi"])}</a></li>')
+    def row(title, items, none):
+        c = "".join(f'<li class="pcard"><h3 class="pc-t"><a href="{E(x["url"])}">{E(x["title"])}</a></h3></li>' for x in items)
+        return f'<h3 class="sub">{title}</h3>' + (f'<ul class="fgrid">{c}</ul>' if c else f'<p class="pc-meta">{none}</p>')
+    body = (f'<ul class="plain srcs">{"".join(li)}</ul>'
+            + row("Knowledge this project added", ctx.get("topics") or [], "None yet. The sources this project rests on will be listed here as knowledge topics.")
+            + row("Ideas it came from", ctx.get("ideas") or [], "None recorded yet."))
+    return section("sources", "Sources", body)
 
 
 def page(slug, e, all_, dist, s, ctx):
     secs = [("journey", "Journey", journey(s)), ("answer", "The answer so far", findings(slug, s, ctx)), ("dataset", "Dataset", dataset(s, ctx)),
-            ("method", "Method", pipeline(s, ctx)), ("runs", "Runs", runs(s, ctx))]
+            ("method", "Method", pipeline(s, ctx)), ("runs", "Runs", runs(s, ctx)), ("paper", "Paper", paper(s, ctx)),
+            ("explained", "Explained", explained(s, ctx)), ("help", "Help", help_(s, ctx)), ("money", "Money", money(s, ctx)),
+            ("sources", "Sources", sources(e, s, ctx))]
+    secs = [x for x in secs if x[2]]
     b = [head(slug, e, s, ctx), nav([(i, t) for i, t, _ in secs])] + [x for _, _, x in secs]
-    b.append(old_doors(e))
     b.append(f'<p class="aid2"><a href="/explore/#/map?focus={E(slug)}">See what this is connected to</a></p>')
     b.append('<h2>Say something about this project</h2><div id="saybox"><p class="ainote">Writing to the author opens soon; for now the author reads every message by hand.</p></div>')
     return '<div class="pcx study">' + "\n".join(b) + "</div>"

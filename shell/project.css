@@ -260,3 +260,13 @@ html[dir=rtl] .study .sdet{text-align:start}
 .repro .unlit{color:var(--pc-muted);border-style:dashed}
 .repro .lit{border-color:var(--pc-accent);background:var(--pc-soft)}
 .repro span{font-size:.85rem}.rstate{font-weight:650}
+
+/* paper, explained, help, money, sources (P10) */
+.chapgrid{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px}
+@media (min-width:600px){.chapgrid{grid-template-columns:1fr 1fr}}@media (min-width:900px){.chapgrid{grid-template-columns:repeat(4,1fr)}}
+.chap .clinks{display:flex;flex-wrap:wrap;gap:4px 10px}
+.hbtn{min-height:40px;font-size:.9rem}
+.hc .sayform{margin-top:6px}
+.m3{grid-template-columns:1fr}@media (min-width:600px){.m3{grid-template-columns:repeat(3,1fr)}}
+.thesisnot{margin:0;padding:10px 14px;border:1px solid var(--pc-border);border-radius:12px;background:var(--pc-soft)}
+.srcs{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0}

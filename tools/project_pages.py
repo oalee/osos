@@ -74,6 +74,44 @@ def study_context(slug, e, dist):
     if ans and problem_link(ans[0][0]):
         ctx["answers"] = (deliverables.record_title(ans[0][0]), problem_link(ans[0][0]))
     ctx["src"] = next((d["url"] for d in e["doors"] if d["id"] == "code" and d["state"] == "ok"), None)
+    # what was made from the study, for readers: the story, the video (English and Farsi), the plain explanation (case.yml names them)
+    parts = case.get("parts") or []
+    allf = sorted({f for p in parts for f in p.get("uses_findings") or []})
+    ex = []
+    door = {d["id"]: d for d in e["doors"] if d["state"] == "ok"}
+    if "case" in door:
+        ex.append({"title": "The story", "href": door["case"]["url"], "note": door["case"].get("fact") or "", "findings": allf})
+    if vid:
+        vp = next(p for p in parts if p["id"] == vid)
+        ex.append({"title": "The video, in English", "href": f"/en/case/{slug}/#{vid}", "note": "About two minutes, with captions", "findings": vp.get("uses_findings") or []})
+        if os.path.exists(os.path.join(ROOT, "site/projects", slug, "case.fa.yml")):
+            ex.append({"title": "The video and story, in Farsi", "href": f"/fa/case/{slug}/", "note": "An AI translation, not checked by a Farsi reader", "findings": vp.get("uses_findings") or []})
+    doc = next((m["doc"] for p in parts for m in p.get("more") or [] if m.get("doc")), None)
+    if doc:
+        ex.append({"title": "The plain explanation", "href": f"/en/{doc}/", "note": "Questions and answers, in plain words", "findings": []})
+    ctx["explained"] = ex
+    # money: the three numbers of the project card (spent, asked, funded), as words
+    try:
+        r = next((x for x in build_rows(dist)[0] if x["s"] == slug and x["k"] == "project"), None)
+    except Exception:
+        r = None
+    if r and r.get("mo") is not None:
+        t = STR["en"]
+        mo = r["mo"]
+        ctx["money"] = {"spent": f'<a href="/en/finances/#fin-{E(slug)}">{eur(mo["s"])}</a>' if mo.get("s") is not None else E(t["notmeasured"]),
+                        "asked": f'{eur(mo["a"][0])} to {eur(mo["a"][1])}' if mo.get("a") else E(t["notwritten"]),
+                        "funded": f'{mo["f"]} {E(t["committed"])}' if mo.get("f") else E(t["none"])}
+    # knowledge this project added; ideas it came from (the records that name this project, from the graphs the build wrote)
+    def jl(n):
+        try:
+            return json.load(open(os.path.join(dist, "api", n), encoding="utf-8"))
+        except (OSError, TypeError, ValueError):
+            return {}
+    ctx["topics"] = [{"title": x["title"], "url": f"/en/tree/{x['id']}/"} for x in jl("tree.json").get("topics") or [] if x.get("from_project") == slug]
+    g = jl("graph-views.json")
+    nodes = {n["id"]: n for n in g.get("nodes") or []}
+    ctx["ideas"] = [{"title": nodes[a]["title"], "url": nodes[a]["url"]} for a, _, b in g.get("edges") or []
+                    if b == slug and a in nodes and nodes[a].get("kind") == "idea" and nodes[a].get("url")]
     return ctx
 
 

@@ -30,3 +30,17 @@
   set(v === 'standard' || v === 'expert');
   if (btn) btn.addEventListener('click', function () { var on = !st.classList.contains('more'); set(on); try { localStorage.setItem('osos.explain', on ? 'standard' : 'plain'); } catch (e) {} });
 })();
+
+/* Help cards: "Tell the author" opens the one message box under the card, with the kind chosen and this project and the card as target.
+   Without this script the button is a link to the message box at the foot of the page. */
+(function () {
+  'use strict';
+  var slug = document.body.getAttribute('data-osos-home');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('a.hbtn'); if (!b || !window.OSOSsay) return;
+    e.preventDefault();
+    var card = b.closest('.hc'), old = card.querySelector('.sayform'); if (old) { old.remove(); return; }
+    var f = window.OSOSsay.form({ project: slug, part: b.getAttribute('data-part'), kind: b.getAttribute('data-kind') });
+    card.appendChild(f);
+  });
+})();

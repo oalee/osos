@@ -58,6 +58,30 @@ class T(unittest.TestCase):
         self.assertNotIn('class="lit"', t)
         self.assertIn("No run record was kept.", t)
 
+    def test_p10_sections(self):
+        s = study.load("wlf-propaganda")
+        if s is None:
+            self.skipTest("no study folder")
+        ctx = {"src": "/git/osos/x", "explained": [{"title": "The story", "href": "/en/case/x/", "note": "n", "findings": ["three-small-groups"]}],
+               "money": {"spent": "\u20ac4", "asked": "a", "funded": "none"}}
+        t = study_html.paper(s, ctx) + study_html.explained(s, ctx) + study_html.help_(s, ctx) + study_html.money(s, ctx) + study_html.sources({}, s, ctx)
+        self.check_text(t)
+        self.assertEqual(t.count('class="pcard chap"'), 8)
+        self.assertEqual(t.count('class="pcard hc"'), 6)
+        self.assertEqual(t.count('data-kind="'), 6)
+        self.assertIn("The 2023 thesis work is not counted.", t)
+        self.assertIn("AI summary, the author has not checked it", study_html.explained(s, ctx))
+        step = study.step_map(s)["place-accounts"]
+        step["version"] = "v1"
+        self.assertIn("Rests on findings that are being re-checked", study_html.explained(s, ctx))
+
+    @unittest.skipUnless(os.path.exists(PAGE), "no build")
+    def test_built_page_money_sentence_and_old_address(self):
+        t = body(PAGE)
+        self.assertIn("The 2023 thesis work is not counted.", t)
+        self.assertNotIn("Not written yet", t)
+        self.assertTrue(os.path.exists(os.path.join(os.path.dirname(PAGE), "../../case/wlf-propaganda/index.html")))
+
     def test_card_blocks_say_whose_words(self):
         s = study.load("wlf-propaganda")
         if s is None:
