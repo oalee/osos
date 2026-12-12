@@ -124,10 +124,10 @@ msgid ""
 "share. People around the world can improve it together. Much of the "
 "internet, and the tools OSOS uses, run on open source software."
 msgstr ""
-"نرم‌افزار منبع‌باز کد منبعی دارد که هر کس می‌تواند آن را بخواند، به کار "
+"نرم‌افزار متن‌باز کد منبعی دارد که هر کس می‌تواند آن را بخواند، به کار "
 "ببرد، تغییر دهد و به اشتراک بگذارد. مردم در سراسر جهان می‌توانند با هم آن را"
 " بهتر کنند. بخش بزرگی از اینترنت و ابزارهایی که اوسوس از آن‌ها استفاده "
-"می‌کند روی نرم‌افزار منبع‌باز کار می‌کنند."
+"می‌کند روی نرم‌افزار متن‌باز کار می‌کنند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

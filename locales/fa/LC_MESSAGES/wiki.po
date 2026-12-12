@@ -1235,7 +1235,7 @@ msgid ""
 "write short statements and vote on each other's, and the votes are mapped "
 "into opinion groups and points of agreement."
 msgstr ""
-"[Pol.is](wiki/wiki-polis.md): نرم‌افزار منبع‌بازی که در آن شرکت‌کنندگان "
+"[Pol.is](wiki/wiki-polis.md): نرم‌افزار متن‌بازی که در آن شرکت‌کنندگان "
 "بیانیه‌های کوتاه می‌نویسند و به بیانیه‌های یکدیگر رأی می‌دهند و رأی‌ها به "
 "گروه‌های نظری و نقطه‌های توافق نگاشت می‌شوند."
 

@@ -1646,7 +1646,7 @@ msgid ""
 "([D-002](decisions.md#d-002)); OSOS uses only open-source editions."
 msgstr ""
 "**دلیل:** نظر در ویرایشگر نوشتن یک الزام است ([D-002](decisions.md#d-002))؛ "
-"اوسوس فقط از نسخه‌های منبع‌باز استفاده می‌کند."
+"اوسوس فقط از نسخه‌های متن‌باز استفاده می‌کند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
