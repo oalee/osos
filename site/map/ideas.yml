@@ -37,6 +37,8 @@ ideas:
   I-049: {title: "Every text at rising levels, down to children", sentence: "Each article comes at rising levels of difficulty, so that anyone, children included, can understand it.", area: education, infrastructures: [educational]}
   I-050: {title: "Trial zones for new technology", sentence: "A city tests a new technology for one year under relaxed rules; the law changes only after the effects are known.", area: civic-tech, outside_platform: true}
   I-051: {title: "The community decides, not one steward", sentence: "Move decisions on OSOS from one steward to the people who take part, in steps, by an open proposal.", area: participation, infrastructures: [democratic]}
+  I-052: {title: "How much each person collaborated", sentence: "Every person's profile shows how much they contributed to each piece of work, as a measure of collaboration, alongside money, credit and deliverables.", area: funding, infrastructures: [collaborative-problem-solving]}
+  I-053: {title: "Historical scientists with profiles", sentence: "Scientists of the past each get a profile with their ideas, so you can meet them in the tree of knowledge and see whose work a topic builds on.", area: education, infrastructures: [educational]}
   I-008: {area: digital-democracy, infrastructures: [democratic], came_from: [I-046]}
   I-011: {area: funding, infrastructures: [collaborative-problem-solving]}
   I-031: {area: funding, infrastructures: [collaborative-problem-solving]}

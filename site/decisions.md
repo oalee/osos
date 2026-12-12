@@ -1250,6 +1250,37 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: not implemented; saved as an idea
   - Supersedes or revisits: addresses [Q-012](#q-012); relates to [I-008](#i-008) (a constitution), [I-039](#i-039) (choose a default now, let the community change it later) and [D-040](#d-040)
 
+### I-052 · Idea · proposed (2026-12-12)
+
+**A collaboration measure for every person: how much each one contributed, shown on their profile**
+
+`osos/I-052` · audience: general · Each person who works on something gets a visible measure of how much they contributed. It belongs with money, credit and deliverables under measurement, the part of open science about showing value in new ways.
+
+- **Idea:** The author: "money credit and deliverable goes measurements, as well as collaboration metric (so each person that collaborates should get like how much they collaborated as a metric)" (the author's instructions of 2026-12-12).
+- **Problem addressed:** today credit is a name on a paper; the work behind it, and who did which part, is not visible.
+- **Coordinator's notes:** open questions to settle before building. A single number invites gaming and ranking, and the People design (D-029) rules out rankings and badges; a role-based record of who did what (in the style of the CRediT contributor roles) may serve better than one score. Pen names can be multiplied ([Q-018](#q-018)), so any count needs a way to know two contributors are two people. Saved as an idea; nothing is built.
+- **Depends on:** contributions recorded per person (the contribution trail, D-035 to D-040).
+- **Status history:**
+  - 2026-12-12 recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+- **Links:**
+  - Implemented by: not implemented; saved as an idea
+  - Supersedes or revisits: relates to [I-045](#i-045) (how people are paid) and [I-051](#i-051) (community decisions)
+
+### I-053 · Idea · proposed (2026-12-12)
+
+**Historical scientists on the platform: a profile for each, with their ideas, placed in the tree of knowledge**
+
+`osos/I-053` · audience: general · Imagine the platform with the scientists of the past already on it: each has a profile with their ideas, linked to the topics in the tree of knowledge that their work built.
+
+- **Idea:** The author: "U can also imagine the platform, as all historical scientists are there and have a profile and their ideas there and u can see in the tree of knoweldge too (save this as idea)" (the author's instructions of 2026-12-12).
+- **Problem addressed:** knowledge is shown without the people and the history behind it; the tree of science through time ([I-017](#i-017)) needs people in it.
+- **Coordinator's notes:** profiles of historical people would be marked as written by others from sources, not by the person; every claim needs a source. Saved as an idea; nothing is built.
+- **Status history:**
+  - 2026-12-12 recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+- **Links:**
+  - Implemented by: not implemented; saved as an idea
+  - Supersedes or revisits: relates to [I-017](#i-017) (a tree of science through time)
+
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)
 
