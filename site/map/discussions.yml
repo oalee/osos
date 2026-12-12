@@ -15,12 +15,12 @@ stages:
 - decided
 - recorded
 coverage:
-  ideas: 52
-  steps: 196
+  ideas: 53
+  steps: 198
   in_log: 31
   quote_exact: 6
   quote_edited: 26
-  quote_not_in_log: 9
+  quote_not_in_log: 10
   private_pending: 13
   challenged: 5
   with_commits: 33
@@ -3166,6 +3166,46 @@ discussions:
     stage: decided
     consent: public
     turning: false
+- id: osos/I-051
+  title: The community decides, not one steward
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-12.
+    challenged: Nothing on record yet.
+    changed: '2026-12-12: recorded as an idea from the author''s direction (AI draft; not confirmed by a person).'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-12'
+    by: author
+    quote: to the OSOS platform (for now; later, community control)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-051
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-12'
+    text: recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-051
+    stage: decided
+    consent: public
+    turning: true
 - id: osos/D-017
   title: 'Every project in the open: proposal, deliverables, costs'
   kind: decision

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-12 00:11+0000\n"
+"POT-Creation-Date: 2026-12-12 10:03+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -44,13 +44,12 @@ msgstr ""
 
 #. type: Title #
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Digital democracy for Iran: open science research (2023)"
 msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "The author's research project of 2023, kept in a public GitHub repository. "
 "It is an unfinished paper that asks how digital tools can give the people of"
@@ -60,7 +59,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Status:** paused: no change since 2023-04-04 · **Started:** 2023-03-23 · "
 "**Added to OSOS:** 2026-12-11 · **Slug:** `digital-democracy-iran-2023` · "
@@ -72,7 +71,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**AI draft (claude-fable-5-2), not reviewed by a person.** This page "
 "describes an earlier project of the author. It was written on 2026-12-11 "
@@ -82,13 +81,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What it is"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "A repository with a paper in LaTeX (about 6,000 words), a bibliography of 33"
 " entries, a contribution guide and a code of conduct. Licence: CC0 1.0 "
@@ -97,7 +95,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "The paper is a draft. It has an abstract, four research questions, "
 "background sections, related work (Pol.is, vTaiwan, Taiwan's Public Digital "
@@ -107,7 +104,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "Read it at the source: the paper as PDF (the original 2023 repository on "
 "GitHub), the LaTeX source (the original 2023 repository on GitHub), the "
@@ -117,13 +113,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "The three approaches it proposes"
 msgstr ""
 
 #. type: Bullet: '1. '
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "**Write democratic texts in the open.** A charter should be kept like open-"
 "source software: everyone sees each revision and who worked on it."
@@ -131,7 +126,6 @@ msgstr ""
 
 #. type: Bullet: '2. '
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "**Answer the public systematically.** Collect the questions and well-"
 "reasoned criticism that people post in public, and publish answers in one "
@@ -140,7 +134,6 @@ msgstr ""
 
 #. type: Bullet: '3. '
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "**An open-source, open-science collaborative writing platform.** A wiki "
 "joined with Git, where each text has questions and discussions, opinion is "
@@ -150,7 +143,6 @@ msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "The third approach is OSOS. The paper's method section is titled \"Open "
 "Source Open Science Methodology\"."
@@ -158,19 +150,19 @@ msgstr ""
 
 #. type: Title ##
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "How it relates to OSOS today"
 msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "| 2023, in the repository | 2026, on OSOS |\n"
 msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Digital democracy for people under a dictatorship, Iran as the case "
 "(2023-03-23) | Idea [I-015](../../decisions.md#i-015) and the proposal "
@@ -180,7 +172,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| People's concerns are collected and answered; a question and discussion "
 "platform (2023-03-23, 2023-03-30) | Idea [I-047](../../decisions.md#i-047); "
@@ -190,7 +182,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Questions and discussions linked to each text, with Pol.is (2023-03-30) | "
 "Ideas [I-003](../../decisions.md#i-003) and "
@@ -199,7 +191,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Charters written in the open with visible revisions (2023-03-30) | Idea "
 "[I-046](../../decisions.md#i-046); close to "
@@ -209,7 +201,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| A wiki joined with Git, with questions, discussions and Pol.is "
 "(2023-03-30) | Idea [I-048](../../decisions.md#i-048); the [OSOS "
@@ -218,7 +210,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Knowledge \"at various levels of complexity\", including for children "
 "(2023-03-23) | Idea [I-049](../../decisions.md#i-049); the project [Levels "
@@ -227,7 +219,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| Background on open science and deliberative democracy, with sources | The "
 "[human knowledge tree](../human-knowledge-tree/human-knowledge-tree.md): two"
@@ -236,7 +228,7 @@ msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "| A trial zone for new technology before the law changes (2023-03-23) | Idea"
 " [I-050](../../decisions.md#i-050); not taken up |\n"
@@ -244,7 +236,6 @@ msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "The 2023 paper also lists the five schools of open science (Fecher and "
 "Friesike), which idea [I-023](../../decisions.md#i-023) later made the plan "
@@ -254,13 +245,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "References, verified on 2026-12-11"
 msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "The 33 entries of the 2023 bibliography were checked against Crossref, arXiv"
 " and the Open Library catalogue. Result: **30 name a work that exists**; 10 "
@@ -274,13 +264,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Research topics for the knowledge tree"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "`research/open-consultation-and-civic-tech.yml`: vTaiwan as an open "
 "consultation process, and what research on civic technology covers."
@@ -288,7 +277,6 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "`research/who-wants-to-deliberate.yml`: what deliberative democracy asks "
 "for, and who is willing to take part."
@@ -296,7 +284,6 @@ msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "Both are AI drafts in two versions (plain and expert); each claim names the "
 "source and how much of it was read (abstracts)."
@@ -304,13 +291,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Care with names"
 msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "The 2023 repository names social-media users and organisations in a "
 "political context. OSOS records do not repeat names of private persons; they"
@@ -321,13 +307,12 @@ msgstr ""
 
 #. type: Title ##
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Next steps"
 msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
-#, markdown-text
 msgid ""
 "Nothing is planned. The project is paused; its questions continue in "
 "[I-015](../../decisions.md#i-015) and its proposal. A person has not "
