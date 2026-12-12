@@ -43,18 +43,18 @@ Any OSOS project can add to the tree. When a project decides something on the ba
 <!-- deliverables:table -->
 | ID | Deliverable | Acceptance criterion | Meets | Status |
 |---|---|---|---|---|
-| D1 | Short topic list and data model for the branch | A short list of the topics the OSOS videos rest on and the open science topics next to them, each with its broader topic, marking the three to five that this part writes; and a written data model (topic, claim, source, prerequisite link, historical link, with the statuses proposed, accepted, rejected) with one worked example, stored in the existing map and wiki with no new system | Open science, everyone understands (the structure that lets a reader find a topic and what comes before it) | Ready to test, AI draft, not checked by a person |
-| D2 | Three to five sample topic pages in two versions from checked sources | At least three pages (open science and its five schools; multimedia learning; cognitive load) and at most five (then also segmenting and the testing effect; video in learning), each with a plain and an expert version on one page; every claim in the expert version names its source and carries a check verdict (confirmed, adjusted, cannot be checked) and what was read; no claim rests on recall alone; every page is labelled as an AI draft with who checked what | Open science, everyone understands (explanations at two levels whose claims can be checked) | Ready to test, AI draft, not checked by a person |
+| D1 | Short topic list and data model for the branch | A short list of the topics the OSOS videos rest on and the open science topics next to them, each with its broader topic, marking the three to five that this part writes; and a written data model (topic, claim, source, prerequisite link, historical link, with the statuses proposed, accepted, rejected) with one worked example, stored in the existing map and wiki with no new system | Open science, everyone understands (the structure that lets a reader find a topic and what comes before it) | Approved by the author on 2026-12-12 |
+| D2 | Three to five sample topic pages in two versions from checked sources | At least three pages (open science and its five schools; multimedia learning; cognitive load) and at most five (then also segmenting and the testing effect; video in learning), each with a plain and an expert version on one page; every claim in the expert version names its source and carries a check verdict (confirmed, adjusted, cannot be checked) and what was read; no claim rests on recall alone; every page is labelled as an AI draft with who checked what | Open science, everyone understands (explanations at two levels whose claims can be checked) | Approved by the author on 2026-12-12 |
 | D3 | Prerequisite links among the sample topics | Every pair of the sample topics has been considered; each proposed 'you need this first' link is recorded with who proposed it and is accepted or rejected with a one-line reason; the plain version of each page lists its accepted prerequisites; the links show on the map | Open science, everyone understands (what to read first) | Planned (Not started) |
 | D4 | A check with two real readers | Two people who are not the author and did not write the pages each read at least two plain versions on their own phone, unhelped, and then say in their own words what each topic is about and answer four questions written beforehand; the result is published per topic, failures included; at least one change to the pages or the method is recorded from what they said, or a written reason why none was needed | Open science, everyone understands (a published check that people understand) | Planned (Not started) |
 
-0 of 4 approved by a person.
+2 of 4 approved by a person.
 
 :::{admonition} D1: Short topic list and data model for the branch
 :class: deliv-block
 :name: deliverable-D1
 
-**Status:** Ready to test, AI draft, not checked by a person
+**Status:** Approved by the author on 2026-12-12
 
 **Meets:** Open science, everyone understands (the structure that lets a reader find a topic and what comes before it)
 
@@ -77,7 +77,7 @@ Any OSOS project can add to the tree. When a project decides something on the ba
 :class: deliv-block
 :name: deliverable-D2
 
-**Status:** Ready to test, AI draft, not checked by a person
+**Status:** Approved by the author on 2026-12-12
 
 **Meets:** Open science, everyone understands (explanations at two levels whose claims can be checked)
 

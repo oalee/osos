@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-12 10:55+0000\n"
+"POT-Creation-Date: 2026-12-12 19:04+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -3359,6 +3359,18 @@ msgstr ""
 #. type: Bullet: '  - '
 #: decisions.md
 msgid ""
+"2026-12-12 the author asked to build it, videos first: basics before the "
+"case. A ladder of short layman videos: (1) how the unconscious works and the"
+" thinking errors everyone makes, with examples; (2) how Freud's ideas were "
+"used to steer crowds, the story of his nephew Edward Bernays in politics and"
+" then advertising; (3) how propaganda uses both; then the Woman Life Freedom"
+" case. Facts are being checked against sources before any script (AI draft; "
+"not confirmed by a person)"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
 "Supersedes or revisits: Relates to the project [Explaining "
 "propaganda](projects/explaining-propaganda/explaining-propaganda.md) and the"
 " wiki pages propaganda, persuasion, cognitive biases, logical fallacies, "
@@ -5977,6 +5989,69 @@ msgstr ""
 msgid ""
 "Supersedes or revisits: relates to [I-017](#i-017) (a tree of science "
 "through time)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: مرتبط با دانش زنده‌ی [I-006](#i-006) و لایه‌های "
+"متصلِ [D-024](#d-024)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-054 · Idea · proposed (2026-12-12)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**The thesis becomes papers; its future work becomes proposals**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-054` · audience: general · The Woman Life Freedom thesis is split "
+"into papers that can each be published, and every item of its future work "
+"becomes an idea or a proposal on the platform, with deliverables and a cost."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: for the paper, things need to change: the video and "
+"everything else. The thesis needs to become papers, and its future work "
+"needs to become ideas and proposals (the author's instructions of "
+"2026-12-12, put into plain English)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** a thesis is one long text for examiners; papers and "
+"proposals are what others can read, check, fund and continue."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Coordinator's notes:** the first step the author named is the videos that "
+"explain the basics ([I-019](#i-019)). How to split the thesis is not "
+"decided; the method changes the author listed come first, and findings must "
+"be re-run before a paper claims them. Saved as an idea; nothing is built."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: relates to [I-006](#i-006) living knowledge and "
+#| "[D-024](#d-024) connected layers"
+msgid ""
+"Supersedes or revisits: relates to [I-019](#i-019) (the explaining videos) "
+"and [D-033](#d-033) (the research project page)"
 msgstr ""
 "جایگزین یا بازبینی‌کننده: مرتبط با دانش زنده‌ی [I-006](#i-006) و لایه‌های "
 "متصلِ [D-024](#d-024)"
@@ -10689,8 +10764,8 @@ msgstr ""
 #: decisions.md
 msgid ""
 "The platform's terms allow passing on identifiers only, 1,500,000 per "
-"recipient in 30 days (https://docs.x.com/developer-terms/policy); the data "
-"hold about a billion posts."
+"recipient in 30 days (https://docs.x.com/developer-terms/policy); the "
+"collected data hold about a billion posts (not all were analysed)."
 msgstr ""
 
 #. type: Bullet: '  - '
@@ -11487,6 +11562,149 @@ msgstr ""
 "جایگزین یا بازبینی‌کننده: مرتبط با [I-003](#i-003)، [I-007](#i-007)، "
 "[I-008](#i-008)"
 
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "D-001 · Decision · accepted (2026-12-09)"
+msgid "D-041 · Decision · proposed (2026-12-12)"
+msgstr "D-001 · تصمیم · پذیرفته‌شده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**A record opens as a note in a workspace: a navigator, the note, its local "
+"graph and its links; the whole graph is a view with filters**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/D-041` · audience: feature · An idea, a topic or a project opens as a "
+"note. On a wide screen a navigator is on one side and, on the other, a "
+"picture of what the note is linked to with the lists \"Linked here\" and "
+"\"Outgoing links\". On a phone these are tabs, the note first. A graph view "
+"shows the whole graph, opened on a small part of it, with filters, colours "
+"and a search. This changes D-028: there is now a picture of everything, as a"
+" view, not as the way in."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Claim:** The author asked twice for the way Obsidian lets a reader explore"
+" ideas, and found that rows of cards around one record do not feel like "
+"exploring. What was missing is what D-028 left out on purpose: a place for "
+"every note (the navigator), a picture that can be moved and walked, and the "
+"whole graph to look around in."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Options:** keep D-028 (rows, a picture on trial, no picture of "
+"everything); copy Obsidian as it is; build its workspace but keep what OSOS "
+"needs that Obsidian does not have: link types as headings, words on the "
+"picture, a phone layout of one pane at a time, lists that say the same as "
+"every picture, and a first view of the whole graph that is small."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Reasons** (Obsidian's help pages read on 2026-12-12: "
+"https://obsidian.md/help/plugins/graph, "
+"https://obsidian.md/help/plugins/backlinks, "
+"https://obsidian.md/help/plugins/outgoing-links, "
+"https://obsidian.md/help/plugins/quick-switcher, "
+"https://obsidian.md/help/tabs, https://obsidian.md/help/plugins/page-"
+"preview, https://obsidian.md/help/sidebar):"
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"The author is the reader this was built for first, and the author's "
+"judgement after seeing D-028 built is evidence that D-028's sources did not "
+"have."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"People have difficulty following paths in pictures of more than 50 to 100 "
+"dots (Yoghourdjian et al., 2020, https://arxiv.org/abs/2008.07944). So the "
+"graph view opens on ideas, problems, questions and projects only, hides "
+"records with no link in the picture, shows names as the reader zooms in, and"
+" lights up one neighbourhood on hover. All records can be switched on by the"
+" reader."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"A phone cannot hover and has no room for three panes "
+"(https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover; Obsidian's "
+"own sidebars are closed on a phone). So a phone shows one pane, and a tap on"
+" a node shows a card with \"Open\"."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"A canvas cannot be read by a screen reader. Every picture has the same "
+"content as links next to it: the two link lists for the local graph, a list "
+"of the records shown for the graph view."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Positions come from a force layout, as in Obsidian. They start from the same"
+" places on every load, but they are not fixed by link type as D-028 wanted; "
+"a note keeps its place while the reader walks."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Limits:** not tested with a reader other than the author, with a screen "
+"reader, or by a Farsi speaker. Eight area colours cannot all be told apart "
+"by people with colour blindness; the legend, the names and the list carry "
+"the same information. The records are in English; in Farsi only the frame is"
+" translated (an AI draft). Opening two notes side by side is left to browser"
+" tabs. Unlinked mentions are not shown to readers (as in D-028). The old map"
+" and its timeline of versions are removed; its address opens the graph view."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**How decided:** proposed by the designer and builder of the workspace "
+"(claude-fable-5-2, AI) on 2026-12-12 after the author asked a second time "
+"for Obsidian's way of exploring. Built on the preview only. Waits for the "
+"author. Design: `docs/DESIGN-2026-12-12-WORKSPACE.md`."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Pages affected: every page with images"
+msgid "Pages affected: the record page, the Knowledge page, the Explorer"
+msgstr "صفحه‌های تحت تأثیر: هر صفحه‌ی دارای تصویر"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"Supersedes or revisits: revises [D-028](#d-028) (no picture of everything; a"
+" picture on trial) and [D-031](#d-031) (the topic page keeps its content and"
+" gains the workspace); relates to [D-032](#d-032) (the Projects page stays "
+"as it is)"
+msgstr ""
+
 #. type: Plain text
 #: decisions.md
 msgid "(project-osos-engineering)="
@@ -12223,6 +12441,17 @@ msgstr "2026-12-09T13:26:32 تصمیم گرفته شد"
 #: decisions.md
 msgid "2026-12-09 extended by [D-017](#d-017) (every project)"
 msgstr "2026-12-09 با [D-017](#d-017) گسترش یافت (هر پروژه)"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2026-12-12 the author: the history of the thesis writing and of the code "
+"will be added to the project's repository, so that researchers can see how "
+"the work was done. This replaces \"the history before 2026-12-09 stays "
+"private until the paper is published\". Before it goes public, the history "
+"is checked for personal names and emails in commit metadata, secrets, raw "
+"tweets, usernames and local paths (AI draft; not confirmed by a person)"
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '  - '

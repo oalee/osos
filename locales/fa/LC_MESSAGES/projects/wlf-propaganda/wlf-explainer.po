@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 02:10+0000\n"
+"POT-Creation-Date: 2026-12-12 19:04+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -33,11 +33,16 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-explainer.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**This page explains the study in plain language, so you know what it asked "
+#| "and what it found.** It only reports what the thesis states. New to the "
+#| "topic? Start with the [basics](../../what-is-science.md).\n"
 msgid ""
 "**This page explains the study in plain language, so you know what it asked "
-"and what it found.** It only reports what the thesis states. New to the "
-"topic? Start with the [basics](../../what-is-science.md).\n"
+"and what it found.** It reports what the thesis states, corrected where the "
+"author has since corrected it (12 December 2026). New to the topic? Start "
+"with the [basics](../../what-is-science.md).\n"
 msgstr ""
 "**این صفحه پژوهش را به زبان ساده توضیح می‌دهد تا بدانید چه پرسیده و به چه "
 "رسیده است.** فقط آنچه را پایان‌نامه می‌گوید گزارش می‌کند. با موضوع آشنا "
@@ -141,12 +146,19 @@ msgstr "پژوهش به چه نگاه کرد و چگونه؟"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-explainer.md
+#, fuzzy
+#| msgid ""
+#| "The author collected tweets that contained three Persian phrases: \"Woman "
+#| "Life Freedom\", \"Man Homeland Prosperity\" and \"Mahsa Amini\". The tweets "
+#| "were posted after September 2022. The author then downloaded the full tweet "
+#| "history of the users who had used these phrases. The final collection holds "
+#| "about 465 thousand users and about one billion tweets."
 msgid ""
 "The author collected tweets that contained three Persian phrases: \"Woman "
 "Life Freedom\", \"Man Homeland Prosperity\" and \"Mahsa Amini\". The tweets "
 "were posted after September 2022. The author then downloaded the full tweet "
-"history of the users who had used these phrases. The final collection holds "
-"about 465 thousand users and about one billion tweets."
+"history of the users who had used these phrases. The thesis reports the "
+"collected dataset as about 465 thousand users and about one billion tweets."
 msgstr ""
 "نویسنده توییت‌هایی را گردآوری کرد که سه عبارت فارسی داشتند: «زن زندگی "
 "آزادی»، «مرد میهن آبادی» و «مهسا امینی». توییت‌ها پس از سپتامبر ۲۰۲۲ منتشر "
@@ -154,57 +166,82 @@ msgstr ""
 " به کار برده بودند دانلود کرد. مجموعه‌ی نهایی حدود ۴۶۵ هزار کاربر و حدود یک "
 "میلیارد توییت دارد."
 
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-explainer.md
+#, no-wrap
+msgid ""
+"**That is the size of the collection, not of the analysis.** Not all of "
+"those tweets were analysed. How many were analysed is not stated here: the "
+"author is still checking the number, and this page will not guess it.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-explainer.md
+#, no-wrap
+msgid ""
+"**Why start from hashtags?** The tweets have no labels. Nobody has marked "
+"which tweet comes from which political side. Propaganda groups are said to "
+"use hashtags heavily, so hashtags are a place to start. Other studies of "
+"influence operations also treat hashtags as a unit to track (see the "
+"[evidence note](research/method-evidence.md)). That evidence is general. It "
+"does not yet show how heavily the groups in this dataset used them, and that"
+" still has to be shown.\n"
+msgstr ""
+
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-explainer.md
-msgid "Then came three main steps."
+#, fuzzy
+#| msgid "Then came three main steps."
+msgid "Then came two main steps."
 msgstr "سپس سه گام اصلی آمد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '1. '
 #: projects/wlf-propaganda/wlf-explainer.md
+#, fuzzy
+#| msgid ""
+#| "**Labelling hashtags.** The author sorted a few hundred hashtags by the "
+#| "political side they point to. The sides were the Islamic Republic (the "
+#| "current government), the Monarchy (supporters of bringing back a king) and "
+#| "the MEK (an opposition group)."
 msgid ""
-"**Finding clusters.** A cluster is a group of things that belong together. "
-"The study linked users to the hashtags they used. A computer program then "
-"looked for groups of users and hashtags that were tightly connected."
-msgstr ""
-"**پیدا کردن خوشه‌ها.** خوشه گروهی از چیزهای وابسته به هم است. پژوهش کاربران "
-"را به هشتگ‌هایی که به کار برده بودند وصل کرد. سپس یک برنامه‌ی رایانه‌ای "
-"دنبال گروه‌هایی از کاربران و هشتگ‌ها گشت که محکم به هم وصل بودند."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '2. '
-#: projects/wlf-propaganda/wlf-explainer.md
-msgid ""
-"**Labelling hashtags.** The author sorted a few hundred hashtags by the "
-"political side they point to. The sides were the Islamic Republic (the "
-"current government), the Monarchy (supporters of bringing back a king) and "
-"the MEK (an opposition group)."
+"**Finding the propaganda networks.** The author sorted a few hundred "
+"hashtags by hand by the political side they point to: the Islamic Republic "
+"(the current government), the Monarchy (supporters of bringing back a king) "
+"and the MEK (an opposition group). A computer program also grouped users by "
+"the hashtags they share. A user was placed in a group by which labelled "
+"hashtags they used."
 msgstr ""
 "**برچسب‌گذاری هشتگ‌ها.** نویسنده چند صد هشتگ را بر پایه‌ی سوی سیاسی‌ای که به"
 " آن اشاره می‌کنند دسته‌بندی کرد. سوها جمهوری اسلامی (حکومت کنونی)، سلطنت "
 "(هواداران بازگرداندن پادشاه) و مجاهدین خلق (یک گروه مخالف) بودند."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '3. '
+#. type: Bullet: '2. '
 #: projects/wlf-propaganda/wlf-explainer.md
 msgid ""
-"**Following topics over time.** An n-gram is a run of one, two or three "
-"words in a row. The study counted the most common n-grams each day for each "
-"group. This shows which topics were popular and when."
+"**Following the main talk of each group over time.** This is the main "
+"analysis. The study counts two-, three- and four-word phrases. Each phrase "
+"is weighed by how unusual it is: phrases that appear everywhere count for "
+"less, so what stands out in a group's talk on a given day comes to the top. "
+"The study then shows, for each group, the main talk over time, and which "
+"events made it peak."
 msgstr ""
-"**دنبال کردن موضوع‌ها در طول زمان.** ان‌گرام دنباله‌ای از یک، دو یا سه "
-"واژه‌ی پشت سر هم است. پژوهش رایج‌ترین ان‌گرام‌ها را برای هر روز و هر گروه "
-"شمرد. این نشان می‌دهد چه موضوع‌هایی و کی پرطرفدار بودند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-explainer.md
+#, fuzzy
+#| msgid ""
+#| "The study also ran a separate experiment with a large language model, or "
+#| "LLM. An LLM is an AI that has learned from huge amounts of text. The author "
+#| "trained one to spot propaganda techniques in news paragraphs and to explain "
+#| "its answers."
 msgid ""
 "The study also ran a separate experiment with a large language model, or "
 "LLM. An LLM is an AI that has learned from huge amounts of text. The author "
 "trained one to spot propaganda techniques in news paragraphs and to explain "
-"its answers."
+"its answers. It does not use the Twitter data."
 msgstr ""
 "پژوهش آزمایشی جداگانه هم با یک مدل زبانی بزرگ، یا LLM، انجام داد. LLM هوش "
 "مصنوعی‌ای است که از حجم عظیمی از متن آموخته. نویسنده یکی را آموزش داد تا "
@@ -217,15 +254,15 @@ msgstr ""
 msgid "What did it find?"
 msgstr "چه یافت؟"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-explainer.md
 msgid ""
-"These findings come from one dataset and one method, so treat them with "
-"care."
+"The study shows the surface. It shows which events made activity peak, and "
+"how other groups used the Woman Life Freedom hashtag and the movement to "
+"spread their own ideas. The numbers went up after events. The study makes no"
+" claim that one thing caused another. These findings come from one dataset "
+"and one method, so treat them with care."
 msgstr ""
-"این یافته‌ها از یک مجموعه‌داده و یک روش می‌آیند، پس با احتیاط با آن‌ها "
-"برخورد کنید."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
@@ -246,10 +283,15 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-explainer.md
+#, fuzzy
+#| msgid ""
+#| "**More activity, harsher hashtags.** After Mahsa Amini's death, all three "
+#| "groups became more active. They also used more extreme hashtags, such as "
+#| "ones that start with \"death to\"."
 msgid ""
 "**More activity, harsher hashtags.** After Mahsa Amini's death, all three "
-"groups became more active. They also used more extreme hashtags, such as "
-"ones that start with \"death to\"."
+"groups were more active. They also used more extreme hashtags, such as ones "
+"that start with \"death to\"."
 msgstr ""
 "**فعالیت بیشتر، هشتگ‌های تندتر.** پس از مرگ مهسا امینی هر سه گروه فعال‌تر "
 "شدند. همچنین هشتگ‌های افراطی‌تری مثل آن‌هایی که با «مرگ بر» شروع می‌شوند به "
@@ -304,12 +346,20 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-explainer.md
+#, fuzzy
+#| msgid ""
+#| "**Influence.** The thesis found that only the Monarchy group seemed to shift"
+#| " the wider conversation. A slogan, \"Men Homeland Prosperity\", took off "
+#| "after a famous song was released. The thesis says most of the first tweets "
+#| "that used it came from accounts labelled Monarchy. Later, the name \"Reza "
+#| "Pahlavi\" rose to the top after an online petition began."
 msgid ""
-"**Influence.** The thesis found that only the Monarchy group seemed to shift"
-" the wider conversation. A slogan, \"Men Homeland Prosperity\", took off "
-"after a famous song was released. The thesis says most of the first tweets "
-"that used it came from accounts labelled Monarchy. Later, the name \"Reza "
-"Pahlavi\" rose to the top after an online petition began."
+"**A slogan and a name that rose.** The slogan \"Men Homeland Prosperity\" "
+"rose after a famous song was released. The thesis says most of the first "
+"tweets that used it came from accounts labelled Monarchy. Later, the name "
+"\"Reza Pahlavi\" rose to the top at the time of an online petition. These "
+"are things seen together in time. The study does not say that the group, the"
+" song or the petition caused them."
 msgstr ""
 "**تأثیر.** پایان‌نامه دریافت که فقط گروه سلطنت به نظر می‌رسید گفت‌وگوی "
 "گسترده‌تر را جابه‌جا می‌کند. یک شعار، «مرد میهن آبادی»، پس از انتشار یک آهنگ"
@@ -338,21 +388,73 @@ msgstr ""
 msgid "What are the limits?"
 msgstr "محدودیت‌ها چیست؟"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-explainer.md
+msgid ""
+"**Not all tweets were analysed, and the number is not known yet.** The "
+"author is checking it."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-explainer.md
+msgid ""
+"**Some users are in the wrong group.** People use hashtags for different "
+"reasons. Some joke about a hashtag or disagree with it. So some users will "
+"be placed in the wrong group."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-explainer.md
+msgid ""
+"**The author's argument, not yet tested.** Because the phrase analysis "
+"brings out what stands out in a group's talk, that main talk may still be "
+"right even if some users are misplaced. This is the author's argument. It "
+"can be tested, for example by moving a share of users to other groups and "
+"seeing whether the main talk changes, and by checking a sample of users by "
+"hand. It has not been proven."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-explainer.md
+msgid ""
+"**Context the author assumes: accounts posing as other sides.** It is "
+"reasonable to assume that state actors run accounts that pose as other "
+"factions, for example Islamic Republic accounts posing as monarchists or "
+"leftists. Dividing the population is in a state's interest: that is its "
+"motive. Intelligence services have the means: organisation, methodical work "
+"and funding. Takedown reports document such operations elsewhere (see the "
+"[evidence note](research/method-evidence.md)). The study cannot tell an "
+"impersonator from a real member of a group, and does not need to settle it."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-explainer.md
+msgid ""
+"**Shallow on purpose.** The paper does not go deep. It does not say what "
+"drove events or how many people were persuaded."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-explainer.md
+msgid ""
+"**Missing data.** The data could not be updated after April 2023. The study "
+"had no data on retweets or likes. Groups were assigned only from hashtags."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-explainer.md
+msgid ""
+"**Future work: bots.** Many accounts were created in September 2022. Bot "
+"detection could show how many of them were bots. This has not been done. Bot"
+" detectors make mistakes, especially outside English."
+msgstr ""
+
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-explainer.md
 msgid ""
-"The data could not be updated after April 2023. The study had no data on "
-"retweets or likes. Groups were assigned only from hashtags, and the thesis "
-"says not everyone shows their views that way. The paper is being rewritten "
-"to deal with these limits. See [the method page](wlf-method.md) for the "
-"planned changes."
+"The paper is being rewritten to deal with these limits. See [the method "
+"page](wlf-method.md) for the planned changes."
 msgstr ""
-"داده پس از آوریل ۲۰۲۳ به‌روز نشد. پژوهش داده‌ای درباره‌ی بازتوییت‌ها یا "
-"لایک‌ها نداشت. گروه‌ها فقط از روی هشتگ‌ها تخصیص یافتند و پایان‌نامه می‌گوید "
-"همه دیدگاه‌هایشان را این‌گونه نشان نمی‌دهند. مقاله دارد برای رویارویی با این"
-" محدودیت‌ها بازنویسی می‌شود. برای تغییرهای برنامه‌ریزی‌شده [صفحه‌ی روش](wlf-"
-"method.md) را ببینید."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -410,6 +512,48 @@ msgstr ""
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-explainer.md) · [منشأ هوش "
 "مصنوعی](provenance.md)*\n"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "**Finding clusters.** A cluster is a group of things that belong together. "
+#~ "The study linked users to the hashtags they used. A computer program then "
+#~ "looked for groups of users and hashtags that were tightly connected."
+#~ msgstr ""
+#~ "**پیدا کردن خوشه‌ها.** خوشه گروهی از چیزهای وابسته به هم است. پژوهش کاربران "
+#~ "را به هشتگ‌هایی که به کار برده بودند وصل کرد. سپس یک برنامه‌ی رایانه‌ای "
+#~ "دنبال گروه‌هایی از کاربران و هشتگ‌ها گشت که محکم به هم وصل بودند."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "**Following topics over time.** An n-gram is a run of one, two or three "
+#~ "words in a row. The study counted the most common n-grams each day for each "
+#~ "group. This shows which topics were popular and when."
+#~ msgstr ""
+#~ "**دنبال کردن موضوع‌ها در طول زمان.** ان‌گرام دنباله‌ای از یک، دو یا سه "
+#~ "واژه‌ی پشت سر هم است. پژوهش رایج‌ترین ان‌گرام‌ها را برای هر روز و هر گروه "
+#~ "شمرد. این نشان می‌دهد چه موضوع‌هایی و کی پرطرفدار بودند."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "These findings come from one dataset and one method, so treat them with "
+#~ "care."
+#~ msgstr ""
+#~ "این یافته‌ها از یک مجموعه‌داده و یک روش می‌آیند، پس با احتیاط با آن‌ها "
+#~ "برخورد کنید."
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "The data could not be updated after April 2023. The study had no data on "
+#~ "retweets or likes. Groups were assigned only from hashtags, and the thesis "
+#~ "says not everyone shows their views that way. The paper is being rewritten "
+#~ "to deal with these limits. See [the method page](wlf-method.md) for the "
+#~ "planned changes."
+#~ msgstr ""
+#~ "داده پس از آوریل ۲۰۲۳ به‌روز نشد. پژوهش داده‌ای درباره‌ی بازتوییت‌ها یا "
+#~ "لایک‌ها نداشت. گروه‌ها فقط از روی هشتگ‌ها تخصیص یافتند و پایان‌نامه می‌گوید "
+#~ "همه دیدگاه‌هایشان را این‌گونه نشان نمی‌دهند. مقاله دارد برای رویارویی با این"
+#~ " محدودیت‌ها بازنویسی می‌شود. برای تغییرهای برنامه‌ریزی‌شده [صفحه‌ی روش](wlf-"
+#~ "method.md) را ببینید."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid ""

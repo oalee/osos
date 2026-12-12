@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-12 19:04+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -35,6 +35,37 @@ msgstr ""
 #, no-wrap
 msgid "| Date | What happened |\n"
 msgstr "| تاریخ | چه رخ داد |\n"
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-process-log.md
+#, no-wrap
+msgid ""
+"| 2026-12-12 | The author corrected the AI-written summaries. (1) The "
+"dataset holds about 1 billion tweets, but not all were analysed; the author "
+"is checking how many, and no page may say or imply that the analysis covered"
+" them all. (2) The method starts from hashtags because the tweets have no "
+"labels and propaganda groups use hashtags heavily; this needs evidence from "
+"other papers. (3) The method finds propaganda networks with hand-labelled "
+"hashtags and a grouping of users; its main analysis follows each group's "
+"main talk over time with two-, three- and four-word phrases weighted by IDF,"
+" to show which events made it peak. (4) Limit: people use hashtags for "
+"different reasons (joking, disagreeing), so some users are in the wrong "
+"group. The author's argument is that a group's main talk can still be taken "
+"as right, because the phrase analysis brings out what stands out; this can "
+"be tested and is not proven. (5) Context the author assumes, as a rational-"
+"actor argument: dividing the population is in a state actor's interest "
+"(motive); intelligence services have organisation, methodical work and "
+"funding (means); takedown reports document such operations elsewhere "
+"(precedent). The study cannot tell an impersonator from a real member and "
+"does not need to settle it. (6) The paper shows the surface: which events "
+"made activity peak and how other groups used the movement's hashtag to "
+"spread their own ideas. Numbers spiked after events. No causal claims. (7) "
+"Future work: bot detection could show how many of the accounts made in the "
+"September 2022 spike were bots. The AI rewrote the summary pages, the Farsi "
+"case text and the video script, added the research note [Evidence for the "
+"method](research/method-evidence.md) and a register of open checks "
+"(`study/checks.yml`). AI draft, not reviewed by a person. |\n"
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -123,6 +154,15 @@ msgstr "تشخیص جهش‌ها با یک روش استاندارد مانند 
 #: projects/wlf-propaganda/wlf-process-log.md
 msgid "Hand-label a few hundred tweets to validate the hashtag labels."
 msgstr "برچسب‌گذاری دستی چند صد توییت برای اعتبارسنجی برچسب‌های هشتگ."
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-process-log.md
+msgid ""
+"Future work (author, 2026-12-12): bot detection on the accounts created in "
+"the September 2022 spike; count how many tweets were analysed; test the "
+"author's argument that a group's main talk holds when some users are "
+"misplaced. Open checks are listed in `study/checks.yml`."
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text

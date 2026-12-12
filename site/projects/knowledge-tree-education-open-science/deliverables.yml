@@ -25,7 +25,7 @@
       site/map/graph.yml was being edited by others.'
     minutes: 8
     label: Open the topic list and data model
-  status: ready
+  status: approved
   status_note: Not started
   delivered_by:
   - claude-fable-5-2
@@ -36,7 +36,9 @@
   - shot: dev/shots/2026-12-11/pm/tree/tree-index-375.png
   tickets: []
   results: []
-  approved: null
+  approved:
+    by: al
+    at: '2026-12-12T20:40:50+01:00'
   history:
   - at: '2026-12-11T20:29:08+01:00'
     by: claude-fable-5-2
@@ -50,6 +52,17 @@
     to: ready
     note: ''
     prev: null
+  - at: '2026-12-12T20:40:50+01:00'
+    by: al
+    from: ready
+    to: approved
+    note: ''
+    prev:
+      status: ready
+      approved: null
+      tickets: []
+      plan: []
+      created: null
 - id: D2
   title: Three to five sample topic pages in two versions from checked sources
   criterion: At least three pages (open science and its five schools; multimedia learning; cognitive load) and at
@@ -77,7 +90,7 @@
       says live: true.'
     minutes: 20
     label: Read one topic in both versions
-  status: ready
+  status: approved
   status_note: Not started
   delivered_by:
   - claude-fable-5-2
@@ -88,7 +101,9 @@
   - shot: dev/shots/2026-12-11/pm/tree/cognitive-load-expert-375.png
   tickets: []
   results: []
-  approved: null
+  approved:
+    by: al
+    at: '2026-12-12T20:41:05+01:00'
   history:
   - at: '2026-12-11T20:29:08+01:00'
     by: claude-fable-5-2
@@ -102,6 +117,17 @@
     to: ready
     note: ''
     prev: null
+  - at: '2026-12-12T20:41:05+01:00'
+    by: al
+    from: ready
+    to: approved
+    note: ''
+    prev:
+      status: ready
+      approved: null
+      tickets: []
+      plan: []
+      created: null
 - id: D3
   title: Prerequisite links among the sample topics
   criterion: Every pair of the sample topics has been considered; each proposed 'you need this first' link is recorded

@@ -184,8 +184,8 @@ records:
   - {id: I-053, scope: osos, kind: idea, audience: general, status: proposed, title: "Historical scientists on the platform: a profile for each, with their ideas, placed in the tree of knowledge"}
   - {id: I-054, scope: osos, kind: idea, audience: general, status: proposed, title: "The thesis becomes papers; its future work becomes proposals"}
   - {id: I-055, scope: osos, kind: idea, audience: general, status: proposed, title: "Our own Farsi voice: an open recording, then a model trained on it"}
-  - {id: P-001, scope: wlf-propaganda, kind: problem, audience: general, status: open, title: "The WLF tweet data are not labelled"}
   - {id: I-056, scope: osos, kind: idea, audience: general, status: proposed, title: "Profiles on the open social web (a small ActivityPub server)"}
+  - {id: P-001, scope: wlf-propaganda, kind: problem, audience: general, status: open, title: "The WLF tweet data are not labelled"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
   - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
   - {id: Q-008, scope: osos, kind: question, audience: technical, status: open, title: "Hosting"}
@@ -712,9 +712,9 @@ links:
   - {from: osos/I-054, type: serves, to: way/w-3, by: ai}
   - {from: osos/I-055, type: relates-to, to: video-explanations-farsi}
   - {from: osos/I-055, type: serves, to: way/w-3, by: ai}
-  - {from: osos/I-051, type: serves, to: way/w-6, by: ai}
   - {from: osos/I-056, type: relates-to, to: osos/I-052}
   - {from: osos/I-056, type: serves, to: way/w-4, by: ai}
+  - {from: osos/I-051, type: serves, to: way/w-6, by: ai}
 # goal and ways (docs/UX.md sections 0 and 8.3): the goal is what we want; each way is a hypothesis about how to reach it,
 # with a measure. status: untested, testing, supported, not-supported. "supported" needs `evidence` (a test result with
 # people); nothing is supported yet. Every way serves the goal through a `serves` link in links: below; proposals,

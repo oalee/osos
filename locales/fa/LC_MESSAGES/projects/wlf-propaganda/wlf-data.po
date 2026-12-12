@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-12 19:04+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -87,10 +87,18 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
+#, fuzzy
+#| msgid ""
+#| "**Users and tweets.** This gave a pool of 464,712 users. Their complete "
+#| "tweets were then collected between April 1 and April 17, 2023. The dataset "
+#| "holds 1,006,786,621 tweets, dated from September 25, 2006 to April 17, 2023."
 msgid ""
 "**Users and tweets.** This gave a pool of 464,712 users. Their complete "
 "tweets were then collected between April 1 and April 17, 2023. The dataset "
 "holds 1,006,786,621 tweets, dated from September 25, 2006 to April 17, 2023."
+" This is the size of the collected dataset as the thesis reports it. Not all"
+" of these tweets were analysed; how many were is not known yet, and the "
+"author is checking it."
 msgstr ""
 "**کاربران و توییت‌ها.** این کار مجموعه‌ای از ۴۶۴٬۷۱۲ کاربر داد. سپس همه‌ی "
 "توییت‌های آن‌ها بین ۱ آوریل و ۱۷ آوریل ۲۰۲۳ گردآوری شد. مجموعه‌داده "

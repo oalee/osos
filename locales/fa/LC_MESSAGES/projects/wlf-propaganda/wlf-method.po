@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:26+0000\n"
+"POT-Creation-Date: 2026-12-12 19:04+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -40,6 +40,110 @@ msgstr ""
 "این صفحه روش‌های به‌کاررفته در پایان‌نامه را خلاصه می‌کند. متن کامل در [فصل "
 "۵](wlf-paper-5-propaganda-analysis.md) و [فصل ۶](wlf-paper-6-explaining-"
 "persuasion.md) پیش‌نویس مقاله است."
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid "Why the method starts from hashtags"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"The tweets have no labels, so there is no ready-made answer to which side a "
+"tweet comes from. The author's reason for starting from hashtags is that "
+"propaganda groups use hashtags heavily. Other work treats hashtags as a unit"
+" for tracking coordinated and manipulative activity (see the [evidence "
+"note](research/method-evidence.md)), but no source found yet shows how "
+"heavily the groups in this dataset used them. That is still to be shown."
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid "What the method does, in the author's words of 12 December 2026"
+msgstr ""
+
+#. type: Bullet: '1. '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"It identifies propaganda networks, using hand-labelled hashtags and a "
+"grouping (clustering) of users."
+msgstr ""
+
+#. type: Bullet: '2. '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Its main analysis is a time analysis of the discourse. It uses n-grams (word"
+" combinations of 2, 3 and 4 words) with IDF weighting, to show the main "
+"discourse of each group over time and which events made it peak."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"The paper stays at the surface. It shows which events made activity peak and"
+" how other groups used the Woman Life Freedom hashtag and movement to spread"
+" their own ideologies. The numbers spiked after events. It makes no causal "
+"claims."
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid ""
+"**Not all tweets were analysed.** The dataset holds about one billion "
+"tweets, as the thesis reports. How many were analysed is not known yet; the "
+"author is checking it. This page makes no claim about it.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid ""
+"**One open question for the author.** The top-10 n-grams in the figures are "
+"ranked by the number of unique users per week and per group ([Chapter "
+"5](wlf-paper-5-propaganda-analysis.md), \"Visualization and Analysis\"). The"
+" pipeline also computes IDF (Chapter 5, \"Pipeline Overview\", step 5). What"
+" role does IDF play in the ranking that is shown: weighting only, or a "
+"filter? This page does not guess.\n"
+msgstr ""
+
+#. type: Title ##
+#: projects/wlf-propaganda/wlf-method.md
+#, no-wrap
+msgid "Limits the author names"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"People use hashtags for different purposes, including joking about them or "
+"disagreeing with them. Some users will be placed in the wrong group."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"The author's argument: because n-gram and IDF analysis shows the main "
+"discourse of a group, that discourse can reasonably be taken as correct even"
+" if some users are misplaced. This is an argument, not a proven result. It "
+"can be tested, for example with sensitivity checks (moving a share of users "
+"between groups) and by hand-checking a sample of users."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Context the author assumes: it is reasonable to assume that state actors run"
+" accounts that pose as other factions, for example Islamic Republic accounts"
+" posing as monarchists or leftists. The motive: dividing the population is "
+"in a state's interest. The means: intelligence services, organisation, "
+"methodical work and funding. The precedent: documented takedowns of state-"
+"linked false-persona networks ([evidence note](research/method-"
+"evidence.md)). The study cannot tell an impersonator from a real member of a"
+" group, and does not need to settle it."
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -163,15 +267,25 @@ msgstr "تحلیل روند با ان‌گرام"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-method.md
+#, fuzzy
+#| msgid ""
+#| "Tweets are cleaned, normalised, tokenised and lemmatised (reduced to base "
+#| "word forms), with stop words removed. N-grams of one to four words are then "
+#| "counted. The pipeline uses Spark NLP and runs on the whole dataset. N-grams "
+#| "are ranked by the number of unique users per day and per group, and the top "
+#| "10 are plotted. Periods with sharp peaks are then examined in shorter "
+#| "windows. The thesis chose n-grams because topic models such as BERT-based "
+#| "ones did not fit in memory at this scale, and because Persian lacks pre-"
+#| "trained models and labelled data."
 msgid ""
 "Tweets are cleaned, normalised, tokenised and lemmatised (reduced to base "
 "word forms), with stop words removed. N-grams of one to four words are then "
-"counted. The pipeline uses Spark NLP and runs on the whole dataset. N-grams "
-"are ranked by the number of unique users per day and per group, and the top "
-"10 are plotted. Periods with sharp peaks are then examined in shorter "
-"windows. The thesis chose n-grams because topic models such as BERT-based "
-"ones did not fit in memory at this scale, and because Persian lacks pre-"
-"trained models and labelled data."
+"counted. The pipeline uses Spark NLP. IDF is computed on them (Chapter 5, "
+"pipeline step 5). N-grams are ranked by the number of unique users per day "
+"and per group, and the top 10 are plotted. Periods with sharp peaks are then"
+" examined in shorter windows. The thesis chose n-grams because topic models "
+"such as BERT-based ones did not fit in memory at this scale, and because "
+"Persian lacks pre-trained models and labelled data."
 msgstr ""
 "توییت‌ها پاک‌سازی، نرمال‌سازی، واژه‌بندی و ریشه‌یابی (کاهش به صورت پایه‌ی "
 "واژه) می‌شوند و واژه‌های توقف حذف می‌شوند. سپس ان‌گرام‌های یک تا چهار "
@@ -344,6 +458,33 @@ msgstr "تشخیص جهش‌ها با یک روش استاندارد مانند 
 #: projects/wlf-propaganda/wlf-method.md
 msgid "Hand-label a few hundred tweets to validate the hashtag labels."
 msgstr "برچسب‌گذاری دستی چند صد توییت برای اعتبارسنجی برچسب‌های هشتگ."
+
+#. type: Plain text
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Future work, added from the author's account of 12 December 2026 (not one of"
+" the eight changes above):"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Bot detection, to show how many of the new accounts (the spike in account "
+"creation in September 2022) were bots. Detectors make mistakes, especially "
+"outside English ([evidence note](research/method-evidence.md))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-method.md
+msgid "Count how many tweets were analysed, and say so."
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/wlf-propaganda/wlf-method.md
+msgid ""
+"Test the author's argument that the main discourse of a group holds when "
+"some users are misplaced."
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text

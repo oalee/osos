@@ -15,17 +15,17 @@ stages:
 - decided
 - recorded
 coverage:
-  ideas: 55
-  steps: 209
+  ideas: 56
+  steps: 215
   in_log: 31
   quote_exact: 6
   quote_edited: 26
   quote_not_in_log: 10
-  private_pending: 15
+  private_pending: 16
   challenged: 5
-  with_commits: 36
+  with_commits: 38
   comments: 0
-  no_author_words: 14
+  no_author_words: 15
 discussions:
 - id: osos/I-002
   title: A visible history for every page and record
@@ -1027,13 +1027,15 @@ discussions:
   story:
     said: The author, 2026-12-11.
     challenged: Nothing on record yet.
-    changed: '2026-12-11: proposed by the author as an idea, not a build.'
+    changed: '2026-12-12: the author asked to build it, videos first: basics before the case. A ladder of short layman videos: (1) how the unconscious works and the thinking errors everyone makes, with
+      examples; (2) how Freud''s ideas were used to steer crowds, the story of his nephew Edward Bernays in politics and then advertising; (3) how propaganda uses both; then the Woman Life Freedom case.
+      Facts are being checked against sources before any script (AI draft; not confirmed by a person).'
     state: generated
   stages:
     said: 1
     challenged: 0
-    decided: 1
-    recorded: 0
+    decided: 2
+    recorded: 1
   pending: 0
   steps:
   - n: 1
@@ -1076,6 +1078,32 @@ discussions:
     stage: decided
     consent: public
     turning: true
+  - n: 3
+    type: change
+    at: '2026-12-12'
+    text: 'the author asked to build it, videos first: basics before the case. A ladder of short layman videos: (1) how the unconscious works and the thinking errors everyone makes, with examples; (2) how
+      Freud''s ideas were used to steer crowds, the story of his nephew Edward Bernays in politics and then advertising; (3) how propaganda uses both; then the Woman Life Freedom case. Facts are being checked
+      against sources before any script (AI draft; not confirmed by a person)'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-019
+    stage: decided
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-12'
+    commit: 72cf10e
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Ideas: I-054 the thesis becomes papers and its future work becomes proposals; I-019 status: the author asked to build the explaining videos first, basics before the case. AI draft, not reviewed
+      by a person.'
+    stage: recorded
+    consent: public
+    turning: false
 - id: osos/I-020
   title: Learn a subject with what it builds on
   kind: idea
@@ -3362,6 +3390,69 @@ discussions:
       kind: git
       why: names the record
     text: Ideas I-052 (a collaboration measure for every person) and I-053 (historical scientists with profiles, in the tree of knowledge), from the author's direction
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-054
+  title: The thesis becomes papers
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-12, in a conversation that is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-12: recorded as an idea from the author''s direction (AI draft; not confirmed by a person).'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 2
+  pending: 1
+  steps:
+  - n: 1
+    type: private
+    at: '2026-12-12'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-12'
+    text: recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-054
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-12'
+    commit: 36721e5
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Publish 2026-12-12 (6): the workspace for ideas, knowledge and projects (a note between a navigator and its local graph, a graph view with filters); I-054 and the fact sheet for the explaining-propaganda
+      videos. AI drafts, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-12'
+    commit: 72cf10e
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Ideas: I-054 the thesis becomes papers and its future work becomes proposals; I-019 status: the author asked to build the explaining videos first, basics before the case. AI draft, not reviewed
+      by a person.'
     stage: recorded
     consent: public
     turning: false

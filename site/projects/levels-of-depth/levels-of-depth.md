@@ -35,11 +35,11 @@ Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then o
 | ID | Deliverable | Acceptance criterion | Meets | Status |
 |---|---|---|---|---|
 | D1 | The ladder on the landing page | From the landing page a visitor reaches every rung (30 seconds, 1 minute, 5 minutes, the paper, the technical record) by following only the 'Go deeper' links, with no dead end, on a phone and on a desktop; a rung without a video shows text and no empty player | Open science, everyone understands (explanations that start with the idea and go deeper on request) | Ready to test, AI draft, not checked by a person |
-| D2 | One short video per school of open science | Five videos of 45 to 60 seconds, one per school, each showing the real part of OSOS on screen, with captions and the same words as text on the page; made with the Video explanations pipeline; a person has listened to each | Open science, everyone understands (narrated video at the 5-minute rung) | Ready to test, AI draft, not checked by a person |
-| D3 | The ladder on project pages | Every project page shows the same ladder, built from the project's own package (idea, 1 minute, 5 minutes, details, paper, records, code); no project name or id is written in the code; a project with a missing level shows the levels it has | Open science, everyone understands (the same depth ladder for every project) | Ready to test, AI draft, not checked by a person |
+| D2 | One short video per school of open science | Five videos of 45 to 60 seconds, one per school, each showing the real part of OSOS on screen, with captions and the same words as text on the page; made with the Video explanations pipeline; a person has listened to each | Open science, everyone understands (narrated video at the 5-minute rung) | Approved by the author on 2026-12-12 |
+| D3 | The ladder on project pages | Every project page shows the same ladder, built from the project's own package (idea, 1 minute, 5 minutes, details, paper, records, code); no project name or id is written in the code; a project with a missing level shows the levels it has | Open science, everyone understands (the same depth ladder for every project) | Approved by the author on 2026-12-12 |
 | D4 | A measure of whether people understand | A test with at least 5 people who are not the author: after the 30-second rung each says in their own words what OSOS is, after the 1-minute rung each names 3 of the 5 things open science asks for; the result is published per rung, failures included | Open science, everyone understands (a published check that people understand) | Planned |
 
-0 of 4 approved by a person.
+2 of 4 approved by a person.
 
 :::{admonition} D1: The ladder on the landing page
 :class: deliv-block
@@ -66,7 +66,7 @@ Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then o
 :class: deliv-block
 :name: deliverable-D2
 
-**Status:** Ready to test, AI draft, not checked by a person
+**Status:** Approved by the author on 2026-12-12
 
 **Meets:** Open science, everyone understands (narrated video at the 5-minute rung)
 
@@ -87,7 +87,7 @@ Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then o
 :class: deliv-block
 :name: deliverable-D3
 
-**Status:** Ready to test, AI draft, not checked by a person
+**Status:** Approved by the author on 2026-12-12
 
 **Meets:** Open science, everyone understands (the same depth ladder for every project)
 

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 02:10+0000\n"
+"POT-Creation-Date: 2026-12-12 19:04+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -34,18 +34,18 @@ msgstr ""
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-overview.md
 msgid ""
-"This study uses hashtags and word patterns to find the political groups "
-"active on Persian Twitter around the Woman Life Freedom movement, and to see"
-" how they used propaganda techniques and shaped the conversation over time."
+"This study starts from hashtags, because the tweets have no labels. It uses "
+"hand-labelled hashtags and a grouping of users to find the political groups "
+"active on Persian Twitter around the Woman Life Freedom movement. Its main "
+"analysis follows each group's main talk over time, using two-, three- and "
+"four-word phrases, to show which events made activity peak and how other "
+"groups used the movement's hashtag to spread their own ideas. It shows the "
+"surface and makes no claim about cause. The dataset holds about one billion "
+"tweets, but not all were analysed; the author is checking how many were."
 msgstr ""
-"این پژوهش با هشتگ‌ها و الگوهای واژگانی گروه‌های سیاسی فعال در توییتر فارسی "
-"پیرامون جنبش «زن زندگی آزادی» را پیدا می‌کند و می‌بیند آن‌ها چگونه از "
-"شگردهای پروپاگاندا استفاده کردند و گفت‌وگو را در طول زمان شکل دادند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -145,6 +145,17 @@ msgstr ""
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-overview.md) · [منشأ هوش "
 "مصنوعی](provenance.md)*\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "This study uses hashtags and word patterns to find the political groups "
+#~ "active on Persian Twitter around the Woman Life Freedom movement, and to see"
+#~ " how they used propaganda techniques and shaped the conversation over time."
+#~ msgstr ""
+#~ "این پژوهش با هشتگ‌ها و الگوهای واژگانی گروه‌های سیاسی فعال در توییتر فارسی "
+#~ "پیرامون جنبش «زن زندگی آزادی» را پیدا می‌کند و می‌بیند آن‌ها چگونه از "
+#~ "شگردهای پروپاگاندا استفاده کردند و گفت‌وگو را در طول زمان شکل دادند."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #, no-wrap

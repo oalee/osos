@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:32+0000\n"
+"POT-Creation-Date: 2026-12-12 19:04+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -359,11 +359,15 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: proposals/wlf-research-methodology-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| Re-running the pipeline on 1 billion tweets | not estimated | not "
+#| "estimated | The thesis ran it with Spark NLP; its compute cost was not "
+#| "recorded |\n"
 msgid ""
-"| Re-running the pipeline on 1 billion tweets | not estimated | not "
-"estimated | The thesis ran it with Spark NLP; its compute cost was not "
-"recorded |\n"
+"| Re-running the pipeline on the analysed tweets (how many is being checked;"
+" the collection holds about 1 billion) | not estimated | not estimated | The"
+" thesis ran it with Spark NLP; its compute cost was not recorded |\n"
 msgstr ""
 "| اجرای دوباره‌ی خط‌لوله روی ۱ میلیارد توییت | برآورد نشده | برآورد نشده | "
 "پایان‌نامه آن را با Spark NLP اجرا کرد؛ هزینه‌ی محاسباتی‌اش ثبت نشد |\n"

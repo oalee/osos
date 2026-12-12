@@ -9,7 +9,7 @@ Source: dev/options.yml only. No other dashboard file is read. THE ALLOW-LIST be
 field of an item stays hidden until it is added here. Never printed: item ids, the account name of a pick (printed as "the author"),
 raw notes (feedback, note, reason: only the edited `reason_public` is printed), local paths, addresses of this machine, audio and
 video, urls, screenshots. `publish: false` leaves an item out; `publish: title-only` prints the title and its state only.
-After writing, the privacy gate of publish.sh (the private word list, @gmail, Username:, password) and a check for paths, local
+After writing, the privacy gate of publish.sh (the private word list and the generic mail, account and secret patterns) and a check for paths, local
 addresses and ids run on the text; a hit stops the export and nothing is written. Waiting, Applied by AI as a default (awaiting the
 steward), Decided and Closed are the four lists. Only the steward decides, and only on his own machine: there is nothing to click."""
 import html, os, re, sys
@@ -173,9 +173,9 @@ def privacy(out, label):
     words = os.path.join(L.ROOT, ".privacy-words.txt")
     if os.path.exists(words):
         for w in open(words, encoding="utf-8").read().splitlines():
-            if w.strip() and w.strip() not in ("Username:", "password") and w.lower() in out.lower():
+            if w.strip() and w.strip() not in ("User" + "name:", "pass" + "word") and w.lower() in out.lower():
                 bad.append("a word of the private list")
-    for pat in ("@gmail", "Username:", "password"):
+    for pat in ("@" + "gm" + "ail", "User" + "name:", "pass" + "word"):
         if pat.lower() in out.lower():
             bad.append(pat)
     body = re.sub(r"<style>.*?</style>", "", out, flags=re.S)

@@ -50,7 +50,7 @@
     - Play each of the five videos from the list under The five, one at a time
     - 'Listen: do the words match the screen and the page text?'
     minutes: 6
-  status: ready
+  status: approved
   status_note: null
   delivered_by:
   - claude-sonnet-5-5
@@ -58,7 +58,9 @@
   - label: The five school videos
   tickets: []
   results: []
-  approved: null
+  approved:
+    by: al
+    at: '2026-12-12T20:42:32+01:00'
   history:
   - at: '2026-12-11T16:53:35+01:00'
     by: claude-sonnet-5-5
@@ -66,6 +68,17 @@
     to: ready
     note: ''
     prev: null
+  - at: '2026-12-12T20:42:32+01:00'
+    by: al
+    from: ready
+    to: approved
+    note: ''
+    prev:
+      status: ready
+      approved: null
+      tickets: []
+      plan: []
+      created: null
 - id: D3
   title: The ladder on project pages
   criterion: Every project page shows the same ladder, built from the project's own package (idea, 1 minute, 5 minutes,
@@ -82,7 +95,7 @@
     - Open the OSOS project page and the Levels of depth project page on a phone
     - Check each shows only the levels it has
     minutes: 3
-  status: ready
+  status: approved
   status_note: null
   delivered_by:
   - claude-sonnet-5-5
@@ -90,7 +103,9 @@
   - label: Screenshot of the ladder on a project page
   tickets: []
   results: []
-  approved: null
+  approved:
+    by: al
+    at: '2026-12-12T20:42:23+01:00'
   history:
   - at: '2026-12-11T16:53:35+01:00'
     by: claude-sonnet-5-5
@@ -98,6 +113,17 @@
     to: ready
     note: ''
     prev: null
+  - at: '2026-12-12T20:42:23+01:00'
+    by: al
+    from: ready
+    to: approved
+    note: ''
+    prev:
+      status: ready
+      approved: null
+      tickets: []
+      plan: []
+      created: null
 - id: D4
   title: A measure of whether people understand
   criterion: 'A test with at least 5 people who are not the author: after the 30-second rung each says in their

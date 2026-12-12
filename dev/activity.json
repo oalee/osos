@@ -2080,5 +2080,29 @@
   "status": "done",
   "ticket": "T6",
   "what": "T6 Add and Your turn committed"
+ },
+ {
+  "time": "2026-12-12T20:40:50+01:00",
+  "who": "al",
+  "status": "done",
+  "what": "approved knowledge-tree-education-open-science/D1"
+ },
+ {
+  "time": "2026-12-12T20:41:05+01:00",
+  "who": "al",
+  "status": "done",
+  "what": "approved knowledge-tree-education-open-science/D2"
+ },
+ {
+  "time": "2026-12-12T20:42:23+01:00",
+  "who": "al",
+  "status": "done",
+  "what": "approved levels-of-depth/D3"
+ },
+ {
+  "time": "2026-12-12T20:42:32+01:00",
+  "who": "al",
+  "status": "done",
+  "what": "approved levels-of-depth/D2"
  }
 ]
