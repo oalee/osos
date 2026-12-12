@@ -1,0 +1,59 @@
+{
+ "text": "همسایه‌تان می‌گوید: ریحان اگر صبح‌ها آب بخورد، بهتر رشد می‌کند. می‌توانید امتحانش کنید. سه گلدان را صبح‌ها آب بدهید و سه گلدان را عصرها، و بعد از یک ماه قدشان را اندازه بگیرید. اما اگر نتوانید خودِ کار را ببینید چه؟",
+ "voices": {
+  "ava82m": {
+   "cer": 0.043,
+   "wer": 0.191,
+   "pass": true,
+   "audio_s": 18.5
+  },
+  "ava82m-fast": {
+   "cer": 0.037,
+   "wer": 0.17,
+   "pass": true,
+   "audio_s": 17.7
+  },
+  "piper-ganji_adabi-now": {
+   "cer": 0.031,
+   "wer": 0.149,
+   "pass": true,
+   "audio_s": 17.6
+  },
+  "piper-ganji_adabi-pauses": {
+   "cer": 0.043,
+   "wer": 0.191,
+   "pass": true,
+   "audio_s": 19.0
+  },
+  "piper-ganji_adabi-lively": {
+   "cer": 0.043,
+   "wer": 0.128,
+   "pass": true,
+   "audio_s": 20.2
+  },
+  "piper-ganji_adabi-livelier": {
+   "cer": 0.043,
+   "wer": 0.17,
+   "pass": true,
+   "audio_s": 19.8
+  },
+  "piper-ganji-pauses": {
+   "cer": 0.056,
+   "wer": 0.128,
+   "pass": true,
+   "audio_s": 18.1
+  },
+  "piper-alifthi2-pauses": {
+   "cer": 0.087,
+   "wer": 0.213,
+   "pass": true,
+   "audio_s": 16.6
+  },
+  "tinyava-mana": {
+   "cer": 0.217,
+   "wer": 0.426,
+   "pass": false,
+   "audio_s": 20.9
+  }
+ }
+}

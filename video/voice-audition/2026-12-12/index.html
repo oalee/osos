@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Farsi voice audition, 2026-12-12</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1b;--mut:#5d5d58;--line:#d9d6cd;--card:#fff;--ok:#1d6b3a;--bad:#a3261d;--acc:#7a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#171715;--fg:#ecebe6;--mut:#a9a79f;--line:#3a3934;--card:#201f1d;--ok:#7ed39b;--bad:#ff9d94;--acc:#f0c070}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,sans-serif}main{max-width:46rem;margin:0 auto;padding:1.2rem 1rem 4rem}
+h1{font-size:1.6rem;line-height:1.2;margin:.4rem 0}h2{font-size:1.2rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--line);padding-top:1.2rem}h3{font-size:1.02rem;margin:0 0 .5rem}
+.how{border:2px solid var(--acc);border-radius:10px;padding:.8rem 1rem;background:var(--card)}.how p{margin:.3rem 0}
+.fa{direction:rtl;font-size:1.15rem;line-height:1.9;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem}
+.v{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;margin:.8rem 0}audio{width:100%;margin:.2rem 0 .5rem}
+dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.9rem}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:30rem){dl{grid-template-columns:1fr}dt{margin-top:.35rem}}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:700}.none,.small{color:var(--mut);font-size:.9rem;margin:.2rem 0}.tag{font-size:.85rem;color:var(--mut)}.demo{margin:.3rem 0 .6rem}a{color:inherit}
+</style></head><body><main>
+<p class="small">OSOS, internal page, 2026-12-12. AI draft, not reviewed by a person. No person has listened to any of these samples.</p>
+<h1>Which Farsi voice? Please choose by ear</h1>
+<div class="how"><p><strong>The author, or a native Farsi listener, chooses by listening.</strong> Play each one and ask: does it sound natural, warm and awake? Would someone at home, with no background in the subject, listen to three minutes of it?</p>
+<p>The percentage on each card is <strong>only a floor for clarity</strong>: a speech recogniser listened and we counted the letters it got wrong (CER). It says whether the words can be made out. It cannot hear tone, warmth or boredom, and on a 20 second sample one misheard word moves it by 2 to 3 points. A voice that fails the floor is out; among those that pass, the number does not rank them.</p></div>
+<h2>The text every voice reads</h2>
+<p class="fa" lang="fa">همسایه‌تان می‌گوید: ریحان اگر صبح‌ها آب بخورد، بهتر رشد می‌کند. می‌توانید امتحانش کنید. سه گلدان را صبح‌ها آب بدهید و سه گلدان را عصرها، و بعد از یک ماه قدشان را اندازه بگیرید. اما اگر نتوانید خودِ کار را ببینید چه؟</p>
+<p class="small">The first three sentences of scene 1 and the opening question of scene 2 of <code>osos-pilot-layman-fa.md</code>. All samples are set to the same loudness.</p>
+<h2>Voices we can use today (free, on our own computer)</h2>
+<article class="v"><h3>Ava-82M v0.2 (Kokoro fine-tune), speed 1.0</h3>
+<audio controls preload="none" src="ava82m.mp3"></audio>
+<dl><dt>Runs</dt><dd>on our own computer (local)</dd><dt>Cost</dt><dd>free; 0.33 GB model, runs on the CPU</dd><dt>Licence</dt><dd>Apache-2.0 (weights and code); trained on Mana-TTS, CC0; base Kokoro-82M, Apache-2.0; G2P Homo-GE2PE, MIT</dd>
+<dt>Source</dt><dd><a href="https://huggingface.co/xmanii/Ava-82M">huggingface.co/xmanii/Ava-82M</a></dd>
+<dt>Clarity floor</dt><dd><span class="ok">passes</span>: the recogniser got 4.3% of the letters wrong (CER; the gate is 10%), 19% of the words; 18.5 s long</dd>
+<dt>Note</dt><dd>Same engine family as our English voice. One woman&#x27;s voice (the narrator of the Mana-TTS recordings). The model card calls it a research release with occasional robotic pitch.</dd></dl></article><article class="v"><h3>Ava-82M v0.2, speed 1.1, shorter pauses</h3>
+<audio controls preload="none" src="ava82m-fast.mp3"></audio>
+<dl><dt>Runs</dt><dd>on our own computer (local)</dd><dt>Cost</dt><dd>free; local CPU</dd><dt>Licence</dt><dd>as above</dd>
+<dt>Source</dt><dd><a href="https://huggingface.co/xmanii/Ava-82M">huggingface.co/xmanii/Ava-82M</a></dd>
+<dt>Clarity floor</dt><dd><span class="ok">passes</span>: the recogniser got 3.7% of the letters wrong (CER; the gate is 10%), 17% of the words; 17.7 s long</dd>
+<dt>Note</dt><dd>The same voice, a little faster.</dd></dl></article><article class="v"><h3>Piper ganji_adabi, as in the videos today (pace 0.8, no pauses)</h3>
+<audio controls preload="none" src="piper-ganji_adabi-now.mp3"></audio>
+<dl><dt>Runs</dt><dd>on our own computer (local)</dd><dt>Cost</dt><dd>free; local CPU</dd><dt>Licence</dt><dd>CC0 (voice); Piper code GPL-3.0 (the audio is not covered by it)</dd>
+<dt>Source</dt><dd><a href="https://huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/ganji_adabi/medium">huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/ganji_adabi/medium</a></dd>
+<dt>Clarity floor</dt><dd><span class="ok">passes</span>: the recogniser got 3.1% of the letters wrong (CER; the gate is 10%), 15% of the words; 17.6 s long</dd>
+<dt>Note</dt><dd>The voice the author called sleepy. Here for comparison.</dd></dl></article><article class="v"><h3>Piper ganji_adabi, today&#x27;s settings plus a 0.4 s pause between sentences</h3>
+<audio controls preload="none" src="piper-ganji_adabi-pauses.mp3"></audio>
+<dl><dt>Runs</dt><dd>on our own computer (local)</dd><dt>Cost</dt><dd>free; local CPU</dd><dt>Licence</dt><dd>CC0</dd>
+<dt>Source</dt><dd><a href="https://huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/ganji_adabi/medium">huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/ganji_adabi/medium</a></dd>
+<dt>Clarity floor</dt><dd><span class="ok">passes</span>: the recogniser got 4.3% of the letters wrong (CER; the gate is 10%), 19% of the words; 19.0 s long</dd>
+<dt>Note</dt><dd>Cheapest fix: each sentence is spoken on its own, so each one starts fresh.</dd></dl></article><article class="v"><h3>Piper ganji_adabi, livelier (noise_scale 0.9, noise_w 1.0, pace 0.85, pauses)</h3>
+<audio controls preload="none" src="piper-ganji_adabi-lively.mp3"></audio>
+<dl><dt>Runs</dt><dd>on our own computer (local)</dd><dt>Cost</dt><dd>free; local CPU</dd><dt>Licence</dt><dd>CC0</dd>
+<dt>Source</dt><dd><a href="https://huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/ganji_adabi/medium">huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/ganji_adabi/medium</a></dd>
+<dt>Clarity floor</dt><dd><span class="ok">passes</span>: the recogniser got 4.3% of the letters wrong (CER; the gate is 10%), 13% of the words; 20.2 s long</dd>
+<dt>Note</dt><dd>More variation in melody and rhythm than the default (0.667 and 0.8).</dd></dl></article><article class="v"><h3>Piper ganji_adabi, liveliest (noise_scale 1.1, noise_w 1.1, pace 0.82, pauses)</h3>
+<audio controls preload="none" src="piper-ganji_adabi-livelier.mp3"></audio>
+<dl><dt>Runs</dt><dd>on our own computer (local)</dd><dt>Cost</dt><dd>free; local CPU</dd><dt>Licence</dt><dd>CC0</dd>
+<dt>Source</dt><dd><a href="https://huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/ganji_adabi/medium">huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/ganji_adabi/medium</a></dd>
+<dt>Clarity floor</dt><dd><span class="ok">passes</span>: the recogniser got 4.3% of the letters wrong (CER; the gate is 10%), 17% of the words; 19.8 s long</dd>
+<dt>Note</dt><dd>The most variation that still passed the clarity floor.</dd></dl></article><article class="v"><h3>Piper ganji (the other voice of the same speaker), pace 0.85, pauses</h3>
+<audio controls preload="none" src="piper-ganji-pauses.mp3"></audio>
+<dl><dt>Runs</dt><dd>on our own computer (local)</dd><dt>Cost</dt><dd>free; local CPU</dd><dt>Licence</dt><dd>CC0</dd>
+<dt>Source</dt><dd><a href="https://huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/ganji/medium">huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/ganji/medium</a></dd>
+<dt>Clarity floor</dt><dd><span class="ok">passes</span>: the recogniser got 5.6% of the letters wrong (CER; the gate is 10%), 13% of the words; 18.1 s long</dd>
+<dt>Note</dt><dd>The author said of this one that it can be ok. With noise_scale 0.9 it failed the floor (CER 10.6%), so only the default melody is offered.</dd></dl></article><article class="v"><h3>Piper alifthi, speaker 2, pace 0.9, pauses</h3>
+<audio controls preload="none" src="piper-alifthi2-pauses.mp3"></audio>
+<dl><dt>Runs</dt><dd>on our own computer (local)</dd><dt>Cost</dt><dd>free; local CPU</dd><dt>Licence</dt><dd>CC-BY-4.0, credit Ali Fathi</dd>
+<dt>Source</dt><dd><a href="https://huggingface.co/alifthi/persian-TTS">huggingface.co/alifthi/persian-TTS</a></dd>
+<dt>Clarity floor</dt><dd><span class="ok">passes</span>: the recogniser got 8.7% of the letters wrong (CER; the gate is 10%), 21% of the words; 16.6 s long</dd>
+<dt>Note</dt><dd>With noise_scale 0.9 it failed the floor (CER 24.2%), so only the default melody is offered.</dd></dl></article><article class="v"><h3>tiny-ava v2, voice mana</h3>
+<audio controls preload="none" src="tinyava-mana.mp3"></audio>
+<dl><dt>Runs</dt><dd>on our own computer (local)</dd><dt>Cost</dt><dd>free; 34 MB model, local CPU</dd><dt>Licence</dt><dd>CC-BY-4.0, credit: Powered by tiny-ava (Mehdi Allahyari / OncillaAI); voice trained on Mana-TTS, CC0; G2P persian-g2p-tiny, MIT</dd>
+<dt>Source</dt><dd><a href="https://huggingface.co/mehdi-hf/tiny-ava">huggingface.co/mehdi-hf/tiny-ava</a></dd>
+<dt>Clarity floor</dt><dd><span class="bad">FAILS</span>: the recogniser got 21.7% of the letters wrong (CER; the gate is 10%), 43% of the words; 20.9 s long</dd>
+<dt>Note</dt><dd>Fails the clarity floor here: its text front end repeated half of the third sentence. Listen for the voice only.</dd></dl></article>
+<h2>Voices that need an account or a person (not tested)</h2>
+<p class="small">The author said on 2026-12-12 that paid voices may be tried. Nothing was bought and no account was made for this page. Prices are per minute of narration at about 720 characters a minute (measured on this text). The demo links play the vendor's own examples, not our script.</p>
+<article class="v"><h3>Google Gemini 3.8 Flash TTS (Iranian Persian listed; style can be asked for in words, e.g. warm and lively)</h3><p class="none">No sample of our text: it needs an account. Not tested by us.</p><p class="demo"><a href="https://aistudio.google.com/generate-speech">Open the vendor demo</a> <span class="tag">vendor demo, not our script; needs a Google sign-in; this address was not opened by us</span></p>
+<dl><dt>Runs</dt><dd>in the vendor's cloud; the script text is sent to them (it is public anyway)</dd><dt>Price</dt><dd>USD 9 per million audio tokens until 2026-12-31, then USD 18. The pricing page does not say how many tokens a second of audio is; if it is 25 (not confirmed), about USD 0.014 per minute now and 0.027 from January</dd><dt>Free tier</dt><dd>Free tier listed for this model; on the free tier Google uses the text and audio to improve its products</dd>
+<dt>May we publish?</dt><dd>Google does not claim ownership of generated content (terms effective 2026-03-23). No ban on commercial use found. Use the paid tier to be safe: the terms require paid services for API clients offered to users in the EEA, Switzerland and the UK</dd><dt>To start</dt><dd>A Google account and a key from Google AI Studio; no card for the free tier, a billing account with a card for the paid tier</dd><dt>Source</dt><dd><a href="https://aistudio.google.com/docs/speech-generation">aistudio.google.com/docs/speech-generation</a></dd></dl></article><article class="v"><h3>Microsoft Azure Speech, fa-IR-DilaraNeural (woman) and fa-IR-FaridNeural (man); also fa-IR-Dilara:DragonLatestNeural in preview</h3><p class="none">No sample of our text: it needs an account. Not tested by us.</p><p class="demo"><a href="https://speech.microsoft.com/portal/voicegallery">Open the vendor demo</a> <span class="tag">vendor demo, not our script; Microsoft&#x27;s Voice Gallery; whether it plays without a sign-in was not confirmed</span></p>
+<dl><dt>Runs</dt><dd>in the vendor's cloud; the script text is sent to them (it is public anyway)</dd><dt>Price</dt><dd>USD 15 per million characters (pay as you go, West Europe, from Azure&#x27;s public price list): about USD 0.011 per minute; Neural HD USD 22</dd><dt>Free tier</dt><dd>Free tier F0: 0.5 million characters a month (about 11 hours of narration); new accounts also get USD 200 of credit for 30 days</dd>
+<dt>May we publish?</dt><dd>Publishing is allowed; the Code of Conduct (version 4.0, 2026-05-01) requires saying that the voice is synthetic. Our videos already carry that label</dd><dt>To start</dt><dd>A Microsoft or GitHub account, a phone number and a credit or debit card (not prepaid) for identity; then create a Speech resource in the Azure portal</dd><dt>Source</dt><dd><a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts">learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts</a></dd></dl></article><article class="v"><h3>ElevenLabs, Eleven v3 or v4 (Persian is listed for v3, v4 and v4 Turbo only; not for Multilingual v2 or Flash)</h3><p class="none">No sample of our text: it needs an account. Not tested by us.</p><p class="demo"><a href="https://elevenlabs.io/text-to-speech/persian">Open the vendor demo</a> <span class="tag">vendor demo, not our script; a Play button on ElevenLabs&#x27; Persian page</span></p>
+<dl><dt>Runs</dt><dd>in the vendor's cloud; the script text is sent to them (it is public anyway)</dd><dt>Price</dt><dd>USD 0.08 per 1,000 characters for v3 and v4 (0.04 for v4 Turbo): about USD 0.06 per minute; needs a paid plan, from USD 6 a month (Starter, 30,000 credits)</dd><dt>Free tier</dt><dd>Free plan: 10,000 characters a month on v3 and v4, for non-commercial use only</dd>
+<dt>May we publish?</dt><dd>On a paid plan commercial use is allowed and you keep the rights in the output (Terms, sections 1(c) and 4(c)(ii)). The free plan may not be used for publishing here. The terms do not say what happens to the right after the plan ends</dd><dt>To start</dt><dd>An ElevenLabs account; a card for the paid plan. Pick a stock voice from the library, not a clone of a person</dd><dt>Source</dt><dd><a href="https://elevenlabs.io/docs/overview/models">elevenlabs.io/docs/overview/models</a></dd></dl></article><article class="v"><h3>OpenAI text to speech (tts-1, tts-1-hd, gpt-4o-mini-tts)</h3><p class="none">No sample of our text: it needs an account. Not tested by us.</p><p class="demo"><span class="tag">Not recommended: OpenAI&#x27;s guide says the voices are optimised for English, and that these three models shut down on 2027-01-06</span></p>
+<dl><dt>Runs</dt><dd>in the vendor's cloud; the script text is sent to them (it is public anyway)</dd><dt>Price</dt><dd>tts-1 USD 15 per million characters (about USD 0.011 per minute); tts-1-hd USD 30; gpt-4o-mini-tts USD 12 per million audio tokens</dd><dt>Free tier</dt><dd>None found</dd>
+<dt>May we publish?</dt><dd>The customer owns the output (Services Agreement 4.1); the usage policy requires telling listeners that the voice is AI-generated</dd><dt>To start</dt><dd>An OpenAI API account with prepaid credit (card)</dd><dt>Source</dt><dd><a href="https://developers.openai.com/api/docs/guides/text-to-speech">developers.openai.com/api/docs/guides/text-to-speech</a></dd></dl></article><article class="v"><h3>A person reads it (a volunteer or a paid narrator)</h3><p class="none">No sample of our text: it needs an account of a different kind: a person. Not tested by us.</p><p class="demo"><span class="tag">Usually the most natural result. Each change to the script needs a new recording of that scene</span></p>
+<dl><dt>Runs</dt><dd>a person, at home</dd><dt>Price</dt><dd>Volunteer: free, about one hour of their time for a three-minute script. Paid freelance narrator: prices not checked today; ask for a quote per finished minute</dd><dt>Free tier</dt><dd>-</dd>
+<dt>May we publish?</dt><dd>Get it in writing: the reader releases the recording under the site&#x27;s licence (CC BY 4.0 or CC0) and says whether to be named</dd><dt>To start</dt><dd>Send the script with vowel marks on hard words; ask for one WAV or M4A per scene, recorded on a phone in a quiet room with soft furniture; we trim, level and time the captions to it</dd></dl></article>
+<h2>After listening</h2>
+<p>Tell the coordinator the name on the card. What each choice needs (code change, cost) is in <code>docs/VOICE-FA-2026-12-12.md</code>.</p>
+</main></body></html>
