@@ -16,6 +16,7 @@ E = html.escape
 ROOT = S.ROOT
 
 RELEASE_WORDS = {"private": "Private, never published", "public_totals": "Public totals", "public": "Public"}
+RELATES = {"what": "Answers: what the propaganda was", "shape": "Answers: how it seemed to shape the conversation (a link seen in the data, not a proven cause)"}
 STATE_CLASS = {"thesis": "st-thesis", "same": "st-same", "changed": "st-changed", "recheck": "st-recheck", "withdrawn": "st-withdrawn"}
 
 
@@ -30,8 +31,16 @@ def chip(text, cls=""):
 
 
 def whose_chip(block):
+    """the per-item mark: nothing while the block is an unchecked AI summary (the section says so once, see notice()); a chip when it differs"""
     key, words = S.whose(block)
-    return chip(words, "w-" + key)
+    return "" if key == "unchecked" else chip(words, "w-" + key)
+
+
+def notice(blocks, more=""):
+    """the section notice: the unchecked-AI sentence once, when any block of the section is unchecked, then the section's own words"""
+    if not any(S.whose(b)[0] == "unchecked" for b in blocks):
+        return E(more) if more else None
+    return f"<b>{E(S.AI_UNCHECKED)}.</b> {E(more)}"
 
 
 def version_label(s, vid):
@@ -69,6 +78,8 @@ def head(slug, e, s, ctx):
         meta.append(f'<span>Last change <a href="{E(e["last"]["url"])}">{E(e["last"]["date"])}</a></span>')
     if ctx.get("by"):
         meta.append("<span>" + ctx["by"] + "</span>")
+    if ctx.get("question_was"):
+        out.append(f'<p class="qwas">First wording of the question: \u201c{E(ctx["question_was"])}\u201d (reworded by an AI draft, for the author to check)</p>')
     out.append('<p class="meta">' + " ".join(meta) + "</p>")
     acts = []
     d = {x["id"]: x for x in e["doors"] if x["state"] == "ok"}
@@ -110,6 +121,9 @@ def journey(s):
     body = '<ol class="jny">' + "".join(items) + "</ol>"
     if j.get("sentence"):
         body += f'<p class="jsent">{E(j["sentence"])}</p>'
+    qh = j.get("question_history")
+    if qh:
+        body += f'<p class="jsent">{E(qh["text"])} First wording: \u201c{E(qh["was"])}\u201d</p>'
     return section("journey", "Journey", body)
 
 
@@ -133,15 +147,14 @@ def findings(slug, s, ctx):
         cards.append(
             f'<li class="pcard fnd" id="f-{E(f["id"])}"><h3 class="pc-t fst">{stmt}</h3>'
             f'<p class="fnum">{E(f["numbers"])}{prev}</p>'
+            f'<p class="pc-meta rel">{E(RELATES[f["relates"]])}</p>'
             f'<p class="pc-meta">From the paper, <a href="{E(para_link(s, f["paper"]))}">paragraph {E(f["paper"])} ›</a></p>'
             f'<p class="pc-meta"><b>Method:</b> {E(version_label(s, f["method"]))} · <b>Run:</b> {E(run_label(s, f["run"]))}</p>'
             f'<p class="fchips">{chip(S.STATE_WORDS[key], STATE_CLASS[key])} {whose_chip(f)}</p>'
             + "".join(det) + "</li>")
-    lead = None
-    if any(S.whose(b)[0] == "unchecked" for b in s["findings"]):
-        lead = ("These sentences were written by an AI from the 2023 thesis. The author has not checked them yet, "
-                "and the method is being revised, so they may change.")
-    return section("answer", "The answer so far", '<ul class="fgrid">' + "".join(cards) + "</ul>", lead=E(lead) if lead else None)
+    lead = notice(s["findings"], "These sentences were written by an AI from the 2023 thesis, and the method is being revised, so they may change. "
+                  "Each card says how it relates to the question: what the propaganda was, or how it seemed to shape the conversation.")
+    return section("answer", "The answer so far", '<ul class="fgrid">' + "".join(cards) + "</ul>", lead=lead)
 
 
 # ---- the dataset card (4.4) -----------------------------------------------------------------------------------------------------
@@ -169,10 +182,10 @@ def dataset(s, ctx):
                 body += f' <a href="{E(r["link"]["href"])}">{E(r["link"]["label"])} \u203a</a>'
             chips = " " + whose_chip(ds)
         rows.append(f'<div class="drow"><dt>{E(r["title"])}</dt><dd>{body}{chips}{refs}</dd></div>')
-    lead = ("The dataset is private: no post, no account name and no number about one account is shown here, and nothing from "
-            "the paper's examples of posts. This card is an AI summary of chapter 4 and the release policy.")
+    lead = notice([ds], "The dataset is private: no post, no account name and no number about one account is shown here, and nothing from "
+                   "the paper's examples of posts. This card summarises chapter 4 and the release policy.")
     body = (f'<div class="dtiles">{tiles}</div><ol class="dtl" aria-label="How it was built">{tl}</ol><dl class="drows">{"".join(rows)}</dl>')
-    return section("dataset", "The dataset", body, lead=E(lead))
+    return section("dataset", "The dataset", body, lead=lead)
 
 
 # ---- method: the pipeline (4.5) and runs and what is saved (4.6) ------------------------------------------------------------------
@@ -206,7 +219,7 @@ def pipeline(s, ctx):
             + (f'<ul class="plan">{planned}</ul>' if planned else "")
             + f'<p class="pc-meta"><b>Code:</b> {code}</p><ul class="prod">{prod}</ul></li>')
     return section("method", "Method", f'<p class="mline">{line}</p><ol class="pipe">{"".join(cards)}</ol>',
-                   lead=E("The step names, the grouping into eight steps and which planned change touches which step are a draft by an AI. The author has not checked them."))
+                   lead=notice(m["steps"], "The step names, the grouping into eight steps and which planned change touches which step are a draft by an AI. The quotes are from the method page."))
 
 
 def runs(s, ctx):
@@ -267,10 +280,10 @@ def explained(s, ctx):
         elif used and all(st.get(i, ("",))[0] == "thesis" for i in used):
             extra.append(chip("Made from the 2023 thesis"))
         tiles.append(f'<li class="pcard xt"><h3 class="pc-t"><a href="{E(t["href"])}">{E(t["title"])}</a></h3><p class="pc-meta">{E(t["note"])}</p>'
-                     f'<p class="fchips">{chip(S.AI_UNCHECKED, "w-unchecked")} {"".join(extra)}</p></li>')
+                     f'<p class="fchips">{"".join(extra)}</p></li>')
     if not tiles:
         return ""
-    return section("explained", "The study explained", f'<ul class="fgrid">{"".join(tiles)}</ul>')
+    return section("explained", "The study explained", f'<ul class="fgrid">{"".join(tiles)}</ul>', lead=f"<b>{E(S.AI_UNCHECKED)}.</b> These were made by an AI from the 2023 thesis.")
 
 
 def help_(s, ctx):
@@ -280,7 +293,7 @@ def help_(s, ctx):
         cards.append(f'<li class="pcard hc"><h3 class="pc-t">{E(c["who"])}</h3><p class="pc-one">{E(c["ask"])}</p>'
                      f'<p class="pc-meta sdetail">Where this comes from: {E(c["source"])}</p><p class="pc-meta">{links}</p>'
                      f'<p><a class="sbtn hbtn" href="#saybox" data-kind="{E(c["kind"])}" data-part="help-{E(c["id"])}">Tell the author</a></p></li>')
-    return section("help", "How to help", f'<ul class="fgrid">{"".join(cards)}</ul>')
+    return section("help", "How to help", f'<ul class="fgrid">{"".join(cards)}</ul>', lead=notice([s["help"]], "The asks are taken from the method page, the paper and the two proposals."))
 
 
 def money(s, ctx):

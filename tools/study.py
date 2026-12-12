@@ -324,6 +324,8 @@ def check(s, paras=None):
         e("findings.yml: ids are not unique")
     for f in findings:
         tag = f"findings.yml {f.get('id')}"
+        if f.get("relates") not in ("what", "shape"):
+            e(f"{tag}: relates must be what (what the propaganda was) or shape (how it seemed to shape the conversation)")
         for k in ("id", "statement", "numbers", "paper", "rests_on", "method", "run", "made_by"):
             if not f.get(k):
                 e(f"{tag}: missing {k}")

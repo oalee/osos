@@ -63,6 +63,7 @@ def study_context(slug, e, dist):
     cf = os.path.join(ROOT, "site/projects", slug, "case.yml")
     case = (yaml.safe_load(open(cf, encoding="utf-8")) or {}) if os.path.exists(cf) else {}
     ctx["question"] = case.get("question")
+    ctx["question_was"] = case.get("question_was")
     ctx["line"] = (view_fields().get(slug) or {}).get("lead_line")
     vid = next((p["id"] for p in case.get("parts") or [] if p.get("video")), None)
     if vid:

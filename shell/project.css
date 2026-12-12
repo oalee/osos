@@ -270,3 +270,5 @@ html[dir=rtl] .study .sdet{text-align:start}
 .m3{grid-template-columns:1fr}@media (min-width:600px){.m3{grid-template-columns:repeat(3,1fr)}}
 .thesisnot{margin:0;padding:10px 14px;border:1px solid var(--pc-border);border-radius:12px;background:var(--pc-soft)}
 .srcs{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0}
+.study .qwas{margin:0 0 4px;font-size:.88rem;color:var(--pc-muted)}
+.fnd .rel{font-style:italic}
