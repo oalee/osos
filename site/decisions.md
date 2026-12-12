@@ -1256,7 +1256,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 `osos/I-052` · audience: general · Each person who works on something gets a visible measure of how much they contributed. It belongs with money, credit and deliverables under measurement, the part of open science about showing value in new ways.
 
-- **Idea:** The author: "money credit and deliverable goes measurements, as well as collaboration metric (so each person that collaborates should get like how much they collaborated as a metric)" (the author's instructions of 2026-12-12).
+- **Idea:** The author: money, credit and deliverables belong to measurement, together with a collaboration measure, so that each person who collaborates can see how much they contributed (the author's instructions of 2026-12-12, put into plain English).
 - **Problem addressed:** today credit is a name on a paper; the work behind it, and who did which part, is not visible.
 - **Coordinator's notes:** open questions to settle before building. A single number invites gaming and ranking, and the People design (D-029) rules out rankings and badges; a role-based record of who did what (in the style of the CRediT contributor roles) may serve better than one score. Pen names can be multiplied ([Q-018](#q-018)), so any count needs a way to know two contributors are two people. Saved as an idea; nothing is built.
 - **Depends on:** contributions recorded per person (the contribution trail, D-035 to D-040).
@@ -1272,7 +1272,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 `osos/I-053` · audience: general · Imagine the platform with the scientists of the past already on it: each has a profile with their ideas, linked to the topics in the tree of knowledge that their work built.
 
-- **Idea:** The author: "U can also imagine the platform, as all historical scientists are there and have a profile and their ideas there and u can see in the tree of knoweldge too (save this as idea)" (the author's instructions of 2026-12-12).
+- **Idea:** The author: imagine the platform with all the scientists of history on it, each with a profile and their ideas, which you can also see in the tree of knowledge (the author's instructions of 2026-12-12, put into plain English).
 - **Problem addressed:** knowledge is shown without the people and the history behind it; the tree of science through time ([I-017](#i-017)) needs people in it.
 - **Coordinator's notes:** profiles of historical people would be marked as written by others from sources, not by the person; every claim needs a source. Saved as an idea; nothing is built.
 - **Status history:**
