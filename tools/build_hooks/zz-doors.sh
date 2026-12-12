@@ -8,7 +8,7 @@ python3 "$ROOT/tools/project_pages.py" homes "$DIST"
 python3 "$ROOT/tools/project_pages.py" "$DIST"
 python3 "$ROOT/tools/project_pages.py" index "$DIST"
 mkdir -p "$DIST/en/_app" "$DIST/assets"
-cp "$ROOT/shell/project.css" "$ROOT/shell/project.js" "$ROOT/shell/projects.css" "$ROOT/shell/projects.js" "$DIST/en/_app/"
+cp "$ROOT/shell/project.css" "$ROOT/shell/project.js" "$ROOT/shell/projects.css" "$ROOT/shell/projects.js" "$ROOT/shell/pcards.css" "$DIST/en/_app/"
 for f in osos-doors.js osos-doors.css; do [ -f "$ROOT/assets/$f" ] && cp "$ROOT/assets/$f" "$DIST/assets/$f"; done
 # the project strip and trail (K3): one script on the pages of a project
 python3 "$ROOT/tools/inject_doors.py" "$DIST" --case || echo "inject_doors failed (non-fatal)"

@@ -7,7 +7,7 @@ Usage: landing.py DIST
   - writes the Farsi landing to DIST/fa/index.html; the reader's old Farsi home is kept at DIST/fa/about-osos/index.html;
   - copies shell/landing.css to DIST/en/_app/.
 No text is typed here: labels come from site/landing.yml, the pages from shell/."""
-import html, os, re, shutil, sys
+import html, json, os, re, shutil, sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -65,10 +65,50 @@ def fill(text):
     return MARK.sub(rep, text), used
 
 
+def graph():
+    f = os.path.join(DIST, "api", "graph-views.json")
+    try:
+        return json.load(open(f, encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def vision_and_areas(text):
+    """Blocks 1 and 4 of the landing: the sentence of the objective record (the one `serves` target of the ways, the only `goal`) and
+    the areas of the ideas, each with two idea titles, from the graph of this build. Nothing here names an id or an area: the first
+    record of kind `goal` and every record of kind `area` are read. Without a graph the fallback text in the page stays."""
+    g = graph()
+    if not g:
+        return text
+    nodes = g["nodes"]; by = {n["id"]: n for n in nodes}
+    goal = next((n for n in nodes if n["kind"] == "goal"), None)
+    if goal and goal.get("sentence"):
+        text = re.sub(r"(<!-- landing-vision -->).*?(<!-- /landing-vision -->)", lambda m: m.group(1) + E(goal["sentence"]) + m.group(2), text, flags=re.S)
+    who = next((n for n in nodes if n["kind"] == "person" and n.get("author")), None) or next((n for n in nodes if n["kind"] == "person"), None)
+    track = g.get("track") or []
+    rank = lambda n: -(track.index(n["stage"]) if n.get("stage") in track else -1)
+    tiles = []
+    for a in (n for n in nodes if n["kind"] == "area"):
+        key = a["id"].split("/", 1)[1]
+        ideas = sorted((n for n in nodes if n["kind"] == "idea" and n.get("area") == key), key=lambda n: (rank(n), n["id"]))[:2]
+        if not ideas or not who:
+            continue
+        tiles.append('<li><a href="/explore/#/people/%s/area/%s"><strong>%s</strong>%s</a></li>' % (
+            E(who["id"].split("/", 1)[1]), E(key), E(a["title"]), "".join("<span>%s</span>" % E(i["title"]) for i in ideas)))
+    if tiles and goal:
+        hub = ('<div class="l2-hub"><svg viewBox="0 0 3 3" preserveAspectRatio="none" aria-hidden="true">%s</svg>'
+               '<p class="l2-centre"><a href="/explore/#/r/%s"><strong>%s</strong></a></p><ul class="l2-areas">%s</ul></div>') % (
+            "".join('<line x1="1.5" y1="1.5" x2="%s" y2="%s"/>' % c for c in [(.5, .5), (1.5, .5), (2.5, .5), (.5, 1.5), (2.5, 1.5), (.5, 2.5), (1.5, 2.5), (2.5, 2.5)][:len(tiles)]),
+            E(goal["id"]), E(goal["title"]), "".join(tiles))
+        text = re.sub(r"(<!-- landing-areas -->).*?(<!-- /landing-areas -->)", lambda m: m.group(1) + hub + m.group(2), text, flags=re.S)
+    return text
+
+
 # English: the page was copied from shell/index.html by the build
 en = os.path.join(DIST, "en/index.html")
 if os.path.exists(en):
     new, used = fill(open(en, encoding="utf-8").read())
+    new = vision_and_areas(new)
     open(en, "w", encoding="utf-8").write(new)
     print("landing: en video", used)
 

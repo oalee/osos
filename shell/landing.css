@@ -30,3 +30,61 @@ html[lang=fa] .l2-bar a{margin-right:0;margin-left:6px}
 @media (max-width:760px){html[lang=fa] .l2 .hero h1{line-height:1.5}html[lang=fa] .l2 .idea-p{font-size:16.5px;line-height:1.7}}
 @media (max-width:760px){.l2 .rung1{margin-top:16px}}
 .l2-bar a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Landing v3 (docs/DESIGN-2026-12-12-CONNECTIONS.md part C): the vision first, then why, how, the ideas, join. Each block about one phone screen. */
+.l2v3 .hero{max-width:1120px}
+.l2-block{margin:0 0 28px;scroll-margin-top:68px}
+.l2-block h2{font-size:21px;line-height:1.3;margin:0 0 10px}
+.l2-vision{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:28px;align-items:center}
+.l2v3 .hero h1{font-size:34px;line-height:1.25;margin:0 0 10px;font-weight:700}
+.l2-eyebrow{margin:0 0 6px;color:var(--muted);font-size:15px}
+.l2-links{margin:0;display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.l2-links a{display:inline-flex;align-items:center;min-height:44px}
+.l2-res{margin:0;font-size:14.5px;color:var(--muted)}
+.l2-res a{display:inline;min-height:0}
+.l2v3 .l2-video .lad-video{margin:0;max-width:420px}
+.l2-why{margin:0 0 12px;padding:0;list-style:none;font-size:19px;line-height:1.4}
+.l2-why li{padding:6px 0 6px 14px;border-left:3px solid var(--accent);margin:0 0 6px}
+.l2-block p{margin:0 0 8px}
+.l2-door{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;padding:10px 16px;border:1.5px solid var(--accent);border-radius:10px;background:var(--panel);color:var(--accent);font-weight:600;text-decoration:none}
+.l2-door span{font-weight:400;color:var(--text);font-size:14.5px;margin-top:2px}
+.l2-door:hover,.l2-door:focus-visible{background:var(--accent-bg)}
+.l2-wcase .casebtn{display:block}
+.l2-wcase:empty{display:none}
+.l2-five{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.l2-five li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.l2-five h3{font-size:16px;line-height:1.3;margin:0 0 6px}
+.l2-five p{font-size:14.5px;line-height:1.4;margin:0 0 4px}
+.l2-doors{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.l2-doors .l2-door{display:flex;height:100%;box-sizing:border-box}
+.l2-hub{position:relative}
+.l2-hub svg{display:none}
+.l2-centre{margin:0 0 10px}
+.l2-centre a{display:block;text-align:center;padding:12px;border-radius:12px;background:var(--accent-bg);border:1.5px solid var(--accent);text-decoration:none;color:var(--text)}
+.l2-areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.l2-areas a{display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);text-decoration:none;min-height:44px}
+.l2-areas a:hover,.l2-areas a:focus-visible{border-color:var(--accent);background:var(--accent-bg)}
+.l2-areas strong{color:var(--accent);font-size:15.5px}
+.l2-areas span{font-size:13.5px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:900px){
+  .l2-why-grid,.l2-block:has(.l2-wcase:not(:empty)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:28px;align-items:start}
+  .l2-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:14px 28px;padding:6px 0}
+  .l2-hub svg{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .l2-hub line{stroke:var(--line);stroke-width:2;vector-effect:non-scaling-stroke}
+  .l2-centre{grid-column:2;grid-row:2;margin:0;display:flex;z-index:1;align-self:center}
+  .l2-centre a{width:100%;font-size:17px}
+  .l2-areas{display:contents}
+  .l2-areas li{z-index:1;display:flex}
+  .l2-areas li:nth-child(1){grid-area:1/1}.l2-areas li:nth-child(2){grid-area:1/2}.l2-areas li:nth-child(3){grid-area:1/3}
+  .l2-areas li:nth-child(4){grid-area:2/1}.l2-areas li:nth-child(5){grid-area:2/3}
+  .l2-areas li:nth-child(6){grid-area:3/1}.l2-areas li:nth-child(7){grid-area:3/2}.l2-areas li:nth-child(8){grid-area:3/3}
+  .l2-areas a{width:100%}
+}
+@media (max-width:899px){
+  .l2-vision{grid-template-columns:minmax(0,1fr);gap:12px}
+  .l2v3 .hero h1{font-size:24px}
+  .l2-doors{grid-template-columns:minmax(0,1fr)}
+  .l2-five{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:10px;padding:0 0 8px}
+  .l2-five li{flex:0 0 78%;scroll-snap-align:start}
+  .l2-block{margin-bottom:22px}
+}
