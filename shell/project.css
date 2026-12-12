@@ -212,3 +212,19 @@ body:has(#st-xp:checked) .story .xp{display:block}
 .fnum{margin:0;font-size:.95rem;font-variant-numeric:tabular-nums}
 .fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px!important}
 html[dir=rtl] .study .sdet{text-align:start}
+
+/* dataset card (P8) */
+.dtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.dtiles .ptile b{font-size:1.35rem}
+.dtl{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
+.dtl li{display:flex;flex-direction:column;gap:1px;padding-inline-start:16px;position:relative;border-inline-start:2px solid var(--pc-accent)}
+.dtl .tmark{position:absolute;inset-inline-start:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--pc-accent)}
+.dtl .twhen{font-weight:650;font-size:.9rem}.dtl .ttxt{font-size:.92rem;color:var(--pc-muted)}
+@media (min-width:900px){.dtl{flex-direction:row;gap:0}.dtl li{flex:1;border-inline-start:0;border-top:2px solid var(--pc-accent);padding:14px 10px 0 0}.dtl .tmark{inset-inline-start:0;top:-6px}}
+.drows{margin:0;display:grid;gap:0}
+.drow{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--pc-border)}
+.drow dt{font-weight:650;font-size:.95rem}.drow dd{margin:0;line-height:1.45}
+@media (min-width:900px){.drow{grid-template-columns:220px 1fr;gap:16px}}
+.notset{color:var(--pc-warn);font-style:italic}
+.rref{font-size:.8rem;margin-inline-start:6px}
+.drow .schip{font-size:.72rem;min-height:20px;margin-inline-start:4px}

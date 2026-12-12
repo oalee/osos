@@ -1,0 +1,57 @@
+"""The built project page of a study never shows a post, an account name or a handle (ticket P8): grep of the built HTML.
+Needs a build (./build-sites.sh --only shell); skipped without one."""
+import os, re, sys, unittest
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import study, study_html
+
+ROOT = study.ROOT
+PAGE = os.path.join(os.environ.get("OSOS_DIST") or os.path.join(ROOT, "site/_build/staging/html"), "en/projects/wlf-propaganda/index.html")
+
+
+def body(path):
+    with open(path, encoding="utf-8") as f:
+        t = f.read()
+    m = re.search(r'<main class="ph".*?</main>', t, re.S)
+    t = m.group(0)
+    t = re.sub(r"<(script|style)\b.*?</\1>", "", t, flags=re.S)
+    return t
+
+
+class T(unittest.TestCase):
+    def check_text(self, t):
+        text = re.sub(r"<[^>]+>", " ", t)
+        self.assertNotIn("@", text, "a handle or an address")
+        self.assertIsNone(re.search("[\u0600-\u06ff]", t), "Persian text (a post or a name)")
+        for w in ("screen_name", "user_id", "username:", "handle:", "twitter.com", "x.com/", "/status/"):
+            self.assertNotIn(w, t)
+        self.assertIsNone(re.search(r"wlf-paper-8|Appendix D|appendix-d", t, re.I), "Appendix D is not shown or linked")
+        self.assertIsNone(re.search(r"\bsample\b|\bdownload\b", text, re.I))
+
+    @unittest.skipUnless(os.path.exists(PAGE), "no build")
+    def test_built_page_has_no_post_or_handle(self):
+        t = body(PAGE)
+        self.check_text(t)
+        self.assertIn("Minimum group size: not set yet", t)
+        self.assertIn("not stated yet", t)
+        self.assertIn('href="/en/tree/documenting-sensitive-datasets/"', t)
+
+    def test_section_from_the_data_alone(self):
+        s = study.load("wlf-propaganda")
+        if s is None:
+            self.skipTest("no study folder")
+        t = study_html.dataset(s, {})
+        self.check_text(t)
+        self.assertEqual(t.count('<div class="drow">'), 9)
+        self.assertEqual(t.count('class="ptile"'), 2)
+        s["dataset"]["min_group_size"] = 11   # once the author sets a number the card shows it
+        self.assertIn("Minimum group size: 11", study_html.dataset(s, {}))
+
+    def test_card_blocks_say_whose_words(self):
+        s = study.load("wlf-propaganda")
+        if s is None:
+            self.skipTest("no study folder")
+        self.assertIn("AI summary, the author has not checked it", study_html.dataset(s, {}))
+
+
+if __name__ == "__main__":
+    unittest.main()

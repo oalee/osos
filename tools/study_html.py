@@ -144,6 +144,37 @@ def findings(slug, s, ctx):
     return section("answer", "The answer so far", '<ul class="fgrid">' + "".join(cards) + "</ul>", lead=E(lead) if lead else None)
 
 
+# ---- the dataset card (4.4) -----------------------------------------------------------------------------------------------------
+
+def dataset(s, ctx):
+    ds = s["dataset"]
+    tiles = "".join(f'<div class="ptile"><b>{E(t["round_words"])}</b><span>{E(t["label"])}</span>'
+                    f'<span class="sdetail">exactly {t["exact"]:,}</span></div>' for t in ds["tiles"])
+    tl = "".join(f'<li><span class="tmark" aria-hidden="true"></span><span class="twhen">{E(x["when"])}</span><span class="ttxt">{E(x["text"])}</span></li>'
+                 for x in ds["timeline"])
+    rows = []
+    for r in ds["rows"]:
+        refs = "".join(f' <a class="rref" href="{E(para_link(s, p))}">paragraph {E(p)}</a>' for p in r.get("paper") or [])
+        if r.get("shows"):   # the author has not answered: the words say so, and nothing of ours stands in
+            body = f'<span class="notset">{E(r["shows"])}</span>'
+            chips = ""
+        else:
+            body = E(r["simple"])
+            if r.get("show_min_group"):
+                mg = ds.get("min_group_size")
+                body += f' <span class="notset">Minimum group size: {E(str(mg)) if mg else "not set yet"}.</span>'
+            if r.get("detail"):
+                body += f' <span class="sdetail">{E(r["detail"])}</span>'
+            if r.get("link"):
+                body += f' <a href="{E(r["link"]["href"])}">{E(r["link"]["label"])} \u203a</a>'
+            chips = " " + whose_chip(ds)
+        rows.append(f'<div class="drow"><dt>{E(r["title"])}</dt><dd>{body}{chips}{refs}</dd></div>')
+    lead = ("The dataset is private: no post, no account name and no number about one account is shown here, and nothing from "
+            "the paper's examples of posts. This card is an AI summary of chapter 4 and the release policy.")
+    body = (f'<div class="dtiles">{tiles}</div><ol class="dtl" aria-label="How it was built">{tl}</ol><dl class="drows">{"".join(rows)}</dl>')
+    return section("dataset", "The dataset", body, lead=E(lead))
+
+
 # ---- the page -----------------------------------------------------------------------------------------------------------------
 
 def old_doors(e):
@@ -157,7 +188,7 @@ def old_doors(e):
 
 
 def page(slug, e, all_, dist, s, ctx):
-    secs = [("journey", "Journey", journey(s)), ("answer", "The answer so far", findings(slug, s, ctx))]
+    secs = [("journey", "Journey", journey(s)), ("answer", "The answer so far", findings(slug, s, ctx)), ("dataset", "Dataset", dataset(s, ctx))]
     b = [head(slug, e, s, ctx), nav([(i, t) for i, t, _ in secs])] + [x for _, _, x in secs]
     b.append(old_doors(e))
     b.append(f'<p class="aid2"><a href="/explore/#/map?focus={E(slug)}">See what this is connected to</a></p>')
