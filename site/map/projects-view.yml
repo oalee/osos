@@ -1,0 +1,37 @@
+# Fields of the Projects page (docs/DESIGN-2026-12-12-PROJECTS.md, ticket P1). One entry per project slug.
+# The design puts these on the projects in graph.yml; that file was being edited by another agent when this was built, so they are
+# kept here and can be moved into graph.yml later without a code change except the one loader (tools/project_pages.py view_fields).
+#   family: research | platform           required on every project that is not a part (nested_in); a part takes its parent's
+#   lead: true                            at most one project; its card leads the page and the landing's case card
+#   lead_line, lead_figure, lead_data, lead_open, lead_needs, lead_watch, lead_steps: only on the lead
+# Round numbers only on the lead card (the exact ones are the author's call, ticket P0). Nothing here comes from Appendix D.
+# AI draft; the author has not checked the wording.
+projects:
+  wlf-propaganda:
+    family: research
+    lead: true
+    lead_line: "a thesis becoming a paper"
+    lead_figure:
+      file: user_date_month_year.png
+      alt: "Bar chart of Twitter accounts created per month, 2022 to 2023"
+      caption: "Accounts created per month after 2022."
+      source: "From the paper, chapter 4"
+    lead_data: "About 1 billion posts by about 465,000 accounts, kept private."
+    lead_open: "No post has a human label yet."
+    lead_needs: "people who read Persian to label posts; someone to check the method"
+    lead_watch: {label: "Watch the video", url: "/en/case/wlf-propaganda/#watch"}
+    lead_steps:     # stand-in until study/journey.yml exists (ticket P5): three of the six steps of design 4.2
+      - {t: "Thesis, 2023", state: done}
+      - {t: "Paper in revision", state: now}
+      - {t: "Reviewed by others", state: next}
+  osos: {family: platform}
+  explaining-propaganda: {family: research}
+  collaborative-editor: {family: platform}
+  video-explanations: {family: platform}
+  dev-dashboard: {family: platform}
+  qa: {family: platform}
+  taiwan-digital-democracy: {family: research}
+  localization-farsi: {family: platform}
+  levels-of-depth: {family: platform}
+  human-knowledge-tree: {family: platform}
+  digital-democracy-iran-2023: {family: research}

@@ -117,6 +117,34 @@ def deliverable_ids():
     return out
 
 
+def projects_view(c, g):
+    """the Projects page's own fields (ticket P1): at most one lead, a known family on every project that is not a part, a figure that exists"""
+    f = f"{MAP}/projects-view.yml"
+    if not os.path.exists(os.path.join(ROOT, f)):
+        c.err(f, "missing (family and lead of the Projects page)")
+        return
+    v = (load(f).get("projects") or {})
+    slugs = {p["slug"]: p for p in g.get("projects") or []}
+    for s, d in v.items():
+        if s not in slugs:
+            c.err(f, f"{s!r} is not a project in graph.yml")
+        if d.get("family") not in (None, "research", "platform"):
+            c.err(f, f"{s}: family {d.get('family')!r} is not research or platform")
+    leads = [s for s, d in v.items() if d.get("lead")]
+    if len(leads) > 1:
+        c.err(f, f"more than one lead project: {', '.join(leads)}")
+    for s, p in slugs.items():
+        if not p.get("nested_in") and (v.get(s) or {}).get("family") not in ("research", "platform"):
+            c.err(f, f"{s}: a project that is not a part needs family: research or platform")
+    for s in leads:
+        fig = v[s].get("lead_figure") or {}
+        if fig and not os.path.exists(os.path.join(ROOT, "site/projects", s, "figures", fig.get("file") or "-")):
+            c.err(f, f"{s}: lead_figure file {fig.get('file')!r} is not in site/projects/{s}/figures/")
+        for k in ("lead_line", "lead_data", "lead_open"):
+            if not v[s].get(k):
+                c.err(f, f"{s}: a lead needs {k}")
+
+
 def run(built=None):
     c = Check()
     g = load(f"{MAP}/graph.yml")
@@ -126,6 +154,8 @@ def run(built=None):
     personas = {p["id"] for p in load("site/personas.yml").get("personas") or []}
     delivs = deliverable_ids()
     research = research_index(c)
+
+    projects_view(c, g)
 
     # infrastructures
     I = load(f"{MAP}/infrastructures.yml")

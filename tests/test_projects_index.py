@@ -43,6 +43,20 @@ class T(unittest.TestCase):
         self.assertNotIn('class="pr"><a class="pt" href="/en/projects/p10/"', html)   # a part has no row of its own
         self.assertIn("problem not written yet", html)
 
+    def test_view_fields_one_lead_and_families(self):
+        rows, _, _ = pp.build_rows()
+        self.assertLessEqual(sum(1 for r in rows if r["lead"]), 1)
+        for r in rows:
+            if r["k"] == "project" and not r["p"]:
+                self.assertIn(r["f"], pp.FAMILIES, r["s"])
+            if r["k"] == "project" and r["p"]:
+                self.assertIn(r["f"], (None,) + pp.FAMILIES)
+            if r["k"] == "project":
+                self.assertEqual(set(r["mo"]), {"s", "a", "f"})
+        lead = pp.lead_card(rows)
+        self.assertTrue(lead and lead["title"] and lead["figure"] and lead["data"])
+        self.assertNotIn("1,006", str(lead))   # round numbers only on the lead card
+
     def test_no_hand_typed_instances(self):
         src = open(pp.__file__, encoding="utf-8").read().split("# ---- the finder")[1]
         for bad in ("taiwan", "wlf", "video-explanations", "propaganda"):

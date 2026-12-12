@@ -10,7 +10,7 @@
                                   (run after tools/doors.py; the hook tools/build_hooks/zz-doors.sh does both).
 The home is plain HTML (works without JavaScript): head, the seven doors, connected projects, more, the Say box.
 Stdlib + PyYAML."""
-import glob, html, json, os, sys, yaml
+import glob, html, json, os, re, sys, yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ladder
 import deliverables
@@ -194,6 +194,36 @@ def top_topics(topics):
     return {i: up(i) for i in by}
 
 
+FAMILIES = ("research", "platform")
+
+
+def view_fields():
+    """slug -> the page's own fields (family, lead, lead_*) from site/map/projects-view.yml (ticket P1)"""
+    f = os.path.join(ROOT, "site/map/projects-view.yml")
+    try:
+        return (yaml.safe_load(open(f, encoding="utf-8")) or {}).get("projects") or {}
+    except OSError:
+        return {}
+
+
+def euro_range(texts):
+    """(low, high) of the euro amounts written in proposal cost texts, or None. Estimates as written; never added up."""
+    nums = [int(m.replace(",", "")) for t in texts for m in re.findall(r"\u20ac\s?([\d,]+)", t or "")]
+    return [min(nums), max(nums)] if nums else None
+
+
+def spent_by_project(dist):
+    """slug -> euros spent, the one number of site/finances/tasks.yml (api/finances.json tasks.projects); None = not measured"""
+    out = {}
+    try:
+        fj = json.load(open(os.path.join(dist, "api/finances.json"), encoding="utf-8"))
+        for p in (fj.get("tasks") or {}).get("projects") or []:
+            out[p["project"]] = p.get("total_eur_excl_server")
+    except (OSError, TypeError, ValueError, KeyError):
+        pass
+    return out
+
+
 def build_rows(dist=None):
     g = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8"))
     doors = {}
@@ -205,6 +235,28 @@ def build_rows(dist=None):
     ttitle = {t["id"]: t["title"] for t in g.get("topics") or []}
     ptitle = {}
     rows = []
+    view = view_fields()
+    spent = spent_by_project(dist) if dist else {}
+    props = {q["slug"]: q for q in g.get("proposals") or []}
+    pparent = {p["slug"]: p.get("nested_in") for p in g["projects"]}
+    def proposals_of(slug):
+        out = []
+        for q in props.values():
+            po = q.get("part_of") or ""
+            if po.startswith("proposal/") and po.split("/", 1)[1] in props:
+                po = props[po.split("/", 1)[1]].get("part_of") or ""
+            if po == slug:
+                out.append(q)
+        return out
+    def family_of(slug):
+        seen = set()
+        while slug and slug not in seen:
+            seen.add(slug)
+            f = (view.get(slug) or {}).get("family")
+            if f:
+                return f
+            slug = pparent.get(slug)
+        return None
     def answer_refs(fm):
         out = []
         for key in ("answers", "answers_indirectly"):
@@ -225,6 +277,13 @@ def build_rows(dist=None):
                      "a": deliverables.record_title(first) if first else None, "ar": first, "m": meets, "tp": tp,
                      "n": needs_of(st, items, bool((fm.get("consultation") or {}).get("open"))),
                      "ok": any(i["status"] == "approved" for i in items) or st == "Done",
+                     "f": family_of(slug) if kind == "project" else None, "lead": bool((view.get(slug) or {}).get("lead")) and kind == "project",
+                     "dl": [sum(1 for i in items if i["status"] == "approved"), len(items)],
+                     "mo": ({"s": spent.get(slug), "a": euro_range([q.get("cost") for q in proposals_of(slug)]),
+                             "f": sum(1 for f in fm.get("funding") or [] if (f or {}).get("state") in ("committed", "paid"))}
+                            if kind == "project" else None),
+                     "by": ((doors.get(slug) or {}).get("who") or [{}])[0].get("name"),
+                     "src": next((d.get("url") for d in (doors.get(slug) or {}).get("doors", []) if d["id"] == "code" and d["state"] == "ok"), None),
                      "x": title.lower(), "y": " ".join([g_goal.get(slug, ""), " ".join(ttitle.get(t, t) for t in topics)]).lower()})
     g_goal = {p["slug"]: p.get("goal") or "" for p in g["projects"]}
     for p in g["projects"]:
@@ -244,6 +303,27 @@ def build_rows(dist=None):
     for r in rows:
         r["y"] += " " + " ".join((ptitle.get(m) or "").lower() for m in r["m"])
     return rows, ptitle, ttitle
+
+
+def lead_card(rows, lang="en"):
+    """the one lead project's card fields (design 3.2), also written to api/projects-lead.json for the landing; None when no project leads.
+    The title is the study's question (case.yml, case.fa.yml in Farsi), never the formal title."""
+    r = next((x for x in rows if x["lead"]), None)
+    if not r:
+        return None
+    v = view_fields().get(r["s"]) or {}
+    q = None
+    for fn in ([f"case.{lang}.yml"] if lang != "en" else []) + ["case.yml"]:
+        f = os.path.join(ROOT, "site/projects", r["s"], fn)
+        if os.path.exists(f):
+            q = (yaml.safe_load(open(f, encoding="utf-8")) or {}).get("question")
+            if q:
+                break
+    fig = v.get("lead_figure") or {}
+    return {"slug": r["s"], "url": r["u"], "title": q or r["t"], "line": v.get("lead_line"), "state": r["st"],
+            "figure": ({"url": f"/en/projects/{r['s']}/figures/{fig['file']}", **{k: fig.get(k) for k in ("alt", "caption", "source")}} if fig.get("file") else None),
+            "data": v.get("lead_data"), "open": v.get("lead_open"), "needs": v.get("lead_needs"), "watch": v.get("lead_watch"),
+            "steps": v.get("lead_steps") or [], "by": r["by"], "src": r["src"]}
 
 
 def ways(rows, ptitle, ttitle):
@@ -348,6 +428,7 @@ def index(dist):
     os.makedirs(os.path.join(dist, "api"), exist_ok=True)
     json.dump({"rows": rows, "problems": ptitle, "topics": ttitle, "page": PAGE, "parts": PARTS},
               open(os.path.join(dist, "api/projects-rows.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({"lead": lead_card(rows)}, open(os.path.join(dist, "api/projects-lead.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)   # the landing's case card (ticket P1)
     os.makedirs(os.path.join(dist, "en/projects"), exist_ok=True)
     open(os.path.join(dist, "en/projects/index.html"), "w", encoding="utf-8").write(index_page(rows, pways, tways))
     print("projects page:", len(rows), "rows,", sum(1 for r in rows if not r["p"]), "top level")
