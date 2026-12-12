@@ -17,6 +17,10 @@ POST /say with project "open": writing that is open to everyone, no invite (docs
                          with no account. The answer gives id, pseudonym and pen. kind "undo" (part = message id, same pen) takes it back.
                          Only when site/chipin.yml open_writing says so for this site (--site preview|live); else 403 and nothing is stored.
 GET  /say?mine=PEN       {"ok": true, "open": bool, "waiting": [{id, part, kind, title}]}: what this reader sent that still waits for review.
+                         More kinds (docs/DESIGN-2026-12-12-CONTRIBUTE.md section 9, ticket W1): challenge (source?), edit (field, base, old, new; text = why),
+                         problem (title; part = the record it is about, or "new"), solution (title; part = the problem), reason (side for|against|depends,
+                         source?; part = the solution, idea or proposal), metoo (no words; part = the problem), answer (state, reason; part = a record the
+                         pen owns, target? = the contribution answered), report (code; part = the contribution). Each kind has its own switch.
 Binds to 127.0.0.1 only; the site's Caddy would forward /say here once the author has said yes (not yet).
 
 PRIVACY: messages wait in a private queue file OUTSIDE every Git repository (chmod 600). Nothing is published until the
@@ -24,7 +28,8 @@ author presses Approve in the dashboard. The client address is used only for the
 written to disk and never logged. The honeypot field "website" is hidden from people; a robot that fills it gets a
 normal-looking answer and nothing is stored.
 LIMITS: sixth message in one minute from one address is refused (429); text 2000 characters, name 60; body 8 KB;
-queue 500 messages.
+queue 500 messages; 30 per pen per day and 120 in all per hour (above that only pens with something already published may write: slow
+mode); 500 characters for a reason, 4000 each for the old and new text of an edit. These counters are in memory only (a pen's hash, never an address).
 """
 import argparse, collections, fcntl, hashlib, json, os, re, sys, threading, time
 from datetime import datetime
@@ -33,8 +38,17 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 PENDING = "/home/al/claude/osos-say/pending.jsonl"
 INVITES = None            # private invites file (tools/chipin.py); default: invites.json next to the queue
 REPLY_KINDS = {"wrong", "missing", "agree"}
-OPEN_KINDS = {"comment", "idea", "feature", "topic", "offer"}
-OPEN_TITLED = {"idea", "feature", "topic"}
+OPEN_KINDS = {"comment", "idea", "feature", "topic", "offer", "challenge", "edit", "problem", "solution", "reason", "metoo", "answer", "report"}
+OPEN_TITLED = {"idea", "feature", "topic", "problem", "solution"}
+SIDES = {"for", "against", "depends"}
+ANSWER_STATES = {"merged", "merged-with-changes", "linked", "answered", "not-merged", "not-linked", "declined"}
+ANSWER_NEEDS_REASON = {"not-merged", "not-linked", "declined"}
+REPORT_CODES = {"names-a-person", "could-identify-you", "advertisement", "insult-or-threat", "off-record", "already-said"}
+MAX_REASON, MAX_EDIT = 500, 4000
+MAX_EDIT_BODY = 24576     # an edit carries two texts of up to 4000 characters; every other kind stays within MAX_BODY
+PER_PEN_DAY, PER_HOUR = 30, 120
+CHIPIN = None             # path of the chipin.yml to obey (--chipin); default site/chipin.yml
+CONTRIB = None            # path of the public contributions.yml (--contrib); default site/map/contributions.yml
 OPEN_LINKS = {"answers", "relates-to", "branch", "builds-on"}
 OPEN_PART = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$")
 PEN = re.compile(r"^[A-Za-z0-9_-]{16,80}$")
@@ -49,16 +63,78 @@ SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,59}$")
 PART = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._#:-]{0,59}$")
 HITS = collections.defaultdict(collections.deque)   # address -> times; memory only
 LOCK = threading.Lock()
+PEN_DAY = {}              # (pen hash, day) -> count; memory only
+HOUR = collections.deque()   # times of the messages accepted in the last hour; memory only
+
+
+def pen_day_over(ph, now):
+    day = now.strftime("%Y-%m-%d")
+    with LOCK:
+        for k in [k for k in PEN_DAY if k[1] != day]:
+            PEN_DAY.pop(k, None)
+        return PEN_DAY.get((ph, day), 0) >= PER_PEN_DAY
+
+
+def hour_over():
+    t = time.monotonic()
+    with LOCK:
+        while HOUR and t - HOUR[0] > 3600:
+            HOUR.popleft()
+        return len(HOUR) >= PER_HOUR
+
+
+def count_accepted(ph, now):
+    with LOCK:
+        key = (ph, now.strftime("%Y-%m-%d"))
+        PEN_DAY[key] = PEN_DAY.get(key, 0) + 1
+        HOUR.append(time.monotonic())
+
+
+def open_kinds():
+    """the kinds of writing that are open on this site: the list under open_writing in site/chipin.yml for --site, read at each request
+    (no restart). Written `{preview: [comment, idea], live: []}`; the older `true` means every kind, `false` or a missing line none."""
+    try:
+        txt = open(CHIPIN or os.path.join(ROOT, "site", "chipin.yml"), encoding="utf-8").read()
+    except OSError:
+        return set()
+    m = re.search(r"^open_writing:\s*\{([^}]*)\}", txt, re.M)
+    v = re.search(r"\b%s:\s*(true|false|\[[^\]]*\])" % re.escape(SITE), m.group(1)) if m else None
+    if not v:
+        return set()
+    if v.group(1) == "true":
+        return set(OPEN_KINDS)
+    if v.group(1) == "false":
+        return set()
+    return {k.strip().strip("'\"") for k in v.group(1)[1:-1].split(",")} & OPEN_KINDS
 
 
 def open_on():
-    """is writing open to everyone on this site? Read from site/chipin.yml at each request, so the switch needs no restart."""
+    """is any writing open to everyone on this site?"""
+    return bool(open_kinds())
+
+
+_PUB = {"mtime": None, "names": set(), "owners": {}}
+
+
+def published():
+    """(names that have something published, {record id: its `by`}) from the public contributions.yml; re-read when the file changes"""
+    path = CONTRIB or os.path.join(ROOT, "site", "map", "contributions.yml")
     try:
-        txt = open(os.path.join(ROOT, "site", "chipin.yml"), encoding="utf-8").read()
-    except OSError:
-        return False
-    m = re.search(r"^open_writing:\s*\{([^}]*)\}", txt, re.M)
-    return bool(m and re.search(r"\b%s:\s*true\b" % re.escape(SITE), m.group(1)))
+        mt = os.stat(path).st_mtime
+        if mt != _PUB["mtime"]:
+            import yaml
+            data = yaml.safe_load(open(path, encoding="utf-8")) or {}
+            names, owners = set(), {}
+            for rows in data.values():
+                for r in rows if isinstance(rows, list) else []:
+                    if isinstance(r, dict) and r.get("by"):
+                        names.add(r["by"])
+                        if r.get("id"):
+                            owners[str(r["id"])] = r["by"]
+            _PUB.update(mtime=mt, names=names, owners=owners)
+    except (OSError, ImportError, ValueError):
+        _PUB.update(mtime=None, names=set(), owners={})
+    return _PUB["names"], _PUB["owners"]
 
 
 def pen_name(pen):
@@ -232,8 +308,8 @@ class H(BaseHTTPRequestHandler):
                                                               "question": inv.get("question") or {}, "id": inv.get("id", "")}})
             mm = re.search(r"(?:^|&)mine=([A-Za-z0-9_-]{16,80})(?:&|$)", q)
             if mm and not limited("g" + self.addr(), 60):
-                return self.send(200, {"ok": True, "open": open_on(), "name": pen_name(mm.group(1)), "waiting": waiting_of(token_hash(mm.group(1)))})
-            return self.send(200, {"ok": True, "open": open_on()})
+                return self.send(200, {"ok": True, "open": open_on(), "kinds": sorted(open_kinds()), "name": pen_name(mm.group(1)), "waiting": waiting_of(token_hash(mm.group(1)))})
+            return self.send(200, {"ok": True, "open": open_on(), "kinds": sorted(open_kinds())})
         self.send(404, {"error": "not found"})
 
     def do_POST(self):
@@ -243,7 +319,7 @@ class H(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length") or 0)
         except ValueError:
             n = -1
-        if n < 0 or n > MAX_BODY:
+        if n < 0 or n > MAX_EDIT_BODY:
             return self.send(413, {"error": "That message is too long."})
         try:
             d = json.loads(self.rfile.read(n) or b"{}")
@@ -251,6 +327,8 @@ class H(BaseHTTPRequestHandler):
                 raise ValueError
         except ValueError:
             return self.send(400, {"error": "That could not be read."})
+        if n > MAX_BODY and clean(d.get("kind", ""), 20) != "edit":
+            return self.send(413, {"error": "That message is too long."})
         if limited(self.addr()):
             return self.send(429, {"error": "Too many messages in a minute. Please wait a little and send again."})
         now = datetime.now()
@@ -311,7 +389,8 @@ class H(BaseHTTPRequestHandler):
         self.send(200, {"ok": True, "time": now.strftime("%H:%M"), "id": msg["id"], "pseudonym": msg["pseudonym"]})
 
     def open(self, d, part, kind, now):
-        if not open_on():
+        kinds = open_kinds()
+        if not kinds:
             return self.send(403, {"error": "Writing is not open yet."})
         pen = clean(d.get("pen", ""), 80)
         if not PEN.match(pen):
@@ -320,27 +399,80 @@ class H(BaseHTTPRequestHandler):
         if kind == "undo":
             ok = take_back_open(part, ph)
             return self.send(200 if ok else 404, {"ok": ok})
-        text, title, link = clean(d.get("text", ""), MAX_TEXT), clean(d.get("title", ""), 140), clean(d.get("link", ""), 20)
         if not OPEN_PART.match(part) or ".." in part or kind not in OPEN_KINDS:
             return self.send(400, {"error": "That could not be read."})
+        if kind not in kinds:
+            return self.send(403, {"error": "This kind of writing is not open yet."})
+        text, title, link = clean(d.get("text", ""), MAX_TEXT), clean(d.get("title", ""), 140), clean(d.get("link", ""), 20)
+        name = pen_name(pen)
+        extra = {}
         if kind in OPEN_TITLED and len(title) < 4:
-            return self.send(400, {"error": "Please write the idea in one sentence."})
-        if kind == "comment" and len(text) < 2:
+            return self.send(400, {"error": "Please write it in one sentence."})
+        if kind in ("comment", "challenge", "reason") and len(text) < 2:
             return self.send(400, {"error": "Please write a few words."})
+        if kind == "challenge":
+            text = text[:MAX_TEXT]
+            extra["source"] = clean(d.get("source", ""), 300)
+        elif kind == "reason":
+            text = text[:MAX_REASON]
+            side = clean(d.get("side", ""), 10)
+            if side not in SIDES:
+                return self.send(400, {"error": "Please say whether it is for, against or depends."})
+            extra["side"] = side
+            extra["source"] = clean(d.get("source", ""), 300)
+        elif kind == "edit":
+            old, new = clean(d.get("old", ""), MAX_EDIT), clean(d.get("new", ""), MAX_EDIT)
+            fld, base = clean(d.get("field", ""), 40), clean(d.get("base", ""), 60)
+            if not fld or not re.match(r"^[A-Za-z0-9._#:-]+$", fld) or (base and not re.match(r"^[A-Za-z0-9._-]+$", base)):
+                return self.send(400, {"error": "That could not be read."})
+            if not new or new == old:
+                return self.send(400, {"error": "Please change some words."})
+            text = text[:200]                              # the one line of why
+            extra.update({"field": fld, "base": base, "old": old, "new": new})
+        elif kind == "metoo":
+            text = ""                                      # a me-too carries no words
+            if any(m["part"] == part and m["kind"] == "metoo" for m in waiting_of(ph)):
+                return self.send(200, {"ok": True, "duplicate": True, "pseudonym": name, "pen": pen})
+        elif kind == "answer":
+            state, reason = clean(d.get("state", ""), 30), clean(d.get("reason", ""), MAX_REASON)
+            if state not in ANSWER_STATES or (state in ANSWER_NEEDS_REASON and len(reason) < 2):
+                return self.send(400, {"error": "Please choose an answer and, if it is a no, give the reason."})
+            target = clean(d.get("target", ""), 120)
+            if target and (not OPEN_PART.match(target) or ".." in target):
+                return self.send(400, {"error": "That could not be read."})
+            owner = published()[1].get(part.rsplit("/", 1)[-1])
+            if owner != name:                              # only the pen that owns the record may answer on it
+                return self.send(403, {"error": "Only the person who wrote this record can answer on it."})
+            text = ""
+            extra.update({"state": state, "reason": reason})
+            if target:
+                extra["target"] = target
+        elif kind == "report":
+            code = clean(d.get("code", ""), 30)
+            if code not in REPORT_CODES:
+                return self.send(400, {"error": "Please choose a reason."})
+            text = text[:300]
+            extra["code"] = code
         if len(waiting_of(ph)) >= 20:
             return self.send(429, {"error": "Twenty of your messages are waiting for review. Please wait until some are read."})
+        if pen_day_over(ph, now):
+            return self.send(429, {"error": "You have sent many messages today. Please come back tomorrow."})
+        if kind != "report" and hour_over() and name not in published()[0]:
+            return self.send(429, {"error": "Writing is slowed for an hour. Please keep your draft and try again later."})
         msg = {"id": "o-" + os.urandom(6).hex(), "time": now.strftime("%Y-%m-%d"), "project": "open", "part": part, "kind": kind,
-               "text": text, "name": "", "pseudonym": pen_name(pen), "pen": ph}
+               "text": text, "name": "", "pseudonym": name, "pen": ph}
         if kind in OPEN_TITLED:
             msg["title"] = title
-            msg["link"] = link if link in OPEN_LINKS else "relates-to"
+            msg["link"] = link if link in OPEN_LINKS else ("answers" if kind == "solution" else "relates-to")
         if kind in ("idea", "feature"):       # the area an idea belongs to, and the kind of user a feature is for (ids from site/map/areas.yml and site/personas.yml)
             for f in ("area", "persona"):
                 v = clean(d.get(f, ""), 40)
                 if SLUG.match(v):
                     msg[f] = v
+        msg.update(extra)
         if not store(msg):
             return self.send(503, {"error": "The box is full for now. Please try again later."})
+        count_accepted(ph, now)
         self.send(200, {"ok": True, "id": msg["id"], "pseudonym": msg["pseudonym"], "pen": pen})
 
     def log_message(self, *a):      # no access log: it would hold addresses
@@ -348,13 +480,16 @@ class H(BaseHTTPRequestHandler):
 
 
 def main():
-    global PENDING, INVITES, SITE
+    global PENDING, INVITES, SITE, CHIPIN, CONTRIB
     ap = argparse.ArgumentParser()
     ap.add_argument("--invites", default=None, help="private invites file (default: invites.json next to the queue)")
     ap.add_argument("--port", type=int, default=8140)
     ap.add_argument("--pending", default=PENDING)
     ap.add_argument("--site", default="live", choices=["live", "preview"], help="which switch of site/chipin.yml open_writing to obey")
+    ap.add_argument("--chipin", default=None, help="chipin.yml to obey (default site/chipin.yml; for tests)")
+    ap.add_argument("--contrib", default=None, help="contributions.yml to read published names from (default site/map/contributions.yml; for tests)")
     a = ap.parse_args()
+    CHIPIN, CONTRIB = a.chipin, a.contrib
     PENDING = a.pending
     INVITES = a.invites
     SITE = a.site
