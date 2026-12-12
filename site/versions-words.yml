@@ -36,7 +36,7 @@ page:
     en: "Each main page keeps its own versions: the one that is live, older ones, and experiments. Open one to try it. A bar on every version that is not live says where you are and takes you back. Whole-site versions are listed last."
     fa: "هر صفحهٔ اصلی نسخه‌های خود را دارد: نسخهٔ زنده، نسخه‌های قدیمی‌تر و آزمایش‌ها. یکی را باز کنید تا امتحان کنید. نواری در هر نسخهٔ غیرزنده می‌گوید کجا هستید و شما را برمی‌گرداند. نسخه‌های کل سایت در پایان آمده‌اند."
   steward_line: 
-    en: "Experiments that wait for a decision are decided only by the steward, on his own machine. See what waits and what was decided."
+    en: "Experiments that wait for a decision are decided only by the author, on their own computer. See what waits and what was decided."
     fa: "درباره آزمایش‌های در انتظار تصمیم، فقط مسئول و روی رایانهٔ خودش تصمیم می‌گیرد. ببینید چه چیزی در انتظار است و چه تصمیم‌هایی گرفته شده است."
   dashboard_link: {en: "What waits and what was decided", fa: "چه چیزی در انتظار است و چه تصمیمی گرفته شده"}
   filter: {en: "Show", fa: "نمایش"}
@@ -72,7 +72,7 @@ page:
 dashboard:
   title: {en: "What waits for the steward and what was decided", fa: "چه چیزی در انتظار مسئول است و چه تصمیم‌هایی گرفته شده"}
   first_line:
-    en: "Only the steward decides, on his own machine. This page shows what is waiting and what was decided. Nothing here can be clicked to decide."
+    en: "Only the author decides, on their own computer. This page shows what is waiting and what was decided. Nothing here can be clicked to decide."
     fa: "فقط مسئول تصمیم می‌گیرد، روی رایانهٔ خودش. این صفحه نشان می‌دهد چه چیزی در انتظار است و چه تصمیم‌هایی گرفته شده است. در اینجا هیچ چیزی برای تصمیم‌گیری قابل کلیک نیست."
   read_only: {en: "Read only", fa: "فقط‌خواندنی"}
   note_lang: {en: "Item texts are in English; the words around them are translated.", fa: "متن مورد‌ها به انگلیسی است؛ واژه‌های اطراف آن‌ها ترجمه شده‌اند."}
