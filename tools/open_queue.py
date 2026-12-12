@@ -24,7 +24,7 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from say import server as say     # outcomes file and reason codes: one definition, shared with the service
-APPROVABLE = {"comment", "offer", "idea", "feature", "topic", "proposal", "challenge"}   # the other kinds (challenge, edit, ...) get their approval in ticket W3 and later
+APPROVABLE = {"comment", "offer", "idea", "feature", "topic", "proposal", "challenge", "answer"}   # the other kinds (challenge, edit, ...) get their approval in ticket W3 and later
 OUT = os.path.join(ROOT, "site", "map", "contributions.yml")
 HEAD = ("# Approved writing from readers (tools/open_queue.py approve). Public. `by` is the name generated for the reader; no real name, no address.\n"
         "# Read by tools/ideas.py: a record becomes an idea or feature linked to its parent, a comment is shown under its parent.\n")
@@ -161,6 +161,25 @@ def main(argv):
             say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], "published", ref=m["id"])
             if m["kind"] == "proposal":
                 return approve_proposal(m, rows, write)
+            if m["kind"] == "answer":
+                # the keeper's answer from a pen name that owns the record (the door already refused any other pen): written on the published row it answers
+                state_, reason_ = m.get("state", ""), m.get("reason", "")
+                target = (m.get("target") or "").split("/")[-1]
+                data = yaml.safe_load(open(OUT, encoding="utf-8")) or {}
+                for lst in ("comments", "records"):
+                    for r in data.get(lst) or []:
+                        if str(r.get("id")) == target:
+                            r["answer"] = {"state": state_, "by": m.get("pseudonym", ""), "date": m.get("time", "")[:10], "reason": reason_}
+                            with open(OUT, "w", encoding="utf-8") as f:
+                                f.write(HEAD + yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=160))
+                            write([x for x in rows if x is not m]); print("answered: %s %s (from the pen %s)" % (target, state_, m.get("pseudonym", ""))); return
+                if m.get("target") and not m["target"].startswith("open/"):
+                    # a link that lives in the graph (the author built on a reader's idea through Git): the answer is its own row
+                    data.setdefault("link_answers", []).append({"parent": m["part"], "child": m["target"], "state": state_, "by": m.get("pseudonym", ""), "date": m.get("time", "")[:10], "reason": reason_})
+                    with open(OUT, "w", encoding="utf-8") as f:
+                        f.write(HEAD + yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=160))
+                    write([x for x in rows if x is not m]); print("answered the link %s -> %s: %s" % (m["part"], m["target"], state_)); return
+                sys.exit("no such published contribution to answer: " + (m.get("target") or "(no target)"))
             try:
                 data = yaml.safe_load(open(OUT, encoding="utf-8")) or {}
             except OSError:

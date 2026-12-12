@@ -9,7 +9,7 @@ import { Mark, Path, isHub, isWritten, lensOf, QUIET, Track, loadViews, neighbou
 import type { G, Invite, Nb, N, LensRow } from "./common";
 import { Ladder, RungScreen } from "./Ladder";
 import { GroupScreen } from "./Group";
-import { Add, Me, Talk, YourTurn } from "./Add";
+import { Add, Me, Talk, YourTurn, pen, post, useStatus } from "./Add";
 import { Propose } from "./Propose";
 import { People, Profile } from "./Profile";
 import { Outline } from "./Outline";
@@ -113,10 +113,10 @@ function Missing() {
 
 // the neighbours of a record in three rows (docs/UX-DESIGN.md section 5): Why is what sits on a rung above it, What came of it what sits below, Linked the rest
 const SHOWN = 9;
-function NRow({ g, title, rows, via, here, empty, spine }: { g: G; title: string; rows: (Nb & { n: N; label: string; tone: string })[]; via: string[]; here: string; empty?: ComponentChildren; spine?: "up" | "down" }) {
+function NRow({ g, title, rows, via, here, empty, spine, extra }: { g: G; title: string; rows: (Nb & { n: N; label: string; tone: string })[]; via: string[]; here: string; empty?: ComponentChildren; spine?: "up" | "down"; extra?: ComponentChildren }) {
   const [all, setAll] = useState(false);
   useEffect(() => setAll(false), [here]);
-  if (!rows.length && !empty) return null;
+  if (!rows.length && !empty && !extra) return null;
   const shown = all ? rows : rows.slice(0, SHOWN);
   return (
     <section class={"nrow" + (spine ? " spine-" + spine : "")} style={spine ? { "--tone": "var(--t-" + (rows[0]?.tone ?? "related") + ")" } : undefined} aria-labelledby={"n-" + title.replace(/\W/g, "")}>
@@ -132,6 +132,7 @@ function NRow({ g, title, rows, via, here, empty, spine }: { g: G; title: string
           </a>
         ))}
       </div>
+      {extra}
       {rows.length > SHOWN && !all && <p><button type="button" class="ghost" onClick={() => setAll(true)}>Show more</button></p>}
     </section>
   );
@@ -208,7 +209,9 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
   const mine = rungIndex(g, n.kind);
   const lvl = (x: { n: N }) => (mine < 0 ? -1 : rungIndex(g, x.n.kind));
   const loud = all.filter((x) => !QUIET.has(x.type)), quiet = all.filter((x) => QUIET.has(x.type));
-  const why = loud.filter((x) => lvl(x) >= 0 && lvl(x) < mine), came = loud.filter((x) => lvl(x) > mine);
+  const why = loud.filter((x) => lvl(x) >= 0 && lvl(x) < mine);
+  const waitKey = (x: { n: N; out: boolean; type: string }) => (x.type === "led-to" && x.out ? n.id + "|" + x.n.id : "");
+  const came = loud.filter((x) => lvl(x) > mine && !g.waiting_links?.[waitKey(x)]);          // links that wait for their keeper are drawn below, dashed
   const linked = [...loud.filter((x) => !(lvl(x) >= 0 && lvl(x) !== mine)), ...quiet];
   const who = n.by ? g.by.get(n.by) : null;
   const vision = n.vision ? g.by.get(n.vision) : null;
@@ -255,7 +258,7 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
             <DecidedBy g={g} n={n} via={via} />
             {found && <StoryLines talk={found.talk} around={around} />}
           </div></div>
-          {lens ? <LensRows g={g} n={n} via={via} lens={lens} at="below" spine rows={rowsBelow} /> : <NRow g={g} title="What came of it" spine="up" rows={came} via={via} here={n.id} />}
+          {lens ? <LensRows g={g} n={n} via={via} lens={lens} at="below" spine rows={rowsBelow} /> : <NRow g={g} title="What came of it" spine="up" rows={came} via={via} here={n.id} extra={<WaitingLinks g={g} n={n} via={via} />} />}
           <NRow g={g} title="Linked" rows={lens ? linked.filter((x) => !used.has(x.n.id) && x.type !== "branch" && x.type !== "from-project" && x.n.id !== n.content) : linked} via={via} here={n.id} />
           <Chips g={g} rows={chips} via={via} here={n.id} />
           <ProposalBody g={g} n={n} via={via} />
@@ -263,6 +266,42 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
         {detail}
       </div>
       {wide && came_}
+    </>
+  );
+}
+
+// the links that wait for the keeper of this record (a idea built on it, not yet answered), drawn dashed with their words; the keeper answers here when this browser's pen name is hers;
+// a link answered "Not linked" is folded with its reason and stays on the other record's own page
+function WaitingLinks({ g, n, via }: { g: G; n: N; via: string[] }) {
+  const w = g.wait_words ?? {}, [s, reload] = useStatus();
+  const [no, setNo] = useState<string | null>(null), [why, setWhy] = useState(""), [err, setErr] = useState("");
+  const mine = Object.entries(g.waiting_links ?? {}).filter(([k]) => k.startsWith(n.id + "|"));
+  if (!mine.length) return null;
+  const me = g.by.get(g.by.get(n.id)?.by ?? "")?.title, keeper = !!s?.name && s.name === me;
+  const answer = (child: string, state: string) => post({ project: "open", pen: pen(), part: n.id, kind: "answer", state, reason: why, target: child }).then(({ ok, j }) => { if (ok) { setNo(null); setWhy(""); reload(); setErr("Sent. A person reads it before it shows."); } else setErr(j.error || "That could not be sent."); });
+  const open = mine.filter(([, x]) => x.state === "proposed"), declined = mine.filter(([, x]) => x.state === "not-linked");
+  return (
+    <>
+      {open.map(([k, x]) => { const c = g.by.get(k.split("|")[1])!; return (
+        <div class="pendw">
+          <a class="nd pend" href={toRec(c, via, n.id)}>
+            <span class="rel">{w.link} · {w.by} {g.by.get(x.by)?.title}</span>
+            <span class="ndt"><Mark g={g} kind={c.kind} />{c.title}</span>
+            <span class="ndm small muted">{w.since} {x.since}{x.overdue ? " · " + w.overdue : ""}</span>
+          </a>
+          {keeper && (no === c.id ? (
+            <form class="say" onSubmit={(e) => { e.preventDefault(); answer(c.id, "not-linked"); }}>
+              <label>{w.reason}<input type="text" required maxLength={500} value={why} onInput={(e) => setWhy((e.target as HTMLInputElement).value)} /></label>
+              <p class="acts"><button type="submit" class="btn">{w.send}</button> <button type="button" class="ghost" onClick={() => setNo(null)}>Cancel</button></p>
+            </form>
+          ) : <p class="acts"><button type="button" class="btn alt" onClick={() => answer(c.id, "linked")}>{w.answer_link}</button> <button type="button" class="ghost" onClick={() => setNo(c.id)}>{w.answer_no}</button></p>)}
+        </div>); })}
+      {err && <p class="small" role="status">{err}</p>}
+      {declined.length > 0 && (
+        <details class="declined"><summary>{w.declined_title} ({declined.length})</summary>
+          {declined.map(([k, x]) => <p class="small"><a href={toRec(g.by.get(k.split("|")[1])!, via, n.id)}>{g.by.get(k.split("|")[1])?.title}</a>: <b>{w.declined}</b>, {x.reason}. {w.declined_note}</p>)}
+        </details>
+      )}
     </>
   );
 }

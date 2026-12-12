@@ -95,7 +95,7 @@ class Graph:
             for w in s.get("statuses") or []:
                 self.stage_of_status.setdefault(w, s["id"])
         self.extra_stages = {}
-        self.nodes, self.edges, self.alias, self._later = {}, [], {}, []
+        self.nodes, self.edges, self.alias, self._later, self.waits = {}, [], {}, [], {}
 
     # -- building blocks
     def clean(self, s, n=2, limit=320):
@@ -504,6 +504,7 @@ class Graph:
 
         # approved contributions from readers
         con = load("site/map/contributions.yml")
+        answers_of = {}                           # (parent, child) -> the keeper's answer on that link, from the contributions row or from a link of graph.yml
         for c in con.get("records") or []:
             kind = K.get(c.get("kind"), "idea")
             if kind == "feature":                  # a feature asked for by a reader is an idea on the platform ladder until someone builds it
@@ -526,6 +527,7 @@ class Graph:
                 self._later.append((nid, "part-of", parent))
             elif parent and c.get("link") == "builds-on":
                 self._later.append((parent, "led-to", nid))     # "came from": the new idea sits under the one it builds on
+                answers_of[(parent, nid)] = c.get("answer")
             elif parent:
                 self._later.append((nid, self.rel_of_word.get(c.get("link") or "relates-to", "relates-to"), parent))
         comments = {}
@@ -632,6 +634,39 @@ class Graph:
                         reached.append("checked")
                         words["checked"] = W.get("checked", "").format(done=len(done), total=len(dl))
                 n["path"] = {"reached": reached, "at": reached[-1], "words": {a: b for a, b in words.items() if b}, "drafts": props}
+
+        # a link waits for its keeper until answered (docs/DESIGN-2026-12-12-CONTRIBUTE.md 3.1, 5.2): the rule is by relation, not by person. A `led-to` link between records of two
+        # different people is proposed by the person of the one that came from the other, and the keeper is the person of the record it hangs on. `answer:` on the row (contributions.yml)
+        # or on the link (graph.yml) sets it; Linked makes it solid; Not linked keeps it on the child's own page only, folded on the parent with its reason. After 14 days the steward may answer.
+        for la in con.get("link_answers") or []:
+            answers_of[(la["parent"], la["child"])] = {k_: la.get(k_) for k_ in ("state", "by", "date", "reason")}
+        for l in g.get("links") or []:
+            if l.get("answer") and l["type"] in ("led-to", "led_to"):
+                answers_of[(l["from"], l["to"])] = l["answer"]
+        today = datetime.date.today()
+        waits = {}
+        for a, t, b in self.edges:
+            if t != "led-to" or a not in self.nodes or b not in self.nodes:
+                continue
+            pa, pb = self.nodes[a].get("by"), self.nodes[b].get("by")
+            if not pa or not pb or pa == pb:
+                continue
+            ans = next((v for (x, y), v in answers_of.items() if self.resolve(x) == a and self.resolve(y) == b and v), None) or {}
+            st_ = ans.get("state")
+            if st_ in ("linked", "merged"):
+                continue
+            since = (self.nodes[b].get("history") or [{}])[0].get("date") or ""
+            row = {"by": pb, "keeper": pa, "since": since}
+            if st_ == "not-linked":
+                row.update(state="not-linked", reason=ans.get("reason", ""), date=str(ans.get("date", ""))[:10])
+            else:
+                row["state"] = "proposed"
+                try:
+                    row["overdue"] = (today - datetime.date.fromisoformat(since)).days >= 14
+                except ValueError:
+                    pass
+            waits[a + "|" + b] = row
+        self.waits = waits
 
         # who decides (site/map/places.yml, words in views.yml `decides:`): every decision carries the rule that applied when it was made; every proposal and every idea with a draft says who would decide
         dcfg = self.cfg.get("decides") or {}
@@ -768,7 +803,7 @@ class Graph:
                 "kinds": [{k: v for k, v in x.items() if k != "from"} for x in self.kinds],
                 "relations": [{k: r.get(k) for k in ("type", "out", "in", "tone")} for r in self.rels], "any_link": any_,
                 "stages": stages, "track": self.cfg.get("track") or [], "views": self.cfg.get("views") or [], "home": self.cfg.get("home"),
-                "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "proposal_words": self.cfg.get("proposal_words") or {}, "challenge_words": self.cfg.get("challenge_words") or {}, "turn": self.cfg.get("turn") or {}, "add_choices": self.cfg.get("add_choices") or {}, "decides": {k: v for k, v in (self.cfg.get("decides") or {}).items() if k in ("more", "conflict")}, "propose_form": self.cfg.get("propose_form") or {}, "path": {k: v for k, v in (self.cfg.get("path") or {}).items() if k != "kinds"} | {"kinds": (self.cfg.get("path") or {}).get("kinds") or []}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
+                "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "proposal_words": self.cfg.get("proposal_words") or {}, "waiting_links": self.waits, "wait_words": self.cfg.get("wait_words") or {}, "challenge_words": self.cfg.get("challenge_words") or {}, "turn": self.cfg.get("turn") or {}, "add_choices": self.cfg.get("add_choices") or {}, "decides": {k: v for k, v in (self.cfg.get("decides") or {}).items() if k in ("more", "conflict")}, "propose_form": self.cfg.get("propose_form") or {}, "path": {k: v for k, v in (self.cfg.get("path") or {}).items() if k != "kinds"} | {"kinds": (self.cfg.get("path") or {}).get("kinds") or []}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
                 "group_rule": self.cfg.get("group_rule") or {}, "threads": self.cfg.get("threads") or {}, "ladder": self.cfg.get("ladder") or [], "lenses": self.cfg.get("lenses") or [], "ladder_page": self.cfg.get("ladder_page") or {}, "open_writing": bool(ow.get("live" if self.live else "preview")),
                 "git": self.git(g), "nodes": list(self.nodes.values()), "edges": [list(e) for e in self.edges],
                 "personas": [{k: p.get(k) for k in ("id", "label", "level", "language", "surfaces", "may")} for p in personas]}

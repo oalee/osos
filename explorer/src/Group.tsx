@@ -6,16 +6,21 @@ import { StageParts } from "./Tile";
 
 // The group screen (docs/UX-DESIGN.md section 3): every record of a tile as a card, in thread order. A record that came from, or needs, another
 // sits under it, indented, joined by a line in the link's colour with the link's word on it. One component for a person's group and for a rung of the platform.
-export interface Entry { n: N; depth: number; label?: string; tone?: string }
+export interface Entry { n: N; depth: number; label?: string; tone?: string; pend?: boolean }
 
 // roots are records with no parent inside the group; children sit under their parent to `threads.depth`, then flat; ties by date, then title
 export function threadsOf(g: G, recs: N[]): Entry[][] {
   const inside = new Set(recs.map((r) => r.id)), defs = g.threads?.links ?? [], maxDepth = g.threads?.depth ?? 3;
-  const parent = new Map<string, { id: string; label: string; tone: string }>();
+  const parent = new Map<string, { id: string; label: string; tone: string; pend: boolean }>();
   for (const r of recs) {
     for (const d of defs) {
       const hit = (g.adj.get(r.id) ?? []).find((x) => x.type === d.type && x.out === (d.parent === "to") && x.id !== r.id && inside.has(x.id));
-      if (hit) { parent.set(r.id, { id: hit.id, label: d.label, tone: g.rel.get(d.type)?.tone ?? "related" }); break; }
+      if (hit) {
+        const w = g.waiting_links?.[d.parent === "to" ? r.id + "|" + hit.id : hit.id + "|" + r.id];      // a link nobody has answered is drawn dashed with its word; a declined one is not drawn here
+        if (w?.state === "not-linked") continue;
+        parent.set(r.id, { id: hit.id, label: w ? g.wait_words?.link ?? d.label : d.label, tone: g.rel.get(d.type)?.tone ?? "related", pend: !!w });
+        break;
+      }
     }
   }
   const order = (a: N, b: N) => recDate(a).localeCompare(recDate(b)) || a.title.localeCompare(b.title);
@@ -26,7 +31,7 @@ export function threadsOf(g: G, recs: N[]): Entry[][] {
     if (seen.has(n.id)) return;
     seen.add(n.id);
     const p = parent.get(n.id);
-    acc.push({ n, depth: Math.min(depth, maxDepth - 1), label: depth ? p?.label : undefined, tone: depth ? p?.tone : undefined });
+    acc.push({ n, depth: Math.min(depth, maxDepth - 1), label: depth ? p?.label : undefined, tone: depth ? p?.tone : undefined, pend: depth ? p?.pend : false });
     for (const k of (kids.get(n.id) ?? []).sort(order)) walk(k, depth + 1, acc);
   };
   for (const r of recs.filter((x) => !parent.has(x.id)).sort(order)) { const acc: Entry[] = []; walk(r, 0, acc); out.push(acc); }
@@ -49,12 +54,13 @@ function away(c: Ctx, n: N): { to: string; text: string } | null {
 function Card({ c, e }: { c: Ctx; e: Entry }) {
   const { g } = c, n = e.n, out = away(c, n);
   return (
-    <li class={"tc d" + e.depth + (e.label ? " child tone-" + e.tone : "")} style={e.tone ? { "--tone": "var(--t-" + e.tone + ")" } : undefined}>
+    <li class={"tc d" + e.depth + (e.label ? " child tone-" + e.tone : "") + (e.pend ? " pend" : "")} style={e.tone ? { "--tone": "var(--t-" + e.tone + ")" } : undefined}>
       {e.label && <span class="tlab">{e.label}</span>}
       <a class="card" href={toRec(n, c.via, c.here)}>
         <span class="ctt"><Mark g={g} kind={n.kind} />{n.title}</span>
         {n.stage && <span class="chipw">{g.stage.get(n.stage) ?? n.stage}</span>}
         {c.owner && n.by && n.by !== c.owner && <span class="byname">by {g.by.get(n.by)?.title}</span>}
+        {e.pend && !(c.owner && n.by && n.by !== c.owner) && <span class="byname">{g.wait_words?.by} {g.by.get(n.by ?? "")?.title}</span>}
       </a>
       {c.bare && !(g.adj.get(n.id) ?? []).some((x) => g.by.get(x.id)?.kind === c.bare!.kind) && <span class="bare">{c.bare.text}</span>}
       {out && <a class="away" href={out.to}><span aria-hidden="true">→ </span>{out.text}</a>}

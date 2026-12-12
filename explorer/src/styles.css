@@ -732,3 +732,12 @@ span.otog { cursor: default; }
 
 @media (min-width: 900px) { .ytside { display: block; } .yt .more { display: none; } .ytnote { display: block; } .yt .btn { flex: none; } }
 @media (max-width: 899px) { .sheet { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); } .sheetbox { max-height: calc(100vh - 140px); } }
+
+/* dashed until answered: the word is on the element, the dash is the second signal; contrast of the dash is at least 3:1 on the page in both themes */
+:root { --dash: #5f6778; } :root[data-theme="dark"] { --dash: #98a1b3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --dash: #98a1b3; } }
+.nd.pend, .tc.pend > .card { border: 2px dashed var(--dash); background: transparent; }
+.nd.pend .rel { color: var(--text); font-weight: 650; } .tc.pend .tlab { font-weight: 650; }
+.pendw { margin: 0 0 0.7rem; } .pendw .acts { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.4rem; }
+.declined { margin: 0.6rem 0; } .declined summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--muted); }
+.chal.open { border-inline-style: dashed; border-inline-color: var(--dash); }
