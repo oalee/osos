@@ -23,20 +23,14 @@ video:
     minute: "۱ دقیقه"
     minutes: "{n} دقیقه"
     persian_digits: true
-# The landing's picture of the ideas and the case card in Farsi (AI translation, not checked by a native speaker). The area and idea titles come
-# from the records and are English; the page marks them. `centre` is the word in the middle of the picture.
-areas:
-  fa:
-    centre: "دانش در دسترس"
-    case_caption: "یک پژوهش واقعی، در هفت بخش کوتاه"
-
 # ---------------------------------------------------------------------------------------------------------------------------------
-# Landing V3: three preview variants (docs/DESIGN-2026-12-12-LANDING-V3.md), written by tools/landing_v3.py to /<lang>/landing-a/,
-# -b/ and -c/. They are NOT the home page; the author chooses from them. All their words are here, none in code.
-# The five are the schools of Fecher and Friesike (2014) in the order of the layman video; `see` (transparency) is the word the
-# video uses to tie them together. `scene` is the scene of that video (its captions tell the time). `closed` says how the same
-# step looks when research is done behind closed doors. `alt_open` / `alt_closed` are the text alternatives of the drawings
-# (tools/landing_art.py). AI DRAFT (claude-fable-5-2, 2026-12-12), not reviewed by a person.
+# The home page (Landing V3, docs/DESIGN-2026-12-12-LANDING-V3.md): written by tools/landing_v3.py to /en/ and /fa/. All its words
+# are here, none in code. One picture: "Open science" in the middle, its parts around it. Five parts are the schools of Fecher and
+# Friesike (2014), in the order of the layman video; transparency is the word the video uses for what they share. `name` is the
+# part's name, `sub` the plain words under it. `scene` is the scene of the video (its captions tell the time). `areas` (English
+# block, used for every language) are the idea areas of site/map/areas.yml whose ideas are shown in that part: an area may stand
+# in two parts, an idea is shown once. `ideas` are record ids shown first in that part. `alt_open` / `alt_closed` are the text alternatives of the drawings (tools/landing_art.py;
+# the closed drawings are kept for a later Closed / Open switch). AI DRAFT (claude-fable-5-2, 2026-12-12), not reviewed by a person.
 v3:
   en:
     dir: ltr
@@ -51,26 +45,19 @@ v3:
     expert: "More detail"
     depth_label: "How much detail"
     watch_part: "Watch this part"
-    watch_all: "Watch the video"
-    video_h: "The whole idea in one video"
-    source: "The five are the schools of open science described by Fecher and Friesike (2014), “Open Science: One Term, Five Schools of Thought”."
+    source: "Five of the six parts are the schools of open science described by Fecher and Friesike (2014), “Open Science: One Term, Five Schools of Thought”. Transparency is what the five have in common. The names and the wording here are ours."
     source_href: "https://doi.org/10.1007/978-3-319-00026-8_2"
     source_link: "doi:10.1007/978-3-319-00026-8_2"
-    a_h: "What open science asks for"
-    a_hint: "Choose a part of the picture."
-    b_h: "The same study, done two ways"
-    b_closed: "Closed"
-    b_open: "Open"
-    b_switch: "How the study is done"
-    b_hint_closed: "This is how most research is done today: you get the result, not the work behind it."
-    b_hint_open: "This is what open science asks for, and what OSOS does. Switch to Closed to see how most research is done today."
-    c_h: "The idea in one video, part by part"
-    c_hint: "Choose a part, or just press play."
-    c_parts: "Parts of the video"
-    problem: {label: "The problem", title: "You get the result, not the work", text: "If the data are locked away, nobody can check the claim. If the paper costs money, most people cannot read it. If it is written only for experts, most people cannot follow it. Then you can only trust it, or not."}
+    x_h: "Open science has several parts. OSOS connects them."
+    x_hint: "Choose a part. You will see what open science asks for there, what OSOS does about it, and the ideas in it."
+    x_label: "The parts of open science"
+    hub: "Open science"
+    ideas_h: "Ideas in this part"
+    ideas_all: "All ideas in"
     next_h: "Where next"
     doors:
-      - {title: "Follow one real study", text: "Who was pushing what on Persian Twitter during Woman Life Freedom? Seven short parts.", href: /en/case/wlf-propaganda/}
+      # {question} is the question of the lead project's case file (site/projects/<lead>/case.yml, case.fa.yml), {slug} its folder: read at build
+      - {title: "Follow one real study", text: "{question}", href: "/en/case/{slug}/"}
       - {title: "See the ideas and who has them", text: "Every idea is tied to a person, a problem and a project.", href: "/explore/#/people/@author"}
       - {title: "Add your idea or doubt", text: "Say what is missing or wrong. Sending opens soon.", href: "/explore/#/add"}
     quiet:
@@ -78,14 +65,15 @@ v3:
       - {text: "Method", href: /en/osos-method/}
       - {text: "Source of this page in Git", href: /git/osos/osos/src/branch/main/site/landing.yml}
     honest: 'Built by <a href="/explore/#/people/@author">one researcher</a> with AI. Every page is an AI draft until a person has reviewed it.'
-    preview: "Design preview, not the home page."
     foot_note: "AI drafts, not reviewed by a person"
     schools:
       - key: see
         scene: 9
-        label: "See the work"
+        name: "Transparency"
+        sub: "see the work"
         title: "Transparency: you can see the work"
-        school: "Transparency (what the five have in common)"
+        areas: [platform]
+        school: "Not one of the five schools of the source: it is what the five have in common"
         asks: "One word ties the five together: transparency. You can see the work itself, every change made to it, and who decided what and why."
         here: "Every page links to its source and its history. Decisions are written down in public."
         closed: "You get only the result. You can trust it, or not."
@@ -94,8 +82,10 @@ v3:
         alt_closed: "Drawing: the same building with its wall covered. Only the result comes out, and the person outside has a question."
       - key: read
         scene: 4
-        label: "Read it"
-        title: "Everyone can read it and understand it"
+        name: "Education and access"
+        sub: "read and understand"
+        title: "Education and access: everyone can read it and understand it"
+        areas: [education, design]
         school: "Democratic school: access to knowledge"
         asks: "Knowledge should be open to everyone, not only to people who pay or who studied the subject."
         here: "Everything is free to read, with no account. Every idea starts in the simplest words and goes deeper step by step."
@@ -105,8 +95,10 @@ v3:
         alt_closed: "Drawing: a person stopped at a gate that asks for money. Behind it is one dense, locked page."
       - key: part
         scene: 5
-        label: "Take part"
-        title: "Anyone can take part"
+        name: "Citizen science"
+        sub: "anyone can take part"
+        title: "Citizen science: anyone can take part"
+        areas: [digital-democracy, civic-tech, participation]
         school: "Public school: citizen science"
         asks: "Science should be open to citizens, not only to researchers."
         here: "The open problems and questions are public. Sending your own opens soon."
@@ -116,8 +108,10 @@ v3:
         alt_closed: "Drawing: one researcher alone with a small study. The homes around are not connected to it."
       - key: together
         scene: 6
-        label: "Work together"
-        title: "People do research together"
+        name: "Collaboration"
+        sub: "research done together"
+        title: "Collaboration: people do research together"
+        areas: [participation]
         school: "Pragmatic school: collaboration"
         asks: "Research gets better when people work on it together."
         here: "Authors and reviewers write and comment on the same paper in a shared editor. It is invite only for now."
@@ -127,8 +121,10 @@ v3:
         alt_closed: "Drawing: two people with a wall between them. Each has their own page, with the same mistake on it."
       - key: tools
         scene: 7
-        label: "Shared tools"
-        title: "Open tools that keep every version"
+        name: "Infrastructure"
+        sub: "open, shared tools"
+        title: "Infrastructure: open tools that keep every version"
+        areas: [platform]
         school: "Infrastructure school: open tools and platforms"
         asks: "Research needs open tools that anyone can use and inspect."
         here: "Every project keeps its full history. A paper can be updated, and every earlier version stays."
@@ -138,13 +134,16 @@ v3:
         alt_closed: "Drawing: three houses, each with its own short road that ends at a barrier. A new house cannot reach any of them."
       - key: value
         scene: 8
-        label: "Fair credit"
-        title: "You can see what it achieved and what it cost"
+        name: "Measurement"
+        sub: "fair credit"
+        title: "Measurement: you can see what it achieved and what it cost"
+        areas: [funding]
+        ideas: [osos/I-052]   # the author (2026-12-12): money, credit and deliverables go under measurement, and so does how much each person collaborated
         school: "Measurement school: new ways to show value"
         asks: "There should be new, open ways to show what research is worth."
         here: "Every project lists results that can be checked, and its costs are public."
         closed: "Research is judged by one number: how often other papers mention it."
-        links: [{text: Projects, href: /en/projects/}, {text: Costs, href: /en/finances/}]
+        links: [{text: Projects and their deliverables, href: /en/projects/}, {text: Costs, href: /en/finances/}]
         alt_open: "Drawing: scales. On one pan a card with the number of mentions. On the other pan shared data, a found mistake and a lesson, which weigh more."
         alt_closed: "Drawing: scales with only a card with the number of mentions on one pan. The other pan is empty."
   fa:   # AI translation (claude-fable-5-2), not checked by a native speaker. The five titles, asks and here lines are the ones of shell/index.fa.html.
@@ -161,37 +160,29 @@ v3:
     expert: "با جزئیات"
     depth_label: "چقدر جزئیات"
     watch_part: "همین بخش را ببینید"
-    watch_all: "ویدیو را ببینید"
-    video_h: "همهٔ ایده در یک ویدیو"
-    source: "این پنج خواسته از نوشتهٔ فِچِر و فریزیکه (۲۰۱۴) دربارهٔ پنج مکتب علم باز گرفته شده است."
+    source: "پنج تا از این شش بخش، پنج مکتب علم باز در نوشتهٔ فِچِر و فریزیکه (۲۰۱۴) هستند. شفافیت چیزی است که هر پنج تا در آن مشترک‌اند. نام‌ها و جمله‌بندی از ماست."
     source_href: "https://doi.org/10.1007/978-3-319-00026-8_2"
     source_link: "doi:10.1007/978-3-319-00026-8_2"
-    a_h: "علم باز چه می‌خواهد"
-    a_hint: "یک بخش از تصویر را انتخاب کنید."
-    b_h: "یک تحقیق، به دو شکل"
-    b_closed: "بسته"
-    b_open: "باز"
-    b_switch: "تحقیق چطور انجام می‌شود"
-    b_hint_closed: "بیشترِ تحقیق‌ها امروز این‌طور انجام می‌شوند: فقط نتیجه به دست شما می‌رسد، نه خودِ کار."
-    b_hint_open: "این چیزی است که علم باز می‌خواهد، و OSOS انجام می‌دهد. «بسته» را انتخاب کنید تا ببینید بیشترِ تحقیق‌ها امروز چطور انجام می‌شوند."
-    c_h: "ایده در یک ویدیو، بخش به بخش"
-    c_hint: "یک بخش را انتخاب کنید، یا فقط ویدیو را پخش کنید."
-    c_parts: "بخش‌های ویدیو"
-    problem: {label: "مشکل", title: "فقط نتیجه به دست شما می‌رسد، نه خودِ کار", text: "اگر داده‌ها قفل شده باشند، هیچ‌کس نمی‌تواند ادعا را بسنجد. اگر خواندن مقاله پول بخواهد، بیشتر مردم نمی‌توانند آن را بخوانند. اگر فقط برای متخصص‌ها نوشته شده باشد، بیشتر مردم از آن سر در نمی‌آورند. آن‌وقت فقط می‌توانید به آن اعتماد کنید، یا نکنید."}
+    x_h: "علم باز چند بخش دارد. OSOS آن‌ها را به هم وصل می‌کند."
+    x_hint: "یک بخش را انتخاب کنید تا ببینید علم باز در آن چه می‌خواهد، OSOS برایش چه می‌کند و چه ایده‌هایی در آن هست."
+    x_label: "بخش‌های علم باز"
+    hub: "علم باز"
+    ideas_h: "ایده‌های این بخش (به انگلیسی)"
+    ideas_all: "همهٔ ایده‌ها در"
     next_h: "بعد کجا بروم"
     doors:
-      - {title: "یک تحقیق واقعی را دنبال کنید", text: "در روزهای «زن، زندگی، آزادی» چه کسی در توییتر فارسی چه چیزی را پیش می‌برد؟ در هفت بخش کوتاه.", href: /fa/case/wlf-propaganda/}
+      - {title: "یک تحقیق واقعی را دنبال کنید", text: "{question}", href: "/fa/case/{slug}/"}
       - {title: "ایده‌ها و صاحبانشان را ببینید", text: "هر ایده به یک آدم، یک مسئله و یک پروژه وصل است. (به انگلیسی)", href: "/explore/#/people/@author"}
       - {title: "ایده یا تردید خودتان را بگویید", text: "بگویید چه چیزی کم است یا اشتباه است. فرستادن به‌زودی ممکن می‌شود.", href: "/explore/#/add"}
     quiet:
       - {text: "متن این صفحه در گیت", href: /git/osos/osos/src/branch/main/site/landing.yml}
     honest: 'این سایت را <a href="/explore/#/people/@author">یک محقق</a> با کمک هوش مصنوعی می‌سازد. هر صفحه، تا وقتی آدمی آن را بازبینی نکرده، پیش‌نویسِ هوش مصنوعی است.'
-    preview: "پیش‌نمایش طراحی است، نه صفحهٔ اصلی."
     foot_note: "AI translation, not checked by a native speaker"
     schools:
       - key: see
         scene: 9
-        label: "دیدنِ کار"
+        name: "شفافیت"
+        sub: "خودِ کار را ببینید"
         title: "شفافیت: خودِ کار را می‌بینید"
         school: "شفافیت (چیزی که هر پنج تا در آن مشترک‌اند)"
         asks: "یک کلمه همهٔ این‌ها را به هم وصل می‌کند: شفافیت. خودِ کار را می‌بینید، هر تغییری را که در آن داده شده، و این‌که چه کسی چه تصمیمی گرفته و چرا."
@@ -202,8 +193,9 @@ v3:
         alt_closed: "نقاشی: همان ساختمان با دیوار پوشیده. فقط نتیجه بیرون می‌آید و آدمِ بیرون سؤال دارد."
       - key: read
         scene: 4
-        label: "خواندن"
-        title: "همه بتوانند بخوانند و بفهمند"
+        name: "آموزش و دسترسی"
+        sub: "بخوانید و بفهمید"
+        title: "آموزش و دسترسی: همه بتوانند بخوانند و بفهمند"
         school: "مکتب دموکراتیک: دسترسی به دانش"
         asks: "دانش برای همه باشد، نه فقط برای کسانی که پول می‌دهند یا آن رشته را خوانده‌اند."
         here: "خواندن همه‌چیز رایگان است و ثبت‌نام نمی‌خواهد. هر موضوع اول با ساده‌ترین کلمه‌ها توضیح داده می‌شود و بعد قدم‌به‌قدم کامل‌تر می‌شود."
@@ -213,8 +205,9 @@ v3:
         alt_closed: "نقاشی: آدمی پشت دروازه‌ای که پول می‌خواهد مانده است. پشت دروازه یک صفحهٔ فشرده و قفل‌شده است."
       - key: part
         scene: 5
-        label: "شریک شدن"
-        title: "هر کسی بتواند شریک شود"
+        name: "علم شهروندی"
+        sub: "همه شریک شوند"
+        title: "علم شهروندی: هر کسی بتواند شریک شود"
         school: "مکتب عمومی: علم شهروندی"
         asks: "علم فقط مال دانشمندان نیست. مردم هم باید بتوانند در آن شریک شوند."
         here: "مسئله‌ها و پرسش‌های باز را همه می‌توانند ببینند. فرستادن پرسشِ خودتان به‌زودی ممکن می‌شود."
@@ -224,8 +217,9 @@ v3:
         alt_closed: "نقاشی: یک محقق تنها با یک تحقیق کوچک. خانه‌های اطراف به آن وصل نیستند."
       - key: together
         scene: 6
-        label: "با هم"
-        title: "آدم‌ها با هم تحقیق کنند"
+        name: "همکاری"
+        sub: "تحقیق با هم"
+        title: "همکاری: آدم‌ها با هم تحقیق کنند"
         school: "مکتب عمل‌گرا: همکاری"
         asks: "تحقیق وقتی بهتر می‌شود که آدم‌ها با هم روی آن کار کنند."
         here: "نویسنده‌ها و کسانی که کار را بررسی می‌کنند روی یک متن مشترک می‌نویسند و نظر می‌دهند. این بخش فعلاً فقط با دعوت باز است."
@@ -235,8 +229,9 @@ v3:
         alt_closed: "نقاشی: دو نفر که دیواری بینشان است. هر کدام صفحهٔ خودش را دارد و روی هر دو همان اشتباه هست."
       - key: tools
         scene: 7
-        label: "ابزار مشترک"
-        title: "ابزارهای باز که همهٔ نسخه‌ها را نگه می‌دارند"
+        name: "زیرساخت"
+        sub: "ابزار باز و مشترک"
+        title: "زیرساخت: ابزارهای باز که همهٔ نسخه‌ها را نگه می‌دارند"
         school: "مکتب زیرساخت: ابزارها و سکوهای باز"
         asks: "تحقیق ابزارهای باز لازم دارد: ابزارهایی که هر کسی بتواند از آن‌ها استفاده کند و درونشان را ببیند."
         here: "هر پروژه همهٔ تاریخچه‌اش را نگه می‌دارد. یک مقاله می‌تواند عوض شود و نسخه‌های قبلی‌اش سر جایشان می‌مانند."
@@ -246,8 +241,9 @@ v3:
         alt_closed: "نقاشی: سه خانه که هر کدام جادهٔ کوتاه خودش را دارد و به مانع می‌رسد. خانهٔ تازه به هیچ‌کدام راه ندارد."
       - key: value
         scene: 8
-        label: "ارزش منصفانه"
-        title: "ببینید چه به دست آمد و چقدر خرج شد"
+        name: "سنجش"
+        sub: "ارزش منصفانه"
+        title: "سنجش: ببینید چه به دست آمد و چقدر خرج شد"
         school: "مکتب سنجش: راه‌های تازه برای نشان دادن ارزش"
         asks: "راه‌های تازه و باز لازم است تا ارزش یک تحقیق دیده شود."
         here: "هر پروژه نتیجه‌هایی را فهرست می‌کند که می‌شود آن‌ها را سنجید، و هزینه‌هایش هم عمومی است."

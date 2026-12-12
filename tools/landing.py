@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""The landing in two languages (docs/PLAN-2026-12-11-LANDING-V2.md).
+"""The home page in two languages (docs/DESIGN-2026-12-12-LANDING-V3.md; the video rule is from docs/PLAN-2026-12-11-LANDING-V2.md).
 Usage: landing.py DIST
-  - fills <!-- landing-video LANG -->…<!-- /landing-video --> in DIST/en/index.html (from shell/index.html) and in the Farsi
-    landing (shell/index.fa.html) with the first video of site/landing.yml that is allowed on the site (video/publish.txt) and
-    is in this build (variants/video/); when there is none, with one 'not ready yet' line (never an empty player);
-  - writes the Farsi landing to DIST/fa/index.html; the reader's old Farsi home is kept at DIST/fa/about-osos/index.html;
-  - copies shell/landing.css to DIST/en/_app/.
-No text is typed here: labels come from site/landing.yml, the pages from shell/."""
+  - writes DIST/en/index.html and DIST/fa/index.html with tools/landing_v3.py (words: site/landing.yml; drawings: tools/landing_art.py);
+    the reader's old Farsi home is kept at DIST/fa/about-osos/index.html;
+  - the video of a language is the first video of site/landing.yml that is allowed on the site (video/publish.txt) and is in this
+    build (variants/video/); when there is none, one 'not ready yet' line stands in its place (never an empty player);
+  - copies the landing's styles to DIST/en/_app/.
+No text is typed here: labels come from site/landing.yml."""
 import html, json, os, re, shutil, sys
 import yaml
 
@@ -65,90 +65,24 @@ def fill(text):
     return MARK.sub(rep, text), used
 
 
-def graph():
-    f = os.path.join(DIST, "api", "graph-views.json")
-    try:
-        return json.load(open(f, encoding="utf-8"))
-    except Exception:
-        return None
-
-
-def vision_and_areas(text, lang="en"):
-    """Blocks 1 and 4 of the landing: the sentence of the objective record (the one `serves` target of the ways, the only `goal`) and
-    the areas of the ideas, each with two idea titles, from the graph of this build. Nothing here names an id or an area: the first
-    record of kind `goal` and every record of kind `area` are read. Without a graph the fallback text in the page stays."""
-    g = graph()
-    if not g:
-        return text
-    nodes = g["nodes"]; by = {n["id"]: n for n in nodes}
-    goal = next((n for n in nodes if n["kind"] == "goal"), None)
-    fa = lang == "fa"   # the records are English only: the Farsi page keeps its own (AI-translated) vision sentence, and the titles it
-    # draws from the records are marked English (lang="en") so no English sentence passes for Farsi
-    L = (lambda t: '<span lang="en" dir="ltr">%s</span>' % E(t)) if fa else E
-    c = CFG.get("areas", {}).get(lang, {})
-    if goal and goal.get("sentence") and not fa:
-        text = re.sub(r"(<!-- landing-vision -->).*?(<!-- /landing-vision -->)", lambda m: m.group(1) + E(goal["sentence"]) + m.group(2), text, flags=re.S)
-    who = next((n for n in nodes if n["kind"] == "person" and n.get("author")), None) or next((n for n in nodes if n["kind"] == "person"), None)
-    track = g.get("track") or []
-    rank = lambda n: -(track.index(n["stage"]) if n.get("stage") in track else -1)
-    tiles = []
-    for a in (n for n in nodes if n["kind"] == "area"):
-        key = a["id"].split("/", 1)[1]
-        ideas = sorted((n for n in nodes if n["kind"] == "idea" and n.get("area") == key), key=lambda n: (rank(n), n["id"]))[:2]
-        if not ideas or not who:
-            continue
-        tiles.append('<li><a href="/explore/#/people/%s/area/%s"><strong>%s</strong>%s</a></li>' % (
-            E(who["id"].split("/", 1)[1]), E(key), L(a["title"]), "".join("<span>%s</span>" % L(i["title"]) for i in ideas)))
-    if tiles and goal:
-        hub = ('<div class="l2-hub"><svg viewBox="0 0 3 3" preserveAspectRatio="none" aria-hidden="true">%s</svg>'
-               '<p class="l2-centre"><a href="/explore/#/r/%s"><strong>%s</strong></a></p><ul class="l2-areas">%s</ul></div>') % (
-            "".join('<line x1="1.5" y1="1.5" x2="%s" y2="%s"/>' % c for c in [(.5, .5), (1.5, .5), (2.5, .5), (.5, 1.5), (2.5, 1.5), (.5, 2.5), (1.5, 2.5), (2.5, 2.5)][:len(tiles)]),
-            E(goal["id"]), E(c.get("centre") or goal["title"]) if fa else E(goal["title"]), "".join(tiles))
-        text = re.sub(r"(<!-- landing-areas -->).*?(<!-- /landing-areas -->)", lambda m: m.group(1) + hub + m.group(2), text, flags=re.S)
-    return text
-
-
-def case_card(text, lang):
-    """the Why block's case card in Farsi: the study's question from its Farsi case file (site/projects/<lead>/case.<lang>.yml), the lead project
-    from api/projects-lead.json; the card is left empty (and hidden by CSS) when either is missing"""
-    try:
-        slug = json.load(open(os.path.join(DIST, "api", "projects-lead.json"), encoding="utf-8"))["lead"]["slug"]
-        q = (yaml.safe_load(open(os.path.join(ROOT, "site/projects", slug, "case.%s.yml" % lang), encoding="utf-8")) or {}).get("question")
-    except (OSError, KeyError, TypeError):
-        return text
-    if not q:
-        return text
-    card = '<a class="casebtn" href="/%s/case/%s/"><strong>%s</strong><span>%s</span></a>' % (lang, E(slug), E(q), E(CFG["areas"][lang]["case_caption"]))
-    return re.sub(r"(<!-- landing-case -->).*?(<!-- /landing-case -->)", lambda m: m.group(1) + card + m.group(2), text, flags=re.S)
-
-
-# English: the page was copied from shell/index.html by the build
-en = os.path.join(DIST, "en/index.html")
-if os.path.exists(en):
-    new, used = fill(open(en, encoding="utf-8").read())
-    new = vision_and_areas(new)
-    open(en, "w", encoding="utf-8").write(new)
-    print("landing: en video", used)
-
-# Farsi: the mirror; the reader's old home moves aside once per base build
+# The home page of every language is written by tools/landing_v3.py from site/landing.yml (docs/DESIGN-2026-12-12-LANDING-V3.md).
+# The reader's old Farsi home moves aside once per base build. If the generator fails, the copies in shell/ (index.html,
+# index.fa.html) are used with their video filled, so the site never loses its home page.
 fa_dir = os.path.join(DIST, "fa"); fa = os.path.join(fa_dir, "index.html")
-if os.path.isdir(fa_dir):
-    if os.path.exists(fa) and 'data-landing="2"' not in open(fa, encoding="utf-8", errors="replace").read():
-        os.makedirs(os.path.join(fa_dir, "about-osos"), exist_ok=True)
-        shutil.move(fa, os.path.join(fa_dir, "about-osos", "index.html"))
-    new, used = fill(open(os.path.join(ROOT, "shell/index.fa.html"), encoding="utf-8").read())
-    new = case_card(vision_and_areas(new, "fa"), "fa")
-    open(fa, "w", encoding="utf-8").write(new)
-    print("landing: fa video", used)
-
+if os.path.isdir(fa_dir) and os.path.exists(fa) and "data-landing=" not in open(fa, encoding="utf-8", errors="replace").read():
+    os.makedirs(os.path.join(fa_dir, "about-osos"), exist_ok=True)
+    shutil.move(fa, os.path.join(fa_dir, "about-osos", "index.html"))
 os.makedirs(os.path.join(DIST, "en/_app"), exist_ok=True)
 shutil.copy(os.path.join(ROOT, "shell/landing.css"), os.path.join(DIST, "en/_app/landing.css"))
-
-# Landing V3 preview variants (/en/landing-a/ … /fa/landing-c/; docs/DESIGN-2026-12-12-LANDING-V3.md). Not the home page. A fault here
-# never fails the build of the real landing: it is reported and the variants are left out.
 try:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import landing_v3
-    print("landing v3 previews:", " ".join(landing_v3.build(ROOT, DIST, CFG, block, VID)))
+    print("landing:", " ".join(landing_v3.build(ROOT, DIST, CFG, block, VID)))
 except Exception as e:   # noqa: BLE001
-    print("landing v3 previews NOT built:", repr(e))
+    print("landing: generator failed (%r); using the copies in shell/" % (e,))
+    for lang, name in (("en", "index.html"), ("fa", "index.fa.html")):
+        if os.path.isdir(os.path.join(DIST, lang)):
+            new, used = fill(open(os.path.join(ROOT, "shell", name), encoding="utf-8").read())
+            open(os.path.join(DIST, lang, "index.html"), "w", encoding="utf-8").write(new)
+    for f in ("landing-v3.css", "landing-v3.js"):
+        shutil.copy(os.path.join(ROOT, "shell", f), os.path.join(DIST, "en/_app", f))

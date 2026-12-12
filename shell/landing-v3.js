@@ -1,10 +1,9 @@
-/* Landing V3 preview variants (tools/landing_v3.py, docs/DESIGN-2026-12-12-LANDING-V3.md).
+/* The home page, Landing V3 (tools/landing_v3.py, docs/DESIGN-2026-12-12-LANDING-V3.md).
    - the video: one play button, captions stay on, no autoplay
-   - tab lists (the picture of variant A, the parts of variant C): WAI-ARIA tabs with automatic activation; arrow keys follow the
-     reading direction; without this script every panel is shown
-   - "Watch this part": the page's video jumps to that scene and plays
-   - variant C: while the video plays, the part that is on screen is the chosen one
-   The Closed / Open switch of variant B and "More detail" are CSS only (radio, checkbox). */
+   - the picture of open science: a tab list (WAI-ARIA tabs, automatic activation); arrow keys follow the reading direction;
+     without this script every panel is shown
+   - "Watch this part": the video jumps to that scene and plays
+   "More detail" is CSS only (a checkbox). */
 (function () {
   function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function init() {
@@ -17,24 +16,27 @@
       else video.addEventListener('loadedmetadata', function () { video.currentTime = t; }, { once: true });
     }
     if (playBtn) playBtn.onclick = start;
-    if (video) video.addEventListener('error', function () { var b = video.closest('.v3-video'); if (b) b.hidden = true; all('.v3-watch,.v3-go').forEach(function (w) { w.hidden = true; }); }, true);
+    if (video) video.addEventListener('error', function () { var b = video.closest('.v3-video'); if (b) b.hidden = true; all('.v3-watch').forEach(function (w) { w.hidden = true; }); }, true);
 
     all('[role=tablist]').forEach(function (list) {
       var tabs = all('[role=tab]', list);
       function select(tab, focus) {
+        var shown = null;
         tabs.forEach(function (t) {
           var on = t === tab, p = document.getElementById(t.getAttribute('aria-controls'));
-          t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (p) p.hidden = !on;
+          t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (p) { p.hidden = !on; if (on) shown = p; }
         });
         if (focus) tab.focus();
-        if (list.scrollWidth > list.clientWidth && tab.scrollIntoView) tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        return shown;
       }
-      list._select = select;
       tabs.forEach(function (tab, i) {
         tab.addEventListener('click', function () {
-          select(tab, false);
-          // variant C: choosing a part moves the video to it (it plays only when it was already playing, or on "Watch this part")
-          if (tab.hasAttribute('data-t') && video && (video.readyState >= 1)) video.currentTime = parseFloat(tab.getAttribute('data-t'));
+          var p = select(tab, false);
+          // on a phone the answer is under the picture: bring its beginning into view, the picture stays above it
+          if (p && p.getBoundingClientRect().top > window.innerHeight - 220) {
+            var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollBy({ top: p.getBoundingClientRect().top - (window.innerHeight - 360), behavior: calm ? 'auto' : 'smooth' });
+          }
         });
         tab.addEventListener('keydown', function (e) {
           var k = e.key, n = null, fwd = rtl ? 'ArrowLeft' : 'ArrowRight', back = rtl ? 'ArrowRight' : 'ArrowLeft';
@@ -56,21 +58,6 @@
         if (r.top < 60 || r.bottom > window.innerHeight) video.scrollIntoView({ block: 'center' });
       });
     });
-
-    var parts = all('.cs-tab[data-t]');
-    if (video && parts.length) {
-      var list = parts[0].parentNode;
-      video.addEventListener('timeupdate', function () {
-        if (video.paused) return;
-        var t = video.currentTime;
-        for (var i = 0; i < parts.length; i++) {
-          if (t >= parseFloat(parts[i].getAttribute('data-t')) && t < parseFloat(parts[i].getAttribute('data-end'))) {
-            if (parts[i].getAttribute('aria-selected') !== 'true') list._select(parts[i], false);
-            return;
-          }
-        }
-      });
-    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
