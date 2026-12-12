@@ -276,6 +276,7 @@ class Graph:
 
         # records and explorations
         default_by = set(self.cfg.get("default_by_author") or [])
+        kept_kinds = set((self.cfg.get("person_line") or {}).get("kept_kinds") or [])
         for k, r in m.recs.items():
             if r["scope"] == "osos" and r["id"] in hide:
                 continue
@@ -291,12 +292,14 @@ class Graph:
                     if t:
                         why.append(t); break
             raised = " ".join(sec["fields"].get(x, "") for x in ("Raised by", "Idea", "Problem addressed", "Decided by")) + " ".join(t for _, t in hist.get(r["id"], []) if osos)
-            by = self.alias.get("person/" + str(r.get("raised_by")), None) if r.get("raised_by") else (author_id if (r["kind"] in default_by or re.search(r"\bthe author\b", raised, re.I)) else None)
+            said = bool(r.get("raised_by")) or bool(re.search(r"\bthe author\b", raised, re.I))
+            by = self.alias.get("person/" + str(r.get("raised_by")), None) if r.get("raised_by") else (author_id if (r["kind"] in default_by or kind in default_by or said) else None)
+            kept = bool(by) and not said and kind in kept_kinds      # the record does not say who raised it: the person keeps it, and the page says "kept by"
             hs = [{"date": d, "text": self.clean(t, 1, 160)} for d, t in (hist.get(r["id"], []) if osos else [])]
             if r["kind"] == "exploration" and r.get("started"):
                 hs = [{"date": str(r["started"])[:10], "text": "Started"}] + ([{"date": str(r["decided"])[:10], "text": str(r.get("outcome", "")).capitalize()}] if r.get("decided") else [])
             n = self.add(k, kind, o.get("title") or r["title"], o.get("sentence") or self.clean(sec["sentence"], 1, 400), stage=self.stage(status),
-                         area=area_for(m.about.get(k, []), o.get("area")), by=by, why=why, history=[h for h in hs if h["text"]][:8],
+                         area=area_for(m.about.get(k, []), o.get("area")), by=by, by_how="kept" if kept else None, why=why, history=[h for h in hs if h["text"]][:8],
                          file=("site/explorations.md" if r["kind"] == "exploration" else "site/decisions.md") if osos else None, audience=r.get("audience"), replies=len(field.replies_for(field.slug_of(r["scope"], r["id"]))) or None,
                          url="/en/record/%s/" % field.slug_of(r["scope"], r["id"]) if os.path.isdir(os.path.join(ROOT, "site/_build/staging/html/en/record", field.slug_of(r["scope"], r["id"]))) else None)
             if by:
@@ -313,7 +316,12 @@ class Graph:
                 for t in r.get("led_to") or []:
                     self._later.append((k, "led-to", t))
         for x in g.get("bugs") or []:
-            self.add("bug/" + x["id"], K.get("bugs", "problem"), x["title"], self.clean(x.get("statement"), 1), stage=self.stage("open"))
+            bid = "bug/" + x["id"]
+            bk = K.get("bugs", "problem")
+            self.add(bid, bk, x["title"], self.clean(x.get("statement"), 1), stage=self.stage("open"),
+                     by=author_id if bk in default_by and author_id else None, by_how="kept" if bk in kept_kinds and bk in default_by and author_id else None)
+            if bk in default_by and author_id:
+                self.link(bid, "by", author_id)
             for t in x.get("affects") or []:
                 self._later.append(("bug/" + x["id"], "about", t))
         for x in g.get("case_studies") or []:
@@ -526,6 +534,41 @@ class Graph:
             if n and n.get("stage") in (rule.get("from") or []) and ((t == "tested") or (t == "answers" and self.nodes[a]["kind"] == "proposal")):
                 n["stage"] = rule["to"]
 
+        # where each record came from (docs/DESIGN-2026-12-12-CONTRIBUTE.md 7.1): lifted from the discussion steps and the first line of the status history, never typed again.
+        # {date, where: log | repository | conversation-not-public | record | site, link?, year?}; a record with none says so on its page.
+        pl = self.cfg.get("person_line") or {}
+        disc = load("site/map/discussions.yml")
+        log_page = (disc.get("log") or {}).get("page") or ""
+        steps_of = {d["id"]: d.get("steps") or [] for d in disc.get("discussions") or [] if isinstance(d, dict) and d.get("id")}
+        for k, n in self.nodes.items():
+            if n["kind"] not in (pl.get("kinds") or []):
+                continue
+            rows = []
+            if k.startswith("open/"):
+                rows = [{"date": (n.get("history") or [{}])[0].get("date", ""), "where": "site"}]
+            else:
+                for st in steps_of.get(k, []):
+                    src, text = st.get("source") or {}, str(st.get("text") or "")
+                    if st.get("type") == "message" and src.get("kind") == "log" and st.get("by") == "author" and src.get("anchor"):
+                        rows.append({"date": str(st.get("at", ""))[:10], "where": "log", "link": log_page + "#" + src["anchor"] if log_page else None})
+                    elif st.get("type") == "private" or (st.get("type") == "quote" and src.get("kind") != "log"):
+                        rows.append({"date": str(st.get("at", ""))[:10], "where": "conversation-not-public"})
+                    elif st.get("type") == "change" and re.search(r"\b(\d{4}) repository\b", text) and re.search(r"first proposed", text):
+                        rows.append({"date": str(st.get("at", ""))[:10], "where": "repository", "year": re.search(r"\b(\d{4}) repository\b", text).group(1)})
+                if not rows and n.get("history"):
+                    h0 = n["history"][0]
+                    rows = [{"date": h0["date"], "where": "repository" if "repository" in h0["text"] else "conversation-not-public" if re.search(r"instruction|by the author", h0["text"]) else "record"}]
+                    if rows[0]["where"] == "repository":
+                        rows[0]["year"] = (re.search(r"\b(\d{4}) repository\b", n["history"][0]["text"]) or [None, ""])[1]
+            rows = sorted([{a: b for a, b in r_.items() if b} for r_ in rows if r_.get("date")], key=lambda r_: r_["date"])
+            seen_, out_ = set(), []
+            for r_ in rows:
+                key = (r_["date"], r_["where"])
+                if key not in seen_:
+                    seen_.add(key); out_.append(r_)
+            if out_:
+                n["origin"] = out_[:4]
+
         # the idea bank's rules (unchanged): every general or feature idea of the platform has an area and a short sentence
         bank = [k for k, r in m.recs.items() if k in self.nodes and ((r["kind"] == "idea" and r.get("audience") in BANK_AUDIENCE and r["scope"] == "osos") or k in leads)]
         for k in bank:
@@ -584,7 +627,7 @@ class Graph:
                 "kinds": [{k: v for k, v in x.items() if k != "from"} for x in self.kinds],
                 "relations": [{k: r.get(k) for k in ("type", "out", "in", "tone")} for r in self.rels], "any_link": any_,
                 "stages": stages, "track": self.cfg.get("track") or [], "views": self.cfg.get("views") or [], "home": self.cfg.get("home"),
-                "filters": self.cfg.get("filters") or [], "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
+                "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
                 "group_rule": self.cfg.get("group_rule") or {}, "threads": self.cfg.get("threads") or {}, "ladder": self.cfg.get("ladder") or [], "lenses": self.cfg.get("lenses") or [], "ladder_page": self.cfg.get("ladder_page") or {}, "open_writing": bool(ow.get("live" if self.live else "preview")),
                 "git": self.git(g), "nodes": list(self.nodes.values()), "edges": [list(e) for e in self.edges],
                 "personas": [{k: p.get(k) for k in ("id", "label", "level", "language", "surfaces", "may")} for p in personas]}

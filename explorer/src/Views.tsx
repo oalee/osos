@@ -245,7 +245,7 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
             {n.sentence && <p class="lead">{n.sentence}</p>}
             {vision && <p class="vis"><b>{vision.title}.</b> {vision.sentence}</p>}
             {lens && <TopicHead g={g} n={n} lens={lens} via={via} />}
-            {who && <p class="byl">By <a href={toRec(who, via, n.id)}>{who.title}</a></p>}
+            <PersonLine g={g} n={n} who={who} via={via} />
             <Track g={g} n={n} />
             {found && <StoryLines talk={found.talk} around={around} />}
           </div></div>
@@ -257,6 +257,31 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
       </div>
       {wide && came_}
     </>
+  );
+}
+
+// the line under the title: who raised the record (a link to the profile), where it first came from, and, apart, that an AI wrote it down (docs/DESIGN-2026-12-12-CONTRIBUTE.md 7.1)
+const DAY = (d: string) => (/^\d{4}-\d\d-\d\d/.test(d) ? new Date(d.slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : d);
+function PersonLine({ g, n, who, via }: { g: G; n: N; who?: N | null; via: string[] }) {
+  const pl = g.person_line, full = !!pl && pl.kinds.includes(n.kind);
+  if (!who && !full) return null;
+  const word = (o: NonNullable<N["origin"]>[number]) => (pl?.where[o.where] ?? "").replace("{year}", o.year ?? "");
+  const rows = n.origin ?? [];
+  const ai = full && /AI/.test(n.made_by ?? "") ? n.made_by!.replace(/\s*\(AI\)|^AI:\s*/g, "").trim() : "";
+  return (
+    <div class="byl">
+      <p>
+        {who && <>{n.by_how === "kept" ? pl?.kept ?? "Kept by" : pl?.by ?? "By"} <a href={toRec(who, via, n.id)}>{who.title}</a></>}
+        {full && rows.length === 0 && <>{who ? " · " : ""}<span class="muted">{pl!.none}</span></>}
+      </p>
+      {full && rows.length > 0 && (
+        <p class="origin muted small">{rows.map((o, i) => (
+          <>{i ? " · " : ""}{o.where === "site" ? "" : (i === 0 ? pl!.first : pl!.again) + " "}<time dateTime={o.date}>{DAY(o.date)}</time>{" "}
+            {o.link ? <a href={o.link}>{word(o)}</a> : word(o)}</>))}
+        </p>
+      )}
+      {ai !== "" || (full && /AI/.test(n.made_by ?? "")) ? <p class="aiby muted small">{pl!.ai}{ai && ai !== "unknown" ? " (" + ai + ")" : ""}</p> : null}
+    </div>
   );
 }
 

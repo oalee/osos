@@ -689,3 +689,7 @@ span.otog { cursor: default; }
 .preview p { margin: 0 0 0.25rem; } .preview .pt { font-weight: 650; font-size: 0.95rem; } .preview .ps { color: var(--muted); } .preview .pb { color: var(--muted); font-size: 0.8rem; margin: 0; }
 @media (prefers-reduced-motion: no-preference) { .preview { animation: pv 0.08s ease-out; } @keyframes pv { from { opacity: 0; } to { opacity: 1; } } }
 @media (hover: none) { .preview { display: none; } }
+
+/* the person line under a title: who, where it came from, who wrote it down */
+.byl p { margin: 0 0 0.15rem; }
+.byl .origin, .byl .aiby { margin-bottom: 0.1rem; }

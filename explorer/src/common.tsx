@@ -10,15 +10,16 @@ export interface N {
   history?: { date: string; text: string }[]; url?: string; try_url?: string; file?: string; repo?: string; lead?: string[]; author?: boolean; vision?: string; state?: string;
   claims?: { text: string; limits?: string; sources: { ref: string; verdict: string }[] }[]; layman?: string[]; expert?: string[]; limits?: string[];
   proposed_needs?: string[]; moments?: { text: string; status: string; how: string }[]; content?: string; planned?: boolean; group?: string; accept?: string; made_from?: string[];
-  steps?: { does?: string; sees?: string; works?: string; breaks?: string }[]; comments?: { by: string; date: string; text: string }[]; note?: string; review?: string; guest?: boolean; theme?: string; work?: { title: string; home?: string; costs?: string | null; commits?: number; hours?: number }[];
+  by_how?: string; made_by?: string; origin?: { date: string; where: string; link?: string; year?: string }[]; steps?: { does?: string; sees?: string; works?: string; breaks?: string }[]; comments?: { by: string; date: string; text: string }[]; note?: string; review?: string; guest?: boolean; theme?: string; work?: { title: string; home?: string; costs?: string | null; commits?: number; hours?: number }[];
 }
 export interface Kind { id: string; label: string; plural: string; hue: number; mark: string; hub?: boolean }
 export interface Rel { type: string; out: string; in: string; tone: string }
 export interface ViewDef { id: string; title: string; sentence: string; kinds?: string[]; area?: string; group_by?: string; visual?: string; root?: string }
 export interface GV {
   kinds: Kind[]; relations: Rel[]; any_link: { out: string; in: string; tone: string }; stages: { id: string; label: string }[]; track: string[];
-  views: ViewDef[]; home: string; profile: Profile; stage_parts: Part[]; group_rule: { limit: number; then: string[] }; threads: { depth: number; links: { type: string; label: string; parent: string }[] }; ladder: Rung[]; lenses: Lens[]; ladder_page: { title: string; sentence: string }; filters: { kind: string; label: string; depth: number }[]; open_writing: boolean; git: { base: string; repo: string } | null; nodes: N[]; edges: [string, string, string][];
+  views: ViewDef[]; home: string; profile: Profile; stage_parts: Part[]; group_rule: { limit: number; then: string[] }; threads: { depth: number; links: { type: string; label: string; parent: string }[] }; ladder: Rung[]; lenses: Lens[]; ladder_page: { title: string; sentence: string }; filters: { kind: string; label: string; depth: number }[]; open_writing: boolean; person_line?: PersonLine; git: { base: string; repo: string } | null; nodes: N[]; edges: [string, string, string][];
 }
+export interface PersonLine { kinds: string[]; kept_kinds: string[]; by: string; kept: string; first: string; again: string; none: string; where: Record<string, string>; ai: string }
 export interface LensRow { id: string; title: string; at: "above" | "below"; links: { type: string; out: boolean }[]; written?: boolean; proposals?: boolean; note?: string }
 export interface Lens { id: string; kinds: string[]; written_when: { kind: string; field: string }; words: Record<string, string>; rows: LensRow[] }
 export interface Part { label: string; stages: string[] }

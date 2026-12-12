@@ -163,7 +163,26 @@ seats:
 seat_states: {invited: "Invited, not yet joined", not_invited: "Seat kept, not invited yet"}
 
 # Records whose person is not written down take the author for these kinds; for other kinds the record's own text must say "the author".
-default_by_author: [idea, request]
+default_by_author: [idea, request, decision, question, problem]
+# The line under a record's title (docs/DESIGN-2026-12-12-CONTRIBUTE.md 7.1): who raised it, where it first came from, who wrote it down. `kinds` are the records that carry the whole line;
+# `kept_kinds`: when the source does not say who raised the record, the line says "Kept by" and not "By" (nobody is credited with what the record does not claim).
+# `where` words say where the origin is; `{year}` is filled from the record. An AI is never the person: its line is its own.
+person_line:
+  kinds: [idea, problem, question, decision, proposal, solution]
+  kept_kinds: [decision, question, problem]
+  by: "By"
+  kept: "Kept by"
+  first: "first said"
+  again: "said again"
+  dated: ""
+  none: "origin not recorded"
+  where:
+    log: "in the instructions log"
+    repository: "in the {year} repository"
+    conversation-not-public: "in a conversation that is not public"
+    record: "in this record"
+    site: "sent through this site"
+  ai: "Written down by an AI, not checked by a person"
 
 # The one header and bottom bar of every page (docs/UX-DESIGN.md section 2): four doors, then Add. Drawn by shell/topbar.js from the list
 # tools/inject_topbar.py puts in each page. `target` is a site path (the Farsi pages swap /en/ for /fa/ where the page has a mirror);
