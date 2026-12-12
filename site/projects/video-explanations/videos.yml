@@ -1,0 +1,413 @@
+# The video pages: one page per video at /en/video/<id>/ (and /fa/video/<id>/ where a Farsi text exists), written by
+# tools/video_pages.py (docs/DESIGN-2026-12-12-VIDEO-PAGE.md). Everything the page says is here, in the script files of
+# scripts/ or measured at render time (video/out/<stem>.check.json, video/fa-voice.yml, video/publish.txt). Nothing is typed in code.
+# AI draft (claude-fable-5-2, 2026-12-12), not reviewed by a person. The Farsi words are an AI translation no native speaker has checked.
+#
+# A NEW RENDER: add one entry at the top of the video's `versions` (n, date, state: current, what changed) and set the older
+# entry's state to `replaced`. The page takes the measured facts (length, check result, voice) from the new check file by itself.
+# A NEW VIDEO: add an entry to `videos` with its script file(s). A NEW LEVEL: give two videos the same `topic` and different `level`.
+project: video-explanations
+forge: /git/osos/osos                    # the read-only Git record; files at {forge}/src/branch/main/<path>
+levels:                                  # decision D-025: two levels for now
+  - {id: layman, en: "For everyone", fa: "برای همه"}
+  - {id: academic, en: "Academic", fa: "دانشگاهی"}
+say:                                     # the "Suggest a change" door: say/server.py, project "open", kind "edit"
+  kind: edit
+  part: "video-explanations/{script}"    # {script} = the script file without .md
+  field: "scene-{n}.narration"
+  max: 4000
+
+# ---- the pipelines: six steps each. `who: people` marks the one step a person writes; every other step is made by the machine.
+# {placeholders} are filled at build time from the check file, video/fa-voice.yml and the script: voice, licence, pace, model,
+# gate, length, words, scenes, date. A setting whose placeholder has no value is left out.
+pipelines:
+  p4-osos:
+    runner: video/p4-best/run-osos.sh
+    steps:
+      - id: script
+        who: people
+        tool: {en: "A text file on the platform", fa: "یک فایل متنی روی همین سایت"}
+        settings:
+          - {en: "{scenes} scenes, {words} words", fa: "{scenes} صحنه، {words} کلمه"}
+          - {en: "One idea per scene", fa: "هر صحنه یک ایده"}
+        sources: ["{script_path}", video/common/script_parse.py]
+      - id: voice
+        tool: {en: "{voice}", fa: "{voice}"}
+        settings:
+          - {en: "A machine voice reads the Narration lines", fa: "صدای ماشینی خط‌های گفتار را می‌خواند"}
+          - {en: "Pace {pace}", fa: "سرعت {pace}"}
+          - {en: "Voice licence: {licence}", fa: "مجوز صدا: {licence}"}
+        sources_en: [video/common/tts.py, video/common/pronounce.json]
+        sources_fa: [video/common/tts_fa.py, video/fa-voice.yml, video/common/pronounce-fa.json]
+      - id: pictures
+        tool: {en: "Diagrams drawn by code, one per scene", fa: "نمودارهایی که با کد کشیده می‌شوند، هر صحنه یکی"}
+        settings:
+          - {en: "Drawn from the Visual idea lines", fa: "از روی خط‌های «ایدهٔ تصویر» کشیده شده"}
+          - {en: "A changed sentence moves the parts of the picture to their new moment. A new picture needs a change in the code.", fa: "جملهٔ تازه زمان اجزای تصویر را جابه‌جا می‌کند. تصویر تازه به تغییر کد نیاز دارد."}
+        sources: [video/common/visuals4_osos.py]
+      - id: render
+        tool: {en: "A browser draws every frame; ffmpeg joins them", fa: "مرورگر هر فریم را می‌کشد؛ ffmpeg آن‌ها را به هم می‌چسباند"}
+        settings:
+          - {en: "1920 × 1080, 25 frames a second", fa: "۱۹۲۰ × ۱۰۸۰، ۲۵ فریم در ثانیه"}
+          - {en: "Length {length}", fa: "طول {length}"}
+          - {en: "Captions are a separate track, timed by the words heard", fa: "زیرنویس جداست و با کلمه‌های شنیده‌شده زمان‌بندی می‌شود"}
+        sources: [video/p4-best/run-osos.sh, video/common/browser.py, video/common/assemble.py]
+      - id: check
+        tool: {en: "A speech recogniser listens to the voice", fa: "یک برنامهٔ تشخیص گفتار به صدا گوش می‌دهد"}
+        settings:
+          - {en: "Model: {model}", fa: "مدل: {model}"}
+          - {en: "Pass when: {gate}", fa: "شرط قبولی: {gate}"}
+          - {en: "It checks that the words can be heard. It does not judge tone, or whether the video teaches.", fa: "فقط می‌سنجد که کلمه‌ها شنیده می‌شوند؛ دربارهٔ لحن یا آموزنده بودن ویدیو چیزی نمی‌گوید."}
+        sources_en: [video/common/align_qa.py, "video/out/{stem}.check.json"]
+        sources_fa: [video/common/check_fa.py, video/common/align_fa.py, "video/out/{stem}.check.json"]
+      - id: published
+        tool: {en: "A list of the videos the site may show", fa: "فهرست ویدیوهایی که سایت اجازهٔ نمایش دارد"}
+        settings:
+          - {en: "A video is listed only after its check passed", fa: "ویدیو فقط پس از قبولی در سنجش به فهرست می‌آید"}
+        sources: [video/publish.txt]
+  p1-slides:
+    runner: video/p1-slides/run-osos.sh
+    steps:
+      - id: script
+        who: people
+        tool: {en: "A text file on the platform"}
+        settings: [{en: "{scenes} scenes, {words} words"}]
+        sources: ["{script_path}", video/common/script_parse.py]
+      - id: voice
+        tool: {en: "Kokoro af_heart"}
+        settings: [{en: "A machine voice reads the Narration lines"}]
+        sources: [video/common/tts.py, video/common/pronounce.json]
+      - id: pictures
+        tool: {en: "Slides: a title and a few words per scene"}
+        settings: [{en: "Made from the On-screen and Visual idea lines"}]
+        sources: [video/common/visuals_cards.py]
+      - id: render
+        tool: {en: "A browser draws the slides; ffmpeg joins them with the voice"}
+        settings: [{en: "Length {length}"}]
+        sources: [video/p1-slides/run-osos.sh, video/common/assemble.py]
+      - id: check
+        tool: {en: "A speech recogniser listens to the voice"}
+        settings: [{en: "The result of this render was not kept as a file"}]
+        sources: [video/common/align_qa.py]
+      - id: published
+        tool: {en: "A list of the videos the site may show"}
+        sources: [video/publish.txt]
+  p4-best:
+    runner: video/p4-best/run.sh
+    steps:
+      - id: script
+        who: people
+        tool: {en: "A text file on the platform"}
+        settings: [{en: "{scenes} scenes, {words} words"}]
+        sources: ["{script_path}", video/common/script_parse.py]
+      - id: voice
+        tool: {en: "Kokoro af_heart"}
+        settings: [{en: "A machine voice reads the Narration lines"}, {en: "Names are respelled for the voice only"}]
+        sources: [video/common/tts.py, video/common/pronounce.json]
+      - id: pictures
+        tool: {en: "Animated diagrams drawn by code, one per scene"}
+        sources: [video/common/visuals4.py]
+      - id: render
+        tool: {en: "A browser records the scenes; ffmpeg joins them with the voice"}
+        settings: [{en: "Length {length}"}]
+        sources: [video/p4-best/run.sh, video/common/browser.py, video/common/assemble.py]
+      - id: check
+        tool: {en: "A speech recogniser listens to the voice"}
+        settings: [{en: "The result of this render was not kept as a file"}]
+        sources: [video/common/align_qa.py]
+      - id: published
+        tool: {en: "A list of the videos the site may show"}
+        sources: [video/publish.txt]
+
+# ---- the videos. `scripts` and `stems` are per language. `versions` is newest first. `state` of a version: current, replaced,
+# rejected, withdrawn. `commit` is the Git commit of the text of that version; `render` says whether the picture file was kept.
+videos:
+  - id: osos-pilot-layman
+    topic: what-is-osos
+    level: layman
+    pipeline: p4-osos
+    scripts: {en: osos-pilot-layman-en, fa: osos-pilot-layman-fa}
+    stems: {en: osos-pilot-layman-en, fa: osos-pilot-layman-fa}
+    explains:
+      en: "What science is for, what is closed today, the five things people mean by open science, the word that ties them together, and what OSOS is."
+      fa: "علم برای چیست، امروز چه چیزی بسته است، پنج معنای علم باز، کلمه‌ای که آن‌ها را به هم وصل می‌کند، و OSOS چیست."
+    versions:
+      - n: 2
+        state: current
+        date: 2026-12-12
+        commit: af34428
+        what: {en: "Open science first, with everyday examples and no project of ours. 11 scenes. English and Farsi.", fa: "اول علم باز، با مثال‌های روزمره و بدون پروژهٔ خود ما. ۱۱ صحنه. انگلیسی و فارسی."}
+      - n: 1
+        state: rejected
+        date: 2026-12-11
+        commit: 5ed2d15
+        render: not-kept
+        what: {en: "59 seconds, 4 scenes, built on one study of ours.", fa: "۵۹ ثانیه، ۴ صحنه، بر پایهٔ یکی از پژوهش‌های خود ما."}
+        why: {en: "The author rejected it: start with open science and the platform, not with one paper, and make it longer.", fa: "نویسنده آن را رد کرد: با علم باز و خودِ سایت شروع کنید، نه با یک مقاله، و طولانی‌تر باشد."}
+    scene_principles: {4: understandable, 5: public, 6: collaboration, 7: open-infrastructure, 8: measurement, 9: transparency}
+    records: [osos/I-034, osos/D-025, osos/D-026, osos/D-022]
+    sources:
+      - {text: "Fecher and Friesike (2014), Open Science: One Term, Five Schools of Thought", href: "https://doi.org/10.1007/978-3-319-00026-8_2", used: {en: "the five meanings of open science (scenes 3 to 8)", fa: "پنج معنای علم باز (صحنه‌های ۳ تا ۸)"}}
+      - {text: "What is science?", href: /en/what-is-science/, used: {en: "a claim needs evidence; the basil example (scene 1)", fa: "هر ادعا شاهد می‌خواهد؛ مثال ریحان (صحنهٔ ۱)"}}
+      - {text: "What is open science?", href: /en/what-is-open-science/, used: {en: "what is closed, the short answer, the cook and the recipe (scenes 2, 3, 4, 9)", fa: "چه چیزی بسته است، پاسخ کوتاه، آشپز و دستور پخت (صحنه‌های ۲، ۳، ۴، ۹)"}}
+      - {text: "Open source, open science", href: /en/open-source-open-science/, used: {en: "what OSOS is; everything has a public history in Git (scenes 10, 11)", fa: "OSOS چیست؛ هر چیز تاریخچهٔ عمومی در گیت دارد (صحنه‌های ۱۰ و ۱۱)"}}
+  - id: osos-0-idea
+    topic: the-idea
+    level: layman
+    pipeline: p1-slides
+    scripts: {en: osos-0-idea-en}
+    stems: {en: osos-0-idea-en}
+    explains: {en: "The idea of OSOS in half a minute: you get the result but not the work behind it, and OSOS shows the work."}
+    versions:
+      - n: 1
+        state: replaced
+        date: 2026-12-11
+        commit: e2d5003
+        what: {en: "Slides with a voice, about 30 seconds."}
+        why: {en: "The home page now shows the longer video “What is OSOS and why?”. This one is kept.", link: /en/video/osos-pilot-layman/}
+    records: [osos/I-034, osos/D-025]
+  - id: wlf-propaganda
+    topic: wlf-propaganda
+    level: layman
+    pipeline: p4-best
+    scripts: {en: wlf-propaganda-en}
+    stems: {en: p4-best-en}
+    explains: {en: "What propaganda is, and what one study found on Persian Twitter."}
+    versions:
+      - n: 1
+        state: current
+        date: 2026-12-11
+        what: {en: "Animated diagrams with a voice, the fourth and best of four pipelines that were compared."}
+    records: [osos/I-034]
+    links: [{text: "The study this video is about", href: /en/case/wlf-propaganda/}]
+  - id: osos-1-five-schools
+    topic: five-schools
+    level: layman
+    pipeline: p1-slides
+    scripts: {en: osos-1-five-schools-en}
+    stems: {}
+    explains: {en: "Five things open science asks for, and how OSOS does each."}
+    versions: &withdrawn
+      - n: 1
+        state: withdrawn
+        date: 2026-12-11
+        render: not-shown
+        what: {en: "Slides with a voice."}
+        why: {en: "Withdrawn: a slide showed a title and a few words while the voice said the same words, which our own reading of the evidence calls weak teaching. The text is kept; the five are now scenes 4 to 8 of “What is OSOS and why?”.", link: /en/video/osos-pilot-layman/}
+    records: [osos/I-034, osos/D-026]
+  - {id: school-1-democratic, topic: school-democratic, level: layman, pipeline: p1-slides, scripts: {en: school-1-democratic-en}, stems: {}, versions: *withdrawn, records: [osos/I-034], explains: {en: "The first of the five: everyone can read it and understand it."}}
+  - {id: school-2-pragmatic, topic: school-pragmatic, level: layman, pipeline: p1-slides, scripts: {en: school-2-pragmatic-en}, stems: {}, versions: *withdrawn, records: [osos/I-034], explains: {en: "One of the five: people do research together."}}
+  - {id: school-3-infrastructure, topic: school-infrastructure, level: layman, pipeline: p1-slides, scripts: {en: school-3-infrastructure-en}, stems: {}, versions: *withdrawn, records: [osos/I-034], explains: {en: "One of the five: open tools that keep every version."}}
+  - {id: school-4-public, topic: school-public, level: layman, pipeline: p1-slides, scripts: {en: school-4-public-en}, stems: {}, versions: *withdrawn, records: [osos/I-034], explains: {en: "One of the five: science for and with the public."}}
+  - {id: school-5-measurement, topic: school-measurement, level: layman, pipeline: p1-slides, scripts: {en: school-5-measurement-en}, stems: {}, versions: *withdrawn, records: [osos/I-034], explains: {en: "One of the five: other ways to value research."}}
+
+# ---- the words of the page. English, then Farsi (AI translation, not checked by a native speaker). A missing Farsi word falls back to English.
+words:
+  en:
+    videos: "Videos"
+    all_videos: "All videos"
+    index_lead: "Every video is made from a text on the platform. Open a video to watch it, read its text, see how it was made, and suggest a change to its words."
+    project: "Project"
+    level: "Level"
+    language: "Language"
+    not_written: "not written yet"
+    lang_en: "English"
+    lang_fa: "فارسی"
+    draft: "AI draft"
+    draft_long: "AI draft: no person has checked the text or listened to the voice."
+    reviewed: "Reviewed by a person"
+    fa_note: "The Farsi text is a machine translation that no Farsi speaker has checked."
+    watch_aria: "Video: {title}, {length}, with captions"
+    captions: "English"
+    read_instead: "Read it instead"
+    read_meta: "{words} words, about {minutes} min"
+    no_video_withdrawn: "This video was withdrawn and is not shown. Its text is below."
+    no_video: "This video has no render on the site. Its text is below."
+    versions: "Versions"
+    version: "Version {n}"
+    state_current: "current"
+    state_replaced: "replaced"
+    state_rejected: "rejected on {date}"
+    state_withdrawn: "withdrawn on {date}"
+    v_text: "The text of this version"
+    v_now: "You are watching this one"
+    v_not_kept: "Its video file was not kept"
+    v_not_shown: "Its video is not shown"
+    v_next: "The next version is made when the text changes."
+    v_see: "See it"
+    stale: "The text has changed since this video was made. A new render is due."
+    pipe_h: "How this video is made"
+    pipe_lead: "Six steps. People write the first one. The machine makes the rest from the text."
+    pipe_people: "People write this"
+    pipe_machine: "Made by the machine from the text"
+    pipe_rule: "Change the text, and the machine makes a new video. It becomes a new version in the list."
+    pipe_show: "Show the details of this step"
+    step_script: "Script"
+    step_voice: "Voice"
+    step_pictures: "Scene pictures"
+    step_render: "Render"
+    step_check: "Check"
+    step_published: "Published"
+    tool: "Tool"
+    settings: "Settings"
+    status: "Status"
+    source: "Source in Git"
+    st_draft: "AI draft, not checked by a person"
+    st_not_heard: "Not heard by a person"
+    st_not_seen: "Not looked at by a person"
+    st_made: "Made on {date}"
+    st_pass_wer: "Passed: {wer} of words heard wrongly"
+    st_pass_cer: "Passed: {cer} of letters heard wrongly ({wer} of words)"
+    st_fail: "Failed"
+    st_nocheck: "No check file was kept"
+    st_published: "On the list: the site may show it"
+    st_unpublished: "Not on the list: the site does not show it"
+    edit_here: "Suggest a change to a scene"
+    edit_author: "Edit the text in Git (for people with an account)"
+    script_h: "The text"
+    script_lead: "This is the text the video is made from. The voice reads the Narration of each scene."
+    scene: "Scene {n}"
+    narration: "Narration"
+    picture: "Picture"
+    picture_en: "Picture (in English, drawn mirrored)"
+    scene_source: "Source"
+    play_scene: "Play scene {n}"
+    frame_alt: "The last frame of scene {n}"
+    heard: "voice check: {v} heard wrongly"
+    suggest: "Suggest a change"
+    sg_label: "Change the words of scene {n}"
+    sg_why: "Why? (one line)"
+    sg_diff: "Your change"
+    sg_none: "Change some words to see your change here."
+    sg_send: "Send"
+    sg_cancel: "Close"
+    sg_checking: "Checking whether sending is open…"
+    sg_open: "A person reads it within {days} days. It is private until then. No account. No address is kept."
+    sg_closed: "Sending is closed on this site for now. It works on the preview. You can still see your change here, and the text is in Git."
+    sg_sent: "Sent as {name}. A person will read it. Putting a suggestion into the text is still done by hand in Git; a new video follows."
+    sg_mine: "See what you sent"
+    sg_fail: "It was not sent. Please try again."
+    sg_same: "Please change some words."
+    connected_h: "Connected"
+    explains_h: "What this video explains"
+    parts_h: "Parts of open science in it"
+    records_h: "Ideas and decisions behind it"
+    project_h: "The project it belongs to"
+    sources_h: "Sources"
+    built_from: "Built from these files"
+    more_h: "More detail"
+    more_lead: "The notes written with the text: how long, what changed, which facts."
+    more_about: "About this text"
+    more_changes: "Every change to this text"
+    more_changes_all: "The full history in Git"
+    more_questions: "Open questions about the wording"
+    more_wrong: "Words the check heard wrongly"
+    wrong_script: "In the text"
+    wrong_heard: "Heard"
+    other_h: "Other videos"
+    foot: "This page is made from the text, the check result and one data file."
+    foot_link: "The data file in Git"
+    minutes: "{m}:{s} min"
+  fa:
+    videos: "ویدیوها"
+    all_videos: "همهٔ ویدیوها"
+    project: "پروژه"
+    level: "سطح"
+    language: "زبان"
+    not_written: "هنوز نوشته نشده"
+    draft: "پیش‌نویس هوش مصنوعی"
+    draft_long: "پیش‌نویس هوش مصنوعی: هیچ انسانی متن را بازبینی نکرده و به صدا گوش نداده است."
+    reviewed: "بازبینی‌شده توسط انسان"
+    fa_note: "متن فارسی ترجمهٔ ماشینی است و هیچ فارسی‌زبانی آن را بازبینی نکرده است."
+    watch_aria: "ویدیو: {title}، {length}، با زیرنویس"
+    captions: "فارسی"
+    read_instead: "به‌جای دیدن، بخوانید"
+    read_meta: "{words} کلمه، حدود {minutes} دقیقه"
+    no_video_withdrawn: "این ویدیو کنار گذاشته شده و نمایش داده نمی‌شود. متن آن پایین‌تر است."
+    no_video: "این ویدیو روی سایت نیست. متن آن پایین‌تر است."
+    versions: "نسخه‌ها"
+    version: "نسخهٔ {n}"
+    state_current: "فعلی"
+    state_replaced: "جایگزین شده"
+    state_rejected: "رد شده در {date}"
+    state_withdrawn: "کنار گذاشته شده در {date}"
+    v_text: "متن این نسخه"
+    v_now: "همین را می‌بینید"
+    v_not_kept: "فایل ویدیوی آن نگه داشته نشده"
+    v_not_shown: "ویدیوی آن نمایش داده نمی‌شود"
+    v_next: "نسخهٔ بعدی وقتی ساخته می‌شود که متن عوض شود."
+    v_see: "دیدن"
+    stale: "متن پس از ساخت این ویدیو عوض شده است. باید ویدیوی تازه ساخته شود."
+    pipe_h: "این ویدیو چطور ساخته می‌شود"
+    pipe_lead: "شش گام. گام اول را آدم‌ها می‌نویسند. بقیه را ماشین از روی متن می‌سازد."
+    pipe_people: "آدم‌ها می‌نویسند"
+    pipe_machine: "ماشین از روی متن می‌سازد"
+    pipe_rule: "متن را عوض کنید، ماشین ویدیوی تازه می‌سازد. آن ویدیو نسخهٔ تازه‌ای در فهرست می‌شود."
+    pipe_show: "جزئیات این گام"
+    step_script: "متن"
+    step_voice: "صدا"
+    step_pictures: "تصویر صحنه‌ها"
+    step_render: "ساخت ویدیو"
+    step_check: "سنجش"
+    step_published: "انتشار"
+    tool: "ابزار"
+    settings: "تنظیم‌ها"
+    status: "وضعیت"
+    source: "منبع در گیت"
+    st_draft: "پیش‌نویس هوش مصنوعی، بازبینی‌نشده"
+    st_not_heard: "هیچ انسانی آن را نشنیده است"
+    st_not_seen: "هیچ انسانی آن را ندیده است"
+    st_made: "ساخته‌شده در {date}"
+    st_pass_wer: "قبول: {wer} از کلمه‌ها اشتباه شنیده شد"
+    st_pass_cer: "قبول: {cer} از حرف‌ها اشتباه شنیده شد ({wer} از کلمه‌ها)"
+    st_fail: "رد شد"
+    st_nocheck: "فایل سنجش نگه داشته نشده"
+    st_published: "در فهرست است: سایت اجازهٔ نمایش دارد"
+    st_unpublished: "در فهرست نیست: سایت آن را نشان نمی‌دهد"
+    edit_here: "برای یک صحنه تغییر پیشنهاد کنید"
+    edit_author: "ویرایش متن در گیت (برای کسانی که حساب دارند)"
+    script_h: "متن"
+    script_lead: "ویدیو از روی همین متن ساخته می‌شود. صدا «گفتار» هر صحنه را می‌خواند."
+    scene: "صحنهٔ {n}"
+    narration: "گفتار"
+    picture: "تصویر"
+    picture_en: "تصویر (به انگلیسی؛ در ویدیوی فارسی قرینه کشیده می‌شود)"
+    scene_source: "منبع"
+    play_scene: "پخش صحنهٔ {n}"
+    frame_alt: "آخرین تصویر صحنهٔ {n}"
+    heard: "سنجش صدا: {v} اشتباه شنیده شد"
+    suggest: "پیشنهاد تغییر"
+    sg_label: "کلمه‌های صحنهٔ {n} را عوض کنید"
+    sg_why: "چرا؟ (یک خط)"
+    sg_diff: "تغییر شما"
+    sg_none: "چند کلمه را عوض کنید تا تغییرتان اینجا دیده شود."
+    sg_send: "فرستادن"
+    sg_cancel: "بستن"
+    sg_checking: "در حال بررسی اینکه فرستادن باز است…"
+    sg_open: "یک انسان آن را ظرف {days} روز می‌خواند. تا آن وقت خصوصی است. حساب کاربری لازم نیست و هیچ نشانی‌ای نگه داشته نمی‌شود."
+    sg_closed: "فرستادن فعلاً در این سایت بسته است و فقط در نسخهٔ پیش‌نمایش کار می‌کند. تغییرتان را همین‌جا می‌بینید، و متن در گیت است."
+    sg_sent: "با نام {name} فرستاده شد. یک انسان آن را می‌خواند. وارد کردن پیشنهاد در متن هنوز دستی و در گیت انجام می‌شود؛ بعد ویدیوی تازه ساخته می‌شود."
+    sg_mine: "آنچه فرستاده‌اید"
+    sg_fail: "فرستاده نشد. لطفاً دوباره تلاش کنید."
+    sg_same: "لطفاً چند کلمه را عوض کنید."
+    connected_h: "پیوندها"
+    explains_h: "این ویدیو چه چیزی را توضیح می‌دهد"
+    parts_h: "بخش‌هایی از علم باز که در آن آمده"
+    records_h: "ایده‌ها و تصمیم‌های پشت آن"
+    project_h: "پروژه‌ای که به آن تعلق دارد"
+    sources_h: "منابع"
+    built_from: "از این فایل‌ها ساخته شده"
+    more_h: "جزئیات بیشتر"
+    more_lead: "یادداشت‌هایی که همراه متن نوشته شده‌اند."
+    more_about: "دربارهٔ این متن"
+    more_changes: "همهٔ تغییرهای این متن"
+    more_changes_all: "تاریخچهٔ کامل در گیت"
+    more_questions: "پرسش‌های باز دربارهٔ واژه‌ها"
+    more_wrong: "کلمه‌هایی که در سنجش اشتباه شنیده شدند"
+    wrong_script: "در متن"
+    wrong_heard: "شنیده‌شده"
+    other_h: "ویدیوهای دیگر"
+    foot: "این صفحه از متن، نتیجهٔ سنجش و یک فایل داده ساخته می‌شود."
+    foot_link: "فایل داده در گیت"
+    minutes: "{m}:{s} دقیقه"
+    english_only: "این بخش فقط به انگلیسی است."
