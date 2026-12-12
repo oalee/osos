@@ -1233,6 +1233,23 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: not implemented; outside what OSOS builds; kept for the history of ideas
   - Supersedes or revisits: relates to [I-015](#i-015) and [I-039](#i-039) (choose a default now, let tests change it later)
 
+(i-051)=
+### I-051 · Idea · proposed (2026-12-12)
+
+**Hand decisions on OSOS from the steward to the community, by a proposal anyone can comment on**
+
+`osos/I-051` · audience: general · Today one person, the steward, decides what OSOS accepts. This idea is to move that to the people who take part, in steps, through an open proposal.
+
+- **Idea:** The author: his ideas go "to the OSOS platform (for now; later, community control)" (relayed by the coordinator, 2026-12-12; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). Written out by an AI as a first sketch: (1) now, the steward decides after a ten-day last call and writes the reason ([D-040](#d-040)); (2) when a small number of people have each had several contributions accepted, decisions go by consent: the proposal passes unless someone gives a reasoned objection during the last call, and the steward only breaks a tie; (3) later, the contributors choose a small group to decide, with a limit on how many may come from one organisation, and a written way to change the rule itself.
+- **Problem addressed:** [Q-012](#q-012): who decides how the platform is run once people other than the author take part.
+- **Coordinator's notes:** the numbers for step 2 are not set and must not be set by counting pen names, which one person can multiply ([Q-018](#q-018)). Python's and Rust's texts are the models read (topic [from one person deciding to a community deciding](projects/osos/research/steward-to-community-governance.yml)). Saved as an idea; nothing is built and no proposal is drafted yet.
+- **Depends on:** accounts or another way to know that two contributors are two people; a code of conduct; more than one person.
+- **Status history:**
+  - 2026-12-12 recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+- **Links:**
+  - Implemented by: not implemented; saved as an idea
+  - Supersedes or revisits: addresses [Q-012](#q-012); relates to [I-008](#i-008) (a constitution), [I-039](#i-039) (choose a default now, let the community change it later) and [D-040](#d-040)
+
 (d-001)=
 ### D-001 · Decision · accepted (2026-12-09)
 
@@ -1952,6 +1969,138 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Links:**
   - Pages affected: [Data and code](projects/wlf-propaganda/wlf-data.md), [Method](projects/wlf-propaganda/wlf-method.md)
   - Supersedes or revisits: applies [D-017](#d-017) (a repository per project) to research outputs; rests on [D-027](#d-027)
+
+(d-035)=
+### D-035 · Decision · proposed (2026-12-12)
+
+**One way to contribute to any record: six plain acts, each held for review, drawn dashed until accepted, with a trail the sender can follow**
+
+`osos/D-035` · audience: feature · On any record a reader can comment, challenge it with a reason or a source, build on it with an idea of their own, suggest an edit to its words, raise a problem, or answer a problem with a solution. Each of these waits for a person to read it. Once approved it shows on the record with a dashed outline and the word "Proposed" until the record's owner or the steward accepts it. The sender sees where it stands: sent, seen, published, then accepted, merged or declined with a reason.
+
+- **Claim:** Today a reader on the preview can comment or add an idea, and then hears nothing: a declined message is deleted without a word, and an approved one looks the same as the author's own records.
+- **Options:** keep comment, idea and feature and add nothing; open the Git host to readers (issues and pull requests) as the way in; six acts through the one moderated door, with a status trail and a distinct look for what is not yet accepted.
+- **Reasons** (sources as checked in the topic [working on someone else's idea](projects/osos/research/contribution-flows.yml), 2026-12-12):
+  - Sites that let strangers improve a text hold the suggestion first and answer it: Wikipedia's pending changes, Stack Exchange's review queue, Kialo's suggested claims (seen only by the writer and the moderators until accepted).
+  - A rejection carries a reason from a short list on Stack Exchange; a Loomio proposal ends with a written outcome; Decidim lets the writer of a rejected amendment keep it as a proposal of their own. So a decline here always has a reason, and a declined edit can become the sender's own idea.
+  - Wikipedia's policy says held edits are not for content disputes. So review here checks safety and the rules, not whether the reviewer agrees: a challenge the owner dislikes is still published.
+  - A Git host asks for an account and shows its own words (issue, pull request, branch). The first readers are a mother who reads Farsi on a phone and two experts who do not use Git. This reason is ours, not a research result.
+- **Limits:** no source read measures whether holding suggestions costs contributors. With one reviewer the promise "read within three days" depends on one person. No reader has sent anything yet, so the six acts are untested.
+- **How decided:** proposed by the design lead for contributing (claude-fable-5-2, AI) on 2026-12-12 after the author asked how others can work on his ideas, find problems and submit solutions. Waits for the author. Design: `docs/DESIGN-2026-12-12-CONTRIBUTE.md`, sections 3 to 5.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft; not confirmed by a person)
+- **Links:**
+  - Pages affected: the record page, the Add screen, "My page", the review queue
+  - Supersedes or revisits: rests on [D-027](#d-027); extends [I-038](#i-038) (build on someone else's idea) and [I-025](#i-025) (report a bug in science or in an argument); relates to [I-012](#i-012) and [I-021](#i-021)
+
+(d-036)=
+### D-036 · Decision · proposed (2026-12-12)
+
+**Support is shown as reasons and sources, never as a score; "I have this problem too" is a count in words that orders nothing**
+
+`osos/D-036` · audience: feature · A problem page lists its solution ideas, each with reasons for and against and the sources given. Nothing is ordered by a count of supporters, and there are no up and down votes. A reader can say "I have this problem too"; that shows as words ("a few people", "many people") and never ranks one problem above another or decides anything.
+
+- **Claim:** The author's rule for this platform is that arguments and data matter, not names ([I-021](#i-021)). A vote count turns that into a count of names, and without accounts one browser can be many names.
+- **Options:** up and down votes with ranking, as question sites do; a support threshold, as Decidim does; opinion groups, as Pol.is does; reasons for and against under each solution with no score.
+- **Reasons** (sources as checked in the topic [working on someone else's idea](projects/osos/research/contribution-flows.yml), 2026-12-12):
+  - Pol.is's own documentation says an anonymous participant can vote any number of times from a private browser window. OSOS keeps no account and no address, by choice, so any count here can be manufactured ([Q-018](#q-018)).
+  - Kialo keeps voting switched off unless the owner turns it on, and puts reasons for and against under a claim. Studies cited by Wikipedia say a strict for-and-against tree leaves little room for a middle position, so here a reason may also be marked "it depends".
+  - Pol.is finds statements that every opinion group accepts, a guard against the largest group winning by numbers. It needs tens of voters at least; OSOS has none yet. It stays an idea ([I-003](#i-003), [I-012](#i-012)) for when there are people.
+  - Order on a problem page is by what is checked, not by what is liked: solutions with a source that a person has checked come first, then by date.
+- **Limits:** with few readers a page of reasons may stay empty where a vote would at least show interest. The rule is to be looked at again when a problem has more than about thirty voices, or when accounts exist.
+- **How decided:** proposed by the design lead for contributing (claude-fable-5-2, AI) on 2026-12-12 after the author asked how others can work on his ideas, find problems and submit solutions. Waits for the author. Design: `docs/DESIGN-2026-12-12-CONTRIBUTE.md`, section 4.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft; not confirmed by a person)
+- **Links:**
+  - Pages affected: the problem page, the record page, the Add screen
+  - Supersedes or revisits: rests on [D-027](#d-027); relates to [D-029](#d-029) (people are never ranked), [Q-018](#q-018), [Q-019](#q-019), [I-003](#i-003), [I-012](#i-012) and [I-021](#i-021)
+
+(d-037)=
+### D-037 · Decision · proposed (2026-12-12)
+
+**Suggest an edit: change the words in place, see old and new side by side, the owner answers, the suggester is credited**
+
+`osos/D-037` · audience: feature · A reader can change the title, the sentence or a paragraph of a record in a plain text box. Before sending, the reader sees what was struck out and what was added, word by word, and writes one line of why. The person whose record it is accepts it, accepts it with changes, or declines it with a reason. An accepted edit names the suggester on the record and in Git.
+
+- **Claim:** "Propose a change" on a record is today a comment box. A comment that says "replace X with Y" makes the owner do the editing and loses who suggested what.
+- **Options:** comments only; send readers to the Git host to open a pull request; an edit box with a visible difference, answered by the owner, stored as a suggestion.
+- **Reasons** (sources as checked in the topic [working on someone else's idea](projects/osos/research/contribution-flows.yml), 2026-12-12):
+  - In Decidim an amendment is made by editing the proposal's text, must be approved by the proposal's author, and the proposal then shows that it was amended. On GitHub an applied suggestion makes the suggester a co-author of the commit.
+  - Stack Exchange opened suggested edits to people with no account in 2011, with review by experienced users, to turn readers into members.
+  - The difference is shown as struck-out and underlined words with the labels "Removed" and "Added", never by colour alone, so it reads in dark mode, for colour-blind readers and in right-to-left text.
+  - A suggestion names the version it was written against. If the text has changed since, the owner sees both and the suggestion is marked "written for an older version". This is the same data the later version history for everyone needs (feature F-053), so the two are built on one store.
+- **Limits:** only short fields in the first build (title, sentence, one paragraph); long papers stay in the editor. A word difference between Farsi texts with mixed Latin words has not been tried. Git keeps a published suggestion for good, and the form says so before sending.
+- **How decided:** proposed by the design lead for contributing (claude-fable-5-2, AI) on 2026-12-12 after the author asked how others can work on his ideas, find problems and submit solutions. Waits for the author. Design: `docs/DESIGN-2026-12-12-CONTRIBUTE.md`, section 3.4.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft; not confirmed by a person)
+- **Links:**
+  - Pages affected: the record page, the Add screen, the review queue
+  - Supersedes or revisits: rests on [D-027](#d-027); relates to [I-002](#i-002) (a visible history for every record), [I-034](#i-034) (scripts anyone can propose changes to) and [I-041](#i-041) (public editing in the browser)
+
+(d-038)=
+### D-038 · Decision · proposed (2026-12-12)
+
+**Writing opens on the live site only when a written checklist is met, and then in three steps; nothing a reader writes is public before a person has read it**
+
+`osos/D-038` · audience: general · The switch that lets everyone write on the public site stays off until every line of a go or no-go list is true: review within a stated time, limits against flooding, a way to report and remove, a privacy text in English and Farsi, a backup off the machine, a signed threat model, and a public site that is not served from a home connection. It then opens in steps: invited people, then comments for everyone, then ideas, problems and edits.
+
+- **Claim:** The preview accepts writing; the live site does not. What must be true before it does was spread over three documents and never written as one list that can be checked.
+- **Options:** open now, since review comes first anyway; wait for accounts; open in steps against a checklist.
+- **Reasons:**
+  - Review before publishing is already the rule, and Pol.is's default (no statement shown until a moderator accepts it) and Wikipedia's pending changes show it is ordinary practice (topic [working on someone else's idea](projects/osos/research/contribution-flows.yml), 2026-12-12).
+  - Wikipedia keeps the address of a person without an account for 90 days for some of its staff. OSOS keeps none on purpose: a contributor in Iran must leave nothing that identifies her. The cost is that abuse can only be limited per address in memory and per pen name, so the queue has a size limit and a slower mode for when it is flooded.
+  - A pen name hides a name; it does not hide how a person writes or when ([Q-017](#q-017)). The form must say this in her language before she types, and offer the address of the site that is reachable through Tor once one exists.
+  - The threat model (`docs/THREAT-MODEL.md`) already says no way to write opens to strangers until it is signed and the home-connection question is decided. This decision does not loosen that; it adds what the screens and the service must do.
+- **Limits:** the list is an AI draft and the threat model is not signed. Nobody with knowledge of Iranian security practice has read either. A checklist does not make an open text box safe for a person at risk; it makes the remaining risk stated.
+- **How decided:** proposed by the design lead for contributing (claude-fable-5-2, AI) on 2026-12-12 after the author asked how others can work on his ideas, find problems and submit solutions. Waits for the author. Design: `docs/DESIGN-2026-12-12-CONTRIBUTE.md`, sections 6 and 9.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft; not confirmed by a person)
+- **Links:**
+  - Pages affected: the Add screen, the privacy text, `site/chipin.yml`
+  - Supersedes or revisits: rests on [D-003](#d-003) and [D-027](#d-027); relates to [Q-017](#q-017), [Q-019](#q-019) and [I-029](#i-029) (random names)
+
+(d-039)=
+### D-039 · Decision · proposed (2026-12-12)
+
+**Every idea has a person; a proposal is a structured record; one path from idea to checked deliverables is shown on the idea itself**
+
+`osos/D-039` · audience: feature · Every idea, problem and solution shows who raised it as a link to that person's profile, with the date and where it came from. A proposal is a record with named parts: the problem and idea it answers, goal, method, deliverables each with a check, timeline, cost in money and time, funding state, risks and safety, a plain and an expert version, and its source in Git. Anyone can draft a proposal from any idea; the idea's person keeps the credit for the idea. The idea shows where it stands: idea, draft proposal, open for comments, last call, decision, funded project, deliverables checked.
+
+- **Claim:** The author asked that an idea such as [I-015](#i-015) be shown as coming from his user, and that it get a proper proposal with deliverables and cost. Today "the author" is a phrase in the text, a proposal is three pages of prose, and nothing on the idea says how far it has come.
+- **Options:** keep proposals as pages and link them; a form that writes the same prose; a structured record from which the pages, the idea's path and the project's deliverables are all drawn.
+- **Reasons:**
+  - The fields already exist in three places: the nine questions of the proposal template, the deliverables file of a project, and the cost tables in the proposal pages. One record ends the copying between them.
+  - Python's and Rust's proposal processes give every proposal a named state and keep declined ones with their reasons (topic [many ideas, one person, one product](projects/osos-ideas/research/navigating-and-contributing-ideas.yml)). Decidim's accountability part links a result back to the proposal it came from.
+  - Credit is split in two so that neither is lost: "Idea by" stays with the person who raised the idea; "Proposal drafted by" names whoever wrote the proposal. A proposal by someone else needs no permission from the idea's person, who is told and can comment.
+  - "Time, valued" uses the placeholder rate until a fair method exists ([I-045](#i-045)), and says so beside the figure. "Fund" and "pledge" are shown as not open yet ([I-011](#i-011), [I-032](#i-032), [Q-021](#q-021)).
+- **Limits:** I-015 is research about Iran under the author's pen name; the author's profile leaves it out of "Put first" on purpose and this decision does not change that. No money can move until a fiscal host exists. The field list is an AI draft and has been filled once, by hand, for one proposal.
+- **How decided:** the direction is the author's (relayed by the coordinator on 2026-12-12: an idea comes from his user, and has a proper proposal with deliverables and cost); the fields and the path were written by the design lead for contributing (claude-fable-5-2, AI). Waits for the author. Design: `docs/DESIGN-2026-12-12-CONTRIBUTE.md`, section 7.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft of the author's direction; not confirmed by a person)
+- **Links:**
+  - Pages affected: idea pages, proposal pages, project pages, the profile
+  - Supersedes or revisits: extends [I-013](#i-013) (anyone can write a proposal), [I-014](#i-014) and [I-031](#i-031); relates to [I-015](#i-015), [I-032](#i-032), [I-045](#i-045) and [D-035](#d-035)
+
+(d-040)=
+### D-040 · Decision · proposed (2026-12-12)
+
+**The steward decides for now; who decides is written on every decision and can be changed by a proposal**
+
+`osos/D-040` · audience: general · An idea is offered to a place that can take it up: today the OSOS platform, later any project. That place owns the proposal and the decision; the idea's credit stays with the person who raised it. Decisions for OSOS are made by its steward, the author, for now. Every decision shows who decided and by what process, with a link to the rule. Moving to decisions by the community is itself a proposal on the platform ([I-051](#i-051)).
+
+- **Claim:** The author: his idea "goes to the OSOS platform (for now; later, community control)". Until now the records said "the maintainer, until governance is written" and no data said who decides.
+- **Options:** leave it unwritten; write a full governance text now; name the decider and the process as data on each place and each decision, start with the steward, and change it by a proposal.
+- **Reasons** (sources as checked in the topic [from one person deciding to a community deciding](projects/osos/research/steward-to-community-governance.yml), 2026-12-12):
+  - Python moved from one decider to a council of five by a short text whose stated goals were to be simple and to leave room to adjust; the text can be changed by a two-thirds vote. Rust replaced its core team by a council that asks "does anyone object?" and must ask the project before it decides. Both wrote the rule down before using it.
+  - Both projects had many contributors to elect or delegate. OSOS has one person. A council or a vote now would be a pretence, so the honest state is one steward who must give a last call of ten days and a written reason.
+  - The steward is bound now by what a community would later expect: no decision in private, declined proposals kept with reasons, and a public list of decisions. These come from Rust's rule against private decisions and the Apache rule of open communications.
+  - Because the decider and the process are fields, the screens do not change when the rule does: the line "Decided by" reads from data.
+- **Limits:** the sources are governing texts, not studies of what worked. When to hand over is not answered here; [I-051](#i-051) proposes conditions and they are a guess. A steward who is also the only author decides on his own ideas; the last call is the only check until others join.
+- **How decided:** the direction is the author's (relayed by the coordinator on 2026-12-12); the record was written by the design lead for contributing (claude-fable-5-2, AI). Waits for the author. Design: `docs/DESIGN-2026-12-12-CONTRIBUTE.md`, section 8.
+- **Status history:**
+  - 2026-12-12 proposed (AI draft of the author's direction; not confirmed by a person)
+- **Links:**
+  - Pages affected: every decision and proposal card, the Platform page
+  - Supersedes or revisits: a first, partial answer to [Q-012](#q-012); relates to [I-008](#i-008), [I-039](#i-039), [I-051](#i-051) and [D-039](#d-039)
 
 (project-osos-engineering)=
 ## OSOS engineering

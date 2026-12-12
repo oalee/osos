@@ -1,0 +1,71 @@
+# Topic page for the knowledge tree, written by the osos project (research for docs/DESIGN-2026-12-12-CONTRIBUTE.md, section 8).
+# By claude-fable-5-2 (AI), 2026-12-12. AI draft, not reviewed by a person. Same format as the other files in this folder.
+# How sources were checked: each page was fetched on 2026-12-12 and read through a tool that returns a summary with short quotes.
+# All four sources are the projects' own governing documents: they say what the rules are, not how well they have worked.
+topic: steward-to-community-governance
+title: "From one person deciding to a community deciding: how open-source projects made the change"
+from_project: osos
+infrastructure: democratic
+summary: "Projects that moved from one decider to a group wrote a short governing text, gave a small elected or delegated council broad power to be used rarely, limited any one employer's seats, and made the text itself changeable by a stated vote."
+broader: [participation, open-source]
+grounds: [osos/D-040, osos/I-051]
+made_by: "AI: claude-fable-5-2"
+date: "2026-12-12"
+review: {layman: ai_draft, expert: checked_against_sources_by_ai}
+reviewed_by_person: null
+layman: |
+  Many open projects start with one person who decides everything. That works while the project is small. When it grows, the question
+  comes: who decides when that person stops, or should no longer decide alone?
+
+  Three well-known projects answered it in writing.
+
+  - Python chose a council of five people, elected by the project's core members after each main release. The council may decide
+    almost anything, but its rules tell it to use that power as little as it can and to look for agreement before voting. No more
+    than two of the five may work for the same employer. The rules can be changed only by a two-thirds vote.
+  - Rust replaced its small core team with a council of one delegate from each main team. It asks "does anyone object?" instead of
+    "does everyone agree?", must ask the whole project before deciding in public matters, and must report on itself every three months.
+  - Apache's projects say that a healthy community matters more than good code, because a strong community can repair its code.
+    Influence is earned by what a person contributes, and people take part as individuals, not as companies.
+
+  Think of a village well dug by one family. At first the family decides who draws water and when. Later the village writes down a
+  short rule, chooses a few keepers, and agrees how the rule itself may be changed. The well stays the same; who holds the key changes.
+expert: |
+  Python's PEP 13 defines a five-person steering council with broad authority that it should use as little as possible, preferring
+  consensus to votes (python-council-restraint); the core team elects it by approval-style voting after each feature release, at most
+  two members may share an employer, and changing the PEP takes a two-thirds majority of a core-team vote (python-council-election).
+  The model came from PEP 8016, whose stated design goals are to be boring, simple, comprehensive, and flexible and light-weight, and
+  which was accepted by a core-developer vote on 17 December 2018 (pep-8016-goals). Rust's RFC 3392 created a Leadership Council as
+  successor of the core team, one representative per top-level team, deciding by consent, bound to seek feedback before public
+  decisions, limited in representation per company and required to report at least quarterly (rust-leadership-council). The Apache
+  Way lists earned authority, a community of peers, open communications, consensus decision making and independence, and holds that
+  community comes before code (apache-way). None of these documents describes a project of one person and no contributors; each was
+  written when a body of contributors already existed to elect or delegate.
+limits:
+  - "All sources are governing texts. None reports whether the change improved decisions or kept contributors."
+  - "Each project had tens to hundreds of active contributors at the time. OSOS has one. What transfers is the shape of the text, not the timing."
+  - "The PEP 8016 page as read does not name the event that caused it; that the former sole decider had stepped down is not stated in what was read."
+claims:
+  - id: python-council-restraint
+    statement: "Python's governance (PEP 13) sets up a steering council of five people with broad authority to make decisions about the project; the text says the council should look for ways to use these powers as little as possible and that it is better to seek consensus than to vote. The council cannot modify the PEP or the core team's membership except by the mechanisms the PEP gives."
+    sources: [{key: pep-13, url: "https://peps.python.org/pep-0013/", verdict: confirmed, checked: "the PEP fetched 2026-12-12, read as quoted extracts"}]
+  - id: python-council-election
+    statement: "Under PEP 13 the core team elects a new council after each feature release, each member giving zero to five stars to each candidate in an anonymous vote; there are no term limits; at most two council members may work for any single employer; changes to the document need at least a two-thirds majority in a core-team vote open for two weeks."
+    sources: [{key: pep-13, url: "https://peps.python.org/pep-0013/", verdict: confirmed, checked: "the PEP fetched 2026-12-12, read as quoted extracts"}]
+  - id: pep-8016-goals
+    statement: "PEP 8016, the steering council model, states four design goals: boring (mature, previously tested processes), simple (the minimum needed to make it workable), comprehensive, and flexible and light-weight (a minimal document keeps the most room to adjust later). It was accepted by a core-developer vote on 17 December 2018 and is kept for history; PEP 13 is now the governing text."
+    sources: [{key: pep-8016, url: "https://peps.python.org/pep-8016/", verdict: confirmed, checked: "the PEP fetched 2026-12-12, read as quoted extracts; the page as read does not say why the PEP was written"}]
+  - id: rust-leadership-council
+    statement: "Rust's RFC 3392 establishes a Leadership Council as the successor of the core team, saying the old arrangement had not scaled and had led to burnout. Each top-level team designates exactly one representative. The council decides by consent (representatives are asked 'do you object?'), must publicly seek feedback from the project before public decisions, should make every effort not to decide in private, must not have representatives disproportionately from one company, and reports on its work at least quarterly."
+    sources: [{key: rust-rfc-3392, url: "https://raw.githubusercontent.com/rust-lang/rfcs/master/text/3392-leadership-council.md", verdict: confirmed, checked: "the RFC text fetched 2026-12-12, read as quoted extracts"}]
+  - id: apache-way
+    statement: "The Apache Software Foundation's 'Apache Way' names earned authority (influence from publicly earned merit), a community of peers (individuals take part, not organisations, and votes hold equal weight), open communications, consensus decision making and vendor independence; it holds that a healthy community matters more than good code because strong communities can rectify problems with their code. When consensus is not possible a vote may be held."
+    sources: [{key: apache-way, url: "https://www.apache.org/theapacheway/", verdict: confirmed, checked: "the foundation's page fetched 2026-12-12, read as quoted extracts; 'lazy consensus' is not named on this page"}]
+used_in_design:
+  taken:
+    - "Who decides is written down in one short record that can itself be changed by a stated process (python-council-election, pep-8016-goals)."
+    - "Whoever decides uses the power rarely and asks first: a last call before every decision (python-council-restraint, rust-leadership-council)."
+    - "Asking 'does anyone object?' fits a small group better than counting agreement (rust-leadership-council)."
+    - "A decider reports in public; decisions are not made in private (rust-leadership-council, apache-way)."
+  rejected:
+    - "Electing a council now: there is nobody to elect or to vote (python-council-election)."
+    - "Seats by merit counted in contributions (apache-way): with pen names and no accounts, a count of contributions can be manufactured."

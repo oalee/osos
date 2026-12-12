@@ -138,6 +138,13 @@ records:
   - {id: D-032, scope: osos, kind: decision, audience: feature, status: proposed, title: "Projects stays one page; it leads with one case study and shows the rest as cards, parts inside their parent"}
   - {id: D-033, scope: osos, kind: decision, audience: general, status: proposed, title: "A research project page is a frame for the author's study: whose words, which version, what is unfinished"}
   - {id: D-034, scope: osos, kind: decision, audience: technical, status: proposed, title: "The project repository holds the study: run notes and small outputs in Git, a permanent copy at submission, private data never leaves"}
+  # D-035 to D-040: proposed by an AI (claude-fable-5-2) on 2026-12-12 from docs/DESIGN-2026-12-12-CONTRIBUTE.md; they wait for the author
+  - {id: D-035, scope: osos, kind: decision, audience: feature, status: proposed, title: "One way to contribute to any record: six plain acts, each held for review, drawn dashed until accepted, with a trail the sender can follow"}
+  - {id: D-036, scope: osos, kind: decision, audience: feature, status: proposed, title: "Support is shown as reasons and sources, never as a score; \"I have this problem too\" is a count in words that orders nothing"}
+  - {id: D-037, scope: osos, kind: decision, audience: feature, status: proposed, title: "Suggest an edit: change the words in place, see old and new side by side, the owner answers, the suggester is credited"}
+  - {id: D-038, scope: osos, kind: decision, audience: general, status: proposed, title: "Writing opens on the live site only when a written checklist is met, and then in three steps; nothing a reader writes is public before a person has read it"}
+  - {id: D-039, scope: osos, kind: decision, audience: feature, status: proposed, title: "Every idea has a person; a proposal is a structured record; one path from idea to checked deliverables is shown on the idea itself"}
+  - {id: D-040, scope: osos, kind: decision, audience: general, status: proposed, title: "The steward decides for now; who decides is written on every decision and can be changed by a proposal"}
   - {id: I-021, scope: osos, kind: idea, audience: general, status: proposed, title: "Moshkelat: raise a problem, see who shares it, and carry it to a funded project"}
   - {id: I-016, scope: osos, kind: idea, audience: general, status: proposed, title: "Fill the wiki with scientific knowledge from Wikipedia, so the map and education are populated"}
   - {id: I-022, scope: osos, kind: idea, audience: feature, status: resolved, title: "Every page says which AI made it, and from which prompt"}
@@ -169,6 +176,7 @@ records:
   - {id: I-048, scope: osos, kind: idea, audience: general, status: proposed, title: "A collaborative writing platform: a wiki joined with Git, with questions, discussions and Pol.is"}
   - {id: I-049, scope: osos, kind: idea, audience: general, status: proposed, title: "Every text at rising levels of difficulty, down to a version for children"}
   - {id: I-050, scope: osos, kind: idea, audience: general, status: proposed, title: "Trial zones for new technology: relax a rule in one place for a year, measure, then decide"}
+  - {id: I-051, scope: osos, kind: idea, audience: general, status: proposed, title: "Hand decisions on OSOS from the steward to the community, by a proposal anyone can comment on"}
   - {id: P-001, scope: wlf-propaganda, kind: problem, audience: general, status: open, title: "The WLF tweet data are not labelled"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
   - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
@@ -635,6 +643,54 @@ links:
   - {from: wlf-propaganda, type: relates-to, to: osos/D-034}
   - {from: osos/D-034, type: about, to: topic/replication, by: ai}
   - {from: osos/D-034, type: about, to: topic/open-data, by: ai}
+  - {from: osos/D-035, type: relates-to, to: osos/D-027}
+  - {from: osos/D-035, type: relates-to, to: osos/I-038}
+  - {from: osos/D-035, type: relates-to, to: osos/I-025}
+  - {from: osos/D-035, type: relates-to, to: osos/I-012}
+  - {from: osos/D-035, type: relates-to, to: osos/I-021}
+  - {from: osos/D-035, type: about, to: topic/participation, by: ai}
+  - {from: osos/D-035, type: about, to: topic/design, by: ai}
+  - {from: osos/D-036, type: relates-to, to: osos/D-027}
+  - {from: osos/D-036, type: relates-to, to: osos/D-029}
+  - {from: osos/D-036, type: relates-to, to: osos/Q-018}
+  - {from: osos/D-036, type: relates-to, to: osos/Q-019}
+  - {from: osos/D-036, type: relates-to, to: osos/I-003}
+  - {from: osos/D-036, type: relates-to, to: osos/I-012}
+  - {from: osos/D-036, type: relates-to, to: osos/I-021}
+  - {from: osos/D-036, type: about, to: topic/argumentation, by: ai}
+  - {from: osos/D-036, type: about, to: topic/participation, by: ai}
+  - {from: osos/D-037, type: relates-to, to: osos/D-027}
+  - {from: osos/D-037, type: relates-to, to: osos/I-002}
+  - {from: osos/D-037, type: relates-to, to: osos/I-034}
+  - {from: osos/D-037, type: relates-to, to: osos/I-041}
+  - {from: osos/D-037, type: about, to: topic/design, by: ai}
+  - {from: osos/D-038, type: relates-to, to: osos/D-003}
+  - {from: osos/D-038, type: relates-to, to: osos/D-027}
+  - {from: osos/D-038, type: relates-to, to: osos/Q-017}
+  - {from: osos/D-038, type: relates-to, to: osos/Q-019}
+  - {from: osos/D-038, type: relates-to, to: osos/I-029}
+  - {from: osos/D-038, type: about, to: topic/privacy, by: ai}
+  - {from: osos/D-038, type: about, to: topic/participation, by: ai}
+  - {from: osos/D-039, type: relates-to, to: osos/I-013}
+  - {from: osos/D-039, type: relates-to, to: osos/I-014}
+  - {from: osos/D-039, type: relates-to, to: osos/I-031}
+  - {from: osos/D-039, type: relates-to, to: osos/I-015}
+  - {from: osos/D-039, type: relates-to, to: osos/I-032}
+  - {from: osos/D-039, type: relates-to, to: osos/I-045}
+  - {from: osos/D-039, type: relates-to, to: osos/D-035}
+  - {from: osos/D-039, type: about, to: topic/participation, by: ai}
+  - {from: osos/D-040, type: relates-to, to: osos/Q-012}
+  - {from: osos/D-040, type: relates-to, to: osos/I-008}
+  - {from: osos/D-040, type: relates-to, to: osos/I-039}
+  - {from: osos/D-040, type: relates-to, to: osos/I-051}
+  - {from: osos/D-040, type: relates-to, to: osos/D-039}
+  - {from: osos/D-040, type: about, to: topic/participation, by: ai}
+  - {from: osos/I-051, type: addresses, to: osos/Q-012}
+  - {from: osos/I-051, type: relates-to, to: osos/I-008}
+  - {from: osos/I-051, type: relates-to, to: osos/I-039}
+  - {from: osos/I-051, type: about, to: topic/participation, by: ai}
+  - {from: osos/I-051, type: about, to: topic/platform, by: ai}
+  - {from: osos/I-051, type: serves, to: way/w-6, by: ai}
 # goal and ways (docs/UX.md sections 0 and 8.3): the goal is what we want; each way is a hypothesis about how to reach it,
 # with a measure. status: untested, testing, supported, not-supported. "supported" needs `evidence` (a test result with
 # people); nothing is supported yet. Every way serves the goal through a `serves` link in links: below; proposals,
