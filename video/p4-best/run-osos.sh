@@ -19,11 +19,11 @@ elif [ "$L" = fa ]; then
   eval "$(python3 - <<PY
 import yaml, os
 c = yaml.safe_load(open("$VIDEO/fa-voice.yml")); o = c["videos"]["osos-pilot-layman"]; p = os.environ.get("FA_PICK", o["pick"]); v = c["voices"][p]
-print("VNAME=%s VOICE=%s SPK=%s LIC=%s LS=%s PRON=%s" % (p, v["piper"], v["speaker"] if v["speaker"] is not None else "", v["licence"], os.environ.get("FA_LS", o["length_scale"]), c["dictionary"]))
+print("VNAME=%s VOICE=%s SPK=%s LIC=%s LS=%s PRON=%s NS=%s NW=%s PAUSE=%s" % (p, v["piper"], v["speaker"] if v["speaker"] is not None else "", v["licence"], os.environ.get("FA_LS", o["length_scale"]), c["dictionary"], v.get("noise_scale") or "", v.get("noise_w") or "", v.get("pause") or 0))
 PY
 )"
   echo "voice $VNAME ($VOICE $SPK, $LIC), length_scale $LS"
-  TTS_ENV="-e PRON=$PRON -e LS=$LS" tts_run tts_fa.py $S/scenes.json $S/voice $VOICE $SPK
+  TTS_ENV="-e PRON=$PRON -e LS=$LS -e NS=$NS -e NW=$NW -e PAUSE=$PAUSE" tts_run tts_fa.py $S/scenes.json $S/voice $VOICE $SPK
   tts_run align_fa.py $S/scenes.json $S/voice medium
   python3 "$VIDEO/common/check_fa.py" $W/scenes.json $W/voice "$OUT.check.json" "$SRC" "$VNAME" "$LIC" $(( $(date +%s) - T0 )) || { echo "Gate failed: no video written."; exit 1; }
 else

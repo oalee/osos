@@ -12,15 +12,28 @@ spk = int(sys.argv[4]) if len(sys.argv) > 4 else None
 ZW = os.environ.get("ZW", "space"); SAMPLE = float(os.environ.get("SAMPLE", 0))
 pron = json.load(open(os.path.join(os.path.dirname(__file__), os.environ.get("PRON", "pronounce-fa.json")), encoding="utf-8"))
 LS = float(os.environ.get("LS", 1.0))  # Piper length_scale: below 1 = faster speech
+NS = float(os.environ["NS"]) if os.environ.get("NS") else None   # noise_scale: how much the melody varies (voice default 0.667); higher = livelier
+NW = float(os.environ["NW"]) if os.environ.get("NW") else None   # noise_w_scale: how much sound lengths vary (default 0.8)
+PAUSE = float(os.environ.get("PAUSE", 0))                         # seconds of silence between sentences; 0 = the whole scene in one call
 def speak(t):
     t = fa_text.speech(t, pron)
     return t.replace("‌", {"keep": "‌", "space": " ", "strip": ""}[ZW])
 data = json.load(open(sc, encoding="utf-8"))
 os.makedirs(outdir, exist_ok=True)
 v = PiperVoice.load(f"/cache/models/{voice}.onnx")
-cfg = SynthesisConfig(speaker_id=spk, length_scale=LS) if spk is not None else SynthesisConfig(length_scale=LS)
-def synth(text, path):
+cfg = SynthesisConfig(speaker_id=spk, length_scale=LS, noise_scale=NS, noise_w_scale=NW)
+def synth_one(text, path):
     with wave.open(path, "wb") as w: v.synthesize_wav(text, w, syn_config=cfg)
+def synth(text, path):
+    """with PAUSE: each sentence is spoken on its own (each starts fresh, less flat) and joined with silence"""
+    sents = [x for x in re.split(r"(?<=[.؟!?])\s+", text) if x.strip()]
+    if not PAUSE or len(sents) < 2:
+        return synth_one(text, path)
+    import numpy as np, soundfile as sf
+    parts, sr = [], v.config.sample_rate
+    for i, x in enumerate(sents):
+        q = path + ".%d.wav" % i; synth_one(x, q); parts += [sf.read(q, dtype="float32")[0], np.zeros(int(sr * PAUSE), "float32")]; os.remove(q)
+    sf.write(path, np.concatenate(parts[:-1]), sr, subtype="PCM_16")
 def dur(p):
     with wave.open(p) as w: return w.getnframes() / w.getframerate()
 t0 = time.time(); durs = {}

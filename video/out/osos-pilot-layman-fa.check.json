@@ -1,70 +1,70 @@
 {
  "stem": "osos-pilot-layman-fa",
  "pass": true,
- "cer": 0.068,
- "wer": 0.214,
+ "cer": 0.061,
+ "wer": 0.199,
  "scenes": [
   {
    "scene": 1,
-   "wer": 0.175,
-   "cer": 0.057
+   "wer": 0.228,
+   "cer": 0.052
   },
   {
    "scene": 2,
-   "wer": 0.176,
-   "cer": 0.046
+   "wer": 0.118,
+   "cer": 0.038
   },
   {
    "scene": 3,
-   "wer": 0.111,
-   "cer": 0.033
+   "wer": 0.13,
+   "cer": 0.044
   },
   {
    "scene": 4,
-   "wer": 0.17,
-   "cer": 0.048
-  },
-  {
-   "scene": 5,
-   "wer": 0.241,
+   "wer": 0.302,
    "cer": 0.075
   },
   {
+   "scene": 5,
+   "wer": 0.207,
+   "cer": 0.057
+  },
+  {
    "scene": 6,
-   "wer": 0.164,
-   "cer": 0.089
-  },
-  {
-   "scene": 7,
-   "wer": 0.138,
-   "cer": 0.05
-  },
-  {
-   "scene": 8,
-   "wer": 0.307,
-   "cer": 0.088
-  },
-  {
-   "scene": 9,
-   "wer": 0.197,
-   "cer": 0.074
-  },
-  {
-   "scene": 10,
-   "wer": 0.26,
+   "wer": 0.18,
    "cer": 0.073
   },
   {
+   "scene": 7,
+   "wer": 0.185,
+   "cer": 0.055
+  },
+  {
+   "scene": 8,
+   "wer": 0.147,
+   "cer": 0.034
+  },
+  {
+   "scene": 9,
+   "wer": 0.152,
+   "cer": 0.069
+  },
+  {
+   "scene": 10,
+   "wer": 0.236,
+   "cer": 0.083
+  },
+  {
    "scene": 11,
-   "wer": 0.309,
-   "cer": 0.091
+   "wer": 0.272,
+   "cer": 0.073
   }
  ],
  "model": "faster-whisper medium int8",
  "gate": "total CER <= 10% and every scene CER <= 15%",
  "voice": "ganji_adabi",
  "licence": "CC0",
- "render_seconds": 186,
+ "render_seconds": 179,
  "date": "2026-12-12",
  "status": "ai-draft",
  "reviewed_by": "none",
@@ -89,52 +89,52 @@
   {
    "scene": 1,
    "script": "صبح ها",
-   "heard": "صفحا"
+   "heard": "صبحا"
   },
   {
    "scene": 1,
-   "script": "رشد",
-   "heard": "روشت"
+   "script": "بهتر رشد",
+   "heard": "بہتر روشت"
+  },
+  {
+   "scene": 1,
+   "script": "می توانید",
+   "heard": "میتوانی"
   },
   {
    "scene": 1,
    "script": "صبح ها",
-   "heard": "صفحا"
+   "heard": "صبحا"
   },
   {
    "scene": 1,
    "script": "عصرها",
-   "heard": "عصحا"
+   "heard": "عزرها"
   },
   {
    "scene": 1,
-   "script": "گفته",
-   "heard": "گفت"
-  },
-  {
-   "scene": 1,
-   "script": "خودتان",
-   "heard": "خودتن"
+   "script": "گفته باور",
+   "heard": "گفت بابر"
   },
   {
    "scene": 2,
    "script": "قفل",
-   "heard": "قف"
+   "heard": "گفل"
   },
   {
    "scene": 2,
-   "script": "هیچ کس",
-   "heard": "هیچکز"
+   "script": "ادعا را",
+   "heard": "اده آره"
   },
   {
    "scene": 2,
    "script": "خواندن مقاله",
-   "heard": "خاندن مغال"
+   "heard": "خاندن مقال"
   },
   {
    "scene": 2,
    "script": "آن",
-   "heard": "ان"
+   "heard": "آند"
   },
   {
    "scene": 2,
@@ -143,33 +143,13 @@
   },
   {
    "scene": 2,
-   "script": "آن",
-   "heard": "ان"
-  },
-  {
-   "scene": 2,
-   "script": "آن",
-   "heard": "ان"
-  },
-  {
-   "scene": 2,
-   "script": "آن",
-   "heard": "ان"
-  },
-  {
-   "scene": 2,
-   "script": "نکنید",
-   "heard": "نه کنید"
+   "script": "نوشته",
+   "heard": "نبشته"
   },
   {
    "scene": 3,
-   "script": "کنیم",
-   "heard": "کنین"
-  },
-  {
-   "scene": 3,
-   "script": "بدهیم",
-   "heard": "بدهین"
+   "script": "ساختمان",
+   "heard": "صاختمان"
   },
   {
    "scene": 3,
@@ -184,37 +164,62 @@
   {
    "scene": 3,
    "script": "شریک شوند",
-   "heard": "شریق شدند"
+   "heard": "شریط شبند"
+  },
+  {
+   "scene": 3,
+   "script": "وقتی",
+   "heard": "بختی"
+  },
+  {
+   "scene": 3,
+   "script": "یکی",
+   "heard": "یک"
   },
   {
    "scene": 4,
-   "script": "عمومی",
-   "heard": "ای امومی"
+   "script": "اول",
+   "heard": "بول"
   },
   {
    "scene": 4,
-   "script": "نوشته",
-   "heard": "نرشته"
+   "script": "برای",
+   "heard": "برایی"
   },
   {
    "scene": 4,
-   "script": "نمی شناسید",
-   "heard": "نمیشنسید"
+   "script": "است و",
+   "heard": "از تو"
+  },
+  {
+   "scene": 4,
+   "script": "نمی دهید",
+   "heard": "نیدهید"
+  },
+  {
+   "scene": 4,
+   "script": "هایی نوشته",
+   "heard": "های نرشته"
+  },
+  {
+   "scene": 4,
+   "script": "نمی شناسید پس",
+   "heard": "نمیشناشید از"
   },
   {
    "scene": 4,
    "script": "خواندنش رایگان",
-   "heard": "خاندنش رایی کن"
+   "heard": "خاندن اشرایقان"
   },
   {
    "scene": 4,
    "script": "طوری",
-   "heard": "توری"
+   "heard": "تور ی"
   },
   {
    "scene": 5,
    "script": "دوم",
-   "heard": "دو"
+   "heard": "دوهم"
   },
   {
    "scene": 5,
@@ -228,63 +233,58 @@
   },
   {
    "scene": 5,
-   "script": "کوچک",
-   "heard": "کوچه که"
+   "script": "هم",
+   "heard": "همی"
   },
   {
    "scene": 5,
-   "script": "تحقیق",
-   "heard": "تحدیث"
+   "script": "بزرگ",
+   "heard": "بزرک"
   },
   {
    "scene": 5,
-   "script": "محققی",
-   "heard": "محکدگی"
+   "script": "کسانی",
+   "heard": "تسانی"
   },
   {
    "scene": 5,
-   "script": "می توانند سوال",
-   "heard": "میتبانند سعال"
-  },
-  {
-   "scene": 5,
-   "script": "شریک شوند",
-   "heard": "شریق شفند"
+   "script": "در کار شریک شوند",
+   "heard": "درقاه شریق شبند"
   },
   {
    "scene": 6,
-   "script": "سوم تحقیق وقتی",
-   "heard": "ثبوم تخدیق بخطی"
+   "script": "سوم تحقیق",
+   "heard": "ثبوم تخدیر"
   },
   {
    "scene": 6,
    "script": "پیش",
-   "heard": "به اش"
+   "heard": "بیش"
   },
   {
    "scene": 6,
    "script": "آشپز",
-   "heard": "آشفز"
+   "heard": "آشت از"
   },
   {
    "scene": 6,
-   "script": "کدام",
-   "heard": "کدان"
+   "script": "در",
+   "heard": "بر"
   },
   {
    "scene": 6,
-   "script": "کنند",
-   "heard": "کند"
+   "script": "دستور",
+   "heard": "دست و"
   },
   {
    "scene": 6,
-   "script": "بیند",
-   "heard": "دیند"
+   "script": "دیگری افتاده",
+   "heard": "دیگه ریوفتاده"
   },
   {
    "scene": 6,
-   "script": "و",
-   "heard": "پخت"
+   "script": "غذا",
+   "heard": "قضا"
   },
   {
    "scene": 7,
@@ -293,13 +293,23 @@
   },
   {
    "scene": 7,
-   "script": "بتوانند",
-   "heard": "بهتوانند"
+   "script": "نظر",
+   "heard": "نصر"
+  },
+  {
+   "scene": 7,
+   "script": "هیچ",
+   "heard": "اچ"
+  },
+  {
+   "scene": 7,
+   "script": "برای",
+   "heard": "در آی"
   },
   {
    "scene": 7,
    "script": "محقق",
-   "heard": "مهرتخ"
+   "heard": "محطق"
   },
   {
    "scene": 7,
@@ -308,13 +318,8 @@
   },
   {
    "scene": 7,
-   "script": "لازم",
-   "heard": "لازن"
-  },
-  {
-   "scene": 7,
-   "script": "بتواند",
-   "heard": "بهتواند"
+   "script": "داده",
+   "heard": "دادی"
   },
   {
    "scene": 7,
@@ -329,7 +334,7 @@
   {
    "scene": 8,
    "script": "پنجم",
-   "heard": "پنجام"
+   "heard": "هنجم"
   },
   {
    "scene": 8,
@@ -339,22 +344,12 @@
   {
    "scene": 8,
    "script": "تحقیق",
-   "heard": "تحت"
+   "heard": "دقیق"
   },
   {
    "scene": 8,
-   "script": "است که بشماریم مقاله",
-   "heard": "مغالح"
-  },
-  {
-   "scene": 8,
-   "script": "برده اند",
-   "heard": "بردند"
-  },
-  {
-   "scene": 8,
-   "script": "هایش را در",
-   "heard": "های اشهادر"
+   "script": "بشماریم",
+   "heard": "به شماریم"
   },
   {
    "scene": 8,
@@ -363,53 +358,43 @@
   },
   {
    "scene": 8,
-   "script": "کرده",
-   "heard": "کده"
+   "script": "راه های",
+   "heard": "راهای"
   },
   {
    "scene": 8,
-   "script": "منصفانه تری است",
-   "heard": "منصفان تئیست"
-  },
-  {
-   "scene": 8,
-   "script": "دیده",
-   "heard": "دیدی"
+   "script": "تری است",
+   "heard": "تریست"
   },
   {
    "scene": 9,
    "script": "وصل",
-   "heard": "وزل"
+   "heard": "بسل"
   },
   {
    "scene": 9,
-   "script": "داده",
-   "heard": "دادش"
+   "script": "توانید",
+   "heard": "تبانید"
   },
   {
    "scene": 9,
-   "script": "تصمیمی گرفته و",
-   "heard": "تصمینی گرفتهه با"
+   "script": "تغییری",
+   "heard": "طریقی ری"
+  },
+  {
+   "scene": 9,
+   "script": "تصمیمی",
+   "heard": "تسمینید"
   },
   {
    "scene": 9,
    "script": "خوردگی هایش را",
-   "heard": "خردگی های اشان"
+   "heard": "خردگی های اشران"
   },
   {
    "scene": 9,
-   "script": "داشته",
-   "heard": "داشت"
-  },
-  {
-   "scene": 9,
-   "script": "غذا را",
-   "heard": "قزارا"
-  },
-  {
-   "scene": 9,
-   "script": "رسیده",
-   "heard": "رسید"
+   "script": "غذا",
+   "heard": "قذا"
   },
   {
    "scene": 10,
@@ -418,83 +403,73 @@
   },
   {
    "scene": 10,
-   "script": "کند",
-   "heard": "کنند"
+   "script": "عبارت",
+   "heard": "دبارت"
   },
   {
    "scene": 10,
-   "script": "متن",
-   "heard": "مطن"
+   "script": "متن باز",
+   "heard": "مطنباز"
   },
   {
    "scene": 10,
    "script": "نرم افزاری",
-   "heard": "نرمفزاری"
+   "heard": "نرمفظاری"
   },
   {
    "scene": 10,
-   "script": "توانند درونش را",
-   "heard": "تبانند در اون شام"
+   "script": "درونش را",
+   "heard": "درون اشا"
   },
   {
    "scene": 10,
    "script": "نرم افزار",
-   "heard": "نرمفزار"
+   "heard": "نرمفظار"
   },
   {
    "scene": 10,
-   "script": "ابزاری",
-   "heard": "عبزاری"
+   "script": "نویسند",
+   "heard": "نبیستند"
   },
   {
    "scene": 10,
-   "script": "نسخه های",
-   "heard": "نسخهای"
+   "script": "یک متن",
+   "heard": "یه که مطن"
   },
   {
    "scene": 10,
-   "script": "متن",
-   "heard": "مطن"
+   "script": "نگه",
+   "heard": "نگاه"
   },
   {
    "scene": 10,
-   "script": "تغییر داده",
-   "heard": "ترییر داد"
+   "script": "داده",
+   "heard": "داد"
   },
   {
    "scene": 10,
-   "script": "ابزار",
-   "heard": "عبزار"
+   "script": "اس او اس",
+   "heard": "اسو اسه"
   },
   {
    "scene": 10,
-   "script": "اس",
-   "heard": "اسه"
-  },
-  {
-   "scene": 10,
-   "script": "اس",
-   "heard": "اسه"
-  },
-  {
-   "scene": 10,
-   "script": "آن جا نگه",
-   "heard": "انجا نگاه"
-  },
-  {
-   "scene": 10,
-   "script": "صفحه",
-   "heard": "صفه"
+   "script": "آن جا",
+   "heard": "انجا"
   },
   {
    "scene": 10,
    "script": "تغییر",
-   "heard": "ترهیر"
+   "heard": "تریر"
+  },
+  {
+   "scene": 10,
+   "script": "تصمیم",
+   "heard": "تصمین"
   },
   {
    "scene": 10,
    "script": "کجای",
-   "heard": "کجا یک"
+   "heard": "کجا یه"
   },
   {
    "scene": 10,
@@ -503,28 +478,23 @@
   },
   {
    "scene": 10,
-   "script": "متن بهتری",
-   "heard": "مطن بهتلی"
+   "script": "متن",
+   "heard": "معتن"
   },
   {
    "scene": 10,
-   "script": "دو بار",
-   "heard": "دوباره"
-  },
-  {
-   "scene": 10,
-   "script": "بار",
-   "heard": "باه"
+   "script": "متخصص",
+   "heard": "متخستس"
   },
   {
    "scene": 11,
-   "script": "بخوانید",
-   "heard": "بخانید"
+   "script": "کاری می توانید بکنید بخوانید رایگان",
+   "heard": "خاری میتوانی بگنید بخانید رایقان"
   },
   {
    "scene": 11,
-   "script": "بپرسید بگویید",
-   "heard": "بپسید بگوید"
+   "script": "بگویید",
+   "heard": "بگوید"
   },
   {
    "scene": 11,
@@ -534,17 +504,17 @@
   {
    "scene": 11,
    "script": "صفحه",
-   "heard": "سفه"
+   "heard": "صفه"
   },
   {
    "scene": 11,
-   "script": "سایت است",
-   "heard": "ساید هست"
+   "script": "است",
+   "heard": "هست"
   },
   {
    "scene": 11,
-   "script": "نکته را",
-   "heard": "نکترا"
+   "script": "نکته",
+   "heard": "نکت"
   },
   {
    "scene": 11,
@@ -553,45 +523,30 @@
   },
   {
    "scene": 11,
-   "script": "راه است",
-   "heard": "را هست"
+   "script": "آغاز راه است",
+   "heard": "آهاز را هست"
   },
   {
    "scene": 11,
    "script": "محقق آن",
-   "heard": "محطغان"
+   "heard": "محتقان"
   },
   {
    "scene": 11,
-   "script": "هوش",
-   "heard": "خوش"
+   "script": "مصنوعی",
+   "heard": "مسنوی"
   },
   {
    "scene": 11,
-   "script": "سایت",
-   "heard": "سفه"
-  },
-  {
-   "scene": 11,
-   "script": "با",
-   "heard": "باب"
-  },
-  {
-   "scene": 11,
-   "script": "وقتی",
-   "heard": "وقت"
-  },
-  {
-   "scene": 11,
-   "script": "بازبینی نکرده",
-   "heard": "باز می نین نکده"
+   "script": "بازبینی",
+   "heard": "بازوینی"
   },
   {
    "scene": 11,
    "script": "نویس هوش",
-   "heard": "نمیس خوش"
+   "heard": "نمیس حوش"
   }
  ],
- "video_seconds": 287.1,
+ "video_seconds": 329.5,
  "words": 670
 }

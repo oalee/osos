@@ -2,17 +2,17 @@
 # `pick` is rewritten from the author's choice in dashboard option O-017 each time run-fa.sh starts (video/fa-voice-pick.py);
 # env overrides: FA_PICK, FA_LS. Only voices that may be published are listed. Default until the author picks: ganji_adabi.
 pick: ganji_adabi
-length_scale: 1.0        # Piper pace: 1.0 for the short videos V0 to V4; 0.75 only for the three-minute WLF video
+length_scale: 0.82       # Piper pace (0.82 with the livelier settings, the author 2026-12-12); was 1.0. Piper pace: 1.0 for the short videos V0 to V4; 0.75 only for the three-minute WLF video
 dictionary: pronounce-fa.json
 voices:
-  ganji_adabi:  {piper: fa_IR-ganji_adabi-medium, speaker: null, licence: CC0, credit: ""}
+  ganji_adabi:  {piper: fa_IR-ganji_adabi-medium, speaker: null, licence: CC0, credit: "", noise_scale: 0.9, noise_w: 1.0, pause: 0.4}   # the author's placeholder until a better voice is found (2026-12-12): 'livelier' (1.1) and 1.0 failed the clarity gate on the full video (last scene 17-19%); 'lively' (0.9, 1.0) with pauses and pace 0.85 passed (CER 6.1%, worst scene 8.3%)
   alifthi-spk2: {piper: fa_IR-alifthi-medium, speaker: 2, licence: CC-BY-4.0, credit: "Ali Fathi"}
   ganji:        {piper: fa_IR-ganji-medium, speaker: null, licence: CC0, credit: ""}
 # Per-video choices (read by p4-best/run-osos.sh fa; they override pick and length_scale above for that video only).
 videos:
   osos-pilot-layman:
     pick: ganji_adabi
-    length_scale: 0.8 
+    length_scale: 0.85
     chosen_by: "claude-fable-5-2 (AI), 2026-12-11, by measurement only: no person has listened"
     why: >
       Lowest character error rate of the voices that allow commercial use, at every pace tried (1.0, 0.85, 0.8, 0.75), and the fewest words heard wrongly at 0.85. The faster pace (0.85) was not worse
