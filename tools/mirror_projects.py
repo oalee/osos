@@ -149,7 +149,63 @@ def doc_link(d, have):
     return "- [%s](%s)" % (d["label"], href)
 
 
-def readme(slug, i, sha, subject, parent=None, have=(), parts=()):
+def load_yaml(rel):
+    p = os.path.join(ROOT, rel)
+    return (yaml.safe_load(open(p, encoding="utf-8")) or {}) if os.path.exists(p) else {}
+
+
+def connections(slug, graph, repos):
+    """Repositories connected to this one, from data: nested_in and project_links of graph.yml (part-of, supports, depends-on,
+    relates-to) and fork_of of repos.yml. Returns [(other slug, [relation words], other title, other goal)] in a stable order."""
+    cw = load_yaml("projects/connected.yml").get("words") or {}
+    forge = set(repos) | {"osos", "wlf-propaganda"}
+    proj = {p["slug"]: p for p in graph.get("projects") or []}
+    repo_of = lambda s: (proj[s].get("repo") or "").split("/")[-1] if s in proj else ""
+    rel = {}   # other repository slug -> list of (type, direction)
+    def add(a, b, typ):
+        ra, rb = repo_of(a), repo_of(b)
+        if ra == slug and rb != slug and rb in forge:
+            rel.setdefault(rb, []).append((typ, "out"))
+        elif rb == slug and ra != slug and ra in forge:
+            rel.setdefault(ra, []).append((typ, "in"))
+    for s, p in proj.items():
+        if p.get("nested_in"):
+            add(s, p["nested_in"], "part-of")
+    for l in graph.get("project_links") or []:
+        if l["from"] in proj and l["to"] in proj and l["type"] in ("part-of", "supports", "depends-on", "relates-to"):
+            add(l["from"], l["to"], l["type"])
+    for s, spec in repos.items():
+        if spec.get("fork_of"):
+            if s == slug:
+                rel.setdefault(spec["fork_of"], []).append(("fork", "out"))
+            elif spec["fork_of"] == slug:
+                rel.setdefault(s, []).append(("fork", "in"))
+    out = []
+    for other in sorted(rel):
+        seen, words = set(), []
+        for typ, d in sorted(rel[other], key=lambda x: (x[0] != "fork", x[0], x[1])):
+            w = (cw.get(d) or {}).get(typ, typ)
+            if w not in seen:
+                seen.add(w); words.append(w)
+        pj = proj.get(other) or next((p for p in proj.values() if repo_of(p["slug"]) == other), {})
+        out.append((other, words, pj.get("title") or other, pj.get("goal")))
+    return out
+
+
+def connected_section(slug, graph, repos):
+    """The "Connected repositories" section of a README, or "" when the repository has no connection."""
+    cs = connections(slug, graph, repos)
+    if not cs:
+        return ""
+    why = load_yaml("projects/connected.yml").get("why") or {}
+    lines = []
+    for other, words, title, goal in cs:
+        text = " ".join(str(why.get("|".join(sorted([slug, other])), "")).split()) or one_line(goal)
+        lines.append("- **%s:** [%s](%s/git/osos/%s). %s\n" % (", ".join(words), title, PUBLIC, other, text))
+    return "\n## Connected repositories\n\n" + "".join(lines)
+
+
+def readme(slug, i, sha, subject, parent=None, have=(), parts=(), connected=""):
     kind = "proposal" if i["kind"] == "proposal" else "project"
     d = readme_data(slug)
     fork = ("- **Fork of:** [osos/%s](%s/git/osos/%s)\n" % (parent, PUBLIC, parent)) if parent else ""
@@ -181,6 +237,7 @@ def readme(slug, i, sha, subject, parent=None, have=(), parts=()):
                 if r.get("cmd"):
                     out += "".join("    %s\n" % l for l in r["cmd"].strip().splitlines()) + "\n"
         out = out.rstrip("\n") + "\n"
+    out += connected
     docs = [doc_link(x, have) for x in d.get("docs") or []]
     docs.append("- [Project page on the live site](%s)" % live_url(slug, i))
     out += "\n## Docs\n\n" + "\n".join(docs) + "\n"
@@ -245,6 +302,21 @@ def gitenv(pw):
 HELPER = 'credential.helper=!f() { echo username=%s; echo "pass""word=$OSOS_MIRROR_PW"; }; f' % ADMIN
 
 
+def topics_of(slug):
+    """Forge topics of a repository, from projects/topics.yml: its group first, then the extra ones (relation, kind of work)."""
+    d = load_yaml("projects/topics.yml")
+    out = [g for g, members in (d.get("groups") or {}).items() if slug in members] + list((d.get("extra") or {}).get(slug) or [])
+    return [x for n, x in enumerate(out) if x not in out[:n]]
+
+
+def set_topics(slug, pw):
+    tp = topics_of(slug)
+    c, b = api("PUT", "/api/v1/repos/%s/%s/topics" % (ORG, slug), {"topics": tp}, pw)
+    if c not in (200, 204):
+        raise RuntimeError("topics failed: HTTP %s" % c)
+    return tp
+
+
 def mirror(slug, spec, graph, head, dry, pw, repos):
     i = info(slug, graph)
     parent = spec.get("fork_of")
@@ -252,12 +324,13 @@ def mirror(slug, spec, graph, head, dry, pw, repos):
     if not rels:
         raise RuntimeError("no files match the paths of %s" % slug)
     files = {r: subprocess.run(["git", "show", "HEAD:" + r], cwd=ROOT, capture_output=True, check=True).stdout for r in rels}
-    files["README.md"] = readme(slug, i, head[0], head[1], parent, set(rels), parts_of(slug, graph, repos)).encode()
+    files["README.md"] = readme(slug, i, head[0], head[1], parent, set(rels), parts_of(slug, graph, repos), connected_section(slug, graph, repos)).encode()
     for lic in LICENSES:
         files[lic] = open(os.path.join(ROOT, lic), "rb").read()
     hits = privacy(files)
     total = sum(len(v) for v in files.values())
     if dry:
+        print("== %s: topics: %s" % (slug, " ".join(topics_of(slug))))
         print("== %s: %d files, %.1f KB, privacy: %s" % (slug, len(files), total / 1024, "%d hit(s)" % len(hits) if hits else "0 hits"))
         for h in hits:
             print("   PRIVACY HIT:", h)
@@ -299,6 +372,7 @@ def mirror(slug, spec, graph, head, dry, pw, repos):
     desc = ("Fork of osos/%s. " % parent if parent else "") + (i["summary"] or i["title"])
     desc = desc[:250]
     c, _ = api("PATCH", "/api/v1/repos/%s/%s" % (ORG, slug), {"website": live_url(slug, i), "description": desc}, pw)
+    set_topics(slug, pw)
     wd = os.path.join(MIRRORS, slug)
     url = "%s/%s/%s.git" % (FORGE, ORG, slug)
     G = ["git", "-c", "credential.helper=", "-c", HELPER, "-c", "user.name=osos-mirror", "-c", "user.email=osos-mirror@localhost"]
@@ -369,6 +443,15 @@ def main():
             res = "FAILED: %s" % " ".join(str(e).replace(pw or "\0", "***").split())[:160]
         if not dry or res.startswith("FAILED"):
             print("mirror %-26s %s  %s/git/%s/%s" % (slug, res, PUBLIC, ORG, slug))
+    # repositories that are not mirrored (osos, wlf-propaganda) still get their topics
+    for slug in sorted({s for g in (load_yaml("projects/topics.yml").get("groups") or {}).values() for s in g} - set(repos)):
+        if only and slug not in only:
+            continue
+        try:
+            print("topics %-26s %s" % (slug, " ".join(topics_of(slug)) if dry else "set: " + " ".join(set_topics(slug, pw))))
+        except Exception as e:
+            failed += 1
+            print("topics %-26s FAILED: %s" % (slug, str(e).replace(pw or "\0", "***")[:100]))
     return 1 if failed else 0
 
 

@@ -1,6 +1,8 @@
 ---
 title: "Video script (Farsi): Five things open science asks for, and how OSOS does them"
 lang: fa
+translates: site/projects/video-explanations/scripts/osos-1-five-schools-en.md
+from_commit: e2d5003
 audience: "everyone, a child or a grandmother included"
 length: "about 60 to 75 seconds"
 status: ai-draft

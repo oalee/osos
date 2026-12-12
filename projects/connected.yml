@@ -1,0 +1,26 @@
+# The "Connected repositories" section of each mirrored README (tools/mirror_projects.py). The relations come from data:
+# nested_in and project_links in site/map/graph.yml and fork_of in projects/repos.yml. This file holds only the words.
+# why: one line per pair of repositories "a|b" (alphabetical order of the two slugs): why they connect. A pair without a line
+# here gets the goal of the other project instead. AI draft, not reviewed by a person.
+words:
+  out: {part-of: "Part of", supports: "Supports", depends-on: "Depends on", relates-to: "Related to", fork: "Fork of"}
+  in: {part-of: "Has part", supports: "Supported by", depends-on: "Needed by", relates-to: "Related to", fork: "Forked as"}
+why:
+  "explaining-propaganda|video-explanations": "The plain explanations of propaganda are what the video pipeline narrates; the videos are how they reach people who will not read a paper."
+  "explaining-propaganda|wlf-propaganda": "The paper on propaganda around Woman Life Freedom builds on these plain explanations of how propaganda works, so a reader can follow it without background."
+  "collaborative-editor|osos": "OSOS needs a place where people write, review and comment together; this project finds and tests that editor, and the platform runs it."
+  "collaborative-editor|wlf-propaganda": "The editor is where the propaganda paper is revised in the open, with reviewers commenting on the text."
+  "osos|video-explanations": "OSOS explains its own work with video; this project finds which pipeline makes narrated explainers that people learn from, and OSOS hosts the video pages."
+  "localization-farsi|video-explanations": "The Farsi case is a part of the video project: it tests the same pipeline in a second language."
+  "video-explanations|wlf-propaganda": "The propaganda paper has an explainer video, made by this pipeline."
+  "video-explanations|video-explanations-farsi": "The Farsi repository is a fork of this one. It uses the same pipeline and the same scripts, translated. What differs is the voice, the narration text and the on-screen text; both come from the same English source with the same meaning."
+  "dev-dashboard|osos": "The workbench is how the OSOS platform itself is built with AI: the agent keeps working while a person answers questions from one dashboard."
+  "osos|qa": "The question-and-answer pages are part of the platform: open questions and their answers, each tied to the records that support them."
+  "osos|taiwan-digital-democracy": "The lessons part of this case study says what OSOS can learn from Taiwan's digital democracy for its own democratic layer."
+  "localization-farsi|video-explanations-farsi": "The localization project explains the same case in Farsi (pages, listening page); the Farsi video repository holds the scripts, voices and checks for the spoken version."
+  "levels-of-depth|osos": "Every explanation on OSOS is offered as a ladder from 30 seconds down to the paper; this project designs that ladder for the whole platform."
+  "digital-democracy-iran-2023|levels-of-depth": "The 2023 research proposed answering public questions at levels people can choose; levels of depth is the same idea applied to explanations."
+  "digital-democracy-iran-2023|human-knowledge-tree": "The 2023 research proposed organising what is known openly; the knowledge tree is a way to do that, with sources checked."
+  "digital-democracy-iran-2023|osos": "OSOS grew from the 2023 research on open science and digital democracy for Iran; the paper proposes the open way of working OSOS now builds."
+  "human-knowledge-tree|knowledge-tree-education-open-science": "The small first part of the tree: two fields (education science and open science), a few sample topics and a check with two readers."
+  "osos|osos-ideas": "The idea bank is part of the platform: one profile and one login shared by the Git host, the editor, the documents and the ideas, built from tools OSOS already runs."

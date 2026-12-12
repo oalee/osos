@@ -12,6 +12,8 @@ the Git log of the script and DIST/api/graph-views.json. A video whose data cann
 """
 import glob, html, json, os, re, subprocess, sys
 import yaml
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from check_translations_sync import state as translation_state
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = lambda s: html.escape(str(s), quote=True)
@@ -491,6 +493,18 @@ class Site:
                 % (lang, "rtl" if lang == "fa" else "ltr", E(title), E(desc[:160]), self.site_url, path, self.data_path,
                    '<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if lang == "fa" else "", alt))
 
+    def translation_note(self, lang, sc, path):
+        """For a translated script (header translates / from_commit): the date of the English text it was translated from, and a warning
+        when the English scenes have changed since (tools/check_translations_sync.py). Words: videos.yml."""
+        fm = sc["fm"]
+        if lang == "en" or not fm.get("translates") or not fm.get("from_commit"):
+            return ""
+        s = translation_state(os.path.join(ROOT, path))
+        if s["problem"] or not s["date"]:
+            return ""
+        note = self.w(lang, "translated_from", date=self.date(lang, s["date"]))
+        return note + (" " + self.w(lang, "translated_behind") if s["behind"] else "")
+
     def page(self, v, lang, scripts):
         W = lambda k, **kw: self.w(lang, k, **kw)
         sc = scripts[lang]
@@ -518,6 +532,8 @@ class Site:
         reviewed = str(sc["fm"].get("status", "")).lower().startswith("reviewed")
         badge = '<p class="vp-badge%s">%s%s</p>' % (" vp-ok" if reviewed else "", E(W("reviewed") if reviewed else W("draft_long")),
                                                    (" " + E(W("fa_note"))) if lang == "fa" and not reviewed else "")
+        tn = self.translation_note(lang, sc, self.script_path(v["scripts"][lang]))
+        badge += ('<p class="vp-note vp-sync">%s</p>' % E(tn)) if tn else ""
         crumbs = '<nav class="vp-crumbs" aria-label="%s"><a href="%s"%s>%s</a> <span aria-hidden="true">›</span> <a href="%s">%s</a></nav>' % (
             E(W("project")), E(pr.get("url") or "/en/projects/%s/" % self.d["project"]), ' lang="en" dir="ltr"' if lang != "en" else "",
             E(pr.get("title") or self.d["project"]), self.url("en"), E(W("videos")))

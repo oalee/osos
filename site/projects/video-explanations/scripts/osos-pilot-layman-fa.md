@@ -1,6 +1,8 @@
 ---
 title: "Video script (Farsi): What is OSOS and why (layman pilot)"
 lang: fa
+translates: site/projects/video-explanations/scripts/osos-pilot-layman-en.md
+from_commit: af34428
 audience: "regular people, no background needed; written so that a mother can follow it"
 length: "11 scenes; the length is measured at render time (video/out/osos-pilot-layman-fa.check.json)"
 status: ai-draft

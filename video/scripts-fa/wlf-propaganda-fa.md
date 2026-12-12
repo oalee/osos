@@ -1,6 +1,8 @@
 ---
 title: "Video script (Farsi): What is propaganda, and what we found on Persian Twitter"
 lang: fa
+translates: site/projects/video-explanations/scripts/wlf-propaganda-en.md
+from_commit: 182b442
 audience: "regular people, no background needed"
 length: "about 2.5 minutes"
 status: "AI draft translation, needs a native speaker's review"

@@ -1,0 +1,16 @@
+# Forge topics of every repository under osos/ (tools/mirror_projects.py sets them at every publish through
+# PUT /api/v1/repos/osos/<repo>/topics). First topic: the group of the Projects page. Further topics: the kind of relation or work.
+# Forgejo topics are lowercase letters, digits and hyphens. AI draft, not reviewed by a person.
+groups:
+  osos-platform: [osos, osos-ideas, collaborative-editor, dev-dashboard, qa, levels-of-depth]
+  propaganda-research: [wlf-propaganda, explaining-propaganda]
+  explaining-with-video: [video-explanations, video-explanations-farsi, localization-farsi]
+  digital-democracy: [taiwan-digital-democracy, digital-democracy-iran-2023]
+  knowledge: [human-knowledge-tree, knowledge-tree-education-open-science]
+extra:
+  video-explanations-farsi: [translation, fork, farsi]
+  localization-farsi: [translation, farsi]
+  collaborative-editor: [collaborative-writing]
+  osos-ideas: [ideas]
+  taiwan-digital-democracy: [case-study]
+  knowledge-tree-education-open-science: [education]
