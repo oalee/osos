@@ -13,7 +13,7 @@ options:
 
 ## Summary
 
-The [WLF project](../projects/wlf-propaganda/wlf-overview.md) has a large dataset: 464,712 users and about 1 billion tweets, collected in April 2023 ([Data and code](../projects/wlf-propaganda/wlf-data.md)). The 2023 thesis found three ideological groups and described their propaganda techniques from hashtags. Its method was built for data without labels, and its author already listed changes to make it stronger ([Method](../projects/wlf-propaganda/wlf-method.md)). This proposal turns those changes into one research plan, adds human-labelled tweets as a check, and puts the safety of people in Iran first.
+The [WLF project](../projects/wlf-propaganda/wlf-overview.md) has a large dataset: 464,712 users and about 1 billion tweets, collected in April 2023 (not all of them were analysed; the author is checking how many were) ([Data and code](../projects/wlf-propaganda/wlf-data.md)). The 2023 thesis found three ideological groups and described their propaganda techniques from hashtags. Its method was built for data without labels, and its author already listed changes to make it stronger ([Method](../projects/wlf-propaganda/wlf-method.md)). This proposal turns those changes into one research plan, adds human-labelled tweets as a check, and puts the safety of people in Iran first.
 
 ## Problem
 

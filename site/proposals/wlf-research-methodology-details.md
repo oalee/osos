@@ -47,7 +47,7 @@ Months count from the start of funding. There is no start date yet.
 | LLM pre-labelling of the 3,000-tweet sample (optional) | \$4 | \$17 | Claude API price list, checked 2026-12-09 (see the labelling proposal) |
 | Secure server for code-to-data, 12 months (optional) | €108 | €198 | Hetzner cloud price list (CX33 €8.99, CX43 €16.49 per month, excluding VAT), checked 2026-12-09; the page showed these plans as "currently unavailable" |
 | Researcher time (analysis and writing) | not estimated | not estimated | The author's time is unpaid so far |
-| Re-running the pipeline on 1 billion tweets | not estimated | not estimated | The thesis ran it with Spark NLP; its compute cost was not recorded |
+| Re-running the pipeline on the analysed tweets (how many is being checked; the collection holds about 1 billion) | not estimated | not estimated | The thesis ran it with Spark NLP; its compute cost was not recorded |
 | Ethics review and legal check | not estimated | not estimated | Depends on the institution |
 | **Total of estimated items** | **about €3,600 + \$4** | **about €7,500 + \$17** | Excludes all "not estimated" items and employer costs |
 
