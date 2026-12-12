@@ -1275,9 +1275,11 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 - **Idea:** The author: imagine the platform with all the scientists of history on it, each with a profile and their ideas, which you can also see in the tree of knowledge (the author's instructions of 2026-12-12, put into plain English).
 - **Problem addressed:** knowledge is shown without the people and the history behind it; the tree of science through time ([I-017](#i-017)) needs people in it.
-- **Coordinator's notes:** profiles of historical people would be marked as written by others from sources, not by the person; every claim needs a source. Saved as an idea; nothing is built.
+- **Idea, refined (2026-12-13):** The author: an idea does not belong to a person; a person recorded or proposed it first. Picture the People pages holding all the scientists, such as Ibn Sina, al-Khwarizmi, Newton and Einstein, each shown as having proposed their ideas (put into plain English). So an idea links to people by "first proposed by" or "first recorded by", never by "owned by"; this holds for today's members too, the author included.
+- **Coordinator's notes:** profiles of historical people would be marked as written by others from sources, not by the person; every claim needs a source. "First" is often disputed or shared (two people at once, or an earlier source found later), so the link should allow several people, each with a source, and say "disputed" when the sources disagree. Today's profile page lists the author's ideas as "his ideas"; under this rule the wording would become "ideas he recorded first". Saved as an idea; nothing is built.
 - **Status history:**
   - 2026-12-12 recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+  - 2026-12-13 refined: ideas are not owned; people are linked as the first to propose or record them (AI draft; not confirmed by a person)
 - **Links:**
   - Implemented by: not implemented; saved as an idea
   - Supersedes or revisits: relates to [I-017](#i-017) (a tree of science through time)
