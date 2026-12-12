@@ -162,6 +162,32 @@ seats:
   - {id: supervisor, persona: academic, label: "A thesis supervisor", areas: [science], invited: false}
 seat_states: {invited: "Invited, not yet joined", not_invited: "Seat kept, not invited yet"}
 
+# The words of a proposal page (tools/proposals.py draws its fields, the Explorer draws these words).
+proposal_words:
+  reading: "Reading"
+  plain: "Plain"
+  expert: "Expert, with sources"
+  goal: "Goal"
+  method: "Method"
+  safety: "Safety, first"
+  safety_open: "not reviewed by anyone yet"
+  safety_done: "reviewed"
+  safety_gate: "This proposal cannot leave Draft until this is done."
+  rules: "Rules and stop rules"
+  deliverables: "Deliverables"
+  done_when: "Done when"
+  cost: "Cost"
+  not_verified: "not verified"
+  not_estimated: "Not estimated"
+  asked: "Asked"
+  funded: "Funded"
+  spent: "Spent"
+  none: "none"
+  open_questions: "Open questions"
+  rests_on: "What this rests on"
+  claims: "claims, AI drafts"
+  answers: "Answers the idea"
+
 # Records whose person is not written down take the author for these kinds; for other kinds the record's own text must say "the author".
 default_by_author: [idea, request, decision, question, problem]
 # The line under a record's title (docs/DESIGN-2026-12-12-CONTRIBUTE.md 7.1): who raised it, where it first came from, who wrote it down. `kinds` are the records that carry the whole line;

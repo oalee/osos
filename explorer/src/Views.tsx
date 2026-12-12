@@ -13,6 +13,7 @@ import { Add, Me, Talk, YourTurn } from "./Add";
 import { People, Profile } from "./Profile";
 import { Outline } from "./Outline";
 import { Preview } from "./Preview";
+import { ProposalBody } from "./Proposal";
 
 
 
@@ -252,6 +253,7 @@ function Record({ g, via, wide, inv, n, ver }: Ctx & { n: N }) {
           {lens ? <LensRows g={g} n={n} via={via} lens={lens} at="below" spine rows={rowsBelow} /> : <NRow g={g} title="What came of it" spine="up" rows={came} via={via} here={n.id} />}
           <NRow g={g} title="Linked" rows={lens ? linked.filter((x) => !used.has(x.n.id) && x.type !== "branch" && x.type !== "from-project" && x.n.id !== n.content) : linked} via={via} here={n.id} />
           <Chips g={g} rows={chips} via={via} here={n.id} />
+          <ProposalBody g={g} n={n} via={via} />
         </div>
         {detail}
       </div>

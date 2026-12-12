@@ -265,6 +265,19 @@ class Graph:
             pid = "proposal/" + p["slug"]
             self.add(pid, K.get("proposals", "proposal"), p["title"], self.clean(p.get("summary"), 1), stage=self.stage(p.get("status")), status=p.get("status"),
                      area=area_for(p.get("about") or []), url="/en/projects/%s/" % p["slug"] if p["slug"] in self.nodes else None, repo=p.get("repo"), file=("site/" + p["page"]) if p.get("page") else None)
+        # a proposal written as a record (site/proposals/<slug>.yml, tools/proposals.py): its fields go into the node; the one-line cost in graph.yml must be the one the record gives
+        import proposals as prop_tool
+        prec = prop_tool.load_all()
+        for slug_, y in prec.items():
+            errors.extend(prop_tool.check(slug_, y))
+            node = self.nodes.get("proposal/" + slug_)
+            if not node:
+                errors.append("proposal %s has a record but is not in site/map/graph.yml" % slug_); continue
+            gp = next((q for q in g.get("proposals") or [] if q["slug"] == slug_), {})
+            if gp.get("cost") and gp["cost"] != prop_tool.cost_string(y):
+                errors.append("proposal %s: cost in site/map/graph.yml differs from the record: %r" % (slug_, prop_tool.cost_string(y)))
+            node["proposal"] = prop_tool.for_explorer(y)
+            node["cost"] = prop_tool.cost_string(y)
         for p in g.get("proposals") or []:
             pid = "proposal/" + p["slug"]
             for a in p.get("addresses") or []:
@@ -627,7 +640,7 @@ class Graph:
                 "kinds": [{k: v for k, v in x.items() if k != "from"} for x in self.kinds],
                 "relations": [{k: r.get(k) for k in ("type", "out", "in", "tone")} for r in self.rels], "any_link": any_,
                 "stages": stages, "track": self.cfg.get("track") or [], "views": self.cfg.get("views") or [], "home": self.cfg.get("home"),
-                "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
+                "filters": self.cfg.get("filters") or [], "person_line": self.cfg.get("person_line") or {}, "proposal_words": self.cfg.get("proposal_words") or {}, "profile": self.cfg.get("profile") or {}, "stage_parts": self.cfg.get("stage_parts") or [],
                 "group_rule": self.cfg.get("group_rule") or {}, "threads": self.cfg.get("threads") or {}, "ladder": self.cfg.get("ladder") or [], "lenses": self.cfg.get("lenses") or [], "ladder_page": self.cfg.get("ladder_page") or {}, "open_writing": bool(ow.get("live" if self.live else "preview")),
                 "git": self.git(g), "nodes": list(self.nodes.values()), "edges": [list(e) for e in self.edges],
                 "personas": [{k: p.get(k) for k in ("id", "label", "level", "language", "surfaces", "may")} for p in personas]}

@@ -1,0 +1,104 @@
+# A proposal as a record (docs/DESIGN-2026-12-12-CONTRIBUTE.md 7.3). The three pages digital-democracy-iran.md, -explanation.md and -details.md are drawn from this file
+# by tools/proposals.py render; edit this file, not the pages. Typed by hand from those pages on 2026-12-12: no new fact. AI draft, not reviewed by a person.
+slug: digital-democracy-iran
+title: "Digital democracy under dictatorship: Iran as a case study"
+status: idea                      # idea: written as a proposal, not started
+offered_to: osos                  # the place that decides (site/map/places.yml); the steward, for now
+answers:
+  idea: osos/I-015
+  problem: null                   # no problem record yet: the idea says "Problem addressed: not recorded"
+related: [osos/I-007, osos/I-003]
+related_projects: [wlf-propaganda]
+made_by: "AI: claude-opus-5-5"
+drafted_by: null                  # a person who drafted it; none: an AI drafted it from one sentence of the idea's person
+reviewed_by_person: false
+provenance:
+  prompt: {overview: provenance/prompts/36-opus-knowledge-graph-content-schema.md, explanation: provenance/prompts/36-opus-knowledge-graph-content-schema.md, details: provenance/prompts/51-restructure-proposals-with-claims.md}
+source: site/proposals/digital-democracy-iran.yml
+opened: null                      # the date the drafter opens it for comments; empty: still a draft
+last_call_until: null
+becomes: null                     # the project slug, once accepted
+
+goal:
+  plain: "Can people who live under a dictatorship, or who fled one, discuss online and find common ground without endangering themselves?"
+  expert: "Deliberative democracy asks that decisions come from reasoned discussion among the people affected [@bachtiger2018oxford]. Online tools such as Pol.is let thousands of people state positions, vote on each other's statements, and see where they agree [@small2021polis]. In Taiwan, the vTaiwan process used such tools in open consultations with the government [@hsiao2018vtaiwan]. Those are democracies. Under a dictatorship, the same tools meet surveillance, censorship and organised manipulation [@feldstein2021rise; @deibert2019road]. This project asks what digital deliberation can do there, and how to make it safe. It starts with a literature review and a threat model, and only then, if the safety case holds, a small pilot with people from the Iranian diaspora."
+method:
+  plain: "We would start safely, with a literature review and a threat model, and run a small pilot with the Iranian diaspora only if the safety case holds."
+  expert: "See the method options below: a literature review, a threat model and safety case, a diaspora deliberation pilot and, if the review finds suitable cases, a comparative case study."
+why:
+  - {title: "The author's case.", text: "The OSOS project on [propaganda around Woman Life Freedom](../projects/wlf-propaganda/wlf-overview.md) already studies Iranian online discourse, so the project has language skills, context and data on propaganda in this setting."}
+  - {title: "A contested online space.", text: "Research describes Iranian Twitter activism as taking place \"in times of computational propaganda\" [@kermani2023mahsaamini], and the WLF thesis found coordinated ideological groups using the same movement hashtags for opposite aims ([Chapter 7](../projects/wlf-propaganda/wlf-paper-7-discussion.md)). Any deliberation tool here must expect manipulation."}
+  - {title: "A large diaspora", text: "that discusses Iran's future in public, often under pseudonyms. Its size and composition are not estimated here."}
+questions:
+  - {id: RQ1, name: Literature, text: "What is known about online deliberation and participation under authoritarian rule: what has been tried, what harmed participants, what worked?"}
+  - {id: RQ2, name: Safety, text: "What threat model and safeguards make online deliberation safe enough for participants and their families? What must never be collected?"}
+  - {id: RQ3, name: Feasibility, text: "In a pilot with diaspora participants, do people take part, does the opinion map show groups and statements that bridge them, and does manipulation appear?"}
+  - {id: RQ4, name: Comparison, text: "What carries over from deliberation in democracies (for example vTaiwan) to authoritarian settings, and what does not? Cases are chosen in the literature review."}
+methods:
+  - {title: "Literature review", answers: "RQ1, RQ4", text: "A structured review of research on digital repression, online deliberation and participation in authoritarian contexts, starting from the cited works. Output: a report and an annotated bibliography in the OSOS citation tree."}
+  - {title: "Threat model and safety case", answers: "RQ2", text: "Written with security practitioners and people from the diaspora; published."}
+  - {title: "Diaspora deliberation pilot", answers: "RQ3", text: "One Pol.is-style conversation on a question chosen with diaspora groups (for example, which principles should guide a future constitution, linking to [osos/I-008](../decisions.md#i-008)), in Persian and English, with 100 to 300 participants, moderated by Persian speakers."}
+  - {title: "Comparative case study", answers: "RQ4", text: "if the review finds suitable cases."}
+
+deliverables:
+  - {id: 1, title: "Literature review", glance: "**Literature review** with at least 40 sources", criterion: "report and annotated bibliography, at least 40 sources", due: "month 3", status: "not started"}
+  - {id: 2, title: "Threat model and safety case", glance: "**Threat model and safety case,** reviewed by two people with security experience", criterion: "published; reviewed by at least two people with security experience", due: "month 4", status: "not started"}
+  - {id: 3, title: "Ethics approval", glance: "**Ethics approval,** in writing", criterion: "written approval", due: "month 5", status: "not started"}
+  - {id: 4, title: "Pilot", glance: "**Pilot:** 100 to 300 diaspora participants, an opinion map and a manipulation check", criterion: "100 to 300 participants; opinion map; manipulation check", due: "month 7", status: "not started"}
+  - {id: 5, title: "Report and open data", glance: "**Report and open data:** aggregated results only", criterion: "report; aggregated data in Git", due: "month 8", status: "not started"}
+timeline: {months: 8, start: null}   # start stays empty until funded
+
+cost:
+  note: "estimate by an AI; sources checked 2026-12-09"
+  money:
+    - {item: "Self-hosted Pol.is server, 6 months (CX33 €8.99 / CX43 €16.49 per month, excluding VAT)", low: 54, high: 99, currency: EUR, source: "[Hetzner cloud price list](https://www.hetzner.com/cloud/cost-optimized), checked 2026-12-09; the page showed these plans as \"currently unavailable\"", checked: true}
+    - {item: "Participant compensation, 100 to 300 people × 30 minutes at $12 per hour, recruited directly / through Prolific (+33.3% fee)", low: 600, high: 2400, currency: USD, source: "[Prolific pricing help article](https://researcher-help.prolific.com/en/articles/445239-what-is-your-pricing) (recommended at least $12 per hour; 33.3% academic platform fee), checked 2026-12-09; whether Prolific reaches the Iranian diaspora was **not checked**", checked: true}
+  time:
+    - {role: "Literature review (research assistant)", hours_low: 80, hours_high: 160, rate_low: 15.20, rate_high: 21.03, currency: EUR, rate_note: "German states' guideline for student and graduate assistant pay (TdL, 30 March 2026; [PDF, University of Siegen](https://www.uni-siegen.de/files/default/media/documents/2026-04/2026-04-01__rl__tdl_arbeitsbedingungen_whk_shk_april_2026.pdf)), checked 2026-12-09", source: "a published assistant rate", checked: true}
+    - {role: "Persian moderation and translation", hours_low: 40, hours_high: 80, rate_low: 15, rate_high: 25, currency: USD, rate_note: "Indicative only: web search of Upwork rates for Persian work on 2026-12-09; the pages refused automated access, so **not verified**", source: "indicative web search", checked: false}
+  not_estimated:
+    - {item: "Security review", source: ""}
+    - {item: "Ethics review", source: "Depends on the institution"}
+    - {item: "Researcher time", source: ""}
+  # order of the rows on the page, as before: literature review, server, Persian moderation, participants
+  page_order: [time:0, money:0, time:1, money:1]
+  total_text: {EUR: [1270, 3464], USD: [1200, 4400]}   # the totals the pages gave; tools/proposals.py check compares them with the rows
+
+funding:
+  state: unfunded                 # unfunded | partly | funded
+  asked: {EUR: [1270, 3464], USD: [1200, 4400]}
+  funded: 0
+  spent: 0
+  funders: []                     # {name or pen name or "a private person", amount, date}; a funder may stay unnamed
+  note: "Fund this: not open yet. OSOS cannot take money until it has a fiscal host and a fair method for pay."
+
+risks: []                         # the threat model below is this proposal's risk table
+safety:
+  needed: true
+  reviewed_by: []                 # people with security experience; none yet
+  reviewed: false
+  intro: "No data are collected until this section is done, reviewed by people with security experience, and approved by an ethics board."
+  threat_model:
+    - {who: "State security services", harm: "Identify participants or their families; pressure them", safeguard: "Collect no identifying data; no participants inside Iran in the pilot"}
+    - {who: "Organised propaganda networks", harm: "Flood the discussion, fake consensus, discredit the process", safeguard: "Moderation rules published in advance; analysis of vote patterns for coordination, as studied in the WLF project"}
+    - {who: "Other participants", harm: "Expose or harass someone", safeguard: "Pseudonyms only; no direct messages; statements are moderated"}
+    - {who: "The platform host or a data breach", harm: "Leak logs", safeguard: "Self-hosting; no IP address or e-mail stored; minimum retention; published deletion date"}
+  rules:
+    - {title: "Pseudonymity.", text: "Participants never give a real name, e-mail, phone number or social media account. Whether Pol.is can run without any login is to be checked in its code (it is open source under the AGPL-3.0 licence, [repository](https://github.com/compdemocracy/polis), checked 2026-12-09)."}
+    - {title: "No identifying data.", text: "No IP addresses, device fingerprints or location are stored. Demographic questions are limited to broad categories and are optional."}
+    - {title: "No participants inside Iran", text: "in the first pilot. Any later step inside Iran needs a separate safety case."}
+    - {title: "Informed consent in Persian and English", text: ", saying plainly what is stored, who can see it, and the remaining risks."}
+    - {title: "Only aggregates are published:", text: "groups, statements and vote shares, never individual voting records."}
+    - {title: "Stop rules.", text: "The pilot stops if there are signs of infiltration, doxxing or threats, and the reason is published."}
+
+open_questions:
+  - "Who hosts the project and its ethics review?"
+  - "Can a pilot be safe enough at all, or should the project stop at the literature review and the threat model?"
+  - "Should the first question be chosen by diaspora groups, and how are those groups chosen fairly?"
+  - "How can deliberation be protected against the coordinated campaigns the WLF project studies, without excluding real participants?"
+claims:
+  - {id: C1, ref: claim/polis-opinion-mapping, short: "Pol.is lets thousands of people state positions, vote on each other's statements and see where they agree.", text: "Pol.is scales deliberation by mapping high-dimensional opinion spaces, so large groups can see where they agree.", source: "[Small et al. 2021](https://doi.org/10.6035/recerca.5516)", limits: "Built for and described in democratic settings; safety under surveillance is not shown."}
+  - {id: C2, ref: claim/vtaiwan-open-consultation, short: "Taiwan's vTaiwan used such tools in open consultations with the government.", text: "vTaiwan used online tools in open consultations with the Taiwanese government, in four stages from proposal to legislation.", source: "[Hsiao et al. 2018](https://doi.org/10.31235/osf.io/xyhft)", limits: "A democracy with free media; what carries over to an authoritarian state is research question RQ4."}
+  - {id: C3, ref: claim/digital-repression-and-unfreedom, short: "Under dictatorship the same tools meet surveillance, censorship and organised manipulation.", text: "Authoritarian states use digital technology for surveillance, censorship and manipulation of social media.", source: "[Feldstein 2021, record](https://doi.org/10.1093/oso/9780190057497.001.0001); [Deibert 2019](https://doi.org/10.1353/jod.2019.0002)", limits: "General accounts; neither is about Iran alone."}
+  - {id: C4, ref: claim/polis-open-source-agpl, short: "Pol.is is open source (AGPL-3.0), so it can be self-hosted.", text: "The Pol.is code is published as open source under the AGPL-3.0 licence.", source: "[Pol.is repository](https://github.com/compdemocracy/polis)", limits: "Whether it can run without any login is still to be checked in its code."}
+  - {id: C5, ref: claim/kermani-mahsaamini-twitter, short: "Iranian Twitter activism took place in times of computational propaganda, so any tool must expect manipulation.", text: "The #MahsaAmini movement on Twitter has been described as activism in times of computational propaganda.", source: "[Kermani 2023, record](https://doi.org/10.1080/14742837.2023.2180354)", limits: "One scholarly account."}

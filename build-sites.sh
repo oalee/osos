@@ -65,6 +65,10 @@ python3 "$ROOT/tools/check_hardcoding.py" || echo "WARNING: hard-coding ratchet 
 python3 "$ROOT/tools/idea_map.py" --check
 python3 "$ROOT/tools/idea_map.py"
 
+# 0c. proposals written as records (site/proposals/*.yml): check them and draw their pages before the translation step reads the pages
+python3 "$ROOT/tools/proposals.py" check
+python3 "$ROOT/tools/proposals.py" render
+
 # 1. project pages come from each project's own repository; PO files follow the English pages
 rsync -a --delete --exclude _build /home/al/claude/osos-projects/wlf-propaganda/paper/ "$ROOT/site/projects/wlf-propaganda/"
 rsync -a --delete /home/al/claude/osos-projects/wlf-propaganda/study/ "$ROOT/site/projects/wlf-propaganda/study/"   # the study data the project page draws (P5)
