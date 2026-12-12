@@ -8,7 +8,7 @@
 #     gate of common/check_fa.py: character error rate <= 10% in total, no scene above 15%. A failed gate writes no video.
 # AI draft: no person has listened. A stem goes into video/publish.txt only when its gate passed.
 . "$(dirname "$0")/../common/lib.sh"
-L="${1:-en}"; V="${2:-af_heart}"; export VIDEO_PAD="${VIDEO_PAD:-1.6}" SPEED="${SPEED:-0.92}" VIDEO_CRF="${VIDEO_CRF:-18}"   # pause after each scene; Kokoro speed; x264 quality
+L="${1:-en}"; V="${2:-af_heart}"; export VIDEO_PAD="${VIDEO_PAD:-1.6}" SPEED="${SPEED:-0.88}" VIDEO_CRF="${VIDEO_CRF:-18}"   # pause after each scene; Kokoro speed; x264 quality
 # REUSE_VOICE=1 keeps the voice and word times of the last run (only when the script text did not change): for picture-only changes.
  N=osos-pilot-layman-$L; T0=$(date +%s)
 SRC="$REPO/$(python3 -c "import yaml;print(yaml.safe_load(open('$REPO/site/ladder.yml'))['scripts_dir'])")/$N.md"   # scripts folder from site/ladder.yml

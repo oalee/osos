@@ -1,196 +1,193 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.620
+00:00:00.000 --> 00:00:03.860
 Your neighbour says: basil grows better if you water it in the morning.
 
-00:00:04.260 --> 00:00:05.020
-Is that true?
-
-00:00:05.320 --> 00:00:06.279
+00:00:04.420 --> 00:00:05.380
 You can test it.
 
-00:00:06.700 --> 00:00:10.980
+00:00:05.900 --> 00:00:10.580
 Three pots watered in the morning, three in the evening, and you measure them after a month.
 
-00:00:11.460 --> 00:00:13.200
+00:00:11.100 --> 00:00:12.959
 That is what science is for.
 
-00:00:13.580 --> 00:00:15.980
+00:00:13.380 --> 00:00:15.900
 You do not believe a claim because someone says it.
 
-00:00:16.320 --> 00:00:16.940
+00:00:16.239 --> 00:00:16.880
 You check it.
 
-00:00:18.645 --> 00:00:20.265
+00:00:18.581 --> 00:00:20.281
 But what if you cannot see the work?
 
-00:00:20.625 --> 00:00:23.685
-You get only the result: a headline, or a number.
+00:00:20.641 --> 00:00:21.961
+You get only the result.
 
-00:00:24.305 --> 00:00:27.385
+00:00:22.481 --> 00:00:25.741
 If the data are locked away, nobody can check the claim.
 
-00:00:27.885 --> 00:00:31.465
+00:00:26.261 --> 00:00:29.921
 If the paper costs money to read, most people cannot read it.
 
-00:00:31.965 --> 00:00:35.825
+00:00:30.421 --> 00:00:34.361
 And if it is written only for experts, most people cannot follow it.
 
-00:00:36.145 --> 00:00:38.105
+00:00:34.761 --> 00:00:36.681
 Then you can only trust it, or not.
 
-00:00:39.893 --> 00:00:42.633
+00:00:38.506 --> 00:00:41.306
 Open science is the idea to open that building.
 
-00:00:43.193 --> 00:00:48.833
+00:00:41.826 --> 00:00:47.766
 Show the work, not only the result, so that everyone can see it, read it, use it, and join in.
 
-00:00:49.413 --> 00:00:52.713
+00:00:48.306 --> 00:00:51.746
 But people mean five different things when they say open science.
 
-00:00:53.393 --> 00:00:55.093
+00:00:52.426 --> 00:00:54.266
 Here they are, one at a time.
 
-00:00:56.831 --> 00:00:58.812
+00:00:56.021 --> 00:00:58.101
 First: knowledge is for everyone.
 
-00:00:59.371 --> 00:01:00.571
+00:00:58.681 --> 00:00:59.881
 Think of a public library.
 
-00:01:01.251 --> 00:01:03.312
+00:01:00.601 --> 00:01:02.801
 The door is open, and you pay nothing.
 
-00:01:03.891 --> 00:01:07.931
-But an open door is not enough if the book is written in words you do not know.
+00:01:03.341 --> 00:01:07.241
+But an open door is not enough if the words are ones you do not know.
 
-00:01:08.351 --> 00:01:12.131
+00:01:07.681 --> 00:01:11.701
 So it has to be free to read, and explained so that you can follow it.
 
-00:01:13.792 --> 00:01:16.332
+00:01:13.365 --> 00:01:16.025
 Second: science is not only for scientists.
 
-00:01:17.112 --> 00:01:20.872
+00:01:16.825 --> 00:01:20.725
 Think of people who count the birds in their own garden and send in the numbers.
 
-00:01:21.632 --> 00:01:26.732
+00:01:21.525 --> 00:01:26.785
 Many small counts can add up to one large study that no single researcher could do alone.
 
-00:01:27.412 --> 00:01:32.271
+00:01:27.525 --> 00:01:32.505
 People outside science can ask questions, bring what they see, and take part.
 
-00:01:34.037 --> 00:01:36.877
+00:01:34.293 --> 00:01:37.193
 Third: research goes better when people work together.
 
-00:01:37.537 --> 00:01:38.437
+00:01:37.853 --> 00:01:38.733
 Think of two cooks.
 
-00:01:39.037 --> 00:01:42.297
+00:01:39.333 --> 00:01:42.673
 If each one hides her recipe, both make the same mistakes.
 
-00:01:42.957 --> 00:01:47.897
+00:01:43.393 --> 00:01:48.553
 If they share while they cook, one sees what the other missed, and the dish gets better, faster.
 
-00:01:49.824 --> 00:01:52.303
+00:01:50.485 --> 00:01:53.005
 Fourth: working together needs shared tools.
 
-00:01:52.844 --> 00:01:53.464
+00:01:53.585 --> 00:01:54.205
 Think of roads.
 
-00:01:54.084 --> 00:01:56.523
+00:01:54.845 --> 00:01:57.305
 Nobody builds a private road to every house.
 
-00:01:57.024 --> 00:01:59.064
+00:01:57.825 --> 00:01:59.945
 We build roads that everyone can use.
 
-00:01:59.684 --> 00:02:06.103
+00:02:00.585 --> 00:02:07.145
 In the same way, researchers need open tools and open data: things anyone can use, and build on.
 
-00:02:07.829 --> 00:02:10.169
+00:02:08.874 --> 00:02:11.234
 Fifth: how do we say that research is good?
 
-00:02:10.669 --> 00:02:14.289
+00:02:11.734 --> 00:02:15.514
 One common way is to count how often other papers mention it.
 
-00:02:14.729 --> 00:02:16.729
+00:02:15.994 --> 00:02:17.994
 But that count does not show everything.
 
-00:02:17.389 --> 00:02:23.469
+00:02:18.694 --> 00:02:24.814
 It does not show the data someone shared, the mistake someone found, or the lesson that helped a class.
 
-00:02:24.089 --> 00:02:27.689
-So open science looks for fairer ways to value all of that work.
+00:02:25.494 --> 00:02:28.474
+So open science looks for fairer ways to value it.
 
-00:02:29.440 --> 00:02:32.019
+00:02:30.122 --> 00:02:32.762
 One word ties these together: transparency.
 
-00:02:32.900 --> 00:02:34.560
+00:02:33.682 --> 00:02:35.422
 It means you can see three things.
 
-00:02:35.100 --> 00:02:35.900
+00:02:35.922 --> 00:02:36.742
 The work itself.
 
-00:02:36.480 --> 00:02:37.959
+00:02:37.402 --> 00:02:38.882
 Every change made to it.
 
-00:02:38.160 --> 00:02:40.500
+00:02:39.122 --> 00:02:41.542
 And who decided what, and why.
 
-00:02:40.520 --> 00:02:42.820
+00:02:41.562 --> 00:02:43.902
 Like a recipe that keeps its crossed-out lines.
 
-00:02:43.380 --> 00:02:45.619
+00:02:44.522 --> 00:02:46.802
 You see not only the dish, but how it got there.
 
-00:02:47.317 --> 00:02:49.717
+00:02:48.511 --> 00:02:50.991
 OSOS is a place that tries to do all of this.
 
-00:02:50.177 --> 00:02:52.777
+00:02:51.511 --> 00:02:54.211
 The name means open source, open science.
 
-00:02:53.437 --> 00:02:58.657
+00:02:54.891 --> 00:03:00.151
 People who write software already have a tool that keeps every version of a text and shows who changed what.
 
-00:02:59.137 --> 00:02:59.997
+00:03:00.671 --> 00:03:01.571
 It is called Git.
 
-00:03:00.537 --> 00:03:04.897
+00:03:02.191 --> 00:03:06.691
 OSOS keeps everything there: every page, every change, every decision.
 
-00:03:05.457 --> 00:03:08.317
+00:03:07.291 --> 00:03:10.351
 Anyone can say what is wrong and propose a better text.
 
-00:03:08.817 --> 00:03:13.497
+00:03:10.891 --> 00:03:15.811
 And things are explained twice: once in plain words, once in full for experts.
 
-00:03:15.392 --> 00:03:16.311
+00:03:17.695 --> 00:03:18.615
 So what can you do?
 
-00:03:16.632 --> 00:03:17.612
+00:03:18.955 --> 00:03:19.975
 Read, for free.
 
-00:03:17.932 --> 00:03:18.631
+00:03:20.295 --> 00:03:21.015
 Ask a question.
 
-00:03:19.132 --> 00:03:20.311
+00:03:21.555 --> 00:03:22.775
 Say where something is wrong.
 
-00:03:20.792 --> 00:03:25.672
+00:03:23.315 --> 00:03:28.295
 Propose a change, even to the words of this video: its text is a page on the platform.
 
-00:03:26.172 --> 00:03:27.272
+00:03:28.835 --> 00:03:29.975
 One honest note.
 
-00:03:27.672 --> 00:03:28.712
+00:03:30.375 --> 00:03:31.395
 OSOS is early.
 
-00:03:29.292 --> 00:03:31.191
+00:03:32.015 --> 00:03:33.995
 One researcher builds it with AI.
 
-00:03:31.832 --> 00:03:34.591
+00:03:34.675 --> 00:03:37.535
 Writing in the editor is by invitation for now.
 
-00:03:35.172 --> 00:03:38.612
+00:03:38.075 --> 00:03:41.615
 And a page is an AI draft until a person has reviewed it.
 
-00:03:38.932 --> 00:03:40.091
+00:03:41.935 --> 00:03:43.155
 Every page says so.

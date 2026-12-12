@@ -1,4 +1,7 @@
 # Stems of the videos the live site may serve (one per line). build-sites.sh 5c copies <stem>.mp4, .vtt, .jpg and nothing else.
-# Nothing Farsi until F4 of docs/PLAN-2026-12-11-FARSI-VIDEO.md; never voice-sample clips.
+# Nothing Farsi until F4 of docs/PLAN-2026-12-11-FARSI-VIDEO.md (the layman pilot below is the one exception, as an AI draft); never voice-sample clips.
 p4-best-en
 osos-0-idea-en
+# AI drafts, speech check passed, not yet watched or heard by a person (video/out/*.check.json); the landing labels them so
+osos-pilot-layman-en
+osos-pilot-layman-fa

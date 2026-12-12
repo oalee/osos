@@ -12,7 +12,7 @@ voices:
 videos:
   osos-pilot-layman:
     pick: ganji_adabi
-    length_scale: 0.85
+    length_scale: 0.8 
     chosen_by: "claude-fable-5-2 (AI), 2026-12-11, by measurement only: no person has listened"
     why: >
       Lowest character error rate of the voices that allow commercial use, at every pace tried (1.0, 0.85, 0.8, 0.75), and the fewest words heard wrongly at 0.85. The faster pace (0.85) was not worse

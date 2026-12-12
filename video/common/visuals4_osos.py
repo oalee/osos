@@ -47,7 +47,7 @@ FA = {"claim": "ادعا", "test": "آزمایش", "measure": "اندازه_گی
       "mentions": "نام بردن", "shared data": "دادهٔ مشترک", "found mistake": "اشتباهِ پیداشده", "a lesson": "درس",
       "the work": "خودِ کار", "changes": "تغییرها", "who and why": "چه کسی و چرا", "open source": "متن_باز", "Git": "گیت", "plain": "ساده", "full": "کامل",
       "read": "بخوانید", "ask": "بپرسید", "correct": "درست کنید", "propose": "پیشنهاد کنید", "early": "آغاز راه", "1 researcher + AI": "۱ محقق + هوش مصنوعی",
-      "writing: by invitation": "نوشتن: با دعوت", "drafts are marked": "پیش_نویس_ها علامت دارند", "?": "؟",
+      "writing: by invitation": "نوشتن: با دعوت", "AI drafts are marked": "پیش_نویس_های هوش مصنوعی علامت دارند", "drafts are marked": "پیش_نویس_ها علامت دارند", "?": "؟",
       "AI draft, not checked by a person": FA_LABEL}
 # the phrase that starts each part: scene -> key -> (English, Farsi, fallback share of the scene)
 CUES = {
@@ -226,7 +226,7 @@ def stage(n, t, D):
             return s, u
         o = strip(3)
         top = person(90, 208, GREY, .7, True) + person(90, 312, GREY, .7, True) + tx(96, 130, "hidden", 30, RED)
-        o += IN(t["cooks"], top) + IN(t["hide"], f'<rect x="36" y="232" width="648" height="14" rx="3" fill="{INK}"/>')
+        o += IN(.3, top.replace(tx(96, 130, "hidden", 30, RED), "")) + IN(t["cooks"], tx(96, 130, "hidden", 30, RED)) + IN(t["hide"], f'<rect x="36" y="232" width="648" height="14" rx="3" fill="{INK}"/>')
         for y in (186, 290):
             s, u = run(t["hide"] + .3, y, [(140, 300, BLUE), (300, 440, RED), (440, 590, BLUE)])
             o += s + IN(t["hide"] + .3 + 160 / V, cross(300, y, 11)) + IN(u, dish(620, y + 4))
@@ -236,7 +236,7 @@ def stage(n, t, D):
         o += s1 + s2 + IN(ts + 160 / V, cross(300, 448, 11)) + IN(ts + 160 / V + .2, arrow("M322,540V466", GREEN, 5)) + IN(u1, dish(480, 452) + dish(480, 556))
         o += IN(max(t["fast"], u1), line("M590,160V612M450,420V612", GREY, 2, dash="6 6")
                 + f'<path d="M462,612H578" stroke="{GREEN}" stroke-width="5" marker-end="url(#ah)" marker-start="url(#ah)" fill="none"/>' + tx(520, 598, "sooner", 28, GREEN))
-        o += IN(t["cooks"], arrow("M140,648H660", SOFT, 3) + tx(400, 680, "time", 24, GREY, 400))
+        o += IN(.3, arrow("M140,648H660", SOFT, 3) + tx(400, 680, "time", 24, GREY, 400))
         return o
     if n == 7:   # private dead-end paths, then one shared road: parcels travel, a newcomer connects in one step
         o = strip(4); X = (140, 360, 580)
@@ -296,7 +296,7 @@ def stage(n, t, D):
         o += line("M240,434H480", RED, 4, t["wrong"] + .8, .5) + IN(t["wrong"] + 1.7, line("M246,434H474", GREEN, 9))
         o += IN(t["wrong"] + 2.0, f'<circle cx="170" cy="570" r="11" fill="{GREEN}"/>' + line("M182,570H218", SOFT, 3))
         o += IN(t["twice"], f'<rect x="262" y="304" width="196" height="42" rx="21" fill="{LIGHT}"/>'
-                + MOVE(t["full"], f'<rect x="266" y="308" width="94" height="34" rx="17" fill="#fff" stroke="{BLUE}" stroke-width="3"/>', 94, 0, .6) + tx(313, 333, "plain", 23, INK) + tx(407, 333, "full", 23, INK))
+                + MOVE(t["full"], f'<rect x="266" y="308" width="94" height="34" rx="17" fill="#fff" stroke="{BLUE}" stroke-width="3"/>', 94, 0, .6) + tx(313, 333, "plain", 27, INK) + tx(407, 333, "full", 27, INK))
         o += "".join(IN(t["full"] + .5 + .08 * i, line(f"M246,{y}H{474 if i % 4 != 3 else 380}", SOFT, 4)) for i, y in enumerate(range(500, 626, 14)))
         return o
     if n == 11:  # a loop, not a list: read -> ask -> correct -> propose -> a new version to read; then the honest note
@@ -311,8 +311,8 @@ def stage(n, t, D):
         o += IN(t["prop"], arc(90) + node(210, 292, GREEN) + tx(210, 310, "+", 54, GREEN) + tx(84, 302, "propose", 28, GREEN)) + IN(t["prop"] + .8, arc(180))
         o += IN(t["video"], A(t["video"] + .3, f'<circle cx="402" cy="108" r="17" fill="{RED}"/>' + tx(403, 115, "▶", 18, "#fff"), "pu"))
         o += IN(t["note"], f'<rect x="40" y="556" width="640" height="112" rx="8" fill="#fff3d6"/><rect x="40" y="556" width="9" height="112" fill="{AMBER}"/>')
-        for k, x, y, lab in (("early", 205, 600, "early"), ("one", 515, 600, "1 researcher + AI"), ("inv", 205, 646, "writing: by invitation"), ("draft", 515, 646, "drafts are marked")):
-            o += IN(t[k], tx(x, y, lab, 24, INK, 600))
+        for k, x, y, lab in (("early", 150, 604, "early"), ("one", 480, 604, "1 researcher + AI"), ("draft", 360, 650, "AI drafts are marked")):
+            o += IN(t[k], tx(x, y, lab, 30, INK, 600))
         return o
     return ""
 
@@ -322,7 +322,7 @@ def scene_html(sc, dur, animated, total=11):
     t = cues(sc, dur)
     defs = '<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>'
     sq = f'<g transform="{"translate(1000,0) scale(-1,1)" if fa else "translate(280,0)"}">{stage(sc["n"], t, dur)}</g>'
-    foot = (f'<text x="640" y="708" font-size="13" fill="#7a8499" text-anchor="middle"{RTL if fa else ""}>'
+    foot = (f'<text x="640" y="708" font-size="18" fill="#5d667c" text-anchor="middle"{RTL if fa else ""}>'
             + html.escape(FA["AI draft, not checked by a person"] if fa else "AI draft, not checked by a person") + '</text>')
     return (f'<!doctype html><html lang="{LANG}"><head><meta charset="utf-8"><style>{(_font(400, "Vazirmatn-Regular.woff2") + _font(700, "Vazirmatn-Bold.woff2")) if fa else ""}{CSS}</style></head>'
             f'<body class="{"fa " if fa else ""}{"" if animated else "still"}"><svg width="1280" height="720" viewBox="0 0 1280 720">{defs}{sq}{foot}</svg></body></html>')

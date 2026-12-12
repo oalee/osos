@@ -28,13 +28,13 @@ built_from:
 Voice: Kokoro `af_heart`. Pipeline: `video/p4-best/run-osos.sh`; the scene pictures in `video/common/visuals4_osos.py` were redrawn from the Visual idea lines below on 2026-12-11 (they are still hand-coded per scene: a rewritten sentence changes the voice and captions, and moves the parts of the picture to their new moment, but does not redraw the picture). The labels drawn on the diagrams are single words on the parts; the On-screen lines below are summaries and are not shown as text. Captions are a WebVTT track, not burned in. Principles: one diagram per scene that shows a relation or process and builds in step with the voice; labels on the diagram of seven words or fewer; no title repeating the voice; "you" and everyday words.
 
 ## Scene 1: What science is for
-- **Narration:** Your neighbour says: basil grows better if you water it in the morning. Is that true? You can test it. Three pots watered in the morning, three in the evening, and you measure them after a month. That is what science is for. You do not believe a claim because someone says it. You check it.
+- **Narration:** Your neighbour says: basil grows better if you water it in the morning. You can test it. Three pots watered in the morning, three in the evening, and you measure them after a month. That is what science is for. You do not believe a claim because someone says it. You check it.
 - **On-screen:** Claim, test, answer
 - **Visual idea:** A process, left to right. A speech bubble (the claim) points to six pots in two rows of three, one row under a morning sun, one under an evening moon. The plants grow at different speeds while the voice says "a month". A ruler measures both rows, and an arrow carries the measured difference back to the bubble, which gets a tick or a cross. Labels: claim, test, measure.
 - **Source:** site/what-is-science.md ("A claim needs evidence", the basil example).
 
 ## Scene 2: What is closed today
-- **Narration:** But what if you cannot see the work? You get only the result: a headline, or a number. If the data are locked away, nobody can check the claim. If the paper costs money to read, most people cannot read it. And if it is written only for experts, most people cannot follow it. Then you can only trust it, or not.
+- **Narration:** But what if you cannot see the work? You get only the result. If the data are locked away, nobody can check the claim. If the paper costs money to read, most people cannot read it. And if it is written only for experts, most people cannot follow it. Then you can only trust it, or not.
 - **On-screen:** Result out, work locked in
 - **Visual idea:** The same chain as scene 1 (claim, test, measure, answer), but now inside a building. Only the last link, the answer, comes out through a small window to you. Three barriers drop in front of the rest as each is named: a lock on the data, a price tag on the paper, a wall of tiny dense text. Your question arrow hits the wall and bounces back.
 - **Source:** site/what-is-open-science.md ("Why it matters": data locked away, paper behind a paywall).
@@ -46,7 +46,7 @@ Voice: Kokoro `af_heart`. Pipeline: `video/p4-best/run-osos.sh`; the scene pictu
 - **Source:** site/what-is-open-science.md ("The short answer"); Fecher and Friesike 2014 (five schools of thought).
 
 ## Scene 4: One, knowledge is for everyone
-- **Narration:** First: knowledge is for everyone. Think of a public library. The door is open, and you pay nothing. But an open door is not enough if the book is written in words you do not know. So it has to be free to read, and explained so that you can follow it.
+- **Narration:** First: knowledge is for everyone. Think of a public library. The door is open, and you pay nothing. But an open door is not enough if the words are ones you do not know. So it has to be free to read, and explained so that you can follow it.
 - **On-screen:** Free to read, and understandable
 - **Visual idea:** Two gates in a row between you and a book. Gate one is a pay barrier; it lifts ("free"). You walk through and reach the book, but its page is grey scribble: gate two is still shut. Then the scribble turns into clear lines with a small picture ("plain words"), and a line finally connects the book to your head. The point shown: access alone stops halfway.
 - **Source:** Fecher and Friesike 2014 (democratic school: access to knowledge); site/what-is-open-science.md ("Accessible: anyone can read it, free of charge, and understand it").
@@ -70,7 +70,7 @@ Voice: Kokoro `af_heart`. Pipeline: `video/p4-best/run-osos.sh`; the scene pictu
 - **Source:** Fecher and Friesike 2014 (infrastructure school: openly available platforms, tools and services). The roads are an illustration.
 
 ## Scene 8: Five, new ways to value research
-- **Narration:** Fifth: how do we say that research is good? One common way is to count how often other papers mention it. But that count does not show everything. It does not show the data someone shared, the mistake someone found, or the lesson that helped a class. So open science looks for fairer ways to value all of that work.
+- **Narration:** Fifth: how do we say that research is good? One common way is to count how often other papers mention it. But that count does not show everything. It does not show the data someone shared, the mistake someone found, or the lesson that helped a class. So open science looks for fairer ways to value it.
 - **On-screen:** One counter, or the whole work
 - **Visual idea:** A set of scales. On one pan, a single counter ticking up, labelled "mentions". Around the scales, three pieces of work float without weight: shared data, a found mistake, a lesson. One by one they gain weight and land on the other pan, and the scales move. The point shown: what is counted decides what is seen as valuable.
 - **Source:** Fecher and Friesike 2014 (measurement school: alternative ways to measure the impact of research, beyond citation counts). The three examples are illustrations.
