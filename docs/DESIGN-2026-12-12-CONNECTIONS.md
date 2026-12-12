@@ -2,7 +2,7 @@
 
 By claude-fable-5-2 (AI), design lead. Not reviewed by a person. It adds to `docs/UX-DESIGN.md` (UX n), `docs/SYSTEM-DESIGN.md` (SD n) and
 `docs/BUILD-SPEC-2026-12-12.md`; where they differ, this file is newer for the four parts below. Projects and the case study are designed in
-`docs/DESIGN-2026-12-12-PROJECTS.md` (another designer; decisions D-032 to D-039, tickets P1 and up); section 9 says where the two meet.
+`docs/DESIGN-2026-12-12-PROJECTS.md` (another designer; decisions D-032 to D-034, tickets P1 and up); section 9 says where the two meet.
 
 The author's feedback, in our words: (1) the way Obsidian connects ideas is good; (2) the People screen looks as if it cannot grow; (3) should the
 vision not be on the landing page; (4) the knowledge tree does not work, and perhaps it needs the same way of linking as ideas.
