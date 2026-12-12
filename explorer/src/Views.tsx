@@ -12,6 +12,7 @@ import { GroupScreen } from "./Group";
 import { Add, Me, Talk, YourTurn } from "./Add";
 import { People, Profile } from "./Profile";
 import { Outline } from "./Outline";
+import { Preview } from "./Preview";
 
 
 
@@ -97,7 +98,7 @@ export function Views({ route }: { route: Route }) {
     const parts = p.slice(6).split("/"), r = g.ladder.find((x) => x.id === parts[0]), w = r ? whereIs(g, "osos/" + p.slice(6)) : null;
     body = r && w ? (parts.length === 1 ? <RungScreen g={g} r={r} via={via} w={w} /> : <GroupScreen g={g} w={w} via={via} here={"g:" + p.slice(1)} bare={r.bare} />) : <Missing />;
   } else body = <><DoorTrail path={p} /><People g={g} inv={inv} /></>;
-  return <div class={"page ideas" + (wide ? " wide" : "")}>{body}</div>;
+  return <div class={"page ideas" + (wide ? " wide" : "")}>{body}<Preview g={g} /></div>;
 }
 
 interface Ctx { g: G; via: string[]; wide: boolean; pg: number; inv: Invite | null; ver: string | null }
