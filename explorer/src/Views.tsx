@@ -5,22 +5,24 @@ import type { Route } from "./router";
 import { OpenRow } from "./OpenRow";
 import { StoryLines, Strip, useTalk } from "./Discussion";
 import type { Around } from "./Discussion";
-import { Mark, isHub, QUIET, RING, Track, loadViews, neighbours, rungIndex, step, toRec, useInvite, useWide, whereIs } from "./common";
+import { Mark, isHub, QUIET, Track, loadViews, neighbours, rungIndex, step, toRec, useInvite, useWide, whereIs } from "./common";
 import type { G, Invite, Item, Nb, N, ViewDef } from "./common";
 import { Ladder, RungScreen } from "./Ladder";
 import { GroupScreen } from "./Group";
 import { Add, Me, Talk, YourTurn } from "./Add";
 import { People, Profile } from "./Profile";
+import { Outline } from "./Outline";
 
 
 
 
 // ---- the trail: where you came from, kept in the address ----
 const stopsOf = (r: Route) => (r.params.get("via") || "").split(",").filter(Boolean);
-const routeOf = (stop: string) => (stop.startsWith("g:") ? "/" + stop.slice(2) : stop.startsWith("v:") ? (stop === "v:" ? "/people" : "/v/" + stop.slice(2)) : stop.startsWith("person/") ? "/people/" + stop.slice(7) : "/r/" + stop);
+const routeOf = (stop: string) => (stop === "t:" ? "/knowledge" : stop.startsWith("g:") ? "/" + stop.slice(2) : stop.startsWith("v:") ? (stop === "v:" ? "/people" : "/v/" + stop.slice(2)) : stop.startsWith("person/") ? "/people/" + stop.slice(7) : "/r/" + stop);
 function stopName(g: G, stop: string): string {
   if (stop.startsWith("g:")) return whereIs(g, stop.slice(2))?.title ?? "Back";
   if (stop === "v:") return "People";
+  if (stop === "t:") return g.views.find((x) => x.visual === "tree")?.title ?? "Knowledge";
   if (stop.startsWith("v:")) return g.views.find((x) => x.id === stop.slice(2))?.title ?? stop;
   return g.by.get(stop)?.title ?? stop;
 }
@@ -50,38 +52,6 @@ function Trail({ g, via, here }: { g: G; via: string[]; here: string }) {
 
 
 
-// ---- the picture: a centre and what is around it ----
-function Picture({ g, hub, items, wide, tall }: { g: G; hub: ComponentChildren; items: Item[]; wide: boolean; tall?: boolean }) {
-  const node = (it: Item, style?: Record<string, string>) => (
-    <a class={"nd tone-" + (it.tone ?? "related") + (it.dashed ? " dashed" : "")} href={it.to} style={style}>
-      {it.rel && <span class="rel">{it.rel}</span>}
-      <span class="ndt"><Mark g={g} kind={it.kind} dashed={it.dashed} />{it.title}</span>
-      {it.sub && <span class="sub">{it.sub}</span>}
-      {it.chip && <span class="ndm"><span class="chipw">{it.chip}</span></span>}
-    </a>
-  );
-  if (!wide || items.length < 2) {
-    return (
-      <div class="pic">
-        <div class="hub">{hub}</div>
-        {items.length > 0 && <div class={"spine" + (items.length < 2 ? " one" : "")}>{items.map((it) => node(it))}</div>}
-      </div>
-    );
-  }
-  const n = items.length, pos = items.map((_, i) => { const a = -Math.PI / 2 + ((i + 0.5) / n) * 2 * Math.PI; return [50 + 39 * Math.cos(a), 50 + 40 * Math.sin(a)]; });
-  return (
-    <div class="pic ring" style={{ height: (n > 6 ? 640 : 560) + (tall ? 90 : 0) + "px" }}>
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        {items.map((it, i) => <line class={"tone-" + (it.tone ?? "related")} x1="50" y1="50" x2={pos[i][0]} y2={pos[i][1]} vector-effect="non-scaling-stroke" />)}
-      </svg>
-      <div class="hub">{hub}</div>
-      {items.map((it, i) => node(it, { left: pos[i][0] + "%", top: pos[i][1] + "%" }))}
-    </div>
-  );
-}
-
-const rest = (total: number, pg: number) => { const r = total - (pg + 1) * RING; return r > 1 ? r : 0; };   // a "More" place is never spent on one last thing
-
 // ---- screens ----
 export function Views({ route }: { route: Route }) {
   const [g, setG] = useState<G | null | undefined>(undefined);
@@ -92,7 +62,7 @@ export function Views({ route }: { route: Route }) {
   useEffect(() => {
     if (!g || !(route.path.startsWith("/v/") || route.path.startsWith("/ideas/"))) return;
     const ps = route.path.split("/").filter(Boolean), id = ps[0] === "v" ? ps[1] : "ideas", vd = g.views.find((x) => x.id === id);
-    if (vd?.visual === "tree") return;
+    if (vd?.visual === "tree") { go(ps[0] === "v" && ps[2] ? "/r/" + decodeURIComponent(ps.slice(2).join("/")) : "/knowledge", {}, true); return; }
     const who = g.nodes.find((n) => n.kind === "person" && n.author) ?? g.nodes.find((n) => n.kind === "person");
     const area = ps[0] === "v" ? ps[2] : ps[1];
     if (id === "ideas" && who) go("/people/" + who.id.slice(7) + (area && g.by.has("area/" + area) ? "/area/" + area : ""), {}, true);
@@ -109,6 +79,7 @@ export function Views({ route }: { route: Route }) {
   else if (p.startsWith("/idea/")) body = rec(decodeURIComponent(p.slice(6)));
   else if (p === "/add" || p.startsWith("/add/")) body = <Add key={p + "?" + route.params.toString()} g={g} kind={p.slice(5)} params={route.params} />;
   else if (p === "/me") body = <Me />;
+  else if (p === "/knowledge") body = <Outline g={g} />;
   else if (p === "/people" || p === "/views") body = <><DoorTrail path={p} /><People g={g} inv={inv} /></>;
   else if (p.startsWith("/people/")) {
     const parts = p.slice(8).split("/"), who = g.by.get("person/" + decodeURIComponent(parts[0]));
@@ -121,13 +92,7 @@ export function Views({ route }: { route: Route }) {
   else if (p.startsWith("/osos/")) {
     const parts = p.slice(6).split("/"), r = g.ladder.find((x) => x.id === parts[0]), w = r ? whereIs(g, "osos/" + p.slice(6)) : null;
     body = r && w ? (parts.length === 1 ? <RungScreen g={g} r={r} via={via} w={w} /> : <GroupScreen g={g} w={w} via={via} here={"g:" + p.slice(1)} bare={r.bare} />) : <Missing />;
-  } else {
-    const parts = p.startsWith("/v/") ? p.slice(3).split("/") : [g.home];
-    const v = g.views.find((x) => x.id === parts[0]);
-    if (!v) body = <Missing />;
-    else if (v.visual === "tree") body = <Tree {...ctx} v={v} at={parts[1] ? decodeURIComponent(parts.slice(1).join("/")) : null} learn={route.params.get("learn")} />;
-    else body = <People g={g} inv={inv} />;
-  }
+  } else body = <><DoorTrail path={p} /><People g={g} inv={inv} /></>;
   return <div class={"page ideas" + (wide ? " wide" : "")}>{body}</div>;
 }
 
@@ -280,78 +245,6 @@ function Knowledge({ g, n, via }: { g: G; n: N; via: string[] }) {
       )}
       {(n.moments?.length ?? 0) > 0 && <section><h2>Key moments</h2><ol class="hist">{n.moments!.map((h) => <li><time>{h.how}{h.status ? " · " + h.status : ""}</time><span>{h.text}</span></li>)}</ol></section>}
       {used.length > 0 && <section><h2>Used by</h2><p class="small links">{used.slice(0, 8).map((x) => <a href={toRec(x.n, via, n.id)}>{x.n.title}</a>)}</p></section>}
-    </>
-  );
-}
-
-// ---- the knowledge tree: one branch at a time, the path from the trunk on top ----
-function Tree({ g, wide, pg, v, at }: Ctx & { v: ViewDef; at: string | null; learn: string | null }) {
-  const [q, setQ] = useState("");
-  useEffect(() => setQ(""), [at]);
-  const kids = (id: string) => (g.adj.get(id) ?? []).filter((x) => x.type === "branch" && !x.out).map((x) => g.by.get(x.id)!).filter(Boolean);
-  const ups = (id: string) => (g.adj.get(id) ?? []).filter((x) => x.type === "branch" && x.out).map((x) => x.id);
-  const memo = new Map<string, Set<string>>();
-  const under = (id: string, seen: Set<string>): Set<string> => {          // the written topics on this branch, each counted once
-    if (memo.has(id)) return memo.get(id)!;
-    const out = new Set<string>();
-    if (seen.has(id)) return out;
-    seen.add(id);
-    const n = g.by.get(id);
-    if (n && (n.kind === "research" || n.content)) out.add(n.content ?? n.id);
-    for (const k of kids(id)) under(k.id, seen).forEach((x) => out.add(x));
-    memo.set(id, out); return out;
-  };
-  const written = (id: string) => under(id, new Set()).size;
-  const root = g.by.get("topic/" + v.root) ?? g.nodes.find((n) => n.kind === "topic" && !ups(n.id).length);
-  const n = (at && g.by.get(at)) || root;
-  if (!n || !root) return <Missing />;
-  const path: N[] = []; { let cur = n.id; const seen = new Set([cur]); while (cur !== root.id) { const u = ups(cur).sort((a, b) => written(b) - written(a))[0]; if (!u || seen.has(u)) break; seen.add(u); path.unshift(g.by.get(u)!); cur = u; } }
-  const body = n.content ? g.by.get(n.content) ?? n : n;
-  const to = (x: N) => href("/v/" + v.id + "/" + x.id);
-  const rows = kids(n.id).sort((a, b) => written(b.id) - written(a.id) || a.title.localeCompare(b.title));
-  const more = rest(rows.length, pg);
-  const items: Item[] = rows.slice(pg * RING, pg * RING + RING + (more ? 0 : 1)).map((x) => {
-    const w = written(x.id), sub = kids(x.id);
-    return { key: x.id, to: to(x), title: x.title, kind: w ? (x.kind === "research" || x.content ? "research" : "topic") : undefined, dashed: !w, tone: w ? "made" : "needs",
-      chip: w ? "written" : "not written yet", sub: wide && sub.length ? sub.slice(0, 3).map((k) => k.title).join(" · ") + (sub.length > 3 ? " …" : "") : undefined };
-  });
-  if (more > 0) items.push({ key: "more", to: href("/v/" + v.id + "/" + n.id, { pg: String(pg + 1) }), title: "More branches", tone: "needs", dashed: true });
-  const first: N[] = []; { const seen = new Set<string>([body.id, n.id]); const walk = (id: string) => { for (const x of g.adj.get(id) ?? []) if (x.type === "prerequisite" && x.out && !seen.has(x.id)) { seen.add(x.id); const t = g.by.get(x.id)!; walk(t.content ?? t.id); walk(t.id); first.push(t); } }; walk(body.id); if (body.id !== n.id) walk(n.id); }
-  const ql = q.trim().toLowerCase();
-  const found = ql.length > 1 ? g.nodes.filter((x) => (x.kind === "topic" || x.kind === "research") && x.title.toLowerCase().includes(ql)).sort((a, b) => written(b.id) - written(a.id)).slice(0, 5) : [];
-  const has = body.kind === "research";
-  const w = written(n.id);
-  return (
-    <>
-      <nav class="trail" aria-label="The path from the trunk">
-        {path.length > 2 && <><span class="muted">…</span><i>›</i></>}
-        {path.slice(-2).map((x) => <><a href={to(x)}>{x.title}</a><i>›</i></>)}
-      </nav>
-      <div class={wide && has ? "cols" : ""}>
-        <div>
-          <Picture g={g} wide={wide} items={items} hub={<>
-            <p class="kind"><Mark g={g} kind={has ? "research" : "topic"} dashed={!w} />{n.id === root.id ? v.title + " · the trunk" : rows.length ? "A branch of " + (path[path.length - 1]?.title ?? root.title) : "A topic of " + (path[path.length - 1]?.title ?? root.title)}</p>
-            <h1>{n.title}</h1>
-            {(body.sentence || n.sentence) && <p class="lead">{body.sentence || n.sentence}</p>}
-            {!w && <p class="muted">Not written yet. {n.note && n.note !== "Not written yet." ? n.note.replace("Not written yet. ", "") + " " : ""}You can propose it or offer to write it below.</p>}
-            {w > 0 && !has && <p class="muted small">Faint branches are not written yet.</p>}
-            {first.length > 0 && <div class="first"><b>First understand</b><ol>{first.map((x) => <li><a href={to(x)}>{x.title}</a>{written(x.id) ? "" : <span class="muted"> · not written yet</span>}</li>)}</ol></div>}
-            {n.id === root.id && (
-              <label class="flt"><span>I want to learn</span>
-                <input type="search" value={q} placeholder="a topic, for example video" onInput={(e) => setQ((e.target as HTMLInputElement).value)} />
-              </label>
-            )}
-            {found.length > 0 && <p class="found">{found.map((x) => <a href={to(x)}>{x.title}{written(x.id) ? "" : " (not written yet)"}</a>)}</p>}
-            {ql.length > 1 && !found.length && <p class="muted small">No topic with that name yet. You can propose it below.</p>}
-          </>} />
-          {pg > 0 && <p><a href={href("/v/" + v.id + "/" + n.id, { pg: pg > 1 ? String(pg - 1) : null })}>‹ Earlier branches</a></p>}
-        </div>
-        <div class="detail">
-          <Knowledge g={g} n={body} via={[]} />
-          <OpenRow n={body} kindLabel="topic" open={g.open_writing} mode={w ? "topic" : "unwritten"} />
-          <Links g={g} n={body} />
-        </div>
-      </div>
     </>
   );
 }

@@ -667,3 +667,18 @@ a.pcard:hover, a.pcard:focus-visible { background: var(--accent-soft); }
 .chiprow .chip { text-decoration: none; padding: 0.2rem 0.7rem; min-height: 44px; }
 .chiprow .chip:hover, .chiprow .chip:focus-visible { background: var(--accent-soft); }
 .trail .here { color: var(--muted); padding: 0.7rem 0.15rem; }
+
+/* K1 the knowledge outline: a tree widget; indent from the start side so it mirrors in right-to-left text */
+.otree, .otree ul { list-style: none; margin: 0; padding: 0; }
+.otree ul[role=group] { padding-inline-start: 1.1rem; border-inline-start: 1px solid var(--border); margin-inline-start: 0.7rem; }
+.orow { display: flex; align-items: center; gap: 0.3rem; min-height: 44px; }
+.otog { flex: none; width: 36px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; padding: 0; }
+span.otog { cursor: default; }
+.orow a { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; padding: 0.4rem 0.2rem; min-width: 0; }
+.orow a:hover, .orow a:focus-visible, .ofold:focus-visible { text-decoration: underline; }
+.obadge { flex: none; margin-inline-start: auto; font-size: 0.74rem; color: var(--muted); padding-inline-start: 0.5rem; }
+.oitem.empty > .orow a { color: var(--muted); }
+.ofold { border: 0; background: none; color: var(--text); font: inherit; font-size: 0.9rem; text-align: start; padding: 0.4rem 0.2rem; cursor: pointer; }
+.found { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.4rem 0 0; }
+.orow a, .ofold { overflow-wrap: anywhere; } .orow { min-width: 0; } .obadge { max-width: 7rem; text-align: end; }
+.lead-row.wrapped { flex-wrap: wrap; overflow: visible; margin: 0; padding-inline: 0; } .lead-row.wrapped li { flex: 1 1 15rem; }
