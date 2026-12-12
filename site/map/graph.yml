@@ -705,7 +705,7 @@ links:
   - {from: osos/I-052, type: serves, to: way/w-5, by: ai}
   - {from: osos/I-053, type: serves, to: way/w-4, by: ai}
   - {from: osos/I-054, type: relates-to, to: osos/I-019}
-  - {from: osos/I-054, type: about, to: wlf-propaganda, by: ai}
+  - {from: osos/I-054, type: relates-to, to: wlf-propaganda}
   - {from: osos/I-054, type: serves, to: way/w-3, by: ai}
   - {from: osos/I-051, type: serves, to: way/w-6, by: ai}
 # goal and ways (docs/UX.md sections 0 and 8.3): the goal is what we want; each way is a hypothesis about how to reach it,

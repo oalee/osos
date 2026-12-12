@@ -1414,6 +1414,18 @@
    "url": "https://ososcience.duckdns.org/en/records/osos/D-040/"
   },
   {
+   "id": "osos/D-041",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "feature",
+   "status": "proposed",
+   "title": "A record opens as a note in a workspace: a navigator, the note, its local graph and its links; the whole graph is a view with filters",
+   "anchor": "d-041",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-041/"
+  },
+  {
    "id": "osos/I-021",
    "type": "record",
    "kind": "idea",
@@ -1820,6 +1832,18 @@
    "anchor": "i-053",
    "level": 3,
    "url": "https://ososcience.duckdns.org/en/records/osos/I-053/"
+  },
+  {
+   "id": "osos/I-054",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "The thesis becomes papers; its future work becomes proposals",
+   "anchor": "i-054",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-054/"
   },
   {
    "id": "wlf-propaganda/P-001",
@@ -5043,9 +5067,9 @@
    "scope": null,
    "audience": "general",
    "status": null,
-   "title": "A partisan slogan spread from one network into the protests",
-   "summary": "In the WLF tweets, the slogan 'Men Homeland Prosperity' was spread mainly by the Monarchy group (75% of the first 20 tweets using it), became the most frequent two-word phrase after 'Mahsa', and later spread to protest chants.",
-   "note": "From the 2023 master's thesis behind the WLF project; not peer reviewed.",
+   "title": "Most of the first tweets with a partisan slogan came from one network",
+   "summary": "In the WLF tweets, 75% of the first 20 tweets using the slogan 'Men Homeland Prosperity' came from users labelled Monarchy, and the phrase later became the most frequent two-word phrase after 'Mahsa'. A surface observation from one dataset and one method; the study makes no claim about what caused the spread.",
+   "note": "From the 2023 master's thesis behind the WLF project; not peer reviewed. Rewritten 2026-12-12 after the author's correction (surface findings, no causal claims).",
    "source_url": "https://ososcience.duckdns.org/en/wlf-paper-7-discussion/",
    "sources": [],
    "level": 3,
@@ -8599,6 +8623,27 @@
    "by": "ai"
   },
   {
+   "from": "osos/D-041",
+   "type": "supersedes",
+   "to": "osos/D-028"
+  },
+  {
+   "from": "osos/D-041",
+   "type": "relates-to",
+   "to": "osos/D-031"
+  },
+  {
+   "from": "osos/D-041",
+   "type": "relates-to",
+   "to": "osos/D-032"
+  },
+  {
+   "from": "osos/D-041",
+   "type": "about",
+   "to": "topic/knowledge-graphs",
+   "by": "ai"
+  },
+  {
    "from": "osos/D-031",
    "type": "relates-to",
    "to": "osos/D-027"
@@ -8976,6 +9021,22 @@
    "from": "osos/I-053",
    "type": "serves",
    "to": "way/w-4",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-054",
+   "type": "relates-to",
+   "to": "osos/I-019"
+  },
+  {
+   "from": "osos/I-054",
+   "type": "relates-to",
+   "to": "wlf-propaganda"
+  },
+  {
+   "from": "osos/I-054",
+   "type": "serves",
+   "to": "way/w-3",
    "by": "ai"
   },
   {
@@ -11720,7 +11781,7 @@
     "osos/I-045",
     "osos/D-035"
    ],
-   "total": 114
+   "total": 116
   },
   {
    "key": "questions",
@@ -11810,7 +11871,7 @@
     "osos/I-022",
     "osos/I-030"
    ],
-   "total": 101
+   "total": 103
   },
   {
    "key": "decisions",
@@ -11835,21 +11896,21 @@
     "osos/D-013",
     "osos/D-014",
     "osos/D-015",
+    "osos/D-028",
+    "osos/D-031",
     "osos/D-033",
     "osos/D-040",
     "osos/D-020",
     "osos/D-022",
     "osos/D-025",
     "osos/D-026",
-    "osos/D-028",
     "osos/D-029",
-    "osos/D-031",
+    "osos/D-032",
     "osos/D-037",
     "osos/D-021",
-    "osos/D-032",
-    "osos/D-002"
+    "osos/D-041"
    ],
-   "total": 80
+   "total": 81
   },
   {
    "key": "project-osos",
@@ -11888,7 +11949,7 @@
     "osos/I-045",
     "osos/Q-002"
    ],
-   "total": 131
+   "total": 133
   },
   {
    "key": "project-wlf-propaganda",
@@ -11903,9 +11964,10 @@
     "wlf-propaganda/P-001",
     "proposal/wlf-research-methodology",
     "proposal/wlf-labelling",
-    "osos/D-033"
+    "osos/D-033",
+    "osos/I-054"
    ],
-   "total": 8
+   "total": 9
   },
   {
    "key": "project-explaining-propaganda",
