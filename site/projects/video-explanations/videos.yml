@@ -171,89 +171,132 @@ videos:
         what: {en: "Slides with a voice, about 30 seconds."}
         why: {en: "The home page now shows the longer video “What is OSOS and why?”. This one is kept.", link: /en/video/osos-pilot-layman/}
     records: [osos/I-034, osos/D-025]
-  # ---- the series "Propaganda, from the beginning" (idea osos/I-019, docs/DESIGN-2026-12-12-PROPAGANDA-SERIES.md): three drafts, then the case
-  # (wlf-propaganda below is part 4 until its own script is rewritten). `series` and `part` order them; each links to the next. AI drafts.
-  - id: propaganda-a-unconscious
-    topic: unconscious-and-thinking-shortcuts
+  # ---- the series "Propaganda, from the beginning" (idea osos/I-019, docs/DESIGN-2026-12-12-PROPAGANDA-SERIES.md). Rewritten on 2026-12-13
+  # after the author rejected the first version of part 1 (too hedged): four short drafts, then the case (wlf-propaganda below is part 5
+  # until its own script is rewritten). `series` and `part` order them; each links to the next. AI drafts.
+  - id: propaganda-origins
+    topic: propaganda-origins
     level: layman
     series: propaganda-basics
     part: 1
     pipeline: p1-slides
-    scripts: {en: propaganda-a-unconscious-en}
+    scripts: {en: propaganda-origins-en}
     stems: {}
-    explains: {en: "Propaganda, from the beginning, part 1. Much of the mind runs by itself, with shortcuts that are useful and that slip in ways we can predict: five of them, with everyday examples, and what did not hold up when tested again."}
+    explains: {en: "Propaganda, from the beginning, part 1. Rulers spread their own story long before the word existed; the word comes from a Church office founded in Rome in 1622; it got its bad name in the First World War."}
     versions:
       - n: 1
         state: draft
-        date: 2026-12-12
-        render: not-shown
-        what: {en: "First draft of the text, 11 scenes. A listening preview with plain cards was made for the author; the diagrams described in the text are not drawn yet."}
+        date: 2026-12-13
+        what: {en: "First draft of the text, 6 scenes, 381 words, a little over two minutes. Not rendered: the diagrams described in the text are not drawn yet."}
     records: [osos/I-019, osos/D-025, osos/D-026]
     links:
-      - {text: "Next, part 2: The man who said he could steer the crowd", href: /en/video/propaganda-b-bernays/}
-      - {text: "The fact sheet behind this series: every fact with its source and its limits", href: "/git/osos/osos/src/branch/main/site/projects/explaining-propaganda/research/video-series-facts.md"}
+      - {text: "Next, part 2: Your mind can be steered", href: /en/video/propaganda-a-unconscious/}
+      - {text: "The fact sheet behind this series: every fact with its source", href: "/git/osos/osos/src/branch/main/site/projects/explaining-propaganda/research/video-series-facts.md"}
     sources:
-      - {text: "Tversky and Kahneman (1974), Judgment under Uncertainty: Heuristics and Biases", href: "https://doi.org/10.1126/science.185.4157.1124", used: {en: "shortcuts are usually useful and slip in predictable ways (scenes 4, 6)"}}
-      - {text: "Nisbett and Wilson (1977), Telling more than we can know: Verbal reports on mental processes", href: "https://doi.org/10.1037/0033-295X.84.3.231", used: {en: "we often cannot say why we did something (scene 3)"}}
-      - {text: "Dechêne and others (2010), The Truth About the Truth: A Meta-Analytic Review of the Truth Effect", href: "https://doi.org/10.1177/1088868309352251", used: {en: "heard often feels true (scene 5)"}}
-      - {text: "Many Labs 2 (2018)", href: "https://doi.org/10.1177/2515245918810225", used: {en: "what held up and what did not when tests were repeated (scenes 6, 7)"}}
-      - {text: "Bond and Smith (1996), Culture and conformity", href: "https://doi.org/10.1037/0033-2909.119.1.111", used: {en: "we follow others, but not always (scene 8)"}}
-      - {text: "Tajfel and others (1971), Social categorization and intergroup behaviour", href: "https://doi.org/10.1002/ejsp.2420010202", used: {en: "a label is enough for us and them (scene 9)"}}
-      - {text: "Chivers (2019), What's next for psychology's embattled field of social priming, Nature", href: "https://doi.org/10.1038/d41586-019-03755-2", used: {en: "hidden-signal studies that failed when repeated (scene 10)"}}
-  - id: propaganda-b-bernays
-    topic: from-freud-to-bernays
+      - {text: "King and Thompson (1907), The Sculptures and Inscription of Darius the Great on the Rock of Behistûn in Persia", href: "https://en.wikisource.org/wiki/The_Sculptures_and_Inscription_of_Darius_the_Great_on_the_Rock_of_Behist%C3%BBn_in_Persia/Annotated/The_Persian_Text", used: {en: "the king's story in three languages, sent to every province (scene 1)"}}
+      - {text: "Res Gestae Divi Augusti, introduction to the Loeb edition", href: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/Introduction*.html", used: {en: "the emperor's own deeds in bronze and on temple walls (scene 2)"}}
+      - {text: "Catholic Encyclopedia (1911), Sacred Congregation of Propaganda", href: "https://www.newadvent.org/cathen/12456a.htm", used: {en: "where the word comes from: Rome, 1622 (scene 4)"}}
+      - {text: "Bernays (1928), Propaganda", href: "https://www.gutenberg.org/ebooks/78634", used: {en: "how the word got its bad name, and a plain definition (scenes 5, 6)"}}
+  - id: propaganda-a-unconscious
+    topic: unconscious-and-thinking-shortcuts
     level: layman
     series: propaganda-basics
     part: 2
     pipeline: p1-slides
-    scripts: {en: propaganda-b-bernays-en}
+    scripts: {en: propaganda-a-unconscious-en}
     stems: {}
-    explains: {en: "Propaganda, from the beginning, part 2. Edward Bernays, Freud's nephew: a wartime government office in 1917, then selling in the 1920s, then politics again; what he claimed, and what historians found."}
+    explains: {en: "Propaganda, from the beginning, part 2. Much of the mind runs by itself and takes in suggestions: memory, hypnosis, what we hear often, what others do, our own group. Whoever knows these paths can use them."}
     versions:
-      - n: 1
+      - n: 2
         state: draft
-        date: 2026-12-12
-        what: {en: "First draft of the text, 12 scenes. Not rendered: the diagrams described in the text are not drawn yet."}
+        date: 2026-12-13
+        what: {en: "Rewritten and shortened: 7 scenes, 397 words, about two and a half minutes. Suggestion and hypnosis are new. Not rendered: the diagrams described in the text are not drawn yet."}
+      - n: 1
+        state: rejected
+        date: 2026-12-13
+        commit: ebb3002
+        render: not-shown
+        what: {en: "“Your mind runs mostly by itself”: 11 scenes, almost five minutes. A listening preview with plain cards was made for the author."}
+        why: {en: "the author: too hedged; the series is rewritten"}
     records: [osos/I-019, osos/D-025, osos/D-026]
     links:
-      - {text: "Before, part 1: Your mind runs mostly by itself", href: /en/video/propaganda-a-unconscious/}
-      - {text: "Next, part 3: How propaganda uses the shortcuts", href: /en/video/propaganda-c-techniques/}
-      - {text: "The fact sheet behind this series: every fact with its source and its limits", href: "/git/osos/osos/src/branch/main/site/projects/explaining-propaganda/research/video-series-facts.md"}
+      - {text: "Before, part 1: Propaganda is as old as kings", href: /en/video/propaganda-origins/}
+      - {text: "Next, part 3: The man who gave propaganda a new name", href: /en/video/propaganda-b-bernays/}
+      - {text: "The fact sheet behind this series: every fact with its source", href: "/git/osos/osos/src/branch/main/site/projects/explaining-propaganda/research/video-series-facts.md"}
     sources:
-      - {text: "Bernays (1928), Propaganda", href: "https://www.gutenberg.org/ebooks/78634", used: {en: "his own words: the invisible government, and far from an exact science (scenes 3, 6, 7)"}}
-      - {text: "Bernays (1923), Crystallizing Public Opinion", href: "https://www.gutenberg.org/ebooks/61364", used: {en: "the new job title (scene 5)"}}
-      - {text: "Jansen (2013), Semantic Tyranny: How Edward L. Bernays Stole Walter Lippmann's Mojo and Got Away With It and Why It Still Matters", href: "https://ijoc.org/index.php/ijoc/article/download/1955/907", used: {en: "the uncle's name, Lippmann, and the self-promotion (scenes 2, 4, 5, 11)"}}
-      - {text: "Office of the Historian, US State Department: the Committee on Public Information", href: "https://history.state.gov/historicaldocuments/frus1917-72PubDip/d1", used: {en: "the wartime office of 1917 (scene 4)"}}
-      - {text: "Murphree (2015), Edward Bernays's 1929 “Torches of Freedom” march: Myths and historical significance", href: "https://aquila.usm.edu/fac_pubs/18673", used: {en: "what the newspapers of 1929 show (scene 9)"}}
-      - {text: "Johnstone (2025), Developing American Business, in Spinning the World", href: "https://doi.org/10.1017/9781009567831.008", used: {en: "United Fruit and Guatemala (scene 10)"}}
-  - id: propaganda-c-techniques
-    topic: propaganda-and-thinking-shortcuts
+      - {text: "Nisbett and Wilson (1977), Telling more than we can know: Verbal reports on mental processes", href: "https://doi.org/10.1037/0033-295X.84.3.231", used: {en: "we often cannot say why we did something (scene 1)"}}
+      - {text: "Loftus (2005), Planting misinformation in the human mind: a 30-year investigation of the malleability of memory", href: "https://doi.org/10.1101/lm.94705", used: {en: "a suggested detail becomes a memory (scene 2)"}}
+      - {text: "American Psychological Association, Division 30: the definition of hypnosis", href: "https://www.apadivisions.org/division-30/about", used: {en: "what hypnosis is (scene 3)"}}
+      - {text: "Thompson and others (2019), The effectiveness of hypnosis for pain relief: 85 controlled experimental trials", href: "https://doi.org/10.1016/j.neubiorev.2019.02.013", used: {en: "suggested under hypnosis, the pain fades (scene 3)"}}
+      - {text: "Dechêne and others (2010), The Truth About the Truth: A Meta-Analytic Review of the Truth Effect", href: "https://doi.org/10.1177/1088868309352251", used: {en: "heard often feels true (scene 4)"}}
+      - {text: "Bond and Smith (1996), Culture and conformity", href: "https://doi.org/10.1037/0033-2909.119.1.111", used: {en: "we follow the others (scene 5)"}}
+      - {text: "Tajfel and others (1971), Social categorization and intergroup behaviour", href: "https://doi.org/10.1002/ejsp.2420010202", used: {en: "a label is enough for us and them (scene 6)"}}
+  - id: propaganda-b-bernays
+    topic: from-freud-to-bernays
     level: layman
     series: propaganda-basics
     part: 3
     pipeline: p1-slides
-    scripts: {en: propaganda-c-techniques-en}
+    scripts: {en: propaganda-b-bernays-en}
     stems: {}
-    explains: {en: "Propaganda, from the beginning, part 3. Which trick is built for which shortcut of the mind (our explanation, not a measurement), the fake member who makes a whole group look crazy, and what a viewer can do."}
+    explains: {en: "Propaganda, from the beginning, part 3. Edward Bernays, Freud's nephew: from a wartime government office to the new name “public relations”, his view that the few must guide the public, the engineering of consent; and a president who used the new opinion polls."}
     versions:
-      - n: 1
+      - n: 2
         state: draft
+        date: 2026-12-13
+        what: {en: "Rewritten and shortened: 7 scenes, 489 words, just under three minutes, told in Bernays's own words; Roosevelt and the polls are new. Not rendered: the diagrams described in the text are not drawn yet."}
+      - n: 1
+        state: replaced
         date: 2026-12-12
-        what: {en: "First draft of the text, 13 scenes. Not rendered: the diagrams described in the text are not drawn yet."}
+        commit: 127ef4b
+        what: {en: "“The man who said he could steer the crowd”: 12 scenes, about six minutes. Never rendered."}
+        why: {en: "The author rejected the first version of the series as too hedged; the series is rewritten."}
     records: [osos/I-019, osos/D-025, osos/D-026]
     links:
-      - {text: "Before, part 2: The man who said he could steer the crowd", href: /en/video/propaganda-b-bernays/}
-      - {text: "Next, part 4, the case: what one study found on Persian Twitter", href: /en/video/wlf-propaganda/}
-      - {text: "The fact sheet behind this series: every fact with its source and its limits", href: "/git/osos/osos/src/branch/main/site/projects/explaining-propaganda/research/video-series-facts.md"}
+      - {text: "Before, part 2: Your mind can be steered", href: /en/video/propaganda-a-unconscious/}
+      - {text: "Next, part 4: The same work, today", href: /en/video/propaganda-c-techniques/}
+      - {text: "The fact sheet behind this series: every fact with its source", href: "/git/osos/osos/src/branch/main/site/projects/explaining-propaganda/research/video-series-facts.md"}
     sources:
-      - {text: "Roozenbeek and others (2022), Psychological inoculation improves resilience against misinformation on social media", href: "https://doi.org/10.1126/sciadv.abo6254", used: {en: "knowing a trick in advance helps (scene 13)"}}
-      - {text: "Kalla and Broockman (2018), The Minimal Persuasive Effects of Campaign Contact in General Elections", href: "https://doi.org/10.1017/S0003055417000363", used: {en: "changing minds often fails (scene 7)"}}
-      - {text: "Brady and others (2017), Emotion shapes the diffusion of moralized content in social networks", href: "https://doi.org/10.1073/pnas.1618923114", used: {en: "angry words are shared more (scenes 5, 9)"}}
-      - {text: "Lord, Ross and Lepper (1979), Biased assimilation and attitude polarization", href: "https://doi.org/10.1037/0022-3514.37.11.2098", used: {en: "easy on what fits, hard on what does not (scene 6)"}}
-      - {text: "Ahler and Sood (2018), The Parties in Our Heads", href: "https://doi.org/10.1086/697253", used: {en: "we judge a group by a striking few; the real picture brings people closer (scenes 9, 12)"}}
-      - {text: "Moore-Berg and others (2020), Exaggerated meta-perceptions predict intergroup hostility between American political partisans", href: "https://doi.org/10.1073/pnas.2001263117", used: {en: "we think the other side despises us twice as much as it does (scene 9)"}}
-      - {text: "Bor and Petersen (2022), The Psychology of Online Political Hostility", href: "https://doi.org/10.1017/S0003055421000885", used: {en: "the few hostile people are seen more online (scene 9)"}}
-      - {text: "US Senate Report 116-290, Volume 2 (2020), pages 46 to 47", href: "https://www.govinfo.gov/content/pkg/CRPT-116srpt290/pdf/CRPT-116srpt290.pdf", used: {en: "one office posing as two opposite groups in Houston, May 2016 (scene 11)"}}
+      - {text: "Bernays (1928), Propaganda", href: "https://www.gutenberg.org/ebooks/78634", used: {en: "his own words: the new name, the men we have never heard of, the intelligent minority (scenes 2, 3, 4)"}}
+      - {text: "Bernays (1923), Crystallizing Public Opinion", href: "https://www.gutenberg.org/ebooks/61364", used: {en: "the new name: counsel on public relations (scene 2)"}}
+      - {text: "Bernays (1947), The Engineering of Consent", href: "https://doi.org/10.1177/000271624725000116", used: {en: "the engineering of consent; a leader cannot wait (scene 5)"}}
+      - {text: "Office of the Historian, US State Department: the Committee on Public Information", href: "https://history.state.gov/historicaldocuments/frus1917-72PubDip/d1", used: {en: "the wartime office of 1917 (scene 1)"}}
+      - {text: "Jansen (2013), Semantic Tyranny: How Edward L. Bernays Stole Walter Lippmann's Mojo and Got Away With It and Why It Still Matters", href: "https://ijoc.org/index.php/ijoc/article/download/1955/907", used: {en: "Bernays in the wartime office (scene 1)"}}
+      - {text: "Sudman (1982), The Presidents and the Polls", href: "https://doi.org/10.1086/268728", used: {en: "Roosevelt's private polls, in the words of the man who ran them (scenes 6, 7)"}}
+      - {text: "Roosevelt, Fireside Chat of 14 April 1938", href: "https://www.presidency.ucsb.edu/documents/fireside-chat-15", used: {en: "a people well enough informed (scene 7)"}}
+  - id: propaganda-c-techniques
+    topic: propaganda-and-thinking-shortcuts
+    level: layman
+    series: propaganda-basics
+    part: 4
+    pipeline: p1-slides
+    scripts: {en: propaganda-c-techniques-en}
+    stems: {}
+    explains: {en: "Propaganda, from the beginning, part 4. Public relations today: nearly seven specialists for every journalist in the United States. Then one trick to know well, the fake member who makes a whole group look crazy, and what a viewer can do."}
+    versions:
+      - n: 2
+        state: draft
+        date: 2026-12-13
+        what: {en: "Rewritten and shortened: 7 scenes, 424 words, about two and a half minutes. Public relations today is new; the fake member stays. Not rendered: the diagrams described in the text are not drawn yet."}
+      - n: 1
+        state: replaced
+        date: 2026-12-12
+        commit: 127ef4b
+        what: {en: "“How propaganda uses the shortcuts”: 13 scenes, about six and a half minutes. Never rendered."}
+        why: {en: "The author rejected the first version of the series as too hedged; the series is rewritten."}
+    records: [osos/I-019, osos/D-025, osos/D-026]
+    links:
+      - {text: "Before, part 3: The man who gave propaganda a new name", href: /en/video/propaganda-b-bernays/}
+      - {text: "Next, part 5, the case: what one study found on Persian Twitter", href: /en/video/wlf-propaganda/}
+      - {text: "The fact sheet behind this series: every fact with its source", href: "/git/osos/osos/src/branch/main/site/projects/explaining-propaganda/research/video-series-facts.md"}
+    sources:
+      - {text: "US Bureau of Labor Statistics, Occupational Outlook Handbook: Public Relations Specialists", href: "https://www.bls.gov/ooh/media-and-communication/public-relations-specialists.htm", used: {en: "how many people do this work (scene 1)"}}
+      - {text: "US Government Accountability Office (2016), Public Relations Spending, GAO-16-877R", href: "https://www.gao.gov/products/gao-16-877r", used: {en: "what one government spends (scene 2)"}}
+      - {text: "Brady and others (2017), Emotion shapes the diffusion of moralized content in social networks", href: "https://doi.org/10.1073/pnas.1618923114", used: {en: "angry words are shared more (scene 4)"}}
+      - {text: "Bor and Petersen (2022), The Psychology of Online Political Hostility", href: "https://doi.org/10.1017/S0003055421000885", used: {en: "the few hostile people are seen more online (scene 4)"}}
+      - {text: "Ahler and Sood (2018), The Parties in Our Heads", href: "https://doi.org/10.1086/697253", used: {en: "we judge a group by a striking few; the real picture brings people closer (scenes 4, 6)"}}
+      - {text: "US Senate Report 116-290, Volume 2 (2020), pages 46 to 47", href: "https://www.govinfo.gov/content/pkg/CRPT-116srpt290/pdf/CRPT-116srpt290.pdf", used: {en: "one office posing as two opposite groups in Houston, May 2016 (scene 5)"}}
+      - {text: "Roozenbeek and others (2022), Psychological inoculation improves resilience against misinformation on social media", href: "https://doi.org/10.1126/sciadv.abo6254", used: {en: "knowing a trick in advance helps (scene 6)"}}
   - id: wlf-propaganda
     topic: wlf-propaganda
     level: layman

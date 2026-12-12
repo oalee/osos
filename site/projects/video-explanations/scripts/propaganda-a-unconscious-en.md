@@ -4,7 +4,7 @@ lang: en
 series: propaganda-basics
 part: 2
 audience: "regular people, no background needed"
-length: "WORDS_LINE"
+length: "7 scenes, 397 words; about 2 minutes 25 seconds at the pace measured on the listening preview of the first version (816 words in 4 minutes 48 seconds); not rendered yet"
 status: "ai-draft"
 made_by: "AI: claude-fable-5-2 (version 2, rewritten 2026-12-13; version 1 of 2026-12-12 was rejected by the author)"
 built_from:

@@ -1,5 +1,107 @@
 # The video series "Propaganda, from the beginning"
 
+By claude-fable-5-2 (AI), designer and writer of the series. AI draft, not reviewed by a person. For idea `osos/I-019`
+(site/decisions.md) and the project "Explaining propaganda" (site/projects/explaining-propaganda/).
+
+## 2026-12-13: the series is rewritten (this section is current; everything below it is superseded)
+
+**What happened.** The author watched the listening preview of part 1 on 2026-12-13 and rejected it. In plain English, what
+they said:
+
+- Do not make that video. It does not need the hedging about what of Freud held up, what failed when repeated, and so on.
+  Psychology knows the unconscious exists; people can be influenced by suggestion and even hypnotized. Bernays's methods
+  worked, and they still work today.
+- Propaganda is as old as humanity. The word itself comes from the Church (the congregation for propagating the faith).
+- Bernays's own argument: the public should be guided in the right direction by those who understand it.
+- Roosevelt's thinking on scientific polling: when people understand what is going on and a policy is explained to them,
+  they will choose what is right for themselves.
+- Today public relations departments do this work systematically, everywhere. Bernays renamed propaganda "public relations"
+  because the word had a bad name; the work continues under the new name.
+
+They also found the videos too long.
+
+**The new rule for the text.** The narration is confident and tells a story with concrete examples. It states plainly what is
+well supported and simply leaves out what is not. It has no scenes about what did not hold up, no "we know / he only
+claimed", no "how sure is each step" in the voice. The care moves to two places the viewer can open and need not sit
+through: the Source line of each scene, and the fact sheet. Quotes are exact or they are not quotes. Nothing is invented.
+
+**Why this is not giving up on accuracy.** The first version answered doubts the viewer never had, and by doing so made
+well-tested things sound shaky. The new version makes fewer claims and makes each one flatly. Where a source does not carry
+a point of the author's, the point is absent from the narration, and the fact sheet says so (section "Where the sources and
+the author's version differ"). There are three such places that matter:
+
+1. Roosevelt. No source has him saying that polling lets an informed people choose what is right. The man who ran his
+   private polls writes that Roosevelt used them to bring the public around to the course he thought best, which is close
+   to Bernays. What is on record on the other side: a poll that showed farmers did not know a programme led to the advice
+   to explain it in simple words, and Roosevelt said in 1938 that liberty needs a people "well enough informed". Part 3
+   tells what he did and ends on the pair "guide the public, or inform it", which is the author's contrast without a quote
+   that does not exist.
+2. "Bernays's methods worked." That the mind can be steered, and that the trade is everywhere, is well supported and is
+   said flatly (parts 2 and 4). What single Bernays campaigns achieved is known mostly from Bernays, so no campaign story
+   is told; the cigarette parade and Guatemala are out.
+3. "Renamed propaganda public relations." True in his own words, and the script's wording keeps to them: he named the
+   person "counsel on public relations" in 1923, and still called his 1928 book *Propaganda*.
+
+### The new ladder
+
+Five parts, each at most about three minutes (the pace measured on the first preview: 816 words in 4 minutes 48 seconds,
+so three minutes is about 500 words).
+
+| Part | Script | Title | The story | Scenes | Words | About | Facts |
+|---|---|---|---|---|---|---|---|
+| 1 | `propaganda-origins-en.md` (new) | Propaganda is as old as kings | Darius cuts his story into a rock and sends it to every province; Augustus puts his deeds in bronze and on temple walls; the word is born in Rome in 1622, "de Propaganda Fide"; the First World War gives it a dark sound; a plain definition | 6 | 381 | 2:15 | D1 to D4, B9 |
+| 2 | `propaganda-a-unconscious-en.md` (version 2) | Your mind can be steered | The walk home on autopilot; a suggested detail becomes a memory; hypnosis is real (85 experiments); heard often feels true; we follow the others; a label makes us and them; whoever knows these paths can use them | 7 | 397 | 2:25 | A3 to A5, C1, C5, C6, D5 to D7 |
+| 3 | `propaganda-b-bernays-en.md` (version 2) | The man who gave propaganda a new name | 1917, the wartime office; the new name, the same work; "men we have never heard of"; "regiment and guide the masses"; 1947, the engineering of consent; Roosevelt's private polls; guide the public, or inform it | 7 | 489 | 2:55 | B1, B2, B9, B10, D8 to D14 |
+| 4 | `propaganda-c-techniques-en.md` (version 2) | The same work, today | Nearly seven public relations specialists for every journalist; a department for it everywhere; the fake member; why it works and who gains; caught in Houston; what you can do | 7 | 424 | 2:30 | B1, C8, C11 to C15, D15, D16 |
+| 5 | not written | The case: Persian Twitter, 2022 | What one study found | | | | the WLF study, after its corrections |
+
+The file names of parts 2 to 4 are kept so that their addresses on the site and their version history stay; the names no
+longer describe the content well ("a-unconscious", "c-techniques"). Part 1 is a new file and a new video entry.
+
+**Decisions inside the parts.**
+
+- Part 1 uses two rulers, one Persian and one Roman, so that the first example is not a foreign enemy's and not a modern
+  one. It says what they did with their story, not whether the story was true. "As old as humanity" is the author's phrase;
+  the evidence starts with writing, so the narration says "for as long as we have records". The title says kings.
+- Part 2 keeps the best everyday examples of version 1 (the walk home, the ten percent of the brain, the full restaurant)
+  and drops the two speeds of thinking, the list of five, anchoring, framing, and the scene on what failed when repeated.
+  Freud is not in it; he appears in part 3 as Bernays's uncle and nowhere as a scientist. Hypnosis keeps one plain fact
+  that is not a hedge: most people respond, not all.
+- Part 3 is told almost entirely in quotes that were read in full on 2026-12-13 (the 1928 book, the 1947 article). The one
+  place the voice shortens a quote (the "without their knowing it" question) is marked in the Source line, and the full
+  sentence should be the one on screen.
+- Part 4 keeps the fake member exactly as the author gave it, with the same safeguards as before, moved out of the voice:
+  a group with no name and a plain colour, "it works the same on any group", invented posts stamped "invented example", a
+  corner label, and no claim about any real account or about the WLF data. The Houston case stays as the documented cousin
+  of the trick. The match of five tricks to five shortcuts is gone; it was our construction and it was the long part.
+- Each part ends with one sentence that names the next.
+
+**On the video pages** (`site/projects/video-explanations/videos.yml`): a new entry `propaganda-origins` (part 1, draft).
+`propaganda-a-unconscious` is now part 2 with version 2 as draft and version 1 as `rejected` (2026-12-13, why: "the author:
+too hedged; the series is rewritten"; its text stays readable through the commit link). `propaganda-b-bernays` and
+`propaganda-c-techniques` are parts 3 and 4 with version 2 as draft and version 1 as `replaced` (never rendered). The
+states the page generator knows are `current`, `replaced`, `draft`, `rejected`, `withdrawn`; no new state was needed. The
+existing `wlf-propaganda` video stands in for part 5.
+
+**Pictures.** Same kind as before (hand-coded diagrams that build with the voice; nothing is drawn yet), fewer of them: 27
+scenes instead of 36. Recurring pictures: the word "Propaganda" that turns dark (part 1) and is taken off the door (part 3)
+and is missing from every door (part 4); the paths into the head (part 2); the control desk and the lamp (part 3, "guide,
+or inform"); the mask, the puppet and the round table (part 4). Each scene still has a Preview card line for
+`video/p1-slides/run-preview.sh`. `video/common/pronounce.json` will need Darius, Behistun, Augustus, Congregatio de
+Propaganda Fide, Bernays, Cantril before a preview is made.
+
+**Not done.** No preview was rendered for the new texts. Part 5 is not written. The graph edges proposed in section 5 below
+were not added; with the new part 1 they would also include a topic for the history of the word. The old listening preview
+of part 1 version 1 (`video/out/propaganda-a-unconscious-en-preview.*`) is now a preview of a rejected text.
+
+---
+
+# Superseded: the design of 2026-12-12
+
+Kept for the record. The ladder, the lengths, the list of pushbacks and the description of the video pages below describe
+the first version, which the author rejected on 2026-12-13. The parts on how pictures are drawn (section 3) and on the
+knowledge graph (section 5) still apply where the section above does not say otherwise.
+
 By claude-fable-5-2 (AI), designer and writer of the series, 2026-12-12. AI draft, not reviewed by a person. For idea
 `osos/I-019` (site/decisions.md) and the project "Explaining propaganda" (site/projects/explaining-propaganda/).
 
