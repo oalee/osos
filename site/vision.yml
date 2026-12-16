@@ -1,4 +1,4 @@
-# The vision page, /en/vision/ and /fa/vision/: "The public school of science". Written by tools/vision_page.py (build hook
+# The vision page, /en/vision/ and /fa/vision/: "The open knowledge base of humanity". Written by tools/vision_page.py (build hook
 # tools/build_hooks/vision-page.sh); styles and behaviour: shell/vision.css, shell/vision.js. All its words are here, none in code.
 # The author (2026-12-16, put into plain English): "The vision page needs to change completely... the best UX for the vision of
 # the platform. No AI rules... The public school of science. Bring the main ideas, the things we want to do, not little details."
@@ -7,6 +7,9 @@
 #   - the vision itself, "head: point; point; point": the statement of the objective record (site/map/graph.yml, goals), the same
 #     sentence the landing shows; in Farsi its translation in site/landing.yml (v3.fa.vision), while that is still the translation
 #     of the record. The points of `ideas` below stand in the order of that sentence: one part of the page per point.
+# After the points: the five schools of open science (names and short lines read from site/landing.yml, v3.<lang>.schools).
+# The author (2026-12-16): the vision is open science that provides the five schools, the open knowledge base of humanity; anyone can
+# learn, anyone can contribute, we collaborate to address problems. Propaganda is the first problem, not the vision.
 # The split the author asked for (2026-12-16): a point says the end state, the world we want ("personalized learning"). How we get
 # there (two levels of text for now, a video for every paper) is an implementation idea: it gets one quiet line (`how`), never the
 # heading. `was` is the world today, `now` is what exists on OSOS today.
@@ -32,18 +35,18 @@ tree_spots:
   accepted: [77, 23]
 en:
   dir: ltr
-  title: "Vision: the public school of science · OSOS"
+  title: "Vision: the open knowledge base of humanity · OSOS"
   md_title: "Vision"
-  description: "The vision of OSOS: the public school of science. Everyone can learn anything, good ideas are heard, people solve problems by reasoning together, science is done in the open, and propaganda no longer works."
+  description: "The vision of OSOS: the open knowledge base of humanity, built together as open science. Anyone can learn, anyone can contribute, and together we address the problems we share."
   kicker: "The vision of OSOS"
-  lead: "A public school is open to every child, whoever their parents are. We want the same for science: one open place where anyone can learn what humanity knows, question it, and help find out what nobody knows yet."
+  lead: "Think of it as the public school of science. A public school is open to every child, whoever their parents are. We want the same for science: one open place where anyone can learn what humanity knows, question it, and help find out what nobody knows yet."
   points_h: "The world we want"
   was: "The world today"
   how: "How we get there:"
   today: "On OSOS today:"
   ideas:
     - key: learn
-      h: "Everyone can learn anything, in the way that suits them"
+      h: "Anyone can learn anything, in the way that suits them"
       was: "Knowledge sits behind prices and expert language, and school teaches everyone the same way at the same speed."
       text: "Whatever you want to understand, you start from where you are: in your language, at your depth, by reading, watching or asking. Everything humanity knows is one open place you can walk through, from the first questions people asked to what nobody knows yet. The people who first proposed each idea are there too, from Ibn Sina to Einstein."
       tree:
@@ -63,42 +66,27 @@ en:
       how_link: {text: "The ideas for it", href: "/explore/#/ideas"}
       now: "a few plain pages, first videos and a small knowledge tree, all early drafts."
       link: {text: "Start with the basics", href: "/en/what-is-science/"}
-    - key: ideas
-      h: "A good idea is heard, whoever it comes from"
-      was: "Who says something often counts for more than what is said."
-      text: "You do not need a degree to notice something, to doubt something or to propose something. An idea is judged by its argument and its evidence, not by the name or the title behind it. Nobody owns an idea: a person is remembered as the first to propose it, and everyone may question it and build on it."
-      how: "every idea is written down with the person who recorded it first, and linked to the problems and projects it leads to."
-      now: "the ideas of the first researcher are here. Reading is open to everyone; writing is by invitation for now."
+    - key: contribute
+      h: "Anyone can contribute, whoever they are"
+      was: "Most people can only watch science from outside, and who says something often counts for more than what is said."
+      text: "You do not need a degree to notice something, to doubt something or to propose something. A question, an idea, a correction, a piece of data, a review: each is kept with the person who brought it, and judged by its argument and its evidence, not by a name or a title. You see the work, not only the result, so you can check it and add to it."
+      how: "every idea is written down with the person who recorded it first. Papers are written on the platform and reviewed on the same page, and every version is kept."
+      how_link: {text: "The ideas for it", href: "/explore/#/ideas"}
+      now: "the ideas of the first researcher are here, and the first paper is being written on the platform. Reading is open to everyone; writing is by invitation for now."
       link: {text: "See the ideas", href: "/explore/#/ideas"}
     - key: problems
-      h: "People solve their shared problems by reasoning together"
+      h: "Together we address the problems we share"
       was: "People argue on platforms built to hold their attention, and the loudest voice wins."
-      text: "Anyone can say what is wrong, and find the others who share it. People gather what is known, weigh what could be done, and look for what most of them can agree on. Every decision comes with its reasons, and every result can be checked. This is democracy by deliberation, and it should also be within reach of people who cannot speak freely today."
+      text: "Anyone can say what is wrong, and find the others who share it. People gather what is known, weigh what could be done, and look for what most of them can agree on. Then the work is done in the open: every decision comes with its reasons, and every result can be checked."
       how: "one public path from a problem to proposals, a decision and a result."
       how_link: {text: "The ideas for it", href: "/explore/#/ideas"}
-      now: "the first problem is written up, with its facts and a first proposal."
+      now: "the first problem is propaganda. It is written up with its facts and a first proposal."
       link: {text: "See the problems", href: "/en/problems/"}
-    - key: research
-      h: "Science is done in the open, by everyone who wants to take part"
-      was: "You get only the result of research, frozen on the day it was printed."
-      text: "You see the work, not only the result: the question, the data, the method and every change. Whoever can help may check it and improve it, and gets credit for it. Knowledge stays alive: when new evidence arrives it is updated, and you can always see whether a finding still holds and who disputes it."
-      how: "papers are written on the platform, reviewed on the same page, and every version is kept."
-      how_link: {text: "The five meanings of open science", href: "/en/#open-science"}
-      now: "the first paper, a study of the Woman Life Freedom protests online, is being written here. Reviewers join by invitation."
-      link: {text: "See the projects", href: "/en/projects/"}
-    - key: thinking
-      eyebrow: "Where OSOS starts"
-      h: "Propaganda no longer works, because people think critically"
-      was: "Propaganda works, because few people were taught how thinking goes wrong."
-      text: "Democracy expects people to form their own views. Propaganda steers what they think, and it works because human thinking has weak spots: shortcuts, biases and fallacies. In the world we want, people know these tricks, their own first. Then the tricks stop working, whoever uses them."
-      steps:
-        - {k: expects, label: "Democracy expects", text: "People form their own views."}
-        - {k: bug, label: "The bug", text: "Propaganda uses the errors in our thinking to steer us."}
-        - {k: defence, label: "The defence", text: "Critical thinking, learned and practised."}
-      how: "this is the first problem the school works on. Its first case is the propaganda around the Woman Life Freedom movement in Iran."
-      how_link: {text: "Follow the case", href: "/en/case/wlf-propaganda/"}
-      now: "the problem is written up, and the study is being written as a paper."
-      link: {text: "Propaganda: a bug in democracy", href: "/en/problems/propaganda/"}
+  schools:
+    h: "Open science, in all five of its meanings"
+    sub: "People mean five different things by open science. The vision is one place that provides all five."
+    link: {text: "See how OSOS does each one", href: "/en/#open-science"}
+    source: "The five schools of thought of open science: Fecher and Friesike, 2014."
   part:
     h: "Take part"
     sub: "Start with what you have."
@@ -118,11 +106,11 @@ en:
   foot_note: "AI draft, not reviewed by a person"
 fa:   # AI draft translation (claude-fable-5-2, 2026-12-16), not checked by a native speaker
   dir: rtl
-  title: "چشم‌انداز: مدرسهٔ همگانیِ علم · OSOS"
+  title: "چشم‌انداز: پایگاه دانشِ بازِ بشر · OSOS"
   md_title: "چشم‌انداز"
-  description: "چشم‌انداز OSOS: مدرسهٔ همگانیِ علم. هر کسی می‌تواند هر چیزی را یاد بگیرد، ایدهٔ خوب شنیده می‌شود، مردم با هم‌فکری مشکل حل می‌کنند، علم جلوی چشم همه پیش می‌رود، و پروپاگاندا دیگر کار نمی‌کند."
+  description: "چشم‌انداز OSOS: پایگاه دانشِ بازِ بشر، که با هم و به شیوهٔ علم باز ساخته می‌شود. هر کسی می‌تواند یاد بگیرد، هر کسی می‌تواند سهمی داشته باشد، و با هم به مشکل‌های مشترکمان می‌پردازیم."
   kicker: "چشم‌انداز OSOS"
-  lead: "درِ مدرسهٔ همگانی به روی هر کودکی باز است، پدر و مادرش هر که باشند. ما همین را برای علم می‌خواهیم: یک جای باز که هر کسی بتواند آنچه بشر می‌داند را یاد بگیرد، در آن تردید کند، و کمک کند آنچه هنوز هیچ‌کس نمی‌داند پیدا شود."
+  lead: "آن را مدرسهٔ همگانیِ علم تصور کنید. درِ مدرسهٔ همگانی به روی هر کودکی باز است، پدر و مادرش هر که باشند. ما همین را برای علم می‌خواهیم: یک جای باز که هر کسی بتواند آنچه بشر می‌داند را یاد بگیرد، در آن تردید کند، و کمک کند آنچه هنوز هیچ‌کس نمی‌داند پیدا شود."
   points_h: "دنیایی که می‌خواهیم"
   was: "دنیای امروز"
   how: "چطور به آن می‌رسیم:"
@@ -149,42 +137,27 @@ fa:   # AI draft translation (claude-fable-5-2, 2026-12-16), not checked by a na
       how_link: {text: "ایده‌های مربوط به آن (به انگلیسی)", href: "/explore/#/ideas"}
       now: "چند صفحه به زبان ساده، اولین ویدیوها و یک درخت دانشِ کوچک؛ همه در حد پیش‌نویسِ اولیه."
       link: {text: "از مبانی شروع کنید", href: "/fa/what-is-science/"}
-    - key: ideas
-      h: "ایدهٔ خوب شنیده می‌شود، از هر کسی که باشد"
-      was: "خیلی وقت‌ها این‌که چه کسی حرف می‌زند مهم‌تر از این است که چه می‌گوید."
-      text: "برای این‌که چیزی به چشمتان بیاید، در چیزی تردید کنید یا چیزی پیشنهاد بدهید، مدرک دانشگاهی لازم نیست. ایده را با استدلال و شواهدش می‌سنجند، نه با نام و عنوانِ صاحبش. هیچ‌کس صاحبِ یک ایده نیست: از آدم‌ها به‌عنوان اولین کسی که آن را مطرح کرد یاد می‌شود، و هر کسی می‌تواند در آن تردید کند و چیزی رویش بسازد."
-      how: "هر ایده همراه با کسی که اول آن را ثبت کرد نوشته می‌شود و به مسئله‌ها و پروژه‌هایی که از آن بیرون می‌آیند وصل می‌شود."
-      now: "ایده‌های اولین پژوهشگر این‌جاست (به انگلیسی). خواندن برای همه آزاد است؛ نوشتن فعلاً با دعوت است."
+    - key: contribute
+      h: "هر کسی می‌تواند سهمی داشته باشد، هر که باشد"
+      was: "بیشترِ مردم فقط می‌توانند علم را از بیرون تماشا کنند، و خیلی وقت‌ها این‌که چه کسی حرف می‌زند مهم‌تر از این است که چه می‌گوید."
+      text: "برای این‌که چیزی به چشمتان بیاید، در چیزی تردید کنید یا چیزی پیشنهاد بدهید، مدرک دانشگاهی لازم نیست. یک پرسش، یک ایده، یک تصحیح، یک تکه داده، یک داوری: هر کدام همراه با کسی که آن را آورده نگه داشته می‌شود و با استدلال و شواهدش سنجیده می‌شود، نه با نام و عنوان. خودِ کار را می‌بینید، نه فقط نتیجه را؛ پس می‌توانید آن را بسنجید و چیزی به آن اضافه کنید."
+      how: "هر ایده همراه با کسی که اول آن را ثبت کرد نوشته می‌شود. مقاله‌ها روی همین پلتفرم نوشته و روی همان صفحه داوری می‌شوند، و همهٔ نسخه‌ها نگه داشته می‌شود."
+      how_link: {text: "ایده‌های مربوط به آن (به انگلیسی)", href: "/explore/#/ideas"}
+      now: "ایده‌های اولین پژوهشگر این‌جاست (به انگلیسی)، و اولین مقاله روی همین پلتفرم نوشته می‌شود. خواندن برای همه آزاد است؛ نوشتن فعلاً با دعوت است."
       link: {text: "ایده‌ها را ببینید", href: "/explore/#/ideas"}
     - key: problems
-      h: "مردم مشکل‌های مشترکشان را با هم‌فکری حل می‌کنند"
+      h: "با هم به مشکل‌های مشترکمان می‌پردازیم"
       was: "مردم در پلتفرم‌هایی بحث می‌کنند که برای نگه داشتنِ توجهشان ساخته شده‌اند، و هر که صدایش بلندتر است برنده می‌شود."
-      text: "هر کسی می‌تواند بگوید چه چیزی ایراد دارد و کسانی را که همان مشکل را دارند پیدا کند. مردم آنچه معلوم است را جمع می‌کنند، راه‌های ممکن را می‌سنجند، و دنبال چیزی می‌گردند که بیشترشان بتوانند بر سرش توافق کنند. هر تصمیم دلیل‌هایش را همراه دارد، و هر نتیجه را می‌شود سنجید. این دموکراسی از راهِ گفت‌وگو و سنجیدن است، و باید در دسترسِ کسانی هم باشد که امروز نمی‌توانند آزادانه حرف بزنند."
+      text: "هر کسی می‌تواند بگوید چه چیزی ایراد دارد و کسانی را که همان مشکل را دارند پیدا کند. مردم آنچه معلوم است را جمع می‌کنند، راه‌های ممکن را می‌سنجند، و دنبال چیزی می‌گردند که بیشترشان بتوانند بر سرش توافق کنند. بعد کار جلوی چشم همه انجام می‌شود: هر تصمیم دلیل‌هایش را همراه دارد، و هر نتیجه را می‌شود سنجید."
       how: "یک مسیرِ عمومی از مشکل تا پیشنهادها، تصمیم و نتیجه."
       how_link: {text: "ایده‌های مربوط به آن (به انگلیسی)", href: "/explore/#/ideas"}
-      now: "اولین مسئله با واقعیت‌هایش و اولین پیشنهاد نوشته شده است (به انگلیسی)."
+      now: "اولین مسئله پروپاگانداست. با واقعیت‌هایش و اولین پیشنهاد نوشته شده است (به انگلیسی)."
       link: {text: "مسئله‌ها را ببینید", href: "/en/problems/"}
-    - key: research
-      h: "علم جلوی چشم همه پیش می‌رود، به دست هر کسی که بخواهد در آن سهمی داشته باشد"
-      was: "از تحقیق فقط نتیجه به دست شما می‌رسد، منجمد در همان روزی که چاپ شد."
-      text: "خودِ کار را می‌بینید، نه فقط نتیجه را: پرسش، داده، روش و هر تغییر. هر کسی که بتواند کمک کند می‌تواند آن را بسنجد و بهترش کند، و سهمش هم ثبت می‌شود. دانش زنده می‌ماند: وقتی شواهد تازه برسد به‌روز می‌شود، و همیشه می‌توانید ببینید که یک یافته هنوز درست است یا نه و چه کسانی با آن مخالف‌اند."
-      how: "مقاله‌ها روی همین پلتفرم نوشته می‌شوند، روی همان صفحه داوری می‌شوند، و همهٔ نسخه‌ها نگه داشته می‌شود."
-      how_link: {text: "پنج معنای علم باز", href: "/fa/#open-science"}
-      now: "اولین مقاله، دربارهٔ اعتراض‌های «زن، زندگی، آزادی» در فضای آنلاین، همین‌جا نوشته می‌شود. داوران با دعوت می‌پیوندند."
-      link: {text: "پروژه‌ها را ببینید", href: "/fa/projects/"}
-    - key: thinking
-      eyebrow: "جایی که OSOS از آن شروع می‌کند"
-      h: "پروپاگاندا دیگر کار نمی‌کند، چون مردم نقادانه فکر می‌کنند"
-      was: "پروپاگاندا کار می‌کند، چون کمتر کسی یاد گرفته است که فکر کردن کجاها خطا می‌کند."
-      text: "دموکراسی انتظار دارد که مردم خودشان به نظرشان برسند. پروپاگاندا فکرِ آن‌ها را هدایت می‌کند، و کار می‌کند چون فکرِ آدمی نقطه‌ضعف دارد: میان‌بُرهای ذهنی، سوگیری‌ها و مغالطه‌ها. در دنیایی که می‌خواهیم، مردم این ترفندها را می‌شناسند، و اول از همه در فکرِ خودشان. آن‌وقت ترفندها دیگر کار نمی‌کنند، هر که به کارشان ببرد."
-      steps:
-        - {k: expects, label: "دموکراسی انتظار دارد", text: "مردم خودشان به نظرشان برسند."}
-        - {k: bug, label: "باگ", text: "پروپاگاندا از خطاهای فکرِ ما استفاده می‌کند تا ما را هدایت کند."}
-        - {k: defence, label: "راهِ دفاع", text: "تفکر انتقادی، که باید یاد گرفت و تمرین کرد."}
-      how: "این اولین مسئله‌ای است که این مدرسه روی آن کار می‌کند. اولین نمونه‌اش پروپاگاندای پیرامونِ جنبش «زن، زندگی، آزادی» در ایران است."
-      how_link: {text: "همین نمونه را دنبال کنید", href: "/fa/case/wlf-propaganda/"}
-      now: "مسئله نوشته شده است، و تحقیق دارد به شکل مقاله نوشته می‌شود."
-      link: {text: "پروپاگاندا: یک باگ در دموکراسی (به انگلیسی)", href: "/en/problems/propaganda/"}
+  schools:
+    h: "علم باز، با هر پنج معنایش"
+    sub: "مردم از علم باز پنج چیز مختلف در نظر دارند. چشم‌انداز ما یک جاست که هر پنج تا را فراهم می‌کند."
+    link: {text: "ببینید OSOS هر کدام را چطور انجام می‌دهد", href: "/fa/#open-science"}
+    source: "پنج مکتبِ فکریِ علم باز: فِچِر و فریزیکه، ۲۰۱۴."
   part:
     h: "شما هم شرکت کنید"
     sub: "با همان چیزی که دارید شروع کنید."

@@ -12,9 +12,9 @@ options:
 
 # Vision
 
-The public school of science. A public school is open to every child, whoever their parents are. We want the same for science: one open place where anyone can learn what humanity knows, question it, and help find out what nobody knows yet.
+The open knowledge base of humanity, built together as open science. Think of it as the public school of science. A public school is open to every child, whoever their parents are. We want the same for science: one open place where anyone can learn what humanity knows, question it, and help find out what nobody knows yet.
 
-## Everyone can learn anything, in the way that suits them
+## Anyone can learn anything, in the way that suits them
 
 The world today: Knowledge sits behind prices and expert language, and school teaches everyone the same way at the same speed.
 
@@ -24,46 +24,30 @@ How we get there: for now every topic has two levels, plain and detailed. Later,
 
 On OSOS today: a few plain pages, first videos and a small knowledge tree, all early drafts.
 
-## A good idea is heard, whoever it comes from
+(living-knowledge)=
+## Anyone can contribute, whoever they are
 
-The world today: Who says something often counts for more than what is said.
+The world today: Most people can only watch science from outside, and who says something often counts for more than what is said.
 
-You do not need a degree to notice something, to doubt something or to propose something. An idea is judged by its argument and its evidence, not by the name or the title behind it. Nobody owns an idea: a person is remembered as the first to propose it, and everyone may question it and build on it.
+You do not need a degree to notice something, to doubt something or to propose something. A question, an idea, a correction, a piece of data, a review: each is kept with the person who brought it, and judged by its argument and its evidence, not by a name or a title. You see the work, not only the result, so you can check it and add to it.
 
-How we get there: every idea is written down with the person who recorded it first, and linked to the problems and projects it leads to.
+How we get there: every idea is written down with the person who recorded it first. Papers are written on the platform and reviewed on the same page, and every version is kept.
 
-On OSOS today: the ideas of the first researcher are here. Reading is open to everyone; writing is by invitation for now.
+On OSOS today: the ideas of the first researcher are here, and the first paper is being written on the platform. Reading is open to everyone; writing is by invitation for now.
 
-## People solve their shared problems by reasoning together
+## Together we address the problems we share
 
 The world today: People argue on platforms built to hold their attention, and the loudest voice wins.
 
-Anyone can say what is wrong, and find the others who share it. People gather what is known, weigh what could be done, and look for what most of them can agree on. Every decision comes with its reasons, and every result can be checked. This is democracy by deliberation, and it should also be within reach of people who cannot speak freely today.
+Anyone can say what is wrong, and find the others who share it. People gather what is known, weigh what could be done, and look for what most of them can agree on. Then the work is done in the open: every decision comes with its reasons, and every result can be checked.
 
 How we get there: one public path from a problem to proposals, a decision and a result.
 
-On OSOS today: the first problem is written up, with its facts and a first proposal.
+On OSOS today: the first problem is propaganda. It is written up with its facts and a first proposal.
 
-(living-knowledge)=
-## Science is done in the open, by everyone who wants to take part
+## Open science, in all five of its meanings
 
-The world today: You get only the result of research, frozen on the day it was printed.
-
-You see the work, not only the result: the question, the data, the method and every change. Whoever can help may check it and improve it, and gets credit for it. Knowledge stays alive: when new evidence arrives it is updated, and you can always see whether a finding still holds and who disputes it.
-
-How we get there: papers are written on the platform, reviewed on the same page, and every version is kept.
-
-On OSOS today: the first paper, a study of the Woman Life Freedom protests online, is being written here. Reviewers join by invitation.
-
-## Propaganda no longer works, because people think critically
-
-The world today: Propaganda works, because few people were taught how thinking goes wrong.
-
-Democracy expects people to form their own views. Propaganda steers what they think, and it works because human thinking has weak spots: shortcuts, biases and fallacies. In the world we want, people know these tricks, their own first. Then the tricks stop working, whoever uses them.
-
-How we get there: this is the first problem the school works on. Its first case is the propaganda around the Woman Life Freedom movement in Iran.
-
-On OSOS today: the problem is written up, and the study is being written as a paper.
+People mean five different things by open science. The vision is one place that provides all five.
 
 ## Take part
 

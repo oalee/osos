@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The vision page, "The public school of science", in English and Farsi: /en/vision/ and /fa/vision/.
+"""The vision page, "The open knowledge base of humanity", in English and Farsi: /en/vision/ and /fa/vision/.
 
 Usage:
   vision_page.py DIST      write DIST/<lang>/vision/index.html for every language of site/vision.yml whose folder exists in DIST,
@@ -9,7 +9,8 @@ Usage:
 
 The page in one screen: the name of the vision and its points, each the end state we want (the same sentence the landing shows).
 Then one part per point: the world today, the world we want, a picture where it helps, and two quiet lines: how we get there
-(implementation ideas, one line) and what exists on OSOS today. Last: how a person takes part.
+(implementation ideas, one line) and what exists on OSOS today. Then open science in its five meanings (the five schools of the
+landing), and how a person takes part.
 
 All words come from site/vision.yml, except the vision itself: the objective record of site/map/graph.yml (its Farsi from
 site/landing.yml while that is still its translation). The MyST page of the base build is replaced by this one. AI draft, not reviewed by a person."""
@@ -82,17 +83,22 @@ def tree(tr, spots):
         E(tr["label"]), E(tr["top"]), lines, btn, E(tr["root"]), E(tr["hint"]), li, E(tr["legend"]))
 
 
-def steps(st):
-    """the bug and its defence, as three boxes in a row"""
-    return '<ol class="vz-steps">%s</ol>' % "".join('<li class="vz-s-%s"><b>%s</b><span>%s</span></li>' % (E(x["k"]), E(x["label"]), E(x["text"])) for x in st)
+def schools(t, lang):
+    """open science in its five meanings: the five schools of the landing (their plain names and short lines are read from
+    site/landing.yml, never typed here), as one row; one link to where each is shown in full"""
+    sc = t["schools"]
+    S = (((load("site/landing.yml").get("v3") or {}).get(lang) or {}).get("schools") or [])[1:]   # the first entry is the middle, not a school
+    li = "".join("<li><b>%s</b><span>%s</span></li>" % (E(x["name"]), E(x["sub"])) for x in S)
+    return ('<section class="vz-schools" id="open-science" aria-labelledby="h-schools"><h2 id="h-schools">%s</h2><p class="vz-sub">%s</p><ol>%s</ol>'
+            '<p class="vz-slink"><a href="%s">%s</a> <span>%s</span></p></section>') % (E(sc["h"]), E(sc["sub"]), li, E(sc["link"]["href"]), E(sc["link"]["text"]), E(sc["source"]))
 
 
 def idea(n, i, t, spots):
     """one point of the vision: the world today, the world we want, a picture where it helps, then two quiet lines:
     how we get there (implementation ideas, one line) and what exists today"""
-    fig = tree(i["tree"], spots) if i.get("tree") else steps(i["steps"]) if i.get("steps") else ""
+    fig = tree(i["tree"], spots) if i.get("tree") else ""
     hl = ' <a href="%s">%s</a>' % (E(i["how_link"]["href"]), E(i["how_link"]["text"])) if i.get("how_link") else ""
-    anchor = '<span id="living-knowledge"></span>' if i["key"] == "research" else ""   # older pages link to #living-knowledge
+    anchor = '<span id="living-knowledge"></span>' if i["key"] == "contribute" else ""   # older pages link to #living-knowledge
     eye = '<p class="vz-eyebrow">%s</p>' % E(i["eyebrow"]) if i.get("eyebrow") else ""
     return ('<section class="vz-idea vz-k-%s" id="%s" aria-labelledby="h-%s">%s<div class="vz-was"><span class="vz-num" aria-hidden="true">%s</span>'
             '<p><span class="vz-lbl">%s</span>%s</p></div><div class="vz-want">%s<h2 id="h-%s">%s</h2><p class="vz-text">%s</p>%s'
@@ -115,7 +121,7 @@ def page(cfg, lang):
     more = "".join('<li><a href="%s">%s</a></li>' % (E(l["href"]), E(l["text"])) for l in t["more"]["links"])
     body = ('<section class="vz-hero"><div class="vz-htext"><p class="vz-kicker">%s</p><h1%s>%s</h1><p class="vz-lead">%s</p></div>%s</section>' % (
         E(t["kicker"]), "" if own else ' lang="en" dir="ltr"', E(head), E(t["lead"]), points(t, pts, own))
-        + "".join(idea(n, i, t, cfg["tree_spots"]) for n, i in enumerate(t["ideas"], 1)) + part(t["part"])
+        + "".join(idea(n, i, t, cfg["tree_spots"]) for n, i in enumerate(t["ideas"], 1)) + schools(t, lang) + part(t["part"])
         + '<section class="vz-quiet" aria-labelledby="h-more"><h2 id="h-more">%s</h2><ul>%s</ul></section>' % (E(t["more"]["h"]), more))
     return PAGE % dict(lang=lang, dir=t["dir"], title=E(t["title"]), desc=E(t["description"]), others=others, body=body, foot=E(t["foot_note"]),
                        prov=E("AI draft (%s, %s), not reviewed by a person.%s" % (cfg["provenance"]["model"], cfg["provenance"]["date"],
@@ -176,10 +182,10 @@ def blocks(cfg, lang):
     t = cfg[lang]; head, pts, own = vision(lang)
     out = [("#", t["md_title"]), ("p", "%s. %s" % (head, t["lead"]))]
     for i in t["ideas"]:
-        if i["key"] == "research":
+        if i["key"] == "contribute":
             out.append(("label", "(living-knowledge)="))
         out += [("##", i["h"]), ("p", "%s: %s" % (t["was"], i["was"])), ("p", i["text"]), ("p", "%s %s" % (t["how"], i["how"])), ("p", "%s %s" % (t["today"], i["now"]))]
-    out.append(("##", t["part"]["h"]))
+    out += [("##", t["schools"]["h"]), ("p", t["schools"]["sub"]), ("##", t["part"]["h"])]
     out += [("p", "%s: %s" % (x["have"], x["text"])) for x in t["part"]["items"]]
     return out
 
