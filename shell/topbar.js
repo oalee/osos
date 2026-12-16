@@ -37,9 +37,14 @@
     ['Problems and questions', 'What is open and unsolved. Asking opens soon.', '/en/problems/'],
     ['Code and history', 'Every file and every change, in Git', '/git/osos/osos'],
     ['Costs', 'What this has cost so far', '/en/finances/'],
+    ['The platform itself', 'Why OSOS exists, its principles and what is built', '/explore/#/osos'],
+    ['Videos', 'Short videos and the text they are made from', '/en/video/'],
+    ['Decisions', 'What was asked, decided and tried', '/en/decisions/'],
+    ['Versions', 'Every stored version of every main page', '/versions/'],
+    ['Dashboard', 'What waits for the steward (read only)', '/en/dashboard/'],
     ['For programs', 'Text index and MCP for AI tools', '/llms.txt']
   ];
-  var FAPARTS = { 'Basics': 'مبانی', 'Wiki': 'ویکی', 'Cases and videos': 'پرونده‌ها و ویدیوها', 'Projects': 'پروژه‌ها', 'Write together': 'نوشتن با هم', 'Problems and questions': 'مسئله‌ها و پرسش‌ها', 'Code and history': 'کد و تاریخچه', 'Costs': 'هزینه‌ها', 'For programs': 'برای برنامه‌ها' };
+  var FAPARTS = { 'Basics': 'مبانی', 'Wiki': 'ویکی', 'Cases and videos': 'پرونده‌ها و ویدیوها', 'Projects': 'پروژه‌ها', 'Write together': 'نوشتن با هم', 'Problems and questions': 'مسئله‌ها و پرسش‌ها', 'Code and history': 'کد و تاریخچه', 'Costs': 'هزینه‌ها', 'For programs': 'برای برنامه‌ها', 'The platform itself': 'خود پلتفرم', 'Videos': 'ویدیوها', 'Decisions': 'تصمیم‌ها', 'Versions': 'نسخه‌ها', 'Dashboard': 'داشبورد' };
   function W(k, d) { return ROOT === '/fa' ? FAW[k] : d; }
 
   /* ---------- the bar ---------- */
