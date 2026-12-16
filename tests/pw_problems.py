@@ -1,5 +1,5 @@
 """Browser check of the problems pages at 375 and 1366 (docs/DESIGN-2026-12-16-PROBLEMS.md, P5). Needs the preview up.
-Run: sg docker -c "docker run --rm --network host --user 1000:1000 -e HOME=/tmp -v $PWD/tests:/t -v $PWD/dev/shots/2026-12-16/problems2:/out osos-pw python3 /t/pw_problems.py"
+Run: sg docker -c "docker run --rm --network host --user 1000:1000 -e HOME=/tmp -v $PWD/tests:/t -v $PWD/dev/shots/2026-12-16/problems3:/out osos-pw python3 /t/pw_problems.py"
 Checks per page and width: status 200, no sideways scroll, five station ids, every rail link lands on its station, with /say blocked
 no writing button, no 'opens soon' text; with dir=rtl set by hand the page does not overflow.
 Slice 2: en and fa; the position cards (one shown, answer saved on the device and kept after a reload, nothing sent, answers cleared);
@@ -34,6 +34,14 @@ with sync_playwright() as p:
             if pg.evaluate("document.documentElement.dir") != ("rtl" if lang == "fa" else ""): fault(tag + " wrong dir")
             txt = pg.inner_text("body").lower()
             if "opens soon" in txt: fault(tag + " says 'opens soon'")
+            if lang == "en" and (" views" in txt.replace("your views", "") and "positions" not in txt): fault(tag + " counts 'views'")
+            if pg.locator('script[src*="osos-doors"]').count(): fault(tag + " has the project strip")
+            for leak in ("put into plain english", "no opinion map", "needs: your view"):
+                if leak in txt: fault(tag + " leaked note: " + leak)
+            if u != PAGES[0] and pg.locator(".outs, .cbar").count() and not pg.locator(".cb-fund").count(): fault(tag + " cost bar without funded part")
+            if u == PAGES[0]:
+                marks = pg.evaluate("[...document.querySelectorAll('.pl-lead .pmk')].map(l=>l.dataset.s)")
+                if len(set(marks)) < 2: fault(tag + " list marks carry no information: %r" % marks)
             btns = pg.evaluate("[...document.querySelectorAll('main button')].filter(b=>!b.closest('#posbox')).map(b=>b.textContent.trim())")
             if btns: fault(tag + " dead controls: %r" % btns)
             if u != PAGES[0]:
