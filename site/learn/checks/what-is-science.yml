@@ -1,0 +1,36 @@
+# Check yourself, step 1 of How science works. Each question tests one paragraph (`anchor` is the id of its heading on the page); the answer shows at once with the reason.
+# Answers stay in the reader's browser and are never sent. AI draft (claude-sonnet-5-5), not reviewed by a person; the Farsi is an AI draft no native speaker has checked.
+page: what-is-science
+questions:
+  - anchor: a-claim-needs-evidence
+    q: {en: "Your neighbour says basil grows better if watered in the morning. What makes the claim believable?", fa: "همسایه‌تان می‌گوید ریحان اگر صبح آبیاری شود بهتر رشد می‌کند. چه چیزی این ادعا را باورپذیر می‌کند؟"}
+    options:
+      - {en: "That the neighbour has a big garden", fa: "اینکه همسایه باغ بزرگی دارد"}
+      - {en: "Evidence you can look at, such as a test with plants watered at two times", fa: "شواهدی که بتوان دید، مثل آزمایشی با گیاهانی که در دو زمان آبیاری شده‌اند"}
+      - {en: "That many people repeat it", fa: "اینکه افراد زیادی آن را تکرار می‌کنند"}
+    answer: 1
+    reason: {en: "A claim is not true because someone says it. It is believed to the degree that the evidence supports it.", fa: "یک ادعا فقط به این دلیل که کسی می‌گوید درست نیست. به اندازه‌ای باورپذیر است که شواهد از آن پشتیبانی کنند."}
+  - anchor: doubt-is-useful
+    q: {en: "Your three morning plants grew taller. Is the claim proven?", fa: "سه گیاهی که صبح آبیاری شدند بلندتر شدند. آیا ادعا ثابت شده است؟"}
+    options:
+      - {en: "Yes, the result is clear", fa: "بله، نتیجه روشن است"}
+      - {en: "Not yet: something else, such as sun or seeds, could explain it", fa: "هنوز نه: چیز دیگری مثل نور خورشید یا بذر می‌تواند آن را توضیح دهد"}
+      - {en: "No, one test can never show anything", fa: "نه، یک آزمایش هرگز چیزی را نشان نمی‌دهد"}
+    answer: 1
+    reason: {en: "Doubt means asking what else could explain the result. It is how mistakes get found.", fa: "شک یعنی پرسیدن اینکه چه چیز دیگری می‌تواند نتیجه را توضیح دهد. با همین کار اشتباه‌ها پیدا می‌شوند."}
+  - anchor: others-check-your-work
+    q: {en: "What is peer review?", fa: "داوری همتا چیست؟"}
+    options:
+      - {en: "Experts in the same field read a study and look for weak spots before it is published", fa: "متخصصان همان حوزه پیش از انتشار، پژوهش را می‌خوانند و دنبال نقطه‌ضعف‌ها می‌گردند"}
+      - {en: "The journal's owners decide whether they like the result", fa: "صاحبان مجله تصمیم می‌گیرند نتیجه را می‌پسندند یا نه"}
+      - {en: "A guarantee that the study is correct", fa: "تضمینی که پژوهش درست است"}
+    answer: 0
+    reason: {en: "Peer review is useful but not perfect. Reviewers can miss things, which is why checking continues after publication.", fa: "داوری همتا مفید است اما بی‌نقص نیست. داوران ممکن است چیزی را نبینند، برای همین بررسی پس از انتشار هم ادامه می‌یابد."}
+  - anchor: correction-is-a-strength
+    q: {en: "A researcher changes a claim after new evidence. What does that show?", fa: "پژوهشگری پس از شواهد تازه ادعای خود را تغییر می‌دهد. این چه چیزی را نشان می‌دهد؟"}
+    options:
+      - {en: "That science failed", fa: "اینکه علم شکست خورده"}
+      - {en: "That science is working: it gives the best answer for today and changes with the evidence", fa: "اینکه علم کار می‌کند: بهترین پاسخ امروز را می‌دهد و با شواهد تغییر می‌کند"}
+      - {en: "That nothing in science can be trusted", fa: "اینکه به هیچ چیز در علم نمی‌شود اعتماد کرد"}
+    answer: 1
+    reason: {en: "Science does not promise final truth. The ulcer example shows advice changing when the evidence piled up.", fa: "علم حقیقت نهایی را وعده نمی‌دهد. مثال زخم معده نشان می‌دهد با انباشته شدن شواهد توصیه‌ها عوض شد."}

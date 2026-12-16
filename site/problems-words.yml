@@ -1,10 +1,13 @@
 # Words of the problems pages (/en/problems/, /en/problems/<id>/): read by tools/problems.py (page) and handed to shell/problem.js.
 # AI draft, not reviewed by a person. Plain words first. A key with one/other is a plural: {n} is the number.
-# The design is docs/DESIGN-2026-12-16-PROBLEMS.md. Farsi comes in slice 2 (P8): add an `fa:` block with the same keys.
+# The design is docs/DESIGN-2026-12-16-PROBLEMS.md. The `fa:` block at the end is an AI draft translation (P8), to be read by a Farsi reader
+# before it is relied on; a Farsi key that is missing shows the English.
 en:
   site: OSOS
   ai_note: "AI draft ({who}), not reviewed by a person."
   crumb_problems: Problems
+  not_translated: "(not translated yet)"
+  outcomes: {Adopt: Adopt, Partly adopt: Partly adopt, Set aside: Set aside, Reject: Reject}
   list:
     title: Problems
     desc: "We work on a problem in the open: what is known, what people think, what is proposed, what came of it."
@@ -43,6 +46,8 @@ en:
     studies: {one: "{n} study", other: "{n} studies"}
     children: {one: "{n} narrower problem", other: "{n} narrower problems"}
     no_answer: no answer yet
+    round_invited: "{n} of {m} invited researchers answered"
+    round_open: "{n} people answered"
   s1:
     raised_by: Raised by
     part_of: "Part of"
@@ -67,7 +72,20 @@ en:
       - "Positions written from the sources"
       - "Invited researchers answer"
       - "Open to everyone"
-    now: "Nobody has answered yet. Positions with reasons for and against are written next; they are from the sources, not from people."
+    label_positions: "Positions from the sources. Not what people think. Nobody has answered yet. What you tap stays on this device and is never sent."
+    now_none: "No positions are written for this problem yet. Nobody has answered."
+    label_invited: "{n} invited researchers answered, chosen by the author. Not a sample of anyone. Copied by {who} on {date}. Your own taps stay on this device."
+    label_open: "People who chose to answer ({n}). Counts can be inflated (Q-018). Copied by {who} on {date}. Your own taps stay on this device."
+    n_of: "Position {n} of {m}"
+    from: From
+    by: "by {name}"
+    r_for: For
+    r_against: Against
+    r_depends: It depends
+    who_invited: "invited researchers"
+    who_open: "people"
+    bar_line: "{agree} of {n} {who} agree, {disagree} disagree, {unsure} not sure"
+    letter: "Six positions on this problem are written from sources, with reasons for and against. Please read them and tell us where they are wrong: {url}"
     closed: "Views from readers are not open yet."
     why: "What opens it"
     why_url: "/en/decisions/#d-038"
@@ -78,7 +96,11 @@ en:
     cost: Cost
     needs: Needs
     funded: Funded
-    funded_none: "{eur} of the cost. Giving is not open yet."
+    funded_none: "{eur} so far. Giving is not open yet."
+    funded_some: "{eur} so far."
+    bar_label: "Estimated cost from {lo} to {hi}. Funded: {fu}."
+    answers: Answers
+    position_n: "position {n}"
     state_proposal: "Proposed, not started"
     read: Read the proposal
     costs: What it would cost
@@ -93,6 +115,12 @@ en:
     work_h: At work on this
     work_none: "No project works on this yet."
     answer_h: The answer
+    delivered: Delivered
+    delivered_none: "Nothing delivered yet: this project has no deliverables written down."
+    delivered_some: "{n} deliverables, {k} read and approved by a person."
+    video: Video series
+    owner_role: "The maintainer of OSOS"
+    not_set: "not set yet"
     answer_none: "Not given yet. The owner answers with one of four words, with reasons:"
     owner: Owner
     owner_unconfirmed: "(not confirmed by the author yet)"
@@ -130,3 +158,168 @@ en:
     build_label: "How would you like to build on this?"
     build_ph: "What can you do, check or add? You do not need to be an expert."
     say_h: "Say something about this project"
+    pos_agree: Agree
+    pos_disagree: Disagree
+    pos_unsure: Not sure
+    pos_show: Show reasons
+    pos_hide: Hide reasons
+    pos_back: Back
+    pos_next: Next position
+    pos_group: "Your answer to this position (kept on this device)"
+    you_h: Where you stand
+    you_local: "Only on this device. Nothing is sent. Not what people think."
+    you_none: "You have not answered any position yet."
+    you_sum: "You answered {k} of {n}: agree {a} · disagree {d} · not sure {u}."
+    you_rest: "You disagreed with position {n}, which a proposal rests on:"
+    you_clear: Clear my answers
+    you_cleared: "Your answers were removed from this device."
+
+fa:
+  # AI draft translation, not reviewed by a Farsi reader. Names of works and of projects stay in English.
+  site: OSOS
+  ai_note: "پیش‌نویس هوش مصنوعی ({who})؛ هنوز کسی آن را بررسی نکرده است."
+  crumb_problems: مسئله‌ها
+  not_translated: "(هنوز ترجمه نشده)"
+  outcomes: {Adopt: "پذیرفتن", Partly adopt: "پذیرفتن بخشی", Set aside: "کنار گذاشتن", Reject: "رد کردن"}
+  list:
+    title: مسئله‌ها
+    desc: "ما روی یک مسئله آشکارا کار می‌کنیم: چه چیزی دانسته است، مردم چه فکر می‌کنند، چه پیشنهاد شده و چه نتیجه‌ای داشته است."
+    lead: "ما روی یک مسئله آشکارا کار می‌کنیم: چه چیزی دانسته است، مردم چه فکر می‌کنند، چه پیشنهاد شده و چه نتیجه‌ای داشته است."
+    first: نخستین مسئله
+    inside: "یک مسئله در دل آن"
+    follow: "مسیر را دنبال کنید"
+    case_study: "مطالعهٔ موردی"
+    read_study: "خواندن مطالعه"
+    raise_closed: "طرح مسئلهٔ تازه هنوز باز نیست."
+    raise_why: "چرا، و چه چیزی آن را باز می‌کند"
+    raised_by_readers: "مطرح‌شده توسط خوانندگان، هنوز بدون مسئول"
+    raised_note: "این‌ها خوانده و تأیید شده‌اند. فقط وقتی مسئله می‌شوند که یک مسئول آن را بپذیرد."
+    simulated: شبیه‌سازی‌شده
+  stations:
+    problem: {name: مسئله, short: مسئله, id: problem}
+    known: {name: "آنچه می‌دانیم", short: "دانسته", id: known}
+    views: {name: دیدگاه‌ها, short: دیدگاه, id: views}
+    proposals: {name: پیشنهادها, short: پیشنهاد, id: proposals}
+    results: {name: نتیجه‌ها, short: نتیجه, id: results}
+  rail_label: "مسیر این مسئله"
+  mark: {full: کامل, part: "تا حدی پر", empty: خالی}
+  next: "بعدی: {name}"
+  counts:
+    facts: {one: "{n} واقعیت", other: "{n} واقعیت"}
+    unknown: {one: "{n} پرسش باز", other: "{n} پرسش باز"}
+    views_none: "هنوز دیدگاهی نیست"
+    views_some: {one: "{n} موضع", other: "{n} موضع"}
+    proposals: {one: "{n} پیشنهاد", other: "{n} پیشنهاد"}
+    notfunded: "بدون بودجه"
+    studies: {one: "{n} مطالعه", other: "{n} مطالعه"}
+    children: {one: "{n} مسئلهٔ محدودتر", other: "{n} مسئلهٔ محدودتر"}
+    no_answer: "هنوز پاسخی نیست"
+    round_invited: "{n} از {m} پژوهشگر دعوت‌شده پاسخ دادند"
+    round_open: "{n} نفر پاسخ دادند"
+  s1:
+    raised_by: "مطرح‌کننده"
+    part_of: "بخشی از"
+    study: "مطالعه‌ای که این مسئله از آن آمد"
+    wider: "مسئلهٔ گسترده‌تر روی نقشه"
+    inside_h: "مسئله‌های محدودتر در دل این مسئله"
+    inside_note: "یک مسئلهٔ گسترده یکجا پاسخ داده نمی‌شود. هر مسئلهٔ محدودتر در زیر می‌تواند پاسخ بگیرد."
+  s2:
+    lead: "هر واقعیت منبع خودش را دارد. تا وقتی روی کارت نوشته نشده، کسی منبع‌ها را بررسی نکرده است."
+    checked_yes: "منبع را یک نفر خوانده است: بله"
+    checked_no: "منبع را یک نفر خوانده است: هنوز نه"
+    more: "جزئیات بیشتر"
+    unknown_h: "آنچه هنوز نمی‌دانیم"
+    unknown_none: "هنوز پرسش بازی نوشته نشده است."
+    source: منبع
+  s3:
+    state_h: "وضعیت این دور"
+    steps:
+      - "موضع‌هایی که از روی منبع‌ها نوشته شده"
+      - "پژوهشگران دعوت‌شده پاسخ می‌دهند"
+      - "باز برای همه"
+    label_positions: "موضع‌ها از روی منبع‌ها نوشته شده‌اند. نظر مردم نیستند. هنوز کسی پاسخ نداده است. آنچه شما می‌زنید فقط روی همین دستگاه می‌ماند و هرگز فرستاده نمی‌شود."
+    now_none: "هنوز موضعی برای این مسئله نوشته نشده و کسی پاسخ نداده است."
+    label_invited: "{n} پژوهشگر دعوت‌شده پاسخ دادند؛ انتخاب نویسنده. نمونه‌ای از هیچ‌کس نیستند. نسخه‌برداری: {who}، {date}. انتخاب‌های خود شما روی همین دستگاه می‌ماند."
+    label_open: "کسانی که خودشان خواستند پاسخ دهند ({n} نفر). شمارش‌ها می‌توانند باد کرده باشند (Q-018). نسخه‌برداری: {who}، {date}. انتخاب‌های خود شما روی همین دستگاه می‌ماند."
+    n_of: "موضع {n} از {m}"
+    from: از
+    by: "از {name}"
+    r_for: له
+    r_against: علیه
+    r_depends: بستگی دارد
+    who_invited: "پژوهشگر دعوت‌شده"
+    who_open: نفر
+    bar_line: "{agree} از {n} {who} موافق، {disagree} مخالف، {unsure} مطمئن نیستند"
+    letter: "شش موضع دربارهٔ این مسئله از روی منبع‌ها نوشته شده، با دلیل له و علیه. لطفاً بخوانید و بگویید کجا اشتباه است: {url}"
+    closed: "دیدگاه خوانندگان هنوز باز نیست."
+    why: "چه چیزی آن را باز می‌کند"
+    ainote: "تا وقتی آدم‌های واقعی پاسخ نداده‌اند نقشهٔ نظر کشیده نمی‌شود: نقشهٔ خالی همان چیزی است که مطالعه دربارهٔ آن هشدار می‌دهد."
+  s4:
+    lead: "چه چیزی پیشنهاد شده، چه هزینه‌ای دارد و به چه نیاز دارد."
+    cost: هزینه
+    needs: نیاز
+    funded: تأمین‌شده
+    funded_none: "{eur} تا اکنون. دادن بودجه هنوز باز نیست."
+    funded_some: "{eur} تا اکنون."
+    bar_label: "هزینهٔ برآوردی از {lo} تا {hi}. تأمین‌شده: {fu}."
+    answers: "پاسخ به"
+    position_n: "موضع {n}"
+    state_proposal: "پیشنهاد شده، شروع نشده"
+    read: "خواندن پیشنهاد"
+    costs: "هزینه چقدر می‌شود"
+    write_closed: "نوشتن پیشنهاد هنوز باز نیست."
+    write_link: "نُه پرسش"
+    none: "هنوز چیزی پیشنهاد نشده است."
+    note: "وضعیت و هزینه از نقشهٔ ایده‌های پروژه می‌آید. هزینه‌ها برآورد هستند."
+  s5:
+    work_h: "کسانی که روی این کار می‌کنند"
+    work_none: "هنوز پروژه‌ای روی این کار نمی‌کند."
+    delivered: "تحویل‌شده"
+    delivered_none: "هنوز چیزی تحویل نشده: این پروژه تحویلی نوشته‌شده ندارد."
+    delivered_some: "{n} تحویلی، {k} مورد را یک نفر خوانده و تأیید کرده است."
+    video: "مجموعهٔ ویدیو"
+    answer_h: پاسخ
+    answer_none: "هنوز داده نشده. مسئول با یکی از چهار کلمه و با دلیل پاسخ می‌دهد:"
+    owner: مسئول
+    owner_role: "نگهدارندهٔ OSOS"
+    owner_unconfirmed: "(نویسنده هنوز تأیید نکرده است)"
+    date: "تاریخ پاسخ"
+    not_set: "هنوز تعیین نشده"
+    parent_note: "این یک مسئلهٔ گسترده است. از راه مسئله‌های محدودتر در دل آن پاسخ می‌گیرد، نه یکجا."
+    taiwan: "نخست مسئول و تاریخ: قاعده‌ای که vTaiwan به کار برد"
+  foot:
+    nav: "همهٔ بخش‌های سایت"
+    projects: پروژه‌ها
+    problems: مسئله‌ها
+    costs: هزینه‌ها
+    about: "دربارهٔ OSOS"
+    code: کد
+    note: "پیش‌نویس‌های هوش مصنوعی، بررسی‌نشده"
+    noscript: "خواندن بدون جاوااسکریپت کار می‌کند. فرستادن پیام به آن نیاز دارد."
+  privacy: "اینجا نام، ایمیل یا شمارهٔ تلفن شما را نمی‌خواهیم."
+  js:
+    metoo: "من هم"
+    metoo_done: "گفتید من هم"
+    metoo_help: "کسانی که این مسئله را دارند."
+    metoo_received: "دریافت شد."
+    addview: "دیدگاه خود را بیفزایید"
+    buildon: "بر پایهٔ این بسازید"
+    send: بفرستید
+    sending_failed: "فرستاده نشد. لطفاً دوباره تلاش کنید."
+    title_short: "لطفاً یک عنوان کوتاه بنویسید."
+    text_short: "لطفاً چند کلمه بنویسید."
+    pos_agree: موافقم
+    pos_disagree: مخالفم
+    pos_unsure: "مطمئن نیستم"
+    pos_show: "نمایش دلیل‌ها"
+    pos_hide: "پنهان کردن دلیل‌ها"
+    pos_back: قبلی
+    pos_next: "موضع بعدی"
+    pos_group: "پاسخ شما به این موضع (روی همین دستگاه می‌ماند)"
+    you_h: "شما کجا ایستاده‌اید"
+    you_local: "فقط روی همین دستگاه. چیزی فرستاده نمی‌شود. نظر مردم نیست."
+    you_none: "هنوز به هیچ موضعی پاسخ نداده‌اید."
+    you_sum: "به {k} از {n} پاسخ دادید: موافق {a} · مخالف {d} · مطمئن نیستم {u}."
+    you_rest: "با موضع {n} مخالف بودید که یک پیشنهاد بر آن تکیه دارد:"
+    you_clear: "پاک کردن پاسخ‌های من"
+    you_cleared: "پاسخ‌های شما از این دستگاه پاک شد."

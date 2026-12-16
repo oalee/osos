@@ -1909,6 +1909,30 @@
    "url": "https://ososcience.duckdns.org/en/records/osos/I-057/"
   },
   {
+   "id": "osos/I-058",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Use good educational videos that already exist, topic by topic, instead of making every video ourselves",
+   "anchor": "i-058",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-058/"
+  },
+  {
+   "id": "osos/I-059",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Every paper comes with a video and other artefacts, so each reader finds the form that suits them",
+   "anchor": "i-059",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-059/"
+  },
+  {
    "id": "wlf-propaganda/P-001",
    "type": "record",
    "kind": "problem",
@@ -4756,11 +4780,11 @@
    "scope": null,
    "audience": "general",
    "status": "not-measured",
-   "title": "Accessible knowledge",
-   "summary": "The collaborative open scientific knowledge base of humanity: a place where anyone can learn about anything, whatever they already know; bring ideas and discuss them; solve problems together, by deliberation and proposals; and do research together, in the open.",
+   "title": "The public school of science",
+   "summary": "The public school of science: everyone can learn anything, in the way and at the depth that suits them; a good idea is heard, whoever it comes from; people solve their shared problems by reasoning together; science is done in the open, by everyone who wants to take part; and propaganda no longer works, because people think critically.",
    "hypothesis": null,
    "measure": "People understand: the D-001 comprehension tasks (docs/UX.md section 6.1); not measured yet",
-   "note": "The statement follows the author's own description of the vision (2026-12-12), put into plain English by an AI; the author is to confirm or rewrite it.",
+   "note": "Rewritten on 2026-12-16 after the author said the points were implementation ideas, not vision: each point now says the end state, the world we want, not what the platform does (the author's example: personalized learning is the vision; two levels of text and a video for every paper are implementation ideas). 'The public school of science' is the author's phrase; the wording of the points is an AI draft for the author to confirm or rewrite.",
    "label": null,
    "evidence": null,
    "level": 1,
@@ -9130,6 +9154,28 @@
    "by": "ai"
   },
   {
+   "from": "osos/I-058",
+   "type": "relates-to",
+   "to": "osos/I-053"
+  },
+  {
+   "from": "osos/I-058",
+   "type": "serves",
+   "to": "way/w-2",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-059",
+   "type": "relates-to",
+   "to": "osos/I-049"
+  },
+  {
+   "from": "osos/I-059",
+   "type": "serves",
+   "to": "way/w-2",
+   "by": "ai"
+  },
+  {
    "from": "osos/D-042",
    "type": "relates-to",
    "to": "collaborative-editor"
@@ -11887,7 +11933,7 @@
     "osos/I-010",
     "osos/I-017"
    ],
-   "total": 122
+   "total": 124
   },
   {
    "key": "questions",
@@ -11957,8 +12003,8 @@
     "osos/I-010",
     "osos/I-017",
     "osos/I-045",
-    "osos/I-032",
     "osos/I-049",
+    "osos/I-032",
     "osos/I-051",
     "osos/I-004",
     "osos/I-005",
@@ -11977,7 +12023,7 @@
     "osos/I-019",
     "osos/I-022"
    ],
-   "total": 107
+   "total": 109
   },
   {
    "key": "decisions",
@@ -12053,9 +12099,9 @@
     "osos/I-010",
     "osos/I-017",
     "osos/I-045",
-    "osos/Q-002"
+    "osos/I-049"
    ],
-   "total": 138
+   "total": 140
   },
   {
    "key": "project-wlf-propaganda",

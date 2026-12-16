@@ -1,0 +1,123 @@
+/* Education (docs/DESIGN-2026-12-16-PLATFORMS.md section 4). Plain JS. The data and every word come from window.OSOS_LEARN, written by tools/learn_pages.py
+   from site/learn/. Ticks and answers stay in localStorage on this device and are never sent. AI draft, not reviewed by a person. */
+(function () {
+  'use strict';
+  var D = window.OSOS_LEARN; if (!D) return;
+  var W = D.words || {}, KEY = 'osos.learn.done';
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in (attrs || {})) { if (k === 'text') e.textContent = attrs[k]; else if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function fmt(s, o) { for (var k in o) s = s.replace('{' + k + '}', o[k]); return s; }
+  function done() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function tick(key) { var d = done(); if (d.indexOf(key) < 0) { d.push(key); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} } }
+  var q = new URLSearchParams(location.search);
+
+  /* the path page: a tick on the steps done on this device */
+  if (D.mode === 'path') {
+    var dn = done();
+    Array.prototype.forEach.call(document.querySelectorAll('.ladder li'), function (li) { if (dn.indexOf(li.getAttribute('data-key')) >= 0) { li.classList.add('ldone'); li.querySelector('.ltick').hidden = false; } });
+    return;
+  }
+
+  /* the Education page: the box searches lesson pages only and says where a hit sits in its path */
+  if (D.mode === 'home') {
+    var box = document.getElementById('lq'), hits = document.getElementById('lhits'), body = document.getElementById('lbody');
+    box.addEventListener('input', function () {
+      var t = box.value.trim().toLowerCase(); hits.textContent = '';
+      if (!t) { hits.hidden = true; body.hidden = false; return; }
+      body.hidden = true; hits.hidden = false;
+      var seen = {}, found = D.steps.filter(function (s) { return s.title.toLowerCase().indexOf(t) >= 0; });
+      found.forEach(function (s) {
+        var b = s.n - 1, tpl = b === 0 ? W.in_path_0 : b === 1 ? W.in_path_1 : W.in_path;
+        hits.appendChild(el('li', {}, [el('a', { href: s.url + '?path=' + s.path, text: s.title }), el('span', { 'class': 'lmeta', text: ' ' + fmt(tpl, { n: s.n, path: s.pathTitle, b: b }) })]));
+      });
+      if (!found.length) hits.appendChild(el('li', { 'class': 'lnone', text: W.no_hit }));
+    });
+    return;
+  }
+
+  /* a step page */
+  var main = document.querySelector('main'); if (!main) return;
+  var article = main.querySelector('article') || main;
+  var pid = q.get('path'), path = null, idx = -1;
+  (D.paths || []).forEach(function (p) { if (p.id === pid) { path = p; } });
+  if (path) path.steps.forEach(function (s, i) { if (s.key === D.key) idx = i; });
+  if (idx < 0) path = null;
+  var checks = D.checks || [];
+
+  if (path) {
+    var steps = path.steps, prev = steps[idx - 1], next = steps[idx + 1], cur = steps[idx];
+    var strip = el('nav', { 'class': 'lstrip', 'aria-label': path.title }, [
+      el('a', { 'class': 'lpath', href: D.home + path.id + '/', text: path.title }),
+      el('span', { 'class': 'lstep', text: fmt(W.step_of, { n: idx + 1, m: steps.length }) }),
+      prev ? el('a', { 'class': 'lbtn', rel: 'prev', href: prev.url + '?path=' + path.id, text: '‹ ' + W.prev }) : el('span', { 'class': 'lbtn off', 'aria-hidden': 'true', text: '‹ ' + W.prev }),
+      next ? el('a', { 'class': 'lbtn', rel: 'next', href: next.url + '?path=' + path.id, text: W.next + ' ›' }) : el('a', { 'class': 'lbtn', href: D.home + path.id + '/', text: W.back })
+    ]);
+    if (cur.academic) strip.appendChild(el('span', { 'class': 'lswitch' }, [el('span', { 'aria-current': 'true', text: W.everyone }), ' / ', el('a', { href: cur.academic, text: W.academic })]));
+    main.insertBefore(strip, main.firstChild);
+    if (checks.length) strip.appendChild(el('a', { 'class': 'lskip', href: '#check', text: W.check_skip }));
+  }
+
+  /* an outside video (I-058): a card; the maker's player loads only when the reader taps (no-cookie form), nothing before */
+  var o = D.outside;
+  if (o && (path || true)) {
+    var yt = (o.url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1];
+    var card = el('section', { 'class': 'lvideo', 'aria-label': W.outside }, [
+      el('h2', { text: W.outside }),
+      el('dl', {}, [
+        el('dt', { text: W.outside_by }), el('dd', { text: o.by }), el('dt', { text: W.outside_len }), el('dd', { text: fmt(W.minutes, { n: o.minutes }) }),
+        el('dt', { text: W.outside_lang }), el('dd', { text: o.lang }), el('dt', { text: W.outside_cap }), el('dd', { text: o.captions + (/fa|farsi|persian/i.test(o.captions) ? '' : ' (' + W.outside_nocap + ')') }),
+        el('dt', { text: W.outside_covers }), el('dd', { text: o.covers })
+      ]),
+      el('p', { 'class': 'lmeta', text: o.licence + ' · ' + W.outside_note })
+    ]);
+    var acts = el('p', { 'class': 'lacts' });
+    if (yt) {
+      var play = el('button', { type: 'button', 'class': 'lbtn', text: W.outside_play });
+      play.onclick = function () {
+        var f = el('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + yt + '?rel=0', title: o.by, allow: 'encrypted-media; picture-in-picture', allowfullscreen: 'allowfullscreen', referrerpolicy: 'strict-origin-when-cross-origin', loading: 'lazy' });
+        play.replaceWith(f);
+      };
+      acts.appendChild(play);
+    }
+    acts.appendChild(el('a', { 'class': 'lbtn', href: o.url, rel: 'noopener', target: '_blank', text: W.outside_open }));
+    card.appendChild(acts);
+    var h1 = article.querySelector('h1'); (h1 && h1.parentNode ? h1.parentNode : article).insertBefore(card, h1 ? h1.nextSibling : article.firstChild);
+  }
+
+  /* the questions: shown at the end of the step; the answer comes at once with the reason */
+  if (checks.length) {
+    var sec = el('section', { 'class': 'lcheck', id: 'check' }, [el('h2', { text: W.check_title }), el('p', { 'class': 'lmeta', text: W.check_hint + ' ' + W.ai_draft })]);
+    var answered = 0;
+    checks.forEach(function (c, qi) {
+      var fs = el('fieldset', {}, [el('legend', { text: (qi + 1) + '. ' + c.q })]), out = el('p', { 'class': 'lfeed', 'aria-live': 'polite' });
+      c.options.forEach(function (op, oi) {
+        var id = 'lq' + qi + '-' + oi, inp = el('input', { type: 'radio', name: 'lq' + qi, id: id, value: oi });
+        inp.addEventListener('change', function () {
+          var ok = oi === c.answer; out.textContent = ''; out.className = 'lfeed ' + (ok ? 'lright' : 'lwrong');
+          out.appendChild(el('strong', { text: (ok ? W.right : W.wrong) + ' ' }));
+          out.appendChild(document.createTextNode(c.options[c.answer] + '. ' + W.reason + ' ' + c.reason + ' '));
+          if (c.anchor) out.appendChild(el('a', { href: '#' + c.anchor, text: '↓' }));
+          answered++;
+        });
+        fs.appendChild(el('div', { 'class': 'lopt' }, [inp, el('label', { 'for': id, text: op })]));
+      });
+      fs.appendChild(out); sec.appendChild(fs);
+    });
+    article.parentNode.insertBefore(sec, article.nextSibling);
+  }
+
+  /* Move on / Stay here (only inside a path) */
+  if (path) {
+    var go = next ? next.url + '?path=' + path.id : D.home + path.id + '/';
+    var mv = el('a', { 'class': 'lbtn lprimary', href: go, text: next ? W.move_on : W.last });
+    mv.addEventListener('click', function () { tick(D.key); });
+    var stay = el('a', { 'class': 'lbtn', href: '#main', text: W.stay });
+    var anchor = document.getElementById('check') || article;
+    var box2 = el('section', { 'class': 'lmove' }, [el('p', { 'class': 'lacts' }, [mv, stay]), el('p', { 'class': 'lmeta', text: W.deeper + '. ' + W.deeper_note })]);
+    anchor.parentNode.insertBefore(box2, anchor.nextSibling);
+  }
+})();

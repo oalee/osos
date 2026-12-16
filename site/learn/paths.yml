@@ -1,0 +1,139 @@
+# Education, first version (docs/DESIGN-2026-12-16-PLATFORMS.md section 4): ordered paths over pages and videos that already exist.
+# A step names a built page (`page: <slug>`, the address is /en/<slug>/) or one of our videos (`video: <id>`, /en/video/<id>/); its title,
+# kind (Read, Watch) and reading time come from that page itself. Steps only from pages and videos that exist and are current: tools/learn_pages.py
+# stops the build on a step that does not resolve or on a video that is not `current` in videos.yml. The questions of a step are in checks/<page>.yml.
+# A step may name one outside video (`outside:`, I-058): a person picks it, topic by topic; the builder leaves it out when none is named.
+# Words of the page are in `words`, in English and Farsi. AI draft (claude-sonnet-5-5), not reviewed by a person; the Farsi is an AI draft no native speaker has checked.
+words:
+  en:
+    title: "Education"
+    lead: "Learn about a topic, step by step. Start from what you know."
+    find_label: "What do you want to learn?"
+    find_ph: "A topic, for example peer review"
+    start_here: "Start here"
+    paths: "Paths"
+    steps_n: "{n} steps"
+    all_topics: "All topics by field"
+    honest: "This is what there is today: texts are AI drafts, not yet checked by a person. Your ticks and answers stay in this browser and are never sent."
+    kind_read: "Read"
+    kind_watch: "Watch"
+    minutes: "{n} min"
+    step_of: "Step {n} of {m}"
+    in_path: "step {n} of {path}. Before it: {b} steps."
+    in_path_1: "step {n} of {path}. Before it: {b} step."
+    in_path_0: "step {n} of {path}. It is the first."
+    no_hit: "No lesson matches. Try another word, or see all topics by field."
+    prev: "Previous"
+    next: "Next"
+    back: "Back to the path"
+    done: "Done"
+    english: "English"
+    check_title: "Check yourself"
+    check_skip: "Know this already? Check yourself and skip"
+    check_hint: "Three questions on what you just read. The answer shows at once, with the reason."
+    right: "Right."
+    wrong: "Not quite."
+    reason: "Why:"
+    ai_draft: "AI draft, not reviewed by a person. Answers stay in your browser."
+    move_on: "Move on"
+    stay: "Stay here"
+    deeper: "Go deeper"
+    deeper_note: "The sources are at the end of the page. This topic in Knowledge, and a way to suggest a change, are in the bar and on the page."
+    suggest: "Suggest a change"
+    knowledge: "Knowledge"
+    last: "You reached the end of this path."
+    ticked: "Done on this device"
+    outside: "A video by someone else"
+    outside_by: "By"
+    outside_len: "Length"
+    outside_lang: "Language"
+    outside_cap: "Captions"
+    outside_covers: "Covers"
+    outside_play: "Play here (loads the video site's player)"
+    outside_open: "Watch it on the video site"
+    outside_note: "It is a source like any other: the questions come from our text, not from the video."
+    outside_nocap: "no Farsi captions"
+    academic: "Academic"
+    everyone: "For everyone"
+  fa:
+    title: "آموزش"
+    lead: "یک موضوع را گام‌به‌گام یاد بگیرید. از آنچه می‌دانید شروع کنید."
+    find_label: "می‌خواهید چه چیزی یاد بگیرید؟"
+    find_ph: "یک موضوع، مثلاً داوری همتا"
+    start_here: "از اینجا شروع کنید"
+    paths: "مسیرها"
+    steps_n: "{n} گام"
+    all_topics: "همهٔ موضوع‌ها بر پایهٔ حوزه"
+    honest: "این است آنچه امروز هست: متن‌ها پیش‌نویس هوش مصنوعی‌اند و هنوز کسی آن‌ها را بررسی نکرده است. تیک‌ها و پاسخ‌های شما فقط در همین مرورگر می‌ماند و هرگز فرستاده نمی‌شود."
+    kind_read: "بخوانید"
+    kind_watch: "ببینید"
+    minutes: "{n} دقیقه"
+    step_of: "گام {n} از {m}"
+    in_path: "گام {n} از «{path}». پیش از آن: {b} گام."
+    in_path_1: "گام {n} از «{path}». پیش از آن: {b} گام."
+    in_path_0: "گام {n} از «{path}». نخستین گام است."
+    no_hit: "درسی پیدا نشد. واژهٔ دیگری امتحان کنید یا همهٔ موضوع‌ها را ببینید."
+    prev: "قبلی"
+    next: "بعدی"
+    back: "بازگشت به مسیر"
+    done: "انجام شد"
+    english: "English"
+    check_title: "خودتان را بسنجید"
+    check_skip: "این را از پیش می‌دانید؟ خودتان را بسنجید و بگذرید"
+    check_hint: "سه پرسش دربارهٔ آنچه خواندید. پاسخ بی‌درنگ با دلیلش نشان داده می‌شود."
+    right: "درست."
+    wrong: "کاملاً نه."
+    reason: "چرا:"
+    ai_draft: "پیش‌نویس هوش مصنوعی، بررسی‌نشده توسط انسان. پاسخ‌ها در مرورگر شما می‌مانند."
+    move_on: "ادامه"
+    stay: "همین‌جا بمانید"
+    deeper: "عمیق‌تر"
+    deeper_note: "منبع‌ها در پایان صفحه‌اند. این موضوع در دانش و راهی برای پیشنهاد تغییر، در نوار و روی صفحه‌اند."
+    suggest: "پیشنهاد تغییر"
+    knowledge: "دانش"
+    last: "به پایان این مسیر رسیدید."
+    ticked: "روی این دستگاه انجام شده"
+    outside: "ویدیویی از دیگران"
+    outside_by: "سازنده"
+    outside_len: "مدت"
+    outside_lang: "زبان"
+    outside_cap: "زیرنویس"
+    outside_covers: "دربارهٔ چیست"
+    outside_play: "همین‌جا پخش کن (پخش‌کنندهٔ سایت ویدیو بارگذاری می‌شود)"
+    outside_open: "دیدن در سایت ویدیو"
+    outside_note: "این هم یک منبع است مثل بقیه: پرسش‌ها از متن ما می‌آیند، نه از ویدیو."
+    outside_nocap: "بدون زیرنویس فارسی"
+    academic: "دانشگاهی"
+    everyone: "برای همه"
+paths:
+  - id: how-science-works
+    start: true
+    title: {en: "How science works", fa: "علم چگونه کار می‌کند"}
+    about: {en: "Claims, evidence, doubt and correction, then open science and open source.", fa: "ادعا، شواهد، شک و اصلاح، و سپس علم باز و متن‌باز."}
+    steps:
+      - {page: what-is-science}
+      - {page: what-is-open-science}
+      - {page: what-is-open-source}
+      - {page: open-source-open-science}
+  - id: what-open-science-is
+    title: {en: "What open science is", fa: "علم باز چیست"}
+    about: {en: "The idea, the pieces (open data, open access, review, replication) and a short video on OSOS.", fa: "ایده، اجزا (داده باز، دسترسی آزاد، داوری، تکرارپذیری) و یک ویدیوی کوتاه دربارهٔ اوسوس."}
+    steps:
+      - {page: what-is-open-science}
+      - {page: wiki-open-science}
+      - {page: wiki-open-data}
+      - {page: wiki-open-access}
+      - {page: wiki-peer-review}
+      - {page: wiki-replication}
+      - {video: osos-pilot-layman}
+  - id: how-propaganda-works
+    title: {en: "How propaganda works", fa: "پروپاگاندا چگونه کار می‌کند"}
+    about: {en: "What propaganda is, how it persuades, how to spot and resist it, and one real study.", fa: "پروپاگاندا چیست، چگونه متقاعد می‌کند، چگونه آن را بشناسیم و در برابرش بایستیم، و یک پژوهش واقعی."}
+    steps:
+      - {page: wiki-propaganda}
+      - {page: wiki-persuasion}
+      - {page: wiki-cognitive-biases}
+      - {page: wiki-disinformation}
+      - {page: wiki-media-literacy}
+      - {page: wiki-prebunking}
+      - {video: wlf-propaganda}

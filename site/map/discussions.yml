@@ -15,17 +15,17 @@ stages:
 - decided
 - recorded
 coverage:
-  ideas: 59
-  steps: 230
+  ideas: 61
+  steps: 242
   in_log: 31
   quote_exact: 6
   quote_edited: 26
   quote_not_in_log: 11
-  private_pending: 19
+  private_pending: 21
   challenged: 5
-  with_commits: 41
+  with_commits: 43
   comments: 0
-  no_author_words: 17
+  no_author_words: 19
 discussions:
 - id: osos/I-002
   title: A visible history for every page and record
@@ -1217,7 +1217,7 @@ discussions:
   - n: 4
     type: challenge
     at: '2026-12-11'
-    text: how is discussion kept from manipulation (state trolls, brigading) with no central moderator to trust?
+    text: how is discussion kept from manipulation with no central moderator to trust?
     record: osos/Q-019
     state: open
     source:
@@ -3340,13 +3340,15 @@ discussions:
   story:
     said: The author, 2026-12-12. Part of the talk is not public.
     challenged: Nothing on record yet.
-    changed: '2026-12-13: refined: ideas are not owned; people are linked as the first to propose or record them (AI draft; not confirmed by a person).'
+    changed: '2026-12-16: refined: start with a few people, such as Einstein, Bernays and the people who brought the idea of open science, and show them in the flow of history: pick a year, such as 1400,
+      and see which scientists brought what and how humanity''s science moved on, told as a story in the manner of a good science video channel. Kept at the end of the queue (AI draft; not confirmed by
+      a person).'
     state: generated
   stages:
     said: 2
     challenged: 0
-    decided: 2
-    recorded: 6
+    decided: 3
+    recorded: 8
   pending: 1
   steps:
   - n: 1
@@ -3466,6 +3468,42 @@ discussions:
     stage: recorded
     consent: public
     turning: false
+  - n: 11
+    type: change
+    at: '2026-12-16'
+    text: 'refined: start with a few people, such as Einstein, Bernays and the people who brought the idea of open science, and show them in the flow of history: pick a year, such as 1400, and see which
+      scientists brought what and how humanity''s science moved on, told as a story in the manner of a good science video channel. Kept at the end of the queue (AI draft; not confirmed by a person)'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-053
+    stage: decided
+    consent: public
+    turning: false
+  - n: 12
+    type: commit
+    at: '2026-12-16'
+    commit: 36e5e94
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Platforms design: outside videos (I-058) in Education''s first version, scientists in the flow of history (I-053) as later. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 13
+    type: commit
+    at: '2026-12-16'
+    commit: f46e066
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Ideas: I-053 refined (a few people first, in the flow of history); I-058 use good educational videos that already exist. End of the queue. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
 - id: osos/I-054
   title: The thesis becomes papers
   kind: idea
@@ -3575,6 +3613,140 @@ discussions:
       kind: git
       why: names the record
     text: 'Idea I-055: our own Farsi voice, from an open recording of one consenting narrator. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-059
+  title: A video and artefacts for every paper
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-16, in a conversation that is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-16: recorded as an idea from the author''s direction (AI draft; not confirmed by a person).'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 2
+  pending: 1
+  steps:
+  - n: 1
+    type: private
+    at: '2026-12-16'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-16'
+    text: recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-059
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-16'
+    commit: 7ae2189
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Top bar with all platforms (Education, Knowledge, Ideas, Problems, Projects, Writing, Git, People); the vision line rewritten as vision; I-058, I-059. AI draft, not reviewed by a person.
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-16'
+    commit: cdbf330
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'I-059: every paper comes with a video and other artefacts (the author, 2026-12-16). AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-058
+  title: Use good videos that already exist
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-16, in a conversation that is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-16: recorded as an idea from the author''s direction (AI draft; not confirmed by a person).'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 3
+  pending: 1
+  steps:
+  - n: 1
+    type: private
+    at: '2026-12-16'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-16'
+    text: recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-058
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-16'
+    commit: 7ae2189
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Top bar with all platforms (Education, Knowledge, Ideas, Problems, Projects, Writing, Git, People); the vision line rewritten as vision; I-058, I-059. AI draft, not reviewed by a person.
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-16'
+    commit: 36e5e94
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Platforms design: outside videos (I-058) in Education''s first version, scientists in the flow of history (I-053) as later. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-16'
+    commit: f46e066
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Ideas: I-053 refined (a few people first, in the flow of history); I-058 use good educational videos that already exist. End of the queue. AI draft, not reviewed by a person.'
     stage: recorded
     consent: public
     turning: false

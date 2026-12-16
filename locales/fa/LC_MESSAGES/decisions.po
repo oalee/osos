@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 16:40+0000\n"
+"POT-Creation-Date: 2026-12-16 16:55+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -6002,6 +6002,17 @@ msgid ""
 "propose or record them (AI draft; not confirmed by a person)"
 msgstr ""
 
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2026-12-16 refined: start with a few people, such as Einstein, Bernays and "
+"the people who brought the idea of open science, and show them in the flow "
+"of history: pick a year, such as 1400, and see which scientists brought what"
+" and how humanity's science moved on, told as a story in the manner of a "
+"good science video channel. Kept at the end of the queue (AI draft; not "
+"confirmed by a person)"
+msgstr ""
+
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Bullet: '  - '
@@ -6151,6 +6162,158 @@ msgstr ""
 #: decisions.md
 #, fuzzy, no-wrap
 #| msgid "I-007 · Idea · proposed (2026-12-09)"
+msgid "I-059 · Idea · proposed (2026-12-16)"
+msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Every paper comes with a video and other artefacts, so each reader finds "
+"the form that suits them**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-059` · audience: general · A paper on OSOS is published with a "
+"narrated video, a plain version, a detailed version and its other artefacts "
+"(data, code, slides, figures), as one way towards personalized learning."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: the vision is personalized learning; the "
+"implementation for now is a layman and a detailed level, and each paper "
+"should have a video and different artefacts (the author's instructions of "
+"2026-12-16, put into plain English)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** a paper alone reaches only readers who can read "
+"papers."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Coordinator's notes:** the WLF study already has a plain overview, a "
+"method page, a video and its checks, so it is the first test. A video per "
+"paper costs time; reusing good public videos (I-058) and the narrated-slides"
+" pipeline keep it cheap. Saved as an idea; nothing new is built."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "2026-12-09 proposed by the author (the author's instructions of 2026-12-09)"
+msgid ""
+"2026-12-16 recorded as an idea from the author's direction (AI draft; not "
+"confirmed by a person)"
+msgstr "2026-12-09 توسط نویسنده پیشنهاد شد (دستورهای نویسنده در 2026-12-09)"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "Implemented by: not implemented yet"
+msgid ""
+"Implemented by: not implemented as a rule; the WLF study is a first example"
+msgstr "پیاده‌سازی: هنوز پیاده نشده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [D-009](#d-009), [D-018](#d-018)"
+msgid ""
+"Supersedes or revisits: relates to [I-049](#i-049) (rising levels of "
+"difficulty) and [I-058](#i-058) (existing videos)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [D-009](#d-009)، [D-018](#d-018)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-007 · Idea · proposed (2026-12-09)"
+msgid "I-058 · Idea · proposed (2026-12-16)"
+msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Use good educational videos that already exist, topic by topic, instead of"
+" making every video ourselves**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-058` · audience: general · For many topics an excellent public video"
+" already exists, from channels such as Veritasium; OSOS can point learners "
+"to them, embedded with their own player and credited, and make its own "
+"videos only where none is good enough or none exists in Farsi."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: we need to bring in educational content that is "
+"already good; for different topics there should already be a good public "
+"video, so use that (the author's instructions of 2026-12-16, put into plain "
+"English)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** making every video ourselves is slow; Education (a "
+"place where anyone can learn about anything) needs material for many topics "
+"now."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Coordinator's notes:** embed with the creator's player and a link back; do"
+" not download, cut or re-voice a video unless its licence allows it (for "
+"example Creative Commons). A video without Farsi captions does not reach "
+"Farsi learners; Farsi captions or our own Farsi version may still be needed."
+" Each embedded video should say who made it and what it gets right or leaves"
+" out, like any source. Kept at the end of the queue; nothing is built."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: relates to [I-006](#i-006) living knowledge and "
+#| "[D-024](#d-024) connected layers"
+msgid ""
+"Supersedes or revisits: relates to [I-053](#i-053) (scientists of the past, "
+"in the flow of history) and [I-019](#i-019) (the propaganda series)"
+msgstr ""
+"جایگزین یا بازبینی‌کننده: مرتبط با دانش زنده‌ی [I-006](#i-006) و لایه‌های "
+"متصلِ [D-024](#d-024)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-007 · Idea · proposed (2026-12-09)"
 msgid "I-057 · Idea · proposed (2026-12-16)"
 msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
 
@@ -6203,18 +6366,6 @@ msgid ""
 "propaganda video series (the mind's shortcuts) is a first piece. Saved as an"
 " idea; nothing is built."
 msgstr ""
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. type: Bullet: '  - '
-#: decisions.md
-#, fuzzy
-#| msgid ""
-#| "2026-12-09 proposed by the author (the author's instructions of 2026-12-09)"
-msgid ""
-"2026-12-16 recorded as an idea from the author's direction (AI draft; not "
-"confirmed by a person)"
-msgstr "2026-12-09 توسط نویسنده پیشنهاد شد (دستورهای نویسنده در 2026-12-09)"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

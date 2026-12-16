@@ -1,0 +1,27 @@
+# Check yourself, step 2 of How science works. AI draft (claude-sonnet-5-5), not reviewed by a person; the Farsi is an AI draft no native speaker has checked.
+page: what-is-open-science
+questions:
+  - anchor: the-short-answer
+    q: {en: "Which of these is NOT one of the four parts of the definition OSOS uses?", fa: "کدام یک از این‌ها یکی از چهار بخش تعریفی که اوسوس به کار می‌برد نیست؟"}
+    options:
+      - {en: "Transparent", fa: "شفاف"}
+      - {en: "Collaborative", fa: "مشارکتی"}
+      - {en: "Profitable", fa: "سودآور"}
+    answer: 2
+    reason: {en: "The four parts are transparent, accessible, shared and collaborative.", fa: "چهار بخش عبارتند از شفاف، در دسترس، مشترک و مشارکتی."}
+  - anchor: why-it-matters
+    q: {en: "Why does checking work best when the work is open?", fa: "چرا بررسی وقتی کار باز است بهتر انجام می‌شود؟"}
+    options:
+      - {en: "Others can only check a claim if they can see the data and read the paper", fa: "دیگران فقط وقتی می‌توانند ادعا را بررسی کنند که داده‌ها را ببینند و مقاله را بخوانند"}
+      - {en: "Open papers are always correct", fa: "مقاله‌های باز همیشه درست‌اند"}
+      - {en: "Closed work cannot be published", fa: "کار بسته را نمی‌شود منتشر کرد"}
+    answer: 0
+    reason: {en: "If the data are locked away, nobody can check the claim. If the paper is behind a paywall, most people cannot read it.", fa: "اگر داده‌ها قفل باشند هیچ‌کس نمی‌تواند ادعا را بررسی کند. اگر مقاله پشت دیوار پرداخت باشد بیشتر مردم نمی‌توانند آن را بخوانند."}
+  - anchor: different-people-mean-different-things
+    q: {en: "Fecher and Friesike found that people use \"open science\" for how many different ideas?", fa: "فِشِر و فریزیکه دریافتند مردم «علم باز» را برای چند ایدهٔ متفاوت به کار می‌برند؟"}
+    options:
+      - {en: "One", fa: "یک"}
+      - {en: "Five, which they call schools", fa: "پنج، که آن‌ها را مکتب می‌نامند"}
+      - {en: "Twelve", fa: "دوازده"}
+    answer: 1
+    reason: {en: "The five schools are democratic, pragmatic, infrastructure, public and measurement.", fa: "پنج مکتب عبارتند از دموکراتیک، عمل‌گرا، زیرساخت، عمومی و سنجش."}

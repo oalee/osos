@@ -24,13 +24,28 @@ owner:
   named: false
 answer_by: "not set yet"
 outcomes: [Adopt, Partly adopt, Set aside, Reject]
+title_fa: "تبلیغات: یک باگ در دموکراسی"
+plain_fa: >-
+  در نرم‌افزار، باگ چیزی است که خراب کار می‌کند. تبلیغات یک باگ در دموکراسی است: دموکراسی انتظار دارد مردم خودشان دیدگاهشان را بسازند،
+  اما تبلیغات، شست‌وشوی مغزی و دست‌کاری آنچه مردم فکر می‌کنند را هدایت می‌کنند و در بسیاری از موارد بزرگ‌ترین و بهترین‌اداره‌شده‌ترین تبلیغات
+  برنده می‌شود. دیکتاتوری‌ها و دولت‌های فاشیستی از آن برای کنترل مردم‌شان استفاده می‌کنند. کار می‌کند چون تفکر انسان خطا دارد: میان‌برهای ذهنی،
+  سوگیری‌های شناختی و مغالطه‌ها. تفکر انتقادی در برابر آن‌ها محافظ است، اما تمرین می‌خواهد، بیشتر مردم آن را ندیده‌اند و کسانی که می‌خواهند مردم را
+  کنترل کنند دلیلی برای آموزش آن ندارند. مطالعهٔ موردی جنبش زن زندگی آزادی و تبلیغات پیرامون آن است: تا بفهمیم چگونه کار کرد، به مردم کمک کنیم آن را
+  ببینند و خطاهای تفکر خودشان را بشناسند، و در نتیجه تبلیغات رژیم یا هر بازیگر بد دیگر دیگر کارگر نیفتد.
+raised_by_fa: "نویسنده، ۱۳۹۵/۹/۲۶ (۲۰۲۶-۱۲-۱۶)، دو بار (به انگلیسی ساده برگردانده شده)"
 facts:
-  - text: "Propaganda is far older than the word: rulers such as Darius at Behistun sent one story, told their way, to every province."
-    source: {label: "the fact sheet of the video series", url: "/git/osos/osos/src/branch/main/site/projects/explaining-propaganda/research/video-series-facts.md"}
-    detail: "Darius I had his account carved at Behistun in three languages, so each province read the same story. It is an early case of one source shaping what many people believe."
-  - text: "Bernays, who renamed propaganda 'public relations', wrote in 1928 that an intelligent minority should guide the masses."
-    source: {label: "the fact sheet of the video series", url: "/git/osos/osos/src/branch/main/site/projects/explaining-propaganda/research/video-series-facts.md"}
+  - text: "Propaganda is far older than the word: Darius I's inscription at Behistun says that, besides the carved text, a version was composed in Aryan script on clay tablets and on parchment, and that 'afterwards this inscription I sent off everywhere among the provinces.'"
+    text_fa: "تبلیغات بسیار قدیمی‌تر از این واژه است: کتیبهٔ داریوش یکم در بیستون می‌گوید جدا از متن کنده‌شده، نسخه‌ای به خط آریایی بر لوح گلی و پوست نوشته شد و «سپس این کتیبه را به همه جای ایالت‌ها فرستادم»."
+    source: {label: "Behistun inscription, column iv, lines 87-92 (King and Thompson 1907 translation, as given on Livius.org)", url: "https://www.livius.org/sources/content/behistun-persian-text/behistun-t-42"}
+    detail: "The carved text is in three languages, Old Persian, Elamite and Babylonian, according to the Wikipedia article on the inscription. We read Darius's words as an early case of one source sending one story to many places. The passage says he sent it; it does not say what readers believed."
+    detail_fa: "متن کنده‌شده به سه زبان است: پارسی باستان، ایلامی و بابلی (به گفتهٔ مقالهٔ ویکی‌پدیا دربارهٔ کتیبه). ما سخن داریوش را نمونهٔ کهنی می‌دانیم از فرستادن یک روایت به جاهای بسیار. متن می‌گوید فرستاد؛ نمی‌گوید خوانندگان چه باور کردند."
+  - text: "In his book Propaganda (1928), Edward Bernays wrote that 'those who manipulate this unseen mechanism of society constitute an invisible government which is the true ruling power of our country.'"
+    text_fa: "ادوارد برنیز در کتاب «تبلیغات» (۱۹۲۸) نوشت: «کسانی که این سازوکار نادیدنی جامعه را دست‌کاری می‌کنند، دولتی نامرئی را می‌سازند که حاکم واقعی کشور ماست.»"
+    source: {label: "Bernays, Propaganda (1928), chapter I, Project Gutenberg ebook 78634", url: "https://www.gutenberg.org/ebooks/78634"}
+    detail: "In chapter II he adds that 'clearly it is the intelligent minorities which need to make use of propaganda continuously and systematically.' This is Bernays's own claim about what he and others do. It is not a measurement of how well it works."
+    detail_fa: "در فصل دوم می‌افزاید: «روشن است که اقلیت‌های هوشمندند که باید پیوسته و منظم از تبلیغات استفاده کنند.» این ادعای خود برنیز دربارهٔ کار خود و دیگران است، نه اندازه‌گیری میزان اثر آن."
   - text: "During the Woman Life Freedom protests, groups used the movement's hashtag to push their own ideologies, and activity spiked after events."
+    text_fa: "در اعتراض‌های زن زندگی آزادی، گروه‌هایی از هشتگ جنبش برای پیش بردن ایدئولوژی خودشان استفاده کردند و پس از رویدادها فعالیت‌ها اوج گرفت."
     source: {label: "the case study", url: "/en/case/wlf-propaganda/"}
 proposals:
   - slug: wlf-research-methodology

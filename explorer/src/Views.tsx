@@ -113,8 +113,8 @@ export function Views({ route }: { route: Route }) {
   else if (p === "/add/proposal") body = <Propose key={route.params.toString()} g={g} params={route.params} />;
   else if (p === "/add" || p.startsWith("/add/")) body = <Add key={p + "?" + route.params.toString()} g={g} kind={p.slice(5)} params={route.params} />;
   else if (p === "/me") body = <Me />;
-  else if (p === "/knowledge") { body = <Workspace g={g} lensKinds={g.lenses?.[0]?.kinds}><Outline g={g} /></Workspace>; ws = true; }
-  else if (p === "/ideas" || p.startsWith("/ideas/")) { body = <Workspace g={g} lensKinds={IDEA_KINDS}><IdeasHome g={g} area={p.slice(7)} /></Workspace>; ws = true; }
+  else if (p === "/knowledge") { body = <Workspace g={g} lensKinds={g.lenses?.[0]?.kinds} only="knowledge"><Outline g={g} /></Workspace>; ws = true; }
+  else if (p === "/ideas" || p.startsWith("/ideas/")) { body = <Workspace g={g} lensKinds={IDEA_KINDS} only="ideas"><IdeasHome g={g} area={p.slice(7)} /></Workspace>; ws = true; }
   else if (p === "/people" || p === "/views") body = <><DoorTrail path={p} /><People g={g} inv={inv} /></>;
   else if (p.startsWith("/people/")) {
     const parts = p.slice(8).split("/"), who = g.by.get("person/" + decodeURIComponent(parts[0]));

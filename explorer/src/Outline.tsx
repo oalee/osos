@@ -129,11 +129,11 @@ export function Outline({ g }: { g: G }) {
   const view = g.views.find((v) => v.visual === "tree");
   return (
     <>
-      <nav class="trail" aria-label="Where you are"><a href="/en/">OSOS</a><i>›</i><span class="here" aria-current="page">{view?.title ?? "Knowledge"}</span></nav>
       <h1>{view?.title ?? "Knowledge"}</h1>
       {view?.sentence && <p class="lead">{view.sentence}</p>}
       <div class="flt" role="search">
-        <label><span>I want to learn</span>
+        <p class="learnlink"><a href="/en/learn/">{document.documentElement.lang === "fa" ? "می‌خواهید گام‌به‌گام یاد بگیرید؟ به آموزش بروید" : "Want to learn a topic step by step? Go to Education"} →</a></p>
+        <label><span>{document.documentElement.lang === "fa" ? "یافتن یک موضوع" : "Find a topic"}</span>
           <input type="search" value={q} placeholder="a topic, for example video" onInput={(e) => setQ((e.target as HTMLInputElement).value)}
             onKeyDown={(e) => { if (e.key === "Enter" && found[0]) go("/r/" + found[0].id, { via: VIA }); }} /></label>
         {found.length > 0 && <p class="found">{found.map((x) => <a href={to(x)}>{x.title}{t.written(x.id) ? "" : " (not written yet)"}</a>)}</p>}

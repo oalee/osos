@@ -1,0 +1,27 @@
+# Check yourself, step 3 of How science works. AI draft (claude-sonnet-5-5), not reviewed by a person; the Farsi is an AI draft no native speaker has checked.
+page: what-is-open-source
+questions:
+  - anchor: code-anyone-can-read
+    q: {en: "A program is open source when...", fa: "یک برنامه متن‌باز است وقتی..."}
+    options:
+      - {en: "it costs nothing", fa: "رایگان باشد"}
+      - {en: "its source code is public: anyone can read, use, change and share it", fa: "کد منبع آن عمومی باشد: هر کس بتواند آن را بخواند، استفاده کند، تغییر دهد و به اشتراک بگذارد"}
+      - {en: "it was written by volunteers", fa: "داوطلبان آن را نوشته باشند"}
+    answer: 1
+    reason: {en: "The recipe comparison: a closed program is a cake in a shop, an open-source program is the recipe itself.", fa: "در تشبیه دستور پخت: برنامهٔ بسته مثل کیکی در مغازه است و برنامهٔ متن‌باز خودِ دستور پخت."}
+  - anchor: a-licence-says-what-you-may-do
+    q: {en: "What does a licence do?", fa: "مجوز چه کاری می‌کند؟"}
+    options:
+      - {en: "It is a short public statement of what others may do with the work", fa: "بیانیه‌ای کوتاه و عمومی است دربارهٔ آنچه دیگران با اثر می‌توانند بکنند"}
+      - {en: "It hides the work from others", fa: "اثر را از دیگران پنهان می‌کند"}
+      - {en: "It proves the work is correct", fa: "درست بودن اثر را ثابت می‌کند"}
+    answer: 0
+    reason: {en: "Work is protected by default. CC BY, for example, asks only that you give credit.", fa: "اثر به‌طور پیش‌فرض محافظت‌شده است. مثلاً CC BY فقط می‌خواهد که نام سازنده را بیاورید."}
+  - anchor: git-the-history-of-every-change
+    q: {en: "What does a Git commit record?", fa: "یک کامیت در گیت چه چیزی را ثبت می‌کند؟"}
+    options:
+      - {en: "What changed, who changed it, and a short note saying why", fa: "چه چیزی تغییر کرد، چه کسی آن را تغییر داد و یادداشتی کوتاه دربارهٔ چرایی"}
+      - {en: "Only the final version of a file", fa: "فقط نسخهٔ نهایی یک فایل"}
+      - {en: "Only the name of the owner", fa: "فقط نام مالک"}
+    answer: 0
+    reason: {en: "That is why you can open the history months later and see the old line, the new line, who and why.", fa: "برای همین می‌توانید ماه‌ها بعد تاریخچه را باز کنید و سطر قدیمی، سطر تازه، تغییردهنده و دلیل را ببینید."}

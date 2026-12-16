@@ -219,8 +219,8 @@ function pathTo(t: TNode, id: string, key: string, seen: Set<string>, depth = 0)
   return null;
 }
 
-function Navigator({ g, cur }: { g: G; cur?: N }) {
-  const W = useW(g), trees = useTrees(g);
+function Navigator({ g, cur, only }: { g: G; cur?: N; only?: string }) {
+  const W = useW(g), all = useTrees(g), trees = only ? all.filter((t) => t.id === only) : all;   // `only`: one tree (the Knowledge and Ideas screens show their own)
   const [open, setOpen] = useState<Set<string>>(() => new Set(trees.map((t) => "/" + t.id)));
   const [focus, setFocus] = useState(""), [q, setQ] = useState("");
   const [cat, setCat] = useStored("osos.ws.cat", "");
@@ -275,7 +275,7 @@ function Navigator({ g, cur }: { g: G; cur?: N }) {
   return (
     <nav class="navg" aria-label={W("navigator", "Navigator")}>
       <label class="navq"><span class="vh">{W("search", "Search")}</span><input type="search" value={q} placeholder={W("search", "Search") + "…"} onInput={(e) => setQ((e.target as HTMLInputElement).value)} /></label>
-      <CategoryFilter g={g} value={cat} onChange={setCat} id="nav-cat" kinds={cfgOf(g).navigator?.find((x) => x.type === "groups")?.kinds} />
+      {only !== "knowledge" && <CategoryFilter g={g} value={cat} onChange={setCat} id="nav-cat" kinds={cfgOf(g).navigator?.find((x) => x.type === "groups")?.kinds} />}
       {found ? (
         <ul class="navfound">{found.map((x) => <li><a href={to(x)}><Mark g={g} kind={x.kind} /><span>{x.title}</span></a></li>)}{!found.length && <li class="muted small">Nothing with that name or tag.</li>}</ul>
       ) : (
@@ -383,7 +383,7 @@ function LensMap({ g, kinds }: { g: G; kinds: string[] }) {
 }
 
 // ---- the workspace around a note (a record) or around the outline ----
-export function Workspace({ g, n, lensKinds, children }: { g: G; n?: N; lensKinds?: string[]; children: ComponentChildren }) {
+export function Workspace({ g, n, lensKinds, only, children }: { g: G; n?: N; lensKinds?: string[]; only?: string; children: ComponentChildren }) {
   const W = useW(g), wide = useMedia("(min-width: 1100px)"), fa = isFa();
   const [tab, setTab] = useState("note");
   const [left, setLeft] = useStored("osos.ws.left", "1"), [right, setRight] = useStored("osos.ws.right", "1"), [depth, setDepth] = useStored("osos.ws.depth", "1");
@@ -398,7 +398,7 @@ export function Workspace({ g, n, lensKinds, children }: { g: G; n?: N; lensKind
       <Bar g={g} at="note" onFind={() => setFind(true)} panes={wide ? { left: left === "1", right: right === "1", setLeft: (b) => setLeft(b ? "1" : "0"), setRight: (b) => setRight(b ? "1" : "0") } : undefined} />
       {wide ? (
         <div class={"ws-grid" + (left === "1" ? "" : " noleft") + (right === "1" ? "" : " noright")}>
-          {left === "1" && <aside class="ws-nav ws-side"><Navigator g={g} cur={n} /></aside>}
+          {left === "1" && <aside class="ws-nav ws-side"><Navigator g={g} cur={n} only={only} /></aside>}
           <article class="ws-note">{children}</article>
           {right === "1" && <aside class="ws-right ws-side" aria-label={W("links", "Links")}>{graph}{n && <LinksPane g={g} n={n} />}</aside>}
         </div>
@@ -410,7 +410,7 @@ export function Workspace({ g, n, lensKinds, children }: { g: G; n?: N; lensKind
           <article class="ws-note" id="wp-note" role="tabpanel" aria-labelledby="wt-note" hidden={tab !== "note"}>{children}</article>
           {tab === "graph" && <div class="ws-pane" id="wp-graph" role="tabpanel" aria-labelledby="wt-graph">{graph}</div>}
           {tab === "links" && n && <div class="ws-pane" id="wp-links" role="tabpanel" aria-labelledby="wt-links"><LinksPane g={g} n={n} /></div>}
-          {tab === "nav" && <div class="ws-pane ws-nav" id="wp-nav" role="tabpanel" aria-labelledby="wt-nav"><Navigator g={g} cur={n} /></div>}
+          {tab === "nav" && <div class="ws-pane ws-nav" id="wp-nav" role="tabpanel" aria-labelledby="wt-nav"><Navigator g={g} cur={n} only={only} /></div>}
         </>
       )}
       {find && <Switcher g={g} close={() => setFind(false)} />}
