@@ -77,6 +77,7 @@
   (D.paths || []).forEach(function (p) { if (p.id === pid) { path = p; } });
   if (path) path.steps.forEach(function (s, i) { if (s.key === D.key) idx = i; });
   if (idx < 0) path = null;
+  var FADIG = function (n) { return document.documentElement.lang === 'fa' ? String(n).replace(/\d/g, function (d) { return '\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9'.charAt(d); }) : String(n); };
   var checks = D.checks || [];
 
   if (path) {
@@ -121,7 +122,11 @@
 
   /* the questions: shown at the end of the step; the answer comes at once with the reason */
   if (checks.length) {
-    var sec = el('section', { 'class': 'lcheck', id: 'check' }, [el('h2', { text: W.check_title }), el('p', { 'class': 'lmeta', text: W.check_hint + ' ' + W.ai_draft })]);
+    var wrapSec = el('section', { 'class': 'lcheck', id: 'check' });
+    var sec = el('details', { 'class': 'lcheckbox' }, [el('summary', { text: W.check_n.replace('{n}', FADIG(checks.length)) }), el('p', { 'class': 'lmeta', text: W.check_hint + ' ' + W.ai_draft })]);
+    wrapSec.appendChild(sec);
+    var openCheck = function () { if (location.hash === '#check') sec.open = true; };
+    window.addEventListener('hashchange', openCheck); openCheck();
     var answered = 0;
     checks.forEach(function (c, qi) {
       var fs = el('fieldset', {}, [el('legend', { text: (qi + 1) + '. ' + c.q })]), out = el('p', { 'class': 'lfeed', 'aria-live': 'polite' });
@@ -138,7 +143,7 @@
       });
       fs.appendChild(out); sec.appendChild(fs);
     });
-    article.parentNode.insertBefore(sec, article.nextSibling);
+    article.parentNode.insertBefore(wrapSec, article.nextSibling);
   }
 
   /* Move on / Stay here (only inside a path) */

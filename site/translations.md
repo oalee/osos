@@ -15,12 +15,12 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 4571 sentences translated (4466 of them AI drafts not yet reviewed by a person, 105 reviewed), 235 fuzzy, 2113 untranslated.
+Whole language: 4571 sentences translated (4466 of them AI drafts not yet reviewed by a person, 105 reviewed), 231 fuzzy, 2113 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
 | [index.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/index.po) | 16 / 0 / 0 | 16 | 0 |
-| [what-is-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-science.po) | 26 / 4 / 0 | 26 | 0 |
+| [what-is-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-science.po) | 26 / 0 / 0 | 26 | 0 |
 | [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-science.po) | 27 / 0 / 1 | 27 | 0 |
 | [what-is-open-source.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-source.po) | 20 / 0 / 1 | 20 | 0 |
 | [open-source-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/open-source-open-science.po) | 23 / 0 / 2 | 23 | 0 |

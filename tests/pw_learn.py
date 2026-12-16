@@ -120,6 +120,9 @@ with sync_playwright() as p:
             if "path=how-science-works" not in pg.url: fault(tag + " step opened without its path")
             if pg.locator(".lstrip").count() != 1: fault(tag + " no strip on the step"); continue
             if not re.search(r"[1۱]", pg.locator(".lstrip .lstep").inner_text()): fault(tag + " strip does not say step 1")
+            if pg.locator("#check details.lcheckbox").count() != 1 or pg.evaluate("document.querySelector('#check details').open"): fault(tag + " Check yourself is not a closed fold")
+            elif not re.search(r"[4۴]", pg.locator("#check summary").inner_text()): fault(tag + " fold summary lacks the count")
+            pg.locator("#check summary").click()
             if pg.locator("#check fieldset").count() != 4: fault(tag + " %d questions, not 4" % pg.locator("#check fieldset").count())
             pg.locator("#check fieldset").first.locator("input").nth(0).check()
             if not pg.locator("#check .lfeed").first.inner_text().strip(): fault(tag + " no answer shown")

@@ -165,3 +165,6 @@ html[dir=rtl] .hist .hcard.hmark .hbody{box-shadow:inset -4px 0 0 var(--ob-accen
   .hgap{padding-inline:144px 0}
   .hgap::before,.hgap::after{inset-inline-start:110px}
 }
+
+.lcheckbox>summary{cursor:pointer;font-size:21px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.lcheckbox>summary:focus-visible{outline:3px solid var(--ob-accent,#1f5f8b);outline-offset:2px}

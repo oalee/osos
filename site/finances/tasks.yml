@@ -22,25 +22,25 @@ total:
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 747.42
-  ai_covered_eur: 688.55
+  ai_covered_usd: 754.76
+  ai_covered_eur: 695.31
   money_spent_eur_excl_server: 583.94
-  tokens: 1797543591
-  requests: 13445
+  tokens: 1821453915
+  requests: 13650
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 13445
-    tokens: 1797543592
-    cost_usd: 747.42
+    requests: 13650
+    tokens: 1821453916
+    cost_usd: 754.76
     api_usd: 0
-    covered_usd: 747.42
+    covered_usd: 754.76
   tasks_yml:
-    requests: 13445
-    tokens: 1797543591
-    cost_usd: 747.42
+    requests: 13650
+    tokens: 1821453915
+    cost_usd: 754.76
     api_usd: 0.0
-    covered_usd: 747.42
+    covered_usd: 754.76
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 824.4
@@ -78,6 +78,7 @@ reconciliation:
   - 'Concept A prototype: Notebook'
   - 'Concept B prototype: Square'
   - 'Concept C prototype: Ask'
+  - 'Connect pages: C1, wiki, problems'
   - Connect repos and Farsi-English links
   - 'Connections build: K1-K3, K5, H1, H2, H4'
   - Connections small fixes K6, K7, K8
@@ -87,6 +88,7 @@ reconciliation:
   - Design data model and API
   - Design platforms bar and Education
   - Design researcher review workspace
+  - Editor fixes E1-E4
   - 'Editor: Fable''s two fixes'
   - 'Editor: H3 refusal page, bar, follow-up'
   - 'Editor: fix bold-quote comment case'
@@ -114,6 +116,7 @@ reconciliation:
   - 'Fable spec: test & approve deliverables'
   - Fable validates Education build
   - Fable validates built work
+  - Fable validates latest builds
   - Fable writes the problems content
   - 'Fable: Farsi video priority plan'
   - 'Fable: OSOS project page v2'
@@ -177,6 +180,7 @@ reconciliation:
   - Fix problems page per Fable review
   - Group projects page into five groups
   - 'Haiku: versions bar, Explorer K4, Farsi H5'
+  - History and Education fixes
   - Home, top bar, supervisor feedback
   - 'Journey 1: commit to session to Costs'
   - Link every project to its problem; true stages
@@ -246,13 +250,13 @@ projects:
 - tickets: 76
   author_minutes: 747.3
   author_eur: 402.51
-  tokens_total: 1674153858
-  requests: 12684.0
+  tokens_total: 1698064182
+  requests: 12889.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 708.53
-  ai_covered_eur: 652.72
+  ai_covered_usd: 715.87
+  ai_covered_eur: 659.49
   server_eur: null
   total_eur_excl_server: 542.51
   paid_by:
@@ -367,19 +371,19 @@ tasks:
   author_minutes: 384.7
   author_eur: 207.18
   tokens:
-    input: 3224
+    input: 3266
     cache_write_5m: 0
-    cache_write_1h: 2283316
-    cache_read: 220407818
-    output: 698059
-  tokens_total: 223392417
-  requests: 1277.0
+    cache_write_1h: 2304947
+    cache_read: 223952596
+    output: 707197
+  tokens_total: 226968006
+  requests: 1293.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 76.3222
-  ai_covered_eur: 70.3106
+  ai_covered_usd: 77.3871
+  ai_covered_eur: 71.2917
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 76.3222
+  list_usd_coordinator_estimate: 77.3871
   server_eur: null
   agents: 0
   models:
@@ -2820,21 +2824,21 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 16220
-    cache_write_5m: 27916155
+    input: 16610
+    cache_write_5m: 28424453
     cache_write_1h: 0
-    cache_read: 868369538
-    output: 8210676
-  tokens_total: 904512589
-  requests: 7857
+    cache_read: 888081185
+    output: 8325076
+  tokens_total: 924847324
+  requests: 8046
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 451.6269
-  ai_covered_eur: 416.0543
-  list_usd_direct: 451.6269
+  ai_covered_usd: 457.9028
+  ai_covered_eur: 421.8359
+  list_usd_direct: 457.9028
   list_usd_coordinator_estimate: 0.0
   server_eur: null
-  agents: 195
+  agents: 199
   models:
   - claude-fable-5-2
   - claude-haiku-5-5
