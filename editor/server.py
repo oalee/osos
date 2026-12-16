@@ -14,7 +14,7 @@ PRIVACY (A-017, default private): comment threads live in review_dir (outside ev
 "private_roots" are committed to a private shadow repository in review_dir, not to the project's own repository, because
 their files carry unaccepted suggestions. See docs/COLLAB-UX.md section 5 and editor/README notes in this file's config.
 """
-import argparse, datetime, hashlib, json, os, re, secrets, signal, subprocess, sys, tempfile, threading, time, mimetypes, collections
+import argparse, difflib, datetime, hashlib, json, os, re, secrets, signal, subprocess, sys, tempfile, threading, time, mimetypes, collections
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -496,8 +496,8 @@ class Store:
     def parse_log(s):
         out = []
         for line in s.strip().splitlines():
-            h, an, ad, sub = (line.split("\x1f") + ["", "", "", ""])[:4]
-            out.append({"hash": h, "short": h[:7], "author": an, "date": ad, "subject": sub})
+            h, an, ad, sub, ch = (line.split("\x1f") + ["", "", "", "", ""])[:5]
+            out.append({"hash": h, "short": h[:7], "author": an, "date": ad, "subject": sub, "change": ch.strip()})
         return out
 
     def last_commit(self, label, p, anywhere=False):
@@ -769,11 +769,11 @@ class Store:
     def history(self, fid, user=None):
         label, root, p = self.resolve(fid, user)
         v = self.vcs(label, p)
-        r = git(v[0], *v[1], "log", "-n", "300", "--follow", "--format=%H%x1f%an%x1f%aI%x1f%s", "--", v[2], check=False)
+        r = git(v[0], *v[1], "log", "-n", "300", "--follow", "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)", "--", v[2], check=False)
         cs = self.parse_log(r.stdout)
         # a named version saved when nothing had changed is an empty commit: it is in no file's log, but carries "File: <path>"
         seen = {c["hash"] for c in cs}
-        r2 = git(v[0], *v[1], "log", "-n", "300", "--fixed-strings", "--grep", "File: " + v[2], "--format=%H%x1f%an%x1f%aI%x1f%s%x1e", check=False)
+        r2 = git(v[0], *v[1], "log", "-n", "300", "--fixed-strings", "--grep", "File: " + v[2], "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1e", check=False)
         for rec in r2.stdout.split("\x1e"):
             rec = rec.strip("\n")
             if rec:
@@ -802,8 +802,35 @@ class Store:
         ids = [x for m in re.findall(r"^Thread: (.*)$", body, re.M) for x in m.split(",") if x.strip()]
         th = self.threads.load(fid) if ids else {}
         links = [{"id": x, "type": (th[x].get("type") or ("suggestion" if th[x]["kind"] == "suggestion" else "comment")), "state": self.thread_state(th[x])} for x in ids if x in th and th[x].get("kind") != "discussion"]
-        return {"hash": h, "author": self.hide_author(label, an), "date": ad, "message": self.hide_names(label, show_message(body)), "patch": patch[i:] if i >= 0 else "", "threads": links,
+        return {"hash": h, "change": (re.findall(r"^Change: (\w+)", body, re.M) or [""])[0], "changes": self.plain_changes(v, rev), "author": self.hide_author(label, an), "date": ad, "message": self.hide_names(label, show_message(body)), "patch": patch[i:] if i >= 0 else "", "threads": links,
                 "suggested_by": "a reviewer" if "Suggested-by:" in body else None}
+
+    @staticmethod
+    def plain(par):
+        """One Markdown paragraph as the words a reader sees: no heading signs, emphasis marks, link targets or review marks."""
+        t = review.strip(par)
+        t = re.sub(r"^\s*(#{1,6}|[-*+]|\d+[.)]|>)\s+", "", t, flags=re.M)
+        t = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", t)
+        t = re.sub(r"(\*\*|__|\*|`)", "", t)
+        t = re.sub(r"(?<!\w)_|_(?!\w)", "", t)
+        t = re.sub(r"\{#[^}]*\}", "", t)
+        return " ".join(t.split())
+
+    def plain_changes(self, v, rev):
+        """The paragraphs a save changed, before and after, as plain words (marks and Markdown signs removed)."""
+        def text(r):
+            x = git(v[0], *v[1], "show", f"{r}:{v[2]}", check=False)
+            return x.stdout if x.returncode == 0 else ""
+        new, old = text(rev), text(rev + "^")
+        split = lambda t: [x for x in (self.plain(p) for p in re.split(r"\n\s*\n", t)) if x]
+        a, b = split(old), split(new)
+        out = []
+        for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+            if op == "equal": continue
+            bs, as_ = a[i1:i2], b[j1:j2]
+            for k in range(max(len(bs), len(as_))):
+                out.append({"before": bs[k] if k < len(bs) else "", "after": as_[k] if k < len(as_) else ""})
+        return out[:40]
 
     # ---- the word list and handle check, before anything becomes public (G5, discussions) --------------------------
     @staticmethod
@@ -862,7 +889,6 @@ class Store:
             probs, where = self.scan_paragraphs(clean)
             added = removed = 0
             if have is not None:
-                import difflib
                 for l in difflib.ndiff(have.splitlines(), clean.splitlines()):
                     if l.startswith("+ "): added += 1
                     elif l.startswith("- "): removed += 1
@@ -910,7 +936,7 @@ class Store:
         v = self.vcs(label, p)
         r = git(v[0], *v[1], "blame", "--line-porcelain", "HEAD", "--", v[2], check=False)
         if r.returncode != 0:
-            return {"paragraphs": [], "note": "Nothing is saved in Git for this file yet."}
+            return {"paragraphs": [], "note": "Nothing is saved for this file yet."}
         lines, cur, meta = [], None, {}
         for ln in r.stdout.split("\n"):
             m = re.match(r"^([0-9a-f]{40}) \d+ \d+", ln)
@@ -933,9 +959,9 @@ class Store:
             c = max((c for c, _ in b), key=lambda x: meta[x].get("time", 0))
             m = meta[c]
             subj = self.hide_names(label, m.get("summary", ""))
-            out.append({"n": n, "text": txt[:110], "author": self.hide_author(label, m.get("author", "")), "date": datetime.datetime.fromtimestamp(m.get("time", 0), datetime.timezone.utc).date().isoformat(),
+            out.append({"n": n, "text": txt[:110], "plain": self.plain(" ".join(t for _, t in b)), "heading": bool(re.match(r"\s*#{1,6}\s", b[0][1])), "author": self.hide_author(label, m.get("author", "")), "date": datetime.datetime.fromtimestamp(m.get("time", 0), datetime.timezone.utc).date().isoformat(),
                         "hash": c, "short": c[:7], "how": subj})
-        return {"paragraphs": out, "note": "As of the last save in Git. Words you have typed since are not counted yet."}
+        return {"paragraphs": out, "note": "As of the last save. What you typed after it is not shown yet."}
 
     # ---- G9: the author publishes what a reviewer raised: the dry run first, then the command that does it ----------------------
     def promote(self, fid, user, tid, title, addresses, write):

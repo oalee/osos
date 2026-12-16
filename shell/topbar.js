@@ -322,8 +322,8 @@
         });
         dh.sort(function (a, b) { return b.score - a.score; });
         dh.slice(0, 4).forEach(function (h) {
-          var e = h.e, pn = doors.projects[e.p] ? doors.projects[e.p].title : '', door = e.k === 'project' ? '' : ' · ' + (e.k === 'case' ? 'Case' : 'Problems');
-          results.appendChild(row(e.u, markText(e.t, ts), markText(e.x || '', ts), null, e.k + (e.k === 'project' ? '' : ' · ' + pn + door)));
+          var e = h.e, pn = doors.projects[e.p] ? doors.projects[e.p].title : '', door = e.k === 'project' || e.k === 'person' ? '' : ' · ' + (e.k === 'case' ? 'Case' : 'Problems');
+          results.appendChild(row(e.u, markText(e.t, ts), markText(e.x || '', ts), null, (e.k === 'person' ? 'Person of science' : e.k + (e.k === 'project' ? '' : ' · ' + pn + door))));
         });
       }
       var all = data.items.concat(data.extras || []), hits = [];

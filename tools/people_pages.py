@@ -17,7 +17,7 @@ from history_timeline import dg, num, wrap, gap_years, wiki_title, GAP_MIN  # no
 
 e = html.escape
 SITE_URL = os.environ.get("SITE_URL", "https://ososcience.duckdns.org")
-PERIODS = [-500, 0, 500, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000]
+PERIODS = [-500, 1, 500, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000]
 
 
 def period_of(y):
@@ -27,6 +27,15 @@ def period_of(y):
 def ytxt(lg, W, y, about=False):
     t = "%s %s" % (dg(lg, -y), W["bce"]) if y < 0 else dg(lg, y)
     return W["year_about"].replace("{y}", t) if about else t
+
+
+def ptxt(lg, W, b):
+    """A period start for a chip or heading: there is no year 0, the first period is '1 CE'."""
+    return "%s %s" % (ytxt(lg, W, b), W["ce"]) if b == 1 else ytxt(lg, W, b)
+
+
+def pid(b):
+    return "p-%s" % (b if b >= 0 else "m%d" % -b)
 
 
 def alt(tail):
@@ -55,6 +64,14 @@ def page(lg, title, desc, tail, body):
 """ % (lg, "rtl" if lg == "fa" else "ltr", e(title), e(desc), SITE_URL, lg, tail, alt(tail), body)
 
 
+def member_fa(i):
+    f = os.path.join(ROOT, "site", "people", i + ".yml")
+    if not os.path.exists(f):
+        return None
+    import yaml
+    return (yaml.safe_load(open(f, encoding="utf-8")) or {}).get("about_fa")
+
+
 def members(dist):
     f = os.path.join(dist, "api", "people.json")
     out = []
@@ -67,7 +84,7 @@ def members(dist):
             if n.get("kind") == "person" and n.get("file"):
                 gv[os.path.splitext(os.path.basename(n["file"]))[0]] = n["id"].split("/", 1)[1]
     for p in json.load(open(f, encoding="utf-8")).get("people", []):
-        out.append({"name": p["display_name"], "role": p.get("role"), "about": p.get("about"), "to": "/explore/#/people/" + gv.get(p["id"], p["id"])})
+        out.append({"name": p["display_name"], "role": p.get("role"), "about": p.get("about"), "about_fa": member_fa(p["id"]), "to": "/explore/#/people/" + gv.get(p["id"], p["id"])})
     return out
 
 
@@ -81,16 +98,31 @@ def flat(d):
 def row(lg, W, p, c, latin=()):
     t = lambda v: wrap(lg, v[lg], latin)
     dis = '<p class="pdis"><strong>%s</strong></p>' % e(W["disputed"]) if c.get("disputed") else ""
-    return ('<li class="prow" data-person="%s"><p class="pyear">%s</p><div class="pbody"><p class="pwork">%s</p><p>%s</p>%s'
-            '<p class="pwho"><a href="/%s/people/%s/">%s</a></p></div></li>'
-            % (e(p["id"]), e(ytxt(lg, W, c["year"], c["about"])), t(c["work"]), t(c["text"]), dis, lg, e(p["id"]), t(p["name"])))
+    return ('<li class="prow" data-person="%s"><p class="pyear">%s</p><p class="pwho"><a href="/%s/people/%s/">%s</a></p>'
+            '<details class="pbody"><summary class="pwork">%s</summary><p>%s</p>%s</details></li>'
+            % (e(p["id"]), e(ytxt(lg, W, c["year"], c["about"])), lg, e(p["id"]), t(p["name"]), t(c["work"]), t(c["text"]), dis))
+
+
+def names_index(lg, W, d):
+    """P8: every person by name, grouped by period, alphabetical (in the page's language) inside a period."""
+    latin = d.get("latin") or []
+    by = {}
+    for p in d["people"]:
+        by.setdefault(period_of(p["year"]), []).append(p)
+    out = []
+    for b in sorted(by):
+        ps = sorted(by[b], key=lambda q: q["name"][lg].casefold())
+        out.append('<li><span class="pnper">%s</span><ul>%s</ul></li>' % (e(ptxt(lg, W, b)), "".join(
+            '<li><a href="/%s/people/%s/">%s</a></li>' % (lg, q["id"], wrap(lg, q["name"][lg], latin)) for q in ps)))
+    return '<details class="pnames" id="names"><summary>%s</summary><ul class="pnlist">%s</ul></details>' % (
+        e(W["names_h"].replace("{n}", num(lg, len(d["people"])))), "".join(out))
 
 
 def index(lg, d, mem):
     W = d["words"][lg]
     rows = flat(d)
     starts = sorted({period_of(c["year"]) for _, c in rows})
-    chips = "".join('<li><a class="pchip" href="#p-%s">%s</a></li>' % (b if b >= 0 else "m%d" % -b, e(ytxt(lg, W, b))) for b in starts)
+    chips = "".join('<li><a class="pchip" href="#%s">%s</a></li>' % (pid(b), e(ptxt(lg, W, b))) for b in starts)
     items, prev, seen = [], None, set()
     for p, c in rows:
         if prev is not None and c["year"] - prev >= GAP_MIN:
@@ -98,23 +130,25 @@ def index(lg, d, mem):
         b = period_of(c["year"])
         if b not in seen:
             seen.add(b)
-            items.append('<li class="pperiod" id="p-%s"><h3>%s</h3></li>' % (b if b >= 0 else "m%d" % -b, e(W["period_from"].replace("{y}", ytxt(lg, W, b)))))
+            items.append('<li class="pperiod" id="%s"><h3>%s</h3></li>' % (pid(b), e(W["period_from"].replace("{y}", ptxt(lg, W, b)))))
         items.append(row(lg, W, p, c, d.get("latin") or []))
         prev = c["year"]
     ml = []
     for m in mem:
         about = ""
-        if m.get("about"):
+        if lg == "fa" and m.get("about_fa"):
+            about = '<span class="pmabout">%s</span>' % e(m["about_fa"])
+        elif m.get("about"):
             about = '<span class="pmabout" lang="en" dir="ltr">%s</span>' % e(m["about"]) if lg == "fa" else '<span class="pmabout">%s</span>' % e(m["about"])
         nm = '<bdi dir="ltr">%s</bdi>' % e(m["name"]) if lg == "fa" else e(m["name"])
         ml.append('<li class="pm"><a href="%s">%s</a>%s</li>' % (e(m["to"]), nm, about))
     body = ('<h1>%s</h1><p class="lead">%s</p>'
             '<section class="psec" id="science" aria-labelledby="h-sci"><h2 id="h-sci">%s</h2><p class="lead">%s</p>'
-            '<nav aria-label="%s"><p class="pjump">%s</p><ul class="pchips">%s</ul></nav>'
+            '%s<nav aria-label="%s"><p class="pjump">%s</p><ul class="pchips">%s</ul></nav>'
             '<ol class="plist" aria-label="%s">%s</ol></section>'
             '<section class="psec" id="members" aria-labelledby="h-mem"><h2 id="h-mem">%s</h2><p class="lead">%s</p><ul class="pmembers">%s</ul></section>'
             '<p class="lhonest">%s</p>'
-            % (e(W["page_title"]), e(W["page_lead"]), e(W["title"]), e(W["lead"]), e(W["pick_year"]), e(W["jump"]), chips,
+            % (e(W["page_title"]), e(W["page_lead"]), e(W["title"]), e(W["lead"]), names_index(lg, W, d), e(W["pick_year"]), e(W["jump"]), chips,
                e(W["contributions"]), "".join(items), e(W["members_h"]), e(W["members_note"]),
                "".join(ml) or "<li>%s</li>" % e(W["members_none"]), e(W["draft"])))
     return page(lg, W["page_title"] + " · " + W["title"], W["page_lead"], "people/", body)
@@ -133,11 +167,30 @@ def fact(lg, W, label, b, latin):
     return "<dt>%s</dt><dd>%s</dd>" % (e(label), s)
 
 
-def wlinks(dist, lg, ws):
+def wlinks(dist, lg, ws, W=None, names=()):
     out = []
     for w in ws:
         g, ti = wiki_title(dist, lg, w)
+        if W and ti in names:      # the topic is the person: say so, so it is not read as a second person
+            ti = W["read_wiki"].replace("{t}", ti)
         out.append('<li><a href="/%s/wiki-%s/"%s>%s</a></li>' % (g, w, "" if g == lg else ' hreflang="en" lang="en"', e(ti)))
+    return out
+
+
+def problem_links(lg, p, probs):
+    """P13: problems whose knowledge topics overlap the wiki topics of this person (site/problems/*.yml, read only), most overlap first."""
+    mine = {w for c in p["contributions"] for w in (c.get("wiki") or [])}
+    hits = sorted(((len(mine & set(q["knowledge"])), q) for q in probs), key=lambda x: (-x[0], x[1]["id"]))
+    return [q for n, q in hits if n >= 2][:3]
+
+
+def problems():
+    import yaml, glob
+    out = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "site", "problems", "*.yml"))):
+        q = yaml.safe_load(open(f, encoding="utf-8")) or {}
+        if q.get("id") and q.get("knowledge") and q.get("title"):
+            out.append(q)
     return out
 
 
@@ -149,7 +202,7 @@ def src_links(lg, d, keys, latin):
     return out
 
 
-def profile(lg, d, dist, p, order):
+def profile(lg, d, dist, p, order, probs=()):
     W = d["words"][lg]
     latin = d.get("latin") or []
     t = lambda v: wrap(lg, v[lg], latin)
@@ -158,18 +211,20 @@ def profile(lg, d, dist, p, order):
         also = '<p class="pnote">%s: <bdi dir="ltr">%s</bdi></p>' % (e(W["other_names"]), e("; ".join(p["also"])))
     facts = ""
     if p.get("living"):
-        facts += "<dt>%s</dt><dd>%s</dd>" % (e(W["living"]), e(W["living"]))
+        also += '<p class="pliving">%s</p>' % e(W["living"])
     else:
         facts += fact(lg, W, W["born"], p.get("born"), latin) + fact(lg, W, W["died"], p.get("died"), latin)
     if p.get("places"):
         facts += "<dt>%s</dt><dd>%s</dd>" % (e(W["places"]), ("، " if lg == "fa" else ", ").join(t(x) for x in p["places"]))
     cs = []
     for c in p["contributions"]:
-        links = wlinks(dist, lg, c.get("wiki") or [])
+        links = wlinks(dist, lg, c.get("wiki") or [], W, {p["name"]["en"], p["name"][lg]})
         lis = ""
         if c.get("step"):
             lis += '<li><a href="/%s/what-is-science/#h-%s">%s</a></li>' % (lg, e(c["step"]), e(W["on_timeline"]))
         lis += "".join(links)
+        if lis:
+            lis = '<li class="plabel">%s:</li>' % e(W["topics"]) + lis
         dis = '<p class="pdis"><strong>%s</strong></p>' % e(W["disputed"]) if c.get("disputed") else ""
         cs.append('<li><p class="pyear">%s</p><div class="pbody"><h3>%s</h3><p>%s</p>%s%s<p class="psrc">%s: %s</p></div></li>'
                   % (e(ytxt(lg, W, c["year"], c["about"])), t(c["work"]), t(c["text"]), dis,
@@ -178,6 +233,10 @@ def profile(lg, d, dist, p, order):
     nk = ""
     if p.get("not_known"):
         nk = '<section class="psec"><h2>%s</h2><ul>%s</ul></section>' % (e(W["not_known"]), "".join("<li>%s</li>" % t(x) for x in p["not_known"]))
+    pl = problem_links(lg, p, probs)
+    if pl:
+        nk += '<section class="psec"><h2>%s</h2><ul class="plinks">%s</ul></section>' % (e(W["problems_h"]), "".join(
+            '<li><a href="/%s/problems/%s/">%s</a></li>' % (lg, q["id"], e(q["title_fa"] if lg == "fa" and q.get("title_fa") else q["title"])) for q in pl))
     i = order.index(p["id"])
     pv, nx = (order[i - 1] if i > 0 else None), (order[i + 1] if i + 1 < len(order) else None)
     nm = {q["id"]: q["name"][lg] for q in d["people"]}
@@ -185,11 +244,11 @@ def profile(lg, d, dist, p, order):
         e(W["title"]),
         '<a href="/%s/people/%s/" rel="prev">%s: %s</a>' % (lg, pv, e(W["prev"]), wrap(lg, nm[pv], latin)) if pv else "",
         '<a href="/%s/people/%s/" rel="next">%s: %s</a>' % (lg, nx, e(W["next"]), wrap(lg, nm[nx], latin)) if nx else "")
-    body = ('<p class="crumb"><a href="/%s/people/#science">%s</a></p><h1>%s</h1>%s<p class="lead">%s</p><dl class="pfacts">%s</dl>'
+    body = ('<p class="crumb"><a href="/%s/people/#science">%s</a></p><h1>%s</h1>%s<p class="lead">%s</p>%s'
             '<section class="psec"><h2>%s</h2><ol class="pcontrib">%s</ol></section>%s'
             '<section class="psec"><h2>%s</h2><ul class="plinks">%s</ul></section>'
             '<p class="pnote">%s</p><p class="pnote">%s</p><p class="pnote">%s</p>%s'
-            % (lg, e(W["back"]), t(p["name"]), also, t(p["added"]), facts, e(W["contributions"]), "".join(cs), nk,
+            % (lg, e(W["back"]), t(p["name"]), also, t(p["added"]), '<dl class="pfacts">%s</dl>' % facts if facts else "", e(W["contributions"]), "".join(cs), nk,
                e(W["sources"]), "".join("<li>%s</li>" % x for x in src_links(lg, d, p["sources"], latin)),
                e(W["written_by_others"]), e(W["no_portrait"]), e(W["draft"]), nav))
     return page(lg, re.sub(r"<[^>]+>", "", p["name"][lg]) + " · " + W["title"], p["added"][lg], "people/%s/" % p["id"], body)
@@ -236,13 +295,32 @@ def wiki_lines(dist, d):
             s = re.sub(re.escape(MARK[0]) + ".*?" + re.escape(MARK[1]), "", s, flags=re.S)
             ids = by.get(f[5:])
             if ids and "</main>" in s:
-                links = ("، " if lg == "fa" else ", ").join('<a href="/%s/people/%s/">%s</a>' % (lg, i, wrap(lg, names[i][lg], latin)) for i in ids)
-                blk = '%s<link rel="stylesheet" href="/assets/osos-people.css"><p class="wikipeople" lang="%s" dir="%s"><strong>%s:</strong> %s</p>%s' % (
-                    MARK[0], lg, "rtl" if lg == "fa" else "ltr", e(W["wiki_people"]), links, MARK[1])
-                s = s.replace("</main>", blk + "</main>", 1)
+                links = "".join('<li><a href="/%s/people/%s/">%s</a><span class="k">%s</span></li>' % (lg, i, wrap(lg, names[i][lg], latin), e(W["person"])) for i in ids)
+                blk = '%s<h3>%s (%s)</h3><ul class="wikipeople">%s</ul>%s' % (MARK[0], e(W["wiki_people"]), num(lg, len(ids)), links, MARK[1])
+                m = re.search(r'(<section class="conn" id="connections">.*?)(</div>\s*</section>)', s, re.S)
+                if m:
+                    s = s[:m.end(1)] + blk + s[m.end(1):]
+                else:   # a page with no Connections section: a small one of its own, before the end of the page
+                    s = s.replace("</main>", '%s<section class="conn" id="connections"><h2>%s</h2><div>%s</div></section></main>' % (
+                        "", e(W["connections"]), blk), 1)
                 n += 1
             open(fp, "w", encoding="utf-8", errors="surrogateescape").write(s)
     return n
+
+
+def search_entries(dist, d):
+    """P13: the people are in the top-bar search: api/doors.json `search` gets one entry each (k person, name en and fa, one line)."""
+    f = os.path.join(dist, "api", "doors.json")
+    if not os.path.exists(f):
+        return 0
+    dj = json.load(open(f, encoding="utf-8"))
+    keep = [x for x in dj.get("search", []) if x.get("k") != "person"]
+    for p in sorted(d["people"], key=lambda q: q["id"]):
+        keep.append({"k": "person", "t": "%s · %s" % (re.sub(r"<[^>]+>", "", p["name"]["en"]), re.sub(r"<[^>]+>", "", p["name"]["fa"])),
+                     "x": " ".join(p["added"]["en"].split())[:160], "u": "/en/people/%s/" % p["id"], "p": "", "d": "people"})
+    dj["search"] = keep
+    json.dump(dj, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+    return len(d["people"])
 
 
 def build(dist):
@@ -256,6 +334,7 @@ def build(dist):
     mem = members(dist)
     order = [p["id"] for p in sorted(d["people"], key=lambda q: (q["year"], q["id"]))]
     n = 0
+    probs = problems()
     for lg in ("en", "fa"):
         base = os.path.join(dist, lg, "people")
         os.makedirs(base, exist_ok=True)
@@ -263,10 +342,11 @@ def build(dist):
         n += 1
         for p in d["people"]:
             os.makedirs(os.path.join(base, p["id"]), exist_ok=True)
-            open(os.path.join(base, p["id"], "index.html"), "w", encoding="utf-8").write(profile(lg, d, dist, p, order))
+            open(os.path.join(base, p["id"], "index.html"), "w", encoding="utf-8").write(profile(lg, d, dist, p, order, probs))
             n += 1
     api(dist, d)
     nw = wiki_lines(dist, d)
+    search_entries(dist, d)
     print("people_pages: %d pages, %d members, api/people-of-science.json, People line on %d wiki pages" % (n, len(mem), nw))
 
 

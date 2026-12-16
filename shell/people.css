@@ -8,11 +8,23 @@
 .plist{list-style:none;margin:8px 0 0;padding:0}
 .pperiod{scroll-margin-top:70px;margin:22px 0 0;padding:0}
 .pperiod h3{margin:0;font-size:16px;color:var(--ob-muted,#585d65);border-bottom:1px solid var(--ob-line,#d9d5cb);padding-bottom:4px}
-.prow{display:grid;grid-template-columns:1fr;gap:2px;padding:14px 0;border-bottom:1px solid var(--ob-line,#d9d5cb)}
+.prow{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;padding:4px 0;border-bottom:1px solid var(--ob-line,#d9d5cb)}
 .pyear{margin:0;font-weight:700;color:var(--ob-accent,#1f5f8b);font-size:16px}
+.prow .pbody{grid-column:1/-1}
 .pbody p{margin:3px 0}
+.pbody summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:2px 0}
 .pwork{font-weight:600}
-.pwho a{display:inline-block;padding:10px 0;min-height:24px;font-weight:600}
+.pwho{margin:0;justify-self:end;text-align:end}
+.pwho a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.pnames{margin:14px 0 6px;border:1px solid var(--ob-line,#d9d5cb);border-radius:12px;background:var(--ob-panel,#fff);padding:0 14px}
+.pnames>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.pnlist,.pnlist ul{list-style:none;margin:0;padding:0}
+.pnlist>li{padding:4px 0 8px;border-top:1px solid var(--ob-line,#d9d5cb)}
+.pnper{display:block;font-size:14px;color:var(--ob-muted,#585d65);margin:2px 0}
+.pnlist ul{display:flex;flex-wrap:wrap;gap:0 16px}
+.pnlist ul a{display:inline-flex;align-items:center;min-height:44px}
+.pliving{font-weight:600;margin:6px 0}
+.plabel{display:inline-flex;align-items:center;min-height:44px;color:var(--ob-muted,#585d65);font-size:15px}
 .pdis{color:var(--ob-text,#1d1f23);border-inline-start:3px solid var(--ob-accent,#1f5f8b);padding-inline-start:8px;font-size:15px}
 .pgap{list-style:none;margin:6px 0;padding:6px 0;color:var(--ob-muted,#585d65);font-size:14px;text-align:center}
 .pmembers{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
@@ -30,10 +42,13 @@
 .psrc{font-size:15px;color:var(--ob-muted,#585d65)}
 .pnav{display:flex;justify-content:space-between;gap:12px;margin:28px 0 0;padding-top:12px;border-top:1px solid var(--ob-line,#d9d5cb)}
 .pnav a{display:inline-block;padding:10px 0;min-height:24px}
-.wikipeople{max-width:720px;margin:20px auto;padding:0 16px;font-size:16px}
 @media (min-width:900px){
   .prow{grid-template-columns:150px 1fr;gap:0 18px}
-  .pyear{padding-top:2px}
+  .prow .pyear{grid-column:1;grid-row:1}
+  .prow .pwho{grid-column:2;grid-row:1;justify-self:start}
+  .prow .pbody{grid-column:2;grid-row:2}
+  .pnper{display:inline-block;min-width:150px}
+  .pnlist>li{display:flex;gap:18px;align-items:baseline}
   .pcontrib>li{display:grid;grid-template-columns:150px 1fr;gap:0 18px}
   .pcontrib .pyear{grid-row:1}
 }

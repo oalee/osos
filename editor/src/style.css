@@ -412,3 +412,36 @@ span.raw-i:has(.xref) { white-space: normal; }
 @media (max-width: 699px) { .modal.discuss { width: 100%; max-height: 92vh; } .overlay:has(.modal.discuss), .overlay:has(.modal.publish) { align-items: flex-end; } .modal.discuss textarea, .modal.publish input[type=text] { font-size: 16px; } }
 
 .dmsg .who { display: flex; align-items: center; gap: 8px; } .dmsg .when { color: var(--muted); font-size: 12.5px; }
+
+/* ticket E1 to E5: History in plain words, Who wrote this beside the text, Versions apart from Saves */
+.hhead { padding: 10px 14px 4px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.hrow.named { box-shadow: inset 3px 0 0 var(--accent); } .hrow.named .hsub::before { content: "\2605  "; color: var(--accent); }
+.dhead .kind { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.pchange { margin: 0 0 18px; display: grid; gap: 8px; max-width: 760px; }
+.pside { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--panel); }
+.pside .plabel { display: block; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.ptext { margin: 0; line-height: 1.6; font-size: 16px; }
+.ptext .rm { background: var(--del-bg); color: var(--del-ink); text-decoration: line-through; border-radius: 3px; }
+.ptext .ad { background: var(--add-bg); color: var(--add-ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; border-radius: 3px; }
+.gitfold { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 8px; }
+.gitfold summary { cursor: pointer; color: var(--muted); padding: 10px 0; }
+.gitfold .meta { font: 12.5px ui-monospace, Menlo, monospace; color: var(--muted); }
+.whodoc { max-width: 880px; }
+.whodoc .wp { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.whodoc .wp.head .ptext { font-size: 20px; font-weight: 650; }
+.wname { text-align: start; border: 0; background: transparent; color: var(--ink); padding: 4px 6px; margin: -4px -6px; border-radius: 6px; cursor: pointer; align-self: start; font: inherit; font-size: 13px; line-height: 1.35; }
+.wname:hover { background: var(--accent-soft); } .wname b { display: block; } .wname .wdate { color: var(--muted); }
+label.about { display: flex; align-items: center; gap: 6px; } label.about select { flex: 1; min-width: 0; }
+@media (max-width: 699px) {
+  .whodoc .wp { grid-template-columns: 1fr; gap: 0; padding: 8px 0; }
+  .wname { display: flex; gap: 8px; align-items: baseline; min-height: 44px; align-content: center; flex-wrap: wrap; }
+  .wname b { display: inline; }
+  #pane-history.who-on .hside .hlist, #pane-history.who-on .hside .hnote { display: none; }
+  #pane-history.who-on .hside { max-height: none; }
+  .hbar { flex-wrap: wrap; gap: 8px; }
+  .hbar .btn, .hbar .btn.small, .hdetail .btn, .hdetail .btn.small, .dmsg .btn.small, .modal.discuss .btn.small { min-height: 44px; }
+  .hrow { min-height: 44px; }
+  .gitfold summary { min-height: 44px; display: flex; align-items: center; }
+  #view-switch button { min-height: 44px; }
+  #tip .x { min-width: 44px; min-height: 44px; margin: -12px -10px -12px 0; }
+}

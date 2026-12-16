@@ -1012,6 +1012,33 @@ function renderPatch(patch) {
 }
 
 // ---- history ----------------------------------------------------------------------------------------------
+const CHANGE_WORDS = { edit: 'edited the text', suggest: 'suggested a change', accept: 'accepted a suggestion', decline: 'declined a suggestion', comment: 'wrote a comment', raise: 'raised a question', restore: 'put back an older version', version: 'named a version', publish: 'published a version', discuss: 'wrote in the discussion' };
+const penName = (a) => (a === 'Earlier author' ? 'before the editor' : a);
+const isVersion = (c) => /^Version: /.test(c.subject || '');
+const saveWord = (c) => (isVersion(c) ? c.subject.replace(/^Version:\s*/, '') : CHANGE_WORDS[c.change] || (c.subject || '(no message)'));
+const fmtDay = (iso) => { try { return new Date(iso).toLocaleDateString(undefined, { dateStyle: 'medium' }); } catch { return iso; } };
+function docTitle() {
+  const m = (S.id ? getText() : '').match(/^#\s+(.+)$/m);
+  const t = m ? m[1].replace(/\{#[^}]*\}|[*_`]|\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim() : '';
+  return t || $('#title-name').textContent;
+}
+function wordMarks(a, b, cls, side) {   // the words of `a` as a paragraph, the ones that differ from `b` marked
+  const out = el('p', { class: 'ptext', dir: 'auto' });
+  diffWords(a, b).forEach((p) => { if (p[side]) out.append(el('span', { class: cls }, p.value)); else if (!p.added && !p.removed) out.append(p.value); });
+  return out;
+}
+function plainChanges(d) {
+  const box = el('div', { class: 'plainchanges' });
+  (d.changes || []).forEach((x) => {
+    const one = el('div', { class: 'pchange' });
+    if (x.before && x.after) one.append(el('div', { class: 'pside before' }, el('span', { class: 'plabel' }, 'Before'), wordMarks(x.before, x.after, 'rm', 'removed')), el('div', { class: 'pside after' }, el('span', { class: 'plabel' }, 'After'), wordMarks(x.after, x.before, 'ad', 'added')));
+    else if (x.after) one.append(el('div', { class: 'pside after' }, el('span', { class: 'plabel' }, 'Added'), el('p', { class: 'ptext', dir: 'auto' }, el('span', { class: 'ad' }, x.after))));
+    else one.append(el('div', { class: 'pside before' }, el('span', { class: 'plabel' }, 'Removed'), el('p', { class: 'ptext', dir: 'auto' }, el('span', { class: 'rm' }, x.before))));
+    box.append(one);
+  });
+  if (!box.children.length) box.append(el('div', { class: 'dnone' }, 'The words did not change in this save.'));
+  return box;
+}
 async function openHistory() {
   if (!S.id) return;
   S.pending = getText();
@@ -1020,41 +1047,50 @@ async function openHistory() {
   showPane('history'); $('#toolbar').replaceChildren();
   try {
     const h = await api('api/history?id=' + encodeURIComponent(S.id));
-    const list = el('div', { class: 'hlist' }), detail = el('div', { class: 'hdetail scroll' }, el('div', { class: 'empty' }, h.commits.length ? 'Pick a save on the left to see what changed.' : 'No saves in Git yet.'));
-    const rows = [];
+    const list = el('div', { class: 'hlist' }), detail = el('div', { class: 'hdetail scroll' }, el('div', { class: 'empty' }, h.commits.length ? 'Pick a save on the left to see what changed.' : 'Nothing saved yet.'));
+    const rows = []; let last = null;
+    const who = el('div', { class: 'whodoc' });
+    const whoBtn = el('button', { class: 'btn small', id: 'btn-who', 'aria-pressed': 'false' }, 'Who wrote this');
+    const setWho = (on) => { whoBtn.setAttribute('aria-pressed', String(on)); whoBtn.classList.toggle('on', on); pane.classList.toggle('who-on', on); };
     async function show(c, row) {
+      setWho(false); last = [c, row];
       rows.forEach((r) => r.classList.remove('on')); if (row) row.classList.add('on');
       detail.replaceChildren(el('div', { class: 'empty' }, 'Loading'));
       try {
         const d = await api(`api/diff?id=${encodeURIComponent(S.id)}&rev=${c.hash}`);
+        const named = isVersion(c);
         detail.replaceChildren(
-          el('div', { class: 'dhead' }, el('h3', {}, d.message.split('\n')[0] || c.subject), el('div', { class: 'meta' }, `${d.author}  ·  ${fmtDate(d.date)}` + (S.reviewer ? '' : `  ·  commit ${c.short}`) + (d.suggested_by ? '  ·  suggested by ' + d.suggested_by : ''))),
-          d.patch ? renderPatch(d.patch) : el('div', { class: 'dnone' }, 'No text changes in this save.'),
+          el('div', { class: 'dhead' }, named ? el('div', { class: 'kind' }, 'Version') : null, el('h3', {}, named ? saveWord(c) : (CHANGE_WORDS[d.change] || d.message.split('\n')[0] || c.subject)), el('div', { class: 'meta' }, `${penName(d.author)}  ·  ${fmtDate(d.date)}` + (d.suggested_by ? '  ·  suggested by ' + d.suggested_by : ''))),
+          plainChanges(d),
           el('div', { class: 'row' }, ...(d.threads || []).map((x) => el('button', { class: 'btn open-thread', onclick: () => { closeHistory(); setTimeout(() => focusThread(x.id), 150); } }, `Open the thread (${(TYPES[x.type] || TYPES.comment).word.toLowerCase()}, ${(STATE_LABEL[x.state] || x.state).toLowerCase()})`)),
-            S.reviewer ? null : el('button', { class: 'btn', title: 'Put this older version back as the current text. It becomes a new version; nothing is lost.', onclick: () => restore(c) }, 'Restore this version')));
+            S.reviewer ? null : el('button', { class: 'btn', title: 'Put this older version back as the current text. It becomes a new version; nothing is lost.', onclick: () => restore(c) }, 'Restore this version')),
+          el('details', { class: 'gitfold' }, el('summary', {}, 'Details for Git users'), el('div', { class: 'meta' }, 'Commit ' + (d.hash || c.hash)), d.patch ? renderPatch(d.patch) : el('div', { class: 'dnone' }, 'No text changes in this save.')));
       } catch (e) { detail.replaceChildren(el('div', { class: 'empty' }, e.message)); }
     }
-    const who = el('div', { class: 'hlist who-list', hidden: true });
-    const whoBtn = el('button', { class: 'btn small', id: 'btn-who', 'aria-pressed': 'false', onclick: async () => {
-      const on = whoBtn.getAttribute('aria-pressed') !== 'true'; whoBtn.setAttribute('aria-pressed', String(on)); whoBtn.classList.toggle('on', on);
-      who.hidden = !on; list.hidden = on;
-      if (on && !who.dataset.done) {
-        who.dataset.done = '1'; who.replaceChildren(el('div', { class: 'empty' }, 'Loading'));
-        try {
-          const b = await api('api/blame?id=' + encodeURIComponent(S.id));
-          who.replaceChildren(el('div', { class: 'hnote' }, b.note || ''), ...b.paragraphs.map((p) => el('button', { class: 'hrow wrow', title: 'Open the save that last changed this paragraph', onclick: () => show({ hash: p.hash, short: p.short, subject: p.how }, null) },
-            el('div', { class: 'hsub wtext', dir: 'auto' }, p.text), el('div', { class: 'hmeta' }, el('b', {}, p.author), '  ' + new Date(p.date).toLocaleDateString(undefined, { dateStyle: 'medium' })))));
-          if (!b.paragraphs.length) who.append(el('div', { class: 'empty' }, 'Nothing saved in Git yet.'));
-        } catch (e) { who.replaceChildren(el('div', { class: 'empty' }, e.message)); }
-      }
-    } }, 'Who wrote this');
-    h.commits.forEach((c) => {
-      const row = el('button', { class: 'hrow', onclick: () => show(c, row) }, el('div', { class: 'hsub' + (/^Version: /.test(c.subject) ? ' named' : '') }, c.subject || '(no message)'), el('div', { class: 'hmeta' }, el('b', {}, c.author), '  ' + fmtDate(c.date)));
-      rows.push(row); list.append(row);
-    });
+    async function showWho() {
+      setWho(true); rows.forEach((r) => r.classList.remove('on'));
+      detail.replaceChildren(el('div', { class: 'empty' }, 'Loading'));
+      try {
+        const b = await api('api/blame?id=' + encodeURIComponent(S.id));
+        who.replaceChildren(el('div', { class: 'hnote' }, b.note || ''), ...b.paragraphs.map((p) => el('div', { class: 'wp' + (p.heading ? ' head' : '') },
+          el('button', { class: 'wrow wname', title: 'Open the save that last changed this paragraph', onclick: () => show({ hash: p.hash, short: p.short, subject: p.how, change: '' }, null) }, el('b', {}, penName(p.author)), el('span', { class: 'wdate' }, fmtDay(p.date))),
+          el('p', { class: 'ptext', dir: 'auto' }, p.plain || p.text))));
+        if (!b.paragraphs.length) who.append(el('div', { class: 'empty' }, 'Nothing saved yet.'));
+        detail.replaceChildren(who);
+      } catch (e) { detail.replaceChildren(el('div', { class: 'empty' }, e.message)); }
+    }
+    whoBtn.addEventListener('click', () => { if (whoBtn.getAttribute('aria-pressed') === 'true') { if (last) show(last[0], last[1]); else { setWho(false); detail.replaceChildren(el('div', { class: 'empty' }, 'Pick a save to see what changed.')); } } else showWho(); });
+    const addRow = (c) => {
+      const row = el('button', { class: 'hrow' + (isVersion(c) ? ' named' : ''), onclick: () => show(c, row) }, el('div', { class: 'hsub' }, saveWord(c)), el('div', { class: 'hmeta' }, el('b', {}, penName(c.author)), '  ' + fmtDate(c.date)));
+      row._c = c; rows.push(row); return row;
+    };
+    const vers = h.commits.filter(isVersion), saves = h.commits.filter((c) => !isVersion(c));
+    if (vers.length) list.append(el('div', { class: 'hhead' }, 'Versions'), ...vers.map(addRow));
+    list.append(el('div', { class: 'hhead' }, 'Saves'), ...saves.map(addRow));
+    if (!saves.length) list.append(el('div', { class: 'hnote' }, 'No saves yet.'));
     pane.replaceChildren(el('div', { class: 'hwrap' }, el('div', { class: 'hside' },
-      el('div', { class: 'hbar' }, el('button', { class: 'btn', onclick: closeHistory }, 'Back to writing'), el('b', {}, 'History'), el('span', { class: 'grow' }), whoBtn), h.note ? el('div', { class: 'hnote' }, h.note.text) : null, list, who), detail));
-    if (rows[0]) rows[0].click();
+      el('div', { class: 'hbar' }, el('button', { class: 'btn', onclick: closeHistory }, 'Back to writing'), el('b', {}, 'History'), el('span', { class: 'grow' }), whoBtn), h.note ? el('div', { class: 'hnote' }, h.note.text) : null, list), detail));
+    (rows.find((r) => r._c === h.commits[0]) || rows[0] || { click() {} }).click();
   } catch (e) { pane.replaceChildren(el('div', { class: 'empty' }, e.message)); }
 }
 function closeHistory() { const t = S.pending; enterView(S.beforeHistory, S.live ? undefined : t); if (!S.live) setDirty(t !== S.saved); renderRevbar(); }
@@ -1132,13 +1168,13 @@ async function sendDiscussion(ta, warnBox, confirm) {
 $('#btn-discuss').addEventListener('click', () => {
   if (!S.id) return;
   S.discussSec = S.discussSec && sectionsOf().includes(S.discussSec) ? S.discussSec : '';
-  const sel = el('select', { id: 'discuss-sec', 'aria-label': 'Which part' }, el('option', { value: '' }, 'The whole document'), ...sectionsOf().map((h) => el('option', { value: h }, short(h, 60))));
+  const sel = el('select', { id: 'discuss-sec', 'aria-label': 'About' }, el('option', { value: '' }, 'The whole document'), ...sectionsOf().map((h) => el('option', { value: h }, short(h, 60))));
   sel.value = S.discussSec; sel.addEventListener('change', () => { S.discussSec = sel.value; paintDiscussion(); });
   const ta = el('textarea', { rows: 2, dir: 'auto', placeholder: 'Write to everyone in this document', 'aria-label': 'Write to everyone in this document' });
   const warnBox = el('div', { id: 'discuss-warn' });
   ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendDiscussion(ta, warnBox); } if (e.key === 'Escape') closeDiscussion(); });
   const close = () => closeDiscussion();
-  const box = el('div', { class: 'modal discuss', role: 'dialog', 'aria-label': 'Discussion' }, el('h3', {}, 'Discussion: ' + $('#title-name').textContent), sel,
+  const box = el('div', { class: 'modal discuss', role: 'dialog', 'aria-label': 'Discussion' }, el('h3', {}, 'Discussion: ' + docTitle()), el('label', { class: 'about' }, el('span', {}, 'About: '), sel),
     el('div', { class: 'notice' }, S.sandbox ? 'Practice only: deleted within a day. Not public.' : "Kept in the project's record. Read by the author and the invited reviewers. Not public."),
     el('div', { id: 'discuss-msgs', class: 'dmsgs' }), el('div', { id: 'discuss-other', class: 'hint' }), warnBox, ta,
     el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: close }, 'Close'), el('button', { class: 'btn primary', onclick: () => sendDiscussion(ta, warnBox) }, 'Send')));
