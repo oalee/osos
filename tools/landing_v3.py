@@ -135,8 +135,8 @@ def vision(G, t):
         return '<p class="v3-vision"%s>%s</p>' % (mark, E(text))
     L = t.get("_vision_links") or []
     item = lambda i, x: '<li><a href="%s">%s</a></li>' % (E(L[i]), E(x)) if len(L) == len(parts) else "<li>%s</li>" % E(x)
-    label = '<p class="v3-vision-label">%s</p>' % E(t["vision_label"]) if t.get("vision_label") else ""
-    return '<div class="v3-vision"%s>%s<p>%s</p><ul>%s</ul></div>' % (mark, label, E(head.strip()), "".join(item(i, x) for i, x in enumerate(parts)))
+    label = '<span class="v3-vision-label">%s</span> ' % E(t["vision_label"]) if t.get("vision_label") else ""
+    return '<div class="v3-vision"%s><p>%s%s</p><ul>%s</ul></div>' % (mark, label, E(head.strip()), "".join(item(i, x) for i, x in enumerate(parts)))
 
 
 def tabs(items, name, label, cls):
@@ -167,12 +167,21 @@ def body(t, video, times, G):
     ai = '<p class="v3-ai">%s</p>' % E(t["ai"]) if t.get("ai") else ""
     foot = ('<div class="v3-foot"><label class="v3-depth"><input type="checkbox" class="v3-detail"> <span>%s</span></label>'
             '<p class="v3-source">%s <a href="%s" lang="en" dir="ltr">%s</a></p></div>') % (E(t["expert"]), E(t["source"]), E(t["source_href"]), E(t["source_link"]))
-    return ('<section class="v3-top"><div class="v3-text"><h1>%s</h1>%s<p class="v3-lead">%s</p>%s<p class="v3-why"><a href="%s">%s <span aria-hidden="true">%s</span></a></p></div>'
+    return ('<section class="v3-top"><div class="v3-text"><h1>%s</h1>%s<p class="v3-lead">%s</p>%s<p class="v3-why"><a href="%s">%s <span aria-hidden="true">%s</span></a></p>%s</div>'
             '<div class="v3-video" id="video"><!-- landing-video %s -->%s<!-- /landing-video --></div></section>'
             '<section class="v3-x" id="open-science" aria-labelledby="x-h"><h2 id="x-h">%s</h2><p class="v3-hint">%s</p>'
             '<div class="wh">%s%s</div>%s%s</section>') % (
-        t["h1"], vision(G, t), t["lead"], ai, E(t["why"]["href"]), E(t["why"]["text"]), "&lsaquo;" if t["dir"] == "rtl" else "&rsaquo;",
+        t["h1"], vision(G, t), t["lead"], ai, E(t["why"]["href"]), E(t["why"]["text"]), "&lsaquo;" if t["dir"] == "rtl" else "&rsaquo;", problem(t),
         t["_lang"], video + script_link(t), E(t["x_h"]), E(t["x_hint"]), pic, pn, more(G, t), foot)
+
+
+def problem(t):
+    """the first problem OSOS works on (site/landing.yml `problem`): a heading, a short text and its links; nothing when absent"""
+    p = t.get("problem")
+    if not p:
+        return ""
+    links = "".join('<li><a href="%s">%s</a></li>' % (E(x["href"]), E(x["text"])) for x in p.get("links") or [])
+    return '<div class="v3-problem"><h2>%s</h2><p>%s</p><ul>%s</ul></div>' % (E(p["h"]), E(p["text"]), links)
 
 
 def doors(t, root, dist):

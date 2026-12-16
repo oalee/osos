@@ -12,39 +12,39 @@ estimate: true
 rate_eur_per_hour: 32.31
 fx_usd_per_eur: 1.0855
 author:
-  typed_messages: 260
+  typed_messages: 261
   sessions: 24
-  active_minutes: 748.0
-  active_hours: 12.5
-  cost_eur: 402.8
+  active_minutes: 753.0
+  active_hours: 12.6
+  cost_eur: 405.49
 total:
-  author_eur: 402.8
+  author_eur: 405.49
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 660.6
-  ai_covered_eur: 608.57
-  money_spent_eur_excl_server: 542.8
-  tokens: 1581230447
-  requests: 11838
+  ai_covered_usd: 662.39
+  ai_covered_eur: 610.22
+  money_spent_eur_excl_server: 545.49
+  tokens: 1583564398
+  requests: 11857
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 11837
-    tokens: 1581182620
-    cost_usd: 660.47
+    requests: 11857
+    tokens: 1583564399
+    cost_usd: 662.39
     api_usd: 0
-    covered_usd: 660.47
+    covered_usd: 662.39
   tasks_yml:
-    requests: 11838
-    tokens: 1581230447
-    cost_usd: 660.6
+    requests: 11857
+    tokens: 1583564398
+    cost_usd: 662.39
     api_usd: 0.0
-    covered_usd: 660.6
+    covered_usd: 662.39
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
-  author_minutes_total: 748.0
-  author_minutes_from_timestamps: 748.3
+  author_minutes_total: 753.0
+  author_minutes_from_timestamps: 753.3
   project_sums_match_total: true
   unmapped_task_labels:
   - Apply Fable's default answers
@@ -213,24 +213,24 @@ reconciliation:
   - Writing editor with comments
 projects:
 - tickets: 76
-  author_minutes: 670.9
-  author_eur: 361.34
-  tokens_total: 1457840714
-  requests: 11077.0
+  author_minutes: 675.9
+  author_eur: 364.02
+  tokens_total: 1460174665
+  requests: 11096.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 621.71
-  ai_covered_eur: 572.74
+  ai_covered_usd: 623.5
+  ai_covered_eur: 574.39
   server_eur: null
-  total_eur_excl_server: 501.34
+  total_eur_excl_server: 504.02
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
     ai_eur: 0.0
     server_eur: null
   - payer: the author (own time, unpaid)
-    time_eur: 361.43
+    time_eur: 364.1
     ai_eur: 0.0
     server_eur: null
   project: osos
@@ -333,22 +333,22 @@ tasks:
   title: 'Coordination (general): hours with no specific task'
   project: osos
   proposal: null
-  author_minutes: 308.3
-  author_eur: 166.01
+  author_minutes: 313.3
+  author_eur: 168.69
   tokens:
-    input: 2564
+    input: 2586
     cache_write_5m: 0
-    cache_write_1h: 1888734
-    cache_read: 164198553
-    output: 577441
-  tokens_total: 166667292
-  requests: 1026.0
+    cache_write_1h: 1895199
+    cache_read: 165689781
+    output: 581871
+  tokens_total: 168169437
+  requests: 1035.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 59.5087
-  ai_covered_eur: 54.8214
+  ai_covered_usd: 59.9473
+  ai_covered_eur: 55.2255
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 59.5087
+  list_usd_coordinator_estimate: 59.9473
   server_eur: null
   agents: 0
   models:
@@ -361,7 +361,7 @@ tasks:
     ai_eur: 0.0
     server_eur: null
   - payer: the author (own time, unpaid)
-    time_eur: 166.0115
+    time_eur: 168.6871
     ai_eur: 0.0
     server_eur: null
   estimate: true
@@ -2789,18 +2789,18 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 13374
-    cache_write_5m: 23505076
+    input: 13394
+    cache_write_5m: 23559304
     cache_write_1h: 0
-    cache_read: 714586529
-    output: 6819591
-  tokens_total: 744924570
-  requests: 6501
+    cache_read: 715347844
+    output: 6835834
+  tokens_total: 745756376
+  requests: 6511
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 381.6226
-  ai_covered_eur: 351.5639
-  list_usd_direct: 381.6226
+  ai_covered_usd: 382.967
+  ai_covered_eur: 352.8024
+  list_usd_direct: 382.967
   list_usd_coordinator_estimate: 0.0
   server_eur: null
   agents: 164
