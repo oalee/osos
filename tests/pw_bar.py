@@ -41,8 +41,7 @@ with sync_playwright() as p:
                 if links.count() != 8: fault(tag + " %d platform links, not 8" % links.count()); continue
                 if [links.nth(i).get_attribute("data-door") for i in range(8)] != IDS: fault(tag + " order of platforms differs")
                 cur = pg.locator(sel + '[aria-current="page"]')
-                want = "people" if k == "ideas" else k   # with one person the Explorer opens #/ideas on that person's profile (Views.tsx), which is People
-                if cur.count() != 1 or cur.get_attribute("data-door") != want: fault(tag + " current is not %s" % k)
+                if cur.count() != 1 or cur.get_attribute("data-door") != k: fault(tag + " current is not %s" % k)
                 for i in range(8):
                     box = links.nth(i).bounding_box()
                     if not box or box["height"] < 43.5 or box["width"] < (56 if phone else 44) - .5: fault(tag + " target %d too small %r" % (i, box))

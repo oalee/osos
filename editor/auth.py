@@ -48,9 +48,9 @@ def save(d):
     os.chmod(USERS, 0o600)
 
 
-def create_guest(role="reviewer", roots=None, start=None, real=None):
+def create_guest(role="reviewer", roots=None, start=None, real=None, token=None, bundle=False):
     """A guest: no real name needed. Her pseudonym is made per project by pseudonym.py when she first appears there."""
-    return create(real or "Guest", role, roots=roots or [], start=start, guest=True)
+    return create(real or "Guest", role, roots=roots or [], start=start, guest=True, token=token, bundle=bundle)
 
 
 def pseudonym_of(u, project):
@@ -58,16 +58,16 @@ def pseudonym_of(u, project):
     return pseudonym.get(project, u["id"])
 
 
-def create(name, role, roots=None, start=None, guest=False):
+def create(name, role, roots=None, start=None, guest=False, token=None, bundle=False):
     """New invite. Returns (user id, token). The token is shown once by the caller and is not recoverable."""
     name = " ".join((name or "").replace("<", "").replace(">", "").split())[:60]
     if not name or role not in ROLES:
         raise ValueError("name and a role (author or reviewer) are required")
-    token = secrets.token_urlsafe(16)  # 128 random bits
+    token = token or secrets.token_urlsafe(16)  # 128 random bits (a bundle link, R4, brings its own: the same token opens the ideas workspace)
     with locked():
         d = load()
         uid = "u" + secrets.token_hex(3)
-        d["users"][uid] = {"id": uid, "name": name, "role": role, "guest": guest, "roots": roots or (["*"] if role == "author" else []),
+        d["users"][uid] = {"id": uid, "name": name, "role": role, "guest": guest, "bundle": bundle, "roots": roots or (["*"] if role == "author" else []),
                            "color": COLORS[len(d["users"]) % len(COLORS)], "start": start, "token_hash": h(token), "revoked": False,
                            "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "last_seen": None}
         save(d)

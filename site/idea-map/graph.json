@@ -1897,6 +1897,18 @@
    "url": "https://ososcience.duckdns.org/en/records/osos/I-056/"
   },
   {
+   "id": "osos/I-057",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Learn the errors in your own thinking: fallacies, cognitive biases and critical thinking, as the defence against propaganda",
+   "anchor": "i-057",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-057/"
+  },
+  {
    "id": "wlf-propaganda/P-001",
    "type": "record",
    "kind": "problem",
@@ -4932,7 +4944,7 @@
    "audience": "general",
    "status": null,
    "title": "People can be manipulated: propaganda works",
-   "summary": "Democracy assumes that citizens form their own views, but organised campaigns use propaganda, bots and coordinated accounts to manipulate public opinion, and some of them change what people talk about.",
+   "summary": "Democracy assumes that citizens form their own views, but organised campaigns use propaganda, bots and coordinated accounts to manipulate public opinion, and some of them change what people talk about. Dictatorships use the same tools to control their people.",
    "note": null,
    "source_url": null,
    "sources": [
@@ -9107,6 +9119,17 @@
    "to": "osos/I-052"
   },
   {
+   "from": "osos/I-057",
+   "type": "relates-to",
+   "to": "osos/I-019"
+  },
+  {
+   "from": "osos/I-057",
+   "type": "serves",
+   "to": "way/w-5",
+   "by": "ai"
+  },
+  {
    "from": "osos/D-042",
    "type": "relates-to",
    "to": "collaborative-editor"
@@ -11864,7 +11887,7 @@
     "osos/I-010",
     "osos/I-017"
    ],
-   "total": 121
+   "total": 122
   },
   {
    "key": "questions",
@@ -11951,10 +11974,10 @@
     "osos/I-039",
     "osos/I-048",
     "osos/I-009",
-    "osos/I-022",
-    "osos/I-030"
+    "osos/I-019",
+    "osos/I-022"
    ],
-   "total": 106
+   "total": 107
   },
   {
    "key": "decisions",
@@ -12032,7 +12055,7 @@
     "osos/I-045",
     "osos/Q-002"
    ],
-   "total": 137
+   "total": 138
   },
   {
    "key": "project-wlf-propaganda",
@@ -12411,8 +12434,8 @@
     "topic/deliberative-democracy",
     "osos/I-015",
     "topic/plain-language",
-    "way/w-6",
     "way/w-5",
+    "way/w-6",
     "osos/I-016",
     "topic/persuasion",
     "topic/data-annotation",

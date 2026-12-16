@@ -2,8 +2,8 @@ import { useEffect, useState } from "preact/hooks";
 
 export interface Route { path: string; params: URLSearchParams }
 
-// Old addresses go to the nearest new screen (UX 8): the ideas and the views list are the People door; the map stays by address only.
-const OLD: Record<string, string> = { "/ideas": "/people", "/views": "/people" };
+// Old addresses go to the nearest new screen (UX 8): the views list is the People door; the ideas have their own screen; the map stays by address only.
+const OLD: Record<string, string> = { "/views": "/people" };
 
 function parse(): Route {
   let h = location.hash.replace(/^#/, "");

@@ -57,20 +57,41 @@ function Trail({ g, via, here }: { g: G; via: string[]; here: string }) {
 
 
 
+// ---- the Ideas screen: every idea, problem, question and proposal under its category (the author's five), each a link to its note;
+// the navigator is on the left and the graph of these kinds on the right, as in the Knowledge workspace ----
+const IDEA_KINDS = ["idea", "problem", "question", "proposal"];
+function IdeasHome({ g, area }: { g: G; area: string }) {
+  const W = useW(g);
+  const areas = g.nodes.filter((n) => n.kind === "area" && (!area || n.id === "area/" + area));
+  return (
+    <div class="ideas-home">
+      <h1>{W("ideas", "Ideas")}</h1>
+      {areas.map((a) => {
+        const items = g.nodes.filter((n) => IDEA_KINDS.includes(n.kind) && n.area === a.id.slice(5)).sort((x, y) => x.title.localeCompare(y.title));
+        return (
+          <section>
+            <h2><a href={href("/ideas/" + a.id.slice(5))}>{a.title}</a> <span class="muted">{items.length}</span></h2>
+            <ul>{items.map((n) => <li><a href={href("/r/" + n.id)}>{n.title}</a></li>)}</ul>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
 // ---- screens ----
 export function Views({ route }: { route: Route }) {
   const [g, setG] = useState<G | null | undefined>(undefined);
   const inv = useInvite(), wide = useWide();
   useEffect(() => { loadViews().then(setG); }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [route.path]);
-  // old addresses go to the nearest new screen: the ideas of an area are the author's group, any other old view is the platform
+  // old addresses go to the nearest new screen: the old ideas view is the Ideas screen, any other old view is the platform
   useEffect(() => {
-    if (!g || !(route.path.startsWith("/v/") || route.path.startsWith("/ideas/"))) return;
+    if (!g || !route.path.startsWith("/v/")) return;
     const ps = route.path.split("/").filter(Boolean), id = ps[0] === "v" ? ps[1] : "ideas", vd = g.views.find((x) => x.id === id);
     if (vd?.visual === "tree") { go(ps[0] === "v" && ps[2] ? "/r/" + decodeURIComponent(ps.slice(2).join("/")) : "/knowledge", {}, true); return; }
-    const who = g.nodes.find((n) => n.kind === "person" && n.author) ?? g.nodes.find((n) => n.kind === "person");
-    const area = ps[0] === "v" ? ps[2] : ps[1];
-    if (id === "ideas" && who) go("/people/" + who.id.slice(7) + (area && g.by.has("area/" + area) ? "/area/" + area : ""), {}, true);
+    const area = ps[2];
+    if (id === "ideas") go("/ideas" + (area && g.by.has("area/" + area) ? "/" + area : ""), {}, true);
     else go(g.ladder.some((r) => r.id === id) ? "/osos/" + id : "/osos", {}, true);
   }, [g, route.path]);
   useEffect(() => { const t = setTimeout(() => { const h = document.querySelector("main h1"); if (h?.textContent) document.title = h.textContent + " · OSOS"; }, 60); return () => clearTimeout(t); }, [g, route.path]);
@@ -93,6 +114,7 @@ export function Views({ route }: { route: Route }) {
   else if (p === "/add" || p.startsWith("/add/")) body = <Add key={p + "?" + route.params.toString()} g={g} kind={p.slice(5)} params={route.params} />;
   else if (p === "/me") body = <Me />;
   else if (p === "/knowledge") { body = <Workspace g={g} lensKinds={g.lenses?.[0]?.kinds}><Outline g={g} /></Workspace>; ws = true; }
+  else if (p === "/ideas" || p.startsWith("/ideas/")) { body = <Workspace g={g} lensKinds={IDEA_KINDS}><IdeasHome g={g} area={p.slice(7)} /></Workspace>; ws = true; }
   else if (p === "/people" || p === "/views") body = <><DoorTrail path={p} /><People g={g} inv={inv} /></>;
   else if (p.startsWith("/people/")) {
     const parts = p.slice(8).split("/"), who = g.by.get("person/" + decodeURIComponent(parts[0]));

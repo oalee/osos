@@ -1,0 +1,118 @@
+/* The vision page, "The public school of science" (tools/vision_page.py, words: site/vision.yml). Loaded after shell.css.
+   Phone first (375), then 700 and 900 and up. Light and dark through the site's variables plus one colour per point of the vision.
+   Right-to-left: only logical properties and grid, so the Farsi page mirrors by itself; the tree picture is not mirrored. */
+.vz{--c-learn:#2c5aa0;--c-ideas:#8a5d00;--c-problems:#6f48a8;--c-research:#1f7551;--c-thinking:#b5402f;--on:#fff;--soft:#f1efe8;
+  max-width:1080px;margin:0 auto;padding:18px 16px 40px;box-sizing:border-box}
+[data-theme=dark] .vz{--c-learn:#7fb0ea;--c-ideas:#e0b04a;--c-problems:#b99cf0;--c-research:#5fc79a;--c-thinking:#ec7c6a;--on:#14171a;--soft:#1f2429}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .vz{--c-learn:#7fb0ea;--c-ideas:#e0b04a;--c-problems:#b99cf0;--c-research:#5fc79a;--c-thinking:#ec7c6a;--on:#14171a;--soft:#1f2429}}
+.vz-k-learn{--k:var(--c-learn)}.vz-k-ideas{--k:var(--c-ideas)}.vz-k-problems{--k:var(--c-problems)}.vz-k-research{--k:var(--c-research)}.vz-k-thinking{--k:var(--c-thinking)}
+.vz p{margin:0}
+.vz-num{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--k);color:var(--on);font-weight:700;font-size:15px;line-height:1}
+.vz-lbl{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+html[dir=rtl] .vz-lbl{letter-spacing:0;font-size:13.5px}
+
+/* the opening: the name of the vision, what it means in three lines, and its points */
+.vz-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:10px 0 30px}
+.vz-kicker{font-size:14px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+html[dir=rtl] .vz-kicker{letter-spacing:0;font-size:15px}
+.vz h1{font-size:clamp(34px,9vw,58px);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+html[dir=rtl] .vz h1{letter-spacing:0;line-height:1.35}
+.vz-lead{font-size:19px;line-height:1.5;max-width:30em}
+.vz-points{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 8px 6px}
+.vz-points h2{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;padding:0 8px}
+html[dir=rtl] .vz-points h2{letter-spacing:0;font-size:14.5px}
+.vz-points ol{list-style:none;margin:0;padding:0}
+.vz-points li+li{border-top:1px solid var(--line)}
+.vz-points a{display:flex;align-items:center;gap:12px;padding:11px 8px;min-height:52px;text-decoration:none;color:var(--text);font-weight:600;font-size:17px;line-height:1.35;border-radius:8px}
+.vz-points a:hover{background:var(--accent-bg)}
+
+/* one point of the vision: the world today beside the world we want */
+.vz-idea{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:30px 0;border-top:1px solid var(--line);scroll-margin-top:64px;position:relative}
+#living-knowledge{position:absolute;top:-64px}
+.vz-was{display:flex;gap:12px;align-items:flex-start}
+.vz-was p{font-size:15.5px;line-height:1.45;color:var(--muted);max-width:34em}
+.vz-want{min-width:0}
+.vz-eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--on);background:var(--k);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.vz-idea h2{font-size:clamp(24px,5.6vw,34px);line-height:1.18;margin:0 0 12px;font-weight:750;text-wrap:balance;max-width:22em}
+html[dir=rtl] .vz-idea h2{line-height:1.45}
+.vz-text{font-size:17.5px;line-height:1.6;max-width:38em}
+.vz-how,.vz-now{font-size:15px;line-height:1.5;color:var(--muted);max-width:44em;padding-inline-start:12px;border-inline-start:3px solid var(--line)}
+.vz-how{margin-top:18px!important;padding-bottom:6px}
+.vz-now{border-inline-start-color:var(--k)}
+.vz-how b,.vz-now b{color:var(--text);font-weight:650}
+.vz-how a,.vz-now a{font-weight:600;white-space:nowrap}
+
+/* the tree of science through time: six moments on a drawn tree, the chosen one told under it */
+.vz-tree{margin:20px 0 0;max-width:470px}
+.vz-ttop,.vz-troot{font-size:13px;font-weight:650;color:var(--muted);text-align:center}
+.vz-ttop{border-bottom:2px dotted var(--k);padding-bottom:4px}
+.vz-troot{margin-top:2px!important}
+.vz-canvas{position:relative;aspect-ratio:100/88}
+.vz-canvas svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vz-br{fill:none;stroke:var(--k);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.75}
+.vz-br.far{stroke-width:1.5;opacity:.3}
+.vz-br.dash{stroke-dasharray:2 7}
+.vz-node{position:absolute;transform:translate(-50%,-10px);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0 2px 4px;font-size:12.5px;line-height:1.3;color:var(--text);white-space:nowrap;border-radius:8px}
+.vz-node strong,.vz-node span:last-child{background:var(--bg);padding:0 4px;border-radius:4px}
+.vz-node strong{font-size:13.5px;margin-top:3px}
+.vz-node span:last-child{color:var(--muted)}
+.vz-dot{width:20px;height:20px;border-radius:50%;border:3.5px solid var(--k);background:var(--bg);box-sizing:border-box;transition:transform .12s}
+.vz-node:hover .vz-dot{transform:scale(1.2)}
+.vz-node[aria-pressed=true] .vz-dot{background:var(--k);box-shadow:0 0 0 4px var(--accent-bg)}
+.vz-node[aria-pressed=true] strong{color:var(--k)}
+.vz-thint{font-size:14px;color:var(--muted);margin-top:12px!important}
+.vz-tlist{list-style:none;margin:8px 0 0;padding:0;font-size:15.5px;line-height:1.5}
+.vz-tlist li{background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--k);border-radius:8px;padding:10px 12px;margin-bottom:6px}
+.vz-tree.js .vz-tlist{min-height:7.6em}
+.vz-tree.js .vz-tlist li{display:none;margin:0}
+.vz-tree.js .vz-tlist li.on{display:block}
+.vz-tf{display:block;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--k)}
+html[dir=rtl] .vz-tf{letter-spacing:0;font-size:13.5px}
+.vz-tleg{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-top:6px!important}
+.vz-tleg span{flex:none;width:30px;border-top:3px dotted var(--k)}
+
+/* the bug and its defence */
+.vz-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:26px;max-width:44em}
+.vz-steps li{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15.5px;line-height:1.4}
+.vz-steps b{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+html[dir=rtl] .vz-steps b{letter-spacing:0;font-size:14px}
+.vz-steps li+li::before{content:"\2193";position:absolute;top:-25px;inset-inline-start:50%;font-size:18px;color:var(--muted);line-height:1.3}
+.vz-s-bug{border-color:var(--c-thinking)!important;background:color-mix(in srgb,var(--c-thinking) 9%,var(--panel))!important}
+.vz-s-bug b{color:var(--c-thinking)}
+.vz-s-defence{border-color:var(--c-research)!important;background:color-mix(in srgb,var(--c-research) 9%,var(--panel))!important}
+.vz-s-defence b{color:var(--c-research)}
+
+/* take part, and the quiet links */
+.vz-part,.vz-quiet{border-top:1px solid var(--line);padding:30px 0 0;scroll-margin-top:64px}
+.vz-part h2{font-size:clamp(24px,5.6vw,34px);line-height:1.2;margin:0 0 4px;font-weight:750}
+.vz-sub{color:var(--muted);font-size:17px}
+.vz-doors{list-style:none;margin:16px 0 30px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.vz-doors a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
+.vz-doors a:hover{border-color:var(--accent);background:var(--accent-bg)}
+.vz-have{display:block;font-size:18px;font-weight:700;line-height:1.3;margin-bottom:4px}
+.vz-do{display:block;font-size:15.5px;line-height:1.45;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.vz-quiet{padding-top:20px}
+.vz-quiet h2{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 4px}
+.vz-quiet ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px}
+.vz-quiet a{display:inline-flex;align-items:center;min-height:40px}
+.vz-bar .note{display:inline}
+
+@media (min-width:700px){
+  .vz-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vz-steps li+li::before{content:"\2192";top:50%;inset-inline-start:-22px;transform:translateY(-50%)}
+  html[dir=rtl] .vz-steps li+li::before{content:"\2190"}
+  .vz-doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:900px){
+  .vz{padding:26px 24px 56px}
+  .vz-hero{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center;padding:26px 0 46px}
+  .vz-lead{font-size:20.5px}
+  .vz-points{padding:18px 12px 8px}
+  .vz-idea{grid-template-columns:230px minmax(0,1fr);gap:44px;padding:44px 0}
+  .vz-was{flex-direction:column;gap:12px;padding-top:6px}
+  .vz-was .vz-num{width:36px;height:36px;font-size:18px}
+  .vz-text{font-size:18.5px}
+  .vz-part,.vz-quiet{padding-top:44px}
+  .vz-quiet{padding-top:20px}
+}
+@media (prefers-reduced-motion:reduce){.vz-dot{transition:none}}

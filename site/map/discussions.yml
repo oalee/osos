@@ -16,14 +16,14 @@ stages:
 - recorded
 coverage:
   ideas: 59
-  steps: 229
+  steps: 230
   in_log: 31
   quote_exact: 6
   quote_edited: 26
   quote_not_in_log: 11
   private_pending: 19
   challenged: 5
-  with_commits: 40
+  with_commits: 41
   comments: 0
   no_author_words: 17
 discussions:
@@ -3591,7 +3591,7 @@ discussions:
     said: 1
     challenged: 0
     decided: 1
-    recorded: 0
+    recorded: 1
   pending: 1
   steps:
   - n: 1
@@ -3615,6 +3615,18 @@ discussions:
     stage: decided
     consent: public
     turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-16'
+    commit: 1bf2f1e
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Propaganda framed as a bug in democracy, with critical thinking as the defence; idea I-057 (learn the errors in your own thinking). AI draft, not reviewed by a person.
+    stage: recorded
+    consent: public
+    turning: false
 - id: osos/I-056
   title: Profiles on the open social web
   kind: idea

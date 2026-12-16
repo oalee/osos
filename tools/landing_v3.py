@@ -130,7 +130,8 @@ def vision(G, t):
     text = g["sentence"] if t["_lang"] == "en" else (tr["text"] if own else g["sentence"])
     mark = "" if own else ' lang="en" dir="ltr"'
     head, _, rest = text.partition(":")
-    parts = [x.strip() for x in re.split(r"[;\u061b]", rest) if x.strip()]
+    # each point is shown on its own line: without the "and" and the full stop that close the sentence in the record
+    parts = [re.sub(r"^(and|\u0648)\s+", "", x.strip().rstrip(".")) for x in re.split(r"[;\u061b]", rest) if x.strip()]
     if len(parts) < 2:
         return '<p class="v3-vision"%s>%s</p>' % (mark, E(text))
     L = t.get("_vision_links") or []

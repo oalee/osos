@@ -770,6 +770,14 @@ function projectOf(root) {
   const slug = (S.me.projects || {})[root], pr = slug && S.doors && S.doors.projects && S.doors.projects[slug];
   return { slug, title: pr ? pr.title : root, home: pr && SITE ? SITE + pr.home : null };
 }
+// One link (R4): a bundle invite carries its token in the address once (#osos-i=...); it is kept for the ideas workspace (the same key the
+// site's reply box uses, "osos.chipin") and removed from the address at once.
+(function () {
+  try {
+    const m = /(?:^|&)osos-i=([A-Za-z0-9_-]{16,80})(?:&|$)/.exec(location.hash.slice(1));
+    if (m) { sessionStorage.setItem('osos.chipin', m[1]); localStorage.setItem('osos-editor-i', m[1]); history.replaceState(null, '', location.pathname + location.search); }
+  } catch { /* no storage: the ideas link opens without the reply box */ }
+})();
 function renderBar() {
   const p = projectOf(S.root);
   $('#proj-name').textContent = p.title;
@@ -777,6 +785,10 @@ function renderBar() {
   for (const a of [bp, $('#bar-osos')]) if (!SITE) a.removeAttribute('href');
   if (SITE) { $('#bar-osos').href = SITE + '/'; const home = p.home || (p.slug ? `${SITE}/projects/${p.slug}/` : null); if (home) bp.href = home; else bp.removeAttribute('href'); }
   const pa = $('#bar-paper'); pa.hidden = !(SITE && p.slug); if (!pa.hidden) pa.href = `${SITE}/en/case/${p.slug}/`;
+  let ti = ''; try { ti = localStorage.getItem('osos-editor-i') || ''; } catch { /* none */ }
+  const bi = $('#bar-ideas'), bd = $('#bar-data');
+  bi.hidden = !(SITE && ti); if (!bi.hidden) bi.href = `${SITE}/explore/?i=${encodeURIComponent(ti)}#/ideas`;
+  bd.hidden = !(SITE && p.slug); if (!bd.hidden) bd.href = `${SITE}/en/projects/${p.slug}/#dataset`;
   const pick = $('#root-pick'); pick.hidden = (S.roots || []).length < 2;
   if (!pick.hidden) pick.replaceChildren(...S.roots.map((r) => el('option', { value: r, selected: r === S.root }, projectOf(r).title)));
   document.title = p.title + ' · OSOS Writing';

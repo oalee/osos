@@ -1,0 +1,204 @@
+# The vision page, /en/vision/ and /fa/vision/: "The public school of science". Written by tools/vision_page.py (build hook
+# tools/build_hooks/vision-page.sh); styles and behaviour: shell/vision.css, shell/vision.js. All its words are here, none in code.
+# The author (2026-12-16, put into plain English): "The vision page needs to change completely... the best UX for the vision of
+# the platform. No AI rules... The public school of science. Bring the main ideas, the things we want to do, not little details."
+#
+# What is NOT typed here, but read at build:
+#   - the vision itself, "head: point; point; point": the statement of the objective record (site/map/graph.yml, goals), the same
+#     sentence the landing shows; in Farsi its translation in site/landing.yml (v3.fa.vision), while that is still the translation
+#     of the record. The points of `ideas` below stand in the order of that sentence: one part of the page per point.
+# The split the author asked for (2026-12-16): a point says the end state, the world we want ("personalized learning"). How we get
+# there (two levels of text for now, a video for every paper) is an implementation idea: it gets one quiet line (`how`), never the
+# heading. `was` is the world today, `now` is what exists on OSOS today.
+# site/vision.md (the text copy for search, the MyST tree and text readers) and locales/fa/LC_MESSAGES/vision.po are written from
+# this file by `python3 tools/vision_page.py --text`: change the words here, then run it.
+#
+# Provenance: AI DRAFT (claude-fable-5-2, 2026-12-16), not reviewed by a person. The `fa` block is an AI DRAFT TRANSLATION
+# (claude-fable-5-2, 2026-12-16), not checked by a native speaker.
+provenance:
+  made_by: "AI: claude-fable-5-2, from the author's direction of 2026-12-16"
+  model: claude-fable-5-2
+  date: "2026-12-16"
+  prompt: provenance/prompts/53-fable-vision-page-public-school-of-science.md
+  human_reviewed: false
+  fa: "AI draft translation (claude-fable-5-2, 2026-12-16), not checked by a native speaker"
+# where the moments of the tree stand in the picture (per cent of the picture: x from the left, y from the top); the same in every language
+tree_spots:
+  khwarizmi: [19, 80]
+  ibnsina: [81, 71]
+  newton: [40, 53]
+  einstein: [27, 27]
+  wegener: [71, 47]
+  accepted: [77, 23]
+en:
+  dir: ltr
+  title: "Vision: the public school of science · OSOS"
+  md_title: "Vision"
+  description: "The vision of OSOS: the public school of science. Everyone can learn anything, good ideas are heard, people solve problems by reasoning together, science is done in the open, and propaganda no longer works."
+  kicker: "The vision of OSOS"
+  lead: "A public school is open to every child, whoever their parents are. We want the same for science: one open place where anyone can learn what humanity knows, question it, and help find out what nobody knows yet."
+  points_h: "The world we want"
+  was: "The world today"
+  how: "How we get there:"
+  today: "On OSOS today:"
+  ideas:
+    - key: learn
+      h: "Everyone can learn anything, in the way that suits them"
+      was: "Knowledge sits behind prices and expert language, and school teaches everyone the same way at the same speed."
+      text: "Whatever you want to understand, you start from where you are: in your language, at your depth, by reading, watching or asking. Everything humanity knows is one open place you can walk through, from the first questions people asked to what nobody knows yet. The people who first proposed each idea are there too, from Ibn Sina to Einstein."
+      tree:
+        label: "A sketch of the tree of science through time, with six real moments"
+        hint: "A sketch of that place, with six real moments. Choose one."
+        root: "The first questions"
+        top: "Today: the open questions"
+        legend: "Dashed line: proposed, but not accepted yet"
+        nodes:
+          - {key: khwarizmi, name: "al-Khwarizmi", when: "about 820", field: "Mathematics", text: "He wrote the book that gave algebra its name: a way to solve a whole kind of problem step by step."}
+          - {key: ibnsina, name: "Ibn Sina", when: "1025", field: "Medicine", text: "He finished the Canon of Medicine. Doctors in Asia and Europe learned from it for centuries."}
+          - {key: newton, name: "Newton", when: "1687", field: "Physics", text: "One law of gravity for the falling apple and for the moon."}
+          - {key: einstein, name: "Einstein", when: "1915", field: "Physics", text: "He showed that gravity is the bending of space and time. Newton's law was not thrown away: it stayed as a very good approximation."}
+          - {key: wegener, name: "Wegener", when: "1912", field: "Earth science", text: "He proposed that the continents move. Most geologists rejected the idea for about fifty years."}
+          - {key: accepted, name: "Accepted", when: "1960s", field: "Earth science", text: "New measurements of the sea floor showed that Wegener was right. The tree keeps both: when the idea was rejected, and why it was accepted."}
+      how: "for now every topic has two levels, plain and detailed. Later, a short video for every paper, and more levels, down to one for children."
+      how_link: {text: "The ideas for it", href: "/explore/#/ideas"}
+      now: "a few plain pages, first videos and a small knowledge tree, all early drafts."
+      link: {text: "Start with the basics", href: "/en/what-is-science/"}
+    - key: ideas
+      h: "A good idea is heard, whoever it comes from"
+      was: "Who says something often counts for more than what is said."
+      text: "You do not need a degree to notice something, to doubt something or to propose something. An idea is judged by its argument and its evidence, not by the name or the title behind it. Nobody owns an idea: a person is remembered as the first to propose it, and everyone may question it and build on it."
+      how: "every idea is written down with the person who recorded it first, and linked to the problems and projects it leads to."
+      now: "the ideas of the first researcher are here. Reading is open to everyone; writing is by invitation for now."
+      link: {text: "See the ideas", href: "/explore/#/ideas"}
+    - key: problems
+      h: "People solve their shared problems by reasoning together"
+      was: "People argue on platforms built to hold their attention, and the loudest voice wins."
+      text: "Anyone can say what is wrong, and find the others who share it. People gather what is known, weigh what could be done, and look for what most of them can agree on. Every decision comes with its reasons, and every result can be checked. This is democracy by deliberation, and it should also be within reach of people who cannot speak freely today."
+      how: "one public path from a problem to proposals, a decision and a result."
+      how_link: {text: "The ideas for it", href: "/explore/#/ideas"}
+      now: "the first problem is written up, with its facts and a first proposal."
+      link: {text: "See the problems", href: "/en/problems/"}
+    - key: research
+      h: "Science is done in the open, by everyone who wants to take part"
+      was: "You get only the result of research, frozen on the day it was printed."
+      text: "You see the work, not only the result: the question, the data, the method and every change. Whoever can help may check it and improve it, and gets credit for it. Knowledge stays alive: when new evidence arrives it is updated, and you can always see whether a finding still holds and who disputes it."
+      how: "papers are written on the platform, reviewed on the same page, and every version is kept."
+      how_link: {text: "The five meanings of open science", href: "/en/#open-science"}
+      now: "the first paper, a study of the Woman Life Freedom protests online, is being written here. Reviewers join by invitation."
+      link: {text: "See the projects", href: "/en/projects/"}
+    - key: thinking
+      eyebrow: "Where OSOS starts"
+      h: "Propaganda no longer works, because people think critically"
+      was: "Propaganda works, because few people were taught how thinking goes wrong."
+      text: "Democracy expects people to form their own views. Propaganda steers what they think, and it works because human thinking has weak spots: shortcuts, biases and fallacies. In the world we want, people know these tricks, their own first. Then the tricks stop working, whoever uses them."
+      steps:
+        - {k: expects, label: "Democracy expects", text: "People form their own views."}
+        - {k: bug, label: "The bug", text: "Propaganda uses the errors in our thinking to steer us."}
+        - {k: defence, label: "The defence", text: "Critical thinking, learned and practised."}
+      how: "this is the first problem the school works on. Its first case is the propaganda around the Woman Life Freedom movement in Iran."
+      how_link: {text: "Follow the case", href: "/en/case/wlf-propaganda/"}
+      now: "the problem is written up, and the study is being written as a paper."
+      link: {text: "Propaganda: a bug in democracy", href: "/en/problems/propaganda/"}
+  part:
+    h: "Take part"
+    sub: "Start with what you have."
+    have: "You have"
+    items:
+      - {have: "One minute", text: "Watch the short video about the idea.", href: "/en/#video"}
+      - {have: "A question, a doubt or an idea", text: "See how ideas are written down and who brought them. Writing is by invitation for now.", href: "/explore/#/ideas"}
+      - {have: "A problem you see in the world", text: "Read how the first problem is being worked on.", href: "/en/problems/"}
+      - {have: "Knowledge of a field, or code", text: "Review a paper, write one with others, or improve the open-source platform.", href: "/en/projects/"}
+  more:
+    h: "For those who want more"
+    links:
+      - {text: "OSOS, from the reason it exists to what is built", href: "/explore/#/osos"}
+      - {text: "The five meanings of open science", href: "/en/#open-science"}
+      - {text: "Every decision, in public", href: "/en/decisions/"}
+      - {text: "Source of this page in Git", href: "/git/osos/osos/src/branch/main/site/vision.yml"}
+  foot_note: "AI draft, not reviewed by a person"
+fa:   # AI draft translation (claude-fable-5-2, 2026-12-16), not checked by a native speaker
+  dir: rtl
+  title: "چشم‌انداز: مدرسهٔ همگانیِ علم · OSOS"
+  md_title: "چشم‌انداز"
+  description: "چشم‌انداز OSOS: مدرسهٔ همگانیِ علم. هر کسی می‌تواند هر چیزی را یاد بگیرد، ایدهٔ خوب شنیده می‌شود، مردم با هم‌فکری مشکل حل می‌کنند، علم جلوی چشم همه پیش می‌رود، و پروپاگاندا دیگر کار نمی‌کند."
+  kicker: "چشم‌انداز OSOS"
+  lead: "درِ مدرسهٔ همگانی به روی هر کودکی باز است، پدر و مادرش هر که باشند. ما همین را برای علم می‌خواهیم: یک جای باز که هر کسی بتواند آنچه بشر می‌داند را یاد بگیرد، در آن تردید کند، و کمک کند آنچه هنوز هیچ‌کس نمی‌داند پیدا شود."
+  points_h: "دنیایی که می‌خواهیم"
+  was: "دنیای امروز"
+  how: "چطور به آن می‌رسیم:"
+  today: "امروز در OSOS:"
+  ideas:
+    - key: learn
+      h: "هر کسی می‌تواند هر چیزی را یاد بگیرد، به شیوه‌ای که به کارش می‌آید"
+      was: "دانش پشتِ دیوارِ پول و زبانِ تخصصی مانده است، و مدرسه به همه یک‌جور و با یک سرعت درس می‌دهد."
+      text: "هر چه را بخواهید بفهمید، از همان‌جایی که هستید شروع می‌کنید: به زبان خودتان، در عمقی که می‌خواهید، با خواندن، دیدن یا پرسیدن. همهٔ آنچه بشر می‌داند یک جای باز است که می‌شود در آن قدم زد، از اولین پرسش‌هایی که آدم‌ها پرسیدند تا آنچه هنوز هیچ‌کس نمی‌داند. کسانی که هر ایده را اولین بار مطرح کردند هم همان‌جا هستند، از ابن‌سینا تا اینشتین."
+      tree:
+        label: "طرحی از درخت علم در گذر زمان، با شش لحظهٔ واقعی"
+        hint: "طرحی از آن‌جا، با شش لحظهٔ واقعی. یکی را انتخاب کنید."
+        root: "اولین پرسش‌ها"
+        top: "امروز: پرسش‌های باز"
+        legend: "خط‌چین: مطرح شده، ولی هنوز پذیرفته نشده"
+        nodes:
+          - {key: khwarizmi, name: "خوارزمی", when: "حدود ۸۲۰ میلادی", field: "ریاضیات", text: "کتابی نوشت که نام جبر از آن آمده است: راهی برای حل یک دسته مسئلهٔ کامل، قدم به قدم."}
+          - {key: ibnsina, name: "ابن‌سینا", when: "۱۰۲۵ میلادی", field: "پزشکی", text: "«قانون در طب» را تمام کرد. پزشکان در آسیا و اروپا قرن‌ها از روی آن درس خواندند."}
+          - {key: newton, name: "نیوتن", when: "۱۶۸۷", field: "فیزیک", text: "یک قانون گرانش، هم برای سیبی که می‌افتد و هم برای ماه."}
+          - {key: einstein, name: "اینشتین", when: "۱۹۱۵", field: "فیزیک", text: "نشان داد که گرانش همان خم شدنِ فضا و زمان است. قانون نیوتن دور انداخته نشد: به‌عنوان یک تقریب بسیار خوب باقی ماند."}
+          - {key: wegener, name: "وگنر", when: "۱۹۱۲", field: "زمین‌شناسی", text: "گفت که قاره‌ها حرکت می‌کنند. بیشتر زمین‌شناسان حدود پنجاه سال این ایده را رد کردند."}
+          - {key: accepted, name: "پذیرفته شد", when: "دههٔ ۱۹۶۰", field: "زمین‌شناسی", text: "اندازه‌گیری‌های تازه از کف اقیانوس نشان داد که حق با وگنر بود. درخت هر دو را نگه می‌دارد: این‌که ایده چه زمانی رد شد، و چرا پذیرفته شد."}
+      how: "فعلاً هر موضوع دو سطح دارد: ساده و با جزئیات. بعدتر، برای هر مقاله یک ویدیوی کوتاه، و سطح‌های بیشتر، تا سطحی برای کودکان."
+      how_link: {text: "ایده‌های مربوط به آن (به انگلیسی)", href: "/explore/#/ideas"}
+      now: "چند صفحه به زبان ساده، اولین ویدیوها و یک درخت دانشِ کوچک؛ همه در حد پیش‌نویسِ اولیه."
+      link: {text: "از مبانی شروع کنید", href: "/fa/what-is-science/"}
+    - key: ideas
+      h: "ایدهٔ خوب شنیده می‌شود، از هر کسی که باشد"
+      was: "خیلی وقت‌ها این‌که چه کسی حرف می‌زند مهم‌تر از این است که چه می‌گوید."
+      text: "برای این‌که چیزی به چشمتان بیاید، در چیزی تردید کنید یا چیزی پیشنهاد بدهید، مدرک دانشگاهی لازم نیست. ایده را با استدلال و شواهدش می‌سنجند، نه با نام و عنوانِ صاحبش. هیچ‌کس صاحبِ یک ایده نیست: از آدم‌ها به‌عنوان اولین کسی که آن را مطرح کرد یاد می‌شود، و هر کسی می‌تواند در آن تردید کند و چیزی رویش بسازد."
+      how: "هر ایده همراه با کسی که اول آن را ثبت کرد نوشته می‌شود و به مسئله‌ها و پروژه‌هایی که از آن بیرون می‌آیند وصل می‌شود."
+      now: "ایده‌های اولین پژوهشگر این‌جاست (به انگلیسی). خواندن برای همه آزاد است؛ نوشتن فعلاً با دعوت است."
+      link: {text: "ایده‌ها را ببینید", href: "/explore/#/ideas"}
+    - key: problems
+      h: "مردم مشکل‌های مشترکشان را با هم‌فکری حل می‌کنند"
+      was: "مردم در پلتفرم‌هایی بحث می‌کنند که برای نگه داشتنِ توجهشان ساخته شده‌اند، و هر که صدایش بلندتر است برنده می‌شود."
+      text: "هر کسی می‌تواند بگوید چه چیزی ایراد دارد و کسانی را که همان مشکل را دارند پیدا کند. مردم آنچه معلوم است را جمع می‌کنند، راه‌های ممکن را می‌سنجند، و دنبال چیزی می‌گردند که بیشترشان بتوانند بر سرش توافق کنند. هر تصمیم دلیل‌هایش را همراه دارد، و هر نتیجه را می‌شود سنجید. این دموکراسی از راهِ گفت‌وگو و سنجیدن است، و باید در دسترسِ کسانی هم باشد که امروز نمی‌توانند آزادانه حرف بزنند."
+      how: "یک مسیرِ عمومی از مشکل تا پیشنهادها، تصمیم و نتیجه."
+      how_link: {text: "ایده‌های مربوط به آن (به انگلیسی)", href: "/explore/#/ideas"}
+      now: "اولین مسئله با واقعیت‌هایش و اولین پیشنهاد نوشته شده است (به انگلیسی)."
+      link: {text: "مسئله‌ها را ببینید", href: "/en/problems/"}
+    - key: research
+      h: "علم جلوی چشم همه پیش می‌رود، به دست هر کسی که بخواهد در آن سهمی داشته باشد"
+      was: "از تحقیق فقط نتیجه به دست شما می‌رسد، منجمد در همان روزی که چاپ شد."
+      text: "خودِ کار را می‌بینید، نه فقط نتیجه را: پرسش، داده، روش و هر تغییر. هر کسی که بتواند کمک کند می‌تواند آن را بسنجد و بهترش کند، و سهمش هم ثبت می‌شود. دانش زنده می‌ماند: وقتی شواهد تازه برسد به‌روز می‌شود، و همیشه می‌توانید ببینید که یک یافته هنوز درست است یا نه و چه کسانی با آن مخالف‌اند."
+      how: "مقاله‌ها روی همین پلتفرم نوشته می‌شوند، روی همان صفحه داوری می‌شوند، و همهٔ نسخه‌ها نگه داشته می‌شود."
+      how_link: {text: "پنج معنای علم باز", href: "/fa/#open-science"}
+      now: "اولین مقاله، دربارهٔ اعتراض‌های «زن، زندگی، آزادی» در فضای آنلاین، همین‌جا نوشته می‌شود. داوران با دعوت می‌پیوندند."
+      link: {text: "پروژه‌ها را ببینید", href: "/fa/projects/"}
+    - key: thinking
+      eyebrow: "جایی که OSOS از آن شروع می‌کند"
+      h: "پروپاگاندا دیگر کار نمی‌کند، چون مردم نقادانه فکر می‌کنند"
+      was: "پروپاگاندا کار می‌کند، چون کمتر کسی یاد گرفته است که فکر کردن کجاها خطا می‌کند."
+      text: "دموکراسی انتظار دارد که مردم خودشان به نظرشان برسند. پروپاگاندا فکرِ آن‌ها را هدایت می‌کند، و کار می‌کند چون فکرِ آدمی نقطه‌ضعف دارد: میان‌بُرهای ذهنی، سوگیری‌ها و مغالطه‌ها. در دنیایی که می‌خواهیم، مردم این ترفندها را می‌شناسند، و اول از همه در فکرِ خودشان. آن‌وقت ترفندها دیگر کار نمی‌کنند، هر که به کارشان ببرد."
+      steps:
+        - {k: expects, label: "دموکراسی انتظار دارد", text: "مردم خودشان به نظرشان برسند."}
+        - {k: bug, label: "باگ", text: "پروپاگاندا از خطاهای فکرِ ما استفاده می‌کند تا ما را هدایت کند."}
+        - {k: defence, label: "راهِ دفاع", text: "تفکر انتقادی، که باید یاد گرفت و تمرین کرد."}
+      how: "این اولین مسئله‌ای است که این مدرسه روی آن کار می‌کند. اولین نمونه‌اش پروپاگاندای پیرامونِ جنبش «زن، زندگی، آزادی» در ایران است."
+      how_link: {text: "همین نمونه را دنبال کنید", href: "/fa/case/wlf-propaganda/"}
+      now: "مسئله نوشته شده است، و تحقیق دارد به شکل مقاله نوشته می‌شود."
+      link: {text: "پروپاگاندا: یک باگ در دموکراسی (به انگلیسی)", href: "/en/problems/propaganda/"}
+  part:
+    h: "شما هم شرکت کنید"
+    sub: "با همان چیزی که دارید شروع کنید."
+    have: "شما دارید"
+    items:
+      - {have: "یک دقیقه وقت", text: "ویدیوی کوتاه دربارهٔ این ایده را ببینید.", href: "/fa/#video"}
+      - {have: "یک پرسش، یک تردید یا یک ایده", text: "ببینید ایده‌ها چطور نوشته می‌شوند و چه کسی آن‌ها را آورده است. نوشتن فعلاً با دعوت است. (به انگلیسی)", href: "/explore/#/ideas"}
+      - {have: "مشکلی که در دنیا می‌بینید", text: "بخوانید که روی اولین مسئله چطور کار می‌شود. (به انگلیسی)", href: "/en/problems/"}
+      - {have: "دانشِ یک رشته، یا برنامه‌نویسی", text: "یک مقاله را داوری کنید، با دیگران مقاله بنویسید، یا این پلتفرمِ متن‌باز را بهتر کنید.", href: "/fa/projects/"}
+  more:
+    h: "برای کسانی که بیشتر می‌خواهند"
+    links:
+      - {text: "OSOS، از دلیلِ وجودش تا آنچه ساخته شده (به انگلیسی)", href: "/explore/#/osos"}
+      - {text: "پنج معنای علم باز", href: "/fa/#open-science"}
+      - {text: "همهٔ تصمیم‌ها، جلوی چشم همه", href: "/fa/decisions/"}
+      - {text: "متنِ این صفحه در Git", href: "/git/osos/osos/src/branch/main/site/vision.yml"}
+  foot_note: "پیش‌نویس و ترجمهٔ هوش مصنوعی؛ هنوز هیچ‌کس آن را بازبینی نکرده است"

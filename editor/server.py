@@ -1025,7 +1025,7 @@ def make_handler(store, port, public_host):
                     pre = self.prefix()
                     secure = "; Secure" if (self.headers.get("X-Forwarded-Proto") == "https" or pre) else ""
                     ck = f"osos_ed={cookie}; Path={pre or ''}/; HttpOnly; SameSite=Lax; Max-Age={auth.SESSION_DAYS*86400}{secure}"
-                    return self.send(302, b"", "text/plain", [("Set-Cookie", ck), ("Location", (pre or "") + "/")])
+                    return self.send(302, b"", "text/plain", [("Set-Cookie", ck), ("Location", (pre or "") + "/" + ("#osos-i=" + m.group(1) if usr.get("bundle") else ""))])
                 if u.path in ("/api/collab/load", "/api/collab/disk"):
                     self.internal(); q = {k: v[0] for k, v in parse_qs(u.query).items()}
                     return self.send(200, store.collab_load(q.get("id")) if u.path.endswith("load") else store.collab_disk(q.get("id"), q.get("v")))
