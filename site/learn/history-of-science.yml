@@ -1,0 +1,463 @@
+# How the idea of science grew: the people and moments that shaped "what science is", in order.
+# The data behind the timeline on /en/what-is-science/ and /fa/what-is-science/ (design and builder tickets:
+# docs/DESIGN-2026-12-16-SCIENCE-HISTORY.md). Not rendered yet: until the tickets are built the page shows only its own text.
+# The author (2026-12-16, in plain English): "The definition and idea of what science is should be told chronologically,
+# historically. Many people before that had ideas that contributed to this evolution of understanding what science is."
+# A first slice of idea I-053 (people in the flow of history): `person` is the id of a profile in site/people/ once one exists.
+#
+# Rules of this file:
+#   - Every fact in `idea`, `more` and `quote` was read on 2026-12-16 in one of the step's `sources`. Nothing is from memory.
+#     What could not be confirmed that day is in `left_out` at the end, not in a step.
+#   - `idea` is the plain layer: one or two short sentences, what this step added to "what science is".
+#     `more` is the detail layer, shown folded. `adds` names the parts of the definition (see `arrives`) the step feeds.
+#   - A person did not own an idea; they proposed or recorded it, often among others (I-053). `first` claims are avoided
+#     unless the source makes them, and then the source is named in the text.
+#   - `year` sorts the steps (negative = BCE). `when` is what the reader sees.
+#   - `place` may be null: the sources read did not give one.
+#   - `wiki` lists topic pages in site/wiki/ (without "wiki-"). `person: null` means no profile page exists yet.
+#   - Farsi: AI draft (claude-fable-5-2, 2026-12-16), not checked by a native speaker. Quotes in Farsi are translated
+#     from the English translation, not from the Arabic, Latin or German original, and the page must say so (`quote.fa_note`).
+page: what-is-science
+made_by: "AI: claude-fable-5-2"
+prompt: provenance/prompts/55-fable-what-is-science-history.md
+read_on: 2026-12-16
+reviewed: false
+fa_checked: false
+
+words:
+  en:
+    title: "How the idea of science grew"
+    lead: "Sixteen moments in about 2,400 years. Each one added a piece to what we now call science."
+    more: "More"
+    less: "Less"
+    sources: "Sources"
+    adds: "What it added"
+    quote_from: "From"
+    no_profile: "No profile page yet"
+    wiki: "Read about"
+    draft: "AI draft from sources read on 16 December 2026. Not reviewed by a person."
+    fa_quote: ""
+  fa:
+    title: "ایدهٔ علم چگونه رشد کرد"
+    lead: "شانزده لحظه در حدود ۲۴۰۰ سال. هر کدام تکه‌ای به چیزی افزود که امروز علم می‌نامیم."
+    more: "بیشتر"
+    less: "کمتر"
+    sources: "منابع"
+    adds: "چه چیزی افزود"
+    quote_from: "از"
+    no_profile: "هنوز صفحهٔ شخصی ندارد"
+    wiki: "بیشتر بخوانید:"
+    draft: "پیش‌نویس هوش مصنوعی از منابعی که در ۱۶ دسامبر ۲۰۲۶ خوانده شد. هیچ انسانی آن را بازبینی نکرده و هیچ فارسی‌زبانی ترجمه را ندیده است."
+    fa_quote: "ترجمه از روی ترجمهٔ انگلیسی، نه از متن اصلی."
+
+# The parts of the definition the history arrives at, in order. `key` is used by `adds` below.
+parts:
+  - {key: claim,    en: "Claim",          fa: "ادعا"}
+  - {key: evidence, en: "Evidence",       fa: "شواهد"}
+  - {key: doubt,    en: "Doubt",          fa: "شک"}
+  - {key: test,     en: "Test",           fa: "آزمون"}
+  - {key: check,    en: "Others check",   fa: "بررسی دیگران"}
+  - {key: correct,  en: "Correction",     fa: "اصلاح"}
+
+# `anchor` is the id of the heading on the page (site/what-is-science.md) under which the steps of the era are shown.
+eras:
+  - id: antiquity
+    anchor: reason-and-observation
+    span: {en: "About 350 BCE", fa: "حدود ۳۵۰ پیش از میلاد"}
+    title: {en: "Reason and observation", fa: "استدلال و مشاهده"}
+  - id: doubt
+    anchor: doubt-the-old-books
+    span: {en: "900 to 1300", fa: "۹۰۰ تا ۱۳۰۰ میلادی"}
+    title: {en: "Doubt the old books", fa: "به کتاب‌های کهن شک کن"}
+  - id: method
+    anchor: test-it-and-show-it
+    span: {en: "1600 to 1730", fa: "۱۶۰۰ تا ۱۷۳۰"}
+    title: {en: "Test it and show it", fa: "بیازما و نشان بده"}
+  - id: limits
+    anchor: no-final-proof
+    span: {en: "1730 to 1900", fa: "۱۷۳۰ تا ۱۹۰۰"}
+    title: {en: "No final proof", fa: "اثبات نهایی در کار نیست"}
+  - id: self
+    anchor: science-checks-itself
+    span: {en: "1900 to today", fa: "۱۹۰۰ تا امروز"}
+    title: {en: "Science checks itself", fa: "علم خودش را بررسی می‌کند"}
+
+steps:
+  - id: aristotle
+    era: antiquity
+    year: -350
+    kind: person
+    person: null
+    who: {en: "Aristotle", fa: "ارسطو"}
+    when: {en: "384 to 322 BCE", fa: "۳۸۴ تا ۳۲۲ پیش از میلاد"}
+    place: {en: "Born in Stagira, northern Greece", fa: "زادهٔ استاگیرا در شمال یونان"}
+    adds: [claim, evidence]
+    wiki: [logic, philosophy-of-science]
+    idea:
+      en: "He built the first system of logic: rules for what follows from what. He also said that knowing nature starts with looking at it carefully."
+      fa: "او نخستین دستگاه منطق را ساخت: قاعده‌هایی برای اینکه از یک گزاره چه چیزی نتیجه می‌شود. همچنین گفت شناخت طبیعت با نگاه دقیق به آن آغاز می‌شود."
+    more:
+      en: "The Stanford Encyclopedia says he \"developed the first formalized system of logic and valid inference\" and \"excelled at detailed plant and animal observation and description\". For him, real knowledge was a proof built from first principles. His observation was passive: he watched, but did not set up controlled experiments. His works shaped thinking from late antiquity to the Renaissance, and later scholars had to learn to doubt them."
+      fa: "دانشنامهٔ فلسفهٔ استنفورد می‌گوید او «نخستین دستگاه صوری منطق و استنتاج معتبر» را ساخت و در «مشاهده و توصیف دقیق گیاهان و جانوران» سرآمد بود. برای او دانش واقعی برهانی بود که از اصول نخستین ساخته شود. مشاهدهٔ او منفعل بود: نگاه می‌کرد، اما آزمایش کنترل‌شده ترتیب نمی‌داد. آثارش از اواخر دوران باستان تا رنسانس بر اندیشه اثر گذاشت و دانشمندان بعدی ناچار شدند شک کردن به آن‌ها را بیاموزند."
+    sources:
+      - {title: "Stanford Encyclopedia of Philosophy: Aristotle", url: "https://plato.stanford.edu/entries/aristotle/"}
+      - {title: "Stanford Encyclopedia of Philosophy: Scientific Method", url: "https://plato.stanford.edu/entries/scientific-method/"}
+
+  - id: al-razi
+    era: doubt
+    year: 900
+    kind: person
+    person: null
+    who: {en: "Abu Bakr al-Razi (Rhazes)", fa: "محمد بن زکریای رازی"}
+    when: {en: "865 to 925", fa: "۸۶۵ تا ۹۲۵ میلادی"}
+    place: {en: "Rayy, near today's Tehran, and Baghdad", fa: "ری، نزدیک تهران امروز، و بغداد"}
+    adds: [doubt, test]
+    wiki: [medicine, evidence]
+    idea:
+      en: "A doctor who wrote a book called \"Doubts about Galen\". Galen was the greatest medical authority of the time, and al-Razi still listed his weak points."
+      fa: "پزشکی که کتابی به نام «شک‌ها بر جالینوس» نوشت. جالینوس بزرگ‌ترین مرجع پزشکی آن روزگار بود و رازی با این حال نقطه‌های ضعف او را برشمرد."
+    more:
+      en: "He came from the Persian city of Rayy and, his biographers report, ran a hospital there and another in Baghdad. He thought Galen the greatest of medical authorities, and argued that Galen himself had criticised the great names before him, so a reader may do the same. Some later medical writers called this presumptuous. A modern historian (Pormann, 2008, as reported by the Stanford Encyclopedia) credits him with using a control group to test a treatment: one group gets it, one does not, and the two are compared."
+      fa: "او اهل شهر ایرانی ری بود و به گزارش زندگی‌نامه‌نویسانش بیمارستانی را در آنجا و بیمارستانی دیگر را در بغداد اداره می‌کرد. جالینوس را بزرگ‌ترین مرجع پزشکی می‌دانست و استدلال می‌کرد که خود جالینوس هم از بزرگان پیش از خود انتقاد کرده است، پس خواننده نیز می‌تواند چنین کند. برخی پزشکان بعدی این کار را گستاخی دانستند. یک تاریخ‌نگار امروزی (پورمان، ۲۰۰۸، به نقل دانشنامهٔ استنفورد) استفاده از گروه گواه برای آزمودن یک درمان را به او نسبت می‌دهد: یک گروه درمان را می‌گیرد، گروه دیگر نمی‌گیرد، و این دو با هم مقایسه می‌شوند."
+    sources:
+      - {title: "Stanford Encyclopedia of Philosophy: Abu Bakr al-Razi", url: "https://plato.stanford.edu/entries/abu-bakr-al-razi/"}
+
+  - id: ibn-al-haytham
+    era: doubt
+    year: 1020
+    kind: person
+    person: null
+    who: {en: "Ibn al-Haytham (Alhazen)", fa: "ابن هیثم"}
+    when: {en: "About 965 to about 1040", fa: "حدود ۹۶۵ تا حدود ۱۰۴۰ میلادی"}
+    place: {en: "Basra (today Iraq), then Cairo", fa: "بصره (عراق امروز)، سپس قاهره"}
+    adds: [evidence, doubt, test]
+    wiki: [scientific-method, physics]
+    idea:
+      en: "He studied light and sight with experiments and geometry, step by step. He wrote that a seeker of truth must not simply trust the old books, and must doubt his own judgement too."
+      fa: "او نور و دیدن را گام به گام با آزمایش و هندسه بررسی کرد. نوشت که جویندهٔ حقیقت نباید به‌سادگی به کتاب‌های کهن اعتماد کند و باید به داوری خودش هم شک کند."
+    quote:
+      en: "Therefore, the seeker after the truth is not one who studies the writings of the ancients and, following his natural disposition, puts his trust in them, but rather the one who suspects his faith in them and questions what he gathers from them, the one who submits to argument and demonstration, and not to the sayings of a human being whose nature is fraught with all kinds of imperfection and deficiency."
+      fa: "پس جویندهٔ حقیقت کسی نیست که نوشته‌های پیشینیان را بخواند و به پیروی از طبع خود به آن‌ها اعتماد کند، بلکه کسی است که به اعتماد خود به آن‌ها بدگمان است و آنچه را از آن‌ها برمی‌گیرد زیر پرسش می‌برد؛ کسی که تسلیم استدلال و برهان می‌شود، نه تسلیم گفته‌های انسانی که سرشتش آکنده از هر گونه نقص و کاستی است."
+      work: {en: "Doubts (Aporias) against Ptolemy, written late in his life; English translation by A. I. Sabra", fa: "«شک‌ها بر بطلمیوس»، نوشتهٔ سال‌های پایانی عمر او؛ ترجمهٔ انگلیسی از عبدالحمید صبره"}
+      fa_note: true
+    more:
+      en: "His main work, the Optics, has seven books. The historian A. I. Sabra describes it as \"wholly composed of systematically arranged experiments and geometrical proofs\". It offered another answer to the old idea that the eye sends out rays: we see because light comes from the object into the eye. The quotation is not from the Optics. It is from a later book in which he lists his doubts about the astronomer Ptolemy, whom he greatly respected. There he adds that the reader must \"make himself an enemy of all that he reads\". The Latin translation of the Optics was read by Roger Bacon, and later by Kepler and Descartes. His birth in Basra and his death in Cairo are both marked \"possibly\" by the source."
+      fa: "اثر اصلی او، «کتاب المناظر»، هفت مقاله دارد. تاریخ‌نگار علم، عبدالحمید صبره، آن را «سراسر ساخته از آزمایش‌های منظم و برهان‌های هندسی» توصیف می‌کند. این کتاب در برابر این باور کهن که چشم پرتو بیرون می‌فرستد پاسخ دیگری گذاشت: ما می‌بینیم چون نور از جسم به چشم می‌آید. نقل‌قول بالا از المناظر نیست؛ از کتابی دیرتر است که او در آن شک‌های خود را دربارهٔ بطلمیوس اخترشناس، که بسیار محترمش می‌داشت، برشمرده است. همان‌جا می‌افزاید که خواننده باید «خود را دشمن هر آنچه می‌خواند کند». ترجمهٔ لاتین المناظر را راجر بیکن و بعدها کپلر و دکارت خواندند. منبع، تولد او در بصره و مرگش در قاهره را هر دو با قید «احتمالاً» آورده است."
+    sources:
+      - {title: "A. I. Sabra, \"Ibn al-Haytham\", Harvard Magazine, September 2003", url: "https://www.harvardmagazine.com/2003/09/ibn-al-haytham-html"}
+      - {title: "MacTutor History of Mathematics, University of St Andrews: Ibn al-Haytham", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Haytham/"}
+
+  - id: al-biruni
+    era: doubt
+    year: 1030
+    kind: person
+    person: null
+    who: {en: "Al-Biruni", fa: "ابوریحان بیرونی"}
+    when: {en: "973 to 1048", fa: "۹۷۳ تا ۱۰۴۸ میلادی"}
+    place: {en: "Kath in Khwarazm (today Uzbekistan), then Ghazna (today Ghazni, Afghanistan)", fa: "کاث در خوارزم (ازبکستان امروز)، سپس غزنه (غزنی در افغانستان امروز)"}
+    adds: [evidence, check]
+    wiki: [astronomy, evidence]
+    idea:
+      en: "He measured carefully and was open about error. He reported even the observations he had thrown away, so that a reader could judge them."
+      fa: "او با دقت اندازه می‌گرفت و دربارهٔ خطا روراست بود. حتی مشاهده‌هایی را که کنار گذاشته بود گزارش می‌کرد تا خواننده خودش داوری کند."
+    more:
+      en: "The MacTutor history calls him \"a careful observer who was a leading exponent of the experimental method\". The Greek astronomer Ptolemy had dropped observations without telling the reader. Al-Biruni \"treats errors more scientifically\" and \"also gives the discarded observations\". He measured the size of the Earth: a radius of 6339.6 km. He also argued by letter with Ibn Sina (Avicenna, about 970 to 1037, born near Bukhara) about heat and light, \"in a rather confrontational fashion\". Ibn Sina's Canon of Medicine, in Latin, became the basis of medical teaching in European universities. Ibn Sina wrote in Arabic and also wrote a summary of philosophy in Persian, the Daneshname-ye Alai."
+      fa: "تاریخ‌نامهٔ مک‌تیوتر او را «مشاهده‌گری دقیق و از نمایندگان برجستهٔ روش تجربی» می‌نامد. بطلمیوس، اخترشناس یونانی، مشاهده‌هایی را بی آنکه به خواننده بگوید کنار گذاشته بود. بیرونی «با خطاها علمی‌تر رفتار می‌کند» و «مشاهده‌های کنارگذاشته را هم می‌آورد». او اندازهٔ زمین را سنجید: شعاعی برابر ۶۳۳۹٫۶ کیلومتر. همچنین با ابن سینا (حدود ۹۷۰ تا ۱۰۳۷، زادهٔ نزدیکی بخارا) دربارهٔ گرما و نور نامه‌نگاری و بحث کرد، «به شیوه‌ای کمابیش ستیزه‌جویانه». «قانون در طب» ابن سینا به لاتین پایهٔ آموزش پزشکی در دانشگاه‌های اروپا شد. ابن سینا به عربی می‌نوشت و خلاصه‌ای از فلسفه را نیز به فارسی نوشت: «دانشنامهٔ علایی»."
+    sources:
+      - {title: "MacTutor History of Mathematics, University of St Andrews: Al-Biruni", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/"}
+      - {title: "Stanford Encyclopedia of Philosophy: Ibn Sina", url: "https://plato.stanford.edu/entries/ibn-sina/"}
+
+  - id: roger-bacon
+    era: doubt
+    year: 1267
+    kind: person
+    person: null
+    who: {en: "Roger Bacon", fa: "راجر بیکن"}
+    when: {en: "About 1220 to 1292", fa: "حدود ۱۲۲۰ تا ۱۲۹۲ میلادی"}
+    place: {en: "Western Europe", fa: "اروپای غربی"}
+    adds: [test]
+    wiki: [scientific-method]
+    idea:
+      en: "He read Ibn al-Haytham in Latin and sketched a method of science built on experiment, with the study of light as its model."
+      fa: "او ابن هیثم را به لاتین خواند و طرحی از روش علمی بر پایهٔ آزمایش ریخت که الگویش بررسی نور بود."
+    more:
+      en: "The idea travelled: it did not start again from zero in Europe. The Stanford Encyclopedia says that Bacon \"follows Ibn al-Haytham\" in his model of the eye, and that he \"outlines a sketch for a scientific method, one that takes optics as the model for an experimental science\". He sent his main work, the Opus maius, to the Pope around 1267. He also built on Robert Grosseteste (1175 to 1253). Sources give his birth as 1214 or 1220."
+      fa: "ایده سفر کرد و در اروپا از صفر آغاز نشد. دانشنامهٔ استنفورد می‌گوید بیکن در الگوی چشم «از ابن هیثم پیروی می‌کند» و «طرحی از یک روش علمی می‌ریزد که نورشناسی را الگوی یک علم تجربی می‌گیرد». او اثر اصلی‌اش، «اپوس مایوس»، را حدود ۱۲۶۷ برای پاپ فرستاد. همچنین بر کار رابرت گروستست (۱۱۷۵ تا ۱۲۵۳) تکیه داشت. منابع سال تولد او را ۱۲۱۴ یا ۱۲۲۰ می‌دانند."
+    sources:
+      - {title: "Stanford Encyclopedia of Philosophy: Roger Bacon", url: "https://plato.stanford.edu/entries/roger-bacon/"}
+      - {title: "Stanford Encyclopedia of Philosophy: Scientific Method", url: "https://plato.stanford.edu/entries/scientific-method/"}
+
+  - id: francis-bacon
+    era: method
+    year: 1620
+    kind: person
+    person: null
+    who: {en: "Francis Bacon", fa: "فرانسیس بیکن"}
+    when: {en: "1620: Novum Organum", fa: "۱۶۲۰: «ارغنون نو»"}
+    place: {en: "England", fa: "انگلستان"}
+    adds: [evidence, test]
+    wiki: [scientific-method, hypothesis]
+    idea:
+      en: "Do not jump from a few cases to a big answer. Collect many observations in an orderly way and climb to general rules step by step."
+      fa: "از چند نمونه یک‌باره به پاسخی بزرگ نپرید. مشاهده‌های فراوان را منظم گرد آورید و گام به گام به قاعده‌های کلی برسید."
+    more:
+      en: "Bacon (1561 to 1626) criticised the method taught from Aristotle \"for leaping from particulars to universals too quickly\". His own way was to \"educe axioms successively and step by step, and not to reach the most general ones until last\". He also listed the habits of mind that fool us, which he called idols. On the senses he wrote: \"The sense judges only the experiment whereas the experiment judges the thing.\" In a story printed in 1626, New Atlantis, he imagined Solomon's House, a place given to the study of nature."
+      fa: "بیکن (۱۵۶۱ تا ۱۶۲۶) از روشی که از ارسطو آموخته می‌شد انتقاد کرد، چون «خیلی زود از جزئی‌ها به کلی‌ها می‌پرد». راه خود او این بود که اصل‌ها را «پی در پی و گام به گام» بیرون بکشد و «به کلی‌ترین‌ها جز در پایان نرسد». او عادت‌های ذهنی‌ای را که ما را فریب می‌دهند نیز برشمرد و آن‌ها را «بت» نامید. دربارهٔ حواس نوشت: «حس فقط دربارهٔ آزمایش داوری می‌کند و آزمایش دربارهٔ خود چیز.» در داستانی که در ۱۶۲۶ چاپ شد، «آتلانتیس نو»، «خانهٔ سلیمان» را تصور کرد: جایی که کارش بررسی طبیعت است."
+    sources:
+      - {title: "Stanford Encyclopedia of Philosophy: Francis Bacon", url: "https://plato.stanford.edu/entries/francis-bacon/"}
+      - {title: "Stanford Encyclopedia of Philosophy: Scientific Method", url: "https://plato.stanford.edu/entries/scientific-method/"}
+
+  - id: galileo
+    era: method
+    year: 1610
+    kind: person
+    person: null
+    who: {en: "Galileo Galilei", fa: "گالیلئو گالیله"}
+    when: {en: "1610: the telescope book", fa: "۱۶۱۰: کتاب تلسکوپ"}
+    place: {en: "Pisa and Florence, Italy", fa: "پیزا و فلورانس، ایتالیا"}
+    adds: [evidence, test]
+    wiki: [physics, astronomy]
+    idea:
+      en: "He joined instruments, experiment and mathematics. Look for yourself, measure, and write the result in numbers."
+      fa: "او ابزار، آزمایش و ریاضی را به هم پیوند داد. خودت نگاه کن، اندازه بگیر و نتیجه را با عدد بنویس."
+    more:
+      en: "Galileo (1564 to 1642) improved the telescope in 1609 and published what he saw in March 1610. He wrote that the book of the universe \"is written in the language of mathematics\". The Stanford Encyclopedia says he \"was contemptuous of the natural philosopher who learns only from books\". In June 1633 he was convicted of \"vehement suspicion of heresy\" and lived under house arrest. His last book, Two New Sciences, was smuggled out of Italy and printed in Holland in 1638. Evidence did not win against power at once."
+      fa: "گالیله (۱۵۶۴ تا ۱۶۴۲) در ۱۶۰۹ تلسکوپ را بهتر کرد و در مارس ۱۶۱۰ آنچه را دیده بود منتشر کرد. نوشت که کتاب جهان «به زبان ریاضی نوشته شده است». دانشنامهٔ استنفورد می‌گوید او فیلسوف طبیعی‌ای را که «فقط از کتاب‌ها می‌آموزد» خوار می‌شمرد. در ژوئن ۱۶۳۳ به «ظنّ شدید به بدعت» محکوم شد و در حبس خانگی زیست. آخرین کتابش، «دو علم جدید»، پنهانی از ایتالیا بیرون برده و در ۱۶۳۸ در هلند چاپ شد. شواهد یک‌باره بر قدرت پیروز نشد."
+    sources:
+      - {title: "Stanford Encyclopedia of Philosophy: Galileo Galilei", url: "https://plato.stanford.edu/entries/galileo/"}
+
+  - id: royal-society
+    era: method
+    year: 1660
+    kind: institution
+    person: null
+    who: {en: "The Royal Society and its journal", fa: "انجمن سلطنتی و نشریهٔ آن"}
+    when: {en: "1660 and 1665", fa: "۱۶۶۰ و ۱۶۶۵"}
+    place: {en: "London", fa: "لندن"}
+    adds: [doubt, check]
+    wiki: [peer-review, open-access]
+    idea:
+      en: "A society of researchers took the motto \"Nullius in verba\": take nobody's word for it. In 1665 it began the first scientific journal, so results were printed for anyone to check."
+      fa: "انجمنی از پژوهشگران شعار «Nullius in verba» را برگزید: حرف هیچ‌کس را بی‌دلیل نپذیر. در ۱۶۶۵ نخستین نشریهٔ علمی را آغاز کرد تا نتیجه‌ها چاپ شوند و هر کسی بتواند آن‌ها را بررسی کند."
+    more:
+      en: "The first meeting was on 28 November 1660, after a lecture at Gresham College in London. The motto was adopted in the First Charter of 1662. The Society says it expresses \"the determination of Fellows to withstand the domination of authority\". Its first Secretary, Henry Oldenburg, launched Philosophical Transactions in March 1665 as publisher and editor. The Society calls it \"the world's first and longest-running scientific journal\". One thing came later than many people think: at first the editor chose what to print. A committee chose the papers after 1752, and reports by expert referees, the start of peer review, began only in 1832."
+      fa: "نخستین نشست در ۲۸ نوامبر ۱۶۶۰ برگزار شد، پس از یک سخنرانی در کالج گرشام لندن. شعار در نخستین منشور انجمن در ۱۶۶۲ پذیرفته شد. انجمن می‌گوید این شعار بیانگر «عزم اعضا برای ایستادگی در برابر سلطهٔ مرجعیت» است. نخستین دبیر انجمن، هنری اولدنبرگ، در مارس ۱۶۶۵ نشریهٔ «فیلوسافیکال ترنزکشنز» را به‌عنوان ناشر و سردبیر به راه انداخت. انجمن آن را «نخستین و دیرپاترین نشریهٔ علمی جهان» می‌نامد. یک چیز دیرتر از آنچه بسیاری گمان می‌کنند آمد: در آغاز سردبیر برمی‌گزید چه چیزی چاپ شود. پس از ۱۷۵۲ کمیته‌ای مقاله‌ها را برمی‌گزید و گزارش داوران متخصص، یعنی آغاز داوری همتا، تازه از ۱۸۳۲ شروع شد."
+    sources:
+      - {title: "The Royal Society: History of the Royal Society", url: "https://royalsociety.org/about-us/who-we-are/history/"}
+      - {title: "The Royal Society: History of Philosophical Transactions", url: "https://royalsociety.org/journals/publishing-activities/publishing350/history-philosophical-transactions/"}
+
+  - id: newton
+    era: method
+    year: 1687
+    kind: person
+    person: null
+    who: {en: "Isaac Newton", fa: "آیزاک نیوتن"}
+    when: {en: "1687: Principia", fa: "۱۶۸۷: «اصول»"}
+    place: {en: "Cambridge, England", fa: "کمبریج، انگلستان"}
+    adds: [evidence, correct]
+    wiki: [physics, theory]
+    idea:
+      en: "Hold a result as true, or very nearly true, as long as the evidence supports it. Change it when new observations make it more exact or show exceptions."
+      fa: "یک نتیجه را تا وقتی شواهد از آن پشتیبانی می‌کنند درست، یا بسیار نزدیک به درست، بدان. وقتی مشاهده‌های تازه آن را دقیق‌تر کنند یا استثنا نشان دهند، تغییرش بده."
+    quote:
+      en: "In experimental philosophy, propositions gathered from phenomena by induction should be taken to be either exactly or very nearly true notwithstanding any contrary hypotheses, until yet other phenomena make such propositions either more exact or liable to exceptions."
+      fa: "در فلسفهٔ تجربی، گزاره‌هایی که با استقرا از پدیده‌ها به دست آمده‌اند باید، با وجود هر فرضیهٔ مخالف، دقیقاً یا بسیار نزدیک به درست شمرده شوند، تا آنگاه که پدیده‌های دیگری این گزاره‌ها را یا دقیق‌تر کنند یا در معرض استثنا قرار دهند."
+      work: {en: "Principia, Book 3, Rule 4 (added in the third edition, 1726), as given in the Stanford Encyclopedia", fa: "«اصول»، کتاب سوم، قاعدهٔ چهارم (افزوده در ویراست سوم، ۱۷۲۶)، به نقل دانشنامهٔ استنفورد"}
+      fa_note: true
+    more:
+      en: "Newton (1642 to 1727) published his first paper on light in the Royal Society's journal in 1672, and the Principia in 1687. His rule says two things at once. A well-supported result is not \"just a theory\" that any guess can push aside. And no result is final. In 1713 he added the famous words \"Hypotheses non fingo\", \"I do not feign hypotheses\": he would not invent causes he could not show from the evidence."
+      fa: "نیوتن (۱۶۴۲ تا ۱۷۲۷) نخستین مقاله‌اش دربارهٔ نور را در ۱۶۷۲ در نشریهٔ انجمن سلطنتی و «اصول» را در ۱۶۸۷ منتشر کرد. قاعدهٔ او دو چیز را با هم می‌گوید. نتیجه‌ای که پشتوانهٔ خوبی دارد «فقط یک نظریه» نیست که هر حدسی بتواند کنارش بزند. و هیچ نتیجه‌ای نهایی نیست. در ۱۷۱۳ این جملهٔ مشهور را افزود: «Hypotheses non fingo»، «فرضیه نمی‌بافم»: علت‌هایی را که نمی‌توانست از شواهد نشان دهد از خود نمی‌ساخت."
+    sources:
+      - {title: "Stanford Encyclopedia of Philosophy: Newton's Philosophiae Naturalis Principia Mathematica", url: "https://plato.stanford.edu/entries/newton-principia/"}
+      - {title: "Stanford Encyclopedia of Philosophy: Newton's Philosophy", url: "https://plato.stanford.edu/entries/newton-philosophy/"}
+
+  - id: hume
+    era: limits
+    year: 1739
+    kind: person
+    person: null
+    who: {en: "David Hume", fa: "دیوید هیوم"}
+    when: {en: "1739: A Treatise of Human Nature", fa: "۱۷۳۹: «رساله‌ای دربارهٔ طبیعت آدمی»"}
+    place: null
+    adds: [doubt, correct]
+    wiki: [epistemology, philosophy-of-science]
+    idea:
+      en: "However often we have seen something happen, that does not prove it will happen next time. So science can give very good reasons, but never a final proof."
+      fa: "هر چند بار هم که رخ دادن چیزی را دیده باشیم، این ثابت نمی‌کند که بار بعد هم رخ خواهد داد. پس علم می‌تواند دلیل‌های بسیار خوب بدهد، اما هرگز اثبات نهایی نمی‌دهد."
+    more:
+      en: "This is called the problem of induction. Hume (1711 to 1776) raised it in 1739 and gave a shorter version in 1748. In the words of the Stanford Encyclopedia, he \"asks on what grounds we come to our beliefs about the unobserved on the basis of inductive inferences\". Any proof that the future will be like the past already assumes that it will. Philosophers still argue about the answer. The \"never a final proof\" in the plain text is our summary of what later thinkers, Popper among them, took from Hume."
+      fa: "این را «مسئلهٔ استقرا» می‌نامند. هیوم (۱۷۱۱ تا ۱۷۷۶) آن را در ۱۷۳۹ طرح کرد و در ۱۷۴۸ صورت کوتاه‌تری از آن داد. به بیان دانشنامهٔ استنفورد، او «می‌پرسد ما بر چه پایه‌ای از راه استنتاج استقرایی به باورهایمان دربارهٔ چیزهای مشاهده‌نشده می‌رسیم». هر اثباتی برای اینکه آینده مانند گذشته خواهد بود، همین را از پیش فرض می‌گیرد. فیلسوفان هنوز بر سر پاسخ بحث می‌کنند. عبارت «هرگز اثبات نهایی نمی‌دهد» در متن ساده خلاصهٔ ماست از آنچه اندیشمندان بعدی، از جمله پوپر، از هیوم گرفتند."
+    sources:
+      - {title: "Stanford Encyclopedia of Philosophy: The Problem of Induction", url: "https://plato.stanford.edu/entries/induction-problem/"}
+      - {title: "Stanford Encyclopedia of Philosophy: Scientific Method", url: "https://plato.stanford.edu/entries/scientific-method/"}
+
+  - id: whewell
+    era: limits
+    year: 1833
+    kind: person
+    person: null
+    who: {en: "William Whewell", fa: "ویلیام هیوئل"}
+    when: {en: "1833", fa: "۱۸۳۳"}
+    place: null
+    adds: []
+    wiki: [science]
+    idea:
+      en: "He invented the English word \"scientist\". Before 1833 there was no such word: people said \"natural philosopher\" or \"man of science\"."
+      fa: "او واژهٔ انگلیسی «scientist» (دانشمند علوم) را ساخت. پیش از ۱۸۳۳ چنین واژه‌ای نبود و می‌گفتند «فیلسوف طبیعی» یا «مرد علم»."
+    more:
+      en: "Whewell (1794 to 1866) made the word in answer to a challenge from the poet Coleridge. It is a small step with a large meaning: everyone on this timeline before him did science without being called a scientist. The word for the job is only about 190 years old. Whewell also argued with John Stuart Mill about how discovery works, which the Stanford Encyclopedia calls the main debate on method of the 1800s."
+      fa: "هیوئل (۱۷۹۴ تا ۱۸۶۶) این واژه را در پاسخ به چالشی از کولریج شاعر ساخت. گامی کوچک با معنایی بزرگ است: همهٔ کسانی که در این خط زمانی پیش از او آمده‌اند علم‌ورزی می‌کردند بی آنکه «دانشمند» نامیده شوند. نام این شغل تنها حدود ۱۹۰ سال عمر دارد. هیوئل همچنین با جان استوارت میل دربارهٔ چگونگی کشف بحث کرد؛ دانشنامهٔ استنفورد آن را بحث اصلی روش‌شناسی در سدهٔ نوزدهم می‌نامد."
+    sources:
+      - {title: "Stanford Encyclopedia of Philosophy: William Whewell", url: "https://plato.stanford.edu/entries/whewell/"}
+      - {title: "Stanford Encyclopedia of Philosophy: Scientific Method", url: "https://plato.stanford.edu/entries/scientific-method/"}
+
+  - id: semmelweis
+    era: limits
+    year: 1847
+    kind: case
+    person: null
+    who: {en: "Ignaz Semmelweis", fa: "ایگناتس زملوایس"}
+    when: {en: "1847", fa: "۱۸۴۷"}
+    place: {en: "Vienna", fa: "وین"}
+    adds: [evidence, test, check]
+    wiki: [medicine, public-health]
+    idea:
+      en: "A case, not a new idea. A young doctor showed with numbers that handwashing saved mothers' lives. Most doctors refused to believe him: for years, rank beat evidence."
+      fa: "یک نمونه است، نه ایده‌ای تازه. پزشکی جوان با عدد نشان داد که شستن دست‌ها جان مادران را نجات می‌دهد. بیشتر پزشکان باورش نکردند: سال‌ها مقام بر شواهد چیره بود."
+    more:
+      en: "In the doctors' clinic of the Vienna General Hospital about 11 of every 100 women died of childbed fever (11.3 per cent, July 1840 to October 1846). After everyone washed their hands in a chlorine solution, from May 1847, it was 2 of every 100 (2.0 per cent, June 1847 to February 1849). In 1849 he was dismissed. He published his own account only in 1861 and answered critics harshly, which made checking harder. His findings were accepted only after his death in 1865. In 2022 three researchers checked his numbers again: the main result held, and on one point, crowding, he \"seems to have been mistaken\"."
+      fa: "در بخش پزشکانِ بیمارستان عمومی وین از هر ۱۰۰ زن حدود ۱۱ نفر از تب زایمان می‌مردند (۱۱٫۳ درصد، ژوئیهٔ ۱۸۴۰ تا اکتبر ۱۸۴۶). پس از آنکه از مه ۱۸۴۷ همه دست‌هایشان را با محلول کلر شستند، این عدد به ۲ نفر از هر ۱۰۰ رسید (۲٫۰ درصد، ژوئن ۱۸۴۷ تا فوریهٔ ۱۸۴۹). در ۱۸۴۹ او را برکنار کردند. گزارش خودش را تازه در ۱۸۶۱ منتشر کرد و به منتقدان تند پاسخ داد، و این بررسی را دشوارتر کرد. یافته‌هایش تنها پس از مرگش در ۱۸۶۵ پذیرفته شد. در ۲۰۲۲ سه پژوهشگر عددهای او را دوباره بررسی کردند: نتیجهٔ اصلی پابرجا ماند و در یک نکته، ازدحام بخش، او «به نظر می‌رسد اشتباه کرده باشد»."
+    sources:
+      - {title: "Science History Institute: Ignaz Semmelweis", url: "https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/"}
+      - {title: "Stang, Standl and Poole (2022), European Journal of Epidemiology 37, 437-445", url: "https://doi.org/10.1007/s10654-022-00871-8"}
+
+  - id: popper
+    era: self
+    year: 1935
+    kind: person
+    person: null
+    who: {en: "Karl Popper", fa: "کارل پوپر"}
+    when: {en: "1935: The Logic of Scientific Discovery (in German)", fa: "۱۹۳۵: «منطق اکتشاف علمی» (به آلمانی)"}
+    place: {en: "Vienna", fa: "وین"}
+    adds: [test, doubt]
+    wiki: [philosophy-of-science, hypothesis]
+    idea:
+      en: "A claim is scientific only if some possible observation could show it to be false. A theory that fits whatever happens tells us nothing."
+      fa: "یک ادعا تنها وقتی علمی است که مشاهده‌ای ممکن بتواند نادرستی آن را نشان دهد. نظریه‌ای که با هر چه رخ دهد جور درمی‌آید چیزی به ما نمی‌گوید."
+    more:
+      en: "Popper (born in Vienna in 1902, died 1994) took Hume seriously. In the words of the Stanford Encyclopedia: \"it is logically impossible to verify a universal proposition by reference to experience (as Hume saw clearly), but a single genuine counter-instance falsifies the corresponding universal law.\" So a good theory makes risky predictions and survives the tests. It is then \"corroborated (but never verified)\". He contrasted Einstein with psychoanalysis: in his view nothing could, even in principle, show its theories to be false. His German book is dated 1935; the English version came in 1959. Philosophers have criticised the rule since, but the question \"what would show this to be wrong?\" stayed."
+      fa: "پوپر (زادهٔ ۱۹۰۲ در وین، درگذشتهٔ ۱۹۹۴) هیوم را جدی گرفت. به بیان دانشنامهٔ استنفورد: «از نظر منطقی ناممکن است که یک گزارهٔ کلی را با رجوع به تجربه تأیید قطعی کرد (چنان‌که هیوم به‌روشنی دید)، اما یک مثال نقض واقعی قانون کلی متناظر را ابطال می‌کند.» پس نظریهٔ خوب پیش‌بینی‌های پرخطر می‌کند و از آزمون‌ها جان به در می‌برد. آنگاه «تقویت می‌شود (اما هرگز اثبات نمی‌شود)». او اینشتین را در برابر روان‌کاوی گذاشت: به نظر او هیچ چیز، حتی در اصل، نمی‌توانست نادرستی نظریه‌های روان‌کاوی را نشان دهد. کتاب آلمانی او تاریخ ۱۹۳۵ دارد و نسخهٔ انگلیسی در ۱۹۵۹ آمد. فیلسوفان از آن پس این قاعده را نقد کرده‌اند، اما پرسش «چه چیزی نشان می‌دهد این نادرست است؟» ماند."
+    sources:
+      - {title: "Stanford Encyclopedia of Philosophy: Karl Popper", url: "https://plato.stanford.edu/entries/popper/"}
+
+  - id: merton
+    era: self
+    year: 1942
+    kind: person
+    person: null
+    who: {en: "Robert K. Merton", fa: "رابرت کی. مرتون"}
+    when: {en: "1942", fa: "۱۹۴۲"}
+    place: null
+    adds: [check, doubt]
+    wiki: [open-science, sociology]
+    idea:
+      en: "Science is also a community with shared rules. He named four: findings belong to everyone, a claim is judged the same whoever makes it, truth comes before personal gain, and doubt is organised."
+      fa: "علم یک جامعه با قاعده‌های مشترک هم هست. او چهار قاعده را نام برد: یافته‌ها از آنِ همه است، یک ادعا هر که آن را بگوید یکسان داوری می‌شود، حقیقت بر سود شخصی مقدم است، و شک سازمان‌یافته است."
+    more:
+      en: "Merton was a sociologist. In an essay of 1942 he described the ethos of science as four norms. Universalism: claims are held to \"preestablished impersonal criteria\", not to who the speaker is. Communism, his own word, today often called communality: findings are the common property of the community and progress needs open sharing. Disinterestedness: the work is done for science, not for self-interest or power. Organised scepticism: every claim is examined before it is accepted. These are ideals, and real science often falls short of them. Open science takes the second norm at its word."
+      fa: "مرتون جامعه‌شناس بود. در جستاری در ۱۹۴۲ منش علم را در چهار هنجار وصف کرد. عام‌گرایی: ادعاها با «معیارهای غیرشخصیِ از پیش معین» سنجیده می‌شوند، نه با اینکه گوینده کیست. اشتراک (واژهٔ خود او «کمونیسم» بود و امروز اغلب «اشتراک‌گرایی» می‌گویند): یافته‌ها دارایی مشترک جامعهٔ علمی است و پیشرفت به هم‌رسانی آزاد نیاز دارد. بی‌غرضی: کار برای علم انجام می‌شود، نه برای سود شخصی یا قدرت. شک سازمان‌یافته: هر ادعا پیش از پذیرش وارسی می‌شود. این‌ها آرمان‌اند و علم واقعی اغلب به آن‌ها نمی‌رسد. علم باز هنجار دوم را جدی می‌گیرد."
+    sources:
+      - {title: "Berkeley Initiative for Transparency in the Social Sciences: Merton's norms and the scientific ethos", url: "https://www.bitss.org/?p=6596"}
+
+  - id: kuhn
+    era: self
+    year: 1962
+    kind: person
+    person: null
+    who: {en: "Thomas Kuhn", fa: "تامس کوهن"}
+    when: {en: "1962: The Structure of Scientific Revolutions", fa: "۱۹۶۲: «ساختار انقلاب‌های علمی»"}
+    place: null
+    adds: [correct]
+    wiki: [philosophy-of-science, theory]
+    idea:
+      en: "Scientists work inside a shared picture of their field. When too many results do not fit, trust in the picture breaks and a new one can replace it."
+      fa: "دانشمندان درون تصویری مشترک از رشتهٔ خود کار می‌کنند. وقتی نتیجه‌های بسیاری با آن جور درنیاید، اعتماد به آن تصویر می‌شکند و تصویری تازه می‌تواند جایش را بگیرد."
+    more:
+      en: "Kuhn (1922 to 1996) called the shared picture a paradigm. Most of the time scientists do \"puzzle-solving\" inside it. Results that will not fit are \"anomalies\". A wide loss of confidence is a \"crisis\", and it \"is followed by a scientific revolution if the existing paradigm is superseded by a rival\". His point for this page: correction in science is not only one person fixing one number. Sometimes a whole community changes its mind, and that is slow and human."
+      fa: "کوهن (۱۹۲۲ تا ۱۹۹۶) آن تصویر مشترک را «پارادایم» نامید. دانشمندان بیشتر وقت‌ها درون آن به «حل معما» مشغول‌اند. نتیجه‌هایی که جور درنمی‌آیند «ناهنجاری» نام دارند. از دست رفتن گستردهٔ اعتماد «بحران» است و «اگر رقیبی جای پارادایم موجود را بگیرد، انقلاب علمی در پی آن می‌آید». نکتهٔ او برای این صفحه: اصلاح در علم فقط این نیست که یک نفر یک عدد را درست کند. گاهی یک جامعهٔ کامل نظرش را عوض می‌کند، و این کند و انسانی است."
+    sources:
+      - {title: "Stanford Encyclopedia of Philosophy: Thomas Kuhn", url: "https://plato.stanford.edu/entries/thomas-kuhn/"}
+
+  - id: replication
+    era: self
+    year: 2015
+    kind: event
+    person: null
+    who: {en: "The replication crisis", fa: "بحران تکرارپذیری"}
+    when: {en: "2005 to today", fa: "۲۰۰۵ تا امروز"}
+    place: {en: "Many countries", fa: "کشورهای بسیار"}
+    adds: [check, correct]
+    wiki: [replication, open-science, open-data]
+    idea:
+      en: "Researchers repeated 100 published psychology studies. Nearly all the originals had reported a clear result. Only about a third of the repeats found one. \"Others check\" had been promised more often than done."
+      fa: "پژوهشگران ۱۰۰ پژوهش منتشرشدهٔ روان‌شناسی را تکرار کردند. تقریباً همهٔ پژوهش‌های اصلی نتیجه‌ای روشن گزارش کرده بودند. تنها حدود یک‌سوم تکرارها چنین نتیجه‌ای یافتند. «بررسی دیگران» بیشتر وعده داده شده بود تا انجام."
+    more:
+      en: "The numbers, from the paper in Science (2015): 97 per cent of the original studies had statistically significant results, and 36 per cent of the replications did. The effects in the repeats were about half as large. A failed repeat does not prove the first study wrong, but it means the result cannot yet be trusted. The worry was older: in 2005 a paper by Ioannidis had argued that the published literature holds too many false positives. In a 2016 poll by the journal Nature, 52 per cent of the scientists asked said science faced a crisis of this kind. The answer many propose is open science: share the data, and write down the plan of a study in public before it starts."
+      fa: "عددها، از مقالهٔ مجلهٔ ساینس (۲۰۱۵): ۹۷ درصد پژوهش‌های اصلی نتیجهٔ معنادار آماری داشتند و ۳۶ درصد تکرارها. اندازهٔ اثرها در تکرارها حدود نصف بود. تکرار ناموفق ثابت نمی‌کند پژوهش نخست نادرست بوده، اما یعنی هنوز نمی‌توان به آن نتیجه اعتماد کرد. این نگرانی قدیمی‌تر بود: در ۲۰۰۵ مقاله‌ای از یوانیدیس استدلال کرده بود که در نوشته‌های منتشرشده مثبت کاذب بیش از اندازه است. در نظرسنجی مجلهٔ نیچر در ۲۰۱۶، ۵۲ درصد دانشمندانِ پرسش‌شده گفتند علم با بحرانی از این دست روبه‌روست. پاسخی که بسیاری پیشنهاد می‌کنند علم باز است: داده‌ها را به اشتراک بگذارید و طرح پژوهش را پیش از آغاز، آشکارا ثبت کنید."
+    sources:
+      - {title: "Open Science Collaboration (2015), Estimating the reproducibility of psychological science, Science 349", url: "https://doi.org/10.1126/science.aac4716"}
+      - {title: "Stanford Encyclopedia of Philosophy: Reproducibility of Scientific Results", url: "https://plato.stanford.edu/entries/scientific-reproducibility/"}
+
+# The definition the history arrives at. `from` lists the steps that fed each part; the component can light them up.
+arrives:
+  title: {en: "What science is", fa: "علم چیست"}
+  parts:
+    - key: claim
+      text: {en: "Someone makes a claim: a statement that could be true or false.", fa: "کسی ادعایی می‌کند: گزاره‌ای که می‌تواند درست یا نادرست باشد."}
+      from: [aristotle]
+    - key: evidence
+      text: {en: "They show evidence: something others can look at.", fa: "شواهد نشان می‌دهد: چیزی که دیگران بتوانند به آن نگاه کنند."}
+      from: [aristotle, ibn-al-haytham, al-biruni, francis-bacon, galileo, newton]
+    - key: doubt
+      text: {en: "Anyone may doubt it, whoever made it.", fa: "هر کسی می‌تواند به آن شک کند، گوینده‌اش هر که باشد."}
+      from: [al-razi, ibn-al-haytham, royal-society, hume, merton]
+    - key: test
+      text: {en: "The claim is tested in a way that could show it to be false.", fa: "ادعا به شیوه‌ای آزموده می‌شود که بتواند نادرستی آن را نشان دهد."}
+      from: [al-razi, ibn-al-haytham, roger-bacon, francis-bacon, galileo, semmelweis, popper]
+    - key: check
+      text: {en: "Others check it openly: the method and the data are shared.", fa: "دیگران آشکارا آن را بررسی می‌کنند: روش و داده‌ها به اشتراک گذاشته می‌شود."}
+      from: [al-biruni, royal-society, semmelweis, merton, replication]
+    - key: correct
+      text: {en: "Mistakes are corrected, and the answer stays open to new evidence.", fa: "اشتباه‌ها اصلاح می‌شود و پاسخ به روی شواهد تازه باز می‌ماند."}
+      from: [newton, hume, kuhn, replication]
+  bridge:
+    en: "Part five is the weak one today: most checking still happens out of sight. Open science tries to fix that."
+    fa: "بخش پنجم امروز ضعیف‌ترین است: بیشتر بررسی‌ها هنوز دور از چشم انجام می‌شود. علم باز می‌کوشد این را درست کند."
+    href: what-is-open-science
+
+# Asked for or considered, and not on the timeline. Kept here so that nobody adds it from memory.
+left_out:
+  - what: "A date for Ibn al-Haytham's Optics (about 1011 to 1021)"
+    why: "Neither source read on 2026-12-16 gives a date for the book. Britannica refused the automated fetch."
+  - what: "The seeker-of-truth quotation as a line from the Book of Optics"
+    why: "Sabra gives it as from the later Doubts (Aporias) against Ptolemy. The step says so."
+  - what: "The Latin translation of the Optics dated 1270"
+    why: "Only one source (MacTutor) gives the year; the step says only that Roger Bacon read the Latin translation (Sabra)."
+  - what: "Ibn Sina as a step of his own (rules for testing a drug in the Canon)"
+    why: "The two Stanford entries read do not mention the rules for testing drugs or the word for experience (tajriba). He is named, with sourced facts, inside the al-Biruni step."
+  - what: "Al-Biruni's and al-Razi's languages of writing, and any label of nationality"
+    why: "Not stated in the sources read. The steps give the places the sources give, with today's country in brackets."
+  - what: "Robert Grosseteste as a step of his own"
+    why: "Only his dates and his influence on Roger Bacon were confirmed; he is named inside that step."
+  - what: "René Descartes (Discourse on Method, 1637)"
+    why: "Not read on 2026-12-16; the Stanford entry on scientific method does not discuss him."
+  - what: "Philosophical Transactions (1665) as the first peer review"
+    why: "The Royal Society's own history says refereeing began in 1832; in 1665 the editor chose alone. The step says so."
+  - what: "Popper's book dated 1934"
+    why: "The Stanford entry dates Logik der Forschung 1935. That the book was in the shops late in 1934 was not confirmed."
+  - what: "Merton's years of birth and death, and the wording of his essay"
+    why: "The essay itself was only found as a scanned image. The four norms, the year and one phrase are taken from the Berkeley (BITSS) summary."
+  - what: "Francis Bacon as the founder of the experimental method, Galileo dropping weights from the tower of Pisa, the year of Galileo's Assayer"
+    why: "Not in the sources read."
+  - what: "The UNESCO Recommendation on Open Science (2021)"
+    why: "unesco.org did not answer on 2026-12-16. The next page (What is open science?) already cites it."

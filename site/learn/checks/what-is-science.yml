@@ -1,28 +1,37 @@
-# Check yourself, step 1 of How science works. Each question tests one paragraph (`anchor` is the id of its heading on the page); the answer shows at once with the reason.
+# Check yourself, step 1 of How science works. Each question tests one part of the history (`anchor` is the id of its heading on the page); the answer shows at once with the reason.
 # Answers stay in the reader's browser and are never sent. AI draft (claude-fable-5-2, 2026-12-16), not reviewed by a person; the Farsi is an AI draft no native speaker has checked.
+# The facts behind the questions are in site/learn/history-of-science.yml (steps ibn-al-haytham, royal-society, popper, replication), each with its sources.
 page: what-is-science
 questions:
-  - anchor: a-claim-needs-evidence
-    q: {en: "Vienna, 1847. The professor says the fever comes from bad air. Why did Semmelweis not accept this?", fa: "وین، ۱۸۴۷. استاد می‌گوید تب از هوای بد می‌آید. چرا زملوایس این را نپذیرفت؟"}
+  - anchor: doubt-the-old-books
+    q: {en: "About a thousand years ago Ibn al-Haytham wrote that a seeker of truth must \"make himself an enemy of all that he reads\". What did he mean?", fa: "حدود هزار سال پیش ابن هیثم نوشت که جویندهٔ حقیقت باید «خود را دشمن هر آنچه می‌خواند کند». منظورش چه بود؟"}
     options:
-      - {en: "A young doctor should never agree with a professor", fa: "پزشک جوان هرگز نباید با استاد موافق باشد"}
-      - {en: "Both clinics had the same air, but far more mothers died in one of them", fa: "هوای هر دو بخش یکی بود، اما در یکی از آن‌ها مادران بسیار بیشتری می‌مردند"}
-      - {en: "Most doctors in Vienna already disagreed with the professor", fa: "بیشتر پزشکان وین از پیش با استاد مخالف بودند"}
+      - {en: "Old books are always wrong, so do not read them", fa: "کتاب‌های کهن همیشه نادرست‌اند، پس آن‌ها را نخوانید"}
+      - {en: "Do not trust a claim because a famous author wrote it: question it and ask for the argument and the evidence", fa: "به یک ادعا فقط چون نویسنده‌ای نامدار آن را نوشته اعتماد نکنید: آن را زیر پرسش ببرید و استدلال و شواهد بخواهید"}
+      - {en: "Only your own opinion counts", fa: "فقط نظر خود شما مهم است"}
     answer: 1
-    reason: {en: "A claim is not true because an important person says it. It is believed as far as the evidence supports it, and here the evidence did not fit.", fa: "یک ادعا فقط به این دلیل که آدم مهمی آن را می‌گوید درست نیست. به اندازه‌ای باورپذیر است که شواهد از آن پشتیبانی کنند، و اینجا شواهد با آن جور نبود."}
-  - anchor: doubt-is-useful
-    q: {en: "Semmelweis thought something travelled on the doctors' hands. How did he test this claim?", fa: "زملوایس فکر می‌کرد چیزی روی دست پزشکان جابه‌جا می‌شود. او این ادعا را چگونه آزمود؟"}
+    reason: {en: "He respected the old authors and still tested them. He also said a reader must doubt his own judgement. Doubt is aimed at every claim, your own included.", fa: "او نویسندگان کهن را محترم می‌داشت و با این حال آن‌ها را می‌آزمود. همچنین گفت خواننده باید به داوری خودش هم شک کند. شک هر ادعایی را نشانه می‌گیرد، از جمله ادعای خود شما را."}
+  - anchor: test-it-and-show-it
+    q: {en: "In 1665 the Royal Society began the first scientific journal. What did printing results add to science?", fa: "در ۱۶۶۵ انجمن سلطنتی نخستین نشریهٔ علمی را آغاز کرد. چاپ نتیجه‌ها چه چیزی به علم افزود؟"}
     options:
-      - {en: "He asked the most respected professors for their opinion", fa: "نظر معتبرترین استادان را پرسید"}
-      - {en: "He wrote a book and waited for people to agree", fa: "کتابی نوشت و منتظر ماند تا دیگران موافق شوند"}
-      - {en: "He had everyone wash their hands, then compared the deaths before and after", fa: "از همه خواست دست‌هایشان را بشویند و سپس مرگ‌ها را پیش و پس از آن مقایسه کرد"}
+      - {en: "Printed results are always true", fa: "نتیجهٔ چاپ‌شده همیشه درست است"}
+      - {en: "Researchers no longer needed evidence", fa: "پژوهشگران دیگر به شواهد نیاز نداشتند"}
+      - {en: "Anyone could read a result and check it, not only the people in the room", fa: "هر کسی می‌توانست نتیجه را بخواند و بررسی کند، نه فقط کسانی که در همان اتاق بودند"}
     answer: 2
-    reason: {en: "A new claim needs a test. Before handwashing about 11 of every 100 women in that clinic died of the fever; after it, 2 of every 100.", fa: "ادعای تازه آزمون می‌خواهد. پیش از شستن دست‌ها از هر ۱۰۰ زن در آن بخش حدود ۱۱ نفر از تب می‌مردند؛ پس از آن، ۲ نفر از هر ۱۰۰."}
-  - anchor: correction-is-a-strength
-    q: {en: "In 2022 researchers checked Semmelweis's numbers again and found one mistake. What does that show?", fa: "در سال ۲۰۲۲ پژوهشگران عددهای زملوایس را دوباره بررسی کردند و یک اشتباه یافتند. این چه چیزی را نشان می‌دهد؟"}
+    reason: {en: "The Society's motto means \"take nobody's word for it\". A result that is printed can be checked by others. Printing does not make it true: checking does.", fa: "شعار انجمن یعنی «حرف هیچ‌کس را بی‌دلیل نپذیر». نتیجه‌ای را که چاپ شده دیگران می‌توانند بررسی کنند. چاپ آن را درست نمی‌کند؛ بررسی می‌کند."}
+  - anchor: science-checks-itself
+    q: {en: "Someone says: \"My theory explains everything. Whatever happens, it fits.\" What would Karl Popper answer?", fa: "کسی می‌گوید: «نظریهٔ من همه چیز را توضیح می‌دهد. هر چه رخ دهد با آن جور است.» کارل پوپر چه پاسخی می‌داد؟"}
     options:
-      - {en: "That handwashing does not work", fa: "اینکه شستن دست‌ها اثری ندارد"}
-      - {en: "That science is working: checking goes on, and the answer changes with the evidence", fa: "اینکه علم کار می‌کند: بررسی ادامه دارد و پاسخ با شواهد تغییر می‌کند"}
-      - {en: "That nothing in science can be trusted", fa: "اینکه به هیچ چیز در علم نمی‌شود اعتماد کرد"}
+      - {en: "Then it is the best theory there is", fa: "پس بهترین نظریهٔ موجود است"}
+      - {en: "Then it is not science: no observation could ever show it to be false", fa: "پس علم نیست: هیچ مشاهده‌ای هرگز نمی‌تواند نادرستی آن را نشان دهد"}
+      - {en: "Then it has been proved", fa: "پس اثبات شده است"}
     answer: 1
-    reason: {en: "His main result held, and one point was corrected. Science gives the best answer the evidence supports today, and changes when the evidence changes.", fa: "نتیجهٔ اصلی او پابرجا ماند و یک نکته اصلاح شد. علم بهترین پاسخی را می‌دهد که شواهد امروز پشتیبانی می‌کنند، و با تغییر شواهد تغییر می‌کند."}
+    reason: {en: "For Popper a claim is scientific only if some possible observation could show it to be false. A theory that fits whatever happens cannot be tested.", fa: "از نگاه پوپر یک ادعا تنها وقتی علمی است که مشاهده‌ای ممکن بتواند نادرستی آن را نشان دهد. نظریه‌ای که با هر چه رخ دهد جور درمی‌آید آزمودنی نیست."}
+  - anchor: what-science-is
+    q: {en: "In 2015 researchers repeated 100 published studies, and only about a third gave a clear result again. What does that show?", fa: "در ۲۰۱۵ پژوهشگران ۱۰۰ پژوهش منتشرشده را تکرار کردند و تنها حدود یک‌سوم دوباره نتیجه‌ای روشن دادند. این چه چیزی را نشان می‌دهد؟"}
+    options:
+      - {en: "That nothing in science can be trusted", fa: "اینکه به هیچ چیز در علم نمی‌شود اعتماد کرد"}
+      - {en: "That a result is strong only after others have checked it, and that this checking had been missing", fa: "اینکه یک نتیجه تنها پس از بررسی دیگران محکم است، و اینکه این بررسی انجام نشده بود"}
+      - {en: "That the first researchers lied", fa: "اینکه پژوهشگران نخست دروغ گفته بودند"}
+    answer: 1
+    reason: {en: "The repeat itself is science at work: others check, and mistakes are corrected. A claim with many independent checks is stronger than one with a single study.", fa: "خودِ این تکرار علم در حال کار است: دیگران بررسی می‌کنند و اشتباه‌ها اصلاح می‌شود. ادعایی با بررسی‌های مستقل فراوان محکم‌تر از ادعایی با یک پژوهش است."}

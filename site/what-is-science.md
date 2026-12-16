@@ -3,7 +3,7 @@ title: "What is science?"
 options:
   provenance:
     made_by: "AI: claude-fable-5-2"
-    prompt: provenance/prompts/54-fable-what-is-science-semmelweis.md
+    prompt: provenance/prompts/55-fable-what-is-science-history.md
     human_reviewed: false
 ---
 
@@ -11,52 +11,57 @@ options:
 
 Where the ideas come from, step 1 of 4 · [OSOS on one page](/en/#schools)
 
-**How do we come to know things? One true story: a doctor found out why mothers were dying, and almost nobody believed him.**
+**Nobody invented science in one day. People in many countries built the idea piece by piece, over more than two thousand years. This is the short history.**
 
-## A claim needs evidence
+## Reason and observation
 
-Vienna, 1847. The General Hospital has two clinics where women give birth: one run by doctors and medical students, one by midwives. In both, mothers die of a fever after the birth. But in the doctors' clinic about three times as many die. The women of Vienna know it and fear that clinic.
+Greece, about 350 BCE. **Aristotle** builds the first system of logic: rules for what follows from what. He also studies plants and animals closely. But he only watches. He does not set up experiments. His books shape thinking for many centuries.
 
-The professor in charge believes the fever comes from bad air. That is a **claim**: a statement that could be true or false.
+## Doubt the old books
 
-A young doctor, Ignaz Semmelweis, asks for **evidence**: something you can look at to check a claim. Both clinics have the same air. So bad air cannot explain the difference.
+Between 900 and 1300, scholars from Central Asia to Egypt add doubt and experiment. In Rayy, near today's Tehran, the doctor **al-Razi** writes "Doubts about Galen", about the greatest medical authority of his time. In Cairo, **Ibn al-Haytham** studies light with experiments and geometry. He writes that a seeker of truth must "make himself an enemy of all that he reads". **Al-Biruni** reports even the measurements he threw away. In Europe, **Roger Bacon** reads Ibn al-Haytham and sketches a method built on experiment.
 
-A claim is not true because an important person says it. It is believed as far as the evidence supports it.
+## Test it and show it
 
-## Doubt is useful
+Europe, the 1600s. **Galileo** turns a telescope to the sky and describes nature with mathematics. In 1633 he is convicted of suspected heresy. **Francis Bacon** says: do not jump to big answers. Collect many observations and climb step by step.
 
-Doubt means asking, "What else could explain this?" Semmelweis checks the differences between the clinics, one by one. In March 1847, a professor is cut while examining a dead body. He dies, with the same signs as the mothers. The doctors examine dead bodies and then women in labour. The midwives do not. His new claim: something from the dead travels on the doctors' hands.
+In 1660 the **Royal Society** starts in London. Its motto means "take nobody's word for it". In 1665 it begins the first scientific journal. Now results are printed, and anyone can check them. **Newton** adds a rule: a result holds until new evidence makes it more exact, or shows exceptions.
 
-He tests it. From May 1847, everyone in the doctors' clinic washes their hands in a chlorine solution. Before, about 11 of every 100 women there died of the fever. After, 2 of every 100.
+## No final proof
 
-## Others check your work
+In 1739 **David Hume** asks a hard question. We have seen something happen many times. Does that prove it will happen next time? It does not. So science gives very good reasons, but never a final proof.
 
-A result becomes strong when others check it and find the same. But many doctors "refused to believe that they were causing patients to die". In 1849 the professor dismissed Semmelweis. Rank is not evidence, but for years rank won.
+The word "scientist" is invented only in 1833.
 
-Semmelweis made checking hard too. He could not say why washing worked: nobody had yet found the germs. He published his own account only in 1861, and answered critics in harsh, offensive words. His findings were accepted only after his death in 1865.
+Vienna, 1847. **Ignaz Semmelweis** shows with numbers that handwashing saves mothers. Deaths fall from 11 to 2 of every 100. Most doctors refuse to believe him. For years, rank beats evidence.
 
-Today, before a study is published, other experts in the field read it and look for weak spots. This is called **peer review**. It is useful, but reviewers can miss things. So checking continues after publication.
+## Science checks itself
 
-## Correction is a strength
+**Karl Popper** (1935): a claim is scientific only if some observation could show it to be false. **Robert Merton** (1942): science is a community with rules. Findings belong to everyone. A claim is judged the same, whoever makes it. **Thomas Kuhn** (1962): scientists share one picture of their field, until too many results do not fit.
 
-In 2022 three researchers checked Semmelweis's numbers again. His main result held. On one point, crowding, he "seems to have been mistaken". Even the hero gets corrected. Science gives the best answer the evidence supports today, and changes when the evidence changes.
+In 2015 researchers repeat 100 psychology studies. Nearly all the originals had a clear result. Only about a third of the repeats do.
 
-It can go faster. In the early 1980s doctors agreed that stomach ulcers came from acid and stress. Robin Warren and Barry Marshall claimed a bacterium was the cause. Specialists did not believe them. In 1984 Marshall drank the bacteria, and his stomach became infected. Ulcers are now treated with antibiotics. In 2005 they received the Nobel Prize.
+## What science is
 
-## What this means for you
+The history arrives here. Science is a way of finding out, in six parts:
 
-- You can ask anyone, "How do you know?" A title, a white coat or a million followers is not evidence.
-- "We are not sure yet" is an honest answer, not a weakness.
-- A claim with many independent checks is stronger than one with a single study.
+1. Someone makes a **claim**.
+2. They show **evidence**.
+3. Anyone may **doubt** it, whoever made it.
+4. The claim is **tested** in a way that could show it to be false.
+5. **Others check** it openly: the method and the data are shared.
+6. Mistakes are **corrected**. The answer stays open to new evidence.
 
-But most of this checking happens out of sight. You see the finished paper, not the doubts or the corrections. The next page shows how open science tries to fix that.
+So you can ask anyone, "How do you know?" A title or a million followers is not evidence. And "We are not sure yet" is an honest answer.
+
+Part five is the weak one today. Most checking still happens out of sight. The next page shows how open science tries to fix that.
 
 ## Sources
 
-Semmelweis: [Science History Institute](https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/), [Stang and others 2022](https://doi.org/10.1007/s10654-022-00871-8). Ulcers: [Lasker Foundation](https://laskerfoundation.org/gut-feeling/), [Nobel Prize 2005](https://www.nobelprize.org/prizes/medicine/2005/press-release/).
+[Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/scientific-method/), [the Royal Society](https://royalsociety.org/about-us/who-we-are/history/), [Sabra on Ibn al-Haytham](https://www.harvardmagazine.com/2003/09/ibn-al-haytham-html), [MacTutor on al-Biruni](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/), [Stang and others 2022](https://doi.org/10.1007/s10654-022-00871-8), [Open Science Collaboration 2015](https://doi.org/10.1126/science.aac4716). Every step, with its sources: [the timeline data](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site/learn/history-of-science.yml).
 
 
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-fable-5-2) · from [prompt 54](https://ososcience.duckdns.org/provenance-files/prompts/54-fable-what-is-science-semmelweis.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-science.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-fable-5-2) · from [prompt 55](https://ososcience.duckdns.org/provenance-files/prompts/55-fable-what-is-science-history.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-science.md) · [AI provenance](provenance.md)*
