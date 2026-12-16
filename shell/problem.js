@@ -1,11 +1,16 @@
-/* Problem pages: me too, add your view, build on this, raise a problem. Everything goes to /say (say/server.py) and waits
-   for a person to approve it. If /say does not answer, every box says "Writing to the author opens soon." and nothing is sent.
+/* Problem pages. Two jobs.
+   1. The rail: marks the station in view (the rail is plain links, so the page works without this).
+   2. Writing: me too, add your view, build on this, the Say box. Everything goes to /say (say/server.py) and waits for a person
+      to approve it. The page holds no such control; they are put into their empty slots only when /say answers. While
+      writing is off, nothing is drawn and nothing says "opens soon". Words come from site/problems-words.yml (data-words).
    Counts and approved views appear after the next build, so after sending we say "Received", not a new number. */
 (function () {
   'use strict';
   var main = document.getElementById('prob');
   if (!main) return;
   var pid = main.getAttribute('data-id');
+  var T = {}; try { T = JSON.parse(main.getAttribute('data-words') || '{}'); } catch (x) {}
+  function fmt(t, o) { return String(t || '').replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
   var n = 0, ON = null, waiting = [];
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
@@ -13,7 +18,6 @@
     (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return e;
   }
-  var OFF = 'Writing to the author opens soon.';
   function probe(cb) {
     if (ON !== null) return cb(ON);
     waiting.push(cb);
@@ -39,67 +43,88 @@
     box.appendChild(el('label', { 'for': uid + 't', text: spec.textLabel })); box.appendChild(ta);
     var nm = { value: '' };   /* no free-text name: a guest pseudonym from the shared generator (stream D) when it is on the page */
     var guest = window.OSOSguest && window.OSOSguest.name ? window.OSOSguest.name() : '';
-    if (guest) { nm.value = guest; box.appendChild(el('p', { 'class': 'ainote', text: 'Shown as ' + guest + ' if approved.' })); }
+    if (guest) { nm.value = guest; box.appendChild(el('p', { 'class': 'ainote', text: fmt(T.shown_as, { name: guest }) })); }
     var hp = el('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
     box.appendChild(el('div', { 'class': 'sayhp', 'aria-hidden': 'true' }, [hp]));
-    var msg = el('p', { 'class': 'saymsg', role: 'status' }), go = el('button', { type: 'button', 'class': 'saygo', text: spec.button || 'Send' });
+    var msg = el('p', { 'class': 'saymsg', role: 'status' }), go = el('button', { type: 'button', 'class': 'saygo', text: spec.button || T.send });
     box.appendChild(el('div', { 'class': 'sayrow' }, [go, msg]));
-    box.appendChild(el('p', { 'class': 'ainote', text: 'A person reads every message. It is private until the author approves it. No account, no e-mail address, nothing about your device is kept.' }));
+    box.appendChild(el('p', { 'class': 'ainote', text: T.form_note }));
     go.onclick = function () {
       var text = ta.value.trim(), title = ti ? ti.value.trim() : ''; msg.textContent = '';
-      if (ti && title.length < 4) { msg.textContent = 'Please write a short title.'; ti.focus(); return; }
-      if (text.length < (spec.minText || 2)) { msg.textContent = 'Please write a few words.'; ta.focus(); return; }
+      if (ti && title.length < 4) { msg.textContent = T.title_short; ti.focus(); return; }
+      if (text.length < (spec.minText || 2)) { msg.textContent = T.text_short; ta.focus(); return; }
       go.disabled = true;
       post({ project: 'problems', part: spec.part, kind: spec.kind, target: spec.target || '', title: title, text: text, name: nm.value.trim(), website: hp.value })
         .then(function (a) {
           if (a[0] === 200 && a[1].ok) {
             box.textContent = '';
-            var ok = el('p', { 'class': 'sayok', role: 'status', tabindex: '-1', text: 'Received at ' + a[1].time + '. A person will read it. It shows here once approved and the page is rebuilt.' });
+            var ok = el('p', { 'class': 'sayok', role: 'status', tabindex: '-1', text: fmt(T.received, { time: a[1].time }) });
             box.appendChild(ok); ok.focus();
-          } else { go.disabled = false; msg.textContent = a[1].error || 'It was not sent. Please try again.'; }
-        }).catch(function () { go.disabled = false; msg.textContent = 'It was not sent. Please try again.'; });
+          } else { go.disabled = false; msg.textContent = a[1].error || T.sending_failed; }
+        }).catch(function () { go.disabled = false; msg.textContent = T.sending_failed; });
     };
     return box;
   }
-  /* a button that opens a form below it, or the honest "opens soon" line */
-  function opener(btn, holder, spec) {
-    var open = null;
+  /* a button that opens a form below it; it exists only while writing is on */
+  function opener(label, holder, spec, cls) {
+    var btn = el('button', { type: 'button', 'class': cls, 'aria-expanded': 'false', text: label }), open = null;
+    holder.appendChild(btn);
+    var box = el('div', {}); holder.appendChild(box);
     btn.onclick = function () {
       if (open) { open.hidden = !open.hidden; btn.setAttribute('aria-expanded', open.hidden ? 'false' : 'true'); return; }
       btn.setAttribute('aria-expanded', 'true');
-      var wrap = el('div', {}, [el('p', { 'class': 'ainote', text: 'Checking…' })]); holder.appendChild(wrap); open = wrap;
-      probe(function (on) {
-        wrap.textContent = '';
-        if (!on) wrap.appendChild(el('p', { 'class': 'sayoff', role: 'status', text: OFF }));
-        else { var f = form(spec); wrap.appendChild(f); var t = f.querySelector('input,textarea'); if (t) t.focus(); }
-      });
+      var f = form(spec); box.appendChild(f); open = f; var t = f.querySelector('input,textarea'); if (t) t.focus();
     };
   }
+  function slots(name) { return Array.prototype.slice.call(document.querySelectorAll('.slot[data-slot="' + name + '"]')); }
 
-  if (pid) {
-    var mt = document.getElementById('metoo'), help = document.getElementById('metoohelp'), key = 'osos.metoo.' + pid;
-    var done = false; try { done = localStorage.getItem(key) === '1'; } catch (e) {}
-    function mark() { mt.setAttribute('aria-pressed', 'true'); mt.disabled = true; mt.querySelector('.mt').textContent = 'You said me too'; help.textContent = 'Received. A person approves it, and the count changes after the next build.'; }
-    if (done) mark();
-    mt.onclick = function () {
-      probe(function (on) {
-        if (!on) { help.textContent = OFF; help.setAttribute('role', 'status'); return; }
+  function writing() {
+    if (!pid) return;
+    slots('metoo').forEach(function (h) {
+      var key = 'osos.metoo.' + pid, done = false; try { done = localStorage.getItem(key) === '1'; } catch (e) {}
+      var mt = el('button', { type: 'button', 'class': 'metoo', 'aria-pressed': 'false' }, [el('span', { 'class': 'mt', text: T.metoo })]);
+      var help = el('span', { 'class': 'metoohelp', text: T.metoo_help });
+      function mark() { mt.setAttribute('aria-pressed', 'true'); mt.disabled = true; mt.querySelector('.mt').textContent = T.metoo_done; help.textContent = T.metoo_received; }
+      if (done) mark();
+      mt.onclick = function () {
         mt.disabled = true;
         post({ project: 'problems', part: pid, kind: 'metoo', text: '' }).then(function (a) {
           if (a[0] === 200 && a[1].ok) { try { localStorage.setItem(key, '1'); } catch (e) {} mark(); }
-          else { mt.disabled = false; help.textContent = a[1].error || 'It was not sent. Please try again.'; }
-        }).catch(function () { mt.disabled = false; help.textContent = 'It was not sent. Please try again.'; });
-      });
-    };
-    opener(document.getElementById('addview'), document.getElementById('viewbox'), { kind: 'view', part: pid, textLabel: 'Your view', textPlaceholder: 'What do you think about this problem, or about how to solve it?' });
-    Array.prototype.forEach.call(document.querySelectorAll('button.buildon'), function (b) {
-      var holder = el('div', { 'class': 'bobox' }); b.parentNode.parentNode.appendChild(holder);
-      opener(b, holder, { kind: 'buildon', part: pid, target: b.getAttribute('data-slug'), textLabel: 'How would you like to build on this?', textPlaceholder: 'What can you do, check or add? You do not need to be an expert.' });
+          else { mt.disabled = false; help.textContent = a[1].error || T.sending_failed; }
+        }).catch(function () { mt.disabled = false; help.textContent = T.sending_failed; });
+      };
+      h.appendChild(mt); h.appendChild(help);
     });
-  } else {
-    opener(document.getElementById('raise'), document.getElementById('raisebox'), { kind: 'newproblem', part: 'new', title: true, titleLabel: 'The problem in a few words', titlePlaceholder: 'for example: I cannot find out who runs this account', textLabel: 'One or two sentences: what is the problem?', textPlaceholder: 'Say what happens and why it matters to you.', minText: 10, button: 'Send this problem' });
+    slots('addview').forEach(function (h) {
+      opener(T.addview, h, { kind: 'view', part: pid, textLabel: T.your_view, textPlaceholder: T.view_ph }, 'addview');
+    });
+    slots('buildon').forEach(function (h) {
+      opener(T.buildon, h, { kind: 'buildon', part: pid, target: h.getAttribute('data-slug'), textLabel: T.build_label, textPlaceholder: T.build_ph }, 'buildon');
+    });
+    slots('say').forEach(function (h) {   /* the one Say box, aimed at the project of this problem (docs/CONNECTIONS.md H2) */
+      if (!window.OSOSsay) return;
+      h.appendChild(el('h3', { 'class': 'sub', text: T.say_h }));
+      h.appendChild(window.OSOSsay.form({ project: h.getAttribute('data-project'), part: h.getAttribute('data-part') }));
+    });
   }
-  /* the one Say box, aimed at the project of this problem (docs/CONNECTIONS.md H2) */
-  var sb = document.getElementById('saybox');
-  if (sb && window.OSOSsay) { sb.textContent = ''; sb.appendChild(window.OSOSsay.form({ project: sb.getAttribute('data-project'), part: sb.getAttribute('data-part') })); }
+  if (slots('metoo').length || slots('addview').length || slots('buildon').length || slots('say').length) probe(function (on) { if (on) writing(); });
+
+  /* scroll-spy: the station nearest the top of the screen is "current" in the rail */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.prail a[data-st]'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute('data-st')); }).filter(Boolean), cur = null;
+    function setCur(id) {
+      if (id === cur) return; cur = id;
+      links.forEach(function (a) { if (a.getAttribute('data-st') === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    function pick() {
+      var best = secs[0], line = window.innerHeight * 0.3;
+      secs.forEach(function (s) { if (s.getBoundingClientRect().top <= line) best = s; });
+      setCur(best.id);
+    }
+    var io = new IntersectionObserver(pick, { threshold: [0, 0.1, 0.5, 1] });
+    secs.forEach(function (s) { io.observe(s); });
+    window.addEventListener('scroll', pick, { passive: true });
+    pick();
+  }
 })();

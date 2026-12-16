@@ -18,13 +18,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PDIR = os.path.join(ROOT, "site/problems")
 MDIR = os.path.join(ROOT, "site/messages/problems")
 STAGES = ["raised", "reactions", "synthesis", "answer"]
-STAGE_LABEL = {"raised": "Raised", "reactions": "Reactions", "synthesis": "Synthesis", "answer": "Answer"}
-STAGE_MEANS = {
-    "raised": "The problem is written down, with what is known and who answers.",
-    "reactions": "People say if they share the problem and add their views. A person reads each one first.",
-    "synthesis": "The facilitator writes what was said, in plain words, with the disagreements left in.",
-    "answer": "The owner answers with one of four outcomes and gives reasons.",
-}
 OUTCOMES = ["Adopt", "Partly adopt", "Set aside", "Reject"]
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,59}$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -182,101 +175,129 @@ def foot():
         e(W[k]) for k in ("nav", "projects", "problems", "costs", "about", "code", "note", "noscript"))
 
 
-def stage_strip(cur):
-    i = STAGES.index(cur)
-    lis = []
-    for k, s in enumerate(STAGES):
-        st = "done" if k < i else ("now" if k == i else "next")
-        lis.append('<li class="%s"%s><span class="dot" aria-hidden="true">%s</span><span class="sl">%s</span>%s</li>' % (
-            st, ' aria-current="step"' if st == "now" else "", "✓" if st == "done" else str(k + 1), STAGE_LABEL[s],
-            '<span class="here">You are here</span>' if st == "now" else ""))
-    return '<ol class="stages" aria-label="The four stages">%s</ol>' % "".join(lis)
+def eur(n):
+    return "\u20ac{:,}".format(int(n))
 
 
-KIND_WORD = {"view": "A view", "buildon": "Wants to build on this"}
+def fact_card(f, W):
+    s2 = W["s2"]
+    src = f["source"]
+    return ('<li class="fact"><p class="ftext">%s</p><p class="fsrc"><span class="lbl">%s</span> <a class="srcl" href="%s">%s</a></p></li>' % (
+        e(f["text"]), e(s2["source"]), e(src["url"]), e(src["label"])))
 
 
-def answer_cards(d, rows):
-    """the same card as on the Projects page (project_pages.card_html) for the projects and proposals that answer this problem (ticket P4)"""
-    import project_pages as pp
-    mine = {x['slug'] for x in d.get('proposals') or []}
-    hit = [r for r in rows if ('problem/' + d['id']) in (r.get('ad') or []) or (r['k'] == 'proposal' and r['s'] in mine)]
-    hit = [r for r in hit if not r['p']]
-    if not hit:
-        return ''
-    kids = {}
-    for r in rows:
-        if r['p']:
-            kids.setdefault(r['p'], []).append(r)
-    t = pp.STR['en']
-    return ('<section class="card2 pcx" aria-labelledby="h-ans"><h2 id="h-ans">Projects that answer this</h2><ul class="pgrid">' +
-            ''.join(pp.card_html(r, t, sorted(kids.get(r['s'], []), key=lambda k: k['t'])) for r in hit) + '</ul></section>')
+def next_link(sid, W):
+    return '<p class="pnext"><a class="btn" href="#%s">%s <span aria-hidden="true">\u203a</span></a></p>' % (
+        W["stations"][sid]["id"], e(W["next"].format(name=W["stations"][sid]["name"])))
 
 
-def page(d, projs, bugs, rows=()):
+def proposal_card(pr, g, W):
+    s4 = W["s4"]
+    funded = pr.get("funded", 0)
+    return ('<li class="prop2" data-slug="%s"><h3><a href="/en/%s/">%s</a></h3><p class="pstat"><span class="pill">%s</span> %s</p>'
+            '<p class="pneed"><span class="lbl">%s</span> %s</p><p class="pcost"><span class="lbl">%s</span> %s</p>'
+            '<p class="pfund"><span class="lbl">%s</span> %s</p><div class="slot" data-slot="buildon" data-slug="%s"></div>'
+            '<p class="prow pdoors"><a href="/en/%s/">%s</a><a href="/en/%s/#cost-%s">%s</a></p></li>') % (
+        e(pr["slug"]), e(pr["slug"]), e(g["title"]),
+        e(s4["state_proposal"] if g.get("status") == "proposal" else g.get("status", "")), e(g.get("summary", "")),
+        e(s4["needs"]), e(pr["needs"]), e(s4["cost"]), e(pr["cost"]),
+        e(s4["funded"]), e(s4["funded_none"].format(eur=eur(funded))), e(pr["slug"]),
+        e(pr["slug"]), e(s4["read"]), e(pr["slug"]), e(pr["slug"]), e(s4["costs"]))
+
+
+def page(d, projs, bugs, rows=(), ds=()):
+    W = words()
     pid = d["id"]
     ms = messages(pid)
     metoo = sum(1 for m in ms if m["kind"] == "metoo")
-    sim_metoo = sum(1 for m in ms if m["kind"] == "metoo" and m["simulated"])
     views = [m for m in ms if m["kind"] == "view"]
-    builds = {}
-    for m in ms:
-        if m["kind"] == "buildon" and m.get("target"):
-            builds[m["target"]] = builds.get(m["target"], 0) + 1
-    own = d["owner"]
-    named = "" if own["named"] else " (not confirmed by the author yet)"
-    o = [HEAD % {"title": e(d["title"]), "desc": e(d["plain"][:155])}]
-    o.append('<main class="prob" id="prob" data-id="%s" data-count="%d">' % (e(pid), metoo))
+    ds = list(ds) or [d]
+    kids = children(d, ds)
+    parent = next((x for x in ds if x["id"] == d.get("parent")), None)
+    mk = marks(d, ds, rows)
     pinfo = project_info().get(d.get("case"))
-    o.append('<p class="crumb">%s<a href="/en/problems/">Problems</a> › <span>%s</span></p>' % (
-        ('<a href="/en/projects/%s/">%s</a> › ' % (e(d["case"]), e(pinfo["title"]))) if pinfo else "", e(d["title"])))
-    o.append('<h1>%s</h1><p class="ainote aid">AI draft (%s), not reviewed by a person.</p>' % (e(d["title"]), e(d["made_by"].replace("AI: ", ""))))
-    o.append('<p class="plainp">%s</p>' % e(" ".join(d["plain"].split())))
-    o.append(stage_strip(d["stage"]))
-    o.append('<div class="metoorow"><button type="button" class="metoo" id="metoo" aria-pressed="false"><span class="mt">Me too</span> <span class="dotsep" aria-hidden="true">·</span> <span class="cnt" id="cnt" data-n="%d">%s</span></button>'
-             '<span class="metoohelp" id="metoohelp">People who share this problem. A count is shown only for messages a person has read and approved.%s</span></div>' % (
-                 metoo, str(metoo) if metoo else "be the first", (" <b class=\"simtag\">Simulated: %d of these are test guests, not people.</b>" % sim_metoo) if sim_metoo else ""))
-    o.append('<p class="stagenote">%s</p>' % e(STAGE_MEANS[d["stage"]]))
-    o.append('<section class="card2" aria-labelledby="h-who"><h2 id="h-who">Who answers, and by when</h2><dl class="who">'
-             '<dt>Owner</dt><dd>%s%s</dd><dt>Answer date</dt><dd>%s</dd>'
-             '<dt>The answer will be one of</dt><dd><ul class="outs">%s</ul>with the reasons written down.</dd></dl>'
-             '<p class="ainote">An owner and a date come first: this is the rule vTaiwan used (<a href="/en/case/taiwan-digital-democracy/">the Taiwan case</a>). Nobody has promised a date yet.</p></section>' % (
-                 e(own["role"][0].upper() + own["role"][1:]), e(named), e(d["answer_by"]),
-                 "".join("<li>%s</li>" % e(x) for x in d["outcomes"])))
-    o.append(answer_cards(d, rows))
-    o.append('<section class="card2" aria-labelledby="h-props"><h2 id="h-props">Proposals that address it</h2>')
-    for pr in d["proposals"]:
-        g = projs[pr["slug"]]
-        n = builds.get(pr["slug"], 0)
-        o.append('<article class="prop" data-slug="%s"><h3><a href="/en/%s/">%s</a></h3>'
-                 '<p class="pstat"><span class="pill">%s</span> %s</p>'
-                 '<p class="pneed"><span class="lbl">Needs</span> %s</p><p class="pcost"><span class="lbl">Cost</span> %s</p>'
-                 '<div class="prow"><button type="button" class="buildon" data-slug="%s" aria-expanded="false">Build on this</button>%s</div>'
-                 '<p class="prow pdoors"><a href="/en/%s/">Read the proposal</a><a href="/en/%s/#cost-%s">What it would cost</a>%s</p></article>' % (
-                     e(pr["slug"]), e(pr["slug"]), e(g["title"]), e(g["status"].capitalize() + ", not started" if g.get("status") == "proposal" else g.get("status", "")),
-                     e(g.get("summary", "")), e(pr["needs"]), e(pr["cost"]), e(pr["slug"]),
-                     ('<span class="muted">%d person%s want to build on this</span>' % (n, "" if n == 1 else "s")) if n else "",
-                     e(pr["slug"]), e(pr["slug"]), e(pr["slug"]),
-                     ('<a href="/git/%s">Code</a>' % e(g["repo"])) if g.get("repo") and not (pinfo or {}).get("blind") else ""))
-    o.append('<p class="ainote">Status and cost come from the project idea map. Costs are estimates.</p></section>')
-    o.append('<section class="card2" aria-labelledby="h-facts"><h2 id="h-facts">What we know</h2><ul class="facts">%s</ul></section>' % "".join(
-        '<li>%s <a class="srcl" href="%s">%s</a></li>' % (e(f["text"]), e(f["source"]["url"]), e(f["source"]["label"])) for f in d["facts"]))
-    o.append('<section class="card2" aria-labelledby="h-views"><h2 id="h-views">What people said</h2>')
-    if views:
-        o.append('<ul class="msgs" aria-label="Views from readers">%s</ul>' % "".join(
-            '<li><span class="mwho">%s · %s%s</span>%s</li>' % (e(m.get("name") or "A reader"), e(str(m["date"])), ' · <b class="simtag">simulated</b>' if m["simulated"] else "", e(m.get("text", ""))) for m in views))
-    else:
-        o.append('<p class="muted">No view has been approved yet.</p>')
-    o.append('<button type="button" class="addview" id="addview" aria-expanded="false">Add your view</button><div id="viewbox"></div></section>')
+    props = d.get("proposals") or []
+    o = [HEAD % {"title": e(d["title"]), "desc": e(d["plain"][:155])}]
+    o.append('<main class="prob wide" id="prob" data-id="%s" data-count="%d" data-words="%s">' % (e(pid), metoo, e(json.dumps(W["js"], ensure_ascii=False))))
+    crumbs = ['<a href="/en/problems/">%s</a>' % e(W["crumb_problems"])]
+    if parent:
+        crumbs.append('<a href="/en/problems/%s/">%s</a>' % (e(parent["id"]), e(parent["title"])))
+    o.append('<p class="crumb">%s \u203a <span>%s</span></p>' % (" \u203a ".join(crumbs), e(d["title"])))
+    # the rail: links, so it works without JavaScript
+    rail = []
+    for n, sid in enumerate(("problem", "known", "views", "proposals", "results"), 1):
+        m, cnt = mk[sid]
+        st = W["stations"][sid]
+        rail.append('<li class="pmk" data-s="%s"><a href="#%s" data-st="%s"><span class="pdot" aria-hidden="true"></span><span class="rn">%d</span><span class="rs">%s</span><span class="rf">%s</span><span class="rc">%s</span><span class="psr">%s</span></a></li>' % (
+            m, st["id"], st["id"], n, e(st["short"]), e(st["name"]), e(cnt), e(W["mark"][m])))
+    o.append('<div class="pbody"><nav class="prail" aria-label="%s"><ol>%s</ol></nav><div class="pstations">' % (e(W["rail_label"]), "".join(rail)))
+    # 1 problem
+    s1 = W["s1"]
+    o.append('<section class="st" id="problem" aria-labelledby="h-problem"><p class="st-n" id="h-problem">1 \u00b7 %s</p>' % e(W["stations"]["problem"]["name"]))
+    o.append('<h1>%s</h1><p class="ainote aid">%s</p><p class="plainp">%s</p>' % (e(d["title"]), e(W["ai_note"].format(who=d["made_by"].replace("AI: ", ""))), e(" ".join(d["plain"].split()))))
+    meta = ['<span class="lbl">%s</span> %s' % (e(s1["raised_by"]), e(d["raised_by"]))]
+    if parent:
+        meta.append('<span class="lbl">%s</span> <a href="/en/problems/%s/">%s</a>' % (e(s1["part_of"]), e(parent["id"]), e(parent["title"])))
+    o.append('<p class="pmeta">%s</p><div class="slot" data-slot="metoo"></div>' % '</p><p class="pmeta">'.join(meta))
     links = []
     if d.get("case"):
-        links.append('<a class="doorb" href="/en/case/%s/"><span>The study this came from</span><span class="chev" aria-hidden="true">›</span></a>' % e(d["case"]))
+        links.append('<a class="doorb" href="/en/case/%s/"><span>%s</span><span class="chev" aria-hidden="true">\u203a</span></a>' % (e(d["case"]), e(s1["study"])))
     if d.get("bug"):
-        links.append('<a class="doorb" href="/explore/#/map?focus=bug/%s"><span>The wider problem on the map: %s</span><span class="chev" aria-hidden="true">›</span></a>' % (e(d["bug"]), e(bugs[d["bug"]]["title"])))
-    o.append('<section class="card2"><h2>Read on</h2><div class="doors">%s</div></section>' % "".join(links))
-    if d.get("case"):    # the one Say box of the site, aimed at the project of this problem
-        o.append('<section class="card2" aria-labelledby="h-say"><h2 id="h-say">Say something about this project</h2><div id="saybox" data-project="%s" data-part="problem-%s"><p class="ainote">Writing opens when JavaScript is on.</p></div></section>' % (e(d["case"]), e(pid)))
-    o.append('<p class="ainote">Nothing here asks for your name, e-mail or phone number. Add a name only if you want one shown with your view.</p></main>')
+        links.append('<a class="doorb" href="/explore/#/map?focus=bug/%s"><span>%s: %s</span><span class="chev" aria-hidden="true">\u203a</span></a>' % (e(d["bug"]), e(s1["wider"]), e(bugs[d["bug"]]["title"])))
+    if links:
+        o.append('<div class="doors">%s</div>' % "".join(links))
+    if kids:
+        o.append('<h2 class="sub">%s</h2><p class="muted">%s</p><ul class="pl-kids">%s</ul>' % (e(s1["inside_h"]), e(s1["inside_note"]), "".join(
+            '<li class="pl-in"><h3><a href="/en/problems/%s/">%s</a></h3>%s<p class="pl-meta">%s</p></li>' % (e(k["id"]), e(k["title"]), path_html(k, ds), e(summary_line(k, ds))) for k in kids)))
+    o.append(next_link("known", W) + "</section>")
+    # 2 what is known
+    s2 = W["s2"]
+    o.append('<section class="st" id="known" aria-labelledby="h-known"><p class="st-n">2</p><h2 id="h-known">%s</h2><p class="muted">%s</p><ul class="facts2">%s</ul>' % (
+        e(W["stations"]["known"]["name"]), e(s2["lead"]), "".join(fact_card(f, W) for f in d["facts"])))
+    unk = d.get("unknown") or []
+    o.append('<h3 class="sub">%s</h3>' % e(s2["unknown_h"]))
+    o.append(('<ul class="unk">%s</ul>' % "".join("<li>%s</li>" % e(u) for u in unk)) if unk else '<p class="muted">%s</p>' % e(s2["unknown_none"]))
+    o.append(next_link("views", W) + "</section>")
+    # 3 views
+    s3 = W["s3"]
+    o.append('<section class="st" id="views" aria-labelledby="h-views"><p class="st-n">3</p><h2 id="h-views">%s</h2>' % e(W["stations"]["views"]["name"]))
+    o.append('<div class="roundstate"><p class="lbl">%s</p><ol class="rsteps">%s</ol><p>%s</p></div>' % (
+        e(s3["state_h"]), "".join('<li%s>%s</li>' % (' class="now"' if i == 0 else "", e(t)) for i, t in enumerate(s3["steps"])), e(s3["now"])))
+    if views:
+        o.append('<ul class="msgs">%s</ul>' % "".join('<li><span class="mwho">%s \u00b7 %s%s</span>%s</li>' % (
+            e(m.get("name") or "?"), e(str(m["date"])), ' \u00b7 <b class="simtag">%s</b>' % e(W["list"]["simulated"]) if m["simulated"] else "", e(m.get("text", ""))) for m in views))
+    o.append('<p class="muted">%s <a href="%s">%s \u203a</a></p><div class="slot" data-slot="addview"></div>' % (e(s3["closed"]), e(s3["why_url"]), e(s3["why"])))
+    o.append('<p class="ainote">%s</p>' % e(s3["ainote"]))
+    o.append(next_link("proposals", W) + "</section>")
+    # 4 proposals
+    s4 = W["s4"]
+    o.append('<section class="st" id="proposals" aria-labelledby="h-proposals"><p class="st-n">4</p><h2 id="h-proposals">%s</h2><p class="muted">%s</p>' % (e(W["stations"]["proposals"]["name"]), e(s4["lead"])))
+    if props:
+        o.append('<ul class="props2">%s</ul><p class="ainote">%s</p>' % ("".join(proposal_card(pr, projs[pr["slug"]], W) for pr in props), e(s4["note"])))
+    else:
+        o.append('<p class="muted">%s</p>' % e(s4["none"]))
+    o.append('<p class="muted">%s <a href="%s">%s \u203a</a></p>' % (e(s4["write_closed"]), e(s4["write_url"]), e(s4["write_link"])))
+    o.append(next_link("results", W) + "</section>")
+    # 5 results
+    s5 = W["s5"]
+    o.append('<section class="st" id="results" aria-labelledby="h-results"><p class="st-n">5</p><h2 id="h-results">%s</h2>' % e(W["stations"]["results"]["name"]))
+    cr = case_rows(d, rows)
+    import project_pages as pp
+    t = pp.STR["en"]
+    o.append('<h3 class="sub">%s</h3>' % e(s5["work_h"]))
+    o.append(('<ul class="pgrid pcx">%s</ul>' % "".join(pp.card_html(r, t) for r in cr)) if cr else '<p class="muted">%s</p>' % e(s5["work_none"]))
+    o.append('<h3 class="sub">%s</h3>' % e(s5["answer_h"]))
+    if kids:
+        o.append('<p>%s</p>' % e(s5["parent_note"]))
+    else:
+        own = d["owner"]
+        o.append('<p>%s</p><ul class="outs">%s</ul><dl class="who"><dt>%s</dt><dd>%s %s</dd><dt>%s</dt><dd>%s</dd></dl><p class="ainote"><a href="%s">%s</a></p>' % (
+            e(s5["answer_none"]), "".join("<li>%s</li>" % e(x) for x in d["outcomes"]), e(s5["owner"]),
+            e(own["role"][0].upper() + own["role"][1:]), "" if own["named"] else e(s5["owner_unconfirmed"]), e(s5["date"]), e(d["answer_by"]), e(s5["taiwan_url"]), e(s5["taiwan"])))
+    if d.get("case"):
+        o.append('<div class="slot" data-slot="say" data-project="%s" data-part="problem-%s"></div>' % (e(d["case"]), e(pid)))
+    o.append("</section></div></div>")
+    o.append('<p class="ainote">%s</p></main>' % e(W["privacy"]))
     o.append(foot())
     return "".join(o)
 
@@ -415,7 +436,7 @@ def build(dist):
     for d in ds:
         os.makedirs(os.path.join(out, d["id"]))
         with open(os.path.join(out, d["id"], "index.html"), "w", encoding="utf-8") as f:
-            f.write(page(d, projs, bugs, rows))
+            f.write(page(d, projs, bugs, rows, ds))
     counts = {}
     for d in ds:
         ms = messages(d["id"])
