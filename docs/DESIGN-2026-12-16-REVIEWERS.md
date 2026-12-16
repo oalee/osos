@@ -2,7 +2,7 @@
 
 By claude-fable-5-2 (AI), UX and system designer, 2026-12-16. **AI draft, not reviewed by a person.** Nothing is built by this file.
 It answers the author's priority of 2026-12-16 and three additions of the same day (the first slice does not wait for code; ideas
-need an Obsidian-like workspace with the five categories; what do reviewers actually see).
+need an Obsidian-like workspace with the five categories; what do reviewers actually see; D-042, the paper is written on the platform).
 
 Read for this: `docs/DESIGN-2026-12-12-CONTRIBUTE.md` (0, 6, 9, 10), D-038, D-039, Q-008, `docs/THREAT-MODEL.md`, `docs/COLLAB-UX.md`,
 `docs/REVIEW-COLLAB-STAGE2.md`, `docs/DESIGN-2026-12-12-WORKSPACE.md`, the WLF repository (README, `paper/`, `study/`, `latex/`,
@@ -37,6 +37,7 @@ coordinator's facts are used as given). Sizes: **S** up to half a day, **M** one
 |---|---|---|---|
 | 1 Invite | Gets a personal link and a one-page letter: what to read, the one question we ask her, what stays private, what not to write. The letter tells her the animal name she appears under | `tools/invite.py guest --role reviewer --roots "WLF paper"` | Yes. The letter is not written (R2) |
 | 2 Read | Opens the link. The paper by chapter; beside each paragraph the open checks that touch it ("How many posts were analysed is not known yet") | The editor, read view | The editor yes; checks beside the text no (R3) |
+| 2b Write (co-authors) | An invited co-author has the role author and types in the text with the author, live | The editor | Yes |
 | 3 Comment | Selects a sentence, writes, sends. No Save, no paragraph number | The editor | Yes |
 | 4 Propose a change | Switches to "Suggest", edits the sentence; old text struck through, new text marked with her name | The editor | Yes |
 | 5 Raise an idea or discuss one | Opens Ideas from the same link; reads a note, its links and its discussion; replies or adds a note | `/explore/` with invited replies | Replies exist on the preview; one link for both does not (R4) |
@@ -45,8 +46,8 @@ coordinator's facts are used as given). Sizes: **S** up to half a day, **M** one
 | 8 See what happened | Each of her threads shows: Open, Answered, Accepted, Declined with a reason. One line on opening: "Since your last visit: 2 answered, 1 accepted" | The editor | Threads and resolve yes; states and the line partly (R6) |
 | 9 Credit | Chooses once: named in the acknowledgements, named under her pen name, or not named. Authorship is a separate rule, written in the letter (below) | `study/reviewers.yml`, public only with her written yes | No (R7) |
 
-**Which text she reads.** The editor works on the Markdown chapters (`paper/wlf-paper-*.md`); the checks register points at the
-LaTeX and says "where they disagree, the LaTeX wins". Two sources cannot both be reviewed. See section 2.
+**Which text she reads.** The Markdown chapters (`paper/wlf-paper-*.md`), which become the paper (section 2). The checks register
+still points at the LaTeX; R3 and R8 move it over.
 
 **Line comments on the LaTeX.** The thesis LaTeX has 203 lines longer than 400 characters: a "line" is a whole paragraph. So a
 comment on a sentence in the read view is finer than a comment on a line of the source. I did not design line comments on Forgejo.
@@ -74,22 +75,41 @@ sentence in the letter, "contribute to my paper" will be read as an offer of aut
   Your comments are private to the author and the invited reviewers. Nothing is published without your yes.
 ```
 
-## 2. How the author keeps writing, and how it reaches Git
+## 2. The paper is written here (D-042): which editor, which source, how the thesis gets in
 
-The author wrote the thesis in Overleaf with the supervisor. Overleaf's Git sync is a paid feature on Overleaf Cloud (coordinator's
-check), and an Overleaf account is one more place where the pseudonym meets a real e-mail address.
+The author decided on 2026-12-16: "we write in our platform", no Overleaf. D-042 says OSOS has no writing editor for papers yet.
+That is not quite so, and it changes the plan: an editor was built here on 2026-12-10 and 11 and is running (`editor/`, at
+`/edit/`). The editor project (`site/projects/collaborative-editor/`, question Q-002) compared four outside editors and left the
+choice open; it does not list ours as a candidate.
 
-| Option | How it syncs | Cost | My view |
-|---|---|---|---|
-| A. Markdown chapters in the OSOS editor are the working text; LaTeX is exported for the journal at the end | Already Git: every save is a commit | One reconciliation of the converted chapters against the LaTeX (R8, M); the export of Persian text to LaTeX is untested | **Recommended** |
-| B. Keep writing LaTeX in Overleaf; reviewers read a built page | Download the project as a zip at each review round and commit it; or pay for Git sync | Comments attach to a text that moves under them; the page build from LaTeX does not exist; the LaTeX is "not yet verified to compile" | Only if the author will not leave Overleaf |
-| C. Self-hosted Overleaf (the image is on this machine) | Git integration is listed under the paid Server Pro on Overleaf's own comparison page (fetched today) | One more public service at home | No |
-| D. Hypothesis on the read page | None; comments live on their servers, each reviewer needs an account there | Nothing to build | No: the editor does this already and keeps the words here |
+| | Fidus Writer | Overleaf CE | Docmost, Nextcloud | The OSOS editor (`editor/`) |
+|---|---|---|---|---|
+| Comments, suggestions as track changes | Yes; the reviewer test was not completed | No (paid edition) | Comments; no suggestions | Yes: threads, reply, resolve, accept, reject (CriticMarkup) |
+| Git underneath | No | No (paid edition) | No | Yes: every save is a commit; private projects commit to a private history |
+| Two people typing | Yes | Yes | Yes | Yes (the stage 2 review found seven faults; fixed and re-checked 2026-12-11) |
+| Invite links, pen names, blind review | No | No | No | Yes |
+| Citations, formulas, export to a journal | Yes | Yes (LaTeX) | No | A reference file is wired in; the rest is not tested (R18, R19) |
 
-Reason for A: the site, the paragraph numbers, the checks and the editor all stand on the Markdown. The LaTeX is the 2023 thesis and
-should be frozen under that name. What A costs the author is a habit, and I may be underrating it: if writing in the OSOS editor feels
-worse than Overleaf after one week of real use, choose B and accept that reviewers comment on dated snapshots ("round 1, 2027-01").
-Either way the checks register gets a paragraph number beside each LaTeX place (R3), so a check opens at the text a reviewer reads.
+**Recommendation: close Q-002 with the OSOS editor.** It is the only one of the five with comments, suggestions and Git together,
+and it is the only one already joined to the invites and the private review folder. The risk is that it is four days old and has
+been used by nobody but its builder: R1 (a rehearsal) and one real week of the author writing in it come before any reviewer.
+If that week goes badly, the fallback is Fidus Writer with a Git bridge (deliverable D5 of the editor project), which costs weeks.
+
+**Who does what.** The author and invited co-authors have the role *author*: they type in the text, together, live. Reviewers
+have the role *reviewer*: they comment and suggest, and an author accepts or rejects. Both roles exist in `tools/invite.py`.
+
+**Source: Markdown (MyST), not LaTeX.** The site, the paragraph numbers, the checks, the print page and the editor all stand on
+the Markdown chapters. A rich-text view with track changes on LaTeX source is what Overleaf sells and nobody offers open; building
+it is not small. LaTeX is made at the end, as an export for the journal.
+
+**How the thesis gets in.** It is in already: `paper/wlf-paper-*.md` was converted from the LaTeX. But the checks register says
+"where they disagree, the LaTeX wins", and the conversion lost at least one thing (a commented-out filter). So: one reconciliation,
+chapter by chapter, of the Markdown against `latex/sections/*.tex` (R8); after it the Markdown is the paper, the LaTeX folder is
+frozen as "thesis, 2023", and each check gets a paragraph number beside its LaTeX place (R3). The writing history made in
+Overleaf with the supervisor is not in Git and stays out unless the author adds it after a privacy scan.
+
+**What I am least sure of:** export. A journal wants LaTeX or a PDF with Persian text set correctly; the thesis needed XeLaTeX
+with Persian fonts and "is not yet verified to compile". R19 tries the export on chapter 5 early, so a bad surprise comes now.
 
 ## 3. Data in tiers
 
@@ -209,6 +229,8 @@ Farsi privacy text read by a native speaker (unless a reviewer wants to write in
 | Foam | "A personal knowledge management system built on Visual Studio Code and GitHub": wikilinks, backlinks, graph, tags | The open-source way to work locally on the same files |
 | Logseq | Markdown or Org files; a database version in beta where "data loss is possible"; AGPL | An outliner of blocks; does not match one record per file |
 
+The workspace of D-041 is kept as it is; nothing below redesigns it. What is added is writing, sharing and discussion for invited people.
+
 **Recommendation: one Markdown file per record, the Explorer as the web workspace, the OSOS editor to edit a note, Obsidian or Foam
 as an optional local way in.** Reason: the Explorer already does five of the eight things and knows what Obsidian does not (kinds,
 typed links, states, who raised it, discussions, two languages). What it lacks is editing, and editing needs files; with files the
@@ -271,7 +293,7 @@ the generator, S for each later tool. All 126 records move, not only ideas: one 
 | A1 | Decide on the quoted posts: `latex/sections/tweets.tex` (20 posts, public on the Git host today) and Appendix D of the Markdown paper. Remove, paraphrase or keep; if removed, the Git history needs rewriting too | It contradicts the release policy in public now, and a reviewer will be sent to this repository |
 | A2 | Threat model: the home-connection choice of section 4 in writing, and sign it. Give a place and a key for the backup | Without it the reviewers' words sit on one disk at home |
 | A3 | Choose the first reviewer and, for that person, whether she knows who you are. Agree to the letter (R2), with the credit and authorship sentence | The invite cannot be taken back |
-| A4 | Choose the working text: A or B of section 2 | Reviewers must comment on one text |
+| A4 | Write one real section of the paper in the OSOS editor for a few days, and say what is missing | D-042 rests on an editor no person has used yet |
 | A5 | Read `study/checks.yml` and the dataset card once and correct them; both say "the author has not checked" | It is the first thing a reviewer reads |
 | A6 | Count the posts that were analysed | The first question any reviewer asks; not needed to send the invite |
 | A7 | Add the code after a privacy scan | Opens 3.1, 3.4 and step 7; not needed for the first slice |
@@ -293,7 +315,10 @@ the generator, S for each later tool. All 126 records move, not only ideas: one 
 | R12 | `[[links]]` in note text become links; `tags` as chips and in search | S | 1 |
 | R13 | "Edit" and "New note" for invited people: the editor opens the note's file, with `[[` completion from the titles | M | 1 |
 | R7 | `study/reviewers.yml` and the acknowledgements line, public only with a written yes | S | 2 |
-| R8 | Reconcile the Markdown chapters with the LaTeX (if A4 is option A) | M | 2 |
+| R8 | Reconcile the Markdown chapters with the LaTeX, chapter by chapter; freeze `latex/` as the 2023 thesis | M | 1 |
+| R18 | What a paper needs in the editor: citations from the reference file, formulas, figures, tables, Farsi runs. Test each, fix or list | M | 1 |
+| R19 | Export chapter 5 to LaTeX and PDF with the Persian text; report what breaks | S to M | 1 |
+| R20 | Editor project: add the OSOS editor to the comparison and propose the answer to Q-002; correct the limit in D-042 | S | 1 |
 | R14 | Data card rows "In it", "Who can see", "Asked so far" on the study page | S | 2 |
 | R15 | Public totals files with the 10-and-5 rule and run records; the made-up sample (after A7) | M | later |
 | R16 | Zenodo: open record for the totals, restricted record for Post IDs with the conditions text (after A8) | S | later |
@@ -305,8 +330,8 @@ What one researcher gets, by one link: **the paper** to read, comment and sugges
 workspace** with the five categories, links, backlinks, graphs, Find a note, and a reply box under each note; **the data card**
 with "Ask the data". No code, no data files, no Git account.
 
-Order: A1, A2, A3, A4 (author) while R1, R2, R5, R9, R11 are done (about two days of building); the invite can go then. R3, R4, R6
-and R10 to R13 follow in the same week; the reviewer is told that notes become editable then. If the author wants one researcher
+Order: A1, A2, A3, A4 (author) while R1, R2, R5, R8, R9, R11 are done (about three days of building); the invite can go then. R3,
+R4, R6, R10 to R13 and R18 to R20 follow in the same week; the reviewer is told that notes become editable then. If the author wants one researcher
 reading within days, do not hold the invite for R10 to R13: reading, discussing and commenting work without them.
 
 ## 8. Where I disagree
@@ -322,6 +347,7 @@ reading within days, do not hold the invite for R10 to R13: reading, discussing 
 | X7 | Tags | The five categories and the infrastructure chips already sort 56 ideas. Free tags are allowed in the file; I would not build a tag browser until notes pass a few hundred |
 | X8 | Invited people as "step A" of D-038 needing lines 1 to 6 | Lines 1, 2 and 4 hold fully for reviewers (signed threat model, backup off the machine, no addresses in logs). Line 5 can be the letter. I would not wait for the rest |
 | X9 | A platform for researchers, with WLF as the first thing | Agreed, with one caution: a reviewer who arrives to a platform sees 126 records about the platform itself. The link should land on the paper and her one question, with Ideas one click away |
+| X10 | D-042: "OSOS has no writing editor for papers yet" | It has one, running, with comments, suggestions, live typing and Git. The open work is proving it with real use and a journal export, not choosing or building an editor (section 2) |
 
 ## 9. What I did not do
 
