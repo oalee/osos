@@ -1,0 +1,81 @@
+# A problem record (docs/DESIGN-2026-12-16-PROBLEMS.md). AI draft, not reviewed by a person.
+# Written on 2026-12-16 for the digital-democracy area, after the author asked for problems in every area. Every fact below was
+# read at its source on 2026-12-16 (abstracts through Crossref, or the page named); none is from memory. No person has checked
+# a source yet, so every fact carries checked: false. The Farsi is an AI draft.
+id: taking-part-between-elections
+title: "Between elections, people have almost no say"
+title_fa: "میان دو انتخابات، مردم تقریباً هیچ نقشی در تصمیم‌ها ندارند"
+area: digital-democracy
+order: 1
+layman: "Every few years you get one vote. With that one mark on paper you must answer hundreds of questions at once: schools, hospitals, taxes, war. Then the decisions are made without you until the next election. A town meeting, where everyone can speak and listen, works for a village and not for a country of millions. Ireland tried something in between. In 2016 it chose 99 citizens at random, the way a jury is chosen, and asked them to study hard questions over many meetings, hear experts and each other, and then give advice to parliament. One of those questions, abortion, had divided the country for decades. The problem is how many more people, in many more places, can take part like this in the decisions that shape their lives."
+layman_fa: "هر چند سال یک بار یک رأی دارید. با همان یک علامت روی کاغذ باید هم‌زمان به صدها پرسش پاسخ بدهید: مدرسه، بیمارستان، مالیات، جنگ. سپس تا انتخابات بعدی تصمیم‌ها بدون شما گرفته می‌شود. نشست همگانی، که در آن هر کس می‌تواند حرف بزند و گوش بدهد، برای یک روستا جواب می‌دهد و نه برای کشوری چند میلیونی. ایرلند چیزی میان این دو را آزمود. در ۲۰۱۶ نود و نُه شهروند را به قید قرعه برگزید، همان‌گونه که هیئت منصفه برگزیده می‌شود، و از آنان خواست در نشست‌های بسیار پرسش‌های دشوار را بررسی کنند، حرف کارشناسان و یکدیگر را بشنوند و سپس به مجلس مشورت بدهند. یکی از آن پرسش‌ها، سقط جنین، ده‌ها سال کشور را دو پاره کرده بود. مسئله این است که چگونه مردمِ بسیار بیشتری، در جاهای بسیار بیشتری، بتوانند این‌گونه در تصمیم‌هایی که زندگی‌شان را شکل می‌دهد شرکت کنند."
+summary: "A vote every few years is a thin way to take part in the decisions that shape a life. Small groups of citizens chosen at random have shown that ordinary people can weigh hard questions together. The problem is how to do this for millions, online and between elections, so that it is fair, safe and listened to."
+summary_fa: "یک رأی در هر چند سال راهی باریک برای شرکت در تصمیم‌هایی است که زندگی را شکل می‌دهند. گروه‌های کوچکی از شهروندان که به قید قرعه برگزیده شده‌اند نشان داده‌اند مردم عادی می‌توانند پرسش‌های دشوار را با هم بسنجند. مسئله این است که چگونه این کار را برای میلیون‌ها نفر، آنلاین و میان دو انتخابات، انجام دهیم تا منصفانه و امن باشد و شنیده شود."
+plain: >-
+  Representative democracy solved a problem of size: millions cannot meet in one square, so they choose a few to decide. The price
+  is that most people take part only by voting, rarely, and on everything at once. Deliberation is the missing part: people who
+  disagree hear the facts and each other, and look for what they can accept together. It has been shown to work in rooms of a few
+  hundred people who were chosen at random and given time. Software now tries to carry it to thousands or more. Three questions
+  stay open at that size. Who takes part, when it is not a random sample but whoever shows up? Can it be made safe from
+  manipulation and from fake accounts, and safe for people in countries where speaking is dangerous? And does anyone with power
+  have to answer what the people said? This problem is close to the propaganda problem: a public that deliberates is harder to
+  manipulate, and a manipulated public cannot deliberate.
+plain_fa: >-
+  دموکراسیِ نمایندگی مشکلِ اندازه را حل کرد: میلیون‌ها نفر نمی‌توانند در یک میدان جمع شوند، پس چند نفر را برای تصمیم‌گیری برمی‌گزینند.
+  بهایش این است که بیشتر مردم فقط با رأی دادن شرکت می‌کنند، به‌ندرت، و دربارهٔ همه چیز یکجا. هم‌اندیشی بخش گمشده است: کسانی که
+  هم‌نظر نیستند واقعیت‌ها و حرف یکدیگر را می‌شنوند و دنبال چیزی می‌گردند که با هم بتوانند بپذیرند. نشان داده شده که این کار در
+  تالارهایی با چند صد نفر که به قید قرعه برگزیده شده و وقت کافی داشته‌اند جواب می‌دهد. اکنون نرم‌افزارها می‌کوشند آن را به هزاران نفر
+  یا بیشتر برسانند. در این اندازه سه پرسش باز می‌ماند. وقتی نمونه تصادفی نیست و هر که بیاید شرکت می‌کند، چه کسانی شرکت می‌کنند؟
+  می‌توان آن را در برابر دست‌کاری و حساب‌های جعلی، و برای مردمِ کشورهایی که حرف زدن خطرناک است، امن کرد؟ و آیا کسی که قدرت دارد
+  ناچار است به آنچه مردم گفته‌اند پاسخ بدهد؟ این مسئله به مسئلهٔ تبلیغات نزدیک است: مردمی که هم‌اندیشی می‌کنند سخت‌تر دست‌کاری
+  می‌شوند، و مردمِ دست‌کاری‌شده نمی‌توانند هم‌اندیشی کنند.
+raised_by: "The author, 2026-12-16 (problems for every area of the platform)"
+raised_by_fa: "نویسنده، ۲۰۲۶-۱۲-۱۶ (مسئله‌هایی برای هر حوزهٔ سکو)"
+made_by: "AI: claude-fable-5-2"
+human_reviewed: false
+stage: raised
+owner:
+  role: "the maintainer of OSOS"
+  named: false
+answer_by: "not set yet"
+outcomes: [Adopt, Partly adopt, Set aside, Reject]
+knowledge: [democracy, deliberative-democracy, digital-democracy, deliberative-polling, polis, civic-tech, civic-education, political-science, argumentation]
+facts:
+  - text: "Ireland's Citizens' Assembly of 2016 to 2018 had 99 members of the public, selected at random to broadly reflect Irish society, and a chairperson. Its first topic was the Eighth Amendment of the Constitution, on abortion, and its conclusions went to parliament as reports and recommendations."
+    text_fa: "مجمع شهروندان ایرلند در ۲۰۱۶ تا ۲۰۱۸ نود و نُه عضو از مردم داشت که به قید قرعه برگزیده شدند تا کمابیش بازتاب جامعهٔ ایرلند باشند، و یک رئیس. نخستین موضوعش اصلاحیهٔ هشتم قانون اساسی دربارهٔ سقط جنین بود و نتیجه‌هایش به شکل گزارش و توصیه به مجلس رفت."
+    source: {label: "The Citizens' Assembly (Ireland), page on the 2016 to 2018 Assembly", url: "https://citizensassembly.ie/previous-assemblies/2016-2018-citizens-assembly/"}
+    checked: false
+    detail: "The same page gives the cost of the Assembly from its start to June 2018 as €1,505,960.90. In the referendum that followed on 25 May 2018, 66.40% voted to remove the amendment, on a turnout of 64.13%; these two figures were read in the Wikipedia article on the Thirty-sixth Amendment, which cites the Referendum Commission, and not at the official source. The Assembly gave advice; parliament and the voters decided."
+    detail_fa: "همان صفحه هزینهٔ مجمع را از آغاز تا ژوئن ۲۰۱۸ برابر ۱٬۵۰۵٬۹۶۰٫۹۰ یورو می‌دهد. در همه‌پرسیِ پس از آن در ۲۵ مه ۲۰۱۸، ۶۶٫۴۰٪ به برداشتن اصلاحیه رأی دادند، با مشارکت ۶۴٫۱۳٪؛ این دو رقم در مقالهٔ ویکی‌پدیا دربارهٔ اصلاحیهٔ سی‌وششم خوانده شد که به کمیسیون همه‌پرسی ارجاع می‌دهد، نه در منبع رسمی. مجمع مشورت داد؛ مجلس و رأی‌دهندگان تصمیم گرفتند."
+  - text: "In a US experiment, more than 500 registered voters from around the country deliberated for a long weekend on five major issues. Compared with a control group, they showed large depolarising changes in their views on policy and large decreases in dislike of the other side."
+    text_fa: "در آزمایشی در آمریکا، بیش از ۵۰۰ رأی‌دهندهٔ ثبت‌نام‌شده از سراسر کشور یک آخر هفتهٔ طولانی دربارهٔ پنج موضوع بزرگ هم‌اندیشی کردند. در مقایسه با گروه گواه، دیدگاه‌هایشان دربارهٔ سیاست‌ها بسیار کمتر قطبی شد و بیزاری‌شان از طرف مقابل بسیار کاهش یافت."
+    source: {label: "Fishkin, Siu, Diamond and Bradburn 2021, Is Deliberation an Antidote to Extreme Partisan Polarization? Reflections on America in One Room, American Political Science Review, abstract", url: "https://doi.org/10.1017/S0003055421000642"}
+    checked: false
+    detail: "The abstract does not say how long the changes lasted. The people were brought together in person, which is the costly part that software tries to replace."
+    detail_fa: "چکیده نمی‌گوید این تغییرها تا کی ماندند. شرکت‌کنندگان حضوری گرد هم آمدند؛ این همان بخش پرهزینه‌ای است که نرم‌افزار می‌کوشد جایگزینش شود."
+  - text: "An OECD study of citizens' assemblies and similar bodies drew on 289 cases from 1986 to October 2019."
+    text_fa: "پژوهشی از OECD دربارهٔ مجمع‌های شهروندی و نهادهای همانند از ۲۸۹ نمونه از ۱۹۸۶ تا اکتبر ۲۰۱۹ بهره گرفت."
+    source: {label: "Mehr Demokratie, Catching the deliberative wave (a summary of OECD 2020, Innovative Citizen Participation and New Democratic Institutions)", url: "https://www.mehr-demokratie.de/en/mehr-wissen/citizens-assemblies/news/details-view/catching-the-deliberative-wave/"}
+    checked: false
+    detail: "282 of the 289 cases were in OECD countries. The figures were read in this summary by a German association that campaigns for citizens' assemblies, because the OECD's own pages refused an automated read. The report is at https://doi.org/10.1787/339306da-en and should be read by a person."
+    detail_fa: "۲۸۲ نمونه از ۲۸۹ نمونه در کشورهای عضو OECD بود. رقم‌ها در این خلاصه خوانده شد که انجمنی آلمانی و هوادار مجمع‌های شهروندی نوشته است، چون صفحه‌های خودِ OECD خواندن خودکار را نپذیرفتند. گزارش در https://doi.org/10.1787/339306da-en است و باید یک انسان آن را بخواند."
+  - text: "The makers of Polis, an open-source web application for collecting and summarising what many people think, report that it has been used by decision-making bodies at local and national levels and has directly affected legislation."
+    text_fa: "سازندگان Polis، یک برنامهٔ وبِ متن‌باز برای گردآوری و خلاصه‌کردنِ نظر افراد بسیار، گزارش می‌کنند که نهادهای تصمیم‌گیری در سطح محلی و ملی آن را به کار برده‌اند و مستقیماً بر قانون‌گذاری اثر گذاشته است."
+    source: {label: "Small et al. 2021, Polis: Scaling Deliberation by Mapping High Dimensional Opinion Spaces, Recerca, abstract", url: "https://doi.org/10.6035/recerca.5516"}
+    checked: false
+    detail: "The authors conclude that 'deliberative processes can be scaled up beyond the constraints of in-person gatherings and small groups'. This is the claim of the people who built the tool, about their own tool. It is not an independent test."
+    detail_fa: "نویسندگان نتیجه می‌گیرند که «فرایندهای هم‌اندیشی را می‌توان فراتر از محدودیت‌های گردهمایی حضوری و گروه‌های کوچک گسترش داد». این ادعای سازندگان ابزار دربارهٔ ابزار خودشان است، نه آزمونی مستقل."
+unknown:
+  - "Whether what is found in a room of a few hundred randomly chosen people also happens online with thousands of people who chose to come."
+  - "Who takes part online and who stays away, and whether the result can be called the view of the public."
+  - "How to keep an online deliberation safe from fake accounts and organised manipulation without asking people to prove who they are."
+  - "How people in countries where speaking is dangerous can take part safely."
+  - "How often public bodies act on what citizens advised, and what makes them answer."
+  - "Whether the changes in people's views after deliberating last."
+unknown_fa:
+  - "اینکه آنچه در تالاری با چند صد نفرِ برگزیده به قید قرعه دیده شده، آنلاین و با هزاران نفری که خودشان آمده‌اند هم رخ می‌دهد یا نه."
+  - "اینکه چه کسانی آنلاین شرکت می‌کنند و چه کسانی نمی‌آیند، و آیا می‌توان نتیجه را دیدگاه مردم نامید."
+  - "اینکه چگونه می‌توان هم‌اندیشیِ آنلاین را از حساب‌های جعلی و دست‌کاریِ سازمان‌یافته امن نگه داشت بی‌آنکه از مردم خواسته شود هویتشان را ثابت کنند."
+  - "اینکه مردمِ کشورهایی که حرف زدن در آن‌ها خطرناک است چگونه می‌توانند با امنیت شرکت کنند."
+  - "اینکه نهادهای عمومی چند بار به مشورت شهروندان عمل می‌کنند، و چه چیزی آنان را به پاسخ‌گویی وامی‌دارد."
+  - "اینکه تغییر دیدگاه مردم پس از هم‌اندیشی ماندگار است یا نه."

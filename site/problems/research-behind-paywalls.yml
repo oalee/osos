@@ -1,0 +1,78 @@
+# A problem record (docs/DESIGN-2026-12-16-PROBLEMS.md). AI draft, not reviewed by a person.
+# Raised by the author on 2026-12-16 as an example of an open-science problem (paywalls; access for researchers under sanctions
+# or in the Global South). Every fact below was read at its source on 2026-12-16 (abstracts through Crossref, Europe PMC or
+# DataCite, or the page named); none is from memory. No person has checked a source yet, so every fact carries checked: false.
+# The Farsi is an AI draft.
+id: research-behind-paywalls
+title: "Research is locked away from many of the people who need it"
+title_fa: "پژوهش از دسترس بسیاری از کسانی که به آن نیاز دارند بیرون است"
+area: science
+order: 3
+layman: "Picture Maryam, a young doctor at a university in Iran. She finds the title of a study that could help her patients, clicks on it, and the page asks for money for one article. Her university cannot easily pay foreign publishers, and she cannot either. When she finishes her own study, some journals ask the author to pay to publish, often thousands of dollars, far more than she can pay. So she can neither read what others found nor easily share what she found. Much of this research was paid for with public money. For many people the wall is the price. For researchers in countries under sanctions it is also their passport."
+layman_fa: "مریم را در نظر بگیرید، پزشک جوانی در دانشگاهی در ایران. عنوان پژوهشی را پیدا می‌کند که می‌تواند به بیمارانش کمک کند، روی آن می‌زند، و صفحه برای یک مقاله پول می‌خواهد. دانشگاهش به‌آسانی نمی‌تواند به ناشران خارجی پول بپردازد، و خودش هم نمی‌تواند. وقتی پژوهش خودش را تمام می‌کند، برخی مجله‌ها از نویسنده برای انتشار پول می‌خواهند، اغلب چند هزار دلار، بسیار بیشتر از آنچه او می‌تواند بپردازد. پس نه می‌تواند آنچه دیگران یافته‌اند بخواند و نه به‌آسانی آنچه خودش یافته را همرسانی کند. بخش بزرگی از این پژوهش‌ها با پول عمومی انجام شده است. برای بسیاری از مردم این دیوار قیمت است. برای پژوهشگرانِ کشورهای زیر تحریم، گذرنامه‌شان هم هست."
+summary: "A large share of research articles cannot be read without paying, and publishing openly often costs the author thousands of dollars. Researchers in poorer countries and in countries under sanctions are shut out twice: from reading and from publishing. Science loses what they could have checked, used and added."
+summary_fa: "بخش بزرگی از مقاله‌های پژوهشی را بدون پرداخت پول نمی‌توان خواند، و انتشار باز اغلب چند هزار دلار برای نویسنده هزینه دارد. پژوهشگران کشورهای کم‌درآمدتر و کشورهای زیر تحریم دو بار بیرون می‌مانند: از خواندن و از انتشار. علم آنچه را که آنان می‌توانستند بررسی کنند، به کار ببرند و بیفزایند از دست می‌دهد."
+plain: >-
+  There are two walls. The first is in front of the reader: a subscription or a price per article. The second is in front of the
+  author: many open-access journals moved the cost from the reader to the writer, as a fee per article. A researcher at a rich
+  university meets neither wall, because the library and the funder pay. A researcher in a poorer country, an independent
+  researcher, a doctor, a teacher or a citizen meets both. Sanctions add a third wall that money alone
+  does not remove: researchers are denied chances to publish, to attend meetings and to reach supplies and information. Many people go
+  around the walls with pirate libraries, which shows the need and is not a lawful or lasting answer. The problem is how research
+  can be read and published by anyone, whatever their income or passport, in a way that still pays for the work of publishing.
+plain_fa: >-
+  دو دیوار هست. نخستین دیوار جلوی خواننده است: اشتراک یا قیمتِ هر مقاله. دومی جلوی نویسنده است: بسیاری از مجله‌های دسترسی باز
+  هزینه را از خواننده به نویسنده منتقل کرده‌اند، به شکل هزینه برای هر مقاله. پژوهشگرِ یک دانشگاه ثروتمند به هیچ‌کدام برنمی‌خورد، چون
+  کتابخانه و حامی مالی می‌پردازند. پژوهشگرِ کشوری کم‌درآمدتر، پژوهشگر مستقل، پزشک، آموزگار یا شهروند به هر دو برمی‌خورد. تحریم‌ها
+  دیوار سومی می‌افزایند که تنها با پول برداشته نمی‌شود: پژوهشگران از فرصت انتشار، شرکت در نشست‌ها و دسترسی به لوازم و اطلاعات
+  محروم می‌شوند. بسیاری با کتابخانه‌های غیرمجاز دیوارها را دور می‌زنند؛ این نیاز را نشان
+  می‌دهد و پاسخی قانونی یا ماندگار نیست. مسئله این است که چگونه هر کس، با هر درآمد و هر گذرنامه‌ای، بتواند پژوهش را بخواند و منتشر
+  کند، به شکلی که هزینهٔ کارِ انتشار همچنان پرداخت شود.
+raised_by: "The author, 2026-12-16"
+raised_by_fa: "نویسنده، ۲۰۲۶-۱۲-۱۶"
+made_by: "AI: claude-fable-5-2"
+human_reviewed: false
+stage: raised
+owner:
+  role: "the maintainer of OSOS"
+  named: false
+answer_by: "not set yet"
+outcomes: [Adopt, Partly adopt, Set aside, Reject]
+knowledge: [open-access, open-science, open-data, peer-review, science-communication, economics, law]
+facts:
+  - text: "A 2018 study estimated that at least 28% of the scholarly literature is open access, about 19 million articles, and that the share is growing: 45% of the articles published in 2015 were open."
+    text_fa: "پژوهشی در ۲۰۱۸ برآورد کرد که دست‌کم ۲۸٪ نوشته‌های علمی دسترسی باز دارد، حدود ۱۹ میلیون مقاله، و اینکه این سهم رو به افزایش است: ۴۵٪ مقاله‌های منتشرشده در ۲۰۱۵ باز بودند."
+    source: {label: "Piwowar et al. 2018, The state of OA, PeerJ, abstract", url: "https://doi.org/10.7717/peerj.4375"}
+    checked: false
+    detail: "So most of the literature measured then was not free to read. The most common kind of free article was one that the publisher made free to read on its own site without an open licence, which can be withdrawn. The estimate uses three samples of 100,000 articles. A newer figure was not read."
+    detail_fa: "پس بیشترِ نوشته‌هایی که آن زمان سنجیده شد برای خواندن رایگان نبود. رایج‌ترین نوع مقالهٔ رایگان مقاله‌ای بود که ناشر در وب‌گاه خودش بدون پروانهٔ باز رایگان کرده بود؛ این را می‌توان پس گرفت. این برآورد از سه نمونهٔ ۱۰۰٬۰۰۰ مقاله‌ای به دست آمده است. رقم تازه‌تری خوانده نشد."
+  - text: "In the six months to the end of February 2016 the pirate library Sci-Hub served 28 million documents. Iran, China, India, Russia and the United States made the most requests."
+    text_fa: "در شش ماهِ منتهی به پایان فوریهٔ ۲۰۱۶ کتابخانهٔ غیرمجاز Sci-Hub بیست‌وهشت میلیون سند داد. ایران، چین، هند، روسیه و ایالات متحده بیشترین درخواست را داشتند."
+    source: {label: "Elbakyan and Bohannon, Data from: Who's downloading pirated papers? Everyone (Dryad; the data behind Bohannon 2016, Science 352(6285))", url: "https://doi.org/10.5061/dryad.q447c"}
+    checked: false
+    detail: "The description of the dataset says that Sci-Hub's users 'are not limited to the developing world', and that the data give some support to the claim that some people who have access through a library use it for convenience. The figures are from the site's own server logs, given by its founder. The article in Science was not read, because the publisher's page refused an automated read."
+    detail_fa: "توضیحِ این مجموعه‌داده می‌گوید کاربران Sci-Hub «به جهان در حال توسعه محدود نیستند» و داده‌ها تا اندازه‌ای این ادعا را تأیید می‌کند که برخی از کسانی که از راه کتابخانه دسترسی دارند برای راحتی از آن استفاده می‌کنند. رقم‌ها از گزارش‌های کارسازِ خودِ وب‌گاه است که بنیان‌گذارش داده است. مقالهٔ Science خوانده نشد، چون صفحهٔ ناشر خواندن خودکار را نپذیرفت."
+  - text: "A 2019 study of US sanctions and research in Iran reports that in periods of increased sanctions Iranian scholars 'were increasingly denied opportunities to publish scientific findings, attend scientific meetings, access to essential medical and laboratory supplies and information resources'."
+    text_fa: "پژوهشی در ۲۰۱۹ دربارهٔ تحریم‌های آمریکا و پژوهش در ایران گزارش می‌کند که در دوره‌های تحریمِ شدیدتر، پژوهشگران ایرانی «به شکل فزاینده‌ای از فرصت انتشار یافته‌های علمی، شرکت در نشست‌های علمی، و دسترسی به لوازم ضروری پزشکی و آزمایشگاهی و منابع اطلاعاتی محروم شدند»."
+    source: {label: "Kokabisaghi et al. 2019, Impact of United States political sanctions on international collaborations and research in Iran, BMJ Global Health, abstract", url: "https://doi.org/10.1136/bmjgh-2019-001692"}
+    checked: false
+    detail: "The same paper finds that Iran's international research collaborations and its number of publications rose during those periods, while measures of visibility did not keep pace. So sanctions did not stop research in Iran; they changed where and how it could be published. Interviews with 24 Iranian health researchers in a separate study (Dehghani et al. 2021, Archives of Iranian Medicine) name money, laboratory materials, equipment and disrupted collaboration as the main effects."
+    detail_fa: "همان مقاله می‌یابد که همکاری‌های پژوهشی بین‌المللی ایران و شمار مقاله‌هایش در آن دوره‌ها افزایش یافت، در حالی که سنجه‌های دیده‌شدن هم‌پای آن بالا نرفت. پس تحریم‌ها پژوهش در ایران را متوقف نکرد؛ جا و شیوهٔ انتشار آن را تغییر داد. گفت‌وگو با ۲۴ پژوهشگر سلامت ایرانی در پژوهشی جداگانه (دهقانی و همکاران ۲۰۲۱، Archives of Iranian Medicine) پول، مواد آزمایشگاهی، تجهیزات و اختلال در همکاری را اثرهای اصلی می‌داند."
+  - text: "An editorial by African health researchers states that where a journal charges about US$2,600 to publish an article, 'as is common', researchers in some countries would have to give up nearly 6 months of their entire earnings."
+    text_fa: "سرمقاله‌ای از پژوهشگران سلامت آفریقایی می‌گوید جایی که مجله‌ای برای انتشار یک مقاله حدود ۲٬۶۰۰ دلار آمریکا می‌گیرد، «که رایج است»، پژوهشگرانِ برخی کشورها باید از نزدیک به ۶ ماه از کل درآمدشان بگذرند."
+    source: {label: "Nabyonga-Orem, Asamani, Nyirenda and Abimbola 2020, Article processing charges are stalling the progress of African researchers, BMJ Global Health (editorial)", url: "https://doi.org/10.1136/bmjgh-2020-003650"}
+    checked: false
+    detail: "The authors add that researchers are very often not eligible for a fee waiver, and that with a 50% waiver between 1 and 3 months of income still has to be given up per publication. This is an editorial that argues a case with the authors' own estimates; it is not a survey."
+    detail_fa: "نویسندگان می‌افزایند که پژوهشگران خیلی وقت‌ها واجد شرایط معافیت از هزینه نیستند و با معافیت ۵۰٪ هنوز باید برای هر مقاله از درآمد ۱ تا ۳ ماه گذشت. این سرمقاله‌ای است که با برآوردهای خودِ نویسندگان استدلال می‌کند؛ پیمایش نیست."
+unknown:
+  - "What share of research articles is free to read today. The figure above is from 2018."
+  - "How many researchers do not submit to a journal, or do not start a study, because of the cost or because of their country. People who never submit are not counted anywhere."
+  - "How often publishers refuse manuscripts from a country under sanctions, and on which legal ground. The reports are cases, not counts."
+  - "Which way of paying for publishing keeps both reading and publishing free for the researcher and still lasts."
+  - "What a platform such as OSOS may lawfully offer to researchers in a country under sanctions. No legal check has been done."
+unknown_fa:
+  - "اینکه امروز چه سهمی از مقاله‌های پژوهشی برای خواندن رایگان است. رقم بالا از ۲۰۱۸ است."
+  - "اینکه چند پژوهشگر به خاطر هزینه یا به خاطر کشورشان مقاله‌ای نمی‌فرستند یا پژوهشی را آغاز نمی‌کنند. کسانی که هرگز نمی‌فرستند هیچ جا شمرده نمی‌شوند."
+  - "اینکه ناشران چند بار دست‌نوشته‌های یک کشورِ زیر تحریم را نمی‌پذیرند، و بر چه پایهٔ حقوقی. گزارش‌ها نمونه‌اند، نه شمارش."
+  - "اینکه کدام شیوهٔ تأمین هزینهٔ انتشار هم خواندن و هم انتشار را برای پژوهشگر رایگان نگه می‌دارد و همچنان دوام می‌آورد."
+  - "اینکه سکویی مانند OSOS به پژوهشگرانِ یک کشورِ زیر تحریم قانوناً چه می‌تواند ارائه دهد. هیچ بررسی حقوقی انجام نشده است."

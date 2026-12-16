@@ -1,0 +1,67 @@
+# A problem record (docs/DESIGN-2026-12-16-PROBLEMS.md). AI draft, not reviewed by a person.
+# Raised by the author on 2026-12-16 as an example of an open-science problem (publication bias). Every fact below was read at
+# its source on 2026-12-16 (abstracts through PubMed, Europe PMC or Crossref); none is from memory. No person has checked a
+# source yet, so every fact carries checked: false. The Farsi is an AI draft.
+id: results-that-are-never-published
+title: "Studies that find nothing are rarely published"
+title_fa: "پژوهش‌هایی که چیزی نمی‌یابند کمتر منتشر می‌شوند"
+area: science
+order: 2
+layman: "Suppose ten shops test the same umbrella. In nine tests it leaks, in one it stays dry, and only the dry test is put in the window. Anyone walking past would think the umbrella is good. Something like this happens in science. A study that finds an effect is exciting and gets published. A study that finds nothing often stays in a drawer. When researchers compared the trials of twelve antidepressant drugs that the US drug agency had seen with the trials that were published, about half of the trials seen by the agency were positive, but in the journals it looked like 94%. So the medicines looked better in print than in the full record. The problem is how to make every honest result count, also the boring ones."
+layman_fa: "فرض کنید ده مغازه یک چتر را آزمایش می‌کنند. در نُه آزمایش چتر آب می‌دهد، در یکی خشک می‌ماند، و فقط آزمایشِ خشک را پشت ویترین می‌گذارند. هر رهگذری فکر می‌کند چتر خوبی است. چیزی مانند این در علم رخ می‌دهد. پژوهشی که اثری پیدا می‌کند هیجان‌انگیز است و منتشر می‌شود. پژوهشی که چیزی پیدا نمی‌کند اغلب در کشو می‌ماند. وقتی پژوهشگران کارآزمایی‌های دوازده داروی ضدافسردگی را که سازمان غذا و داروی آمریکا دیده بود با کارآزمایی‌های منتشرشده مقایسه کردند، حدود نیمی از کارآزمایی‌هایی که سازمان دیده بود مثبت بود، اما در مجله‌ها ۹۴٪ به نظر می‌رسید. پس داروها روی کاغذ بهتر از پروندهٔ کامل به نظر می‌رسیدند. مسئله این است که چگونه هر نتیجهٔ درست‌کارانه به حساب بیاید، حتی نتیجه‌های کسل‌کننده."
+summary: "A study that finds an effect is much more likely to be published than one that finds none. So the published record shows a rosier picture than the studies that were done. People who decide from that record, such as doctors, teachers and policy makers, are misled without anyone lying."
+summary_fa: "پژوهشی که اثری پیدا می‌کند بسیار بیشتر از پژوهشی که چیزی نمی‌یابد منتشر می‌شود. پس آنچه منتشر شده تصویری خوش‌بینانه‌تر از پژوهش‌های انجام‌شده نشان می‌دهد. کسانی که از روی آن تصمیم می‌گیرند، مانند پزشکان، آموزگاران و سیاست‌گذاران، گمراه می‌شوند بی‌آنکه کسی دروغ گفته باشد."
+plain: >-
+  This is called publication bias. Journals, reviewers and researchers all prefer results that show an effect, and a researcher's
+  career depends on publications. Results that show nothing are often never written up at all. Each step is understandable and
+  nobody has to lie, yet the sum is a published record that overstates how well things work. The effect is strongest where it
+  matters most: in medicine, where treatments are chosen from the published trials. Known answers are to register a study before
+  it starts, to have journals decide on publication before the results are known, and to publish every result in the open. The
+  problem is how to make these normal, and how to give a null result the same standing as a positive one.
+plain_fa: >-
+  به این «سوگیری انتشار» می‌گویند. مجله‌ها، داوران و پژوهشگران همه نتیجه‌هایی را ترجیح می‌دهند که اثری نشان دهند، و کارنامهٔ پژوهشگر به
+  مقاله‌هایش بسته است. نتیجه‌هایی که چیزی نشان نمی‌دهند اغلب اصلاً نوشته نمی‌شوند. هر گام قابل فهم است و کسی لازم نیست دروغ بگوید،
+  اما حاصل‌جمعِ آن‌ها پیشینه‌ای منتشرشده است که کاراییِ چیزها را بیش از واقع نشان می‌دهد. این اثر جایی که بیشترین اهمیت را دارد قوی‌تر
+  است: در پزشکی، که درمان‌ها از روی کارآزمایی‌های منتشرشده انتخاب می‌شوند. پاسخ‌های شناخته‌شده این‌هاست: ثبت پژوهش پیش از آغاز، تصمیم
+  مجله دربارهٔ انتشار پیش از دانستن نتیجه، و انتشار باز همهٔ نتیجه‌ها. مسئله این است که چگونه این‌ها عادی شوند و چگونه نتیجهٔ «هیچ» همان
+  جایگاهِ نتیجهٔ مثبت را پیدا کند.
+raised_by: "The author, 2026-12-16"
+raised_by_fa: "نویسنده، ۲۰۲۶-۱۲-۱۶"
+made_by: "AI: claude-fable-5-2"
+human_reviewed: false
+stage: raised
+owner:
+  role: "the maintainer of OSOS"
+  named: false
+answer_by: "not set yet"
+outcomes: [Adopt, Partly adopt, Set aside, Reject]
+knowledge: [peer-review, evidence, hypothesis, statistics, replication, scientific-method, research-ethics, open-science, medicine]
+facts:
+  - text: "Among 221 social science experiments whose fate is fully known, strong results were 40 percentage points more likely to be published than null results, and 60 percentage points more likely to be written up."
+    text_fa: "در میان ۲۲۱ آزمایش علوم اجتماعی که سرنوشتشان کاملاً معلوم است، نتیجه‌های قوی ۴۰ واحد درصد بیشتر از نتیجه‌های «هیچ» منتشر شدند و ۶۰ واحد درصد بیشتر نوشته شدند."
+    source: {label: "Franco, Malhotra and Simonovits 2014, Publication bias in the social sciences: Unlocking the file drawer, Science 345(6203), abstract", url: "https://doi.org/10.1126/science.1255484"}
+    checked: false
+    detail: "The experiments had all passed peer review as proposals in one US programme, so they were of similar quality. The authors locate the loss at the first step: 'Authors do not write up and submit null findings.' The journal's own summary of the paper says only 10 of 48 null results were published, against 56 of 91 studies with strongly significant results."
+    detail_fa: "همهٔ این آزمایش‌ها به شکل طرح پیشنهادی در یک برنامهٔ آمریکایی از داوری گذشته بودند، پس کیفیت همانندی داشتند. نویسندگان جای ریزش را در گام نخست می‌بینند: «نویسندگان یافته‌های هیچ را نمی‌نویسند و نمی‌فرستند.» خلاصهٔ خودِ مجله از مقاله می‌گوید فقط ۱۰ نتیجه از ۴۸ نتیجهٔ «هیچ» منتشر شد، در برابر ۵۶ پژوهش از ۹۱ پژوهش با نتیجهٔ بسیار معنادار."
+  - text: "Of 74 trials of 12 antidepressants registered with the US Food and Drug Administration, 31% were never published. In the published literature 94% of the trials appeared positive; in the agency's own analysis 51% were."
+    text_fa: "از ۷۴ کارآزماییِ ۱۲ داروی ضدافسردگی که نزد سازمان غذا و داروی آمریکا ثبت شده بود، ۳۱٪ هرگز منتشر نشد. در نوشته‌های منتشرشده ۹۴٪ کارآزمایی‌ها مثبت به نظر می‌رسید؛ در تحلیل خودِ سازمان ۵۱٪ مثبت بود."
+    source: {label: "Turner et al. 2008, Selective Publication of Antidepressant Trials and Its Influence on Apparent Efficacy, New England Journal of Medicine 358(3), abstract", url: "https://doi.org/10.1056/NEJMsa065779"}
+    checked: false
+    detail: "The trials involved 12,564 patients. 37 trials the agency viewed as positive were published and 1 was not. Of those viewed as negative or questionable, 22 were not published and 11 were published in a way that, in the authors' opinion, conveyed a positive outcome. The effect size in the journals was 32% larger overall than in the agency's data. The authors could not tell whether authors and sponsors, or editors and reviewers, were the cause."
+    detail_fa: "این کارآزمایی‌ها ۱۲٬۵۶۴ بیمار داشتند. ۳۷ کارآزمایی که سازمان مثبت می‌دانست منتشر شد و ۱ مورد نشد. از آن‌هایی که منفی یا پرسش‌برانگیز دانسته شد، ۲۲ مورد منتشر نشد و ۱۱ مورد به شکلی منتشر شد که به نظر نویسندگان نتیجه‌ای مثبت را می‌رساند. اندازهٔ اثر در مجله‌ها در مجموع ۳۲٪ بزرگ‌تر از داده‌های سازمان بود. نویسندگان نتوانستند بگویند علت نویسندگان و حامیان مالی بودند یا سردبیران و داوران."
+  - text: "In psychology, 96% of a random sample of ordinary published studies reported a positive result for their first hypothesis. Among Registered Reports, where the journal decides to publish before the results are known, 44% did."
+    text_fa: "در روان‌شناسی، ۹۶٪ از نمونه‌ای تصادفی از پژوهش‌های منتشرشدهٔ معمولی برای فرضیهٔ نخست‌شان نتیجهٔ مثبت گزارش کردند. در «گزارش‌های ثبت‌شده»، که مجله پیش از دانستن نتیجه تصمیم به انتشار می‌گیرد، این رقم ۴۴٪ بود."
+    source: {label: "Scheel, Schijen and Lakens 2021, An Excess of Positive Results, Advances in Methods and Practices in Psychological Science, abstract", url: "https://doi.org/10.1177/25152459211007467"}
+    checked: false
+    detail: "The comparison is 152 standard reports with 71 Registered Reports published up to November 2018. The authors name less publication bias and fewer false positives as plausible reasons; the two kinds of study may also differ in what they test."
+    detail_fa: "این مقایسه میان ۱۵۲ گزارش معمولی و ۷۱ گزارش ثبت‌شدهٔ منتشرشده تا نوامبر ۲۰۱۸ است. نویسندگان کاهش سوگیری انتشار و مثبت‌های کاذبِ کمتر را دلیل‌های محتمل می‌دانند؛ این دو نوع پژوهش ممکن است در آنچه می‌آزمایند نیز فرق داشته باشند."
+unknown:
+  - "How many studies were done and never published, in any field. They can be counted only where studies are registered before they start."
+  - "How strong the effect is today. The studies above cover trials and experiments from before 2019."
+  - "Whether registering studies and deciding on publication before the results are known can work for all kinds of research, also research that explores without a fixed hypothesis."
+  - "What would make a researcher write up a result that shows nothing, when careers are built on publications in selective journals."
+unknown_fa:
+  - "اینکه در هر رشته چند پژوهش انجام شد و هرگز منتشر نشد. فقط جایی می‌توان آن‌ها را شمرد که پژوهش‌ها پیش از آغاز ثبت شوند."
+  - "اینکه این اثر امروز چقدر قوی است. پژوهش‌های بالا کارآزمایی‌ها و آزمایش‌های پیش از ۲۰۱۹ را پوشش می‌دهند."
+  - "اینکه ثبت پژوهش و تصمیم دربارهٔ انتشار پیش از دانستن نتیجه برای همهٔ انواع پژوهش جواب می‌دهد یا نه، از جمله پژوهشی که بدون فرضیهٔ ثابت کاوش می‌کند."
+  - "اینکه چه چیزی پژوهشگر را وامی‌دارد نتیجه‌ای را که چیزی نشان نمی‌دهد بنویسد، وقتی کارنامه‌ها بر مقاله در مجله‌های سخت‌گیر ساخته می‌شود."

@@ -17,6 +17,10 @@ made_by: "AI: claude-sonnet-5-5"
 human_reviewed: false
 case: wlf-propaganda
 parent: propaganda               # the wider problem this one is part of
+# layman and knowledge: added 2026-12-16 by claude-fable-5-2 (AI draft) after the author asked that each problem be explained plainly, for laymen too, and be connected to Knowledge.
+layman: "Imagine you open Twitter during the Woman Life Freedom protests to find out what is happening in Iran. Under one hashtag you see thousands of posts. Some are from people in the street. Some come from organised groups that use the same hashtag to push their own message. They all look alike on your screen. A first study found three small groups of accounts that stood out, but it could not say who was behind them or what they wanted. To know that, people would have to read many posts one by one and mark what each is doing, and nobody has had the time and money to do it. Until then, neither a reader nor a computer can sort the real voices from the organised ones."
+layman_fa: "فرض کنید در روزهای اعتراض‌های زن زندگی آزادی توییتر را باز می‌کنید تا بفهمید در ایران چه می‌گذرد. زیر یک هشتگ هزاران نوشته می‌بینید. برخی از مردمِ خیابان است. برخی از گروه‌های سازمان‌یافته‌ای می‌آید که از همان هشتگ برای پیش بردن پیام خودشان استفاده می‌کنند. روی صفحهٔ شما همه شبیه هم‌اند. نخستین مطالعه سه گروه کوچک از حساب‌ها را یافت که برجسته بودند، اما نتوانست بگوید چه کسی پشت آن‌ها بود یا چه می‌خواستند. برای دانستن این، باید کسانی نوشته‌های بسیار را یکی‌یکی بخوانند و نشان بزنند هر کدام چه می‌کند، و هیچ‌کس وقت و پول این کار را نداشته است. تا آن زمان، نه خواننده و نه رایانه نمی‌تواند صداهای واقعی را از صداهای سازمان‌یافته جدا کند."
+knowledge: [woman-life-freedom, computational-propaganda, social-media, social-bots, social-network-analysis, data-annotation, inter-annotator-agreement, disinformation, media-literacy, iranian-studies]
 order: 1
 bug: manipulation                 # site/map/graph.yml, bugs: "People can be manipulated: propaganda works"
 stage: raised                     # raised | reactions | synthesis | answer
