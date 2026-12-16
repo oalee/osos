@@ -110,3 +110,16 @@ visit: 1 answered, 1 accepted, 1 declined" (Show steps through them); the Resolv
 ("Accepted by X", "Declined by X · Reason: ...", no Reopen). Test: `editor/test/live/thread-states.js` (pass); shots `r6-*.png`.
 Not done: the state words are English only; "Closed" for a comment the reviewer herself resolved is not worded as "Accepted";
 the author's own line (what reviewers did) is unchanged and not reworded.
+
+## R9: scan reviewer comments against the private word list
+
+`tools/privacy_scan.py` reads `.privacy-words.txt` (OSOS folder, git-ignored) and the WLF repository's `privacy-words.txt`
+(10 entries together today), compares without regard to case, accents or the Persian/Arabic letter variants and the zero-width
+joiner, and prints only file, thread id and a count, never a word. `--comments [--root LABEL]` walks every message, quote, old and
+new text and decline reason the editor keeps (`threads/<root>/<file>.threads.jsonl` in the private review folder).
+It is wired in at two places: `tools/invite.py reveal PROJECT` (publishing the project, which shows names and comments) stops
+on any hit unless `--force`; `tools/data_requests.py publish` stops before it writes the public page.
+Checked on a made-up review folder and word list (`OSOS_PRIVACY_LISTS` overrides the list): the two parts with a planted word
+and a different letter case were found, the clean ones were not; the real review folder has no comments yet (0 scanned).
+Not done: no scan of the editor's private Git history (older versions of a text), nor of the paper's text itself (that is
+`privacy-check.sh` of the WLF repository); a reviewer who writes the name in another spelling or a translation is not caught.

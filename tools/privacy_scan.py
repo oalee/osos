@@ -2,7 +2,7 @@
 """Scan text against the private word list (R9). The words are never printed, logged or returned: only counts.
 
   tools/privacy_scan.py FILE_OR_DIR ...            count hits per file; exit 1 if any
-  tools/privacy_scan.py --comments [REVIEW_DIR]    scan every reviewer comment and reply kept by the editor (the private review folder)
+  tools/privacy_scan.py --comments [REVIEW_DIR] [--root LABEL]   scan every reviewer comment, reply, quote and reason kept by the editor
 
 The list is `.privacy-words.txt` in the OSOS folder (git-ignored), plus `privacy-words.txt` of each project repository named in
 PROJECT_LISTS. One word or phrase per line, matched without regard to case and to the Persian/Arabic letter variants, ignoring
@@ -13,7 +13,7 @@ import json, os, re, sys, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LISTS = [ROOT / ".privacy-words.txt", Path("/home/al/claude/osos-projects/wlf-propaganda/privacy-words.txt")]
+LISTS = [Path(x) for x in os.environ["OSOS_PRIVACY_LISTS"].split(":")] if os.environ.get("OSOS_PRIVACY_LISTS") else [ROOT / ".privacy-words.txt", Path("/home/al/claude/osos-projects/wlf-propaganda/privacy-words.txt")]
 REVIEW = Path("/home/al/claude/osos-review")
 
 
@@ -38,24 +38,24 @@ def scan(text):
     return sum(1 for w in words() if w and w in t)
 
 
-def comment_texts(review_dir=REVIEW):
-    """(label, text) for each message of each thread kept in the review folder (JSON files of threads)."""
-    for f in sorted(Path(review_dir).rglob("*.json")):
-        if f.name in ("users.json", "blind.json", "seen.json", "pseudonyms.json"):
+def comment_texts(review_dir=REVIEW, root=None):
+    """(label, text) for each message and quoted text of each thread the editor keeps (threads/<root>/<file>.threads.jsonl)."""
+    base = Path(review_dir) / "threads"
+    for f in sorted(base.rglob("*.threads.jsonl")):
+        rel = f.relative_to(base)
+        if root and rel.parts[0] != root:
             continue
-        try:
-            d = json.loads(f.read_text("utf-8"))
-        except Exception:
-            continue
-        threads = d.get("threads", d) if isinstance(d, dict) else {}
-        for tid, t in (threads.items() if isinstance(threads, dict) else []):
-            if not isinstance(t, dict):
+        for n, line in enumerate(f.read_text("utf-8").splitlines()):
+            try:
+                t = json.loads(line)
+            except Exception:
                 continue
+            tag = f"{rel}#{t.get('id', n)}"
             for i, m in enumerate(t.get("messages") or []):
-                yield f"{f.parent.name}/{f.name}#{tid}.{i}", str(m.get("text", "")) + " " + str(m.get("who", ""))
-            for k in ("quote", "old", "new"):
+                yield f"{tag}.m{i}", str(m.get("text", ""))
+            for k in ("quote", "old", "new", "reason"):
                 if t.get(k):
-                    yield f"{f.parent.name}/{f.name}#{tid}.{k}", str(t[k])
+                    yield f"{tag}.{k}", str(t[k])
 
 
 def main():
@@ -65,7 +65,10 @@ def main():
     bad = 0
     if a and a[0] == "--comments":
         n = 0
-        for label, text in comment_texts(a[1] if len(a) > 1 else REVIEW):
+        rd = [x for x in a[1:] if not x.startswith("--")]
+        root = a[a.index("--root") + 1] if "--root" in a else None
+        rd = [x for x in rd if x != root]
+        for label, text in comment_texts(rd[0] if rd else REVIEW, root):
             n += 1
             h = scan(text)
             if h:
