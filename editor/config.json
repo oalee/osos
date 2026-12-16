@@ -44,5 +44,8 @@
     "max_guests": 50,
     "hours": 24,
     "per_minute": 6
-  }
+  },
+  "publish_roots": [
+    "WLF paper"
+  ]
 }
