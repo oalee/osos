@@ -150,6 +150,22 @@ b.appendChild(a);b.appendChild(document.createTextNode(" \u00b7 read it on the s
 TRY_FORM = ("<form class=\"note\" method=\"post\" action=\"%s/try\"><p><b>Just want to try it?</b> Try the editor in a practice document; what you write is "
             "deleted within a day and never published.</p><p><button type=\"submit\" style=\"font:inherit;font-weight:650;padding:.6em 1.1em;border-radius:999px;"
             "border:1px solid var(--ac);background:var(--ac);color:var(--bg);cursor:pointer\">Try it as a guest</button></p></form>")
+COMMITTER = {"GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor@osos.local"}
+CHANGES = ("edit", "suggest", "accept", "decline", "comment", "raise", "restore", "version")
+TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Made-by|Record): .*$", re.M)
+
+
+def trailers(doc, change, thread=None, made_by="person"):
+    """Git trailers of every editor commit (design G2). `Record:` is added only by promotion (G4), never here."""
+    assert change in CHANGES
+    return [f"Doc: {doc}", f"Change: {change}"] + ([f"Thread: {thread}"] if thread else []) + [f"Made-by: {made_by}"]
+
+
+def show_message(body):
+    """A commit message as History shows it: without the trailer lines."""
+    return TRAILER_RE.sub("", body).strip()
+
+
 HOOK_RE = r"\{>>[cs][a-z0-9]{4,8}<<\}"
 
 
@@ -408,9 +424,9 @@ class Store:
             if v:
                 if rl in self.private: self.sync_outside(rl)
                 slug = slugify(who)
-                ident = {"GIT_AUTHOR_NAME": who, "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local", "GIT_COMMITTER_NAME": who, "GIT_COMMITTER_EMAIL": f"{slug}@editor.osos.local"}
+                ident = {"GIT_AUTHOR_NAME": who, "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local", **COMMITTER}
                 git(v[0], *v[1], "add", "--", v[2], check=False)
-                git(v[0], *v[1], "-c", "commit.gpgsign=false", "commit", "-q", "-m", f"{who}: data request {rid}", "--only", "--", v[2], env=ident, check=False)
+                git(v[0], *v[1], "-c", "commit.gpgsign=false", "commit", "-q", "-m", f"{who}: data request {rid}\n\n" + "\n".join(trailers(v[2], "raise")), "--only", "--", v[2], env=ident, check=False)
         return {"id": rid, **self.asks(fid, user)}
 
     def asset(self, fid, rel):
@@ -647,7 +663,7 @@ class Store:
             for i in gone:
                 if i in th and th[i]["status"] == "open":
                     th[i]["status"] = "withdrawn"; th[i]["closed"] = review.now()
-        self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: suggestions in {fid}")
+        self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: suggestions in {fid}", trailers(fid.partition("/")[2], "suggest", ",".join(created + gone) or None))
 
     def title_of(self, fid):
         """First heading of the document (what people call it), else the file name."""
@@ -691,15 +707,18 @@ class Store:
             if e["suggestions"]: parts.append(f"{e['suggestions']} suggestion" + ("s" if e["suggestions"] != 1 else ""))
             if e["replies"]: parts.append(f"{e['replies']} repl" + ("ies" if e["replies"] != 1 else "y"))
             if e.get("decided"): parts.append(f"{e['decided']} suggestion decision" + ("s" if e["decided"] != 1 else ""))
+        change = "version" if named else main.get("change") or ("suggest" if main["suggestions"] and not main["comments"] else "comment" if main["comments"] or main["replies"] else "edit")
         if named:
-            msg = "Version: " + named.strip()[:200] + "\n\nFile: " + v[2]   # the File line lets History list a version saved when nothing had changed (an empty commit touches no file)
+            msg = "Version: " + named.strip()[:200]
+            extra = ["File: " + v[2]]   # the File line lets History list a version saved when nothing had changed (an empty commit touches no file)
         else:
             msg = f"{main['name']}: " + (", ".join(parts) + " in " if parts else "changes in ") + self.title_of(fid)
-        if others:
-            msg += "\n\n" + "\n".join(f"Co-authored-by: {n} <{slugify(n)}@editor.osos.local>" for n in sorted(set(others)))
+            extra = []
+        extra += trailers(v[2], change, main.get("thread"))
+        extra += [f"Co-authored-by: {n} <{slugify(n)}@editor.osos.local>" for n in sorted(set(others))]
+        msg += "\n\n" + "\n".join(extra)
         slug = slugify(main["name"])
-        ident = {"GIT_AUTHOR_NAME": main["name"], "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local",
-                 "GIT_COMMITTER_NAME": main["name"], "GIT_COMMITTER_EMAIL": f"{slug}@editor.osos.local"}
+        ident = {"GIT_AUTHOR_NAME": main["name"], "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local", **COMMITTER}
         if label in self.private:
             ex = []
             for k in self.pending:   # the editor's own pending work is not "outside"
@@ -766,7 +785,7 @@ class Store:
         head, _, patch = r.stdout.partition("\x1e")
         h, an, ad, body = (head.strip().split("\x1f") + ["", "", "", ""])[:4]
         i = patch.find("@@")
-        return {"hash": h, "author": self.hide_author(label, an), "date": ad, "message": self.hide_names(label, re.sub(r"\n*File: [^\n]*\s*$", "", body.strip())), "patch": patch[i:] if i >= 0 else ""}
+        return {"hash": h, "author": self.hide_author(label, an), "date": ad, "message": self.hide_names(label, show_message(body)), "patch": patch[i:] if i >= 0 else ""}
 
     def merge(self, fid, base, mine, user=None):
         label, root, p = self.resolve(fid, user)
@@ -805,6 +824,7 @@ class Store:
             raise Api(413, "A message can have at most 2,000 characters")
         me = {"uid": user["id"], "who": self.nm(user, fid), "t": review.now()}
         counters = {"comments": 0, "replies": 0, "suggestions": 0}
+        change_of = ["comment"]   # for the commit trailer; "decide" becomes accept or decline below
 
         def fn(th):
             if act == "new":
@@ -848,6 +868,7 @@ class Store:
                 if st not in ("accepted", "rejected") or t["kind"] != "suggestion":
                     raise Api(400, "Bad decision")
                 t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = me["t"]
+                change_of[0] = "accept" if st == "accepted" else "decline"
                 if st == "rejected" and text:
                     t["reason"] = text[:300]
             elif act == "delete_message":
@@ -857,11 +878,13 @@ class Store:
                 t["messages"].pop(i)
             else:
                 raise Api(400, "Unknown action")
-        self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: {act} {tid} in {fid}")
+        self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: {act} {tid} in {fid}",
+                            trailers(fid.partition("/")[2], change_of[0], tid or None))
         with self.lock:
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             for k, n in counters.items(): e[k] += n
             e["last"] = time.time()
+            if change_of[0] != "comment" or tid: e["change"], e["thread"] = change_of[0], tid or None
         commit = self.flush(fid, user["id"])
         return {"threads": self.thread_list(fid, p.read_text("utf-8")), "commit": commit}
 
@@ -877,10 +900,12 @@ class Store:
                     t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = review.now()
                     if st == "rejected" and why:
                         t["reason"] = str(why).strip()[:300]
-        self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: {len(items)} suggestion decisions in {fid}")
+        chg = "accept" if any(i[1] == "accepted" for i in items) else "decline"
+        self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: {len(items)} suggestion decisions in {fid}",
+                            trailers(fid.partition("/")[2], chg, ",".join(i[0] for i in items) or None))
         with self.lock:
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
-            e["decided"] = e.get("decided", 0) + len(items); e["last"] = time.time()
+            e["decided"] = e.get("decided", 0) + len(items); e["last"] = time.time(); e["change"] = chg; e["thread"] = ",".join(i[0] for i in items) or None
         return {"threads": self.thread_list(fid, p.read_text("utf-8"))}
 
     # ---- presence, since, poll ---------------------------------------------------------------------------------

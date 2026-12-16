@@ -57,22 +57,24 @@ class Threads:
                 t = json.loads(line); out[t["id"]] = t
         return out
 
-    def write(self, fid, threads, who, msg):
+    def write(self, fid, threads, who, msg, trailers=()):
         p = self.path(fid)
         p.parent.mkdir(parents=True, exist_ok=True)
         tmp = p.with_suffix(".tmp")
         tmp.write_text("".join(json.dumps(threads[k], ensure_ascii=False, sort_keys=True) + "\n" for k in sorted(threads)), "utf-8")
         os.replace(tmp, p)
-        env = {**os.environ, "GIT_AUTHOR_NAME": who, "GIT_COMMITTER_NAME": who,
+        env = {**os.environ, "GIT_AUTHOR_NAME": who, "GIT_COMMITTER_NAME": "OSOS editor",
                "GIT_AUTHOR_EMAIL": "editor@osos.local", "GIT_COMMITTER_EMAIL": "editor@osos.local"}
+        if trailers:
+            msg += "\n\n" + "\n".join(trailers)
         subprocess.run(["git", "-C", str(self.base), "add", "-A"], capture_output=True)
         subprocess.run(["git", "-C", str(self.base), "-c", "commit.gpgsign=false", "commit", "-q", "-m", msg], capture_output=True, env=env)
 
-    def update(self, fid, fn, who, msg):
+    def update(self, fid, fn, who, msg, trailers=()):
         with _LOCK:
             th = self.load(fid)
             r = fn(th)
-            self.write(fid, th, who, msg)
+            self.write(fid, th, who, msg, trailers)
             return r
 
 
