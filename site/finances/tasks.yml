@@ -22,25 +22,25 @@ total:
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 775.06
-  ai_covered_eur: 714.01
+  ai_covered_usd: 777.46
+  ai_covered_eur: 716.22
   money_spent_eur_excl_server: 585.55
-  tokens: 1865057500
-  requests: 13986
+  tokens: 1870052816
+  requests: 14033
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 13986
-    tokens: 1865057501
-    cost_usd: 775.06
+    requests: 14032
+    tokens: 1869954360
+    cost_usd: 777.36
     api_usd: 0
-    covered_usd: 775.06
+    covered_usd: 777.36
   tasks_yml:
-    requests: 13986
-    tokens: 1865057500
-    cost_usd: 775.06
+    requests: 14033
+    tokens: 1870052816
+    cost_usd: 777.46
     api_usd: 0.0
-    covered_usd: 775.06
+    covered_usd: 777.46
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 827.4
@@ -101,6 +101,7 @@ reconciliation:
   - 'Fable UX gate: depth ladder'
   - Fable UX pass on what's live
   - Fable adds more people of science
+  - Fable adds third round of people
   - Fable answers open design questions
   - Fable designs editor-on-Git system
   - Fable designs version and experiment switcher
@@ -259,13 +260,13 @@ projects:
 - tickets: 76
   author_minutes: 750.3
   author_eur: 404.13
-  tokens_total: 1741667767
-  requests: 13225.0
+  tokens_total: 1746663083
+  requests: 13272.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 736.17
-  ai_covered_eur: 678.18
+  ai_covered_usd: 738.57
+  ai_covered_eur: 680.39
   server_eur: null
   total_eur_excl_server: 544.13
   paid_by:
@@ -380,19 +381,19 @@ tasks:
   author_minutes: 387.7
   author_eur: 208.8
   tokens:
-    input: 3376
+    input: 3392
     cache_write_5m: 0
-    cache_write_1h: 2355990
-    cache_read: 234278691
-    output: 727291
-  tokens_total: 237365348
-  requests: 1333.0
+    cache_write_1h: 2363587
+    cache_read: 235728809
+    output: 729648
+  tokens_total: 238825436
+  requests: 1338.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 80.263
-  ai_covered_eur: 73.941
+  ai_covered_usd: 80.661
+  ai_covered_eur: 74.3077
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 80.263
+  list_usd_coordinator_estimate: 80.661
   server_eur: null
   agents: 0
   models:
@@ -2833,21 +2834,21 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 17226
-    cache_write_5m: 29512258
+    input: 17314
+    cache_write_5m: 29625062
     cache_write_1h: 0
-    cache_read: 919866325
-    output: 8657758
-  tokens_total: 958053567
-  requests: 8342
+    cache_read: 923270956
+    output: 8675463
+  tokens_total: 961588795
+  requests: 8384
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 475.3249
-  ai_covered_eur: 437.8856
-  list_usd_direct: 475.3249
+  ai_covered_usd: 477.3253
+  ai_covered_eur: 439.7285
+  list_usd_direct: 477.3253
   list_usd_coordinator_estimate: 0.0
   server_eur: null
-  agents: 208
+  agents: 209
   models:
   - claude-fable-5-2
   - claude-haiku-5-5
