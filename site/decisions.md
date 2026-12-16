@@ -1280,6 +1280,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Status history:**
   - 2026-12-12 recorded as an idea from the author's direction (AI draft; not confirmed by a person)
   - 2026-12-13 refined: ideas are not owned; people are linked as the first to propose or record them (AI draft; not confirmed by a person)
+  - 2026-12-16 refined: start with a few people, such as Einstein, Bernays and the people who brought the idea of open science, and show them in the flow of history: pick a year, such as 1400, and see which scientists brought what and how humanity's science moved on, told as a story in the manner of a good science video channel. Kept at the end of the queue (AI draft; not confirmed by a person)
 - **Links:**
   - Implemented by: not implemented; saved as an idea
   - Supersedes or revisits: relates to [I-017](#i-017) (a tree of science through time)
@@ -1315,6 +1316,22 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Links:**
   - Implemented by: not implemented; saved as an idea
   - Supersedes or revisits: relates to the project [Farsi video explanations](projects/video-explanations-farsi/video-explanations-farsi.md)
+
+(i-058)=
+### I-058 · Idea · proposed (2026-12-16)
+
+**Use good educational videos that already exist, topic by topic, instead of making every video ourselves**
+
+`osos/I-058` · audience: general · For many topics an excellent public video already exists, from channels such as Veritasium; OSOS can point learners to them, embedded with their own player and credited, and make its own videos only where none is good enough or none exists in Farsi.
+
+- **Idea:** The author: we need to bring in educational content that is already good; for different topics there should already be a good public video, so use that (the author's instructions of 2026-12-16, put into plain English).
+- **Problem addressed:** making every video ourselves is slow; Education (a place where anyone can learn about anything) needs material for many topics now.
+- **Coordinator's notes:** embed with the creator's player and a link back; do not download, cut or re-voice a video unless its licence allows it (for example Creative Commons). A video without Farsi captions does not reach Farsi learners; Farsi captions or our own Farsi version may still be needed. Each embedded video should say who made it and what it gets right or leaves out, like any source. Kept at the end of the queue; nothing is built.
+- **Status history:**
+  - 2026-12-16 recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+- **Links:**
+  - Implemented by: not implemented; saved as an idea
+  - Supersedes or revisits: relates to [I-053](#i-053) (scientists of the past, in the flow of history) and [I-019](#i-019) (the propaganda series)
 
 (i-057)=
 ### I-057 · Idea · proposed (2026-12-16)

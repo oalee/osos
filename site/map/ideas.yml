@@ -42,6 +42,7 @@ ideas:
   I-053: {title: "Historical scientists with profiles", sentence: "Scientists of the past each get a profile with their ideas, so you meet them in the tree of knowledge and see whose work a topic builds on.", area: education, infrastructures: [educational]}
   I-054: {title: "The thesis becomes papers", sentence: "Split the Woman Life Freedom thesis into papers others can check, and turn its future work into proposals.", area: computational-propaganda, infrastructures: [collaborative-problem-solving]}
   I-055: {title: "Our own Farsi voice", sentence: "Record one consenting Farsi narrator, publish the recordings openly, and fine-tune an open voice model on them.", area: education, infrastructures: [educational]}
+  I-058: {title: "Use good videos that already exist", sentence: "For each topic, point learners to the best public video, credited and embedded, and make our own only where none is good.", area: education, infrastructures: [educational]}
   I-057: {title: "Learn the errors in your own thinking", sentence: "Spot fallacies and thinking errors, your own first, with examples from real propaganda, in Farsi and English.", area: computational-propaganda, infrastructures: [educational]}
   I-056: {title: "Profiles on the open social web", sentence: "Profiles and their ideas live on a small OSOS server that Mastodon users can follow and reply to.", area: digital-democracy, infrastructures: [social]}
   I-008: {area: digital-democracy, infrastructures: [democratic], came_from: [I-046]}

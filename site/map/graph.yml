@@ -187,6 +187,7 @@ records:
   - {id: I-055, scope: osos, kind: idea, audience: general, status: proposed, title: "Our own Farsi voice: an open recording, then a model trained on it"}
   - {id: I-056, scope: osos, kind: idea, audience: general, status: proposed, title: "Profiles on the open social web (a small ActivityPub server)"}
   - {id: I-057, scope: osos, kind: idea, audience: general, status: proposed, title: "Learn the errors in your own thinking: fallacies, cognitive biases and critical thinking, as the defence against propaganda"}
+  - {id: I-058, scope: osos, kind: idea, audience: general, status: proposed, title: "Use good educational videos that already exist, topic by topic, instead of making every video ourselves"}
   - {id: P-001, scope: wlf-propaganda, kind: problem, audience: general, status: open, title: "The WLF tweet data are not labelled"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
   - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
@@ -717,6 +718,8 @@ links:
   - {from: osos/I-056, type: relates-to, to: osos/I-052}
   - {from: osos/I-057, type: relates-to, to: osos/I-019}
   - {from: osos/I-057, type: serves, to: way/w-5, by: ai}
+  - {from: osos/I-058, type: relates-to, to: osos/I-053}
+  - {from: osos/I-058, type: serves, to: way/w-2, by: ai}
   - {from: osos/D-042, type: relates-to, to: collaborative-editor}
   - {from: osos/D-042, type: relates-to, to: wlf-propaganda}
   - {from: osos/I-056, type: serves, to: way/w-4, by: ai}
