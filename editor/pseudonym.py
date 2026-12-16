@@ -50,6 +50,20 @@ def _save(d):
     os.replace(tmp, f); os.chmod(f, 0o600)
 
 
+def author_pen():
+    """The author's own pen name (data/profile.yml of the site, or the file named by OSOS_AUTHOR_PROFILE): the one name the author has on the site AND in the editor,
+    so the same person is not two names inside one blind project. None when no profile was made."""
+    p = os.environ.get("OSOS_AUTHOR_PROFILE") or str(Path(__file__).resolve().parent.parent / "data" / "profile.yml")
+    try:
+        for line in Path(p).read_text("utf-8").splitlines():
+            if line.startswith("pseudonym:"):
+                v = line.partition(":")[2].strip().strip("\"'")
+                return v or None
+    except OSError:
+        pass
+    return None
+
+
 def peek(project, key):
     return _load().get(project, {}).get(key)
 
@@ -62,7 +76,7 @@ def get(project, key):
     with _locked():
         d = _load(); m = d.setdefault(project, {})
         if key not in m:
-            taken = set(m.values())
+            taken = set(m.values()) | ({author_pen()} - {None})
             for _ in range(3000):
                 n = secrets.choice(ADJ) + " " + secrets.choice(ANIMAL)
                 if n not in taken:

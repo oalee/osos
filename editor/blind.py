@@ -25,8 +25,12 @@ def reveal(label, config=None, by="command line"):
         raise SystemExit("already revealed")
     users = auth.load()["users"]
     pm = pseudonym.mapping(label)
-    cur[label] = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "by": by,
-                  "map": {p: users[k]["name"] for k, p in pm.items() if k in users and users[k].get("name") and users[k]["name"] not in ("Guest", p)}}
+    names = {p: users[k]["name"] for k, p in pm.items() if k in users and users[k].get("name") and users[k]["name"] not in ("Guest", p)}
+    for k, u in users.items():   # the author's one pen name (the site's profile) names her in this project too
+        pen = auth.pseudonym_peek(u, label) if auth.is_real_author(u) else None
+        if pen and u.get("name") and u["name"] not in ("Guest", pen) and not u.get("revoked"):
+            names[pen] = u["name"]
+    cur[label] = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "by": by, "map": names}
     fd = os.open(f, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w") as h:
         json.dump(cur, h, indent=1)

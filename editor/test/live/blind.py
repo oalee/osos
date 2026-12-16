@@ -19,7 +19,7 @@ FAILS = []
 def ok(n, c, x=""):
     print(("PASS " if c else "FAIL ") + n, x)
     if not c: FAILS.append(n)
-st, me = call(ck, "GET", "/api/me"); pa = pseudonym.get("Scratch", uid)
+st, me = call(ck, "GET", "/api/me"); pa = auth.pseudonym_of(auth.load()["users"][uid], "Scratch")   # the author has one pen name (the profile), as on the site
 ok("author shown under pseudonym in /api/me", me["name"] == pa and me["blind"], me["name"])
 st, f = call(ck, "GET", "/api/file?id=Scratch/note.md"); ok("file me_name is pseudonym", f["me_name"] == pa)
 # comment as author, reply as guest reviewer
@@ -31,7 +31,7 @@ call(ck, "POST", "/api/presence", {"id": "Scratch/note.md", "para": 0, "section"
 ok("presence shows pseudonyms", {x["name"] for x in p["presence"]} >= {pa}, str([x["name"] for x in p["presence"]]))
 call(ck, "POST", "/api/save", {"id": "Scratch/note.md", "text": f["text"] + "\nmore\n", "base_version": None, "base": None, "named": True, "message": "Draft v1", "force": True})
 st, h = call(ck, "GET", "/api/history?id=Scratch/note.md")
-pset = set(pseudonym.mapping("Scratch").values()) | {"Earlier author"}
+pset = set(pseudonym.mapping("Scratch").values()) | {"Earlier author", pa}
 ok("history authors are pseudonyms (old commits too)", all(c["author"] in pset for c in h["commits"]), str({c["author"] for c in h["commits"]}))
 log = subprocess.run(["git", "-C", D + "/scratch", "log", "--format=%an %ae %s"], capture_output=True, text=True).stdout
 ok("git log has no real name", "Alice" not in log and "Realname" not in log)

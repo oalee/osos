@@ -446,6 +446,9 @@ class H(BaseHTTPRequestHandler):
         if project == "open":
             return self.open(d, clean(d.get("part", ""), 120), kind, now)
         text, name = clean(d.get("text", ""), MAX_TEXT), clean(d.get("name", ""), MAX_NAME)
+        inv = find_invite(clean(d.get("invite", ""), 80)) if d.get("invite") else None   # an invited reviewer writes as her made-up name, and the message is tied to her invite (J9)
+        if inv:
+            name = inv.get("pseudonym", "")
         problem = project == "problems"
         if not SLUG.match(project) or not PART.match(part) or kind not in (PROBLEM_KINDS if problem else KINDS):
             return self.send(400, {"error": "That could not be read."})
@@ -468,6 +471,8 @@ class H(BaseHTTPRequestHandler):
             return self.send(400, {"error": "Please write a few words."})
         msg = {"id": os.urandom(6).hex(), "time": now.strftime("%Y-%m-%d %H:%M"), "project": project, "part": part,
                "kind": kind, "text": text, "name": name}
+        if inv:
+            msg["invite"] = inv.get("id", "")
         sub = clean(d.get("sub", ""), 40)                  # the part of a record a comment or challenge is about (a deliverable row, a block of a study)
         if sub and re.match(r"^[A-Za-z0-9._#:-]+$", sub) and kind in ("comment", "challenge", "reason"):
             msg["sub"] = sub

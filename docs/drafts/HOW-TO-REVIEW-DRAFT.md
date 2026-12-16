@@ -3,9 +3,10 @@
 AI draft (Claude Sonnet 5.5, 2026-12-16; reworded by claude-fable-5-2 on 2026-12-16 after a walk-through as a reviewer,
 `docs/REVIEW-2026-12-16-REVIEWER-JOURNEY.md`), not reviewed by a person. To be attached to the invitation letter.
 
-Notes for the author, to delete before sending: square brackets mark what depends on tickets J1 (the "Ask the data" button on the
-first page), J2 (reading the answer), J4 (deleting one's own comment) and J10 (Ideas). The Ideas step is taken out: today that link
-opens the notes of the whole platform, not of this paper. Put it back when it lands on the paper.
+Notes for the author, to delete before sending: tickets J1 (the "Ask the data" button on the first page), J2 (reading the answer)
+and J4 (taking back one's own comment, until someone has answered it) are built, so the brackets that depended on them are gone.
+J10 is built too (the "Ideas" link in the editor bar now opens the ideas and questions that belong to this paper), but the Ideas
+step stays out of this page until you have looked at what it shows.
 
 **1. Open your link.** It opens Chapter 5 and signs you in. Your made-up name is at the top right. The link opens again whenever you
 like, on a computer or a phone. Keep it private, like a house key.
@@ -17,7 +18,8 @@ checks first saves you work. The paper is a draft made partly with an AI from an
 **3. Comment.** Select a sentence or a paragraph. Two buttons appear: Comment and Raise (on a phone they are in the strip at the
 bottom). Press Comment, write, press Enter or Send. There is no Save button: it is kept at once. On a yellow card, press Answer to
 comment on that point. I reply under your comment, and it then shows "Answered".
-[You can delete what you wrote. / You cannot change or delete it after sending yet; tell me and I remove it.]
+Under your comment is a "Withdraw" button: it takes back what you wrote, for everyone, as long as nobody has answered it. After an
+answer, tell me and I remove it.
 
 **4. Raise something more exact.** Raise offers four kinds: Ask a question, Report an error (with "what it should say"), Needs
 evidence (with "what would show it"), Propose an idea. They work like a comment and help me sort what you found.
@@ -29,12 +31,11 @@ accept or decline. If I decline, I give the reason. When you return, a line at t
 **6. Say something about the whole chapter.** "Discussion" (in More on a phone) is for remarks that do not belong to one sentence.
 "History" shows who did what and when; you do not need it to review.
 
-**7. Ask the data.** Press "Ask the data" at the top (in More on a phone) [until J1: if you do not see it, open another chapter
-from the list once]. Choose the claim, write the table you want (for example "per group, the share of users with fewer than five
+**7. Ask the data.** Press "Ask the data" at the top (in More on a phone). Choose the claim, write the table you want (for example "per group, the share of users with fewer than five
 labelled hashtags, before and after September 2022"), and send. You do not need to attach a program. I answer with totals, never
 for fewer than 10 accounts. The same button shows your questions and their state: Asked, Answered, Declined with the reason.
-[The answer is shown there. / Until J2: I send you the answer myself.] Question and answer are then published without your name.
-You do not get posts, account names, or the group of an account.
+Click a question to read the table you asked for and my answer; a line at the top of the page tells you when one is answered. Question and answer are then published without your name.
+You never get posts, account names, or the group of an account, and lists of post IDs are not offered now.
 
 **8. The links at the top.** "Data" opens the public page of the study, with a summary of the dataset. It leaves the paper; come
 back with "Writing" in the menu of that page, or open your link again. The message box on that page is for the public: it does

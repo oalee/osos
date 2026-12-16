@@ -191,8 +191,8 @@ def dataset(s, ctx):
                 body += f' <a href="{E(r["link"]["href"])}">{E(r["link"]["label"])} \u203a</a>'
             chips = " " + whose_chip(ds)
         rows.append(f'<div class="drow"><dt>{E(r["title"])}</dt><dd>{body}{chips}{refs}</dd></div>')
-    lead = notice([ds], "The dataset is private: no post, no account name and no number about one account is shown here, and nothing from "
-                   "the paper's examples of posts. This card summarises chapter 4 and the release policy.")
+    lead = notice([ds], "The dataset is private: no post, no account name and no number about one account is shown on this card. "
+                   "This card summarises chapter 4 and the release policy.")
     body = (f'<div class="dtiles">{tiles}</div><ol class="dtl" aria-label="How it was built">{tl}</ol><dl class="drows">{"".join(rows)}</dl>')
     return section("dataset", "The dataset", body, lead=lead)
 

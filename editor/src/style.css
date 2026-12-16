@@ -445,3 +445,29 @@ label.about { display: flex; align-items: center; gap: 6px; } label.about select
   #view-switch button { min-height: 44px; }
   #tip .x { min-width: 44px; min-height: 44px; margin: -12px -10px -12px 0; }
 }
+
+/* review journey fixes (J2, J4, J6, J7) */
+.role-tag { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 9px; font: 600 10.5px system-ui, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.ask-open { display: block; width: 100%; text-align: left; font: inherit; background: none; border: 0; padding: 6px 0; color: var(--ink); cursor: pointer; min-height: 36px; }
+.ask-open:focus-visible { outline: 2px solid var(--accent, #2f5d8a); }
+.ask-new { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 9px; background: var(--ok); color: #fff; font: 600 11px system-ui, sans-serif; }
+.ask-detail { padding: 2px 0 8px 10px; border-left: 3px solid var(--line); margin: 2px 0 4px; }
+.ask-detail[hidden] { display: none; }
+.ask-table, .ask-text { white-space: pre-wrap; font-size: 14px; margin: 2px 0 8px; overflow-wrap: anywhere; }
+.ask-answer { margin-top: 6px; }
+.card .row.own { margin-top: 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.btn.withdraw, .btn.withdraw-yes { min-height: 32px; }
+#welcome { margin: 8px 12px; padding: 12px 16px; border: 1px solid var(--line); border-left: 4px solid var(--accent, #2f5d8a); border-radius: 10px; background: var(--panel); max-height: 55vh; overflow: auto; flex: none; }
+#welcome[hidden] { display: none; }
+#welcome h3 { margin: 0 0 6px; } #welcome p { margin: 6px 0; } #welcome .row { display: flex; justify-content: flex-end; margin-top: 8px; }
+#welcome .wq { margin: 10px 0 12px; padding: 10px 12px; border-left: 3px solid var(--accent, #2f5d8a); background: var(--bg); border-radius: 6px; font-size: 16px; }
+#btn-name { cursor: pointer; }
+.ask-h { margin: 14px 0 4px; font-size: 14px; }
+.ask-mine { margin-bottom: 6px; }
+#welcome:not([hidden]) + #tip { display: none !important; }
+@media (max-width: 699px) {
+  #welcome { margin: 6px 8px; padding: 8px 12px; max-height: none; }
+  #welcome h3 { font-size: 16px; margin-bottom: 4px; } #welcome p { font-size: 14px; margin: 4px 0; }
+  #welcome .wq { margin: 6px 0; padding: 6px 10px; font-size: 14px; } #welcome .hint { font-size: 12px; }
+  #welcome .row { margin-top: 4px; }
+}

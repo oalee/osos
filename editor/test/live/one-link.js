@@ -22,7 +22,7 @@ const SH = '/out/shots'; fs.mkdirSync(SH, { recursive: true });
   check('the token is kept for the ideas workspace and removed from the address', st.s === tok && st.l === tok && !/osos-i/.test(st.hash), JSON.stringify({ hash: st.hash }));
   const links = await p.evaluate(() => ({ ideas: document.querySelector('#bar-ideas').hidden ? null : document.querySelector('#bar-ideas').href.replace(/i=[^#]*/, 'i=TOKEN'), data: document.querySelector('#bar-data').hidden ? null : document.querySelector('#bar-data').href }));
   console.log('LINKS', JSON.stringify(links));
-  check('the bar shows Ideas (with the same token) and Data', /\/explore\/\?i=TOKEN#\/ideas$/.test(links.ideas || '') && /\/#dataset$/.test(links.data || ''));
+  check('J10: the bar shows Ideas (the ideas of THIS paper, with the same token) and Data', /\/explore\/\?i=TOKEN#\/r\/wlf-propaganda$/.test(links.ideas || '') && /\/#dataset$/.test(links.data || ''));
   await p.screenshot({ path: SH + '/r4-bar-1366.png' });
   await b.close(); console.log(fail ? 'FAILED ' + fail : 'ALL PASS'); process.exit(fail ? 1 : 0);
 })();

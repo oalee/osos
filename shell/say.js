@@ -10,7 +10,7 @@
     para: 'شمارهٔ بند (اختیاری)', parap: 'برای نمونه 5.12', msgl: 'پیام شما', msgp: 'می‌خواهید نویسنده چه چیزی بداند؟', namel: 'نام شما (اختیاری؛ اگر پیام تأیید شود همراه آن نشان داده می‌شود)', namep: 'برای ناشناس ماندن خالی بگذارید',
     send: 'فرستادن', few: 'لطفاً چند کلمه بنویسید.', note: 'یک انسان هر پیام را می‌خواند. تا وقتی نویسنده تأیید نکرده خصوصی است؛ بعد زیر همین بخش نشان داده می‌شود. حساب کاربری، نشانی ایمیل یا چیزی دربارهٔ دستگاه شما نگه داشته نمی‌شود.',
     got: 'دریافت شد در ', got2: '. یک انسان آن را می‌خواند. پس از تأیید اینجا نشان داده می‌شود.', fail: 'فرستاده نشد. لطفاً دوباره تلاش کنید.' } : null;
-  function X(k, d) { return W ? W[k] : d; }
+  function X(k, d) { return W && W[k] != null ? W[k] : d; }
   var ON = null, waiting = [];
   function probe(cb) {   /* one answer for the whole page: is the message service open? */
     if (ON !== null) return cb(ON);
@@ -20,6 +20,18 @@
       .then(function (j) { if (!j || j.ok !== true) throw 0; ON = true; })
       .catch(function () { ON = false; })
       .then(function () { var w = waiting; waiting = []; w.forEach(function (f) { f(ON); }); });
+  }
+  /* J9: an invited reviewer (her link was opened in the writing space, which keeps the token in this browser) is known here: no name field, she writes as her made-up name. */
+  var INV = null, invWait = [];
+  function token() { try { return sessionStorage.getItem('osos.chipin') || localStorage.getItem('osos-editor-i') || ''; } catch (e) { return ''; } }
+  function invite(cb) {
+    if (INV !== null) return cb(INV.inv ? INV : { inv: null });
+    var tok = token(); if (!tok) { INV = { inv: null }; return cb(INV); }
+    invWait.push(cb); if (invWait.length > 1) return;
+    fetch('/say?invite=' + encodeURIComponent(tok), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { INV = { inv: j && j.invite && j.invite.pseudonym ? j.invite : null, tok: tok }; })
+      .catch(function () { INV = { inv: null }; })
+      .then(function () { var w = invWait; invWait = []; w.forEach(function (f) { f(INV); }); });
   }
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
@@ -32,8 +44,13 @@
     var uid = 'say' + (++n), box = el('div', { 'class': 'sayform' }), radios = [], kind0 = o.kind || 'remark';
     box.setKind = function (k) { kind0 = k; radios.forEach(function (r) { if (r.value === k) { r.checked = true; r.dispatchEvent(new Event('change')); } }); };
     box.appendChild(el('p', { 'class': 'ainote', text: X('checking', 'Checking…') }));
-    probe(function (on) { box.textContent = ''; if (on) fill(); else box.appendChild(el('p', { 'class': 'sayoff', role: 'status', text: X('off', 'Writing to the author opens soon.') })); });
-    function fill() {
+    probe(function (on) { invite(function (iv) {
+      box.textContent = '';
+      if (on) fill(iv.inv ? iv : null);
+      else if (iv.inv || token()) box.appendChild(el('p', { 'class': 'sayoff', role: 'status' }, ['Writing from this page is not open yet. To tell the author something now, use ', el('a', { href: '/edit/', text: 'Discussion in the writing space' }), '.']));
+      else box.appendChild(el('p', { 'class': 'sayoff', role: 'status', text: X('off', 'Writing to the author opens soon.') }));
+    }); });
+    function fill(iv) {
       var kind = kind0, fs = el('fieldset', { 'class': 'saykinds' }, [el('legend', { text: X('thisis', 'This is') })]);
       KINDS.forEach(function (k, i) {
         var r = el('input', { type: 'radio', name: uid + 'k', value: k[0], id: uid + 'k' + i });
@@ -52,7 +69,8 @@
       var ta = el('textarea', { id: uid + 't', rows: '4', maxlength: '2000', 'class': 'saytext', placeholder: X('msgp', 'What do you want the author to know?') });
       box.appendChild(el('label', { 'for': uid + 't', text: X('msgl', 'Your message') })); box.appendChild(ta);
       var nm = el('input', { type: 'text', id: uid + 'n', 'class': 'saytext', maxlength: '60', autocomplete: 'off', placeholder: X('namep', 'Leave empty to stay anonymous') });
-      box.appendChild(el('label', { 'for': uid + 'n', text: X('namel', 'Your name (optional; shown with your message if it is approved)') })); box.appendChild(nm);
+      if (iv) box.appendChild(el('p', { 'class': 'saywho' }, ['You write as ', el('b', { text: iv.inv.pseudonym }), '. The author answers in the writing space (the Discussion of the chapter), not here.']));
+      else { box.appendChild(el('label', { 'for': uid + 'n', text: X('namel', 'Your name (optional; shown with your message if it is approved)') })); box.appendChild(nm); }
       var hp = el('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
       box.appendChild(el('div', { 'class': 'sayhp', 'aria-hidden': 'true' }, [hp]));
       var msg = el('p', { 'class': 'saymsg', role: 'status' }), go = el('button', { type: 'button', 'class': 'saygo', text: X('send', 'Send') });
@@ -63,7 +81,7 @@
         if (text.length < 2) { msg.textContent = X('few', 'Please write a few words.'); ta.focus(); return; }
         if (pn && pn.value.trim()) text = 'Paragraph ' + pn.value.trim() + ': ' + text;
         go.disabled = true;
-        fetch('/say', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project: o.project, part: o.part, kind: kind, text: text, name: nm.value.trim(), website: hp.value }) })
+        fetch('/say', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project: o.project, part: o.part, kind: kind, text: text, name: iv ? '' : nm.value.trim(), invite: iv ? iv.tok : undefined, website: hp.value }) })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return [r.status, j]; }); })
           .then(function (a) {
             if (a[0] === 200 && a[1].ok) {

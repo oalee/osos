@@ -25,7 +25,7 @@ async function ctx(b, url, w = 1440, h = 900) {
   const b = await chromium.launch();
   const A = await ctx(b, U.author), R = await ctx(b, U.reviewer);
   const a = A.p, r = R.p;
-  check('reviewer link opens the chapter, no file list needed', (await r.innerText('#title-name')).includes('wlf-paper-5'), await r.url());
+  check('reviewer link opens the chapter, no file list needed', (await r.innerText('#title-name')).includes('Propaganda Analysis'), await r.url());
   check('reviewer: no Save button, no view switch, no history', await r.evaluate(() => !document.querySelector('#btn-save') && getComputedStyle(document.querySelector('#view-switch')).display === 'none' && document.querySelector('#btn-history').hidden));
   await r.waitForTimeout(2000);
   // ---- presence

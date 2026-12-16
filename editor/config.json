@@ -47,5 +47,11 @@
   },
   "publish_roots": [
     "WLF paper"
-  ]
+  ],
+  "reviewer_hide": {
+    "WLF paper": [
+      "wlf-process-log.md",
+      "research/*"
+    ]
+  }
 }

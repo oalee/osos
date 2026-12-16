@@ -58,7 +58,8 @@ def page(reqs):
          "The data of this study stays with the author. A reviewer who wants to check a claim asks a question here (the form is in the "
          "writing space, \"Ask the data\"); the author runs it and answers with totals, never below 10 accounts. Each answer is "
          "published below, without the name of the person who asked.", "",
-         f"**So far:** {n.get('asked', 0)} waiting, {n.get('answered', 0)} answered, {n.get('declined', 0)} declined.", ""]
+         f"**So far:** {n.get('asked', 0)} waiting, {n.get('answered', 0)} answered, {n.get('declined', 0)} declined."
+         + (f" {len(shown)} of them {'is' if len(shown) == 1 else 'are'} shown below; the others will be shown once the author has read them and agrees." if len(shown) < n.get('answered', 0) + n.get('declined', 0) else ""), ""]
     if not shown:
         L += ["No question has been answered in public yet.", ""]
     for r in shown:

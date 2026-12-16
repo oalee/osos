@@ -48,18 +48,35 @@ def save(d):
     os.chmod(USERS, 0o600)
 
 
-def create_guest(role="reviewer", roots=None, start=None, real=None, token=None, bundle=False, expires=None, sandbox=False):
+def create_guest(role="reviewer", roots=None, start=None, real=None, token=None, bundle=False, expires=None, sandbox=False, question=None):
     """A guest: no real name needed. Her pseudonym is made per project by pseudonym.py when she first appears there.
     expires (epoch seconds): the guest and her sessions stop working then (sandbox guests, see sandbox.py)."""
-    return create(real or "Guest", role, roots=roots or [], start=start, guest=True, token=token, bundle=bundle, expires=expires, sandbox=sandbox)
+    return create(real or "Guest", role, roots=roots or [], start=start, guest=True, token=token, bundle=bundle, expires=expires, sandbox=sandbox, question=question)
+
+
+def is_real_author(u):
+    return u.get("role") == "author" and not u.get("guest") and not u.get("sandbox")
 
 
 def pseudonym_of(u, project):
-    """Pseudonym of a user in a project (one per person per project; see pseudonym.py)."""
+    """Pseudonym of a user in a project (one per person per project; see pseudonym.py). The author (not a guest) has ONE pen name,
+    the one of the site's data/profile.yml, in every blind project, so the editor and the site name the same person the same way."""
+    if is_real_author(u):
+        pen = pseudonym.author_pen()
+        if pen:
+            return pen
     return pseudonym.get(project, u["id"])
 
 
-def create(name, role, roots=None, start=None, guest=False, token=None, bundle=False, expires=None, sandbox=False):
+def pseudonym_peek(u, project):
+    if is_real_author(u):
+        pen = pseudonym.author_pen()
+        if pen:
+            return pen
+    return pseudonym.peek(project, u["id"])
+
+
+def create(name, role, roots=None, start=None, guest=False, token=None, bundle=False, expires=None, sandbox=False, question=None):
     """New invite. Returns (user id, token). The token is shown once by the caller and is not recoverable."""
     name = " ".join((name or "").replace("<", "").replace(">", "").split())[:60]
     if not name or role not in ROLES:
@@ -69,7 +86,7 @@ def create(name, role, roots=None, start=None, guest=False, token=None, bundle=F
         d = load()
         uid = "u" + secrets.token_hex(3)
         d["users"][uid] = {"id": uid, "name": name, "role": role, "guest": guest, "bundle": bundle, "roots": roots or (["*"] if role == "author" else []),
-                           "color": COLORS[len(d["users"]) % len(COLORS)], "start": start, "token_hash": h(token), "revoked": False, "expires": expires, "sandbox": sandbox,
+                           "color": COLORS[len(d["users"]) % len(COLORS)], "start": start, "token_hash": h(token), "revoked": False, "expires": expires, "sandbox": sandbox, "question": " ".join(str(question or "").split())[:200] or None,
                            "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "last_seen": None}
         save(d)
     return uid, token

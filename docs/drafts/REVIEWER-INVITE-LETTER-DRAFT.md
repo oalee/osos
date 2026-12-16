@@ -9,8 +9,8 @@ Notes for the author, to delete before sending:
 - "It grew out of a master's thesis from 2023" tells a reader who searches who you are. Keep it only for a reviewer who knows you.
 - The paper's text is already public on the site and in the repository. So the letter no longer says "before anyone else reads it".
 - The link must be made with `--start "WLF paper/wlf-paper-5-propaganda-analysis.md"`, or it does not open on Chapter 5.
-- Two sentences below are true only after tickets J1 and J2 (the "Ask the data" button shows on the first page; the answer can be
-  read in the same place) and one after J4 (she can delete her own comment). Until then use the wording in the brackets.
+- Tickets J1, J2 and J4 are built (the "Ask the data" button shows on the first page; the answer can be read in the same place;
+  she can withdraw her own comment until someone has answered it), so the sentences below are true once the live editor has been restarted.
 - Chapter 5 is about 37 printed pages. Two hours is for a reading with a few comments, not a full review.
 
 ---
@@ -33,8 +33,8 @@ software. A one-page guide comes with this letter.
 
 **Your name, and mine.** You appear under a made-up name: yours is [Quiet Heron]. I appear under one too: mine is [____], so you
 know which answers are from me. The other invited reviewers [there are ___ / there are none yet] see your comments under that name,
-with the time you wrote them. Please do not write my name, your name, or a city or university in a comment. [If you do by mistake,
-you can delete your comment. / If you do by mistake, tell me and I remove it; you cannot delete it yourself yet.] Nothing you write
+with the time you wrote them. Please do not write my name, your name, or a city or university in a comment. If you do by mistake,
+you can take your comment back with the "Withdraw" button, as long as nobody has answered it; after that, tell me and I remove it. Nothing you write
 is made public without your yes, and before anything is made public it is checked for names. If something is published, it carries
 the day, not the hour.
 
@@ -52,9 +52,8 @@ analysis or the writing that we agree on in writing, in the usual roles (CRediT)
 I do not want you to wonder about this later.
 
 **The data.** The data stays with me. What you can get: a table of totals for a question you ask. How: the "Ask the data" button
-at the top of the paper [until J1: it appears after you open a second chapter from the list on the left]. I run it myself and
-answer within [14] days, never with a number about fewer than 10 accounts. [You read the answer in the same place. / Until J2: I
-send you the answer myself.] The question and the answer are then published, without your name. What nobody gets: the posts, the
+at the top of the paper. I run it myself and answer within [14] days, never with a number about fewer than 10 accounts. You read
+the answer in the same place. The question and the answer are then published, without your name. What nobody gets: the posts, the
 account names, or which account is in which group. Lists of post IDs are not offered at present; whether they may be shared for a
 collection like this one is not settled. [If Appendix D stays: the paper quotes a few posts; please do not copy them anywhere.]
 

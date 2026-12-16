@@ -14,7 +14,7 @@
 Double-blind projects ("blind_roots" in editor/config.json): everybody, the author too, is shown under a pseudonym; only
 this local command line (and editor/users.local.json, mode 600) knows who is who. `list` prints the mapping for the author.
 
-`create` writes the link ONLY into editor/invites.local.txt (git-ignored, mode 600) and prints just the user id.
+`create` writes the link ONLY into editor/invites.local.txt (git-ignored, mode 600; OSOS_INVITES_FILE names another file, for tests) and prints just the user id.
 Tokens are stored hashed (editor/users.local.json); a lost link cannot be recovered: revoke and create a new one.
 Revoking ends that person's sessions at once.
 """
@@ -26,7 +26,14 @@ sys.path.insert(0, str(ROOT / "editor"))
 import auth, pseudonym  # noqa: E402
 
 BASE = os.environ.get("OSOS_EDIT_URL", "https://ososcience.duckdns.org/edit")
-OUT = ROOT / "editor" / "invites.local.txt"
+OUT = Path(os.environ.get("OSOS_INVITES_FILE") or ROOT / "editor" / "invites.local.txt")   # a test sets OSOS_INVITES_FILE so the real file is never touched
+
+
+def _shown(p):
+    try:
+        return str(p.relative_to(ROOT))
+    except ValueError:
+        return str(p)
 
 
 def main():
@@ -51,7 +58,7 @@ def main():
         with os.fdopen(fd, "a") as f:
             f.write(f"{uid}  {a.role:8}  {a.name}\n{BASE}/i/{token}\n\n")
         os.chmod(OUT, 0o600)
-        print(f"created {uid} ({a.role}, {a.name}); link written to {OUT.relative_to(ROOT)}")
+        print(f"created {uid} ({a.role}, {a.name}); link written to {_shown(OUT)}")
     elif a.cmd == "guest":
         roots = [x.strip() for x in a.roots.split(",")]
         uid, token = auth.create_guest(a.role, roots, a.start)
@@ -60,7 +67,7 @@ def main():
         with os.fdopen(fd, "a") as f:
             f.write(f"{uid}  {a.role:8}  guest {pseud}\n{BASE}/i/{token}\n\n")
         os.chmod(OUT, 0o600)
-        print(f"created guest {uid} ({a.role}, pseudonym {pseud}); link written to {OUT.relative_to(ROOT)}")
+        print(f"created guest {uid} ({a.role}, pseudonym {pseud}); link written to {_shown(OUT)}")
     elif a.cmd == "bundle":
         import hashlib, secrets as _s, fcntl
         sys.path.insert(0, str(ROOT / "tools"))
@@ -72,7 +79,7 @@ def main():
         if not author:
             sys.exit("no author profile yet: run tools/chipin.py profile-init")
         tok = _s.token_urlsafe(16)
-        uid, _ = auth.create_guest("reviewer", roots, a.start, token=tok, bundle=True)
+        uid, _ = auth.create_guest("reviewer", roots, a.start, token=tok, bundle=True, question=a.question)
         pseud = pseudonym.get(roots[0], uid)
         p = os.environ.get("OSOS_CHIPIN_INVITES") or chipin.DEFAULT
         os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -88,7 +95,7 @@ def main():
         with os.fdopen(fd, "a") as f:
             f.write(f"{uid}  reviewer  bundle {pseud}\n{BASE}/i/{tok}\n\n")
         os.chmod(OUT, 0o600)
-        print(f"created bundle {uid} (reviewer, pseudonym {pseud}); ONE link written to {OUT.relative_to(ROOT)}; ideas invite in {p}")
+        print(f"created bundle {uid} (reviewer, pseudonym {pseud}); ONE link written to {_shown(OUT)}; ideas invite in {p}")
     elif a.cmd == "reveal":
         import blind
         sys.path.insert(0, str(ROOT / "tools"))
@@ -100,8 +107,11 @@ def main():
         r = blind.reveal(a.project)
         print(f"revealed {a.project}: {len(r['map'])} names; logged")
     elif a.cmd == "list":
+        users = auth.load()["users"]
         for u in auth.listing():
-            print(f"{u['id']}  {u['role']:8}  {'REVOKED' if u['revoked'] else 'active':7}  {u['name']}  as {', '.join(f'{p}: {pseudonym.peek(p, u["id"])}' for p in pseudonym._load() if pseudonym.peek(p, u["id"])) or '-'}  roots={','.join(u['roots'])}  last_seen={u['last_seen'] or '-'}")
+            names = [(p, auth.pseudonym_peek(users[u["id"]], p)) for p in pseudonym._load()]
+            as_ = ", ".join(f"{p}: {n}" for p, n in names if n) or "-"
+            print(f"{u['id']}  {u['role']:8}  {'REVOKED' if u['revoked'] else 'active':7}  {u['name']}  as {as_}  roots={','.join(u['roots'])}  last_seen={u['last_seen'] or '-'}")
     else:
         u = auth.load()["users"].get(a.id)
         ok = auth.revoke(a.id)

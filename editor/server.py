@@ -157,7 +157,7 @@ TRY_FORM = ("<form class=\"note\" method=\"post\" action=\"%s/try\"><p><b>Just w
             "border:1px solid var(--ac);background:var(--ac);color:var(--bg);cursor:pointer\">Try it as a guest</button></p></form>")
 COMMITTER = {"GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor@osos.local"}
 TYPES = ("comment", "question", "error", "claim", "idea")   # G3: what a comment thread is; old threads have no type and read as comment
-CHANGES = ("edit", "suggest", "accept", "decline", "comment", "raise", "restore", "version", "publish", "discuss")
+CHANGES = ("edit", "suggest", "accept", "decline", "comment", "raise", "restore", "version", "publish", "discuss", "marks", "withdraw")
 HANDLE = re.compile(r"(?<![\w.])@[\w.]{2,}|(?:twitter|x)\.com/|t\.co/|https?://\S*(?:twitter|x)\.com", re.I)   # a handle or a link to a social account
 TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Made-by|Record|Outside-file|Published): .*$", re.M)
 
@@ -253,7 +253,10 @@ class Store:
         if not self.is_blind(label) or not text:
             return text
         for u in auth.load()["users"].values():
-            p = pseudonym.peek(label, u["id"])
+            p = auth.pseudonym_peek(u, label)
+            old = pseudonym.peek(label, u["id"])
+            if old and p and old != p:   # the author's earlier random name of this project: now the one pen name
+                text = re.sub(r"(?<![\w])" + re.escape(old) + r"(?![\w])", p, text)
             if p and u.get("name") and u["name"] not in (p, "Guest"):
                 text = re.sub(r"(?<![\w])" + re.escape(u["name"]) + r"(?![\w])", p, text)
                 text = text.replace(slugify(u["name"]) + "@editor.osos.local", slugify(p) + "@editor.osos.local")
@@ -263,7 +266,25 @@ class Store:
         if not self.is_blind(label):
             return name
         n = self.hide_names(label, name)
-        return n if n in set(pseudonym.mapping(label).values()) else "Earlier author"
+        return n if n in set(pseudonym.mapping(label).values()) | self.author_pens() else "Earlier author"
+
+    def author_pens(self):
+        pen = pseudonym.author_pen()
+        return {pen} if pen else set()
+
+    def author_uids(self):
+        return {k for k, u in auth.load()["users"].items() if auth.is_real_author(u)}
+
+    def alias(self, label, name):
+        """A name stored in an old thread: the author's earlier random name of a blind project shows as the one pen name."""
+        if not name or not self.is_blind(label):
+            return name
+        for k, u in auth.load()["users"].items():
+            if auth.is_real_author(u):
+                p, old = auth.pseudonym_peek(u, label), pseudonym.peek(label, k)
+                if old and p and name == old:
+                    return p
+        return name
 
     def reveal_note(self, label):
         r = self.revealed().get(label)
@@ -405,18 +426,53 @@ class Store:
             out[k.strip()] = v
         return out
 
+    @staticmethod
+    def _section(text, name):
+        m = re.search(r"^## " + re.escape(name) + r"[^\n]*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+        return m.group(1).strip() if m else ""
+
+    def _asks_read(self):
+        try:
+            return json.loads((self.review_dir / "asks_read.json").read_text())
+        except Exception:
+            return {}
+
+    def ask_read(self, fid, user, rid):
+        """She has opened the answer of this request: the since-line stops counting it."""
+        label, rl, d = self._ask_root(fid, user)
+        f = d / (str(rid) + ".md")
+        if not re.fullmatch(r"D-[0-9a-f-]+", str(rid)) or not f.is_file():
+            raise Api(404, "No such request")
+        fm = self._front(f.read_text("utf-8", "replace"))
+        if fm.get("uid") != user["id"]:
+            raise Api(403, "This is not your request")
+        with self.lock:
+            r = self._asks_read()
+            r.setdefault(user["id"], {})[rid] = fm.get("status", "asked")
+            (self.review_dir / "asks_read.json").write_text(json.dumps(r))
+        return {"ok": True}
+
     def asks(self, fid, user):
         label, rl, d = self._ask_root(fid, user)
         mine, tot = [], {"asked": 0, "answered": 0, "declined": 0}
+        read = self._asks_read().get(user["id"], {})
         for f in sorted(d.glob("D-*.md")) if d.is_dir() else []:
-            fm = self._front(f.read_text("utf-8", "replace"))
+            text = f.read_text("utf-8", "replace")
+            fm = self._front(text)
             st = fm.get("status", "asked")
             if st == "asked":
                 tot["asked"] += 1
             elif st in tot:
                 tot[st] += 1
             if fm.get("uid") == user["id"]:
-                mine.append({"id": fm.get("id"), "status": st, "claim": fm.get("claim"), "asked": fm.get("asked"), "reason": fm.get("reason", "")})
+                ans = self._section(text, "Answer")
+                if ans.startswith("(The author writes"):
+                    ans = ""
+                done = st in ("answered", "declined")
+                mine.append({"id": fm.get("id"), "status": st, "claim": fm.get("claim"), "asked": fm.get("asked"), "reason": fm.get("reason", ""),
+                             "table": self._section(text, "The table asked for")[:1500], "answer": ans[:6000] if st == "answered" else "",
+                             "answered": fm.get("answered") or "", "public": str(fm.get("publish")).lower() == "yes" and done,
+                             "new": done and read.get(fm.get("id")) != st})
         return {"enabled": True, "mine": mine, "totals": tot, "days": 14}
 
     def ask(self, fid, user, d):
@@ -463,7 +519,7 @@ class Store:
         root = self.roots.get(label)
         if not root or not rel or not rel.endswith(".md"):
             raise Api(404, "Unknown file")
-        if user is not None and not self.can_open(user, label):
+        if user is not None and (not self.can_open(user, label) or self.hidden_for(user, label, rel)):
             raise Api(403, "This document is not part of your invitation")
         p = (root / rel).resolve()
         if root not in p.parents or any(part.startswith(".") for part in Path(rel).parts):
@@ -475,6 +531,37 @@ class Store:
     @staticmethod
     def can_open(user, label):
         return "*" in user["roots"] or label in user["roots"]
+
+    def hidden_for(self, user, label, rel):
+        """J3: files a reviewer is not invited to read, by config: "reviewer_files" {root label: [globs]} lists the ONLY files she may open,
+        "reviewer_hide" {root label: [globs]} lists the ones she may not. Globs match the path inside the root. Refused on the server (403), not only left out of the list."""
+        if user.get("role") != "reviewer":
+            return False
+        import fnmatch
+        allow = (self.cfg.get("reviewer_files") or {}).get(label)
+        if allow is not None and not any(fnmatch.fnmatch(rel, g) for g in allow):
+            return True
+        return any(fnmatch.fnmatch(rel, g) for g in (self.cfg.get("reviewer_hide") or {}).get(label) or [])
+
+    def file_title(self, p):
+        """What people call a document: its first heading ("Chapter 5: Propaganda Analysis: Case Study" -> "5. Propaganda Analysis"), else its title: line, else the file name."""
+        try:
+            head = p.read_text("utf-8", "replace")[:6000]
+            fm = re.match(r"---\n(.*?)\n---\n", head, re.S)
+            body = head[fm.end():] if fm else head
+            for line in body.splitlines():
+                if line.startswith("# "):
+                    t = re.sub(r"\{#[^}]*\}|[*_`]", "", line[2:]).strip()
+                    m = re.match(r"Chapter (\d+):\s*([^:]+)", t)
+                    t = f"{m.group(1)}. {m.group(2).strip()}" if m else t
+                    if t:
+                        return t[:70]
+            m = fm and re.search(r"^title:\s*[\"']?(.+?)[\"']?\s*$", fm.group(1), re.M)
+            if m:
+                return re.sub(r"\s+", " ", m.group(1))[:70]
+        except Exception:
+            pass
+        return p.stem
 
     def list(self, user):
         out = []
@@ -488,16 +575,16 @@ class Store:
                 rels = sorted(str(p.relative_to(root)) for p in root.rglob("*.md")
                               if not any(x in ("_build", "node_modules") or x.startswith(".") for x in p.relative_to(root).parts))
             for rel in rels:
-                if (root / rel).is_file() and not any(x.startswith(".") for x in Path(rel).parts):
-                    out.append({"id": f"{label}/{rel}", "root": label, "path": rel})
+                if (root / rel).is_file() and not any(x.startswith(".") for x in Path(rel).parts) and not self.hidden_for(user, label, rel):
+                    out.append({"id": f"{label}/{rel}", "root": label, "path": rel, "title": self.file_title(root / rel)})
         return out
 
     @staticmethod
     def parse_log(s):
         out = []
         for line in s.strip().splitlines():
-            h, an, ad, sub, ch = (line.split("\x1f") + ["", "", "", "", ""])[:5]
-            out.append({"hash": h, "short": h[:7], "author": an, "date": ad, "subject": sub, "change": ch.strip()})
+            h, an, ad, sub, ch, tr = (line.split("\x1f") + ["", "", "", "", "", ""])[:6]
+            out.append({"hash": h, "short": h[:7], "author": an, "date": ad, "subject": sub, "change": ch.strip(), "thread": tr.strip().split(",")[0].strip()})
         return out
 
     def last_commit(self, label, p, anywhere=False):
@@ -727,7 +814,7 @@ class Store:
             if e["suggestions"]: parts.append(f"{e['suggestions']} suggestion" + ("s" if e["suggestions"] != 1 else ""))
             if e["replies"]: parts.append(f"{e['replies']} repl" + ("ies" if e["replies"] != 1 else "y"))
             if e.get("decided"): parts.append(f"{e['decided']} suggestion decision" + ("s" if e["decided"] != 1 else ""))
-        change = "version" if named else main.get("change") or ("suggest" if main["suggestions"] and not main["comments"] else "comment" if main["comments"] or main["replies"] else "edit")
+        change = "version" if named else main.get("change") or ("suggest" if main["suggestions"] and not main["comments"] else "comment" if main["comments"] or main["replies"] else self.marks_or_edit(v))
         if named:
             msg = "Version: " + named.strip()[:200]
             extra = ["File: " + v[2]]   # the File line lets History list a version saved when nothing had changed (an empty commit touches no file)
@@ -754,6 +841,15 @@ class Store:
             return None
         return self.hide_commit(label, self.last_commit(label, p, anywhere=bool(named)))
 
+    def marks_or_edit(self, v):
+        """"edit" when the words changed; "marks" when only comment or suggestion marks came or went (a reviewer taking back her own words)."""
+        old = git(v[0], *v[1], "show", f"HEAD:{v[2]}", check=False)
+        try:
+            new = (v[0] / v[2]).read_text("utf-8")
+        except OSError:
+            return "edit"
+        return "marks" if old.returncode == 0 and review.strip(old.stdout) == review.strip(new) else "edit"
+
     def ticker(self):
         while True:
             time.sleep(10)
@@ -769,11 +865,11 @@ class Store:
     def history(self, fid, user=None):
         label, root, p = self.resolve(fid, user)
         v = self.vcs(label, p)
-        r = git(v[0], *v[1], "log", "-n", "300", "--follow", "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)", "--", v[2], check=False)
+        r = git(v[0], *v[1], "log", "-n", "300", "--follow", "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1f%(trailers:key=Thread,valueonly,separator=%x2c)", "--", v[2], check=False)
         cs = self.parse_log(r.stdout)
         # a named version saved when nothing had changed is an empty commit: it is in no file's log, but carries "File: <path>"
         seen = {c["hash"] for c in cs}
-        r2 = git(v[0], *v[1], "log", "-n", "300", "--fixed-strings", "--grep", "File: " + v[2], "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1e", check=False)
+        r2 = git(v[0], *v[1], "log", "-n", "300", "--fixed-strings", "--grep", "File: " + v[2], "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1f%(trailers:key=Thread,valueonly,separator=%x2c)%x1e", check=False)
         for rec in r2.stdout.split("\x1e"):
             rec = rec.strip("\n")
             if rec:
@@ -784,8 +880,13 @@ class Store:
             try: return datetime.datetime.fromisoformat(c["date"]).timestamp()
             except Exception: return 0
         cs.sort(key=when, reverse=True)
+        pens = self.author_pens()
+        th = self.threads.load(fid) if any(c["change"] == "raise" and c["thread"] for c in cs) else {}
         for c in cs:
+            t = th.get(c["thread"]) if c["change"] == "raise" else None
+            c["raised"] = (t.get("type") if t else None) or None
             c["author"] = self.hide_author(label, c["author"]); c["subject"] = self.hide_names(label, c["subject"])
+            c["role"] = "author" if c["author"] in pens else None
         return {"commits": cs, "note": self.reveal_note(label)}
 
     def diff(self, fid, rev, user=None):
@@ -931,37 +1032,58 @@ class Store:
             return info
 
     # ---- G8: who wrote this, paragraph by paragraph (git blame of the last saved text, names as History shows them) -----------------
+    @staticmethod
+    def blame_lines(text):
+        """The lines a reader of the paper sees, for authorship: no front matter, no comment or suggestion marks (a suggestion not accepted counts as
+        not there), no MyST label lines and no directive fences. A save that changes none of these lines is not a text change."""
+        t = re.sub(r"\A---\n.*?\n---\n", "", text, count=1, flags=re.S)
+        t = review.strip(t)
+        return [l for l in t.split("\n") if not re.match(r"^\s*\([\w:.\-]+\)=\s*$", l) and not re.match(r"^\s*:{3,}(\{[^}]*\}.*)?\s*$", l)]
+
     def blame(self, fid, user=None):
+        """G8, J5: who wrote this, paragraph by paragraph. Credited only for changes of the words: a save that only added or took back a comment or a suggestion
+        changes no line (see blame_lines) and so credits nobody."""
         label, root, p = self.resolve(fid, user)
         v = self.vcs(label, p)
-        r = git(v[0], *v[1], "blame", "--line-porcelain", "HEAD", "--", v[2], check=False)
-        if r.returncode != 0:
+        r = git(v[0], *v[1], "log", "--first-parent", "--follow", "--reverse", "-n", "400", "--format=%H%x1f%an%x1f%at%x1f%s", "--", v[2], check=False)
+        commits = [x.split("\x1f") for x in r.stdout.splitlines() if x.strip()]
+        if r.returncode != 0 or not commits:
             return {"paragraphs": [], "note": "Nothing is saved for this file yet."}
-        lines, cur, meta = [], None, {}
-        for ln in r.stdout.split("\n"):
-            m = re.match(r"^([0-9a-f]{40}) \d+ \d+", ln)
-            if m: cur = m.group(1); meta.setdefault(cur, {})
-            elif ln.startswith("author ") and cur: meta[cur]["author"] = ln[7:]
-            elif ln.startswith("author-time ") and cur: meta[cur]["time"] = int(ln[12:])
-            elif ln.startswith("summary ") and cur: meta[cur]["summary"] = ln[8:]
-            elif ln.startswith("\t"): lines.append((cur, ln[1:]))
+        meta, prev, attr = {}, None, []
+        for h, an, at, sub in commits:
+            x = git(v[0], *v[1], "show", f"{h}:{v[2]}", check=False)
+            if x.returncode != 0:
+                continue
+            cur = self.blame_lines(x.stdout)
+            if prev is None:
+                attr = [h] * len(cur); meta[h] = {"author": an, "time": int(at), "summary": sub}
+            elif cur != prev:
+                new = []
+                for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, prev, cur, autojunk=False).get_opcodes():
+                    new += attr[i1:i2] if op == "equal" else [h] * (j2 - j1)
+                attr = new; meta[h] = {"author": an, "time": int(at), "summary": sub}
+            prev = cur
         paras, buf = [], []
-        for c, t in lines + [(None, "")]:
+        for c, t in list(zip(attr, prev or [])) + [(None, "")]:
             if t.strip():
                 buf.append((c, t)); continue
             if buf:
                 paras.append(buf); buf = []
         out = []
+        pens = self.author_pens()
         for n, b in enumerate(paras, 1):
-            txt = " ".join(review.strip(" ".join(t for _, t in b)).split())
+            txt = " ".join(" ".join(t for _, t in b).split())
             if not txt:
                 continue
             c = max((c for c, _ in b), key=lambda x: meta[x].get("time", 0))
             m = meta[c]
             subj = self.hide_names(label, m.get("summary", ""))
-            out.append({"n": n, "text": txt[:110], "plain": self.plain(" ".join(t for _, t in b)), "heading": bool(re.match(r"\s*#{1,6}\s", b[0][1])), "author": self.hide_author(label, m.get("author", "")), "date": datetime.datetime.fromtimestamp(m.get("time", 0), datetime.timezone.utc).date().isoformat(),
+            author = self.hide_author(label, m.get("author", ""))
+            out.append({"n": n, "text": txt[:110], "plain": self.plain(" ".join(t for _, t in b)), "heading": bool(re.match(r"\s*#{1,6}\s", b[0][1])), "author": author,
+                        "role": "author" if author in pens else None, "date": datetime.datetime.fromtimestamp(m.get("time", 0), datetime.timezone.utc).date().isoformat(),
                         "hash": c, "short": c[:7], "how": subj})
-        return {"paragraphs": out, "note": "As of the last save. What you typed after it is not shown yet."}
+        out = [o for o in out if o["plain"]]
+        return {"paragraphs": out, "note": "As of the last save. Only changes of the words count: a comment or a suggestion that was not accepted credits nobody."}
 
     # ---- G9: the author publishes what a reviewer raised: the dry run first, then the command that does it ----------------------
     def promote(self, fid, user, tid, title, addresses, write):
@@ -1006,8 +1128,17 @@ class Store:
         th = self.threads.load(fid)
         present = review.mark_ids(text) if text is not None else {}
         out = []
+        label = fid.partition("/")[0]
+        authors = self.author_uids()
         for t in th.values():
             t = dict(t)
+            if t.get("status") == "withdrawn":   # J4: only the stub is shown to anyone; the words are gone
+                t["messages"] = []
+            t["author"] = self.alias(label, t.get("author"))
+            t["author_role"] = "author" if t.get("uid") in authors else None
+            if t.get("closed_by"):
+                t["closed_by"] = self.alias(label, t["closed_by"])
+            t["messages"] = [dict(m, who=self.alias(label, m.get("who")), role="author" if m.get("uid") in authors else None) for m in t.get("messages") or []]
             t["type"] = t.get("type") or ("suggestion" if t["kind"] == "suggestion" else "comment")
             t["anchored"] = t["id"] in present
             t["state"] = self.thread_state(t)
@@ -1114,6 +1245,20 @@ class Store:
                 change_of[0] = "accept" if st == "accepted" else "decline"
                 if st == "rejected" and text:
                     t["reason"] = text[:300]
+            elif act == "withdraw":
+                if t.get("kind") == "discussion":
+                    raise Api(400, "A discussion message cannot be withdrawn")
+                if t.get("uid") != user["id"]:
+                    raise Api(403, "You can take back only what you wrote yourself")
+                if t.get("status") not in ("open", "withdrawn"):
+                    raise Api(409, "This has been decided already")
+                if any(m.get("uid") != user["id"] for m in t.get("messages") or []):
+                    raise Api(409, "Somebody has answered already. Write to the author if you want it removed.")
+                for k in ("quote", "old", "new", "before", "after", "extra", "reason"):
+                    if k in t: t[k] = ""
+                t["messages"] = []; t["status"] = "withdrawn"; t["withdrawn"] = me["t"]
+                t.pop("closed", None); t.pop("closed_by", None)
+                change_of[0] = "withdraw"
             elif act == "delete_message":
                 i = int(d.get("index", -1))
                 if i < 1 or i >= len(t["messages"]) or t["messages"][i]["uid"] != user["id"]:
@@ -1154,6 +1299,8 @@ class Store:
 
     # ---- presence, since, poll ---------------------------------------------------------------------------------
     def report(self, user, fid, para, section):
+        if fid:
+            self.resolve(fid, user)
         k = (user["id"], fid)
         if time.time() - self.seen_t.get(k, 0) > 20 and fid:
             self.seen_t[k] = time.time()
@@ -1169,7 +1316,8 @@ class Store:
             for k in [k for k, v in self.presence.items() if now - v["t"] > 30]:
                 del self.presence[k]
             return [dict(v, age=int(now - v["t"])) for v in self.presence.values()
-                    if v.get("file") and self.can_open(user, v["file"].partition("/")[0])]
+                    if v.get("file") and self.can_open(user, v["file"].partition("/")[0])
+                    and not self.hidden_for(user, v["file"].partition("/")[0], v["file"].partition("/")[2])]
 
     def poll(self, user, fid):
         label, root, p = self.resolve(fid, user)
@@ -1195,12 +1343,19 @@ class Store:
 
     def since(self, user, fid):
         last = self.seen_load().get(user["id"], {}).get(fid)
+        try:
+            data_new = sum(1 for m in self.asks(fid, user)["mine"] if m["new"])
+        except Api:
+            data_new = 0
         if not last:
-            return None
+            return {"since": None, "counts": {"comments": 0, "suggestions": 0, "replies": 0, "resolved": 0}, "ids": [], "who": [], "mine": {"answered": 0, "accepted": 0, "declined": 0},
+                    "mine_ids": [], "data": data_new} if data_new else None
         n = {"comments": 0, "suggestions": 0, "replies": 0, "resolved": 0}
         ids, who = [], set()
         for t in self.threads.load(fid).values():
             hit = False
+            if t.get("status") == "withdrawn":
+                continue
             if t["created"] > last and t["uid"] != user["id"] and t["kind"] != "discussion":
                 n["comments" if t["kind"] == "comment" else "suggestions"] += 1; hit = True; who.add(t["author"])
             for m in t["messages"][1 if t["kind"] == "comment" else 0:]:
@@ -1221,9 +1376,9 @@ class Store:
                 hit = "answered"
             if hit:
                 mine[hit] += 1; mids.append(t["id"])
-        if not ids and not mids:
+        if not ids and not mids and not data_new:
             return {"since": last, "none": True}
-        return {"since": last, "counts": n, "ids": ids, "who": sorted(who), "mine": mine, "mine_ids": mids}
+        return {"since": last, "counts": n, "ids": ids, "who": sorted(who), "mine": mine, "mine_ids": mids, "data": data_new}
 
 
 def suggestions_in(text):
@@ -1353,7 +1508,7 @@ def make_handler(store, port, public_host):
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
                                                                                                                   "publish": [l for l in store.publish_roots if l in store.roots and store.can_open(usr, l)] if usr["role"] == "author" and not usr.get("guest") else [],
-                                                                                                                  "promote": usr["role"] == "author"})
+                                                                                                                  "promote": usr["role"] == "author", "question": usr.get("question")})
                 if u.path == "/api/collab/auth":
                     label, root, p = store.resolve(q.get("id"), usr)
                     if usr["role"] != "author":
@@ -1486,6 +1641,8 @@ def make_handler(store, port, public_host):
                                                      d.get("message"), bool(d.get("force")), bool(d.get("named"))))
                 if path == "/api/ask":
                     return self.send(200, store.ask(d.get("id"), usr, d))
+                if path == "/api/askread":
+                    return self.send(200, store.ask_read(d.get("id"), usr, d.get("rid")))
                 if path == "/api/thread":
                     return self.send(200, store.thread_action(d.get("id"), usr, d))
                 if path == "/api/publish":
