@@ -20,12 +20,14 @@ msgstr ""
 msgid "What is science?"
 msgstr "علم چیست؟"
 
+# AI draft: model=claude-opus-5-5, prompt=tools/translate.py v1, date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
 "Where the ideas come from, step 1 of 4 · [OSOS on one page](/en/#schools)"
-msgstr ""
+msgstr "ایده‌ها از کجا می‌آیند، گام ۱ از ۴ · [OSOS در یک صفحه](/en/#schools)"
 
+# AI draft: model=claude-opus-5-5, prompt=tools/translate.py v1, date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 #, no-wrap
@@ -33,6 +35,7 @@ msgid ""
 "**How do we come to know things? One true story: a doctor found out why "
 "mothers were dying, and almost nobody believed him.**\n"
 msgstr ""
+"**ما چگونه چیزها را می‌فهمیم؟ یک داستان واقعی: پزشکی فهمید چرا مادران می‌مردند، و تقریباً هیچ‌کس حرفش را باور نکرد.**\n"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -42,6 +45,7 @@ msgstr ""
 msgid "A claim needs evidence"
 msgstr "ادعا به شواهد نیاز دارد"
 
+# AI draft: model=claude-opus-5-5, prompt=tools/translate.py v1, date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -49,7 +53,7 @@ msgid ""
 "one run by doctors and medical students, one by midwives. In both, mothers "
 "die of a fever after the birth. But in the doctors' clinic about three times"
 " as many die. The women of Vienna know it and fear that clinic."
-msgstr ""
+msgstr "وین، ۱۸۴۷. بیمارستان عمومی دو بخش زایمان دارد: یکی را پزشکان و دانشجویان پزشکی اداره می‌کنند و دیگری را ماماها. در هر دو، مادران پس از زایمان از تب می‌میرند. اما در بخش پزشکان حدود سه برابر بیشتر می‌میرند. زنان وین این را می‌دانند و از آن بخش می‌ترسند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -66,13 +70,14 @@ msgstr ""
 "فرض کنید همسایه‌تان می‌گوید: «ریحان اگر صبح آبیاری شود بهتر رشد می‌کند.» این"
 " یک **ادعا** است: گزاره‌ای که می‌تواند درست یا نادرست باشد."
 
+# AI draft: model=claude-opus-5-5, prompt=tools/translate.py v1, date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
 "A young doctor, Ignaz Semmelweis, asks for **evidence**: something you can "
 "look at to check a claim. Both clinics have the same air. So bad air cannot "
 "explain the difference."
-msgstr ""
+msgstr "پزشکی جوان به نام ایگناتس زملوایس **شواهد** می‌خواهد: چیزی که بتوان دید و با آن یک ادعا را سنجید. هوای هر دو بخش یکی است. پس هوای بد نمی‌تواند این تفاوت را توضیح دهد."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -97,6 +102,7 @@ msgstr ""
 msgid "Doubt is useful"
 msgstr "تردید مفید است"
 
+# AI draft: model=claude-opus-5-5, prompt=tools/translate.py v1, date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -106,15 +112,16 @@ msgid ""
 "mothers. The doctors examine dead bodies and then women in labour. The "
 "midwives do not. His new claim: something from the dead travels on the "
 "doctors' hands."
-msgstr ""
+msgstr "شک یعنی پرسیدن اینکه «چه چیز دیگری می‌تواند این را توضیح دهد؟» زملوایس تفاوت‌های دو بخش را یکی‌یکی بررسی می‌کند. در مارس ۱۸۴۷ استادی هنگام کالبدشکافی یک جسد زخمی می‌شود. او با همان نشانه‌های مادران می‌میرد. پزشکان جسد را معاینه می‌کنند و سپس زنان در حال زایمان را. ماماها این کار را نمی‌کنند. ادعای تازهٔ او: چیزی از جسد روی دست پزشکان منتقل می‌شود."
 
+# AI draft: model=claude-opus-5-5, prompt=tools/translate.py v1, date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
 "He tests it. From May 1847, everyone in the doctors' clinic washes their "
 "hands in a chlorine solution. Before, about 11 of every 100 women there died"
 " of the fever. After, 2 of every 100."
-msgstr ""
+msgstr "او آن را می‌آزماید. از مه ۱۸۴۷ همه در بخش پزشکان دست‌هایشان را در محلول کلر می‌شویند. پیش از آن، از هر ۱۰۰ زن در آنجا حدود ۱۱ نفر از تب می‌مردند. پس از آن، ۲ نفر از هر ۱۰۰."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -124,6 +131,7 @@ msgstr ""
 msgid "Others check your work"
 msgstr "دیگران کار شما را وارسی می‌کنند"
 
+# AI draft: model=claude-opus-5-5, prompt=tools/translate.py v1, date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -131,8 +139,9 @@ msgid ""
 "doctors \"refused to believe that they were causing patients to die\". In "
 "1849 the professor dismissed Semmelweis. Rank is not evidence, but for years"
 " rank won."
-msgstr ""
+msgstr "یک نتیجه وقتی محکم می‌شود که دیگران آن را بسنجند و همان را بیابند. اما بسیاری از پزشکان «حاضر نبودند باور کنند که خودشان باعث مرگ بیماران‌اند». در ۱۸۴۹ استاد، زملوایس را برکنار کرد. مقام، شاهد نیست؛ اما سال‌ها مقام پیروز شد."
 
+# AI draft: model=claude-opus-5-5, prompt=tools/translate.py v1, date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -140,7 +149,7 @@ msgid ""
 "nobody had yet found the germs. He published his own account only in 1861, "
 "and answered critics in harsh, offensive words. His findings were accepted "
 "only after his death in 1865."
-msgstr ""
+msgstr "زملوایس هم سنجیدن را دشوار کرد. او نمی‌توانست بگوید چرا شستن اثر دارد: هنوز کسی میکروب‌ها را کشف نکرده بود. گزارش خودش را تنها در ۱۸۶۱ منتشر کرد و به منتقدان با کلماتی تند و توهین‌آمیز پاسخ داد. یافته‌هایش تنها پس از مرگش در ۱۸۶۵ پذیرفته شد."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -189,6 +198,7 @@ msgstr ""
 "پاسخی را می‌دهد که شواهد امروز از آن پشتیبانی می‌کنند، و وقتی شواهد عوض شوند"
 " تغییر می‌کند."
 
+# AI draft: model=claude-opus-5-5, prompt=tools/translate.py v1, date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -197,7 +207,7 @@ msgid ""
 "was the cause. Specialists did not believe them. In 1984 Marshall drank the "
 "bacteria, and his stomach became infected. Ulcers are now treated with "
 "antibiotics. In 2005 they received the Nobel Prize."
-msgstr ""
+msgstr "این کار می‌تواند سریع‌تر هم باشد. در اوایل دههٔ ۱۹۸۰ پزشکان توافق داشتند که زخم معده از اسید و استرس است. رابین وارن و بری مارشال ادعا کردند که یک باکتری عامل آن است. متخصصان باورشان نکردند. در ۱۹۸۴ مارشال باکتری‌ها را نوشید و معده‌اش عفونی شد. امروز زخم معده با آنتی‌بیوتیک درمان می‌شود. در ۲۰۰۵ آن دو جایزهٔ نوبل گرفتند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -207,12 +217,13 @@ msgstr ""
 msgid "What this means for you"
 msgstr "این برای شما چه معنایی دارد"
 
+# AI draft: model=claude-opus-5-5, prompt=tools/translate.py v1, date=2026-12-16
 #. type: Bullet: '- '
 #: what-is-science.md
 msgid ""
 "You can ask anyone, \"How do you know?\" A title, a white coat or a million "
 "followers is not evidence."
-msgstr ""
+msgstr "می‌توانید از هر کسی بپرسید: «از کجا می‌دانی؟» عنوان، روپوش سفید یا یک میلیون دنبال‌کننده، شاهد نیست."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -250,12 +261,14 @@ msgstr ""
 "تمام‌شده را می‌بینید، نه تردیدها، نه خطاهای پیداشده و نه اصلاح‌ها را. صفحه‌ی"
 " بعد نشان می‌دهد علم باز چگونه می‌کوشد این را حل کند."
 
+# AI draft: model=claude-opus-5-5, prompt=tools/translate.py v1, date=2026-12-16
 #. type: Title ##
 #: what-is-science.md
 #, no-wrap
 msgid "Sources"
-msgstr ""
+msgstr "منابع"
 
+# AI draft: model=claude-opus-5-5, prompt=tools/translate.py v1, date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -265,7 +278,7 @@ msgid ""
 "2022](https://doi.org/10.1007/s10654-022-00871-8). Ulcers: [Lasker "
 "Foundation](https://laskerfoundation.org/gut-feeling/), [Nobel Prize "
 "2005](https://www.nobelprize.org/prizes/medicine/2005/press-release/)."
-msgstr ""
+msgstr "زملوایس: [Science History Institute](https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/)، [استانگ و دیگران ۲۰۲۲](https://doi.org/10.1007/s10654-022-00871-8). زخم معده: [بنیاد لسکر](https://laskerfoundation.org/gut-feeling/)، [جایزهٔ نوبل ۲۰۰۵](https://www.nobelprize.org/prizes/medicine/2005/press-release/)."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
