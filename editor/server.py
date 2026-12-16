@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import auth, review, pseudonym
+import auth, review, pseudonym, sandbox
 
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
@@ -134,6 +134,7 @@ a{color:var(--ac)}.note{border-left:3px solid var(--ln);padding-left:1em;margin-
 <a href="/en/projects/wlf-propaganda/">&lsaquo; Project home</a>
 <a id="read" href="/en/case/wlf-propaganda/">Read the paper</a>
 </div>
+<!--TRY-->
 <p class="note"><b>Have a personal link?</b> Open it once in this browser; you stay signed in, and this address then opens the editor.</p>
 <p class="note"><b>How to ask for access.</b> A message box on the project page opens soon; until then, ask the person who told you about the paper.</p>
 </main>
@@ -146,6 +147,9 @@ var b=document.getElementById("back"),a=document.createElement("a");a.href="/en/
 b.appendChild(a);b.appendChild(document.createTextNode(" \u00b7 read it on the site."));b.style.display="block";}).catch(function(){});
 }catch(e){}})();
 </script></body></html>"""
+TRY_FORM = ("<form class=\"note\" method=\"post\" action=\"%s/try\"><p><b>Just want to try it?</b> Try the editor in a practice document; what you write is "
+            "deleted within a day and never published.</p><p><button type=\"submit\" style=\"font:inherit;font-weight:650;padding:.6em 1.1em;border-radius:999px;"
+            "border:1px solid var(--ac);background:var(--ac);color:var(--bg);cursor:pointer\">Try it as a guest</button></p></form>")
 HOOK_RE = r"\{>>[cs][a-z0-9]{4,8}<<\}"
 
 
@@ -180,6 +184,13 @@ class Store:
         self.seen_file = self.review_dir / "seen.json"
         self.seen_t = {}
         self.lock = SAVE_LOCK
+        self.sandbox = sandbox.cfg_of(cfg)   # "Try it as a guest": one practice root, outside every repository of the papers (sandbox.py)
+        if self.sandbox:
+            sl = self.sandbox["root"]
+            if sl not in self.roots or sl in self.private or sl in self.blind:
+                sys.exit("sandbox root must be a root that is neither private nor blind")
+            if not (self.roots[sl] / sandbox.START).exists():
+                sandbox.seed(self.roots[sl])
         for label in self.private:
             if label in self.roots:
                 self.shadow(label)
@@ -1038,7 +1049,8 @@ def make_handler(store, port, public_host):
                         return self.send(401, {"error": "Not signed in"})
                     # A real page for strangers, with status 200 (the site's link check treats any other status on a linked address as
                     # broken). It is not a lie: the address does answer with a page; the editor itself and every /api/ call stay 401.
-                    return self.send(200, REFUSED.encode(), "text/html; charset=utf-8")
+                    page = REFUSED.replace("<!--TRY-->", TRY_FORM % self.prefix() if store.sandbox else "")
+                    return self.send(200, page.encode(), "text/html; charset=utf-8")
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
                 if u.path == "/api/me":
                     return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
@@ -1096,6 +1108,29 @@ def make_handler(store, port, public_host):
             except Exception as e:  # keep the service alive
                 self.send(500, {"error": f"{type(e).__name__}: {e}"})
 
+        def try_guest(self):
+            """The button on the entry page: a sandbox guest, signed in at once, opened on the practice document. Nothing about the
+            visitor is stored: the limit is one counter for everybody, not per address."""
+            sc = store.sandbox
+            if not sc:
+                raise Api(404, "Unknown call")
+            origin = self.headers.get("Origin")
+            if origin and origin != "null" and urlparse(origin).netloc != self.headers.get("Host", ""):
+                raise Api(403, "Bad origin")
+            if int(self.headers.get("Content-Length", "0")) > 2000:
+                raise Api(413, "Too large")
+            if not limits.ok(("try",), sc["per_minute"]):
+                return self.notice("Many people are trying the editor right now. Wait a minute and try again.", 429)
+            try:
+                uid, token, name = sandbox.create(sc)
+            except ValueError:
+                return self.notice("The practice space is full for now. Try again later today.", 503)
+            usr, cookie = auth.redeem(token)
+            pre = self.prefix()
+            secure = "; Secure" if (self.headers.get("X-Forwarded-Proto") == "https" or pre) else ""
+            ck = f"osos_ed={cookie}; Path={pre or ''}/; HttpOnly; SameSite=Lax; Max-Age={int(sc['hours'] * 3600)}{secure}"
+            return self.send(303, b"", "text/plain", [("Set-Cookie", ck), ("Location", (pre or "") + "/#" + sc["root"].replace(" ", "%20") + "/" + sandbox.START)])
+
         def do_POST(self):
             try:
                 self.guard()
@@ -1104,6 +1139,8 @@ def make_handler(store, port, public_host):
                     self.internal()
                     d = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", "0")), MAX_BYTES * 2)) or b"{}")
                     return self.send(200, store.collab_write(d.get("id"), d.get("text", ""), d.get("base_version"), d.get("base_text"), d.get("uids") or []))
+                if path == "/try":
+                    return self.try_guest()
                 usr = self.user()
                 if not usr:
                     raise Api(401, "Not signed in")

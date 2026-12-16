@@ -139,3 +139,24 @@ Limits: the token is also kept in the browser's localStorage (so the links work 
 has no Ideas link. The reply box works only if the `say` service runs and the site's invites file is the one `chipin.py` writes
 (default is the preview scratch folder: set OSOS_CHIPIN_INVITES to the live one). The Explorer's greeting for persona academic
 was not looked at (the explorer folder is not mine). Not tested against the real site: the Ideas and Data pages themselves.
+
+## Guest sandbox: "Try it as a guest" (author, 2026-12-16: "allow guests to make guest users for testing")
+
+AI draft (Claude Sonnet 5.5), not reviewed by a person. The entry page of `/edit/` has one plain line and a button: "Try the editor in a
+practice document; what you write is deleted within a day and never published." The button POSTs `/try` (server.py `try_guest`),
+which makes a guest with a random pseudonym (`pseudonym.py`, shown as "Guest Quiet Heron"), signs the browser in and opens
+`Sandbox/try-me.md`, a sample text that says what to try (write, comment, suggest, accept, History).
+
+Safety: the guest has role author (so she can accept and see History) but `roots: ["Sandbox"]` only. The Sandbox root
+(`/home/al/claude/osos-sandbox`, outside every repository, own local Git, no remote, never pushed or published) is neither private nor
+blind (the server refuses to start otherwise). Other roots give 403 and are not listed; a guest cannot invite guests. Guests expire
+(`expires`, 24 h; the session ends then, `auth.py`); live guests are capped (50, `sandbox.py`); guest creation is limited to 6 a
+minute in memory, one counter for everybody, no address kept or logged. Config: `"sandbox"` in `editor/config.json`.
+
+Reset: no timer exists for the editor, so run daily by hand (or add a timer if asked): `python3 editor/sandbox.py reset` (removes all guests,
+the folder's files, comments and history, restores the sample). `cleanup` removes expired guests only (also done on each new guest);
+`status` shows the count. Note: the running service must be restarted once to pick up the new root and the button.
+
+Tests: `python3 editor/test/live/run.py guest-sandbox.js reviewer --dir DIR` (1366 and 375; entry line, button, write, comment, suggest, accept,
+history, 403 on other roots, no inviting). Shots: `dev/shots/2026-12-16/guest/`. Cap (503), rate limit (429), expiry and reset were also run by hand.
+Listed, not done: the editor opens a guest in Source view (the sample says to click Rich text); no in-app banner reminding that the text is deleted.

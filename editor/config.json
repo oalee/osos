@@ -15,6 +15,10 @@
     {
       "label": "WLF data requests",
       "path": "/home/al/claude/osos-review/wlf-data-requests"
+    },
+    {
+      "label": "Sandbox",
+      "path": "/home/al/claude/osos-sandbox"
     }
   ],
   "private_roots": [
@@ -34,5 +38,11 @@
   },
   "requests": {
     "WLF paper": "WLF data requests"
+  },
+  "sandbox": {
+    "root": "Sandbox",
+    "max_guests": 50,
+    "hours": 24,
+    "per_minute": 6
   }
 }
