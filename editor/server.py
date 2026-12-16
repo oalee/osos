@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import auth, review, pseudonym, sandbox
+import auth, review, pseudonym, sandbox, outside
 
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
@@ -194,6 +194,7 @@ class Store:
         for label in self.private:
             if label in self.roots:
                 self.shadow(label)
+                self.sync_outside(label)
                 self.guard_public(label)
 
     # ---- double-blind: names shown are pseudonyms until the author marks the project published ----------------------------
@@ -267,6 +268,21 @@ class Store:
             subprocess.run(["git", "--git-dir", str(d), "--work-tree", str(top), "read-tree", "HEAD"], capture_output=True)
         self.shadow_dirs[label] = d
         return d
+
+    def sync_outside(self, label, exclude=()):
+        """G1: before an editor commit, and on start: changes made in the paper's own repository since the private history last saw
+        it become one commit "Changed outside the editor" (second parent = the paper's HEAD), so a person's save holds only her change."""
+        top = self.top(label)
+        if not top or label not in self.private:
+            return None
+        try:
+            with SAVE_LOCK:
+                rep = outside.sync(self.shadow(label), top, write=True, exclude=exclude)
+            if rep: sys.stderr.write(f"outside changes recorded for {label}: {len(rep['files'])} files, {rep['commit'][:10]}\n")
+            return rep
+        except Exception as ex:
+            sys.stderr.write(f"outside sync failed for {label}: {ex}\n")
+            return None
 
     def guard_public(self, label):
         """Hooks in the project's public repository: refuse commits and pushes that contain review marks."""
@@ -390,6 +406,7 @@ class Store:
             f.write_text(body, "utf-8")
             v = self.vcs(rl, f)
             if v:
+                if rl in self.private: self.sync_outside(rl)
                 slug = slugify(who)
                 ident = {"GIT_AUTHOR_NAME": who, "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local", "GIT_COMMITTER_NAME": who, "GIT_COMMITTER_EMAIL": f"{slug}@editor.osos.local"}
                 git(v[0], *v[1], "add", "--", v[2], check=False)
@@ -683,6 +700,14 @@ class Store:
         slug = slugify(main["name"])
         ident = {"GIT_AUTHOR_NAME": main["name"], "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local",
                  "GIT_COMMITTER_NAME": main["name"], "GIT_COMMITTER_EMAIL": f"{slug}@editor.osos.local"}
+        if label in self.private:
+            ex = []
+            for k in self.pending:   # the editor's own pending work is not "outside"
+                try:
+                    l2, _r, p2 = self.resolve(k[0])
+                    if l2 == label: ex.append(str(p2.relative_to(v[0])))
+                except Exception: pass
+            self.sync_outside(label, ex)   # G1: other people's changes first, as their own commit
         git(v[0], *v[1], "add", "--", v[2], check=False)
         if not named and git(v[0], *v[1], "diff", "--cached", "--quiet", "--", v[2], check=False).returncode == 0:
             for k in keys:
