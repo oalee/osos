@@ -9,6 +9,8 @@ raised_by: "The first OSOS case, part 1 (a sentence from a person, as the case q
 made_by: "AI: claude-sonnet-5-5"
 human_reviewed: false
 case: wlf-propaganda
+parent: propaganda               # the wider problem this one is part of
+order: 1
 bug: manipulation                 # site/map/graph.yml, bugs: "People can be manipulated: propaganda works"
 stage: raised                     # raised | reactions | synthesis | answer
 owner:

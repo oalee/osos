@@ -77,6 +77,9 @@ def check():
     projs, bugs = graph()
     cases = {d for d in os.listdir(os.path.join(ROOT, "site/projects")) if os.path.isdir(os.path.join(ROOT, "site/projects", d))}
     seen = set()
+    allp = [(fn, d) for fn, d in problems() if isinstance(d, dict)]
+    ids = {d.get("id") for _, d in allp}
+    kids = {d.get("parent") for _, d in allp if d.get("parent")}   # ids that have children
     for fn, d in problems():
         w = fn + ": "
         if not isinstance(d, dict):
@@ -94,14 +97,30 @@ def check():
             errs.append(w + "human_reviewed must be true or false")
         if d.get("stage") not in STAGES:
             errs.append(w + "stage must be one of " + ", ".join(STAGES))
-        if d.get("outcomes") != OUTCOMES:
+        if d.get("outcomes") != OUTCOMES and not (wide and "outcomes" not in d):
             errs.append(w + "outcomes must be exactly: " + ", ".join(OUTCOMES))
+        wide = pid in kids   # a wide problem (it has children) is answered through them: no owner, date, outcome or proposal is required of it
+        par = d.get("parent")
+        if par is not None:
+            seen_p, cur = {pid}, par
+            if par not in ids:
+                errs.append(w + "parent is not a problem: " + str(par))
+            while cur in ids and cur not in seen_p:
+                seen_p.add(cur)
+                cur = next((x.get("parent") for _, x in allp if x.get("id") == cur), None)
+            if par in ids and cur is not None and cur in seen_p:
+                errs.append(w + "parent loop through " + str(cur))
+        if "order" in d and (not isinstance(d["order"], int) or isinstance(d["order"], bool)):
+            errs.append(w + "order must be a whole number")
         own = d.get("owner") or {}
-        if not isinstance(own.get("role"), str) or not isinstance(own.get("named"), bool):
-            errs.append(w + "owner needs role (text) and named (true/false)")
-        ab = d.get("answer_by")
+        if not wide or d.get("owner") is not None:
+            if not isinstance(own.get("role"), str) or not isinstance(own.get("named"), bool):
+                errs.append(w + "owner needs role (text) and named (true/false)")
+        ab = d.get("answer_by", "not set yet" if wide else None)
         if ab != "not set yet" and not (isinstance(ab, str) and DATE.match(ab)):
             errs.append(w + 'answer_by must be "not set yet" or an ISO date (set by the owner, never invented)')
+        if wide and ab != "not set yet":
+            errs.append(w + "a wide problem has no answer date of its own: it is answered through its children")
         if d.get("case") and d["case"] not in cases:
             errs.append(w + "unknown case project " + str(d["case"]))
         if d.get("bug") and d["bug"] not in bugs:
@@ -115,8 +134,10 @@ def check():
                 if not isinstance(f, dict) or not f.get("text") or not isinstance(s, dict) or not s.get("label") or not s.get("url"):
                     errs.append(w + "fact %d needs text and source {label, url}" % (i + 1))
         props = d.get("proposals")
-        if not isinstance(props, list) or not props:
+        if not wide and (not isinstance(props, list) or not props):
             errs.append(w + "proposals: at least one")
+        elif props is None:
+            props = []
         else:
             for pr in props:
                 if pr.get("slug") not in projs:
@@ -152,18 +173,13 @@ HEAD = """<!DOCTYPE html>
 <body class="problempage">
 <link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>
 """
-FOOT = """<footer class="bar casefoot">
-  <nav aria-label="All parts of the site" class="sitenav">
-    <a href="/en/projects/">Projects</a> · <a href="/en/problems/">Problems</a> · <a href="/en/finances/">Costs</a> · <a href="/en/about-osos/">About OSOS</a> · <a href="/git/osos/osos">Code</a>
-  </nav>
-  <span class="note">AI drafts, not reviewed by a person</span>
-</footer>
-<noscript><p style="padding:16px">Reading works without JavaScript. Sending a message needs it.</p></noscript>
-<script src="/en/_app/say.js"></script>
-<script src="/en/_app/problem.js"></script>
-</body>
-</html>
-"""
+
+
+def foot():
+    W = words()["foot"]
+    return ('<footer class="bar casefoot"><nav aria-label="%s" class="sitenav"><a href="/en/projects/">%s</a> · <a href="/en/problems/">%s</a> · <a href="/en/finances/">%s</a> · <a href="/en/about-osos/">%s</a> · <a href="/git/osos/osos">%s</a></nav>'
+            '<span class="note">%s</span></footer><noscript><p style="padding:16px">%s</p></noscript><script src="/en/_app/say.js"></script><script src="/en/_app/problem.js"></script></body></html>') % tuple(
+        e(W[k]) for k in ("nav", "projects", "problems", "costs", "about", "code", "note", "noscript"))
 
 
 def stage_strip(cur):
@@ -261,7 +277,7 @@ def page(d, projs, bugs, rows=()):
     if d.get("case"):    # the one Say box of the site, aimed at the project of this problem
         o.append('<section class="card2" aria-labelledby="h-say"><h2 id="h-say">Say something about this project</h2><div id="saybox" data-project="%s" data-part="problem-%s"><p class="ainote">Writing opens when JavaScript is on.</p></div></section>' % (e(d["case"]), e(pid)))
     o.append('<p class="ainote">Nothing here asks for your name, e-mail or phone number. Add a name only if you want one shown with your view.</p></main>')
-    o.append(FOOT)
+    o.append(foot())
     return "".join(o)
 
 
@@ -269,26 +285,118 @@ def raised_rows(include_sim=None):
     return _rows("_raised", False) + (_rows("_raised", True) if (SHOW_SIM if include_sim is None else include_sim) else [])
 
 
-def index_page(ds, projs):
-    o = [HEAD % {"title": "Problems", "desc": "Problems people have raised, who answers each one, and the proposals that address them."}]
+# ---------- words, marks, order ----------
+_W = {}
+
+
+def words(lang="en"):
+    if not _W:
+        _W.update(load(os.path.join(ROOT, "site/problems-words.yml")))
+    return _W[lang]
+
+
+def pl(w, n):
+    """a plural phrase from a {one, other} pair"""
+    return (w["one"] if n == 1 else w["other"]).format(n=n)
+
+
+def children(d, ds):
+    return sorted([x for x in ds if x.get("parent") == d["id"]], key=sort_key)
+
+
+def sort_key(d):
+    return (d.get("order", 10 ** 6), d.get("title", ""))
+
+
+def case_rows(d, rows):
+    """the project cards of the study this problem came from (top-level rows only)"""
+    return [r for r in rows if d.get("case") and r["s"] == d["case"] and not r["p"]]
+
+
+def marks(d, ds, rows=()):
+    """station id -> (mark, count text) computed from the data. full, part or empty."""
+    W = words()
+    c = W["counts"]
+    facts = d.get("facts") or []
+    unk = d.get("unknown") or []
+    props = d.get("proposals") or []
+    kids = children(d, ds)
+    st = {}
+    st["problem"] = ("full", pl(c["children"], len(kids)) if kids else "")
+    known = "full" if facts and unk and all(f.get("checked") is True for f in facts) else ("part" if facts else "empty")
+    st["known"] = (known, ", ".join(x for x in (pl(c["facts"], len(facts)) if facts else "", pl(c["unknown"], len(unk)) if unk else "") if x))
+    views = d.get("statements") or []
+    st["views"] = ("part" if views else "empty", pl(c["views_some"], len(views)) if views else c["views_none"])
+    st["proposals"] = ("part" if props else "empty", (pl(c["proposals"], len(props)) + ", " + c["notfunded"]) if props else "")
+    has_case = bool(d.get("case"))
+    answered = bool(d.get("answer"))
+    st["results"] = ("full" if answered else ("part" if has_case or kids else "empty"),
+                     "" if answered else (pl(c["studies"], 1) if has_case else c["no_answer"]))
+    return st
+
+
+def path_html(d, ds, labels=False, cls="ppath"):
+    W = words()
+    mk = marks(d, ds)
+    out = []
+    for sid in ("problem", "known", "views", "proposals", "results"):
+        m, _ = mk[sid]
+        nm = W["stations"][sid]["name"]
+        out.append('<li class="pmk" data-s="%s"><span class="pdot" aria-hidden="true"></span><span class="%s">%s: %s</span></li>' % (
+            m, "pnm" if labels else "psr", e(nm), e(W["mark"][m])))
+    return '<ol class="%s">%s</ol>' % (cls, "".join(out))
+
+
+def summary_line(d, ds):
+    W = words()
+    c = W["counts"]
+    parts = [pl(c["facts"], len(d.get("facts") or []))]
+    parts.append(pl(c["views_some"], len(d["statements"])) if d.get("statements") else c["views_none"])
+    pr = d.get("proposals") or []
+    if pr:
+        parts.append(pl(c["proposals"], len(pr)) + ", " + c["notfunded"])
+    if d.get("case"):
+        parts.append(pl(c["studies"], 1))
+    return " · ".join(parts)
+
+
+def index_page(ds, projs, rows=()):
+    W = words()
+    L = W["list"]
+    o = [HEAD % {"title": e(L["title"]), "desc": e(L["desc"])}]
     o.append('<main class="prob" id="prob" data-id="">')
-    o.append('<h1>Problems</h1><p class="ainote aid">AI draft, not reviewed by a person.</p>')
-    o.append('<p class="plainp">A problem is something a person cannot solve alone. Each one has a named owner who answers, one of four outcomes, and proposals that address it. Raising a problem opens soon; for now the author reads every message by hand.</p>')
-    o.append('<ul class="plist">')
-    for d in ds:
-        metoo = sum(1 for m in messages(d["id"]) if m["kind"] == "metoo")
-        o.append('<li><a class="pcard" href="/en/problems/%s/"><span class="pt">%s</span><span class="pm">Stage: %s · Answer date: %s · %d me too · %d proposal%s</span></a></li>' % (
-            e(d["id"]), e(d["title"]), e(STAGE_LABEL[d["stage"]]), e(d["answer_by"]), metoo, len(d["proposals"]), "" if len(d["proposals"]) == 1 else "s"))
-    o.append("</ul>")
+    o.append('<h1>%s</h1><p class="ainote aid">%s</p>' % (e(L["title"]), e(W["ai_note"].format(who="claude-sonnet-5-5"))))
+    o.append('<p class="plainp">%s</p>' % e(L["lead"]))
+    tops = sorted([d for d in ds if not d.get("parent")], key=sort_key)
+    for i, d in enumerate(tops):
+        kids = children(d, ds)
+        lead = i == 0
+        o.append('<section class="pl-card %s" aria-labelledby="pl-%s">' % ("pl-lead" if lead else "pl-small", e(d["id"])))
+        if lead:
+            o.append('<p class="pl-kind">%s</p>' % e(L["first"]))
+        o.append('<h2 id="pl-%s"><a href="/en/problems/%s/">%s</a></h2><p class="pl-plain">%s</p>' % (
+            e(d["id"]), e(d["id"]), e(d["title"]), e(" ".join(d["plain"].split()))))
+        o.append(path_html(d, ds, labels=True))
+        o.append('<p class="pl-meta">%s</p>' % e(summary_line(d, ds)))
+        o.append('<p class="pl-go"><a class="btn" href="/en/problems/%s/">%s <span aria-hidden="true">›</span></a></p>' % (e(d["id"]), e(L["follow"])))
+        sub = []
+        for r in case_rows(d, rows) or []:
+            links = '<a href="%s">%s</a>' % (e(r["u"]), e(L["read_study"]))
+            links += "".join(' · <a href="%s">%s</a>' % (e(x["url"]), e(x["label"])) for x in d.get("links") or [])
+            sub.append('<div class="pl-in"><p class="pl-kind">%s</p><h3>%s</h3><p class="pl-links">%s</p></div>' % (e(L["case_study"]), e(r["t"]), links))
+        for k in kids:
+            sub.append('<div class="pl-in"><p class="pl-kind">%s</p><h3><a href="/en/problems/%s/">%s</a></h3>%s<p class="pl-meta">%s</p></div>' % (
+                e(L["inside"]), e(k["id"]), e(k["title"]), path_html(k, ds, labels=False), e(summary_line(k, ds))))
+        if sub:
+            o.append('<div class="pl-kids">%s</div>' % "".join(sub))
+        o.append("</section>")
     rr = raised_rows()
     if rr:
-        o.append('<section class="card2"><h2>Raised by readers, no owner yet</h2><ul class="facts">%s</ul>'
-                 '<p class="ainote">These were read and approved. They become problems only when an owner takes them and sets a date.</p></section>' % "".join(
-                     "<li><b>%s</b>%s%s</li>" % (e(m["title"]), (" " + e(m["text"])) if m.get("text") else "", ' <b class="simtag">simulated</b>' if m["simulated"] else "") for m in rr))
-    o.append('<section class="card2" aria-labelledby="h-raise"><h2 id="h-raise">Raise a problem</h2><p>Opens soon. For now the author reads every message by hand.</p>'
-             '<button type="button" class="addview" id="raise" aria-expanded="false">Raise a problem</button><div id="raisebox"></div></section>')
+        o.append('<section class="card2"><h2>%s</h2><ul class="facts">%s</ul><p class="ainote">%s</p></section>' % (e(L["raised_by_readers"]), "".join(
+            "<li><b>%s</b>%s%s</li>" % (e(m["title"]), (" " + e(m["text"])) if m.get("text") else "", ' <b class="simtag">%s</b>' % e(L["simulated"]) if m["simulated"] else "") for m in rr), e(L["raised_note"])))
+    o.append('<p class="pl-closed">%s <a href="%s">%s ›</a></p>' % (e(L["raise_closed"]), e(L["raise_url"]), e(L["raise_why"])))
     o.append("</main>")
-    o.append(FOOT)
+    o.append(foot())
     return "".join(o)
 
 
@@ -303,7 +411,7 @@ def build(dist):
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
-        f.write(index_page(ds, projs))
+        f.write(index_page(ds, projs, rows))
     for d in ds:
         os.makedirs(os.path.join(out, d["id"]))
         with open(os.path.join(out, d["id"], "index.html"), "w", encoding="utf-8") as f:

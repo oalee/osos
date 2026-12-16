@@ -10,6 +10,9 @@ raised_by: "The author, 2026-12-16 (put into plain English)"
 made_by: "AI: claude-opus-5-5"
 human_reviewed: false
 case: wlf-propaganda
+order: 1                          # the list shows problems by order, then title; never by a count (D-036)
+links:                            # more doors shown with the case study
+  - {label: "Videos", url: "/en/video/"}
 bug: manipulation                 # site/map/graph.yml, bugs: "People can be manipulated: propaganda works"
 stage: raised
 owner:
