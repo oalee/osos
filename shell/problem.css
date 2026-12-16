@@ -69,9 +69,9 @@ button.metoo[aria-pressed=true]:hover{background:var(--accent)}
 @media (max-width:699px){.pnm{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0)}.pl-lead .ppath{gap:12px}.pl-lead .pdot{inline-size:20px;block-size:20px}}
 
 /* ---- the page as five stations (P2) ---- */
-.prob.wide{max-width:1040px}
+.prob.wide{max-width:1040px;--tb:52px}
 .pbody{display:block}
-.prail{position:sticky;inset-block-start:0;z-index:5;background:var(--bg);border-block-end:1px solid var(--line);margin-inline:-16px;padding-inline:16px}
+.prail{position:sticky;inset-block-start:var(--tb);z-index:5;background:var(--bg);border-block-end:1px solid var(--line);margin-inline:-16px;padding-inline:16px}
 .prail ol{display:flex;list-style:none;margin:0;padding:0}
 .prail li{flex:1 1 0;min-inline-size:0}
 .prail a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-block-size:48px;padding-block:4px;color:var(--text);text-decoration:none;font-size:12px;position:relative}
@@ -80,7 +80,7 @@ button.metoo[aria-pressed=true]:hover{background:var(--accent)}
 .prail .rn,.prail .rf,.prail .rc{display:none}
 .prail .pdot{inline-size:14px;block-size:14px}
 .pstations{min-inline-size:0}
-.st{padding-block:18px 8px;scroll-margin-block-start:56px;border-block-end:1px solid var(--line)}
+.st{padding-block:18px 8px;scroll-margin-block-start:calc(var(--tb) + 52px);border-block-end:1px solid var(--line)}
 .st:last-child{border-block-end:0}
 .st-n{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin:0 0 2px}
 .sub{font-size:16px;margin:18px 0 6px}
@@ -110,7 +110,7 @@ button.metoo[aria-pressed=true]:hover{background:var(--accent)}
 .fsrc{font-size:14px}
 @media (min-width:900px){
  .pbody{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
- .prail{inset-block-start:16px;margin:0;padding:0;border:0;background:none}
+ .prail{inset-block-start:calc(var(--tb) + 16px);margin:0;padding:0;border:0;background:none}
  .prail ol{flex-direction:column;gap:2px}
  .prail a{flex-direction:row;justify-content:flex-start;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:8px 10px;border-radius:10px;font-size:15px;min-block-size:44px}
  .prail a[aria-current=true]{background:var(--accent-bg)}
@@ -119,7 +119,7 @@ button.metoo[aria-pressed=true]:hover{background:var(--accent)}
  .prail .rc{flex-basis:100%;padding-inline-start:24px;font-size:13px;color:var(--muted);font-weight:400}
  .prail .rc:empty{display:none}
  .prail .pdot{inline-size:16px;block-size:16px}
- .st{scroll-margin-block-start:16px}
+ .st{scroll-margin-block-start:calc(var(--tb) + 16px)}
  .facts2,.props2{grid-template-columns:1fr 1fr}
  .pgrid{grid-template-columns:1fr 1fr}
 }
