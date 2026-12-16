@@ -19,8 +19,8 @@ def say(n):
         if n >= big: return say(n // big) + " " + name + ("" if n % big == 0 else (" and " if n % big < 100 else " ") + say(n % big))
 def spoken(m):
     t = m.group(0).replace(",", ""); n = int(t)
-    if lang == "en" and len(t) == 4 and 1100 <= n <= 1999 and n % 100:
-        return say(n // 100) + " " + say(n % 100)        # 1995 -> nineteen ninety five (how a year is read)
+    if lang == "en" and len(t) == 4 and (1100 <= n <= 1999 or 2010 <= n <= 2099) and n % 100:
+        return say(n // 100) + " " + say(n % 100)        # 1995 -> nineteen ninety five, 2022 -> twenty twenty two (how a year is read)
     return say(n) if lang == "en" else t
 def norm(s):
     s = s.lower().replace("\u200c", " ")
@@ -41,7 +41,7 @@ for s in data["scenes"]:
     a, sr = sf.read(f"{d}/scene{s['n']}.wav", dtype="float32")
     if a.ndim > 1: a = a.mean(1)
     n_ = int(len(a) * 16000 / sr); a = np.interp(np.linspace(0, len(a) - 1, n_), np.arange(len(a)), a).astype("float32")
-    segs, _ = m.transcribe(a, language=lang, word_timestamps=True, beam_size=5)
+    segs, _ = m.transcribe(a, language=lang, word_timestamps=True, beam_size=5, vad_filter=True)   # skip silence: Whisper invents repeated words there
     words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)} for g in segs for w in g.words]
     hyp = norm(" ".join(w["w"] for w in words)); ref = norm(s["narration"])
     w_ = wer(ref, hyp); tot_e += w_ * len(ref); tot_n += len(ref)
