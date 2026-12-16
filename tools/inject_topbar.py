@@ -28,7 +28,13 @@ def nav(lang):
         t = e["target"]
         if lang == "fa" and t.startswith("/en/") and os.path.exists(os.path.join(DIST, "fa", t[4:].split("#")[0], "index.html")):
             t = "/fa/" + t[4:]
-        return {"id": e.get("id"), "label": e.get("label_fa") if lang == "fa" and e.get("label_fa") else e["label"], "target": t, "match": e.get("match", [])}
+        r = {"id": e.get("id"), "label": e.get("label_fa") if lang == "fa" and e.get("label_fa") else e["label"], "target": t, "match": e.get("match", [])}
+        note = (e.get("note_fa") if lang == "fa" else None) or e.get("note")   # the small honest label under the word (state: partial, invite)
+        if note:
+            r["note"] = note
+        if e.get("state"):
+            r["state"] = e["state"]
+        return r
     data = {"doors": [one(d) for d in v.get("doors") or []], "add": one(v["add"]) if v.get("add") else None,
             "status": one(v["status_link"]) if v.get("status_link") else None}
     return '<script>window.OSOS_NAV=%s</script>' % json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
