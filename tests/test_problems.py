@@ -6,7 +6,7 @@ import problems as pr
 
 BASE = {"title": "A problem title", "plain": "Plain words about it.", "made_by": "AI: test", "human_reviewed": False,
         "stage": "raised", "outcomes": pr.OUTCOMES, "owner": {"role": "the owner", "named": False}, "answer_by": "not set yet",
-        "raised_by": "someone", "facts": [{"text": "A fact.", "source": {"label": "s", "url": "/x/"}}],
+        "raised_by": "someone", "summary": "A short card text for the list.", "facts": [{"text": "A fact.", "source": {"label": "s", "url": "/x/"}}],
         "proposals": [{"slug": "wlf-labelling", "cost": "c", "needs": "n"}]}
 
 
