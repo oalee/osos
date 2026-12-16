@@ -20,35 +20,35 @@ ideas:
   I-003: {title: "Many people state positions and find agreement", sentence: "A way for many people to state positions and find agreement, like pol.is.", infrastructures: [democratic, forum], came_from: [I-048]}
   I-005: {title: "Verification before anything is called reviewed", sentence: "People and experts check AI-made content against sources before anything is marked reviewed.", infrastructures: [ai, collaborative-problem-solving]}
   I-007: {title: "Deliberative digital democracy as research", sentence: "Research how to run real deliberation online, and build it.", infrastructures: [democratic]}
-  I-010: {title: "A map of how ideas connect", area: design, infrastructures: [software]}
+  I-010: {title: "A map of how ideas connect", area: platform, infrastructures: [software]}
   I-012: {title: "A discussion under every problem, idea and question", sentence: "Each one gets its own discussion where people state positions and find common ground.", infrastructures: [forum, democratic], came_from: [I-048]}
-  I-013: {title: "Anyone can write a proposal", sentence: "A simple form of plain questions turns anyone's idea into a proper, open proposal.", area: civic-tech, infrastructures: [collaborative-problem-solving]}
+  I-013: {title: "Anyone can write a proposal", sentence: "A simple form of plain questions turns anyone's idea into a proper, open proposal.", area: digital-democracy, infrastructures: [collaborative-problem-solving]}
   I-014: {title: "Watch ideas change over time", sentence: "Step through earlier versions of the map and see what was added, changed or retired.", infrastructures: [software]}
   I-016: {title: "Fill the wiki with scientific knowledge", sentence: "Bring in Wikipedia's science articles, with plain versions and learning material on top.", area: education, infrastructures: [educational]}
   I-017: {title: "A tree of science through time", sentence: "Science in time order, from its beginnings to today, with a video at every branch.", infrastructures: [educational]}
   I-018: {title: "Documentaries that grow", sentence: "Videos on one topic form a series: an hour first, then more episodes that go deeper.", infrastructures: [educational]}
-  I-019: {title: "Propaganda, told from the beginning", sentence: "A learning path from definitions and history to how propaganda works on the mind.", outside_platform: true}
+  I-019: {title: "Propaganda, told from the beginning", sentence: "A learning path from definitions and history to how propaganda works on the mind.", area: computational-propaganda, outside_platform: true}
   I-020: {title: "Learn a subject with what it builds on", sentence: "Choosing a subject also loads the topics it needs, such as cognitive biases for propaganda.", infrastructures: [educational]}
   I-021: {title: "Moshkelat: from a shared problem to a funded project", sentence: "People raise problems, see who shares them, and carry them to funded projects.", infrastructures: [collaborative-problem-solving, democratic], came_from: [I-047]}
   # 2023: from the author's repository os-digital-democracy-iran (project digital-democracy-iran-2023); recorded 2026-12-11
   I-046: {title: "Charters written in the open", sentence: "A charter is written like open-source software: everyone sees each revision and who worked on it.", area: digital-democracy, infrastructures: [democratic]}
-  I-047: {title: "Public questions, answered in one place", sentence: "Questions and reasoned criticism that people post in public are collected and answered in one open place.", area: participation, infrastructures: [forum]}
+  I-047: {title: "Public questions, answered in one place", sentence: "Questions and reasoned criticism that people post in public are collected and answered in one open place.", area: digital-democracy, infrastructures: [forum]}
   I-048: {title: "A wiki joined with Git, questions and discussions", sentence: "An open writing platform, like a wiki joined with Git, where each text has questions and discussions.", area: platform, infrastructures: [software, forum]}
   I-049: {title: "Every text at rising levels, down to children", sentence: "Each article comes at rising levels of difficulty, so that anyone, children included, can understand it.", area: education, infrastructures: [educational]}
-  I-050: {title: "Trial zones for new technology", sentence: "A city tests a new technology for one year under relaxed rules; the law changes only after the effects are known.", area: civic-tech, outside_platform: true}
-  I-051: {title: "The community decides, not one steward", sentence: "Move decisions on OSOS from one steward to the people who take part, in steps, by an open proposal.", area: participation, infrastructures: [democratic]}
-  I-052: {title: "How much each person collaborated", sentence: "Each person's profile shows how much they contributed to each piece of work: collaboration measured with money, credit and deliverables.", area: funding, infrastructures: [collaborative-problem-solving]}
+  I-050: {title: "Trial zones for new technology", sentence: "A city tests a new technology for one year under relaxed rules; the law changes only after the effects are known.", area: digital-democracy, outside_platform: true}
+  I-051: {title: "The community decides, not one steward", sentence: "Move decisions on OSOS from one steward to the people who take part, in steps, by an open proposal.", area: digital-democracy, infrastructures: [democratic]}
+  I-052: {title: "How much each person collaborated", sentence: "Each person's profile shows how much they contributed to each piece of work: collaboration measured with money, credit and deliverables.", area: platform, infrastructures: [collaborative-problem-solving]}
   I-053: {title: "Historical scientists with profiles", sentence: "Scientists of the past each get a profile with their ideas, so you meet them in the tree of knowledge and see whose work a topic builds on.", area: education, infrastructures: [educational]}
-  I-054: {title: "The thesis becomes papers", sentence: "Split the Woman Life Freedom thesis into papers others can check, and turn its future work into proposals.", area: science, infrastructures: [collaborative-problem-solving]}
+  I-054: {title: "The thesis becomes papers", sentence: "Split the Woman Life Freedom thesis into papers others can check, and turn its future work into proposals.", area: computational-propaganda, infrastructures: [collaborative-problem-solving]}
   I-055: {title: "Our own Farsi voice", sentence: "Record one consenting Farsi narrator, publish the recordings openly, and fine-tune an open voice model on them.", area: education, infrastructures: [educational]}
-  I-056: {title: "Profiles on the open social web", sentence: "Profiles and their ideas live on a small OSOS server that Mastodon users can follow and reply to.", area: participation, infrastructures: [social]}
+  I-056: {title: "Profiles on the open social web", sentence: "Profiles and their ideas live on a small OSOS server that Mastodon users can follow and reply to.", area: digital-democracy, infrastructures: [social]}
   I-008: {area: digital-democracy, infrastructures: [democratic], came_from: [I-046]}
-  I-011: {area: funding, infrastructures: [collaborative-problem-solving]}
-  I-031: {area: funding, infrastructures: [collaborative-problem-solving]}
-  I-032: {area: funding, infrastructures: [collaborative-problem-solving]}
-  I-042: {area: funding, infrastructures: [ai, software]}
-  I-043: {area: funding, infrastructures: [ai]}
-  I-045: {area: funding, infrastructures: [collaborative-problem-solving, democratic]}
+  I-011: {area: platform, infrastructures: [collaborative-problem-solving]}
+  I-031: {area: platform, infrastructures: [collaborative-problem-solving]}
+  I-032: {area: platform, infrastructures: [collaborative-problem-solving]}
+  I-042: {area: platform, infrastructures: [ai, software]}
+  I-043: {area: platform, infrastructures: [ai]}
+  I-045: {area: platform, infrastructures: [collaborative-problem-solving, democratic]}
   I-015: {outside_platform: true}
   I-026: {infrastructures: [software]}
   I-027: {infrastructures: [collaborative-problem-solving, software]}

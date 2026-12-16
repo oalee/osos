@@ -1,12 +1,11 @@
 # The areas the ideas are sorted into (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 2). Data, read by tools/ideas.py; no area is named in code.
 # An idea belongs to the area with most of its `about` topics (ties go to the one listed first), unless site/map/ideas.yml gives `area:`.
 # An area with no idea is not drawn. `topics` are ids in site/map/graph.yml; narrower topics count too.
+# The five categories the author named on 2026-12-16: education, open science, the platform, digital democracy, computational propaganda.
+# (Design, participation, civic tech and money were folded in: design and money into the platform, participation and civic tech into digital democracy.)
 areas:
-  - {id: platform, title: "The platform", sentence: "The shared software and rules that projects, people and documents use.", topics: [platform, knowledge-graphs, version-control, artificial-intelligence, large-language-models]}
-  - {id: design, title: "Design", sentence: "How OSOS looks and behaves, so that people use it without help.", topics: [design]}
   - {id: education, title: "Education", sentence: "Helping people learn, from the basics up.", topics: [education, educational-sciences, science-communication, multimedia-learning, civic-education]}
-  - {id: participation, title: "Participation", sentence: "Ways for people to take part in decisions and in work.", topics: [participation, citizen-science, deliberative-democracy]}
-  - {id: science, title: "How science works", sentence: "How knowledge is built, checked and kept alive.", topics: [open-science, scientific-method, philosophy-of-science, argumentation, research-ethics]}
-  - {id: civic-tech, title: "Civic tech", sentence: "Technology that helps citizens take part in public life.", topics: [civic-tech]}
-  - {id: digital-democracy, title: "Digital democracy", sentence: "Running real deliberation and democracy online.", topics: [digital-democracy, democracy, social-media]}
-  - {id: funding, title: "Money and credit", sentence: "Who pays, who is paid, and how that is decided in the open.", topics: [economics]}
+  - {id: science, title: "Open science", sentence: "How knowledge is built, checked, shared and kept alive in the open.", topics: [open-science, scientific-method, philosophy-of-science, argumentation, research-ethics]}
+  - {id: platform, title: "The platform", sentence: "The shared software, design, rules and money that projects, people and documents use.", topics: [platform, knowledge-graphs, version-control, artificial-intelligence, large-language-models, design, economics]}
+  - {id: digital-democracy, title: "Digital democracy", sentence: "Ways for citizens to take part in decisions, and to run deliberation and democracy online.", topics: [digital-democracy, democracy, participation, citizen-science, deliberative-democracy, civic-tech]}
+  - {id: computational-propaganda, title: "Computational propaganda", sentence: "How propaganda works, how it is spread with algorithms and coordinated accounts, and how to study it.", topics: [computational-propaganda, propaganda, disinformation, social-media]}
