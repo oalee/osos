@@ -444,9 +444,9 @@ msgid ""
 "that authors, their institutions or funders sometimes pay to publish an "
 "article, most often to make it open access."
 msgstr ""
-"[هزینه‌ی پردازش مقاله](wiki/wiki-article-processing-charges.md): هزینه~هایی "
+"[هزینه‌ی پردازش مقاله](wiki/wiki-article-processing-charges.md): هزینه‌هایی "
 "که نویسندگان، نهادهایشان یا حامیان مالی گاهی برای انتشار یک مقاله "
-"می~پردازند، بیشتر برای آزاد کردن دسترسی به آن."
+"می‌پردازند، بیشتر برای آزاد کردن دسترسی به آن."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -524,8 +524,8 @@ msgid ""
 "the old idea of choosing officials by lot."
 msgstr ""
 "[مجمع‌های شهروندی و انتخاب با قرعه](wiki/wiki-citizens-assemblies.md): "
-"گروه~هایی از مردم که با قرعه انتخاب می~شوند تا درباره~ی یک پرسش عمومی مشورت "
-"کنند، و ایده~ی قدیمی انتخاب مسئولان با قرعه."
+"گروه‌هایی از مردم که با قرعه انتخاب می‌شوند تا درباره‌ی یک پرسش عمومی مشورت "
+"کنند، و ایده‌ی قدیمی انتخاب مسئولان با قرعه."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -801,8 +801,8 @@ msgid ""
 "public relations and propaganda, called the father of public relations and "
 "criticised for manipulating public opinion."
 msgstr ""
-"[ادوارد برنیز](wiki/wiki-edward-bernays.md): پیش~گام آمریکایی-اتریشی روابط "
-"عمومی و پروپاگاندا که او را «پدر روابط عمومی» می~نامند و به خاطر دست~کاری "
+"[ادوارد برنیز](wiki/wiki-edward-bernays.md): پیش‌گام آمریکایی-اتریشی روابط "
+"عمومی و پروپاگاندا که او را «پدر روابط عمومی» می‌نامند و به خاطر دست‌کاری "
 "افکار عمومی از او انتقاد شده است."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
@@ -814,7 +814,7 @@ msgid ""
 "difference or relationship is, not only whether it is statistically "
 "significant."
 msgstr ""
-"[اندازه‌ی اثر](wiki/wiki-effect-size.md): عددی که نشان می~دهد یک تفاوت یا "
+"[اندازه‌ی اثر](wiki/wiki-effect-size.md): عددی که نشان می‌دهد یک تفاوت یا "
 "رابطه چقدر بزرگ است، نه فقط این که از نظر آماری معنادار است یا نه."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
@@ -985,8 +985,8 @@ msgid ""
 "customised instruction or feedback."
 msgstr ""
 "[سامانه‌های آموزش هوشمند](wiki/wiki-intelligent-tutoring-systems.md): "
-"سامانه~های رایانه~ای که معلم~های انسانی را تقلید می~کنند و آموزش یا بازخورد "
-"فوری و متناسب به یادگیرنده می~دهند."
+"سامانه‌های رایانه‌ای که معلم‌های انسانی را تقلید می‌کنند و آموزش یا بازخورد "
+"فوری و متناسب به یادگیرنده می‌دهند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -1114,8 +1114,8 @@ msgid ""
 "seen as dishonest."
 msgstr ""
 "[دست‌کاری](wiki/wiki-manipulation.md): تأثیرگذاری پنهانی و فریبکارانه بر یک "
-"فرد یا یک جمعیت در خدمت هدف~های خود دست~کارکننده، که عموماً نادرست و "
-"غیرصادقانه دانسته می~شود."
+"فرد یا یک جمعیت در خدمت هدف‌های خود دست‌کارکننده، که عموماً نادرست و "
+"غیرصادقانه دانسته می‌شود."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -1158,8 +1158,8 @@ msgid ""
 "combines the results of many independent studies of the same question into "
 "one combined effect."
 msgstr ""
-"[فراتحلیل](wiki/wiki-meta-analysis.md): روشی آماری که نتیجه~ی بسیاری از "
-"پژوهش~های مستقل درباره~ی یک پرسش را در یک اثر ترکیبی گرد می~آورد."
+"[فراتحلیل](wiki/wiki-meta-analysis.md): روشی آماری که نتیجه‌ی بسیاری از "
+"پژوهش‌های مستقل درباره‌ی یک پرسش را در یک اثر ترکیبی گرد می‌آورد."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-16
@@ -1171,8 +1171,8 @@ msgid ""
 " step by step to further languages."
 msgstr ""
 "[آموزش به زبان مادری (چندزبانه)](wiki/wiki-mother-tongue-education.md): "
-"آموزشی که از زبان نخست کودک آغاز می~شود و گام به گام به زبان~های بیشتر "
-"می~رسد."
+"آموزشی که از زبان نخست کودک آغاز می‌شود و گام به گام به زبان‌های بیشتر "
+"می‌رسد."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -1273,8 +1273,8 @@ msgid ""
 "[Participation](wiki/wiki-participation.md): Ways for people to take part in"
 " decisions and in work that affects them."
 msgstr ""
-"[مشارکت](wiki/wiki-participation.md): راه~هایی برای اینکه مردم در تصمیم~ها و"
-" کارهایی که بر آن~ها اثر می~گذارد شرکت کنند."
+"[مشارکت](wiki/wiki-participation.md): راه‌هایی برای اینکه مردم در تصمیم‌ها و"
+" کارهایی که بر آن‌ها اثر می‌گذارد شرکت کنند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -1296,8 +1296,8 @@ msgid ""
 "which each learner gets experiences that fit their own needs, interests and "
 "goals."
 msgstr ""
-"[یادگیری شخصی‌سازی‌شده](wiki/wiki-personalised-learning.md): یادگیری~ای که "
-"در آن هر یادگیرنده تجربه~هایی متناسب با نیازها، علاقه~ها و هدف~های خودش "
+"[یادگیری شخصی‌سازی‌شده](wiki/wiki-personalised-learning.md): یادگیری‌ای که "
+"در آن هر یادگیرنده تجربه‌هایی متناسب با نیازها، علاقه‌ها و هدف‌های خودش "
 "دارد."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
@@ -1400,9 +1400,9 @@ msgid ""
 "Registering a study's hypotheses, methods and analysis before it is done, "
 "and journals that review and accept the plan before the data exist."
 msgstr ""
-"[پیش‌ثبت و گزارش‌های ثبت‌شده](wiki/wiki-preregistration.md): ثبت فرضیه~ها، "
-"روش~ها و تحلیل یک پژوهش پیش از انجام آن، و مجله~هایی که طرح را پیش از وجود "
-"داده~ها داوری و می~پذیرند."
+"[پیش‌ثبت و گزارش‌های ثبت‌شده](wiki/wiki-preregistration.md): ثبت فرضیه‌ها، "
+"روش‌ها و تحلیل یک پژوهش پیش از انجام آن، و مجله‌هایی که طرح را پیش از وجود "
+"داده‌ها داوری و می‌پذیرند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -1455,8 +1455,8 @@ msgid ""
 "study decides whether it is published, so that the published record favours "
 "positive findings."
 msgstr ""
-"[سوگیری انتشار](wiki/wiki-publication-bias.md): وضعیتی که در آن نتیجه~ی یک "
-"پژوهش تعیین می~کند منتشر شود یا نه، و در نتیجه سابقه~ی منتشرشده به یافته~های"
+"[سوگیری انتشار](wiki/wiki-publication-bias.md): وضعیتی که در آن نتیجه‌ی یک "
+"پژوهش تعیین می‌کند منتشر شود یا نه، و در نتیجه سابقه‌ی منتشرشده به یافته‌های"
 " مثبت تمایل دارد."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
@@ -1501,8 +1501,8 @@ msgid ""
 "used to collect and analyse data, such as surveys, experiments, interviews "
 "and text analysis."
 msgstr ""
-"[روش‌های پژوهش](wiki/wiki-research-methods.md): فن~های مشخصی برای گردآوری و "
-"تحلیل داده~ها، مانند پیمایش، آزمایش، مصاحبه و تحلیل متن."
+"[روش‌های پژوهش](wiki/wiki-research-methods.md): فن‌های مشخصی برای گردآوری و "
+"تحلیل داده‌ها، مانند پیمایش، آزمایش، مصاحبه و تحلیل متن."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-16
@@ -1513,9 +1513,9 @@ msgid ""
 "international sanctions against Iran are, and what is said about their "
 "effect on Iranian universities and research."
 msgstr ""
-"[تحریم‌ها و علم (ایران)](wiki/wiki-sanctions-and-science.md): تحریم~های "
-"بین~المللی علیه ایران چیستند و درباره~ی اثر آن~ها بر دانشگاه~ها و پژوهش در "
-"ایران چه گفته می~شود."
+"[تحریم‌ها و علم (ایران)](wiki/wiki-sanctions-and-science.md): تحریم‌های "
+"بین‌المللی علیه ایران چیستند و درباره‌ی اثر آن‌ها بر دانشگاه‌ها و پژوهش در "
+"ایران چه گفته می‌شود."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -1559,9 +1559,9 @@ msgid ""
 "offer paywalled research papers and books without the publishers' "
 "permission, of which Sci-Hub is the best known."
 msgstr ""
-"[کتابخانه‌های سایه (Sci-Hub)](wiki/wiki-shadow-libraries.md): وب~گاه~هایی که"
-" مقاله~ها و کتاب~های پژوهشی پشت دیوار پرداخت را بدون اجازه~ی ناشران عرضه "
-"می~کنند و Sci-Hub شناخته~شده~ترین آن~هاست."
+"[کتابخانه‌های سایه (Sci-Hub)](wiki/wiki-shadow-libraries.md): وب‌گاه‌هایی که"
+" مقاله‌ها و کتاب‌های پژوهشی پشت دیوار پرداخت را بدون اجازه‌ی ناشران عرضه "
+"می‌کنند و Sci-Hub شناخته‌شده‌ترین آن‌هاست."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -1660,9 +1660,9 @@ msgid ""
 "help, mastery learning, and Bloom's 2 sigma finding that tutored students "
 "did far better than classroom students."
 msgstr ""
-"[تدریس خصوصی و یادگیری تسلطی](wiki/wiki-tutoring.md): کمک آموزشی یک~به~یک، "
-"یادگیری تسلطی، و یافته~ی «۲ سیگما»ی بلوم که دانش~آموزان تحت تدریس خصوصی "
-"بسیار بهتر از دانش~آموزان کلاس عملکرد داشتند."
+"[تدریس خصوصی و یادگیری تسلطی](wiki/wiki-tutoring.md): کمک آموزشی یک‌به‌یک، "
+"یادگیری تسلطی، و یافته‌ی «۲ سیگما»ی بلوم که دانش‌آموزان تحت تدریس خصوصی "
+"بسیار بهتر از دانش‌آموزان کلاس عملکرد داشتند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -1686,8 +1686,8 @@ msgid ""
 "laws."
 msgstr ""
 "[وی‌تایوان (vTaiwan)](wiki/wiki-vtaiwan.md): فرایند باز رایزنی در تایوان که "
-"گفت~وگوی برخط و رودررو را برای رسیدن به اجماع تقریبی و کمک به نگارش قانون~ها"
-" درهم می~آمیزد."
+"گفت‌وگوی برخط و رودررو را برای رسیدن به اجماع تقریبی و کمک به نگارش قانون‌ها"
+" درهم می‌آمیزد."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

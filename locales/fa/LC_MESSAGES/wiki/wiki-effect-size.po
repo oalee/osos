@@ -12,14 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title #
 #: wiki/wiki-effect-size.md
 #, markdown-text, no-wrap
 msgid "Effect size"
 msgstr "اندازه‌ی اثر"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-effect-size.md
 #, markdown-text, no-wrap
@@ -28,9 +30,12 @@ msgid ""
 "whether it is statistically significant.** This page quotes Wikipedia's "
 "summary, gives a plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
-"**عددی که نشان می~دهد یک تفاوت یا رابطه چقدر بزرگ است، نه فقط این که از نظر آماری معنادار است یا نه.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+"**عددی که نشان می‌دهد یک تفاوت یا رابطه چقدر بزرگ است، نه فقط این که از نظر "
+"آماری معنادار است یا نه.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای"
+" ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-effect-size.md
 #, markdown-text, no-wrap
@@ -61,7 +66,8 @@ msgid ""
 "of a research result, in contrast to its statistical significance.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-effect-size.md
 #, markdown-text, no-wrap
@@ -75,16 +81,25 @@ msgid ""
 "Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). "
 "This page is therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
-"*منبع:* «Effect size»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1390044551](https://en.wikipedia.org/w/index.php?title=Effect_size&oldid=1390044551) (2026-12-07)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Effect_size&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا و جمله‌های بعدی از بخش آغازین مقاله نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+"*منبع:* «Effect size»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1390044551](https://en.wikipedia.org/w/index.php?title=Effect_size&oldid=1390044551)"
+" (2026-12-07)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Effect_size&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا و جمله‌های بعدی از بخش آغازین مقاله نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-effect-size.md
 #, markdown-text, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-effect-size.md
 #, markdown-text, no-wrap
@@ -92,9 +107,11 @@ msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
-"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-effect-size.md
 #, markdown-text
@@ -108,23 +125,34 @@ msgid ""
 "not chance. Effect sizes also help to plan how many participants a new study"
 " needs, and meta-analysis combines them across studies. How uncertain an "
 "effect size is, its standard error, is of critical importance."
-msgstr "اندازه~ی اثر عددی است که می~گوید یک تفاوت یا رابطه چقدر بزرگ است، و اغلب در چه جهتی، نه اینکه فقط از نظر آماری معنادار باشد. نمونه~ها همبستگی میان دو متغیر، تفاوت میانگین دو گروه و خطر یک رویداد است. گزارش اندازه~ی اثر در بسیاری از رشته~ها رویه~ی خوبی شمرده می~شود، چون اهمیت یک نتیجه را نشان می~دهد و نه فقط اینکه احتمالاً تصادفی نیست. اندازه~ی اثر به برنامه~ریزی تعداد شرکت~کنندگان یک پژوهش تازه هم کمک می~کند و فراتحلیل آن~ها را از میان پژوهش~ها ترکیب می~کند. عدم قطعیت اندازه~ی اثر، یعنی خطای معیار آن، اهمیت حیاتی دارد."
+msgstr ""
+"اندازه‌ی اثر عددی است که می‌گوید یک تفاوت یا رابطه چقدر بزرگ است، و اغلب در "
+"چه جهتی، نه اینکه فقط از نظر آماری معنادار باشد. نمونه‌ها همبستگی میان دو "
+"متغیر، تفاوت میانگین دو گروه و خطر یک رویداد است. گزارش اندازه‌ی اثر در "
+"بسیاری از رشته‌ها رویه‌ی خوبی شمرده می‌شود، چون اهمیت یک نتیجه را نشان "
+"می‌دهد و نه فقط اینکه احتمالاً تصادفی نیست. اندازه‌ی اثر به برنامه‌ریزی "
+"تعداد شرکت‌کنندگان یک پژوهش تازه هم کمک می‌کند و فراتحلیل آن‌ها را از میان "
+"پژوهش‌ها ترکیب می‌کند. عدم قطعیت اندازه‌ی اثر، یعنی خطای معیار آن، اهمیت "
+"حیاتی دارد."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-effect-size.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-effect-size.md
 #, markdown-text
 msgid "**Broader topics:** [Statistics](wiki-statistics.md)"
 msgstr "**موضوع‌های کلی‌تر:** [آمار](wiki-statistics.md)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-effect-size.md
 #, markdown-text
@@ -132,29 +160,39 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/effect-"
 "size)"
-msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/effect-size)"
+msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/effect-size)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-effect-size.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-effect-size.md
 #, markdown-text
 msgid ""
 "[Effect size on Wikipedia](https://en.wikipedia.org/wiki/Effect_size): the "
 "full article, its sources and its talk page"
-msgstr "[«Effect size» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Effect_size): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«Effect size» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Effect_size): مقاله‌ی کامل، منبع‌ها و"
+" صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-effect-size.md
 #, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
-msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"
+msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

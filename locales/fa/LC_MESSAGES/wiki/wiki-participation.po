@@ -12,14 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title #
 #: wiki/wiki-participation.md
 #, markdown-text, no-wrap
 msgid "Participation"
 msgstr "مشارکت"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-participation.md
 #, markdown-text, no-wrap
@@ -28,9 +30,12 @@ msgid ""
 " This page quotes Wikipedia's summary, gives a plain version and shows where"
 " the topic connects to OSOS.\n"
 msgstr ""
-"**راه~هایی برای اینکه مردم در تصمیم~ها و کارهایی که بر آن~ها اثر می~گذارد شرکت کنند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+"**راه‌هایی برای اینکه مردم در تصمیم‌ها و کارهایی که بر آن‌ها اثر می‌گذارد "
+"شرکت کنند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و"
+" نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-participation.md
 #, markdown-text, no-wrap
@@ -50,7 +55,8 @@ msgid ""
 "contributions can influence decision-making outcomes.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-participation.md
 #, markdown-text, no-wrap
@@ -64,7 +70,14 @@ msgid ""
 "Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). "
 "This page is therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
-"*منبع:* «Public participation»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1386028347](https://en.wikipedia.org/w/index.php?title=Public_participation&oldid=1386028347) (2026-11-16)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Public_participation&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا و جمله‌های بعدی از بخش آغازین مقاله نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+"*منبع:* «Public participation»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1386028347](https://en.wikipedia.org/w/index.php?title=Public_participation&oldid=1386028347)"
+" (2026-11-16)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Public_participation&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا و جمله‌های بعدی از بخش آغازین مقاله نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
 #. type: Plain text
 #: wiki/wiki-participation.md
@@ -78,7 +91,8 @@ msgid ""
 "or familial.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-participation.md
 #, markdown-text, no-wrap
@@ -89,16 +103,23 @@ msgid ""
 "contributors](https://en.wikipedia.org/w/index.php?title=Public_participation_%28decision_making%29&action=history)."
 " Quoted unchanged from Wikipedia (the summary); same licence as above.\n"
 msgstr ""
-"*منبع:* «Public participation (decision making)»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1388554066](https://en.wikipedia.org/w/index.php?title=Public_participation_%28decision_making%29&oldid=1388554066) (2026-11-28)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Public_participation_%28decision_making%29&action=history). بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه)؛ مجوز مانند بالا.\n"
+"*منبع:* «Public participation (decision making)»، ویکی‌پدیای انگلیسی، "
+"[نسخه‌ی "
+"1388554066](https://en.wikipedia.org/w/index.php?title=Public_participation_%28decision_making%29&oldid=1388554066)"
+" (2026-11-28)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Public_participation_%28decision_making%29&action=history)."
+" بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه)؛ مجوز مانند بالا.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-participation.md
 #, markdown-text, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-participation.md
 #, markdown-text, no-wrap
@@ -106,9 +127,11 @@ msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
-"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-participation.md
 #, markdown-text
@@ -123,23 +146,33 @@ msgid ""
 "politics, work, culture and family life. Participatory decision-making can "
 "take place in any area of social life: economic, political, management, "
 "cultural or family."
-msgstr "مشارکت یعنی کسانی که تصمیمی بر آن~ها اثر می~گذارد یا به آن علاقه~مندند در گرفتن آن شرکت کنند. ویکی~پدیا مشارکت همگانی را بیان نظر مردم و، در حالت آرمانی، اثرگذاری آن~ها بر تصمیم~های سیاسی، اقتصادی و مانند آن می~داند. اصل آن این است که کسانی که تصمیم بر آن~ها اثر می~گذارد حق دخالت دارند و باید سهم آن~ها بتواند نتیجه را تغییر دهد. برخی آن را بخش حیاتی حکمرانی دموکراتیک و راهی برای توانمند کردن مردم می~دانند. تصمیم~گیری مشارکتی می~تواند در هر بخش از زندگی اجتماعی رخ دهد: اقتصادی، سیاسی، مدیریتی، فرهنگی یا خانوادگی."
+msgstr ""
+"مشارکت یعنی کسانی که تصمیمی بر آن‌ها اثر می‌گذارد یا به آن علاقه‌مندند در "
+"گرفتن آن شرکت کنند. ویکی‌پدیا مشارکت همگانی را بیان نظر مردم و، در حالت "
+"آرمانی، اثرگذاری آن‌ها بر تصمیم‌های سیاسی، اقتصادی و مانند آن می‌داند. اصل "
+"آن این است که کسانی که تصمیم بر آن‌ها اثر می‌گذارد حق دخالت دارند و باید سهم"
+" آن‌ها بتواند نتیجه را تغییر دهد. برخی آن را بخش حیاتی حکمرانی دموکراتیک و "
+"راهی برای توانمند کردن مردم می‌دانند. تصمیم‌گیری مشارکتی می‌تواند در هر بخش "
+"از زندگی اجتماعی رخ دهد: اقتصادی، سیاسی، مدیریتی، فرهنگی یا خانوادگی."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-participation.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-participation.md
 #, markdown-text
 msgid "**Broader topics:** [Democracy](wiki-democracy.md)"
 msgstr "**موضوع‌های کلی‌تر:** [دموکراسی](wiki-democracy.md)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-participation.md
 #, markdown-text
@@ -193,25 +226,80 @@ msgid ""
 "met, and then in three steps; nothing a reader writes is public before a "
 "person has read "
 "it](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-038)"
-msgstr "**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/I-031 پروژه‌ی تأمین‌شده تنها وقتی تمام است که شخصی بررسی کرده باشد آنچه تحویل شد درست است](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-031) · [osos/I-013 هر کس می‌تواند با یک فرم راهنمای ساده طرح پیشنهادی بنویسد (بدون نیاز به تخصص)](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-013) · [osos/I-036 سهم‌گذاری: اندیشیدن را با یک نفر در میان بگذار و بگذار او هم چیزی بیفزاید](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-036) · [osos/I-039 همین حالا یک پیش‌فرض برگزین؛ بگذار آزمون‌ها یا جامعه بعداً آن را تغییر دهند](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-039) · [osos/I-047 پرسش‌ها و نقد عمومی را گرد آور و در یک جا پاسخ بده](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-047) · [osos/D-039 هر ایده یک شخص دارد؛ طرح پیشنهادی یک رکورد ساختاریافته است؛ یک مسیر از ایده تا تحویل‌های بررسی‌شده روی خود ایده نشان داده می‌شود](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-039) · [osos/I-051 تصمیم‌های اوسوس را با طرحی که هر کس بتواند نظر دهد از مسئول به جامعه بسپار](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-051) · [osos/I-021 مشکلات: مشکلی را مطرح کن، ببین چه کسانی آن را دارند و آن را به پروژه‌ی تأمین‌شده برسان](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-021) · [osos/D-035 یک راه برای مشارکت در هر رکورد: شش کنش ساده، هرکدام تا بازبینی نگه داشته می‌شود، تا پذیرفته شدن خط‌چین کشیده می‌شود و فرستنده می‌تواند ردّ آن را دنبال کند](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-035) · [osos/D-029 مردم از راه کار پیدا می‌شوند؛ صفحه‌ی مردم با پیوستن آدم‌ها تغییر شکل می‌دهد و هرگز آن‌ها را رتبه‌بندی نمی‌کند](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-029) · [osos/I-003 گفت‌وگوی مشورتی به سبک Pol.is](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-003) · [osos/I-012 گفت‌وگوی به سبک Pol.is پیوست‌شده به هر مسئله، ایده یا پرسش](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-012) · [osos/I-041 ویرایش همگانی در مرورگر](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-041) · [osos/I-033 آغاز پروژه از درون سکو](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-033) · [osos/I-038 از یک ایده شروع کن و بر ایده‌ی دیگری بساز](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-038) · [osos/D-036 حمایت به صورت دلیل‌ها و منبع‌ها نشان داده می‌شود، هرگز نمره؛ «من هم این مشکل را دارم» شماری به زبان است که چیزی را مرتب نمی‌کند](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-036) · [osos/D-040 فعلاً مسئول تصمیم می‌گیرد؛ اینکه چه کسی تصمیم می‌گیرد روی هر تصمیم نوشته می‌شود و با یک طرح پیشنهادی می‌تواند تغییر کند](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-040) · [osos/I-037 دو جا برای گفت‌وگو: یک انجمن و یک نمونه‌ی ماستودون](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-037) · [osos/D-038 نوشتن در سایت زنده تنها وقتی باز می‌شود که فهرست‌بررسی نوشته‌شده برآورده شود، و آن‌گاه در سه گام؛ هیچ‌چیزی که خواننده بنویسد پیش از خواندن توسط یک شخص همگانی نمی‌شود](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-038)"
+msgstr ""
+"**ایده‌ها، پرسش‌ها و تصمیم‌ها:** [osos/I-031 پروژه‌ی تأمین‌شده تنها وقتی "
+"تمام است که شخصی بررسی کرده باشد آنچه تحویل شد درست "
+"است](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-031) · "
+"[osos/I-013 هر کس می‌تواند با یک فرم راهنمای ساده طرح پیشنهادی بنویسد (بدون "
+"نیاز به "
+"تخصص)](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-013) · "
+"[osos/I-036 سهم‌گذاری: اندیشیدن را با یک نفر در میان بگذار و بگذار او هم "
+"چیزی بیفزاید](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-036)"
+" · [osos/I-039 همین حالا یک پیش‌فرض برگزین؛ بگذار آزمون‌ها یا جامعه بعداً آن"
+" را تغییر "
+"دهند](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-039) · "
+"[osos/I-047 پرسش‌ها و نقد عمومی را گرد آور و در یک جا پاسخ "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-047) · "
+"[osos/D-039 هر ایده یک شخص دارد؛ طرح پیشنهادی یک رکورد ساختاریافته است؛ یک "
+"مسیر از ایده تا تحویل‌های بررسی‌شده روی خود ایده نشان داده "
+"می‌شود](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-039) · "
+"[osos/I-051 تصمیم‌های اوسوس را با طرحی که هر کس بتواند نظر دهد از مسئول به "
+"جامعه بسپار](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-051) "
+"· [osos/I-021 مشکلات: مشکلی را مطرح کن، ببین چه کسانی آن را دارند و آن را به"
+" پروژه‌ی تأمین‌شده "
+"برسان](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-021) · "
+"[osos/D-035 یک راه برای مشارکت در هر رکورد: شش کنش ساده، هرکدام تا بازبینی "
+"نگه داشته می‌شود، تا پذیرفته شدن خط‌چین کشیده می‌شود و فرستنده می‌تواند ردّ "
+"آن را دنبال "
+"کند](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-035) · "
+"[osos/D-029 مردم از راه کار پیدا می‌شوند؛ صفحه‌ی مردم با پیوستن آدم‌ها تغییر"
+" شکل می‌دهد و هرگز آن‌ها را رتبه‌بندی "
+"نمی‌کند](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-029) · "
+"[osos/I-003 گفت‌وگوی مشورتی به سبک "
+"Pol.is](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-003) · "
+"[osos/I-012 گفت‌وگوی به سبک Pol.is پیوست‌شده به هر مسئله، ایده یا "
+"پرسش](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-012) · "
+"[osos/I-041 ویرایش همگانی در "
+"مرورگر](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-041) · "
+"[osos/I-033 آغاز پروژه از درون "
+"سکو](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-033) · "
+"[osos/I-038 از یک ایده شروع کن و بر ایده‌ی دیگری "
+"بساز](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-038) · "
+"[osos/D-036 حمایت به صورت دلیل‌ها و منبع‌ها نشان داده می‌شود، هرگز نمره؛ «من"
+" هم این مشکل را دارم» شماری به زبان است که چیزی را مرتب "
+"نمی‌کند](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-036) · "
+"[osos/D-040 فعلاً مسئول تصمیم می‌گیرد؛ اینکه چه کسی تصمیم می‌گیرد روی هر "
+"تصمیم نوشته می‌شود و با یک طرح پیشنهادی می‌تواند تغییر "
+"کند](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-040) · "
+"[osos/I-037 دو جا برای گفت‌وگو: یک انجمن و یک نمونه‌ی "
+"ماستودون](https://ososcience.duckdns.org/explore/#/map?focus=osos/I-037) · "
+"[osos/D-038 نوشتن در سایت زنده تنها وقتی باز می‌شود که فهرست‌بررسی نوشته‌شده"
+" برآورده شود، و آن‌گاه در سه گام؛ هیچ‌چیزی که خواننده بنویسد پیش از خواندن "
+"توسط یک شخص همگانی "
+"نمی‌شود](https://ososcience.duckdns.org/explore/#/map?focus=osos/D-038)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-participation.md
 #, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/participation)"
-msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/participation)"
+msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/participation)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-participation.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-participation.md
 #, markdown-text
@@ -219,9 +307,13 @@ msgid ""
 "[Public participation on "
 "Wikipedia](https://en.wikipedia.org/wiki/Public_participation): the full "
 "article, its sources and its talk page"
-msgstr "[«Public participation» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Public_participation): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«Public participation» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Public_participation): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-participation.md
 #, markdown-text
@@ -229,13 +321,19 @@ msgid ""
 "[Public participation (decision making) on "
 "Wikipedia](https://en.wikipedia.org/wiki/Public_participation_%28decision_making%29):"
 " the full article, its sources and its talk page"
-msgstr "[«Public participation (decision making)» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Public_participation_%28decision_making%29): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«Public participation (decision making)» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Public_participation_%28decision_making%29):"
+" مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-participation.md
 #, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
-msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"
+msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

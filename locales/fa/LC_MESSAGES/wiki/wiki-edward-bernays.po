@@ -12,14 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title #
 #: wiki/wiki-edward-bernays.md
 #, markdown-text, no-wrap
 msgid "Edward Bernays"
 msgstr "ادوارد برنیز"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-edward-bernays.md
 #, markdown-text, no-wrap
@@ -29,9 +31,13 @@ msgid ""
 " This page quotes Wikipedia's summary, gives a plain version and shows where"
 " the topic connects to OSOS.\n"
 msgstr ""
-"**پیش~گام آمریکایی-اتریشی روابط عمومی و پروپاگاندا که او را «پدر روابط عمومی» می~نامند و به خاطر دست~کاری افکار عمومی از او انتقاد شده است.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+"**پیش‌گام آمریکایی-اتریشی روابط عمومی و پروپاگاندا که او را «پدر روابط "
+"عمومی» می‌نامند و به خاطر دست‌کاری افکار عمومی از او انتقاد شده است.** این "
+"صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این "
+"موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-edward-bernays.md
 #, markdown-text, no-wrap
@@ -56,7 +62,8 @@ msgid ""
 "psychology and psychoanalysis to control them in desired ways.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-edward-bernays.md
 #, markdown-text, no-wrap
@@ -70,16 +77,25 @@ msgid ""
 "Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). "
 "This page is therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
-"*منبع:* «Edward Bernays»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1389809681](https://en.wikipedia.org/w/index.php?title=Edward_Bernays&oldid=1389809681) (2026-12-05)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Edward_Bernays&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا و جمله‌های بعدی از بخش آغازین مقاله نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+"*منبع:* «Edward Bernays»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389809681](https://en.wikipedia.org/w/index.php?title=Edward_Bernays&oldid=1389809681)"
+" (2026-12-05)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Edward_Bernays&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا و جمله‌های بعدی از بخش آغازین مقاله نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-edward-bernays.md
 #, markdown-text, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-edward-bernays.md
 #, markdown-text, no-wrap
@@ -87,9 +103,11 @@ msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
-"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-edward-bernays.md
 #, markdown-text
@@ -103,25 +121,39 @@ msgid ""
 " values. His books Crystallizing Public Opinion (1923) and Propaganda (1928)"
 " are early attempts to describe this work. He is a useful starting point for"
 " asking when persuading a public becomes manipulating it."
-msgstr "ادوارد برنیز (۱۸۹۱ تا ۱۹۹۵) آمریکایی~اتریشی~تبار بود و در پایه~گذاری روابط عمومی نقش داشت، یعنی کار شکل دادن به نگاه مردم به یک شرکت، یک آرمان یا یک دولت. او می~نوشت توده~ها نابخردند و می~شود آن~ها را هدایت کرد، و کارورزان ماهر می~توانند با روان~شناسی چنین کنند. در سوگ~نامه~اش او را «پدر روابط عمومی» نامیدند. منتقدان می~گویند روش~های او افکار عمومی را دست~کاری کرد و استقلال مردم و ارزش~های دموکراتیک را سست کرد. کتاب~های او «بلورین کردن افکار عمومی» (۱۹۲۳) و «پروپاگاندا» (۱۹۲۸) از نخستین کوشش~ها برای توصیف این کار است. او نقطه~ی آغاز خوبی است برای پرسیدن اینکه متقاعد کردن مردم کی به دست~کاری آن~ها بدل می~شود."
+msgstr ""
+"ادوارد برنیز (۱۸۹۱ تا ۱۹۹۵) آمریکایی‌اتریشی‌تبار بود و در پایه‌گذاری روابط "
+"عمومی نقش داشت، یعنی کار شکل دادن به نگاه مردم به یک شرکت، یک آرمان یا یک "
+"دولت. او می‌نوشت توده‌ها نابخردند و می‌شود آن‌ها را هدایت کرد، و کارورزان "
+"ماهر می‌توانند با روان‌شناسی چنین کنند. در سوگ‌نامه‌اش او را «پدر روابط "
+"عمومی» نامیدند. منتقدان می‌گویند روش‌های او افکار عمومی را دست‌کاری کرد و "
+"استقلال مردم و ارزش‌های دموکراتیک را سست کرد. کتاب‌های او «بلورین کردن افکار"
+" عمومی» (۱۹۲۳) و «پروپاگاندا» (۱۹۲۸) از نخستین کوشش‌ها برای توصیف این کار "
+"است. او نقطه‌ی آغاز خوبی است برای پرسیدن اینکه متقاعد کردن مردم کی به "
+"دست‌کاری آن‌ها بدل می‌شود."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-edward-bernays.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-edward-bernays.md
 #, markdown-text
 msgid ""
 "**Broader topics:** [Communication studies](wiki-communication-studies.md) ·"
 " [Propaganda](wiki-propaganda.md)"
-msgstr "**موضوع‌های کلی‌تر:** [مطالعات ارتباطی](wiki-communication-studies.md) · [پروپاگاندا](wiki-propaganda.md)"
+msgstr ""
+"**موضوع‌های کلی‌تر:** [مطالعات ارتباطی](wiki-communication-studies.md) · "
+"[پروپاگاندا](wiki-propaganda.md)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-edward-bernays.md
 #, markdown-text
@@ -129,29 +161,40 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/edward-"
 "bernays)"
-msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/edward-bernays)"
+msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/edward-"
+"bernays)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-edward-bernays.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-edward-bernays.md
 #, markdown-text
 msgid ""
 "[Edward Bernays on Wikipedia](https://en.wikipedia.org/wiki/Edward_Bernays):"
 " the full article, its sources and its talk page"
-msgstr "[«Edward Bernays» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Edward_Bernays): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«Edward Bernays» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Edward_Bernays): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-edward-bernays.md
 #, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
-msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"
+msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

@@ -12,14 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title #
 #: wiki/wiki-vtaiwan.md
 #, markdown-text, no-wrap
 msgid "vTaiwan"
 msgstr "وی‌تایوان (vTaiwan)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-vtaiwan.md
 #, markdown-text, no-wrap
@@ -29,9 +31,13 @@ msgid ""
 "Wikipedia's summary, gives a plain version and shows where the topic "
 "connects to OSOS.\n"
 msgstr ""
-"**فرایند باز رایزنی در تایوان که گفت~وگوی برخط و رودررو را برای رسیدن به اجماع تقریبی و کمک به نگارش قانون~ها درهم می~آمیزد.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+"**فرایند باز رایزنی در تایوان که گفت‌وگوی برخط و رودررو را برای رسیدن به "
+"اجماع تقریبی و کمک به نگارش قانون‌ها درهم می‌آمیزد.** این صفحه خلاصه‌ی "
+"ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به "
+"اوسوس پیوند می‌خورد.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-vtaiwan.md
 #, markdown-text, no-wrap
@@ -55,7 +61,8 @@ msgid ""
 "artificial intelligence.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-vtaiwan.md
 #, markdown-text, no-wrap
@@ -69,16 +76,25 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
-"*منبع:* «VTaiwan»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1391893057](https://en.wikipedia.org/w/index.php?title=VTaiwan&oldid=1391893057) (2026-12-16)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=VTaiwan&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+"*منبع:* «VTaiwan»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1391893057](https://en.wikipedia.org/w/index.php?title=VTaiwan&oldid=1391893057)"
+" (2026-12-16)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=VTaiwan&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-vtaiwan.md
 #, markdown-text, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-vtaiwan.md
 #, markdown-text, no-wrap
@@ -86,9 +102,11 @@ msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
-"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-vtaiwan.md
 #, markdown-text
@@ -102,54 +120,76 @@ msgid ""
 "on regulating Uber. Government support declined, and in 2023 it was "
 "relaunched as a volunteer-run project about governing artificial "
 "intelligence."
-msgstr "vTaiwan راهی است برای اینکه مردم تایوان درباره~ی پرسش~های ملی، بیشتر درباره~ی فناوری رقمی، هم برخط و هم رودررو گفت~وگو کنند. شهروندان، کارشناسان، مقام~ها و دیگران شرکت می~کنند، به دنبال اجماع تقریبی می~روند و در نگارش قانون~ها کمک می~کنند. داوطلبان جامعه~ی فناوری~مدنی g0v آن را پس از جنبش آفتاب~گردان ۲۰۱۴ و به دعوت دولت ساختند. بیشتر به خاطر استفاده از نرم~افزار نقشه~برداری نظر Pol.is شناخته می~شود، از جمله در رایزنی ۲۰۱۵ درباره~ی مقررات اوبر. حمایت دولت کم شد و در ۲۰۲۳ به شکل پروژه~ای داوطلبانه درباره~ی حکمرانی هوش مصنوعی دوباره راه افتاد."
+msgstr ""
+"vTaiwan راهی است برای اینکه مردم تایوان درباره‌ی پرسش‌های ملی، بیشتر "
+"درباره‌ی فناوری رقمی، هم برخط و هم رودررو گفت‌وگو کنند. شهروندان، کارشناسان،"
+" مقام‌ها و دیگران شرکت می‌کنند، به دنبال اجماع تقریبی می‌روند و در نگارش "
+"قانون‌ها کمک می‌کنند. داوطلبان جامعه‌ی فناوری‌مدنی g0v آن را پس از جنبش "
+"آفتاب‌گردان ۲۰۱۴ و به دعوت دولت ساختند. بیشتر به خاطر استفاده از نرم‌افزار "
+"نقشه‌برداری نظر Pol.is شناخته می‌شود، از جمله در رایزنی ۲۰۱۵ درباره‌ی مقررات"
+" اوبر. حمایت دولت کم شد و در ۲۰۲۳ به شکل پروژه‌ای داوطلبانه درباره‌ی حکمرانی"
+" هوش مصنوعی دوباره راه افتاد."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-vtaiwan.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-vtaiwan.md
 #, markdown-text
 msgid ""
 "**Broader topics:** [Civic tech](wiki-civic-tech.md) · [Digital "
 "democracy](wiki-digital-democracy.md)"
-msgstr "**موضوع‌های کلی‌تر:** [فناوری شهروندی](wiki-civic-tech.md) · [دموکراسی الکترونیکی](wiki-digital-democracy.md)"
+msgstr ""
+"**موضوع‌های کلی‌تر:** [فناوری شهروندی](wiki-civic-tech.md) · [دموکراسی "
+"الکترونیکی](wiki-digital-democracy.md)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-vtaiwan.md
 #, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/vtaiwan)"
-msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/vtaiwan)"
+msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/vtaiwan)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-vtaiwan.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-vtaiwan.md
 #, markdown-text
 msgid ""
 "[VTaiwan on Wikipedia](https://en.wikipedia.org/wiki/VTaiwan): the full "
 "article, its sources and its talk page"
-msgstr "[«VTaiwan» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/VTaiwan): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«VTaiwan» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/VTaiwan): "
+"مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-vtaiwan.md
 #, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
-msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"
+msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

@@ -12,14 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title #
 #: wiki/wiki-manipulation.md
 #, markdown-text, no-wrap
 msgid "Manipulation"
 msgstr "دست‌کاری"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-manipulation.md
 #, markdown-text, no-wrap
@@ -29,9 +31,13 @@ msgid ""
 "Wikipedia's summary, gives a plain version and shows where the topic "
 "connects to OSOS.\n"
 msgstr ""
-"**تأثیرگذاری پنهانی و فریبکارانه بر یک فرد یا یک جمعیت در خدمت هدف~های خود دست~کارکننده، که عموماً نادرست و غیرصادقانه دانسته می~شود.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+"**تأثیرگذاری پنهانی و فریبکارانه بر یک فرد یا یک جمعیت در خدمت هدف‌های خود "
+"دست‌کارکننده، که عموماً نادرست و غیرصادقانه دانسته می‌شود.** این صفحه "
+"خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع"
+" کجا به اوسوس پیوند می‌خورد.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-manipulation.md
 #, markdown-text, no-wrap
@@ -52,7 +58,8 @@ msgid ""
 "being that of specific personality characteristics or disorders.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-manipulation.md
 #, markdown-text, no-wrap
@@ -66,7 +73,14 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
-"*منبع:* «Manipulation (psychology)»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1391533159](https://en.wikipedia.org/w/index.php?title=Manipulation_%28psychology%29&oldid=1391533159) (2026-12-14)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Manipulation_%28psychology%29&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+"*منبع:* «Manipulation (psychology)»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1391533159](https://en.wikipedia.org/w/index.php?title=Manipulation_%28psychology%29&oldid=1391533159)"
+" (2026-12-14)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Manipulation_%28psychology%29&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
 #. type: Plain text
 #: wiki/wiki-manipulation.md
@@ -84,7 +98,8 @@ msgid ""
 "simply diverting attention elsewhere.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-manipulation.md
 #, markdown-text, no-wrap
@@ -96,16 +111,23 @@ msgid ""
 " Quoted unchanged from Wikipedia (the summary and further sentences from the"
 " opening of the article); same licence as above.\n"
 msgstr ""
-"*منبع:* «Media manipulation»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1389043939](https://en.wikipedia.org/w/index.php?title=Media_manipulation&oldid=1389043939) (2026-12-01)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Media_manipulation&action=history). بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه و جمله‌های بعدی از بخش آغازین مقاله)؛ مجوز مانند بالا.\n"
+"*منبع:* «Media manipulation»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389043939](https://en.wikipedia.org/w/index.php?title=Media_manipulation&oldid=1389043939)"
+" (2026-12-01)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Media_manipulation&action=history)."
+" بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه و جمله‌های بعدی از بخش آغازین "
+"مقاله)؛ مجوز مانند بالا.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-manipulation.md
 #, markdown-text, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-manipulation.md
 #, markdown-text, no-wrap
@@ -113,9 +135,11 @@ msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
-"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-manipulation.md
 #, markdown-text
@@ -130,41 +154,60 @@ msgid ""
 "organised campaigns that use how mass media and online platforms work to "
 "mislead people, for example by spreading false content or by crowding out "
 "other views and drawing attention elsewhere."
-msgstr "دست~کاری کردن کسی یعنی او را پنهانی یا موذیانه چنان تحت تأثیر یا کنترل خود درآوردن که به هدف~های خود شما بخورد. ابزارهایی که نام برده می~شود اغواگری، اشاره و تلقین، اجبار و باج~خواهی است. متقاعد~سازی، به معنای گسترده~ای که در این ویکی به کار می~رود، هر کوششی است برای تغییر باور، احساس یا رفتار مردم. دست~کاری گونه~ی پنهان~کارانه~ی آن است: عموماً شکلی نادرست از اثرگذاری اجتماعی دانسته می~شود، چون به زیان طرف مقابل به کار می~رود. دست~کاری می~تواند متوجه جمعیت~ها هم باشد. دست~کاری رسانه~ای یعنی کارزارهای سازمان~یافته که از ویژگی~های رسانه~های جمعی و بسترهای برخط بهره می~برند تا مردم را گمراه کنند، مثلاً با پخش محتوای نادرست یا با کنار زدن دیدگاه~های دیگر و منحرف کردن توجه."
+msgstr ""
+"دست‌کاری کردن کسی یعنی او را پنهانی یا موذیانه چنان تحت تأثیر یا کنترل خود "
+"درآوردن که به هدف‌های خود شما بخورد. ابزارهایی که نام برده می‌شود اغواگری، "
+"اشاره و تلقین، اجبار و باج‌خواهی است. متقاعد‌سازی، به معنای گسترده‌ای که در "
+"این ویکی به کار می‌رود، هر کوششی است برای تغییر باور، احساس یا رفتار مردم. "
+"دست‌کاری گونه‌ی پنهان‌کارانه‌ی آن است: عموماً شکلی نادرست از اثرگذاری "
+"اجتماعی دانسته می‌شود، چون به زیان طرف مقابل به کار می‌رود. دست‌کاری "
+"می‌تواند متوجه جمعیت‌ها هم باشد. دست‌کاری رسانه‌ای یعنی کارزارهای "
+"سازمان‌یافته که از ویژگی‌های رسانه‌های جمعی و بسترهای برخط بهره می‌برند تا "
+"مردم را گمراه کنند، مثلاً با پخش محتوای نادرست یا با کنار زدن دیدگاه‌های "
+"دیگر و منحرف کردن توجه."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-manipulation.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-manipulation.md
 #, markdown-text
 msgid ""
 "**Broader topics:** [Persuasion](wiki-persuasion.md) · [Psychology](wiki-"
 "psychology.md)"
-msgstr "**موضوع‌های کلی‌تر:** [اقناع](wiki-persuasion.md) · [روان‌شناسی](wiki-psychology.md)"
+msgstr ""
+"**موضوع‌های کلی‌تر:** [اقناع](wiki-persuasion.md) · [روان‌شناسی](wiki-"
+"psychology.md)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-manipulation.md
 #, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/manipulation)"
-msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/manipulation)"
+msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/manipulation)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-manipulation.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-manipulation.md
 #, markdown-text
@@ -172,9 +215,13 @@ msgid ""
 "[Manipulation (psychology) on "
 "Wikipedia](https://en.wikipedia.org/wiki/Manipulation_%28psychology%29): the"
 " full article, its sources and its talk page"
-msgstr "[«Manipulation (psychology)» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Manipulation_%28psychology%29): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«Manipulation (psychology)» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Manipulation_%28psychology%29): "
+"مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-manipulation.md
 #, markdown-text
@@ -182,13 +229,19 @@ msgid ""
 "[Media manipulation on "
 "Wikipedia](https://en.wikipedia.org/wiki/Media_manipulation): the full "
 "article, its sources and its talk page"
-msgstr "[«Media manipulation» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Media_manipulation): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«Media manipulation» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Media_manipulation): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-manipulation.md
 #, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
-msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"
+msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

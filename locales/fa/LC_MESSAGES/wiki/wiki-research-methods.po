@@ -12,14 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title #
 #: wiki/wiki-research-methods.md
 #, markdown-text, no-wrap
 msgid "Research methods"
 msgstr "روش‌های پژوهش"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-research-methods.md
 #, markdown-text, no-wrap
@@ -28,9 +30,12 @@ msgid ""
 " experiments, interviews and text analysis.** This page quotes Wikipedia's "
 "summary, gives a plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
-"**فن~های مشخصی برای گردآوری و تحلیل داده~ها، مانند پیمایش، آزمایش، مصاحبه و تحلیل متن.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+"**فن‌های مشخصی برای گردآوری و تحلیل داده‌ها، مانند پیمایش، آزمایش، مصاحبه و "
+"تحلیل متن.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و"
+" نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-research-methods.md
 #, markdown-text, no-wrap
@@ -51,7 +56,8 @@ msgid ""
 "of prior projects or the project as a whole.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-research-methods.md
 #, markdown-text, no-wrap
@@ -65,7 +71,14 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
-"*منبع:* «Research»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1387524791](https://en.wikipedia.org/w/index.php?title=Research&oldid=1387524791) (2026-11-24)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Research&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+"*منبع:* «Research»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1387524791](https://en.wikipedia.org/w/index.php?title=Research&oldid=1387524791)"
+" (2026-11-24)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Research&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
 #. type: Plain text
 #: wiki/wiki-research-methods.md
@@ -84,7 +97,8 @@ msgid ""
 "if applicable, data collection methods and a statistical analysis plan.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-research-methods.md
 #, markdown-text, no-wrap
@@ -96,16 +110,23 @@ msgid ""
 " Quoted unchanged from Wikipedia (the summary and further sentences from the"
 " opening of the article); same licence as above.\n"
 msgstr ""
-"*منبع:* «Research design»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1361189808](https://en.wikipedia.org/w/index.php?title=Research_design&oldid=1361189808) (2026-06-26)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Research_design&action=history). بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه و جمله‌های بعدی از بخش آغازین مقاله)؛ مجوز مانند بالا.\n"
+"*منبع:* «Research design»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1361189808](https://en.wikipedia.org/w/index.php?title=Research_design&oldid=1361189808)"
+" (2026-06-26)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Research_design&action=history)."
+" بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه و جمله‌های بعدی از بخش آغازین "
+"مقاله)؛ مجوز مانند بالا.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-research-methods.md
 #, markdown-text, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-research-methods.md
 #, markdown-text, no-wrap
@@ -113,9 +134,11 @@ msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
-"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-research-methods.md
 #, markdown-text
@@ -129,30 +152,41 @@ msgid ""
 "meta-analytic. A strong design yields valid answers; a weak one gives "
 "unreliable or irrelevant ones. A design also reflects the researcher's views"
 " on the nature of knowledge and reality."
-msgstr "پژوهش کاری دقیق و برنامه~ریزی~شده است که با گردآوری، سازمان~دهی و تحلیل شواهد و کوشش برای مهار سوگیری و خطا بر دانسته~ها می~افزاید. روش~های پژوهش شیوه~های مشخص انجام این کار است. طرح پژوهش برنامه~ی کلی است: پرسش، نظریه~های پشت آن، چگونگی گردآوری داده و چگونگی رسیدن به پاسخ از آن. ویکی~پدیا انواع پژوهش مانند توصیفی، همبستگی، آزمایشی، مروری و فراتحلیلی را نام می~برد. طرح قوی پاسخ~های معتبر می~دهد و طرح ضعیف پاسخ~های نامطمئن یا نامربوط. طرح همچنین دیدگاه پژوهشگر درباره~ی ماهیت دانش و واقعیت را بازمی~تاباند."
+msgstr ""
+"پژوهش کاری دقیق و برنامه‌ریزی‌شده است که با گردآوری، سازمان‌دهی و تحلیل "
+"شواهد و کوشش برای مهار سوگیری و خطا بر دانسته‌ها می‌افزاید. روش‌های پژوهش "
+"شیوه‌های مشخص انجام این کار است. طرح پژوهش برنامه‌ی کلی است: پرسش، نظریه‌های"
+" پشت آن، چگونگی گردآوری داده و چگونگی رسیدن به پاسخ از آن. ویکی‌پدیا انواع "
+"پژوهش مانند توصیفی، همبستگی، آزمایشی، مروری و فراتحلیلی را نام می‌برد. طرح "
+"قوی پاسخ‌های معتبر می‌دهد و طرح ضعیف پاسخ‌های نامطمئن یا نامربوط. طرح همچنین"
+" دیدگاه پژوهشگر درباره‌ی ماهیت دانش و واقعیت را بازمی‌تاباند."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-research-methods.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-research-methods.md
 #, markdown-text
 msgid "**Broader topics:** [Scientific method](wiki-scientific-method.md)"
 msgstr "**موضوع‌های کلی‌تر:** [روش علمی](wiki-scientific-method.md)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-research-methods.md
 #, markdown-text
 msgid "**Narrower topics:** [Data annotation](wiki-data-annotation.md)"
 msgstr "**موضوع‌های جزئی‌تر:** [برچسب‌گذاری داده](wiki-data-annotation.md)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-research-methods.md
 #, markdown-text
@@ -160,9 +194,13 @@ msgid ""
 "**Proposals:** [Research methodology for the WLF "
 "dataset](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
 "research-methodology)"
-msgstr "**طرح‌های پیشنهادی:** [نمایش روی نقشه](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-research-methodology)"
+msgstr ""
+"**طرح‌های پیشنهادی:** [نمایش روی "
+"نقشه](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
+"research-methodology)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-research-methods.md
 #, markdown-text
@@ -170,25 +208,33 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/research-"
 "methods)"
-msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/research-methods)"
+msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/research-"
+"methods)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-research-methods.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-research-methods.md
 #, markdown-text
 msgid ""
 "[Research on Wikipedia](https://en.wikipedia.org/wiki/Research): the full "
 "article, its sources and its talk page"
-msgstr "[«Research» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Research): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«Research» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Research): "
+"مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-research-methods.md
 #, markdown-text
@@ -196,13 +242,19 @@ msgid ""
 "[Research design on "
 "Wikipedia](https://en.wikipedia.org/wiki/Research_design): the full article,"
 " its sources and its talk page"
-msgstr "[«Research design» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Research_design): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«Research design» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Research_design): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-research-methods.md
 #, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
-msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"
+msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

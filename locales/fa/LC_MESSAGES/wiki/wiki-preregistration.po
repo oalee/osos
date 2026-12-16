@@ -12,14 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title #
 #: wiki/wiki-preregistration.md
 #, markdown-text, no-wrap
 msgid "Preregistration and Registered Reports"
 msgstr "پیش‌ثبت و گزارش‌های ثبت‌شده"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-preregistration.md
 #, markdown-text, no-wrap
@@ -29,9 +31,13 @@ msgid ""
 "page quotes Wikipedia's summary, gives a plain version and shows where the "
 "topic connects to OSOS.\n"
 msgstr ""
-"**ثبت فرضیه~ها، روش~ها و تحلیل یک پژوهش پیش از انجام آن، و مجله~هایی که طرح را پیش از وجود داده~ها داوری و می~پذیرند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+"**ثبت فرضیه‌ها، روش‌ها و تحلیل یک پژوهش پیش از انجام آن، و مجله‌هایی که طرح "
+"را پیش از وجود داده‌ها داوری و می‌پذیرند.** این صفحه خلاصه‌ی ویکی‌پدیا را "
+"نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند "
+"می‌خورد.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-preregistration.md
 #, markdown-text, no-wrap
@@ -50,7 +56,8 @@ msgid ""
 "collection.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-preregistration.md
 #, markdown-text, no-wrap
@@ -64,7 +71,14 @@ msgid ""
 "4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
 "therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
-"*منبع:* «Preregistration (science)»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1385417070](https://en.wikipedia.org/w/index.php?title=Preregistration_%28science%29&oldid=1385417070) (2026-11-13)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Preregistration_%28science%29&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+"*منبع:* «Preregistration (science)»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1385417070](https://en.wikipedia.org/w/index.php?title=Preregistration_%28science%29&oldid=1385417070)"
+" (2026-11-13)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Preregistration_%28science%29&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
 #. type: Plain text
 #: wiki/wiki-preregistration.md
@@ -79,7 +93,8 @@ msgid ""
 "or not.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-preregistration.md
 #, markdown-text, no-wrap
@@ -90,16 +105,22 @@ msgid ""
 "contributors](https://en.wikipedia.org/w/index.php?title=Registered_report&action=history)."
 " Quoted unchanged from Wikipedia (the summary); same licence as above.\n"
 msgstr ""
-"*منبع:* «Registered report»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1391467816](https://en.wikipedia.org/w/index.php?title=Registered_report&oldid=1391467816) (2026-12-14)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Registered_report&action=history). بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه)؛ مجوز مانند بالا.\n"
+"*منبع:* «Registered report»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1391467816](https://en.wikipedia.org/w/index.php?title=Registered_report&oldid=1391467816)"
+" (2026-12-14)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Registered_report&action=history)."
+" بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه)؛ مجوز مانند بالا.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-preregistration.md
 #, markdown-text, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-preregistration.md
 #, markdown-text, no-wrap
@@ -107,9 +128,11 @@ msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
-"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-preregistration.md
 #, markdown-text
@@ -122,41 +145,57 @@ msgid ""
 "the study without considering whether the results support the question. The "
 "aim of both is to reduce publication bias and make research more "
 "transparent. Registering clinical trials is a related practice."
-msgstr "پیش~ثبت یعنی پیش از آغاز پژوهش بنویسید چه انتظار دارید و چگونه می~آزمایید، تا پس از رسیدن نتیجه~ها طرح بی~صدا تغییر نکند. گزارش ثبت~شده یک گام جلوتر می~رود: یک مجله پرسش، طرح و برنامه~ی تحلیل را پیش از گردآوری هر داده داوری می~کند و می~تواند اصولاً مقاله را بپذیرد. مجله پژوهش را بی~آنکه ببیند نتیجه~ها پرسش را تأیید می~کنند یا نه ارزیابی می~کند. هدف هر دو کاهش سوگیری انتشار و شفاف~تر کردن پژوهش است. ثبت کارآزمایی~های بالینی کاری نزدیک به آن است."
+msgstr ""
+"پیش‌ثبت یعنی پیش از آغاز پژوهش بنویسید چه انتظار دارید و چگونه می‌آزمایید، "
+"تا پس از رسیدن نتیجه‌ها طرح بی‌صدا تغییر نکند. گزارش ثبت‌شده یک گام جلوتر "
+"می‌رود: یک مجله پرسش، طرح و برنامه‌ی تحلیل را پیش از گردآوری هر داده داوری "
+"می‌کند و می‌تواند اصولاً مقاله را بپذیرد. مجله پژوهش را بی‌آنکه ببیند "
+"نتیجه‌ها پرسش را تأیید می‌کنند یا نه ارزیابی می‌کند. هدف هر دو کاهش سوگیری "
+"انتشار و شفاف‌تر کردن پژوهش است. ثبت کارآزمایی‌های بالینی کاری نزدیک به آن "
+"است."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-preregistration.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-preregistration.md
 #, markdown-text
 msgid ""
 "**Broader topics:** [Open science](wiki-open-science.md) · [Scientific "
 "method](wiki-scientific-method.md)"
-msgstr "**موضوع‌های کلی‌تر:** [علم باز](wiki-open-science.md) · [روش علمی](wiki-scientific-method.md)"
+msgstr ""
+"**موضوع‌های کلی‌تر:** [علم باز](wiki-open-science.md) · [روش علمی](wiki-"
+"scientific-method.md)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-preregistration.md
 #, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/preregistration)"
-msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/preregistration)"
+msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/preregistration)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-preregistration.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-preregistration.md
 #, markdown-text
@@ -164,9 +203,13 @@ msgid ""
 "[Preregistration (science) on "
 "Wikipedia](https://en.wikipedia.org/wiki/Preregistration_%28science%29): the"
 " full article, its sources and its talk page"
-msgstr "[«Preregistration (science)» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Preregistration_%28science%29): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«Preregistration (science)» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Preregistration_%28science%29): "
+"مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-preregistration.md
 #, markdown-text
@@ -174,13 +217,19 @@ msgid ""
 "[Registered report on "
 "Wikipedia](https://en.wikipedia.org/wiki/Registered_report): the full "
 "article, its sources and its talk page"
-msgstr "[«Registered report» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Registered_report): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«Registered report» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Registered_report): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-preregistration.md
 #, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
-msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"
+msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

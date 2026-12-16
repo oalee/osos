@@ -12,14 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title #
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text, no-wrap
 msgid "Shadow libraries (Sci-Hub)"
 msgstr "کتابخانه‌های سایه (Sci-Hub)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text, no-wrap
@@ -29,9 +31,13 @@ msgid ""
 "quotes Wikipedia's summary, gives a plain version and shows where the topic "
 "connects to OSOS.\n"
 msgstr ""
-"**وب~گاه~هایی که مقاله~ها و کتاب~های پژوهشی پشت دیوار پرداخت را بدون اجازه~ی ناشران عرضه می~کنند و Sci-Hub شناخته~شده~ترین آن~هاست.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+"**وب‌گاه‌هایی که مقاله‌ها و کتاب‌های پژوهشی پشت دیوار پرداخت را بدون اجازه‌ی"
+" ناشران عرضه می‌کنند و Sci-Hub شناخته‌شده‌ترین آن‌هاست.** این صفحه خلاصه‌ی "
+"ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به "
+"اوسوس پیوند می‌خورد.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text, no-wrap
@@ -51,7 +57,8 @@ msgid ""
 "the most popular shadow libraries for books and academic literature.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text, no-wrap
@@ -65,7 +72,14 @@ msgid ""
 "Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). "
 "This page is therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
-"*منبع:* «Shadow library»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1391432654](https://en.wikipedia.org/w/index.php?title=Shadow_library&oldid=1391432654) (2026-12-14)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Shadow_library&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا و جمله‌های بعدی از بخش آغازین مقاله نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+"*منبع:* «Shadow library»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1391432654](https://en.wikipedia.org/w/index.php?title=Shadow_library&oldid=1391432654)"
+" (2026-12-14)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Shadow_library&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا و جمله‌های بعدی از بخش آغازین مقاله نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
 #. type: Plain text
 #: wiki/wiki-shadow-libraries.md
@@ -98,7 +112,8 @@ msgid ""
 "publishers.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text, no-wrap
@@ -110,16 +125,23 @@ msgid ""
 "Hub&action=history). Quoted unchanged from Wikipedia (the summary and "
 "further sentences from the opening of the article); same licence as above.\n"
 msgstr ""
-"*منبع:* «Sci-Hub»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1391322808](https://en.wikipedia.org/w/index.php?title=Sci-Hub&oldid=1391322808) (2026-12-13)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Sci-Hub&action=history). بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه و جمله‌های بعدی از بخش آغازین مقاله)؛ مجوز مانند بالا.\n"
+"*منبع:* «Sci-Hub»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1391322808](https://en.wikipedia.org/w/index.php?title=Sci-"
+"Hub&oldid=1391322808) (2026-12-13)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Sci-"
+"Hub&action=history). بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه و جمله‌های "
+"بعدی از بخش آغازین مقاله)؛ مجوز مانند بالا.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text, no-wrap
@@ -127,9 +149,11 @@ msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
-"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text
@@ -143,24 +167,38 @@ msgid ""
 "because research is usually funded by taxpayers. This page describes the "
 "topic and gives no way to reach any such site. For legal ways to read "
 "research, see open access."
-msgstr "کتابخانه~های سایه، که کتابخانه~های دزدی یا دسترسی آزاد سیاه هم نامیده می~شوند، وب~گاه~هایی هستند که کارهای رقمی را که معمولاً پشت دیوار پرداخت یا دشوار~یاب~اند عرضه می~کنند، مانند مقاله~ها و کتاب~های پژوهشی. Sci-Hub که در ۲۰۱۱ بنیان گذاشته شد برای مقاله~ها شناخته~شده~ترین است. در ایالات متحده دو بار، در ۲۰۱۵ و ۲۰۱۷، به نقض حق نشر از آن شکایت شد و هر دو دعوا را به صورت غیابی باخت. ناشران می~گویند حق نشر را نقض می~کند؛ برخی دانشمندان از آن ستایش می~کنند چون پژوهش معمولاً با مالیات مردم تأمین مالی می~شود. این صفحه موضوع را توصیف می~کند و هیچ راهی برای دسترسی به چنین وب~گاهی نمی~دهد. برای راه~های قانونی خواندن پژوهش، «دسترسی آزاد» را ببینید."
+msgstr ""
+"کتابخانه‌های سایه، که کتابخانه‌های دزدی یا دسترسی آزاد سیاه هم نامیده "
+"می‌شوند، وب‌گاه‌هایی هستند که کارهای رقمی را که معمولاً پشت دیوار پرداخت یا "
+"دشوار‌یاب‌اند عرضه می‌کنند، مانند مقاله‌ها و کتاب‌های پژوهشی. Sci-Hub که در "
+"۲۰۱۱ بنیان گذاشته شد برای مقاله‌ها شناخته‌شده‌ترین است. در ایالات متحده دو "
+"بار، در ۲۰۱۵ و ۲۰۱۷، به نقض حق نشر از آن شکایت شد و هر دو دعوا را به صورت "
+"غیابی باخت. ناشران می‌گویند حق نشر را نقض می‌کند؛ برخی دانشمندان از آن ستایش"
+" می‌کنند چون پژوهش معمولاً با مالیات مردم تأمین مالی می‌شود. این صفحه موضوع "
+"را توصیف می‌کند و هیچ راهی برای دسترسی به چنین وب‌گاهی نمی‌دهد. برای راه‌های"
+" قانونی خواندن پژوهش، «دسترسی آزاد» را ببینید."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text
 msgid ""
 "**Broader topics:** [Law](wiki-law.md) · [Open access](wiki-open-access.md)"
-msgstr "**موضوع‌های کلی‌تر:** [قانون](wiki-law.md) · [دسترسی آزاد](wiki-open-access.md)"
+msgstr ""
+"**موضوع‌های کلی‌تر:** [قانون](wiki-law.md) · [دسترسی آزاد](wiki-open-"
+"access.md)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text
@@ -168,38 +206,52 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/shadow-"
 "libraries)"
-msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/shadow-libraries)"
+msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/shadow-"
+"libraries)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text
 msgid ""
 "[Shadow library on Wikipedia](https://en.wikipedia.org/wiki/Shadow_library):"
 " the full article, its sources and its talk page"
-msgstr "[«Shadow library» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Shadow_library): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«Shadow library» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Shadow_library): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text
 msgid ""
 "[Sci-Hub on Wikipedia](https://en.wikipedia.org/wiki/Sci-Hub): the full "
 "article, its sources and its talk page"
-msgstr "[«Sci-Hub» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Sci-Hub): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«Sci-Hub» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Sci-Hub): "
+"مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-shadow-libraries.md
 #, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
-msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"
+msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

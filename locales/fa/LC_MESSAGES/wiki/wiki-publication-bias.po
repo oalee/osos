@@ -12,14 +12,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title #
 #: wiki/wiki-publication-bias.md
 #, markdown-text, no-wrap
 msgid "Publication bias"
 msgstr "سوگیری انتشار"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-publication-bias.md
 #, markdown-text, no-wrap
@@ -28,9 +30,13 @@ msgid ""
 "published record favours positive findings.** This page quotes Wikipedia's "
 "summary, gives a plain version and shows where the topic connects to OSOS.\n"
 msgstr ""
-"**وضعیتی که در آن نتیجه~ی یک پژوهش تعیین می~کند منتشر شود یا نه، و در نتیجه سابقه~ی منتشرشده به یافته~های مثبت تمایل دارد.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+"**وضعیتی که در آن نتیجه‌ی یک پژوهش تعیین می‌کند منتشر شود یا نه، و در نتیجه "
+"سابقه‌ی منتشرشده به یافته‌های مثبت تمایل دارد.** این صفحه خلاصه‌ی ویکی‌پدیا "
+"را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس "
+"پیوند می‌خورد.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-publication-bias.md
 #, markdown-text, no-wrap
@@ -53,7 +59,8 @@ msgid ""
 "dredging.\n"
 msgstr ""
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-publication-bias.md
 #, markdown-text, no-wrap
@@ -67,16 +74,25 @@ msgid ""
 "Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). "
 "This page is therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
 msgstr ""
-"*منبع:* «Publication bias»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1368850151](https://en.wikipedia.org/w/index.php?title=Publication_bias&oldid=1368850151) (2026-08-11)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Publication_bias&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا و جمله‌های بعدی از بخش آغازین مقاله نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+"*منبع:* «Publication bias»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1368850151](https://en.wikipedia.org/w/index.php?title=Publication_bias&oldid=1368850151)"
+" (2026-08-11)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Publication_bias&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا و جمله‌های بعدی از بخش آغازین مقاله نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-publication-bias.md
 #, markdown-text, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-publication-bias.md
 #, markdown-text, no-wrap
@@ -84,9 +100,11 @@ msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
 msgstr ""
-"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-publication-bias.md
 #, markdown-text
@@ -101,25 +119,39 @@ msgid ""
 "they collect data, and other methods such as p-curve analysis, which tries "
 "to detect the bias. Studying it is a main topic of metascience, the science "
 "of how science is done."
-msgstr "سوگیری انتشار یعنی اینکه منتشر شدن یک پژوهش به آنچه یافته بستگی دارد. پژوهش~هایی با نتیجه~ی روشن و از نظر آماری معنادار حدود سه برابر بیشتر از پژوهش~هایی که چیزی نیافته~اند منتشر می~شوند. بیشتر اوقات خود پژوهشگران نتیجه~های تهی را نمی~فرستند. سابقه~ی منتشرشده آن~گاه مثبت~تر از شواهد واقعی به نظر می~آید و ممکن است پژوهشگران به جست~وجوی نتیجه~ی معنادار سوق داده شوند. راه~های مقابله شامل این است که از نویسندگان بخواهند روش و تحلیل خود را پیش از گردآوری داده~ها ثبت کنند، و روش~های دیگری مانند تحلیل p-curve که می~کوشد این سوگیری را شناسایی کند. مطالعه~ی آن از موضوع~های اصلی فراعلم است، یعنی علمِ چگونگی انجام علم."
+msgstr ""
+"سوگیری انتشار یعنی اینکه منتشر شدن یک پژوهش به آنچه یافته بستگی دارد. "
+"پژوهش‌هایی با نتیجه‌ی روشن و از نظر آماری معنادار حدود سه برابر بیشتر از "
+"پژوهش‌هایی که چیزی نیافته‌اند منتشر می‌شوند. بیشتر اوقات خود پژوهشگران "
+"نتیجه‌های تهی را نمی‌فرستند. سابقه‌ی منتشرشده آن‌گاه مثبت‌تر از شواهد واقعی "
+"به نظر می‌آید و ممکن است پژوهشگران به جست‌وجوی نتیجه‌ی معنادار سوق داده "
+"شوند. راه‌های مقابله شامل این است که از نویسندگان بخواهند روش و تحلیل خود را"
+" پیش از گردآوری داده‌ها ثبت کنند، و روش‌های دیگری مانند تحلیل p-curve که "
+"می‌کوشد این سوگیری را شناسایی کند. مطالعه‌ی آن از موضوع‌های اصلی فراعلم است،"
+" یعنی علمِ چگونگی انجام علم."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-publication-bias.md
 #, markdown-text, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-publication-bias.md
 #, markdown-text
 msgid ""
 "**Broader topics:** [Peer review](wiki-peer-review.md) · [Statistics](wiki-"
 "statistics.md)"
-msgstr "**موضوع‌های کلی‌تر:** [داوری همتا](wiki-peer-review.md) · [آمار](wiki-statistics.md)"
+msgstr ""
+"**موضوع‌های کلی‌تر:** [داوری همتا](wiki-peer-review.md) · [آمار](wiki-"
+"statistics.md)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-publication-bias.md
 #, markdown-text
@@ -127,16 +159,21 @@ msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/publication-"
 "bias)"
-msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/publication-bias)"
+msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/publication-"
+"bias)"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-publication-bias.md
 #, markdown-text, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-publication-bias.md
 #, markdown-text
@@ -144,13 +181,19 @@ msgid ""
 "[Publication bias on "
 "Wikipedia](https://en.wikipedia.org/wiki/Publication_bias): the full "
 "article, its sources and its talk page"
-msgstr "[«Publication bias» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Publication_bias): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+msgstr ""
+"[«Publication bias» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Publication_bias): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-publication-bias.md
 #, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
-msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"
+msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"
