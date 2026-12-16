@@ -1,4 +1,4 @@
-/* Problem pages. Two jobs.
+/* Problem pages. Three jobs (the positions of station 3 are the third; see below).
    1. The rail: marks the station in view (the rail is plain links, so the page works without this).
    2. Writing: me too, add your view, build on this, the Say box. Everything goes to /say (say/server.py) and waits for a person
       to approve it. The page holds no such control; they are put into their empty slots only when /say answers. While
@@ -108,6 +108,67 @@
     });
   }
   if (slots('metoo').length || slots('addview').length || slots('buildon').length || slots('say').length) probe(function (on) { if (on) writing(); });
+
+  /* positions (station 3): one at a time, answers kept in localStorage on this device only. Nothing here sends anything.
+     Without this script the page shows every position with its reasons as a plain list. */
+  var box = document.getElementById('posbox');
+  if (box) (function () {
+    var items = Array.prototype.slice.call(box.querySelectorAll('li.pos')), key = 'osos.pos.' + pid, mine = {}, cur = 0;
+    try { mine = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (x) { mine = {}; }
+    function save() { try { localStorage.setItem(key, JSON.stringify(mine)); } catch (x) {} }
+    var CH = [['agree', T.pos_agree], ['disagree', T.pos_disagree], ['unsure', T.pos_unsure]];
+    var back = el('button', { type: 'button', 'class': 'posbtn', text: '\u2039 ' + T.pos_back });
+    var next = el('button', { type: 'button', 'class': 'posbtn', text: T.pos_next + ' \u203a' });
+    box.querySelector('.posnav').appendChild(back); box.querySelector('.posnav').appendChild(next);
+    var you = box.querySelector('.posyou');
+    function paint(li) {
+      var sid = li.getAttribute('data-id');
+      Array.prototype.forEach.call(li.querySelectorAll('.posctl .choice'), function (b) { b.setAttribute('aria-pressed', mine[sid] === b.getAttribute('data-v') ? 'true' : 'false'); });
+    }
+    items.forEach(function (li) {
+      var sid = li.getAttribute('data-id'), ctl = li.querySelector('.posctl'), grp = el('div', { role: 'group', 'aria-label': T.pos_group, 'class': 'choices' });
+      CH.forEach(function (c) {
+        var b = el('button', { type: 'button', 'class': 'choice', 'data-v': c[0], 'aria-pressed': 'false', text: c[1] });
+        b.onclick = function () {
+          if (mine[sid] === c[0]) delete mine[sid]; else { mine[sid] = c[0]; li.classList.add('open'); tog.textContent = T.pos_hide; tog.setAttribute('aria-expanded', 'true'); }
+          save(); paint(li); summary();
+        };
+        grp.appendChild(b);
+      });
+      var tog = el('button', { type: 'button', 'class': 'posbtn soft', 'aria-expanded': 'false', text: T.pos_show });
+      tog.onclick = function () { var o = li.classList.toggle('open'); tog.textContent = o ? T.pos_hide : T.pos_show; tog.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+      ctl.appendChild(grp); ctl.appendChild(tog); paint(li);
+      if (mine[sid]) { li.classList.add('open'); tog.textContent = T.pos_hide; tog.setAttribute('aria-expanded', 'true'); }
+    });
+    function summary() {
+      you.textContent = '';
+      var c = { agree: 0, disagree: 0, unsure: 0 }, k = 0, rest = [];
+      items.forEach(function (li, i) {
+        var v = mine[li.getAttribute('data-id')]; if (!v) return; c[v]++; k++;
+        if (v === 'disagree' && li.getAttribute('data-props')) rest.push(i + 1);
+      });
+      you.appendChild(el('h3', { 'class': 'sub', text: T.you_h }));
+      you.appendChild(el('p', { 'class': 'muted', text: T.you_local }));
+      if (!k) { you.appendChild(el('p', { text: T.you_none })); return; }
+      you.appendChild(el('p', { 'class': 'yousum', text: fmt(T.you_sum, { k: k, n: items.length, a: c.agree, d: c.disagree, u: c.unsure }) }));
+      rest.forEach(function (n) {
+        you.appendChild(el('p', { 'class': 'yourest' }, [fmt(T.you_rest, { n: n }) + ' ', el('a', { href: '#proposals', text: '\u203a' })]));
+      });
+      var clr = el('button', { type: 'button', 'class': 'posbtn soft', text: T.you_clear });
+      clr.onclick = function () { mine = {}; save(); items.forEach(paint); summary(); var m = el('p', { 'class': 'saymsg', role: 'status', text: T.you_cleared }); you.appendChild(m); };
+      you.appendChild(clr);
+    }
+    function show(i) {
+      cur = Math.max(0, Math.min(items.length - 1, i));
+      items.forEach(function (li, j) { li.classList.toggle('cur', j === cur); });
+      back.disabled = cur === 0; next.disabled = cur === items.length - 1;
+    }
+    back.onclick = function () { show(cur - 1); };
+    next.onclick = function () { show(cur + 1); };
+    function fromHash() { var m = /^#pos-(\w+)$/.exec(location.hash || ''); if (m) items.forEach(function (li, j) { if (li.getAttribute('data-id') === m[1]) show(j); }); }
+    window.addEventListener('hashchange', fromHash);
+    box.classList.add('js'); show(0); summary(); fromHash();
+  })();
 
   /* scroll-spy: the station nearest the top of the screen is "current" in the rail */
   var links = Array.prototype.slice.call(document.querySelectorAll('.prail a[data-st]'));

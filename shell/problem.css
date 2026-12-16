@@ -128,3 +128,49 @@ button.metoo[aria-pressed=true]:hover{background:var(--accent)}
 .fmore{margin-block-start:6px}
 .fmore summary{cursor:pointer;min-block-size:44px;display:flex;align-items:center;color:var(--accent);font-size:15px}
 .fmore p{margin:0 0 6px;font-size:15px}
+
+/* ---- positions (P6), answers bar (P10), cost bar (P9), Farsi (P8) ---- */
+.poslabel{font-weight:600}
+.posbox{margin:14px 0}
+.poslist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pos{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px}
+.posn{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin:0 0 4px}
+.postext{font-size:19px;line-height:1.35;margin:0 0 6px;font-weight:600}
+.possrc{font-size:14px;margin:0 0 8px}
+.reasons{display:grid;gap:12px;margin-block-start:10px}
+.rcol h4{margin:0 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.rfor h4{color:var(--accent)}
+.rcol ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rcol li{font-size:15px;padding-inline-start:10px;border-inline-start:3px solid var(--line)}
+.rfor li{border-inline-start-color:var(--accent)}
+.rsrc{white-space:nowrap}
+.rby{font-size:13px;color:var(--muted)}
+.rl{font-size:14px}
+.posbox.js .pos{display:none}
+.posbox.js .pos.cur{display:block}
+.posbox.js .pos:not(.open) .reasons{display:none}
+.posbox:not(.js) .posctl,.posbox:not(.js) .posnav,.posbox:not(.js) .posyou{display:none}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 6px}
+.prob .posbtn,.prob .choice{min-block-size:46px;min-height:46px;box-sizing:border-box;padding:6px 14px;border:1px solid var(--accent);border-radius:999px;background:var(--panel);color:var(--text);font-size:16px;font-weight:600;cursor:pointer}
+.choice[aria-pressed=true]{background:var(--accent);color:var(--panel)}
+.posbtn.soft{border-color:var(--line);font-weight:500}
+.posbtn:disabled{opacity:.45;cursor:default}
+.posnav{display:flex;justify-content:space-between;gap:8px;margin-block-start:10px}
+.posyou{border:1px dashed var(--line);border-radius:12px;padding:6px 14px 12px;margin-block-start:14px}
+.posyou .sub{margin-block-start:8px}
+.abar{display:flex;block-size:12px;border-radius:6px;overflow:hidden;background:var(--line);margin-block-start:6px;direction:ltr}
+.ab-agree{background:var(--accent)}.ab-disagree{background:var(--warn,#b3472f)}.ab-unsure{background:var(--muted)}
+[dir=rtl] .abar{direction:rtl}
+.aline{font-size:14px;margin:4px 0 0}
+.cbar{position:relative;block-size:12px;border-radius:6px;background:repeating-linear-gradient(135deg,var(--line) 0 4px,transparent 4px 8px);border:1px solid var(--line);margin-block-start:6px;overflow:hidden}
+.cb-min{position:absolute;inset-block:0;inset-inline-start:0;background:var(--muted);opacity:.5}
+.cb-fund{position:absolute;inset-block:0;inset-inline-start:0;background:var(--accent)}
+.cbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:2px 0 4px}
+.panswers a{display:inline-flex;align-items:center;min-block-size:32px}
+.nt{font-size:12px;color:var(--muted);font-style:normal}
+[dir=rtl] .prob{text-align:start}
+[dir=rtl] .posbtn span,[dir=rtl] .posnav .posbtn{unicode-bidi:plaintext}
+@media (min-width:700px){.reasons{grid-template-columns:1fr 1fr}.rdepends{grid-column:1/-1}}
+@media (max-width:480px){.choices{grid-template-columns:1fr}}
+.srcl,.rsrc{white-space:normal;overflow-wrap:anywhere}
+.pos,.fact,.prop2{min-inline-size:0}

@@ -96,6 +96,79 @@ class T(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    # ---- slice 2 ----
+    def stmt(self, **kw):
+        r = {"text": "A reason.", "source": {"label": "s", "url": "/x/"}}
+        d = {"id": "s1", "text": "A position.", "source": {"label": "s", "url": "/x/"}, "for": [r], "against": [r]}
+        d.update(kw); return d
+
+    def test_statements_rules(self):
+        self.assertTrue(self.run_check(prob("a-one", statements=[self.stmt()]))[0])
+        self.assertFalse(self.run_check(prob("a-one", statements=[self.stmt(against=[])]))[0])           # both sides needed
+        bad = self.stmt(); bad["for"] = [{"text": "No source."}]
+        self.assertFalse(self.run_check(prob("a-one", statements=[bad]))[0])                           # every reason has a source
+        self.assertFalse(self.run_check(prob("a-one", statements=[self.stmt(), self.stmt()]))[0])      # unique ids
+
+    def test_round_and_answers(self):
+        rnd = {"state": "invited", "invited": 7, "answered": 5, "facilitator": "Fay", "date": "2027-01-20"}
+        ok = prob("a-one", round=rnd, statements=[self.stmt(answers={"agree": 3, "disagree": 1, "unsure": 1})])
+        self.assertTrue(self.run_check(ok)[0])
+        self.assertFalse(self.run_check(prob("a-one", round=rnd, statements=[self.stmt(answers={"agree": 6})]))[0])   # more than answered
+        self.assertFalse(self.run_check(prob("a-one", statements=[self.stmt(answers={"agree": 1})]))[0])             # answers need a round
+        self.assertFalse(self.run_check(prob("a-one", round=dict(rnd, answered=9), statements=[self.stmt()]))[0])
+
+    def test_proposal_cost_and_answers(self):
+        pr_ = {"slug": "wlf-labelling", "cost": "c", "needs": "n", "cost_min": 100, "cost_max": 50}
+        self.assertFalse(self.run_check(prob("a-one", proposals=[pr_]))[0])
+        pr_ = dict(pr_, cost_max=500, answers=["s9"])
+        self.assertFalse(self.run_check(prob("a-one", proposals=[pr_]))[0])                            # no such position
+        self.assertTrue(self.run_check(prob("a-one", statements=[self.stmt(id="s9")], proposals=[pr_]))[0])
+
+    def test_real_positions_and_farsi_fields(self):
+        for _, d in pr.problems():
+            self.assertEqual(len(d["statements"]), 6)
+            self.assertTrue(d.get("unknown_fa"))
+
+    def build_tmp(self):
+        tmp = tempfile.mkdtemp()
+        os.makedirs(os.path.join(tmp, "en/_app"))
+        with contextlib.redirect_stdout(io.StringIO()):
+            pr.build(tmp)
+        return tmp
+
+    def read(self, tmp, rel):
+        with open(os.path.join(tmp, rel), encoding="utf-8") as f:
+            return f.read()
+
+    def test_farsi_pages_are_rtl_and_complete(self):
+        tmp = self.build_tmp()
+        try:
+            for pid in ("propaganda", "truth-about-iran-online"):
+                h = self.read(tmp, "fa/problems/%s/index.html" % pid)
+                self.assertIn('<html lang="fa" dir="rtl">', h)
+                self.assertEqual(h.count('class="pos"'), 6)
+                self.assertNotIn(pr.words("fa")["not_translated"], h)       # every Farsi field of the two files exists
+                for sid in ("problem", "known", "views", "proposals", "results"):
+                    self.assertIn('<section class="st" id="%s"' % sid, h)
+            self.assertIn('href="/fa/problems/propaganda/"', self.read(tmp, "fa/problems/index.html"))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_cost_bar_funded_and_answers_bar(self):
+        tmp = self.build_tmp()
+        try:
+            h = self.read(tmp, "en/problems/truth-about-iran-online/index.html")
+            self.assertIn('class="cbar"', h); self.assertIn("Funded: \u20ac0", h); self.assertIn("position 1", h)
+            self.assertNotIn('class="abar"', h)                  # no answers yet: no bar is drawn
+        finally:
+            shutil.rmtree(tmp)
+        rnd = {"state": "invited", "invited": 7, "answered": 5, "facilitator": "Fay", "date": "2027-01-20"}
+        bar = pr.answers_bar(self.stmt(answers={"agree": 3, "disagree": 1, "unsure": 1}), rnd, pr.words("en"))
+        self.assertIn("3 of 5 invited researchers agree", bar)
+
+    def test_letter_line(self):
+        self.assertIn("/en/problems/propaganda/#views", pr.letter("propaganda"))
+
 
 if __name__ == "__main__":
     unittest.main()

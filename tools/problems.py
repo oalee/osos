@@ -442,7 +442,7 @@ def proposal_card(pr, g, W, lang, stids):
             '<p class="pcost"><span class="lbl">%s</span> %s</p>%s'
             '<p class="pfund"><span class="lbl">%s</span> %s</p><p class="pneed"><span class="lbl">%s</span> %s</p>%s<div class="slot" data-slot="buildon" data-slug="%s"></div>'
             '<p class="prow pdoors"><a href="/en/%s/">%s</a><a href="/en/%s/#cost-%s">%s</a></p></li>') % (
-        e(pr["slug"]), e(pr["slug"]), title if lang != "en" else title,
+        e(pr["slug"]), e(pr["slug"]), title,
         e(s4["state_proposal"] if g.get("status") == "proposal" else g.get("status", "")), summ,
         e(s4["cost"]), loc(pr, "cost", lang, W), cost_bar(pr, W),
         e(s4["funded"]), e(s4["funded_none"].format(eur=eur(funded)) if not funded else s4["funded_some"].format(eur=eur(funded))),
@@ -546,7 +546,7 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
     if d.get("case"):
         links.append('<a class="doorb" href="/en/case/%s/"><span>%s</span><span class="chev" aria-hidden="true">›</span></a>' % (e(d["case"]), e(s1["study"])))
     if d.get("bug"):
-        links.append('<a class="doorb" href="/explore/#/map?focus=bug/%s"><span>%s: %s</span><span class="chev" aria-hidden="true">›</span></a>' % (e(d["bug"]), e(s1["wider"]), e(bugs[d["bug"]]["title"])))
+        links.append('<a class="doorb" href="/explore/#/map?focus=bug/%s"><span>%s: <span lang="en" dir="ltr">%s</span></span><span class="chev" aria-hidden="true">›</span></a>' % (e(d["bug"]), e(s1["wider"]), e(bugs[d["bug"]]["title"])))
     if links:
         o.append('<div class="doors">%s</div>' % "".join(links))
     if kids:
